@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Data.Ai;
 using Assets.Scenes.Scripts.Data.Ai.Modules;
+using Assets.Scenes.Scripts.Data.Ai.Modules.Trap;
 using Assets.Scenes.Scripts.Interfaces;
 using Assets.Scenes.Scripts.Mono.Entities.Projectiles;
 using UnityEngine;
@@ -21,7 +22,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         {
             Ai = new BaseAi();
             Ai.Modules = new List<AiModule>();
-            Ai.Modules.Add(new FireInIntervalModule());
+            Ai.Modules.Add(new FireInIntervalModule(0.25f));
         }
 
         public override void Start()
@@ -29,9 +30,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             base.Start();
         }
 
-        public void Fire()
+        public void Fire(Vector3 target)
         {
-            var arrowInstance = Instantiate(arrow, this.transform.position, this.transform.rotation);
+            var arrowInstance = Instantiate(arrow, this.GetPosition(), this.transform.rotation);
 
             var heading = GetForwardVector(Random.Range(-5, 5));
 
@@ -40,7 +41,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             var projectile = arrowInstance.GetComponent<Projectile>();
 
             projectile.Team = this.Team;
-            projectile.owner = this.gameObject;
+            projectile.owner = this;
 
             Physics2D.IgnoreCollision(arrowCollider, this.GetComponent<Collider2D>());
             if (parentEntity != null)
@@ -49,6 +50,28 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             }
 
             rb.velocity = heading * projectile.speed;
+        }
+
+        public bool CanFire(Vector3 target)
+        {
+            return true;
+        }
+
+        public override void DrawContextMenuActions()
+        {
+            base.DrawContextMenuActions();
+
+            if (GUILayout.Button("Rotate right"))
+            {
+                this.transform.Rotate(0, 0, -90);
+                OnContextMenuAction();
+            }
+
+            if (GUILayout.Button("Rotate left"))
+            {
+                this.transform.Rotate(0, 0, 90);
+                OnContextMenuAction();
+            }
         }
     }
 }

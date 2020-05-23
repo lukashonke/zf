@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Linq;
+using System.Text;
 using System.Threading;
 using Assets.Scenes.Scripts.Data;
 using Assets.Scenes.Scripts.Data.Ai;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Movement;
+using Assets.Scenes.Scripts.Util;
 using Pathfinding;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -13,41 +15,56 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 {
     public abstract class Character : Entity
     {
-        [SerializeField] 
-        protected BaseAi Ai;
+        #region references 
 
+        [SerializeField] protected BaseAi Ai;
         public Animator animator;
-
         public CustomAiPath aiPath;
-
         public GameObject[] bloodPrefabs;
+        public Seeker seeker;
+
+        public Path currentPath;
+
+        #endregion
+        #region configurables
 
         public float attackDistance = 0.5f;
         public bool isAttacking = false;
         public int meleeDamage = 1;
+        public float seekPathPeriod = 0.5f;
+        public int rotationSpeed = 10;
+        public bool canDealCorpseDamage = false;
+
+        // max = 1000%
+        public int criticalHitChance = 100;
+        public float criticalDamageMultiplier = 10;
+
+        #endregion
+
+        #region privates
 
         private bool calculatingPath = false;
-        private float nextActionTime = 0f;
-        private float period = 0.5f;
-
+        private float nextPathSeekTime = 0f;
         private GameObject meleeAttackTarget;
+
+        #endregion
 
         public Character()
         {
             
         }
 
+        public override void Awake()
+        {
+            base.Awake();
+
+            seeker = GetComponent<Seeker>();
+        }
+
         public override void Start()
         {
             base.Start();
             Ai.OnStart(this);
-
-            var healthbar = this.gameObject.GetComponent<Healthbar>();
-            if (healthbar != null)
-            {
-                healthbar.curHealth = Hp;
-                healthbar.maxHealth = Hp;
-            }
         }
 
         public override void OnCollisionEnter2D(Collision2D collision)
@@ -65,29 +82,54 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             base.OnCollisionStay2D(collision);
         }
 
-        public override void DealDamage(int damage, Entity dealer)
+        public override void OnKill(Entity target)
         {
-            base.DealDamage(damage, dealer);
+            base.OnKill(target);
 
-            var healthbar = this.gameObject.GetComponent<Healthbar>();
-            if (healthbar != null)
+            if (Ai != null)
             {
-                healthbar.curHealth = Hp;
+                Ai.ResetAggression(target);
             }
+        }
+
+        public override void OnDie(Entity killer)
+        {
+            base.OnDie(killer);
+
+            GetComponent<SpriteRenderer>().color = Color.red;
+        }
+
+        public override void DealDamage(int damage, Entity dealer, bool dealCorpseDamage)
+        {
+            base.DealDamage(damage, dealer, dealCorpseDamage);
 
             if (!isAlive)
             {
-                this.GetComponent<CustomAiPath>().maxSpeed = 0;
+                if (aiPath != null)
+                {
+                    aiPath.maxSpeed = 0;
+                }
             }
             else
             {
-                DoBleed(dealer.GetPosition());
+                if (dealer != null)
+                {
+                    DoBleed(dealer.GetPosition());
+
+                    if (Ai != null)
+                    {
+                        if (dealer.GetRepresentingEntity().CanGenerateAggressionInOthers())
+                        {
+                            Ai.AddAggression(dealer.GetRepresentingEntity(), damage, damage*10);
+                        }
+                    }
+                }
             }
         }
 
         public void DoBleed(Vector3 position)
         {
-            if (bloodPrefabs == null && bloodPrefabs.Length > 0) return;
+            if (bloodPrefabs == null || bloodPrefabs.Length == 0) return;
 
             var bloodPrefab = bloodPrefabs[Random.Range(0, bloodPrefabs.Length - 1)];
 
@@ -98,15 +140,24 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public override void FixedUpdate()
         {
+            if (rotationTarget != null)
+            {
+                Quaternion newRotation = Quaternion.LookRotation(GetPosition() - rotationTarget.Value, Vector3.forward);
+                newRotation.x = 0;
+                newRotation.y = 0;
+
+                var nextRotation = Quaternion.RotateTowards(this.transform.rotation, newRotation, rotationSpeed);
+
+                SetRotation(nextRotation);
+            }
+
             if (Ai != null && Ai.MoveTarget != null)
             {
-                Seeker seeker = GetComponent<Seeker>();
-
-                if (seeker != null && !calculatingPath || Time.time > nextActionTime)
+                if (seeker != null && (!calculatingPath || Time.time > nextPathSeekTime))
                 {
-                    nextActionTime += period;
+                    nextPathSeekTime += seekPathPeriod;
                     calculatingPath = true;
-                    seeker.StartPath(transform.position, Ai.MoveTarget.Value, OnPathComplete);
+                    seeker.StartPath(GetPosition(), Ai.MoveTarget.Value, OnPathComplete);
                 }
             }
         }
@@ -121,21 +172,32 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
-        public void MeleeAttackHit()
+        public virtual void MeleeAttackHit()
         {
             if (isAttacking && meleeAttackTarget != null)
             {
                 var targetEntity = meleeAttackTarget.GetEntity();
                 if (targetEntity != null)
                 {
-                    var dist = Utils.Utils.Dist(this.GetPosition(), targetEntity.GetPosition());
+                    var dist = Utils.Dist(this.GetPosition(), targetEntity.GetBoundsPosition(this.GetPosition()));
+
+                    int dealtDamage = 0;
 
                     if (dist <= attackDistance)
                     {
-                        targetEntity.DealDamage(meleeDamage, this);
+                        targetEntity.DealDamage(meleeDamage, this, this.canDealCorpseDamage);
+                        OnDealDamage(targetEntity, meleeDamage);
+                        dealtDamage = meleeDamage;
                     }
+
+                    this.Ai.OnAttack(this, targetEntity, dealtDamage);
                 }
             }
+        }
+
+        public virtual void OnDealDamage(Entity targetEntity, int damage)
+        {
+
         }
 
         public void SetSpeed(float maxSpeed)
@@ -189,13 +251,15 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             calculatingPath = false;
 
-            nextActionTime = 0f;
+            nextPathSeekTime = 0f;
 
             this.Ai.MoveTarget = target;
         }
 
-        public void OnPathComplete(Path p) 
+        public void OnPathComplete(Path p)
         {
+            this.currentPath = p;
+
             SetIsMoving(true, aiPath.maxSpeed);
         }
 
@@ -203,7 +267,48 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             calculatingPath = false;
 
+            Ai.MoveTarget = null;
+
             SetIsMoving(false, 0f);
+        }
+
+        public void SetMovementAutorotation(bool value)
+        {
+            this.aiPath.enableRotation = value;
+        }
+
+        public override void DrawContextMenuActions()
+        {
+            base.DrawContextMenuActions();
+
+            if (GUILayout.Button("Kill"))
+            {
+                this.DealDamage(1000000, null, false);
+                OnContextMenuAction();
+            }
+
+            if (GUILayout.Button("Delete"))
+            {
+                DeleteMe();
+                OnContextMenuAction();
+            }
+
+            StringBuilder sb = new StringBuilder();
+
+            foreach (var kp in Ai.AggressionPoints)
+            {
+                sb.AppendLine(kp.Key.name + ": " + kp.Value);
+            }
+
+            GUILayout.TextArea(sb.ToString());
+        }
+
+        public virtual void AddAggression(Entity attacker, int points, int firstAddPoints, int? maxAggro=0)
+        {
+            if (this.Ai != null)
+            {
+                this.Ai.AddAggression(attacker, points, firstAddPoints, maxAggro);
+            }
         }
     }
 }

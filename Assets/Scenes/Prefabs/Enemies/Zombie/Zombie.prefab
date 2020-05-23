@@ -75,8 +75,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 41196777
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: dfa43528fa74a2d4382f62b7a635584a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -123,10 +123,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   parentEntity: {fileID: 0}
+  rb: {fileID: 0}
+  collider: {fileID: 0}
   Team: 1
   Hp: 10
+  CorpseHp: 5
   isAlive: 0
+  healthbar: {fileID: 0}
   Ai:
+    aggressionReduceInterval: 1
     AttackTarget: {fileID: 0}
   animator: {fileID: 8702750734133715455}
   aiPath: {fileID: 7315946960774672248}
@@ -138,8 +143,21 @@ MonoBehaviour:
   - {fileID: 100000, guid: aec54d7a991d7b644b145d550a4b7831, type: 3}
   - {fileID: 100000, guid: 14987c031123b98408a165a8bf1288d4, type: 3}
   - {fileID: 100000, guid: 43dd1ba2a5dde844eb01240da13ab96b, type: 3}
-  attackDistance: 0.5
+  seeker: {fileID: 0}
+  attackDistance: 1
   isAttacking: 0
+  meleeDamage: 1
+  seekPathPeriod: 0.5
+  rotationSpeed: 10
+  canDealCorpseDamage: 0
+  criticalHitChance: 100
+  criticalDamageMultiplier: 10
+  meleeAttackInterval: 1
+  aiUpdateInterval: 0.5
+  visibilityRange: 25
+  movementHistoryCheckerInterval: 1
+  movementHistoryLength: 60
+  isRampaging: 0
 --- !u!114 &7315946960774672250
 MonoBehaviour:
   m_ObjectHideFlags: 0

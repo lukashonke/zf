@@ -1,5 +1,6 @@
 ﻿using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Extensions;
+using Assets.Scenes.Scripts.Util;
 using Pathfinding;
 using UnityEngine;
 
@@ -8,24 +9,46 @@ namespace Assets.Scenes.Scripts.Mono.Entities
     public abstract class Entity : MonoBehaviour
     {
         public GameObject parentEntity;
+        public Rigidbody2D rb;
+        public Collider2D collider;
 
         public Team Team;
         public int Hp;
+        public int CorpseHp = 5;
         public bool isAlive;
+
+        public Vector3? rotationTarget;
+
+        public Healthbar healthbar;
 
         public Entity()
         {
             
         }
 
+        public virtual void Awake()
+        {
+            collider = GetComponent<Collider2D>();
+        }
+
         // Start is called before the first frame update
         public virtual void Start()
         {
             isAlive = true;
+
+            healthbar = this.gameObject.GetComponent<Healthbar>();
+            if (healthbar != null)
+            {
+                healthbar.curHealth = Hp;
+                healthbar.maxHealth = Hp;
+            }
+
+            rb = GetComponent<Rigidbody2D>();
         }
 
         public virtual void FixedUpdate()
         {
+            
         }
 
         // Update is called once per frame
@@ -37,6 +60,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         public Vector3 GetPosition()
         {
             return this.transform.position;
+        }
+
+        //TODO use this
+        public Vector3 GetBoundsPosition(Vector2 from)
+        {
+            if (collider == null) return GetPosition();
+
+            //Debug.DrawRay(collider.ClosestPoint(from), from - collider.ClosestPoint(from));
+
+            return collider.ClosestPoint(from);
         }
 
         public virtual void OnCollisionEnter2D(Collision2D collision)
@@ -54,16 +87,48 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
         }
 
-        public virtual void DealDamage(int damage, Entity dealer)
+        public virtual void OnKill(Entity target)
         {
-            Hp -= damage;
 
-            if (Hp <= 0)
+        }
+
+        public virtual void DealDamage(int damage, Entity dealer, bool dealCorpseDamage)
+        {
+            if (isAlive)
             {
-                //TODO die
-                //GameObject.Destroy(this.gameObject);
-                isAlive = false;
+                Hp -= damage;
+
+                if (healthbar != null)
+                {
+                    healthbar.curHealth = Hp;
+                }
+
+                if (Hp <= 0)
+                {
+                    isAlive = false;
+                    OnDie(dealer);
+
+                    if (dealer != null)
+                    {
+
+                        dealer.OnKill(this);
+                    }
+                }
             }
+            else if(dealCorpseDamage)
+            {
+                CorpseHp -= damage;
+
+                if (CorpseHp <= 0)
+                {
+                    DeleteMe();
+                }
+            }
+        }
+
+        public virtual void OnDie(Entity killer)
+        {
+
         }
 
         public virtual void OnAnimationEvent(int eventId)
@@ -73,7 +138,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
         public Vector3 GetForwardVector()
         {
-            return Utils.Utils.GetHeading(this.transform);
+            return Utils.GetHeading(this.transform);
         }
 
         public Vector3 GetForwardVector(int angle)
@@ -84,18 +149,106 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             return Quaternion.Euler(new Vector3(0, 0, angle)) * GetForwardVector();
         }
 
+        public void SetRotation(Quaternion newRot)
+        {
+            this.rb.transform.rotation = newRot;
+        }
+
         public bool IsFriendly(Entity target)
         {
             return this.Team == target.Team;
         }
 
-        public void UpdatePathfindingGraph()
+        public Bounds GetPathfindingBounds()
         {
-            var xpos = this.transform.position;
+            var xpos = this.GetPosition();
             var bounds = new Bounds(xpos, new Vector3(this.transform.localScale.x, this.transform.localScale.y));
 
+            return bounds;
+        }
+
+        public void UpdatePathfindingGraph(Bounds bounds)
+        {
             //var newTile = currentTilemap.GetTile(posInt) as Tile;
             AstarPath.active.UpdateGraphs(bounds);
+        }
+
+        public void SetRotationTarget(Vector3? position)
+        {
+            rotationTarget = position;
+        }
+
+        public void Clear()
+        {
+            StopAllCoroutines();
+        }
+
+        public virtual void DrawContextMenuActions()
+        {
+            
+        }
+
+        public void OnContextMenuAction()
+        {
+            Gamesystem.Instance.ContextMenuManager.OnActionClicked();
+        }
+
+        public virtual Entity GetRepresentingEntity()
+        {
+            return this;
+        }
+
+        public virtual bool CanGenerateAggressionInOthers()
+        {
+            return true;
+        }
+
+        public virtual void DeleteMe()
+        {
+            Clear();
+
+            if (IsSelected)
+            {
+                IsSelected = false;
+            }
+
+            GameObject.Destroy(this.gameObject);
+        }
+
+        private bool isSelected;
+        public bool IsSelected
+        {
+            get
+            {
+                return isSelected;
+            }
+            set 
+            {
+                isSelected = value;
+                OnSelected(value);
+            }
+        }
+
+        public virtual bool CanBeSelected()
+        {
+            if (!isAlive) return false;
+
+            return true;
+        }
+
+        public virtual void OnSelected(bool selected)
+        {
+            gameObject.GetComponent<SpriteRenderer>().color = selected ? Color.blue : Color.white;
+        }
+
+        public virtual void OnEnable()
+        {
+
+        }
+ 
+        public virtual void OnDisable()
+        {
+
         }
     }
 }

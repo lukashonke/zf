@@ -50,7 +50,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             {
                 GridInformation gridInformation = GameObject.Find("Grid").GetComponent<GridInformation>();
                 var tilemap = GameObject.Find("Structures").GetComponent<Tilemap>();
-                var posInt = tilemap.WorldToCell(this.transform.position);
+                var posInt = tilemap.WorldToCell(this.GetPosition());
 
                 var objectAtTile = gridInformation.GetPositionProperty<GameObject>(posInt, "Structure", null);
                 if (objectAtTile != null)
@@ -60,6 +60,18 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             }
 
             parentInitialized = true;
+        }
+
+        public override bool CanGenerateAggressionInOthers()
+        {
+            return false;
+        }
+
+        public override void DeleteMe()
+        {
+            base.DeleteMe();
+
+            //TODO unregister from tilemap
         }
     }
 }

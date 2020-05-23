@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1301292024946345578}
   - component: {fileID: 6713588047526161907}
   - component: {fileID: -1375155412444295016}
+  - component: {fileID: 8332407236808499273}
   m_Layer: 8
   m_Name: WoodenWall
   m_TagString: Untagged
@@ -45,6 +46,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c330851d95e319f499322abd59e570bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  parentEntity: {fileID: 0}
+  Team: 0
+  Hp: 5
+  isAlive: 0
 --- !u!212 &6713588047526161907
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -122,3 +127,18 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &8332407236808499273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3494488319911573077}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e7b8d4c0bc037543a8e4354a362ccad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHealth: 0
+  curHealth: 0
+  healthBarLength: 0

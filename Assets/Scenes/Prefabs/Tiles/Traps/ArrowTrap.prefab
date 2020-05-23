@@ -122,11 +122,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   parentEntity: {fileID: 0}
+  rb: {fileID: 0}
+  collider: {fileID: 0}
   Team: 0
   Hp: 0
+  CorpseHp: 5
   isAlive: 0
+  healthbar: {fileID: 0}
   Ai:
+    aggressionReduceInterval: 2
     AttackTarget: {fileID: 0}
+  animator: {fileID: 0}
+  aiPath: {fileID: 0}
   bloodPrefabs: []
+  seeker: {fileID: 0}
+  attackDistance: 0.5
+  isAttacking: 0
+  meleeDamage: 1
+  seekPathPeriod: 0.5
+  rotationSpeed: 10
+  canDealCorpseDamage: 0
+  criticalHitChance: 25
+  criticalDamageMultiplier: 10
   parentInitialized: 0
   arrow: {fileID: 8996022978090475691, guid: f3376b9c7dae5ff4c8890e10856d02e6, type: 3}

@@ -8,8 +8,8 @@ namespace Assets.Scenes.Scripts.Common
 {
     public enum Team
     {
-        Settlers,
-        Zombies
+        Settlers = 0,
+        Zombies = 1
 
     }
 }

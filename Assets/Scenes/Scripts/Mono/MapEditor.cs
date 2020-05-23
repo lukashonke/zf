@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
-using Packages.Rider.Editor.UnitTesting;
+using Assets.Scenes.Scripts.Util;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Tilemaps;
@@ -21,6 +21,7 @@ namespace Assets.Scenes.Scripts.Mono
         public Tile stoneWallTile;
         public Tile woodenWallTile;
         public Tile arrowTile;
+        public Tile monsterSpawnerTile;
 
         public GameObject zombieTest;
         public GameObject playerTest;
@@ -36,7 +37,8 @@ namespace Assets.Scenes.Scripts.Mono
         {
             StoneWall = 0,
             WoodenWall = 1,
-            ArrowTrap = 2
+            ArrowTrap = 2,
+            ZombieSpawner = 3
         }
 
         enum SpawnType
@@ -74,6 +76,8 @@ namespace Assets.Scenes.Scripts.Mono
         private void RemoveTile(Vector3Int posInt)
         {
             structuresTilemap.SetTile(posInt, null);
+            trapTilemap.SetTile(posInt, null);
+            terrainTilemap.SetTile(posInt, null);
         }
 
         private Tilemap GetTilemap(int tileType)
@@ -86,6 +90,8 @@ namespace Assets.Scenes.Scripts.Mono
                     return structuresTilemap;
                 case (int)BuildType.ArrowTrap:
                     return trapTilemap;
+                case (int)BuildType.ZombieSpawner:
+                    return structuresTilemap;
                 default:
                     return null;
             }
@@ -93,13 +99,11 @@ namespace Assets.Scenes.Scripts.Mono
 
         public void Update()
         {
-            bool noUIcontrolsInUse = EventSystem.current.currentSelectedGameObject == null;
-
-            if (!noUIcontrolsInUse) return;
+            if (Gamesystem.Instance.MouseOverUi()) return;
 
             if (IsSpawnEnabled)
             {
-                var pos = Utils.Utils.GetMousePosition();
+                var pos = Utils.GetMousePosition();
 
                 if (Input.GetMouseButtonDown(0))
                 {
@@ -132,7 +136,7 @@ namespace Assets.Scenes.Scripts.Mono
             {
                 var tilemap = GetTilemap(buildType);
 
-                var pos = Utils.Utils.GetMousePosition();
+                var pos = Utils.GetMousePosition();
                 var posInt = tilemap.WorldToCell(pos);
 
                 var tile = tilemap.GetTile(posInt) as Tile;
@@ -166,6 +170,10 @@ namespace Assets.Scenes.Scripts.Mono
                             break;
                         case (int)BuildType.ArrowTrap:
                             PlaceTrap(tilemap, posInt, arrowTile);
+                            update = true;
+                            break;
+                        case (int)BuildType.ZombieSpawner:
+                            PlaceTrap(tilemap, posInt, monsterSpawnerTile);
                             update = true;
                             break;
                     }
