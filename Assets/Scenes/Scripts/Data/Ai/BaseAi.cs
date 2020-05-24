@@ -5,6 +5,7 @@ using System.Linq;
 using Assets.Scenes.Scripts.Data.Ai.Modules;
 using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
+using MEC;
 using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai
@@ -24,6 +25,7 @@ namespace Assets.Scenes.Scripts.Data.Ai
         {
             if (Modules == null) return;
 
+            //Timing.RunCoroutine()
             character.StartCoroutine(ReduceAggressionsCoroutine(character));
 
             foreach (AiModule module in Modules)

@@ -11,7 +11,7 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
 {
-    public class Projectile : Entity // TODO extract Bullet
+    public class Projectile : Entity
     {
         public Entity owner;
 
@@ -20,10 +20,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
         public float speed;
         public float range;
         public float projectileLifetime;
-        public int damage = 1;
+        public int damage = 10;
+        public int damageRandomAdd = 2;
 
         public bool destroyOnContact = false;
-        public int collideWithDeadBodyChance = 30;
 
         private List<Entity> ignores = null;
 
@@ -48,15 +48,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
             }
         }
 
-        public override void OnCollisionEnter2D(Collision2D collision)
+        public void OnCollisionOrTriggerEnter(GameObject colliding, bool isTrigger)
         {
-            base.OnCollisionEnter2D(collision);
-
             if (dealtDamage) return;
 
-            if (collision.gameObject != null)
+            if (colliding != null)
             {
-                var hitEntity = collision.gameObject.GetEntity();
+                var hitEntity =  colliding.GetEntity();
                 if (hitEntity == null || (ignores != null && ignores.Contains(hitEntity)))
                 {
                     return;
@@ -84,11 +82,19 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
                     return;
                 }
 
-                if (!hitEntity.isAlive && !Utils.ChanceCheck(collideWithDeadBodyChance))
+                if (!hitEntity.isAlive)
                 {
-                    if(ignores == null) ignores = new List<Entity>();
-                    ignores.Add(hitEntity);
-                    return;
+                    if (!Utils.ChanceCheck(hitEntity.GetProjectileCollideWithDeadAndCancelBodyChance()))
+                    {
+                        if(ignores == null) ignores = new List<Entity>();
+                        ignores.Add(hitEntity);
+                        return;
+                    }
+
+                    if (Utils.ChanceCheck(hitEntity.GetProjectileColliderWithDeadBodyAndAlterDamageChance()))
+                    {
+                        damage = (int)Math.Round(damage * hitEntity.GetProjectileCollideWithDeadBodyAlterMul());
+                    }
                 }
 
                 dealtDamage = true;
@@ -106,7 +112,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
                     }
                 }
 
-                hitEntity.DealDamage(damage, this, false);
+                hitEntity.ReceiveDamage(damage + Random.Range(-damageRandomAdd, damageRandomAdd), this, false);
 
                 this.gameObject.transform.parent = hitEntity.transform;    
                 if (destroyOnContact)
@@ -120,6 +126,20 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
                     Destroy(this.GetComponent<Collider2D>());
                 }
             }
+        }
+
+        public override void OnCollisionEnter2D(Collision2D collision)
+        {
+            base.OnCollisionEnter2D(collision);
+
+            OnCollisionOrTriggerEnter(collision.gameObject, false);
+        }
+
+        public override void OnTriggerEnter2D(Collider2D collision)
+        {
+            base.OnTriggerEnter2D(collision);
+
+            OnCollisionOrTriggerEnter(collision.gameObject, true);
         }
 
         public bool CalculateIsCritical()
@@ -145,19 +165,15 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
             base.OnCollisionStay2D(collision);
         }
 
-        void OnTriggerEnter2D(Collider2D collision)
+
+        public override void OnTriggerExit2D(Collider2D collision)
         {
-            Debug.Log("OnTriggerEnter2D");
+            base.OnTriggerExit2D(collision);
         }
 
-        void OnTriggerExit2D(Collider2D collision)
+        public override void OnTriggerStay2D(Collider2D collision)
         {
-            Debug.Log("OnTriggerExit2D");
-        }
-
-        void OnTriggerStay2D(Collider2D collision)
-        {
-            Debug.Log("OnTriggerStay2D");
+            base.OnTriggerStay2D(collision);
         }
 
         public void Fire(GameObject target)

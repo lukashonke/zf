@@ -14,7 +14,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
         public Team Team;
         public int Hp;
-        public int CorpseHp = 5;
+        public int CorpseHp = 50;
         public bool isAlive;
 
         public Vector3? rotationTarget;
@@ -87,12 +87,27 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
         }
 
+        public virtual void OnTriggerEnter2D(Collider2D collision)
+        {
+
+        }
+
+        public virtual void OnTriggerExit2D(Collider2D collision)
+        {
+
+        }
+
+        public virtual void OnTriggerStay2D(Collider2D collision)
+        {
+
+        }
+
         public virtual void OnKill(Entity target)
         {
 
         }
 
-        public virtual void DealDamage(int damage, Entity dealer, bool dealCorpseDamage)
+        public virtual void ReceiveDamage(int damage, Entity dealer, bool dealCorpseDamage)
         {
             if (isAlive)
             {
@@ -240,6 +255,21 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         {
             gameObject.GetComponent<SpriteRenderer>().color = selected ? Color.blue : Color.white;
         }
+
+        public virtual int GetProjectileCollideWithDeadAndCancelBodyChance()
+        {
+            return 0;
+        }
+
+        public virtual int GetProjectileColliderWithDeadBodyAndAlterDamageChance()
+        {
+            return 0;
+        }
+
+        public virtual float GetProjectileCollideWithDeadBodyAlterMul()
+        {
+            return 1f;
+        } 
 
         public virtual void OnEnable()
         {

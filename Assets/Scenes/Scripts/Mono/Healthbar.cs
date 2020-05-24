@@ -15,16 +15,18 @@ namespace Assets.Scenes.Scripts.Mono
         }
    
         // Update is called once per frame
-        void Update () {
+        void Update () 
+        {
             AddjustCurrentHealth(0);   
         }
    
-        void OnGUI() {
+        void OnGUI() 
+        {
 
             Vector2 targetPos;
             targetPos = Camera.main.WorldToScreenPoint (transform.position);
 
-            if (curHealth != maxHealth)
+            if (curHealth != maxHealth && curHealth > 0)
             {
                 GUI.Box(new Rect(targetPos.x, Screen.height- targetPos.y, 60, 20), curHealth + "/" + maxHealth);
             }

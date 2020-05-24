@@ -17,8 +17,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public float meleeAttackInterval = 1f;
         public float aiUpdateInterval = 0.5f;
         public float visibilityRange = 5f;
-        public float movementHistoryCheckerInterval = 1f;
-        public float movementHistoryLength = 60f;
+
+        public float rampageThresholdSeconds = 10f;
 
         public bool isRampaging = false;
 
@@ -35,8 +35,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             base.Start();
 
             Gamesystem.Instance.zombies.Add(this);
-
-            StartCoroutine(CollectMovementHistory());
         }
 
         public override void OnKill(Entity target)
@@ -47,30 +45,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             {
                 isRampaging = false;
                 actionHistory.Clear();
-            }
-        }
-
-        private IEnumerator CollectMovementHistory()
-        {
-            while (isAlive)
-            {
-                if (Ai.AttackTarget != null)
-                {
-                    //Debug.Log(this.rb.velocity.sqrMagnitude);
-                    //Debug.Log(this.aiPath.velocity);
-
-                    actionHistory.Add(new ActionHistory
-                    {
-                        Time = Time.time,
-                        Velocity = this.aiPath.velocity.sqrMagnitude,
-                        //DistanceToAttackTarget = Utils.Utils.Dist(this.GetPosition(), Ai.AttackTarget.GetPosition()),
-                        AttackTargetPosition = Ai.AttackTarget.GetPosition(),
-                        Position = this.GetPosition(),
-                        ActionType = ActionType.Move
-                    });
-                }
-
-                yield return new WaitForSeconds(movementHistoryCheckerInterval);
             }
         }
 
@@ -92,7 +66,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             Ai.Modules.Add(new HateSeenEnemyModule(aiUpdateInterval, visibilityRange));
             Ai.Modules.Add(new FollowMostHatedModule(aiUpdateInterval));
             Ai.Modules.Add(new MeleeAttackModule(aiUpdateInterval, meleeAttackInterval));
-            Ai.Modules.Add(new ZombieRampageModule(1f));
+            Ai.Modules.Add(new ZombieRampageModule(1f, rampageThresholdSeconds));
 
             Hp = 10;
         }

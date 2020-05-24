@@ -126,8 +126,8 @@ MonoBehaviour:
   rb: {fileID: 0}
   collider: {fileID: 0}
   Team: 1
-  Hp: 10
-  CorpseHp: 5
+  Hp: 100
+  CorpseHp: 50
   isAlive: 0
   healthbar: {fileID: 0}
   Ai:
@@ -144,19 +144,24 @@ MonoBehaviour:
   - {fileID: 100000, guid: 14987c031123b98408a165a8bf1288d4, type: 3}
   - {fileID: 100000, guid: 43dd1ba2a5dde844eb01240da13ab96b, type: 3}
   seeker: {fileID: 0}
+  deadBodySlowOthersMul: 0.75
+  moveSpeed: 1
   attackDistance: 1
   isAttacking: 0
-  meleeDamage: 1
-  seekPathPeriod: 0.5
+  meleeDamage: 10
+  seekPathPeriod: 1
   rotationSpeed: 10
   canDealCorpseDamage: 0
   criticalHitChance: 100
   criticalDamageMultiplier: 10
+  currentMovementSpeedMultiplier: 1
+  projectileCollideWithDeadBodyAndStopChance: 20
+  projectileColliderWithDeadBodyAndAlterDamageChance: 100
+  projectileCollideWithDeadBodyAlterMul: 0.8
   meleeAttackInterval: 1
   aiUpdateInterval: 0.5
   visibilityRange: 25
-  movementHistoryCheckerInterval: 1
-  movementHistoryLength: 60
+  rampageThresholdSeconds: 10
   isRampaging: 0
 --- !u!114 &7315946960774672250
 MonoBehaviour:

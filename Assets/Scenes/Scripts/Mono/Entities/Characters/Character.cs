@@ -23,6 +23,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public GameObject[] bloodPrefabs;
         public Seeker seeker;
 
+        public float deadBodySlowOthersMul = 0.5f;
+
+        public float moveSpeed;
+
         public Path currentPath;
 
         #endregion
@@ -30,7 +34,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public float attackDistance = 0.5f;
         public bool isAttacking = false;
-        public int meleeDamage = 1;
+        public int meleeDamage = 10;
         public float seekPathPeriod = 0.5f;
         public int rotationSpeed = 10;
         public bool canDealCorpseDamage = false;
@@ -38,6 +42,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         // max = 1000%
         public int criticalHitChance = 100;
         public float criticalDamageMultiplier = 10;
+        public float currentMovementSpeedMultiplier = 1f;
+
+        public int projectileCollideWithDeadBodyAndStopChance = 20;
+        public int projectileColliderWithDeadBodyAndAlterDamageChance = 100;
+        public float projectileCollideWithDeadBodyAlterMul = 0.8f;
+        //TODO projectile damage alter
 
         #endregion
 
@@ -64,6 +74,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public override void Start()
         {
             base.Start();
+            
+            if (aiPath != null)
+            {
+                aiPath.maxSpeed = moveSpeed;
+            }
+
             Ai.OnStart(this);
         }
 
@@ -82,6 +98,46 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             base.OnCollisionStay2D(collision);
         }
 
+        public override void OnTriggerStay2D(Collider2D collision)
+        {
+            base.OnTriggerStay2D(collision);
+        }
+
+        public override void OnTriggerEnter2D(Collider2D collision)
+        {
+            base.OnTriggerEnter2D(collision);
+
+            var collisionEntity = collision.gameObject.GetCharacter();
+            if (collisionEntity != null && !collisionEntity.isAlive)
+            {
+                currentMovementSpeedMultiplier = Math.Max(0.25f,
+                    currentMovementSpeedMultiplier - collisionEntity.deadBodySlowOthersMul);
+
+                RecalculateMovementSpeed();
+            }
+        }
+
+        public override void OnTriggerExit2D(Collider2D collision)
+        {
+            base.OnTriggerExit2D(collision);
+
+            //TODO neni mozna spolehlive zavolano
+
+            var collisionEntity = collision.gameObject.GetCharacter();
+            if (collisionEntity != null && !collisionEntity.isAlive)
+            {
+                currentMovementSpeedMultiplier = Math.Min(1f,
+                    currentMovementSpeedMultiplier + collisionEntity.deadBodySlowOthersMul);
+
+                RecalculateMovementSpeed();
+            }
+        }
+
+        public void RecalculateMovementSpeed()
+        {
+            SetSpeed(moveSpeed * currentMovementSpeedMultiplier);
+        }
+
         public override void OnKill(Entity target)
         {
             base.OnKill(target);
@@ -97,11 +153,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             base.OnDie(killer);
 
             GetComponent<SpriteRenderer>().color = Color.red;
+
+            collider.isTrigger = true;
         }
 
-        public override void DealDamage(int damage, Entity dealer, bool dealCorpseDamage)
+        public override void ReceiveDamage(int damage, Entity dealer, bool dealCorpseDamage)
         {
-            base.DealDamage(damage, dealer, dealCorpseDamage);
+            base.ReceiveDamage(damage, dealer, dealCorpseDamage);
 
             if (!isAlive)
             {
@@ -185,7 +243,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
                     if (dist <= attackDistance)
                     {
-                        targetEntity.DealDamage(meleeDamage, this, this.canDealCorpseDamage);
+                        targetEntity.ReceiveDamage(meleeDamage, this, this.canDealCorpseDamage);
                         OnDealDamage(targetEntity, meleeDamage);
                         dealtDamage = meleeDamage;
                     }
@@ -202,7 +260,20 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public void SetSpeed(float maxSpeed)
         {
-            gameObject.GetComponent<CustomAiPath>().maxSpeed = maxSpeed;
+            if (aiPath != null)
+            {
+                aiPath.maxSpeed = maxSpeed;
+            }
+        }
+
+        public float GetSpeed()
+        {
+            if (aiPath != null)
+            {
+                return aiPath.maxSpeed;
+            }
+
+            return 0f;
         }
 
         public override void Update()
@@ -283,7 +354,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             if (GUILayout.Button("Kill"))
             {
-                this.DealDamage(1000000, null, false);
+                this.ReceiveDamage(1000000, null, false);
                 OnContextMenuAction();
             }
 
@@ -310,5 +381,20 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 this.Ai.AddAggression(attacker, points, firstAddPoints, maxAggro);
             }
         }
+
+        public override int GetProjectileCollideWithDeadAndCancelBodyChance()
+        {
+            return projectileCollideWithDeadBodyAndStopChance;
+        }
+
+        public override int GetProjectileColliderWithDeadBodyAndAlterDamageChance()
+        {
+            return projectileColliderWithDeadBodyAndAlterDamageChance;
+        }
+
+        public override float GetProjectileCollideWithDeadBodyAlterMul()
+        {
+            return projectileCollideWithDeadBodyAlterMul;
+        } 
     }
 }

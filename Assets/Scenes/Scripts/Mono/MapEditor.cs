@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,6 +11,7 @@ using Assets.Scenes.Scripts.Util;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Tilemaps;
+using UnityEngine.UI;
 
 namespace Assets.Scenes.Scripts.Mono
 {
@@ -25,6 +27,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         public GameObject zombieTest;
         public GameObject playerTest;
+        public GameObject zombieBait;
 
         private int buildType;
         private int spawnType;
@@ -44,7 +47,8 @@ namespace Assets.Scenes.Scripts.Mono
         enum SpawnType
         {
             ZombieTest = 0,
-            PlayerTest = 1
+            SoldierTest = 1,
+            ZombieBait = 2
         }
 
         private void Start()
@@ -57,9 +61,21 @@ namespace Assets.Scenes.Scripts.Mono
             }
         }
 
+        /*private void UpdatePathfinding(Tilemap tilemap, Vector3Int posInt)
+        {
+            var xpos = tilemap.CellToWorld(posInt);
+            var bounds = new Bounds(xpos, new Vector3(2, 2));
+
+            Debug.DrawLine(xpos, xpos + new Vector3(2, 2));
+
+            AstarPath.active.UpdateGraphs(bounds);
+        }*/
+
         private void PlaceTile(Tilemap tilemap, Tile tile, Vector3Int posInt)
         {
             tilemap.SetTile(posInt, tile);
+
+            //UpdatePathfinding(tilemap, posInt);
         }
 
         private void SpawnObject(Vector3 pos, GameObject prefab)
@@ -73,11 +89,11 @@ namespace Assets.Scenes.Scripts.Mono
             tilemap.SetTile(posInt, tile);
         }
 
-        private void RemoveTile(Vector3Int posInt)
+        private void RemoveTile(Vector3Int posInt, Tilemap tilemap)
         {
-            structuresTilemap.SetTile(posInt, null);
-            trapTilemap.SetTile(posInt, null);
-            terrainTilemap.SetTile(posInt, null);
+            tilemap.SetTile(posInt, null);
+            //trapTilemap.SetTile(posInt, null);
+            //terrainTilemap.SetTile(posInt, null);
         }
 
         private Tilemap GetTilemap(int tileType)
@@ -112,9 +128,12 @@ namespace Assets.Scenes.Scripts.Mono
                         case (int)SpawnType.ZombieTest:
                             SpawnObject(pos, zombieTest);
                             break;
-                        case (int)SpawnType.PlayerTest:
+                        case (int)SpawnType.SoldierTest:
                             SpawnObject(pos, playerTest);
                             break; 
+                        case (int)SpawnType.ZombieBait:
+                            SpawnObject(pos, zombieBait);
+                            break;
                     }
                 }
                 else if (Input.GetMouseButtonDown(1))
@@ -180,7 +199,7 @@ namespace Assets.Scenes.Scripts.Mono
                 }
                 else if (Input.GetMouseButtonDown(1))
                 {
-                    RemoveTile(posInt);
+                    RemoveTile(posInt, tilemap);
                     update = true;
                 }
 
@@ -189,10 +208,17 @@ namespace Assets.Scenes.Scripts.Mono
                     var xpos = tilemap.CellToWorld(posInt);
                     var bounds = new Bounds(xpos, new Vector3(1, 1));
 
+                    
                     //var newTile = currentTilemap.GetTile(posInt) as Tile;
-                    AstarPath.active.UpdateGraphs(bounds);
+                    StartCoroutine(UpdatePathfinding(bounds));
                 }
             }
+        }
+
+        private IEnumerator UpdatePathfinding(Bounds bounds)
+        {
+            yield return new WaitForEndOfFrame();
+            AstarPath.active.UpdateGraphs(bounds);
         }
 
         public void OnSpawnTypeChanged(int value)
@@ -203,6 +229,12 @@ namespace Assets.Scenes.Scripts.Mono
         public void OnSpawnChange(bool value)
         {
             IsSpawnEnabled = value;
+
+            if (IsBuildEnabled)
+            {
+                GameObject.Find("BuildModeToggle").GetComponent<Toggle>().isOn = false;
+                IsBuildEnabled = false;
+            }
 
             if (IsSpawnEnabled)
             {
@@ -223,6 +255,12 @@ namespace Assets.Scenes.Scripts.Mono
         {
             IsBuildEnabled = value;
 
+            if (IsSpawnEnabled)
+            {
+                GameObject.Find("SpawnModeToggle").GetComponent<Toggle>().isOn = false;
+                IsSpawnEnabled = false;
+            }
+
             if (IsBuildEnabled)
             {
                 Time.timeScale = 0;
@@ -236,6 +274,11 @@ namespace Assets.Scenes.Scripts.Mono
         public static bool IsEnabled()
         {
             return IsBuildEnabled || IsSpawnEnabled;
+        }
+
+        public void ResetScene()
+        {
+            Application.LoadLevel(Application.loadedLevel);
         }
     }
 }
