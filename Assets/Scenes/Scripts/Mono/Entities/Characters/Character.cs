@@ -26,6 +26,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public float deadBodySlowOthersMul = 0.5f;
 
+        public Entity AttackTarget;
+        public Vector3? MoveTarget;
         public float moveSpeed;
 
         public Path currentPath;
@@ -48,7 +50,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public int projectileCollideWithDeadBodyAndStopChance = 20;
         public int projectileColliderWithDeadBodyAndAlterDamageChance = 100;
         public float projectileCollideWithDeadBodyAlterMul = 0.8f;
-        //TODO projectile damage alter
 
         #endregion
 
@@ -209,13 +210,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 //TODO zrusit kdyz se uz otoci
             }
 
-            if (Ai != null && Ai.MoveTarget != null)
+            if (MoveTarget != null)
             {
                 if (seeker != null && (!calculatingPath || Time.time > nextPathSeekTime))
                 {
                     nextPathSeekTime += seekPathPeriod;
                     calculatingPath = true;
-                    seeker.StartPath(GetPosition(), Ai.MoveTarget.Value, OnPathComplete);
+                    seeker.StartPath(GetPosition(), MoveTarget.Value, OnPathComplete);
                 }
             }
         }
@@ -248,9 +249,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                         dealtDamage = meleeDamage;
                     }
 
-                    this.Ai.OnAttack(this, targetEntity, dealtDamage);
+                    this.OnAttack(targetEntity, dealtDamage);
                 }
             }
+        }
+
+        public void OnAttack(Entity target, int damage)
+        {
+            this.Ai.OnAttack(this, target, damage);
         }
 
         public virtual void OnDealDamage(Entity targetEntity, int damage)
@@ -346,13 +352,18 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
-        public void ResetMoveTarget(Vector3 target)
+        public void SetMoveTarget(Vector3? target)
         {
             calculatingPath = false;
 
             nextPathSeekTime = 0f;
 
-            this.Ai.MoveTarget = target;
+            this.MoveTarget = target;
+        }
+
+        public void SetAttackTarget(Entity target)
+        {
+            AttackTarget = target;
         }
 
         public void OnPathComplete(Path p)
@@ -366,7 +377,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             calculatingPath = false;
 
-            Ai.MoveTarget = null;
+            MoveTarget = null;
 
             SetIsMoving(false, 0f);
         }

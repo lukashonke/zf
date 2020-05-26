@@ -14,19 +14,24 @@ namespace Assets.Scenes.Scripts.Data.Ai
     public class BaseAi
     {
         public List<AiModule> Modules;
-        public float aggressionReduceInterval = 2f;
+        public float aggressionReduceInterval;
 
         public Dictionary<Entity, int> AggressionPoints = new Dictionary<Entity, int>();
 
-        public Entity AttackTarget;
-        public Vector3? MoveTarget;
+        public BaseAi(float aggressionReduceInterval)
+        {
+            this.aggressionReduceInterval = aggressionReduceInterval;
+        }
 
         public void OnStart(Character character)
         {
             if (Modules == null) return;
 
             //Timing.RunCoroutine()
-            character.StartCoroutine(ReduceAggressionsCoroutine(character));
+            if (aggressionReduceInterval > 0)
+            {
+                character.StartCoroutine(ReduceAggressionsCoroutine(character));
+            }
 
             foreach (AiModule module in Modules)
             {
@@ -48,21 +53,10 @@ namespace Assets.Scenes.Scripts.Data.Ai
 
         public void OnUpdate(Character character)
         {
-            if (Modules == null) return;
-
-            /*foreach (AiModule module in Modules)
-            {
-                if (module.CanUpdate())
-                {
-                    module.OnUpdate(character, this);
-                }
-            }*/
         }
 
         public void OnAttack(Character character, Entity target, int damage)
         {
-            //TODO this is not called from firing
-
             foreach (var module in Modules)
             {
                 module.OnAttack(character, this, target, damage);

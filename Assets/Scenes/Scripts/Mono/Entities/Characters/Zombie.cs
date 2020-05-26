@@ -17,6 +17,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public float meleeAttackInterval = 1f;
         public float aiUpdateInterval = 0.5f;
         public float visibilityRange = 5f;
+        public float aggressionReduceInterval = 2f;
 
         public float howMuchCloserPerTickToNotRampage = 0.25f;
         public float rampageCircleRadius = 9;
@@ -65,12 +66,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         private void Initialize()
         {
-            Ai = new BaseAi();
+            Ai = new BaseAi(aggressionReduceInterval);
             Ai.Modules = new List<AiModule>();
             Ai.Modules.Add(new HateSeenEnemyModule(aiUpdateInterval, visibilityRange));
             Ai.Modules.Add(new FollowMostHatedModule(aiUpdateInterval));
             Ai.Modules.Add(new MeleeAttackModule(aiUpdateInterval, meleeAttackInterval));
             Ai.Modules.Add(new ZombieRampageModule(1f, rampageThresholdSeconds, howMuchCloserPerTickToNotRampage, rampageCircleRadius, minRampageAggroToAdd));
+            Ai.Modules.Add(new WanderModule(aiUpdateInterval));
         }
 
         public override void FixedUpdate()

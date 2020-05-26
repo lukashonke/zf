@@ -112,7 +112,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
                     }
                 }
 
-                hitEntity.ReceiveDamage(damage + Random.Range(-damageRandomAdd, damageRandomAdd), this, false);
+                var finalDamage = damage + Random.Range(-damageRandomAdd, damageRandomAdd);
+                hitEntity.ReceiveDamage(finalDamage, this, false);
+
+                if (ownerCharacter != null)
+                {
+                    ownerCharacter.OnAttack(hitEntity, finalDamage);
+                }
 
                 this.gameObject.transform.parent = hitEntity.transform;    
                 if (destroyOnContact)

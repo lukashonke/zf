@@ -20,7 +20,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
         public ArrowTrap()
         {
-            Ai = new BaseAi();
+            Ai = new BaseAi(0f);
             Ai.Modules = new List<AiModule>();
             Ai.Modules.Add(new FireInIntervalModule(0.25f));
         }
