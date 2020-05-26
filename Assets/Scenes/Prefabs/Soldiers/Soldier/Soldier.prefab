@@ -143,6 +143,7 @@ MonoBehaviour:
   - {fileID: 100000, guid: 14987c031123b98408a165a8bf1288d4, type: 3}
   - {fileID: 100000, guid: 43dd1ba2a5dde844eb01240da13ab96b, type: 3}
   seeker: {fileID: 0}
+  deadBodySlowOthersMul: 0.5
   moveSpeed: 2
   attackDistance: 25
   isAttacking: 0

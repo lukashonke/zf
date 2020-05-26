@@ -1,4 +1,6 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using Assets.Scenes.Scripts.Extensions;
+using UnityEngine;
 using UnityEngine.Tilemaps;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Structures
@@ -6,6 +8,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
     public abstract class Structure : Entity
     {
         public Vector3Int tilePosition;
+
+        public List<Entity> childObjects = null;
 
         public override void Start()
         {
@@ -45,7 +49,22 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             Gamesystem.Instance.StructuresTilemap.SetTile(tilePosition, null);
             Gamesystem.Instance.GridInformation.SetPositionProperty(tilePosition, "Structure", (Object) null);
 
+            if (childObjects != null)
+            {
+                foreach (Entity o in childObjects)
+                {
+                    o.DeleteMe();
+                }
+            }
+
             UpdatePathfindingGraph(bounds);
+        }
+
+        public void AddChildObject(Entity obj)
+        {
+            if(childObjects == null) childObjects = new List<Entity>();
+
+            childObjects.Add(obj);
         }
     }
 }

@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Mono;
 using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
+using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Extensions
@@ -25,6 +26,11 @@ namespace Assets.Scenes.Scripts.Extensions
         public static Zombie GetZombie(this GameObject obj)
         {
             return obj.GetComponent<Zombie>();
+        }
+
+        public static Structure GetStructure(this GameObject obj)
+        {
+            return obj.GetComponent<Structure>();
         }
 
         /*public static Character GetMono(this GameObject obj)

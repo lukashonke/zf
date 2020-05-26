@@ -20,6 +20,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [SerializeField] protected BaseAi Ai;
         public Animator animator;
         public CustomAiPath aiPath;
+        public CustomAiPathLerp aiPathLerp;
         public GameObject[] bloodPrefabs;
         public Seeker seeker;
 
@@ -75,10 +76,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             base.Start();
             
-            if (aiPath != null)
-            {
-                aiPath.maxSpeed = moveSpeed;
-            }
+            SetSpeed(moveSpeed);
 
             Ai.OnStart(this);
         }
@@ -163,10 +161,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             if (!isAlive)
             {
-                if (aiPath != null)
-                {
-                    aiPath.maxSpeed = 0;
-                }
+                DisableMovement();
             }
             else
             {
@@ -198,6 +193,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public override void FixedUpdate()
         {
+            if (!isAlive)
+                return;
+
             if (rotationTarget != null)
             {
                 Quaternion newRotation = Quaternion.LookRotation(GetPosition() - rotationTarget.Value, Vector3.forward);
@@ -207,6 +205,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 var nextRotation = Quaternion.RotateTowards(this.transform.rotation, newRotation, rotationSpeed);
 
                 SetRotation(nextRotation);
+
+                //TODO zrusit kdyz se uz otoci
             }
 
             if (Ai != null && Ai.MoveTarget != null)
@@ -264,6 +264,30 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             {
                 aiPath.maxSpeed = maxSpeed;
             }
+            if (aiPathLerp != null)
+            {
+                aiPathLerp.speed = maxSpeed;
+            }
+        }
+
+        public void DisableMovement()
+        {
+            if (aiPath != null)
+            {
+                aiPath.maxSpeed = 0;
+                //aiPath.enabled = false;
+                //animator.enabled = false;
+                /*aiPath.canMove = false;
+                aiPath.enableRotation = false;*/
+            }
+            if (aiPathLerp != null)
+            {
+                aiPathLerp.speed = 0;
+                /*aiPathLerp.enabled = false;
+                animator.enabled = false;
+                aiPathLerp.canMove = false;
+                aiPathLerp.enableRotation = false;*/
+            }
         }
 
         public float GetSpeed()
@@ -271,6 +295,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             if (aiPath != null)
             {
                 return aiPath.maxSpeed;
+            }
+            if (aiPathLerp != null)
+            {
+                return aiPathLerp.speed;
             }
 
             return 0f;
@@ -331,7 +359,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             this.currentPath = p;
 
-            SetIsMoving(true, aiPath.maxSpeed);
+            SetIsMoving(true, GetSpeed());
         }
 
         public void OnTargetReached()
@@ -345,7 +373,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public void SetMovementAutorotation(bool value)
         {
-            this.aiPath.enableRotation = value;
+            if (aiPath != null)
+            {
+                this.aiPath.enableRotation = value;
+            }
+            if (aiPathLerp != null)
+            {
+                this.aiPathLerp.enableRotation = value;
+            }
         }
 
         public override void DrawContextMenuActions()

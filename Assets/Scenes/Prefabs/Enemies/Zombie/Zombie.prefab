@@ -17,7 +17,8 @@ GameObject:
   - component: {fileID: 7315946960774672248}
   - component: {fileID: 8702750734133715455}
   - component: {fileID: 7315946960774672254}
-  - component: {fileID: 551693083}
+  - component: {fileID: 7885140201280847689}
+  - component: {fileID: 3140565887285217201}
   m_Layer: 0
   m_Name: Zombie
   m_TagString: Untagged
@@ -135,6 +136,7 @@ MonoBehaviour:
     AttackTarget: {fileID: 0}
   animator: {fileID: 8702750734133715455}
   aiPath: {fileID: 7315946960774672248}
+  aiPathLerp: {fileID: 0}
   bloodPrefabs:
   - {fileID: 100000, guid: 358b75ea5451cf143ab19029a189097d, type: 3}
   - {fileID: 100000, guid: cfc7596704bbd7f489156fcd4c05c7e9, type: 3}
@@ -161,6 +163,9 @@ MonoBehaviour:
   meleeAttackInterval: 1
   aiUpdateInterval: 0.5
   visibilityRange: 25
+  howMuchCloserPerTickToNotRampage: 0.25
+  rampageCircleRadius: 9
+  minRampageAggroToAdd: 30
   rampageThresholdSeconds: 10
   isRampaging: 0
 --- !u!114 &7315946960774672250
@@ -283,8 +288,8 @@ MonoBehaviour:
   maxHealth: 100
   curHealth: 100
   healthBarLength: 1
---- !u!70 &551693083
-CapsuleCollider2D:
+--- !u!58 &7885140201280847689
+CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -296,6 +301,29 @@ CapsuleCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.036392543, y: -0.13853814}
-  m_Size: {x: 0.4784864, y: 0.3443234}
-  m_Direction: 1
+  m_Offset: {x: 0.04, y: -0.15}
+  serializedVersion: 2
+  m_Radius: 0.17
+--- !u!114 &3140565887285217201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7315946960774672195}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a00a2ebf249d7a74db88e15eda1f1d46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 2
+  repathRate: 0.5
+  canSearch: 0
+  canMove: 1
+  speed: 1
+  orientation: 1
+  enableRotation: 1
+  rotationSpeed: 5
+  interpolatePathSwitches: 1
+  switchPathInterpolationSpeed: 5
+  targetCompatibility: {fileID: 0}
