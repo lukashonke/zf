@@ -138,7 +138,7 @@ namespace Assets.Scenes.Scripts.Mono
                 }
                 else if (Input.GetMouseButtonDown(1))
                 {
-                    var colliders = Physics2D.OverlapCircleAll(pos, 1f);
+                    var colliders = Physics2D.OverlapCircleAll(pos, .5f);
 
                     foreach (Collider2D collider1 in colliders)
                     {
@@ -146,7 +146,7 @@ namespace Assets.Scenes.Scripts.Mono
 
                         if (entity is Character && !(entity is Trap))
                         {
-                            GameObject.Destroy(entity.gameObject);
+                            entity.DeleteMe();
                         }
                     }
                 }
@@ -244,6 +244,12 @@ namespace Assets.Scenes.Scripts.Mono
             {
                 Time.timeScale = 1;
             }
+        }
+
+        public void SelectZombieChange(bool val)
+        {
+            Gamesystem.Instance.GameobjectSelector.ClearSelected();
+            Gamesystem.Instance.GameobjectSelector.isSelectingZombies = val;
         }
 
         public void OnBuildTypeChanged(int value)

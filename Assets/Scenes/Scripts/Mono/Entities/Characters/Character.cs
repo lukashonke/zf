@@ -6,8 +6,11 @@ using Assets.Scenes.Scripts.Data;
 using Assets.Scenes.Scripts.Data.Ai;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Movement;
+using Assets.Scenes.Scripts.Mono.Movement.ZP;
 using Assets.Scenes.Scripts.Util;
+using JetBrains.Annotations;
 using Pathfinding;
+using Pathfinding.RVO;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -17,12 +20,15 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
     {
         #region references 
 
-        [SerializeField] protected BaseAi Ai;
+        protected BaseAi Ai;
         public Animator animator;
         public CustomAiPath aiPath;
         public CustomAiPathLerp aiPathLerp;
+        public ZombiePath zombiePath;
         public GameObject[] bloodPrefabs;
         public Seeker seeker;
+        public RVOController rvoController;
+        public SpriteRenderer renderer;
 
         public float deadBodySlowOthersMul = 0.5f;
 
@@ -36,11 +42,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         #region configurables
 
         public float attackDistance = 0.5f;
-        public bool isAttacking = false;
+        public bool isCurrentlyAttacking = false;
         public int meleeDamage = 10;
         public float seekPathPeriod = 0.5f;
         public int rotationSpeed = 10;
         public bool canDealCorpseDamage = false;
+
+        public bool isMeleeAttacking = false;
 
         // max = 1000%
         public int criticalHitChance = 100;
@@ -71,15 +79,26 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             base.Awake();
 
             seeker = GetComponent<Seeker>();
+            rvoController = GetComponent<RVOController>();
+            renderer = GetComponent<SpriteRenderer>();
+            animator = GetComponent<Animator>();
         }
 
         public override void Start()
         {
             base.Start();
+
+            if (renderer != null)
+            {
+                renderer.sortingOrder = Random.Range(1, 1000);
+            }
             
             SetSpeed(moveSpeed);
 
-            Ai.OnStart(this);
+            if (Ai != null)
+            {
+                Ai.OnStart(this);
+            }
         }
 
         public override void OnCollisionEnter2D(Collision2D collision)
@@ -153,7 +172,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             GetComponent<SpriteRenderer>().color = Color.red;
 
+            if (rvoController != null)
+            {
+                rvoController.enabled = false;
+            }
+
             collider.isTrigger = true;
+
+            SetAttackTarget(null);
+
+            //TODO remove aggro to this object
         }
 
         public override void ReceiveDamage(int damage, Entity dealer, bool dealCorpseDamage)
@@ -192,6 +220,18 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             GameObject.Destroy(blood, Random.Range(30f, 60f));
         }
 
+        private Path pathToFind = null;
+
+        public void SetPathToFind(Path p)
+        {
+            if (pathToFind != null)
+            {
+                return;
+            }
+
+            pathToFind = p;
+        }
+
         public override void FixedUpdate()
         {
             if (!isAlive)
@@ -209,23 +249,17 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
                 //TODO zrusit kdyz se uz otoci
             }
-
-            if (MoveTarget != null)
-            {
-                if (seeker != null && (!calculatingPath || Time.time > nextPathSeekTime))
-                {
-                    nextPathSeekTime += seekPathPeriod;
-                    calculatingPath = true;
-                    seeker.StartPath(GetPosition(), MoveTarget.Value, OnPathComplete);
-                }
-            }
         }
 
         public void BeginMeleeAttack(GameObject target)
         {
-            if (!isAttacking)
+            if (!isCurrentlyAttacking)
             {
-                isAttacking = true;
+                /*if (rvoController != null)
+                {
+                    rvoController.locked = true;
+                }*/
+                isCurrentlyAttacking = true;
                 meleeAttackTarget = target;
                 animator.SetTrigger("MeleeAttack");
             }
@@ -233,7 +267,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public virtual void MeleeAttackHit()
         {
-            if (isAttacking && meleeAttackTarget != null)
+            /*if (rvoController != null)
+            {
+                rvoController.locked = false;
+            }*/
+
+            if (isCurrentlyAttacking && meleeAttackTarget != null)
             {
                 var targetEntity = meleeAttackTarget.GetEntity();
                 if (targetEntity != null)
@@ -256,7 +295,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public void OnAttack(Entity target, int damage)
         {
-            this.Ai.OnAttack(this, target, damage);
+            if (Ai != null)
+            {
+                this.Ai.OnAttack(this, target, damage);
+            }
         }
 
         public virtual void OnDealDamage(Entity targetEntity, int damage)
@@ -269,6 +311,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             if (aiPath != null)
             {
                 aiPath.maxSpeed = maxSpeed;
+            }
+            if (zombiePath != null)
+            {
+                zombiePath.maxSpeed = maxSpeed;
             }
             if (aiPathLerp != null)
             {
@@ -286,6 +332,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 /*aiPath.canMove = false;
                 aiPath.enableRotation = false;*/
             }
+
+            if (zombiePath != null)
+            {
+                zombiePath.maxSpeed = 0;
+            }
             if (aiPathLerp != null)
             {
                 aiPathLerp.speed = 0;
@@ -302,6 +353,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             {
                 return aiPath.maxSpeed;
             }
+
+            if (zombiePath != null)
+            {
+                return zombiePath.maxSpeed;
+            }
             if (aiPathLerp != null)
             {
                 return aiPathLerp.speed;
@@ -314,7 +370,50 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             base.Update();
 
-            Ai.OnUpdate(this);
+            if (Ai != null)
+            {
+                Ai.OnUpdate(this);
+            }
+
+            if (seeker != null)
+            {
+                if (pathToFind != null)
+                {
+                    if (!calculatingPath && pathToFind != null)
+                    {
+                        calculatingPath = true;
+                        seeker.StartPath(pathToFind, OnCustomPathComplete);
+                    }
+                }
+                else if (MoveTarget != null)
+                {
+                    if ((!calculatingPath || Time.time > nextPathSeekTime))
+                    {
+                        nextPathSeekTime += seekPathPeriod;
+                        calculatingPath = true;
+                        seeker.StartPath(GetPosition(), MoveTarget.Value, OnPathComplete);
+                    }
+                }
+            }
+
+            if (zombiePath != null && MoveTarget != null)
+            {
+                if (zombiePath.velocity.sqrMagnitude <= 0.01)
+                {
+                    animator.speed = 0;
+                }
+                else
+                {
+                    animator.speed = Mathf.Max(0.6f, zombiePath.velocity.magnitude);
+                }
+            }
+            else
+            {
+                if (animator != null)
+                {
+                    animator.speed = 1;
+                }
+            }
         }
 
         public void SetIsMoving(bool isMoving, float speed)
@@ -346,7 +445,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                     MeleeAttackHit();
                     break;
                 case (int) AnimationEvents.AttackFinished:
-                    isAttacking = false;
+                    isCurrentlyAttacking = false;
                     animator.ResetTrigger("MeleeAttack");
                     break;
             }
@@ -363,7 +462,17 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public void SetAttackTarget(Entity target)
         {
+            if (AttackTarget != null)
+            {
+                AttackTarget.attackers.Remove(this);
+            }
+
             AttackTarget = target;
+
+            if (AttackTarget != null)
+            {
+                AttackTarget.attackers.Add(this);
+            }
         }
 
         public void OnPathComplete(Path p)
@@ -373,9 +482,23 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             SetIsMoving(true, GetSpeed());
         }
 
+        public void OnCustomPathComplete(Path p)
+        {
+            this.currentPath = p;
+
+            this.pathToFind = null;
+
+            SetIsMoving(true, GetSpeed());
+        }
+
         public void OnTargetReached()
         {
             calculatingPath = false;
+
+            if (Ai != null)
+            {
+                Ai.OnDestinationReached(this);
+            }
 
             MoveTarget = null;
 
@@ -387,6 +510,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             if (aiPath != null)
             {
                 this.aiPath.enableRotation = value;
+            }
+            if (zombiePath != null)
+            {
+                this.zombiePath.enableRotation = value;
             }
             if (aiPathLerp != null)
             {
@@ -420,11 +547,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             GUILayout.TextArea(sb.ToString());
         }
 
-        public virtual void AddAggression(Entity attacker, int points, int firstAddPoints, int? maxAggro=0)
+        public virtual void AddAggression(Entity target, int points, int firstAddPoints, int? maxAggro=null)
         {
             if (this.Ai != null)
             {
-                this.Ai.AddAggression(attacker, points, firstAddPoints, maxAggro);
+                this.Ai.AddAggression(target, points, firstAddPoints, maxAggro);
             }
         }
 
@@ -441,6 +568,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public override float GetProjectileCollideWithDeadBodyAlterMul()
         {
             return projectileCollideWithDeadBodyAlterMul;
-        } 
+        }
+
+        public void SetMeleeAttacking(bool val)
+        {
+            isMeleeAttacking = val;
+
+            if (rvoController != null)
+            {
+                //rvoController.locked = val;
+            }
+        }
     }
 }

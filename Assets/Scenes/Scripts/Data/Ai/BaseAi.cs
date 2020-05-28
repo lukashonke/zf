@@ -55,6 +55,14 @@ namespace Assets.Scenes.Scripts.Data.Ai
         {
         }
 
+        public void OnDestinationReached(Character character)
+        {
+            foreach (var module in Modules)
+            {
+                module.OnDestinationReached(character);
+            }
+        }
+
         public void OnAttack(Character character, Entity target, int damage)
         {
             foreach (var module in Modules)
@@ -115,7 +123,7 @@ namespace Assets.Scenes.Scripts.Data.Ai
         {
             foreach (Entity entity in AggressionPoints.Keys.ToArray())
             {
-                AggressionPoints[entity] -= 1;
+                AggressionPoints[entity] -= 0;
                 if (AggressionPoints[entity] <= 0)
                 {
                     AggressionPoints.Remove(entity);

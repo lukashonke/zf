@@ -14,7 +14,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules
         //public float lastUpdate;
         public float updateInterval;
 
-        protected AiModule(float updateInterval)
+        protected AiModule(ref float updateInterval)
         {
             this.updateInterval = updateInterval;
         }
@@ -38,6 +38,11 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules
         }
 
         public virtual void OnAttack(Character character, BaseAi characterAi, Entity target, int damage)
+        {
+
+        }
+
+        public virtual void OnDestinationReached(Character character)
         {
 
         }

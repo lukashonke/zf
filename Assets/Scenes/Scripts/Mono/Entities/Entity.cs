@@ -1,4 +1,5 @@
-﻿using Assets.Scenes.Scripts.Common;
+﻿using System.Collections.Generic;
+using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Util;
 using Pathfinding;
@@ -21,6 +22,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
         public Healthbar healthbar;
 
+        public HashSet<Entity> attackers = new HashSet<Entity>();
+
         public Entity()
         {
             
@@ -29,6 +32,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         public virtual void Awake()
         {
             collider = GetComponent<Collider2D>();
+            rb = GetComponent<Rigidbody2D>();
         }
 
         // Start is called before the first frame update
@@ -43,7 +47,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities
                 healthbar.maxHealth = Hp;
             }
 
-            rb = GetComponent<Rigidbody2D>();
         }
 
         public virtual void FixedUpdate()

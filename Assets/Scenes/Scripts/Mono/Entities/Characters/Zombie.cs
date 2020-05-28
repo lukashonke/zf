@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Assets.Scenes.Scripts.Common;
@@ -9,6 +10,7 @@ using Assets.Scenes.Scripts.Data.Ai.Modules.Zombie;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Util;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 {
@@ -16,6 +18,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
     {
         public float meleeAttackInterval = 1f;
         public float aiUpdateInterval = 0.5f;
+        public float rampageUpdateInterval = 1f;
         public float visibilityRange = 5f;
         public float aggressionReduceInterval = 2f;
 
@@ -35,11 +38,15 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             Initialize();
         }
 
+        public override void Awake()
+        {
+            base.Awake();
+        }
+
         public override void Start()
         {
             base.Start();
-
-            Gamesystem.Instance.zombies.Add(this);
+            Gamesystem.Instance.GameobjectSelector.zombies.Add(this);
         }
 
         public override void OnKill(Entity target)
@@ -68,11 +75,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             Ai = new BaseAi(aggressionReduceInterval);
             Ai.Modules = new List<AiModule>();
-            Ai.Modules.Add(new HateSeenEnemyModule(aiUpdateInterval, visibilityRange));
-            Ai.Modules.Add(new FollowMostHatedModule(aiUpdateInterval));
-            Ai.Modules.Add(new MeleeAttackModule(aiUpdateInterval, meleeAttackInterval));
-            Ai.Modules.Add(new ZombieRampageModule(1f, rampageThresholdSeconds, howMuchCloserPerTickToNotRampage, rampageCircleRadius, minRampageAggroToAdd));
-            Ai.Modules.Add(new WanderModule(aiUpdateInterval));
+            Ai.Modules.Add(new HateSeenEnemyModule(ref aiUpdateInterval, ref visibilityRange));
+            Ai.Modules.Add(new FollowMostHatedModule(ref aiUpdateInterval));
+            Ai.Modules.Add(new MeleeAttackModule(ref aiUpdateInterval, ref meleeAttackInterval));
+            Ai.Modules.Add(new ZombieRampageModule(ref rampageUpdateInterval, ref rampageThresholdSeconds, ref howMuchCloserPerTickToNotRampage, ref rampageCircleRadius, ref  minRampageAggroToAdd));
+            Ai.Modules.Add(new Wander2Module(ref aiUpdateInterval));
         }
 
         public override void FixedUpdate()
@@ -95,7 +102,19 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             base.DeleteMe();
 
-            Gamesystem.Instance.zombies.Remove(this);
+            Gamesystem.Instance.GameobjectSelector.zombies.Remove(this);
+        }
+
+        public override void OnEnable()
+        {
+            base.OnEnable();
+        }
+ 
+        public override void OnDisable()
+        {
+            base.OnDisable();
+
+            //Gamesystem.Instance.GameobjectSelector.zombies.Remove(this);
         }
 
         public override void DrawContextMenuActions()

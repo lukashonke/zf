@@ -16,13 +16,15 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 {
     public class ArrowTrap : Trap, ICanFire
     {
+        public float updateInterval = 0.25f;
+
         public GameObject arrow;
 
         public ArrowTrap()
         {
             Ai = new BaseAi(0f);
             Ai.Modules = new List<AiModule>();
-            Ai.Modules.Add(new FireInIntervalModule(0.25f));
+            Ai.Modules.Add(new FireInIntervalModule(ref updateInterval));
         }
 
         public override void Start()
