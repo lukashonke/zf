@@ -19,7 +19,7 @@ GameObject:
   - component: {fileID: 859874379}
   - component: {fileID: 1814384862}
   - component: {fileID: 755104907256601045}
-  m_Layer: 10
+  m_Layer: 11
   m_Name: Soldier
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -316,8 +316,8 @@ MonoBehaviour:
   agentTimeHorizon: 2
   obstacleTimeHorizon: 2
   maxNeighbours: 10
-  layer: 1
-  collidesWith: -1
+  layer: 2048
+  collidesWith: 2147481599
   wallAvoidForce: 1
   wallAvoidFalloff: 1
   priority: 0.5
@@ -343,7 +343,7 @@ MonoBehaviour:
   enableRotation: 1
   targetCompatibility: {fileID: 0}
   maxAcceleration: 1000
-  rotationSpeed: 360
+  rotationSpeed: 720
   slowdownDistance: 0
   pickNextWaypointDist: 0.1
   endReachedDistance: 0.2

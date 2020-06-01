@@ -15,9 +15,9 @@ TagManager:
   - 
   - Unwalkable
   - Ground
-  - Entity
+  - Enemies
+  - Soldiers
   - Trigger
-  - 
   - 
   - 
   - 

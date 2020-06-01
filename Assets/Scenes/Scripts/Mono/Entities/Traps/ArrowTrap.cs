@@ -18,6 +18,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
     {
         public float updateInterval = 0.25f;
         public float fireInterval = 1f;
+        public int fireSpreadDegrees = 1;
 
         public int maxAmmo = 1;
         public int ammo;
@@ -62,7 +63,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         {
             var arrowInstance = Instantiate(arrow, this.GetPosition(), this.transform.rotation);
 
-            var heading = GetForwardVector(Random.Range(-5, 5));
+            var heading = GetForwardVector(Random.Range(-fireSpreadDegrees, fireSpreadDegrees));
 
             var rb = arrowInstance.GetComponent<Rigidbody2D>();
             var arrowCollider = arrowInstance.GetComponent<Collider2D>();

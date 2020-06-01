@@ -150,10 +150,17 @@ namespace Assets.Scenes.Scripts.Data.Ai
         {
             foreach (Entity entity in AggressionPoints.Keys.ToArray())
             {
-                AggressionPoints[entity] -= 0;
-                if (AggressionPoints[entity] <= 0)
+                if (!entity.isAlive)
                 {
                     AggressionPoints.Remove(entity);
+                }
+                else
+                {
+                    AggressionPoints[entity] -= 0;
+                    if (AggressionPoints[entity] <= 0)
+                    {
+                        AggressionPoints.Remove(entity);
+                    }
                 }
             }
         }

@@ -34,9 +34,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public float deadBodySlowOthersMul = 0.5f;
 
         public Entity AttackTarget;
-        public Vector3? MoveTarget;
         public float moveSpeed = 1f;
 
+        private Path pathToFind = null;
+        private bool forceFindPathNow;
+        private bool resetPath;
         public Path currentPath;
 
         #endregion
@@ -69,7 +71,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         #region privates
 
-        private bool calculatingPath = false;
         private float nextPathSeekTime = 0f;
         private GameObject meleeAttackTarget;
 
@@ -187,7 +188,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             SetAttackTarget(null);
 
-            //TODO remove aggro to this object
+            SetMoveTarget(null);
         }
 
         public override void ReceiveDamage(int damage, Entity dealer, bool dealCorpseDamage)
@@ -367,16 +368,28 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             return 0f;
         }
 
-        private Path pathToFind = null;
-
-        public void SetPath(Path p)
+        public void SetPath(Path p, bool forceNow=false)
         {
-            if (pathToFind != null)
-            {
-                return;
-            }
-
             pathToFind = p;
+            resetPath = p == null;
+            forceFindPathNow = forceNow;
+        }
+
+        public void SetMoveTarget(Vector3? target, bool forceNow=false)
+        {
+            //Debug.Log("set move target");
+
+            if (target.HasValue)
+            {
+                pathToFind = ABPath.Construct(GetPosition(), target.Value, null);
+                forceFindPathNow = forceNow;
+                resetPath = false;
+            }
+            else
+            {
+                pathToFind = null;
+                resetPath = true;
+            }
         }
 
         public override void Update()
@@ -390,9 +403,34 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             if (seeker != null)
             {
-                if (pathToFind != null)
+                if (currentPath == null // no path following now
+                    || Time.time > nextPathSeekTime // its time to repath
+                    || resetPath // we want to abort the path
+                    || forceFindPathNow) // we force change path
                 {
-                    if (!calculatingPath && pathToFind != null)
+                    forceFindPathNow = false;
+
+                    if (resetPath) // we want to reset the path
+                    {
+                        Debug.Log("path reset");
+                        zombiePath.SetPath(null);
+                        resetPath = false;
+                    }
+                    else if (pathToFind != null) // we have a new path to find
+                    {
+                        if(!(this is Zombie))
+                            Debug.Log("path set: " + pathToFind.GetType());
+                        nextPathSeekTime = Time.time + seekPathPeriod;
+
+                        currentPath = pathToFind;
+                        zombiePath.SetPath(pathToFind);
+                        pathToFind = null;
+                    }
+                }
+
+                /*if (pathToFind != null)
+                {
+                    if (!calculatingPath)
                     {
                         calculatingPath = true;
                         seeker.StartPath(pathToFind, OnCustomPathComplete);
@@ -404,49 +442,37 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                     {
                         nextPathSeekTime += seekPathPeriod;
                         calculatingPath = true;
+                        //zombiePath.SetPath(ABPath.Construct(GetPosition(), MoveTarget.Value, OnPathComplete));
                         seeker.StartPath(GetPosition(), MoveTarget.Value, OnPathComplete);
                     }
-                }
+                }*/
             }
 
-            if (isCurrentlyAttacking)
+            if (animator != null)
             {
-                animator.speed = 1f;
-            }
-            else
-            {
-                if (zombiePath != null && MoveTarget != null)
+                if (isCurrentlyAttacking)
                 {
-                    if (zombiePath.velocity.sqrMagnitude <= 0.01)
+                    animator.speed = 1f;
+                }
+                else
+                {
+                    if (zombiePath != null && HasMoveTarget())
                     {
-                        animator.speed = 0;
+                        if (zombiePath.velocity.sqrMagnitude <= 0.01)
+                        {
+                            animator.SetFloat("MovementSpeed", 0);
+                            animator.speed = 0;
+                        }
+                        else
+                        {
+                            animator.SetFloat("MovementSpeed", GetSpeed());
+                            animator.speed = Mathf.Max(0.6f, zombiePath.velocity.magnitude);
+                        }
                     }
                     else
                     {
-                        animator.speed = Mathf.Max(0.6f, zombiePath.velocity.magnitude);
-                    }
-                }
-                else
-                {
-                    if (animator != null)
-                    {
                         animator.speed = 1;
                     }
-                }
-            }
-        }
-
-        public void SetIsMoving(bool isMoving, float speed)
-        {
-            if (animator != null)
-            {
-                if (isMoving)
-                {
-                    animator.SetFloat("MovementSpeed", speed);
-                }
-                else
-                {
-                    animator.SetFloat("MovementSpeed", 0f);
                 }
             }
         }
@@ -471,13 +497,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
-        public void SetMoveTarget(Vector3? target)
+        public bool HasMoveTarget()
         {
-            calculatingPath = false;
-
-            nextPathSeekTime = 0f;
-
-            this.MoveTarget = target;
+            return pathToFind != null || currentPath != null;
         }
 
         public void SetAttackTarget(Entity target)
@@ -495,34 +517,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
-        public void OnPathComplete(Path p)
-        {
-            this.currentPath = p;
-
-            SetIsMoving(true, GetSpeed());
-        }
-
-        public void OnCustomPathComplete(Path p)
-        {
-            this.currentPath = p;
-
-            this.pathToFind = null;
-
-            SetIsMoving(true, GetSpeed());
-        }
-
         public void OnTargetReached()
         {
-            calculatingPath = false;
-
             if (Ai != null)
             {
                 Ai.OnDestinationReached(this);
             }
 
-            MoveTarget = null;
-
-            SetIsMoving(false, 0f);
+            currentPath = null;
         }
 
         public void SetMovementAutorotation(bool value)
