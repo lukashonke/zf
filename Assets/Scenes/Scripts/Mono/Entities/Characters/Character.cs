@@ -412,14 +412,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
                     if (resetPath) // we want to reset the path
                     {
-                        Debug.Log("path reset");
                         zombiePath.SetPath(null);
                         resetPath = false;
                     }
                     else if (pathToFind != null) // we have a new path to find
                     {
-                        if(!(this is Zombie))
-                            Debug.Log("path set: " + pathToFind.GetType());
                         nextPathSeekTime = Time.time + seekPathPeriod;
 
                         currentPath = pathToFind;
