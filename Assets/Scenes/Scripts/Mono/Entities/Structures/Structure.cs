@@ -5,22 +5,31 @@ using UnityEngine.Tilemaps;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 {
+    /// <summary>
+    /// represents a static structure, eg. piece of wall
+    /// </summary>
     public abstract class Structure : Entity
     {
         public Vector3Int tilePosition;
 
+        // objects built on this structure, eg. traps
         public List<Entity> childObjects = null;
+
+        public bool tileable = true;
 
         public override void Start()
         {
             base.Start();
 
-            GridInformation gridInformation = Gamesystem.Instance.GridInformation;
+            if (tileable)
+            {
+                GridInformation gridInformation = Gamesystem.Instance.GridInformation;
 
-            var tilemap = Gamesystem.Instance.StructuresTilemap;
-            tilePosition = tilemap.WorldToCell(this.GetPosition());
+                var tilemap = Gamesystem.Instance.StructuresTilemap;
+                tilePosition = tilemap.WorldToCell(this.GetPosition());
 
-            gridInformation.SetPositionProperty(tilePosition, "Structure", (Object) this.gameObject);
+                gridInformation.SetPositionProperty(tilePosition, "Structure", (Object) this.gameObject);
+            }
 
             UpdatePathfindingGraph(GetPathfindingBounds());
         }
@@ -46,8 +55,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 
             base.DeleteMe();
 
-            Gamesystem.Instance.StructuresTilemap.SetTile(tilePosition, null);
-            Gamesystem.Instance.GridInformation.SetPositionProperty(tilePosition, "Structure", (Object) null);
+            if (tileable)
+            {
+                Gamesystem.Instance.StructuresTilemap.SetTile(tilePosition, null);
+                Gamesystem.Instance.GridInformation.SetPositionProperty(tilePosition, "Structure", (Object) null);
+            }
 
             if (childObjects != null)
             {

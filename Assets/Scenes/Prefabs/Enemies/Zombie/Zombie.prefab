@@ -79,10 +79,10 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 41196777
-  m_SortingLayer: 1
+  m_SortingLayer: -2
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: dfa43528fa74a2d4382f62b7a635584a, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.7864277, g: 0.972549, b: 0.7490196, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -151,15 +151,18 @@ MonoBehaviour:
   deadBodySlowOthersMul: 0.75
   AttackTarget: {fileID: 0}
   moveSpeed: 1
-  attackDistance: 0.5
+  primaryAttackDistance: 0.5
+  meleeDistance: 0.5
   isCurrentlyAttacking: 0
   meleeDamage: 10
   seekPathPeriod: 1
   rotationSpeed: 10
   canDealCorpseDamage: 0
   isMeleeAttacking: 0
-  criticalHitChance: 100
-  criticalDamageMultiplier: 10
+  primaryCriticalHitChance: 100
+  primaryCriticalDamageMultiplier: 10
+  meleeCriticalHitChance: 10
+  meleeCriticalDamageMultiplier: 10
   currentMovementSpeedMultiplier: 1
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100

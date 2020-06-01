@@ -17,8 +17,8 @@ namespace Assets.Scenes.Scripts.Mono
 {
     public class MapEditor : MonoBehaviour
     {
-        private static bool IsBuildEnabled = false;
-        private static bool IsSpawnEnabled = false;
+        private bool IsBuildEnabled = false;
+        private bool IsSpawnEnabled = false;
 
         public Tile stoneWallTile;
         public Tile woodenWallTile;
@@ -26,8 +26,10 @@ namespace Assets.Scenes.Scripts.Mono
         public Tile monsterSpawnerTile;
 
         public GameObject zombieTest;
-        public GameObject playerTest;
+        public GameObject soldierTest;
+        public GameObject workerTest;
         public GameObject zombieBait;
+        public GameObject possessed;
 
         private int buildType;
         private int spawnType;
@@ -41,14 +43,16 @@ namespace Assets.Scenes.Scripts.Mono
             StoneWall = 0,
             WoodenWall = 1,
             ArrowTrap = 2,
-            ZombieSpawner = 3
+            ZombieSpawner = 3,
         }
 
         enum SpawnType
         {
             ZombieTest = 0,
             SoldierTest = 1,
-            ZombieBait = 2
+            ZombieBait = 2,
+            Worker = 3,
+            Possessed = 4
         }
 
         private void Start()
@@ -129,10 +133,16 @@ namespace Assets.Scenes.Scripts.Mono
                             SpawnObject(pos, zombieTest);
                             break;
                         case (int)SpawnType.SoldierTest:
-                            SpawnObject(pos, playerTest);
+                            SpawnObject(pos, soldierTest);
                             break; 
                         case (int)SpawnType.ZombieBait:
                             SpawnObject(pos, zombieBait);
+                            break;
+                        case (int)SpawnType.Worker:
+                            SpawnObject(pos, workerTest);
+                            break;
+                        case (int)SpawnType.Possessed:
+                            SpawnObject(pos, possessed);
                             break;
                     }
                 }
@@ -277,7 +287,7 @@ namespace Assets.Scenes.Scripts.Mono
             }
         }
 
-        public static bool IsEnabled()
+        public bool IsEnabled()
         {
             return IsBuildEnabled || IsSpawnEnabled;
         }

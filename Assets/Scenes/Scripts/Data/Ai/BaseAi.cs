@@ -16,6 +16,8 @@ namespace Assets.Scenes.Scripts.Data.Ai
         public List<AiModule> Modules;
         public float aggressionReduceInterval;
 
+        private bool coroutinesStarted = false;
+
         public Dictionary<Entity, int> AggressionPoints = new Dictionary<Entity, int>();
 
         public BaseAi(float aggressionReduceInterval)
@@ -36,8 +38,24 @@ namespace Assets.Scenes.Scripts.Data.Ai
             foreach (AiModule module in Modules)
             {
                 module.OnStart(character, this);
+            }
+        }
 
-                character.StartCoroutine(UpdateModuleCoroutine(module, module.updateInterval, character));
+        public void SetModuleActivated(Character character, BaseAi characterAi, Type t, bool activate)
+        {
+            bool any = false;
+            foreach (AiModule module in Modules)
+            {
+                if (module.GetType() == t)
+                {
+                    module.Activate(character, characterAi, activate);
+                    any = true;
+                }
+            }
+
+            if (!any)
+            {
+                Debug.LogWarning("no module found to be activated of type " + t);
             }
         }
 
@@ -53,6 +71,15 @@ namespace Assets.Scenes.Scripts.Data.Ai
 
         public void OnUpdate(Character character)
         {
+            if (!coroutinesStarted)
+            {
+                coroutinesStarted = true;
+
+                foreach (AiModule module in Modules)
+                {
+                    character.StartCoroutine(UpdateModuleCoroutine(module, module.updateInterval, character));
+                }
+            }
         }
 
         public void OnDestinationReached(Character character)

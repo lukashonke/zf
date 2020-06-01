@@ -4,6 +4,7 @@ using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Util;
 using Pathfinding;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 namespace Assets.Scenes.Scripts.Mono.Entities
 {
@@ -90,7 +91,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
         }
 
-        public virtual void OnTriggerEnter2D(Collider2D collision)
+        public virtual void OnTriggerEnter2D(Collider2D collider)
         {
 
         }
@@ -147,11 +148,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         public virtual void OnDie(Entity killer)
         {
 
-        }
-
-        public virtual void OnAnimationEvent(int eventId)
-        {
-            
         }
 
         public Vector3 GetForwardVector()
@@ -282,6 +278,21 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         public virtual void OnDisable()
         {
 
+        }
+
+        public Transform GetTransform()
+        {
+            return transform;
+        }
+
+        public virtual void OnAnimationEvent(int eventId)
+        {
+
+        }
+
+        public Vector3Int GetTilePosition(Tilemap tilemap)
+        {
+            return tilemap.WorldToCell(this.GetPosition());
         }
     }
 }

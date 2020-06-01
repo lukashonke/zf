@@ -5,6 +5,7 @@ using System.Threading;
 using Assets.Scenes.Scripts.Data;
 using Assets.Scenes.Scripts.Data.Ai;
 using Assets.Scenes.Scripts.Extensions;
+using Assets.Scenes.Scripts.Mono.Entities.Projectiles;
 using Assets.Scenes.Scripts.Mono.Movement;
 using Assets.Scenes.Scripts.Mono.Movement.ZP;
 using Assets.Scenes.Scripts.Util;
@@ -34,14 +35,15 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public Entity AttackTarget;
         public Vector3? MoveTarget;
-        public float moveSpeed;
+        public float moveSpeed = 1f;
 
         public Path currentPath;
 
         #endregion
         #region configurables
 
-        public float attackDistance = 0.5f;
+        public float primaryAttackDistance = 0.5f;
+        public float meleeDistance = 0.5f;
         public bool isCurrentlyAttacking = false;
         public int meleeDamage = 10;
         public float seekPathPeriod = 0.5f;
@@ -51,9 +53,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public bool isMeleeAttacking = false;
 
         // max = 1000%
-        public int criticalHitChance = 100;
-        public float criticalDamageMultiplier = 10;
+        public int primaryCriticalHitChance = 100;
+        public float primaryCriticalDamageMultiplier = 10;
+        public int meleeCriticalHitChance = 100;
+        public float meleeCriticalDamageMultiplier = 10;
+
         public float currentMovementSpeedMultiplier = 1f;
+        public float currentMovementBoost = 0f;
 
         public int projectileCollideWithDeadBodyAndStopChance = 20;
         public int projectileColliderWithDeadBodyAndAlterDamageChance = 100;
@@ -121,11 +127,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             base.OnTriggerStay2D(collision);
         }
 
-        public override void OnTriggerEnter2D(Collider2D collision)
+        public override void OnTriggerEnter2D(Collider2D collider)
         {
-            base.OnTriggerEnter2D(collision);
+            base.OnTriggerEnter2D(collider);
 
-            var collisionEntity = collision.gameObject.GetCharacter();
+            var collisionEntity = collider.gameObject.GetCharacter();
             if (collisionEntity != null && !collisionEntity.isAlive)
             {
                 currentMovementSpeedMultiplier = Math.Max(0.25f,
@@ -153,7 +159,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public void RecalculateMovementSpeed()
         {
-            SetSpeed(moveSpeed * currentMovementSpeedMultiplier);
+            SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementBoost));
         }
 
         public override void OnKill(Entity target)
@@ -196,7 +202,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             {
                 if (dealer != null)
                 {
-                    DoBleed(dealer.GetPosition());
+                    DoBleed(GetPosition());
 
                     if (Ai != null)
                     {
@@ -218,18 +224,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             var blood = Instantiate(bloodPrefab, position, Quaternion.Euler(270, 0, 0));
 
             GameObject.Destroy(blood, Random.Range(30f, 60f));
-        }
-
-        private Path pathToFind = null;
-
-        public void SetPathToFind(Path p)
-        {
-            if (pathToFind != null)
-            {
-                return;
-            }
-
-            pathToFind = p;
         }
 
         public override void FixedUpdate()
@@ -272,23 +266,30 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 rvoController.locked = false;
             }*/
 
-            if (isCurrentlyAttacking && meleeAttackTarget != null)
+            if (isCurrentlyAttacking && meleeAttackTarget != null && isAlive)
             {
                 var targetEntity = meleeAttackTarget.GetEntity();
                 if (targetEntity != null)
                 {
-                    var dist = Utils.Dist(this.GetPosition(), targetEntity.GetBoundsPosition(this.GetPosition()));
+                    var dist = Utils.DistSqr(this.GetPosition(), targetEntity.GetBoundsPosition(this.GetPosition()));
 
-                    int dealtDamage = 0;
+                    int damage = meleeDamage;
 
-                    if (dist <= attackDistance)
+                    if (dist <= meleeDistance)
                     {
-                        targetEntity.ReceiveDamage(meleeDamage, this, this.canDealCorpseDamage);
-                        OnDealDamage(targetEntity, meleeDamage);
-                        dealtDamage = meleeDamage;
+                        var crit = CharUtils.CalculateIsCritical(this, AttackType.Melee);
+                        if (crit)
+                        {
+                            damage = (int) Math.Round(damage * this.meleeCriticalDamageMultiplier);
+
+                            Gamesystem.Instance.GamespaceCanvas.AddMessage(targetEntity.GetPosition(), "Critical!", 1f);
+                        }
+
+                        targetEntity.ReceiveDamage(damage, this, this.canDealCorpseDamage);
+                        OnDealDamage(targetEntity, damage);
                     }
 
-                    this.OnAttack(targetEntity, dealtDamage);
+                    this.OnAttack(targetEntity, damage);
                 }
             }
         }
@@ -366,6 +367,18 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             return 0f;
         }
 
+        private Path pathToFind = null;
+
+        public void SetPath(Path p)
+        {
+            if (pathToFind != null)
+            {
+                return;
+            }
+
+            pathToFind = p;
+        }
+
         public override void Update()
         {
             base.Update();
@@ -396,22 +409,29 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 }
             }
 
-            if (zombiePath != null && MoveTarget != null)
+            if (isCurrentlyAttacking)
             {
-                if (zombiePath.velocity.sqrMagnitude <= 0.01)
-                {
-                    animator.speed = 0;
-                }
-                else
-                {
-                    animator.speed = Mathf.Max(0.6f, zombiePath.velocity.magnitude);
-                }
+                animator.speed = 1f;
             }
             else
             {
-                if (animator != null)
+                if (zombiePath != null && MoveTarget != null)
                 {
-                    animator.speed = 1;
+                    if (zombiePath.velocity.sqrMagnitude <= 0.01)
+                    {
+                        animator.speed = 0;
+                    }
+                    else
+                    {
+                        animator.speed = Mathf.Max(0.6f, zombiePath.velocity.magnitude);
+                    }
+                }
+                else
+                {
+                    if (animator != null)
+                    {
+                        animator.speed = 1;
+                    }
                 }
             }
         }

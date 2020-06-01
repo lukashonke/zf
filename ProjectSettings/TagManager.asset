@@ -16,7 +16,7 @@ TagManager:
   - Unwalkable
   - Ground
   - Entity
-  - 
+  - Trigger
   - 
   - 
   - 
@@ -38,9 +38,15 @@ TagManager:
   - 
   - 
   m_SortingLayers:
-  - name: Default
-    uniqueID: 0
+  - name: Terrain
+    uniqueID: 1303845237
     locked: 0
   - name: Entites
     uniqueID: 41196777
+    locked: 0
+  - name: Lighting
+    uniqueID: 1108272247
+    locked: 0
+  - name: Default
+    uniqueID: 0
     locked: 0

@@ -7,27 +7,108 @@ using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Data.Ai;
 using Assets.Scenes.Scripts.Data.Ai.Modules;
 using Assets.Scenes.Scripts.Extensions;
+using Assets.Scenes.Scripts.Interfaces;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
+using Assets.Scenes.Scripts.Util;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Object = UnityEngine.Object;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 {
-    public class Trap : Character
+    public class Trap : Character, ITriggerable
     {
         public bool parentInitialized = false;
-
+        public TriggerParent triggerParent;
         public bool isInTilemap = true;
+
+        public List<Character> assignedWorkers = new List<Character>();
 
         public Trap()
         {
             this.Team = Team.Settlers;
         }
 
+        public override void Awake()
+        {
+            base.Awake();
+
+            if (triggerParent == null)
+            {
+                triggerParent = GetComponentInChildren<TriggerParent>();
+            }
+
+            if (triggerParent == null)
+            {
+                IsTriggered = false;
+            }
+            Gamesystem.Instance.Traps.Add(this);
+        }
+
         public override void Start()
         {
             base.Start();
+
+        }
+
+        public virtual bool CanReload()
+        {
+            return false;
+        }
+
+        public virtual void Reload(bool sendMsg)
+        {
+
+        }
+
+        public virtual void Refresh()
+        {
+            if (triggerParent != null)
+            {
+                triggerParent.RefreshScale();
+            }
+        }
+
+        public override void OnCollisionEnter2D(Collision2D collision)
+        {
+            base.OnCollisionEnter2D(collision);
+        }
+
+        public override void OnCollisionExit2D(Collision2D collision)
+        {
+            base.OnCollisionExit2D(collision);
+        }
+
+        public override void OnCollisionStay2D(Collision2D collision)
+        {
+            base.OnCollisionStay2D(collision);
+        }
+
+        public override void OnTriggerEnter2D(Collider2D collider)
+        {
+            base.OnTriggerEnter2D(collider);
+
+            // check if collision was triggered by the child triggerer object
+            if (triggerParent != null)
+            {
+                IsTriggered = true;
+            }
+        }
+
+        public override void OnTriggerExit2D(Collider2D collider)
+        {
+            base.OnTriggerExit2D(collider);
+
+            // check if collision was triggered by the child triggerer object
+            if (triggerParent != null)
+            {
+                IsTriggered = false;
+            }
+        }
+
+        public override void OnTriggerStay2D(Collider2D collider)
+        {
+            base.OnTriggerStay2D(collider);
         }
 
         public override void FixedUpdate()
@@ -52,7 +133,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             {
                 GridInformation gridInformation = Gamesystem.Instance.GridInformation;
                 var tilemap = Gamesystem.Instance.StructuresTilemap;
-                var posInt = tilemap.WorldToCell(this.GetPosition());
+                var posInt = GetTilePosition(tilemap);
 
                 var objectAtTile = gridInformation.GetPositionProperty<GameObject>(posInt, "Structure", null);
                 if (objectAtTile != null)
@@ -82,12 +163,91 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             if (isInTilemap)
             {
                 var tilemap = Gamesystem.Instance.TrapsTilemap;
-                var posInt = tilemap.WorldToCell(this.GetPosition());
+                var posInt = GetTilePosition(tilemap);
 
                 tilemap.SetTile(posInt, null);
             }
 
-            //TODO unregister from tilemap
+            Gamesystem.Instance.Traps.Remove(this);
+        }
+
+        public Vector3Int? GetWorkerAccessPoint()
+        {
+            const bool onlyFromBehind = false;
+
+            var tilePosition = GetTilePosition(Gamesystem.Instance.GroundTilemap);
+            var direction = GetForwardVector();
+            var directionInt = TilemapUtils.Cast(direction);
+
+            Vector3Int? posFound = null;
+            while (!posFound.HasValue)
+            {
+                var tilemaps = new Tilemap[] {Gamesystem.Instance.StructuresTilemap, Gamesystem.Instance.TerrainTilemap};
+
+                // behind heading
+                var positionToSeek = tilePosition - directionInt;
+
+                TileBase[] tiles = TilemapUtils.GetTilesAtPosition(positionToSeek, tilemaps);
+                if (!tiles.Any())
+                {
+                    posFound = positionToSeek;
+                    break;
+                }
+
+                if (!onlyFromBehind)
+                {
+                    // next to heading from left
+                    positionToSeek = tilePosition + new Vector3Int(1, 0, 0);
+                    tiles = TilemapUtils.GetTilesAtPosition(positionToSeek, tilemaps);
+                    if (!tiles.Any())
+                    {
+                        posFound = positionToSeek;
+                        break;
+                    }
+
+                    // next to heading from right
+                    positionToSeek = tilePosition + new Vector3Int(-1, 0, 0);
+                    tiles = TilemapUtils.GetTilesAtPosition(positionToSeek, tilemaps);
+                    if (!tiles.Any())
+                    {
+                        posFound = positionToSeek;
+                        break;
+                    }
+                }
+
+                break;
+            }
+
+            return posFound;
+
+            // TODO multipath to traps with the same number of workers ! 
+        }
+
+        public Vector3? GetWorkerAccessPointWorldPos()
+        {
+            var posInt = GetWorkerAccessPoint();
+
+            if (posInt.HasValue)
+            {
+                return TilemapUtils.PathToTile(posInt.Value, Gamesystem.Instance.GroundTilemap);
+            }
+
+            return null;
+        }
+
+        public bool IsTriggered { get; set; }
+
+        public override void DrawContextMenuActions()
+        {
+            base.DrawContextMenuActions();
+
+            if (GUILayout.Button("Refresh"))
+            {
+                Refresh();
+                OnContextMenuAction();
+            }
+
+            GUILayout.TextField($"AccessPoint: {GetWorkerAccessPoint().HasValue}");
         }
     }
 }

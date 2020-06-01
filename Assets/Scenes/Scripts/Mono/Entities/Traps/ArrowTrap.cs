@@ -17,6 +17,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
     public class ArrowTrap : Trap, ICanFire
     {
         public float updateInterval = 0.25f;
+        public float fireInterval = 1f;
+
+        public int maxAmmo = 1;
+        public int ammo;
 
         public GameObject arrow;
 
@@ -24,7 +28,29 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         {
             Ai = new BaseAi(0f);
             Ai.Modules = new List<AiModule>();
-            Ai.Modules.Add(new FireInIntervalModule(ref updateInterval));
+            Ai.Modules.Add(new FireInIntervalModule(ref fireInterval));
+        }
+
+        public override void Awake()
+        {
+            base.Awake();
+
+            Reload(false);
+        }
+
+        public override void Reload(bool sendMsg)
+        {
+            ammo = maxAmmo;
+
+            if (sendMsg)
+            {
+                Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "Reloaded", 1f);
+            }
+        }
+
+        public override bool CanReload()
+        {
+            return ammo < maxAmmo;
         }
 
         public override void Start()
@@ -52,11 +78,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             }
 
             rb.velocity = heading * projectile.speed;
+
+            ammo--;
         }
 
         public bool CanFire(Vector3 target)
         {
-            return true;
+            return IsTriggered && ammo > 0;
         }
 
         public override void DrawContextMenuActions()
@@ -66,14 +94,18 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             if (GUILayout.Button("Rotate right"))
             {
                 this.transform.Rotate(0, 0, -90);
+                Refresh();
                 OnContextMenuAction();
             }
 
             if (GUILayout.Button("Rotate left"))
             {
                 this.transform.Rotate(0, 0, 90);
+                Refresh();
                 OnContextMenuAction();
             }
+
+            GUILayout.TextField($"Ammo: {ammo} / {maxAmmo}");
         }
     }
 }

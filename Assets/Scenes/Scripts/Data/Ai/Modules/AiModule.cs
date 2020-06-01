@@ -32,7 +32,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules
 
         public abstract void OnStart(Character character, BaseAi characterAi);
 
-        public virtual void Activate(Character character, BaseAi characterAi)
+        public virtual void Activate(Character character, BaseAi characterAi, bool activated)
         {
             // some modules can be specifically activated
         }

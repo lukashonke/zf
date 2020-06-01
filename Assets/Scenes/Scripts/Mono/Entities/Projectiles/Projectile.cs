@@ -103,10 +103,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
 
                 if (ownerCharacter != null)
                 {
-                    var crit = CalculateIsCritical();
+                    var crit = CharUtils.CalculateIsCritical(this.owner, AttackType.Ranged);
                     if (crit)
                     {
-                        damage = (int) Math.Round(damage * ownerCharacter.criticalDamageMultiplier);
+                        damage = (int) Math.Round(damage * ownerCharacter.primaryCriticalDamageMultiplier);
 
                         Gamesystem.Instance.GamespaceCanvas.AddMessage(hitEntity.GetPosition(), "Critical!", 1f);
                     }
@@ -141,24 +141,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
             OnCollisionOrTriggerEnter(collision.gameObject, false);
         }
 
-        public override void OnTriggerEnter2D(Collider2D collision)
+        public override void OnTriggerEnter2D(Collider2D collider)
         {
-            base.OnTriggerEnter2D(collision);
+            base.OnTriggerEnter2D(collider);
 
-            OnCollisionOrTriggerEnter(collision.gameObject, true);
-        }
-
-        public bool CalculateIsCritical()
-        {
-            if (this.owner is Character ownerCharacter)
-            {
-                if (ownerCharacter.criticalHitChance > 0)
-                {
-                    return Random.Range(0, 1000) < ownerCharacter.criticalHitChance;
-                }
-            }
-
-            return false;
+            OnCollisionOrTriggerEnter(collider.gameObject, true);
         }
 
         public override void OnCollisionExit2D(Collision2D collision)
@@ -199,5 +186,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
         {
             return owner;
         }
+    }
+
+    public enum AttackType
+    {
+        Ranged,
+        Melee
     }
 }

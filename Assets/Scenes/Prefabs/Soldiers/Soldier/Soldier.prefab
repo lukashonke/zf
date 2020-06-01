@@ -77,7 +77,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 41196777
-  m_SortingLayer: 1
+  m_SortingLayer: -2
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 9c061183fd336c548ae679424aa6d236, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -132,9 +132,9 @@ MonoBehaviour:
   isAlive: 0
   healthbar: {fileID: 0}
   animator: {fileID: 7742578782498104343}
-  aiPath: {fileID: 7742578782498104345}
+  aiPath: {fileID: 0}
   aiPathLerp: {fileID: 0}
-  zombiePath: {fileID: 0}
+  zombiePath: {fileID: 755104907256601045}
   bloodPrefabs:
   - {fileID: 100000, guid: 358b75ea5451cf143ab19029a189097d, type: 3}
   - {fileID: 100000, guid: cfc7596704bbd7f489156fcd4c05c7e9, type: 3}
@@ -148,25 +148,34 @@ MonoBehaviour:
   renderer: {fileID: 0}
   deadBodySlowOthersMul: 0.5
   AttackTarget: {fileID: 0}
-  moveSpeed: 2
-  attackDistance: 25
-  isAttacking: 0
+  moveSpeed: 1
+  primaryAttackDistance: 10
+  meleeDistance: 0.75
+  isCurrentlyAttacking: 0
   meleeDamage: 5
   seekPathPeriod: 0.5
   rotationSpeed: 10
   canDealCorpseDamage: 0
-  criticalHitChance: 200
-  criticalDamageMultiplier: 10
+  isMeleeAttacking: 0
+  primaryCriticalHitChance: 100
+  primaryCriticalDamageMultiplier: 10
+  meleeCriticalHitChance: 750
+  meleeCriticalDamageMultiplier: 10
   currentMovementSpeedMultiplier: 1
+  currentMovementBoost: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
+  status: 0
+  panicChancePerSingleZombie: 5
+  fastRetreatChance: 100
   shootInterval: 0.75
   reloadDuration: 5
   aiUpdateInterval: 0.5
   visibilityRange: 25
   rotateBeforeFiring: 0
   aggressionReduceInterval: 2
+  meleeAttackInterval: 5
   magazineCapacity: 10
   magazineAmmo: 10
   isReloading: 0
@@ -330,7 +339,7 @@ MonoBehaviour:
   repathRate: 0.5
   canSearch: 0
   canMove: 1
-  maxSpeed: 1.5
+  maxSpeed: 1
   enableRotation: 1
   targetCompatibility: {fileID: 0}
   maxAcceleration: 1000
@@ -338,6 +347,7 @@ MonoBehaviour:
   slowdownDistance: 0
   pickNextWaypointDist: 0.1
   endReachedDistance: 0.2
+  height: 0.16
   alwaysDrawGizmos: 0
   slowWhenNotFacingTarget: 0
   whenCloseToDestination: 0
