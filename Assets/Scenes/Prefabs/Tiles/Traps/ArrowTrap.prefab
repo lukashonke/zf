@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 696158080}
   - component: {fileID: 696158079}
   - component: {fileID: 2336196480704017010}
-  m_Layer: 11
+  m_Layer: 12
   m_Name: Trigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -263,21 +263,30 @@ MonoBehaviour:
   deadBodySlowOthersMul: 0.5
   AttackTarget: {fileID: 0}
   moveSpeed: 0
-  attackDistance: 0.5
+  primaryAttackDistance: 0.5
+  meleeDistance: 0.5
   isCurrentlyAttacking: 0
   meleeDamage: 1
   seekPathPeriod: 0.5
   rotationSpeed: 10
   canDealCorpseDamage: 0
   isMeleeAttacking: 0
-  criticalHitChance: 25
-  criticalDamageMultiplier: 10
+  primaryCriticalHitChance: 100
+  primaryCriticalDamageMultiplier: 10
+  meleeCriticalHitChance: 100
+  meleeCriticalDamageMultiplier: 10
   currentMovementSpeedMultiplier: 1
+  currentMovementBoost: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
   parentInitialized: 0
   triggerParent: {fileID: 0}
   isInTilemap: 1
+  assignedWorkers: []
   updateInterval: 0.25
+  fireInterval: 1
+  fireSpreadDegrees: 1
+  maxAmmo: 1
+  ammo: 0
   arrow: {fileID: 8996022978090475691, guid: f3376b9c7dae5ff4c8890e10856d02e6, type: 3}

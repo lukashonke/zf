@@ -117,6 +117,21 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             //Gamesystem.Instance.GameobjectSelector.zombies.Remove(this);
         }
 
+        public override void SetWandering(bool val)
+        {
+            base.SetWandering(val);
+
+            if (val)
+            {
+                currentMovementBoost = -0.5f;
+            }
+            else
+            {
+                currentMovementBoost = 0f;
+            }
+            RecalculateMovementSpeed();
+        }
+
         public override void DrawContextMenuActions()
         {
             base.DrawContextMenuActions();

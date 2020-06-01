@@ -54,6 +54,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public bool isMeleeAttacking = false;
 
+        public bool wandering = false;
+
         // max = 1000%
         public int primaryCriticalHitChance = 100;
         public float primaryCriticalDamageMultiplier = 10;
@@ -413,7 +415,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                     if (resetPath) // we want to reset the path
                     {
                         zombiePath.SetPath(null);
+                        currentPath = null;
                         resetPath = false;
+                        wandering = false;
                     }
                     else if (pathToFind != null) // we have a new path to find
                     {
@@ -468,6 +472,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                     }
                     else
                     {
+                        animator.SetFloat("MovementSpeed", 0);
                         animator.speed = 1;
                     }
                 }
@@ -597,6 +602,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             {
                 //rvoController.locked = val;
             }
+        }
+
+        public virtual void SetWandering(bool val)
+        {
+            wandering = val;
         }
     }
 }

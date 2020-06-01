@@ -109,6 +109,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         public override void OnTriggerStay2D(Collider2D collider)
         {
             base.OnTriggerStay2D(collider);
+
+            // check if collision was triggered by the child triggerer object
+            if (!IsTriggered && triggerParent != null)
+            {
+                IsTriggered = true;
+            }
         }
 
         public override void FixedUpdate()
