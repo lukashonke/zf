@@ -604,6 +604,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
+        public virtual void RefreshWork()
+        {
+
+        }
+
         public virtual void SetWandering(bool val)
         {
             wandering = val;

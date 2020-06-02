@@ -41,14 +41,14 @@ namespace Assets.Scenes.Scripts.Data.Ai
             }
         }
 
-        public void SetModuleActivated(Character character, BaseAi characterAi, Type t, bool activate)
+        public void SetModuleActivated(Character character, Type t, bool activate)
         {
             bool any = false;
             foreach (AiModule module in Modules)
             {
                 if (module.GetType() == t)
                 {
-                    module.Activate(character, characterAi, activate);
+                    module.Activate(character, this, activate);
                     any = true;
                 }
             }

@@ -14,13 +14,11 @@ GameObject:
   - component: {fileID: 7315946960774672192}
   - component: {fileID: 7315946960774672250}
   - component: {fileID: 7315946960774672249}
-  - component: {fileID: 7315946960774672248}
   - component: {fileID: 8702750734133715455}
   - component: {fileID: 7315946960774672254}
   - component: {fileID: 7885140201280847689}
   - component: {fileID: -4260504730755098326}
   - component: {fileID: 3136390754376629795}
-  - component: {fileID: 1243638902742563421}
   m_Layer: 10
   m_Name: Zombie
   m_TagString: Untagged
@@ -134,7 +132,7 @@ MonoBehaviour:
   isAlive: 0
   healthbar: {fileID: 0}
   animator: {fileID: 8702750734133715455}
-  aiPath: {fileID: 7315946960774672248}
+  aiPath: {fileID: 0}
   aiPathLerp: {fileID: 0}
   zombiePath: {fileID: 3136390754376629795}
   bloodPrefabs:
@@ -159,11 +157,13 @@ MonoBehaviour:
   rotationSpeed: 10
   canDealCorpseDamage: 0
   isMeleeAttacking: 0
+  wandering: 0
   primaryCriticalHitChance: 100
   primaryCriticalDamageMultiplier: 10
   meleeCriticalHitChance: 10
   meleeCriticalDamageMultiplier: 10
   currentMovementSpeedMultiplier: 1
+  currentMovementBoost: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
@@ -227,42 +227,6 @@ MonoBehaviour:
   bezierTangentLength: 0.4
   offset: 0.2
   factor: 0.1
---- !u!114 &7315946960774672248
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7315946960774672195}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fd2bceafbfc265c4ca3bb98723d4a0c9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  version: 2
-  radius: 0.16
-  height: 1
-  repathRate: 1
-  canSearch: 0
-  canMove: 1
-  maxSpeed: 1
-  gravity: {x: NaN, y: NaN, z: NaN}
-  groundMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  centerOffsetCompatibility: NaN
-  orientation: 1
-  enableRotation: 1
-  targetCompatibility: {fileID: 0}
-  maxAcceleration: 1000
-  rotationSpeed: 360
-  slowdownDistance: 0.6
-  pickNextWaypointDist: 0.1
-  endReachedDistance: 0.5
-  alwaysDrawGizmos: 0
-  slowWhenNotFacingTarget: 0
-  whenCloseToDestination: 0
-  constrainInsideGraph: 0
 --- !u!95 &8702750734133715455
 Animator:
   serializedVersion: 3
@@ -370,26 +334,3 @@ MonoBehaviour:
   slowWhenNotFacingTarget: 0
   whenCloseToDestination: 0
   constrainInsideGraph: 1
---- !u!114 &1243638902742563421
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7315946960774672195}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 58d8880ef737f024a8c38d0550a09dc9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  version: 2
-  repathRate: 0.5
-  canSearch: 0
-  canMove: 1
-  speed: 1
-  orientation: 1
-  enableRotation: 1
-  rotationSpeed: 10
-  interpolatePathSwitches: 1
-  switchPathInterpolationSpeed: 5
-  targetCompatibility: {fileID: 0}

@@ -42,13 +42,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             {
                 IsTriggered = false;
             }
+
             Gamesystem.Instance.Traps.Add(this);
         }
 
         public override void Start()
         {
             base.Start();
-
         }
 
         public virtual bool CanReload()
@@ -67,6 +67,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             {
                 triggerParent.RefreshScale();
             }
+
+            Gamesystem.Instance.RefreshTrapWorkers();
         }
 
         public override void OnCollisionEnter2D(Collision2D collision)

@@ -56,6 +56,7 @@ MonoBehaviour:
   healthbar: {fileID: 0}
   tilePosition: {x: 0, y: 0, z: 0}
   childObjects: []
+  tileable: 1
 --- !u!212 &6713588047526161907
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -93,7 +94,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1303845237
-  m_SortingLayer: -2
+  m_SortingLayer: -3
   m_SortingOrder: 0
   m_Sprite: {fileID: -973470686077460757, guid: 34b837acc72d6af4c9b9831ff8df4fd0,
     type: 3}
