@@ -24,16 +24,18 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
             bool attacking = false;
             int order = 0;
 
+            foreach (Entity e in characterAi.AggressionPoints.Select(v => v.Key).Where(e => !e.isAlive).ToArray())
+            {
+                characterAi.ResetAggression(e);
+            }
+
+            var allHated = characterAi.AggressionPoints.Select(v => v.Key).OrderBy(c => Utils.Dist(character.GetPosition(), c.GetBoundsPosition(character.GetPosition()))).ToList();
+
+            int skip = 0;
+
             while (!attacking)
             {
-                foreach (Entity e in characterAi.AggressionPoints.Select(v => v.Key).Where(e => !e.isAlive).ToArray())
-                {
-                    characterAi.ResetAggression(e);
-                }
-
-                var allHated = characterAi.AggressionPoints.Select(v => v.Key).OrderBy(c => Utils.Dist(character.GetPosition(), c.GetBoundsPosition(character.GetPosition()))).ToList();
-
-                var hated = allHated.FirstOrDefault();
+                var hated = allHated.Skip(skip++).FirstOrDefault();
                 if (hated == null)
                 {
                     break;
