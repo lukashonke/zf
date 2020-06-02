@@ -1,0 +1,111 @@
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Assets.Scenes.Scripts.Mono.Entities.Characters;
+using Assets.Scenes.Scripts.Mono.Entities.Traps;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.Tilemaps;
+
+namespace Assets.Scenes.Scripts.Mono
+{
+    public class Gamesystem : MonoBehaviour
+    {
+        public static Gamesystem Instance;
+
+        public GamespaceCanvas GamespaceCanvas;
+        public ContextMenuManager ContextMenuManager;
+        public GameobjectSelector GameobjectSelector;
+        public MapEditor MapEditor;
+
+        public Tilemap StructuresTilemap;
+        public Tilemap TrapsTilemap;
+        public Tilemap GroundTilemap;
+        public Tilemap TerrainTilemap;
+        public GridInformation GridInformation;
+
+        public HashSet<Trap> Traps = new HashSet<Trap>();
+        public Queue<QueueJob> Queue = new Queue<QueueJob>();
+        public List<Worker> FreeWorkers = new List<Worker>();
+
+        public void Awake()
+        {
+            Instance = this;
+
+            GamespaceCanvas = GameObject.Find("GamespaceCanvas").GetComponent<GamespaceCanvas>();
+            ContextMenuManager = GameObject.Find("ContextMenuManager").GetComponent<ContextMenuManager>();
+            GameobjectSelector = GameObject.Find("GameobjectSelector").GetComponent<GameobjectSelector>();
+            MapEditor = GameObject.Find("MapEditor").GetComponent<MapEditor>();
+
+            StructuresTilemap = GameObject.Find("Structures").GetComponent<Tilemap>();
+            TrapsTilemap = GameObject.Find("Traps").GetComponent<Tilemap>();
+            GroundTilemap = GameObject.Find("Ground").GetComponent<Tilemap>();
+            TerrainTilemap = GameObject.Find("Terrain").GetComponent<Tilemap>();
+            GridInformation = GameObject.Find("Grid").GetComponent<GridInformation>();
+        }
+
+        public bool MouseOverUi()
+        {
+            if (ContextMenuManager.menuShown)
+            {
+                if (ContextMenuManager.mouseInsideUi)
+                {
+                    return true;
+                }
+            }
+
+            if (EventSystem.current.currentSelectedGameObject != null)
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        public void Start()
+        {
+
+        }
+
+        private bool hasWork = false;
+
+        public void Update()
+        {
+            if (Queue.Any() && !hasWork)
+            {
+                var cor = Queue.Dequeue();
+
+                hasWork = true;
+
+                cor.Owner.StartCoroutine(Wrap(cor.Owner, cor.Coroutine));
+            }
+        }
+
+        private IEnumerator Wrap(MonoBehaviour startObject, IEnumerator coroutine)
+        {
+            yield return startObject.StartCoroutine(coroutine);
+
+            hasWork = false;
+        }
+
+        public void RefreshTrapWorkers()
+        {
+            if (FreeWorkers.Any())
+            {
+                foreach (Worker freeWorker in FreeWorkers)
+                {
+                    freeWorker.RefreshWork();
+                }
+            }
+        }
+    }
+
+    public struct QueueJob
+    {
+        public MonoBehaviour Owner { get; set; }
+        public IEnumerator Coroutine { get; set; }
+    }
+}

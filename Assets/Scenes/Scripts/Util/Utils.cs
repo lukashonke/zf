@@ -1,0 +1,170 @@
+﻿using System;
+using System.Linq;
+using UnityEngine;
+using Random = UnityEngine.Random;
+
+namespace Assets.Scenes.Scripts.Util
+{
+    public static class Utils
+    {
+        public static Vector3 GetMousePosition()
+        {
+            var v = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            return new Vector3(v.x, v.y);
+        }
+
+        public static float Dist(Vector3 x, Vector3 y)
+        {
+            return (x - y).sqrMagnitude;
+        }
+
+        public static float DistSqr(Vector3 x, Vector3 y)
+        {
+            return (x - y).magnitude;
+        }
+
+        public static bool ChanceCheck(int chancePercent, int maxChance=100)
+        {
+            if (chancePercent == maxChance) return true;
+            if (chancePercent <= 0) return false;
+            return Random.Range(0, maxChance) < chancePercent;
+        }
+
+        public static RaycastHit2D[] LinecastAll(Vector3 x, Vector3 y, bool applyLayerMask)
+        {
+            if (applyLayerMask)
+            {
+                return Physics2D.LinecastAll(x, y, 1 << OBSTACLES_LAYER);
+            }
+            else
+            {
+                return Physics2D.LinecastAll(x, y);
+            }
+        }
+
+        public static Collider2D[] OverlapCircleAll(Vector3 x, float radius, bool applyLayerMask)
+        {
+            if (applyLayerMask)
+            {
+                return Physics2D.OverlapCircleAll(x, radius, 1 << OBSTACLES_LAYER);
+            }
+            else
+            {
+                return Physics2D.OverlapCircleAll(x, radius);
+            }
+        }
+
+        public static Vector3 GetHeading(Transform transform)
+        {
+            float angleRad = (transform.rotation.eulerAngles.z + 90) * Mathf.Deg2Rad;
+            return new Vector3(Mathf.Cos(angleRad), Mathf.Sin(angleRad), 0);
+        }
+
+        public static Vector3 GetDirectionVector(Vector3 from, Vector3 to)
+        {
+            return from - to;
+        }
+
+        /*public static Quaternion GetRotationToDirectionVector(Vector3 vector)
+        {
+            return Quaternion.LookRotation(vector, Vector3.forward);
+        }
+
+        public static Quaternion GetRotationToTarget(Vector3 sourcePos, Vector3 targetPos)
+		{
+            targetPos.z = 0;
+
+			Vector3 target = targetPos - sourcePos;
+			Quaternion r = Quaternion.LookRotation(target);
+			return r;
+		}*/
+
+        public const int OBSTACLES_LAYER = 8;
+
+        public static bool CanSee(Vector3 source, Vector3 target)
+        {
+            if (Physics2D.Linecast(source, target, 1 << OBSTACLES_LAYER))
+                return false;
+            return true;
+        }
+
+        public static bool CanSeeIncludeObstacles(GameObject source, GameObject target)
+        {
+            var hits = Physics2D.LinecastAll(source.transform.position, target.transform.position);
+
+            return !hits.Any(h => h.transform.gameObject != source && h.transform.gameObject != target);
+        }
+
+        public static bool CanSeeExcept(GameObject obj, GameObject target, params GameObject[] except)
+        {
+            //TODO kokoti pri rampgae stoji jak jelita a neutoci pokud je to trochu dal nez se jim chce jit
+
+            var result = Physics2D.LinecastAll(obj.transform.position, target.transform.position, 1 << OBSTACLES_LAYER);
+            foreach (RaycastHit2D hit in result)
+            {
+                if (hit.transform.gameObject == obj || hit.transform.gameObject == target || except.Any(t => t == hit.transform.gameObject))
+                {
+                    continue;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        public static bool NearlyEqual(this float a, float b, double epsilon)
+        {
+            const double MinNormal = 2.2250738585072014E-308d;
+            double absA = Math.Abs(a);
+            double absB = Math.Abs(b);
+            double diff = Math.Abs(a - b);
+
+            if (a.Equals(b))
+            { 
+                // shortcut, handles infinities
+                return true;
+            } 
+            else if (a == 0 || b == 0 || absA + absB < MinNormal) 
+            {
+                // a or b is zero or both are extremely close to it
+                // relative error is less meaningful here
+                return diff < (epsilon * MinNormal);
+            }
+            else
+            { // use relative error
+                return diff / (absA + absB) < epsilon;
+            }
+        }
+
+        public static Vector3 GenerateRandomPositionAround(Vector3 pos, float maxRange, float minRange)
+        {
+            return GenerateRandomPositionAround(pos, pos, maxRange, minRange);
+        }
+
+        public static Vector3 GenerateRandomPositionAround(Vector3 from, Vector3 pos, float maxRange, float minRange)
+        {
+            int limit = 6;
+            while (--limit > 0)
+            {
+                float randX = Random.Range(minRange, maxRange);
+                float randY = Random.Range(minRange, maxRange);
+
+                if (Random.Range(0, 2) == 0)
+                    randX *= -1;
+
+                if (Random.Range(0, 2) == 0)
+                    randY *= -1;
+
+                Vector3 v = new Vector3(pos.x + randX, pos.y +randY, 0);
+
+                return v;
+            }
+
+            Debug.LogWarning("couldnt find a position that doesnt go into walls!");
+
+            return pos;
+        }
+    }
+}

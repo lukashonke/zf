@@ -1,0 +1,120 @@
+﻿using Assets.Scenes.Scripts.Common;
+using Assets.Scenes.Scripts.Data.Ai;
+using Assets.Scenes.Scripts.Data.Ai.Modules;
+using Assets.Scenes.Scripts.Data.Ai.Modules.Other;
+using Assets.Scenes.Scripts.Data.Ai.Modules.Zombie;
+using System.Collections.Generic;
+using Assets.Scenes.Scripts.Data.Ai.Modules.Worker;
+using Assets.Scenes.Scripts.Mono.Entities.Traps;
+using UnityEngine;
+
+namespace Assets.Scenes.Scripts.Mono.Entities.Characters
+{
+    public class Worker : Player
+    {
+        public float aiUpdateInterval = 0.5f;
+        public float visibilityRange = 15f;
+        public float aggressionReduceInterval = 2f;
+        public float meleeAttackInterval = 5f;
+
+        public float workDistance = 0.75f;
+        public float reloadSpeed = 2f;
+
+        public Trap assignedTrap;
+
+        public Worker()
+        {
+            this.Team = Team.Settlers;
+            Initialize();
+        }
+
+        public override void Awake()
+        {
+            base.Awake();
+        }
+
+        public override void Start()
+        {
+            base.Start();
+            Gamesystem.Instance.GameobjectSelector.selectables.Add(this);
+        }
+
+        private void Initialize()
+        {
+            Ai = new BaseAi(aggressionReduceInterval);
+            Ai.Modules = new List<AiModule>();
+            Ai.Modules.Add(new HateSeenEnemyModule(ref aiUpdateInterval, ref visibilityRange));
+            Ai.Modules.Add(new AttackMostHatedModule(ref aiUpdateInterval));
+            Ai.Modules.Add(new KeepRotationAtAttackTargetModule(ref aiUpdateInterval));
+            //Ai.Modules.Add(new KeepDistanceFromAttackTargetModule(aiUpdateInterval));
+            //Ai.Modules.Add(new EvadeAttackTargetModule(aiUpdateInterval));
+            //Ai.Modules.Add(new WanderModule(aiUpdateInterval));
+            Ai.Modules.Add(new FleeFromAttackTargetModule(ref aiUpdateInterval));
+            Ai.Modules.Add(new BackupMeleeAttackModule(ref aiUpdateInterval, ref meleeAttackInterval));
+            Ai.Modules.Add(new FindWorkModule(ref aiUpdateInterval));
+            Ai.Modules.Add(new ReloadTrapModule(ref aiUpdateInterval));
+        }
+
+        public override void FixedUpdate()
+        {
+            base.FixedUpdate();
+        }
+
+        // Update is called once per frame
+        public override void Update()
+        {
+            base.Update();
+        }
+
+        public override void DeleteMe()
+        {
+            base.DeleteMe();
+
+            Gamesystem.Instance.GameobjectSelector.selectables.Remove(this);
+        }
+
+        public override void OnEnable()
+        {
+            base.OnEnable();
+        }
+ 
+        public override void OnDisable()
+        {
+            base.OnDisable();
+
+            //Gamesystem.Instance.GameobjectSelector.selectables.Remove(this);
+        }
+
+        public void AssignTrap(Trap t)
+        {
+            if (assignedTrap != null)
+            {
+                if(t == assignedTrap)
+                {
+                    return;
+                }
+
+                assignedTrap.assignedWorkers.Remove(this);
+                assignedTrap = null;
+            }
+
+            if (t != null)
+            {
+                assignedTrap = t;
+                t.assignedWorkers.Add(this);
+            }
+        }
+
+        public override void RefreshWork()
+        {
+            base.RefreshWork();
+
+            Ai.SetModuleActivated(this, typeof(FindWorkModule), true);
+        }
+
+        public void AnimationEvent(int eventId)
+        {
+            this.OnAnimationEvent(eventId);
+        }
+    }
+}

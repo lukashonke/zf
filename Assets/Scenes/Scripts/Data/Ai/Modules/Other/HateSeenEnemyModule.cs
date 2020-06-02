@@ -1,0 +1,64 @@
+﻿using Assets.Scenes.Scripts.Extensions;
+using Assets.Scenes.Scripts.Mono.Entities;
+using Assets.Scenes.Scripts.Mono.Entities.Characters;
+using Assets.Scenes.Scripts.Mono.Entities.Projectiles;
+using Assets.Scenes.Scripts.Mono.Entities.Structures;
+using Assets.Scenes.Scripts.Util;
+using UnityEngine;
+
+namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
+{
+    public class HateSeenEnemyModule : AiModule
+    {
+        public float visibilityRange = 15f;
+
+        public bool canHateStructures = false;
+        public bool canHateTraps = false;
+
+        public int firstAggressionAddPerTick = 1000;
+        public int aggressionAddPerTick = 1;
+
+        //public bool onlyInFrontOfEnemy = false; // TODO program using CircleCast in front of character
+
+        public HateSeenEnemyModule(ref float updateInterval, ref float visibilityRange) : base(ref updateInterval)
+        {
+            this.visibilityRange = visibilityRange;
+        }
+
+        public override void OnStart(Character character, BaseAi characterAi)
+        {
+        }
+
+        public override void OnUpdate(Character character, BaseAi characterAi)
+        {
+            var collliders = Physics2D.OverlapCircleAll(character.GetPosition(), visibilityRange);
+
+            foreach (Collider2D colllider in collliders)
+            {
+                if (colllider.gameObject == null)
+                {
+                    continue;
+                }
+
+                Entity targetEntity = colllider.gameObject.GetEntity();
+
+                if (targetEntity == null || targetEntity == character || !targetEntity.isAlive || character.IsFriendly(targetEntity) || targetEntity is Projectile)
+                {
+                    continue;
+                }
+
+                if ((canHateStructures && targetEntity is Structure) || (canHateTraps && targetEntity is Mono.Entities.Traps.Trap))
+                {
+                    continue;
+                }
+
+                if (!Utils.CanSee(targetEntity.GetPosition(), character.GetPosition()))
+                {
+                    continue;
+                }
+
+                characterAi.AddAggression(targetEntity, aggressionAddPerTick, firstAggressionAddPerTick);
+            }
+        }
+    }
+}
