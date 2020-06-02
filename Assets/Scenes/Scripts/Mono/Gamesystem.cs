@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
+using Assets.Scenes.Scripts.Mono.Movement.ZP;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Tilemaps;
@@ -15,6 +16,9 @@ namespace Assets.Scenes.Scripts.Mono
     public class Gamesystem : MonoBehaviour
     {
         public static Gamesystem Instance;
+
+        public uint PenaltyPerClaimedNode = 100; // TODO DELETE and use a const for perf reason
+        public uint PenaltyReducePerClaimed = 100 * 10;
 
         public GamespaceCanvas GamespaceCanvas;
         public ContextMenuManager ContextMenuManager;
@@ -27,6 +31,8 @@ namespace Assets.Scenes.Scripts.Mono
         public Tilemap TerrainTilemap;
         public GridInformation GridInformation;
 
+        public ZombieTraversalProvider ZombieTraversalProvider;
+
         public HashSet<Trap> Traps = new HashSet<Trap>();
         public Queue<QueueJob> Queue = new Queue<QueueJob>();
         public List<Worker> FreeWorkers = new List<Worker>();
@@ -34,6 +40,8 @@ namespace Assets.Scenes.Scripts.Mono
         public void Awake()
         {
             Instance = this;
+
+            ZombieTraversalProvider = new ZombieTraversalProvider();
 
             GamespaceCanvas = GameObject.Find("GamespaceCanvas").GetComponent<GamespaceCanvas>();
             ContextMenuManager = GameObject.Find("ContextMenuManager").GetComponent<ContextMenuManager>();

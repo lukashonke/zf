@@ -26,7 +26,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 
             while (!attacking)
             {
-                foreach (Entity e in characterAi.AggressionPoints.Select(v => v.Key).Where(e => !e.isAlive))
+                foreach (Entity e in characterAi.AggressionPoints.Select(v => v.Key).Where(e => !e.isAlive).ToArray())
                 {
                     characterAi.ResetAggression(e);
                 }

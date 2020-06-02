@@ -63,6 +63,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
         public Vector3 GetPosition()
         {
+            if (rb != null) return this.rb.position;
+
             return this.transform.position;
         }
 

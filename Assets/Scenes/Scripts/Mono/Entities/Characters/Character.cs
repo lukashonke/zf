@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading;
@@ -26,6 +27,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public CustomAiPath aiPath;
         public CustomAiPathLerp aiPathLerp;
         public ZombiePath zombiePath;
+        public ZombiePath2 zombiePath2;
         public GameObject[] bloodPrefabs;
         public Seeker seeker;
         public RVOController rvoController;
@@ -48,7 +50,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public float meleeDistance = 0.5f;
         public bool isCurrentlyAttacking = false;
         public int meleeDamage = 10;
-        public float seekPathPeriod = 0.5f;
+        public float minSeekPathPeriod = 0.3f;
+        public float maxSeekPathPeriod = 1.5f;
         public int rotationSpeed = 10;
         public bool canDealCorpseDamage = false;
 
@@ -74,6 +77,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         #region privates
 
         private float nextPathSeekTime = 0f;
+        private float findFirstPathAt = 0f;
         private GameObject meleeAttackTarget;
 
         #endregion
@@ -91,6 +95,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             rvoController = GetComponent<RVOController>();
             renderer = GetComponent<SpriteRenderer>();
             animator = GetComponent<Animator>();
+
+            if (seeker != null)
+            {
+                seeker.pathCallback += PathCallback;
+            }
+        }
+
+        private void PathCallback(Path p)
+        {
+            PathClaim(p);
         }
 
         public override void Start()
@@ -320,6 +334,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             {
                 zombiePath.maxSpeed = maxSpeed;
             }
+            if (zombiePath2 != null)
+            {
+                zombiePath2.maxSpeed = maxSpeed;
+            }
             if (aiPathLerp != null)
             {
                 aiPathLerp.speed = maxSpeed;
@@ -340,6 +358,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             if (zombiePath != null)
             {
                 zombiePath.maxSpeed = 0;
+            }
+            if (zombiePath2 != null)
+            {
+                zombiePath2.maxSpeed = 0;
             }
             if (aiPathLerp != null)
             {
@@ -362,6 +384,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             {
                 return zombiePath.maxSpeed;
             }
+
+            if (zombiePath2 != null)
+            {
+                return zombiePath2.maxSpeed;
+            }
+
             if (aiPathLerp != null)
             {
                 return aiPathLerp.speed;
@@ -377,15 +405,35 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             forceFindPathNow = forceNow;
         }
 
-        public void SetMoveTarget(Vector3? target, bool forceNow=false)
+        public void SetMoveTarget(Vector3? target, bool forceNow=false, float? pathStartTime=null)
         {
-            //Debug.Log("set move target");
+            bool alreadyAtDestination = false;
 
-            if (target.HasValue)
+            if (zombiePath2 != null)
+            {
+                if (target.HasValue && Utils.Dist(GetPosition(), target.Value) < zombiePath2.endReachedDistance)
+                {
+                    alreadyAtDestination = true;
+                }
+            }
+
+            if (target.HasValue && !alreadyAtDestination)
             {
                 pathToFind = ABPath.Construct(GetPosition(), target.Value, null);
+
+                if (IsClaimingPath())
+                {
+                    pathToFind.claimedObject = this.gameObject;
+                    pathToFind.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
+                }
+                
                 forceFindPathNow = forceNow;
                 resetPath = false;
+
+                if (pathStartTime.HasValue)
+                {
+                    findFirstPathAt = Time.time + pathStartTime.Value;
+                }
             }
             else
             {
@@ -405,48 +453,47 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             if (seeker != null)
             {
-                if (currentPath == null // no path following now
+                if ((currentPath == null && Time.time > findFirstPathAt) // no path following now
                     || Time.time > nextPathSeekTime // its time to repath
                     || resetPath // we want to abort the path
                     || forceFindPathNow) // we force change path
                 {
                     forceFindPathNow = false;
 
+                    PathUnclaim();
+
                     if (resetPath) // we want to reset the path
                     {
-                        zombiePath.SetPath(null);
+                        if (zombiePath != null)
+                        {
+                            zombiePath.SetPath(null);
+                        }
+                        else if (zombiePath2 != null)
+                        {
+                            zombiePath2.SetPath(null);
+                        }
                         currentPath = null;
                         resetPath = false;
                         wandering = false;
                     }
                     else if (pathToFind != null) // we have a new path to find
                     {
-                        nextPathSeekTime = Time.time + seekPathPeriod;
+                        nextPathSeekTime = Time.time + Random.Range(minSeekPathPeriod, maxSeekPathPeriod);
 
                         currentPath = pathToFind;
-                        zombiePath.SetPath(pathToFind);
+
+                        if (zombiePath != null)
+                        {
+                            zombiePath.SetPath(pathToFind);
+                        }
+
+                        if (zombiePath2 != null)
+                        {
+                            zombiePath2.SetPath(pathToFind);
+                        }
                         pathToFind = null;
                     }
                 }
-
-                /*if (pathToFind != null)
-                {
-                    if (!calculatingPath)
-                    {
-                        calculatingPath = true;
-                        seeker.StartPath(pathToFind, OnCustomPathComplete);
-                    }
-                }
-                else if (MoveTarget != null)
-                {
-                    if ((!calculatingPath || Time.time > nextPathSeekTime))
-                    {
-                        nextPathSeekTime += seekPathPeriod;
-                        calculatingPath = true;
-                        //zombiePath.SetPath(ABPath.Construct(GetPosition(), MoveTarget.Value, OnPathComplete));
-                        seeker.StartPath(GetPosition(), MoveTarget.Value, OnPathComplete);
-                    }
-                }*/
             }
 
             if (animator != null)
@@ -457,17 +504,34 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 }
                 else
                 {
-                    if (zombiePath != null && HasMoveTarget())
+                    if (HasMoveTarget())
                     {
-                        if (zombiePath.velocity.sqrMagnitude <= 0.01)
+                        if (zombiePath != null)
                         {
-                            animator.SetFloat("MovementSpeed", 0);
-                            animator.speed = 0;
+                            if (zombiePath.velocity.sqrMagnitude <= 0.01)
+                            {
+                                animator.SetFloat("MovementSpeed", 0);
+                                animator.speed = 0;
+                            }
+                            else
+                            {
+                                animator.SetFloat("MovementSpeed", GetSpeed());
+                                animator.speed = Mathf.Max(0.6f, zombiePath.velocity.magnitude);
+                            }
                         }
-                        else
+
+                        if (zombiePath2 != null)
                         {
-                            animator.SetFloat("MovementSpeed", GetSpeed());
-                            animator.speed = Mathf.Max(0.6f, zombiePath.velocity.magnitude);
+                            if (zombiePath2.velocity.sqrMagnitude <= 0.01)
+                            {
+                                animator.SetFloat("MovementSpeed", 0);
+                                animator.speed = 0;
+                            }
+                            else
+                            {
+                                animator.SetFloat("MovementSpeed", GetSpeed());
+                                animator.speed = Mathf.Max(0.6f, zombiePath2.velocity.magnitude);
+                            }
                         }
                     }
                     else
@@ -538,6 +602,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             if (zombiePath != null)
             {
                 this.zombiePath.enableRotation = value;
+            }
+            if (zombiePath2 != null)
+            {
+                this.zombiePath2.enableRotation = value;
             }
             if (aiPathLerp != null)
             {
@@ -612,6 +680,31 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public virtual void SetWandering(bool val)
         {
             wandering = val;
+        }
+
+        private List<GraphNode> claimed = new List<GraphNode>();
+
+        public void PathClaim(Path p)
+        {
+            foreach (var node in p.path)
+            {
+                ((GridNode)node).AddClaimed(this.gameObject, Gamesystem.Instance.PenaltyPerClaimedNode);
+                claimed.Add(node);
+            }
+        }
+
+        public void PathUnclaim()
+        {
+            foreach (var node in claimed)
+            {
+                ((GridNode)node).RemoveClaimed(this.gameObject, Gamesystem.Instance.PenaltyPerClaimedNode);
+            }
+            claimed.Clear();
+        }
+
+        public virtual bool IsClaimingPath()
+        {
+            return false;
         }
     }
 }

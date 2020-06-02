@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Assets.Scenes.Scripts.Mono;
 using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Util;
@@ -44,8 +45,10 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 
         public override void OnDestinationReached(Character character)
         {
-            Debug.Log("reached");
-            character.SetWandering(false);
+            if (character.wandering)
+            {
+                character.SetWandering(false);
+            }
         }
 
         public override void OnUpdate(Character character, BaseAi characterAi)
@@ -69,6 +72,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
         {
             RandomPath rp = RandomPath.Construct(character.GetPosition(), 1000);
             rp.spread = 1000;
+            rp.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
             character.SetWandering(true);
 
             character.SetPath(rp);

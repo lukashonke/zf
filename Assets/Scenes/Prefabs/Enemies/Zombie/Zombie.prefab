@@ -18,7 +18,7 @@ GameObject:
   - component: {fileID: 7315946960774672254}
   - component: {fileID: 7885140201280847689}
   - component: {fileID: -4260504730755098326}
-  - component: {fileID: 3136390754376629795}
+  - component: {fileID: -4877229314817423213}
   m_Layer: 10
   m_Name: Zombie
   m_TagString: Untagged
@@ -134,7 +134,8 @@ MonoBehaviour:
   animator: {fileID: 8702750734133715455}
   aiPath: {fileID: 0}
   aiPathLerp: {fileID: 0}
-  zombiePath: {fileID: 3136390754376629795}
+  zombiePath: {fileID: 0}
+  zombiePath2: {fileID: -4877229314817423213}
   bloodPrefabs:
   - {fileID: 100000, guid: 358b75ea5451cf143ab19029a189097d, type: 3}
   - {fileID: 100000, guid: cfc7596704bbd7f489156fcd4c05c7e9, type: 3}
@@ -153,7 +154,8 @@ MonoBehaviour:
   meleeDistance: 0.5
   isCurrentlyAttacking: 0
   meleeDamage: 10
-  seekPathPeriod: 1
+  minSeekPathPeriod: 0.5
+  maxSeekPathPeriod: 1.5
   rotationSpeed: 10
   canDealCorpseDamage: 0
   isMeleeAttacking: 0
@@ -175,7 +177,7 @@ MonoBehaviour:
   howMuchCloserPerTickToNotRampage: 0.5
   rampageCircleRadius: 9
   minRampageAggroToAdd: 30
-  rampageThresholdSeconds: 10
+  rampageThresholdSeconds: 15
   isRampaging: 0
 --- !u!114 &7315946960774672250
 MonoBehaviour:
@@ -290,13 +292,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 2
-  radiusBackingField: 0.5
+  radiusBackingField: 0.16
   heightBackingField: 2
   centerBackingField: 1
   locked: 0
   lockWhenNotMoving: 0
-  agentTimeHorizon: 2
-  obstacleTimeHorizon: 2
+  agentTimeHorizon: 0.5
+  obstacleTimeHorizon: 0.5
   maxNeighbours: 10
   layer: 1
   collidesWith: -1
@@ -304,7 +306,7 @@ MonoBehaviour:
   wallAvoidFalloff: 1
   priority: 0.5
   debug: 0
---- !u!114 &3136390754376629795
+--- !u!114 &-4877229314817423213
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -313,24 +315,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 7315946960774672195}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e3b6dace59d77f4b8af61e0e57d5161, type: 3}
+  m_Script: {fileID: 11500000, guid: 41a6c6c2d7b271e4cb88308f5f10bfbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  version: 2
-  radius: 0.16
-  repathRate: 0.5
-  canSearch: 0
-  canMove: 1
   maxSpeed: 1
+  endReachedDistance: 0.04
+  pickNextWaypointDist: 0.36
   enableRotation: 1
-  targetCompatibility: {fileID: 0}
-  maxAcceleration: 1000
-  rotationSpeed: 360
-  slowdownDistance: 0
-  pickNextWaypointDist: 0.1
-  endReachedDistance: 0.5
-  height: 0.16
-  alwaysDrawGizmos: 0
-  slowWhenNotFacingTarget: 0
-  whenCloseToDestination: 0
-  constrainInsideGraph: 1
+  canMove: 1
+  constrainInsideGraph: 0

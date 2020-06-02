@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using Pathfinding.Serialization;
 using UnityEngine;
@@ -106,6 +107,29 @@ namespace Pathfinding {
 			}
 			AstarPath.active.hierarchicalGraph.AddDirtyNode(this);
 		}
+
+        public ConcurrentDictionary<GameObject, bool> claimed = new ConcurrentDictionary<GameObject, bool>();
+
+        public const int penaltyPerClaimed = 100;
+
+        public void AddClaimed(GameObject obj, uint penalty)
+        {
+            claimed.TryAdd(obj, false);
+
+            Penalty += penalty;
+        }
+
+        public void RemoveClaimed(GameObject obj, uint penalty)
+        {
+            claimed.TryRemove(obj, out _);
+
+            Penalty -= penalty;
+        }
+
+        public bool HasClaimed(GameObject obj)
+        {
+            return claimed.ContainsKey(obj);
+        }
 
 		/// <summary>
 		/// Work in progress for a feature that required info about which nodes were at the border of the graph.

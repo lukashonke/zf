@@ -149,7 +149,7 @@ MonoBehaviour:
   rb: {fileID: 0}
   collider: {fileID: 0}
   Team: 0
-  Hp: 100
+  Hp: 100000
   CorpseHp: 5
   isAlive: 0
   healthbar: {fileID: 0}
@@ -157,6 +157,7 @@ MonoBehaviour:
   aiPath: {fileID: 0}
   aiPathLerp: {fileID: 0}
   zombiePath: {fileID: 0}
+  zombiePath2: {fileID: 0}
   bloodPrefabs: []
   seeker: {fileID: 0}
   rvoController: {fileID: 0}
@@ -168,10 +169,12 @@ MonoBehaviour:
   meleeDistance: 0.5
   isCurrentlyAttacking: 0
   meleeDamage: 1
-  seekPathPeriod: 0.5
+  minSeekPathPeriod: 0.3
+  maxSeekPathPeriod: 0.5
   rotationSpeed: 10
   canDealCorpseDamage: 0
   isMeleeAttacking: 0
+  wandering: 0
   primaryCriticalHitChance: 100
   primaryCriticalDamageMultiplier: 10
   meleeCriticalHitChance: 100

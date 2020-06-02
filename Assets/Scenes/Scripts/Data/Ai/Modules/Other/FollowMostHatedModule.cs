@@ -21,7 +21,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombie
             if (hated != null)
             {
                 var pos = hated.GetBoundsPosition(character.GetPosition());
-                character.SetMoveTarget(pos);
+                character.SetMoveTarget(pos, false, Random.Range(0, 1f));
 
                 if (setAsAttackTarget)
                 {

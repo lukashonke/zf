@@ -26,7 +26,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public float rampageCircleRadius = 9;
         public int minRampageAggroToAdd = 30;
 
-        public float rampageThresholdSeconds = 10f;
+        public float rampageThresholdSeconds = 15f;
 
         public bool isRampaging = false;
 
@@ -137,6 +137,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             base.DrawContextMenuActions();
 
             GUILayout.TextArea($"IsRampaging: " + isRampaging);
+        }
+
+        public override bool IsClaimingPath()
+        {
+            return true;
         }
     }
 }

@@ -77,7 +77,7 @@ namespace Pathfinding {
 		}
 
 		void ApplyNow (List<GraphNode> nodes) {
-			InversePrevious();
+			//InversePrevious();
 			prevNodes.Clear();
 
 			if (destroyed) return;

@@ -400,7 +400,6 @@ namespace Assets.Scenes.Scripts.Mono.Movement.ZP
 			var delta2D = lastDeltaPosition = CalculateDeltaToMoveThisFrame(movementPlane.ToPlane(currentPosition), distanceToEnd, deltaTime);
 			nextPosition = currentPosition + movementPlane.ToWorld(delta2D);
 
-            Debug.DrawLine(position, nextPosition, Color.yellow, .5f);
 			CalculateNextRotation2(slowdown, out nextRotation);
 		}
 
