@@ -217,7 +217,9 @@ namespace Assets.Scenes.Scripts.Mono.Movement.ZP
 			// Update which point we are moving towards.
 			// Note that we need to do this here because otherwise the remainingDistance field might be incorrect for 1 frame.
 			// (due to interpolator.remainingDistance being incorrect).
-			//interpolator.MoveToCircleIntersection2D(position, pickNextWaypointDist, movementPlane); TODO
+			//interpolator.MoveToCircleIntersection2D(position, pickNextWaypointDist);
+
+            currentWaypoint = interpolator.segmentIndex;
 
 			var distanceToEnd = remainingDistance;
 			if (distanceToEnd <= endReachedDistance) 

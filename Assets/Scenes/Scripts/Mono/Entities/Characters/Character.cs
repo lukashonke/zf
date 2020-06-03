@@ -38,7 +38,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public Entity AttackTarget;
         public float moveSpeed = 1f;
 
-        private Path pathToFind = null;
+        private Func<Path> pathToFind = null;
         private bool forceFindPathNow;
         private bool resetPath;
         public Path currentPath;
@@ -398,7 +398,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             return 0f;
         }
 
-        public void SetPath(Path p, bool forceNow=false)
+        public void SetPath(Func<Path> p, bool forceNow=false)
         {
             pathToFind = p;
             resetPath = p == null;
@@ -419,13 +419,18 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             if (target.HasValue && !alreadyAtDestination)
             {
-                pathToFind = ABPath.Construct(GetPosition(), target.Value, null);
-
-                if (IsClaimingPath())
+                pathToFind = () =>
                 {
-                    pathToFind.claimedObject = this.gameObject;
-                    pathToFind.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
-                }
+                    var p = ABPath.Construct(GetPosition(), target.Value, null);
+
+                    if (IsClaimingPath())
+                    {
+                        p.claimedObject = this.gameObject;
+                        p.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
+                    }
+
+                    return p;
+                };
                 
                 forceFindPathNow = forceNow;
                 resetPath = false;
@@ -480,16 +485,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                     {
                         nextPathSeekTime = Time.time + Random.Range(minSeekPathPeriod, maxSeekPathPeriod);
 
-                        currentPath = pathToFind;
+                        currentPath = pathToFind();
 
                         if (zombiePath != null)
                         {
-                            zombiePath.SetPath(pathToFind);
+                            zombiePath.SetPath(currentPath);
                         }
 
                         if (zombiePath2 != null)
                         {
-                            zombiePath2.SetPath(pathToFind);
+                            zombiePath2.SetPath(currentPath);
                         }
                         pathToFind = null;
                     }

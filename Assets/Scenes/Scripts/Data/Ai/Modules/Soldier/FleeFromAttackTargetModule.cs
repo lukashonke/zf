@@ -152,16 +152,34 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules
                     if (nextPathRecalc < Time.time)
                     {
                         int strength = 1000;
-                        if(player.status == SoldierStatus.Panic) strength = 6000;
-                        if(player.status == SoldierStatus.FastRetreat) strength = 3000;
-                        if(player.status == SoldierStatus.Retreat) strength = 3000;
+                        if(player.status == SoldierStatus.Panic) strength = 10000;
+                        if(player.status == SoldierStatus.FastRetreat) strength = 6000;
+                        if(player.status == SoldierStatus.Retreat) strength = 6000;
 
-                        FleePath path = FleePath.Construct(character.GetPosition(), character.AttackTarget.GetPosition(), strength);
-                        path.aimStrength = 1;
-                        path.spread = 1000;
-                        nextPathRecalc = Time.time + pathRecalcInterval;
+                        var start = character.GetPosition();
+                        var targets = characterAi.AggressionPoints.Select(s => s.Key);
+                        var vectors = targets.Select(t => (start - (t.GetPosition()))).ToList();
 
-                        character.SetPath(path);
+                        Vector3 finalVector = vectors[0];
+
+                        foreach (Vector3 vector in vectors.Skip(1))
+                        {
+                            finalVector += vector;
+                        }
+
+                        //TODO zlepsit ... vojak se hejbe divne a obcas kdyz nema kam, tak na ne nabehne stejne. Pridat nejakou penalty na pathfinding?
+
+                        Func<Path> pathFunc = () =>
+                        {
+                            FleePath path = FleePath.Construct(character.GetPosition(), finalVector, strength);
+                            path.aimStrength = 1;
+                            path.spread = 1000;
+                            path.aim = start + finalVector;
+                            nextPathRecalc = Time.time + pathRecalcInterval;
+                            return path;
+                        };
+
+                        character.SetPath(pathFunc);
                     }
                 }
             }

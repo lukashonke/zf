@@ -70,12 +70,16 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 
         private bool TrySetTarget(Character character)
         {
-            RandomPath rp = RandomPath.Construct(character.GetPosition(), 1000);
-            rp.spread = 1000;
-            rp.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
-            character.SetWandering(true);
+            Func<Path> pathFunc = () =>
+            {
+                RandomPath rp = RandomPath.Construct(character.GetPosition(), 1000);
+                rp.spread = 1000;
+                rp.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
+                character.SetWandering(true);
+                return rp;
+            };
 
-            character.SetPath(rp);
+            character.SetPath(pathFunc);
             return true;
         }
     }
