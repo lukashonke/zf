@@ -13,6 +13,11 @@ using UnityEngine.Tilemaps;
 
 namespace Assets.Scenes.Scripts.Mono
 {
+    /// <summary>
+    /// links to other objects
+    /// holds all traps
+    /// some constants
+    /// </summary>
     public class Gamesystem : MonoBehaviour
     {
         public static Gamesystem Instance;
@@ -24,6 +29,7 @@ namespace Assets.Scenes.Scripts.Mono
         public ContextMenuManager ContextMenuManager;
         public GameobjectSelector GameobjectSelector;
         public MapEditor MapEditor;
+        public Gamestatus Status;
 
         public Tilemap StructuresTilemap;
         public Tilemap TrapsTilemap;
@@ -32,21 +38,23 @@ namespace Assets.Scenes.Scripts.Mono
         public GridInformation GridInformation;
 
         public ZombieTraversalProvider ZombieTraversalProvider;
+        public SoldierTraversalProvider SoldierTraversalProvider;
 
         public HashSet<Trap> Traps = new HashSet<Trap>();
         public Queue<QueueJob> Queue = new Queue<QueueJob>();
-        public List<Worker> FreeWorkers = new List<Worker>();
 
         public void Awake()
         {
             Instance = this;
 
             ZombieTraversalProvider = new ZombieTraversalProvider();
+            SoldierTraversalProvider = new SoldierTraversalProvider();
 
             GamespaceCanvas = GameObject.Find("GamespaceCanvas").GetComponent<GamespaceCanvas>();
             ContextMenuManager = GameObject.Find("ContextMenuManager").GetComponent<ContextMenuManager>();
             GameobjectSelector = GameObject.Find("GameobjectSelector").GetComponent<GameobjectSelector>();
             MapEditor = GameObject.Find("MapEditor").GetComponent<MapEditor>();
+            Status = GameObject.Find("Gamestatus").GetComponent<Gamestatus>();
 
             StructuresTilemap = GameObject.Find("Structures").GetComponent<Tilemap>();
             TrapsTilemap = GameObject.Find("Traps").GetComponent<Tilemap>();
@@ -97,17 +105,6 @@ namespace Assets.Scenes.Scripts.Mono
             yield return startObject.StartCoroutine(coroutine);
 
             hasWork = false;
-        }
-
-        public void RefreshTrapWorkers()
-        {
-            if (FreeWorkers.Any())
-            {
-                foreach (Worker freeWorker in FreeWorkers)
-                {
-                    freeWorker.RefreshWork();
-                }
-            }
         }
     }
 

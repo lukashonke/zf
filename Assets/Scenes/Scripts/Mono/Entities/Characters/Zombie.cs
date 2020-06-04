@@ -20,7 +20,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public float aiUpdateInterval = 0.5f;
         public float rampageUpdateInterval = 1f;
         public float visibilityRange = 5f;
-        public float aggressionReduceInterval = 2f;
+        public float aggressionReduceInterval = 3f;
 
         public float howMuchCloserPerTickToNotRampage = 0.25f;
         public float rampageCircleRadius = 9;
@@ -29,8 +29,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public float rampageThresholdSeconds = 15f;
 
         public bool isRampaging = false;
-
-        public List<ActionHistory> actionHistory = new List<ActionHistory>();
+        public float rampagePercent = 0f;
 
         public Zombie()
         {
@@ -55,20 +54,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             if (isRampaging)
             {
-                isRampaging = false;
-                actionHistory.Clear();
+                ResetRampage();
             }
         }
 
         public override void OnDealDamage(Entity targetEntity, int damage)
         {
             base.OnDealDamage(targetEntity, damage);
-
-            actionHistory.Add(new ActionHistory
-            {
-                Time = Time.time,
-                ActionType = ActionType.DealDamage
-            });
         }
 
         private void Initialize()
@@ -76,10 +68,15 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             Ai = new BaseAi(aggressionReduceInterval);
             Ai.Modules = new List<AiModule>();
             Ai.Modules.Add(new HateSeenEnemyModule(ref aiUpdateInterval, ref visibilityRange));
-            Ai.Modules.Add(new FollowMostHatedModule(ref aiUpdateInterval));
+            //Ai.Modules.Add(new FollowMostHatedModule(ref aiUpdateInterval));
+            Ai.Modules.Add(new AttackClosestModule(ref aiUpdateInterval, false, 
+                () => this.isRampaging // check if reachable only if rampaging to destroy nearby reachable wall
+                ));
+            Ai.Modules.Add(new FollowAttackTargetModule(ref aiUpdateInterval));
             Ai.Modules.Add(new MeleeAttackModule(ref aiUpdateInterval, ref meleeAttackInterval));
             Ai.Modules.Add(new ZombieRampageModule(ref rampageUpdateInterval, ref rampageThresholdSeconds, ref howMuchCloserPerTickToNotRampage, ref rampageCircleRadius, ref  minRampageAggroToAdd));
             Ai.Modules.Add(new Wander2Module(ref aiUpdateInterval));
+            //Ai.Modules.Add(new ModifyGraphNodesModule(ref aiUpdateInterval));
         }
 
         public override void FixedUpdate()
@@ -142,6 +139,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public override bool IsClaimingPath()
         {
             return true;
+        }
+
+        public void ResetRampage()
+        {
+            rampagePercent = 0f;
+            isRampaging = false;
+            Ai.ForgetRampageAttackTargets();
         }
     }
 }

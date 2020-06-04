@@ -5,15 +5,16 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
+using Assets.Scenes.Scripts.Util;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 {
     public class ZombieBait : Character
     {
-        //TODO udelat zombie bait, pak uzavrit kupu zombiku a otestovat jak se bude chovat rampage
-
         public float baitSendInterval = 5f;
+        public float baitSendIntervalRandom = 1f;
         public int aggroGenerated = 10;
 
         public bool generateHate = true;
@@ -31,15 +32,36 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
             while (isAlive)
             {
+                var node = Utils.GetNodeAtPos(GetPosition());
+                //var baitPos = GetPosition();
+
+                var aggroIfPathExists = aggroGenerated;
+                var aggroIfPathNotExists = (int) (aggroGenerated * 0.9f);
+
+                /*var zombiesWithDistance = Gamesystem.Instance.GameobjectSelector.zombies.Select(z => new
+                {
+                    Zombie = z,
+                    Dist = Utils.Dist(z.GetPosition(), baitPos)
+                });*/
+
+                //int order = 0;
+
                 foreach (Zombie zombie in Gamesystem.Instance.GameobjectSelector.zombies)
                 {
                     if (zombie.isAlive)
                     {
-                        zombie.AddAggression(this, aggroGenerated, aggroGenerated, aggroGenerated);
+                        if (Utils.PathExists(zombie.GetPosition(), node))
+                        {
+                            zombie.AddAggression(this, aggroIfPathExists, aggroIfPathExists, aggroIfPathExists);
+                        }
+                        else
+                        {
+                            zombie.AddAggression(this, aggroIfPathNotExists, aggroIfPathNotExists, aggroIfPathNotExists);
+                        }
                     }
                 }
 
-                yield return new WaitForSeconds(baitSendInterval);
+                yield return new WaitForSeconds(baitSendInterval + Random.Range(-baitSendIntervalRandom, baitSendIntervalRandom));
             }
         }
 

@@ -1,0 +1,39 @@
+﻿using System;
+using Assets.Scenes.Scripts.Mono.Entities.Characters;
+using UnityEngine;
+using Random = UnityEngine.Random;
+
+namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
+{
+    public class FollowAttackTargetModule : AiModule
+    {
+        public FollowAttackTargetModule(ref float updateInterval) : base(ref updateInterval)
+        {
+        }
+
+        public override void OnStart(Character character, BaseAi characterAi)
+        {
+        }
+
+        public override void OnUpdate(Character character, BaseAi characterAi)
+        {
+            var target = character.AttackTarget;
+            if (target != null)
+            {
+                var pos = target.GetBoundsPosition(character.GetPosition(), true);
+
+                //Debug.DrawLine(character.GetPosition(), pos, Color.magenta, 1f);
+                //Debug.DrawLine(character.GetPosition(), target.GetPosition(), Color.red, 1f);
+
+                character.SetMoveTarget(pos, false, Random.Range(0, 1f));
+            }
+            else // reset - nothing to hate
+            {
+                if (!character.wandering)
+                {
+                    character.SetMoveTarget(null);
+                }
+            }
+        }
+    }
+}

@@ -5,6 +5,7 @@ using Assets.Scenes.Scripts.Data.Ai.Modules.Other;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Zombie;
 using System.Collections.Generic;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Worker;
+using Assets.Scenes.Scripts.Data.Ai.Work;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using UnityEngine;
 
@@ -20,7 +21,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public float workDistance = 0.75f;
         public float reloadSpeed = 2f;
 
-        public Trap assignedTrap;
+        public IWork currentWork;
 
         public Worker()
         {
@@ -85,31 +86,42 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             //Gamesystem.Instance.GameobjectSelector.selectables.Remove(this);
         }
 
-        public void AssignTrap(Trap t)
+        public override void AssignWork(IWork work)
         {
-            if (assignedTrap != null)
+            if (currentWork != null)
             {
-                if(t == assignedTrap)
-                {
-                    return;
-                }
-
-                assignedTrap.assignedWorkers.Remove(this);
-                assignedTrap = null;
+                currentWork.Release(this);
+                currentWork = null;
             }
 
-            if (t != null)
+            if (work != null)
             {
-                assignedTrap = t;
-                t.assignedWorkers.Add(this);
+                currentWork = work;
+                currentWork.Assign(this);
             }
+        }
+
+        public override void ResetWork()
+        {
+            if (currentWork != null)
+            {
+                currentWork.Release(this);
+                currentWork = null;
+            }
+        }
+
+        public T GetWork<T>() where T : IWork
+        {
+            if (currentWork == null) return default(T);
+
+            return currentWork is T ? (T) currentWork : default(T);
         }
 
         public override void RefreshWork()
         {
             base.RefreshWork();
 
-            Ai.SetModuleActivated(this, typeof(FindWorkModule), true);
+            ResetWork();
         }
 
         public void AnimationEvent(int eventId)

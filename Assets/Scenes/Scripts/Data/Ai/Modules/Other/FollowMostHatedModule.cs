@@ -20,7 +20,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombie
             var hated = characterAi.GetMostHatedEntity().Key;
             if (hated != null)
             {
-                var pos = hated.GetBoundsPosition(character.GetPosition());
+                var pos = hated.GetBoundsPosition(character.GetPosition(), true);
                 character.SetMoveTarget(pos, false, Random.Range(0, 1f));
 
                 if (setAsAttackTarget)

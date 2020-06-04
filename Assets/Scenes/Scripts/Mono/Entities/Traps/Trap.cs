@@ -68,7 +68,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
                 triggerParent.RefreshScale();
             }
 
-            Gamesystem.Instance.RefreshTrapWorkers();
+            Gamestatus.Instance.RefreshTrapWorkers();
         }
 
         public override void OnCollisionEnter2D(Collision2D collision)

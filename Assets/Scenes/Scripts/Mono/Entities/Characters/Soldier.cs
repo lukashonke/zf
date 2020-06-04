@@ -53,7 +53,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             Ai.Modules = new List<AiModule>();
             Ai.Modules.Add(new HateSeenEnemyModule(ref aiUpdateInterval, ref visibilityRange));
             //Ai.Modules.Add(new AttackMostHatedModule(ref aiUpdateInterval));
-            Ai.Modules.Add(new AttackClosestModule(ref aiUpdateInterval));
+            Ai.Modules.Add(new AttackClosestModule(ref aiUpdateInterval, true, () => true));
             Ai.Modules.Add(new FireAttackModule(ref aiUpdateInterval, ref shootInterval));
             Ai.Modules.Add(new KeepRotationAtAttackTargetModule(ref aiUpdateInterval));
             Ai.Modules.Add(new ReloadWhenIdleModule(ref aiUpdateInterval));

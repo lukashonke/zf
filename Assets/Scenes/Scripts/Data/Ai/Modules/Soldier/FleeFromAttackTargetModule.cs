@@ -74,6 +74,11 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules
 
         private bool CanChangeStatus(Player player, BaseAi characterAi)
         {
+            if (player.status == SoldierStatus.FastRetreat || player.status == SoldierStatus.Retreat || player.status == SoldierStatus.None)
+            {
+                return true;
+            }
+
             if (nextStatusChange < Time.time)
             {
                 return true;
@@ -112,6 +117,16 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules
             nextPathRecalc = 0;
         }
 
+        private float GetRetreatDistance(Player player)
+        {
+            /*if (player.status == SoldierStatus.FastRetreat)
+            {
+                return retreatDistance * 2;
+            }*/
+
+            return retreatDistance;
+        }
+
         public override void OnUpdate(Character character, BaseAi characterAi)
         {
             var player = (Player) character;
@@ -121,29 +136,40 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules
                 if (CanChangeStatus(player, characterAi))
                 {
                     var dist = Utils.DistSqr(character.GetPosition(), character.AttackTarget.GetPosition());
-                    if (dist > retreatDistance)
+                    if (dist > GetRetreatDistance(player))
                     {
-                        SetStatus(player, characterAi, SoldierStatus.None);
+                        if (player.status == SoldierStatus.FastRetreat)
+                        {
+                            SetStatus(player, characterAi, SoldierStatus.Retreat);
+                        }
+                        else
+                        {
+                            SetStatus(player, characterAi, SoldierStatus.None);
+                        }
+
                         return;
                     }
 
                     if (dist < fastRetreatDistance) // too close - panic run away
                     {
-                        if (CalcDoPanic(player, characterAi))
+                        if (player.status != SoldierStatus.Panic && CalcDoPanic(player, characterAi))
                         {
                             //TODO chance ze jen ztuhne a stoji na miste
                             SetStatus(player, characterAi, SoldierStatus.Panic);
                             Gamesystem.Instance.GamespaceCanvas.AddMessage(player.GetPosition(), "nato seru sori", 1f);
                         }
-                        else if(CalcDoFastRetreat(player, characterAi))
+                        else if(player.status != SoldierStatus.FastRetreat && CalcDoFastRetreat(player, characterAi))
                         {
                             SetStatus(player, characterAi, SoldierStatus.FastRetreat);
                             Gamesystem.Instance.GamespaceCanvas.AddMessage(player.GetPosition(), "ustup jaksvin", 1f);
                         }
                     }
-                    else // not close enought, but retreat slowly
+                    else  // not close enought, but retreat slowly
                     {
-                        SetStatus(player, characterAi, SoldierStatus.Retreat);
+                        if (player.status != SoldierStatus.FastRetreat && player.status != SoldierStatus.Retreat)
+                        {
+                            SetStatus(player, characterAi, SoldierStatus.Retreat);
+                        }
                     }
                 }
 
@@ -152,13 +178,13 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules
                     if (nextPathRecalc < Time.time)
                     {
                         int strength = 1000;
-                        if(player.status == SoldierStatus.Panic) strength = 10000;
+                        if(player.status == SoldierStatus.Panic) strength = 6000;
                         if(player.status == SoldierStatus.FastRetreat) strength = 6000;
-                        if(player.status == SoldierStatus.Retreat) strength = 6000;
+                        if(player.status == SoldierStatus.Retreat) strength = 3500;
 
                         var start = character.GetPosition();
-                        var targets = characterAi.AggressionPoints.Select(s => s.Key);
-                        var vectors = targets.Select(t => (start - (t.GetPosition()))).ToList();
+                        var targets = characterAi.AggressionPoints.Select(s => s.Key).Where(s => s != null);
+                        var vectors = targets.Select(t => start - t.GetPosition()).Select(v => v * (1/v.sqrMagnitude)).ToList();
 
                         Vector3 finalVector = vectors[0];
 
@@ -174,7 +200,9 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules
                             FleePath path = FleePath.Construct(character.GetPosition(), finalVector, strength);
                             path.aimStrength = 1;
                             path.spread = 1000;
-                            path.aim = start + finalVector;
+
+                            path.aim = (finalVector.normalized * 100);
+
                             nextPathRecalc = Time.time + pathRecalcInterval;
                             return path;
                         };

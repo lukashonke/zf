@@ -21,6 +21,8 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombie
         private float rampageDistRandomizer = 1f;
 
         private float noActionDuration;
+        private float rampageStatusPercent;
+        private float rampageDecreaseRatePerUpdate = 0.1f;
 
         private bool canStartRampage;
         private Vector3? savedTargetPosition;
@@ -44,6 +46,18 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombie
             savedDistance = null;
             savedTime = 0f;
             canStartRampage = false;
+            rampageStatusPercent = 0f;
+        }
+
+        private void UpdateZombieRampageStatus(Mono.Entities.Characters.Zombie zombie)
+        {
+            zombie.rampagePercent = rampageStatusPercent;
+            zombie.GetComponent<SpriteRenderer>().color = new Color(1-zombie.rampagePercent, 1, 1-zombie.rampagePercent);
+
+            if (zombie.rampagePercent == 0)
+            {
+                zombie.ResetRampage();
+            }
         }
 
         public override void OnAttack(Character character, BaseAi characterAi, Entity target, int damage)
@@ -51,15 +65,22 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombie
             base.OnAttack(character, characterAi, target, damage);
 
             //TODO call this from AI
+        }
 
-            ResetRampage();
+        public override void OnKill(Character character, BaseAi characterAi, Entity target)
+        {
+            base.OnKill(character, characterAi, target);
         }
 
         public override void OnUpdate(Character character, BaseAi characterAi)
         {
-            var zombie = character as Mono.Entities.Characters.Zombie;
-            if (zombie == null)
+            var zombie = (Mono.Entities.Characters.Zombie) character;
+
+            // rampage was reset by something externally
+            if (rampageStatusPercent > 0 && zombie.rampagePercent == 0)
             {
+                ResetRampage();
+                UpdateZombieRampageStatus((Mono.Entities.Characters.Zombie)character);
                 return;
             }
 
@@ -75,18 +96,18 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombie
                     {
                         // moved closer - no rampaging
                         noActionDuration = 0f;
+                        rampageStatusPercent = Math.Max(0f, rampageStatusPercent - rampageDecreaseRatePerUpdate);
                     }
                     else
                     {
                         noActionDuration += Time.time - savedTime;
+                        rampageStatusPercent = Math.Min(1f, noActionDuration / rampageThresholdSeconds);
                     }
+
+                    UpdateZombieRampageStatus(zombie);
                 }
 
-                var percentRampage = (noActionDuration / rampageThresholdSeconds);
-                
-                if (zombie.isRampaging) percentRampage = 1;
-
-                zombie.GetComponent<SpriteRenderer>().color = new Color(1-percentRampage, 1, 1-percentRampage);
+                Debug.Log(rampageStatusPercent);
 
                 var currentDistance = Utils.DistSqr(zombie.GetPosition(), character.AttackTarget.GetPosition());
 
@@ -105,6 +126,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombie
                 {
                     // lost attack target
                     ResetRampage();
+                    UpdateZombieRampageStatus(zombie);
                 }
             }
 
@@ -123,6 +145,8 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombie
 
             zombie.isRampaging = true;
 
+            zombie.rampagePercent = 100;
+
             var linecasts = Utils.LinecastAll(zombie.GetPosition(), zombie.AttackTarget.GetPosition(), false).Select(c => new PotentialTarget(c.transform.gameObject, c.collider, c.distance * c.distance, rampageDistRandomizer, c.transform.gameObject.GetEntity()?.attackers.Count ?? 0));
 
             var areaCasts = Utils.OverlapCircleAll(zombie.GetPosition(), rampageCircleRadius, false).Select(c =>
@@ -130,16 +154,17 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombie
 
             var potentialTargets = linecasts.Union(areaCasts).OrderByDescending(c => c.attackPriority).ThenBy(c => c.currentAttackers).ThenBy(c => c.distance).ToArray();
 
-            var foundTarget = FindRampageTarget(potentialTargets, zombie, characterAi);
+            var foundTarget = FindRampageTarget(potentialTargets, zombie, characterAi, true, true);
 
             // found no target in direct LoS, check for around targets
             if (!foundTarget)
             {
                 // further scanning?
+                FindRampageTarget(potentialTargets, zombie, characterAi, false, true);
             }
         }
 
-        private bool FindRampageTarget(PotentialTarget[] casts, Mono.Entities.Characters.Zombie zombie, BaseAi characterAi)
+        private bool FindRampageTarget(PotentialTarget[] casts, Mono.Entities.Characters.Zombie zombie, BaseAi characterAi, bool onlySeen, bool onlyIfCanReachByFoot)
         {
             foreach (var cast in casts)
             {
@@ -147,34 +172,37 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombie
                 var entity = cast.collider.gameObject.GetEntity();
                 if (entity == null) continue;
 
-
-                if (Utils.CanSeeExcept(zombie.gameObject, entity.gameObject))
-                {
+                /*if (Utils.CanSeeExcept(zombie.gameObject, entity.gameObject))
+                { // debug
                     entity.gameObject.GetComponent<SpriteRenderer>().color = Color.yellow;
-                }
+                }*/
             }
+
+            var zombiePos = zombie.GetPosition();
 
             foreach (PotentialTarget cast in casts)
             {
                 if (cast.collider.gameObject == zombie.gameObject) continue;
 
-                var entity = cast.collider.gameObject.GetEntity();
-                if (entity == null) continue;
+                var potentialTargetEntity = cast.collider.gameObject.GetEntity();
+                if (potentialTargetEntity == null) continue;
 
-                if (!entity.IsFriendly(zombie) // cant attack friendly
-                    && entity != zombie.AttackTarget // cant rampage attack actual target
-                    && Utils.CanSeeExcept(zombie.gameObject, entity.gameObject) // dont have to see it // TODO bug utoci i na zdi ZA zdí
+                if (!potentialTargetEntity.IsFriendly(zombie) // cant attack friendly
+                    && potentialTargetEntity != zombie.AttackTarget // cant rampage attack actual target
+                    && (!onlySeen || Utils.CanSeeExcept(zombie.gameObject, potentialTargetEntity.gameObject)) // dont have to see it
+                    && (!onlyIfCanReachByFoot || Utils.CanReachTileFromSide(zombiePos, potentialTargetEntity.GetPosition()))
                     )  // must see the target
                 {
                     Gamesystem.Instance.GamespaceCanvas.AddMessage(zombie.GetPosition(), "Aaaaaa!!", 1f);
 
-                    entity.GetComponent<SpriteRenderer>().color = Color.gray;
+                    potentialTargetEntity.GetComponent<SpriteRenderer>().color = Color.gray;
 
                     var mostHated = characterAi.GetMostHatedEntity();
 
                     int aggroToAdd = Math.Max(minRampageAggroToAdd, mostHated.Key != null ? mostHated.Value * 2 : 30);
 
-                    characterAi.AddAggression(entity, aggroToAdd, aggroToAdd);
+                    characterAi.AddRampageAttackTarget(potentialTargetEntity);
+                    characterAi.AddAggression(potentialTargetEntity, aggroToAdd, aggroToAdd);
 
                     return true;
                 }

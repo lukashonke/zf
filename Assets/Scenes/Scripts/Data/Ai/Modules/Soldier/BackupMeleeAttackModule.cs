@@ -31,7 +31,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombie
         {
             var player = (Player) character;
 
-            if (player.isCurrentlyAttacking || player.status == SoldierStatus.Panic || player.status == SoldierStatus.FastRetreat)
+            if (player.isCurrentlyAttacking || player.status == SoldierStatus.Panic)
             {
                 return;
             }

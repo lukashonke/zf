@@ -18,6 +18,8 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
         public int firstAggressionAddPerTick = 1000;
         public int aggressionAddPerTick = 1;
 
+        public bool breakRampageModule = true;
+
         //public bool onlyInFrontOfEnemy = false; // TODO program using CircleCast in front of character
 
         public HateSeenEnemyModule(ref float updateInterval, ref float visibilityRange) : base(ref updateInterval)
@@ -58,6 +60,11 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
                 }
 
                 characterAi.AddAggression(targetEntity, aggressionAddPerTick, firstAggressionAddPerTick);
+
+                if (breakRampageModule && character is Mono.Entities.Characters.Zombie zombie)
+                {
+                    zombie.ResetRampage();
+                }
             }
         }
     }

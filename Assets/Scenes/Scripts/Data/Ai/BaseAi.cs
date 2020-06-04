@@ -5,6 +5,7 @@ using System.Linq;
 using Assets.Scenes.Scripts.Data.Ai.Modules;
 using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
+using Assets.Scenes.Scripts.Util;
 using MEC;
 using UnityEngine;
 
@@ -15,10 +16,13 @@ namespace Assets.Scenes.Scripts.Data.Ai
     {
         public List<AiModule> Modules;
         public float aggressionReduceInterval;
+        public int aggressionReduceAmmount = 1;
+        public int aggressionReduceAmmountWhenNoPath = 2;
 
         private bool coroutinesStarted = false;
 
         public Dictionary<Entity, int> AggressionPoints = new Dictionary<Entity, int>();
+        public List<Entity> rampageAttackTargets;
 
         public BaseAi(float aggressionReduceInterval)
         {
@@ -63,9 +67,22 @@ namespace Assets.Scenes.Scripts.Data.Ai
         {
             while (character.isAlive)
             {
-                module.OnUpdate(character, this);
-
                 yield return new WaitForSeconds(interval);
+
+                module.OnUpdate(character, this);
+            }
+        }
+
+        private IEnumerator UpdateModuleCoroutine(List<AiModule> modules, float interval, Character character)
+        {
+            while (character.isAlive)
+            {
+                yield return new WaitForSeconds(interval);
+
+                foreach (AiModule module in modules)
+                {
+                    module.OnUpdate(character, this);
+                }
             }
         }
 
@@ -75,9 +92,18 @@ namespace Assets.Scenes.Scripts.Data.Ai
             {
                 coroutinesStarted = true;
 
-                foreach (AiModule module in Modules)
+                foreach (var kp in Modules.GroupBy(m => m.updateInterval))
                 {
-                    character.StartCoroutine(UpdateModuleCoroutine(module, module.updateInterval, character));
+                    var interval = kp.Key;
+
+                    if (kp.Count() == 1)
+                    {
+                        character.StartCoroutine(UpdateModuleCoroutine(kp.First(), interval, character));
+                    }
+                    else
+                    {
+                        character.StartCoroutine(UpdateModuleCoroutine(kp.ToList(), interval, character));
+                    }
                 }
             }
         }
@@ -95,6 +121,34 @@ namespace Assets.Scenes.Scripts.Data.Ai
             foreach (var module in Modules)
             {
                 module.OnAttack(character, this, target, damage);
+            }
+        }
+
+        public void OnKill(Character character, Entity target)
+        {
+            foreach (var module in Modules)
+            {
+                module.OnKill(character, this, target);
+            }
+        }
+
+        public void AddRampageAttackTarget(Entity target)
+        {
+            if (rampageAttackTargets == null)
+            {
+                rampageAttackTargets = new List<Entity>();
+            }
+
+            rampageAttackTargets.Add(target);
+        }
+
+        public void ForgetRampageAttackTargets()
+        {
+            if (rampageAttackTargets == null) return;
+
+            foreach (Entity target in rampageAttackTargets)
+            {
+                ResetAggression(target);
             }
         }
 
@@ -146,17 +200,30 @@ namespace Assets.Scenes.Scripts.Data.Ai
             AggressionPoints.Remove(entity);
         }
 
-        private void ReduceAggressions()
+        private void ReduceAggressions(Character character)
         {
+            var node = Utils.GetNodeAtPos(character.GetPosition());
+
             foreach (Entity entity in AggressionPoints.Keys.ToArray())
             {
-                if (!entity.isAlive)
+                if (rampageAttackTargets != null && rampageAttackTargets.Contains(entity))
+                    continue;
+
+                if (entity == null || !entity.isAlive)
                 {
                     AggressionPoints.Remove(entity);
                 }
                 else
                 {
-                    AggressionPoints[entity] -= 0;
+                    if (Utils.PathExists(entity.GetPosition(), node))
+                    {
+                        AggressionPoints[entity] -= aggressionReduceAmmount;
+                    }
+                    else
+                    {
+                        AggressionPoints[entity] -= aggressionReduceAmmountWhenNoPath;
+                    }
+                    
                     if (AggressionPoints[entity] <= 0)
                     {
                         AggressionPoints.Remove(entity);
@@ -169,7 +236,7 @@ namespace Assets.Scenes.Scripts.Data.Ai
         {
             while (character.isAlive)
             {
-                ReduceAggressions();
+                ReduceAggressions(character);
 
                 yield return new WaitForSeconds(aggressionReduceInterval);
             }

@@ -1,18 +1,23 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using Assets.Scenes.Scripts.Mono;
 using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Util;
+using Pathfinding;
 using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 {
     public class AttackClosestModule : AiModule
     {
-        public bool onlyVisible = true;
+        public bool distanceCheck;
+        public Func<bool> checkIfReachableFunc;
 
-        public AttackClosestModule(ref float updateInterval) : base(ref updateInterval)
+        public AttackClosestModule(ref float updateInterval, bool distanceCheck, Func<bool> checkIfReachableFunc) : base(ref updateInterval)
         {
+            this.distanceCheck = distanceCheck;
+            this.checkIfReachableFunc = checkIfReachableFunc;
         }
 
         public override void OnStart(Character character, BaseAi characterAi)
@@ -22,7 +27,6 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
         public override void OnUpdate(Character character, BaseAi characterAi)
         {
             bool attacking = false;
-            int order = 0;
 
             foreach (Entity e in characterAi.AggressionPoints.Select(v => v.Key).Where(e => !e.isAlive).ToArray())
             {
@@ -41,13 +45,27 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
                     break;
                 }
 
-                if (Utils.DistSqr(character.GetPosition(), hated.GetPosition()) < character.primaryAttackDistance && Utils.CanSee(character.GetPosition(), hated.GetPosition()))
+                if (checkIfReachableFunc() && !Utils.PathExists(character.GetPosition(), hated.GetPosition()))
                 {
-                    if (hated != character.AttackTarget)
-                    {
-                        Gamesystem.Instance.GamespaceCanvas.AddMessage(character.GetPosition(), "Ou shit", 1f);
-                    }
+                    continue;
+                }
 
+                if (distanceCheck)
+                {
+                    if (Utils.DistSqr(character.GetPosition(), hated.GetPosition()) < character.primaryAttackDistance && Utils.CanSee(character.GetPosition(), hated.GetPosition()))
+                    {
+                        if (character.AttackTarget == null)
+                        {
+                            // new target
+                            Gamesystem.Instance.GamespaceCanvas.AddMessage(character.GetPosition(), "Ou shit", 1f);
+                        }
+
+                        character.SetAttackTarget(hated);
+                        attacking = true;
+                    }
+                }
+                else
+                {
                     character.SetAttackTarget(hated);
                     attacking = true;
                 }

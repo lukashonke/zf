@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Assets.Scenes.Scripts.Data.Ai.Work;
 using Assets.Scenes.Scripts.Mono;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Util;
@@ -14,8 +15,6 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
 {
     public class ReloadTrapModule : AiModule
     {
-        private bool activated = false;
-
         private bool isReloading = false;
 
         public ReloadTrapModule(ref float updateInterval) : base(ref updateInterval)
@@ -29,78 +28,79 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
 
         public override void Activate(Character character, BaseAi characterAi, bool activate)
         {
-            base.Activate(character, characterAi, activated);
-
-            if (activate)
-            {
-
-            }
-
-            activated = activate;
+            base.Activate(character, characterAi, activate);
         }
 
         private IEnumerator Reload(Mono.Entities.Characters.Worker worker, Mono.Entities.Traps.Trap trap)
         {
+            ReloadTrapWork reloadTrapWork = worker.GetWork<ReloadTrapWork>();
+            if (reloadTrapWork == null)
+            {
+                yield break;
+            }
+
             isReloading = true;
 
             Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "reloading", 1f);
 
             yield return new WaitForSeconds(worker.reloadSpeed);
 
-            if (Utils.DistSqr(worker.GetPosition(), trap.GetBoundsPosition(worker.GetPosition())) < worker.workDistance)
-            {
-                worker.assignedTrap.Reload(true);
-            }
+            reloadTrapWork = worker.GetWork<ReloadTrapWork>();
 
-            isReloading = false;
+            if (reloadTrapWork != null)
+            {
+                if (Utils.DistSqr(worker.GetPosition(), trap.GetBoundsPosition(worker.GetPosition())) < worker.workDistance)
+                {
+                    reloadTrapWork.assignedTrap.Reload(true);
+                }
+
+                isReloading = false;
+            }
         }
 
         public override void OnUpdate(Character character, BaseAi characterAi)
         {
-            //TODO when cant find move target, reset it
-
-            if (activated && character.AttackTarget == null && !isReloading)
+            var worker = character as Mono.Entities.Characters.Worker;
+            ReloadTrapWork reloadTrapWork = worker.GetWork<ReloadTrapWork>();
+            if (reloadTrapWork != null && character.AttackTarget == null && !isReloading)
             {
-                var worker = character as Mono.Entities.Characters.Worker;
-                if (worker == null)
+                if (reloadTrapWork.assignedTrap == null || !reloadTrapWork.assignedTrap.isAlive)
                 {
-                    throw new Exception("null worker");
-                }
-
-                if (worker.assignedTrap == null || !worker.assignedTrap.isAlive)
-                {
-                    activated = false;
-                    characterAi.SetModuleActivated(character, typeof(FindWorkModule), true);
+                    worker.ResetWork();
                     return;
                 }
 
-                if (Utils.DistSqr(worker.GetPosition(), worker.assignedTrap.GetBoundsPosition(worker.GetPosition())) < worker.workDistance)
+                if (Utils.DistSqr(worker.GetPosition(), reloadTrapWork.assignedTrap.GetBoundsPosition(worker.GetPosition())) < worker.workDistance)
                 {
-                    if (worker.assignedTrap.CanReload())
+                    if (reloadTrapWork.assignedTrap.CanReload())
                     {
-                        worker.StartCoroutine(Reload(worker, worker.assignedTrap));
+                        worker.StartCoroutine(Reload(worker, reloadTrapWork.assignedTrap));
                     }
                 }
                 else // go closer
                 {
                     if (!character.HasMoveTarget())
                     {
-                        var pos = worker.assignedTrap.GetWorkerAccessPointWorldPos();
+                        var pos = reloadTrapWork.assignedTrap.GetWorkerAccessPointWorldPos();
 
-                        if (pos.HasValue)
+                        if (pos.HasValue && Utils.PathExists(worker.GetPosition(), pos.Value))
                         {
-                            Debug.DrawLine(character.GetPosition(), pos.Value, Color.cyan, 1f);
-                            worker.SetMoveTarget(pos);
+                            //Debug.DrawLine(character.GetPosition(), pos.Value, Color.cyan, 1f);
+                            worker.SetMoveTarget(pos, false, null, () => PathNotAccessibleAction(character, characterAi), true);
                         }
                         else
                         {
                             Debug.LogWarning("no access point to assigned trap. Refresh");
-                            characterAi.SetModuleActivated(character, typeof(FindWorkModule), true);
-                            activated = false;
+                            worker.ResetWork();
                         }
                     }
                 }
             }
+        }
+
+        private void PathNotAccessibleAction(Character character, BaseAi characterAi)
+        {
+            character.ResetWork();
         }
     }
 }

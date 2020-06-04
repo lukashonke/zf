@@ -83,12 +83,6 @@ namespace Assets.Scenes.Scripts.Util
             }
         }
 
-        public static bool PathExists(Vector3 from, Vector3 to)
-        {
-            // TODO
-            return true;
-        }
-
         public static Vector3 PathToTile(Vector3Int posInt, Tilemap tilemap)
         {
             var pos = tilemap.CellToWorld(posInt);
@@ -96,9 +90,15 @@ namespace Assets.Scenes.Scripts.Util
             var cellSize = tilemap.layoutGrid.cellSize / 2f;
 
             pos += cellSize;
-            //TODO path to the middle of the tile
 
             return pos;
+        }
+
+        public static Vector3Int PositionToTilePos(Vector3 pos, Tilemap tilemap)
+        {
+            var posInt = tilemap.WorldToCell(pos);
+
+            return posInt;
         }
     }
 }

@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using Assets.Scenes.Scripts.Data.Ai.Work;
 using Assets.Scenes.Scripts.Mono;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Util;
@@ -16,7 +17,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
 {
     public class FindWorkModule : AiModule
     {
-        private bool workFound = false;
+        private bool workEnqueued = false;
 
         public FindWorkModule(ref float updateInterval) : base(ref updateInterval)
         {
@@ -30,26 +31,20 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
         public override void Activate(Character character, BaseAi characterAi, bool activated)
         {
             base.Activate(character, characterAi, activated);
-
-            if (activated)
-            {
-                workFound = false;
-            }
         }
 
         public override void OnUpdate(Character character, BaseAi characterAi)
         {
-            if (!workFound && character.AttackTarget == null)
+            if (((Mono.Entities.Characters.Worker)character).currentWork == null && !workEnqueued && character.AttackTarget == null)
             {
-                workFound = true;
+                workEnqueued = true;
 
+                // queue coroutine on background
                 Gamesystem.Instance.Queue.Enqueue(new QueueJob
                 {
                     Owner = character,
                     Coroutine = FindWork(character, characterAi)
                 });
-
-                //character.StartCoroutine();
             }
         }
 
@@ -57,6 +52,8 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
         {
             if (character is Mono.Entities.Characters.Worker worker)
             {
+                var position = character.GetPosition();
+                
                 var availableTraps = Gamesystem.Instance.Traps;
 
                 Mono.Entities.Traps.Trap foundTrap = null;
@@ -69,7 +66,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
                     {
                         Trap = t,
                         Path = t.GetWorkerAccessPointWorldPos()
-                    }).Where(t => t.Path.HasValue).ToArray();
+                    }).Where(t => t.Path.HasValue).Where(t => Utils.PathExists(position, t.Path.Value)).ToArray();
 
                     if (possibleTraps.Length == 0)
                     {
@@ -79,7 +76,8 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
                     Vector3[] possibleTrapPositions = possibleTraps.Select(pt => pt.Path.Value).ToArray();
 
                     // create path
-                    var mp = MultiTargetPath.Construct(worker.GetPosition(), possibleTrapPositions, null, null);
+                    var mp = MultiTargetPath.Construct(position, possibleTrapPositions, null, null);
+
                     mp.pathsForAll = true;
                     AstarPath.StartPath(mp);
                     yield return character.StartCoroutine(mp.WaitForPath());
@@ -96,20 +94,20 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
 
                 if (foundTrap != null)
                 {
-                    worker.AssignTrap(foundTrap);
-                    characterAi.SetModuleActivated(character, typeof(ReloadTrapModule), true);
-                    Gamesystem.Instance.FreeWorkers.Remove(worker);
+                    worker.AssignWork(new ReloadTrapWork(foundTrap));
+                    Gamestatus.Instance.FreeWorkers.Remove(worker);
                 }
                 else
                 {
                     // no trap to work on found
-                    characterAi.SetModuleActivated(character, typeof(ReloadTrapModule), false);
-                    workFound = false;
-                    Gamesystem.Instance.FreeWorkers.Add(worker);
+                    Gamestatus.Instance.FreeWorkers.Add(worker);
                 }
+
+                workEnqueued = false;
             }
             else
             {
+                workEnqueued = false;
                 throw new Exception("null worker");
             }
         }

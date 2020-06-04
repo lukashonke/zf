@@ -131,6 +131,13 @@ namespace Pathfinding {
             return claimed.ContainsKey(obj);
         }
 
+        public bool hasZombie;
+
+        public void SetHasZombie(bool val)
+        {
+            hasZombie = val;
+        }
+
 		/// <summary>
 		/// Work in progress for a feature that required info about which nodes were at the border of the graph.
 		/// Note: This property is not functional at the moment.

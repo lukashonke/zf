@@ -40,5 +40,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 RecalculateMovementSpeed();
             }
         }
+
+        public override bool IsClaimingPath()
+        {
+            return true;
+        }
     }
 }

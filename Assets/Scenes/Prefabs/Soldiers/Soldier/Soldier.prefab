@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 859874379}
   - component: {fileID: 1814384862}
   - component: {fileID: 755104907256601045}
+  - component: {fileID: 1435209577}
   m_Layer: 11
   m_Name: Soldier
   m_TagString: Untagged
@@ -134,7 +135,8 @@ MonoBehaviour:
   animator: {fileID: 7742578782498104343}
   aiPath: {fileID: 0}
   aiPathLerp: {fileID: 0}
-  zombiePath: {fileID: 755104907256601045}
+  zombiePath: {fileID: 0}
+  zombiePath2: {fileID: 1435209577}
   bloodPrefabs:
   - {fileID: 100000, guid: 358b75ea5451cf143ab19029a189097d, type: 3}
   - {fileID: 100000, guid: cfc7596704bbd7f489156fcd4c05c7e9, type: 3}
@@ -153,10 +155,12 @@ MonoBehaviour:
   meleeDistance: 0.75
   isCurrentlyAttacking: 0
   meleeDamage: 5
-  seekPathPeriod: 0.5
+  minSeekPathPeriod: 0.3
+  maxSeekPathPeriod: 1.5
   rotationSpeed: 10
   canDealCorpseDamage: 0
   isMeleeAttacking: 0
+  wandering: 0
   primaryCriticalHitChance: 100
   primaryCriticalDamageMultiplier: 10
   meleeCriticalHitChance: 750
@@ -329,7 +333,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7742578782498104342}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0e3b6dace59d77f4b8af61e0e57d5161, type: 3}
   m_Name: 
@@ -352,3 +356,21 @@ MonoBehaviour:
   slowWhenNotFacingTarget: 0
   whenCloseToDestination: 0
   constrainInsideGraph: 1
+--- !u!114 &1435209577
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7742578782498104342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41a6c6c2d7b271e4cb88308f5f10bfbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxSpeed: 1
+  endReachedDistance: 0.04
+  pickNextWaypointDist: 0.036
+  enableRotation: 1
+  canMove: 1
+  constrainInsideGraph: 0

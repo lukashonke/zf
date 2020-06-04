@@ -42,6 +42,11 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules
 
         }
 
+        public virtual void OnKill(Character character, BaseAi characterAi, Entity target)
+        {
+
+        }
+
         public virtual void OnDestinationReached(Character character)
         {
 

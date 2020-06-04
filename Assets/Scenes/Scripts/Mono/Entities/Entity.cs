@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Util;
@@ -32,8 +34,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
         public virtual void Awake()
         {
-            collider = GetComponent<Collider2D>();
+            collider = GetComponents<Collider2D>().SingleOrDefault(t => t.isTrigger);
             rb = GetComponent<Rigidbody2D>();
+
+            if (collider == null)
+            {
+                collider = GetComponent<Collider2D>();
+            }
         }
 
         // Start is called before the first frame update
@@ -65,17 +72,34 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         {
             if (rb != null) return this.rb.position;
 
-            return this.transform.position;
+            try
+            {
+                return this.transform.position;
+            }
+            catch (Exception e)
+            {
+                // happens sometimes for 1 frame when object forcefully deleted
+                return Vector3.zero;
+            }
         }
 
         //TODO use this
-        public Vector3 GetBoundsPosition(Vector2 from)
+        public Vector3 GetBoundsPosition(Vector2 from, bool extendedCollider=false)
         {
             if (collider == null) return GetPosition();
 
-            //Debug.DrawRay(collider.ClosestPoint(from), from - collider.ClosestPoint(from));
-
-            return collider.ClosestPoint(from);
+            if (extendedCollider)
+            {
+                //TODO jen jeden rozmer *1.25f - podle toho kdo je soused
+                Bounds b = new Bounds(GetPosition(), this.transform.localScale * 1.25f); // TODO cache bounds in structure
+                var p = b.ClosestPoint(from);
+                var pp = new Vector2(p.x, p.y);
+                return pp;
+            }
+            else
+            {
+                return collider.ClosestPoint(from);
+            }
         }
 
         public virtual void OnCollisionEnter2D(Collision2D collision)

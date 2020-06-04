@@ -571,11 +571,6 @@ namespace Pathfinding {
 
         public GameObject claimedObject = null;
 
-        public void SetClaimedObject(GameObject obj)
-        {
-            claimedObject = obj;
-        }
-
 		/// <summary>
 		/// True if the path has been released with a non-silent call yet.
 		///

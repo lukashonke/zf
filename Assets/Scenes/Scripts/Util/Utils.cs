@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Linq;
+using Assets.Scenes.Scripts.Mono;
+using Pathfinding;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -165,6 +167,47 @@ namespace Assets.Scenes.Scripts.Util
             Debug.LogWarning("couldnt find a position that doesnt go into walls!");
 
             return pos;
+        }
+
+        public static bool PathExists(Vector3 a, Vector3 b)
+        {
+            GraphNode node1 = AstarPath.active.GetNearest(a, NNConstraint.Default).node;
+            GraphNode node2 = AstarPath.active.GetNearest(b, NNConstraint.Default).node;
+
+            return PathUtilities.IsPathPossible(node1, node2);
+        }
+
+        public static GraphNode GetNodeAtPos(Vector3 a)
+        {
+            return AstarPath.active.GetNearest(a, NNConstraint.Default).node;
+        }
+
+        public static bool PathExists(Vector3 a, GraphNode targetNode)
+        {
+            GraphNode node1 = AstarPath.active.GetNearest(a, NNConstraint.Default).node;
+
+            return PathUtilities.IsPathPossible(node1, targetNode);
+        }
+
+        public static bool CanReachTileFromSide(Vector3 from, Vector3 target)
+        {
+            var fromNode = GetNodeAtPos(from);
+            if (PathExists(target, fromNode))
+            {
+                return true;
+            }
+
+            var targetTilePos = TilemapUtils.PositionToTilePos(target, Gamesystem.Instance.GroundTilemap);
+
+            var possibleTiles = new Vector3Int[]
+            {
+                new Vector3Int(targetTilePos.x + 1, targetTilePos.y, targetTilePos.z),
+                new Vector3Int(targetTilePos.x - 1, targetTilePos.y, targetTilePos.z),
+                new Vector3Int(targetTilePos.x, targetTilePos.y + 1, targetTilePos.z),
+                new Vector3Int(targetTilePos.x, targetTilePos.y - 1, targetTilePos.z)
+            };
+
+            return possibleTiles.Any(t => PathExists(TilemapUtils.PathToTile(t, Gamesystem.Instance.GroundTilemap), fromNode));
         }
     }
 }

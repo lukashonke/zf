@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading;
 using Assets.Scenes.Scripts.Data;
 using Assets.Scenes.Scripts.Data.Ai;
+using Assets.Scenes.Scripts.Data.Ai.Work;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities.Projectiles;
 using Assets.Scenes.Scripts.Mono.Movement;
@@ -205,6 +206,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             SetAttackTarget(null);
 
             SetMoveTarget(null);
+
+            if (animator != null)
+            {
+                Destroy(animator);
+            }
         }
 
         public override void ReceiveDamage(int damage, Entity dealer, bool dealCorpseDamage)
@@ -405,9 +411,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             forceFindPathNow = forceNow;
         }
 
-        public void SetMoveTarget(Vector3? target, bool forceNow=false, float? pathStartTime=null)
+        private Action whenPathNotAccessible = null;
+        private GraphNode moveTargetNode = null;
+        private Vector3? moveTarget = null;
+        private bool resetWhenPathNotAccessible = false;
+
+        public bool SetMoveTarget(Vector3? target, bool forceNow=false, float? pathStartTime=null, Action pathNotAccessibleAction=null, bool resetWhenNotAccessible=false, bool onlyWhenPathPossible=false)
         {
             bool alreadyAtDestination = false;
+
+            Debug.Log("MV " + target);
 
             if (zombiePath2 != null)
             {
@@ -419,18 +432,38 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             if (target.HasValue && !alreadyAtDestination)
             {
+                if (onlyWhenPathPossible)
+                {
+                    if (!Utils.PathExists(GetPosition(), target.Value))
+                    {
+                        return false;
+                    }
+                }
+
                 pathToFind = () =>
                 {
                     var p = ABPath.Construct(GetPosition(), target.Value, null);
 
-                    if (IsClaimingPath())
+                    if (this is Zombie && IsClaimingPath())
                     {
                         p.claimedObject = this.gameObject;
                         p.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
                     }
 
+                    moveTarget = target;
+                    moveTargetNode = AstarPath.active.GetNearest(moveTarget.Value).node;
+                    resetWhenPathNotAccessible = resetWhenNotAccessible;
+
+                    /*if(this is Player && IsClaimingPath())
+                    {
+                        p.claimedObject = this.gameObject;
+                        p.traversalProvider = Gamesystem.Instance.SoldierTraversalProvider;
+                    }*/
+
                     return p;
                 };
+
+                whenPathNotAccessible = pathNotAccessibleAction;
                 
                 forceFindPathNow = forceNow;
                 resetPath = false;
@@ -445,7 +478,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 pathToFind = null;
                 resetPath = true;
             }
+
+            return true;
         }
+
+        public float nextPathAccessibleCheck = 0f;
+        public float pathAccessibleCheckInterval = .5f;
 
         public override void Update()
         {
@@ -458,6 +496,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             if (seeker != null)
             {
+                //TODO periodically check if path is accessible and if not, call 'whenPathNotAccessible' callback
+                // call the callback only when not arrived yet
+
                 if ((currentPath == null && Time.time > findFirstPathAt) // no path following now
                     || Time.time > nextPathSeekTime // its time to repath
                     || resetPath // we want to abort the path
@@ -480,6 +521,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                         currentPath = null;
                         resetPath = false;
                         wandering = false;
+                        moveTarget = null;
+                        moveTargetNode = null;
+                        whenPathNotAccessible = null;
                     }
                     else if (pathToFind != null) // we have a new path to find
                     {
@@ -497,6 +541,24 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                             zombiePath2.SetPath(currentPath);
                         }
                         pathToFind = null;
+                    }
+                }
+
+                if (currentPath != null && Time.time > nextPathAccessibleCheck && moveTargetNode != null)
+                {
+                    nextPathAccessibleCheck = Time.time + pathAccessibleCheckInterval;
+
+                    if (!Utils.PathExists(GetPosition(), moveTargetNode))
+                    {
+                        if (whenPathNotAccessible != null)
+                        {
+                            whenPathNotAccessible();
+                        }
+
+                        if (resetWhenPathNotAccessible)
+                        {
+                            SetMoveTarget(null);
+                        }
                     }
                 }
             }
@@ -575,6 +637,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public void SetAttackTarget(Entity target)
         {
+            if (target == AttackTarget) return;
+
             if (AttackTarget != null)
             {
                 AttackTarget.attackers.Remove(this);
@@ -596,6 +660,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
 
             currentPath = null;
+            //TODO reset other parameters? like MoveTarget
         }
 
         public void SetMovementAutorotation(bool value)
@@ -710,6 +775,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public virtual bool IsClaimingPath()
         {
             return false;
+        }
+
+        public virtual void AssignWork(IWork work)
+        {
+        }
+
+        public virtual void ResetWork()
+        {
         }
     }
 }

@@ -105,7 +105,7 @@ namespace Assets.Scenes.Scripts.Mono
             switch (tileType)
             {
                 case (int)BuildType.StoneWall:
-                    return terrainTilemap;
+                    return structuresTilemap;
                 case (int)BuildType.WoodenWall:
                     return structuresTilemap;
                 case (int)BuildType.ArrowTrap:

@@ -17,11 +17,10 @@ namespace Assets.Scenes.Scripts.Mono.Movement.ZP
 
         public uint GetTraversalCost (Path path, GraphNode node)
         {
-            //TODO apply this only to zombies
-            var pathsGameobject = path.claimedObject;
-            if (pathsGameobject != null)
+            var pathsZombie = path.claimedObject;
+            if (pathsZombie != null)
             {
-                var claimed = ((GridNode) node).HasClaimed(pathsGameobject);
+                var claimed = ((GridNode) node).HasClaimed(pathsZombie);
                 if (claimed)
                 {
                     unchecked

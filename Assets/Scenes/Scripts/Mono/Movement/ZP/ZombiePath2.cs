@@ -87,12 +87,19 @@ namespace Assets.Scenes.Scripts.Mono.Movement.ZP
                     }
                 }
 
+                //Debug.Log(reachedEndOfPath);
+                //Debug.DrawLine(pos, path.vectorPath[currentWaypoint], Color.blue);
+
                 if (!reachedEndOfPath)
                 {
                     Vector3 direction = (path.vectorPath[currentWaypoint] - ToWorld(pos)).normalized;
                     Vector3 desiredVelocity = direction * maxSpeed;
 
+                    //Debug.DrawLine(pos, path.vectorPath[currentWaypoint], Color.blue);
+
                     var desiredPosition = position + desiredVelocity;
+
+                    //Debug.DrawLine(pos, desiredPosition, Color.blue);
 
                     rvoController.SetTarget(desiredPosition, maxSpeed, maxSpeed * 1.2f);
                     var moveDelta = rvoController.CalculateMovementDelta(position, delta);
@@ -283,6 +290,9 @@ namespace Assets.Scenes.Scripts.Mono.Movement.ZP
             // Find attached movement components
             rb = GetComponent<Rigidbody2D>();
             character = GetComponent<Character>();
+
+            if (!rvoController.enabled)
+                rvoController = null;
         }
 
         public virtual void Teleport (Vector3 newPosition, bool clearPath = true) 
