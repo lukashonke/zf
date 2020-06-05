@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Extensions;
+using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Util;
 using Pathfinding;
 using UnityEngine;
@@ -83,18 +84,23 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             }
         }
 
-        //TODO use this
+        public virtual bool HasBoundsBox()
+        {
+            return false;
+        }
+
+        public virtual Bounds GetBoundsBox()
+        {
+            return default(Bounds);
+        }
+
         public Vector3 GetBoundsPosition(Vector2 from, bool extendedCollider=false)
         {
             if (collider == null) return GetPosition();
 
-            if (extendedCollider)
+            if (extendedCollider && HasBoundsBox())
             {
-                //TODO jen jeden rozmer *1.25f - podle toho kdo je soused
-                Bounds b = new Bounds(GetPosition(), this.transform.localScale * 1.25f); // TODO cache bounds in structure
-                var p = b.ClosestPoint(from);
-                var pp = new Vector2(p.x, p.y);
-                return pp;
+                return GetBoundsBox().ClosestPoint(from);
             }
             else
             {

@@ -61,6 +61,28 @@ namespace Assets.Scenes.Scripts.Util
             return tilemaps.GetTile(posInt);
         }
 
+        /// <summary>
+        /// Returns array of 4 elements: 
+        /// [0] = x + 1 (right); 
+        /// [1] = x - 1 (left); 
+        /// [2] = y + 1 (up); 
+        /// [3] = y - 1 (down).
+        /// </summary>
+        public static TileBase[] GetSurroundingTiles(Vector3Int tilePosition, Tilemap tilemap)
+        {
+            var positions = new Vector3Int[]
+            {
+                new Vector3Int(tilePosition.x + 1, tilePosition.y, tilePosition.z), 
+                new Vector3Int(tilePosition.x - 1, tilePosition.y, tilePosition.z), 
+                new Vector3Int(tilePosition.x, tilePosition.y + 1, tilePosition.z), 
+                new Vector3Int(tilePosition.x, tilePosition.y - 1, tilePosition.z)
+            };
+
+            TileBase[] tilesAtPositions = positions.Select(p => GetTilesAtPosition(p, tilemap)).ToArray();
+
+            return tilesAtPositions;
+        }
+
         public static TileBase[] GetTilesAtPosition(Vector3Int posInt, params Tilemap[] tilemaps)
         {
             if (tilemaps.Length == 1)

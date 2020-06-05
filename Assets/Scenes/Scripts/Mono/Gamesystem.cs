@@ -31,10 +31,11 @@ namespace Assets.Scenes.Scripts.Mono
         public MapEditor MapEditor;
         public Gamestatus Status;
 
-        public Tilemap StructuresTilemap;
-        public Tilemap TrapsTilemap;
-        public Tilemap GroundTilemap;
-        public Tilemap TerrainTilemap;
+        public Tilemap TrapsTilemap; // tiles on top of structures - no colliders
+        public Tilemap StructuresTilemap; // structures that cannot be walked on - eg. walls
+        public Tilemap GroundTilemap; // walkable (grass, path, etc.)
+        public Tilemap TerrainTilemap; // terrain elements that cannot be walked on - eg. rocks, tree
+
         public GridInformation GridInformation;
 
         public ZombieTraversalProvider ZombieTraversalProvider;

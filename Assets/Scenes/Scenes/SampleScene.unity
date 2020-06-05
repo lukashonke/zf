@@ -130,11 +130,6 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -4877229314817423213, guid: 3d64177c212136f4eaa5046a20862aa5,
         type: 3}
-      propertyPath: constrainInsideGraph
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -4877229314817423213, guid: 3d64177c212136f4eaa5046a20862aa5,
-        type: 3}
       propertyPath: endReachedDistance
       value: 0.09
       objectReference: {fileID: 0}
@@ -102883,7 +102878,7 @@ Transform:
   m_GameObject: {fileID: 2124703847}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -19.49, y: 0.67, z: 40.4}
-  m_LocalScale: {x: 7.7667513, y: 4.6762185, z: 1}
+  m_LocalScale: {x: 9.582517, y: 4.6762185, z: 1}
   m_Children: []
   m_Father: {fileID: 645137958}
   m_RootOrder: 0

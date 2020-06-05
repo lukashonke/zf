@@ -1,5 +1,7 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Assets.Scenes.Scripts.Extensions;
+using Assets.Scenes.Scripts.Util;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -16,6 +18,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
         public List<Entity> childObjects = null;
 
         public bool tileable = true;
+
+        public const float structureBoundsIncrease = .25f;
 
         public override void Start()
         {
@@ -77,6 +81,143 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             if(childObjects == null) childObjects = new List<Entity>();
 
             childObjects.Add(obj);
+        }
+
+        public override Bounds GetBoundsBox()
+        {
+            //TODO !!! cache this and refresh when neighbour structures change
+
+            var neighbourStructures = TilemapUtils.GetSurroundingTiles(tilePosition, Gamesystem.Instance.StructuresTilemap);
+            var neighbourTerrain = TilemapUtils.GetSurroundingTiles(tilePosition, Gamesystem.Instance.TerrainTilemap);
+
+            var rightHasTile = neighbourStructures[0] != null || neighbourTerrain[0] != null;
+            var leftHasTile = neighbourStructures[1] != null || neighbourTerrain[1] != null;
+            var upHasTile = neighbourStructures[2] != null || neighbourTerrain[2] != null;
+            var downHasTile = neighbourStructures[3] != null || neighbourTerrain[3] != null;
+
+            bool horizontal = rightHasTile && leftHasTile;
+            bool vertical = upHasTile && downHasTile;
+
+            var center = GetPosition();
+
+            if (horizontal && vertical)
+            {
+                // surrounded by structures completely
+                return new Bounds(GetPosition(), this.transform.localScale);
+            }
+            else if (horizontal) // 2-3 sides
+            {
+                if (upHasTile)
+                {
+                    // jen dolu zvys
+                    var height = transform.localScale.y * (1+structureBoundsIncrease);
+                    center = new Vector3(center.x, center.y - structureBoundsIncrease/2f);
+                    return new Bounds(center, new Vector3(transform.localScale.x, height));
+                }
+                else if (downHasTile)
+                {
+                    // jen nahoru zvys
+                    var height = transform.localScale.y * (1+structureBoundsIncrease);
+                    center = new Vector3(center.x, center.y + structureBoundsIncrease/2f);
+                    return new Bounds(center, new Vector3(transform.localScale.x, height));                    
+                    
+                }
+                else
+                {
+                    return new Bounds(GetPosition(), new Vector3(transform.localScale.x, transform.localScale.y * (1 + structureBoundsIncrease * 2)));
+                }
+            }
+            else if(vertical) // 2-3 sides
+            {
+                if (rightHasTile)
+                {
+                    // posun doleva
+                    var width = transform.localScale.x * (1+structureBoundsIncrease);
+                    center = new Vector3(center.x - structureBoundsIncrease/2f, center.y);
+                    return new Bounds(center, new Vector3(width, transform.localScale.y));
+                }
+                else if(leftHasTile)
+                {
+                    // posun doprava
+                    var width = transform.localScale.x * (1+structureBoundsIncrease);
+                    center = new Vector3(center.x + structureBoundsIncrease/2f, center.y);
+                    return new Bounds(center, new Vector3(width, transform.localScale.y));
+                }
+                else
+                {
+                    return new Bounds(GetPosition(), new Vector3(transform.localScale.x * (1 + structureBoundsIncrease * 2), transform.localScale.y));
+                }
+            }
+            else if (!leftHasTile && !rightHasTile && !upHasTile && !downHasTile)
+            {
+                return new Bounds(GetPosition(), new Vector3(transform.localScale.x * (1 + structureBoundsIncrease * 2), transform.localScale.y * (1 + structureBoundsIncrease * 2)));
+            }
+            else // one side
+            {
+                var width = transform.localScale.x;
+                var height = transform.localScale.y;
+
+                if (upHasTile)
+                {
+                    // posun dolu
+                    center = new Vector3(center.x, center.y - structureBoundsIncrease/2f);
+                    height += structureBoundsIncrease;
+
+                    if (!rightHasTile && !leftHasTile)
+                    {
+                        width += structureBoundsIncrease * 2;
+                    }
+                }
+                if (downHasTile)
+                {
+                    // posun nahoru
+                    center = new Vector3(center.x, center.y + structureBoundsIncrease/2f);
+                    height += structureBoundsIncrease;
+
+                    if (!rightHasTile && !leftHasTile)
+                    {
+                        width += structureBoundsIncrease * 2;
+                    }
+                }
+                if (rightHasTile)
+                {
+                    center = new Vector3(center.x - structureBoundsIncrease/2f, center.y);
+                    width += structureBoundsIncrease;
+
+                    if (!upHasTile && !downHasTile)
+                    {
+                        height += structureBoundsIncrease * 2;
+                    }
+                }
+                if(leftHasTile)
+                {
+                    center = new Vector3(center.x + structureBoundsIncrease/2f, center.y);
+                    width += structureBoundsIncrease;
+
+                    if (!upHasTile && !downHasTile)
+                    {
+                        height += structureBoundsIncrease * 2;
+                    }
+                }
+
+                return new Bounds(center, new Vector3(width, height));
+            }
+
+            return new Bounds();
+        }
+
+        void OnDrawGizmos()
+        {
+            if (HasBoundsBox())
+            {
+                var b = GetBoundsBox();
+                Gizmos.DrawWireCube(b.center, b.size);
+            }
+        }
+
+        public override bool HasBoundsBox()
+        {
+            return true;
         }
     }
 }
