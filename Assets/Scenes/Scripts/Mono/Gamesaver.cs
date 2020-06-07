@@ -7,9 +7,18 @@ using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 namespace Assets.Scenes.Scripts.Mono
 {
+    public struct SavedTile
+    {
+        public Vector3Int pos;
+        public BuildType buildType;
+        public Matrix4x4 matrix;
+        //public Quaternion rotation;
+    }
+
     /// <summary>
     /// handles saving and loading
     /// </summary>
@@ -17,25 +26,16 @@ namespace Assets.Scenes.Scripts.Mono
     {
         public static Gamesaver Instance;
 
-        
-
         void Awake()
         {
             Instance = this;
         }
 
-        public void Save(string name)
+        private void SaveTilemap(Tilemap tilemap, string name, ES3Settings settings)
         {
-            var path = Path.Combine(Application.persistentDataPath, "Saves", $"{name}.dat");
+            var mapEditor = Gamesystem.Instance.MapEditor;
 
-            var selector = GameobjectSelector.Instance;
-
-            var settings = new ES3Settings();
-
-            // tilemaps
-            var grid = Gamesystem.Instance.Grid;
-
-            var tilemap = Gamesystem.Instance.StructuresTilemap;
+            List<SavedTile> tiles = new List<SavedTile>();
 
             foreach (var pos in tilemap.cellBounds.allPositionsWithin)
             {   
@@ -43,13 +43,50 @@ namespace Assets.Scenes.Scripts.Mono
                 var tilebase = tilemap.GetTile(localPlace);
                 if (tilebase != null)
                 {
-
-                    //TODO serialize and save
+                    var buildType = mapEditor.buildsTypes.FirstOrDefault(m => m.tile == tilebase);
+                    if (buildType != null) // can be built - save it
+                    {
+                        tiles.Add(new SavedTile
+                        {
+                            pos = localPlace, buildType = buildType, matrix = tilemap.GetTransformMatrix(pos)
+                        });
+                    }
                 }
             }
 
-            //TODO serialize grid.. how?
-            
+            ES3.Save($"tilemap-{name}", tiles, settings);
+        }
+
+        private void LoadTilemap(Tilemap tilemap, string name, ES3Settings settings)
+        {
+            List<SavedTile> tiles = ES3.Load<List<SavedTile>>($"tilemap-{name}", settings);
+
+            foreach (SavedTile savedTile in tiles)
+            {
+                tilemap.SetTile(savedTile.pos, savedTile.buildType.tile);
+                tilemap.SetTransformMatrix(savedTile.pos, savedTile.matrix);
+            }
+        }
+
+        public void Save(string name)
+        {
+            var path = Path.Combine(Application.persistentDataPath, "Saves", $"{name}.dat");
+
+            var selector = GameobjectSelector.Instance;
+            var mapEditor = Gamesystem.Instance.MapEditor;
+
+            var settings = new ES3Settings(ES3.Location.Cache);
+
+            // tilemaps
+            var grid = Gamesystem.Instance.Grid;
+
+            SaveTilemap(Gamesystem.Instance.StructuresTilemap, "structures", settings);
+            SaveTilemap(Gamesystem.Instance.TrapsTilemap, "traps", settings);
+            SaveTilemap(Gamesystem.Instance.TerrainTilemap, "terrain", settings);
+            //SaveTilemap(Gamesystem.Instance.GroundTilemap, "ground", settings);
+
+            //HOW To save trap rotations? TODO
+
             // soldiers
             var soldierIds = selector.players.Where(p => p is Soldier).Select(p => p.GetSaveId()).ToList();
             ES3.Save("soldiers", soldierIds);
@@ -82,37 +119,53 @@ namespace Assets.Scenes.Scripts.Mono
                 ES3.Save($"{key}-pos", zombie.gameObject.transform.position, settings);
                 ES3.Save($"{key}-data", zombie, settings);
             }
+
+            ES3.StoreCachedFile(settings);
         }
 
         public void Load(string name)
         {
+            ES3.CacheFile("SaveFile.es3");
+            var settings = new ES3Settings(ES3.Location.Cache);
+
             var path = Path.Combine(Application.persistentDataPath, "Saves", $"{name}.dat");
 
+            LoadTilemap(Gamesystem.Instance.StructuresTilemap, "structures", settings);
+            LoadTilemap(Gamesystem.Instance.TrapsTilemap, "traps", settings);
+            LoadTilemap(Gamesystem.Instance.TerrainTilemap, "terrain", settings);
+            //LoadTilemap(Gamesystem.Instance.GroundTilemap, "ground", settings);
+
             // soldiers
-            var soldierIds = ES3.Load<List<int>>("soldiers");
+            var soldierIds = ES3.Load<System.Collections.Generic.List<int>>("soldiers");
             foreach (var key in soldierIds)
             {
                 var soldierGo = Instantiate(Gamesystem.Instance.soldierPrefab);
-                soldierGo.transform.position = ES3.Load<Vector3>($"{key}-pos");
-                ES3.LoadInto($"{key}-data", soldierGo.GetComponent<Soldier>());
+                soldierGo.transform.position = ES3.Load<Vector3>($"{key}-pos", settings);
+                ES3.LoadInto($"{key}-data", soldierGo.GetComponent<Soldier>(), settings);
             }
 
             //worker
-            var workerIds = ES3.Load<List<int>>("workers");
+            var workerIds = ES3.Load<System.Collections.Generic.List<int>>("workers");
             foreach (var key in workerIds)
             {
                 var workerGo = Instantiate(Gamesystem.Instance.workerPrefab);
-                workerGo.transform.position = ES3.Load<Vector3>($"{key}-pos");
-                ES3.LoadInto($"{key}-data", workerGo.GetComponent<Worker>());
+                workerGo.transform.position = ES3.Load<Vector3>($"{key}-pos", settings);
+                ES3.LoadInto($"{key}-data", workerGo.GetComponent<Worker>(), settings);
+
+                var workerData = workerGo.GetComponent<Worker>();
+
+
             }
 
             // zombies
-            var zombieIds = ES3.Load<List<int>>("zombies");
+            var zombieIds = ES3.Load<System.Collections.Generic.List<int>>("zombies");
             foreach (var key in zombieIds)
             {
                 var zombieGo = Instantiate(Gamesystem.Instance.zombiePrefab);
-                zombieGo.transform.position = ES3.Load<Vector3>($"{key}-pos");
-                ES3.LoadInto($"{key}-data", zombieGo.GetComponent<Zombie>());
+                zombieGo.transform.position = ES3.Load<Vector3>($"{key}-pos", settings);
+                ES3.LoadInto($"{key}-data", zombieGo.GetComponent<Zombie>(), settings);
+
+                var data = zombieGo.GetComponent<Zombie>();
             }
         }
     }

@@ -227,9 +227,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b4cdedba9b76ca48b8a68a493183abb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Team: 0
-  Hp: 20
-  CorpseHp: 50
+  team: 0
+  hp: 0
+  corpseHp: 50
   isAlive: 0
   deadBodySlowOthersMul: 0.5
   AttackTarget: {fileID: 0}
@@ -238,7 +238,8 @@ MonoBehaviour:
   meleeDistance: 0.75
   isCurrentlyAttacking: 0
   meleeDamage: 10
-  minSeekPathPeriod: 0.3
+  meleeDamageRandomAdd: 1
+  minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
   rotationSpeed: 10
   canDealCorpseDamage: 0
@@ -263,7 +264,7 @@ MonoBehaviour:
   aggressionReduceInterval: 2
   meleeAttackInterval: 7.5
   workDistance: 0.75
-  reloadSpeed: 2
+  reloadTrapSpeed: 2
 --- !u!114 &-2783398491626598872
 MonoBehaviour:
   m_ObjectHideFlags: 0

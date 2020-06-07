@@ -29,6 +29,21 @@ namespace Assets.Scenes.Scripts.Mono
         {
             var path = Path.Combine(Application.persistentDataPath, "settings.json");
 
+            if (!File.Exists(path))
+            {
+                var defaultSettings = new Settings
+                {
+                    pathfinding = new PathfindingSettings(),
+                    possessed = new PossessedSettings(),
+                    soldier = new SoldierSettings(),
+                    zombie = new ZombieSettings()
+                };
+
+                var json = JsonUtility.ToJson(defaultSettings);
+
+                File.WriteAllText(path, json);
+            }
+
             var t = File.ReadAllText(path);
 
             this.settings = (Settings) JsonUtility.FromJson(t, typeof(Settings));
@@ -45,8 +60,9 @@ namespace Assets.Scenes.Scripts.Mono
             go = PrefabUtility.LoadPrefabContents(path);
             var zombie = go.GetComponent<Zombie>();
 
-            zombie.Hp = s.zombie.hp;
-            zombie.moveSpeed = s.zombie.speed;
+            zombie.hp = s.zombie.hp;
+            zombie.moveSpeed = s.zombie.moveSpeed;
+            //TODO map values
 
             PrefabUtility.SaveAsPrefabAsset(go, path);
             PrefabUtility.UnloadPrefabContents(go);

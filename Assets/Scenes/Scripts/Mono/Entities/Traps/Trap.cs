@@ -26,7 +26,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
         public Trap()
         {
-            this.Team = Team.Settlers;
+            this.team = Team.Settlers;
         }
 
         public override void Awake()

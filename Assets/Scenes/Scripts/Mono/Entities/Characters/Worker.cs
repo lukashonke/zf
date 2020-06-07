@@ -19,13 +19,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public float meleeAttackInterval = 5f;
 
         public float workDistance = 0.75f;
-        public float reloadSpeed = 2f;
+        public float reloadTrapSpeed = 2f;
 
         public IWork currentWork;
 
         public Worker()
         {
-            this.Team = Team.Settlers;
+            this.team = Team.Settlers;
             Initialize();
         }
 

@@ -32,7 +32,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public Soldier()
         {
-            this.Team = Team.Settlers;
+            this.team = Team.Settlers;
             Initialize();
         }
 
@@ -49,6 +49,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         private void Initialize()
         {
+            if (Ai != null) return;
+
             Ai = new BaseAi(aggressionReduceInterval);
             Ai.Modules = new List<AiModule>();
             Ai.Modules.Add(new HateSeenEnemyModule(ref aiUpdateInterval, ref visibilityRange));
@@ -97,7 +99,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 var bulletCollider = bulletInstance.GetComponent<Collider2D>();
                 var projectile = bulletInstance.GetComponent<Projectile>();
 
-                projectile.Team = this.Team;
+                projectile.team = this.team;
                 projectile.owner = this;
 
                 Physics2D.IgnoreCollision(bulletCollider, this.GetComponent<Collider2D>());

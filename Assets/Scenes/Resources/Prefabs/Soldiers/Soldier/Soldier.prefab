@@ -18,7 +18,6 @@ GameObject:
   - component: {fileID: 7742578782498104345}
   - component: {fileID: 859874379}
   - component: {fileID: 1814384862}
-  - component: {fileID: 755104907256601045}
   - component: {fileID: 1435209577}
   m_Layer: 11
   m_Name: Soldier
@@ -124,38 +123,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93c80aec2ac50314fa2e2110d41c866a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  parentEntity: {fileID: 0}
-  rb: {fileID: 0}
-  collider: {fileID: 0}
-  Team: 0
-  Hp: 30
-  CorpseHp: 50
+  team: 0
+  hp: 0
+  corpseHp: 50
   isAlive: 0
-  healthbar: {fileID: 0}
-  animator: {fileID: 7742578782498104343}
-  aiPath: {fileID: 0}
-  aiPathLerp: {fileID: 0}
-  zombiePath: {fileID: 0}
-  zombiePath2: {fileID: 1435209577}
-  bloodPrefabs:
-  - {fileID: 100000, guid: 358b75ea5451cf143ab19029a189097d, type: 3}
-  - {fileID: 100000, guid: cfc7596704bbd7f489156fcd4c05c7e9, type: 3}
-  - {fileID: 100000, guid: 18a11fd6df8ceb449b8785301026d639, type: 3}
-  - {fileID: 100000, guid: 6fe4d785744af2c40a2157f5b209d97f, type: 3}
-  - {fileID: 100000, guid: aec54d7a991d7b644b145d550a4b7831, type: 3}
-  - {fileID: 100000, guid: 14987c031123b98408a165a8bf1288d4, type: 3}
-  - {fileID: 100000, guid: 43dd1ba2a5dde844eb01240da13ab96b, type: 3}
-  seeker: {fileID: 0}
-  rvoController: {fileID: 0}
-  renderer: {fileID: 0}
   deadBodySlowOthersMul: 0.5
   AttackTarget: {fileID: 0}
   moveSpeed: 1
   primaryAttackDistance: 10
   meleeDistance: 0.75
   isCurrentlyAttacking: 0
-  meleeDamage: 5
-  minSeekPathPeriod: 0.3
+  meleeDamage: 10
+  meleeDamageRandomAdd: 1
+  minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
   rotationSpeed: 10
   canDealCorpseDamage: 0
@@ -170,6 +150,8 @@ MonoBehaviour:
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
+  nextPathAccessibleCheck: 0
+  pathAccessibleCheckInterval: 0.5
   status: 0
   panicChancePerSingleZombie: 5
   fastRetreatChance: 100
@@ -326,36 +308,6 @@ MonoBehaviour:
   wallAvoidFalloff: 1
   priority: 0.5
   debug: 0
---- !u!114 &755104907256601045
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7742578782498104342}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e3b6dace59d77f4b8af61e0e57d5161, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  version: 2
-  radius: 0.16
-  repathRate: 0.5
-  canSearch: 0
-  canMove: 1
-  maxSpeed: 1
-  enableRotation: 1
-  targetCompatibility: {fileID: 0}
-  maxAcceleration: 1000
-  rotationSpeed: 720
-  slowdownDistance: 0
-  pickNextWaypointDist: 0.1
-  endReachedDistance: 0.2
-  height: 0.16
-  alwaysDrawGizmos: 0
-  slowWhenNotFacingTarget: 0
-  whenCloseToDestination: 0
-  constrainInsideGraph: 1
 --- !u!114 &1435209577
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -370,7 +322,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxSpeed: 1
   endReachedDistance: 0.04
-  pickNextWaypointDist: 0.036
+  pickNextWaypointDist: 0.36
   enableRotation: 1
   canMove: 1
   constrainInsideGraph: 0

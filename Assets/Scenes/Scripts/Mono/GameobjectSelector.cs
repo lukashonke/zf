@@ -17,8 +17,6 @@ namespace Assets.Scenes.Scripts.Mono
         public List<Zombie> zombies = new List<Zombie>();
         public List<Trap> Traps = new List<Trap>();
 
-
-
         public bool isSelectingZombies = false;
 
         [Tooltip("Canvas is set automatically if not set in the inspector")]

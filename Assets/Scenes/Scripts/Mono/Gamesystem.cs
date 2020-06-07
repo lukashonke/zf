@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
@@ -146,6 +147,10 @@ namespace Assets.Scenes.Scripts.Mono
                     Gamesaver.Load("default"); // todo replace this with above
 
                     break;
+                case 5:
+                    MapEditor.DeleteAllTiles();
+
+                    break;
             }
 
             gameactionDropdown.value = 0;
@@ -166,6 +171,13 @@ namespace Assets.Scenes.Scripts.Mono
                 this.callOnSceneLoaded();
                 this.callOnSceneLoaded = null;
             }
+        }
+
+        private static int lastEntityId = 0;
+        public static int GetNextEntityId()
+        {
+            Interlocked.Increment(ref lastEntityId);
+            return lastEntityId;
         }
     }
 

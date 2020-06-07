@@ -13,14 +13,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 {
     public abstract class Entity : MonoBehaviour
     {
+        public int entityId;
+
         protected GameObject parentEntity;
         protected Rigidbody2D rb;
         protected Collider2D collider;
         protected Healthbar healthbar;
 
-        public Team Team;
-        public int Hp;
-        public int CorpseHp = 50;
+        public Team team;
+        public int hp;
+        public int corpseHp = 50;
         public bool isAlive;
         public HashSet<Entity> attackers = new HashSet<Entity>();
 
@@ -33,6 +35,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
         public virtual void Awake()
         {
+            if (entityId == 0)
+            {
+                entityId = Gamesystem.GetNextEntityId();
+            }
+
             collider = GetComponents<Collider2D>().SingleOrDefault(t => t.isTrigger);
             rb = GetComponent<Rigidbody2D>();
 
@@ -50,8 +57,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             healthbar = this.gameObject.GetComponent<Healthbar>();
             if (healthbar != null)
             {
-                healthbar.curHealth = Hp;
-                healthbar.maxHealth = Hp;
+                healthbar.curHealth = hp;
+                healthbar.maxHealth = hp;
             }
         }
 
@@ -144,14 +151,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         {
             if (isAlive)
             {
-                Hp -= damage;
+                hp -= damage;
 
                 if (healthbar != null)
                 {
-                    healthbar.curHealth = Hp;
+                    healthbar.curHealth = hp;
                 }
 
-                if (Hp <= 0)
+                if (hp <= 0)
                 {
                     isAlive = false;
                     OnDie(dealer);
@@ -165,9 +172,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             }
             else if(dealCorpseDamage)
             {
-                CorpseHp -= damage;
+                corpseHp -= damage;
 
-                if (CorpseHp <= 0)
+                if (corpseHp <= 0)
                 {
                     DeleteMe();
                 }
@@ -199,7 +206,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
         public bool IsFriendly(Entity target)
         {
-            return this.Team == target.Team;
+            return this.team == target.team;
         }
 
         public Bounds GetPathfindingBounds()
@@ -326,7 +333,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
         public virtual int GetSaveId()
         {
-            return GetInstanceID();
+            return entityId;
         }
     }
 }

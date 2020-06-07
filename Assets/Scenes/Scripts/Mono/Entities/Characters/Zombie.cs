@@ -33,7 +33,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public Zombie()
         {
-            this.Team = Team.Zombies;
+            this.team = Team.Zombies;
             Initialize();
         }
 
@@ -65,6 +65,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         private void Initialize()
         {
+            if (Ai != null) return;
+
             Ai = new BaseAi(aggressionReduceInterval);
             Ai.Modules = new List<AiModule>();
             Ai.Modules.Add(new HateSeenEnemyModule(ref aiUpdateInterval, ref visibilityRange));

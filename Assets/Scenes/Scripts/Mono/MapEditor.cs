@@ -257,5 +257,24 @@ namespace Assets.Scenes.Scripts.Mono
         {
             return IsBuildEnabled || IsSpawnEnabled;
         }
+
+        public void DeleteAllTiles()
+        {
+            DeleteAllTiles(Gamesystem.Instance.TrapsTilemap);
+            DeleteAllTiles(Gamesystem.Instance.StructuresTilemap);
+        }
+
+        public void DeleteAllTiles(Tilemap tilemap)
+        {
+            foreach (var pos in tilemap.cellBounds.allPositionsWithin)
+            {   
+                Vector3Int localPlace = new Vector3Int(pos.x, pos.y, pos.z);
+                var tilebase = tilemap.GetTile(localPlace);
+                if (tilebase != null)
+                {
+                    tilemap.SetTile(localPlace, null);
+                }
+            }
+        }
     }
 }

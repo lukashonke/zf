@@ -52,6 +52,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public float meleeDistance = 0.5f;
         public bool isCurrentlyAttacking = false;
         public int meleeDamage = 10;
+        public int meleeDamageRandomAdd = 1;
         public float minSeekPathPeriod = 0.3f;
         public float maxSeekPathPeriod = 1.5f;
         public int rotationSpeed = 10;
@@ -298,7 +299,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 {
                     var dist = Utils.DistSqr(this.GetPosition(), targetEntity.GetBoundsPosition(this.GetPosition()));
 
-                    int damage = meleeDamage;
+                    int damage = meleeDamage + Random.Range(-meleeDamageRandomAdd, meleeDamageRandomAdd);
 
                     if (dist <= meleeDistance)
                     {

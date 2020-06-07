@@ -69,7 +69,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             var arrowCollider = arrowInstance.GetComponent<Collider2D>();
             var projectile = arrowInstance.GetComponent<Projectile>();
 
-            projectile.Team = this.Team;
+            projectile.team = this.team;
             projectile.owner = this;
 
             Physics2D.IgnoreCollision(arrowCollider, this.GetComponent<Collider2D>());

@@ -43,7 +43,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
 
             Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "reloading", 1f);
 
-            yield return new WaitForSeconds(worker.reloadSpeed);
+            yield return new WaitForSeconds(worker.reloadTrapSpeed);
 
             reloadTrapWork = worker.GetWork<ReloadTrapWork>();
 
