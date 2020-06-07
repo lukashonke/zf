@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
+using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -95,6 +96,7 @@ namespace Assets.Scenes.Scripts.Mono
                 var key = soldier.GetSaveId().ToString();
 
                 ES3.Save($"{key}-pos", soldier.gameObject.transform.position, settings);
+                ES3.Save($"{key}-rot", soldier.gameObject.transform.rotation, settings);
                 ES3.Save($"{key}-data", soldier, settings);
             }
 
@@ -106,6 +108,7 @@ namespace Assets.Scenes.Scripts.Mono
                 var key = worker.GetSaveId().ToString();
 
                 ES3.Save($"{key}-pos", worker.gameObject.transform.position, settings);
+                ES3.Save($"{key}-rot", worker.gameObject.transform.rotation, settings);
                 ES3.Save($"{key}-data", worker, settings);
             }
 
@@ -117,7 +120,20 @@ namespace Assets.Scenes.Scripts.Mono
                 var key = zombie.GetSaveId().ToString();
 
                 ES3.Save($"{key}-pos", zombie.gameObject.transform.position, settings);
+                ES3.Save($"{key}-rot", zombie.gameObject.transform.rotation, settings);
                 ES3.Save($"{key}-data", zombie, settings);
+            }
+
+            // traps
+            var trapIds = selector.Traps.Where(t => t is Trap).Select(t => t.GetSaveId()).ToList();
+            ES3.Save("traps", trapIds);
+            foreach (Trap trap in selector.Traps.Where(t => t is Trap))
+            {
+                var key = trap.GetSaveId().ToString();
+
+                ES3.Save($"{key}-pos", trap.gameObject.transform.position, settings);
+                ES3.Save($"{key}-rot", trap.gameObject.transform.rotation, settings);
+                ES3.Save($"{key}-data", trap, settings);
             }
 
             ES3.StoreCachedFile(settings);
@@ -141,6 +157,7 @@ namespace Assets.Scenes.Scripts.Mono
             {
                 var soldierGo = Instantiate(Gamesystem.Instance.soldierPrefab);
                 soldierGo.transform.position = ES3.Load<Vector3>($"{key}-pos", settings);
+                soldierGo.transform.rotation = ES3.Load<Quaternion>($"{key}-rot", settings);
                 ES3.LoadInto($"{key}-data", soldierGo.GetComponent<Soldier>(), settings);
             }
 
@@ -150,6 +167,7 @@ namespace Assets.Scenes.Scripts.Mono
             {
                 var workerGo = Instantiate(Gamesystem.Instance.workerPrefab);
                 workerGo.transform.position = ES3.Load<Vector3>($"{key}-pos", settings);
+                workerGo.transform.rotation = ES3.Load<Quaternion>($"{key}-rot", settings);
                 ES3.LoadInto($"{key}-data", workerGo.GetComponent<Worker>(), settings);
 
                 var workerData = workerGo.GetComponent<Worker>();
@@ -163,9 +181,16 @@ namespace Assets.Scenes.Scripts.Mono
             {
                 var zombieGo = Instantiate(Gamesystem.Instance.zombiePrefab);
                 zombieGo.transform.position = ES3.Load<Vector3>($"{key}-pos", settings);
+                zombieGo.transform.rotation = ES3.Load<Quaternion>($"{key}-rot", settings);
                 ES3.LoadInto($"{key}-data", zombieGo.GetComponent<Zombie>(), settings);
 
                 var data = zombieGo.GetComponent<Zombie>();
+            }
+
+            var trapIds = ES3.Load<System.Collections.Generic.List<int>>("traps");
+            foreach (var key in trapIds)
+            {
+                //TODO restore traps as gameobjects, not tiles?
             }
         }
     }

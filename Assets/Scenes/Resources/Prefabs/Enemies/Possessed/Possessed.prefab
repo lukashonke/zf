@@ -123,6 +123,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f616a0c69edd4f40b7e3f689ec476a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  entityId: 0
   team: 1
   hp: 30
   corpseHp: 50
@@ -160,7 +161,7 @@ MonoBehaviour:
   howMuchCloserPerTickToNotRampage: 0.5
   rampageCircleRadius: 9
   minRampageAggroToAdd: 30
-  rampageThresholdSeconds: 10
+  rampageThresholdSeconds: 15
   isRampaging: 0
   rampagePercent: 0
 --- !u!114 &7315946960774672250

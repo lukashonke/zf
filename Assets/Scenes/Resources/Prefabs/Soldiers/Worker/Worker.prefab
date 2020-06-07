@@ -227,8 +227,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b4cdedba9b76ca48b8a68a493183abb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  entityId: 0
   team: 0
-  hp: 0
+  hp: 30
   corpseHp: 50
   isAlive: 0
   deadBodySlowOthersMul: 0.5
@@ -257,12 +258,12 @@ MonoBehaviour:
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
   status: 0
-  panicChancePerSingleZombie: 50
+  panicChancePerSingleZombie: 5
   fastRetreatChance: 100
   aiUpdateInterval: 0.5
   visibilityRange: 15
-  aggressionReduceInterval: 2
-  meleeAttackInterval: 7.5
+  aggressionReduceInterval: 3
+  meleeAttackInterval: 5
   workDistance: 0.75
   reloadTrapSpeed: 2
 --- !u!114 &-2783398491626598872
