@@ -7,6 +7,9 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono
 {
+    /// <summary>
+    /// GUI messages etc
+    /// </summary>
     public class GamespaceCanvas : MonoBehaviour
     {
         public GameObject text;
@@ -32,7 +35,7 @@ namespace Assets.Scenes.Scripts.Mono
             });
         }
 
-        public void OnGUI()
+        protected void OnGUI()
         {
             if (messages.Count == 0) return;
 

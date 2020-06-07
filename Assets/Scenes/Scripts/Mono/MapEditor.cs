@@ -10,58 +10,73 @@ using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using Assets.Scenes.Scripts.Util;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
 using UnityEngine.UI;
 
 namespace Assets.Scenes.Scripts.Mono
 {
+    public class BuildType
+    {
+        public int order;
+        public string name;
+        public Tile tile;
+        public Tilemap tilemap;
+    }
+
+    public class SpawnType
+    {
+        public int order;
+        public string name;
+        public GameObject prefab;
+    }
+
     public class MapEditor : MonoBehaviour
     {
         private bool IsBuildEnabled = false;
         private bool IsSpawnEnabled = false;
 
-        public Tile stoneWallTile;
-        public Tile woodenWallTile;
-        public Tile arrowTile;
-        public Tile monsterSpawnerTile;
-
-        public GameObject zombieTest;
-        public GameObject soldierTest;
-        public GameObject workerTest;
-        public GameObject zombieBait;
-        public GameObject possessed;
-
         private int buildType;
         private int spawnType;
 
-        public Tilemap structuresTilemap;
-        public Tilemap terrainTilemap;
-        public Tilemap trapTilemap;
+        public BuildType[] buildsTypes;
+        public SpawnType[] spawnTypes;
 
-        enum BuildType
-        {
-            StoneWall = 0,
-            WoodenWall = 1,
-            ArrowTrap = 2,
-            ZombieSpawner = 3,
-        }
+        public Dropdown spawnDropdown;
+        public Dropdown buildDropdown;
 
-        enum SpawnType
+        void Awake()
         {
-            ZombieTest = 0,
-            SoldierTest = 1,
-            ZombieBait = 2,
-            Worker = 3,
-            Possessed = 4
+            
         }
 
         private void Start()
         {
-            if (structuresTilemap == null)
+            spawnTypes = new SpawnType[]
             {
-                terrainTilemap = GameObject.Find("Terrain").GetComponent<Tilemap>();
-                structuresTilemap = GameObject.Find("Structures").GetComponent<Tilemap>();
-                trapTilemap = GameObject.Find("Traps").GetComponent<Tilemap>();
+                new SpawnType{ order = 0, name = "Zombie", prefab = Gamesystem.Instance.zombiePrefab },
+                new SpawnType{ order = 1, name = "Soldier", prefab = Gamesystem.Instance.soldierPrefab },
+                new SpawnType{ order = 2, name = "Zombie Bait", prefab = Gamesystem.Instance.zombieBaitPrefab },
+                new SpawnType{ order = 3, name = "Worker", prefab = Gamesystem.Instance.workerPrefab },
+                new SpawnType{ order = 4, name = "Possessed", prefab = Gamesystem.Instance.possessedPrefab },
+            };
+
+            buildsTypes = new BuildType[]
+            {
+                new BuildType{ order = 0, name = "Stone wall", tile = Gamesystem.Instance.stoneWallTile, tilemap = Gamesystem.Instance.StructuresTilemap },
+                new BuildType{ order = 1, name = "Wood wall", tile = Gamesystem.Instance.woodenWallTile, tilemap = Gamesystem.Instance.StructuresTilemap},
+                new BuildType{ order = 2, name = "Arrow trap", tile = Gamesystem.Instance.arrowTrapTile, tilemap = Gamesystem.Instance.TrapsTilemap },
+                new BuildType{ order = 3, name = "Zombie hole", tile = Gamesystem.Instance.zombieSpawnerTile, tilemap = Gamesystem.Instance.StructuresTilemap },
+            };
+
+            if (spawnDropdown != null)
+            {
+                spawnDropdown.options = spawnTypes.Select(s => new Dropdown.OptionData(s.name)).ToList();
+            }
+
+            if (buildDropdown != null)
+            {
+                buildDropdown.options = buildsTypes.Select(s => new Dropdown.OptionData(s.name)).ToList();
             }
         }
 
@@ -90,31 +105,13 @@ namespace Assets.Scenes.Scripts.Mono
         private void PlaceTrap(Tilemap tilemap, Vector3Int posInt, Tile tile)
         {
             // TODO can only place on player constructed
+
             tilemap.SetTile(posInt, tile);
         }
 
         private void RemoveTile(Vector3Int posInt, Tilemap tilemap)
         {
             tilemap.SetTile(posInt, null);
-            //trapTilemap.SetTile(posInt, null);
-            //terrainTilemap.SetTile(posInt, null);
-        }
-
-        private Tilemap GetTilemap(int tileType)
-        {
-            switch (tileType)
-            {
-                case (int)BuildType.StoneWall:
-                    return structuresTilemap;
-                case (int)BuildType.WoodenWall:
-                    return structuresTilemap;
-                case (int)BuildType.ArrowTrap:
-                    return trapTilemap;
-                case (int)BuildType.ZombieSpawner:
-                    return structuresTilemap;
-                default:
-                    return null;
-            }
         }
 
         public void Update()
@@ -123,28 +120,12 @@ namespace Assets.Scenes.Scripts.Mono
 
             if (IsSpawnEnabled)
             {
+                var toSpawn = spawnTypes.First(s => s.order == spawnType);
                 var pos = Utils.GetMousePosition();
 
                 if (Input.GetMouseButtonDown(0))
                 {
-                    switch (spawnType)
-                    {
-                        case (int)SpawnType.ZombieTest:
-                            SpawnObject(pos, zombieTest);
-                            break;
-                        case (int)SpawnType.SoldierTest:
-                            SpawnObject(pos, soldierTest);
-                            break; 
-                        case (int)SpawnType.ZombieBait:
-                            SpawnObject(pos, zombieBait);
-                            break;
-                        case (int)SpawnType.Worker:
-                            SpawnObject(pos, workerTest);
-                            break;
-                        case (int)SpawnType.Possessed:
-                            SpawnObject(pos, possessed);
-                            break;
-                    }
+                    SpawnObject(pos, toSpawn.prefab);
                 }
                 else if (Input.GetMouseButtonDown(1))
                 {
@@ -163,7 +144,9 @@ namespace Assets.Scenes.Scripts.Mono
             }
             else if (IsBuildEnabled)
             {
-                var tilemap = GetTilemap(buildType);
+                var build = buildsTypes.First(t => t.order == buildType);
+
+                var tilemap = build.tilemap;
 
                 var pos = Utils.GetMousePosition();
                 var posInt = tilemap.WorldToCell(pos);
@@ -187,25 +170,8 @@ namespace Assets.Scenes.Scripts.Mono
 
                 if (Input.GetMouseButtonDown(0))
                 {
-                    switch (buildType)
-                    {
-                        case (int)BuildType.StoneWall:
-                            PlaceTile(tilemap, stoneWallTile, posInt);
-                            update = true;
-                            break;
-                        case (int)BuildType.WoodenWall:
-                            PlaceTile(tilemap, woodenWallTile, posInt);
-                            update = true;
-                            break;
-                        case (int)BuildType.ArrowTrap:
-                            PlaceTrap(tilemap, posInt, arrowTile);
-                            update = true;
-                            break;
-                        case (int)BuildType.ZombieSpawner:
-                            PlaceTrap(tilemap, posInt, monsterSpawnerTile);
-                            update = true;
-                            break;
-                    }
+                    PlaceTile(tilemap, build.tile, posInt);
+                    update = true;
                 }
                 else if (Input.GetMouseButtonDown(1))
                 {
@@ -290,11 +256,6 @@ namespace Assets.Scenes.Scripts.Mono
         public bool IsEnabled()
         {
             return IsBuildEnabled || IsSpawnEnabled;
-        }
-
-        public void ResetScene()
-        {
-            Application.LoadLevel(Application.loadedLevel);
         }
     }
 }

@@ -18,10 +18,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 {
     public class Trap : Character, ITriggerable
     {
-        public bool parentInitialized = false;
-        public TriggerParent triggerParent;
-        public bool isInTilemap = true;
+        protected TriggerParent triggerParent;
 
+        public bool parentInitialized = false;
+        public bool isInTilemap = true;
         public List<Character> assignedWorkers = new List<Character>();
 
         public Trap()
@@ -43,7 +43,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
                 IsTriggered = false;
             }
 
-            Gamesystem.Instance.Traps.Add(this);
+            GameobjectSelector.Instance.Traps.Add(this);
         }
 
         public override void Start()
@@ -176,7 +176,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
                 tilemap.SetTile(posInt, null);
             }
 
-            Gamesystem.Instance.Traps.Remove(this);
+            GameobjectSelector.Instance.Traps.Remove(this);
         }
 
         public Vector3Int? GetWorkerAccessPoint()

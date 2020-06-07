@@ -5,17 +5,21 @@ using System.Collections.Generic;
 using System.Linq;
 using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
+using Assets.Scenes.Scripts.Mono.Entities.Traps;
 
 namespace Assets.Scenes.Scripts.Mono
 {
     public class GameobjectSelector : MonoBehaviour
     {
-        public List<Character> selectables = new List<Character>();
+        public static GameobjectSelector Instance;
+
+        public List<Player> players = new List<Player>();
         public List<Zombie> zombies = new List<Zombie>();
+        public List<Trap> Traps = new List<Trap>();
+
+
+
         public bool isSelectingZombies = false;
-     
-
-
 
         [Tooltip("Canvas is set automatically if not set in the inspector")]
         public Canvas canvas;
@@ -33,6 +37,8 @@ namespace Assets.Scenes.Scripts.Mono
      
         public void Awake()
         {
+            Instance = this;
+
             if (canvas == null)
                 canvas = FindObjectOfType<Canvas>();
      
@@ -62,7 +68,7 @@ namespace Assets.Scenes.Scripts.Mono
                 if (Physics.Raycast(mouseToWorldRay, out hitInfo))
                 {
                     //We check if we clicked on an object with a Selectable component
-                    Character s = hitInfo.collider.GetComponentInParent<Character>();
+                    Player s = hitInfo.collider.GetComponentInParent<Player>();
                     if (s != null)
                     {
                         //While holding the copyKey, we can add and remove objects from our selection
@@ -117,7 +123,7 @@ namespace Assets.Scenes.Scripts.Mono
                 rt.sizeDelta = canvas.transform.InverseTransformVector(b.size);
      
                 //Looping through all the selectables in our world (automatically added/removed through the Selectable OnEnable/OnDisable)
-                foreach (Character selectable in GetSelectables())
+                foreach (Player selectable in GetSelectables())
                 {
                     //If the screenPosition of the worldobject is within our selection bounds, we can add it to our selection
                     Vector3 screenPos = Camera.main.WorldToScreenPoint(selectable.transform.position);
@@ -132,7 +138,7 @@ namespace Assets.Scenes.Scripts.Mono
         /// </summary>
         /// <param name="s"></param>
         /// <param name="value"></param>
-        public void UpdateSelection(Character s, bool value)
+        public void UpdateSelection(Player s, bool value)
         {
             if (!s.CanBeSelected()) return;
 
@@ -148,7 +154,7 @@ namespace Assets.Scenes.Scripts.Mono
             }
             else
             {
-                return selectables;
+                return players;
             }
         }
      
@@ -164,7 +170,7 @@ namespace Assets.Scenes.Scripts.Mono
             }
             else
             {
-                return new List<Character>(selectables.Where(x => x.IsSelected));
+                return new List<Character>(players.Where(x => x.IsSelected));
             }
         }
      
@@ -173,7 +179,7 @@ namespace Assets.Scenes.Scripts.Mono
         /// </summary>
         public void ClearSelected()
         {
-            selectables.ForEach(x => x.IsSelected = false);
+            players.ForEach(x => x.IsSelected = false);
         }
     }
 }

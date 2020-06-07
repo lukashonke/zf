@@ -12,6 +12,10 @@ namespace Assets.Scenes.Scripts.Data.Ai.Work
     {
         public Trap assignedTrap;
 
+        public ReloadTrapWork()
+        {
+        }
+
         public ReloadTrapWork(Trap t)
         {
             this.assignedTrap = t;

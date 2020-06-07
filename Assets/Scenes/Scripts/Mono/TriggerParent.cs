@@ -12,8 +12,9 @@ namespace Assets.Scenes.Scripts.Mono
 {
     public class TriggerParent : MonoBehaviour
     {
-        public ITriggerable triggerable;
         public int tilesForward = 1;
+
+        protected ITriggerable triggerable;
 
         public void Awake()
         {
@@ -30,6 +31,8 @@ namespace Assets.Scenes.Scripts.Mono
 
         public void RefreshScale()
         {
+            if (triggerable == null) return;
+
             var heading = Utils.GetHeading(triggerable.GetTransform());
 
             var tilemaps = new Tilemap[]

@@ -19,7 +19,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 
         public bool tileable = true;
 
-        public const float structureBoundsIncrease = .25f;
+        public const float structureBoundsIncrease = .125f;
 
         public override void Start()
         {

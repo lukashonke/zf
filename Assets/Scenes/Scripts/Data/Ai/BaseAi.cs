@@ -11,7 +11,7 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai
 {
-    [Serializable]
+    [ES3Serializable]
     public class BaseAi
     {
         public List<AiModule> Modules;

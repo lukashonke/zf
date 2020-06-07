@@ -12,6 +12,8 @@ namespace Assets.Scenes.Scripts.Mono
     {
         public static Gamestatus Instance;
 
+        //TODO money, etc
+
         public List<Worker> FreeWorkers = new List<Worker>();
 
         void Awake()

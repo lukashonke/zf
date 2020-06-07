@@ -40,7 +40,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
                 workEnqueued = true;
 
                 // queue coroutine on background
-                Gamesystem.Instance.Queue.Enqueue(new QueueJob
+                Gamesystem.Instance.JobQueue.Enqueue(new QueueJob
                 {
                     Owner = character,
                     Coroutine = FindWork(character, characterAi)
@@ -54,7 +54,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
             {
                 var position = character.GetPosition();
                 
-                var availableTraps = Gamesystem.Instance.Traps;
+                var availableTraps = GameobjectSelector.Instance.Traps;
 
                 Mono.Entities.Traps.Trap foundTrap = null;
 

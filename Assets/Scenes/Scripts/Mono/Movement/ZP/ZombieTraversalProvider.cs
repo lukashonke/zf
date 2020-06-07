@@ -25,7 +25,7 @@ namespace Assets.Scenes.Scripts.Mono.Movement.ZP
                 {
                     unchecked
                     {
-                        return path.GetTagPenalty((int)node.Tag) + node.Penalty - (Gamesystem.Instance.PenaltyReducePerClaimed);
+                        return path.GetTagPenalty((int)node.Tag) + node.Penalty - (Gamesettings.Instance.settings.pathfinding.PenaltyReducePerClaimed);
                     }
                 }
                 else

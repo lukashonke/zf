@@ -37,7 +37,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public override void Start()
         {
             base.Start();
-            Gamesystem.Instance.GameobjectSelector.selectables.Add(this);
+            Gamesystem.Instance.GameobjectSelector.players.Add(this);
         }
 
         private void Initialize()
@@ -71,7 +71,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             base.DeleteMe();
 
-            Gamesystem.Instance.GameobjectSelector.selectables.Remove(this);
+            Gamesystem.Instance.GameobjectSelector.players.Remove(this);
         }
 
         public override void OnEnable()

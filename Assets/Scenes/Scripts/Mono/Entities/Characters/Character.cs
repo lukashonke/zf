@@ -23,16 +23,17 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
     {
         #region references 
 
-        protected BaseAi Ai;
-        public Animator animator;
-        public CustomAiPath aiPath;
-        public CustomAiPathLerp aiPathLerp;
-        public ZombiePath zombiePath;
-        public ZombiePath2 zombiePath2;
-        public GameObject[] bloodPrefabs;
-        public Seeker seeker;
-        public RVOController rvoController;
-        public SpriteRenderer renderer;
+        public BaseAi Ai;
+
+        protected Animator animator;
+        protected CustomAiPath aiPath;
+        protected CustomAiPathLerp aiPathLerp;
+        protected ZombiePath zombiePath;
+        protected ZombiePath2 zombiePath2;
+        protected Seeker seeker;
+        protected RVOController rvoController;
+        protected SpriteRenderer renderer;
+        protected GameObject[] bloodPrefabs;
 
         public float deadBodySlowOthersMul = 0.5f;
 
@@ -42,7 +43,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         private Func<Path> pathToFind = null;
         private bool forceFindPathNow;
         private bool resetPath;
-        public Path currentPath;
+        protected Path currentPath;
 
         #endregion
         #region configurables
@@ -96,6 +97,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             rvoController = GetComponent<RVOController>();
             renderer = GetComponent<SpriteRenderer>();
             animator = GetComponent<Animator>();
+            zombiePath2 = GetComponent<ZombiePath2>();
 
             if (seeker != null)
             {
@@ -419,8 +421,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public bool SetMoveTarget(Vector3? target, bool forceNow=false, float? pathStartTime=null, Action pathNotAccessibleAction=null, bool resetWhenNotAccessible=false, bool onlyWhenPathPossible=false)
         {
             bool alreadyAtDestination = false;
-
-            Debug.Log("MV " + target);
 
             if (zombiePath2 != null)
             {
@@ -758,7 +758,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             foreach (var node in p.path)
             {
-                ((GridNode)node).AddClaimed(this.gameObject, Gamesystem.Instance.PenaltyPerClaimedNode);
+                ((GridNode)node).AddClaimed(this.gameObject, Gamesettings.Instance.settings.pathfinding.PenaltyPerClaimedNode);
                 claimed.Add(node);
             }
         }
@@ -767,7 +767,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             foreach (var node in claimed)
             {
-                ((GridNode)node).RemoveClaimed(this.gameObject, Gamesystem.Instance.PenaltyPerClaimedNode);
+                ((GridNode)node).RemoveClaimed(this.gameObject, Gamesettings.Instance.settings.pathfinding.PenaltyPerClaimedNode);
             }
             claimed.Clear();
         }

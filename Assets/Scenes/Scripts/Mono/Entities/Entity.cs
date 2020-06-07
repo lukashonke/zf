@@ -13,20 +13,18 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 {
     public abstract class Entity : MonoBehaviour
     {
-        public GameObject parentEntity;
-        public Rigidbody2D rb;
-        public Collider2D collider;
+        protected GameObject parentEntity;
+        protected Rigidbody2D rb;
+        protected Collider2D collider;
+        protected Healthbar healthbar;
 
         public Team Team;
         public int Hp;
         public int CorpseHp = 50;
         public bool isAlive;
-
-        public Vector3? rotationTarget;
-
-        public Healthbar healthbar;
-
         public HashSet<Entity> attackers = new HashSet<Entity>();
+
+        protected Vector3? rotationTarget;
 
         public Entity()
         {
@@ -55,7 +53,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities
                 healthbar.curHealth = Hp;
                 healthbar.maxHealth = Hp;
             }
-
         }
 
         public virtual void FixedUpdate()
@@ -325,6 +322,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         public Vector3Int GetTilePosition(Tilemap tilemap)
         {
             return tilemap.WorldToCell(this.GetPosition());
+        }
+
+        public virtual int GetSaveId()
+        {
+            return GetInstanceID();
         }
     }
 }

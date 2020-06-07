@@ -9,28 +9,41 @@ using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using Assets.Scenes.Scripts.Mono.Movement.ZP;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
+using UnityEngine.UI;
 
 namespace Assets.Scenes.Scripts.Mono
 {
     /// <summary>
     /// links to other objects
-    /// holds all traps
-    /// some constants
     /// </summary>
     public class Gamesystem : MonoBehaviour
     {
         public static Gamesystem Instance;
 
-        public uint PenaltyPerClaimedNode = 100; // TODO DELETE and use a const for perf reason
-        public uint PenaltyReducePerClaimed = 100 * 10;
+        // prefabs
+        public Tile stoneWallTile;
+        public Tile woodenWallTile;
+        public Tile arrowTrapTile;
+        public Tile zombieSpawnerTile;
 
+        public GameObject zombiePrefab;
+        public GameObject soldierPrefab;
+        public GameObject workerPrefab;
+        public GameObject zombieBaitPrefab;
+        public GameObject possessedPrefab;
+
+        // other
         public GamespaceCanvas GamespaceCanvas;
         public ContextMenuManager ContextMenuManager;
         public GameobjectSelector GameobjectSelector;
         public MapEditor MapEditor;
         public Gamestatus Status;
+        public Gamesaver Gamesaver;
+        public Gamesettings Gamesettings;
 
+        public Grid Grid;
         public Tilemap TrapsTilemap; // tiles on top of structures - no colliders
         public Tilemap StructuresTilemap; // structures that cannot be walked on - eg. walls
         public Tilemap GroundTilemap; // walkable (grass, path, etc.)
@@ -41,8 +54,7 @@ namespace Assets.Scenes.Scripts.Mono
         public ZombieTraversalProvider ZombieTraversalProvider;
         public SoldierTraversalProvider SoldierTraversalProvider;
 
-        public HashSet<Trap> Traps = new HashSet<Trap>();
-        public Queue<QueueJob> Queue = new Queue<QueueJob>();
+        public Queue<QueueJob> JobQueue = new Queue<QueueJob>();
 
         public void Awake()
         {
@@ -56,12 +68,17 @@ namespace Assets.Scenes.Scripts.Mono
             GameobjectSelector = GameObject.Find("GameobjectSelector").GetComponent<GameobjectSelector>();
             MapEditor = GameObject.Find("MapEditor").GetComponent<MapEditor>();
             Status = GameObject.Find("Gamestatus").GetComponent<Gamestatus>();
+            Gamesaver = GameObject.Find("Gamesaver").GetComponent<Gamesaver>();
+            Gamesettings = GameObject.Find("Gamesettings").GetComponent<Gamesettings>();
 
+            Grid = GameObject.Find("Grid").GetComponent<Grid>();
             StructuresTilemap = GameObject.Find("Structures").GetComponent<Tilemap>();
             TrapsTilemap = GameObject.Find("Traps").GetComponent<Tilemap>();
             GroundTilemap = GameObject.Find("Ground").GetComponent<Tilemap>();
             TerrainTilemap = GameObject.Find("Terrain").GetComponent<Tilemap>();
             GridInformation = GameObject.Find("Grid").GetComponent<GridInformation>();
+
+            SceneManager.sceneLoaded += SceneManagerOnsceneLoaded;
         }
 
         public bool MouseOverUi()
@@ -91,9 +108,9 @@ namespace Assets.Scenes.Scripts.Mono
 
         public void Update()
         {
-            if (Queue.Any() && !hasWork)
+            if (JobQueue.Any() && !hasWork)
             {
-                var cor = Queue.Dequeue();
+                var cor = JobQueue.Dequeue();
 
                 hasWork = true;
 
@@ -106,6 +123,49 @@ namespace Assets.Scenes.Scripts.Mono
             yield return startObject.StartCoroutine(coroutine);
 
             hasWork = false;
+        }
+
+        public Dropdown gameactionDropdown;
+
+        public void GameAction(int index)
+        {
+            switch (index)
+            {
+                case 1:
+                    ResetScene(null);
+                    break;
+                case 2:
+                    Gamesettings.Load();
+                    break;
+                case 3:
+                    Gamesaver.Save("default");
+                    break;
+                case 4:
+
+                    //ResetScene(() => Gamesaver.Load("default")); // TODO reset
+                    Gamesaver.Load("default"); // todo replace this with above
+
+                    break;
+            }
+
+            gameactionDropdown.value = 0;
+        }
+
+        private Action callOnSceneLoaded;
+        public void ResetScene(Action callOnSceneLoaded)
+        {
+            this.callOnSceneLoaded = callOnSceneLoaded;
+
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name, LoadSceneMode.Single);
+        }
+
+        private void SceneManagerOnsceneLoaded(Scene arg0, LoadSceneMode arg1)
+        {
+            if (this.callOnSceneLoaded != null)
+            {
+                this.callOnSceneLoaded();
+                this.callOnSceneLoaded = null;
+            }
         }
     }
 
