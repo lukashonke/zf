@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 {
@@ -44,6 +45,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public override bool IsClaimingPath()
         {
             return true;
+        }
+
+        public override void RegisterObject(GameObject prefab)
+        {
+            Gamesystem.Instance.GameobjectSelector.players.Add(this);
+        }
+
+        public override void UnregisterObject()
+        {
+            Gamesystem.Instance.GameobjectSelector.players.Remove(this);
         }
     }
 }

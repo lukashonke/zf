@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
+using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
 
 namespace Assets.Scenes.Scripts.Mono
@@ -13,9 +14,14 @@ namespace Assets.Scenes.Scripts.Mono
     {
         public static GameobjectSelector Instance;
 
+        // key = prefab instance, value = prefab
+        public Dictionary<GameObject, GameObject> prefabReferences = new Dictionary<GameObject, GameObject>();
+
         public List<Player> players = new List<Player>();
         public List<Zombie> zombies = new List<Zombie>();
-        public List<Trap> Traps = new List<Trap>();
+        public List<Trap> traps = new List<Trap>();
+        public List<Structure> structures = new List<Structure>();
+        public List<Entity> genericObjects = new List<Entity>();
 
         public bool isSelectingZombies = false;
 

@@ -44,11 +44,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public override void Start()
         {
             base.Start();
-
-            if (CanRegisterObject())
-            {
-                Gamesystem.Instance.GameobjectSelector.players.Add(this);
-            }
         }
 
         private void Initialize()
@@ -85,7 +80,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             if (magazineAmmo > 0)
             {
-                var bulletInstance = Instantiate(this.projectile, GetPosition(), this.transform.rotation);
+                var bulletInstance = Gamesystem.CreateObject(this.projectile, GetPosition(), this.transform.rotation, false);
 
                 //var newRotation = Utils.Utils.GetRotationToTarget(this.GetPosition(), target);
                 //this.SetRotation(newRotation);
@@ -156,11 +151,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public override void DeleteMe(bool destroyGameobject=true)
         {
             base.DeleteMe(destroyGameobject);
-
-            if (CanRegisterObject())
-            {
-                Gamesystem.Instance.GameobjectSelector.players.Remove(this);
-            }
         }
     }
 

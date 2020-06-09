@@ -3,9 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono;
+using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using Object = UnityEngine.Object;
 
 namespace Assets.Scenes.Scripts.Util
 {
@@ -18,7 +21,7 @@ namespace Assets.Scenes.Scripts.Util
             return new Vector3Int((int)Math.Round(v.x), (int)Math.Round(v.y), (int)Math.Round(v.z));
         }
 
-        public static void HighlightTiles(Vector3 pos, Tilemap tilemap, bool onlyIfExists)
+        public static void DebugHighlightTiles(Vector3 pos, Tilemap tilemap, bool onlyIfExists)
         {
             if (!debug) return;
 
@@ -36,7 +39,7 @@ namespace Assets.Scenes.Scripts.Util
         {
             var tilePos = tilemap.WorldToCell(fromPos);
 
-            HighlightTiles(fromPos, tilemap, false);
+            DebugHighlightTiles(fromPos, tilemap, false);
 
             tilePos += direction;
             TileBase tile = tilemap.GetTile(tilePos);
@@ -47,7 +50,7 @@ namespace Assets.Scenes.Scripts.Util
                 tilePos += direction;
                 fromPos += direction;
 
-                HighlightTiles(fromPos, tilemap, false);
+                DebugHighlightTiles(fromPos, tilemap, false);
 
                 tile = tilemap.GetTile(tilePos);
                 if (tile != null) return tilePos;
@@ -196,6 +199,16 @@ namespace Assets.Scenes.Scripts.Util
             var posInt = tilemap.WorldToCell(pos);
 
             return posInt;
+        }
+
+        public static GameObject GetStructureGameobjectAtTile(GridInformation gridInformation, Vector3Int posInt)
+        {
+            return gridInformation.GetPositionProperty(posInt, "Structure", (Object) null) as GameObject;
+        }
+
+        public static Structure GetStructureAtTile(GridInformation gridInformation, Vector3Int posInt)
+        {
+            return (gridInformation.GetPositionProperty(posInt, "Structure", (Object) null) as GameObject)?.GetEntity() as Structure;
         }
     }
 }

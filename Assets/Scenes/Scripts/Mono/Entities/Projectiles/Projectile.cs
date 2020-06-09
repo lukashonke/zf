@@ -25,7 +25,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
 
         public bool destroyOnContact = false;
 
-        private List<Entity> ignores = null;
+        public List<Entity> ignores = null;
 
         public override void Start()
         {
@@ -55,7 +55,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
             if (colliding != null)
             {
                 var hitEntity =  colliding.GetEntity();
-                if (hitEntity == null || (ignores != null && ignores.Contains(hitEntity)))
+                if (hitEntity == null || hitEntity == owner || (ignores != null && ignores.Contains(hitEntity)))
                 {
                     return;
                 }
@@ -185,6 +185,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
         public override Entity GetRepresentingEntity()
         {
             return owner;
+        }
+
+        public override void RegisterObject(GameObject prefab)
+        {
+        }
+
+        public override void UnregisterObject()
+        {
         }
     }
 

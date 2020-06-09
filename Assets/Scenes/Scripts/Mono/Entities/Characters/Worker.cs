@@ -34,14 +34,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             base.Awake();
         }
 
+        
+
         public override void Start()
         {
             base.Start();
-
-            if (CanRegisterObject())
-            {
-                Gamesystem.Instance.GameobjectSelector.players.Add(this);
-            }
         }
 
         private void Initialize()
@@ -74,11 +71,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public override void DeleteMe(bool destroyGameobject=true)
         {
             base.DeleteMe(destroyGameobject);
-
-            if (CanRegisterObject())
-            {
-                Gamesystem.Instance.GameobjectSelector.players.Remove(this);
-            }
         }
 
         public override void OnEnable()

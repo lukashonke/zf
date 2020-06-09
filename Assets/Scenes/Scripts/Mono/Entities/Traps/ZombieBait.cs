@@ -47,8 +47,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
                 //int order = 0;
 
-                //TODO i zombiebait musi mit nejaky dosah - ne vsechny zombiki na mapě
-
                 foreach (Zombie zombie in Gamesystem.Instance.GameobjectSelector.zombies)
                 {
                     if (zombie.isAlive && Utils.Dist(zombie.GetPosition(), GetPosition()) < range*range)
@@ -82,6 +80,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
                 this.generateHate = !this.generateHate;
                 OnContextMenuAction();
             }
+        }
+
+        public override void RegisterObject(GameObject prefab)
+        {
+            GameobjectSelector.Instance.genericObjects.Add(this);
+        }
+
+        public override void UnregisterObject()
+        {
+            GameobjectSelector.Instance.genericObjects.Remove(this);
         }
     }
 }

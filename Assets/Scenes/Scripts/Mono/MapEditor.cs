@@ -58,26 +58,18 @@ namespace Assets.Scenes.Scripts.Mono
             Init();
         }
 
-        private void PlaceTile(Tilemap tilemap, Tile tile, Vector3Int posInt, Quaternion rotation)
-        {
-            tilemap.SetTile(posInt, tile);
-        }
-
         private void SpawnObject(Vector3 pos, GameObject prefab, Quaternion rotation)
         {
-            Instantiate(prefab, pos, rotation);
+            Gamesystem.CreateObject(prefab, pos, rotation, true);
         }
 
-        private void PlaceTrap(Tilemap tilemap, Vector3Int posInt, Tile tile)
+        private void RemoveTile(Vector3Int posInt)
         {
-            // TODO can only place on player constructed
-
-            tilemap.SetTile(posInt, tile);
-        }
-
-        private void RemoveTile(Vector3Int posInt, Tilemap tilemap)
-        {
-            tilemap.SetTile(posInt, null);
+            var structure = TilemapUtils.GetStructureAtTile(Gamesystem.Instance.GridInformation, posInt);
+            if (structure != null)
+            {
+                structure.DeleteMe();
+            }
         }
 
         private IEnumerator UpdatePathfinding(Bounds bounds)
@@ -107,14 +99,15 @@ namespace Assets.Scenes.Scripts.Mono
             return activeBuildingItem != null;
         }
 
-        public void DeleteAllTiles()
+        /*public void DeleteAllTiles()
         {
-            //DeleteAllTiles(Gamesystem.Instance.TrapsTilemap);
             DeleteAllTiles(Gamesystem.Instance.StructuresTilemap);
-        }
+            DeleteAllTiles(Gamesystem.Instance.TerrainTilemap);
+        }*/
 
         public void DeleteAllTiles(Tilemap tilemap)
         {
+            var gridInformation = Gamesystem.Instance.GridInformation;
             foreach (var pos in tilemap.cellBounds.allPositionsWithin)
             {   
                 Vector3Int localPlace = new Vector3Int(pos.x, pos.y, pos.z);
@@ -122,6 +115,7 @@ namespace Assets.Scenes.Scripts.Mono
                 if (tilebase != null)
                 {
                     tilemap.SetTile(localPlace, null);
+                    gridInformation.SetPositionProperty(localPlace, "Structure", (Object) null);
                 }
             }
         }
@@ -182,7 +176,7 @@ namespace Assets.Scenes.Scripts.Mono
             var entity = prefab.GetComponent<Entity>();
 
             if(entity != null) entity.isPlaceholder = true;
-            var newPlaceholder = Instantiate(prefab);
+            var newPlaceholder = Gamesystem.CreateObject(prefab, false);
             if(entity != null) entity.isPlaceholder = false;
 
             newPlaceholder.transform.rotation = placeholderRotation;
@@ -223,12 +217,12 @@ namespace Assets.Scenes.Scripts.Mono
             }
         }
 
-        private void Mark(Vector3Int posInt, Tilemap tilemap)
+        private void Mark(Vector3Int posInt)
         {
-            Object structure = Gamesystem.Instance.GridInformation.GetPositionProperty(posInt, "Structure", (Object) null);
-            if (structure != null && structure is GameObject go)
+            var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, posInt);
+            if (structure != null)
             {
-                Mark(go);
+                Mark(structure);
             }
         }
 
@@ -266,19 +260,15 @@ namespace Assets.Scenes.Scripts.Mono
         {
             if (item.entity is TiledBuildEntity tiledItem)
             {
-                var tilePos = tiledItem.tilemap.WorldToCell(pos);
-                Object structure = Gamesystem.Instance.GridInformation.GetPositionProperty(tilePos, "Structure", (Object) null);
+                var tilePos = Gamesystem.Instance.StructuresTilemap.WorldToCell(pos);
+
+                var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, tilePos);
                 if (structure != null)
                 {
                     return false;
                 }
 
                 if (Gamesystem.Instance.TerrainTilemap.GetTile(tilePos) != null)
-                {
-                    return false;
-                }
-
-                if (Gamesystem.Instance.StructuresTilemap.GetTile(tilePos) != null)
                 {
                     return false;
                 }
@@ -366,23 +356,13 @@ namespace Assets.Scenes.Scripts.Mono
 
                         foreach (var vector3Int in tiles)
                         {
-                            if (tilemap.GetTile(vector3Int) != null)
-                            {
-                                Mark(vector3Int, tilemap);
-                            }
+                            Mark(vector3Int);
                         }
                     }
                     else
                     {
-                        if (tilemap.GetTile(tilePos) != null)
-                        {
-                            UnmarkAll();
-                            Mark(tilePos, tilemap);
-                        }
-                        else
-                        {
-                            UnmarkAll();
-                        }
+                        UnmarkAll();
+                        Mark(tilePos);
                     }
 
                     if (Input.GetMouseButtonDown(0))
@@ -391,7 +371,7 @@ namespace Assets.Scenes.Scripts.Mono
                         {
                             if (CanBuy(activeBuildingItem))
                             {
-                                RemoveTile(tilePos, tilemap);
+                                RemoveTile(tilePos);
 
                                 var xpos = tilemap.CellToWorld(tilePos);
                                 var bounds = new Bounds(xpos, new Vector3(1, 1));
@@ -427,7 +407,7 @@ namespace Assets.Scenes.Scripts.Mono
                             // filter only empty tiles
                             foreach (Vector3Int tile in tiles)
                             {
-                                RemoveTile(tile, tilemap);
+                                RemoveTile(tile);
                                 var xpos = tilemap.CellToWorld(tile);
                                 var bounds = new Bounds(xpos, new Vector3(1, 1));
 
@@ -472,7 +452,7 @@ namespace Assets.Scenes.Scripts.Mono
 
                     if (activeBuildingItem.entity is TiledBuildEntity buildingTile)
                     {
-                        var tilemap = buildingTile.tilemap;
+                        var tilemap = Gamesystem.Instance.StructuresTilemap;
                         var tilePos = tilemap.WorldToCell(mousePositionWorld);
 
                         // BUILD TILE
@@ -483,7 +463,13 @@ namespace Assets.Scenes.Scripts.Mono
                                 if (CanBuy(activeBuildingItem))
                                 {
                                     Buy(activeBuildingItem);
-                                    PlaceTile(tilemap, buildingTile.tile, tilePos, placeholder?.transform.rotation ?? Quaternion.identity);
+
+                                    //TODO rewrite tile to GO's - to store HP, etc
+                                    //TODO save and load structures as GO's, not tiles
+                                    //TODO extend Structure class with Vector3int pos?
+                                    //TODO how to save references?
+
+                                    SpawnObject(TilemapUtils.TileCenter(tilePos, tilemap), buildingTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity);
 
                                     var xpos = tilemap.CellToWorld(tilePos);
                                     var bounds = new Bounds(xpos, new Vector3(1, 1));
@@ -503,15 +489,15 @@ namespace Assets.Scenes.Scripts.Mono
                                 Vector3Int[] tiles = null;
                                 if (activeBuildingItem.tool == BuildTool.Line)
                                 {
-                                    tiles = TilemapUtils.GetTilesInLine(buildingTile.tilemap, mouseClickFrom, mousePositionWorld);
+                                    tiles = TilemapUtils.GetTilesInLine(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld);
                                 }
                                 else if (activeBuildingItem.tool == BuildTool.RectWalls)
                                 {
-                                    tiles = TilemapUtils.GetTilesInRect(buildingTile.tilemap, mouseClickFrom, mousePositionWorld, true);
+                                    tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, true);
                                 }
                                 else if (activeBuildingItem.tool == BuildTool.Rect)
                                 {
-                                    tiles = TilemapUtils.GetTilesInRect(buildingTile.tilemap, mouseClickFrom, mousePositionWorld, false);
+                                    tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, false);
                                 }
 
                                 int totalPrice = 0;
@@ -520,7 +506,7 @@ namespace Assets.Scenes.Scripts.Mono
                                 // filter only empty tiles
                                 foreach (Vector3Int tile in tiles)
                                 {
-                                    var worldPos = TilemapUtils.TileCenter(tile, buildingTile.tilemap);
+                                    var worldPos = TilemapUtils.TileCenter(tile, Gamesystem.Instance.StructuresTilemap);
 
                                     if (CanBuildOn(activeBuildingItem, worldPos))
                                     {
@@ -534,7 +520,7 @@ namespace Assets.Scenes.Scripts.Mono
                                     Buy(totalPrice);
                                     foreach (Vector3Int vector3Int in toBuildOn)
                                     {
-                                        PlaceTile(tilemap, buildingTile.tile, vector3Int, placeholder?.transform.rotation ?? Quaternion.identity);
+                                        SpawnObject(TilemapUtils.TileCenter(vector3Int, tilemap), buildingTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity);
                                     }
                                 }
 
@@ -557,18 +543,18 @@ namespace Assets.Scenes.Scripts.Mono
                                     Vector3Int[] tiles = null;
                                     if (activeBuildingItem.tool == BuildTool.Line)
                                     {
-                                        tiles = TilemapUtils.GetTilesInLine(buildingTile.tilemap, mouseClickFrom, mousePositionWorld);
+                                        tiles = TilemapUtils.GetTilesInLine(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld);
                                     }
                                     else if (activeBuildingItem.tool == BuildTool.RectWalls)
                                     {
-                                        tiles = TilemapUtils.GetTilesInRect(buildingTile.tilemap, mouseClickFrom, mousePositionWorld, true);
+                                        tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, true);
                                     }
                                     else if (activeBuildingItem.tool == BuildTool.Rect)
                                     {
-                                        tiles = TilemapUtils.GetTilesInRect(buildingTile.tilemap, mouseClickFrom, mousePositionWorld, false);
+                                        tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, false);
                                     }
 
-                                    CreateAndUpdatePlaceholders(buildingTile.prefab, tiles, buildingTile.tilemap);
+                                    CreateAndUpdatePlaceholders(buildingTile.prefab, tiles, Gamesystem.Instance.StructuresTilemap);
                                 }
                                 else
                                 {
@@ -635,8 +621,8 @@ namespace Assets.Scenes.Scripts.Mono
         {
             tileTypes = new TileType[]
             {
-                new TileType{ order = 0, name = "Stone wall", tile = Gamesystem.Instance.stoneWallTile, tilemap = Gamesystem.Instance.StructuresTilemap },
-                new TileType{ order = 1, name = "Wood wall", tile = Gamesystem.Instance.woodenWallTile, tilemap = Gamesystem.Instance.StructuresTilemap},
+                //new TileType{ order = 0, name = "Stone wall", tile = Gamesystem.Instance.stoneWallTile, tilemap = Gamesystem.Instance.StructuresTilemap },
+                //new TileType{ order = 1, name = "Wood wall", tile = Gamesystem.Instance.woodenWallTile, tilemap = Gamesystem.Instance.StructuresTilemap},
 
                 //TODO bude nutne kvuli ukladani a nacitani
 
@@ -656,8 +642,6 @@ namespace Assets.Scenes.Scripts.Mono
                         tool = BuildTool.Line,
                         entity = new TiledBuildEntity
                         {
-                            tile = Gamesystem.Instance.woodenWallTile,
-                            tilemap = Gamesystem.Instance.StructuresTilemap,
                             prefab = Gamesystem.Instance.woodenWallPrefab,
                             snapToTileCenter = true
                         }
@@ -670,8 +654,6 @@ namespace Assets.Scenes.Scripts.Mono
                         tool = BuildTool.RectWalls,
                         entity = new TiledBuildEntity
                         {
-                            tile = Gamesystem.Instance.woodenWallTile,
-                            tilemap = Gamesystem.Instance.StructuresTilemap,
                             prefab = Gamesystem.Instance.woodenWallPrefab,
                             snapToTileCenter = true
                         }
@@ -962,8 +944,6 @@ namespace Assets.Scenes.Scripts.Mono
 
     public class TiledBuildEntity : BuildEntity
     {
-        public Tile tile;
-        public Tilemap tilemap;
         public GameObject prefab;
     }
 

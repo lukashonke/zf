@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Extensions;
+using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Util;
 using Pathfinding;
@@ -14,6 +15,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
     public abstract class Entity : MonoBehaviour
     {
         public int entityId;
+        public int prefabId;
 
         protected GameObject parentEntity;
         protected Rigidbody2D rb;
@@ -29,6 +31,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         public bool isPlaceholder = false;
 
         protected Vector3? rotationTarget;
+
+        public bool isRegistered = false;
 
         public Entity()
         {
@@ -57,6 +61,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         // Start is called before the first frame update
         public virtual void Start()
         {
+            if (!isRegistered && CanRegisterObject())
+            {
+                RegisterObject(null);
+            }
+
             isAlive = true;
 
             healthbar = this.gameObject.GetComponent<Healthbar>();
@@ -260,6 +269,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
         public virtual void DeleteMe(bool destroyGameobject=true)
         {
+            if (CanRegisterObject())
+            {
+                UnregisterObject();
+            }
+
             Clear();
 
             if (IsSelected)
@@ -348,5 +362,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         {
             return !isPlaceholder;
         }
+
+        public abstract void RegisterObject(GameObject prefab);
+        public abstract void UnregisterObject();
     }
 }

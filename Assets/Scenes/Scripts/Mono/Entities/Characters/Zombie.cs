@@ -45,7 +45,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public override void Start()
         {
             base.Start();
+        }
+
+        public override void RegisterObject(GameObject prefab)
+        {
             Gamesystem.Instance.GameobjectSelector.zombies.Add(this);
+        }
+
+        public override void UnregisterObject()
+        {
+            Gamesystem.Instance.GameobjectSelector.zombies.Remove(this);
         }
 
         public override void OnKill(Entity target)
@@ -100,8 +109,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public override void DeleteMe(bool destroyGameobject=true)
         {
             base.DeleteMe(destroyGameobject);
-
-            Gamesystem.Instance.GameobjectSelector.zombies.Remove(this);
         }
 
         public override void OnEnable()

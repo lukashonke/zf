@@ -1,9 +1,12 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Util;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using Object = UnityEngine.Object;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 {
@@ -12,12 +15,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
     /// </summary>
     public abstract class Structure : Entity
     {
-        public Vector3Int tilePosition;
+        public Tile tile;
+
+        protected Vector3Int tilePosition;
 
         // objects built on this structure, eg. traps
         public List<Entity> childObjects = null;
-
-        public bool tileable = true;
 
         public const float structureBoundsIncrease = .125f;
 
@@ -27,13 +30,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 
             if (CanRegisterObject())
             {
-                if (tileable)
+                if (tile != null)
                 {
                     GridInformation gridInformation = Gamesystem.Instance.GridInformation;
 
                     var tilemap = Gamesystem.Instance.StructuresTilemap;
                     tilePosition = tilemap.WorldToCell(this.GetPosition());
 
+                    tilemap.SetTile(tilePosition, this.tile);
                     gridInformation.SetPositionProperty(tilePosition, "Structure", (Object) this.gameObject);
                 }
 
@@ -62,8 +66,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 
             base.DeleteMe(destroyGameobject);
 
-            if (tileable && CanRegisterObject())
+            if (tile != null && CanRegisterObject())
             {
+                //TODO support for spaning multiple tiles
                 Gamesystem.Instance.StructuresTilemap.SetTile(tilePosition, null);
                 Gamesystem.Instance.GridInformation.SetPositionProperty(tilePosition, "Structure", (Object) null);
             }
@@ -213,14 +218,31 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
         {
             if (HasBoundsBox())
             {
-                var b = GetBoundsBox();
-                Gizmos.DrawWireCube(b.center, b.size);
+                try
+                {
+                    var b = GetBoundsBox();
+                    Gizmos.DrawWireCube(b.center, b.size);
+                }
+                catch (Exception e)
+                {
+                    // ignore
+                }
             }
         }
 
         public override bool HasBoundsBox()
         {
             return true;
+        }
+
+        public override void RegisterObject(GameObject prefab)
+        {
+            GameobjectSelector.Instance.structures.Add(this);
+        }
+
+        public override void UnregisterObject()
+        {
+            GameobjectSelector.Instance.structures.Remove(this);
         }
     }
 }

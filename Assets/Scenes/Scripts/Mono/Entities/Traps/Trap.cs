@@ -20,7 +20,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
     {
         protected TriggerParent triggerParent;
 
-        public bool parentInitialized = false;
+        [ES3NonSerializable]public bool parentInitialized = false;
         //public bool isInTilemap = true;
         public List<Character> assignedWorkers = new List<Character>();
 
@@ -41,11 +41,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             if (triggerParent == null)
             {
                 IsTriggered = false;
-            }
-
-            if (CanRegisterObject())
-            {
-                GameobjectSelector.Instance.Traps.Add(this);
             }
         }
 
@@ -148,7 +143,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
                 var tilemap = Gamesystem.Instance.StructuresTilemap;
                 var posInt = GetTilePosition(tilemap);
 
-                var objectAtTile = gridInformation.GetPositionProperty<GameObject>(posInt, "Structure", null);
+                var objectAtTile = TilemapUtils.GetStructureGameobjectAtTile(gridInformation, posInt);
                 if (objectAtTile != null)
                 {
                     this.parentEntity = objectAtTile;
@@ -180,11 +175,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
                 tilemap.SetTile(posInt, null);
             }*/
+        }
 
-            if (CanRegisterObject())
-            {
-                GameobjectSelector.Instance.Traps.Remove(this);
-            }
+        public override void RegisterObject(GameObject prefab)
+        {
+            GameobjectSelector.Instance.traps.Add(this);
+        }
+
+        public override void UnregisterObject()
+        {
+            GameobjectSelector.Instance.traps.Remove(this);
         }
 
         public Vector3Int? GetWorkerAccessPoint()

@@ -96,11 +96,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   entityId: 0
+  prefabId: 3
   team: 0
   hp: 0
   corpseHp: 50
   isAlive: 0
   isPlaceholder: 0
+  isRegistered: 0
   enabled: 1
   zombieSpawnInterval: 10
   zombieSpawnIntervalRandomAdd: 5

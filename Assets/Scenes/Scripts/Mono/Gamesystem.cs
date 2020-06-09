@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using Assets.Scenes.Scripts.Mono.Movement.ZP;
@@ -24,14 +25,9 @@ namespace Assets.Scenes.Scripts.Mono
         public static Gamesystem Instance;
 
         // prefabs
-        public Tile stoneWallTile;
-        public Tile woodenWallTile;
         public GameObject woodenWallPrefab;
 
-        public Tile arrowTrapTile;
         public GameObject arrowTrapPrefab;
-
-        public Tile zombieSpawnerTile;
         public GameObject zombieSpawnerPrefab;
 
         public GameObject zombiePrefab;
@@ -39,6 +35,8 @@ namespace Assets.Scenes.Scripts.Mono
         public GameObject workerPrefab;
         public GameObject zombieBaitPrefab;
         public GameObject possessedPrefab;
+
+        private GameObject[] allPrefabs;
 
         // other
         public GamespaceCanvas GamespaceCanvas;
@@ -62,7 +60,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         public Queue<QueueJob> JobQueue = new Queue<QueueJob>();
 
-        public void Awake()
+        public void OnEnable()
         {
             Instance = this;
 
@@ -85,6 +83,37 @@ namespace Assets.Scenes.Scripts.Mono
             GridInformation = GameObject.Find("Grid").GetComponent<GridInformation>();
 
             SceneManager.sceneLoaded += SceneManagerOnsceneLoaded;
+
+            //TODO replace with a more robust solution
+            allPrefabs = new GameObject[]
+            {
+                woodenWallPrefab, arrowTrapPrefab, zombieSpawnerPrefab, zombiePrefab, soldierPrefab, workerPrefab, zombieBaitPrefab, possessedPrefab
+            };
+
+            prefabsById = new Dictionary<int, GameObject>();
+
+            foreach (GameObject prefab in allPrefabs)
+            {
+                if (prefab.GetEntity() == null)
+                {
+                    Debug.LogWarning($"prefab {prefab} has null entity");
+                    continue;
+                }
+
+                prefabsById.Add(prefab.GetEntity().prefabId, prefab);
+            }
+        }
+
+        private Dictionary<int, GameObject> prefabsById;
+        public GameObject GetPrefabById(int id)
+        {
+            prefabsById.TryGetValue(id, out var prefab);
+            return prefab;
+        }
+
+        public void Awake()
+        {
+            
         }
 
         public bool MouseOverUi()
@@ -158,7 +187,8 @@ namespace Assets.Scenes.Scripts.Mono
 
                     break;
                 case 5:
-                    MapEditor.DeleteAllTiles();
+                    //MapEditor.DeleteAllTiles();
+                    //TODO replace with delete all structures?
 
                     break;
             }
@@ -189,11 +219,78 @@ namespace Assets.Scenes.Scripts.Mono
             Interlocked.Increment(ref lastEntityId);
             return lastEntityId;
         }
+
+        public static GameObject CreateObject(GameObject prefab, Vector3 position, Quaternion rotation, bool register)
+        {
+            var go = Instantiate(prefab, position, rotation);
+
+            if (register)
+            {
+                RegisterObject(go, prefab);
+            }
+
+            return go;
+        }
+
+        public static GameObject CreateObject(GameObject prefab, Vector3 position, bool register)
+        {
+            var go = Instantiate(prefab, position, Quaternion.identity);
+
+            if (register)
+            {
+                RegisterObject(go, prefab);
+            }
+
+            return go;
+        }
+
+        public static GameObject CreateObject(GameObject prefab, bool register)
+        {
+            var go = Instantiate(prefab);
+
+            if (register)
+            {
+                RegisterObject(go, prefab);
+            }
+
+            return go;
+        }
+
+        private static void RegisterObject(GameObject go, GameObject prefab)
+        {
+            var entity = go.GetEntity();
+            if (entity != null)
+            {
+                if (entity.CanRegisterObject())
+                {
+                    entity.RegisterObject(prefab);
+                    entity.isRegistered = true;
+                    Instance.GameobjectSelector.prefabReferences.Add(go, prefab);
+                }
+            }
+        }
     }
 
     public struct QueueJob
     {
         public MonoBehaviour Owner { get; set; }
         public IEnumerator Coroutine { get; set; }
+    }
+
+    // evidence of IDs for setting
+    public enum PrefabIds
+    {
+        WoodenWall = 1,
+        ArrowTrap = 2,
+
+        ZombieSpawner = 3,
+
+        Zombie = 4,
+        Possessed = 5,
+
+        Soldier = 6,
+        Worker = 7,
+
+        Zombiebait = 8
     }
 }

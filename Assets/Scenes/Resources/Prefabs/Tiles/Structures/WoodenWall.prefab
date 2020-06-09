@@ -47,14 +47,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   entityId: 0
+  prefabId: 1
   team: 0
   hp: 30
   corpseHp: 50
   isAlive: 0
   isPlaceholder: 0
-  tilePosition: {x: 0, y: 0, z: 0}
+  isRegistered: 0
+  tile: {fileID: 11400000, guid: e20c6ffb3a2505b4495b8d6d3e34ca02, type: 2}
   childObjects: []
-  tileable: 1
 --- !u!212 &6713588047526161907
 SpriteRenderer:
   m_ObjectHideFlags: 0

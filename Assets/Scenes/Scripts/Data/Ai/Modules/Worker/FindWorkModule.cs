@@ -54,7 +54,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
             {
                 var position = character.GetPosition();
                 
-                var availableTraps = GameobjectSelector.Instance.Traps;
+                var availableTraps = GameobjectSelector.Instance.traps;
 
                 Mono.Entities.Traps.Trap foundTrap = null;
 

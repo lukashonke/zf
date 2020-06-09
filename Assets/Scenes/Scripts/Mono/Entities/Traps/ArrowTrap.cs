@@ -23,7 +23,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         public int maxAmmo = 1;
         public int ammo;
 
-        public GameObject arrow;
+        [ES3NonSerializable] public GameObject arrow;
 
         public ArrowTrap()
         {
@@ -61,7 +61,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
         public void Fire(Vector3 target)
         {
-            var arrowInstance = Instantiate(arrow, this.GetPosition(), this.transform.rotation);
+            var arrowInstance = Gamesystem.CreateObject(arrow, this.GetPosition(), this.transform.rotation, false);
 
             var heading = GetForwardVector(Random.Range(-fireSpreadDegrees, fireSpreadDegrees));
 

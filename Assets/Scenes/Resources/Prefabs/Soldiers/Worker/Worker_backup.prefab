@@ -19,7 +19,7 @@ GameObject:
   - component: {fileID: 5718090602093780603}
   - component: {fileID: -2783398491626598872}
   m_Layer: 11
-  m_Name: Worker
+  m_Name: Worker_backup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -227,10 +227,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b4cdedba9b76ca48b8a68a493183abb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Team: 0
-  Hp: 20
-  CorpseHp: 50
+  entityId: 0
+  prefabId: 7
+  team: 0
+  hp: 0
+  corpseHp: 50
   isAlive: 0
+  isPlaceholder: 0
   deadBodySlowOthersMul: 0.5
   AttackTarget: {fileID: 0}
   moveSpeed: 1
@@ -238,6 +241,7 @@ MonoBehaviour:
   meleeDistance: 0.75
   isCurrentlyAttacking: 0
   meleeDamage: 10
+  meleeDamageRandomAdd: 1
   minSeekPathPeriod: 0.3
   maxSeekPathPeriod: 1.5
   rotationSpeed: 10
@@ -263,7 +267,7 @@ MonoBehaviour:
   aggressionReduceInterval: 2
   meleeAttackInterval: 7.5
   workDistance: 0.75
-  reloadSpeed: 2
+  reloadTrapSpeed: 2
 --- !u!114 &-2783398491626598872
 MonoBehaviour:
   m_ObjectHideFlags: 0

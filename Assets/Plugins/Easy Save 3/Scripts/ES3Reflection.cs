@@ -600,10 +600,18 @@ namespace ES3Internal
 
 			public void SetValue(System.Object obj, System.Object value)
 			{
-				if(isProperty)
-					propertyInfo.SetValue(obj, value, null);
-				else
-					fieldInfo.SetValue(obj, value);
+                try
+                {
+                    if(isProperty)
+                        propertyInfo.SetValue(obj, value, null);
+                    else
+                        fieldInfo.SetValue(obj, value);
+                }
+                catch (Exception e)
+                {
+                    throw;
+                }
+				
 			}
 
 			public System.Object GetValue(System.Object obj)

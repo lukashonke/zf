@@ -247,7 +247,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             var bloodPrefab = bloodPrefabs[Random.Range(0, bloodPrefabs.Length - 1)];
 
-            var blood = Instantiate(bloodPrefab, position, Quaternion.Euler(270, 0, 0));
+            var blood = Gamesystem.CreateObject(bloodPrefab, position, Quaternion.Euler(270, 0, 0), false);
 
             GameObject.Destroy(blood, Random.Range(30f, 60f));
         }

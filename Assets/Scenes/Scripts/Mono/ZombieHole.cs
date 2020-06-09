@@ -48,11 +48,11 @@ namespace Assets.Scenes.Scripts.Mono
             {
                 if (Utils.ChanceCheck(zombieChance, 100))
                 {
-                    Instantiate(Gamesystem.Instance.zombiePrefab, Utils.GenerateRandomPositionAround(GetPosition(), 0.4f, 0.05f), this.transform.rotation);
+                    Gamesystem.CreateObject(Gamesystem.Instance.zombiePrefab, Utils.GenerateRandomPositionAround(GetPosition(), 0.4f, 0.05f), this.transform.rotation, true);
                 }
                 else //if(Utils.ChanceCheck(pos))
                 {
-                    Instantiate(Gamesystem.Instance.possessedPrefab, Utils.GenerateRandomPositionAround(GetPosition(), 0.4f, 0.05f), this.transform.rotation);
+                    Gamesystem.CreateObject(Gamesystem.Instance.possessedPrefab, Utils.GenerateRandomPositionAround(GetPosition(), 0.4f, 0.05f), this.transform.rotation, true);
                 }
             }
         }
@@ -96,6 +96,16 @@ namespace Assets.Scenes.Scripts.Mono
                 SpawnZombie();
                 OnContextMenuAction();
             }
+        }
+
+        public override void RegisterObject(GameObject prefab)
+        {
+            GameobjectSelector.Instance.genericObjects.Add(this);
+        }
+
+        public override void UnregisterObject()
+        {
+            GameobjectSelector.Instance.genericObjects.Remove(this);
         }
     }
 }
