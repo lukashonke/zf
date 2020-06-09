@@ -23,8 +23,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
     {
         #region references 
 
-        public BaseAi Ai;
+        [ES3NonSerializable] public Dictionary<Entity, int> AggressionPoints = new Dictionary<Entity, int>();
+        public Dictionary<long, int> AggressionPointsSave = new Dictionary<long, int>();
 
+        protected BaseAi Ai;
         protected Animator animator;
         protected CustomAiPath aiPath;
         protected CustomAiPathLerp aiPathLerp;
@@ -35,10 +37,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         protected SpriteRenderer renderer;
         protected GameObject[] bloodPrefabs;
 
-        public float deadBodySlowOthersMul = 0.5f;
-
-        public Entity AttackTarget;
-        public float moveSpeed = 1f;
+        [ES3NonSerializable] public Entity attackTarget { get; private set; }
+        public long attackTargetId;
 
         private Func<Path> pathToFind = null;
         private bool forceFindPathNow;
@@ -48,6 +48,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         #endregion
         #region configurables
 
+        public float moveSpeed = 1f;
+        public float deadBodySlowOthersMul = 0.5f;
         public float primaryAttackDistance = 0.5f;
         public float meleeDistance = 0.5f;
         public bool isCurrentlyAttacking = false;
@@ -88,6 +90,30 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public Character()
         {
             
+        }
+
+        public override void SaveReferences()
+        {
+            base.SaveReferences();
+
+            if (attackTarget != null)
+            {
+                attackTargetId = attackTarget.GetEntityId();
+            }
+
+            AggressionPointsSave.AddRange(AggressionPoints.Where(kp => kp.Key != null).Select(kp => new KeyValuePair<long, int>(kp.Key.GetEntityId(), kp.Value)).ToList());
+        }
+
+        public override void RestoreReferences()
+        {
+            base.RestoreReferences();
+
+            if (attackTargetId > 0)
+            {
+                SetAttackTarget(Gamesystem.Instance.GetEntityById(attackTargetId));
+            }
+
+            AggressionPoints.AddRange(AggressionPointsSave.Select(kp => new KeyValuePair<Entity, int>(Gamesystem.Instance.GetEntityById(kp.Key), kp.Value)).ToList());
         }
 
         public override void Awake()
@@ -638,18 +664,18 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public void SetAttackTarget(Entity target)
         {
-            if (target == AttackTarget) return;
+            if (target == attackTarget) return;
 
-            if (AttackTarget != null)
+            if (attackTarget != null)
             {
-                AttackTarget.attackers.Remove(this);
+                attackTarget.attackers.Remove(this);
             }
 
-            AttackTarget = target;
+            attackTarget = target;
 
-            if (AttackTarget != null)
+            if (attackTarget != null)
             {
-                AttackTarget.attackers.Add(this);
+                attackTarget.attackers.Add(this);
             }
         }
 
@@ -702,7 +728,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             StringBuilder sb = new StringBuilder();
 
-            foreach (var kp in Ai.AggressionPoints)
+            foreach (var kp in AggressionPoints)
             {
                 sb.AppendLine(kp.Key.name + ": " + kp.Value);
             }
@@ -778,7 +804,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             return false;
         }
 
-        public virtual void AssignWork(IWork work)
+        public virtual void AssignWork(WorkerWork work)
         {
         }
 

@@ -17,7 +17,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 
         public override void OnUpdate(Character character, BaseAi characterAi)
         {
-            var target = character.AttackTarget;
+            var target = character.attackTarget;
             if (target != null)
             {
                 var pos = target.GetBoundsPosition(character.GetPosition(), true);

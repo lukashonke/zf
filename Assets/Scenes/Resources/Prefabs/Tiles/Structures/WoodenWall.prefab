@@ -55,7 +55,6 @@ MonoBehaviour:
   isPlaceholder: 0
   isRegistered: 0
   tile: {fileID: 11400000, guid: e20c6ffb3a2505b4495b8d6d3e34ca02, type: 2}
-  childObjects: []
 --- !u!212 &6713588047526161907
 SpriteRenderer:
   m_ObjectHideFlags: 0

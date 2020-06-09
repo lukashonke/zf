@@ -24,10 +24,10 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules
         public override void OnUpdate(Character character, BaseAi characterAi)
         {
             var player = (Player) character;
-            if (character.AttackTarget != null && player.status != SoldierStatus.Panic && player.status != SoldierStatus.FastRetreat)
+            if (character.attackTarget != null && player.status != SoldierStatus.Panic && player.status != SoldierStatus.FastRetreat)
             {
                 character.SetMovementAutorotation(false);
-                character.SetRotationTarget(character.AttackTarget.GetPosition());
+                character.SetRotationTarget(character.attackTarget.GetPosition());
             }
             else
             {

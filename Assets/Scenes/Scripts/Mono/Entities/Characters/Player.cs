@@ -13,6 +13,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public float panicChancePerSingleZombie = 5f;
         public float fastRetreatChance = 100f;
 
+        public override void RestoreReferences()
+        {
+            base.RestoreReferences();
+
+            RecalculateMovementSpeed();
+        }
+
         public void SetSoldierStatus(SoldierStatus status)
         {
             if (isAlive)

@@ -62,7 +62,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
         {
             var worker = character as Mono.Entities.Characters.Worker;
             ReloadTrapWork reloadTrapWork = worker.GetWork<ReloadTrapWork>();
-            if (reloadTrapWork != null && character.AttackTarget == null && !isReloading)
+            if (reloadTrapWork != null && character.attackTarget == null && !isReloading)
             {
                 if (reloadTrapWork.assignedTrap == null || !reloadTrapWork.assignedTrap.isAlive)
                 {

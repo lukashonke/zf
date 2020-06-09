@@ -20,9 +20,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
     {
         protected TriggerParent triggerParent;
 
-        [ES3NonSerializable]public bool parentInitialized = false;
-        //public bool isInTilemap = true;
-        public List<Character> assignedWorkers = new List<Character>();
+        protected bool parentInitialized = false;
+
+        [ES3NonSerializable] public List<Character> assignedWorkers = new List<Character>();
 
         public Trap()
         {

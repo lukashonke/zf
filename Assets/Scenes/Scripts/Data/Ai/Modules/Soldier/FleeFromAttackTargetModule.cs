@@ -49,7 +49,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules
             {
                 nextPanicCalc = Time.time + panicCalcInterval;
 
-                var knownZombies = characterAi.AggressionPoints.Keys.Count(e => e is Mono.Entities.Characters.Zombie);
+                var knownZombies = player.AggressionPoints.Keys.Count(e => e is Mono.Entities.Characters.Zombie);
                 var chance = player.panicChancePerSingleZombie * knownZombies;
 
                 return Utils.ChanceCheck((int) chance);
@@ -131,11 +131,11 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules
         {
             var player = (Player) character;
 
-            if (character.AttackTarget != null)
+            if (character.attackTarget != null)
             {
                 if (CanChangeStatus(player, characterAi))
                 {
-                    var dist = Utils.DistSqr(character.GetPosition(), character.AttackTarget.GetPosition());
+                    var dist = Utils.DistSqr(character.GetPosition(), character.attackTarget.GetPosition());
                     if (dist > GetRetreatDistance(player))
                     {
                         if (player.status == SoldierStatus.FastRetreat)
@@ -183,7 +183,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules
                         if(player.status == SoldierStatus.Retreat) strength = 3500;
 
                         var start = character.GetPosition();
-                        var targets = characterAi.AggressionPoints.Select(s => s.Key).Where(s => s != null);
+                        var targets = character.AggressionPoints.Select(s => s.Key).Where(s => s != null);
                         var vectors = targets.Select(t => start - t.GetPosition()).Select(v => v * (1/v.sqrMagnitude)).ToList();
 
                         Vector3 finalVector = vectors[0];

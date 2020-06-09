@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Extensions;
+using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using Assets.Scenes.Scripts.Mono.Movement.ZP;
@@ -213,8 +214,8 @@ namespace Assets.Scenes.Scripts.Mono
             }
         }
 
-        private static int lastEntityId = 0;
-        public static int GetNextEntityId()
+        private static long lastEntityId = 0;
+        public static long GetNextEntityId()
         {
             Interlocked.Increment(ref lastEntityId);
             return lastEntityId;
@@ -258,16 +259,28 @@ namespace Assets.Scenes.Scripts.Mono
 
         private static void RegisterObject(GameObject go, GameObject prefab)
         {
+            var preEntity = prefab.GetEntity();
             var entity = go.GetEntity();
             if (entity != null)
             {
-                if (entity.CanRegisterObject())
+                if (entity.CanRegisterObject() && !entity.isRegistered)
                 {
                     entity.RegisterObject(prefab);
                     entity.isRegistered = true;
-                    Instance.GameobjectSelector.prefabReferences.Add(go, prefab);
+                    Instance.GameobjectSelector.references.Add(entity.GetEntityId(), entity);
                 }
             }
+        }
+
+        public Entity GetEntityById(long entityId)
+        {
+            var retValue = GameobjectSelector.references[entityId];
+            if (retValue == null)
+            {
+                return null;
+            }
+
+            return retValue;
         }
     }
 

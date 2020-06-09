@@ -33,12 +33,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public Soldier()
         {
             this.team = Team.Settlers;
-            Initialize();
         }
 
         public override void Awake()
         {
             base.Awake();
+
+            Initialize();
         }
 
         public override void Start()
@@ -48,9 +49,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         private void Initialize()
         {
-            if (Ai != null) return;
-
-            Ai = new BaseAi(aggressionReduceInterval);
+            Ai = new BaseAi(this, aggressionReduceInterval);
             Ai.Modules = new List<AiModule>();
             Ai.Modules.Add(new HateSeenEnemyModule(ref aiUpdateInterval, ref visibilityRange));
             //Ai.Modules.Add(new AttackMostHatedModule(ref aiUpdateInterval));

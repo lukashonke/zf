@@ -27,16 +27,22 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
         public ArrowTrap()
         {
-            Ai = new BaseAi(0f);
-            Ai.Modules = new List<AiModule>();
-            Ai.Modules.Add(new FireInIntervalModule(ref fireInterval));
+            
         }
 
         public override void Awake()
         {
             base.Awake();
 
+            Initialize();
             Reload(false);
+        }
+
+        private void Initialize()
+        {
+            Ai = new BaseAi(this, 0f);
+            Ai.Modules = new List<AiModule>();
+            Ai.Modules.Add(new FireInIntervalModule(ref fireInterval));
         }
 
         public override void Reload(bool sendMsg)

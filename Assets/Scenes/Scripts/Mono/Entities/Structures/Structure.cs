@@ -15,12 +15,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
     /// </summary>
     public abstract class Structure : Entity
     {
-        public Tile tile;
+        [ES3NonSerializable] public Tile tile;
 
         protected Vector3Int tilePosition;
 
         // objects built on this structure, eg. traps
-        public List<Entity> childObjects = null;
+        protected List<Entity> childObjects = null;
 
         public const float structureBoundsIncrease = .125f;
 

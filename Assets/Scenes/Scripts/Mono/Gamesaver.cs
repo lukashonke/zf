@@ -12,6 +12,7 @@ using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using Entity = Assets.Scenes.Scripts.Mono.Entities.Entity;
 
 namespace Assets.Scenes.Scripts.Mono
 {
@@ -74,12 +75,12 @@ namespace Assets.Scenes.Scripts.Mono
 
         private void SaveObjects(ES3Settings settings, string groupName, IEnumerable list)
         {
-            List<int> ids = new List<int>();
+            List<long> ids = new List<long>();
 
             foreach (object o in list)
             {
                 var entity = o as Entity;
-                var key = entity.GetSaveId();
+                var key = entity.GetEntityId();
                 ids.Add(key);
 
                 ES3.Save($"{key}-pos", entity.gameObject.transform.position, settings);
@@ -103,6 +104,12 @@ namespace Assets.Scenes.Scripts.Mono
             // tilemaps
             var grid = Gamesystem.Instance.Grid;
 
+            SaveReferences(selector.structures);
+            SaveReferences(selector.players);
+            SaveReferences(selector.zombies);
+            SaveReferences(selector.traps);
+            SaveReferences(selector.genericObjects);
+
             //TODO save structures as prefabs, with HP, etc. - not as tiles
             SaveTilemap(Gamesystem.Instance.TerrainTilemap, "terrain", settings);
             SaveTilemap(Gamesystem.Instance.GroundTilemap, "ground", settings);
@@ -119,7 +126,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         private void LoadObjects<T>(ES3Settings settings, string groupName)
         {
-            var ids = ES3.Load<System.Collections.Generic.List<int>>(groupName);
+            var ids = ES3.Load<System.Collections.Generic.List<long>>(groupName);
 
             foreach (int id in ids)
             {
@@ -142,12 +149,41 @@ namespace Assets.Scenes.Scripts.Mono
             {
                 structure.DeleteMe();
             }
+            selector.structures.Clear();
+
+            foreach (var player in selector.players.ToArray())
+            {
+                player.DeleteMe();
+            }
+            selector.players.Clear();
+
+            foreach (var obj in selector.zombies.ToArray())
+            {
+                obj.DeleteMe();
+            }
+            selector.zombies.Clear();
+
+            foreach (var obj in selector.traps.ToArray())
+            {
+                obj.DeleteMe();
+            }
+            selector.traps.Clear();
+
+            foreach (var obj in selector.genericObjects.ToArray())
+            {
+                obj.DeleteMe();
+            }
+            selector.genericObjects.Clear();
+
+            Gamesystem.Instance.GameobjectSelector.references.Clear();
         }
 
         public void Load(string name)
         {
             ES3.CacheFile("SaveFile.es3");
             var settings = new ES3Settings(ES3.Location.Cache);
+
+            var selector = GameobjectSelector.Instance;
 
             var path = Path.Combine(Application.persistentDataPath, "Saves", $"{name}.dat");
 
@@ -163,6 +199,28 @@ namespace Assets.Scenes.Scripts.Mono
             LoadObjects<Zombie>(settings, "zombies");
             LoadObjects<Trap>(settings, "traps");
             LoadObjects<Entity>(settings, "other");
+
+            RestoreReferences(selector.structures);
+            RestoreReferences(selector.players);
+            RestoreReferences(selector.zombies);
+            RestoreReferences(selector.traps);
+            RestoreReferences(selector.genericObjects);
+        }
+
+        private void SaveReferences(IEnumerable objects)
+        {
+            foreach (var obj in objects)
+            {
+                (obj as Entity)?.SaveReferences();
+            }
+        }
+
+        private void RestoreReferences(IEnumerable objects)
+        {
+            foreach (var obj in objects)
+            {
+                (obj as Entity)?.RestoreReferences();
+            }
         }
     }
 }

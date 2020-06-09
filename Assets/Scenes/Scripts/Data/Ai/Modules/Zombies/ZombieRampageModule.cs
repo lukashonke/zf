@@ -84,7 +84,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombie
                 return;
             }
 
-            if (character.AttackTarget != null)
+            if (character.attackTarget != null)
             {
                 if (canStartRampage)
                 {
@@ -109,10 +109,10 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombie
 
                 //Debug.Log(rampageStatusPercent);
 
-                var currentDistance = Utils.DistSqr(zombie.GetPosition(), character.AttackTarget.GetPosition());
+                var currentDistance = Utils.DistSqr(zombie.GetPosition(), character.attackTarget.GetPosition());
 
                 savedDistance = currentDistance;
-                savedTargetPosition = character.AttackTarget.GetPosition();
+                savedTargetPosition = character.attackTarget.GetPosition();
                 savedTime = Time.time;
 
                 if (!canStartRampage)
@@ -147,7 +147,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombie
 
             zombie.rampagePercent = 100;
 
-            var linecasts = Utils.LinecastAll(zombie.GetPosition(), zombie.AttackTarget.GetPosition(), false).Select(c => new PotentialTarget(c.transform.gameObject, c.collider, c.distance * c.distance, rampageDistRandomizer, c.transform.gameObject.GetEntity()?.attackers.Count ?? 0));
+            var linecasts = Utils.LinecastAll(zombie.GetPosition(), zombie.attackTarget.GetPosition(), false).Select(c => new PotentialTarget(c.transform.gameObject, c.collider, c.distance * c.distance, rampageDistRandomizer, c.transform.gameObject.GetEntity()?.attackers.Count ?? 0));
 
             var areaCasts = Utils.OverlapCircleAll(zombie.GetPosition(), rampageCircleRadius, false).Select(c =>
                 new PotentialTarget(c.gameObject, c.GetComponent<Collider2D>(), Utils.Dist(zombie.GetPosition(), c.transform.position), rampageDistRandomizer, c.gameObject.GetEntity()?.attackers?.Count ?? 0));
@@ -188,7 +188,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombie
                 if (potentialTargetEntity == null) continue;
 
                 if (!potentialTargetEntity.IsFriendly(zombie) // cant attack friendly
-                    && potentialTargetEntity != zombie.AttackTarget // cant rampage attack actual target
+                    && potentialTargetEntity != zombie.attackTarget // cant rampage attack actual target
                     && (!onlySeen || Utils.CanSeeExcept(zombie.gameObject, potentialTargetEntity.gameObject)) // dont have to see it
                     && (!onlyIfCanReachByFoot || Utils.CanReachTileFromSide(zombiePos, potentialTargetEntity.GetPosition()))
                     )  // must see the target

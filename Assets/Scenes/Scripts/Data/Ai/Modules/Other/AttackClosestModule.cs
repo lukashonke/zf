@@ -28,12 +28,12 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
         {
             bool attacking = false;
 
-            foreach (Entity e in characterAi.AggressionPoints.Select(v => v.Key).Where(e => !e.isAlive).ToArray())
+            foreach (Entity e in character.AggressionPoints.Select(v => v.Key).Where(e => !e.isAlive).ToArray())
             {
                 characterAi.ResetAggression(e);
             }
 
-            var allHated = characterAi.AggressionPoints.Select(v => v.Key).OrderBy(c => Utils.Dist(character.GetPosition(), c.GetBoundsPosition(character.GetPosition()))).ToList();
+            var allHated = character.AggressionPoints.Select(v => v.Key).OrderBy(c => Utils.Dist(character.GetPosition(), c.GetBoundsPosition(character.GetPosition()))).ToList();
 
             int skip = 0;
 
@@ -54,7 +54,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
                 {
                     if (Utils.DistSqr(character.GetPosition(), hated.GetPosition()) < character.primaryAttackDistance && Utils.CanSee(character.GetPosition(), hated.GetPosition()))
                     {
-                        if (character.AttackTarget == null)
+                        if (character.attackTarget == null)
                         {
                             // new target
                             Gamesystem.Instance.GamespaceCanvas.AddMessage(character.GetPosition(), "Ou shit", 1f);

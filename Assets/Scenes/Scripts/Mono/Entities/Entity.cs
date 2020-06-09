@@ -14,7 +14,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 {
     public abstract class Entity : MonoBehaviour
     {
-        public int entityId;
+        public long entityId;
         public int prefabId;
 
         protected GameObject parentEntity;
@@ -26,7 +26,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         public int hp;
         public int corpseHp = 50;
         public bool isAlive;
-        public HashSet<Entity> attackers = new HashSet<Entity>();
+        [ES3NonSerializable] public HashSet<Entity> attackers = new HashSet<Entity>();
 
         public bool isPlaceholder = false;
 
@@ -39,11 +39,21 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             
         }
 
+        public virtual void SaveReferences()
+        {
+
+        }
+
+        public virtual void RestoreReferences()
+        {
+
+        }
+
         public virtual void Awake()
         {
             if (!isPlaceholder)
             {
-                if (entityId == 0)
+                if (entityId == 0) // musi byt podminka pro restornuti nahrané hry
                 {
                     entityId = Gamesystem.GetNextEntityId();
                 }
@@ -61,9 +71,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         // Start is called before the first frame update
         public virtual void Start()
         {
+            // this is required for objects that were created by the Scene editor
             if (!isRegistered && CanRegisterObject())
             {
                 RegisterObject(null);
+                Gamesystem.Instance.GameobjectSelector.references.Add(GetEntityId(), this);
+                isRegistered = true;
             }
 
             isAlive = true;
@@ -353,7 +366,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             return tilemap.WorldToCell(this.GetPosition());
         }
 
-        public virtual int GetSaveId()
+        public virtual long GetEntityId()
         {
             return entityId;
         }

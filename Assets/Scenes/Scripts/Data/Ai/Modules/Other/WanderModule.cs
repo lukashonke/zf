@@ -41,7 +41,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 
         public override void OnUpdate(Character character, BaseAi characterAi)
         {
-            if (character.AttackTarget == null)
+            if (character.attackTarget == null)
             {
                 if (target != null) 
                 {

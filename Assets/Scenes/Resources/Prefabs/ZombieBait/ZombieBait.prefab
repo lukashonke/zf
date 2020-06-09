@@ -153,9 +153,9 @@ MonoBehaviour:
   isAlive: 0
   isPlaceholder: 0
   isRegistered: 0
-  deadBodySlowOthersMul: 0.5
-  AttackTarget: {fileID: 0}
+  attackTargetId: 0
   moveSpeed: 0
+  deadBodySlowOthersMul: 0.5
   primaryAttackDistance: 0.5
   meleeDistance: 0.5
   isCurrentlyAttacking: 0

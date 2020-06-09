@@ -21,20 +21,39 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public float workDistance = 0.75f;
         public float reloadTrapSpeed = 2f;
 
-        public IWork currentWork;
+        public WorkerWork currentWork;
 
         public Worker()
         {
             this.team = Team.Settlers;
-            Initialize();
+        }
+
+        public override void SaveReferences()
+        {
+            base.SaveReferences();
+
+            if (currentWork != null)
+            {
+                currentWork.SaveReferences(this);
+            }
+        }
+
+        public override void RestoreReferences()
+        {
+            base.RestoreReferences();
+
+            if (currentWork != null)
+            {
+                currentWork.RestoreReferences(this);
+            }
         }
 
         public override void Awake()
         {
             base.Awake();
-        }
 
-        
+            Initialize();
+        }
 
         public override void Start()
         {
@@ -43,7 +62,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         private void Initialize()
         {
-            Ai = new BaseAi(aggressionReduceInterval);
+            Ai = new BaseAi(this, aggressionReduceInterval);
             Ai.Modules = new List<AiModule>();
             Ai.Modules.Add(new HateSeenEnemyModule(ref aiUpdateInterval, ref visibilityRange));
             Ai.Modules.Add(new AttackMostHatedModule(ref aiUpdateInterval));
@@ -85,7 +104,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             //Gamesystem.Instance.GameobjectSelector.selectables.Remove(this);
         }
 
-        public override void AssignWork(IWork work)
+        public override void AssignWork(WorkerWork work)
         {
             if (currentWork != null)
             {
@@ -109,7 +128,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
-        public T GetWork<T>() where T : IWork
+        public T GetWork<T>() where T : WorkerWork
         {
             if (currentWork == null) return default(T);
 

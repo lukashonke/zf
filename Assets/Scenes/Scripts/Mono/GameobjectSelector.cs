@@ -15,7 +15,7 @@ namespace Assets.Scenes.Scripts.Mono
         public static GameobjectSelector Instance;
 
         // key = prefab instance, value = prefab
-        public Dictionary<GameObject, GameObject> prefabReferences = new Dictionary<GameObject, GameObject>();
+        public Dictionary<long, Entity> references = new Dictionary<long, Entity>();
 
         public List<Player> players = new List<Player>();
         public List<Zombie> zombies = new List<Zombie>();

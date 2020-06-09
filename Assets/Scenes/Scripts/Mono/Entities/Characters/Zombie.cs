@@ -16,6 +16,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 {
     public class Zombie : Character
     {
+        [ES3NonSerializable] public List<Entity> rampageAttackTargets;
+        public List<long> rampageAttackTargetsSave;
+
         public float meleeAttackInterval = 1f;
         public float aiUpdateInterval = 0.5f;
         public float rampageUpdateInterval = 1f;
@@ -34,12 +37,34 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public Zombie()
         {
             this.team = Team.Zombies;
-            Initialize();
+        }
+
+        public override void SaveReferences()
+        {
+            base.SaveReferences();
+
+            if (rampageAttackTargets != null)
+            {
+                rampageAttackTargetsSave.AddRange(rampageAttackTargets.Where(a => a != null).Select(a => a.GetEntityId()));
+            }
+        }
+
+        public override void RestoreReferences()
+        {
+            base.RestoreReferences();
+
+            if (rampageAttackTargetsSave != null && rampageAttackTargetsSave.Any())
+            {
+                rampageAttackTargets = new List<Entity>();
+                rampageAttackTargets.AddRange(rampageAttackTargetsSave.Select(t => Gamesystem.Instance.GetEntityById(t)));
+            }
         }
 
         public override void Awake()
         {
             base.Awake();
+
+            Initialize();
         }
 
         public override void Start()
@@ -74,9 +99,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         private void Initialize()
         {
-            if (Ai != null) return;
-
-            Ai = new BaseAi(aggressionReduceInterval);
+            Ai = new BaseAi(this, aggressionReduceInterval);
             Ai.Modules = new List<AiModule>();
             Ai.Modules.Add(new HateSeenEnemyModule(ref aiUpdateInterval, ref visibilityRange));
             //Ai.Modules.Add(new FollowMostHatedModule(ref aiUpdateInterval));

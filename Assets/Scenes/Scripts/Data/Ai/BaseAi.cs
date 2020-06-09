@@ -11,21 +11,21 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai
 {
-    [ES3Serializable]
     public class BaseAi
     {
+        private readonly Character owner;
+
         public List<AiModule> Modules;
+
         public float aggressionReduceInterval;
         public int aggressionReduceAmmount = 1;
         public int aggressionReduceAmmountWhenNoPath = 2;
 
         private bool coroutinesStarted = false;
 
-        public Dictionary<Entity, int> AggressionPoints = new Dictionary<Entity, int>();
-        public List<Entity> rampageAttackTargets;
-
-        public BaseAi(float aggressionReduceInterval)
+        public BaseAi(Character owner, float aggressionReduceInterval)
         {
+            this.owner = owner;
             this.aggressionReduceInterval = aggressionReduceInterval;
         }
 
@@ -134,21 +134,27 @@ namespace Assets.Scenes.Scripts.Data.Ai
 
         public void AddRampageAttackTarget(Entity target)
         {
-            if (rampageAttackTargets == null)
+            if (owner is Zombie zombie)
             {
-                rampageAttackTargets = new List<Entity>();
-            }
+                if (zombie.rampageAttackTargets == null)
+                {
+                    zombie.rampageAttackTargets = new List<Entity>();
+                }
 
-            rampageAttackTargets.Add(target);
+                zombie.rampageAttackTargets.Add(target);
+            }
         }
 
         public void ForgetRampageAttackTargets()
         {
-            if (rampageAttackTargets == null) return;
-
-            foreach (Entity target in rampageAttackTargets)
+            if (owner is Zombie zombie)
             {
-                ResetAggression(target);
+                if (zombie.rampageAttackTargets == null) return;
+
+                foreach (Entity target in zombie.rampageAttackTargets)
+                {
+                    ResetAggression(target);
+                }
             }
         }
 
@@ -158,28 +164,28 @@ namespace Assets.Scenes.Scripts.Data.Ai
 
             if (maxAggro.HasValue)
             {
-                if (!AggressionPoints.ContainsKey(target))
+                if (!owner.AggressionPoints.ContainsKey(target))
                 {
-                    AggressionPoints.Add(target, Math.Min(firstAdd, maxAggro.Value));
+                    owner.AggressionPoints.Add(target, Math.Min(firstAdd, maxAggro.Value));
                 }
                 else
                 {
-                    AggressionPoints[target] += points;
-                    if (AggressionPoints[target] > maxAggro)
+                    owner.AggressionPoints[target] += points;
+                    if (owner.AggressionPoints[target] > maxAggro)
                     {
-                        AggressionPoints[target] = maxAggro.Value;
+                        owner.AggressionPoints[target] = maxAggro.Value;
                     }
                 }
             }
             else
             {
-                if (!AggressionPoints.ContainsKey(target))
+                if (!owner.AggressionPoints.ContainsKey(target))
                 {
-                    AggressionPoints.Add(target, firstAdd);
+                    owner.AggressionPoints.Add(target, firstAdd);
                 }
                 else
                 {
-                    AggressionPoints[target] += points;
+                    owner.AggressionPoints[target] += points;
                 }
             }
         }
@@ -192,43 +198,47 @@ namespace Assets.Scenes.Scripts.Data.Ai
         public KeyValuePair<Entity, int> GetMostHatedEntity(int order=1)
         {
             if(order == 1)
-                return AggressionPoints.OrderByDescending(t => t.Value).FirstOrDefault();
+                return owner.AggressionPoints.OrderByDescending(t => t.Value).FirstOrDefault();
 
-            return AggressionPoints.OrderByDescending(t => t.Value).Skip(order - 1).FirstOrDefault();
+            return owner.AggressionPoints.OrderByDescending(t => t.Value).Skip(order - 1).FirstOrDefault();
         }
 
         public void ResetAggression(Entity entity)
         {
-            AggressionPoints.Remove(entity);
+            owner.AggressionPoints.Remove(entity);
         }
 
         private void ReduceAggressions(Character character)
         {
             var node = Utils.GetNodeAtPos(character.GetPosition());
 
-            foreach (Entity entity in AggressionPoints.Keys.ToArray())
+            foreach (Entity entity in owner.AggressionPoints.Keys.ToArray())
             {
-                if (rampageAttackTargets != null && rampageAttackTargets.Contains(entity))
-                    continue;
+                if (owner is Zombie zombie)
+                {
+                    if (zombie.rampageAttackTargets != null && zombie.rampageAttackTargets.Contains(entity))
+                        continue;
+                }
+                
 
                 if (entity == null || !entity.isAlive)
                 {
-                    AggressionPoints.Remove(entity);
+                    owner.AggressionPoints.Remove(entity);
                 }
                 else
                 {
                     if (Utils.PathExists(entity.GetPosition(), node))
                     {
-                        AggressionPoints[entity] -= aggressionReduceAmmount;
+                        owner.AggressionPoints[entity] -= aggressionReduceAmmount;
                     }
                     else
                     {
-                        AggressionPoints[entity] -= aggressionReduceAmmountWhenNoPath;
+                        owner.AggressionPoints[entity] -= aggressionReduceAmmountWhenNoPath;
                     }
                     
-                    if (AggressionPoints[entity] <= 0)
+                    if (owner.AggressionPoints[entity] <= 0)
                     {
-                        AggressionPoints.Remove(entity);
+                        owner.AggressionPoints.Remove(entity);
                     }
                 }
             }

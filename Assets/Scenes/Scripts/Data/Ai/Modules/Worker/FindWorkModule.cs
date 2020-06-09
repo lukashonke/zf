@@ -35,7 +35,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
 
         public override void OnUpdate(Character character, BaseAi characterAi)
         {
-            if (((Mono.Entities.Characters.Worker)character).currentWork == null && !workEnqueued && character.AttackTarget == null)
+            if (((Mono.Entities.Characters.Worker)character).currentWork == null && !workEnqueued && character.attackTarget == null)
             {
                 workEnqueued = true;
 

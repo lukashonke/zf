@@ -34,14 +34,14 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules
 
         public override void OnUpdate(Character character, BaseAi characterAi)
         {
-            if (character.AttackTarget != null)
+            if (character.attackTarget != null)
             {
-                if (Utils.Dist(character.GetPosition(), character.AttackTarget.GetPosition()) > evadeDistance)
+                if (Utils.Dist(character.GetPosition(), character.attackTarget.GetPosition()) > evadeDistance)
                 {
                     return;
                 }
 
-                character.SetMoveTarget(Target(character, character.AttackTarget));
+                character.SetMoveTarget(Target(character, character.attackTarget));
             }
         }
 

@@ -11,6 +11,7 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
 {
+    [ES3NonSerializable]
     public class Projectile : Entity
     {
         public Entity owner;

@@ -40,7 +40,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 
                 if (Utils.DistSqr(character.GetPosition(), hated.GetPosition()) < character.primaryAttackDistance && Utils.CanSee(character.GetPosition(), hated.GetPosition()))
                 {
-                    if (hated != character.AttackTarget)
+                    if (hated != character.attackTarget)
                     {
                         Gamesystem.Instance.GamespaceCanvas.AddMessage(character.GetPosition(), "Ou shit", 1f);
                     }

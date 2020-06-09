@@ -3,14 +3,16 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Assets.Scenes.Scripts.Mono;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Work
 {
-    public class ReloadTrapWork : IWork
+    public class ReloadTrapWork : WorkerWork
     {
-        public Trap assignedTrap;
+        public long assignedTrapId;
+        [ES3NonSerializable] public Trap assignedTrap { get; private set; }
 
         public ReloadTrapWork()
         {
@@ -21,7 +23,24 @@ namespace Assets.Scenes.Scripts.Data.Ai.Work
             this.assignedTrap = t;
         }
 
-        public void Release(Character owner)
+        public override void SaveReferences(Character owner)
+        {
+            if (assignedTrap != null)
+            {
+                assignedTrapId = assignedTrap.GetEntityId();
+            }
+        }
+
+        public override void RestoreReferences(Character owner)
+        {
+            if (assignedTrapId > 0)
+            {
+                assignedTrap = (Trap) Gamesystem.Instance.GetEntityById(assignedTrapId);
+                Assign(owner);
+            }
+        }
+
+        public override void Release(Character owner)
         {
             if (assignedTrap != null)
             {
@@ -30,7 +49,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Work
             }
         }
 
-        public void Assign(Character owner)
+        public override void Assign(Character owner)
         {
             if (assignedTrap != null)
             {

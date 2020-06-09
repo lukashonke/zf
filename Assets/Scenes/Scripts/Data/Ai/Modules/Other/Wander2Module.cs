@@ -53,13 +53,13 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 
         public override void OnUpdate(Character character, BaseAi characterAi)
         {
-            if (character.AttackTarget != null)
+            if (character.attackTarget != null)
             {
                 character.SetWandering(false);
             }
             else if (!character.wandering)
             {
-                if (nextWanderTime < Time.time && character.AttackTarget == null && !character.HasMoveTarget())
+                if (nextWanderTime < Time.time && character.attackTarget == null && !character.HasMoveTarget())
                 {
                     nextWanderTime = Time.time + Random.Range(minPauseDuration, maxPauseDuration);
 

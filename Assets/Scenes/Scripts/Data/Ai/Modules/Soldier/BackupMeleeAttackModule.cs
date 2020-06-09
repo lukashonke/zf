@@ -36,9 +36,9 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombie
                 return;
             }
 
-            if (player.AttackTarget != null)
+            if (player.attackTarget != null)
             {
-                var dist = Utils.DistSqr(player.AttackTarget.GetBoundsPosition(player.GetPosition()), player.GetPosition());
+                var dist = Utils.DistSqr(player.attackTarget.GetBoundsPosition(player.GetPosition()), player.GetPosition());
 
                 if (dist <= player.meleeDistance)
                 {
@@ -51,7 +51,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombie
                         //character.SetMovementAutorotation(false);
                         //character.SetRotationTarget(characterAi.AttackTarget.GetPosition());
 
-                        player.BeginMeleeAttack(player.AttackTarget.gameObject);
+                        player.BeginMeleeAttack(player.attackTarget.gameObject);
                     }
                 }
                 else

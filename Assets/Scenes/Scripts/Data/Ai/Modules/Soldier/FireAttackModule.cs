@@ -29,20 +29,20 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules
 
         public override void OnUpdate(Character character, BaseAi characterAi)
         {
-            if (character.AttackTarget != null && !character.isCurrentlyAttacking)
+            if (character.attackTarget != null && !character.isCurrentlyAttacking)
             {
                 var firable = (character as ICanFire);
 
-                if (firable != null && firable.CanFire(character.AttackTarget.GetPosition()))
+                if (firable != null && firable.CanFire(character.attackTarget.GetPosition()))
                 {
-                    var dist = Utils.DistSqr(character.AttackTarget.GetBoundsPosition(character.GetPosition()), character.GetPosition());
+                    var dist = Utils.DistSqr(character.attackTarget.GetBoundsPosition(character.GetPosition()), character.GetPosition());
 
                     if (dist <= character.primaryAttackDistance)
                     {
                         if (lastAttack + attackInterval < Time.time)
                         {
                             lastAttack = Time.time;
-                            firable.Fire(character.AttackTarget.GetPosition());
+                            firable.Fire(character.attackTarget.GetPosition());
                         }
                     }
                 }
