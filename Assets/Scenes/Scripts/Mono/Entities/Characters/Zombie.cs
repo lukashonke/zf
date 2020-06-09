@@ -97,9 +97,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }*/
         }
 
-        public override void DeleteMe()
+        public override void DeleteMe(bool destroyGameobject=true)
         {
-            base.DeleteMe();
+            base.DeleteMe(destroyGameobject);
 
             Gamesystem.Instance.GameobjectSelector.zombies.Remove(this);
         }

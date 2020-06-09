@@ -26,6 +26,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         public bool isAlive;
         public HashSet<Entity> attackers = new HashSet<Entity>();
 
+        public bool isPlaceholder = false;
+
         protected Vector3? rotationTarget;
 
         public Entity()
@@ -35,9 +37,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
         public virtual void Awake()
         {
-            if (entityId == 0)
+            if (!isPlaceholder)
             {
-                entityId = Gamesystem.GetNextEntityId();
+                if (entityId == 0)
+                {
+                    entityId = Gamesystem.GetNextEntityId();
+                }
             }
 
             collider = GetComponents<Collider2D>().SingleOrDefault(t => t.isTrigger);
@@ -253,7 +258,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             return true;
         }
 
-        public virtual void DeleteMe()
+        public virtual void DeleteMe(bool destroyGameobject=true)
         {
             Clear();
 
@@ -262,7 +267,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities
                 IsSelected = false;
             }
 
-            GameObject.Destroy(this.gameObject);
+            if (destroyGameobject)
+            {
+                GameObject.Destroy(this.gameObject);
+            }
         }
 
         private bool isSelected;
@@ -334,6 +342,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         public virtual int GetSaveId()
         {
             return entityId;
+        }
+
+        public bool CanRegisterObject()
+        {
+            return !isPlaceholder;
         }
     }
 }

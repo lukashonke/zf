@@ -154,6 +154,8 @@ namespace Assets.Scenes.Scripts.Data.Ai
 
         public void AddAggression(Entity target, int points, int firstAdd, int? maxAggro=null)
         {
+            if (target.isPlaceholder) return;
+
             if (maxAggro.HasValue)
             {
                 if (!AggressionPoints.ContainsKey(target))

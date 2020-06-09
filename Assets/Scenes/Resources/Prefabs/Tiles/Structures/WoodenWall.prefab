@@ -46,14 +46,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c330851d95e319f499322abd59e570bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  parentEntity: {fileID: 0}
-  rb: {fileID: 0}
-  collider: {fileID: 0}
-  Team: 0
-  Hp: 10000
-  CorpseHp: 5
+  entityId: 0
+  team: 0
+  hp: 30
+  corpseHp: 50
   isAlive: 0
-  healthbar: {fileID: 0}
+  isPlaceholder: 0
   tilePosition: {x: 0, y: 0, z: 0}
   childObjects: []
   tileable: 1

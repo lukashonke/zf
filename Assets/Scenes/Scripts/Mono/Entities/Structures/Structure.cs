@@ -25,17 +25,20 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
         {
             base.Start();
 
-            if (tileable)
+            if (CanRegisterObject())
             {
-                GridInformation gridInformation = Gamesystem.Instance.GridInformation;
+                if (tileable)
+                {
+                    GridInformation gridInformation = Gamesystem.Instance.GridInformation;
 
-                var tilemap = Gamesystem.Instance.StructuresTilemap;
-                tilePosition = tilemap.WorldToCell(this.GetPosition());
+                    var tilemap = Gamesystem.Instance.StructuresTilemap;
+                    tilePosition = tilemap.WorldToCell(this.GetPosition());
 
-                gridInformation.SetPositionProperty(tilePosition, "Structure", (Object) this.gameObject);
+                    gridInformation.SetPositionProperty(tilePosition, "Structure", (Object) this.gameObject);
+                }
+
+                UpdatePathfindingGraph(GetPathfindingBounds());
             }
-
-            UpdatePathfindingGraph(GetPathfindingBounds());
         }
 
         public override void Update()
@@ -53,13 +56,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             base.OnDie(killer);
         }
 
-        public override void DeleteMe()
+        public override void DeleteMe(bool destroyGameobject=true)
         {
             var bounds = GetPathfindingBounds();
 
-            base.DeleteMe();
+            base.DeleteMe(destroyGameobject);
 
-            if (tileable)
+            if (tileable && CanRegisterObject())
             {
                 Gamesystem.Instance.StructuresTilemap.SetTile(tilePosition, null);
                 Gamesystem.Instance.GridInformation.SetPositionProperty(tilePosition, "Structure", (Object) null);

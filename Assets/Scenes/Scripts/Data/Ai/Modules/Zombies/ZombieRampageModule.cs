@@ -107,7 +107,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombie
                     UpdateZombieRampageStatus(zombie);
                 }
 
-                Debug.Log(rampageStatusPercent);
+                //Debug.Log(rampageStatusPercent);
 
                 var currentDistance = Utils.DistSqr(zombie.GetPosition(), character.AttackTarget.GetPosition());
 

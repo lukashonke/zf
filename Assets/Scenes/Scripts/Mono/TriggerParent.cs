@@ -37,8 +37,9 @@ namespace Assets.Scenes.Scripts.Mono
 
             var tilemaps = new Tilemap[]
             {
-                Gamesystem.Instance.StructuresTilemap, Gamesystem.Instance.TerrainTilemap,
-                Gamesystem.Instance.TrapsTilemap
+                Gamesystem.Instance.StructuresTilemap, 
+                Gamesystem.Instance.TerrainTilemap,
+                //Gamesystem.Instance.TrapsTilemap
             };
 
             var list = new List<int>();

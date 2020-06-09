@@ -414,12 +414,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             forceFindPathNow = forceNow;
         }
 
-        private Action whenPathNotAccessible = null;
+        private System.Action whenPathNotAccessible = null;
         private GraphNode moveTargetNode = null;
         private Vector3? moveTarget = null;
         private bool resetWhenPathNotAccessible = false;
 
-        public bool SetMoveTarget(Vector3? target, bool forceNow=false, float? pathStartTime=null, Action pathNotAccessibleAction=null, bool resetWhenNotAccessible=false, bool onlyWhenPathPossible=false)
+        public bool SetMoveTarget(Vector3? target, bool forceNow=false, float? pathStartTime=null, System.Action pathNotAccessibleAction=null, bool resetWhenNotAccessible=false, bool onlyWhenPathPossible=false)
         {
             bool alreadyAtDestination = false;
 

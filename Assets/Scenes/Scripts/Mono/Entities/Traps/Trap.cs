@@ -21,7 +21,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         protected TriggerParent triggerParent;
 
         public bool parentInitialized = false;
-        public bool isInTilemap = true;
+        //public bool isInTilemap = true;
         public List<Character> assignedWorkers = new List<Character>();
 
         public Trap()
@@ -43,7 +43,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
                 IsTriggered = false;
             }
 
-            GameobjectSelector.Instance.Traps.Add(this);
+            if (CanRegisterObject())
+            {
+                GameobjectSelector.Instance.Traps.Add(this);
+            }
         }
 
         public override void Start()
@@ -63,6 +66,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
         public virtual void Refresh()
         {
+            if (isPlaceholder) return;
+
             if (triggerParent != null)
             {
                 triggerParent.RefreshScale();
@@ -164,19 +169,22 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             return false;
         }
 
-        public override void DeleteMe()
+        public override void DeleteMe(bool destroyGameobject=true)
         {
-            base.DeleteMe();
+            base.DeleteMe(destroyGameobject);
 
-            if (isInTilemap)
+            /*if (isInTilemap)
             {
                 var tilemap = Gamesystem.Instance.TrapsTilemap;
                 var posInt = GetTilePosition(tilemap);
 
                 tilemap.SetTile(posInt, null);
-            }
+            }*/
 
-            GameobjectSelector.Instance.Traps.Remove(this);
+            if (CanRegisterObject())
+            {
+                GameobjectSelector.Instance.Traps.Remove(this);
+            }
         }
 
         public Vector3Int? GetWorkerAccessPoint()
@@ -237,7 +245,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
             if (posInt.HasValue)
             {
-                return TilemapUtils.PathToTile(posInt.Value, Gamesystem.Instance.GroundTilemap);
+                return TilemapUtils.TileCenter(posInt.Value, Gamesystem.Instance.GroundTilemap);
             }
 
             return null;

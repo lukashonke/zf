@@ -128,6 +128,7 @@ MonoBehaviour:
   hp: 30
   corpseHp: 50
   isAlive: 0
+  isPlaceholder: 0
   deadBodySlowOthersMul: 0.5
   AttackTarget: {fileID: 0}
   moveSpeed: 1
@@ -154,14 +155,14 @@ MonoBehaviour:
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
   status: 0
-  panicChancePerSingleZombie: 5
+  panicChancePerSingleZombie: 10
   fastRetreatChance: 100
   shootInterval: 0.75
   reloadDuration: 5
   aiUpdateInterval: 0.5
   visibilityRange: 25
   rotateBeforeFiring: 0
-  aggressionReduceInterval: 2
+  aggressionReduceInterval: 3
   meleeAttackInterval: 5
   magazineCapacity: 10
   magazineAmmo: 10

@@ -16,6 +16,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         public float baitSendInterval = 5f;
         public float baitSendIntervalRandom = 1f;
         public int aggroGenerated = 10;
+        public float range = 15;
 
         public bool generateHate = true;
 
@@ -46,9 +47,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
                 //int order = 0;
 
+                //TODO i zombiebait musi mit nejaky dosah - ne vsechny zombiki na mapě
+
                 foreach (Zombie zombie in Gamesystem.Instance.GameobjectSelector.zombies)
                 {
-                    if (zombie.isAlive)
+                    if (zombie.isAlive && Utils.Dist(zombie.GetPosition(), GetPosition()) < range*range)
                     {
                         if (Utils.PathExists(zombie.GetPosition(), node))
                         {

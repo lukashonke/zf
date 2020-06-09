@@ -105,7 +105,7 @@ namespace Assets.Scenes.Scripts.Util
             }
         }
 
-        public static Vector3 PathToTile(Vector3Int posInt, Tilemap tilemap)
+        public static Vector3 TileCenter(Vector3Int posInt, Tilemap tilemap)
         {
             var pos = tilemap.CellToWorld(posInt);
 
@@ -114,6 +114,81 @@ namespace Assets.Scenes.Scripts.Util
             pos += cellSize;
 
             return pos;
+        }
+
+        public static Vector3Int[] GetTilesInLine(Tilemap tilemap, Vector3 from, Vector3 to)
+        {
+            var fromInt = tilemap.WorldToCell(from);
+            var toInt = tilemap.WorldToCell(to);
+
+            return GetTilesInLine(tilemap, fromInt, toInt);
+        }
+
+        public static Vector3Int[] GetTilesInLine(Tilemap tilemap, Vector3Int fromInt, Vector3Int toInt)
+        {
+            if (fromInt == toInt) return new[] {fromInt};
+
+            var diffX = fromInt.x - toInt.x;
+            var diffY = fromInt.y - toInt.y;
+
+            bool horizontal = Math.Abs(diffX) > Math.Abs(diffY);
+            bool plus = (horizontal && diffX < 0) || (!horizontal && diffY < 0);
+
+            Vector3Int direction;
+            if (horizontal)
+            {
+                if (plus) direction = new Vector3Int(1, 0, 0);
+                else direction = new Vector3Int(-1, 0, 0);
+                toInt.y = fromInt.y;
+            }
+            else
+            {
+                if (plus) direction = new Vector3Int(0, 1, 0);
+                else direction = new Vector3Int(0, -1, 0);
+                toInt.x = fromInt.x;
+            }
+
+            Vector3Int current = fromInt;
+            var limit = 100;
+
+            List<Vector3Int> points = new List<Vector3Int>();
+
+            while (current != toInt && --limit > 0)
+            {
+                points.Add(current);
+
+                current += direction;
+            }
+
+            points.Add(toInt);
+
+            return points.ToArray();
+        }
+
+        public static Vector3Int[] GetTilesInRect(Tilemap tilemap, Vector3 from, Vector3 to, bool borderOnly)
+        {
+            var fromInt = tilemap.WorldToCell(from);
+            var toInt = tilemap.WorldToCell(to);
+
+            var a = fromInt;
+            var b = toInt;
+
+            if(a == b) return new Vector3Int[] {a};
+
+            // is actually a line
+            if (a.x == b.x || a.y == b.y) return GetTilesInLine(tilemap, from, to);
+
+            b = new Vector3Int(toInt.x, fromInt.y, a.z);
+            var c = toInt;
+            var d = new Vector3Int(fromInt.x, toInt.y, a.z);
+
+            var borders = GetTilesInLine(tilemap, a, b)
+                .Union(GetTilesInLine(tilemap, b, c))
+                .Union(GetTilesInLine(tilemap, c, d))
+                .Union(GetTilesInLine(tilemap, d, a));
+
+            //return new Vector3Int[] {a, b, c, d};
+            return borders.ToArray();
         }
 
         public static Vector3Int PositionToTilePos(Vector3 pos, Tilemap tilemap)

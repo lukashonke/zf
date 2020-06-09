@@ -58,6 +58,11 @@ namespace Assets.Scenes.Scripts.Mono
                 return;
             }
 
+            if (Gamesystem.Instance.MapEditor.IsEnabled())
+            {
+                return;
+            }
+
             if (Input.GetMouseButtonDown(0))
             {
                 Ray mouseToWorldRay = Camera.main.ScreenPointToRay(Input.mousePosition);

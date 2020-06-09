@@ -232,6 +232,7 @@ MonoBehaviour:
   hp: 30
   corpseHp: 50
   isAlive: 0
+  isPlaceholder: 0
   deadBodySlowOthersMul: 0.5
   AttackTarget: {fileID: 0}
   moveSpeed: 1

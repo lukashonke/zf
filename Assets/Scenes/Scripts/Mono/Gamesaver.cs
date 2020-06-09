@@ -15,7 +15,7 @@ namespace Assets.Scenes.Scripts.Mono
     public struct SavedTile
     {
         public Vector3Int pos;
-        public BuildType buildType;
+        public TileType TileType;
         public Matrix4x4 matrix;
         //public Quaternion rotation;
     }
@@ -26,6 +26,8 @@ namespace Assets.Scenes.Scripts.Mono
     public class Gamesaver : MonoBehaviour
     {
         public static Gamesaver Instance;
+
+
 
         void Awake()
         {
@@ -44,12 +46,12 @@ namespace Assets.Scenes.Scripts.Mono
                 var tilebase = tilemap.GetTile(localPlace);
                 if (tilebase != null)
                 {
-                    var buildType = mapEditor.buildsTypes.FirstOrDefault(m => m.tile == tilebase);
+                    var buildType = mapEditor.tileTypes.FirstOrDefault(m => m.tile == tilebase);
                     if (buildType != null) // can be built - save it
                     {
                         tiles.Add(new SavedTile
                         {
-                            pos = localPlace, buildType = buildType, matrix = tilemap.GetTransformMatrix(pos)
+                            pos = localPlace, TileType = buildType, matrix = tilemap.GetTransformMatrix(pos)
                         });
                     }
                 }
@@ -64,7 +66,7 @@ namespace Assets.Scenes.Scripts.Mono
 
             foreach (SavedTile savedTile in tiles)
             {
-                tilemap.SetTile(savedTile.pos, savedTile.buildType.tile);
+                tilemap.SetTile(savedTile.pos, savedTile.TileType.tile);
                 tilemap.SetTransformMatrix(savedTile.pos, savedTile.matrix);
             }
         }
@@ -82,9 +84,9 @@ namespace Assets.Scenes.Scripts.Mono
             var grid = Gamesystem.Instance.Grid;
 
             SaveTilemap(Gamesystem.Instance.StructuresTilemap, "structures", settings);
-            SaveTilemap(Gamesystem.Instance.TrapsTilemap, "traps", settings);
             SaveTilemap(Gamesystem.Instance.TerrainTilemap, "terrain", settings);
-            //SaveTilemap(Gamesystem.Instance.GroundTilemap, "ground", settings);
+            SaveTilemap(Gamesystem.Instance.GroundTilemap, "ground", settings);
+            //SaveTilemap(Gamesystem.Instance.TrapsTilemap, "traps", settings);
 
             //HOW To save trap rotations? TODO
 
@@ -125,9 +127,9 @@ namespace Assets.Scenes.Scripts.Mono
             }
 
             // traps
-            var trapIds = selector.Traps.Where(t => t is Trap).Select(t => t.GetSaveId()).ToList();
+            var trapIds = selector.Traps.Select(t => t.GetSaveId()).ToList();
             ES3.Save("traps", trapIds);
-            foreach (Trap trap in selector.Traps.Where(t => t is Trap))
+            foreach (Trap trap in selector.Traps)
             {
                 var key = trap.GetSaveId().ToString();
 
@@ -147,9 +149,9 @@ namespace Assets.Scenes.Scripts.Mono
             var path = Path.Combine(Application.persistentDataPath, "Saves", $"{name}.dat");
 
             LoadTilemap(Gamesystem.Instance.StructuresTilemap, "structures", settings);
-            LoadTilemap(Gamesystem.Instance.TrapsTilemap, "traps", settings);
             LoadTilemap(Gamesystem.Instance.TerrainTilemap, "terrain", settings);
-            //LoadTilemap(Gamesystem.Instance.GroundTilemap, "ground", settings);
+            LoadTilemap(Gamesystem.Instance.GroundTilemap, "ground", settings);
+            //LoadTilemap(Gamesystem.Instance.TrapsTilemap, "traps", settings);
 
             // soldiers
             var soldierIds = ES3.Load<System.Collections.Generic.List<int>>("soldiers");
@@ -190,7 +192,7 @@ namespace Assets.Scenes.Scripts.Mono
             var trapIds = ES3.Load<System.Collections.Generic.List<int>>("traps");
             foreach (var key in trapIds)
             {
-                //TODO restore traps as gameobjects, not tiles?
+                //TODO restore traps as gameobjects
             }
         }
     }

@@ -10,6 +10,10 @@ namespace Assets.Scenes.Scripts.Gamesettings
         public PossessedSettings possessed;
         public SoldierSettings soldier;
         public WorkerSettings worker;
+        public ZombieBaitSettings zombieBait;
+        public ZombieHoleSettings zombieHole;
+
+        public WoodenWallSettings woodenWall;
 
         public PathfindingSettings pathfinding;
     }
@@ -19,6 +23,43 @@ namespace Assets.Scenes.Scripts.Gamesettings
     {
         public uint PenaltyPerClaimedNode = 100;
         public uint PenaltyReducePerClaimed = 100 * 10;
+    }
+
+    [Serializable]
+    public class ZombieBaitSettings
+    {
+        // maximani pocet HP
+        public int hp = 200;
+
+        // jak casto vygeneruje ve vsech zombikach agresi
+        public float baitSendInterval = 5f;
+        // nahodne cislo (od -baitSendIntervalRandom do baitSendIntervalRandom) co se k intervalu pricte
+        public float baitSendIntervalRandom = 1f;
+        // kolik agrese vygeneruje
+        public int aggroGenerated = 10;
+        // jak daleko ovlivnuje zombiki
+        public float range = 15;
+    }
+
+    [Serializable]
+    public class ZombieHoleSettings
+    {
+        // jak casto spawnuje
+        public float zombieSpawnInterval = 10;
+        // nahodne cislo (od -zombieSpawnIntervalRandomAdd do zombieSpawnIntervalRandomAdd) co se k intervalu pricte
+        public float zombieSpawnIntervalRandomAdd = 5;
+
+        // sance ze spawne zombika, jinak possessed (max 100 = 100%)
+        public int zombieChance = 20;
+        // kolik se jich spawne vzdy s kazdym vyprselym intervalem
+        public int numberToSpawn = 1;
+    }
+
+    [Serializable]
+    public class WoodenWallSettings
+    {
+        // maximani pocet HP
+        public int hp = 30;
     }
 
     [Serializable]

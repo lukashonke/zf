@@ -44,7 +44,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public override void Start()
         {
             base.Start();
-            Gamesystem.Instance.GameobjectSelector.players.Add(this);
+
+            if (CanRegisterObject())
+            {
+                Gamesystem.Instance.GameobjectSelector.players.Add(this);
+            }
         }
 
         private void Initialize()
@@ -149,23 +153,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             isReloading = false;
         }
 
-        public override void DeleteMe()
+        public override void DeleteMe(bool destroyGameobject=true)
         {
-            base.DeleteMe();
+            base.DeleteMe(destroyGameobject);
 
-            Gamesystem.Instance.GameobjectSelector.players.Remove(this);
-        }
-
-        public override void OnEnable()
-        {
-            base.OnEnable();
-        }
- 
-        public override void OnDisable()
-        {
-            base.OnDisable();
-
-            //Gamesystem.Instance.GameobjectSelector.selectables.Remove(this);
+            if (CanRegisterObject())
+            {
+                Gamesystem.Instance.GameobjectSelector.players.Remove(this);
+            }
         }
     }
 

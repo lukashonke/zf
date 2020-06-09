@@ -26,8 +26,13 @@ namespace Assets.Scenes.Scripts.Mono
         // prefabs
         public Tile stoneWallTile;
         public Tile woodenWallTile;
+        public GameObject woodenWallPrefab;
+
         public Tile arrowTrapTile;
+        public GameObject arrowTrapPrefab;
+
         public Tile zombieSpawnerTile;
+        public GameObject zombieSpawnerPrefab;
 
         public GameObject zombiePrefab;
         public GameObject soldierPrefab;
@@ -45,7 +50,7 @@ namespace Assets.Scenes.Scripts.Mono
         public Gamesettings Gamesettings;
 
         public Grid Grid;
-        public Tilemap TrapsTilemap; // tiles on top of structures - no colliders
+        //public Tilemap TrapsTilemap; // tiles on top of structures - no colliders
         public Tilemap StructuresTilemap; // structures that cannot be walked on - eg. walls
         public Tilemap GroundTilemap; // walkable (grass, path, etc.)
         public Tilemap TerrainTilemap; // terrain elements that cannot be walked on - eg. rocks, tree
@@ -74,7 +79,7 @@ namespace Assets.Scenes.Scripts.Mono
 
             Grid = GameObject.Find("Grid").GetComponent<Grid>();
             StructuresTilemap = GameObject.Find("Structures").GetComponent<Tilemap>();
-            TrapsTilemap = GameObject.Find("Traps").GetComponent<Tilemap>();
+            //TrapsTilemap = GameObject.Find("Traps").GetComponent<Tilemap>();
             GroundTilemap = GameObject.Find("Ground").GetComponent<Tilemap>();
             TerrainTilemap = GameObject.Find("Terrain").GetComponent<Tilemap>();
             GridInformation = GameObject.Find("Grid").GetComponent<GridInformation>();
@@ -92,7 +97,12 @@ namespace Assets.Scenes.Scripts.Mono
                 }
             }
 
-            if (EventSystem.current.currentSelectedGameObject != null)
+            /*if (EventSystem.current.currentSelectedGameObject != null)
+            {
+                return true;
+            }*/
+
+            if (EventSystem.current.IsPointerOverGameObject())
             {
                 return true;
             }
@@ -156,8 +166,8 @@ namespace Assets.Scenes.Scripts.Mono
             gameactionDropdown.value = 0;
         }
 
-        private Action callOnSceneLoaded;
-        public void ResetScene(Action callOnSceneLoaded)
+        private System.Action callOnSceneLoaded;
+        public void ResetScene(System.Action callOnSceneLoaded)
         {
             this.callOnSceneLoaded = callOnSceneLoaded;
 

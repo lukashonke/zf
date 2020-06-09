@@ -207,7 +207,25 @@ namespace Assets.Scenes.Scripts.Util
                 new Vector3Int(targetTilePos.x, targetTilePos.y - 1, targetTilePos.z)
             };
 
-            return possibleTiles.Any(t => PathExists(TilemapUtils.PathToTile(t, Gamesystem.Instance.GroundTilemap), fromNode));
+            return possibleTiles.Any(t => PathExists(TilemapUtils.TileCenter(t, Gamesystem.Instance.GroundTilemap), fromNode));
+        }
+
+        public static string FormatMoney(int money)
+        {
+            if (money > 1000000000)
+            {
+                return $"{money / 1000000000}B";
+            }
+            if (money > 1000000)
+            {
+                return $"{money / 1000000}m";
+            }
+            if (money > 1000)
+            {
+                return $"{money / 1000}k";
+            }
+
+            return $"{money}";
         }
     }
 }

@@ -1,6 +1,8 @@
 ﻿using System.IO;
 using Assets.Scenes.Scripts.Gamesettings;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
+using Assets.Scenes.Scripts.Mono.Entities.Structures;
+using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using UnityEditor;
 using UnityEngine;
 
@@ -199,6 +201,43 @@ namespace Assets.Scenes.Scripts.Mono
             worker.meleeAttackInterval = s.worker.meleeAttackInterval;
             worker.workDistance = s.worker.workDistance;
             worker.reloadTrapSpeed = s.worker.reloadTrapSpeed;
+
+            PrefabUtility.SaveAsPrefabAsset(go, path);
+            PrefabUtility.UnloadPrefabContents(go);
+
+            // worker
+            path = "Assets/Scenes/Resources/Prefabs/Tiles/Structures/WoodenWall.prefab";
+            go = PrefabUtility.LoadPrefabContents(path);
+            var wall = go.GetComponent<WoodenWall>();
+
+            wall.hp = s.woodenWall.hp;
+
+            PrefabUtility.SaveAsPrefabAsset(go, path);
+            PrefabUtility.UnloadPrefabContents(go);
+
+            // zombie bait
+            path = "Assets/Scenes/Resources/Prefabs/ZombieBait/ZombieBait.prefab";
+            go = PrefabUtility.LoadPrefabContents(path);
+            var bait = go.GetComponent<ZombieBait>();
+
+            bait.hp = s.zombieBait.hp;
+            bait.baitSendInterval = s.zombieBait.baitSendInterval;
+            bait.baitSendIntervalRandom = s.zombieBait.baitSendIntervalRandom;
+            bait.aggroGenerated = s.zombieBait.aggroGenerated;
+            bait.range = s.zombieBait.range;
+
+            PrefabUtility.SaveAsPrefabAsset(go, path);
+            PrefabUtility.UnloadPrefabContents(go);
+
+            // zobmbie hole
+            path = "Assets/Scenes/Resources/Prefabs/Enemies/ZombieHole/ZombieHole.prefab";
+            go = PrefabUtility.LoadPrefabContents(path);
+            var hole = go.GetComponent<ZombieHole>();
+
+            hole.zombieSpawnInterval = s.zombieHole.zombieSpawnInterval;
+            hole.zombieSpawnIntervalRandomAdd = s.zombieHole.zombieSpawnIntervalRandomAdd;
+            hole.zombieChance = s.zombieHole.zombieChance;
+            hole.numberToSpawn = s.zombieHole.numberToSpawn;
 
             PrefabUtility.SaveAsPrefabAsset(go, path);
             PrefabUtility.UnloadPrefabContents(go);

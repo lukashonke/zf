@@ -13,16 +13,20 @@ namespace Assets.Scenes.Scripts.Mono
 {
     public class ZombieHole : Entity
     {
-        public GameObject zombieToSpawn;
-
         public bool enabled = true;
 
         public float zombieSpawnInterval;
         public float zombieSpawnIntervalRandomAdd;
 
+        public int zombieChance = 20;
+        public int numberToSpawn = 1;
+
         public void Start()
         {
-            StartCoroutine(Spawn());
+            if (CanRegisterObject())
+            {
+                StartCoroutine(Spawn());
+            }
         }
 
         public IEnumerator Spawn()
@@ -40,7 +44,17 @@ namespace Assets.Scenes.Scripts.Mono
 
         public void SpawnZombie()
         {
-            Instantiate(zombieToSpawn, Utils.GenerateRandomPositionAround(GetPosition(), 0.75f, 0.05f), this.transform.rotation);
+            for (int i = 0; i < numberToSpawn; i++)
+            {
+                if (Utils.ChanceCheck(zombieChance, 100))
+                {
+                    Instantiate(Gamesystem.Instance.zombiePrefab, Utils.GenerateRandomPositionAround(GetPosition(), 0.4f, 0.05f), this.transform.rotation);
+                }
+                else //if(Utils.ChanceCheck(pos))
+                {
+                    Instantiate(Gamesystem.Instance.possessedPrefab, Utils.GenerateRandomPositionAround(GetPosition(), 0.4f, 0.05f), this.transform.rotation);
+                }
+            }
         }
 
         public void Update()
