@@ -23,7 +23,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         public List<Worker> FreeWorkers = new List<Worker>();
 
-        void Awake()
+        void OnEnable()
         {
             Instance = this;
         }

@@ -19,12 +19,12 @@ namespace Assets.Scenes.Scripts.Mono
 
         void OnEnable()
         {
+            Instance = this;
             Load();
         }
 
         void Awake()
         {
-            Instance = this;
         }
 
         public void Load()

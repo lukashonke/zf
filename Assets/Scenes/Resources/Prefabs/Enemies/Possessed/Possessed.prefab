@@ -123,7 +123,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f616a0c69edd4f40b7e3f689ec476a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  entityId: 0
   prefabId: 5
   team: 1
   hp: 30

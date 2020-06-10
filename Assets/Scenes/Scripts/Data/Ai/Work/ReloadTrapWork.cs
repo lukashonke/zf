@@ -27,7 +27,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Work
         {
             if (assignedTrap != null)
             {
-                assignedTrapId = assignedTrap.GetEntityId();
+                assignedTrapId = assignedTrap.GetSavedEntityId();
             }
         }
 

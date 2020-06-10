@@ -140,9 +140,30 @@ namespace Assets.Scenes.Scripts.Mono
             return false;
         }
 
+        private bool initialEntitiesRegistered = false;
+
         public void Start()
         {
+            // when started from editor, there might be some objects that weren't registered before
+            if (!initialEntitiesRegistered)
+            {
+                foreach (var entity in GameobjectSelector.players)
+                    RegisterObject(entity.gameObject, null, null);
 
+                foreach (var entity in GameobjectSelector.zombies)
+                    RegisterObject(entity.gameObject, null, null);
+
+                foreach (var entity in GameobjectSelector.genericObjects)
+                    RegisterObject(entity.gameObject, null, null);
+
+                foreach (var entity in GameobjectSelector.traps)
+                    RegisterObject(entity.gameObject, null, null);
+
+                foreach (var entity in GameobjectSelector.structures)
+                    RegisterObject(entity.gameObject, null, null);
+
+                initialEntitiesRegistered = true;
+            }
         }
 
         private bool hasWork = false;
@@ -221,53 +242,64 @@ namespace Assets.Scenes.Scripts.Mono
             return lastEntityId;
         }
 
-        public static GameObject CreateObject(GameObject prefab, Vector3 position, Quaternion rotation, bool register)
+        public static GameObject CreateObject(GameObject prefab, Vector3 position, Quaternion rotation, bool register, long? entityId=null)
         {
             var go = Instantiate(prefab, position, rotation);
 
             if (register)
             {
-                RegisterObject(go, prefab);
+                RegisterObject(go, prefab, entityId);
             }
 
             return go;
         }
 
-        public static GameObject CreateObject(GameObject prefab, Vector3 position, bool register)
+        public static GameObject CreateObject(GameObject prefab, Vector3 position, bool register, long? entityId=null)
         {
             var go = Instantiate(prefab, position, Quaternion.identity);
 
             if (register)
             {
-                RegisterObject(go, prefab);
+                RegisterObject(go, prefab, entityId);
             }
 
             return go;
         }
 
-        public static GameObject CreateObject(GameObject prefab, bool register)
+        public static GameObject CreateObject(GameObject prefab, bool register, long? entityId=null)
         {
             var go = Instantiate(prefab);
 
             if (register)
             {
-                RegisterObject(go, prefab);
+                RegisterObject(go, prefab, entityId);
             }
 
             return go;
         }
 
-        private static void RegisterObject(GameObject go, GameObject prefab)
+        private static void RegisterObject(GameObject go, GameObject prefab, long? entityId)
         {
-            var preEntity = prefab.GetEntity();
+            if (prefab != null)
+            { // TODO delete
+                var preEntity = prefab.GetEntity();
+            }
+
             var entity = go.GetEntity();
             if (entity != null)
             {
-                if (entity.CanRegisterObject() && !entity.isRegistered)
+                if (entity.CanRegisterObject())
                 {
-                    entity.RegisterObject(prefab);
-                    entity.isRegistered = true;
-                    Instance.GameobjectSelector.references.Add(entity.GetEntityId(), entity);
+                    if (entityId.HasValue)
+                    {
+                        entity.SetSavedEntityId(entityId.Value);
+                    }
+                    else
+                    {
+                        entity.SetSavedEntityId(GetNextEntityId());
+                    }
+
+                    Instance.GameobjectSelector.references.Add(entity.GetSavedEntityId(), entity);
                 }
             }
         }

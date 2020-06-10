@@ -45,7 +45,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             if (rampageAttackTargets != null)
             {
-                rampageAttackTargetsSave.AddRange(rampageAttackTargets.Where(a => a != null).Select(a => a.GetEntityId()));
+                rampageAttackTargetsSave = new List<long>();
+                rampageAttackTargetsSave.AddRange(rampageAttackTargets.Where(a => a != null).Select(a => a.GetSavedEntityId()));
             }
         }
 

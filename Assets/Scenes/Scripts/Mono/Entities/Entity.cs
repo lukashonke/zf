@@ -14,8 +14,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 {
     public abstract class Entity : MonoBehaviour
     {
-        public long entityId;
         public int prefabId;
+
+        protected long entityId = 0;
 
         protected GameObject parentEntity;
         protected Rigidbody2D rb;
@@ -26,9 +27,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         public int hp;
         public int corpseHp = 50;
         public bool isAlive;
+
         [ES3NonSerializable] public HashSet<Entity> attackers = new HashSet<Entity>();
 
-        public bool isPlaceholder = false;
+        [ES3NonSerializable] public bool isPlaceholder = false;
 
         protected Vector3? rotationTarget;
 
@@ -51,17 +53,24 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
         public virtual void Awake()
         {
-            if (!isPlaceholder)
+            /*if (!isPlaceholder)
             {
                 if (entityId == 0) // musi byt podminka pro restornuti nahrané hry
                 {
                     entityId = Gamesystem.GetNextEntityId();
                 }
+            }*/
+
+            // this is required for objects that were created by the Scene editor
+            if (!isRegistered && CanRegisterObject())
+            {
+                RegisterObject(null);
+                isRegistered = true;
             }
 
-            collider = GetComponents<Collider2D>().SingleOrDefault(t => t.isTrigger);
             rb = GetComponent<Rigidbody2D>();
 
+            collider = GetComponents<Collider2D>().SingleOrDefault(t => t.isTrigger);
             if (collider == null)
             {
                 collider = GetComponent<Collider2D>();
@@ -71,13 +80,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         // Start is called before the first frame update
         public virtual void Start()
         {
-            // this is required for objects that were created by the Scene editor
-            if (!isRegistered && CanRegisterObject())
-            {
-                RegisterObject(null);
-                Gamesystem.Instance.GameobjectSelector.references.Add(GetEntityId(), this);
-                isRegistered = true;
-            }
+            
 
             isAlive = true;
 
@@ -366,7 +369,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             return tilemap.WorldToCell(this.GetPosition());
         }
 
-        public virtual long GetEntityId()
+        public void SetSavedEntityId(long entityId)
+        {
+            this.entityId = entityId;
+        }
+
+        public virtual long GetSavedEntityId()
         {
             return entityId;
         }

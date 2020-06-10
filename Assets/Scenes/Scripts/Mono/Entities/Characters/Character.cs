@@ -98,10 +98,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             if (attackTarget != null)
             {
-                attackTargetId = attackTarget.GetEntityId();
+                attackTargetId = attackTarget.GetSavedEntityId();
             }
 
-            AggressionPointsSave.AddRange(AggressionPoints.Where(kp => kp.Key != null).Select(kp => new KeyValuePair<long, int>(kp.Key.GetEntityId(), kp.Value)).ToList());
+            AggressionPointsSave.Clear();
+            AggressionPointsSave.AddRange(AggressionPoints.Where(kp => kp.Key != null).Select(kp => new KeyValuePair<long, int>(kp.Key.GetSavedEntityId(), kp.Value)).ToList());
         }
 
         public override void RestoreReferences()
@@ -113,6 +114,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 SetAttackTarget(Gamesystem.Instance.GetEntityById(attackTargetId));
             }
 
+            AggressionPoints.Clear();
             AggressionPoints.AddRange(AggressionPointsSave.Select(kp => new KeyValuePair<Entity, int>(Gamesystem.Instance.GetEntityById(kp.Key), kp.Value)).ToList());
         }
 
@@ -307,7 +309,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 }*/
                 isCurrentlyAttacking = true;
                 meleeAttackTarget = target;
-                animator.SetTrigger("MeleeAttack");
+                animator?.SetTrigger("MeleeAttack");
             }
         }
 

@@ -79,8 +79,15 @@ namespace Assets.Scenes.Scripts.Mono
 
             foreach (object o in list)
             {
-                var entity = o as Entity;
-                var key = entity.GetEntityId();
+                var entity = (Entity) o;
+                var key = entity.GetSavedEntityId();
+
+                if (key == 0)
+                {
+                    Debug.LogError($"{o} has entity id 0. Why? Skipping save.");
+                    continue;
+                }
+
                 ids.Add(key);
 
                 ES3.Save($"{key}-pos", entity.gameObject.transform.position, settings);
@@ -128,12 +135,12 @@ namespace Assets.Scenes.Scripts.Mono
         {
             var ids = ES3.Load<System.Collections.Generic.List<long>>(groupName);
 
-            foreach (int id in ids)
+            foreach (long id in ids)
             {
                 var prefabId = ES3.Load<int>($"{id}-prefabId", settings);
                 var prefab = Gamesystem.Instance.GetPrefabById(prefabId);
 
-                var go = Gamesystem.CreateObject(prefab, true);
+                var go = Gamesystem.CreateObject(prefab, true, id);
 
                 go.transform.position = ES3.Load<Vector3>($"{id}-pos", settings);
                 go.transform.rotation = ES3.Load<Quaternion>($"{id}-rot", settings);

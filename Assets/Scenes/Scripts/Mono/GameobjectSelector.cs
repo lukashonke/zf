@@ -38,7 +38,7 @@ namespace Assets.Scenes.Scripts.Mono
         private BoxCollider worldCollider;
         private RectTransform rt;
         private bool isSelecting;
-     
+
         public void Awake()
         {
             Instance = this;
