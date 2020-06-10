@@ -3,7 +3,11 @@ using Assets.Scenes.Scripts.Gamesettings;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
+#if UNITY_EDITOR
+
 using UnityEditor;
+
+#endif
 using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono
@@ -55,6 +59,8 @@ namespace Assets.Scenes.Scripts.Mono
 
         private void ApplySettings(Settings s)
         {
+#if UNITY_EDITOR
+
             GameObject go;
             string path;
 
@@ -241,6 +247,8 @@ namespace Assets.Scenes.Scripts.Mono
 
             PrefabUtility.SaveAsPrefabAsset(go, path);
             PrefabUtility.UnloadPrefabContents(go);
+
+#endif
         }
     }
 }
