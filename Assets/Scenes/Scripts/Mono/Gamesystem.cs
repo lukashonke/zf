@@ -37,6 +37,8 @@ namespace Assets.Scenes.Scripts.Mono
         public GameObject zombieBaitPrefab;
         public GameObject possessedPrefab;
 
+        public GameObject woodenDoor;
+
         private GameObject[] allPrefabs;
 
         // other
@@ -110,11 +112,6 @@ namespace Assets.Scenes.Scripts.Mono
         {
             prefabsById.TryGetValue(id, out var prefab);
             return prefab;
-        }
-
-        public void Awake()
-        {
-            
         }
 
         public bool MouseOverUi()
@@ -336,6 +333,7 @@ namespace Assets.Scenes.Scripts.Mono
         Soldier = 6,
         Worker = 7,
 
-        Zombiebait = 8
+        Zombiebait = 8,
+        WoodenDoor = 9
     }
 }

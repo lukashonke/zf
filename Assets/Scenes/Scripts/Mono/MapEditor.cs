@@ -324,7 +324,7 @@ namespace Assets.Scenes.Scripts.Mono
                 }
 
                 // RIGHT CLICK - CLOSE MENU
-                if (Input.GetMouseButtonDown(1))
+                if (Input.GetMouseButtonDown(1) || Input.GetKeyDown(KeyCode.Escape))
                 {
                     CloseActiveMenu(true);
                     DeletePlaceholders();
@@ -655,6 +655,17 @@ namespace Assets.Scenes.Scripts.Mono
                         entity = new TiledBuildEntity
                         {
                             prefab = Gamesystem.Instance.woodenWallPrefab,
+                            snapToTileCenter = true
+                        }
+                    },
+                    new BuildMenuItem
+                    {
+                        label = "Wooden door",
+                        price = 5,
+                        action = Action.Buy,
+                        entity = new TiledBuildEntity
+                        {
+                            prefab = Gamesystem.Instance.woodenDoor,
                             snapToTileCenter = true
                         }
                     },

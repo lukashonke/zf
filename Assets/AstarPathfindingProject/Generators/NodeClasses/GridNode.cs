@@ -2,6 +2,8 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using Pathfinding.Serialization;
 using UnityEngine;
+using UnityEngine.Tilemaps;
+using ADBannerView = UnityEngine.iOS.ADBannerView;
 
 namespace Pathfinding {
 	/// <summary>Node used for the GridGraph</summary>
@@ -137,6 +139,13 @@ namespace Pathfinding {
         {
             hasZombie = val;
         }
+
+        /*public bool hasDoor;
+
+        public void SetHasDoor(bool val)
+        {
+            this.hasDoor = val;
+        }*/
 
 		/// <summary>
 		/// Work in progress for a feature that required info about which nodes were at the border of the graph.

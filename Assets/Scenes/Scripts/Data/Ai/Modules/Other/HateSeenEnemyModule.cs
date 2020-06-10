@@ -49,7 +49,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
                     continue;
                 }
 
-                if ((canHateStructures && targetEntity is Structure) || (canHateTraps && targetEntity is Mono.Entities.Traps.Trap))
+                if ((!canHateStructures && targetEntity is Structure) || (!canHateTraps && targetEntity is Mono.Entities.Traps.Trap))
                 {
                     continue;
                 }

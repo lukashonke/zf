@@ -239,7 +239,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             return this.team == target.team;
         }
 
-        public Bounds GetPathfindingBounds()
+        public virtual Bounds GetPathfindingBounds()
         {
             var xpos = this.GetPosition();
             var bounds = new Bounds(xpos, new Vector3(this.transform.localScale.x, this.transform.localScale.y));
@@ -250,7 +250,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         public void UpdatePathfindingGraph(Bounds bounds)
         {
             //var newTile = currentTilemap.GetTile(posInt) as Tile;
-            AstarPath.active.UpdateGraphs(bounds);
+            AstarPath.active.UpdateGraphs(bounds, Single.MinValue);
         }
 
         public void SetRotationTarget(Vector3? position)

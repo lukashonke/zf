@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Assets.Scenes.Scripts.Extensions;
+using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Characters
@@ -18,6 +20,28 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             base.RestoreReferences();
 
             RecalculateMovementSpeed();
+        }
+
+        public override void OnCollisionEnter2D(Collision2D collision)
+        {
+            base.OnCollisionEnter2D(collision);
+
+            var colliderGo = collision.gameObject;
+
+            if (colliderGo != null)
+            {
+                var colliderEntity = colliderGo.GetEntity();
+                if (colliderEntity != null)
+                {
+                    if (colliderEntity is Door door)
+                    {
+                        if (!door.opened)
+                        {
+                            door.Open();
+                        }
+                    }
+                }
+            }
         }
 
         public void SetSoldierStatus(SoldierStatus status)

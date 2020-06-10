@@ -480,6 +480,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                         p.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
                     }
 
+                    /*if (this is Player)
+                    {
+                        p.traversalProvider = Gamesystem.Instance.SoldierTraversalProvider;
+                    }*/
+
                     moveTargetNode = AstarPath.active.GetNearest(targetPos).node;
                     resetWhenPathNotAccessible = resetWhenNotAccessible;
 
@@ -717,7 +722,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             if (GUILayout.Button("Kill"))
             {
-                this.ReceiveDamage(1000000, null, false);
+                this.ReceiveDamage(this.hp * 100, null, false);
                 OnContextMenuAction();
             }
 
