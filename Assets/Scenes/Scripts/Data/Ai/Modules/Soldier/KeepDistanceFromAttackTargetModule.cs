@@ -36,7 +36,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules
                     return;
                 }
 
-                character.SetMoveTarget(Target(character, character.attackTarget));
+                character.SetMoveTarget(() => Target(character, character.attackTarget));
             }
         }
 

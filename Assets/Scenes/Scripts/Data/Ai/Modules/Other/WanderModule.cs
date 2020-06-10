@@ -104,7 +104,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
             if (validDestination)
             {
                 target = destination;
-                character.SetMoveTarget(destination);
+                character.SetMoveTarget(() => destination);
             }
             return validDestination;
         }

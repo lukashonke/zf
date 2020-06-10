@@ -13,12 +13,11 @@ GameObject:
   - component: {fileID: 7742578782498104344}
   - component: {fileID: 7742578782498104348}
   - component: {fileID: 7742578782498104350}
-  - component: {fileID: 7742578782498104336}
   - component: {fileID: 7742578782498104343}
-  - component: {fileID: 7742578782498104345}
   - component: {fileID: 859874379}
   - component: {fileID: 1814384862}
   - component: {fileID: 1435209577}
+  - component: {fileID: -7994658693641448683}
   m_Layer: 11
   m_Name: Soldier
   m_TagString: Untagged
@@ -198,22 +197,6 @@ MonoBehaviour:
   tagPenalties: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1
---- !u!70 &7742578782498104336
-CapsuleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7742578782498104342}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0.01930644, y: -0.11583699}
-  m_Size: {x: 0.47848642, y: 0.34432343}
-  m_Direction: 1
 --- !u!95 &7742578782498104343
 Animator:
   serializedVersion: 3
@@ -233,42 +216,6 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
---- !u!114 &7742578782498104345
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7742578782498104342}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fd2bceafbfc265c4ca3bb98723d4a0c9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  version: 2
-  radius: 0.17
-  height: 1
-  repathRate: 0.5
-  canSearch: 0
-  canMove: 1
-  maxSpeed: 2
-  gravity: {x: NaN, y: NaN, z: NaN}
-  groundMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  centerOffsetCompatibility: NaN
-  orientation: 1
-  enableRotation: 1
-  targetCompatibility: {fileID: 0}
-  maxAcceleration: 1000
-  rotationSpeed: 360
-  slowdownDistance: 0.6
-  pickNextWaypointDist: 0.1
-  endReachedDistance: 0.5
-  alwaysDrawGizmos: 0
-  slowWhenNotFacingTarget: 1
-  whenCloseToDestination: 0
-  constrainInsideGraph: 0
 --- !u!114 &859874379
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -297,7 +244,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 2
-  radiusBackingField: 0.5
+  radiusBackingField: 0.17
   heightBackingField: 2
   centerBackingField: 1
   locked: 0
@@ -329,3 +276,19 @@ MonoBehaviour:
   enableRotation: 1
   canMove: 1
   constrainInsideGraph: 0
+--- !u!58 &-7994658693641448683
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7742578782498104342}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  serializedVersion: 2
+  m_Radius: 0.15

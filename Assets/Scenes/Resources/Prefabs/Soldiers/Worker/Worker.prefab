@@ -12,12 +12,12 @@ GameObject:
   - component: {fileID: 5436768287058948172}
   - component: {fileID: 5436768287058948165}
   - component: {fileID: 5436768287058948163}
-  - component: {fileID: 5436768287058948173}
   - component: {fileID: 5436768287058948170}
   - component: {fileID: 2305963486926598166}
   - component: {fileID: 2305963486135583875}
   - component: {fileID: 5718090602093780603}
   - component: {fileID: -2783398491626598872}
+  - component: {fileID: 2884968776420835589}
   m_Layer: 11
   m_Name: Worker
   m_TagString: Untagged
@@ -138,22 +138,6 @@ MonoBehaviour:
   tagPenalties: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1
---- !u!70 &5436768287058948173
-CapsuleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5436768287058948171}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0.01930644, y: -0.11583699}
-  m_Size: {x: 0.47848642, y: 0.34432343}
-  m_Direction: 1
 --- !u!95 &5436768287058948170
 Animator:
   serializedVersion: 3
@@ -201,7 +185,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 2
-  radiusBackingField: 0.5
+  radiusBackingField: 0.17
   heightBackingField: 2
   centerBackingField: 1
   locked: 0
@@ -286,3 +270,19 @@ MonoBehaviour:
   enableRotation: 1
   canMove: 1
   constrainInsideGraph: 0
+--- !u!58 &2884968776420835589
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5436768287058948171}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  serializedVersion: 2
+  m_Radius: 0.15

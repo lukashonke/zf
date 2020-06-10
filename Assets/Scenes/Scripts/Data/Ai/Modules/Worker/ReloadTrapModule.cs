@@ -86,7 +86,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
                         if (pos.HasValue && Utils.PathExists(worker.GetPosition(), pos.Value))
                         {
                             //Debug.DrawLine(character.GetPosition(), pos.Value, Color.cyan, 1f);
-                            worker.SetMoveTarget(pos, false, null, () => PathNotAccessibleAction(character, characterAi), true);
+                            worker.SetMoveTarget(() => pos.Value, false, null, () => PathNotAccessibleAction(character, characterAi), true);
                         }
                         else
                         {

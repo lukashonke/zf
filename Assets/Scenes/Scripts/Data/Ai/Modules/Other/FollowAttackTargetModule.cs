@@ -20,7 +20,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
             var target = character.attackTarget;
             if (target != null)
             {
-                var pos = target.GetBoundsPosition(character.GetPosition(), true);
+                Func<Vector3> pos = () => target.GetBoundsPosition(character.GetPosition(), true);
 
                 //Debug.DrawLine(character.GetPosition(), pos, Color.magenta, 1f);
                 //Debug.DrawLine(character.GetPosition(), target.GetPosition(), Color.red, 1f);

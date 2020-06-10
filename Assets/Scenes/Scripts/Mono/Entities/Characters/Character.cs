@@ -444,26 +444,25 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         private System.Action whenPathNotAccessible = null;
         private GraphNode moveTargetNode = null;
-        private Vector3? moveTarget = null;
         private bool resetWhenPathNotAccessible = false;
 
-        public bool SetMoveTarget(Vector3? target, bool forceNow=false, float? pathStartTime=null, System.Action pathNotAccessibleAction=null, bool resetWhenNotAccessible=false, bool onlyWhenPathPossible=false)
+        public bool SetMoveTarget(Func<Vector3> target, bool forceNow=false, float? pathStartTime=null, System.Action pathNotAccessibleAction=null, bool resetWhenNotAccessible=false, bool onlyWhenPathPossible=false)
         {
             bool alreadyAtDestination = false;
 
             if (zombiePath2 != null)
             {
-                if (target.HasValue && Utils.Dist(GetPosition(), target.Value) < zombiePath2.endReachedDistance)
+                if (target != null && Utils.Dist(GetPosition(), target()) < zombiePath2.endReachedDistance)
                 {
                     alreadyAtDestination = true;
                 }
             }
 
-            if (target.HasValue && !alreadyAtDestination)
+            if (target != null && !alreadyAtDestination)
             {
                 if (onlyWhenPathPossible)
                 {
-                    if (!Utils.PathExists(GetPosition(), target.Value))
+                    if (!Utils.PathExists(GetPosition(), target()))
                     {
                         return false;
                     }
@@ -471,7 +470,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
                 pathToFind = () =>
                 {
-                    var p = ABPath.Construct(GetPosition(), target.Value, null);
+                    var targetPos = target();
+
+                    var p = ABPath.Construct(GetPosition(), targetPos, null);
 
                     if (this is Zombie && IsClaimingPath())
                     {
@@ -479,8 +480,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                         p.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
                     }
 
-                    moveTarget = target;
-                    moveTargetNode = AstarPath.active.GetNearest(moveTarget.Value).node;
+                    moveTargetNode = AstarPath.active.GetNearest(targetPos).node;
                     resetWhenPathNotAccessible = resetWhenNotAccessible;
 
                     /*if(this is Player && IsClaimingPath())
@@ -550,7 +550,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                         currentPath = null;
                         resetPath = false;
                         wandering = false;
-                        moveTarget = null;
                         moveTargetNode = null;
                         whenPathNotAccessible = null;
                     }

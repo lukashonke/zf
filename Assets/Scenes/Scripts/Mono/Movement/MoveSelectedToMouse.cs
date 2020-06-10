@@ -23,13 +23,13 @@ namespace Assets.Scenes.Scripts.Mono.Movement
                 if (!Gamesystem.Instance.MapEditor.IsEnabled() && !Gamesystem.Instance.MouseOverUi())
                 {
                     var selected = Gamesystem.Instance.GameobjectSelector.GetSelected();
-                    var worldPoint = Utils.GetMousePosition();
 
                     bool attack = Gamesystem.Instance.GameobjectSelector.isSelectingZombies;
 
                     // attack
                     if (attack)
                     {
+                        var worldPoint = Utils.GetMousePosition();
                         var colliders = Physics2D.OverlapCircleAll(worldPoint, .5f);
 
                         foreach (var character in selected)
@@ -50,7 +50,7 @@ namespace Assets.Scenes.Scripts.Mono.Movement
                     {
                         foreach (var character in selected)
                         {
-                            character.SetMoveTarget(worldPoint, true);
+                            character.SetMoveTarget(Utils.GetMousePosition, true);
                         }
                     }
                 }
