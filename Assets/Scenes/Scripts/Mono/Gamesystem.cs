@@ -41,6 +41,8 @@ namespace Assets.Scenes.Scripts.Mono
 
         private GameObject[] allPrefabs;
 
+        public GameObject[] bloodPrefabs;
+
         // other
         public GamespaceCanvas GamespaceCanvas;
         public ContextMenuManager ContextMenuManager;
@@ -90,7 +92,7 @@ namespace Assets.Scenes.Scripts.Mono
             //TODO replace with a more robust solution
             allPrefabs = new GameObject[]
             {
-                woodenWallPrefab, arrowTrapPrefab, zombieSpawnerPrefab, zombiePrefab, soldierPrefab, workerPrefab, zombieBaitPrefab, possessedPrefab
+                woodenWallPrefab, arrowTrapPrefab, zombieSpawnerPrefab, zombiePrefab, soldierPrefab, workerPrefab, zombieBaitPrefab, possessedPrefab, woodenDoor
             };
 
             prefabsById = new Dictionary<int, GameObject>();

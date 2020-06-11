@@ -35,8 +35,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         protected Seeker seeker;
         protected RVOController rvoController;
         protected SpriteRenderer renderer;
-        protected GameObject[] bloodPrefabs;
 
+        [ES3NonSerializable] public GameObject[] bloodPrefabs;
         [ES3NonSerializable] public Entity attackTarget { get; private set; }
         public long attackTargetId;
 
@@ -127,6 +127,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             renderer = GetComponent<SpriteRenderer>();
             animator = GetComponent<Animator>();
             zombiePath2 = GetComponent<ZombiePath2>();
+            bloodPrefabs = Gamesystem.Instance.bloodPrefabs;
 
             if (seeker != null)
             {
@@ -241,6 +242,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             if (animator != null)
             {
                 Destroy(animator);
+            }
+
+            PathUnclaim();
+
+            if (zombiePath2 != null)
+            {
+                zombiePath2.canMove = false;
             }
         }
 
@@ -521,6 +529,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public override void Update()
         {
+            if (!isAlive)
+            {
+                return;
+            }
+
             base.Update();
 
             if (Ai != null)

@@ -69,7 +69,10 @@ namespace Assets.Scenes.Scripts.Data.Ai
             {
                 yield return new WaitForSeconds(interval);
 
-                module.OnUpdate(character, this);
+                if (character.isAlive)
+                {
+                    module.OnUpdate(character, this);
+                }
             }
         }
 
@@ -81,7 +84,10 @@ namespace Assets.Scenes.Scripts.Data.Ai
 
                 foreach (AiModule module in modules)
                 {
-                    module.OnUpdate(character, this);
+                    if (character.isAlive)
+                    {
+                        module.OnUpdate(character, this);
+                    }
                 }
             }
         }

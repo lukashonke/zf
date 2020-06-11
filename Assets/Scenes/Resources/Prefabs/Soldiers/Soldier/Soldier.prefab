@@ -129,6 +129,7 @@ MonoBehaviour:
   isAlive: 0
   isPlaceholder: 0
   isRegistered: 0
+  bloodPrefabs: []
   attackTargetId: 0
   moveSpeed: 1
   deadBodySlowOthersMul: 0.5
