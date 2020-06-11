@@ -23,15 +23,13 @@ namespace Assets.Scenes.Scripts.Mono
         public List<Structure> structures = new List<Structure>();
         public List<Entity> genericObjects = new List<Entity>();
 
+        public GameObject ordersPanel;
+        public GameObject orderItem;
+
         public bool isSelectingZombies = false;
 
-        [Tooltip("Canvas is set automatically if not set in the inspector")]
         public Canvas canvas;
-
-        [Tooltip("The Image that will function as the selection box to select multiple objects at the same time. Without this you can only click to select.")]
         public Image selectionBox;
-
-        [Tooltip("The key to add/remove parts of your selection")]
         public KeyCode copyKey = KeyCode.LeftControl;
      
         private Vector3 startScreenPos;
