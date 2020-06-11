@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using Pathfinding.Serialization;
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using ADBannerView = UnityEngine.iOS.ADBannerView;
 
 namespace Pathfinding {
 	/// <summary>Node used for the GridGraph</summary>

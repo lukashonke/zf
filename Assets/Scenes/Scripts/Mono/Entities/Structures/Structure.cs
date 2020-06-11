@@ -244,5 +244,27 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
         {
             GameobjectSelector.Instance.structures.Remove(this);
         }
+
+        public override void OnNight()
+        {
+            base.OnNight();
+
+            if(GetComponent<LightingCollider2D>() != null)
+                GetComponent<LightingCollider2D>().enabled = true;
+
+            if(GetComponent<DayLightingCollider2D>())
+                GetComponent<DayLightingCollider2D>().enabled = false;
+        }
+
+        public override void OnDay()
+        {
+            base.OnDay();
+
+            if(GetComponent<LightingCollider2D>() != null)
+                GetComponent<LightingCollider2D>().enabled = false;
+
+            if(GetComponent<DayLightingCollider2D>())
+                GetComponent<DayLightingCollider2D>().enabled = true;
+        }
     }
 }

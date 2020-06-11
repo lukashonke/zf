@@ -1,11 +1,14 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Security.Permissions;
 using Assets.Scenes.Scripts.Common;
+using Assets.Scenes.Scripts.Data;
 using Assets.Scenes.Scripts.Data.Ai;
 using Assets.Scenes.Scripts.Data.Ai.Modules;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Other;
+using Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Zombie;
 using Assets.Scenes.Scripts.Interfaces;
 using Assets.Scenes.Scripts.Mono.Entities.Projectiles;
@@ -14,6 +17,14 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 {
+    public enum SoldierFocus
+    {
+        None,
+        Automatic,
+        Guard,
+        Patrol
+    }
+
     public class Soldier : Player, ICanFire
     {
         public float shootInterval = 0.5f;
@@ -29,6 +40,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public bool isReloading = false;
 
         [ES3NonSerializable] public GameObject projectile;
+
+        public SoldierFocus focus;
+
+        public bool hasGuardTarget = false;
+        public Vector3 guardTarget;
 
         public Soldier()
         {
@@ -62,6 +78,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             //Ai.Modules.Add(new WanderModule(aiUpdateInterval));
             Ai.Modules.Add(new FleeFromAttackTargetModule(ref aiUpdateInterval));
             Ai.Modules.Add(new BackupMeleeAttackModule(ref aiUpdateInterval, ref meleeAttackInterval));
+            Ai.Modules.Add(new GuardPositionModule(ref aiUpdateInterval));
         }
 
         public override void FixedUpdate()
@@ -106,7 +123,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                     Physics2D.IgnoreCollision(bulletCollider, this.parentEntity.GetComponent<Collider2D>());
                 }
 
-                var heading = Quaternion.Euler(new Vector3(0, 0, Random.Range(-5, 5))) * (target - this.GetPosition()).normalized;
+                var heading = Quaternion.Euler(new Vector3(0, 0, Random.Range(-3, 3))) * (target - this.GetPosition()).normalized;
 
                 rb.velocity = heading * projectile.speed;
 
@@ -150,6 +167,61 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public override void DeleteMe(bool destroyGameobject=true)
         {
             base.DeleteMe(destroyGameobject);
+        }
+
+        private static CharacterAction[] actions = new CharacterAction[]
+        {
+            new CharacterAction
+            {
+                label = "Do nothing",
+                onClick = OnDoNothing
+            },
+            new CharacterAction
+            {
+                label = "Guard",
+                onClick = OnGuard
+            },
+            new CharacterAction
+            {
+                label = "Patrol TODO",
+                onClick = OnPatrol
+            }
+        };
+
+        private static void OnDoNothing(List<Character> obj)
+        {
+            foreach (Soldier soldier in obj.Where(o => o is Soldier))
+            {
+                soldier.focus = SoldierFocus.None;
+
+                Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "I love that", 1f);
+            }
+        }
+
+        private static void OnPatrol(List<Character> obj)
+        {
+            foreach (Soldier soldier in obj.Where(o => o is Soldier))
+            {
+                Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "omg this is TODO!", 1f);
+            }
+        }
+
+        private static void OnGuard(List<Character> obj)
+        {
+            foreach (Soldier soldier in obj.Where(o => o is Soldier))
+            {
+                soldier.focus = SoldierFocus.Guard;
+
+                soldier.hasGuardTarget = true;
+                soldier.guardTarget = soldier.GetPosition();
+
+                Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "I'll guard this position", 1f);
+            }
+        }
+
+        public static List<CharacterAction> GetActions()
+        {
+            return actions.ToList();
         }
     }
 

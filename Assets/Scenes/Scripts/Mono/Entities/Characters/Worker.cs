@@ -4,6 +4,8 @@ using Assets.Scenes.Scripts.Data.Ai.Modules;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Other;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Zombie;
 using System.Collections.Generic;
+using System.Linq;
+using Assets.Scenes.Scripts.Data;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Worker;
 using Assets.Scenes.Scripts.Data.Ai.Work;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
@@ -11,6 +13,13 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 {
+    public enum WorkerFocus
+    {
+        None,
+        Automatic,
+        ReloadTraps
+    }
+
     public class Worker : Player
     {
         public float aiUpdateInterval = 0.5f;
@@ -21,6 +30,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public float workDistance = 0.75f;
         public float reloadTrapSpeed = 2f;
 
+        public WorkerFocus focus = WorkerFocus.None;
         public WorkerWork currentWork;
 
         public Worker()
@@ -145,6 +155,63 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public void AnimationEvent(int eventId)
         {
             this.OnAnimationEvent(eventId);
+        }
+
+        private static CharacterAction[] actions = new CharacterAction[]
+        {
+            new CharacterAction
+            {
+                label = "Auto-work",
+                onClick = OnAutoWork
+            },
+            new CharacterAction
+            {
+                label = "Do nothing",
+                onClick = OnDoNothing
+            },
+            new CharacterAction
+            {
+                label = "Reload traps",
+                onClick = OnReloadTraps
+            }
+        };
+
+        private static void OnAutoWork(List<Character> obj)
+        {
+            foreach (Worker worker in obj.Where(o => o is Worker))
+            {
+                worker.focus = WorkerFocus.Automatic;
+                worker.ResetWork();
+
+                Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "OK!", 1f);
+            }
+        }
+
+        private static void OnDoNothing(List<Character> obj)
+        {
+            foreach (Worker worker in obj.Where(o => o is Worker))
+            {
+                worker.focus = WorkerFocus.None;
+                worker.ResetWork();
+
+                Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "I'll relax", 1f);
+            }
+        }
+
+        private static void OnReloadTraps(List<Character> obj)
+        {
+            foreach (Worker worker in obj.Where(o => o is Worker))
+            {
+                worker.focus = WorkerFocus.ReloadTraps;
+                worker.ResetWork();
+
+                Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "I will load them up", 1f);
+            }
+        }
+
+        public static List<CharacterAction> GetActions()
+        {
+            return actions.ToList();
         }
     }
 }

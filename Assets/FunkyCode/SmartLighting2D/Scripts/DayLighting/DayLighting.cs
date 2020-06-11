@@ -2,17 +2,21 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class DayLighting {
+public class DayLighting2D {
 	static Color color = new Color();
 	static LightingManager2D manager;
 	static Material material;
 
     public static void Draw(Camera camera, Vector2D offset, float z) {
-		DayLightingCollider.Shadow(camera, offset, z);
+		//DayLightingCollider.Shadow(camera, offset, z);
 
-		DayLightingTilemap.Shadow(camera, offset, z);
+		//DayLightingTilemap.Shadow(camera, offset, z);
 
-		DayLightingCollider.Mask(camera, offset, z);
+		//DayLightingCollider.Mask(camera, offset, z);
+
+		DayLightingBufferCollider.Shadow(camera, offset, z);
+
+		DayLightingBufferCollider.WithoutAtlas.Mask(camera, offset, z);
 		
 		ShadowDarkness(camera, z);
 	}
@@ -27,7 +31,7 @@ public class DayLighting {
 			color.g = 0.5f;
 			color.b = 0.5f;
 				
-			material = manager.materials.GetAdditive();
+			material = Lighting2D.materials.GetAdditive();
 			material.mainTexture = null;		
 			material.SetColor ("_TintColor", color);
 

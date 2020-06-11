@@ -14,6 +14,8 @@ GameObject:
   - component: {fileID: 4221405765708741741}
   - component: {fileID: 4221405765708741740}
   - component: {fileID: -1495089131030531666}
+  - component: {fileID: 8176636269165750175}
+  - component: {fileID: -8327219779198168475}
   m_Layer: 11
   m_Name: ZombieBait
   m_TagString: Untagged
@@ -198,3 +200,41 @@ MonoBehaviour:
   maxHealth: 0
   curHealth: 0
   healthBarLength: 0
+--- !u!114 &8176636269165750175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4221405765708741739}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1a95337dad358f4fbeafc6742a068bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shape:
+    maskType: 1
+    colliderType: 2
+    height: 0.5
+    transform: {fileID: 4221405765708741648}
+  movement:
+    moved: 0
+--- !u!114 &-8327219779198168475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4221405765708741739}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d49409fd39a1d5647b5d964a9747d4b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lightingMaskLayer: 0
+  lightingCollisionLayer: 0
+  maskMode: 0
+  shape:
+    colliderType: 1
+    maskType: 0
+    gameObject: {fileID: 4221405765708741739}

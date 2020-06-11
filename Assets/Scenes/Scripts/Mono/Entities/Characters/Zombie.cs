@@ -180,5 +180,19 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             isRampaging = false;
             Ai.ForgetRampageAttackTargets();
         }
+
+        public override void OnDay()
+        {
+            base.OnDay();
+
+            GetComponent<LightingCollider2D>().enabled = false;
+        }
+
+        public override void OnNight()
+        {
+            base.OnNight();
+
+            GetComponent<LightingCollider2D>().enabled = true;
+        }
     }
 }

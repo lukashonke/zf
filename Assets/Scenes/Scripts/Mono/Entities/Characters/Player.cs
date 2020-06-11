@@ -73,6 +73,17 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
+        public void SetFlashlight(bool val)
+        {
+            foreach (Transform o in gameObject.transform)
+            {
+                if (o.gameObject.name == "Flashlight")
+                {
+                    o.gameObject.SetActive(val);
+                }
+            }
+        }
+
         public override bool IsClaimingPath()
         {
             return true;
@@ -86,6 +97,22 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public override void UnregisterObject()
         {
             Gamesystem.Instance.GameobjectSelector.players.Remove(this);
+        }
+
+        public override void OnDay()
+        {
+            base.OnDay();
+
+            GetComponent<LightingCollider2D>().enabled = true;
+            SetFlashlight(true);
+        }
+
+        public override void OnNight()
+        {
+            base.OnNight();
+
+            GetComponent<LightingCollider2D>().enabled = true;
+            SetFlashlight(true);
         }
     }
 }

@@ -265,5 +265,27 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
             GUILayout.TextField($"AccessPoint: {GetWorkerAccessPoint().HasValue}");
         }
+
+        public override void OnDealDamage(Entity targetEntity, int damage)
+        {
+            base.OnDealDamage(targetEntity, damage);
+
+            if(GetComponent<LightingCollider2D>() != null)
+                GetComponent<LightingCollider2D>().enabled = false;
+
+            if(GetComponent<DayLightingCollider2D>())
+                GetComponent<DayLightingCollider2D>().enabled = true;
+        }
+
+        public override void OnNight()
+        {
+            base.OnNight();
+
+            if(GetComponent<LightingCollider2D>() != null) 
+                GetComponent<LightingCollider2D>().enabled = true;
+
+            if(GetComponent<DayLightingCollider2D>())
+                GetComponent<DayLightingCollider2D>().enabled = false;
+        }
     }
 }

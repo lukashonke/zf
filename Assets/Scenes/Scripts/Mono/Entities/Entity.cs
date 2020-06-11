@@ -4,11 +4,13 @@ using System.Linq;
 using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
+using Assets.Scenes.Scripts.Mono.Entities.Environment;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Util;
 using Pathfinding;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using Tree = Assets.Scenes.Scripts.Mono.Entities.Environment.Tree;
 
 namespace Assets.Scenes.Scripts.Mono.Entities
 {
@@ -80,8 +82,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         // Start is called before the first frame update
         public virtual void Start()
         {
-            
-
             isAlive = true;
 
             healthbar = this.gameObject.GetComponent<Healthbar>();
@@ -89,6 +89,18 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             {
                 healthbar.curHealth = hp;
                 healthbar.maxHealth = hp;
+            }
+
+            //if (isPlaceholder)
+            {
+                if (Gamesystem.Instance.MapEditor.isNight)
+                {
+                    OnNight();
+                }
+                else
+                {
+                    OnDay();
+                }
             }
         }
 
@@ -234,8 +246,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             this.rb.transform.rotation = newRot;
         }
 
-        public bool IsFriendly(Entity target)
+        public virtual bool IsFriendly(Entity target)
         {
+            if (target is NaturalObject) return true;
+
             return this.team == target.team;
         }
 
@@ -382,6 +396,24 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         public bool CanRegisterObject()
         {
             return !isPlaceholder;
+        }
+
+        public virtual void OnNight()
+        {
+            if(GetComponent<LightingCollider2D>() != null)
+                GetComponent<LightingCollider2D>().enabled = true;
+
+            if(GetComponent<DayLightingCollider2D>())
+                GetComponent<DayLightingCollider2D>().enabled = false;
+        }
+
+        public virtual void OnDay()
+        {
+            if(GetComponent<LightingCollider2D>() != null)
+                GetComponent<LightingCollider2D>().enabled = false;
+
+            if(GetComponent<DayLightingCollider2D>())
+                GetComponent<DayLightingCollider2D>().enabled = true;
         }
 
         public abstract void RegisterObject(GameObject prefab);

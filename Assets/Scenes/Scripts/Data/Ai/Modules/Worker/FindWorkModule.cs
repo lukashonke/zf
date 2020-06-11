@@ -35,7 +35,9 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
 
         public override void OnUpdate(Character character, BaseAi characterAi)
         {
-            if (((Mono.Entities.Characters.Worker)character).currentWork == null && !workEnqueued && character.attackTarget == null)
+            var worker = (Mono.Entities.Characters.Worker) character;
+
+            if (worker.focus != WorkerFocus.None && worker.currentWork == null && !workEnqueued && character.attackTarget == null)
             {
                 workEnqueued = true;
 
@@ -53,54 +55,57 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
             if (character is Mono.Entities.Characters.Worker worker)
             {
                 var position = character.GetPosition();
-                
-                var availableTraps = GameobjectSelector.Instance.traps;
 
-                Mono.Entities.Traps.Trap foundTrap = null;
-
-                var traps = availableTraps.Where(t => t.assignedWorkers.Count == 0).GroupBy(t => t.assignedWorkers.Count).ToList();
-
-                foreach (var groupedTraps in traps.OrderBy(t => t.Key))
+                if (worker.focus == WorkerFocus.Automatic || worker.focus == WorkerFocus.ReloadTraps)
                 {
-                    var possibleTraps = groupedTraps.Select(t => new
-                    {
-                        Trap = t,
-                        Path = t.GetWorkerAccessPointWorldPos()
-                    }).Where(t => t.Path.HasValue).Where(t => Utils.PathExists(position, t.Path.Value)).ToArray();
+                    var availableTraps = GameobjectSelector.Instance.traps;
 
-                    if (possibleTraps.Length == 0)
+                    Mono.Entities.Traps.Trap foundTrap = null;
+
+                    var traps = availableTraps.Where(t => t.assignedWorkers.Count == 0).GroupBy(t => t.assignedWorkers.Count).ToList();
+
+                    foreach (var groupedTraps in traps.OrderBy(t => t.Key))
                     {
-                        continue;
+                        var possibleTraps = groupedTraps.Select(t => new
+                        {
+                            Trap = t,
+                            Path = t.GetWorkerAccessPointWorldPos()
+                        }).Where(t => t.Path.HasValue).Where(t => Utils.PathExists(position, t.Path.Value)).ToArray();
+
+                        if (possibleTraps.Length == 0)
+                        {
+                            continue;
+                        }
+
+                        Vector3[] possibleTrapPositions = possibleTraps.Select(pt => pt.Path.Value).ToArray();
+
+                        // create path
+                        var mp = MultiTargetPath.Construct(position, possibleTrapPositions, null, null);
+
+                        mp.pathsForAll = true;
+                        AstarPath.StartPath(mp);
+                        yield return character.StartCoroutine(mp.WaitForPath());
+
+                        var closestPathIndex = mp.chosenTarget;
+
+                        if (closestPathIndex > -1)
+                        {
+                            var selectedTrap = possibleTraps[closestPathIndex].Trap;
+                            foundTrap = selectedTrap;
+                            break;
+                        }
                     }
 
-                    Vector3[] possibleTrapPositions = possibleTraps.Select(pt => pt.Path.Value).ToArray();
-
-                    // create path
-                    var mp = MultiTargetPath.Construct(position, possibleTrapPositions, null, null);
-
-                    mp.pathsForAll = true;
-                    AstarPath.StartPath(mp);
-                    yield return character.StartCoroutine(mp.WaitForPath());
-
-                    var closestPathIndex = mp.chosenTarget;
-
-                    if (closestPathIndex > -1)
+                    if (foundTrap != null)
                     {
-                        var selectedTrap = possibleTraps[closestPathIndex].Trap;
-                        foundTrap = selectedTrap;
-                        break;
+                        worker.AssignWork(new ReloadTrapWork(foundTrap));
+                        Gamestatus.Instance.FreeWorkers.Remove(worker);
                     }
-                }
-
-                if (foundTrap != null)
-                {
-                    worker.AssignWork(new ReloadTrapWork(foundTrap));
-                    Gamestatus.Instance.FreeWorkers.Remove(worker);
-                }
-                else
-                {
-                    // no trap to work on found
-                    Gamestatus.Instance.FreeWorkers.Add(worker);
+                    else
+                    {
+                        // no trap to work on found
+                        Gamestatus.Instance.FreeWorkers.Add(worker);
+                    }
                 }
 
                 workEnqueued = false;

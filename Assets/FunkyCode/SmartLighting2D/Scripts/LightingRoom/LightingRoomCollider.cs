@@ -6,7 +6,7 @@ public class LightingRoomCollider {
 
     static MeshVertice vertice;
     
-    static public void Mask(LightingRoom2D id, Vector2D offset, float z) {
+    static public void Mask(Camera camera, LightingRoom2D id, Vector2D offset, float z) {
         MeshVertices vertices = id.shape.GetMesh_Vertices_MaskType(id.transform);
 
         if (vertices == null || vertices.veclist == null || vertices.veclist.Count < 1) {

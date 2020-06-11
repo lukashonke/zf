@@ -6,6 +6,9 @@ using Assets.Scenes.Scripts.Util;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Assets.Scenes.Scripts.Mono.Entities.Environment;
+using Assets.Scenes.Scripts.Mono.Entities.Structures;
+using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -49,13 +52,117 @@ namespace Assets.Scenes.Scripts.Mono
         private Vector3 mouseClickFrom;
         private bool isDragging = false;
 
+        private double totalGameSeconds;
+        private double secondsPerSecond = 1;
+
+        //TODO fix time
+        public TimeSpan time = TimeSpan.FromHours(12);
+        public TextMeshProUGUI timeLabel;
+        private int lastSeconds;
+        public bool isNight = false;
+
         void Awake()
         {
+
         }
 
         private void Start()
         {
             Init();
+        }
+
+        private void UpdateTime()
+        {
+            totalGameSeconds += secondsPerSecond * Time.deltaTime;
+
+            int currentSeconds = (int)totalGameSeconds;
+
+            if (currentSeconds != lastSeconds)
+            {
+                this.lastSeconds = currentSeconds;
+                int seconds = currentSeconds;
+                int minutes = currentSeconds % 60;
+                int hours = currentSeconds / 60 % 60;
+                int days = currentSeconds / (60*60) % 24;
+
+                timeLabel.text = $"{hours:D2}:{minutes:D2}";
+
+                UpdateDaylight();
+            }
+        }
+
+        private void UpdateDaylight()
+        {
+            // tma = 0
+            // svetlo = 1
+
+            //Lighting2D.commonSettings.darknessColor = new Color(0, 0, 0);
+        }
+
+        public void StopTime()
+        {
+            Time.timeScale = 0;
+        }
+
+        public void ResumeTime()
+        {
+            Time.timeScale = 1;
+        }
+
+        public void SpeedupTime()
+        {
+            Time.timeScale += .25f;
+        }
+
+        public void SkipTime()
+        {
+            totalGameSeconds += 3600 * 4;
+            ToggleNight();
+        }
+
+        public void ToggleNight()
+        {
+            isNight = !isNight;
+
+            if (isNight)
+            {
+                Lighting2D.commonSettings.darknessColor = Color.black;
+                Lighting2D.dayLightingSettings.shadowDarkness = 0.84f;
+                foreach (Zombie zombie in Gamesystem.Instance.GameobjectSelector.zombies)
+                    zombie.OnNight();
+
+                foreach (Player player in Gamesystem.Instance.GameobjectSelector.players)
+                    player.OnNight();
+
+                foreach (Structure structure in Gamesystem.Instance.GameobjectSelector.structures)
+                    structure.OnNight();
+
+                foreach (Trap trap in Gamesystem.Instance.GameobjectSelector.traps)
+                    trap.OnNight();
+
+                foreach (Entity entity in Gamesystem.Instance.GameobjectSelector.genericObjects)
+                    entity.OnNight();
+            }
+            else
+            {
+                Lighting2D.commonSettings.darknessColor = Color.white;
+                Lighting2D.dayLightingSettings.shadowDarkness = 0.7f;
+
+                foreach (Zombie zombie in Gamesystem.Instance.GameobjectSelector.zombies)
+                    zombie.OnDay();
+
+                foreach (Player player in Gamesystem.Instance.GameobjectSelector.players)
+                    player.OnDay();
+
+                foreach (Structure structure in Gamesystem.Instance.GameobjectSelector.structures)
+                    structure.OnDay();
+
+                foreach (Trap trap in Gamesystem.Instance.GameobjectSelector.traps)
+                    trap.OnDay();
+
+                foreach (Entity entity in Gamesystem.Instance.GameobjectSelector.genericObjects)
+                    entity.OnDay();
+            }
         }
 
         private void SpawnObject(Vector3 pos, GameObject prefab, Quaternion rotation)
@@ -241,21 +348,6 @@ namespace Assets.Scenes.Scripts.Mono
             }
         }
 
-        public void StopTime()
-        {
-            Time.timeScale = 0;
-        }
-
-        public void ResumeTime()
-        {
-            Time.timeScale = 1;
-        }
-
-        public void SpeedupTime()
-        {
-            Time.timeScale = 1.25f;
-        }
-
         private bool CanBuildOn(BuildMenuItem item, Vector3 pos)
         {
             if (item.entity is TiledBuildEntity tiledItem)
@@ -288,6 +380,8 @@ namespace Assets.Scenes.Scripts.Mono
 
         public void Update()
         {
+            UpdateTime();
+
             if (Gamesystem.Instance.MouseOverUi()) return;
 
             if (Input.GetKeyDown(KeyCode.Space))
@@ -432,7 +526,7 @@ namespace Assets.Scenes.Scripts.Mono
                     {
                         var entity = collider1.gameObject.GetEntity();
 
-                        if (entity is Character)
+                        if (entity is Character || entity is NaturalObject)
                         {
                             if (Input.GetMouseButtonDown(0))
                             {
@@ -623,11 +717,10 @@ namespace Assets.Scenes.Scripts.Mono
             {
                 //new TileType{ order = 0, name = "Stone wall", tile = Gamesystem.Instance.stoneWallTile, tilemap = Gamesystem.Instance.StructuresTilemap },
                 //new TileType{ order = 1, name = "Wood wall", tile = Gamesystem.Instance.woodenWallTile, tilemap = Gamesystem.Instance.StructuresTilemap},
-
-                //TODO bude nutne kvuli ukladani a nacitani
-
                 //new BuildType{ order = 2, name = "Arrow trap", tile = Gamesystem.Instance.arrowTrapTile, tilemap = Gamesystem.Instance.TrapsTilemap },
                 //new BuildType{ order = 3, name = "Zombie hole", tile = Gamesystem.Instance.zombieSpawnerTile, tilemap = Gamesystem.Instance.StructuresTilemap },
+
+                //TODO bude nutne kvuli ukladani a nacitani
             };
 
             buildMenus = new BuildMenuCategory[]
@@ -764,6 +857,17 @@ namespace Assets.Scenes.Scripts.Mono
                         {
                             prefab = Gamesystem.Instance.zombieSpawnerPrefab,
                             snapToTileCenter = true
+                        }
+                    },
+                    new BuildMenuItem
+                    {
+                        label = "Tree",
+                        price = 0,
+                        priceDaily = 0,
+                        action = Action.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.treePrefab,
                         }
                     },
                     new BuildMenuItem

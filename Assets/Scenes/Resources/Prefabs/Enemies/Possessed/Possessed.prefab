@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 7885140201280847689}
   - component: {fileID: -4260504730755098326}
   - component: {fileID: 6116663251601507596}
+  - component: {fileID: 7499591292181634514}
   m_Layer: 10
   m_Name: Possessed
   m_TagString: Untagged
@@ -314,3 +315,22 @@ MonoBehaviour:
   enableRotation: 1
   canMove: 1
   constrainInsideGraph: 0
+--- !u!114 &7499591292181634514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7315946960774672195}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d49409fd39a1d5647b5d964a9747d4b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lightingMaskLayer: 0
+  lightingCollisionLayer: 0
+  maskMode: 0
+  shape:
+    colliderType: 1
+    maskType: 1
+    gameObject: {fileID: 7315946960774672195}

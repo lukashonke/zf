@@ -39,6 +39,8 @@ namespace Assets.Scenes.Scripts.Mono
 
         public GameObject woodenDoor;
 
+        public GameObject treePrefab;
+
         private GameObject[] allPrefabs;
 
         public GameObject[] bloodPrefabs;
@@ -336,6 +338,8 @@ namespace Assets.Scenes.Scripts.Mono
         Worker = 7,
 
         Zombiebait = 8,
-        WoodenDoor = 9
+        WoodenDoor = 9,
+
+        Tree = 10
     }
 }

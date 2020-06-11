@@ -129,11 +129,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
                     }
                 }
             }
-            else if (opened && !forceOpened)
-            {
-                //TODO check if can close
-                
-            }
         }
 
         private IEnumerator CanCheckClose()
@@ -233,6 +228,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
                 Close();
                 OnContextMenuAction();
             }
+
+            //TODO force open and force close
         }
     }
 }

@@ -1,12 +1,16 @@
-﻿using System.Collections;
+﻿using System;
+using System.CodeDom;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections.Generic;
 using System.Linq;
+using Assets.Scenes.Scripts.Data;
 using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
+using TMPro;
 
 namespace Assets.Scenes.Scripts.Mono
 {
@@ -53,6 +57,90 @@ namespace Assets.Scenes.Scripts.Mono
                 rt.anchorMax = Vector2.one * .5f;
                 selectionBox.gameObject.SetActive(false);
             }
+
+            BuildPanel(typeof(Soldier), Soldier.GetActions());
+            BuildPanel(typeof(Worker), Worker.GetActions());
+            //BuildPanel(typeof(Worker), Soldier.GetActions());
+            //BuildPanel(typeof(Zombie), Soldier.GetActions());
+
+            orderItem.SetActive(false);
+            ordersPanel.SetActive(false);
+        }
+
+        private Dictionary<Type, List<CharacterAction>> actionsPerObjectType = new Dictionary<Type, List<CharacterAction>>();
+
+        private void BuildPanel(Type t, List<CharacterAction> actions)
+        {
+            foreach (CharacterAction action in actions)
+            {
+                var actionUiItem = Instantiate(orderItem, ordersPanel.GetComponent<RectTransform>());
+                action.buttonGameobject = actionUiItem;
+                var text = actionUiItem.GetComponentInChildren<TextMeshProUGUI>();
+                text.text = action.label;
+
+                var button = actionUiItem.GetComponent<Button>();
+                button.onClick.AddListener(() =>
+                {
+                    action.onClick(this.GetSelected());
+                });
+
+                actionUiItem.SetActive(false);
+            }
+
+            actionsPerObjectType.Add(t, actions);
+        }
+
+        private List<CharacterAction> previousActions;
+
+        private void OnSelected(List<Character> selected)
+        {
+            var actions = new List<CharacterAction>();
+
+            foreach (var type in selected.GroupBy(b => b.GetType()))
+            {
+                var availableActions = actionsPerObjectType.Where(t => type.Key == t.Key || t.Key.IsSubclassOf(type.Key));
+                foreach (KeyValuePair<Type, List<CharacterAction>> a in availableActions)
+                {
+                    actions.AddRange(a.Value);
+                }
+            }
+
+            if (actions.Any())
+            {
+                if (previousActions != null)
+                {
+                    foreach (CharacterAction action in previousActions)
+                    {
+                        action.buttonGameobject.SetActive(false);
+                    }
+                }
+
+
+                previousActions = actions;
+
+                var transform = ordersPanel.GetComponent<RectTransform>();
+
+                foreach (CharacterAction action in actions)
+                {
+                    action.buttonGameobject.SetActive(true);
+                }
+
+                ordersPanel.SetActive(true);
+            }
+            else
+            {
+                if (previousActions != null)
+                {
+                    foreach (CharacterAction action in previousActions)
+                    {
+                        action.buttonGameobject.SetActive(false);
+                    }
+                }
+
+                previousActions = null;
+
+                ordersPanel.SetActive(false);
+            }
         }
      
         public void Update()
@@ -75,7 +163,7 @@ namespace Assets.Scenes.Scripts.Mono
                 if (Physics.Raycast(mouseToWorldRay, out hitInfo))
                 {
                     //We check if we clicked on an object with a Selectable component
-                    Player s = hitInfo.collider.GetComponentInParent<Player>();
+                    Character s = hitInfo.collider.GetComponentInParent<Character>();
                     if (s != null)
                     {
                         //While holding the copyKey, we can add and remove objects from our selection
@@ -128,29 +216,38 @@ namespace Assets.Scenes.Scripts.Mono
                 //To display our selectionbox image in the same place as our bounds
                 rt.position = b.center;
                 rt.sizeDelta = canvas.transform.InverseTransformVector(b.size);
+
+                var selected = new List<Character>();
      
                 //Looping through all the selectables in our world (automatically added/removed through the Selectable OnEnable/OnDisable)
-                foreach (Player selectable in GetSelectables())
+                foreach (Character selectable in GetSelectables())
                 {
                     //If the screenPosition of the worldobject is within our selection bounds, we can add it to our selection
                     Vector3 screenPos = Camera.main.WorldToScreenPoint(selectable.transform.position);
                     screenPos.z = 0;
-                    UpdateSelection(selectable, (b.Contains(screenPos)));
+                    var isSelected = (b.Contains(screenPos));
+                    UpdateSelection(selectable, isSelected);
+
+                    if(isSelected) selected.Add(selectable);
                 }
+
+                OnSelected(selected);
             }
         }
-     
+
         /// <summary>
         /// Add or remove a Selectable from our selection
         /// </summary>
         /// <param name="s"></param>
         /// <param name="value"></param>
-        public void UpdateSelection(Player s, bool value)
+        public void UpdateSelection(Character s, bool value)
         {
             if (!s.CanBeSelected()) return;
 
             if (s.IsSelected != value)
-                   s.IsSelected = value;
+            {
+                s.IsSelected = value;
+            }
         }
 
         public IEnumerable GetSelectables()
