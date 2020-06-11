@@ -104,7 +104,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             base.OnDay();
 
             GetComponent<LightingCollider2D>().enabled = true;
-            SetFlashlight(true);
+            SetFlashlight(false);
         }
 
         public override void OnNight()

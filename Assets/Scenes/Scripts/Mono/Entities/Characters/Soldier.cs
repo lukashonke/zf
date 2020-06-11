@@ -79,6 +79,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             Ai.Modules.Add(new FleeFromAttackTargetModule(ref aiUpdateInterval));
             Ai.Modules.Add(new BackupMeleeAttackModule(ref aiUpdateInterval, ref meleeAttackInterval));
             Ai.Modules.Add(new GuardPositionModule(ref aiUpdateInterval));
+            Ai.Modules.Add(new BarracksModule(ref aiUpdateInterval));
         }
 
         public override void FixedUpdate()

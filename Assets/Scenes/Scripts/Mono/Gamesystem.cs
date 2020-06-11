@@ -10,11 +10,13 @@ using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using Assets.Scenes.Scripts.Mono.Movement.ZP;
+using Assets.Scenes.Scripts.Mono.Rooms;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
 using UnityEngine.UI;
+using Object = UnityEngine.Object;
 
 namespace Assets.Scenes.Scripts.Mono
 {
@@ -27,6 +29,8 @@ namespace Assets.Scenes.Scripts.Mono
 
         // prefabs
         public GameObject woodenWallPrefab;
+        public GameObject woodenDoor;
+        public GameObject treePrefab;
 
         public GameObject arrowTrapPrefab;
         public GameObject zombieSpawnerPrefab;
@@ -37,13 +41,12 @@ namespace Assets.Scenes.Scripts.Mono
         public GameObject zombieBaitPrefab;
         public GameObject possessedPrefab;
 
-        public GameObject woodenDoor;
-
-        public GameObject treePrefab;
+        public GameObject baracksRoomPrefab;
 
         private GameObject[] allPrefabs;
-
         public GameObject[] bloodPrefabs;
+
+        public Tile roomTileTest;
 
         // other
         public GamespaceCanvas GamespaceCanvas;
@@ -59,6 +62,7 @@ namespace Assets.Scenes.Scripts.Mono
         public Tilemap StructuresTilemap; // structures that cannot be walked on - eg. walls
         public Tilemap GroundTilemap; // walkable (grass, path, etc.)
         public Tilemap TerrainTilemap; // terrain elements that cannot be walked on - eg. rocks, tree
+        public Tilemap RoomTilemap;
 
         public GridInformation GridInformation;
 
@@ -87,6 +91,7 @@ namespace Assets.Scenes.Scripts.Mono
             //TrapsTilemap = GameObject.Find("Traps").GetComponent<Tilemap>();
             GroundTilemap = GameObject.Find("Ground").GetComponent<Tilemap>();
             TerrainTilemap = GameObject.Find("Terrain").GetComponent<Tilemap>();
+            RoomTilemap = GameObject.Find("Rooms").GetComponent<Tilemap>();
             GridInformation = GameObject.Find("Grid").GetComponent<GridInformation>();
 
             SceneManager.sceneLoaded += SceneManagerOnsceneLoaded;
@@ -314,6 +319,33 @@ namespace Assets.Scenes.Scripts.Mono
             }
 
             return retValue;
+        }
+
+        public Room GetRoomAtTile(Vector3Int tile)
+        {
+            return GridInformation.GetPositionProperty(tile, "Room", (Object) null) as Room;
+        }
+
+        public void ClaimRoom(Room room)
+        {
+            foreach (Vector3Int tile in room.tiles)
+            {
+                GridInformation.SetPositionProperty(tile, "Room", (Object) room);
+                RoomTilemap.SetTile(tile, roomTileTest);
+            }
+
+            GameobjectSelector.rooms.Add(room);
+        }
+
+        public void UnclaimRoom(Room room)
+        {
+            foreach (Vector3Int tile in room.tiles)
+            {
+                GridInformation.SetPositionProperty(tile, "Room", (Object) null);
+                RoomTilemap.SetTile(tile, null);
+            }
+
+            GameobjectSelector.rooms.Remove(room);
         }
     }
 

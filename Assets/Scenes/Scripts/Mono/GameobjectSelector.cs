@@ -10,6 +10,7 @@ using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
+using Assets.Scenes.Scripts.Mono.Rooms;
 using TMPro;
 
 namespace Assets.Scenes.Scripts.Mono
@@ -26,6 +27,7 @@ namespace Assets.Scenes.Scripts.Mono
         public List<Trap> traps = new List<Trap>();
         public List<Structure> structures = new List<Structure>();
         public List<Entity> genericObjects = new List<Entity>();
+        public List<Room> rooms = new List<Room>();
 
         public GameObject ordersPanel;
         public GameObject orderItem;

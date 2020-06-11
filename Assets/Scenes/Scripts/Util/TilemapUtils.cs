@@ -173,7 +173,30 @@ namespace Assets.Scenes.Scripts.Util
             var fromInt = tilemap.WorldToCell(from);
             var toInt = tilemap.WorldToCell(to);
 
-            var a = fromInt;
+            int fromX = Math.Min(fromInt.x, toInt.x);
+            int targetX = Math.Max(fromInt.x, toInt.x);
+
+            int fromY = Math.Min(fromInt.y, toInt.y);
+            int targetY = Math.Max(fromInt.y, toInt.y);
+
+            var tiles = new List<Vector3Int>();
+
+            for (int x = fromX; x <= targetX; x++)
+            {
+                for (int y = fromY; y <= targetY; y++)
+                {
+                    if (!borderOnly || x == fromX || x == targetX || y == fromY || y == targetY)
+                    {
+                        tiles.Add(new Vector3Int(x, y, fromInt.z));
+
+                    }
+
+                }
+            }
+
+            return tiles.ToArray();
+
+            /*var a = fromInt;
             var b = toInt;
 
             if(a == b) return new Vector3Int[] {a};
@@ -191,7 +214,8 @@ namespace Assets.Scenes.Scripts.Util
                 .Union(GetTilesInLine(tilemap, d, a));
 
             //return new Vector3Int[] {a, b, c, d};
-            return borders.ToArray();
+            return borders.ToArray();*/
+            
         }
 
         public static Vector3Int PositionToTilePos(Vector3 pos, Tilemap tilemap)

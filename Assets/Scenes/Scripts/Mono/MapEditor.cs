@@ -9,6 +9,7 @@ using System.Linq;
 using Assets.Scenes.Scripts.Mono.Entities.Environment;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
+using Assets.Scenes.Scripts.Mono.Rooms;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -374,8 +375,13 @@ namespace Assets.Scenes.Scripts.Mono
             CloseActiveMenu(true);
             DeletePlaceholders();
 
-            this.activeBuildingCategory = buildMenus.First(w => w.label == "Walls");
+            this.activeBuildingCategory = buildMenus.First(w => w.label == "Structures");
             this.activeBuildingItem = this.activeBuildingCategory.items.First(i => i.label == "Destroy");
+        }
+
+        public bool CanBuildRoomAt(Vector3Int tile)
+        {
+            return Gamesystem.Instance.GetRoomAtTile(tile) == null;
         }
 
         public void Update()
@@ -544,7 +550,55 @@ namespace Assets.Scenes.Scripts.Mono
                 {
                     UnmarkAll();
 
-                    if (activeBuildingItem.entity is TiledBuildEntity buildingTile)
+                    if (activeBuildingItem.entity is RoomDefineEntity room)
+                    {
+                        var tilemap = Gamesystem.Instance.StructuresTilemap;
+                        var tilePos = tilemap.WorldToCell(mousePositionWorld);
+
+                        if (Input.GetMouseButtonDown(0))
+                        {
+                            mouseClickFrom = mousePositionWorld;
+                            isDragging = true;
+                        }
+                        else if (Input.GetMouseButtonUp(0))
+                        {
+                            Vector3Int[] tiles = null;
+                            if (activeBuildingItem.tool == BuildTool.Line)
+                            {
+                                tiles = TilemapUtils.GetTilesInLine(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld);
+                            }
+                            else if (activeBuildingItem.tool == BuildTool.RectWalls)
+                            {
+                                tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, true);
+                            }
+                            else if (activeBuildingItem.tool == BuildTool.Rect)
+                            {
+                                tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, false);
+                            }
+
+                            bool allGood = true;
+                            foreach (Vector3Int tile in tiles)
+                            {
+                                var worldPos = TilemapUtils.TileCenter(tile, Gamesystem.Instance.StructuresTilemap);
+
+                                if (!CanBuildRoomAt(tile))
+                                {
+                                    //TODO placeholder
+                                    allGood = false;
+                                }
+                            }
+
+                            if (allGood)
+                            {
+                                SetRoomAtTiles(activeBuildingItem, tiles);
+                            }
+                        }
+                        else
+                        {
+                            
+                        }
+                    }
+                    else if (activeBuildingItem.entity is TiledBuildEntity buildingTile)
                     {
                         var tilemap = Gamesystem.Instance.StructuresTilemap;
                         var tilePos = tilemap.WorldToCell(mousePositionWorld);
@@ -557,11 +611,6 @@ namespace Assets.Scenes.Scripts.Mono
                                 if (CanBuy(activeBuildingItem))
                                 {
                                     Buy(activeBuildingItem);
-
-                                    //TODO rewrite tile to GO's - to store HP, etc
-                                    //TODO save and load structures as GO's, not tiles
-                                    //TODO extend Structure class with Vector3int pos?
-                                    //TODO how to save references?
 
                                     SpawnObject(TilemapUtils.TileCenter(tilePos, tilemap), buildingTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity);
 
@@ -711,6 +760,31 @@ namespace Assets.Scenes.Scripts.Mono
             }
         }
 
+        private void SetRoomAtTiles(BuildMenuItem buildMenuItem, Vector3Int[] tiles)
+        {
+            GameObject roomGo = null;
+            Room room = null;
+            var roomPrefabPos = Gamesystem.Instance.StructuresTilemap.WorldToCell(tiles[0]); // TODO center
+
+            switch (((RoomDefineEntity)buildMenuItem.entity).roomType)
+            {
+                case RoomType.Barracks:
+                {
+                    roomGo = Instantiate(Gamesystem.Instance.baracksRoomPrefab, roomPrefabPos, Quaternion.identity);
+                    room = roomGo.GetComponent<Room>();
+                    room.Initialize(tiles.ToList());
+                    break;
+                }
+            }
+
+            if (room == null)
+            {
+                return;
+            }
+
+            Gamesystem.Instance.ClaimRoom(room);
+        }
+
         public void Init()
         {
             tileTypes = new TileType[]
@@ -725,7 +799,7 @@ namespace Assets.Scenes.Scripts.Mono
 
             buildMenus = new BuildMenuCategory[]
             {
-                new BuildMenuCategory { label = "Walls", items = new List<BuildMenuItem>()
+                new BuildMenuCategory { label = "Structures", items = new List<BuildMenuItem>()
                 {
                     new BuildMenuItem
                     {
@@ -772,6 +846,19 @@ namespace Assets.Scenes.Scripts.Mono
                         {
                         }
                     }
+                }},
+                new BuildMenuCategory { label = "Rooms", items = new List<BuildMenuItem>()
+                {
+                    new BuildMenuItem
+                    {
+                        label = "Barracks",
+                        action = Action.Buy,
+                        tool = BuildTool.Rect,
+                        entity = new RoomDefineEntity()
+                        {
+                            roomType = RoomType.Barracks
+                        }
+                    },
                 }},
                 new BuildMenuCategory { label = "Traps", items = new List<BuildMenuItem>()
                 {
@@ -1060,6 +1147,11 @@ namespace Assets.Scenes.Scripts.Mono
     public class TiledBuildEntity : BuildEntity
     {
         public GameObject prefab;
+    }
+
+    public class RoomDefineEntity : BuildEntity
+    {
+        public RoomType roomType;
     }
 
     public class SpawnBuildEntity : BuildEntity
