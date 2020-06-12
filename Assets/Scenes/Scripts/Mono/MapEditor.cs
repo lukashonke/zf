@@ -675,6 +675,102 @@ namespace Assets.Scenes.Scripts.Mono
                             }
                         }
                     }
+                    else if (activeBuildingItem.entity is TileBuildEntity simpleTile)
+                    {
+                        var tilemap = simpleTile.tilemap;
+                        var tilePos = tilemap.WorldToCell(mousePositionWorld);
+
+                        if (Input.GetMouseButtonDown(0))
+                        {
+                            mouseClickFrom = mousePositionWorld;
+                            isDragging = true;
+                            isDeleteDragging = false;
+                        }
+                        else if (Input.GetMouseButtonDown(1))
+                        {
+                            mouseClickFrom = mousePositionWorld;
+                            isDragging = true;
+                            isDeleteDragging = true;
+                        }
+                        else if (Input.GetMouseButtonUp(0) || Input.GetMouseButtonUp(1))
+                        {
+                            if (isDragging)
+                            {
+                                Vector3Int[] tiles = null;
+                                if (activeBuildingItem.tool == BuildTool.Line)
+                                {
+                                    tiles = TilemapUtils.GetTilesInLine(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld);
+                                }
+                                else if (activeBuildingItem.tool == BuildTool.RectWalls)
+                                {
+                                    tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, true);
+                                }
+                                else if (activeBuildingItem.tool == BuildTool.Rect)
+                                {
+                                    tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, false);
+                                }
+
+                                if (isDeleteDragging)
+                                {
+                                    foreach (Vector3Int tile in tiles)
+                                    {
+                                        tilemap.SetTile(tile, null);
+                                        Gamesystem.Instance.GameobjectSelector.customFloors.Remove(tile);
+                                    }
+                                }
+                                else
+                                {
+                                    var tileId = Gamesystem.Instance.GetTileId(simpleTile.tile);
+
+                                    foreach (Vector3Int tile in tiles)
+                                    {
+                                        tilemap.SetTile(tile, simpleTile.tile);
+                                        Gamesystem.Instance.GameobjectSelector.customFloors[tile] = tileId;
+                                    }
+                                }
+
+                                DeletePlaceholders();
+
+                                isDragging = false;
+                                isDeleteDragging = false;
+                            }
+                        }
+                        else
+                        {
+                            if (simpleTile.placeholder != null)
+                            {
+                                if (this.placeholder == null)
+                                {
+                                    this.placeholder = CreatePlaceholder(simpleTile.placeholder);
+                                }
+
+                                if (isDragging)
+                                {
+                                    Vector3Int[] tiles = null;
+                                    if (activeBuildingItem.tool == BuildTool.Line)
+                                    {
+                                        tiles = TilemapUtils.GetTilesInLine(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld);
+                                    }
+                                    else if (activeBuildingItem.tool == BuildTool.RectWalls)
+                                    {
+                                        tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, true);
+                                    }
+                                    else if (activeBuildingItem.tool == BuildTool.Rect)
+                                    {
+                                        tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, false);
+                                    }
+
+                                    var selectedPlaceholder = simpleTile.placeholder;
+                                    CreateAndUpdatePlaceholders(selectedPlaceholder, tiles, Gamesystem.Instance.StructuresTilemap);
+                                }
+                                else
+                                {
+                                    var newPos = TilemapUtils.TileCenter(tilePos, tilemap);
+                                    this.placeholder.transform.position = newPos;
+                                }
+                            }
+                        }
+                    }
                     else if (activeBuildingItem.entity is TiledBuildEntity buildingTile)
                     {
                         var tilemap = Gamesystem.Instance.StructuresTilemap;
@@ -1007,6 +1103,25 @@ namespace Assets.Scenes.Scripts.Mono
                         }
                     },
                 }},
+                new BuildMenuCategory { label = "Decorations", items = new List<BuildMenuItem>()
+                {
+                    new BuildMenuItem
+                    {
+                        label = "Wooden floor",
+                        action = Action.Buy,
+                        tool = BuildTool.Rect,
+                        entity = new TileBuildEntity()
+                        {
+                            placeholder = Gamesystem.Instance.roomPlaceholder,
+                            tile = Gamesystem.Instance.woodenFloorTile,
+                            tilemap = Gamesystem.Instance.CustomFloorsTilemap
+                        }
+                    },
+                }},
+                new BuildMenuCategory { label = "Objects", items = new List<BuildMenuItem>()
+                {
+                    
+                }},
                 new BuildMenuCategory { label = "Traps", items = new List<BuildMenuItem>()
                 {
                     new BuildMenuItem
@@ -1294,6 +1409,13 @@ namespace Assets.Scenes.Scripts.Mono
     public class TiledBuildEntity : BuildEntity
     {
         public GameObject prefab;
+    }
+
+    public class TileBuildEntity : BuildEntity
+    {
+        public GameObject placeholder;
+        public Tile tile;
+        public Tilemap tilemap;
     }
 
     public class RoomDefineEntity : BuildEntity

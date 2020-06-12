@@ -38,6 +38,6 @@ MonoBehaviour:
     showAdvancedSettings: 0
   addMgrToSceneAutomatically: 0
   autoUpdateReferences: 1
-  logDebugInfo: 1
+  logDebugInfo: 0
   logWarnings: 1
   logErrors: 1

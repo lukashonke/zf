@@ -49,7 +49,9 @@ namespace Assets.Scenes.Scripts.Mono
         public GameObject roomPlaceholder;
         public GameObject roomDeletePlaceholder;
 
-        public Tile roomTileTest;
+        public Tile grassTile;
+        public Tile defaultRoomFloorTile;
+        public Tile woodenFloorTile;
 
         // other
         public GamespaceCanvas GamespaceCanvas;
@@ -65,7 +67,7 @@ namespace Assets.Scenes.Scripts.Mono
         public Tilemap StructuresTilemap; // structures that cannot be walked on - eg. walls
         public Tilemap GroundTilemap; // walkable (grass, path, etc.)
         public Tilemap TerrainTilemap; // terrain elements that cannot be walked on - eg. rocks, tree
-        public Tilemap RoomTilemap;
+        public Tilemap CustomFloorsTilemap;
 
         public GridInformation GridInformation;
 
@@ -94,7 +96,7 @@ namespace Assets.Scenes.Scripts.Mono
             //TrapsTilemap = GameObject.Find("Traps").GetComponent<Tilemap>();
             GroundTilemap = GameObject.Find("Ground").GetComponent<Tilemap>();
             TerrainTilemap = GameObject.Find("Terrain").GetComponent<Tilemap>();
-            RoomTilemap = GameObject.Find("Rooms").GetComponent<Tilemap>();
+            CustomFloorsTilemap = GameObject.Find("CustomFloors").GetComponent<Tilemap>();
             GridInformation = GameObject.Find("Grid").GetComponent<GridInformation>();
 
             SceneManager.sceneLoaded += SceneManagerOnsceneLoaded;
@@ -117,6 +119,11 @@ namespace Assets.Scenes.Scripts.Mono
 
                 prefabsById.Add(prefab.GetEntity().prefabId, prefab);
             }
+
+            tilesById = new Dictionary<int, Tile>();
+            tilesById.Add((int)TileIds.Grass, grassTile);
+            tilesById.Add((int)TileIds.DefaultRoomTile, defaultRoomFloorTile);
+            tilesById.Add((int)TileIds.WoodenFloor, woodenFloorTile);
         }
 
         private Dictionary<int, GameObject> prefabsById;
@@ -124,6 +131,18 @@ namespace Assets.Scenes.Scripts.Mono
         {
             prefabsById.TryGetValue(id, out var prefab);
             return prefab;
+        }
+
+        private Dictionary<int, Tile> tilesById;
+        public Tile GetTileById(int id)
+        {
+            tilesById.TryGetValue(id, out var tile);
+            return tile;
+        }
+
+        public int GetTileId(Tile tile)
+        {
+            return tilesById.First(t => t.Value == tile).Key;
         }
 
         public bool MouseOverUi()
@@ -334,7 +353,7 @@ namespace Assets.Scenes.Scripts.Mono
             foreach (Vector3Int tile in tiles)
             {
                 GridInformation.SetPositionProperty(tile, "Room", (Object) room);
-                RoomTilemap.SetTile(tile, roomTileTest);
+                CustomFloorsTilemap.SetTile(tile, defaultRoomFloorTile);
             }
 
             GameobjectSelector.rooms.Add(room);
@@ -403,5 +422,12 @@ namespace Assets.Scenes.Scripts.Mono
         WoodenDoor = 9,
 
         Tree = 10
+    }
+
+    public enum TileIds
+    {
+        Grass = 0,
+        DefaultRoomTile = 1,
+        WoodenFloor = 2
     }
 }

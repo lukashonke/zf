@@ -138,8 +138,8 @@ namespace Assets.Scenes.Scripts.Mono
             SaveReferences(selector.rooms);
 
             //TODO save structures as prefabs, with HP, etc. - not as tiles
-            SaveTilemap(Gamesystem.Instance.TerrainTilemap, "terrain", settings);
-            SaveTilemap(Gamesystem.Instance.GroundTilemap, "ground", settings);
+            //SaveTilemap(Gamesystem.Instance.TerrainTilemap, "terrain", settings);
+            //SaveTilemap(Gamesystem.Instance.GroundTilemap, "ground", settings);
 
             SaveObjects(settings, "structures", selector.structures.ToList());
             SaveObjects(settings, "soldiers", selector.players.Where(p => p is Soldier).ToList());
@@ -148,8 +148,30 @@ namespace Assets.Scenes.Scripts.Mono
             SaveObjects(settings, "traps", selector.traps.ToList());
             SaveObjects(settings, "other", selector.genericObjects.ToList());
             SaveRooms(settings, selector.rooms.ToList());
+            SaveCustomFloors(settings);
 
             ES3.StoreCachedFile(settings);
+        }
+
+        private void SaveCustomFloors(ES3Settings settings)
+        {
+            ES3.Save("customfloor", Gamesystem.Instance.GameobjectSelector.customFloors, settings);
+        }
+
+        private void LoadCustomFloors(ES3Settings settings)
+        {
+            Dictionary<Vector3Int, int> ids = ES3.Load<Dictionary<Vector3Int, int>>("customfloor");
+
+            var tilemap = Gamesystem.Instance.CustomFloorsTilemap;
+            foreach (var grouping in ids.GroupBy(t => t.Value))
+            {
+                var tile = Gamesystem.Instance.GetTileById(grouping.Key);
+
+                foreach (var kp in grouping)
+                {
+                    tilemap.SetTile(kp.Key, tile);    
+                }
+            }
         }
 
         private void LoadRooms(ES3Settings settings)
@@ -226,6 +248,12 @@ namespace Assets.Scenes.Scripts.Mono
             }
             selector.rooms.Clear();
 
+            foreach (var kp in selector.customFloors.ToArray())
+            {
+                Gamesystem.Instance.CustomFloorsTilemap.SetTile(kp.Key, null);
+            }
+            selector.customFloors.Clear();
+
             //TODO delete rooms
 
             Gamesystem.Instance.GameobjectSelector.references.Clear();
@@ -243,8 +271,8 @@ namespace Assets.Scenes.Scripts.Mono
             ClearLevel();
 
             //Gamesystem.Instance.MapEditor.DeleteAllTiles(Gamesystem.Instance.StructuresTilemap);
-            LoadTilemap(Gamesystem.Instance.TerrainTilemap, "terrain", settings);
-            LoadTilemap(Gamesystem.Instance.GroundTilemap, "ground", settings);
+            //LoadTilemap(Gamesystem.Instance.TerrainTilemap, "terrain", settings);
+            //LoadTilemap(Gamesystem.Instance.GroundTilemap, "ground", settings);
 
             LoadObjects<Structure>(settings, "structures");
             LoadObjects<Soldier>(settings, "soldiers");
@@ -253,6 +281,7 @@ namespace Assets.Scenes.Scripts.Mono
             LoadObjects<Trap>(settings, "traps");
             LoadObjects<Entity>(settings, "other");
             LoadRooms(settings);
+            LoadCustomFloors(settings);
 
             RestoreReferences(selector.structures);
             RestoreReferences(selector.players);

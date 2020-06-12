@@ -28,6 +28,7 @@ namespace Assets.Scenes.Scripts.Mono
         public List<Structure> structures = new List<Structure>();
         public List<Entity> genericObjects = new List<Entity>();
         public List<Room> rooms = new List<Room>();
+        public Dictionary<Vector3Int, int> customFloors = new Dictionary<Vector3Int, int>();
 
         public GameObject ordersPanel;
         public GameObject orderItem;

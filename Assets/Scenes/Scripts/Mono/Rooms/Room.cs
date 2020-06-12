@@ -86,7 +86,7 @@ namespace Assets.Scenes.Scripts.Mono.Rooms
             foreach (Vector3Int tile in tiles)
             {
                 Gamesystem.Instance.GridInformation.SetPositionProperty(tile, "Room", (Object) this);
-                Gamesystem.Instance.RoomTilemap.SetTile(tile, Gamesystem.Instance.roomTileTest);
+                Gamesystem.Instance.CustomFloorsTilemap.SetTile(tile, Gamesystem.Instance.defaultRoomFloorTile);
             }
         }
 
@@ -95,7 +95,7 @@ namespace Assets.Scenes.Scripts.Mono.Rooms
             foreach (Vector3Int tile in tiles)
             {
                 Gamesystem.Instance.GridInformation.ErasePositionProperty(tile, "Room");
-                Gamesystem.Instance.RoomTilemap.SetTile(tile, null);
+                Gamesystem.Instance.CustomFloorsTilemap.SetTile(tile, null);
             }
         }
 
