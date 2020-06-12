@@ -168,6 +168,99 @@ namespace Assets.Scenes.Scripts.Util
             return points.ToArray();
         }
 
+        /// <summary>
+        /// - selects X
+        /// XXXXX
+        /// XTTTX
+        /// XXXXX
+        /// </summary>
+        /// <param name="rectTiles"></param>
+        /// <returns></returns>
+        public static List<Vector3Int> GetRectangleBorderTiles(Vector3Int[] rectTiles)
+        {
+            int minX = rectTiles.Min(t => t.x);
+            int maxX = rectTiles.Max(t => t.x);
+            int minY = rectTiles.Min(t => t.y);
+            int maxY = rectTiles.Max(t => t.y);
+
+            var retValue = new List<Vector3Int>();
+
+            for (int x = minX; x <= maxX; x++)
+            {
+                for (int y = minY; y <= maxY; y++)
+                {
+                    if (x == minX || x == maxX || y == minY || y == maxY)
+                    {
+                        retValue.Add(new Vector3Int(x, y, 0));
+                    }
+                }
+            }
+
+            return retValue;
+        }
+
+        /// <summary>
+        /// Selects X: (if offset=1)
+        /// XXXXXXX
+        /// XTTTTTX
+        /// XTTTTTX
+        /// XTTTTTX
+        /// XXXXXXX
+        /// </summary>
+        /// <param name="rectTiles"></param>
+        /// <param name="offset"></param>
+        /// <returns></returns>
+        public static List<Vector3Int> GetRectangleNextToBorderTiles(Vector3Int[] rectTiles, int offset=1)
+        {
+            var retValue = new List<Vector3Int>();
+
+            foreach (Vector3Int tile in rectTiles)
+            {
+                var left = new Vector3Int(tile.x - 1, tile.y, 0);
+                var right = new Vector3Int(tile.x + 1, tile.y, 0);
+                var up = new Vector3Int(tile.x, tile.y + 1, 0);
+                var down = new Vector3Int(tile.x, tile.y - 1, 0);
+
+                if (rectTiles.All(r => r != left))
+                {
+                    retValue.Add(left);
+                }
+
+                if (rectTiles.All(r => r != right))
+                {
+                    retValue.Add(right);
+                }
+
+                if (rectTiles.All(r => r != up))
+                {
+                    retValue.Add(up);
+                }
+
+                if (rectTiles.All(r => r != down))
+                {
+                    retValue.Add(down);
+                }
+            }
+
+            /*int minX = rectTiles.Min(t => t.x) - offset;
+            int maxX = rectTiles.Max(t => t.x) + offset;
+            int minY = rectTiles.Min(t => t.y) - offset;
+            int maxY = rectTiles.Max(t => t.y) + offset;
+
+            for (int x = minX; x <= maxX; x++)
+            {
+                for (int y = minY; y <= maxY; y++)
+                {
+                    if (x == minX || x == maxX || y == minY || y == maxY)
+                    {
+                        retValue.Add(new Vector3Int(x, y, 0));
+                    }
+                }
+            }*/
+
+            return retValue;
+        }
+
         public static Vector3Int[] GetTilesInRect(Tilemap tilemap, Vector3 from, Vector3 to, bool borderOnly)
         {
             var fromInt = tilemap.WorldToCell(from);
@@ -188,9 +281,7 @@ namespace Assets.Scenes.Scripts.Util
                     if (!borderOnly || x == fromX || x == targetX || y == fromY || y == targetY)
                     {
                         tiles.Add(new Vector3Int(x, y, fromInt.z));
-
                     }
-
                 }
             }
 

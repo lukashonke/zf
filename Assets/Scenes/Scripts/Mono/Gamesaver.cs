@@ -9,6 +9,7 @@ using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
+using Assets.Scenes.Scripts.Mono.Rooms;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -73,6 +74,24 @@ namespace Assets.Scenes.Scripts.Mono
             }
         }
 
+        private void SaveRooms(ES3Settings settings, List<Room> rooms)
+        {
+            List<long> ids = new List<long>();
+
+            foreach (Room room in rooms)
+            {
+                var key = room.GetSavedEntityId();
+
+                ES3.Save($"{key}-pos", room.gameObject.transform.position, settings);
+                ES3.Save($"{key}-data", room, settings);
+                ES3.Save($"{key}-roomType", (int)room.GetRoomType(), settings);
+
+                ids.Add(key);
+            }
+
+            ES3.Save("rooms", ids);
+        }
+
         private void SaveObjects(ES3Settings settings, string groupName, IEnumerable list)
         {
             List<long> ids = new List<long>();
@@ -116,6 +135,7 @@ namespace Assets.Scenes.Scripts.Mono
             SaveReferences(selector.zombies);
             SaveReferences(selector.traps);
             SaveReferences(selector.genericObjects);
+            SaveReferences(selector.rooms);
 
             //TODO save structures as prefabs, with HP, etc. - not as tiles
             SaveTilemap(Gamesystem.Instance.TerrainTilemap, "terrain", settings);
@@ -127,8 +147,26 @@ namespace Assets.Scenes.Scripts.Mono
             SaveObjects(settings, "zombies", selector.zombies.ToList());
             SaveObjects(settings, "traps", selector.traps.ToList());
             SaveObjects(settings, "other", selector.genericObjects.ToList());
+            SaveRooms(settings, selector.rooms.ToList());
 
             ES3.StoreCachedFile(settings);
+        }
+
+        private void LoadRooms(ES3Settings settings)
+        {
+            List<long> ids = ES3.Load<System.Collections.Generic.List<long>>("rooms");
+
+            foreach (long key in ids)
+            {
+                var roomType = (RoomType)ES3.Load<int>($"{key}-roomType", settings);
+
+                var go = Gamesystem.Instance.MapEditor.CreateNewRoom(roomType, new Vector3Int[0]);
+
+                ES3.Save($"{key}-pos", go.gameObject.transform.position, settings);
+                ES3.LoadInto($"{key}-data", go.GetComponent<Room>(), settings);
+
+                go.GetComponent<Room>().Reinitialize();
+            }
         }
 
         private void LoadObjects<T>(ES3Settings settings, string groupName)
@@ -182,6 +220,14 @@ namespace Assets.Scenes.Scripts.Mono
             }
             selector.genericObjects.Clear();
 
+            foreach (var room in selector.rooms.ToArray())
+            {
+                room.UnregisterRoom();
+            }
+            selector.rooms.Clear();
+
+            //TODO delete rooms
+
             Gamesystem.Instance.GameobjectSelector.references.Clear();
         }
 
@@ -206,19 +252,28 @@ namespace Assets.Scenes.Scripts.Mono
             LoadObjects<Zombie>(settings, "zombies");
             LoadObjects<Trap>(settings, "traps");
             LoadObjects<Entity>(settings, "other");
+            LoadRooms(settings);
 
             RestoreReferences(selector.structures);
             RestoreReferences(selector.players);
             RestoreReferences(selector.zombies);
             RestoreReferences(selector.traps);
             RestoreReferences(selector.genericObjects);
+            RestoreReferences(selector.rooms);
         }
 
         private void SaveReferences(IEnumerable objects)
         {
             foreach (var obj in objects)
             {
-                (obj as Entity)?.SaveReferences();
+                if (obj is Entity entity)
+                {
+                    entity.SaveReferences();
+                }
+                else if(obj is Room room)
+                {
+                    room.SaveReferences();
+                }
             }
         }
 
@@ -226,7 +281,14 @@ namespace Assets.Scenes.Scripts.Mono
         {
             foreach (var obj in objects)
             {
-                (obj as Entity)?.RestoreReferences();
+                if (obj is Entity entity)
+                {
+                    entity.RestoreReferences();
+                }
+                else if (obj is Room room)
+                {
+                    room.RestoreReferences();
+                }
             }
         }
     }

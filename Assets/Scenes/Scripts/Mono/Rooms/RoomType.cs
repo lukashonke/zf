@@ -8,6 +8,7 @@ namespace Assets.Scenes.Scripts.Mono.Rooms
 {
     public enum RoomType
     {
+        Unknown,
         Barracks
     }
 }

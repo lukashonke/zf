@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: RoomTileTest
+  m_Name: DefaultRoomFloor
   m_EditorClassIdentifier: 
   m_Sprite: {fileID: -545275243566434120, guid: a06af344dad38ae45a9c9dfb54abe339,
     type: 3}

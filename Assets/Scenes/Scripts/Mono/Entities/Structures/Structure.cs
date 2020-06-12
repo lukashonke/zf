@@ -70,7 +70,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             {
                 //TODO support for spaning multiple tiles
                 Gamesystem.Instance.StructuresTilemap.SetTile(tilePosition, null);
-                Gamesystem.Instance.GridInformation.SetPositionProperty(tilePosition, "Structure", (Object) null);
+                Gamesystem.Instance.GridInformation.ErasePositionProperty(tilePosition, "Structure");
             }
 
             if (childObjects != null)

@@ -46,6 +46,9 @@ namespace Assets.Scenes.Scripts.Mono
         private GameObject[] allPrefabs;
         public GameObject[] bloodPrefabs;
 
+        public GameObject roomPlaceholder;
+        public GameObject roomDeletePlaceholder;
+
         public Tile roomTileTest;
 
         // other
@@ -99,7 +102,7 @@ namespace Assets.Scenes.Scripts.Mono
             //TODO replace with a more robust solution
             allPrefabs = new GameObject[]
             {
-                woodenWallPrefab, arrowTrapPrefab, zombieSpawnerPrefab, zombiePrefab, soldierPrefab, workerPrefab, zombieBaitPrefab, possessedPrefab, woodenDoor
+                woodenWallPrefab, arrowTrapPrefab, zombieSpawnerPrefab, zombiePrefab, soldierPrefab, workerPrefab, zombieBaitPrefab, possessedPrefab, woodenDoor, treePrefab
             };
 
             prefabsById = new Dictionary<int, GameObject>();
@@ -326,9 +329,9 @@ namespace Assets.Scenes.Scripts.Mono
             return GridInformation.GetPositionProperty(tile, "Room", (Object) null) as Room;
         }
 
-        public void ClaimRoom(Room room)
+        public void ClaimRoomTiles(Room room, Vector3Int[] tiles)
         {
-            foreach (Vector3Int tile in room.tiles)
+            foreach (Vector3Int tile in tiles)
             {
                 GridInformation.SetPositionProperty(tile, "Room", (Object) room);
                 RoomTilemap.SetTile(tile, roomTileTest);
@@ -337,15 +340,42 @@ namespace Assets.Scenes.Scripts.Mono
             GameobjectSelector.rooms.Add(room);
         }
 
-        public void UnclaimRoom(Room room)
+        public void AssignRoomEntityId(Room room, long? entityId)
         {
-            foreach (Vector3Int tile in room.tiles)
+            if (entityId.HasValue)
             {
-                GridInformation.SetPositionProperty(tile, "Room", (Object) null);
-                RoomTilemap.SetTile(tile, null);
+                room.SetSavedEntityId(entityId.Value);
+            }
+            else
+            {
+                room.SetSavedEntityId(GetNextEntityId());
+            }
+        }
+
+        public void UnregisterRoom(Room room)
+        {
+            
+        }
+
+        //TODO move to room utils
+        public void MergeRoomsOfSameType(List<Room> room, List<Vector3Int> newTiles)
+        {
+            var toKeepRoom = room.First();
+
+            foreach (Room toRemote in room.Skip(1))
+            {
+                toRemote.UnregisterRoom();
+                toKeepRoom.Extend(toRemote.tiles);
             }
 
-            GameobjectSelector.rooms.Remove(room);
+            if (newTiles != null)
+            {
+                toKeepRoom.Extend(newTiles);
+            }
+
+            toKeepRoom.RegisterRoom();
+
+            toKeepRoom.UpdateRoomCenter();
         }
     }
 

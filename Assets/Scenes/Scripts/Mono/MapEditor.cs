@@ -10,6 +10,7 @@ using Assets.Scenes.Scripts.Mono.Entities.Environment;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using Assets.Scenes.Scripts.Mono.Rooms;
+using Pathfinding;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -52,6 +53,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         private Vector3 mouseClickFrom;
         private bool isDragging = false;
+        private bool isDeleteDragging = false;
 
         private double totalGameSeconds;
         private double secondsPerSecond = 1;
@@ -223,7 +225,7 @@ namespace Assets.Scenes.Scripts.Mono
                 if (tilebase != null)
                 {
                     tilemap.SetTile(localPlace, null);
-                    gridInformation.SetPositionProperty(localPlace, "Structure", (Object) null);
+                    gridInformation.ErasePositionProperty(localPlace, "Structure");
                 }
             }
         }
@@ -379,7 +381,21 @@ namespace Assets.Scenes.Scripts.Mono
             this.activeBuildingItem = this.activeBuildingCategory.items.First(i => i.label == "Destroy");
         }
 
-        public bool CanBuildRoomAt(Vector3Int tile)
+        public bool CanBuildRoomAt(RoomDefineEntity room, Vector3Int tile)
+        {
+            var r = Gamesystem.Instance.GetRoomAtTile(tile);
+
+            if (r == null) return true;
+
+            if (r.GetRoomType() != room.roomType)
+            {
+                return false;
+            }
+
+            return true;
+        }
+
+        public bool GetIfNoRoomAt(Vector3Int tile)
         {
             return Gamesystem.Instance.GetRoomAtTile(tile) == null;
         }
@@ -424,11 +440,12 @@ namespace Assets.Scenes.Scripts.Mono
                 }
 
                 // RIGHT CLICK - CLOSE MENU
-                if (Input.GetMouseButtonDown(1) || Input.GetKeyDown(KeyCode.Escape))
+                if (Input.GetKeyDown(KeyCode.Escape))
                 {
                     CloseActiveMenu(true);
                     DeletePlaceholders();
                     isDragging = false;
+                    isDeleteDragging = false;
                 }
                 // DELETE STRUCTURES
                 else if (activeBuildingItem.action == Action.DeleteStructure)
@@ -482,6 +499,7 @@ namespace Assets.Scenes.Scripts.Mono
                         {
                             mouseClickFrom = mousePositionWorld;
                             isDragging = true;
+                            isDeleteDragging = false;
                         }
                     }
                     else if (Input.GetMouseButtonUp(0))
@@ -559,43 +577,102 @@ namespace Assets.Scenes.Scripts.Mono
                         {
                             mouseClickFrom = mousePositionWorld;
                             isDragging = true;
+                            isDeleteDragging = false;
                         }
-                        else if (Input.GetMouseButtonUp(0))
+                        else if (Input.GetMouseButtonDown(1))
                         {
-                            Vector3Int[] tiles = null;
-                            if (activeBuildingItem.tool == BuildTool.Line)
+                            mouseClickFrom = mousePositionWorld;
+                            isDragging = true;
+                            isDeleteDragging = true;
+                        }
+                        else if (Input.GetMouseButtonUp(0) || Input.GetMouseButtonUp(1))
+                        {
+                            if (isDragging)
                             {
-                                tiles = TilemapUtils.GetTilesInLine(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld);
-                            }
-                            else if (activeBuildingItem.tool == BuildTool.RectWalls)
-                            {
-                                tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, true);
-                            }
-                            else if (activeBuildingItem.tool == BuildTool.Rect)
-                            {
-                                tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, false);
-                            }
-
-                            bool allGood = true;
-                            foreach (Vector3Int tile in tiles)
-                            {
-                                var worldPos = TilemapUtils.TileCenter(tile, Gamesystem.Instance.StructuresTilemap);
-
-                                if (!CanBuildRoomAt(tile))
+                                Vector3Int[] tiles = null;
+                                if (activeBuildingItem.tool == BuildTool.Line)
                                 {
-                                    //TODO placeholder
-                                    allGood = false;
+                                    tiles = TilemapUtils.GetTilesInLine(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld);
                                 }
-                            }
+                                else if (activeBuildingItem.tool == BuildTool.RectWalls)
+                                {
+                                    tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, true);
+                                }
+                                else if (activeBuildingItem.tool == BuildTool.Rect)
+                                {
+                                    tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, false);
+                                }
 
-                            if (allGood)
-                            {
-                                SetRoomAtTiles(activeBuildingItem, tiles);
+                                if (isDeleteDragging)
+                                {
+                                    UnsetRoomAtTiles(activeBuildingItem, tiles);
+                                }
+                                else
+                                {
+                                    var buildableTiles = new List<Vector3Int>();
+
+                                    bool notOverwritingAnotherRoom = true;
+
+                                    foreach (Vector3Int tile in tiles)
+                                    {
+                                        if (!CanBuildRoomAt(room, tile))
+                                        {
+                                            notOverwritingAnotherRoom = false;
+                                            break;
+                                        }
+
+                                        if (GetIfNoRoomAt(tile))
+                                        {
+                                            buildableTiles.Add(tile);
+                                        }
+                                    }
+
+                                    if (notOverwritingAnotherRoom && buildableTiles.Any())
+                                    {
+                                        SetRoomAtTiles(activeBuildingItem, tiles);
+                                    }
+                                }
+
+                                DeletePlaceholders();
+
+                                isDragging = false;
+                                isDeleteDragging = false;
                             }
                         }
                         else
                         {
-                            
+                            if (room.placeholder != null && room.deletePlaceholder != null)
+                            {
+                                if (this.placeholder == null)
+                                {
+                                    this.placeholder = CreatePlaceholder(room.placeholder);
+                                }
+
+                                if (isDragging)
+                                {
+                                    Vector3Int[] tiles = null;
+                                    if (activeBuildingItem.tool == BuildTool.Line)
+                                    {
+                                        tiles = TilemapUtils.GetTilesInLine(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld);
+                                    }
+                                    else if (activeBuildingItem.tool == BuildTool.RectWalls)
+                                    {
+                                        tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, true);
+                                    }
+                                    else if (activeBuildingItem.tool == BuildTool.Rect)
+                                    {
+                                        tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, false);
+                                    }
+
+                                    var selectedPlaceholder = isDeleteDragging ? room.deletePlaceholder : room.placeholder;
+                                    CreateAndUpdatePlaceholders(selectedPlaceholder, tiles, Gamesystem.Instance.StructuresTilemap);
+                                }
+                                else
+                                {
+                                    var newPos = TilemapUtils.TileCenter(tilePos, tilemap);
+                                    this.placeholder.transform.position = newPos;
+                                }
+                            }
                         }
                     }
                     else if (activeBuildingItem.entity is TiledBuildEntity buildingTile)
@@ -623,6 +700,7 @@ namespace Assets.Scenes.Scripts.Mono
                             {
                                 mouseClickFrom = mousePositionWorld;
                                 isDragging = true;
+                                isDeleteDragging = false;
                             }
                         }
                         else if (Input.GetMouseButtonUp(0))
@@ -760,29 +838,96 @@ namespace Assets.Scenes.Scripts.Mono
             }
         }
 
-        private void SetRoomAtTiles(BuildMenuItem buildMenuItem, Vector3Int[] tiles)
+        private void UnsetRoomAtTiles(BuildMenuItem buildMenuItem, Vector3Int[] tiles)
+        {
+            var existingRooms = tiles.Select(t => Gamesystem.Instance.GetRoomAtTile(t)).Where(r => r != null).Distinct().ToList();
+
+            foreach (Room existingRoom in existingRooms)
+            {
+                existingRoom.Reduce(tiles.ToList());
+            }
+
+            foreach (Room existingRoom in existingRooms)
+            {
+                if (!existingRoom.tiles.Any())
+                {
+                    existingRoom.UnregisterRoom();
+                }
+                else
+                {
+                    var createdDividedRoomParts = RoomUtils.GetInconsistentRoomSegments(existingRoom);
+
+                    if (createdDividedRoomParts.Count >= 2)
+                    {
+                        var first = existingRoom;
+                        first.Initialize(createdDividedRoomParts.First());
+
+                        foreach (var otherPart in createdDividedRoomParts.Skip(1))
+                        {
+                            CreateNewRoom(first.GetRoomType(), otherPart.ToArray());
+                        }
+                    }
+                }
+            }
+        }
+
+        public GameObject CreateNewRoom(RoomType roomType, Vector3Int[] tiles)
         {
             GameObject roomGo = null;
-            Room room = null;
-            var roomPrefabPos = Gamesystem.Instance.StructuresTilemap.WorldToCell(tiles[0]); // TODO center
 
-            switch (((RoomDefineEntity)buildMenuItem.entity).roomType)
+            switch (roomType)
             {
                 case RoomType.Barracks:
                 {
+                    Vector3 roomPrefabPos = new Vector3();
+                    if(tiles.Any())
+                        roomPrefabPos = TilemapUtils.TileCenter(Gamesystem.Instance.StructuresTilemap.WorldToCell(tiles[0]), Gamesystem.Instance.StructuresTilemap);
+
                     roomGo = Instantiate(Gamesystem.Instance.baracksRoomPrefab, roomPrefabPos, Quaternion.identity);
-                    room = roomGo.GetComponent<Room>();
-                    room.Initialize(tiles.ToList());
                     break;
                 }
             }
 
-            if (room == null)
-            {
-                return;
-            }
+            if (roomGo == null) return null;
 
-            Gamesystem.Instance.ClaimRoom(room);
+            var room = roomGo.GetComponent<Room>();
+
+            room.Initialize(tiles.ToList());
+
+            room.RegisterRoom();
+            room.UpdateRoomCenter();
+
+            Gamesystem.Instance.AssignRoomEntityId(room, null);
+
+            return roomGo;
+        }
+
+        private void SetRoomAtTiles(BuildMenuItem buildMenuItem, Vector3Int[] tiles)
+        {
+            GameObject roomGo = null;
+            Room room = null;
+
+            var buildingRoom = ((RoomDefineEntity) buildMenuItem.entity);
+
+            // zjistit jestli vytvarim novou room nebo jestli extenduju jednu ze stavajicich
+
+            var borderTiles = TilemapUtils.GetRectangleNextToBorderTiles(tiles);
+
+            var possibleExistingRooms = tiles.Union(borderTiles).Select(t => Gamesystem.Instance.GetRoomAtTile(t)).Where(r => r != null).Distinct().ToList();
+
+            // mistnosti ktere se spoji do novhn
+            var existingRoomsExtendingNewRoom = possibleExistingRooms.Where(r => r.GetRoomType() == buildingRoom.roomType);
+
+            // TODO find better position
+
+            if (!existingRoomsExtendingNewRoom.Any())
+            {
+                CreateNewRoom(buildingRoom.roomType, tiles);
+            }
+            else
+            {
+                Gamesystem.Instance.MergeRoomsOfSameType(existingRoomsExtendingNewRoom.ToList(), tiles.ToList());
+            }
         }
 
         public void Init()
@@ -856,7 +1001,9 @@ namespace Assets.Scenes.Scripts.Mono
                         tool = BuildTool.Rect,
                         entity = new RoomDefineEntity()
                         {
-                            roomType = RoomType.Barracks
+                            roomType = RoomType.Barracks,
+                            placeholder = Gamesystem.Instance.roomPlaceholder,
+                            deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder
                         }
                     },
                 }},
@@ -1152,6 +1299,8 @@ namespace Assets.Scenes.Scripts.Mono
     public class RoomDefineEntity : BuildEntity
     {
         public RoomType roomType;
+        public GameObject placeholder;
+        public GameObject deletePlaceholder;
     }
 
     public class SpawnBuildEntity : BuildEntity

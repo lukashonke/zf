@@ -8,6 +8,9 @@ namespace Assets.Scenes.Scripts.Mono.Rooms
 {
     public class BarracksRoom : Room
     {
-
+        public override RoomType GetRoomType()
+        {
+            return RoomType.Barracks;
+        }
     }
 }
