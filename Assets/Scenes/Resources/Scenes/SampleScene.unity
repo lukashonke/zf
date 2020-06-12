@@ -223065,7 +223065,7 @@ MonoBehaviour:
     height: 0.5
     transform: {fileID: 1755826028}
   movement:
-    moved: 1
+    moved: 0
 --- !u!114 &1755826031 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: -885127888620135349, guid: bb57a5eec15bd6846953cd103262b9e3,
