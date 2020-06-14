@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Threading;
 using Pathfinding.Serialization;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -113,23 +114,34 @@ namespace Pathfinding {
 
         public const int penaltyPerClaimed = 100;
 
+        public int claimedCount;
+
         public void AddClaimed(long obj, uint penalty)
         {
-            claimed.TryAdd(obj, false);
-
-            Penalty += penalty;
+            if (claimed.TryAdd(obj, false))
+            {
+                Interlocked.Increment(ref claimedCount);
+                //Penalty += penalty;
+            }
         }
 
         public void RemoveClaimed(long obj, uint penalty)
         {
-            claimed.TryRemove(obj, out _);
-
-            Penalty -= penalty;
+            if (claimed.TryRemove(obj, out _))
+            {
+                Interlocked.Decrement(ref claimedCount);
+                //Penalty -= penalty;
+            }
         }
 
         public bool HasClaimed(long obj)
         {
             return claimed.ContainsKey(obj);
+        }
+
+        public uint ClaimedPenalty()
+        {
+            return (uint) claimed.Count;
         }
 
         public bool hasZombie;

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Pathfinding;
+using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono.Movement.ZP
 {
@@ -24,21 +25,21 @@ namespace Assets.Scenes.Scripts.Mono.Movement.ZP
                 {
                     unchecked
                     {
-                        return path.GetTagPenalty((int)node.Tag) + node.Penalty - (Gamesettings.Instance.settings.pathfinding.PenaltyReducePerClaimed);
+                        return (path.GetTagPenalty((int)node.Tag) + node.Penalty + ((uint)((GridNode) node).claimedCount * Gamesettings.Instance.settings.pathfinding.PenaltyPerClaimedNode) - Gamesettings.Instance.settings.pathfinding.PenaltyReducePerClaimed);
                     }
                 }
                 else
                 {
                     unchecked
                     {
-                        return path.GetTagPenalty((int)node.Tag) + node.Penalty;
+                        return path.GetTagPenalty((int)node.Tag) + node.Penalty + ((uint)((GridNode) node).claimedCount * Gamesettings.Instance.settings.pathfinding.PenaltyPerClaimedNode);
                     }        
                 }
             }
 
             unchecked
             {
-                return path.GetTagPenalty((int)node.Tag) + node.Penalty;
+                return path.GetTagPenalty((int)node.Tag) + node.Penalty + ((uint)((GridNode) node).claimedCount * Gamesettings.Instance.settings.pathfinding.PenaltyPerClaimedNode);
             }
         }
     }
