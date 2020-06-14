@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Assets.Scenes.Scripts.Data;
 using Assets.Scenes.Scripts.Data.Ai;
 using Assets.Scenes.Scripts.Data.Ai.Modules;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Trap;
 using Assets.Scenes.Scripts.Interfaces;
+using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Projectiles;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -112,7 +114,51 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
                 OnContextMenuAction();
             }
 
+            foreach (Upgrade upgrade in availableUpgrades.Where(au => !upgrades.Any(u => u.GetType() == au.GetType())))
+            {
+                if (GUILayout.Button($"Upgrade: {upgrade.GetName()}"))
+                {
+                    ApplyUpgrade(upgrade);
+                    OnContextMenuAction();
+                }
+            }
+
             GUILayout.TextField($"Ammo: {ammo} / {maxAmmo}");
+        }
+
+        private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
+        {
+            new AmmoUpgrade(),
+        };
+    }
+
+    public class AmmoUpgrade : Upgrade
+    {
+        public override string GetName()
+        {
+            return "Add ammo magazine";
+        }
+
+        public override string GetDescription()
+        {
+            return "3 shots before needing to reload.";
+        }
+
+        public override void Apply(Character ch)
+        {
+            var trap = (ArrowTrap) ch;
+
+            trap.maxAmmo = 3; // store previous val
+        }
+
+        public override void Revert(Character ch)
+        {
+            
+        }
+
+        public override Upgrade Clone()
+        {
+            return new AmmoUpgrade();
         }
     }
 }

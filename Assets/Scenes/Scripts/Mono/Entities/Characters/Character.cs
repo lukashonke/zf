@@ -77,6 +77,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public int projectileColliderWithDeadBodyAndAlterDamageChance = 100;
         public float projectileCollideWithDeadBodyAlterMul = 0.8f;
 
+        public List<Upgrade> upgrades = new List<Upgrade>();
+
         #endregion
 
         #region privates
@@ -484,8 +486,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
                     if (this is Zombie && IsClaimingPath())
                     {
-                        p.claimedObject = this.gameObject;
+                        p.claimedObject = this.GetSavedEntityId();
                         p.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
+                    }
+                    else
+                    {
+                        p.claimedObject = 0;
                     }
 
                     /*if (this is Player)
@@ -804,7 +810,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             foreach (var node in p.path)
             {
-                ((GridNode)node).AddClaimed(this.gameObject, Gamesettings.Instance.settings.pathfinding.PenaltyPerClaimedNode);
+                ((GridNode)node).AddClaimed(this.GetSavedEntityId(), Gamesettings.Instance.settings.pathfinding.PenaltyPerClaimedNode);
                 claimed.Add(node);
             }
         }
@@ -813,7 +819,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             foreach (var node in claimed)
             {
-                ((GridNode)node).RemoveClaimed(this.gameObject, Gamesettings.Instance.settings.pathfinding.PenaltyPerClaimedNode);
+                ((GridNode)node).RemoveClaimed(this.GetSavedEntityId(), Gamesettings.Instance.settings.pathfinding.PenaltyPerClaimedNode);
             }
             claimed.Clear();
         }
@@ -829,6 +835,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public virtual void ResetWork()
         {
+        }
+
+        public virtual void ApplyUpgrade(Upgrade upgrade)
+        {
+            upgrades.Add(upgrade.Clone());
+
+            upgrade.Apply(this);
         }
     }
 }

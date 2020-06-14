@@ -31,6 +31,7 @@ namespace Assets.Scenes.Scripts.Mono
         public GameObject woodenWallPrefab;
         public GameObject woodenDoor;
         public GameObject treePrefab;
+        public GameObject lampPrefab;
 
         public GameObject arrowTrapPrefab;
         public GameObject zombieSpawnerPrefab;
@@ -52,6 +53,9 @@ namespace Assets.Scenes.Scripts.Mono
         public Tile grassTile;
         public Tile defaultRoomFloorTile;
         public Tile woodenFloorTile;
+        public Tile sandPathFloorTile;
+        public Tile stonePathFloorTile;
+        public Tile concreteFloorTile;
 
         // other
         public GamespaceCanvas GamespaceCanvas;
@@ -104,7 +108,9 @@ namespace Assets.Scenes.Scripts.Mono
             //TODO replace with a more robust solution
             allPrefabs = new GameObject[]
             {
-                woodenWallPrefab, arrowTrapPrefab, zombieSpawnerPrefab, zombiePrefab, soldierPrefab, workerPrefab, zombieBaitPrefab, possessedPrefab, woodenDoor, treePrefab
+                woodenWallPrefab, arrowTrapPrefab, zombieSpawnerPrefab, 
+                zombiePrefab, soldierPrefab, workerPrefab, 
+                zombieBaitPrefab, possessedPrefab, woodenDoor, treePrefab, lampPrefab
             };
 
             prefabsById = new Dictionary<int, GameObject>();
@@ -124,6 +130,9 @@ namespace Assets.Scenes.Scripts.Mono
             tilesById.Add((int)TileIds.Grass, grassTile);
             tilesById.Add((int)TileIds.DefaultRoomTile, defaultRoomFloorTile);
             tilesById.Add((int)TileIds.WoodenFloor, woodenFloorTile);
+            tilesById.Add((int)TileIds.SandPathFloor, sandPathFloorTile);
+            tilesById.Add((int)TileIds.StonePathFloor, stonePathFloorTile);
+            tilesById.Add((int)TileIds.ConcreteFloor, concreteFloorTile);
         }
 
         private Dictionary<int, GameObject> prefabsById;
@@ -327,6 +336,11 @@ namespace Assets.Scenes.Scripts.Mono
                         entity.SetSavedEntityId(GetNextEntityId());
                     }
 
+                    if (lastEntityId < entity.GetSavedEntityId())
+                    {
+                        lastEntityId = entity.GetSavedEntityId();
+                    }
+
                     Instance.GameobjectSelector.references.Add(entity.GetSavedEntityId(), entity);
                 }
             }
@@ -421,13 +435,17 @@ namespace Assets.Scenes.Scripts.Mono
         Zombiebait = 8,
         WoodenDoor = 9,
 
-        Tree = 10
+        Tree = 10,
+        Lamp = 11
     }
 
     public enum TileIds
     {
         Grass = 0,
         DefaultRoomTile = 1,
-        WoodenFloor = 2
+        WoodenFloor = 2,
+        SandPathFloor = 3,
+        StonePathFloor = 4,
+        ConcreteFloor = 5
     }
 }

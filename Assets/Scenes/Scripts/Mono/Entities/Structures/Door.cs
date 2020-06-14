@@ -45,6 +45,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
         public override void Start()
         {
             base.Start();
+
             var angles = this.transform.rotation.eulerAngles.z;
 
             openDirection = GetForwardVector(-90);

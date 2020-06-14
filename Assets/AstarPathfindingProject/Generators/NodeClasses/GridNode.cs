@@ -109,25 +109,25 @@ namespace Pathfinding {
 			AstarPath.active.hierarchicalGraph.AddDirtyNode(this);
 		}
 
-        public ConcurrentDictionary<GameObject, bool> claimed = new ConcurrentDictionary<GameObject, bool>();
+        public ConcurrentDictionary<long, bool> claimed = new ConcurrentDictionary<long, bool>();
 
         public const int penaltyPerClaimed = 100;
 
-        public void AddClaimed(GameObject obj, uint penalty)
+        public void AddClaimed(long obj, uint penalty)
         {
             claimed.TryAdd(obj, false);
 
             Penalty += penalty;
         }
 
-        public void RemoveClaimed(GameObject obj, uint penalty)
+        public void RemoveClaimed(long obj, uint penalty)
         {
             claimed.TryRemove(obj, out _);
 
             Penalty -= penalty;
         }
 
-        public bool HasClaimed(GameObject obj)
+        public bool HasClaimed(long obj)
         {
             return claimed.ContainsKey(obj);
         }

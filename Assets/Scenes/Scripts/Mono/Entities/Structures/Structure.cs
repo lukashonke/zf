@@ -30,16 +30,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 
             if (CanRegisterObject())
             {
+                var tilemap = Gamesystem.Instance.StructuresTilemap;
+                tilePosition = tilemap.WorldToCell(this.GetPosition());
+
                 if (tile != null)
                 {
-                    GridInformation gridInformation = Gamesystem.Instance.GridInformation;
-
-                    var tilemap = Gamesystem.Instance.StructuresTilemap;
-                    tilePosition = tilemap.WorldToCell(this.GetPosition());
-
                     tilemap.SetTile(tilePosition, this.tile);
-                    gridInformation.SetPositionProperty(tilePosition, "Structure", (Object) this.gameObject);
                 }
+
+                GridInformation gridInformation = Gamesystem.Instance.GridInformation;
+                gridInformation.SetPositionProperty(tilePosition, "Structure", (Object) this.gameObject);
 
                 UpdatePathfindingGraph(GetPathfindingBounds());
             }
@@ -70,8 +70,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             {
                 //TODO support for spaning multiple tiles
                 Gamesystem.Instance.StructuresTilemap.SetTile(tilePosition, null);
-                Gamesystem.Instance.GridInformation.ErasePositionProperty(tilePosition, "Structure");
             }
+
+            Gamesystem.Instance.GridInformation.ErasePositionProperty(tilePosition, "Structure");
 
             if (childObjects != null)
             {

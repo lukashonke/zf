@@ -550,7 +550,7 @@ namespace Assets.Scenes.Scripts.Mono
                     {
                         var entity = collider1.gameObject.GetEntity();
 
-                        if (entity is Character || entity is NaturalObject)
+                        if (entity is Character || entity is NaturalObject || entity is ZombieHole)
                         {
                             if (Input.GetMouseButtonDown(0))
                             {
@@ -1117,10 +1117,56 @@ namespace Assets.Scenes.Scripts.Mono
                             tilemap = Gamesystem.Instance.CustomFloorsTilemap
                         }
                     },
+                    new BuildMenuItem
+                    {
+                        label = "Sand Path",
+                        action = Action.Buy,
+                        tool = BuildTool.Rect,
+                        entity = new TileBuildEntity()
+                        {
+                            placeholder = Gamesystem.Instance.roomPlaceholder,
+                            tile = Gamesystem.Instance.sandPathFloorTile,
+                            tilemap = Gamesystem.Instance.CustomFloorsTilemap
+                        }
+                    },
+                    new BuildMenuItem
+                    {
+                        label = "Stone Path",
+                        action = Action.Buy,
+                        tool = BuildTool.Rect,
+                        entity = new TileBuildEntity()
+                        {
+                            placeholder = Gamesystem.Instance.roomPlaceholder,
+                            tile = Gamesystem.Instance.stonePathFloorTile,
+                            tilemap = Gamesystem.Instance.CustomFloorsTilemap
+                        }
+                    },
+                    new BuildMenuItem
+                    {
+                        label = "Concrete floor",
+                        action = Action.Buy,
+                        tool = BuildTool.Rect,
+                        entity = new TileBuildEntity()
+                        {
+                            placeholder = Gamesystem.Instance.roomPlaceholder,
+                            tile = Gamesystem.Instance.concreteFloorTile,
+                            tilemap = Gamesystem.Instance.CustomFloorsTilemap
+                        }
+                    },
                 }},
                 new BuildMenuCategory { label = "Objects", items = new List<BuildMenuItem>()
                 {
-                    
+                    new BuildMenuItem
+                    {
+                        label = "Lamp",
+                        price = 5,
+                        priceDaily = 0,
+                        action = Action.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.lampPrefab,
+                        }
+                    },
                 }},
                 new BuildMenuCategory { label = "Traps", items = new List<BuildMenuItem>()
                 {
@@ -1252,13 +1298,18 @@ namespace Assets.Scenes.Scripts.Mono
                 activeBuildingItem = null;
                 activeBuildingCategory = null;
 
-                if (placeholder != null)
-                {
-                    Destroy(placeholder);
-                    this.placeholder = null;
-                }
+                DeletePlaceholder();
 
                 UnmarkAll();
+            }
+        }
+
+        private void DeletePlaceholder()
+        {
+            if (placeholder != null)
+            {
+                Destroy(placeholder);
+                this.placeholder = null;
             }
         }
 
@@ -1332,6 +1383,9 @@ namespace Assets.Scenes.Scripts.Mono
 
             this.activeBuildingCategory = category;
             this.activeBuildingItem = menuItem;
+
+            DeletePlaceholders();
+            DeletePlaceholder();
 
             this.placeholderRotation = Quaternion.identity;
         }

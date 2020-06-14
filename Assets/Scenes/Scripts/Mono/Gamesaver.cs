@@ -10,6 +10,7 @@ using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using Assets.Scenes.Scripts.Mono.Rooms;
+using Newtonsoft.Json;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -83,8 +84,8 @@ namespace Assets.Scenes.Scripts.Mono
                 var key = room.GetSavedEntityId();
 
                 ES3.Save($"{key}-pos", room.gameObject.transform.position, settings);
-                ES3.Save($"{key}-data", room, settings);
                 ES3.Save($"{key}-roomType", (int)room.GetRoomType(), settings);
+                ES3.Save($"{key}-data", room, settings);
 
                 ids.Add(key);
             }
@@ -112,7 +113,9 @@ namespace Assets.Scenes.Scripts.Mono
                 ES3.Save($"{key}-pos", entity.gameObject.transform.position, settings);
                 ES3.Save($"{key}-rot", entity.gameObject.transform.rotation, settings);
                 ES3.Save($"{key}-prefabId", entity.prefabId, settings);
+                //var json = JsonConvert.SerializeObject(o);
                 ES3.Save($"{key}-data", o, settings);
+                //ES3.Save($"{key}-data", json, settings);
             }
 
             ES3.Save(groupName, ids);

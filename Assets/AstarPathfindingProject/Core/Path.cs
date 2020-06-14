@@ -566,10 +566,9 @@ namespace Pathfinding {
 		private List<System.Object> claimed = new List<System.Object>();
 
         //TODO claimnout
-        // a pak v ITraversalModifieru, nody co jsou pod timto objektem, tak budou mit vyrazne snizenou Penalty - co vznikla diky velkemu poctu traverserù0000000???
+        // a pak v ITraversalModifieru, nody co jsou pod timto objektem, tak budou mit vyrazne snizenou Penalty - co vznikla diky velkemu poctu traverserù???
 
-
-        public GameObject claimedObject = null;
+        public long claimedObject = 0;
 
 		/// <summary>
 		/// True if the path has been released with a non-silent call yet.
@@ -640,7 +639,7 @@ namespace Pathfinding {
 		public void Release (System.Object o, bool silent = false) {
 			if (o == null) throw new System.ArgumentNullException("o");
 
-            claimedObject = null;
+            claimedObject = 0;
 
 			for (int i = 0; i < claimed.Count; i++) {
 				// Need to use ReferenceEquals because it might be called from another thread

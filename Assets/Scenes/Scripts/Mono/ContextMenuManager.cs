@@ -55,7 +55,7 @@ namespace Assets.Scenes.Scripts.Mono
 
             if (menuShown && selectedEntities.Any())
             {
-                tooltipRect = new Rect(menuPosition.x, Screen.height - menuPosition.y, 128, 300);
+                tooltipRect = new Rect(menuPosition.x, Screen.height - menuPosition.y, 220, 300);
 
                 GUILayout.BeginArea(tooltipRect, GUI.skin.box);
                 GUILayout.BeginScrollView(Vector2.zero, GUI.skin.box);
