@@ -6,19 +6,21 @@ using System.Text;
 using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Util;
+using Newtonsoft.Json;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 {
+    [JsonObject(MemberSerialization.OptIn)]
     public class ZombieBait : Character
     {
-        public float baitSendInterval = 5f;
-        public float baitSendIntervalRandom = 1f;
-        public int aggroGenerated = 10;
-        public float range = 15;
+        [JsonProperty]public float baitSendInterval = 5f;
+        [JsonProperty]public float baitSendIntervalRandom = 1f;
+        [JsonProperty]public int aggroGenerated = 10;
+        [JsonProperty]public float range = 15;
 
-        public bool generateHate = true;
+        [JsonProperty]public bool generateHate = true;
 
         public override void Start()
         {

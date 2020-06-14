@@ -149,6 +149,7 @@ MonoBehaviour:
   prefabId: 0
   team: 0
   hp: 10
+  maxHp: 10
   corpseHp: 50
   isAlive: 0
   isPlaceholder: 0

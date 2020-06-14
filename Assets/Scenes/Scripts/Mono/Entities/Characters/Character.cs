@@ -12,6 +12,7 @@ using Assets.Scenes.Scripts.Mono.Movement;
 using Assets.Scenes.Scripts.Mono.Movement.ZP;
 using Assets.Scenes.Scripts.Util;
 using JetBrains.Annotations;
+using Newtonsoft.Json;
 using Pathfinding;
 using Pathfinding.RVO;
 using UnityEngine;
@@ -19,12 +20,13 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 {
+    [JsonObject(MemberSerialization.OptIn)]
     public abstract class Character : Entity
     {
         #region references 
 
-        [ES3NonSerializable] public Dictionary<Entity, int> AggressionPoints = new Dictionary<Entity, int>();
-        public Dictionary<long, int> AggressionPointsSave = new Dictionary<long, int>();
+        [ES3NonSerializable] [JsonIgnore] public Dictionary<Entity, int> AggressionPoints = new Dictionary<Entity, int>();
+        [JsonProperty] public Dictionary<long, int> AggressionPointsSave = new Dictionary<long, int>();
 
         protected BaseAi Ai;
         protected Animator animator;
@@ -36,9 +38,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         protected RVOController rvoController;
         protected SpriteRenderer renderer;
 
-        [ES3NonSerializable] public GameObject[] bloodPrefabs;
-        [ES3NonSerializable] public Entity attackTarget { get; private set; }
-        public long attackTargetId;
+        [ES3NonSerializable][JsonIgnore] public GameObject[] bloodPrefabs;
+        [ES3NonSerializable][JsonIgnore] public Entity attackTarget { get; private set; }
+        [JsonProperty] public long attackTargetId;
 
         private Func<Path> pathToFind = null;
         private bool forceFindPathNow;
@@ -48,36 +50,36 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         #endregion
         #region configurables
 
-        public float moveSpeed = 1f;
-        public float deadBodySlowOthersMul = 0.5f;
-        public float primaryAttackDistance = 0.5f;
-        public float meleeDistance = 0.5f;
-        public bool isCurrentlyAttacking = false;
-        public int meleeDamage = 10;
-        public int meleeDamageRandomAdd = 1;
-        public float minSeekPathPeriod = 0.3f;
-        public float maxSeekPathPeriod = 1.5f;
-        public int rotationSpeed = 10;
-        public bool canDealCorpseDamage = false;
+        [JsonProperty] public float moveSpeed = 1f;
+        [JsonProperty] public float deadBodySlowOthersMul = 0.5f;
+        [JsonProperty] public float primaryAttackDistance = 0.5f;
+        [JsonProperty] public float meleeDistance = 0.5f;
+        [JsonProperty] public bool isCurrentlyAttacking = false;
+        [JsonProperty] public int meleeDamage = 10;
+        [JsonProperty] public int meleeDamageRandomAdd = 1;
+        [JsonProperty] public float minSeekPathPeriod = 0.3f;
+        [JsonProperty] public float maxSeekPathPeriod = 1.5f;
+        [JsonProperty] public int rotationSpeed = 10;
+        [JsonProperty] public bool canDealCorpseDamage = false;
 
-        public bool isMeleeAttacking = false;
+        [JsonProperty] public bool isMeleeAttacking = false;
 
-        public bool wandering = false;
+        [JsonProperty] public bool wandering = false;
 
         // max = 1000%
-        public int primaryCriticalHitChance = 100;
-        public float primaryCriticalDamageMultiplier = 10;
-        public int meleeCriticalHitChance = 100;
-        public float meleeCriticalDamageMultiplier = 10;
+        [JsonProperty] public int primaryCriticalHitChance = 100;
+        [JsonProperty] public float primaryCriticalDamageMultiplier = 10;
+        [JsonProperty] public int meleeCriticalHitChance = 100;
+        [JsonProperty] public float meleeCriticalDamageMultiplier = 10;
 
-        public float currentMovementSpeedMultiplier = 1f;
-        public float currentMovementBoost = 0f;
+        [JsonProperty] public float currentMovementSpeedMultiplier = 1f;
+        [JsonProperty] public float currentMovementBoost = 0f;
 
-        public int projectileCollideWithDeadBodyAndStopChance = 20;
-        public int projectileColliderWithDeadBodyAndAlterDamageChance = 100;
-        public float projectileCollideWithDeadBodyAlterMul = 0.8f;
+        [JsonProperty] public int projectileCollideWithDeadBodyAndStopChance = 20;
+        [JsonProperty] public int projectileColliderWithDeadBodyAndAlterDamageChance = 100;
+        [JsonProperty] public float projectileCollideWithDeadBodyAlterMul = 0.8f;
 
-        public List<Upgrade> upgrades = new List<Upgrade>();
+        [JsonProperty] public List<Upgrade> upgrades = new List<Upgrade>();
 
         #endregion
 

@@ -3,18 +3,20 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Environment
 {
+    [JsonObject(MemberSerialization.OptIn)]
     public class Tree : NaturalObject
     {
         protected SpriteRenderer sr;
 
-        [ES3NonSerializable] public Sprite[] sprites;
+        [ES3NonSerializable][JsonIgnore] public Sprite[] sprites;
 
-        public int spriteIndex = 0;
+        [JsonProperty] public int spriteIndex = 0;
 
         public override void Awake()
         {

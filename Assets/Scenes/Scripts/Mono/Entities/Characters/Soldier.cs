@@ -12,6 +12,7 @@ using Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Zombie;
 using Assets.Scenes.Scripts.Interfaces;
 using Assets.Scenes.Scripts.Mono.Entities.Projectiles;
+using Newtonsoft.Json;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -25,26 +26,27 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         Patrol
     }
 
+    [JsonObject(MemberSerialization.OptIn)]
     public class Soldier : Player, ICanFire
     {
-        public float shootInterval = 0.5f;
-        public float reloadDuration = 5f;
-        public float aiUpdateInterval = 0.5f;
-        public float visibilityRange = 15f;
-        public bool rotateBeforeFiring = false;
-        public float aggressionReduceInterval = 2f;
-        public float meleeAttackInterval = 5f;
+        [JsonProperty] public float shootInterval = 0.5f;
+        [JsonProperty] public float reloadDuration = 5f;
+        [JsonProperty] public float aiUpdateInterval = 0.5f;
+        [JsonProperty] public float visibilityRange = 15f;
+        [JsonProperty] public bool rotateBeforeFiring = false;
+        [JsonProperty] public float aggressionReduceInterval = 2f;
+        [JsonProperty] public float meleeAttackInterval = 5f;
 
-        public int magazineCapacity = 7;
-        public int magazineAmmo = 7;
-        public bool isReloading = false;
+        [JsonProperty] public int magazineCapacity = 7;
+        [JsonProperty] public int magazineAmmo = 7;
+        [JsonProperty] public bool isReloading = false;
 
-        [ES3NonSerializable] public GameObject projectile;
+        [ES3NonSerializable][JsonIgnore] public GameObject projectile;
 
-        public SoldierFocus focus;
+        [JsonProperty] public SoldierFocus focus;
 
-        public bool hasGuardTarget = false;
-        public Vector3 guardTarget;
+        [JsonProperty] public bool hasGuardTarget = false;
+        [JsonProperty] public Vector3 guardTarget;
 
         public Soldier()
         {

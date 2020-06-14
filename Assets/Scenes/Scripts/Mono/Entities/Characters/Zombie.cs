@@ -9,30 +9,32 @@ using Assets.Scenes.Scripts.Data.Ai.Modules.Other;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Zombie;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Util;
+using Newtonsoft.Json;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 {
+    [JsonObject(MemberSerialization.OptIn)]
     public class Zombie : Character
     {
-        [ES3NonSerializable] public List<Entity> rampageAttackTargets;
-        public List<long> rampageAttackTargetsSave;
+        [ES3NonSerializable][JsonIgnore] public List<Entity> rampageAttackTargets;
+        [JsonProperty]public List<long> rampageAttackTargetsSave;
 
-        public float meleeAttackInterval = 1f;
-        public float aiUpdateInterval = 0.5f;
-        public float rampageUpdateInterval = 1f;
-        public float visibilityRange = 5f;
-        public float aggressionReduceInterval = 3f;
+        [JsonProperty]public float meleeAttackInterval = 1f;
+        [JsonProperty]public float aiUpdateInterval = 0.5f;
+        [JsonProperty]public float rampageUpdateInterval = 1f;
+        [JsonProperty]public float visibilityRange = 5f;
+        [JsonProperty]public float aggressionReduceInterval = 3f;
 
-        public float howMuchCloserPerTickToNotRampage = 0.25f;
-        public float rampageCircleRadius = 9;
-        public int minRampageAggroToAdd = 30;
+        [JsonProperty]public float howMuchCloserPerTickToNotRampage = 0.25f;
+        [JsonProperty]public float rampageCircleRadius = 9;
+        [JsonProperty]public int minRampageAggroToAdd = 30;
 
-        public float rampageThresholdSeconds = 15f;
+        [JsonProperty]public float rampageThresholdSeconds = 15f;
 
-        public bool isRampaging = false;
-        public float rampagePercent = 0f;
+        [JsonProperty]public bool isRampaging = false;
+        [JsonProperty]public float rampagePercent = 0f;
 
         public Zombie()
         {

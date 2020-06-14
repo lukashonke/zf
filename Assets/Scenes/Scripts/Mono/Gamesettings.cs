@@ -70,6 +70,7 @@ namespace Assets.Scenes.Scripts.Mono
             var zombie = go.GetComponent<Zombie>();
 
             zombie.hp = s.zombie.hp;
+            zombie.maxHp = s.zombie.hp;
             zombie.moveSpeed = s.zombie.moveSpeed;
             zombie.deadBodySlowOthersMul = s.zombie.deadBodySlowOthersMul;
             zombie.primaryAttackDistance = s.zombie.primaryAttackDistance;
@@ -106,6 +107,7 @@ namespace Assets.Scenes.Scripts.Mono
             zombie = go.GetComponent<Zombie>();
 
             zombie.hp = s.possessed.hp;
+            zombie.maxHp = s.zombie.hp;
             zombie.moveSpeed = s.possessed.moveSpeed;
             zombie.deadBodySlowOthersMul = s.possessed.deadBodySlowOthersMul;
             zombie.primaryAttackDistance = s.possessed.primaryAttackDistance;
@@ -142,6 +144,7 @@ namespace Assets.Scenes.Scripts.Mono
             var soldier = go.GetComponent<Soldier>();
 
             soldier.hp = s.soldier.hp;
+            soldier.maxHp = s.soldier.hp;
             soldier.moveSpeed = s.soldier.moveSpeed;
             soldier.deadBodySlowOthersMul = s.soldier.deadBodySlowOthersMul;
             soldier.primaryAttackDistance = s.soldier.primaryAttackDistance;
@@ -180,6 +183,7 @@ namespace Assets.Scenes.Scripts.Mono
             var worker = go.GetComponent<Worker>();
 
             worker.hp = s.worker.hp;
+            worker.maxHp = s.worker.hp;
             worker.moveSpeed = s.worker.moveSpeed;
             worker.deadBodySlowOthersMul = s.worker.deadBodySlowOthersMul;
             worker.primaryAttackDistance = s.worker.primaryAttackDistance;
@@ -217,6 +221,7 @@ namespace Assets.Scenes.Scripts.Mono
             var wall = go.GetComponent<WoodenWall>();
 
             wall.hp = s.woodenWall.hp;
+            wall.maxHp = s.woodenWall.hp;
 
             PrefabUtility.SaveAsPrefabAsset(go, path);
             PrefabUtility.UnloadPrefabContents(go);
@@ -227,6 +232,7 @@ namespace Assets.Scenes.Scripts.Mono
             var bait = go.GetComponent<ZombieBait>();
 
             bait.hp = s.zombieBait.hp;
+            bait.maxHp = s.zombieBait.hp;
             bait.baitSendInterval = s.zombieBait.baitSendInterval;
             bait.baitSendIntervalRandom = s.zombieBait.baitSendIntervalRandom;
             bait.aggroGenerated = s.zombieBait.aggroGenerated;

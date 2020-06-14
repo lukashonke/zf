@@ -10,22 +10,24 @@ using Assets.Scenes.Scripts.Data.Ai.Modules.Trap;
 using Assets.Scenes.Scripts.Interfaces;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Projectiles;
+using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 {
+    [JsonObject(MemberSerialization.OptIn)]
     public class ArrowTrap : Trap, ICanFire
     {
-        public float updateInterval = 0.25f;
-        public float fireInterval = 1f;
-        public int fireSpreadDegrees = 1;
+        [JsonProperty]public float updateInterval = 0.25f;
+        [JsonProperty]public float fireInterval = 1f;
+        [JsonProperty]public int fireSpreadDegrees = 1;
 
-        public int maxAmmo = 1;
-        public int ammo;
+        [JsonProperty]public int maxAmmo = 1;
+        [JsonProperty]public int ammo;
 
-        [ES3NonSerializable] public GameObject arrow;
+        [ES3NonSerializable][JsonIgnore] public GameObject arrow;
 
         public ArrowTrap()
         {

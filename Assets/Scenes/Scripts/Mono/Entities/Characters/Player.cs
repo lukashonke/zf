@@ -5,15 +5,17 @@ using System.Text;
 using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
+using Newtonsoft.Json;
 using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 {
+    [JsonObject(MemberSerialization.OptIn)]
     public class Player : Character
     {
-        public SoldierStatus status;
-        public float panicChancePerSingleZombie = 5f;
-        public float fastRetreatChance = 100f;
+        [JsonProperty] public SoldierStatus status;
+        [JsonProperty] public float panicChancePerSingleZombie = 5f;
+        [JsonProperty] public float fastRetreatChance = 100f;
 
         public override void RestoreReferences()
         {

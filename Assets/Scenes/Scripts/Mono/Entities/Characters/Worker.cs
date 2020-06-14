@@ -9,6 +9,7 @@ using Assets.Scenes.Scripts.Data;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Worker;
 using Assets.Scenes.Scripts.Data.Ai.Work;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
+using Newtonsoft.Json;
 using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Characters
@@ -20,18 +21,19 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         ReloadTraps
     }
 
+    [JsonObject(MemberSerialization.OptIn)]
     public class Worker : Player
     {
-        public float aiUpdateInterval = 0.5f;
-        public float visibilityRange = 15f;
-        public float aggressionReduceInterval = 2f;
-        public float meleeAttackInterval = 5f;
+        [JsonProperty] public float aiUpdateInterval = 0.5f;
+        [JsonProperty] public float visibilityRange = 15f;
+        [JsonProperty] public float aggressionReduceInterval = 2f;
+        [JsonProperty] public float meleeAttackInterval = 5f;
 
-        public float workDistance = 0.75f;
-        public float reloadTrapSpeed = 2f;
+        [JsonProperty] public float workDistance = 0.75f;
+        [JsonProperty] public float reloadTrapSpeed = 2f;
 
-        public WorkerFocus focus = WorkerFocus.None;
-        public WorkerWork currentWork;
+        [JsonProperty] public WorkerFocus focus = WorkerFocus.None;
+        [JsonProperty] public WorkerWork currentWork;
 
         public Worker()
         {

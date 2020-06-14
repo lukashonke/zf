@@ -7,27 +7,26 @@ using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Util;
+using Newtonsoft.Json;
 using Pathfinding;
 using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 {
+    [JsonObject(MemberSerialization.OptIn)]
     public class Door : Structure
     {
-        public Vector3 openDirection;
+        [JsonProperty] public Vector3 openDirection;
         
         private float openStatus; // closed = 0, opened = 100
         private float openTarget;
 
-        public bool opened = false;
-        public bool targetOpened = true;
-
-        public bool forceOpened = false;
-
-        public float openSpeed = 1f;
+        [JsonProperty]public bool opened = false;
+        [JsonProperty]public bool targetOpened = true;
+        [JsonProperty]public bool forceOpened = false;
+        [JsonProperty]public float openSpeed = 1f;
 
         private bool isMoving = false;
-
         private Vector3 basePosition;
 
         public Door()

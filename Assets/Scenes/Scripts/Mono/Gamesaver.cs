@@ -33,6 +33,11 @@ namespace Assets.Scenes.Scripts.Mono
     {
         public static Gamesaver Instance;
 
+        private JsonSerializerSettings jsonSettings = new JsonSerializerSettings
+        {
+            TypeNameHandling = TypeNameHandling.All,
+        };
+
         public void OnEnable()
         {
             Instance = this;
@@ -85,7 +90,10 @@ namespace Assets.Scenes.Scripts.Mono
 
                 ES3.Save($"{key}-pos", room.gameObject.transform.position, settings);
                 ES3.Save($"{key}-roomType", (int)room.GetRoomType(), settings);
-                ES3.Save($"{key}-data", room, settings);
+
+                var json = JsonConvert.SerializeObject(room, jsonSettings);
+                //ES3.Save($"{key}-data", room, settings);
+                ES3.Save($"{key}-data", json, settings);
 
                 ids.Add(key);
             }
@@ -113,9 +121,9 @@ namespace Assets.Scenes.Scripts.Mono
                 ES3.Save($"{key}-pos", entity.gameObject.transform.position, settings);
                 ES3.Save($"{key}-rot", entity.gameObject.transform.rotation, settings);
                 ES3.Save($"{key}-prefabId", entity.prefabId, settings);
-                //var json = JsonConvert.SerializeObject(o);
-                ES3.Save($"{key}-data", o, settings);
-                //ES3.Save($"{key}-data", json, settings);
+                var json = JsonConvert.SerializeObject(o, jsonSettings);
+                //ES3.Save($"{key}-data", o, settings);
+                ES3.Save($"{key}-data", json, settings);
             }
 
             ES3.Save(groupName, ids);
@@ -181,14 +189,18 @@ namespace Assets.Scenes.Scripts.Mono
         {
             List<long> ids = ES3.Load<System.Collections.Generic.List<long>>("rooms");
 
-            foreach (long key in ids)
+            foreach (long id in ids)
             {
-                var roomType = (RoomType)ES3.Load<int>($"{key}-roomType", settings);
+                var roomType = (RoomType)ES3.Load<int>($"{id}-roomType", settings);
 
                 var go = Gamesystem.Instance.MapEditor.CreateNewRoom(roomType, new Vector3Int[0]);
 
-                ES3.Save($"{key}-pos", go.gameObject.transform.position, settings);
-                ES3.LoadInto($"{key}-data", go.GetComponent<Room>(), settings);
+                ES3.Save($"{id}-pos", go.gameObject.transform.position, settings);
+
+                var json = ES3.Load<string>($"{id}-data", settings);
+                //ES3.LoadInto($"{key}-data", go.GetComponent<Room>(), settings);
+
+                JsonConvert.PopulateObject(json, go.GetComponent<Room>(), jsonSettings);
 
                 go.GetComponent<Room>().Reinitialize();
             }
@@ -207,7 +219,11 @@ namespace Assets.Scenes.Scripts.Mono
 
                 go.transform.position = ES3.Load<Vector3>($"{id}-pos", settings);
                 go.transform.rotation = ES3.Load<Quaternion>($"{id}-rot", settings);
-                ES3.LoadInto($"{id}-data", go.GetComponent<T>(), settings);
+
+                //ES3.LoadInto($"{id}-data", go.GetComponent<T>(), settings);
+
+                var json = ES3.Load<string>($"{id}-data", settings);
+                JsonConvert.PopulateObject(json, go.GetComponent<T>(), jsonSettings);
             }
         }
 

@@ -10,19 +10,21 @@ using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Interfaces;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Util;
+using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Object = UnityEngine.Object;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 {
+    [JsonObject(MemberSerialization.OptIn)]
     public class Trap : Character, ITriggerable
     {
         protected TriggerParent triggerParent;
 
         protected bool parentInitialized = false;
 
-        [ES3NonSerializable] public List<Character> assignedWorkers = new List<Character>();
+        [ES3NonSerializable][JsonIgnore] public List<Character> assignedWorkers = new List<Character>();
 
         public Trap()
         {

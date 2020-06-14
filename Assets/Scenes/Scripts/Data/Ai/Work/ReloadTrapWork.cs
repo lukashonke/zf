@@ -6,13 +6,16 @@ using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Mono;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
+using Newtonsoft.Json;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Work
 {
     public class ReloadTrapWork : WorkerWork
     {
         public long assignedTrapId;
-        [ES3NonSerializable] public Trap assignedTrap { get; private set; }
+        [JsonIgnore]
+        [ES3NonSerializable]
+        public Trap assignedTrap { get; private set; }
 
         public ReloadTrapWork()
         {

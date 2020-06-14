@@ -4,6 +4,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Util;
+using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Object = UnityEngine.Object;
@@ -13,9 +14,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
     /// <summary>
     /// represents a static structure, eg. piece of wall
     /// </summary>
+    [JsonObject(MemberSerialization.OptIn)]
     public abstract class Structure : Entity
     {
-        [ES3NonSerializable] public Tile tile;
+        [JsonIgnore] [ES3NonSerializable] public Tile tile;
 
         protected Vector3Int tilePosition;
 

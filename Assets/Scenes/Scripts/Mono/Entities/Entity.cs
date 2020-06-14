@@ -7,6 +7,7 @@ using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Environment;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Util;
+using Newtonsoft.Json;
 using Pathfinding;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -14,9 +15,10 @@ using Tree = Assets.Scenes.Scripts.Mono.Entities.Environment.Tree;
 
 namespace Assets.Scenes.Scripts.Mono.Entities
 {
+    [JsonObject(MemberSerialization.OptIn)]
     public abstract class Entity : MonoBehaviour
     {
-        public int prefabId;
+        [JsonProperty] public int prefabId;
 
         protected long entityId = 0;
 
@@ -25,18 +27,19 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         protected Collider2D collider;
         protected Healthbar healthbar;
 
-        public Team team;
-        public int hp;
-        public int corpseHp = 50;
-        public bool isAlive;
+        [JsonProperty] public Team team;
+        [JsonProperty] public int hp;
+        [JsonProperty] public int maxHp;
+        [JsonProperty] public int corpseHp = 50;
+        [JsonProperty] public bool isAlive;
 
-        [ES3NonSerializable] public HashSet<Entity> attackers = new HashSet<Entity>();
+        [ES3NonSerializable][JsonIgnore] public HashSet<Entity> attackers = new HashSet<Entity>();
 
-        [ES3NonSerializable] public bool isPlaceholder = false;
+        [ES3NonSerializable][JsonIgnore] public bool isPlaceholder = false;
 
         protected Vector3? rotationTarget;
 
-        public bool isRegistered = false;
+        [JsonProperty] public bool isRegistered = false;
 
         public Entity()
         {
@@ -82,13 +85,15 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         // Start is called before the first frame update
         public virtual void Start()
         {
+            if(maxHp == 0 && hp > 0) Debug.LogWarning($"Entity {this} has zero maxhp. Needs to be corrected");
+
             isAlive = true;
 
             healthbar = this.gameObject.GetComponent<Healthbar>();
             if (healthbar != null)
             {
                 healthbar.curHealth = hp;
-                healthbar.maxHealth = hp;
+                healthbar.maxHealth = maxHp;
             }
 
             //if (isPlaceholder)
