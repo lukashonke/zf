@@ -87,7 +87,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         {
             if(maxHp == 0 && hp > 0) Debug.LogWarning($"Entity {this} has zero maxhp. Needs to be corrected");
 
-            isAlive = true;
+            isAlive = hp > 0;
 
             healthbar = this.gameObject.GetComponent<Healthbar>();
             if (healthbar != null)
@@ -106,6 +106,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities
                 {
                     OnDay();
                 }
+            }
+
+            if (!isAlive)
+            {
+                OnDie(null);
             }
         }
 
@@ -268,8 +273,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
         public void UpdatePathfindingGraph(Bounds bounds)
         {
-            //var newTile = currentTilemap.GetTile(posInt) as Tile;
-            AstarPath.active.UpdateGraphs(bounds, Single.MinValue);
+            AstarPath.active.UpdateGraphs(bounds);
+            //AstarPath.active.FlushGraphUpdates();
         }
 
         public void SetRotationTarget(Vector3? position)

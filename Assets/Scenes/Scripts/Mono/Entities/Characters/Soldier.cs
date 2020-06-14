@@ -12,6 +12,7 @@ using Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Zombie;
 using Assets.Scenes.Scripts.Interfaces;
 using Assets.Scenes.Scripts.Mono.Entities.Projectiles;
+using Assets.Scenes.Scripts.Util;
 using Newtonsoft.Json;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -41,12 +42,21 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public int magazineAmmo = 7;
         [JsonProperty] public bool isReloading = false;
 
+        /// <summary>
+        /// 1000 = 100% hit chance
+        /// TODO do settings
+        /// </summary>
+        [JsonProperty] public int accuracy = 1000;
+
         [ES3NonSerializable][JsonIgnore] public GameObject projectile;
 
         [JsonProperty] public SoldierFocus focus;
 
         [JsonProperty] public bool hasGuardTarget = false;
         [JsonProperty] public Vector3 guardTarget;
+
+        public GameObject muzzle;
+        public ParticleSystem shootEffect;
 
         public Soldier()
         {
@@ -99,14 +109,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             if (magazineAmmo > 0)
             {
-                var bulletInstance = Gamesystem.CreateObject(this.projectile, GetPosition(), this.transform.rotation, false);
+                var position = this.muzzle.transform.position;
+
+                var bulletInstance = Gamesystem.CreateObject(this.projectile, this.muzzle.transform.position, this.transform.rotation, false);
 
                 //var newRotation = Utils.Utils.GetRotationToTarget(this.GetPosition(), target);
                 //this.SetRotation(newRotation);
 
                 if (rotateBeforeFiring)
                 {
-                    Quaternion newRotation = Quaternion.LookRotation(GetPosition() - target, Vector3.forward);
+                    Quaternion newRotation = Quaternion.LookRotation(position - target, Vector3.forward);
                     newRotation.x = 0;
                     newRotation.y = 0;
 
@@ -126,9 +138,19 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                     Physics2D.IgnoreCollision(bulletCollider, this.parentEntity.GetComponent<Collider2D>());
                 }
 
-                var heading = Quaternion.Euler(new Vector3(0, 0, Random.Range(-3, 3))) * (target - this.GetPosition()).normalized;
+                bool doMiss = Utils.ChanceCheck(this.accuracy, 1000);
+                var missDegrees = doMiss ? 3 : 0;
+
+                var heading = Quaternion.Euler(new Vector3(0, 0, Random.Range(-missDegrees, missDegrees))) * (target - position).normalized;
+
+                Debug.DrawLine(position, target, Color.blue, 1f);
 
                 rb.velocity = heading * projectile.speed;
+
+                if (shootEffect != null)
+                {
+                    shootEffect.Play(true);
+                }
 
                 magazineAmmo--;
             }

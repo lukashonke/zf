@@ -17,7 +17,7 @@ namespace Assets.Scenes.Scripts.Mono.Movement.ZP
 
         public uint GetTraversalCost (Path path, GraphNode node)
         {
-            if (false && path.claimedObject > 0)
+            if (path.claimedObject > 0)
             {
                 var claimed = ((GridNode) node).HasClaimed(path.claimedObject);
                 if (claimed)
