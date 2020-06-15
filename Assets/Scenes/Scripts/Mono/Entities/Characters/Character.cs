@@ -292,6 +292,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             GameObject.Destroy(blood, Random.Range(30f, 60f));
         }
 
+        protected float rotationTargetDifference; // how many degrees are missing to be rotated against target
+
         public override void FixedUpdate()
         {
             if (!isAlive)
@@ -302,6 +304,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 Quaternion newRotation = Quaternion.LookRotation(GetPosition() - rotationTarget.Value, Vector3.forward);
                 newRotation.x = 0;
                 newRotation.y = 0;
+
+                rotationTargetDifference = Utils.RotationAngleDiff(this.transform.rotation, newRotation);
 
                 var nextRotation = Quaternion.RotateTowards(this.transform.rotation, newRotation, rotationSpeed);
 

@@ -38,9 +38,12 @@ namespace Assets.Scenes.Scripts.Mono
 
         public GameObject zombiePrefab;
         public GameObject soldierPrefab;
+        public GameObject soldierSmgPrefab;
+        public GameObject soldierRiflePrefab;
         public GameObject workerPrefab;
         public GameObject zombieBaitPrefab;
         public GameObject possessedPrefab;
+        public GameObject shootingTargetPrefab;
 
         public GameObject baracksRoomPrefab;
 
@@ -65,6 +68,7 @@ namespace Assets.Scenes.Scripts.Mono
         public Gamestatus Status;
         public Gamesaver Gamesaver;
         public Gamesettings Gamesettings;
+        public SoldierHolder SoldierHolder;
 
         public Grid Grid;
         //public Tilemap TrapsTilemap; // tiles on top of structures - no colliders
@@ -94,6 +98,7 @@ namespace Assets.Scenes.Scripts.Mono
             Status = GameObject.Find("Gamestatus").GetComponent<Gamestatus>();
             Gamesaver = GameObject.Find("Gamesaver").GetComponent<Gamesaver>();
             Gamesettings = GameObject.Find("Gamesettings").GetComponent<Gamesettings>();
+            SoldierHolder = GetComponent<SoldierHolder>();
 
             Grid = GameObject.Find("Grid").GetComponent<Grid>();
             StructuresTilemap = GameObject.Find("Structures").GetComponent<Tilemap>();
@@ -110,7 +115,8 @@ namespace Assets.Scenes.Scripts.Mono
             {
                 woodenWallPrefab, arrowTrapPrefab, zombieSpawnerPrefab, 
                 zombiePrefab, soldierPrefab, workerPrefab, 
-                zombieBaitPrefab, possessedPrefab, woodenDoor, treePrefab, lampPrefab
+                zombieBaitPrefab, possessedPrefab, woodenDoor, treePrefab, lampPrefab,
+                shootingTargetPrefab
             };
 
             prefabsById = new Dictionary<int, GameObject>();
@@ -436,7 +442,9 @@ namespace Assets.Scenes.Scripts.Mono
         WoodenDoor = 9,
 
         Tree = 10,
-        Lamp = 11
+        Lamp = 11,
+
+        ShootingTarget = 12
     }
 
     public enum TileIds

@@ -168,9 +168,13 @@ namespace Assets.Scenes.Scripts.Mono
             }
         }
 
-        private void SpawnObject(Vector3 pos, GameObject prefab, Quaternion rotation)
+        private void SpawnObject(Vector3 pos, GameObject prefab, Quaternion rotation, Action<GameObject> spawnTileOnSpawnAction)
         {
-            Gamesystem.CreateObject(prefab, pos, rotation, true);
+            var go = Gamesystem.CreateObject(prefab, pos, rotation, true);
+            if (spawnTileOnSpawnAction != null && go != null)
+            {
+                spawnTileOnSpawnAction(go);
+            }
         }
 
         private void RemoveTile(Vector3Int posInt)
@@ -785,7 +789,7 @@ namespace Assets.Scenes.Scripts.Mono
                                 {
                                     Buy(activeBuildingItem);
 
-                                    SpawnObject(TilemapUtils.TileCenter(tilePos, tilemap), buildingTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity);
+                                    SpawnObject(TilemapUtils.TileCenter(tilePos, tilemap), buildingTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity, null);
 
                                     var xpos = tilemap.CellToWorld(tilePos);
                                     var bounds = new Bounds(xpos, new Vector3(1, 1));
@@ -837,7 +841,7 @@ namespace Assets.Scenes.Scripts.Mono
                                     Buy(totalPrice);
                                     foreach (Vector3Int vector3Int in toBuildOn)
                                     {
-                                        SpawnObject(TilemapUtils.TileCenter(vector3Int, tilemap), buildingTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity);
+                                        SpawnObject(TilemapUtils.TileCenter(vector3Int, tilemap), buildingTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity, null);
                                     }
                                 }
 
@@ -910,7 +914,7 @@ namespace Assets.Scenes.Scripts.Mono
                             if (CanBuy(activeBuildingItem))
                             {
                                 Buy(activeBuildingItem);
-                                SpawnObject(targetPos, spawnTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity);
+                                SpawnObject(targetPos, spawnTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity, spawnTile.onSpawnAction);
                             }
                         }
                         else
@@ -1208,6 +1212,30 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        label = "Soldier - SMG",
+                        price = 5000,
+                        priceDaily = 2000,
+                        action = Action.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.soldierSmgPrefab,
+                            onSpawnAction = (go) => go.GetComponent<Soldier>().ChangeWeapon(SoldierHolder.SoldierWeapon.Smg)
+                        }
+                    },
+                    new BuildMenuItem
+                    {
+                        label = "Soldier - rifle",
+                        price = 5000,
+                        priceDaily = 2000,
+                        action = Action.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.soldierRiflePrefab,
+                            onSpawnAction = (go) => go.GetComponent<Soldier>().ChangeWeapon(SoldierHolder.SoldierWeapon.Rifle)
+                        }
+                    },
+                    new BuildMenuItem
+                    {
                         label = "Worker",
                         price = 5000,
                         priceDaily = 500,
@@ -1240,6 +1268,17 @@ namespace Assets.Scenes.Scripts.Mono
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.Instance.possessedPrefab,
+                        }
+                    },
+                    new BuildMenuItem
+                    {
+                        label = "Dummy zombie",
+                        price = 0,
+                        priceDaily = 0,
+                        action = Action.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.shootingTargetPrefab,
                         }
                     },
                     new BuildMenuItem
@@ -1482,5 +1521,6 @@ namespace Assets.Scenes.Scripts.Mono
     public class SpawnBuildEntity : BuildEntity
     {
         public GameObject prefab;
+        public Action<GameObject> onSpawnAction;
     }
 }

@@ -25,6 +25,22 @@ namespace Assets.Scenes.Scripts.Util
             return (x - y).magnitude;
         }
 
+        public static float AngleToTarget(Quaternion fromRotation, Vector3 from, Vector3 target)
+        {
+            Quaternion newRotation = Quaternion.LookRotation(from - target, Vector3.forward);
+            newRotation.x = 0;
+            newRotation.y = 0;
+
+            return Utils.RotationAngleDiff(fromRotation, newRotation);
+        }
+
+        public static float RotationAngleDiff(Quaternion a, Quaternion b)
+        {
+            float angleA = a.eulerAngles.z;
+            float angleB = b.eulerAngles.z;
+            return Mathf.DeltaAngle(angleA, angleB);
+        }
+
         public static bool ChanceCheck(int chancePercent, int maxChance=100)
         {
             if (chancePercent == maxChance) return true;
@@ -225,6 +241,11 @@ namespace Assets.Scenes.Scripts.Util
             }
 
             return $"{money}";
+        }
+
+        public static bool RandomBoolean()
+        {
+            return Random.Range(0, 2) == 0;
         }
     }
 }

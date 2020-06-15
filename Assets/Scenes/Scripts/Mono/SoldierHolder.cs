@@ -1,0 +1,59 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Assets.Scenes.Scripts.Mono.Entities.Characters;
+using UnityEngine;
+
+namespace Assets.Scenes.Scripts.Mono
+{
+    public class SoldierHolder : MonoBehaviour
+    {
+        public GameObject soldierHandgun;
+        public GameObject soldierSmg;
+        public GameObject soldierRifle;
+
+        public enum SoldierWeapon
+        {
+            Handgun,
+            Smg,
+            Rifle
+        }
+
+        public void ApplyWeaponChange(Soldier soldier, SoldierWeapon weapon)
+        { 
+            var soldierData = soldier.GetComponent<Soldier>();
+            GameObject target = null;
+
+            switch (weapon)
+            {
+                case SoldierWeapon.Handgun:
+                    target = soldierHandgun;
+                    break;
+                case SoldierWeapon.Rifle:
+                    target = soldierRifle;
+                    break;
+                case SoldierWeapon.Smg:
+                    target = soldierSmg;
+                    break;
+            }
+
+            soldier.GetComponent<Animator>().runtimeAnimatorController = soldierRifle.GetComponent<Animator>().runtimeAnimatorController;
+            soldier.GetComponent<SpriteRenderer>().sprite = soldierRifle.GetComponent<SpriteRenderer>().sprite;
+
+            var targetData = target.GetComponent<Soldier>();
+
+            soldierData.totalAmmoCapacity = targetData.totalAmmoCapacity;
+            soldierData.maxShootDistance = targetData.maxShootDistance;
+            soldierData.maxAngleToShoot = targetData.maxAngleToShoot;
+            soldierData.baseAccuracy = targetData.baseAccuracy;
+            soldierData.baseCriticalRate = targetData.baseCriticalRate;
+            soldierData.critRateGainPerDistUnitCloser = targetData.critRateGainPerDistUnitCloser;
+            soldierData.accuracyGainPerDistUnitCloser = targetData.accuracyGainPerDistUnitCloser;
+            soldierData.magazineCapacity = targetData.magazineCapacity;
+            soldierData.shootInterval = targetData.shootInterval;
+            soldierData.reloadDuration = targetData.reloadDuration;
+        }
+    }
+}

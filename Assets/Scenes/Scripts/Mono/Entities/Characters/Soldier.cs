@@ -41,20 +41,29 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public float aggressionReduceInterval = 2f;
         [JsonProperty] public float meleeAttackInterval = 5f;
 
-        [JsonProperty] public int magazineCapacity = 7;
-        [JsonProperty] public int magazineAmmo = 7;
-        [JsonProperty] public bool isReloading = false;
-
+        [JsonProperty] public int magazineCapacity = 10;
+        [JsonProperty] public int magazineAmmo = 10;
+        public bool isReloading = false;
+        
         /// <summary>
         /// 1000 = 100% hit chance
         /// TODO do settings
         /// </summary>
-        [JsonProperty] public int minAccuracy = 1000;
+        [JsonProperty] public int totalAmmoCapacity = 50; // TODO ammo capacity + replenish
+        [JsonProperty] public int currentAmmoCapacity = 50;
         [JsonProperty] public float maxShootDistance = 10f;
+
+        [JsonProperty] public int baseAccuracy = 500; // accuracy at max range
+        [JsonProperty] public int baseCriticalRate = 50; // crit rate at max range
+        [JsonProperty] public int accuracyGainPerDistUnitCloser = 50;
+        [JsonProperty] public int critRateGainPerDistUnitCloser = 50;
+        [JsonProperty] public float maxAngleToShoot = 8f;
 
         [ES3NonSerializable][JsonIgnore] public GameObject projectile;
 
         [JsonProperty] public SoldierFocus focus;
+
+        [JsonProperty] public SoldierHolder.SoldierWeapon currentWeapon = SoldierHolder.SoldierWeapon.Handgun;
 
         [JsonProperty] public bool hasGuardTarget = false;
         [JsonProperty] public Vector3 guardTarget;
@@ -117,7 +126,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                     if (target.HasValue)
                     {
                         nextShoottime = Time.time + shootInterval;
-                        Fire(target.Value);
+
+                        if (CanFire(target.Value))
+                        {
+                            Fire(target.Value);
+                        }
                     }
                 }
             }
@@ -125,7 +138,45 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public override bool CalculateCritical(ref int damage, AttackType type, Entity hitEntity)
         {
-            return base.CalculateCritical(ref damage, type, hitEntity);
+            if (type == AttackType.Ranged)
+            {
+                var distance = Utils.DistSqr(this.GetPosition(), hitEntity.GetPosition());
+
+                var critChance = this.baseCriticalRate + (int)Math.Round((maxShootDistance - distance) * critRateGainPerDistUnitCloser);
+
+                //Debug.Log($"crit rate: {critChance}");
+
+                bool crit = Utils.ChanceCheck(critChance, 1000);
+                if (crit)
+                {
+                    if(type == AttackType.Ranged) damage = (int) Math.Round(damage * primaryCriticalDamageMultiplier);
+
+                    Gamesystem.Instance.GamespaceCanvas.AddMessage(hitEntity.GetPosition(), "Critical!", 1f);
+                }
+                /*else
+                {
+                    Gamesystem.Instance.GamespaceCanvas.AddMessage(hitEntity.GetPosition(), $"HIT", 1f);
+                }*/
+
+                return crit;
+            }
+            else
+            {
+                return base.CalculateCritical(ref damage, type, hitEntity);
+            }
+        }
+
+        public bool CalculateIsMiss(float distance)
+        {
+            var hitChance = this.baseAccuracy + (int)((maxShootDistance - distance) * accuracyGainPerDistUnitCloser);
+
+            hitChance = Math.Min(1000, hitChance);
+
+            //Debug.Log($"hit chance {hitChance}");
+
+            //TODO shoot only when rotated
+
+            return !Utils.ChanceCheck(hitChance, 1000);
         }
 
         public void Fire(Vector3 target)
@@ -133,6 +184,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             if (magazineAmmo > 0)
             {
                 var position = this.muzzle.transform.position;
+
+                var dist = Utils.DistSqr(this.GetPosition(), target);
 
                 var bulletInstance = Gamesystem.CreateObject(this.projectile, this.muzzle.transform.position, this.transform.rotation, false);
 
@@ -161,10 +214,22 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                     Physics2D.IgnoreCollision(bulletCollider, this.parentEntity.GetComponent<Collider2D>());
                 }
 
-                bool doMiss = Utils.ChanceCheck(this.minAccuracy, 1000);
-                var missDegrees = doMiss ? 3 : 0;
+                bool doMiss = CalculateIsMiss(dist);
+                var missDegrees = doMiss 
+                    ? (Random.Range(5, 10) * (Utils.RandomBoolean() ? -1 : 1)) 
+                    : Random.Range(-1, 1);
 
-                var heading = Quaternion.Euler(new Vector3(0, 0, Random.Range(-missDegrees, missDegrees))) * (target - position).normalized;
+                /*if(doMiss)
+                    Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), $"MISS", 1f);
+                else
+                {
+                    Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), $"HIT", 1f);
+                }*/
+                //Debug.Log($"miss: {doMiss}");
+                //Debug.DrawRay(position, heading * 10f, Color.green, 1f);
+
+                var heading = Quaternion.Euler(new Vector3(0, 0, missDegrees)) * (target - position).normalized;
+
 
                 rb.velocity = heading * projectile.speed;
 
@@ -195,7 +260,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public bool CanFire(Vector3 target)
         {
-            return !isReloading && status != SoldierStatus.Panic && status != SoldierStatus.FastRetreat;
+            var angleToAttackTarget = 0f;
+
+            if (attackTarget != null)
+            {
+                angleToAttackTarget = Utils.AngleToTarget(this.transform.rotation, GetPosition(), attackTarget.GetPosition());
+            }
+
+            return !isReloading && status != SoldierStatus.Panic && status != SoldierStatus.FastRetreat && Math.Abs(angleToAttackTarget) < maxAngleToShoot;
         }
 
         private IEnumerator Reload()
@@ -273,6 +345,36 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public static List<CharacterAction> GetActions()
         {
             return actions.ToList();
+        }
+
+        public override void DrawContextMenuActions()
+        {
+            base.DrawContextMenuActions();
+
+            if (currentWeapon != SoldierHolder.SoldierWeapon.Handgun && GUILayout.Button("Swap to handgun"))
+            {
+                ChangeWeapon(SoldierHolder.SoldierWeapon.Handgun);
+                OnContextMenuAction();
+            }
+
+            if (currentWeapon != SoldierHolder.SoldierWeapon.Smg && GUILayout.Button("Swap to SMG"))
+            {
+                ChangeWeapon(SoldierHolder.SoldierWeapon.Smg);
+                OnContextMenuAction();
+            }
+
+            if (currentWeapon != SoldierHolder.SoldierWeapon.Rifle && GUILayout.Button("Swap to Rifle"))
+            {
+                ChangeWeapon(SoldierHolder.SoldierWeapon.Rifle);
+                OnContextMenuAction();
+            }
+        }
+
+        public void ChangeWeapon(SoldierHolder.SoldierWeapon weapon)
+        {
+            this.currentWeapon = weapon;
+
+            Gamesystem.Instance.SoldierHolder.ApplyWeaponChange(this, weapon);
         }
     }
 

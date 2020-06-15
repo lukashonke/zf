@@ -223,6 +223,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
                 OnContextMenuAction();
             }
 
+            if (GUILayout.Button(!forceOpened ? "Force open" : "Reset force open"))
+            {
+                forceOpened = !forceOpened;
+                Open();
+                OnContextMenuAction();
+            }
+
             if (GUILayout.Button("Close"))
             {
                 Close();
