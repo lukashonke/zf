@@ -256,8 +256,8 @@ MonoBehaviour:
   magazineCapacity: 10
   magazineAmmo: 10
   isReloading: 0
-  totalAmmoCapacity: 50
-  currentAmmoCapacity: 50
+  totalAmmoCapacity: 100
+  currentAmmoCapacity: 100
   maxShootDistance: 10
   baseAccuracy: 500
   baseCriticalRate: 50

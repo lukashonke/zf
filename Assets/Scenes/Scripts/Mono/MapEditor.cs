@@ -1171,6 +1171,18 @@ namespace Assets.Scenes.Scripts.Mono
                             prefab = Gamesystem.Instance.lampPrefab,
                         }
                     },
+                    new BuildMenuItem
+                    {
+                        label = "Ammo Box TODO",
+                        price = 10,
+                        priceDaily = 0,
+                        action = Action.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.ammoBox,
+                            snapToTileCenter = true
+                        }
+                    },
                 }},
                 new BuildMenuCategory { label = "Traps", items = new List<BuildMenuItem>()
                 {

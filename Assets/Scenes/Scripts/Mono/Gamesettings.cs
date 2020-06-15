@@ -107,7 +107,7 @@ namespace Assets.Scenes.Scripts.Mono
             zombie = go.GetComponent<Zombie>();
 
             zombie.hp = s.possessed.hp;
-            zombie.maxHp = s.zombie.hp;
+            zombie.maxHp = s.possessed.hp;
             zombie.moveSpeed = s.possessed.moveSpeed;
             zombie.deadBodySlowOthersMul = s.possessed.deadBodySlowOthersMul;
             zombie.primaryAttackDistance = s.possessed.primaryAttackDistance;

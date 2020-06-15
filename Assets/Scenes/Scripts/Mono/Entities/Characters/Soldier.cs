@@ -251,6 +251,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public void DoReload()
         {
+            if (currentAmmoCapacity == 0)
+            {
+                Gamesystem.Instance.GamespaceCanvas.AddMessage(this.GetPosition(), "Outta ammo!", 1f);
+                return;
+            }
+
             isReloading = true;
 
             Gamesystem.Instance.GamespaceCanvas.AddMessage(this.GetPosition(), "reloading!", 1f);
@@ -278,7 +284,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         private void SetGunReloaded()
         {
+            var toReload = Math.Min(magazineCapacity, currentAmmoCapacity);
+
             magazineAmmo = magazineCapacity;
+            currentAmmoCapacity -= toReload;
             isReloading = false;
         }
 

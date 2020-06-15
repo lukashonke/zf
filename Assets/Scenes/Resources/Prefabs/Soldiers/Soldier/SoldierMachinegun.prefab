@@ -164,7 +164,7 @@ SpriteRenderer:
   m_SortingLayer: -2
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 4b3fcf67941528d4ba3b5004d2032a50, type: 3}
-  m_Color: {r: 0.52799034, g: 0.8507691, b: 0.990566, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -253,8 +253,8 @@ MonoBehaviour:
   rotateBeforeFiring: 0
   aggressionReduceInterval: 3
   meleeAttackInterval: 5
-  magazineCapacity: 30
-  magazineAmmo: 30
+  magazineCapacity: 300
+  magazineAmmo: 300
   isReloading: 0
   totalAmmoCapacity: 50
   currentAmmoCapacity: 50

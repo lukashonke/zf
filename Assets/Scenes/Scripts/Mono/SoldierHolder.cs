@@ -39,8 +39,8 @@ namespace Assets.Scenes.Scripts.Mono
                     break;
             }
 
-            soldier.GetComponent<Animator>().runtimeAnimatorController = soldierRifle.GetComponent<Animator>().runtimeAnimatorController;
-            soldier.GetComponent<SpriteRenderer>().sprite = soldierRifle.GetComponent<SpriteRenderer>().sprite;
+            soldier.GetComponent<Animator>().runtimeAnimatorController = target.GetComponent<Animator>().runtimeAnimatorController;
+            soldier.GetComponent<SpriteRenderer>().sprite = target.GetComponent<SpriteRenderer>().sprite;
 
             var targetData = target.GetComponent<Soldier>();
 
