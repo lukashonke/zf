@@ -8,7 +8,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Trap
 {
     public class FireInIntervalModule : AiModule
     {
-        public FireInIntervalModule(ref float updateInterval) : base(ref updateInterval)
+        public FireInIntervalModule(float updateInterval) : base(updateInterval)
         {
         }
 

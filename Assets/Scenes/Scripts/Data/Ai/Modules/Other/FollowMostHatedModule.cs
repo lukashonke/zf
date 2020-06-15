@@ -9,7 +9,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombie
     {
         public bool setAsAttackTarget = true;
 
-        public FollowMostHatedModule(ref float updateInterval) : base(ref updateInterval)
+        public FollowMostHatedModule(float updateInterval) : base(updateInterval)
         {
         }
 

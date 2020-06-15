@@ -14,7 +14,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules
         //public float lastUpdate;
         public float updateInterval;
 
-        protected AiModule(ref float updateInterval)
+        protected AiModule(float updateInterval)
         {
             this.updateInterval = updateInterval;
         }

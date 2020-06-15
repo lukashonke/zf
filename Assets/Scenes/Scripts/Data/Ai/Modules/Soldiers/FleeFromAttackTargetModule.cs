@@ -1,21 +1,12 @@
 ﻿using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono;
-using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
-using Assets.Scenes.Scripts.Mono.Entities.Structures;
-using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using Assets.Scenes.Scripts.Util;
 using Pathfinding;
 using UnityEngine;
-using Random = UnityEngine.Random;
 
-namespace Assets.Scenes.Scripts.Data.Ai.Modules
+namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
 {
     public class FleeFromAttackTargetModule : AiModule
     {
@@ -35,7 +26,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules
         public float nextFastRetreatCalc = 0;
         public float fastRetreatCalcInterval = 1f;
 
-        public FleeFromAttackTargetModule(ref float updateInterval) : base(ref updateInterval)
+        public FleeFromAttackTargetModule(float updateInterval) : base(updateInterval)
         {
         }
 

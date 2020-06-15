@@ -54,7 +54,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public float deadBodySlowOthersMul = 0.5f;
         [JsonProperty] public float primaryAttackDistance = 0.5f;
         [JsonProperty] public float meleeDistance = 0.5f;
-        [JsonProperty] public bool isCurrentlyAttacking = false;
+        [JsonProperty] public bool isCurrentlyMeleeAttacking = false;
         [JsonProperty] public int meleeDamage = 10;
         [JsonProperty] public int meleeDamageRandomAdd = 1;
         [JsonProperty] public float minSeekPathPeriod = 0.3f;
@@ -313,13 +313,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public void BeginMeleeAttack(GameObject target)
         {
-            if (!isCurrentlyAttacking)
+            if (!isCurrentlyMeleeAttacking)
             {
                 /*if (rvoController != null)
                 {
                     rvoController.locked = true;
                 }*/
-                isCurrentlyAttacking = true;
+                isCurrentlyMeleeAttacking = true;
                 meleeAttackTarget = target;
                 animator?.SetTrigger("MeleeAttack");
             }
@@ -332,7 +332,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 rvoController.locked = false;
             }*/
 
-            if (isCurrentlyAttacking && meleeAttackTarget != null && isAlive)
+            if (isCurrentlyMeleeAttacking && meleeAttackTarget != null && isAlive)
             {
                 var targetEntity = meleeAttackTarget.GetEntity();
                 if (targetEntity != null)
@@ -343,13 +343,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
                     if (dist <= meleeDistance)
                     {
-                        var crit = CharUtils.CalculateIsCritical(this, AttackType.Melee);
-                        if (crit)
-                        {
-                            damage = (int) Math.Round(damage * this.meleeCriticalDamageMultiplier);
-
-                            Gamesystem.Instance.GamespaceCanvas.AddMessage(targetEntity.GetPosition(), "Critical!", 1f);
-                        }
+                        CalculateCritical(ref damage, AttackType.Melee, targetEntity);
 
                         targetEntity.ReceiveDamage(damage, this, this.canDealCorpseDamage);
                         OnDealDamage(targetEntity, damage);
@@ -619,7 +613,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             if (animator != null)
             {
-                if (isCurrentlyAttacking)
+                if (isCurrentlyMeleeAttacking)
                 {
                     animator.speed = 1f;
                 }
@@ -678,7 +672,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                     MeleeAttackHit();
                     break;
                 case (int) AnimationEvents.AttackFinished:
-                    isCurrentlyAttacking = false;
+                    isCurrentlyMeleeAttacking = false;
                     animator.ResetTrigger("MeleeAttack");
                     break;
             }
@@ -844,6 +838,22 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             upgrades.Add(upgrade.Clone());
 
             upgrade.Apply(this);
+        }
+
+        public virtual bool CalculateCritical(ref int damage, AttackType type, Entity hitEntity)
+        {
+            var crit = CharUtils.CalculateIsCritical(this, type);
+            if (crit)
+            {
+                if(type == AttackType.Ranged)
+                    damage = (int) Math.Round(damage * primaryCriticalDamageMultiplier);
+                else if(type == AttackType.Melee)
+                    damage = (int) Math.Round(damage * meleeCriticalDamageMultiplier);
+
+                Gamesystem.Instance.GamespaceCanvas.AddMessage(hitEntity.GetPosition(), "Critical!", 1f);
+            }
+
+            return crit;
         }
     }
 }

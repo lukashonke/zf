@@ -161,7 +161,7 @@ MonoBehaviour:
   deadBodySlowOthersMul: 0.5
   primaryAttackDistance: 0.5
   meleeDistance: 0.5
-  isCurrentlyAttacking: 0
+  isCurrentlyMeleeAttacking: 0
   meleeDamage: 1
   meleeDamageRandomAdd: 1
   minSeekPathPeriod: 0.3

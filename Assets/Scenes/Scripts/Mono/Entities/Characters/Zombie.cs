@@ -7,6 +7,7 @@ using Assets.Scenes.Scripts.Data.Ai;
 using Assets.Scenes.Scripts.Data.Ai.Modules;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Other;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Zombie;
+using Assets.Scenes.Scripts.Data.Ai.Modules.Zombies;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Util;
 using Newtonsoft.Json;
@@ -104,15 +105,15 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             Ai = new BaseAi(this, aggressionReduceInterval);
             Ai.Modules = new List<AiModule>();
-            Ai.Modules.Add(new HateSeenEnemyModule(ref aiUpdateInterval, ref visibilityRange));
+            Ai.Modules.Add(new HateSeenEnemyModule(aiUpdateInterval, visibilityRange));
             //Ai.Modules.Add(new FollowMostHatedModule(ref aiUpdateInterval));
-            Ai.Modules.Add(new AttackClosestModule(ref aiUpdateInterval, false, 
+            Ai.Modules.Add(new AttackClosestModule(aiUpdateInterval, false, 
                 () => this.isRampaging // check if reachable only if rampaging to destroy nearby reachable wall
                 ));
-            Ai.Modules.Add(new FollowAttackTargetModule(ref aiUpdateInterval));
-            Ai.Modules.Add(new MeleeAttackModule(ref aiUpdateInterval, ref meleeAttackInterval));
-            Ai.Modules.Add(new ZombieRampageModule(ref rampageUpdateInterval, ref rampageThresholdSeconds, ref howMuchCloserPerTickToNotRampage, ref rampageCircleRadius, ref  minRampageAggroToAdd));
-            Ai.Modules.Add(new Wander2Module(ref aiUpdateInterval));
+            Ai.Modules.Add(new FollowAttackTargetModule(aiUpdateInterval));
+            Ai.Modules.Add(new MeleeAttackModule(aiUpdateInterval, meleeAttackInterval));
+            Ai.Modules.Add(new ZombieRampageModule(rampageUpdateInterval, rampageThresholdSeconds, howMuchCloserPerTickToNotRampage, rampageCircleRadius,  minRampageAggroToAdd, meleeDistance));
+            Ai.Modules.Add(new Wander2Module(aiUpdateInterval));
             //Ai.Modules.Add(new ModifyGraphNodesModule(ref aiUpdateInterval));
         }
 

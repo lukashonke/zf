@@ -28,8 +28,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
     }
 
     [JsonObject(MemberSerialization.OptIn)]
-    public class Soldier : Player, ICanFire
+    public class Soldier : Player, ICanFire, ICanAutoFire
     {
+        public GameObject muzzle;
+        public ParticleSystem shootEffect;
+
         [JsonProperty] public float shootInterval = 0.5f;
         [JsonProperty] public float reloadDuration = 5f;
         [JsonProperty] public float aiUpdateInterval = 0.5f;
@@ -46,7 +49,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         /// 1000 = 100% hit chance
         /// TODO do settings
         /// </summary>
-        [JsonProperty] public int accuracy = 1000;
+        [JsonProperty] public int minAccuracy = 1000;
+        [JsonProperty] public float maxShootDistance = 10f;
 
         [ES3NonSerializable][JsonIgnore] public GameObject projectile;
 
@@ -55,8 +59,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public bool hasGuardTarget = false;
         [JsonProperty] public Vector3 guardTarget;
 
-        public GameObject muzzle;
-        public ParticleSystem shootEffect;
+        protected Func<Vector3?> autoShootTarget = null;
+        protected float nextShoottime = 0;
 
         public Soldier()
         {
@@ -79,19 +83,20 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             Ai = new BaseAi(this, aggressionReduceInterval);
             Ai.Modules = new List<AiModule>();
-            Ai.Modules.Add(new HateSeenEnemyModule(ref aiUpdateInterval, ref visibilityRange));
-            //Ai.Modules.Add(new AttackMostHatedModule(ref aiUpdateInterval));
-            Ai.Modules.Add(new AttackClosestModule(ref aiUpdateInterval, true, () => true));
-            Ai.Modules.Add(new FireAttackModule(ref aiUpdateInterval, ref shootInterval));
-            Ai.Modules.Add(new KeepRotationAtAttackTargetModule(ref aiUpdateInterval));
-            Ai.Modules.Add(new ReloadWhenIdleModule(ref aiUpdateInterval));
+            Ai.Modules.Add(new HateSeenEnemyModule(aiUpdateInterval, visibilityRange));
+            //Ai.Modules.Add(new AttackMostHatedModule(aiUpdateInterval));
+            Ai.Modules.Add(new AttackClosestModule(aiUpdateInterval, true, () => true));
+            //Ai.Modules.Add(new FireAttackModule(aiUpdateInterval, shootInterval, maxShootDistance));
+            Ai.Modules.Add(new AutoFireAttackModule(aiUpdateInterval, maxShootDistance));
+            Ai.Modules.Add(new KeepRotationAtAttackTargetModule(aiUpdateInterval));
+            Ai.Modules.Add(new ReloadWhenIdleModule(aiUpdateInterval));
             //Ai.Modules.Add(new KeepDistanceFromAttackTargetModule(aiUpdateInterval));
             //Ai.Modules.Add(new EvadeAttackTargetModule(aiUpdateInterval));
             //Ai.Modules.Add(new WanderModule(aiUpdateInterval));
-            Ai.Modules.Add(new FleeFromAttackTargetModule(ref aiUpdateInterval));
-            Ai.Modules.Add(new BackupMeleeAttackModule(ref aiUpdateInterval, ref meleeAttackInterval));
-            Ai.Modules.Add(new GuardPositionModule(ref aiUpdateInterval));
-            Ai.Modules.Add(new BarracksModule(ref aiUpdateInterval));
+            Ai.Modules.Add(new FleeFromAttackTargetModule(aiUpdateInterval));
+            Ai.Modules.Add(new BackupMeleeAttackModule(aiUpdateInterval, meleeAttackInterval));
+            Ai.Modules.Add(new GuardPositionModule(aiUpdateInterval));
+            Ai.Modules.Add(new BarracksModule(aiUpdateInterval));
         }
 
         public override void FixedUpdate()
@@ -103,6 +108,24 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public override void Update()
         {
             base.Update();
+
+            if (autoShootTarget != null && !isCurrentlyMeleeAttacking)
+            {
+                if (Time.time > nextShoottime)
+                {
+                    var target = autoShootTarget();
+                    if (target.HasValue)
+                    {
+                        nextShoottime = Time.time + shootInterval;
+                        Fire(target.Value);
+                    }
+                }
+            }
+        }
+
+        public override bool CalculateCritical(ref int damage, AttackType type, Entity hitEntity)
+        {
+            return base.CalculateCritical(ref damage, type, hitEntity);
         }
 
         public void Fire(Vector3 target)
@@ -138,12 +161,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                     Physics2D.IgnoreCollision(bulletCollider, this.parentEntity.GetComponent<Collider2D>());
                 }
 
-                bool doMiss = Utils.ChanceCheck(this.accuracy, 1000);
+                bool doMiss = Utils.ChanceCheck(this.minAccuracy, 1000);
                 var missDegrees = doMiss ? 3 : 0;
 
                 var heading = Quaternion.Euler(new Vector3(0, 0, Random.Range(-missDegrees, missDegrees))) * (target - position).normalized;
-
-                Debug.DrawLine(position, target, Color.blue, 1f);
 
                 rb.velocity = heading * projectile.speed;
 
@@ -242,6 +263,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
                 Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "I'll guard this position", 1f);
             }
+        }
+
+        public void SetFireTarget(Func<Vector3?> target)
+        {
+            this.autoShootTarget = target;
         }
 
         public static List<CharacterAction> GetActions()

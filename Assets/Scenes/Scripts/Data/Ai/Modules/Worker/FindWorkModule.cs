@@ -19,7 +19,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
     {
         private bool workEnqueued = false;
 
-        public FindWorkModule(ref float updateInterval) : base(ref updateInterval)
+        public FindWorkModule(float updateInterval) : base(updateInterval)
         {
         }
 

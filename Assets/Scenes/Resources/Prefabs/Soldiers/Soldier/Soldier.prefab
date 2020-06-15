@@ -221,7 +221,7 @@ MonoBehaviour:
   deadBodySlowOthersMul: 0.5
   primaryAttackDistance: 10
   meleeDistance: 0.75
-  isCurrentlyAttacking: 0
+  isCurrentlyMeleeAttacking: 0
   meleeDamage: 10
   meleeDamageRandomAdd: 1
   minSeekPathPeriod: 0.5
@@ -244,7 +244,9 @@ MonoBehaviour:
   status: 0
   panicChancePerSingleZombie: 10
   fastRetreatChance: 100
-  shootInterval: 0.75
+  muzzle: {fileID: 3712731638593126599}
+  shootEffect: {fileID: 3712731638608501159}
+  shootInterval: 0.5
   reloadDuration: 5
   aiUpdateInterval: 0.5
   visibilityRange: 25
@@ -254,13 +256,12 @@ MonoBehaviour:
   magazineCapacity: 10
   magazineAmmo: 10
   isReloading: 0
-  accuracy: 0
+  minAccuracy: 1000
+  maxShootDistance: 10
   projectile: {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
   focus: 0
   hasGuardTarget: 0
   guardTarget: {x: 0, y: 0, z: 0}
-  muzzle: {fileID: 3712731638593126599}
-  shootEffect: {fileID: 3712731638608501159}
 --- !u!114 &7742578782498104350
 MonoBehaviour:
   m_ObjectHideFlags: 0

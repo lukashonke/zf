@@ -22,7 +22,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 
         //public bool onlyInFrontOfEnemy = false; // TODO program using CircleCast in front of character
 
-        public HateSeenEnemyModule(ref float updateInterval, ref float visibilityRange) : base(ref updateInterval)
+        public HateSeenEnemyModule(float updateInterval, float visibilityRange) : base(updateInterval)
         {
             this.visibilityRange = visibilityRange;
         }

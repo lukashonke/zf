@@ -10,7 +10,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Sensor
 {
     public class ScanInFrontModule : AiModule
     {
-        public ScanInFrontModule(ref float updateInterval) : base(ref updateInterval)
+        public ScanInFrontModule(float updateInterval) : base(updateInterval)
         {
         }
 

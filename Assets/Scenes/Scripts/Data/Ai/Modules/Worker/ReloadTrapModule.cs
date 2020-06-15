@@ -17,7 +17,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
     {
         private bool isReloading = false;
 
-        public ReloadTrapModule(ref float updateInterval) : base(ref updateInterval)
+        public ReloadTrapModule(float updateInterval) : base(updateInterval)
         {
         }
 

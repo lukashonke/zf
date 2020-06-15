@@ -1,17 +1,16 @@
-﻿using System;
-using Assets.Scenes.Scripts.Mono.Entities;
+﻿using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Util;
 using UnityEngine;
 
-namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombie
+namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
 {
     public class BackupMeleeAttackModule : AiModule
     {
         public float meleeAttackInterval;
         private float nextMeleeAttack = 0f;
 
-        public BackupMeleeAttackModule(ref float updateInterval, ref float attackInterval) : base(ref updateInterval)
+        public BackupMeleeAttackModule(float updateInterval, float attackInterval) : base(updateInterval)
         {
             this.meleeAttackInterval = attackInterval;
         }
@@ -31,7 +30,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombie
         {
             var player = (Player) character;
 
-            if (player.isCurrentlyAttacking || player.status == SoldierStatus.Panic)
+            if (player.isCurrentlyMeleeAttacking || player.status == SoldierStatus.Panic)
             {
                 return;
             }

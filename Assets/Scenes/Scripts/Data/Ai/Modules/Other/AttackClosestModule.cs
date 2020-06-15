@@ -14,7 +14,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
         public bool distanceCheck;
         public Func<bool> checkIfReachableFunc;
 
-        public AttackClosestModule(ref float updateInterval, bool distanceCheck, Func<bool> checkIfReachableFunc) : base(ref updateInterval)
+        public AttackClosestModule(float updateInterval, bool distanceCheck, Func<bool> checkIfReachableFunc) : base(updateInterval)
         {
             this.distanceCheck = distanceCheck;
             this.checkIfReachableFunc = checkIfReachableFunc;
@@ -45,7 +45,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
                     break;
                 }
 
-                if (checkIfReachableFunc() && !Utils.PathExists(character.GetPosition(), hated.GetPosition()))
+                if (checkIfReachableFunc() && !Utils.PathExists(character.GetPosition(), hated.GetBoundsPosition(character.GetPosition())))
                 {
                     continue;
                 }

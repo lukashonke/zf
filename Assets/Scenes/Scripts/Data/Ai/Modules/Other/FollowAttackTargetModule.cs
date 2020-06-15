@@ -7,7 +7,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 {
     public class FollowAttackTargetModule : AiModule
     {
-        public FollowAttackTargetModule(ref float updateInterval) : base(ref updateInterval)
+        public FollowAttackTargetModule(float updateInterval) : base(updateInterval)
         {
         }
 

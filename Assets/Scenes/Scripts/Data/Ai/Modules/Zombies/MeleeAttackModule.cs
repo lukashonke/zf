@@ -3,14 +3,14 @@ using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Util;
 using UnityEngine;
 
-namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombie
+namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombies
 {
     public class MeleeAttackModule : AiModule
     {
         public float meleeAttackInterval;
         private float nextMeleeAttack = 0f;
 
-        public MeleeAttackModule(ref float updateInterval, ref float attackInterval) : base(ref updateInterval)
+        public MeleeAttackModule(float updateInterval, float attackInterval) : base(updateInterval)
         {
             this.meleeAttackInterval = attackInterval;
         }
@@ -28,7 +28,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombie
 
         public override void OnUpdate(Character character, BaseAi characterAi)
         {
-            if (character.isCurrentlyAttacking)
+            if (character.isCurrentlyMeleeAttacking)
             {
                 return;
             }

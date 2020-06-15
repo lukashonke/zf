@@ -11,7 +11,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
     {
         public float maxDistToReturn = 1f;
 
-        public BarracksModule(ref float updateInterval) : base(ref updateInterval)
+        public BarracksModule(float updateInterval) : base(updateInterval)
         {
         }
 
@@ -23,7 +23,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
         {
             var soldier = (Mono.Entities.Characters.Soldier) character;
 
-            if (soldier.focus == SoldierFocus.None && soldier.attackTarget == null && !soldier.isCurrentlyAttacking && !soldier.HasMoveTarget())
+            if (soldier.focus == SoldierFocus.None && soldier.attackTarget == null && !soldier.isCurrentlyMeleeAttacking && !soldier.HasMoveTarget())
             {
                 var room = RoomUtils.GetNearestRoom(RoomType.Barracks);
                 if (room != null)

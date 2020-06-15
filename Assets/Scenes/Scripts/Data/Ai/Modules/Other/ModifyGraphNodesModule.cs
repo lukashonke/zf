@@ -12,7 +12,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 {
     public class ModifyGraphNodesModule : AiModule
     {
-        public ModifyGraphNodesModule(ref float updateInterval) : base(ref updateInterval)
+        public ModifyGraphNodesModule(float updateInterval) : base(updateInterval)
         {
         }
 

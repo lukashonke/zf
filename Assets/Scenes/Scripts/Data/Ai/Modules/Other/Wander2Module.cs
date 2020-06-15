@@ -35,7 +35,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 
         private Vector3? wanderTarget;
 
-        public Wander2Module(ref float updateInterval) : base(ref updateInterval)
+        public Wander2Module(float updateInterval) : base(updateInterval)
         {
         }
 

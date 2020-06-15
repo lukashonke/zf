@@ -7,6 +7,9 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Interfaces
 {
+    /// <summary>
+    /// Interface for firing once by calling one method
+    /// </summary>
     public interface ICanFire
     {
         void Fire(Vector3 target);

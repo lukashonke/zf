@@ -100,8 +100,6 @@ namespace Assets.Scenes.Scripts.Util
 
         public static bool CanSeeExcept(GameObject obj, GameObject target, params GameObject[] except)
         {
-            //TODO kokoti pri rampgae stoji jak jelita a neutoci pokud je to trochu dal nez se jim chce jit
-
             var result = Physics2D.LinecastAll(obj.transform.position, target.transform.position, 1 << OBSTACLES_LAYER);
             foreach (RaycastHit2D hit in result)
             {

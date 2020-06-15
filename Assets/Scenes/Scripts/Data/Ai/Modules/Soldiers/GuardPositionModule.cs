@@ -10,7 +10,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
     {
         public float maxDistToReturn = 1f;
 
-        public GuardPositionModule(ref float updateInterval) : base(ref updateInterval)
+        public GuardPositionModule(float updateInterval) : base(updateInterval)
         {
         }
 
@@ -22,7 +22,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
         {
             var soldier = (Mono.Entities.Characters.Soldier) character;
 
-            if (soldier.focus == SoldierFocus.Guard && soldier.hasGuardTarget && soldier.attackTarget == null && !soldier.isCurrentlyAttacking)
+            if (soldier.focus == SoldierFocus.Guard && soldier.hasGuardTarget && soldier.attackTarget == null && !soldier.isCurrentlyMeleeAttacking)
             {
                 if (Utils.Dist(soldier.GetPosition(), soldier.guardTarget) > maxDistToReturn)
                 {

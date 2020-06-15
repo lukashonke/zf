@@ -6,6 +6,7 @@ using Assets.Scenes.Scripts.Data.Ai.Modules.Zombie;
 using System.Collections.Generic;
 using System.Linq;
 using Assets.Scenes.Scripts.Data;
+using Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Worker;
 using Assets.Scenes.Scripts.Data.Ai.Work;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
@@ -76,16 +77,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             Ai = new BaseAi(this, aggressionReduceInterval);
             Ai.Modules = new List<AiModule>();
-            Ai.Modules.Add(new HateSeenEnemyModule(ref aiUpdateInterval, ref visibilityRange));
-            Ai.Modules.Add(new AttackMostHatedModule(ref aiUpdateInterval));
-            Ai.Modules.Add(new KeepRotationAtAttackTargetModule(ref aiUpdateInterval));
+            Ai.Modules.Add(new HateSeenEnemyModule( aiUpdateInterval,  visibilityRange));
+            Ai.Modules.Add(new AttackMostHatedModule( aiUpdateInterval));
+            Ai.Modules.Add(new KeepRotationAtAttackTargetModule( aiUpdateInterval));
             //Ai.Modules.Add(new KeepDistanceFromAttackTargetModule(aiUpdateInterval));
             //Ai.Modules.Add(new EvadeAttackTargetModule(aiUpdateInterval));
             //Ai.Modules.Add(new WanderModule(aiUpdateInterval));
-            Ai.Modules.Add(new FleeFromAttackTargetModule(ref aiUpdateInterval));
-            Ai.Modules.Add(new BackupMeleeAttackModule(ref aiUpdateInterval, ref meleeAttackInterval));
-            Ai.Modules.Add(new FindWorkModule(ref aiUpdateInterval));
-            Ai.Modules.Add(new ReloadTrapModule(ref aiUpdateInterval));
+            Ai.Modules.Add(new FleeFromAttackTargetModule( aiUpdateInterval));
+            Ai.Modules.Add(new BackupMeleeAttackModule( aiUpdateInterval,  meleeAttackInterval));
+            Ai.Modules.Add(new FindWorkModule( aiUpdateInterval));
+            Ai.Modules.Add(new ReloadTrapModule( aiUpdateInterval));
         }
 
         public override void FixedUpdate()

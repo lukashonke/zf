@@ -1,19 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Assets.Scenes.Scripts.Extensions;
-using Assets.Scenes.Scripts.Mono.Entities.Characters;
-using Assets.Scenes.Scripts.Mono.Entities.Structures;
-using Assets.Scenes.Scripts.Mono.Entities.Traps;
-using UnityEngine;
+﻿using Assets.Scenes.Scripts.Mono.Entities.Characters;
 
-namespace Assets.Scenes.Scripts.Data.Ai.Modules
+namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
 {
     public class KeepRotationAtAttackTargetModule : AiModule
     {
-        public KeepRotationAtAttackTargetModule(ref float updateInterval) : base(ref updateInterval)
+        public KeepRotationAtAttackTargetModule(float updateInterval) : base(updateInterval)
         {
         }
 

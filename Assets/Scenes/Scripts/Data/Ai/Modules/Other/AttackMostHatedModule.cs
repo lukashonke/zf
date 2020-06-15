@@ -9,7 +9,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
     {
         public bool onlyVisible = true;
 
-        public AttackMostHatedModule(ref float updateInterval) : base(ref updateInterval)
+        public AttackMostHatedModule(float updateInterval) : base(updateInterval)
         {
         }
 

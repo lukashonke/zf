@@ -46,7 +46,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         {
             Ai = new BaseAi(this, 0f);
             Ai.Modules = new List<AiModule>();
-            Ai.Modules.Add(new FireInIntervalModule(ref fireInterval));
+            Ai.Modules.Add(new FireInIntervalModule(fireInterval));
         }
 
         public override void Reload(bool sendMsg)

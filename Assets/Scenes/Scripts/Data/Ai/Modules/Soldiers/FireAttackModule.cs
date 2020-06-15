@@ -1,26 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Assets.Scenes.Scripts.Extensions;
-using Assets.Scenes.Scripts.Interfaces;
+﻿using Assets.Scenes.Scripts.Interfaces;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
-using Assets.Scenes.Scripts.Mono.Entities.Structures;
-using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using Assets.Scenes.Scripts.Util;
 using UnityEngine;
 
-namespace Assets.Scenes.Scripts.Data.Ai.Modules
+namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
 {
     public class FireAttackModule : AiModule
     {
         public float attackInterval;
+        private float maxDistanceToFire;
         private float lastAttack;
 
-        public FireAttackModule(ref float updateInterval, ref float attackInterval) : base(ref updateInterval)
+        public FireAttackModule(float updateInterval, float attackInterval, float maxDistanceToFire) : base(updateInterval)
         {
             this.attackInterval = attackInterval;
+            this.maxDistanceToFire = maxDistanceToFire;
         }
 
         public override void OnStart(Character character, BaseAi characterAi)
@@ -29,7 +23,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules
 
         public override void OnUpdate(Character character, BaseAi characterAi)
         {
-            if (character.attackTarget != null && !character.isCurrentlyAttacking)
+            if (character.attackTarget != null && !character.isCurrentlyMeleeAttacking)
             {
                 var firable = (character as ICanFire);
 
@@ -37,7 +31,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules
                 {
                     var dist = Utils.DistSqr(character.attackTarget.GetBoundsPosition(character.GetPosition()), character.GetPosition());
 
-                    if (dist <= character.primaryAttackDistance)
+                    if (dist <= maxDistanceToFire)
                     {
                         if (lastAttack + attackInterval < Time.time)
                         {

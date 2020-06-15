@@ -105,13 +105,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
 
                 if (ownerCharacter != null)
                 {
-                    var crit = CharUtils.CalculateIsCritical(this.owner, AttackType.Ranged);
-                    if (crit)
-                    {
-                        damage = (int) Math.Round(damage * ownerCharacter.primaryCriticalDamageMultiplier);
-
-                        Gamesystem.Instance.GamespaceCanvas.AddMessage(hitEntity.GetPosition(), "Critical!", 1f);
-                    }
+                    ownerCharacter.CalculateCritical(ref damage, AttackType.Ranged, hitEntity);
                 }
 
                 var finalDamage = damage + Random.Range(-damageRandomAdd, damageRandomAdd);
