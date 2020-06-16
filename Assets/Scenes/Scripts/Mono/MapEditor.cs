@@ -137,13 +137,13 @@ namespace Assets.Scenes.Scripts.Mono
                 foreach (Player player in Gamesystem.Instance.GameobjectSelector.players)
                     player.OnNight();
 
-                foreach (Structure structure in Gamesystem.Instance.GameobjectSelector.structures)
+                foreach (Structure structure in Gamesystem.Instance.GameobjectSelector.structures.SelectMany(s => s.Value))
                     structure.OnNight();
 
                 foreach (Trap trap in Gamesystem.Instance.GameobjectSelector.traps)
                     trap.OnNight();
 
-                foreach (Entity entity in Gamesystem.Instance.GameobjectSelector.genericObjects)
+                foreach (Entity entity in Gamesystem.Instance.GameobjectSelector.genericObjects.SelectMany(s => s.Value))
                     entity.OnNight();
             }
             else
@@ -157,13 +157,13 @@ namespace Assets.Scenes.Scripts.Mono
                 foreach (Player player in Gamesystem.Instance.GameobjectSelector.players)
                     player.OnDay();
 
-                foreach (Structure structure in Gamesystem.Instance.GameobjectSelector.structures)
+                foreach (Structure structure in Gamesystem.Instance.GameobjectSelector.structures.SelectMany(s => s.Value))
                     structure.OnDay();
 
                 foreach (Trap trap in Gamesystem.Instance.GameobjectSelector.traps)
                     trap.OnDay();
 
-                foreach (Entity entity in Gamesystem.Instance.GameobjectSelector.genericObjects)
+                foreach (Entity entity in Gamesystem.Instance.GameobjectSelector.genericObjects.SelectMany(s => s.Value))
                     entity.OnDay();
             }
         }
@@ -287,7 +287,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         private GameObject CreatePlaceholder(GameObject prefab)
         {
-            var entity = prefab.GetComponent<Entity>();
+            var entity = prefab.GetComponentInChildren<Entity>();
 
             if(entity != null) entity.isPlaceholder = true;
             var newPlaceholder = Gamesystem.CreateObject(prefab, false);
@@ -295,7 +295,7 @@ namespace Assets.Scenes.Scripts.Mono
 
             newPlaceholder.transform.rotation = placeholderRotation;
 
-            var e = newPlaceholder.GetComponent<Entity>();
+            var e = newPlaceholder.GetComponentInChildren<Entity>();
             if (e != null)
             {
                 //TODO draw line 
@@ -303,13 +303,13 @@ namespace Assets.Scenes.Scripts.Mono
                 Destroy(e);
             }
 
-            var a = newPlaceholder.GetComponent<Animator>();
+            var a = newPlaceholder.GetComponentInChildren<Animator>();
             if (a != null) Destroy(a);
 
-            var c = newPlaceholder.GetComponent<Collider2D>();
+            var c = newPlaceholder.GetComponentInChildren<Collider2D>();
             if (c != null) Destroy(c);
 
-            var sr = newPlaceholder.GetComponent<SpriteRenderer>();
+            var sr = newPlaceholder.GetComponentInChildren<SpriteRenderer>();
             if (sr != null) sr.color = new Color(sr.color.r, sr.color.g, sr.color.b, .5f);
 
             return newPlaceholder;
@@ -323,7 +323,7 @@ namespace Assets.Scenes.Scripts.Mono
         {
             if (marked.ContainsKey(obj)) return;
 
-            var sr = obj.GetComponent<SpriteRenderer>();
+            var sr = obj.GetComponentInChildren<SpriteRenderer>();
             if (sr != null)
             {
                 marked.Add(obj, sr.color);
@@ -347,7 +347,7 @@ namespace Assets.Scenes.Scripts.Mono
                 foreach (var o in marked)
                 {
                     if (o.Key == null) continue;
-                    var sr = o.Key.GetComponent<SpriteRenderer>();
+                    var sr = o.Key.GetComponentInChildren<SpriteRenderer>();
                     sr.color = o.Value;
                 }
 

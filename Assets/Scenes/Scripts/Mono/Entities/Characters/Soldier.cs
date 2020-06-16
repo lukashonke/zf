@@ -6,6 +6,7 @@ using System.Security.Permissions;
 using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Data;
 using Assets.Scenes.Scripts.Data.Ai;
+using Assets.Scenes.Scripts.Data.Ai.Activities;
 using Assets.Scenes.Scripts.Data.Ai.Modules;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Other;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers;
@@ -90,7 +91,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         private void Initialize()
         {
-            Ai = new BaseAi(this, aggressionReduceInterval);
+            Ai = new PlayerAi(this, aggressionReduceInterval, activityUpdateInterval);
             Ai.Modules = new List<AiModule>();
             Ai.Modules.Add(new HateSeenEnemyModule(aiUpdateInterval, visibilityRange));
             //Ai.Modules.Add(new AttackMostHatedModule(aiUpdateInterval));
@@ -179,6 +180,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             return !Utils.ChanceCheck(hitChance, 1000);
         }
 
+        public override void Resupply()
+        {
+            base.Resupply();
+
+            currentAmmoCapacity = totalAmmoCapacity;
+            magazineAmmo = magazineCapacity;
+
+            Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "got ammo!", 1f);
+        }
+
         public void Fire(Vector3 target)
         {
             if (magazineAmmo > 0)
@@ -253,7 +264,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             if (currentAmmoCapacity == 0)
             {
-                Gamesystem.Instance.GamespaceCanvas.AddMessage(this.GetPosition(), "Outta ammo!", 1f);
+                if (!HasActivity(typeof(GoForAmmoActivity)))
+                {
+                    Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "Outta ammo!", 1f);
+                    AddActivity(new GoForAmmoActivity());
+                }
                 return;
             }
 
@@ -286,7 +301,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             var toReload = Math.Min(magazineCapacity, currentAmmoCapacity);
 
-            magazineAmmo = magazineCapacity;
+            magazineAmmo = toReload;
             currentAmmoCapacity -= toReload;
             isReloading = false;
         }
@@ -384,6 +399,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             this.currentWeapon = weapon;
 
             Gamesystem.Instance.SoldierHolder.ApplyWeaponChange(this, weapon);
+        }
+
+        public override void Cleanup()
+        {
+
         }
     }
 

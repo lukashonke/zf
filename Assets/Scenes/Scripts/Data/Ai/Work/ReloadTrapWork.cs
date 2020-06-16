@@ -10,7 +10,7 @@ using Newtonsoft.Json;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Work
 {
-    public class ReloadTrapWork : WorkerWork
+    /*public class ReloadTrapWork : WorkerWork
     {
         public long assignedTrapId;
         [JsonIgnore]
@@ -59,5 +59,5 @@ namespace Assets.Scenes.Scripts.Data.Ai.Work
                 assignedTrap.assignedWorkers.Add(owner);
             }
         }
-    }
+    }*/
 }

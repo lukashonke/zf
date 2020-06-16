@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules
 {
-    public class AiModule
+    public abstract class AiModule
     {
         //public float lastUpdate;
         public float updateInterval;
@@ -29,6 +29,11 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules
 
             return false;
         }*/
+
+        public virtual bool CanUpdate(Character character, BaseAi characterAi)
+        {
+            return character.isAlive;
+        }
 
         public virtual void OnStart(Character character, BaseAi characterAi)
         {

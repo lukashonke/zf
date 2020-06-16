@@ -94,7 +94,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
         {
             base.OnCollisionStay2D(collision);
 
-            isMoving = true;
+            //isMoving = true;
         }
 
         public override void Update()

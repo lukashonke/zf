@@ -325,6 +325,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             {
                 GameObject.Destroy(this.gameObject);
             }
+
+            CancelInvoke();
         }
 
         private bool isSelected;

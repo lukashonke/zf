@@ -19,7 +19,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
     {
         [JsonIgnore] [ES3NonSerializable] public Tile tile;
 
-        protected Vector3Int tilePosition;
+        protected Vector3Int startPosition;
+        protected Vector3Int[] tilesPositions;
+        protected int width = 1;
+        protected int height = 1;
 
         // objects built on this structure, eg. traps
         protected List<Entity> childObjects = null;
@@ -33,17 +36,48 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             if (CanRegisterObject())
             {
                 var tilemap = Gamesystem.Instance.StructuresTilemap;
-                tilePosition = tilemap.WorldToCell(this.GetPosition());
+                startPosition = tilemap.WorldToCell(this.GetPosition());
 
+                //TODO bug claims one tile to the right apparently
+
+                this.tilesPositions = GetTiles().ToArray();
                 if (tile != null)
                 {
-                    tilemap.SetTile(tilePosition, this.tile);
+                    foreach (Vector3Int tilePos in tilesPositions)
+                    {
+                        tilemap.SetTile(tilePos, this.tile);
+                    }
                 }
 
                 GridInformation gridInformation = Gamesystem.Instance.GridInformation;
-                gridInformation.SetPositionProperty(tilePosition, "Structure", (Object) this.gameObject);
+
+                foreach (Vector3Int tilePos in tilesPositions)
+                {
+                    gridInformation.SetPositionProperty(tilePos, "Structure", (Object) this.gameObject);
+                }
 
                 UpdatePathfindingGraph(GetPathfindingBounds());
+            }
+        }
+
+        private IEnumerable<Vector3Int> GetTiles()
+        {
+            if (width == 1 && height == 1)
+            {
+                return new Vector3Int[] {this.startPosition};
+            }
+            else
+            {
+                List<Vector3Int> tiles = new List<Vector3Int>();
+                for (int x = 0; x < width; x++)
+                {
+                    for (int y = 0; y < height; y++)
+                    {
+                        tiles.Add(new Vector3Int(startPosition.x + x, startPosition.y + y, startPosition.z));
+                    }
+                }
+
+                return tiles;
             }
         }
 
@@ -70,11 +104,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 
             if (tile != null && CanRegisterObject())
             {
-                //TODO support for spaning multiple tiles
-                Gamesystem.Instance.StructuresTilemap.SetTile(tilePosition, null);
+                foreach (Vector3Int tilePos in this.tilesPositions)
+                {
+                    Gamesystem.Instance.StructuresTilemap.SetTile(tilePos, null);
+                }
             }
 
-            Gamesystem.Instance.GridInformation.ErasePositionProperty(tilePosition, "Structure");
+            foreach (Vector3Int tilePos in this.tilesPositions)
+            {
+                Gamesystem.Instance.GridInformation.ErasePositionProperty(tilePos, "Structure");
+            }
 
             if (childObjects != null)
             {
@@ -98,8 +137,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
         {
             //TODO !!! cache this and refresh when neighbour structures change
 
-            var neighbourStructures = TilemapUtils.GetSurroundingTiles(tilePosition, Gamesystem.Instance.StructuresTilemap);
-            var neighbourTerrain = TilemapUtils.GetSurroundingTiles(tilePosition, Gamesystem.Instance.TerrainTilemap);
+            var neighbourStructures = TilemapUtils.GetSurroundingTiles(startPosition, Gamesystem.Instance.StructuresTilemap);
+            var neighbourTerrain = TilemapUtils.GetSurroundingTiles(startPosition, Gamesystem.Instance.TerrainTilemap);
 
             var rightHasTile = neighbourStructures[0] != null || neighbourTerrain[0] != null;
             var leftHasTile = neighbourStructures[1] != null || neighbourTerrain[1] != null;
@@ -240,12 +279,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 
         public override void RegisterObject(GameObject prefab)
         {
-            GameobjectSelector.Instance.structures.Add(this);
+            GameobjectSelector.Instance.AddStructure(this);
         }
 
         public override void UnregisterObject()
         {
-            GameobjectSelector.Instance.structures.Remove(this);
+            GameobjectSelector.Instance.RemoveStructure(this);
         }
 
         public override void OnNight()
@@ -268,6 +307,53 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 
             if(GetComponent<DayLightingCollider2D>())
                 GetComponent<DayLightingCollider2D>().enabled = true;
+        }
+
+        public Vector3? GetAccessPointWorldPos()
+        {
+            var posInt = GetAccessPoint();
+
+            if (posInt.HasValue)
+            {
+                return TilemapUtils.TileCenter(posInt.Value, Gamesystem.Instance.GroundTilemap);
+            }
+
+            return null;
+        }
+
+        public Vector3Int? GetAccessPoint()
+        {
+            Vector3Int? posFound = null;
+
+            foreach (Vector3Int tilePosition in tilesPositions)
+            {
+                var direction = GetForwardVector();
+                var directionInt = TilemapUtils.Cast(direction);
+                
+                var tilemaps = new Tilemap[] {Gamesystem.Instance.StructuresTilemap, Gamesystem.Instance.TerrainTilemap};
+
+                // in front of heading
+                var positionToSeek = tilePosition + directionInt;
+
+                TileBase[] tiles = TilemapUtils.GetTilesAtPosition(positionToSeek, tilemaps);
+                if (!tiles.Any())
+                {
+                    posFound = positionToSeek;
+                    break;
+                }
+
+                // behind
+                positionToSeek = tilePosition - directionInt;
+
+                tiles = TilemapUtils.GetTilesAtPosition(positionToSeek, tilemaps);
+                if (!tiles.Any())
+                {
+                    posFound = positionToSeek;
+                    break;
+                }
+            }
+
+            return posFound;
         }
     }
 }

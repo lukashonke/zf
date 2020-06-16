@@ -8,5 +8,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 {
     public class AmmoBox : Structure
     {
+        public AmmoBox()
+        {
+            width = 2;
+        }
+
+        public override bool HasBoundsBox()
+        {
+            return false;
+        }
     }
 }

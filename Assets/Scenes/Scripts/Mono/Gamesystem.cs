@@ -197,13 +197,13 @@ namespace Assets.Scenes.Scripts.Mono
                 foreach (var entity in GameobjectSelector.zombies)
                     RegisterObject(entity.gameObject, null, null);
 
-                foreach (var entity in GameobjectSelector.genericObjects)
+                foreach (var entity in GameobjectSelector.genericObjects.SelectMany(s => s.Value))
                     RegisterObject(entity.gameObject, null, null);
 
                 foreach (var entity in GameobjectSelector.traps)
                     RegisterObject(entity.gameObject, null, null);
 
-                foreach (var entity in GameobjectSelector.structures)
+                foreach (var entity in GameobjectSelector.structures.SelectMany(s => s.Value))
                     RegisterObject(entity.gameObject, null, null);
 
                 initialEntitiesRegistered = true;

@@ -14,7 +14,7 @@ namespace Assets.Scenes.Scripts.Mono
     {
         public GameObject text;
 
-        public GUIStyle style;
+        public GUIStyle style; // TODO different colors - different style objects
 
         public List<GamespaceCanvasMessage> messages = new List<GamespaceCanvasMessage>();
 

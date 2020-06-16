@@ -332,6 +332,9 @@ MonoBehaviour:
   status: 0
   panicChancePerSingleZombie: 5
   fastRetreatChance: 100
+  interractionDistance: 0.5
+  fetchAmmoSpeed: 5
+  activityUpdateInterval: 0.5
   aiUpdateInterval: 0.5
   visibilityRange: 15
   aggressionReduceInterval: 3

@@ -86,12 +86,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
         public override void RegisterObject(GameObject prefab)
         {
-            GameobjectSelector.Instance.genericObjects.Add(this);
+            GameobjectSelector.Instance.AddGenericObject(this);
         }
 
         public override void UnregisterObject()
         {
-            GameobjectSelector.Instance.genericObjects.Remove(this);
+            GameobjectSelector.Instance.RemoveGenericObject(this);
         }
     }
 }

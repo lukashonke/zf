@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Assets.Scenes.Scripts.Data.Ai;
+using Assets.Scenes.Scripts.Data.Ai.Activities;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Newtonsoft.Json;
@@ -16,12 +18,34 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public SoldierStatus status;
         [JsonProperty] public float panicChancePerSingleZombie = 5f;
         [JsonProperty] public float fastRetreatChance = 100f;
+        [JsonProperty] public float interractionDistance = 0.5f;
+        [JsonProperty] public float fetchAmmoSpeed = 3f;
 
-        public override void RestoreReferences()
+        [JsonProperty] public float activityUpdateInterval = .5f;
+
+        [JsonProperty] public List<Activity> activities = new List<Activity>();
+
+        public virtual void Awake()
         {
-            base.RestoreReferences();
+            base.Awake();
 
-            RecalculateMovementSpeed();
+            InvokeRepeating("Cleanup", 3, 3);
+        }
+
+        public void AddActivity(Activity a)
+        {
+            ((PlayerAi)this.Ai).AddActivity(this, a);
+        }
+
+        public bool HasActivity(Type t)
+        {
+            //TODO optimize
+            return this.activities.Any(a => a.GetType() == t);
+        }
+
+        public bool HasCombatActivity()
+        {
+            return this.activities.Any(a => a.GetActivityType() == ActivityType.Combat);
         }
 
         public override void OnCollisionEnter2D(Collision2D collision)
@@ -82,6 +106,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 if (o.gameObject.name == "Flashlight")
                 {
                     o.gameObject.SetActive(val);
+                    break;
                 }
             }
         }
@@ -115,6 +140,52 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             GetComponent<LightingCollider2D>().enabled = true;
             SetFlashlight(true);
+        }
+
+        public override void SaveReferences()
+        {
+            base.SaveReferences();
+
+            if (activities != null)
+            {
+                foreach (Activity activity in activities)
+                {
+                    activity.SaveReferences(this);
+                }
+            }
+        }
+
+        public override void RestoreReferences()
+        {
+            base.RestoreReferences();
+
+            RecalculateMovementSpeed();
+
+            if (activities != null)
+            {
+                foreach (Activity activity in activities)
+                {
+                    activity.RestoreReferences(this);
+                    activity.OnStart(this);
+                }
+
+                ((PlayerAi)Ai).OnLoad(this);
+            }
+        }
+
+        public void CleanupInternal()
+        {
+
+        }
+
+        public virtual void Cleanup()
+        {
+
+        }
+
+        public virtual void Resupply()
+        {
+
         }
     }
 }

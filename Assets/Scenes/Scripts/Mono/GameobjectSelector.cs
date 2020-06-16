@@ -25,8 +25,8 @@ namespace Assets.Scenes.Scripts.Mono
         public List<Player> players = new List<Player>();
         public List<Zombie> zombies = new List<Zombie>();
         public List<Trap> traps = new List<Trap>();
-        public List<Structure> structures = new List<Structure>();
-        public List<Entity> genericObjects = new List<Entity>();
+        public Dictionary<Type, List<Structure>> structures = new Dictionary<Type, List<Structure>>();
+        public Dictionary<Type, List<Entity>> genericObjects = new Dictionary<Type, List<Entity>>();
         public List<Room> rooms = new List<Room>();
         public Dictionary<Vector3Int, int> customFloors = new Dictionary<Vector3Int, int>();
 
@@ -287,6 +287,46 @@ namespace Assets.Scenes.Scripts.Mono
         public void ClearSelected()
         {
             players.ForEach(x => x.IsSelected = false);
+        }
+
+        public void AddStructure(Structure s)
+        {
+            if (!structures.ContainsKey(s.GetType()))
+            {
+                structures.Add(s.GetType(), new List<Structure>());
+            }
+
+            structures[s.GetType()].Add(s);
+        }
+
+        public void RemoveStructure(Structure s)
+        {
+            if (!structures.ContainsKey(s.GetType()))
+            {
+                structures.Add(s.GetType(), new List<Structure>());
+            }
+
+            structures[s.GetType()].Remove(s);
+        }
+
+        public void AddGenericObject(Entity s)
+        {
+            if (!genericObjects.ContainsKey(s.GetType()))
+            {
+                genericObjects.Add(s.GetType(), new List<Entity>());
+            }
+
+            genericObjects[s.GetType()].Add(s);
+        }
+
+        public void RemoveGenericObject(Entity s)
+        {
+            if (!genericObjects.ContainsKey(s.GetType()))
+            {
+                genericObjects.Add(s.GetType(), new List<Entity>());
+            }
+
+            genericObjects[s.GetType()].Remove(s);
         }
     }
 }

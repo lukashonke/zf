@@ -22,7 +22,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
         {
             var soldier = (Mono.Entities.Characters.Soldier) character;
 
-            if (soldier.focus == SoldierFocus.Guard && soldier.hasGuardTarget && soldier.attackTarget == null && !soldier.isCurrentlyMeleeAttacking)
+            if (soldier.focus == SoldierFocus.Guard && soldier.hasGuardTarget && soldier.attackTarget == null && !soldier.isCurrentlyMeleeAttacking && !soldier.HasCombatActivity())
             {
                 if (Utils.Dist(soldier.GetPosition(), soldier.guardTarget) > maxDistToReturn)
                 {

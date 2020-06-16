@@ -7,7 +7,7 @@ using Assets.Scenes.Scripts.Mono.Entities.Characters;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Work
 {
-    public class WorkerWork
+    /*public class WorkerWork
     {
         public virtual void SaveReferences(Character owner) {}
 
@@ -16,5 +16,5 @@ namespace Assets.Scenes.Scripts.Data.Ai.Work
         public virtual void Release(Character owner) {}
 
         public virtual void Assign(Character owner) {}
-    }
+    }*/
 }

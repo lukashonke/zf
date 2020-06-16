@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Assets.Scenes.Scripts.Data.Ai.Activities;
 using Assets.Scenes.Scripts.Data.Ai.Modules;
 using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
@@ -11,6 +12,110 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai
 {
+    public class PlayerAi : BaseAi
+    {
+        private bool activityCoroutineRunning = false;
+
+        private readonly float activityUpdateInterval;
+
+        public PlayerAi(Character owner, float aggressionReduceInterval, float activityUpdateInterval) : base(owner, aggressionReduceInterval)
+        {
+            this.activityUpdateInterval = activityUpdateInterval;
+        }
+
+        public override void OnStart(Character character)
+        {
+            base.OnStart(character);
+        }
+
+        public void OnLoad(Player p)
+        {
+            if (p.activities.Any() && !activityCoroutineRunning)
+            {
+                p.StartCoroutine(RunActivityUpdate(p));
+            }
+        }
+
+        public void AddActivity(Player p, Activity a)
+        {
+            if (a.OnStart(p))
+            {
+                a.status = Status.InProgress;
+
+                p.activities.Add(a);
+
+                if (!activityCoroutineRunning)
+                {
+                    p.StartCoroutine(RunActivityUpdate(p));
+                }
+            }
+            else
+            {
+                a.status = Status.Terminated;
+            }
+        }
+
+        public IEnumerator RunActivityUpdate(Player p)
+        {
+            activityCoroutineRunning = true;
+
+            yield return new WaitForSeconds(activityUpdateInterval);
+
+            while (p.activities.Any())
+            {
+                List<Activity> toRemove = null;
+                foreach (Activity activity in p.activities) // TODO order by priority + support for always running activities by Priority?
+                {
+                    if (!p.isAlive && !activity.CanUpdateWhenDead(p))
+                    {
+                        continue;
+                    }
+
+                    if (activity.status == Status.Terminated || activity.CanTerminate(p))
+                    {
+                        if (toRemove == null) toRemove = new List<Activity>();
+                        toRemove.Add(activity);
+                    }
+                    else if (activity.CanUpdate(p))
+                    {
+                        var result = activity.Update(p);
+                        if (result == ActivityUpdateResult.Ok)
+                        {
+                            // activity ran - no more activity to run
+                            break;
+                        }
+                        else if (result == ActivityUpdateResult.NotRun)
+                        {
+                            // continue with next activity
+                            continue;
+                        }
+                        else if (result == ActivityUpdateResult.TerminateActivity)
+                        {
+                            if (toRemove == null) toRemove = new List<Activity>();
+                            toRemove.Add(activity);
+                            continue;
+                        }
+                    }
+                }
+
+                if (toRemove != null)
+                {
+                    foreach (Activity activity in toRemove)
+                    {
+                        // release activity
+                        activity.OnRelease(p);
+
+                        p.activities.Remove(activity);
+                    }
+                }
+
+                yield return new WaitForSeconds(activityUpdateInterval);
+            }
+
+            activityCoroutineRunning = false;
+        }
+    }
+
     public class BaseAi
     {
         private readonly Character owner;
@@ -29,7 +134,7 @@ namespace Assets.Scenes.Scripts.Data.Ai
             this.aggressionReduceInterval = aggressionReduceInterval;
         }
 
-        public void OnStart(Character character)
+        public virtual void OnStart(Character character)
         {
             if (Modules == null) return;
 
@@ -71,7 +176,10 @@ namespace Assets.Scenes.Scripts.Data.Ai
 
                 if (character.isAlive)
                 {
-                    module.OnUpdate(character, this);
+                    if (module.CanUpdate(character, this))
+                    {
+                        module.OnUpdate(character, this);
+                    }
                 }
             }
         }
@@ -84,7 +192,7 @@ namespace Assets.Scenes.Scripts.Data.Ai
 
                 foreach (AiModule module in modules)
                 {
-                    if (character.isAlive)
+                    if (module.CanUpdate(character, this))
                     {
                         module.OnUpdate(character, this);
                     }

@@ -829,13 +829,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             return false;
         }
 
-        public virtual void AssignWork(WorkerWork work)
+        /*public virtual void AssignWork(WorkerWork work)
         {
         }
 
         public virtual void ResetWork()
         {
-        }
+        }*/
 
         public virtual void ApplyUpgrade(Upgrade upgrade)
         {

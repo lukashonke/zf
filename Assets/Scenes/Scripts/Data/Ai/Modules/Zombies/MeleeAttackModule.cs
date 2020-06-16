@@ -30,6 +30,12 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombies
         {
             if (character.isCurrentlyMeleeAttacking)
             {
+                if (nextMeleeAttack < Time.time)
+                {
+                    character.isCurrentlyMeleeAttacking = false;
+                    Debug.LogError($"Melee attack got stuck, had to clean it up.");
+                }
+
                 return;
             }
 

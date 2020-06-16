@@ -237,8 +237,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             }
 
             return posFound;
-
-            // TODO multipath to traps with the same number of workers ! 
         }
 
         public Vector3? GetWorkerAccessPointWorldPos()

@@ -141,23 +141,23 @@ namespace Assets.Scenes.Scripts.Mono
             // tilemaps
             var grid = Gamesystem.Instance.Grid;
 
-            SaveReferences(selector.structures);
+            SaveReferences(selector.structures.SelectMany(s => s.Value));
             SaveReferences(selector.players);
             SaveReferences(selector.zombies);
             SaveReferences(selector.traps);
-            SaveReferences(selector.genericObjects);
+            SaveReferences(selector.genericObjects.SelectMany(s => s.Value));
             SaveReferences(selector.rooms);
 
             //TODO save structures as prefabs, with HP, etc. - not as tiles
             //SaveTilemap(Gamesystem.Instance.TerrainTilemap, "terrain", settings);
             //SaveTilemap(Gamesystem.Instance.GroundTilemap, "ground", settings);
 
-            SaveObjects(settings, "structures", selector.structures.ToList());
+            SaveObjects(settings, "structures", selector.structures.SelectMany(s => s.Value).ToList());
             SaveObjects(settings, "soldiers", selector.players.Where(p => p is Soldier).ToList());
             SaveObjects(settings, "workers", selector.players.Where(p => p is Worker).ToList());
             SaveObjects(settings, "zombies", selector.zombies.ToList());
             SaveObjects(settings, "traps", selector.traps.ToList());
-            SaveObjects(settings, "other", selector.genericObjects.ToList());
+            SaveObjects(settings, "other", selector.genericObjects.SelectMany(s => s.Value).ToList());
             SaveRooms(settings, selector.rooms.ToList());
             SaveCustomFloors(settings);
 
@@ -231,7 +231,7 @@ namespace Assets.Scenes.Scripts.Mono
         {
             var selector = GameobjectSelector.Instance;
 
-            foreach (var structure in selector.structures.ToArray())
+            foreach (var structure in selector.structures.SelectMany(s => s.Value).ToArray())
             {
                 structure.DeleteMe();
             }
@@ -255,7 +255,7 @@ namespace Assets.Scenes.Scripts.Mono
             }
             selector.traps.Clear();
 
-            foreach (var obj in selector.genericObjects.ToArray())
+            foreach (var obj in selector.genericObjects.SelectMany(s =>s.Value).ToArray())
             {
                 obj.DeleteMe();
             }
