@@ -19,11 +19,11 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
             this.state = state;
         }
 
-        public abstract bool OnStart(Character character); // TODO call
+        public abstract bool OnStart(Character character);
 
-        public abstract void OnRelease(Character character); // TODO call
+        public abstract void OnRelease(Character character);
 
-        public abstract bool CanUpdate(Character character); // TODO automatically check when alive unless 'CanUpdateWhenDead'
+        public abstract bool CanUpdate(Character character);
 
         public abstract bool CanTerminate(Character player);
 

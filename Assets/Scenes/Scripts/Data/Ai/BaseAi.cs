@@ -66,8 +66,12 @@ namespace Assets.Scenes.Scripts.Data.Ai
                 float nextUpdateInterval = defaultActivityUpdateInterval;
                 bool runWait = true;
 
+                // TODO order by priority + support for always running activities by Priority?
+                //TODO ted funguje dobre jen kdyz ma jen jednu aktivity
+                //TODO pridat continous activity FIND work kdyz ma spravnej focus 
+
                 List<Activity> toRemove = null;
-                foreach (Activity activity in p.activities) // TODO order by priority + support for always running activities by Priority?
+                foreach (Activity activity in p.activities)
                 {
                     if (!p.isAlive && !activity.CanUpdateWhenDead(p))
                     {

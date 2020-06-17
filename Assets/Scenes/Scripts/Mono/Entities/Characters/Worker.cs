@@ -75,11 +75,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             carrying.Add(target);
         }
 
-        public virtual void Drop(Entity entity, Vector3 position, Room room)
+        public virtual void Drop(Entity entity, Vector3 position, Room room, bool removePhysics)
         {
             entity.SetCarriedBy(null);
             entity.transform.position = position;
             carrying.Remove(entity);
+
+            if (removePhysics)
+            {
+                entity.RemovePhysics();
+            }
         }
 
         public bool IsLookingForWork()

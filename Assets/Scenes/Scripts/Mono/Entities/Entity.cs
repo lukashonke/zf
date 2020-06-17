@@ -450,6 +450,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             return transform.position;
         }
 
+        public virtual void RemovePhysics()
+        {
+            foreach (Collider2D component in GetComponents<Collider2D>())
+            {
+                component.enabled = false;
+            }
+        }
+
         public abstract void RegisterObject(GameObject prefab);
         public abstract void UnregisterObject();
     }

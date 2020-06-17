@@ -16,9 +16,7 @@ using Random = UnityEngine.Random;
 namespace Assets.Scenes.Scripts.Data.Ai.Activities
 {
     //TODO bugy: group movement
-    //chodi zbytecne daleko pro dalsiho zombika
     //rozmelnit ve skladisti zombiky na volna mista
-    //dat pryc collider zombikovi ve skladisti uplne - aby neomezoval pohyb pres penalty
 
     //zpenezit zombiki ve skladisti
     // balanc a udelat rychly tower defense
@@ -38,7 +36,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
             {
                 foreach (Entity entity in worker.carrying.ToArray())
                 {
-                    worker.Drop(entity, Utils.GenerateRandomPositionAround(worker.GetPosition(), 0.25f, 0.15f), null);
+                    worker.Drop(entity, Utils.GenerateRandomPositionAround(worker.GetPosition(), 0.25f, 0.15f), null, true);
                 }
             }
 
@@ -61,6 +59,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
 
         private Zombie targetDeadZombie;
         private bool findingZombies = false;
+        private Vector3? roomTarget = null;
 
         public override int Update(Character character)
         {
@@ -79,6 +78,8 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                 return TERMINATE;
             }
 
+            var storageRoom = (ZombieStorageRoom) room;
+
             var roomCenter = RoomUtils.GetRoomCenter(room);
 
             if (worker.carrying.Any() && targetDeadZombie == null)
@@ -95,22 +96,36 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                 {
                     // go back to storage
 
-                    if (Utils.Dist(workerPosition, roomCenter) > 1f)
+                    if (!roomTarget.HasValue)
                     {
-                        Func<Vector3> posFunc = () => roomCenter;
+                        roomTarget = storageRoom.GetNextPositionForDrop(worker.carrying.First());
+                    }
+
+                    if (Utils.Dist(workerPosition, roomTarget.Value) > 1f)
+                    {
+                        Func<Vector3> posFunc = () =>
+                        {
+                            if (roomTarget.HasValue)
+                                return roomTarget.Value;
+                            return roomCenter;
+                        };
 
                         character.SetMoveTarget(posFunc, false, Random.Range(0, 1f));
                     }
                     else
                     {
+                        storageRoom.AddDropped(worker.carrying);
+
                         foreach (Entity entity in worker.carrying.ToArray())
                         {
                             if (entity is Zombie zombie)
                             {
-                                worker.Drop(entity, roomCenter, room);
+                                worker.Drop(entity, roomTarget.Value, room, true);
                                 zombie.isInZombieStorage = true;
                             }
                         }
+
+                        roomTarget = null;
                     }
                 }
             }
