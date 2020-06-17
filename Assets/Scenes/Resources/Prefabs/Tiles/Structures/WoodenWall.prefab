@@ -56,6 +56,8 @@ MonoBehaviour:
   isAlive: 0
   isPlaceholder: 0
   isRegistered: 0
+  carriedBy: {fileID: 0}
+  carriedById: 0
   tile: {fileID: 11400000, guid: e20c6ffb3a2505b4495b8d6d3e34ca02, type: 2}
 --- !u!212 &6713588047526161907
 SpriteRenderer:

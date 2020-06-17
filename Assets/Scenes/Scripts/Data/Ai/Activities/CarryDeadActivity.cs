@@ -1,0 +1,212 @@
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Assets.Scenes.Scripts.Mono;
+using Assets.Scenes.Scripts.Mono.Entities;
+using Assets.Scenes.Scripts.Mono.Entities.Characters;
+using Assets.Scenes.Scripts.Mono.Rooms;
+using Assets.Scenes.Scripts.Util;
+using Pathfinding;
+using UnityEngine;
+using Random = UnityEngine.Random;
+
+namespace Assets.Scenes.Scripts.Data.Ai.Activities
+{
+    //TODO bugy: group movement
+    //chodi zbytecne daleko pro dalsiho zombika
+    //rozmelnit ve skladisti zombiky na volna mista
+    //dat pryc collider zombikovi ve skladisti uplne - aby neomezoval pohyb pres penalty
+
+    //zpenezit zombiki ve skladisti
+    // balanc a udelat rychly tower defense
+
+
+    public class CarryDeadActivity : Activity
+    {
+        public override bool OnStart(Character character)
+        {
+            return true;
+        }
+
+        public override void OnRelease(Character character)
+        {
+            var worker = (Worker) character;
+            if (worker.carrying.Any())
+            {
+                foreach (Entity entity in worker.carrying.ToArray())
+                {
+                    worker.Drop(entity, Utils.GenerateRandomPositionAround(worker.GetPosition(), 0.25f, 0.15f), null);
+                }
+            }
+
+            if (targetDeadZombie != null)
+            {
+                targetDeadZombie.markedCarriedById = null;
+            }
+        }
+
+        public override bool CanUpdate(Character character)
+        {
+            return character.attackTarget == null && !findingZombies;
+        }
+
+        public override bool CanTerminate(Character player)
+        {
+            //TODO
+            return false;
+        }
+
+        private Zombie targetDeadZombie;
+        private bool findingZombies = false;
+
+        public override int Update(Character character)
+        {
+            if (findingZombies)
+            {
+                return 100; // try again in 100ms
+            }
+
+            var worker = (Worker) character;
+            var workerPosition = character.GetPosition();
+
+            var room = RoomUtils.GetNearestRoom(RoomType.ZombieStorage, character.GetPosition());
+            if (room == null)
+            {
+                Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "Cannot find zombie storage!", 1f);
+                return TERMINATE;
+            }
+
+            var roomCenter = RoomUtils.GetRoomCenter(room);
+
+            if (worker.carrying.Any() && targetDeadZombie == null)
+            {
+                bool moreZombiesToLookFor = false;
+
+                // check if can carry more
+                if (worker.carrying.Count < worker.maximumCarryDeadBody)
+                {
+                    moreZombiesToLookFor = StartFindingZombiesToCarry(worker, workerPosition, true, 10);
+                }
+
+                if(!moreZombiesToLookFor && targetDeadZombie == null) // no more to pick up
+                {
+                    // go back to storage
+
+                    if (Utils.Dist(workerPosition, roomCenter) > 1f)
+                    {
+                        Func<Vector3> posFunc = () => roomCenter;
+
+                        character.SetMoveTarget(posFunc, false, Random.Range(0, 1f));
+                    }
+                    else
+                    {
+                        foreach (Entity entity in worker.carrying.ToArray())
+                        {
+                            if (entity is Zombie zombie)
+                            {
+                                worker.Drop(entity, roomCenter, room);
+                                zombie.isInZombieStorage = true;
+                            }
+                        }
+                    }
+                }
+            }
+            else
+            {
+                if (targetDeadZombie == null)
+                {
+                    if (!StartFindingZombiesToCarry(worker, worker.GetPosition(), true, 100))
+                    {
+                        // carrying 0 zombie and no zombie available
+                        return 1000; // next update in 1s
+                    }
+                    else
+                    {
+                        // started finding zombies to carry
+                        // try again in 100 ms
+                        return 100;
+                    }
+                }
+
+                if (targetDeadZombie != null)
+                {
+                    var targetPos = targetDeadZombie.GetPosition();
+
+                    if (Utils.Dist(workerPosition, targetPos) > .5f)
+                    {
+                        character.SetMoveTarget(() => targetDeadZombie != null ? targetDeadZombie.GetPosition() : worker.GetPosition(), false, 1f);
+                    }
+                    else
+                    {
+                        worker.Carry(targetDeadZombie);
+                        targetDeadZombie = null;
+                        return 100;
+                    }
+                }
+            }
+
+            return SUCCESS;
+        }
+
+        private bool StartFindingZombiesToCarry(Worker worker, Vector3 fromPosition, bool mark, float maxDistance)
+        {
+            var maxDistSqr = maxDistance * maxDistance;
+
+            var deadZombies = Gamesystem.Instance.GameobjectSelector.zombies
+                .Where(z => !z.isAlive && z.carriedBy == null && z.markedCarriedById == null && !z.isInZombieStorage);
+
+            var deadZombiesFiltered = deadZombies.Select(dz => new {zomb = dz, dist = Utils.Dist(fromPosition, dz.GetPosition())}).Where(dz => dz.dist < maxDistSqr).OrderBy(dz => dz.dist).ToArray();
+
+            if (!deadZombiesFiltered.Any())
+            {
+                return false;
+            }
+
+            var targets = deadZombiesFiltered.Select(dz => dz.zomb.GetPosition()).ToArray();
+
+            findingZombies = true;
+
+            worker.StartCoroutine(Utils.ClosestPath(worker, fromPosition, targets, (index) =>
+            {
+                findingZombies = false;
+
+                if (index > -1)
+                {
+                    var foundZombie = deadZombiesFiltered[index].zomb;
+
+                    if (mark && foundZombie != null)
+                    {
+                        foundZombie.markedCarriedById = worker.GetSavedEntityId();
+
+                        targetDeadZombie = foundZombie;
+                    }
+                }
+            }));
+
+            return true;
+        }
+
+        private void OnSelectedZombieIndex()
+        {
+
+        }
+
+        public override void SaveReferences(Character owner)
+        {
+            //TODO
+        }
+
+        public override void RestoreReferences(Character owner)
+        {
+            //TODO
+        }
+
+        public override ActivityType GetActivityType()
+        {
+            return ActivityType.Work;
+        }
+    }
+}

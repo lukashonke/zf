@@ -7,7 +7,17 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Activity
     {
+        public const int TERMINATE = -10; // this activity should be terminated before next update
+        public const int NOT_RUN = -2; // this activity did not run - can run a next activity
+        public const int SUCCESS = -1; // next update will be called in default time
+
         public Status status = Status.New;
+        [JsonProperty] public int state = 0;
+
+        public void SetState(int state)
+        {
+            this.state = state;
+        }
 
         public abstract bool OnStart(Character character); // TODO call
 
@@ -17,7 +27,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
 
         public abstract bool CanTerminate(Character player);
 
-        public abstract ActivityUpdateResult Update(Character character);
+        public abstract int Update(Character character);
 
         public abstract void SaveReferences(Character owner);
 
@@ -45,9 +55,13 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
         Combat
     }
 
-    public enum ActivityUpdateResult
+    public enum ActivityUpdateResult // TODO replace with int where its a ms or negative = status
     {
+        //TODO control next update interval with this
+
         Ok,
+
+
         NotRun,
         TerminateActivity
     }

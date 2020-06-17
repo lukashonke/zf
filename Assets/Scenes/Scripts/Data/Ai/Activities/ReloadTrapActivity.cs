@@ -56,11 +56,11 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
             return character.attackTarget == null;
         }
 
-        public override ActivityUpdateResult Update(Character character)
+        public override int Update(Character character)
         {
             if (isReloading)
             {
-                return ActivityUpdateResult.Ok;
+                return SUCCESS;
             }
 
             var worker = (Worker) character;
@@ -81,17 +81,19 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                     if (pos.HasValue && Utils.PathExists(worker.GetPosition(), pos.Value))
                     {
                         worker.SetMoveTarget(() => pos.Value, false, null, () => PathNotAccessibleAction(character), true);
+
+                        return 1000; // next update in 1 sec
                     }
                     else
                     {
                         Debug.LogWarning("no access point to assigned trap. Refresh");
                         
-                        return ActivityUpdateResult.TerminateActivity;
+                        return TERMINATE;
                     }
                 }
             }
 
-            return ActivityUpdateResult.Ok;
+            return SUCCESS;
         }
 
         private void PathNotAccessibleAction(Character character)

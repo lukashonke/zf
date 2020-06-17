@@ -4,16 +4,18 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Util;
+using Newtonsoft.Json;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
 namespace Assets.Scenes.Scripts.Mono.Rooms
 {
+    [JsonObject(MemberSerialization.OptIn)]
     public class Room : MonoBehaviour
     {
+        [JsonProperty] public List<Vector3Int> tiles = new List<Vector3Int>();
+        
         protected long entityId = 0;
-
-        public List<Vector3Int> tiles = new List<Vector3Int>();
 
         private bool isRegistered = false;
 

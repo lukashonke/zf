@@ -37,6 +37,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty]public bool isRampaging = false;
         [JsonProperty]public float rampagePercent = 0f;
 
+        [JsonProperty] public long? markedCarriedById = null;
+        [JsonProperty] public bool isInZombieStorage = false;
+
         public Zombie()
         {
             this.team = Team.Zombies;

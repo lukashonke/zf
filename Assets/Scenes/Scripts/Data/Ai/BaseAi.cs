@@ -16,11 +16,11 @@ namespace Assets.Scenes.Scripts.Data.Ai
     {
         private bool activityCoroutineRunning = false;
 
-        private readonly float activityUpdateInterval;
+        private readonly float defaultActivityUpdateInterval;
 
-        public PlayerAi(Character owner, float aggressionReduceInterval, float activityUpdateInterval) : base(owner, aggressionReduceInterval)
+        public PlayerAi(Character owner, float aggressionReduceInterval, float defaultActivityUpdateInterval) : base(owner, aggressionReduceInterval)
         {
-            this.activityUpdateInterval = activityUpdateInterval;
+            this.defaultActivityUpdateInterval = defaultActivityUpdateInterval;
         }
 
         public override void OnStart(Character character)
@@ -59,15 +59,20 @@ namespace Assets.Scenes.Scripts.Data.Ai
         {
             activityCoroutineRunning = true;
 
-            yield return new WaitForSeconds(activityUpdateInterval);
+            yield return new WaitForSeconds(defaultActivityUpdateInterval);
 
             while (p.activities.Any())
             {
+                float nextUpdateInterval = defaultActivityUpdateInterval;
+                bool runWait = true;
+
                 List<Activity> toRemove = null;
                 foreach (Activity activity in p.activities) // TODO order by priority + support for always running activities by Priority?
                 {
                     if (!p.isAlive && !activity.CanUpdateWhenDead(p))
                     {
+                        if (toRemove == null) toRemove = new List<Activity>();
+                        toRemove.Add(activity);
                         continue;
                     }
 
@@ -79,21 +84,32 @@ namespace Assets.Scenes.Scripts.Data.Ai
                     else if (activity.CanUpdate(p))
                     {
                         var result = activity.Update(p);
-                        if (result == ActivityUpdateResult.Ok)
+                        if (result == Activity.SUCCESS)
                         {
                             // activity ran - no more activity to run
                             break;
                         }
-                        else if (result == ActivityUpdateResult.NotRun)
+                        else if (result == Activity.NOT_RUN)
                         {
                             // continue with next activity
                             continue;
                         }
-                        else if (result == ActivityUpdateResult.TerminateActivity)
+                        else if (result == Activity.TERMINATE)
                         {
+                            // delete this activity
                             if (toRemove == null) toRemove = new List<Activity>();
                             toRemove.Add(activity);
                             continue;
+                        }
+                        else if (result > 0)
+                        {
+                            // set next update interval
+                            nextUpdateInterval = result / 1000f; // create float of seconds
+                        }
+                        else if (result == 0)
+                        {
+                            // dont wait till next update - run immediatelly
+                            runWait = false;
                         }
                     }
                 }
@@ -109,7 +125,10 @@ namespace Assets.Scenes.Scripts.Data.Ai
                     }
                 }
 
-                yield return new WaitForSeconds(activityUpdateInterval);
+                if (runWait)
+                {
+                    yield return new WaitForSeconds(nextUpdateInterval);
+                }
             }
 
             activityCoroutineRunning = false;

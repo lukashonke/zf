@@ -47,6 +47,7 @@ namespace Assets.Scenes.Scripts.Mono
         public GameObject ammoBox;
 
         public GameObject baracksRoomPrefab;
+        public GameObject storageRoomPrefab;
 
         private GameObject[] allPrefabs;
         public GameObject[] bloodPrefabs;

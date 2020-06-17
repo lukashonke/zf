@@ -296,6 +296,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public override void FixedUpdate()
         {
+            base.FixedUpdate();
+
             if (!isAlive)
                 return;
 

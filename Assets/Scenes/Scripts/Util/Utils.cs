@@ -249,5 +249,15 @@ namespace Assets.Scenes.Scripts.Util
         {
             return Random.Range(0, 2) == 0;
         }
+
+        public static IEnumerator ClosestPath(MonoBehaviour owner, Vector3 from, Vector3[] targets, Action<int> result)
+        {
+            var mp = MultiTargetPath.Construct(from, targets, null, null);
+
+            AstarPath.StartPath(mp);
+            yield return owner.StartCoroutine(mp.WaitForPath());
+
+            result(mp.chosenTarget);
+        }
     }
 }

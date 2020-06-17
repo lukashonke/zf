@@ -12,6 +12,7 @@ using Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Worker;
 using Assets.Scenes.Scripts.Data.Ai.Work;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
+using Assets.Scenes.Scripts.Mono.Rooms;
 using Newtonsoft.Json;
 using UnityEngine;
 
@@ -21,7 +22,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
     {
         None,
         Automatic,
-        ReloadTraps
+        ReloadTraps,
+        CarryDeadZombies
     }
 
     [JsonObject(MemberSerialization.OptIn)]
@@ -36,6 +38,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public float reloadTrapSpeed = 2f;
 
         [JsonProperty] public WorkerFocus focus = WorkerFocus.None;
+        [JsonProperty] public int maximumCarryDeadBody = 3;
+
+        public List<Entity> carrying = new List<Entity>();
+        [JsonProperty] private List<long> carryingIds;
 
         public Worker()
         {
@@ -45,11 +51,35 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public override void SaveReferences()
         {
             base.SaveReferences();
+
+            if (carrying.Any())
+            {
+                carryingIds = new List<long>();
+                carryingIds.AddRange(carrying.Select(c => c.GetSavedEntityId()));
+            }
         }
 
         public override void RestoreReferences()
         {
             base.RestoreReferences();
+
+            if (carryingIds != null && carryingIds.Any())
+            {
+                carrying.AddRange(carryingIds.Select(Gamesystem.Instance.GetEntityById));
+            }
+        }
+
+        public virtual void Carry(Entity target)
+        {
+            target.SetCarriedBy(this);
+            carrying.Add(target);
+        }
+
+        public virtual void Drop(Entity entity, Vector3 position, Room room)
+        {
+            entity.SetCarriedBy(null);
+            entity.transform.position = position;
+            carrying.Remove(entity);
         }
 
         public bool IsLookingForWork()
@@ -65,7 +95,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
-        public void StopWork(Type t)
+        public void StopActivity(Type t)
         {
             foreach (var activity in activities.Where(a => a.GetType() == t))
             {
@@ -75,11 +105,32 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public void RefreshWorkByChangedFocus(WorkerFocus previousFocus)
         {
-            if (focus == previousFocus) return;
-
-            if (previousFocus == WorkerFocus.ReloadTraps)
+            switch (focus)
             {
-                StopWork(typeof(ReloadTrapActivity));
+                case WorkerFocus.ReloadTraps:
+                    //TODO vyparat z FindWork
+                    break;
+                case WorkerFocus.CarryDeadZombies:
+
+                    if (!HasActivity(typeof(CarryDeadActivity)))
+                    {
+                        AddActivity(new CarryDeadActivity());
+                    }
+
+                    break;
+            }
+
+            if (focus != previousFocus)
+            {
+                if (previousFocus == WorkerFocus.ReloadTraps)
+                {
+                    StopActivity(typeof(ReloadTrapActivity));
+                }
+
+                if (previousFocus == WorkerFocus.CarryDeadZombies)
+                {
+                    StopActivity(typeof(CarryDeadActivity));
+                }
             }
         }
 
@@ -151,11 +202,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         private static CharacterAction[] actions = new CharacterAction[]
         {
-            new CharacterAction
+            /*new CharacterAction
             {
                 label = "Auto-work",
                 onClick = OnAutoWork
-            },
+            },*/
             new CharacterAction
             {
                 label = "Do nothing",
@@ -165,8 +216,25 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             {
                 label = "Reload traps",
                 onClick = OnReloadTraps
+            },
+            new CharacterAction
+            {
+                label = "Carry dead zombies",
+                onClick = OnCarryDeadZombies
             }
         };
+
+        private static void OnCarryDeadZombies(List<Character> obj)
+        {
+            foreach (Worker worker in obj.Where(o => o is Worker))
+            {
+                var prevFocus = worker.focus;
+                worker.focus = WorkerFocus.CarryDeadZombies;
+                worker.RefreshWorkByChangedFocus(prevFocus);
+
+                Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "fuj", 1f);
+            }
+        }
 
         private static void OnAutoWork(List<Character> obj)
         {
@@ -206,6 +274,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public static List<CharacterAction> GetActions()
         {
             return actions.ToList();
+        }
+
+        public override Vector3 GetCarryPoint()
+        {
+            return base.GetCarryPoint();
+            //TODO vytvorit bod pred workerem
         }
     }
 }

@@ -41,6 +41,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
         [JsonProperty] public bool isRegistered = false;
 
+        public Entity carriedBy = null;
+        [JsonProperty] public long carriedById;
+
         public Entity()
         {
             
@@ -48,12 +51,18 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
         public virtual void SaveReferences()
         {
-
+            if (carriedBy != null)
+            {
+                carriedById = carriedBy.GetSavedEntityId();
+            }
         }
 
         public virtual void RestoreReferences()
         {
-
+            if (carriedById > 0)
+            {
+                carriedBy = Gamesystem.Instance.GetEntityById(carriedById);
+            }
         }
 
         public virtual void Awake()
@@ -116,7 +125,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
         public virtual void FixedUpdate()
         {
-            
+            if (this.carriedBy != null)
+            {
+                this.transform.position = carriedBy.GetCarryPoint();
+            }
         }
 
         // Update is called once per frame
@@ -426,6 +438,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
             if(GetComponent<DayLightingCollider2D>())
                 GetComponent<DayLightingCollider2D>().enabled = true;
+        }
+
+        public virtual void SetCarriedBy(Entity entity)
+        {
+            carriedBy = entity;
+        }
+
+        public virtual Vector3 GetCarryPoint()
+        {
+            return transform.position;
         }
 
         public abstract void RegisterObject(GameObject prefab);

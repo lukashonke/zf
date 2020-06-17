@@ -215,6 +215,8 @@ MonoBehaviour:
   isAlive: 0
   isPlaceholder: 0
   isRegistered: 0
+  carriedBy: {fileID: 0}
+  carriedById: 0
   bloodPrefabs: []
   attackTargetId: 0
   moveSpeed: 1
@@ -244,6 +246,9 @@ MonoBehaviour:
   status: 0
   panicChancePerSingleZombie: 10
   fastRetreatChance: 100
+  interractionDistance: 0.5
+  fetchAmmoSpeed: 3
+  activityUpdateInterval: 0.5
   muzzle: {fileID: 3712731638593126599}
   shootEffect: {fileID: 3712731638608501159}
   shootInterval: 0.1
@@ -253,11 +258,11 @@ MonoBehaviour:
   rotateBeforeFiring: 0
   aggressionReduceInterval: 3
   meleeAttackInterval: 5
-  magazineCapacity: 300
-  magazineAmmo: 300
+  magazineCapacity: 30
+  magazineAmmo: 30
   isReloading: 0
-  totalAmmoCapacity: 50
-  currentAmmoCapacity: 50
+  totalAmmoCapacity: 300
+  currentAmmoCapacity: 300
   maxShootDistance: 10
   baseAccuracy: 300
   baseCriticalRate: 50

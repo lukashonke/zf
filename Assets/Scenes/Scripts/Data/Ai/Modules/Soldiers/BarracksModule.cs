@@ -25,7 +25,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
 
             if (soldier.focus == SoldierFocus.None && soldier.attackTarget == null && !soldier.isCurrentlyMeleeAttacking && !soldier.HasMoveTarget())
             {
-                var room = RoomUtils.GetNearestRoom(RoomType.Barracks);
+                var room = RoomUtils.GetNearestRoom(RoomType.Barracks, soldier.GetPosition());
                 if (room != null)
                 {
                     Func<Vector3> posFunc = () => RoomUtils.GetRandomRoomPosition(room);

@@ -50,7 +50,7 @@ namespace Assets.Scenes.Scripts.Mono.Movement
                     {
                         foreach (var character in selected)
                         {
-                            character.SetMoveTarget(Utils.GetMousePosition, true);
+                            character.SetMoveTarget(() => Utils.GenerateRandomPositionAround(Utils.GetMousePosition(), 0.2f, 0.1f), true);
                         }
                     }
                 }

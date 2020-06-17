@@ -986,6 +986,15 @@ namespace Assets.Scenes.Scripts.Mono
                     roomGo = Instantiate(Gamesystem.Instance.baracksRoomPrefab, roomPrefabPos, Quaternion.identity);
                     break;
                 }
+                case RoomType.ZombieStorage:
+                {
+                    Vector3 roomPrefabPos = new Vector3();
+                    if(tiles.Any())
+                        roomPrefabPos = TilemapUtils.TileCenter(Gamesystem.Instance.StructuresTilemap.WorldToCell(tiles[0]), Gamesystem.Instance.StructuresTilemap);
+
+                    roomGo = Instantiate(Gamesystem.Instance.storageRoomPrefab, roomPrefabPos, Quaternion.identity);
+                    break;
+                }
             }
 
             if (roomGo == null) return null;
@@ -1106,6 +1115,18 @@ namespace Assets.Scenes.Scripts.Mono
                             deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder
                         }
                     },
+                    new BuildMenuItem
+                    {
+                        label = "Storage",
+                        action = Action.Buy,
+                        tool = BuildTool.Rect,
+                        entity = new RoomDefineEntity()
+                        {
+                            roomType = RoomType.ZombieStorage,
+                            placeholder = Gamesystem.Instance.roomPlaceholder,
+                            deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder
+                        }
+                    },
                 }},
                 new BuildMenuCategory { label = "Decorations", items = new List<BuildMenuItem>()
                 {
@@ -1173,7 +1194,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
-                        label = "Ammo Box TODO",
+                        label = "Ammo Box",
                         price = 10,
                         priceDaily = 0,
                         action = Action.Buy,

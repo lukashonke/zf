@@ -64,7 +64,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
 
                 var mp = MultiTargetPath.Construct(position, potentialTargets.Select(pt => pt.pos.Value).ToArray(), null, null);
 
-                mp.pathsForAll = true;
+                //mp.pathsForAll = true;
                 AstarPath.StartPath(mp);
                 yield return player.StartCoroutine(mp.WaitForPath());
 
@@ -103,7 +103,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
             Terminate();
         }
 
-        public override ActivityUpdateResult Update(Character character)
+        public override int Update(Character character)
         {
             if (!lookingForAmmoboxes && targetAmmobox == null)
             {
@@ -114,7 +114,6 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                 var player = (Player) character;
                 if (Utils.DistSqr(player.GetPosition(), targetAmmobox.GetBoundsPosition(player.GetPosition())) < player.interractionDistance)
                 {
-                    Debug.DrawLine(player.GetPosition(), targetAmmobox.GetBoundsPosition(player.GetPosition()));
                     player.StartCoroutine(Reload(player));
                 }
                 else // go closer
@@ -129,6 +128,8 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                             {
                                 // move a bit closer towards the object
                                 player.SetMoveTarget(() => targetAmmobox.GetBoundsPosition(player.GetPosition()), false, null, () => PathNotAccessibleAction(character), true);
+
+                                return 100; // next update in 100ms
                             }
                             else
                             {
@@ -140,13 +141,13 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                         }
                         else
                         {
-                            return ActivityUpdateResult.TerminateActivity;
+                            return TERMINATE;
                         }
                     }
                 }
             }
 
-            return ActivityUpdateResult.Ok;
+            return SUCCESS;
         }
 
         private void PathNotAccessibleAction(Character character)

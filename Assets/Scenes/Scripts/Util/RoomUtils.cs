@@ -12,10 +12,10 @@ namespace Assets.Scenes.Scripts.Util
 {
     public static class RoomUtils
     {
-        public static Room GetNearestRoom(RoomType roomType)
+        public static Room GetNearestRoom(RoomType roomType, Vector3 pos)
         {
             //TODO sort by dist
-            return Gamesystem.Instance.GameobjectSelector.rooms.FirstOrDefault(r => r is BarracksRoom);
+            return Gamesystem.Instance.GameobjectSelector.rooms.FirstOrDefault(r => r.GetRoomType() == roomType);
         }
 
         public static Vector3 GetRandomRoomPosition(Room room)
