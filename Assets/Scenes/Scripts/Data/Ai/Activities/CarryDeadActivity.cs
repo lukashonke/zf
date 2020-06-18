@@ -15,9 +15,6 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Activities
 {
-    //TODO bugy: group movement
-    // balanc a udelat rychly tower defense
-
     public class CarryDeadActivity : Activity
     {
         public override bool OnStart(Character character)
@@ -32,7 +29,10 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
             {
                 foreach (Entity entity in worker.carrying.ToArray())
                 {
-                    worker.Drop(entity, Utils.GenerateRandomPositionAround(worker.GetPosition(), 0.25f, 0.15f), null, true);
+                    if (entity is Zombie zombie)
+                    {
+                        worker.Drop(zombie, Utils.GenerateRandomPositionAround(worker.GetPosition(), 0.25f, 0.15f), null, true);
+                    }
                 }
             }
 
@@ -188,7 +188,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                 {
                     var foundZombie = deadZombiesFiltered[index].zomb;
 
-                    if (mark && foundZombie != null)
+                    if (mark && foundZombie != null && !foundZombie.isAlive && foundZombie.carriedBy == null && foundZombie.markedCarriedById == null && !foundZombie.isInZombieStorage)
                     {
                         foundZombie.markedCarriedById = worker.GetSavedEntityId();
 

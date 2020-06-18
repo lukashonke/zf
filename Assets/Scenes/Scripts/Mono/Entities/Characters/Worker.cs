@@ -71,20 +71,26 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public virtual void Carry(Entity target)
         {
-            target.SetCarriedBy(this);
-            carrying.Add(target);
+            if (target != null)
+            {
+                target.SetCarriedBy(this);
+                carrying.Add(target);
+            }
         }
 
         public virtual void Drop(Entity entity, Vector3 position, Room room, bool removePhysics)
         {
-            entity.SetCarriedBy(null);
-            entity.transform.position = position;
-            carrying.Remove(entity);
-
-            if (removePhysics)
+            if (entity != null)
             {
-                entity.RemovePhysics();
+                entity.SetCarriedBy(null);
+                entity.transform.position = position;
+                if (removePhysics)
+                {
+                    entity.RemovePhysics();
+                }
             }
+            
+            carrying.Remove(entity);
         }
 
         public bool IsLookingForWork()
