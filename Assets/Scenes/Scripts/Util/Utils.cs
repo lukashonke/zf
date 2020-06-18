@@ -4,8 +4,10 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using Assets.Scenes.Scripts.Mono;
+using Assets.Scenes.Scripts.Mono.Entities;
 using Pathfinding;
 using UnityEngine;
+using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Util
@@ -283,6 +285,36 @@ namespace Assets.Scenes.Scripts.Util
             yield return owner.StartCoroutine(mp.WaitForPath());
 
             result(mp.chosenTarget);
+        }
+
+        public static GameObject CreatePlaceholder(GameObject prefab, Quaternion placeholderRotation)
+        {
+            var entity = prefab.GetComponentInChildren<Entity>();
+
+            if(entity != null) entity.isPlaceholder = true;
+            var newPlaceholder = Gamesystem.CreateObject(prefab, false);
+            if(entity != null) entity.isPlaceholder = false;
+
+            newPlaceholder.transform.rotation = placeholderRotation;
+
+            var e = newPlaceholder.GetComponentInChildren<Entity>();
+            if (e != null)
+            {
+                //TODO draw line 
+                //TODO create rectangle + autoinsert floor inside? ala staveni mistností
+                Object.Destroy(e);
+            }
+
+            var a = newPlaceholder.GetComponentInChildren<Animator>();
+            if (a != null) Object.Destroy(a);
+
+            var c = newPlaceholder.GetComponentInChildren<Collider2D>();
+            if (c != null) Object.Destroy(c);
+
+            var sr = newPlaceholder.GetComponentInChildren<SpriteRenderer>();
+            if (sr != null) sr.color = new Color(sr.color.r, sr.color.g, sr.color.b, .5f);
+
+            return newPlaceholder;
         }
     }
 }

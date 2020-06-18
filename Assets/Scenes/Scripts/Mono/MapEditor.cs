@@ -287,32 +287,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         private GameObject CreatePlaceholder(GameObject prefab)
         {
-            var entity = prefab.GetComponentInChildren<Entity>();
-
-            if(entity != null) entity.isPlaceholder = true;
-            var newPlaceholder = Gamesystem.CreateObject(prefab, false);
-            if(entity != null) entity.isPlaceholder = false;
-
-            newPlaceholder.transform.rotation = placeholderRotation;
-
-            var e = newPlaceholder.GetComponentInChildren<Entity>();
-            if (e != null)
-            {
-                //TODO draw line 
-                //TODO create rectangle + autoinsert floor inside? ala staveni mistností
-                Destroy(e);
-            }
-
-            var a = newPlaceholder.GetComponentInChildren<Animator>();
-            if (a != null) Destroy(a);
-
-            var c = newPlaceholder.GetComponentInChildren<Collider2D>();
-            if (c != null) Destroy(c);
-
-            var sr = newPlaceholder.GetComponentInChildren<SpriteRenderer>();
-            if (sr != null) sr.color = new Color(sr.color.r, sr.color.g, sr.color.b, .5f);
-
-            return newPlaceholder;
+            return Utils.CreatePlaceholder(prefab, placeholderRotation);
         }
 
         private Dictionary<GameObject, Color> marked = new Dictionary<GameObject, Color>();

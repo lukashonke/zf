@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Util;
@@ -16,41 +17,133 @@ namespace Assets.Scenes.Scripts.Mono.Movement
         {
         }
 
+        private bool isDragging = false;
+        private Vector3 dragStart;
+        private List<GameObject> placeholders;
+
         // Update is called once per frame
         void Update()
         {
-            if (Input.GetMouseButtonDown(1) && Gamesystem.Instance.GameobjectSelector.GetSelected().Count > 0)
+            if (Input.GetMouseButtonDown(0) ||Input.GetKeyDown(KeyCode.Escape))
             {
-                if (!Gamesystem.Instance.MapEditor.IsEnabled() && !Gamesystem.Instance.MouseOverUi())
+                if (isDragging)
                 {
-                    var selected = Gamesystem.Instance.GameobjectSelector.GetSelected();
+                    isDragging = false;
+                    dragStart = Utils.GetMousePosition();
 
-                    bool attack = Gamesystem.Instance.GameobjectSelector.isSelectingZombies;
-
-                    // attack
-                    if (attack)
+                    if (placeholders != null)
                     {
-                        var worldPoint = Utils.GetMousePosition();
-                        var colliders = Physics2D.OverlapCircleAll(worldPoint, .5f);
-
-                        foreach (var character in selected)
+                        foreach (GameObject o in this.placeholders.ToArray())
                         {
-                            foreach (Collider2D collider1 in colliders)
-                            {
-                                var entity = collider1.gameObject.GetEntity();
+                            Destroy(o);
+                        }
 
-                                if (entity != null && !entity.IsFriendly(character))
+                        this.placeholders = null;
+                    }
+                }
+            }
+            else
+            {
+                if (Input.GetMouseButtonDown(1) && Gamesystem.Instance.GameobjectSelector.GetSelected().Count > 0)
+                {
+                    if (!Gamesystem.Instance.MapEditor.IsEnabled() && !Gamesystem.Instance.MouseOverUi())
+                    {
+                        dragStart = Utils.GetMousePosition();
+                    }
+                }
+                else if (Input.GetMouseButtonUp(1))
+                {
+                    if (isDragging)
+                    {
+                        SetDragDropPositions(Gamesystem.Instance.GameobjectSelector.GetSelected(), true);
+                        isDragging = false;
+                    }
+                    else
+                    {
+                        var selected = Gamesystem.Instance.GameobjectSelector.GetSelected();
+
+                        bool attack = Gamesystem.Instance.GameobjectSelector.isSelectingZombies;
+
+                        // attack
+                        if (attack)
+                        {
+                            var worldPoint = Utils.GetMousePosition();
+                            var colliders = Physics2D.OverlapCircleAll(worldPoint, .5f);
+
+                            foreach (var character in selected)
+                            {
+                                foreach (Collider2D collider1 in colliders)
                                 {
-                                    character.AddAggression(entity, 10, 10);
-                                    Gamesystem.Instance.GamespaceCanvas.AddMessage(character.GetPosition(), "Attaaaack!", 1f);
+                                    var entity = collider1.gameObject.GetEntity();
+
+                                    if (entity != null && !entity.IsFriendly(character))
+                                    {
+                                        character.AddAggression(entity, 10, 10);
+                                        Gamesystem.Instance.GamespaceCanvas.AddMessage(character.GetPosition(), "Attaaaack!", 1f);
+                                    }
                                 }
                             }
                         }
+                        else // move
+                        {
+                            SetMoveTargets(selected, Utils.GetMousePosition());
+                        }
                     }
-                    else // move
+                }
+                else if (Input.GetMouseButton(1))
+                {
+                    if (isDragging)
                     {
-                        SetMoveTargets(selected, Utils.GetMousePosition());
+                        SetDragDropPositions(Gamesystem.Instance.GameobjectSelector.GetSelected(), false);
                     }
+                    else
+                    {
+                        if (Utils.Dist(dragStart, Utils.GetMousePosition()) > .5f)
+                        {
+                            isDragging = true;
+                        }
+                    }
+                }
+            }
+        }
+
+        private void SetDragDropPositions(List<Character> selected, bool setMoveTarget)
+        {
+            if (setMoveTarget)
+            {
+                foreach (GameObject o in this.placeholders.ToArray())
+                {
+                    Destroy(o);
+                }
+
+                this.placeholders = null;
+            }
+            else
+            {
+                if(this.placeholders == null)
+                    this.placeholders = selected.Select(s => Utils.CreatePlaceholder(s.gameObject, s.transform.rotation)).ToList();
+            }
+
+            var dragEnd = Utils.GetMousePosition();
+
+            var direction = Utils.GetDirectionVector(dragEnd, dragStart);
+            var dist = direction.magnitude;
+            var directionNormalized = direction.normalized;
+
+            var step = dist / (selected.Count-1);
+
+            for (int i = 0; i < selected.Count; i++)
+            {
+                var entity = selected[i];
+
+                var pos = dragStart + directionNormalized * step * i;
+                if (setMoveTarget)
+                {
+                    entity.SetMoveTarget(() => pos, true);
+                }
+                else
+                {
+                    placeholders[i].transform.position = pos;
                 }
             }
         }
