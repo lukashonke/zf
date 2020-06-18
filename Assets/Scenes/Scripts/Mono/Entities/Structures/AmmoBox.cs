@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 {
@@ -16,6 +17,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
         public override bool HasBoundsBox()
         {
             return false;
+        }
+
+        public override Vector3 GetPosition()
+        {
+            if(this.transform.parent == null)
+                return base.GetPosition();
+            else
+            {
+                return this.transform.parent.position;
+            }
         }
     }
 }

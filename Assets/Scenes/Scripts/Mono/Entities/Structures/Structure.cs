@@ -36,7 +36,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             if (CanRegisterObject())
             {
                 var tilemap = Gamesystem.Instance.StructuresTilemap;
-                startPosition = tilemap.WorldToCell(this.GetPosition());
+                startPosition = tilemap.WorldToCell(GetPosition());
+
+                Debug.DrawLine(startPosition, startPosition + new Vector3Int(0, 1, 0), Color.blue, 5f);
 
                 //TODO bug claims one tile to the right apparently
 

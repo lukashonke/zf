@@ -137,7 +137,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             //Debug.DrawLine(this.transform.position, this.transform.position + GetForwardVector(), Color.red, 1f);
         }
 
-        public Vector3 GetPosition()
+        public virtual Vector3 GetPosition()
         {
             if (rb != null) return this.rb.position;
 
