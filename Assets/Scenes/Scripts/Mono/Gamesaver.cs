@@ -161,6 +161,8 @@ namespace Assets.Scenes.Scripts.Mono
             SaveRooms(settings, selector.rooms.ToList());
             SaveCustomFloors(settings);
 
+            ES3.Save("money", Gamesystem.Instance.Status.money, settings);
+
             ES3.StoreCachedFile(settings);
         }
 
@@ -223,7 +225,7 @@ namespace Assets.Scenes.Scripts.Mono
                 //ES3.LoadInto($"{id}-data", go.GetComponent<T>(), settings);
 
                 var json = ES3.Load<string>($"{id}-data", settings);
-                JsonConvert.PopulateObject(json, go.GetComponent<T>(), jsonSettings);
+                JsonConvert.PopulateObject(json, go.GetComponentInChildren<T>(), jsonSettings);
             }
         }
 
@@ -306,6 +308,8 @@ namespace Assets.Scenes.Scripts.Mono
             RestoreReferences(selector.traps);
             RestoreReferences(selector.genericObjects);
             RestoreReferences(selector.rooms);
+
+            Gamesystem.Instance.Status.money = ES3.Load<int>("money", settings);
         }
 
         private void SaveReferences(IEnumerable objects)

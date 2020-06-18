@@ -32,7 +32,7 @@ MonoBehaviour:
     darknessBuffer: 1
   dayLightingSettings:
     drawDayShadows: 1
-    sunDirection: -119.9
+    sunDirection: -119
     shadowDarkness: 0.7
     sunPenumbra: 0.24
   atlasSettings:

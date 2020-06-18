@@ -114,7 +114,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         public void SpeedupTime()
         {
-            Time.timeScale += .25f;
+            Time.timeScale += .5f;
         }
 
         public void SkipTime()
@@ -130,7 +130,7 @@ namespace Assets.Scenes.Scripts.Mono
             if (isNight)
             {
                 Lighting2D.commonSettings.darknessColor = Color.black;
-                Lighting2D.dayLightingSettings.shadowDarkness = 0.84f;
+                Lighting2D.dayLightingSettings.shadowDarkness = 0.9f;
                 foreach (Zombie zombie in Gamesystem.Instance.GameobjectSelector.zombies)
                     zombie.OnNight();
 

@@ -15,7 +15,7 @@ namespace Assets.Scenes.Scripts.Extensions
     {
         public static Entity GetEntity(this GameObject obj)
         {
-            return obj.GetComponent<Entity>();
+            return obj.GetComponentInChildren<Entity>();
         }
 
         public static Character GetCharacter(this GameObject obj)
