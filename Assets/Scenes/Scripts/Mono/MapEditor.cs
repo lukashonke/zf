@@ -55,13 +55,13 @@ namespace Assets.Scenes.Scripts.Mono
         private bool isDragging = false;
         private bool isDeleteDragging = false;
 
-        private double totalGameSeconds;
-        private double secondsPerSecond = 1;
+        private double totalGameSeconds = 21601;
+        public double secondsPerSecond = 60;
 
-        //TODO fix time
-        public TimeSpan time = TimeSpan.FromHours(12);
         public TextMeshProUGUI timeLabel;
-        private int lastSeconds;
+        private int lastSecond;
+        private int lastMinute;
+
         public bool isNight = false;
 
         void Awake()
@@ -80,22 +80,56 @@ namespace Assets.Scenes.Scripts.Mono
 
             int currentSeconds = (int)totalGameSeconds;
 
-            if (currentSeconds != lastSeconds)
+            if (currentSeconds != lastSecond) // only when seconds change
             {
-                this.lastSeconds = currentSeconds;
-                int seconds = currentSeconds;
-                int minutes = currentSeconds % 60;
-                int hours = currentSeconds / 60 % 60;
-                int days = currentSeconds / (60*60) % 24;
+                this.lastSecond = currentSeconds;
 
-                timeLabel.text = $"{hours:D2}:{minutes:D2}";
+                int minutes = currentSeconds / 60 % 60;
+                int hours = currentSeconds / 3600 % 24;
+                int days = currentSeconds / (86400) % 24;
 
-                UpdateDaylight();
+                timeLabel.text = $"{hours:D2}:{minutes:D2} D{days}";
+
+                if (lastMinute != minutes)
+                {
+                    UpdateDaylight();
+                    this.lastMinute = minutes;
+                }
             }
         }
 
+        private int daylightStartMinutes = 60 * 6;
+        private int daylightEndMinutes = 60 * 18;
+
         private void UpdateDaylight()
         {
+            int dayMinutes = (int)totalGameSeconds / 60 % 1440;
+
+            float diff = 360 * (dayMinutes / (float)(daylightStartMinutes + daylightEndMinutes));
+
+            int diffInt = (int) diff;
+
+            Lighting2D.dayLightingSettings.sunDirection = diffInt;
+
+            if (dayMinutes <= daylightStartMinutes || dayMinutes >= daylightEndMinutes)
+            {
+                if(!isNight) ToggleNight(true);
+            }
+            else
+            {
+                if(isNight) ToggleNight(false);
+            }
+
+            /*if (dayMinutes > daylightEndMinutes)
+            {
+                ToggleNight(true);
+            }
+
+            if (dayMinutes > daylightStartMinutes)
+            {
+                ToggleNight(false);
+            }*/
+
             // tma = 0
             // svetlo = 1
 
@@ -120,12 +154,12 @@ namespace Assets.Scenes.Scripts.Mono
         public void SkipTime()
         {
             totalGameSeconds += 3600 * 4;
-            ToggleNight();
+            //ToggleNight();
         }
 
-        public void ToggleNight()
+        public void ToggleNight(bool setNight)
         {
-            isNight = !isNight;
+            isNight = setNight;
 
             if (isNight)
             {
