@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Util;
@@ -48,18 +49,35 @@ namespace Assets.Scenes.Scripts.Mono.Movement
                     }
                     else // move
                     {
-                        foreach (var character in selected)
-                        {
-                            character.SetMoveTarget(() => Utils.GenerateRandomPositionAround(Utils.GetMousePosition(), 0.2f, 0.1f), true);
-                        }
+                        SetMoveTargets(selected, Utils.GetMousePosition());
                     }
                 }
             }
         }
 
-        private void Callback(Path p)
+        private void SetMoveTargets(List<Character> selected, Vector3 destination)
         {
-            
+            Vector2 separation = new Vector2(.6f, .6f);
+
+            int rows = Mathf.CeilToInt(Mathf.Sqrt(selected.Count));
+
+            for (int i = 0; i < selected.Count; i++)
+            {
+                var entity = selected[i];
+
+                var row = i % rows;
+                var column = i / rows;
+
+                var target = destination + new Vector3(separation.x * column, -separation.y * row, 0);
+                var point = AstarPath.active.GetNearest(target);
+                target = point.position;
+
+                /*if (!PathUtilities.IsPathPossible(AstarPath.active.GetNearest(entity.GetPosition()).node, AstarPath.active.GetNearest(target).node))
+                {
+                }*/
+
+                entity.SetMoveTarget(() => target, true);
+            }
         }
     }
 }

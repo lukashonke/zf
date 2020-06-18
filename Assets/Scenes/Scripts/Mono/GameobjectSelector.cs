@@ -117,10 +117,7 @@ namespace Assets.Scenes.Scripts.Mono
                     }
                 }
 
-
                 previousActions = actions;
-
-                var transform = ordersPanel.GetComponent<RectTransform>();
 
                 foreach (CharacterAction action in actions)
                 {
