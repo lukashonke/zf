@@ -6,6 +6,7 @@ using Assets.Scenes.Scripts.Data.Ai.Modules.Other;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Zombie;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using Assets.Scenes.Scripts.Data;
 using Assets.Scenes.Scripts.Data.Ai.Activities;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers;
@@ -285,6 +286,22 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public static List<CharacterAction> GetActions()
         {
             return actions.ToList();
+        }
+
+        public override string GetInfoPanelTitle()
+        {
+            return $"Worker (Lv{level})";
+        }
+
+        public override string GetInfoPanelDescription()
+        {
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine($"HP: {hp} / {maxHp}");
+            sb.AppendLine($"Cost: ${dailyWage} / day");
+            sb.AppendLine($"Focus: {focus.ToString()}");
+
+            return sb.ToString();
         }
 
         public override Vector3 GetCarryPoint()

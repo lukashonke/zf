@@ -126,7 +126,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
             foreach (Upgrade upgrade in availableUpgrades.Where(au => !upgrades.Any(u => u.GetType() == au.GetType())))
             {
-                if (GUILayout.Button($"Upgrade: {upgrade.GetName()}"))
+                if (GUILayout.Button($"Upgrade: {upgrade.GetName()} ${upgrade.GetCost()}"))
                 {
                     ApplyUpgrade(upgrade);
                     OnContextMenuAction();
@@ -140,6 +140,22 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         {
             new AmmoUpgrade(),
         };
+
+        public override string GetInfoPanelTitle()
+        {
+            return $"Arrow Trap";
+        }
+
+        public override string GetInfoPanelDescription()
+        {
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine($"HP: {hp} / {maxHp}");
+            sb.AppendLine($"Ammo: {ammo} / {maxAmmo}");
+            sb.AppendLine($"Ammo price: ${ammoRoundPrice}/1");
+
+            return sb.ToString();
+        }
     }
 
     public class AmmoUpgrade : Upgrade
@@ -169,6 +185,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         public override Upgrade Clone()
         {
             return new AmmoUpgrade();
+        }
+
+        public override int GetCost()
+        {
+            return 1000;
         }
     }
 }

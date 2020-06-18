@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Data.Ai;
 using Assets.Scenes.Scripts.Data.Ai.Modules;
@@ -222,6 +223,22 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             yield return new WaitForSeconds(afterTime);
 
             SellZombie();
+        }
+
+        
+        public override string GetInfoPanelTitle()
+        {
+            return $"Zombie (Lv{level})";
+        }
+
+        public override string GetInfoPanelDescription()
+        {
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine($"HP: {hp} / {maxHp}");
+            sb.AppendLine($"Kill reward: ${sellValue}");
+
+            return sb.ToString();
         }
     }
 }

@@ -61,6 +61,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public float maxSeekPathPeriod = 1.5f;
         [JsonProperty] public int rotationSpeed = 10;
         [JsonProperty] public bool canDealCorpseDamage = false;
+        [JsonProperty] public int level = 1;
 
         [JsonProperty] public bool isMeleeAttacking = false;
 
@@ -841,9 +842,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public virtual void ApplyUpgrade(Upgrade upgrade)
         {
-            upgrades.Add(upgrade.Clone());
+            if (Gamesystem.Instance.Status.CanBuy(upgrade.GetCost()))
+            {
+                upgrades.Add(upgrade.Clone());
 
-            upgrade.Apply(this);
+                upgrade.Apply(this);
+
+                Gamesystem.Instance.Status.Buy(upgrade.GetCost());
+            }
         }
 
         public virtual bool CalculateCritical(ref int damage, AttackType type, Entity hitEntity)

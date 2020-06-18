@@ -8,7 +8,7 @@ using Assets.Scenes.Scripts.Mono.Entities.Characters;
 namespace Assets.Scenes.Scripts.Data
 {
     [ES3Serializable]
-    public class Upgrade
+    public abstract class Upgrade
     {
         public virtual string GetName()
         {
@@ -34,5 +34,7 @@ namespace Assets.Scenes.Scripts.Data
         {
             throw new NotImplementedException();
         }
+
+        public abstract int GetCost();
     }
 }

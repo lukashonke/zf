@@ -458,6 +458,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             }
         }
 
+        public virtual string GetInfoPanelTitle()
+        {
+            return null;
+        }
+
+        public virtual string GetInfoPanelDescription()
+        {
+            return null;
+        }
+
         public abstract void RegisterObject(GameObject prefab);
         public abstract void UnregisterObject();
     }

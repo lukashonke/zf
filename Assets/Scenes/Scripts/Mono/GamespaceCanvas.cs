@@ -1,9 +1,16 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Assets.Scenes.Scripts.Extensions;
+using Assets.Scenes.Scripts.Mono.Entities;
+using Assets.Scenes.Scripts.Util;
+using TMPro;
 using UnityEngine;
+using Debug = UnityEngine.Debug;
 
 namespace Assets.Scenes.Scripts.Mono
 {
@@ -18,9 +25,18 @@ namespace Assets.Scenes.Scripts.Mono
 
         public List<GamespaceCanvasMessage> messages = new List<GamespaceCanvasMessage>();
 
-        public void Start()
+        public GameObject unitInfoPanelTemplate;
+        public TextMeshProUGUI unitInfoPanelTitle;
+        public TextMeshProUGUI unitInfoPanelText;
+
+        public void Awake()
         {
 
+        }
+
+        public void Start()
+        {
+            StartCoroutine(ObjectSelector());
         }
 
         public void AddMessage(Vector3 loc, string msg, float lifetime, bool floatUp=true)
@@ -33,6 +49,86 @@ namespace Assets.Scenes.Scripts.Mono
                 Created = Time.time,
                 FloatUp = floatUp
             });
+        }
+
+        private bool panelShown = false;
+        private Entity panelShownForEntity = null;
+
+        private void DisplayInfoPanel(Entity entity)
+        {
+            if (panelShownForEntity != entity && panelShown)
+            {
+                HideInfoPanel();
+            }
+
+            var title = entity.GetInfoPanelTitle();
+            if (title == null)
+            {
+                return;
+            }
+            var description = entity.GetInfoPanelDescription();
+
+            unitInfoPanelTitle.text = title;
+            unitInfoPanelText.text = description;
+
+            if (panelShownForEntity != entity)
+            {
+                unitInfoPanelTemplate.SetActive(true);
+                //unitInfoPanelTemplate.GetComponent<RectTransform>().position = Input.mousePosition;
+            }
+            unitInfoPanelTemplate.GetComponent<RectTransform>().position = Camera.main.WorldToScreenPoint(entity.GetPosition() + new Vector3(0, entity.transform.localScale.y / 2f, 0));
+
+            panelShownForEntity = entity;
+            panelShown = true;
+        }
+
+        private void HideInfoPanel()
+        {
+            unitInfoPanelTemplate.SetActive(false);
+            panelShown = false;
+            panelShownForEntity = null;
+        }
+
+        public IEnumerator ObjectSelector()
+        {
+            while (true)
+            { 
+                if (!panelShown)
+                {
+                    yield return new WaitForSeconds(0.5f);
+                }
+                else
+                {
+                    yield return 0;
+                }
+
+                if (!Gamesystem.Instance.MouseOverUi())
+                {
+                    var hitInfo = Utils.GetObjectsAtPosition(Camera.main.ScreenToWorldPoint(Input.mousePosition), .2f);
+                    if (hitInfo.Any())
+                    {
+                        for (int i = 0; i < hitInfo.Length; i++)
+                        {
+                            var entity = hitInfo[i].gameObject.GetEntity();
+
+                            if (entity != null && entity.GetInfoPanelTitle() != null)
+                            {
+                                DisplayInfoPanel(entity);
+                                break;
+                            }
+                            else
+                            {
+                                HideInfoPanel();
+                            }
+                        }
+                        
+                    }
+                    else
+                    {
+                        HideInfoPanel();
+                    }
+                }
+            }
         }
 
         protected void OnGUI()

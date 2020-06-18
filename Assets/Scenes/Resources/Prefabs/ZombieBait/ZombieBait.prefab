@@ -170,6 +170,7 @@ MonoBehaviour:
   maxSeekPathPeriod: 0.5
   rotationSpeed: 10
   canDealCorpseDamage: 0
+  level: 1
   isMeleeAttacking: 0
   wandering: 0
   primaryCriticalHitChance: 100

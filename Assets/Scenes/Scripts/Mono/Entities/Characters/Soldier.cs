@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Permissions;
+using System.Text;
 using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Data;
 using Assets.Scenes.Scripts.Data.Ai;
@@ -413,6 +414,25 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public override void Cleanup()
         {
 
+        }
+
+        public override string GetInfoPanelTitle()
+        {
+            return $"Soldier (Lv{level})";
+        }
+
+        public override string GetInfoPanelDescription()
+        {
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine($"HP: {hp} / {maxHp}");
+            sb.AppendLine($"Ammo: {currentAmmoCapacity} / {totalAmmoCapacity}");
+            sb.AppendLine($"Magazine: {magazineAmmo} / {magazineCapacity}");
+            sb.AppendLine($"Cost: ${dailyWage} / day");
+            sb.AppendLine($"Focus: {focus.ToString()}");
+            if(isReloading) sb.AppendLine($"reloading");
+
+            return sb.ToString();
         }
     }
 

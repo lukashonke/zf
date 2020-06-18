@@ -11,6 +11,7 @@ using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using Assets.Scenes.Scripts.Mono.Rooms;
+using Assets.Scenes.Scripts.Util;
 using TMPro;
 
 namespace Assets.Scenes.Scripts.Mono
@@ -63,8 +64,6 @@ namespace Assets.Scenes.Scripts.Mono
 
             BuildPanel(typeof(Soldier), Soldier.GetActions());
             BuildPanel(typeof(Worker), Worker.GetActions());
-            //BuildPanel(typeof(Worker), Soldier.GetActions());
-            //BuildPanel(typeof(Zombie), Soldier.GetActions());
 
             orderItem.SetActive(false);
             ordersPanel.SetActive(false);
@@ -160,13 +159,11 @@ namespace Assets.Scenes.Scripts.Mono
 
             if (Input.GetMouseButtonDown(0))
             {
-                Ray mouseToWorldRay = Camera.main.ScreenPointToRay(Input.mousePosition);
-                RaycastHit hitInfo;
-                //Shoots a ray into the 3D world starting at our mouseposition
-                if (Physics.Raycast(mouseToWorldRay, out hitInfo))
+                var hitInfo = Utils.GetFirstObjectAtPosition(Camera.main.ScreenToWorldPoint(Input.mousePosition), .2f);
+                if(hitInfo != null)
                 {
                     //We check if we clicked on an object with a Selectable component
-                    Character s = hitInfo.collider.GetComponentInParent<Character>();
+                    Character s = hitInfo.GetComponentInParent<Character>();
                     if (s != null)
                     {
                         //While holding the copyKey, we can add and remove objects from our selection
@@ -189,6 +186,7 @@ namespace Assets.Scenes.Scripts.Mono
      
                 if (selectionBox == null)
                     return;
+
                 //Storing these variables for the selectionBox
                 startScreenPos = Input.mousePosition;
                 isSelecting = true;

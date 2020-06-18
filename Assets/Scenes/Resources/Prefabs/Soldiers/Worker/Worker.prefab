@@ -318,6 +318,7 @@ MonoBehaviour:
   maxSeekPathPeriod: 1.5
   rotationSpeed: 10
   canDealCorpseDamage: 0
+  level: 1
   isMeleeAttacking: 0
   wandering: 0
   primaryCriticalHitChance: 100
@@ -336,6 +337,7 @@ MonoBehaviour:
   fastRetreatChance: 100
   interractionDistance: 0.5
   fetchAmmoSpeed: 5
+  dailyWage: 1000
   activityUpdateInterval: 0.5
   aiUpdateInterval: 0.5
   visibilityRange: 15

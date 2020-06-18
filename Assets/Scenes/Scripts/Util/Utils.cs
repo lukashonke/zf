@@ -12,6 +12,34 @@ namespace Assets.Scenes.Scripts.Util
 {
     public static class Utils
     {
+        public static Collider2D[] GetObjectsAtPosition(Vector3 pos, float radius)
+        {
+            return Physics2D.OverlapCircleAll(pos, radius);
+        }
+
+        public static Collider2D GetFirstObjectAtPosition(Vector3 pos, float radius)
+        {
+            return Physics2D.OverlapCircle(pos, radius);
+        }
+
+        public static GameObject GetObjectAtMousePosition()
+        {
+            RaycastHit2D hit = Physics2D.Raycast(Camera.main.ScreenToWorldPoint(Input.mousePosition), Vector2.zero);
+
+            if (hit.transform == null) return null;
+
+            return hit.transform.gameObject;
+        }
+
+        public static GameObject GetObjectAtPosition(Vector3 pos)
+        {
+            RaycastHit2D hit = Physics2D.Raycast(pos, Vector2.zero);
+
+            if (hit == null) return null;
+
+            return hit.transform.gameObject;
+        }
+
         public static Vector3 GetMousePosition()
         {
             var v = Camera.main.ScreenToWorldPoint(Input.mousePosition);

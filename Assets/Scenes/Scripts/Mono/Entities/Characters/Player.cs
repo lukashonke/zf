@@ -21,6 +21,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public float interractionDistance = 0.5f;
         [JsonProperty] public float fetchAmmoSpeed = 3f;
 
+        [JsonProperty] public int dailyWage = 1000;
+
         [JsonProperty] public float activityUpdateInterval = .5f;
 
         [JsonProperty] public List<Activity> activities = new List<Activity>();
