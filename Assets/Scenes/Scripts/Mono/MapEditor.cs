@@ -1464,32 +1464,22 @@ namespace Assets.Scenes.Scripts.Mono
 
         private bool CanBuy(int price)
         {
-            if (Gamesystem.Instance.Status.money >= price)
-            {
-                return true;
-            }
-
-            return false;
+            return Gamesystem.Instance.Status.CanBuy(price);
         }
 
         private bool CanBuy(BuildMenuItem item)
         {
-            if (Gamesystem.Instance.Status.money >= item.price)
-            {
-                return true;
-            }
-
-            return false;
+            return Gamesystem.Instance.Status.CanBuy(item.price);
         }
 
         private void Buy(BuildMenuItem item)
         {
-            Gamesystem.Instance.Status.money -= item.price;
+            Gamesystem.Instance.Status.Buy(item.price);
         }
 
         private void Buy(int price)
         {
-            Gamesystem.Instance.Status.money -= price;
+            Gamesystem.Instance.Status.Buy(price);
         }
     }
 

@@ -3,7 +3,6 @@ using Newtonsoft.Json;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Activities
 {
-    //TODO nahradi Work?
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Activity
     {

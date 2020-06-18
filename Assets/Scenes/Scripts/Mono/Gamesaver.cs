@@ -273,8 +273,6 @@ namespace Assets.Scenes.Scripts.Mono
             }
             selector.customFloors.Clear();
 
-            //TODO delete rooms
-
             Gamesystem.Instance.GameobjectSelector.references.Clear();
         }
 

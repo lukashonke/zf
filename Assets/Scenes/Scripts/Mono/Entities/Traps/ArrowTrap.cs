@@ -27,6 +27,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         [JsonProperty]public int maxAmmo = 1;
         [JsonProperty]public int ammo;
 
+        [JsonProperty] public int ammoRoundPrice = 1;
+
         [ES3NonSerializable][JsonIgnore] public GameObject arrow;
 
         public ArrowTrap()
@@ -51,11 +53,17 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
         public override void Reload(bool sendMsg)
         {
-            ammo = maxAmmo;
+            var boughtRounds = Gamesystem.Instance.Status.BuyRounds(ammoRoundPrice, maxAmmo, out int price);
 
-            if (sendMsg)
+            if (boughtRounds > 0)
             {
-                Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "Reloaded", 1f);
+                ammo = boughtRounds;
+
+                if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "Reloaded", 1f);
+            }
+            else
+            {
+                if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "No money ", 1f);                
             }
         }
 

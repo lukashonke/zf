@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Mono.Entities;
+using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Util;
 using Newtonsoft.Json;
 using UnityEngine;
@@ -33,6 +34,14 @@ namespace Assets.Scenes.Scripts.Mono.Rooms
             if (tiles.Count <= lastUsedTile)
             {
                 lastUsedTile = 0;
+            }
+
+            foreach (Entity entity in dropped)
+            {
+                if (entity is Zombie zombie)
+                {
+                    zombie.ScheduleBeSold(5f);
+                }
             }
         }
     }

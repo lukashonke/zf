@@ -60,6 +60,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public int critRateGainPerDistUnitCloser = 50;
         [JsonProperty] public float maxAngleToShoot = 8f;
 
+        [JsonProperty] public int ammoRoundPrice = 1;
+
         [ES3NonSerializable][JsonIgnore] public GameObject projectile;
 
         [JsonProperty] public SoldierFocus focus;
@@ -175,8 +177,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             //Debug.Log($"hit chance {hitChance}");
 
-            //TODO shoot only when rotated
-
             return !Utils.ChanceCheck(hitChance, 1000);
         }
 
@@ -184,10 +184,19 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             base.Resupply();
 
-            currentAmmoCapacity = totalAmmoCapacity;
-            magazineAmmo = magazineCapacity;
+            var boughtRounds = Gamesystem.Instance.Status.BuyRounds(ammoRoundPrice, totalAmmoCapacity, out int price);
 
-            Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "got ammo!", 1f);
+            if (boughtRounds > 0)
+            {
+                magazineAmmo = Math.Min(boughtRounds, magazineCapacity);
+                currentAmmoCapacity = Math.Max(0, boughtRounds - magazineAmmo);
+
+                Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), $"bought ammo for ${price}", 1f);
+            }
+            else
+            {
+                Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), $"we dont have money for ammo!", 1f);
+            }
         }
 
         public void Fire(Vector3 target)

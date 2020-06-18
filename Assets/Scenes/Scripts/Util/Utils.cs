@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using Assets.Scenes.Scripts.Mono;
 using Pathfinding;
@@ -229,20 +230,16 @@ namespace Assets.Scenes.Scripts.Util
 
         public static string FormatMoney(int money)
         {
-            if (money > 1000000000)
-            {
-                return $"{money / 1000000000}B";
-            }
-            if (money > 1000000)
-            {
-                return $"{money / 1000000}m";
-            }
-            if (money > 1000)
-            {
-                return $"{money / 1000}k";
-            }
+            NumberFormatInfo nfi = (NumberFormatInfo)CultureInfo.InvariantCulture.NumberFormat.Clone();
+            nfi.NumberGroupSeparator = " ";
 
-            return $"{money}";
+            /*if (money >= 100000)
+                return FormatMoney(money / 1000) + "K";
+            if (money >= 10000) {
+                return (money / 1000D).ToString("0.#") + "K";
+            }*/
+
+            return string.Format("{0:N}", money);
         }
 
         public static bool RandomBoolean()

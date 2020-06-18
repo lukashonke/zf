@@ -40,6 +40,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public long? markedCarriedById = null;
         [JsonProperty] public bool isInZombieStorage = false;
 
+        [JsonProperty] public int sellValue = 1000;
+
         public Zombie()
         {
             this.team = Team.Zombies;
@@ -199,6 +201,27 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             base.OnNight();
 
             GetComponent<LightingCollider2D>().enabled = true;
+        }
+
+        public virtual void SellZombie()
+        {
+            Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "Dead body sold", 1f);
+
+            Gamesystem.Instance.Status.AddMoney(sellValue);
+
+            DeleteMe();
+        }
+
+        public void ScheduleBeSold(float afterTime)
+        {
+            StartCoroutine(BeSold(afterTime));
+        }
+
+        private IEnumerator BeSold(float afterTime)
+        {
+            yield return new WaitForSeconds(afterTime);
+
+            SellZombie();
         }
     }
 }

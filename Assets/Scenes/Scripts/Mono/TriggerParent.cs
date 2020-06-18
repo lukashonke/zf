@@ -27,6 +27,8 @@ namespace Assets.Scenes.Scripts.Mono
         public void Start()
         {
             RefreshScale();
+
+            Invoke("RefreshScale", .5f);
         }
 
         public void RefreshScale()

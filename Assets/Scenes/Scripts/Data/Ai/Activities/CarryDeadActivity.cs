@@ -16,11 +16,7 @@ using Random = UnityEngine.Random;
 namespace Assets.Scenes.Scripts.Data.Ai.Activities
 {
     //TODO bugy: group movement
-    //rozmelnit ve skladisti zombiky na volna mista
-
-    //zpenezit zombiki ve skladisti
     // balanc a udelat rychly tower defense
-
 
     public class CarryDeadActivity : Activity
     {

@@ -19,8 +19,6 @@ namespace Assets.Scenes.Scripts.Mono
 
         public TextMeshProUGUI moneyText;
 
-        //TODO money, etc
-
         public List<Worker> FreeWorkers = new List<Worker>();
 
         void OnEnable()
@@ -31,6 +29,53 @@ namespace Assets.Scenes.Scripts.Mono
         public void Start()
         {
             StartCoroutine(UpdateMoney());
+        }
+
+        public bool Buy(int price)
+        {
+            if (CanBuy(price))
+            {
+                this.money -= price;
+                return true;
+            }
+
+            return false;
+        }
+
+        public bool CanBuy(int price)
+        {
+            if (this.money >= price)
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        public void AddMoney(int money)
+        {
+            this.money += money;
+        }
+
+        public int BuyRounds(int pricePerRound, int maxRounds, out int price)
+        {
+            price = maxRounds * pricePerRound;
+            int roundsToBuy;
+
+            if (money >= price)
+            {
+                roundsToBuy = maxRounds;
+            }
+            else
+            {
+                roundsToBuy = money / pricePerRound;
+            }
+
+            price = roundsToBuy * pricePerRound;
+
+            this.money -= price;
+
+            return roundsToBuy;
         }
 
         public IEnumerator UpdateMoney()

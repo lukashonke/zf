@@ -258,6 +258,10 @@ namespace Assets.Scenes.Scripts.Mono
                     //TODO replace with delete all structures?
 
                     break;
+                case 6:
+                    Gamesystem.Instance.Status.money += 10000;
+
+                    break;
             }
 
             gameactionDropdown.value = 0;
