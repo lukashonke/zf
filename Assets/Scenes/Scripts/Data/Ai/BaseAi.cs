@@ -298,15 +298,19 @@ namespace Assets.Scenes.Scripts.Data.Ai
             }
         }
 
-        public void AddAggression(Entity target, int points, int firstAdd, int? maxAggro=null)
+        /// <summary>
+        /// 0 = not added, 1 = added first aggro, 2 = added more aggro
+        /// </summary>
+        public int AddAggression(Entity target, int points, int firstAdd, int? maxAggro=null)
         {
-            if (target.isPlaceholder) return;
+            if (target.isPlaceholder) return 0; // no aggro added
 
             if (maxAggro.HasValue)
             {
                 if (!owner.AggressionPoints.ContainsKey(target))
                 {
                     owner.AggressionPoints.Add(target, Math.Min(firstAdd, maxAggro.Value));
+                    return 1;
                 }
                 else
                 {
@@ -315,6 +319,7 @@ namespace Assets.Scenes.Scripts.Data.Ai
                     {
                         owner.AggressionPoints[target] = maxAggro.Value;
                     }
+                    return 2;
                 }
             }
             else
@@ -322,10 +327,12 @@ namespace Assets.Scenes.Scripts.Data.Ai
                 if (!owner.AggressionPoints.ContainsKey(target))
                 {
                     owner.AggressionPoints.Add(target, firstAdd);
+                    return 1;
                 }
                 else
                 {
                     owner.AggressionPoints[target] += points;
+                    return 2;
                 }
             }
         }

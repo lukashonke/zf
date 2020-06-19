@@ -42,6 +42,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public bool isInZombieStorage = false;
         [JsonProperty] public int sellValue = 1000;
 
+        [JsonProperty] public bool canRampage = true;
+        [JsonProperty] public bool canClimbWalls = false;
+
         [JsonProperty] public Vector3? randomPathAim;
 
         public Zombie()
@@ -119,10 +122,17 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 ));
             Ai.Modules.Add(new FollowAttackTargetModule(aiUpdateInterval));
             Ai.Modules.Add(new MeleeAttackModule(aiUpdateInterval, meleeAttackInterval));
-            Ai.Modules.Add(new ZombieRampageModule(rampageUpdateInterval, rampageThresholdSeconds, howMuchCloserPerTickToNotRampage, rampageCircleRadius,  minRampageAggroToAdd, meleeDistance));
+
+            if (canRampage)
+            {
+                Ai.Modules.Add(new ZombieRampageModule(rampageUpdateInterval, rampageThresholdSeconds, howMuchCloserPerTickToNotRampage, rampageCircleRadius,  minRampageAggroToAdd, meleeDistance));
+            }
+
             Ai.Modules.Add(new Wander2Module(aiUpdateInterval));
             //Ai.Modules.Add(new ModifyGraphNodesModule(ref aiUpdateInterval));
         }
+
+        //TODO prelejzani zdi
 
         public override void FixedUpdate()
         {

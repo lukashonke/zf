@@ -62,6 +62,8 @@ namespace Assets.Scenes.Scripts.Mono
         private int lastSecond;
         private int lastMinute;
 
+        public float buildNoZombiesAreaRadius = 5f;
+
         public bool isNight = false;
 
         void Awake()
@@ -189,7 +191,10 @@ namespace Assets.Scenes.Scripts.Mono
                     zombie.OnDay();
 
                 foreach (Player player in Gamesystem.Instance.GameobjectSelector.players)
+                {
                     player.OnDay();
+                    player.PayDailyWage();
+                }
 
                 foreach (Structure structure in Gamesystem.Instance.GameobjectSelector.structures.SelectMany(s => s.Value))
                     structure.OnDay();
@@ -499,11 +504,11 @@ namespace Assets.Scenes.Scripts.Mono
                     {
                         if (activeBuildingItem.tool == BuildTool.Single)
                         {
-                            if (CanBuy(activeBuildingItem))
+                            var xpos = tilemap.CellToWorld(tilePos);
+                            if (CanBuildAtPosition(xpos))
                             {
                                 RemoveTile(tilePos);
 
-                                var xpos = tilemap.CellToWorld(tilePos);
                                 var bounds = new Bounds(xpos, new Vector3(1, 1));
                                 StartCoroutine(UpdatePathfinding(bounds));
                             }
@@ -538,11 +543,15 @@ namespace Assets.Scenes.Scripts.Mono
                             // filter only empty tiles
                             foreach (Vector3Int tile in tiles)
                             {
-                                RemoveTile(tile);
                                 var xpos = tilemap.CellToWorld(tile);
-                                var bounds = new Bounds(xpos, new Vector3(1, 1));
 
-                                boundsList.Add(bounds);
+                                if (CanBuildAtPosition(xpos))
+                                {
+                                    RemoveTile(tile);
+                                    var bounds = new Bounds(xpos, new Vector3(1, 1));
+
+                                    boundsList.Add(bounds);
+                                }
                             }
 
                             StartCoroutine(UpdatePathfinding(boundsList));
@@ -794,7 +803,7 @@ namespace Assets.Scenes.Scripts.Mono
                         {
                             if (activeBuildingItem.tool == BuildTool.Single)
                             {
-                                if (CanBuy(activeBuildingItem))
+                                if (CanBuy(activeBuildingItem) && CanBuildAtPosition(mousePositionWorld))
                                 {
                                     Buy(activeBuildingItem);
 
@@ -838,7 +847,7 @@ namespace Assets.Scenes.Scripts.Mono
                                 {
                                     var worldPos = TilemapUtils.TileCenter(tile, Gamesystem.Instance.StructuresTilemap);
 
-                                    if (CanBuildOn(activeBuildingItem, worldPos))
+                                    if (CanBuildOn(activeBuildingItem, worldPos) && CanBuildAtPosition(worldPos))
                                     {
                                         totalPrice += activeBuildingItem.price;
                                         toBuildOn.Add(tile);
@@ -920,7 +929,7 @@ namespace Assets.Scenes.Scripts.Mono
 
                         if (Input.GetMouseButtonDown(0))
                         {
-                            if (CanBuy(activeBuildingItem))
+                            if (CanBuy(activeBuildingItem) && CanBuildAtPosition(targetPos))
                             {
                                 Buy(activeBuildingItem);
                                 SpawnObject(targetPos, spawnTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity, spawnTile.onSpawnAction);
@@ -1469,6 +1478,21 @@ namespace Assets.Scenes.Scripts.Mono
             DeletePlaceholder();
 
             this.placeholderRotation = Quaternion.identity;
+        }
+
+        private bool CanBuildAtPosition(Vector3 pos)
+        {
+            var colliders = Utils.GetObjectsAtPosition(pos, buildNoZombiesAreaRadius);
+            foreach (var collider1 in colliders)
+            {
+                var entity = collider1.GetEntity();
+                if (entity is Zombie zombie && zombie.isAlive)
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
 
         private bool CanBuy(int price)

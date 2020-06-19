@@ -31,9 +31,9 @@ namespace Assets.Scenes.Scripts.Mono
             StartCoroutine(UpdateMoney());
         }
 
-        public bool Buy(int price)
+        public bool Buy(int price, bool force=false)
         {
-            if (CanBuy(price))
+            if (force || CanBuy(price))
             {
                 this.money -= price;
                 return true;

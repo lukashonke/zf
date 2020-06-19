@@ -33,7 +33,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         public void RefreshScale()
         {
-            if (triggerable == null) return;
+            if (triggerable == null || triggerable.IsPlaceholder()) return;
 
             var heading = Utils.GetHeading(triggerable.GetTransform());
 

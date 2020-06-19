@@ -475,8 +475,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
         public virtual void EmitSound(int range, int aggro)
         {
-            //TODO snizit zombie visibility
-
             var colliders = Utils.GetObjectsAtPosition(GetPosition(), range);
 
             foreach (Collider2D collider1 in colliders)
@@ -485,7 +483,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
                 if (entity != null && !IsFriendly(entity))
                 {
-                    entity.AddAggression(this, aggro, aggro);
+                    var res = entity.AddAggression(this, aggro, aggro);
+                    if (res == 1)
+                    {
+                        entity.Message("uaaaa!", 1f);
+                    }
                 }
             }
         }

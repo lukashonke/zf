@@ -215,6 +215,8 @@ MonoBehaviour:
   isAlive: 0
   isPlaceholder: 0
   isRegistered: 0
+  carriedBy: {fileID: 0}
+  carriedById: 0
   bloodPrefabs: []
   attackTargetId: 0
   moveSpeed: 1
@@ -228,6 +230,7 @@ MonoBehaviour:
   maxSeekPathPeriod: 1.5
   rotationSpeed: 10
   canDealCorpseDamage: 0
+  level: 1
   isMeleeAttacking: 0
   wandering: 0
   primaryCriticalHitChance: 200
@@ -244,12 +247,17 @@ MonoBehaviour:
   status: 0
   panicChancePerSingleZombie: 10
   fastRetreatChance: 100
+  interractionDistance: 0.5
+  fetchAmmoSpeed: 3
+  dailyWage: 1000
+  activityUpdateInterval: 0.5
+  isPausingActivities: 0
   muzzle: {fileID: 3712731638593126599}
   shootEffect: {fileID: 3712731638608501159}
   shootInterval: 3
   reloadDuration: 5
   aiUpdateInterval: 0.5
-  visibilityRange: 25
+  visibilityRange: 15
   rotateBeforeFiring: 0
   aggressionReduceInterval: 3
   meleeAttackInterval: 5
@@ -264,10 +272,15 @@ MonoBehaviour:
   accuracyGainPerDistUnitCloser: 50
   critRateGainPerDistUnitCloser: 50
   maxAngleToShoot: 4
+  isHoldingFire: 0
+  ammoRoundPrice: 1
   projectile: {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
   focus: 0
+  currentWeapon: 0
   hasGuardTarget: 0
   guardTarget: {x: 0, y: 0, z: 0}
+  shootEmitNoiseDistance: 20
+  shootEmitNoiseAggro: 10
 --- !u!114 &7742578782498104350
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -13,6 +13,8 @@ namespace Assets.Scenes.Scripts.Interfaces
 
         Vector3 GetPosition();
 
+        bool IsPlaceholder();
+
         Transform GetTransform();
 
         void OnCollisionEnter2D(Collision2D collision);

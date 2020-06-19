@@ -764,12 +764,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             GUILayout.TextArea(sb.ToString());
         }
 
-        public virtual void AddAggression(Entity target, int points, int firstAddPoints, int? maxAggro=null)
+        public virtual int AddAggression(Entity target, int points, int firstAddPoints, int? maxAggro=null)
         {
             if (this.Ai != null)
             {
-                this.Ai.AddAggression(target, points, firstAddPoints, maxAggro);
+                return this.Ai.AddAggression(target, points, firstAddPoints, maxAggro);
             }
+
+            return 0;
         }
 
         public override int GetProjectileCollideWithDeadAndCancelBodyChance()

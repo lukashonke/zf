@@ -73,6 +73,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             Gamestatus.Instance.RefreshTrapWorkers();
         }
 
+        public bool IsPlaceholder()
+        {
+            return isPlaceholder;
+        }
+
         public override void OnCollisionEnter2D(Collision2D collision)
         {
             base.OnCollisionEnter2D(collision);

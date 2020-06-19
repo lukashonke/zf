@@ -177,6 +177,8 @@ MonoBehaviour:
   rampagePercent: 0
   isInZombieStorage: 0
   sellValue: 1000
+  canRampage: 1
+  canClimbWalls: 0
 --- !u!114 &7315946960774672250
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -54,6 +54,7 @@ namespace Assets.Scenes.Scripts.Mono
             soldierData.magazineCapacity = targetData.magazineCapacity;
             soldierData.shootInterval = targetData.shootInterval;
             soldierData.reloadDuration = targetData.reloadDuration;
+            soldierData.dailyWage = targetData.dailyWage;
         }
     }
 }

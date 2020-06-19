@@ -35,11 +35,11 @@ namespace Assets.Scenes.Scripts.Mono
 
         public IEnumerator Spawn()
         {
-            while (enabled && this.gameObject != null)
+            while (this.gameObject != null)
             {
                 yield return new WaitForSeconds(zombieSpawnInterval + Random.Range(-zombieSpawnIntervalRandomAdd, zombieSpawnIntervalRandomAdd));
 
-                if (enabled)
+                if (enabled && Gamesystem.Instance.MapEditor.isNight)
                 {
                     SpawnZombie();
                 }

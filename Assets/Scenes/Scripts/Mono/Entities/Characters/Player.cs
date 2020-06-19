@@ -33,7 +33,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             base.Awake();
 
-            InvokeRepeating("Cleanup", 3, 3);
+            //InvokeRepeating("Cleanup", 3, 3);
         }
 
         public void AddActivity(Activity a)
@@ -211,6 +211,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             {
                 SetMoveTarget(null, true);
             }
+        }
+
+        public virtual void PayDailyWage()
+        {
+            Gamestatus.Instance.Buy(dailyWage);
         }
     }
 }

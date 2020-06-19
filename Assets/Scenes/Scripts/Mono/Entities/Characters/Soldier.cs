@@ -112,7 +112,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             //Ai.Modules.Add(new EvadeAttackTargetModule(aiUpdateInterval));
             //Ai.Modules.Add(new WanderModule(aiUpdateInterval));
             Ai.Modules.Add(new FleeFromAttackTargetModule(aiUpdateInterval));
-            Ai.Modules.Add(new BackupMeleeAttackModule(aiUpdateInterval, meleeAttackInterval));
+            Ai.Modules.Add(new BackupMeleeAttackModule(.25f, meleeAttackInterval));
             Ai.Modules.Add(new GuardPositionModule(aiUpdateInterval));
             Ai.Modules.Add(new BarracksModule(aiUpdateInterval));
         }
@@ -407,6 +407,17 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             base.DrawContextMenuActions();
 
+            foreach (Upgrade upgrade in CharUtils.GetAvailableUpgrades(this, availableUpgrades))
+            {
+                if (GUILayout.Button($"Upgrade: {upgrade.GetName()} ${upgrade.GetCost()}"))
+                {
+                    ApplyUpgrade(upgrade);
+                    OnContextMenuAction();
+                }
+            }
+
+            //TODO swap costs
+
             if (currentWeapon != SoldierHolder.SoldierWeapon.Handgun && GUILayout.Button("Swap to handgun"))
             {
                 ChangeWeapon(SoldierHolder.SoldierWeapon.Handgun);
@@ -495,6 +506,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             Ai.AddAggression(target, aggroToAdd, aggroToAdd);
         }
+
+        private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
+        {
+            //new CarryTwoDeadUpgrade(), new CarryThreeDeadUpgrade()
+        };
     }
 
     public enum SoldierStatus
