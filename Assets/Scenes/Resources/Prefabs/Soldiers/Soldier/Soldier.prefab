@@ -279,6 +279,8 @@ MonoBehaviour:
   currentWeapon: 0
   hasGuardTarget: 0
   guardTarget: {x: 0, y: 0, z: 0}
+  shootEmitNoiseDistance: 20
+  shootEmitNoiseAggro: 10
 --- !u!114 &7742578782498104350
 MonoBehaviour:
   m_ObjectHideFlags: 0

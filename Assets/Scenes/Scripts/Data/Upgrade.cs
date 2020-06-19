@@ -7,7 +7,6 @@ using Assets.Scenes.Scripts.Mono.Entities.Characters;
 
 namespace Assets.Scenes.Scripts.Data
 {
-    [ES3Serializable]
     public abstract class Upgrade
     {
         public virtual string GetName()
@@ -33,6 +32,11 @@ namespace Assets.Scenes.Scripts.Data
         public virtual Upgrade Clone()
         {
             throw new NotImplementedException();
+        }
+
+        public virtual Type[] GetConditionUpgrades()
+        {
+            return null;
         }
 
         public abstract int GetCost();

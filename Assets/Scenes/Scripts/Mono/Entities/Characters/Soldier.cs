@@ -74,6 +74,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public bool hasGuardTarget = false;
         [JsonProperty] public Vector3 guardTarget;
 
+        [JsonProperty] public int shootEmitNoiseDistance = 20;
+        [JsonProperty] public int shootEmitNoiseAggro = 10;
+
         protected Func<Vector3?> autoShootTarget = null;
         protected float nextShoottime = 0;
 
@@ -261,6 +264,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 }
 
                 magazineAmmo--;
+
+                EmitSound(this.shootEmitNoiseDistance, this.shootEmitNoiseAggro);
             }
             else
             {

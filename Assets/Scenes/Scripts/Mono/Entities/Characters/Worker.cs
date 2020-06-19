@@ -12,6 +12,7 @@ using Assets.Scenes.Scripts.Data.Ai.Activities;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Worker;
 using Assets.Scenes.Scripts.Data.Ai.Work;
+using Assets.Scenes.Scripts.Data.Upgrades.Workers;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using Assets.Scenes.Scripts.Mono.Rooms;
@@ -326,6 +327,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             sb.AppendLine($"HP: {hp} / {maxHp}");
             sb.AppendLine($"Cost: ${dailyWage} / day");
             sb.AppendLine($"Focus: {focus.ToString()}");
+            sb.AppendLine($"Can carry {maximumCarryDeadBody} dead zombies");
 
             return sb.ToString();
         }
@@ -387,6 +389,25 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
 
             return false;
+        }
+
+        private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
+        {
+            new CarryTwoDeadUpgrade(), new CarryThreeDeadUpgrade()
+        };
+
+        public override void DrawContextMenuActions()
+        {
+            base.DrawContextMenuActions();
+
+            foreach (Upgrade upgrade in CharUtils.GetAvailableUpgrades(this, availableUpgrades))
+            {
+                if (GUILayout.Button($"Upgrade: {upgrade.GetName()} ${upgrade.GetCost()}"))
+                {
+                    ApplyUpgrade(upgrade);
+                    OnContextMenuAction();
+                }
+            }
         }
     }
 }

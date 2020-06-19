@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace ES3Types
 {
-	[UnityEngine.Scripting.Preserve]
+	/*[UnityEngine.Scripting.Preserve]
 	[ES3PropertiesAttribute()]
 	public class ES3UserType_AmmoUpgrade : ES3ObjectType
 	{
@@ -50,5 +50,5 @@ namespace ES3Types
 		{
 			Instance = this;
 		}
-	}
+	}*/
 }

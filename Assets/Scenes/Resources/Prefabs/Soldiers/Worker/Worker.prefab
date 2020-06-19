@@ -347,7 +347,7 @@ MonoBehaviour:
   workDistance: 0.75
   reloadTrapSpeed: 2
   focus: 0
-  maximumCarryDeadBody: 3
+  maximumCarryDeadBody: 1
   carrying: []
 --- !u!114 &-2783398491626598872
 MonoBehaviour:

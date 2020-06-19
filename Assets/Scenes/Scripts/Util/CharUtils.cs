@@ -1,4 +1,7 @@
-﻿using Assets.Scenes.Scripts.Mono.Entities;
+﻿using System.Collections.Generic;
+using System.Linq;
+using Assets.Scenes.Scripts.Data;
+using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Projectiles;
 using UnityEngine;
@@ -22,6 +25,39 @@ namespace Assets.Scenes.Scripts.Util
             }
 
             return false;
+        }
+
+        public static List<Upgrade> GetAvailableUpgrades(Character ch, List<Upgrade> availableUpgrades)
+        {
+            var retValue = new List<Upgrade>();
+
+            foreach (Upgrade upgrade in availableUpgrades)
+            {
+                bool canAdd = true;
+
+                var cond = upgrade.GetConditionUpgrades();
+                if (cond != null)
+                {
+                    // nema jeden upgrade ktery uz musi mit - pred tim novym upgradem
+                    if (cond.Any(cu => ch.upgrades.All(u => u.GetType() != cu)))
+                    {
+                        canAdd = false;
+                    }
+                }
+
+                // uz ma tenhle upgrade
+                if (ch.upgrades.Any(u => u.GetType() == upgrade.GetType()))
+                {
+                    canAdd = false;
+                }
+
+                if (canAdd)
+                {
+                    retValue.Add(upgrade);
+                }
+            }
+
+            return retValue;
         }
     }
 }

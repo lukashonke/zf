@@ -473,6 +473,23 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), msg, lifetime);
         }
 
+        public virtual void EmitSound(int range, int aggro)
+        {
+            //TODO snizit zombie visibility
+
+            var colliders = Utils.GetObjectsAtPosition(GetPosition(), range);
+
+            foreach (Collider2D collider1 in colliders)
+            {
+                var entity = collider1.GetEntity() as Character;
+
+                if (entity != null && !IsFriendly(entity))
+                {
+                    entity.AddAggression(this, aggro, aggro);
+                }
+            }
+        }
+
         public abstract void RegisterObject(GameObject prefab);
         public abstract void UnregisterObject();
     }
