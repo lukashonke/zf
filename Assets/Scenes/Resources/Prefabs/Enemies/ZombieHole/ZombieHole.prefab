@@ -105,6 +105,8 @@ MonoBehaviour:
   isRegistered: 0
   carriedBy: {fileID: 0}
   carriedById: 0
+  randomPathAim:
+  - {fileID: 0}
   enabled: 1
   zombieSpawnInterval: 10
   zombieSpawnIntervalRandomAdd: 5

@@ -4,7 +4,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities;
+using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Util;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -13,6 +15,8 @@ namespace Assets.Scenes.Scripts.Mono
 {
     public class ZombieHole : Entity
     {
+        public GameObject[] randomPathAim;
+
         public bool enabled = true;
 
         public float zombieSpawnInterval;
@@ -46,13 +50,23 @@ namespace Assets.Scenes.Scripts.Mono
         {
             for (int i = 0; i < numberToSpawn; i++)
             {
+                GameObject o;
                 if (Utils.ChanceCheck(zombieChance, 100))
                 {
-                    Gamesystem.CreateObject(Gamesystem.Instance.zombiePrefab, Utils.GenerateRandomPositionAround(GetPosition(), 0.4f, 0.05f), this.transform.rotation, true);
+                    o = Gamesystem.CreateObject(Gamesystem.Instance.zombiePrefab, Utils.GenerateRandomPositionAround(GetPosition(), 0.4f, 0.05f), this.transform.rotation, true);
                 }
                 else //if(Utils.ChanceCheck(pos))
                 {
-                    Gamesystem.CreateObject(Gamesystem.Instance.possessedPrefab, Utils.GenerateRandomPositionAround(GetPosition(), 0.4f, 0.05f), this.transform.rotation, true);
+                    o = Gamesystem.CreateObject(Gamesystem.Instance.possessedPrefab, Utils.GenerateRandomPositionAround(GetPosition(), 0.4f, 0.05f), this.transform.rotation, true);
+                }
+
+                if (o != null)
+                {
+                    var zombie = o.GetEntity() as Zombie;
+                    if (zombie != null && this.randomPathAim != null && this.randomPathAim.Any())
+                    {
+                        zombie.randomPathAim = this.randomPathAim[Random.Range(0, this.randomPathAim.Length)].transform.position;
+                    }
                 }
             }
         }

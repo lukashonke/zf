@@ -53,19 +53,19 @@ namespace Assets.Scenes.Scripts.Mono.Movement
                 }
                 else if (Input.GetMouseButtonUp(1))
                 {
-                    if (isDragging)
+                    if (isDragging) // create formation
                     {
                         SetDragDropPositions(Gamesystem.Instance.GameobjectSelector.GetSelected(), true);
                         isDragging = false;
                     }
-                    else
+                    else // single click order
                     {
                         var selected = Gamesystem.Instance.GameobjectSelector.GetSelected();
 
-                        bool attack = Gamesystem.Instance.GameobjectSelector.isSelectingZombies;
+                        bool controllingZombies = Gamesystem.Instance.GameobjectSelector.isSelectingZombies;
 
-                        // attack
-                        if (attack)
+                        // attack - zombies
+                        if (controllingZombies)
                         {
                             var worldPoint = Utils.GetMousePosition();
                             var colliders = Physics2D.OverlapCircleAll(worldPoint, .5f);
@@ -150,6 +150,18 @@ namespace Assets.Scenes.Scripts.Mono.Movement
 
         private void SetMoveTargets(List<Character> selected, Vector3 destination)
         {
+            foreach (Character character in selected.ToArray())
+            {
+                if (character is Player player)
+                {
+                    if (player.OnGoToOrder(destination)) // kontextovy prikaz - napr klik na skladku = vyloz zombika, pokud mas
+                    {
+                        selected.Remove(character);
+                        continue;
+                    }
+                }
+            }
+
             Vector2 separation = new Vector2(.6f, .6f);
 
             int rows = Mathf.CeilToInt(Mathf.Sqrt(selected.Count));

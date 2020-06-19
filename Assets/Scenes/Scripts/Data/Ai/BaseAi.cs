@@ -70,62 +70,65 @@ namespace Assets.Scenes.Scripts.Data.Ai
                 //TODO ted funguje dobre jen kdyz ma jen jednu aktivity
                 //TODO pridat continous activity FIND work kdyz ma spravnej focus 
 
-                List<Activity> toRemove = null;
-                foreach (Activity activity in p.activities)
+                if (!p.isPausingActivities)
                 {
-                    if (!p.isAlive && !activity.CanUpdateWhenDead(p))
+                    List<Activity> toRemove = null;
+                    foreach (Activity activity in p.activities)
                     {
-                        if (toRemove == null) toRemove = new List<Activity>();
-                        toRemove.Add(activity);
-                        continue;
-                    }
-
-                    if (activity.status == Status.Terminated || activity.CanTerminate(p))
-                    {
-                        if (toRemove == null) toRemove = new List<Activity>();
-                        toRemove.Add(activity);
-                    }
-                    else if (activity.CanUpdate(p))
-                    {
-                        var result = activity.Update(p);
-                        if (result == Activity.SUCCESS)
+                        if (!p.isAlive && !activity.CanUpdateWhenDead(p))
                         {
-                            // activity ran - no more activity to run
-                            break;
-                        }
-                        else if (result == Activity.NOT_RUN)
-                        {
-                            // continue with next activity
-                            continue;
-                        }
-                        else if (result == Activity.TERMINATE)
-                        {
-                            // delete this activity
                             if (toRemove == null) toRemove = new List<Activity>();
                             toRemove.Add(activity);
                             continue;
                         }
-                        else if (result > 0)
+
+                        if (activity.status == Status.Terminated || activity.CanTerminate(p))
                         {
-                            // set next update interval
-                            nextUpdateInterval = result / 1000f; // create float of seconds
+                            if (toRemove == null) toRemove = new List<Activity>();
+                            toRemove.Add(activity);
                         }
-                        else if (result == 0)
+                        else if (activity.CanUpdate(p))
                         {
-                            // dont wait till next update - run immediatelly
-                            runWait = false;
+                            var result = activity.Update(p);
+                            if (result == Activity.SUCCESS)
+                            {
+                                // activity ran - no more activity to run
+                                break;
+                            }
+                            else if (result == Activity.NOT_RUN)
+                            {
+                                // continue with next activity
+                                continue;
+                            }
+                            else if (result == Activity.TERMINATE)
+                            {
+                                // delete this activity
+                                if (toRemove == null) toRemove = new List<Activity>();
+                                toRemove.Add(activity);
+                                continue;
+                            }
+                            else if (result > 0)
+                            {
+                                // set next update interval
+                                nextUpdateInterval = result / 1000f; // create float of seconds
+                            }
+                            else if (result == 0)
+                            {
+                                // dont wait till next update - run immediatelly
+                                runWait = false;
+                            }
                         }
                     }
-                }
 
-                if (toRemove != null)
-                {
-                    foreach (Activity activity in toRemove)
+                    if (toRemove != null)
                     {
-                        // release activity
-                        activity.OnRelease(p);
+                        foreach (Activity activity in toRemove)
+                        {
+                            // release activity
+                            activity.OnRelease(p);
 
-                        p.activities.Remove(activity);
+                            p.activities.Remove(activity);
+                        }
                     }
                 }
 

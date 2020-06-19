@@ -18,6 +18,12 @@ namespace Assets.Scenes.Scripts.Extensions
             return obj.GetComponentInChildren<Entity>();
         }
 
+        public static Entity GetEntity(this Collider2D coll)
+        {
+            if (coll == null || coll.gameObject == null) return null;
+            return coll.gameObject.GetEntity();
+        }
+
         public static Character GetCharacter(this GameObject obj)
         {
             return obj.GetComponent<Character>();

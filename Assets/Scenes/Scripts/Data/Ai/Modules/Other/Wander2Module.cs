@@ -22,9 +22,9 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
         [Tooltip("The amount that the agent rotates direction")]
         public float wanderRate = 2;
         [Tooltip("The minimum length of time that the agent should pause at each destination")]
-        public float minPauseDuration = 1;
+        public float minPauseDuration = 0;
         [Tooltip("The maximum length of time that the agent should pause at each destination (zero to disable)")]
-        public float maxPauseDuration = 3;
+        public float maxPauseDuration = 0;
         [Tooltip("The maximum number of retries per tick (set higher if using a slow tick time)")]
         public int targetRetries = 1;
 
@@ -72,8 +72,19 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
         {
             Func<Path> pathFunc = () =>
             {
-                RandomPath rp = RandomPath.Construct(character.GetPosition(), 1000);
-                rp.spread = 1000;
+                var range = Random.Range(1000, 4000);
+                RandomPath rp = RandomPath.Construct(character.GetPosition(), range);
+                
+                if(character is Mono.Entities.Characters.Zombie zombie && zombie.GetRandomPathAim().HasValue)
+                {
+                    rp.aim = zombie.GetRandomPathAim().Value;
+                    rp.aimStrength = 0.5f;
+                    //rp.spread = Random.Range(1000, 4000);
+                }
+                else
+                {
+                    rp.spread = 1000;
+                }
                 rp.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
                 character.SetWandering(true);
                 return rp;

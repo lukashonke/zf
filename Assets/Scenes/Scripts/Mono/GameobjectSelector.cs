@@ -78,12 +78,14 @@ namespace Assets.Scenes.Scripts.Mono
                 var actionUiItem = Instantiate(orderItem, ordersPanel.GetComponent<RectTransform>());
                 action.buttonGameobject = actionUiItem;
                 var text = actionUiItem.GetComponentInChildren<TextMeshProUGUI>();
-                text.text = action.label;
+                text.text = action.defaultLabel;
+                action.text = text;
 
                 var button = actionUiItem.GetComponent<Button>();
                 button.onClick.AddListener(() =>
                 {
-                    action.onClick(this.GetSelected());
+                    action.onClick(this.GetSelected(), action.value);
+                    redrawSelected = true;
                 });
 
                 actionUiItem.SetActive(false);
@@ -91,6 +93,8 @@ namespace Assets.Scenes.Scripts.Mono
 
             actionsPerObjectType.Add(t, actions);
         }
+
+        private bool redrawSelected = false;
 
         private List<CharacterAction> previousActions;
 
@@ -103,7 +107,48 @@ namespace Assets.Scenes.Scripts.Mono
                 var availableActions = actionsPerObjectType.Where(t => type.Key == t.Key || t.Key.IsSubclassOf(type.Key));
                 foreach (KeyValuePair<Type, List<CharacterAction>> a in availableActions)
                 {
-                    actions.AddRange(a.Value);
+                    foreach (CharacterAction action in a.Value)
+                    {
+                        var selectedChar = selected.First(t => t.GetType() == type.Key);
+
+                        if (action.getText != null)
+                        {
+                            string val = action.getText(selectedChar);
+                            if (selected.Where(t => t.GetType() == type.Key).All(s => action.getText(s) == val))
+                            {
+                                action.shownLabel = val;
+                            }
+                            else
+                            {
+                                action.shownLabel = action.defaultLabel;
+                            }
+                        }
+                        else
+                        {
+                            action.shownLabel = action.defaultLabel;
+                        }
+
+                        action.text.text = action.shownLabel;
+
+                        if (action.getValue != null)
+                        {
+                            int val = action.getValue(selectedChar);
+                            if (selected.Where(t => t.GetType() == type.Key).All(s => action.getValue(s) == val))
+                            {
+                                action.value = val;
+                            }
+                            else
+                            {
+                                action.value = 0;
+                            }
+                        }
+                        else
+                        {
+                            action.value = 0;
+                        }
+
+                        actions.Add(action);
+                    }
                 }
             }
 
@@ -229,7 +274,16 @@ namespace Assets.Scenes.Scripts.Mono
                     if(isSelected) selected.Add(selectable);
                 }
 
+                //TODO jen kdyz se zmeni vyber ?
                 OnSelected(selected);
+            }
+            else
+            {
+                if (redrawSelected)
+                {
+                    OnSelected(GetSelected());
+                    redrawSelected = false;
+                }
             }
         }
 

@@ -199,7 +199,7 @@ public class PolygonTriangulator2D : MonoBehaviour {
 				break;
 			}
 			if (Vector2D.Distance(p.A, p.B) < 0.005f) {
-				Debug.LogWarning("Slicer2D: Polygon points are too close");
+				//Debug.LogWarning("Slicer2D: Polygon points are too close");
 				polygon.pointsList.Remove(p.A);
 			}
 		}

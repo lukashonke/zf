@@ -28,7 +28,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
 
                 if (dist <= maxDistanceToFire)
                 {
-                    firable.SetFireTarget(() =>
+                    firable.SetAutoShootTarget(() =>
                     {
                         if (character.attackTarget != null)
                         {
@@ -40,7 +40,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
                 }
                 else
                 {
-                    firable.SetFireTarget(null);
+                    firable.SetAutoShootTarget(null);
                 }
             }
         }

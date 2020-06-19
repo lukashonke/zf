@@ -12,6 +12,7 @@ using Assets.Scenes.Scripts.Data.Ai.Modules;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Other;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Zombie;
+using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Interfaces;
 using Assets.Scenes.Scripts.Mono.Entities.Projectiles;
 using Assets.Scenes.Scripts.Util;
@@ -60,6 +61,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public int accuracyGainPerDistUnitCloser = 50;
         [JsonProperty] public int critRateGainPerDistUnitCloser = 50;
         [JsonProperty] public float maxAngleToShoot = 8f;
+        [JsonProperty] public bool isHoldingFire = false;
 
         [JsonProperty] public int ammoRoundPrice = 1;
 
@@ -129,10 +131,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                     var target = autoShootTarget();
                     if (target.HasValue)
                     {
-                        nextShoottime = Time.time + shootInterval;
-
                         if (CanFire(target.Value))
                         {
+                            nextShoottime = Time.time + shootInterval;
                             Fire(target.Value);
                         }
                     }
@@ -291,6 +292,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public bool CanFire(Vector3 target)
         {
+            if (isHoldingFire)
+            {
+                return false;
+            }
+
             var angleToAttackTarget = 0f;
 
             if (attackTarget != null)
@@ -325,22 +331,29 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             new CharacterAction
             {
-                label = "Do nothing",
+                defaultLabel = "Do nothing",
                 onClick = OnDoNothing
             },
             new CharacterAction
             {
-                label = "Guard",
+                defaultLabel = "Guard",
                 onClick = OnGuard
             },
             new CharacterAction
             {
-                label = "Patrol TODO",
-                onClick = OnPatrol
+                defaultLabel = "Hold fire",
+                onClick = OnHoldFire,
+                getText = (ch) => (((Soldier)ch).isHoldingFire ? "Resume fire" : "Hold fire"),
+                getValue = (ch) => (((Soldier)ch).isHoldingFire ? 1 : 0),
             }
         };
 
-        private static void OnDoNothing(List<Character> obj)
+        public static List<CharacterAction> GetActions()
+        {
+            return actions.ToList();
+        }
+
+        private static void OnDoNothing(List<Character> obj, int val)
         {
             foreach (Soldier soldier in obj.Where(o => o is Soldier))
             {
@@ -350,15 +363,24 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
-        private static void OnPatrol(List<Character> obj)
+        private static void OnHoldFire(List<Character> obj, int val)
         {
             foreach (Soldier soldier in obj.Where(o => o is Soldier))
             {
-                Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "omg this is TODO!", 1f);
+                soldier.isHoldingFire = val == 1 ? false : true;
+
+                if (val == 0)
+                {
+                    Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "I wont shoot.", 1f);
+                }
+                else
+                {
+                    Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "I will shoot.", 1f);
+                }
             }
         }
 
-        private static void OnGuard(List<Character> obj)
+        private static void OnGuard(List<Character> obj, int val)
         {
             foreach (Soldier soldier in obj.Where(o => o is Soldier))
             {
@@ -371,14 +393,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
-        public void SetFireTarget(Func<Vector3?> target)
+        public void SetAutoShootTarget(Func<Vector3?> target)
         {
             this.autoShootTarget = target;
-        }
-
-        public static List<CharacterAction> GetActions()
-        {
-            return actions.ToList();
         }
 
         public override void DrawContextMenuActions()
@@ -433,6 +450,45 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             if(isReloading) sb.AppendLine($"reloading");
 
             return sb.ToString();
+        }
+
+        public override bool OnGoToOrder(Vector3 goToPosition)
+        {
+            var objectsAt = Utils.GetObjectsAtPosition(goToPosition);
+            foreach (Collider2D coll in objectsAt)
+            {
+                if (coll != null && coll.gameObject != null)
+                {
+                    var entity = coll.gameObject.GetEntity();
+                    if (entity != null)
+                    {
+                        if (!this.IsFriendly(entity))
+                        {
+                            OverriddeAttackTarget(entity);
+                            Gamesystem.Instance.GamespaceCanvas.AddMessage(this.GetPosition(), "I'll kill him!", 1f);
+                            return true;
+                        }
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        private void OverriddeAttackTarget(Entity target)
+        {
+            // hate new target so much to attack it
+            var mostHated = Ai.GetMostHatedEntity();
+            int aggroToAdd = 0;
+
+            if (mostHated.Key != null)
+            {
+                aggroToAdd = mostHated.Value * 2;
+            }
+
+            aggroToAdd = Math.Max(1500, aggroToAdd);
+
+            Ai.AddAggression(target, aggroToAdd, aggroToAdd);
         }
     }
 

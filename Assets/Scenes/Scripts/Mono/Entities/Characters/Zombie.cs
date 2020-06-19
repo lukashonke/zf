@@ -40,8 +40,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         [JsonProperty] public long? markedCarriedById = null;
         [JsonProperty] public bool isInZombieStorage = false;
-
         [JsonProperty] public int sellValue = 1000;
+
+        [JsonProperty] public Vector3? randomPathAim;
 
         public Zombie()
         {
@@ -239,6 +240,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             sb.AppendLine($"Kill reward: ${sellValue}");
 
             return sb.ToString();
+        }
+
+        public Vector3? GetRandomPathAim()
+        {
+            return randomPathAim;
         }
     }
 }

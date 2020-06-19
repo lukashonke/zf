@@ -12,6 +12,21 @@ namespace Assets.Scenes.Scripts.Util
 {
     public static class RoomUtils
     {
+        public static Room GetRoomAtPosition(Vector3 pos)
+        {
+            var posInt = Gamesystem.Instance.GroundTilemap.WorldToCell(pos);
+
+            foreach (Room room in Gamesystem.Instance.GameobjectSelector.rooms)
+            {
+                if (room.tiles.Any(t => t == posInt))
+                {
+                    return room;
+                }
+            }
+
+            return null;
+        }
+
         public static Room GetNearestRoom(RoomType roomType, Vector3 pos)
         {
             //TODO sort by dist

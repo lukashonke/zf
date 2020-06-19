@@ -27,6 +27,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         [JsonProperty] public List<Activity> activities = new List<Activity>();
 
+        [JsonProperty] public bool isPausingActivities = false;
+
         public virtual void Awake()
         {
             base.Awake();
@@ -43,6 +45,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             //TODO optimize
             return this.activities.Any(a => a.GetType() == t);
+        }
+
+        public Activity GetActivity(Type t)
+        {
+            //TODO optimize
+            return this.activities.FirstOrDefault(a => a.GetType() == t);
         }
 
         public bool HasCombatActivity()
@@ -188,6 +196,21 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public virtual void Resupply()
         {
 
+        }
+
+        public virtual bool OnGoToOrder(Vector3 goToPosition)
+        {
+            return false;
+        }
+
+        public virtual void PauseActivities(bool val)
+        {
+            this.isPausingActivities = val;
+
+            if (val)
+            {
+                SetMoveTarget(null, true);
+            }
         }
     }
 }

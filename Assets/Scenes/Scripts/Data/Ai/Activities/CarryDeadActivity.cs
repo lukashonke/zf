@@ -9,6 +9,7 @@ using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Rooms;
 using Assets.Scenes.Scripts.Util;
+using Newtonsoft.Json;
 using Pathfinding;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -17,6 +18,60 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
 {
     public class CarryDeadActivity : Activity
     {
+        [JsonProperty] public bool forceCarryHome;
+
+        public CarryDeadActivity()
+        {
+
+        }
+
+        public CarryDeadActivity(Character character, Zombie preselectedDeadBody)
+        {
+            targetDeadZombie = preselectedDeadBody;
+            targetDeadZombie.markedCarriedById = character.GetSavedEntityId();
+        }
+
+        public bool ForceSetBodyToCarry(Character character, Zombie target)
+        {
+            if (character is Worker worker)
+            {
+                if (worker.carrying.Count < worker.maximumCarryDeadBody)
+                {
+                    if (targetDeadZombie != null)
+                    {
+                        targetDeadZombie.markedCarriedById = null;
+                        targetDeadZombie = null;
+                    }
+
+                    targetDeadZombie = target;
+                    targetDeadZombie.markedCarriedById = worker.GetSavedEntityId();
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        public bool ForceBringDeadBodiesBack(Character character)
+        {
+            if (character is Worker worker)
+            {
+                if (worker.carrying.Any())
+                {
+                    forceCarryHome = true;
+                    if (targetDeadZombie != null)
+                    {
+                        targetDeadZombie.markedCarriedById = null;
+                        targetDeadZombie = null;
+                    }
+
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         public override bool OnStart(Character character)
         {
             return true;
@@ -64,6 +119,11 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                 return 100; // try again in 100ms
             }
 
+            if (targetDeadZombie != null && targetDeadZombie.markedCarriedById != character.GetSavedEntityId())
+            {
+                targetDeadZombie = null;
+            }
+
             var worker = (Worker) character;
             var workerPosition = character.GetPosition();
 
@@ -83,7 +143,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                 bool moreZombiesToLookFor = false;
 
                 // check if can carry more
-                if (worker.carrying.Count < worker.maximumCarryDeadBody)
+                if (!forceCarryHome && worker.carrying.Count < worker.maximumCarryDeadBody)
                 {
                     moreZombiesToLookFor = StartFindingZombiesToCarry(worker, workerPosition, true, 10);
                 }

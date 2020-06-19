@@ -12,6 +12,6 @@ namespace Assets.Scenes.Scripts.Interfaces
     /// </summary>
     public interface ICanAutoFire
     {
-        void SetFireTarget(Func<Vector3?> target);
+        void SetAutoShootTarget(Func<Vector3?> target);
     }
 }

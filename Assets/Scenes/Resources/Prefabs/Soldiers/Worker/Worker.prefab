@@ -339,6 +339,7 @@ MonoBehaviour:
   fetchAmmoSpeed: 5
   dailyWage: 1000
   activityUpdateInterval: 0.5
+  isPausingActivities: 0
   aiUpdateInterval: 0.5
   visibilityRange: 15
   aggressionReduceInterval: 3

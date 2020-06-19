@@ -468,6 +468,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             return null;
         }
 
+        public virtual void Message(string msg, float lifetime=1f)
+        {
+            Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), msg, lifetime);
+        }
+
         public abstract void RegisterObject(GameObject prefab);
         public abstract void UnregisterObject();
     }

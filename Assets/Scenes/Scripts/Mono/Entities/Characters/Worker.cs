@@ -12,8 +12,10 @@ using Assets.Scenes.Scripts.Data.Ai.Activities;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Worker;
 using Assets.Scenes.Scripts.Data.Ai.Work;
+using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using Assets.Scenes.Scripts.Mono.Rooms;
+using Assets.Scenes.Scripts.Util;
 using Newtonsoft.Json;
 using UnityEngine;
 
@@ -221,22 +223,29 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             },*/
             new CharacterAction
             {
-                label = "Do nothing",
+                defaultLabel = "Do nothing",
                 onClick = OnDoNothing
             },
             new CharacterAction
             {
-                label = "Reload traps",
+                defaultLabel = "Pause work",
+                onClick = OnWaitHere,
+                getText = (ch) => (((Worker)ch).isPausingActivities ? "Continue work" : "Pause work"),
+                getValue = (ch) => (((Worker)ch).isPausingActivities ? 1 : 0),
+            },
+            new CharacterAction
+            {
+                defaultLabel = "Reload traps",
                 onClick = OnReloadTraps
             },
             new CharacterAction
             {
-                label = "Carry dead zombies",
+                defaultLabel = "Carry dead zombies",
                 onClick = OnCarryDeadZombies
             }
         };
 
-        private static void OnCarryDeadZombies(List<Character> obj)
+        private static void OnCarryDeadZombies(List<Character> obj, int val)
         {
             foreach (Worker worker in obj.Where(o => o is Worker))
             {
@@ -248,7 +257,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
-        private static void OnAutoWork(List<Character> obj)
+        private static void OnAutoWork(List<Character> obj, int val)
         {
             foreach (Worker worker in obj.Where(o => o is Worker))
             {
@@ -260,7 +269,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
-        private static void OnDoNothing(List<Character> obj)
+        private static void OnDoNothing(List<Character> obj, int val)
         {
             foreach (Worker worker in obj.Where(o => o is Worker))
             {
@@ -271,7 +280,24 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
-        private static void OnReloadTraps(List<Character> obj)
+        private static void OnWaitHere(List<Character> obj, int val)
+        {
+            foreach (Worker worker in obj.Where(o => o is Worker))
+            {
+                worker.PauseActivities(val == 1 ? false : true);
+
+                if (val == 0)
+                {
+                    Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "I'll wait", 1f);
+                }
+                else
+                {
+                    Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "I'll continue", 1f);
+                }
+            }
+        }
+
+        private static void OnReloadTraps(List<Character> obj, int val)
         {
             foreach (Worker worker in obj.Where(o => o is Worker))
             {
@@ -308,6 +334,59 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             return base.GetCarryPoint();
             //TODO vytvorit bod pred workerem
+        }
+
+        private bool ForceBringDeadZombie(Zombie zombie)
+        {
+            if (GetActivity(typeof(CarryDeadActivity)) is CarryDeadActivity activity)
+            {
+                return activity.ForceSetBodyToCarry(this, zombie);
+            }
+            else
+            {
+                AddActivity(new CarryDeadActivity(this, zombie));
+                return true;
+            }
+        }
+
+        public override bool OnGoToOrder(Vector3 goToPosition)
+        {
+            var roomAtPos = RoomUtils.GetRoomAtPosition(goToPosition);
+
+            if (roomAtPos != null)
+            {
+                switch (roomAtPos.GetRoomType())
+                {
+                    case RoomType.ZombieStorage:
+                    {
+                        if (GetActivity(typeof(CarryDeadActivity)) is CarryDeadActivity activity)
+                        {
+                            if (activity.ForceBringDeadBodiesBack(this))
+                            {
+                                Message("I'll bring it back");
+                                return true;
+                            }
+                        }
+
+                        break;
+                    }
+                }
+            }
+
+            var colliders = Utils.GetObjectsAtPosition(goToPosition);
+            foreach (Collider2D collider in colliders)
+            {
+                if (collider.GetEntity() is Zombie zombie && !zombie.isAlive && zombie.carriedBy == null)
+                {
+                    if (ForceBringDeadZombie(zombie))
+                    {
+                        Message("I'll carry it");
+                        return true;
+                    }
+                }
+            }
+
+            return false;
         }
     }
 }

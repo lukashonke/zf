@@ -14,7 +14,7 @@ namespace Assets.Scenes.Scripts.Util
 {
     public static class Utils
     {
-        public static Collider2D[] GetObjectsAtPosition(Vector3 pos, float radius)
+        public static Collider2D[] GetObjectsAtPosition(Vector3 pos, float radius=0.2f)
         {
             return Physics2D.OverlapCircleAll(pos, radius);
         }
