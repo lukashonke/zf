@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Remoting.Messaging;
 using System.Text;
 using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Data.Ai;
@@ -10,13 +11,19 @@ using Assets.Scenes.Scripts.Data.Ai.Modules.Other;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Zombie;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Zombies;
 using Assets.Scenes.Scripts.Extensions;
+using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Util;
+using ICSharpCode.SharpZipLib.Zip;
 using Newtonsoft.Json;
+using Pathfinding;
 using UnityEngine;
+using UnityEngine.UIElements;
 using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 {
+    //TODO jak sundat mrtvolu ze strechy - zatim tam nemuze chcipnout, ale poresit 
+
     [JsonObject(MemberSerialization.OptIn)]
     public class Zombie : Character
     {
@@ -43,7 +50,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public int sellValue = 1000;
 
         [JsonProperty] public bool canRampage = true;
-        [JsonProperty] public bool canClimbWalls = false;
+        [JsonProperty] public bool canRampageDestroy = true;
+        [JsonProperty] public bool canRampageClimbWalls = false;
 
         [JsonProperty] public Vector3? randomPathAim;
 
@@ -72,6 +80,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 rampageAttackTargets = new List<Entity>();
                 rampageAttackTargets.AddRange(rampageAttackTargetsSave.Select(t => Gamesystem.Instance.GetEntityById(t)));
             }
+
+            if (isClimbingWall || isOnWall)
+            {
+                SetWalkOnStructure(true);
+                GoAndClimbDown(climbDownPlace);
+            }
         }
 
         public override void Awake()
@@ -84,6 +98,275 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public override void Start()
         {
             base.Start();
+        }
+
+        [JsonProperty] public bool isClimbingWall = false;
+        [JsonProperty] public bool isOnWall = false; 
+        [JsonProperty] public bool canClimbDown = false;
+        [JsonProperty] public Vector3? climbDownPlace;
+
+        [JsonProperty] public float climbUpDuration = 2f;
+        [JsonProperty] public float climbDownDuration = .5f;
+        [JsonProperty] public int minZombiesAroundToClimb = 10;
+
+        public void AttemptClimbWall(Entity target)
+        {
+            if (isClimbingWall)
+            {
+                return;
+            }
+
+            StartCoroutine(ClimbWallCoroutine(target));
+        }
+
+        public virtual void SetWalkOnStructure(bool val)
+        {
+            if (seeker == null) return;
+
+            ResetRampage();
+
+            const bool usePenalties = true;
+
+            if (val)
+            {
+                collider.enabled = false; // set collision layer instead
+                rvoController.enabled = false;
+
+                if (usePenalties)
+                {
+                    seeker.tagPenalties[0] = 1000000;
+                    seeker.tagPenalties[2] = 0;
+                }
+                else
+                {
+                    seeker.traversableTags /= Utils.wallTag;
+                    seeker.traversableTags = seeker.traversableTags & (~Utils.groundTags);    
+                }
+            }
+            else
+            {
+                collider.enabled = true;
+                rvoController.enabled = true;
+
+                if (usePenalties)
+                {
+                    seeker.tagPenalties[0] = 0;
+                    seeker.tagPenalties[2] = 1000000;
+                }
+                else
+                {
+                    seeker.traversableTags /= Utils.groundTags;
+                    seeker.traversableTags = seeker.traversableTags & (~Utils.wallTag);                        
+                }
+            }
+        }
+
+        private Structure CanClimb()
+        {
+            var positions = Utils.GetObjectsAtPosition(GetPosition(), .5f);
+
+            int count = 0;
+            Structure s = null;
+            foreach (Collider2D position in positions)
+            {
+                var entity = position.GetEntity();
+                if (entity != null && entity != this)
+                {
+                    if (entity is WoodenWall)
+                    {
+                        s = (Structure) entity;
+                    }
+                    else if (entity is Zombie zombie && !zombie.isOnWall)
+                    {
+                        count++;
+                    }
+                }
+            }
+
+            if (count >= minZombiesAroundToClimb)
+            {
+                return s;
+            }
+
+            return null;
+        }
+
+        private bool ClimbingCoroutineAlive()
+        {
+            return isAlive;
+        }
+
+        private IEnumerator ClimbWallCoroutine(Entity target)
+        {
+            isClimbingWall = true;
+            canClimbDown = false;
+
+            var start = target.GetBoundsPosition(this.GetPosition());
+
+            SetMoveTarget(() => start, true);
+
+            while (ClimbingCoroutineAlive() && Utils.DistSqr(this.GetPosition(), start) > 0.2f)
+            {
+                yield return new WaitForSeconds(0.25f);
+            }
+
+            if (!ClimbingCoroutineAlive() || !isRampaging) yield break;
+
+            Structure s;
+            while (ClimbingCoroutineAlive() && isRampaging)
+            {
+                SetMoveTarget(() => target.GetPosition(), true); // TODO tohle je divny
+
+                yield return new WaitForSeconds(Random.Range(.5f, 5f));
+
+                s = CanClimb();
+                if (s != null)
+                {
+                    break;
+                }
+            }
+
+            if (!ClimbingCoroutineAlive() || !isRampaging)
+            {
+                isClimbingWall = false;
+                yield break;
+            }
+
+            isOnWall = true;
+            SetWalkOnStructure(true);
+
+            var constraint = new NNConstraint();
+            constraint.tags = Utils.wallTag;
+
+            var nearestWallNode = AstarPath.active.GetNearest(GetPosition(), constraint);
+            var nextTarget = nearestWallNode.position;
+
+            float climbProgress = 0;
+
+            Debug.Log("climbing");
+
+            while (ClimbingCoroutineAlive())
+            {
+                climbProgress += Time.deltaTime;
+
+                //Debug.Log("climbpro " + climbProgress);
+
+                var climbPercent = climbProgress / climbUpDuration;
+
+                //Debug.Log("perc " + climbPercent);
+
+                if (climbPercent > 1.25f) // TODO tohle nefunguje uplne dobre
+                {
+                    this.transform.position = nextTarget;
+                    break;
+                }
+                else
+                {
+                    var direction = nextTarget - GetPosition();
+                    this.transform.position = this.transform.position + (direction * climbPercent);
+                }
+
+                yield return new WaitForFixedUpdate();
+            }
+
+            if (attackTarget != null)
+            {
+                SetMoveTarget(() => attackTarget.GetPosition(), true);
+                this.climbDownPlace = attackTarget.GetPosition();
+            }
+
+            canClimbDown = true;
+
+            var c = new NNConstraint();
+            c.tags = Utils.groundTags;
+
+            yield return new WaitForSeconds(1f);
+
+            while (ClimbingCoroutineAlive() && isClimbingWall)
+            {
+                yield return new WaitForFixedUpdate();
+
+                var pos = GetPosition();
+                var nearest = AstarPath.active.GetNearest(pos);
+
+                //Debug.Log("nearest tag " + nearest.node.Tag);
+
+                if (nearest.node.Tag == 1)
+                {
+                    //TODO lepe zavolat ClimbDown a spustit coroutine jakoze slejza
+                    ClimbDown();
+
+                    // nearest is ground
+                    /*SetWalkOnStructure(false);
+                    canClimbDown = false;
+                    isClimbingWall = false;
+                    isOnWall = false;*/
+                    break;
+                }
+
+                if (!HasMoveTarget())
+                {
+                    GoAndClimbDown(null);
+                }
+            }
+        }
+
+        private void GoAndClimbDown(Vector3? pos)
+        {
+            if (!pos.HasValue)
+            {
+                var c = new NNConstraint();
+                c.tags = Utils.groundTags;
+
+                var n = AstarPath.active.GetNearest(GetPosition(), c);
+
+                climbDownPlace = n.position;
+            }
+
+            SetMoveTarget(() => climbDownPlace.Value, true);
+        }
+
+        private void ClimbDown()
+        {
+            if (isClimbingWall && canClimbDown)
+            {
+                StartCoroutine(ClimbDownCoroutine());
+            }
+        }
+
+        private IEnumerator ClimbDownCoroutine()
+        {
+            SetMoveTarget(null, true);
+
+            var constraint = new NNConstraint();
+            constraint.tags = Utils.groundTags;
+
+            var node = AstarPath.active.GetNearest(GetPosition(), constraint);
+            var nextTarget = node.position;
+
+            SetWalkOnStructure(false);
+
+            while (ClimbingCoroutineAlive() && Utils.DistSqr(this.GetPosition(), nextTarget) > 0.1f)
+            {
+                var direction = nextTarget - GetPosition();
+                this.transform.position = this.transform.position + (direction.normalized * Time.deltaTime);
+
+                yield return new WaitForFixedUpdate();
+            }
+
+            isOnWall = false;
+
+            isClimbingWall = false;
+        }
+
+        public override void OnTargetReached()
+        {
+            base.OnTargetReached();
+
+            /*if (isClimbingWall) // TODO lepe rozpoznat ze je na kraji strechy?
+            {
+                //ClimbDown();
+            }*/
         }
 
         public override void RegisterObject(GameObject prefab)
@@ -131,8 +414,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             Ai.Modules.Add(new Wander2Module(aiUpdateInterval));
             //Ai.Modules.Add(new ModifyGraphNodesModule(ref aiUpdateInterval));
         }
-
-        //TODO prelejzani zdi
 
         public override void FixedUpdate()
         {

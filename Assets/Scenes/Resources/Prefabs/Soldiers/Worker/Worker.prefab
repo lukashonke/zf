@@ -99,8 +99,8 @@ GameObject:
   - component: {fileID: 5718090602093780603}
   - component: {fileID: -2783398491626598872}
   - component: {fileID: -4992085338670869468}
-  - component: {fileID: 2884968776420835589}
   - component: {fileID: 357177744}
+  - component: {fileID: 8221392855904762312}
   m_Layer: 11
   m_Name: Worker
   m_TagString: Untagged
@@ -218,7 +218,7 @@ MonoBehaviour:
       serializedVersion: 2
       m_Bits: 4294967295
     useGraphRaycasting: 0
-  traversableTags: -1
+  traversableTags: -5
   tagPenalties: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1
@@ -305,6 +305,7 @@ MonoBehaviour:
   isRegistered: 0
   carriedBy: {fileID: 0}
   carriedById: 0
+  tempTarget: {fileID: 0}
   bloodPrefabs: []
   attackTargetId: 0
   moveSpeed: 1
@@ -363,7 +364,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxSpeed: 1
   endReachedDistance: 0.04
-  pickNextWaypointDist: 0.36
+  pickNextWaypointDist: 0.04
   enableRotation: 1
   canMove: 1
   constrainInsideGraph: 0
@@ -395,22 +396,6 @@ PolygonCollider2D:
     - - {x: -0.14794922, y: -0.13079631}
       - {x: -0.014245987, y: 0.17393053}
       - {x: 0.15690613, y: -0.124123454}
---- !u!58 &2884968776420835589
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5436768287058948171}
-  m_Enabled: 0
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  serializedVersion: 2
-  m_Radius: 0.15
 --- !u!114 &357177744
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -430,3 +415,26 @@ MonoBehaviour:
     colliderType: 1
     maskType: 1
     gameObject: {fileID: 5436768287058948171}
+--- !u!114 &8221392855904762312
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5436768287058948171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b090bec917bbe4c3bbc612ef13f7c4a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 1
+  useRaycasting: 1
+  mask:
+    serializedVersion: 2
+    m_Bits: 256
+  thickRaycast: 1
+  thickRaycastRadius: 0.5
+  use2DPhysics: 1
+  raycastOffset: {x: 0, y: 0, z: 0}
+  useGraphRaycasting: 0
+  quality: 1

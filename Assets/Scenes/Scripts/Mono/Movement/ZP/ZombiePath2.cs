@@ -101,8 +101,18 @@ namespace Assets.Scenes.Scripts.Mono.Movement.ZP
 
                     //Debug.DrawLine(pos, desiredPosition, Color.blue);
 
-                    rvoController.SetTarget(desiredPosition, maxSpeed, maxSpeed * 1.2f);
-                    var moveDelta = rvoController.CalculateMovementDelta(position, delta);
+                    Vector3 moveDelta;
+                    if (rvoController != null && rvoController.enabled)
+                    {
+                        rvoController.SetTarget(desiredPosition, maxSpeed, maxSpeed * 1.2f);
+                        moveDelta = rvoController.CalculateMovementDelta(position, delta);
+                    }
+                    else
+                    {
+                        moveDelta = desiredVelocity * delta;
+                    }
+
+                    
 
                     ClampToNavmesh(desiredPosition);
 

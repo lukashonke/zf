@@ -52,6 +52,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         /// 1000 = 100% hit chance
         /// TODO do settings
         /// </summary>
+        [JsonProperty] public int shootDamage = 10;
         [JsonProperty] public int totalAmmoCapacity = 50; // TODO ammo capacity + replenish
         [JsonProperty] public int currentAmmoCapacity = 50;
         [JsonProperty] public float maxShootDistance = 10f;
@@ -232,6 +233,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
                 projectile.team = this.team;
                 projectile.owner = this;
+                projectile.damage = this.shootDamage;
 
                 Physics2D.IgnoreCollision(bulletCollider, this.GetComponent<Collider2D>());
                 if (parentEntity != null)

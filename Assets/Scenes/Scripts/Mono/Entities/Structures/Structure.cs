@@ -5,6 +5,7 @@ using System.Runtime.InteropServices;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Util;
 using Newtonsoft.Json;
+using Pathfinding;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Object = UnityEngine.Object;
@@ -58,8 +59,26 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
                     gridInformation.SetPositionProperty(tilePos, "Structure", (Object) this.gameObject);
                 }
 
-                UpdatePathfindingGraph(GetPathfindingBounds());
+                UpdatePathfindingGraph(GetPathfindingBounds(), false);
             }
+        }
+
+        public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
+        {
+            var update = new GraphUpdateObject(GetPathfindingBounds());
+
+            if (!destroying)
+            {
+                update.modifyTag = true;
+                update.setTag = 2;
+            }
+            else
+            {
+                update.modifyTag = true;
+                update.setTag = 0;
+            }
+
+            AstarPath.active.UpdateGraphs(update, Single.MinValue);
         }
 
         private IEnumerable<Vector3Int> GetTiles()
@@ -125,7 +144,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
                 }
             }
 
-            UpdatePathfindingGraph(bounds);
+            //AstarPath.active.UpdateGraphs(bounds, 0.25f);
+
+            UpdatePathfindingGraph(bounds, true);
         }
 
         public void AddChildObject(Entity obj)
@@ -264,8 +285,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             {
                 try
                 {
-                    var b = GetBoundsBox();
-                    Gizmos.DrawWireCube(b.center, b.size);
+                    //var b = GetBoundsBox();
+                    //Gizmos.DrawWireCube(b.center, b.size);
                 }
                 catch (Exception e)
                 {

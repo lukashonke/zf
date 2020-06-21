@@ -1308,7 +1308,8 @@ namespace Assets.Scenes.Scripts.Mono
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.Instance.zombiePrefab,
-                        }
+                        },
+                        canBuildNearZombies = true
                     },
                     new BuildMenuItem
                     {
@@ -1319,7 +1320,8 @@ namespace Assets.Scenes.Scripts.Mono
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.Instance.possessedPrefab,
-                        }
+                        },
+                        canBuildNearZombies = true
                     },
                     new BuildMenuItem
                     {
@@ -1330,7 +1332,8 @@ namespace Assets.Scenes.Scripts.Mono
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.Instance.shootingTargetPrefab,
-                        }
+                        },
+                        canBuildNearZombies = true
                     },
                     new BuildMenuItem
                     {
@@ -1342,7 +1345,8 @@ namespace Assets.Scenes.Scripts.Mono
                         {
                             prefab = Gamesystem.Instance.zombieSpawnerPrefab,
                             snapToTileCenter = true
-                        }
+                        },
+                        canBuildNearZombies = true
                     },
                     new BuildMenuItem
                     {
@@ -1353,7 +1357,8 @@ namespace Assets.Scenes.Scripts.Mono
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.Instance.treePrefab,
-                        }
+                        },
+                        canBuildNearZombies = true
                     },
                     new BuildMenuItem
                     {
@@ -1482,6 +1487,8 @@ namespace Assets.Scenes.Scripts.Mono
 
         private bool CanBuildAtPosition(Vector3 pos)
         {
+            if (this.activeBuildingItem != null && this.activeBuildingItem.canBuildNearZombies) return true;
+
             var colliders = Utils.GetObjectsAtPosition(pos, buildNoZombiesAreaRadius);
             foreach (var collider1 in colliders)
             {
@@ -1532,6 +1539,7 @@ namespace Assets.Scenes.Scripts.Mono
         public int priceDaily;
         public Action action;
         public BuildTool tool;
+        public bool canBuildNearZombies;
     }
 
     public enum Action

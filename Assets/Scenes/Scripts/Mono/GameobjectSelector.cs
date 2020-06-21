@@ -208,17 +208,25 @@ namespace Assets.Scenes.Scripts.Mono
                     Character s = hitInfo.GetComponentInParent<Character>();
                     if (s != null)
                     {
-                        //While holding the copyKey, we can add and remove objects from our selection
-                        if (Input.GetKey(copyKey))
+                        foreach (Character ch in GetSelectables())
                         {
-                            //Toggle the selection
-                            UpdateSelection(s, !s.IsSelected);
-                        }
-                        else
-                        {
-                            //If the copyKey was not held, we clear our current selection and select only this unit
-                            ClearSelected();
-                            UpdateSelection(s, true);
+                            if (s == ch)
+                            {
+                                //While holding the copyKey, we can add and remove objects from our selection
+                                if (Input.GetKey(copyKey))
+                                {
+                                    //Toggle the selection
+                                    UpdateSelection(s, !s.IsSelected);
+                                }
+                                else
+                                {
+                                    //If the copyKey was not held, we clear our current selection and select only this unit
+                                    ClearSelected();
+                                    UpdateSelection(s, true);
+                                }
+
+                                break;
+                            }
                         }
      
                         //If we clicked on a Selectable, we don't want to enable our SelectionBox

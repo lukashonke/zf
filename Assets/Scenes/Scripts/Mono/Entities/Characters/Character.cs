@@ -23,6 +23,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Character : Entity
     {
+        public GameObject tempTarget; // used for pathfinding tests TODO DELETE
+
+
+
         #region references 
 
         [ES3NonSerializable] [JsonIgnore] public Dictionary<Entity, int> AggressionPoints = new Dictionary<Entity, int>();
@@ -461,6 +465,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public bool SetMoveTarget(Func<Vector3> target, bool forceNow=false, float? pathStartTime=null, System.Action pathNotAccessibleAction=null, bool resetWhenNotAccessible=false, bool onlyWhenPathPossible=false)
         {
+            if (this is Zombie zombie)
+            {
+                if (zombie.isClimbingWall && !forceNow) return false; // TODO zlepsit
+            }
+
             bool alreadyAtDestination = false;
 
             if (zombiePath2 != null)
@@ -541,6 +550,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             if (!isAlive)
             {
                 return;
+            }
+
+            if (tempTarget != null) {// TODO REMOVE!!!
+                SetMoveTarget(() => tempTarget.transform.position);
             }
 
             base.Update();
@@ -707,7 +720,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
-        public void OnTargetReached()
+        public virtual void OnTargetReached()
         {
             if (Ai != null)
             {

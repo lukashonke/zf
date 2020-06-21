@@ -157,6 +157,7 @@ MonoBehaviour:
   isRegistered: 0
   carriedBy: {fileID: 0}
   carriedById: 0
+  tempTarget: {fileID: 0}
   bloodPrefabs: []
   attackTargetId: 0
   moveSpeed: 0

@@ -13,14 +13,13 @@ GameObject:
   - component: {fileID: 7315946960774672199}
   - component: {fileID: 7315946960774672192}
   - component: {fileID: 7315946960774672250}
-  - component: {fileID: 7315946960774672249}
   - component: {fileID: 8702750734133715455}
   - component: {fileID: 7315946960774672254}
   - component: {fileID: 9096001568278885742}
-  - component: {fileID: 7885140201280847689}
   - component: {fileID: -4260504730755098326}
   - component: {fileID: 6116663251601507596}
   - component: {fileID: 7499591292181634514}
+  - component: {fileID: 301210100777349799}
   m_Layer: 10
   m_Name: Possessed
   m_TagString: Untagged
@@ -135,6 +134,7 @@ MonoBehaviour:
   isRegistered: 0
   carriedBy: {fileID: 0}
   carriedById: 0
+  tempTarget: {fileID: 0}
   bloodPrefabs: []
   attackTargetId: 0
   moveSpeed: 1
@@ -178,7 +178,14 @@ MonoBehaviour:
   isInZombieStorage: 0
   sellValue: 1000
   canRampage: 1
-  canClimbWalls: 0
+  canRampageDestroy: 0
+  canRampageClimbWalls: 1
+  isClimbingWall: 0
+  isOnWall: 0
+  canClimbDown: 0
+  climbUpDuration: 2
+  climbDownDuration: 0.5
+  minZombiesAroundToClimb: 6
 --- !u!114 &7315946960774672250
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -204,31 +211,9 @@ MonoBehaviour:
       m_Bits: 4294967295
     useGraphRaycasting: 0
   traversableTags: -1
-  tagPenalties: 00000000e8030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  tagPenalties: 00000000e803000040420f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1
---- !u!114 &7315946960774672249
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7315946960774672195}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cb6a34d769a1e4ac7b0b30e433aa443c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  version: 1
-  smoothType: 0
-  subdivisions: 2
-  iterations: 2
-  strength: 0.5
-  uniformLength: 1
-  maxSegmentLength: 0.1
-  bezierTangentLength: 0.4
-  offset: 0.2
-  factor: 0.1
 --- !u!95 &8702750734133715455
 Animator:
   serializedVersion: 3
@@ -291,22 +276,6 @@ PolygonCollider2D:
     - - {x: -0.14794922, y: -0.13079631}
       - {x: -0.014245987, y: 0.17393053}
       - {x: 0.15690613, y: -0.124123454}
---- !u!58 &7885140201280847689
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7315946960774672195}
-  m_Enabled: 0
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  serializedVersion: 2
-  m_Radius: 0.15
 --- !u!114 &-4260504730755098326
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -348,7 +317,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxSpeed: 1
   endReachedDistance: 0.04
-  pickNextWaypointDist: 0.36
+  pickNextWaypointDist: 0.04
   enableRotation: 1
   canMove: 1
   constrainInsideGraph: 0
@@ -371,3 +340,25 @@ MonoBehaviour:
     colliderType: 1
     maskType: 1
     gameObject: {fileID: 7315946960774672195}
+--- !u!114 &301210100777349799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7315946960774672195}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb6a34d769a1e4ac7b0b30e433aa443c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 1
+  smoothType: 0
+  subdivisions: 2
+  iterations: 10
+  strength: 0.75
+  uniformLength: 1
+  maxSegmentLength: 0.25
+  bezierTangentLength: 0.4
+  offset: 0.2
+  factor: 0.1

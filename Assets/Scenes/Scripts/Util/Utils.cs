@@ -14,6 +14,9 @@ namespace Assets.Scenes.Scripts.Util
 {
     public static class Utils
     {
+        public const int wallTag = 1 << 2;
+        public const int groundTags = 1 << 0 | 1 << 1;
+
         public static Collider2D[] GetObjectsAtPosition(Vector3 pos, float radius=0.2f)
         {
             return Physics2D.OverlapCircleAll(pos, radius);

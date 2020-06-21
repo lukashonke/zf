@@ -4,6 +4,7 @@ using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono;
 using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
+using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Util;
 using UnityEngine;
 
@@ -146,31 +147,44 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombies
 
             zombie.rampagePercent = 100;
 
-            var linecasts = Utils.LinecastAll(zombie.GetPosition(), zombie.attackTarget.GetPosition(), false).Select(c => new PotentialTarget(c.transform.gameObject, c.collider, c.distance * c.distance, rampageDistRandomizer, c.transform.gameObject.GetEntity()?.attackers.Count ?? 0));
-            var areaCasts = Utils.OverlapCircleAll(zombie.GetPosition(), rampageCircleRadius, false).Select(c =>
-                new PotentialTarget(c.gameObject, c.GetComponent<Collider2D>(), Utils.Dist(zombie.GetPosition(), c.transform.position), rampageDistRandomizer, c.gameObject.GetEntity()?.attackers?.Count ?? 0));
-
-            //var potentialTargets = linecasts.Union(areaCasts).OrderByDescending(c => c.attackPriority).ThenBy(c => c.currentAttackers).ThenBy(c => c.distance).ToArray();
-            var potentialTargets = linecasts.Union(areaCasts).ToArray();
-
-            var foundTarget = FindRampageMeleeDistanceTarget(potentialTargets, zombie, characterAi, false, true);
-
-            // no target in melee distance, find surrounding targets
-            if (!foundTarget)
+            /*if (zombie.canRampageClimbWalls)
             {
-                foundTarget = FindRampageTarget(potentialTargets, zombie, characterAi, true, true);
-            }
+                var linecasts = Utils.LinecastAll(zombie.GetPosition(), zombie.attackTarget.GetPosition(), false).Select(c => new PotentialTarget(c.transform.gameObject, c.collider, c.distance * c.distance, rampageDistRandomizer, c.transform.gameObject.GetEntity()?.attackers.Count ?? 0));
+                var areaCasts = Utils.OverlapCircleAll(zombie.GetPosition(), rampageCircleRadius, false).Select(c =>
+                    new PotentialTarget(c.gameObject, c.GetComponent<Collider2D>(), Utils.Dist(zombie.GetPosition(), c.transform.position), rampageDistRandomizer, c.gameObject.GetEntity()?.attackers?.Count ?? 0));
 
-            // found no target in direct LoS, check for around targets
-            if (!foundTarget)
-            {
-                foundTarget = FindRampageTarget(potentialTargets, zombie, characterAi, false, true);
+                //TODO select closest wall
             }
+            else
+            {*/
+                var linecasts = Utils.LinecastAll(zombie.GetPosition(), zombie.attackTarget.GetPosition(), false).Select(c => new PotentialTarget(c.transform.gameObject, c.collider, c.distance * c.distance, rampageDistRandomizer, c.transform.gameObject.GetEntity()?.attackers.Count ?? 0));
+                var areaCasts = Utils.OverlapCircleAll(zombie.GetPosition(), rampageCircleRadius, false).Select(c =>
+                    new PotentialTarget(c.gameObject, c.GetComponent<Collider2D>(), Utils.Dist(zombie.GetPosition(), c.transform.position), rampageDistRandomizer, c.gameObject.GetEntity()?.attackers?.Count ?? 0));
 
-            if (!foundTarget)
-            {
-                Debug.LogWarning($"No rampage target found");
-            }
+                //var potentialTargets = linecasts.Union(areaCasts).OrderByDescending(c => c.attackPriority).ThenBy(c => c.currentAttackers).ThenBy(c => c.distance).ToArray();
+                var potentialTargets = linecasts.Union(areaCasts).ToArray();
+
+                var foundTarget = FindRampageMeleeDistanceTarget(potentialTargets, zombie, characterAi, false, true);
+
+                // no target in melee distance, find surrounding targets
+                if (!foundTarget)
+                {
+                    foundTarget = FindRampageTarget(potentialTargets, zombie, characterAi, true, true);
+                }
+
+                // found no target in direct LoS, check for around targets
+                if (!foundTarget)
+                {
+                    foundTarget = FindRampageTarget(potentialTargets, zombie, characterAi, false, true);
+                }
+
+                if (!foundTarget)
+                {
+                    Debug.LogWarning($"No rampage target found");
+                }
+            //}
+
+            
         }
 
         private bool FindRampageMeleeDistanceTarget(PotentialTarget[] casts, Mono.Entities.Characters.Zombie zombie, BaseAi characterAi, bool onlySeen, bool onlyIfCanReachByFoot)
@@ -210,12 +224,15 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombies
             if (target != null)
             {
                 Gamesystem.Instance.GamespaceCanvas.AddMessage(zombie.GetPosition(), "Aaaaaay!!", 1f);
-                target.GetComponent<SpriteRenderer>().color = Color.gray;
-                var mostHated = characterAi.GetMostHatedEntity();
-                int aggroToAdd = Math.Max(minRampageAggroToAdd, mostHated.Key != null ? mostHated.Value * 2 : 30);
 
-                characterAi.AddRampageAttackTarget(target);
-                characterAi.AddAggression(target, aggroToAdd, aggroToAdd);
+                if (zombie.canRampageClimbWalls && target is WoodenWall)
+                {
+                    zombie.AttemptClimbWall(target);
+                }
+                else
+                {
+                    RampageAttack(zombie, target, characterAi);
+                }
 
                 Debug.DrawLine(zombiePos, target.GetPosition(), Color.blue, 2f);
 
@@ -223,6 +240,17 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombies
             }
 
             return false;
+        }
+
+        private void RampageAttack(Mono.Entities.Characters.Zombie zombie, Entity target, BaseAi characterAi)
+        {
+            target.GetComponent<SpriteRenderer>().color = Color.gray;
+
+            var mostHated = characterAi.GetMostHatedEntity();
+            int aggroToAdd = Math.Max(minRampageAggroToAdd, mostHated.Key != null ? mostHated.Value * 2 : 30);
+
+            characterAi.AddRampageAttackTarget(target);
+            characterAi.AddAggression(target, aggroToAdd, aggroToAdd);
         }
 
         private bool FindRampageTarget(PotentialTarget[] casts, Mono.Entities.Characters.Zombie zombie, BaseAi characterAi, bool onlySeen, bool onlyIfCanReachByFoot)
@@ -246,13 +274,16 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombies
                     )  // must see the target
                 {
                     Gamesystem.Instance.GamespaceCanvas.AddMessage(zombie.GetPosition(), "Aaaaaa!!", 1f);
-                    potentialTargetEntity.GetComponent<SpriteRenderer>().color = Color.gray;
-                    var mostHated = characterAi.GetMostHatedEntity();
-                    int aggroToAdd = Math.Max(minRampageAggroToAdd, mostHated.Key != null ? mostHated.Value * 2 : 30);
 
-                    characterAi.AddRampageAttackTarget(potentialTargetEntity);
-                    characterAi.AddAggression(potentialTargetEntity, aggroToAdd, aggroToAdd);
-
+                    if (zombie.canRampageClimbWalls && potentialTargetEntity is WoodenWall)
+                    {
+                        zombie.AttemptClimbWall(potentialTargetEntity);
+                    }
+                    else
+                    {
+                        RampageAttack(zombie, potentialTargetEntity, characterAi);
+                    }
+                    
                     Debug.DrawLine(zombiePos, potentialTargetEntity.GetPosition(), Color.red, 2f);
 
                     return true;

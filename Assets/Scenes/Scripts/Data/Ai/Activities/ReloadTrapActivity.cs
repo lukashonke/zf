@@ -17,21 +17,39 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
     [JsonObject(MemberSerialization.OptIn)]
     public class ReloadTrapActivity : Activity
     {
-        [JsonProperty] public long assignedTrapId;
-        public Trap assignedTrap { get; private set; }
+        [JsonProperty] public List<long> assignedTrapIds;
+        public List<Trap> assignedTraps;
 
         private bool isReloading = false;
 
         public ReloadTrapActivity(Trap t)
         {
-            this.assignedTrap = t;
+            this.assignedTraps = new List<Trap>();
+            this.assignedTraps.Add(t);
+        }
+
+        public bool AddTrap(Trap t, Character character)
+        {
+            var worker = (Worker) character;
+
+            if (t != null && t.isAlive && !assignedTraps.Contains(t))
+            {
+                assignedTraps.Add(t);
+
+                return true;
+            }
+
+            return false;
         }
 
         public override bool OnStart(Character character)
         {
-            if (assignedTrap != null)
+            if (assignedTraps != null)
             {
-                assignedTrap.assignedWorkers.Add(character);
+                foreach (Trap trap in assignedTraps)
+                {
+                    trap.assignedWorkers.Add(character);
+                }
             }
 
             return true;
@@ -39,22 +57,29 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
 
         public override void OnRelease(Character character)
         {
-            if (assignedTrap != null)
+            if (assignedTraps != null)
             {
-                assignedTrap.assignedWorkers.Remove(character);
-                assignedTrap = null;
+                foreach (Trap trap in assignedTraps)
+                {
+                    trap.assignedWorkers.Remove(character);
+                }
+
+                assignedTraps = null;
             }
         }
 
         public override bool CanTerminate(Character player)
         {
-            return assignedTrap == null || !assignedTrap.isAlive;
+            return assignedTraps == null || !assignedTraps.Any() || assignedTraps.All(t => !t.isAlive);
         }
 
         public override bool CanUpdate(Character character)
         {
             return character.attackTarget == null;
         }
+
+        private Trap currentLoadingTrap;
+        private List<Trap> roundLoadedTraps = new List<Trap>();
 
         public override int Update(Character character)
         {
@@ -63,20 +88,62 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                 return SUCCESS;
             }
 
-            var worker = (Worker) character;
-
-            if (Utils.DistSqr(worker.GetPosition(), assignedTrap.GetBoundsPosition(worker.GetPosition())) < worker.workDistance)
+            if (currentLoadingTrap != null && !currentLoadingTrap.isAlive)
             {
-                if (assignedTrap.CanReload())
+                currentLoadingTrap.assignedWorkers.Remove(character);
+                currentLoadingTrap = null;
+            }
+
+            // remove dead traps
+            foreach (Trap trap in this.assignedTraps.Where(t => t.isAlive).ToArray())
+            {
+                trap.assignedWorkers.Remove(character);
+                this.assignedTraps.Remove(trap);
+            }
+
+            // check if no trap needs loading - wait for next update
+            if (this.assignedTraps.Where(t => t.isAlive).All(t => !t.CanReload()))
+            {
+                currentLoadingTrap = null;
+                return SUCCESS;
+            }
+
+            var worker = (Worker) character;
+            if (currentLoadingTrap == null)
+            {
+                currentLoadingTrap = this.assignedTraps.Where(t => t.isAlive && t.CanReload()).Where(t => !roundLoadedTraps.Contains(t)).OrderBy(t => Utils.Dist(t.GetPosition(), worker.GetPosition()))
+                    .FirstOrDefault();
+
+                if (currentLoadingTrap == null)
                 {
-                    worker.StartCoroutine(Reload(worker, assignedTrap));
+                    if (!roundLoadedTraps.Any()) // zadny pasti k nabiti - prerusit aktivitu
+                    {
+                        return TERMINATE;
+                    }
+                    else
+                    {
+                        roundLoadedTraps.Clear();
+                        return 0; // restart immediatelly
+                    }
+                }
+                else
+                {
+                    roundLoadedTraps.Add(currentLoadingTrap);   
+                }
+            }
+
+            if (Utils.DistSqr(worker.GetPosition(), currentLoadingTrap.GetBoundsPosition(worker.GetPosition())) < worker.workDistance)
+            {
+                if (currentLoadingTrap.CanReload())
+                {
+                    worker.StartCoroutine(Reload(worker, currentLoadingTrap));
                 }
             }
             else // go closer
             {
                 if (!character.HasMoveTarget())
                 {
-                    var pos = assignedTrap.GetWorkerAccessPointWorldPos();
+                    var pos = currentLoadingTrap.GetWorkerAccessPointWorldPos();
 
                     if (pos.HasValue && Utils.PathExists(worker.GetPosition(), pos.Value))
                     {
@@ -103,17 +170,17 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
 
         public override void SaveReferences(Character owner)
         {
-            if (assignedTrap != null)
+            if (assignedTraps != null)
             {
-                assignedTrapId = assignedTrap.GetSavedEntityId();
+                assignedTrapIds = assignedTraps.Select(t => t.GetSavedEntityId()).ToList();
             }
         }
 
         public override void RestoreReferences(Character owner)
         {
-            if (assignedTrapId > 0)
+            if (assignedTrapIds != null)
             {
-                assignedTrap = (Trap) Gamesystem.Instance.GetEntityById(assignedTrapId);
+                assignedTraps = assignedTrapIds.Select(id => (Trap) Gamesystem.Instance.GetEntityById(id)).ToList();
             }
         }
 
@@ -134,9 +201,11 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
             {
                 if (Utils.DistSqr(worker.GetPosition(), trap.GetBoundsPosition(worker.GetPosition())) < worker.workDistance)
                 {
-                    assignedTrap.Reload(true);
+                    trap.Reload(true);
                 }
             }
+
+            this.currentLoadingTrap = null;
 
             isReloading = false;
         }

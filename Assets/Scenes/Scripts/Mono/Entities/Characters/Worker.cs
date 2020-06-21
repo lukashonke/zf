@@ -351,6 +351,19 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
+        private bool ForceReloadTrap(Trap trap)
+        {
+            if (GetActivity(typeof(ReloadTrapActivity)) is ReloadTrapActivity activity)
+            {
+                return activity.AddTrap(trap, this);
+            }
+            else
+            {
+                AddActivity(new ReloadTrapActivity(trap));
+                return true;
+            }
+        }
+
         public override bool OnGoToOrder(Vector3 goToPosition)
         {
             var roomAtPos = RoomUtils.GetRoomAtPosition(goToPosition);
@@ -383,6 +396,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                     if (ForceBringDeadZombie(zombie))
                     {
                         Message("I'll carry it");
+                        return true;
+                    }
+                }
+                else if (collider.GetEntity() is Trap trap && trap.isAlive && !trap.assignedWorkers.Any())
+                {
+                    if (ForceReloadTrap(trap))
+                    {
+                        Message("I'll reload it");
                         return true;
                     }
                 }

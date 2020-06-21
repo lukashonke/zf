@@ -283,7 +283,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             return bounds;
         }
 
-        public void UpdatePathfindingGraph(Bounds bounds)
+        public virtual void UpdatePathfindingGraph(Bounds bounds, bool destroying)
         {
             AstarPath.active.UpdateGraphs(bounds);
             //AstarPath.active.FlushGraphUpdates();

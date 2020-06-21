@@ -217,6 +217,7 @@ MonoBehaviour:
   isRegistered: 0
   carriedBy: {fileID: 0}
   carriedById: 0
+  tempTarget: {fileID: 0}
   bloodPrefabs: []
   attackTargetId: 0
   moveSpeed: 1
@@ -264,6 +265,7 @@ MonoBehaviour:
   magazineCapacity: 30
   magazineAmmo: 30
   isReloading: 0
+  shootDamage: 10
   totalAmmoCapacity: 300
   currentAmmoCapacity: 300
   maxShootDistance: 15
@@ -271,15 +273,15 @@ MonoBehaviour:
   baseCriticalRate: 50
   accuracyGainPerDistUnitCloser: 40
   critRateGainPerDistUnitCloser: 40
-  maxAngleToShoot: 4
+  maxAngleToShoot: 8
   isHoldingFire: 0
-  ammoRoundPrice: 1
+  ammoRoundPrice: 2
   projectile: {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
   focus: 0
   currentWeapon: 2
   hasGuardTarget: 0
   guardTarget: {x: 0, y: 0, z: 0}
-  shootEmitNoiseDistance: 0
+  shootEmitNoiseDistance: 20
   shootEmitNoiseAggro: 10
 --- !u!114 &7742578782498104350
 MonoBehaviour:
@@ -305,7 +307,7 @@ MonoBehaviour:
       serializedVersion: 2
       m_Bits: 4294967295
     useGraphRaycasting: 0
-  traversableTags: -1
+  traversableTags: -5
   tagPenalties: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1
