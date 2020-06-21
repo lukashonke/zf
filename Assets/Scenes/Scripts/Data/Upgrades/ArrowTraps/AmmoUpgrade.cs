@@ -33,7 +33,7 @@ namespace Assets.Scenes.Scripts.Data.Upgrades.ArrowTraps
 
         public override int GetCost()
         {
-            return 1000;
+            return 2000;
         }
     }
 }

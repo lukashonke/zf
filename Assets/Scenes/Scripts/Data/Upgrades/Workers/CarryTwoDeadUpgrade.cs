@@ -38,7 +38,7 @@ namespace Assets.Scenes.Scripts.Data.Upgrades.Workers
 
         public override int GetCost()
         {
-            return 1000;
+            return 500;
         }
 
         public override Type[] GetConditionUpgrades()

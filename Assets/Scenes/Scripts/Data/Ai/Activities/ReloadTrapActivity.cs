@@ -95,7 +95,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
             }
 
             // remove dead traps
-            foreach (Trap trap in this.assignedTraps.Where(t => t.isAlive).ToArray())
+            foreach (Trap trap in this.assignedTraps.Where(t => !t.isAlive).ToArray())
             {
                 trap.assignedWorkers.Remove(character);
                 this.assignedTraps.Remove(trap);

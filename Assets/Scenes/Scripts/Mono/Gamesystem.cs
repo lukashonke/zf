@@ -42,6 +42,9 @@ namespace Assets.Scenes.Scripts.Mono
         public GameObject soldierRiflePrefab;
         public GameObject workerPrefab;
         public GameObject zombieBaitPrefab;
+        public GameObject infectedPrefab;
+        public GameObject infectedRunnerPrefab;
+        public GameObject infectedArmoredPrefab;
         public GameObject possessedPrefab;
         public GameObject shootingTargetPrefab;
         public GameObject ammoBox;
@@ -118,7 +121,7 @@ namespace Assets.Scenes.Scripts.Mono
                 woodenWallPrefab, arrowTrapPrefab, zombieSpawnerPrefab, 
                 zombiePrefab, soldierPrefab, workerPrefab, 
                 zombieBaitPrefab, possessedPrefab, woodenDoor, treePrefab, lampPrefab,
-                shootingTargetPrefab, ammoBox
+                shootingTargetPrefab, ammoBox, infectedPrefab, infectedRunnerPrefab, infectedArmoredPrefab
             };
 
             prefabsById = new Dictionary<int, GameObject>();
@@ -451,7 +454,11 @@ namespace Assets.Scenes.Scripts.Mono
         Lamp = 11,
 
         ShootingTarget = 12,
-        AmmoBox = 13
+        AmmoBox = 13,
+
+        Infected = 14,
+        InfectedRunner = 15,
+        InfectedArmored = 16
     }
 
     public enum TileIds

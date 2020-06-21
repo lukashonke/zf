@@ -176,7 +176,7 @@ MonoBehaviour:
   isRampaging: 0
   rampagePercent: 0
   isInZombieStorage: 0
-  sellValue: 1000
+  sellValue: 300
   canRampage: 1
   canRampageDestroy: 1
   canRampageClimbWalls: 0

@@ -13,14 +13,15 @@ GameObject:
   - component: {fileID: 7315946960774672199}
   - component: {fileID: 7315946960774672192}
   - component: {fileID: 7315946960774672250}
-  - component: {fileID: 7315946960774672249}
   - component: {fileID: 8702750734133715455}
   - component: {fileID: 7315946960774672254}
-  - component: {fileID: 7885140201280847689}
+  - component: {fileID: 9096001568278885742}
   - component: {fileID: -4260504730755098326}
-  - component: {fileID: 3136390754376629795}
+  - component: {fileID: 6116663251601507596}
+  - component: {fileID: 7499591292181634514}
+  - component: {fileID: 301210100777349799}
   m_Layer: 10
-  m_Name: Possessed_backup
+  m_Name: InfectedArmored
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -80,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: -2
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: dfa43528fa74a2d4382f62b7a635584a, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.43867922, g: 0.91268337, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -102,9 +103,9 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDrag: 1
-  m_AngularDrag: 1
+  m_Mass: 2
+  m_LinearDrag: 5
+  m_AngularDrag: 5
   m_GravityScale: 1
   m_Material: {fileID: 0}
   m_Interpolate: 0
@@ -123,25 +124,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f616a0c69edd4f40b7e3f689ec476a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  entityId: 0
-  prefabId: 5
+  prefabId: 16
   team: 1
-  hp: 0
+  hp: 60
+  maxHp: 30
   corpseHp: 50
   isAlive: 0
   isPlaceholder: 0
+  isRegistered: 0
+  carriedBy: {fileID: 0}
+  carriedById: 0
+  tempTarget: {fileID: 0}
+  bloodPrefabs: []
+  attackTargetId: 0
+  moveSpeed: 0.9
   deadBodySlowOthersMul: 0.75
-  AttackTarget: {fileID: 0}
-  moveSpeed: 1
   primaryAttackDistance: 0.5
   meleeDistance: 0.5
-  isCurrentlyAttacking: 0
+  isCurrentlyMeleeAttacking: 0
   meleeDamage: 10
   meleeDamageRandomAdd: 1
-  minSeekPathPeriod: 0.3
+  minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
   rotationSpeed: 10
   canDealCorpseDamage: 0
+  level: 1
   isMeleeAttacking: 0
   wandering: 0
   primaryCriticalHitChance: 100
@@ -155,17 +162,30 @@ MonoBehaviour:
   projectileCollideWithDeadBodyAlterMul: 0.8
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
+  rampageAttackTargets: []
+  rampageAttackTargetsSave: 
   meleeAttackInterval: 1
   aiUpdateInterval: 0.5
   rampageUpdateInterval: 1
   visibilityRange: 25
-  aggressionReduceInterval: 2
+  aggressionReduceInterval: 3
   howMuchCloserPerTickToNotRampage: 0.5
   rampageCircleRadius: 9
   minRampageAggroToAdd: 30
-  rampageThresholdSeconds: 10
+  rampageThresholdSeconds: 15
   isRampaging: 0
   rampagePercent: 0
+  isInZombieStorage: 0
+  sellValue: 75
+  canRampage: 0
+  canRampageDestroy: 0
+  canRampageClimbWalls: 0
+  isClimbingWall: 0
+  isOnWall: 0
+  canClimbDown: 0
+  climbUpDuration: 2
+  climbDownDuration: 0.5
+  minZombiesAroundToClimb: 6
 --- !u!114 &7315946960774672250
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -191,31 +211,9 @@ MonoBehaviour:
       m_Bits: 4294967295
     useGraphRaycasting: 0
   traversableTags: -1
-  tagPenalties: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  tagPenalties: 00000000e803000040420f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1
---- !u!114 &7315946960774672249
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7315946960774672195}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cb6a34d769a1e4ac7b0b30e433aa443c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  version: 1
-  smoothType: 0
-  subdivisions: 2
-  iterations: 2
-  strength: 0.5
-  uniformLength: 1
-  maxSegmentLength: 0.1
-  bezierTangentLength: 0.4
-  offset: 0.2
-  factor: 0.1
 --- !u!95 &8702750734133715455
 Animator:
   serializedVersion: 3
@@ -250,8 +248,8 @@ MonoBehaviour:
   maxHealth: 100
   curHealth: 100
   healthBarLength: 1
---- !u!58 &7885140201280847689
-CircleCollider2D:
+--- !u!60 &9096001568278885742
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -263,9 +261,21 @@ CircleCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.04, y: -0.15}
-  serializedVersion: 2
-  m_Radius: 0.17
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.74, y: 0.80333334}
+    newSize: {x: 0.52, y: 0.58}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.14794922, y: -0.13079631}
+      - {x: -0.014245987, y: 0.17393053}
+      - {x: 0.15690613, y: -0.124123454}
 --- !u!114 &-4260504730755098326
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -279,7 +289,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 2
-  radiusBackingField: 0.5
+  radiusBackingField: 0.17
   heightBackingField: 2
   centerBackingField: 1
   locked: 0
@@ -293,7 +303,7 @@ MonoBehaviour:
   wallAvoidFalloff: 1
   priority: 0.5
   debug: 0
---- !u!114 &3136390754376629795
+--- !u!114 &6116663251601507596
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -302,24 +312,53 @@ MonoBehaviour:
   m_GameObject: {fileID: 7315946960774672195}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e3b6dace59d77f4b8af61e0e57d5161, type: 3}
+  m_Script: {fileID: 11500000, guid: 41a6c6c2d7b271e4cb88308f5f10bfbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  version: 2
-  radius: 0.16
-  repathRate: 0.5
-  canSearch: 0
-  canMove: 1
   maxSpeed: 1
+  endReachedDistance: 0.04
+  pickNextWaypointDist: 0.04
   enableRotation: 1
-  targetCompatibility: {fileID: 0}
-  maxAcceleration: 1000
-  rotationSpeed: 360
-  slowdownDistance: 0
-  pickNextWaypointDist: 0.1
-  endReachedDistance: 0.5
-  height: 0.16
-  alwaysDrawGizmos: 0
-  slowWhenNotFacingTarget: 0
-  whenCloseToDestination: 0
-  constrainInsideGraph: 1
+  canMove: 1
+  constrainInsideGraph: 0
+--- !u!114 &7499591292181634514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7315946960774672195}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d49409fd39a1d5647b5d964a9747d4b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lightingMaskLayer: 0
+  lightingCollisionLayer: 0
+  maskMode: 0
+  shape:
+    colliderType: 1
+    maskType: 1
+    gameObject: {fileID: 7315946960774672195}
+--- !u!114 &301210100777349799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7315946960774672195}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb6a34d769a1e4ac7b0b30e433aa443c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 1
+  smoothType: 0
+  subdivisions: 2
+  iterations: 10
+  strength: 0.75
+  uniformLength: 1
+  maxSegmentLength: 0.25
+  bezierTangentLength: 0.4
+  offset: 0.2
+  factor: 0.1

@@ -22,6 +22,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public float fetchAmmoSpeed = 3f;
 
         [JsonProperty] public int dailyWage = 1000;
+        [JsonProperty] public int hirePrice = 1000;
 
         [JsonProperty] public float activityUpdateInterval = .5f;
 

@@ -56,5 +56,31 @@ namespace Assets.Scenes.Scripts.Mono
             soldierData.reloadDuration = targetData.reloadDuration;
             soldierData.dailyWage = targetData.dailyWage;
         }
+
+        public int GetSoldierPrice(SoldierWeapon weapon)
+        {
+            GameObject soldier = null;
+
+            switch (weapon)
+            {
+                case SoldierWeapon.Handgun:
+                    soldier = soldierHandgun;
+                    break;
+                case SoldierWeapon.Rifle:
+                    soldier = soldierRifle;
+                    break;
+                case SoldierWeapon.Smg:
+                    soldier = soldierSmg;
+                    break;
+            }
+
+            var soldierData = soldier.GetComponent<Soldier>();
+            return soldierData.hirePrice;
+        }
+
+        public int GetPriceDifference(SoldierWeapon weapon, SoldierWeapon targetWeapon)
+        {
+            return GetSoldierPrice(targetWeapon) - GetSoldierPrice(weapon);
+        }
     }
 }

@@ -249,11 +249,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             {
                 climbProgress += Time.deltaTime;
 
-                //Debug.Log("climbpro " + climbProgress);
-
                 var climbPercent = climbProgress / climbUpDuration;
-
-                //Debug.Log("perc " + climbPercent);
 
                 if (climbPercent > 1.25f) // TODO tohle nefunguje uplne dobre
                 {
@@ -295,12 +291,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 {
                     //TODO lepe zavolat ClimbDown a spustit coroutine jakoze slejza
                     ClimbDown();
-
-                    // nearest is ground
-                    /*SetWalkOnStructure(false);
-                    canClimbDown = false;
-                    isClimbingWall = false;
-                    isOnWall = false;*/
                     break;
                 }
 

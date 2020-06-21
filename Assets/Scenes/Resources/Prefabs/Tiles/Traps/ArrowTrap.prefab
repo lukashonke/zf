@@ -255,6 +255,7 @@ MonoBehaviour:
   isRegistered: 0
   carriedBy: {fileID: 0}
   carriedById: 0
+  tempTarget: {fileID: 0}
   bloodPrefabs: []
   attackTargetId: 0
   moveSpeed: 0
@@ -268,6 +269,7 @@ MonoBehaviour:
   maxSeekPathPeriod: 1.5
   rotationSpeed: 10
   canDealCorpseDamage: 0
+  level: 1
   isMeleeAttacking: 0
   wandering: 0
   primaryCriticalHitChance: 100
@@ -288,6 +290,9 @@ MonoBehaviour:
   maxAmmo: 1
   ammo: 0
   ammoRoundPrice: 1
+  arrowPierceChance: 0
+  arrowPierceMaxCount: 1
+  arrowPierceChanceDecreaseWhenPenetrated: 0
   arrow: {fileID: 8996022978090475691, guid: f3376b9c7dae5ff4c8890e10856d02e6, type: 3}
 --- !u!114 &8537545540527422045
 MonoBehaviour:

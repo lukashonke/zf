@@ -17,13 +17,17 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
     {
         public Entity owner;
 
-        public bool dealtDamage = false;
+        public int dealtDamage = -1;
 
         public float speed;
         public float range;
         public float projectileLifetime;
         public int damage = 10;
         public int damageRandomAdd = 2;
+
+        public int pierceChance = 0;
+        public int pierceMaxCount = 1;
+        public int pierceChanceDecreaseWhenPenetrated = 0;
 
         public bool destroyOnContact = false;
 
@@ -52,7 +56,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
 
         public void OnCollisionOrTriggerEnter(GameObject colliding, bool isTrigger)
         {
-            if (dealtDamage) return;
+            if (dealtDamage >= pierceMaxCount) return;
 
             if (colliding != null)
             {
@@ -99,7 +103,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
                     }
                 }
 
-                dealtDamage = true;
+                dealtDamage ++;
 
                 var ownerCharacter = this.owner as Character;
 
@@ -116,16 +120,30 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
                     ownerCharacter.OnAttack(hitEntity, finalDamage);
                 }
 
-                this.gameObject.transform.parent = hitEntity.transform;    
-                if (destroyOnContact)
+                bool projectileStop = true;
+
+                if (pierceChance > 0)
                 {
-                    this.DeleteMe();                    
+                    if (Utils.ChanceCheck(pierceChance, 1000))
+                    {
+                        projectileStop = false;
+                        pierceChance -= pierceChanceDecreaseWhenPenetrated;
+                    }
                 }
-                else
+
+                if (projectileStop)
                 {
-                    rb.velocity = new Vector2();
-                    Destroy(rb);
-                    Destroy(this.GetComponent<Collider2D>());
+                    this.gameObject.transform.parent = hitEntity.transform;    
+                    if (destroyOnContact)
+                    {
+                        this.DeleteMe();                    
+                    }
+                    else
+                    {
+                        rb.velocity = new Vector2();
+                        Destroy(rb);
+                        Destroy(this.GetComponent<Collider2D>());
+                    }
                 }
             }
         }

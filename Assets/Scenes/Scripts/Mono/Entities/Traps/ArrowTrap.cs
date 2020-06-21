@@ -31,6 +31,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
         [JsonProperty] public int ammoRoundPrice = 1;
 
+        [JsonProperty] public int arrowPierceChance = 0;
+        [JsonProperty] public int arrowPierceMaxCount = 0;
+        [JsonProperty] public int arrowPierceChanceDecreaseWhenPenetrated = 0;
+
         [ES3NonSerializable][JsonIgnore] public GameObject arrow;
 
         public ArrowTrap()
@@ -92,6 +96,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             projectile.team = this.team;
             projectile.owner = this;
 
+            projectile.pierceChance = this.arrowPierceChance;
+            projectile.pierceMaxCount = this.arrowPierceMaxCount;
+            projectile.pierceChanceDecreaseWhenPenetrated = this.arrowPierceChanceDecreaseWhenPenetrated;
+
             Physics2D.IgnoreCollision(arrowCollider, this.GetComponent<Collider2D>());
             if (parentEntity != null)
             {
@@ -140,7 +148,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
-            new AmmoUpgrade(),
+            new AmmoUpgrade(), new HeightStabilisatorUpgrade(), new LargeAmmoUpgrade(), new PiercingArrowsUpgrade()
         };
 
         public override string GetInfoPanelTitle()

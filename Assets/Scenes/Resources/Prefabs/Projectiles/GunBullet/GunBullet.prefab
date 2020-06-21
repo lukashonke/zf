@@ -181,6 +181,8 @@ MonoBehaviour:
   isAlive: 0
   isPlaceholder: 0
   isRegistered: 0
+  carriedBy: {fileID: 0}
+  carriedById: 0
   owner: {fileID: 0}
   dealtDamage: 0
   speed: 30
@@ -188,6 +190,9 @@ MonoBehaviour:
   projectileLifetime: 1
   damage: 10
   damageRandomAdd: 2
+  arrowPierceChance: 0
+  arrowPierceMaxCount: 1
+  arrowPierceChanceDecreaseWhenPenetrated: 0
   destroyOnContact: 1
   ignores: []
 --- !u!61 &-521866968115288612

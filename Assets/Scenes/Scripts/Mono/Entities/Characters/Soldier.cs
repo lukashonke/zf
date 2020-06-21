@@ -12,6 +12,7 @@ using Assets.Scenes.Scripts.Data.Ai.Modules;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Other;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Zombie;
+using Assets.Scenes.Scripts.Data.Upgrades.Soldiers;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Interfaces;
 using Assets.Scenes.Scripts.Mono.Entities.Projectiles;
@@ -422,19 +423,41 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             if (currentWeapon != SoldierHolder.SoldierWeapon.Handgun && GUILayout.Button("Swap to handgun"))
             {
-                ChangeWeapon(SoldierHolder.SoldierWeapon.Handgun);
+                var difference = Gamesystem.Instance.SoldierHolder.GetPriceDifference(currentWeapon,
+                    SoldierHolder.SoldierWeapon.Handgun);
+
+                if (difference <= 0 || Gamesystem.Instance.Status.CanBuy(difference))
+                {
+                    ChangeWeapon(SoldierHolder.SoldierWeapon.Handgun);
+                    Gamesystem.Instance.Status.Buy(difference);
+                }
+                
                 OnContextMenuAction();
             }
 
-            if (currentWeapon != SoldierHolder.SoldierWeapon.Smg && GUILayout.Button("Swap to SMG"))
+            if (currentWeapon != SoldierHolder.SoldierWeapon.Smg && GUILayout.Button($"Swap to SMG $({Gamesystem.Instance.SoldierHolder.GetPriceDifference(currentWeapon, SoldierHolder.SoldierWeapon.Smg)})"))
             {
-                ChangeWeapon(SoldierHolder.SoldierWeapon.Smg);
+                var difference = Gamesystem.Instance.SoldierHolder.GetPriceDifference(currentWeapon,
+                    SoldierHolder.SoldierWeapon.Smg);
+
+                if (difference <= 0 || Gamesystem.Instance.Status.CanBuy(difference))
+                {
+                    ChangeWeapon(SoldierHolder.SoldierWeapon.Smg);
+                    Gamesystem.Instance.Status.Buy(difference);
+                }
                 OnContextMenuAction();
             }
 
-            if (currentWeapon != SoldierHolder.SoldierWeapon.Rifle && GUILayout.Button("Swap to Rifle"))
+            if (currentWeapon != SoldierHolder.SoldierWeapon.Rifle && GUILayout.Button($"Swap to Rifle $({Gamesystem.Instance.SoldierHolder.GetPriceDifference(currentWeapon, SoldierHolder.SoldierWeapon.Rifle)})"))
             {
-                ChangeWeapon(SoldierHolder.SoldierWeapon.Rifle);
+                var difference = Gamesystem.Instance.SoldierHolder.GetPriceDifference(currentWeapon,
+                    SoldierHolder.SoldierWeapon.Rifle);
+
+                if (difference <= 0 || Gamesystem.Instance.Status.CanBuy(difference))
+                {
+                    ChangeWeapon(SoldierHolder.SoldierWeapon.Rifle);
+                    Gamesystem.Instance.Status.Buy(difference);
+                }
                 OnContextMenuAction();
             }
         }
@@ -444,6 +467,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             this.currentWeapon = weapon;
 
             Gamesystem.Instance.SoldierHolder.ApplyWeaponChange(this, weapon);
+
+            magazineAmmo = magazineCapacity;
+            currentAmmoCapacity = totalAmmoCapacity;
         }
 
         public override void Cleanup()
@@ -511,7 +537,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
-            //new CarryTwoDeadUpgrade(), new CarryThreeDeadUpgrade()
+            new AmmoBackpackUpgrade(), new BodyArmorUpgrade(), new CombatTrainingUpgrade(), new ExpertCombatTrainingUpgrade(), new ExpertMindTrainingUpgrade(), new ExpertMeleeTrainingUpgrade(), new FullBodyArmorUpgrade(), new LongerKnivesUpgrade(), new MeleeTrainingUpgrade(), new MindTrainingUpgrade(), new SharperKnivesUpgrade()
         };
     }
 

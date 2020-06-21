@@ -250,7 +250,8 @@ MonoBehaviour:
   fastRetreatChance: 100
   interractionDistance: 0.5
   fetchAmmoSpeed: 3
-  dailyWage: 1000
+  dailyWage: 3000
+  hirePrice: 3000
   activityUpdateInterval: 0.5
   isPausingActivities: 0
   muzzle: {fileID: 3712731638593126599}
@@ -261,7 +262,7 @@ MonoBehaviour:
   visibilityRange: 15
   rotateBeforeFiring: 0
   aggressionReduceInterval: 3
-  meleeAttackInterval: 5
+  meleeAttackInterval: 6
   magazineCapacity: 30
   magazineAmmo: 30
   isReloading: 0

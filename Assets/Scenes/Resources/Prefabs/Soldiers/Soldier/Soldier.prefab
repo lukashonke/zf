@@ -250,7 +250,8 @@ MonoBehaviour:
   fastRetreatChance: 100
   interractionDistance: 0.5
   fetchAmmoSpeed: 3
-  dailyWage: 1000
+  dailyWage: 2000
+  hirePrice: 2000
   activityUpdateInterval: 0.5
   isPausingActivities: 0
   muzzle: {fileID: 3712731638593126599}

@@ -1076,7 +1076,7 @@ namespace Assets.Scenes.Scripts.Mono
                     new BuildMenuItem
                     {
                         label = "Wooden wall",
-                        price = 10,
+                        price = 100,
                         action = Action.Buy,
                         tool = BuildTool.Line,
                         entity = new TiledBuildEntity
@@ -1088,7 +1088,7 @@ namespace Assets.Scenes.Scripts.Mono
                     new BuildMenuItem
                     {
                         label = "Wooden wall room",
-                        price = 10,
+                        price = 100,
                         action = Action.Buy,
                         tool = BuildTool.RectWalls,
                         entity = new TiledBuildEntity
@@ -1100,7 +1100,7 @@ namespace Assets.Scenes.Scripts.Mono
                     new BuildMenuItem
                     {
                         label = "Wooden door",
-                        price = 5,
+                        price = 100,
                         action = Action.Buy,
                         entity = new TiledBuildEntity
                         {
@@ -1202,7 +1202,7 @@ namespace Assets.Scenes.Scripts.Mono
                     new BuildMenuItem
                     {
                         label = "Lamp",
-                        price = 5,
+                        price = 50,
                         priceDaily = 0,
                         action = Action.Buy,
                         entity = new SpawnBuildEntity()
@@ -1213,7 +1213,7 @@ namespace Assets.Scenes.Scripts.Mono
                     new BuildMenuItem
                     {
                         label = "Ammo Box",
-                        price = 10,
+                        price = 50,
                         priceDaily = 0,
                         action = Action.Buy,
                         entity = new SpawnBuildEntity()
@@ -1228,7 +1228,7 @@ namespace Assets.Scenes.Scripts.Mono
                     new BuildMenuItem
                     {
                         label = "Arrow trap",
-                        price = 10000,
+                        price = 2000,
                         action = Action.Buy,
                         entity = new SpawnBuildEntity
                         {
@@ -1239,7 +1239,7 @@ namespace Assets.Scenes.Scripts.Mono
                     new BuildMenuItem
                     {
                         label = "Zombie bait",
-                        price = 100,
+                        price = 500,
                         action = Action.Buy,
                         entity = new SpawnBuildEntity
                         {
@@ -1253,7 +1253,7 @@ namespace Assets.Scenes.Scripts.Mono
                     new BuildMenuItem
                     {
                         label = "Soldier - handgun",
-                        price = 5000,
+                        price = Gamesystem.Instance.SoldierHolder.GetSoldierPrice(SoldierHolder.SoldierWeapon.Handgun),
                         priceDaily = 2000,
                         action = Action.Buy,
                         entity = new SpawnBuildEntity()
@@ -1264,8 +1264,8 @@ namespace Assets.Scenes.Scripts.Mono
                     new BuildMenuItem
                     {
                         label = "Soldier - SMG",
-                        price = 5000,
-                        priceDaily = 2000,
+                        price = Gamesystem.Instance.SoldierHolder.GetSoldierPrice(SoldierHolder.SoldierWeapon.Smg),
+                        priceDaily = 3000,
                         action = Action.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -1276,8 +1276,8 @@ namespace Assets.Scenes.Scripts.Mono
                     new BuildMenuItem
                     {
                         label = "Soldier - rifle",
-                        price = 5000,
-                        priceDaily = 2000,
+                        price = Gamesystem.Instance.SoldierHolder.GetSoldierPrice(SoldierHolder.SoldierWeapon.Rifle),
+                        priceDaily = 3000,
                         action = Action.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -1288,8 +1288,8 @@ namespace Assets.Scenes.Scripts.Mono
                     new BuildMenuItem
                     {
                         label = "Worker",
-                        price = 5000,
-                        priceDaily = 500,
+                        price = 400,
+                        priceDaily = 400,
                         action = Action.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -1299,6 +1299,42 @@ namespace Assets.Scenes.Scripts.Mono
                 }},
                 new BuildMenuCategory { label = "Admin", items = new List<BuildMenuItem>()
                 {
+                    new BuildMenuItem
+                    {
+                        label = "Infected",
+                        price = 0,
+                        priceDaily = 0,
+                        action = Action.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.infectedPrefab,
+                        },
+                        canBuildNearZombies = true
+                    },
+                    new BuildMenuItem
+                    {
+                        label = "Infected Runner",
+                        price = 0,
+                        priceDaily = 0,
+                        action = Action.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.infectedRunnerPrefab,
+                        },
+                        canBuildNearZombies = true
+                    },
+                    new BuildMenuItem
+                    {
+                        label = "Infected Armored",
+                        price = 0,
+                        priceDaily = 0,
+                        action = Action.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.infectedArmoredPrefab,
+                        },
+                        canBuildNearZombies = true
+                    },
                     new BuildMenuItem
                     {
                         label = "Zombie",

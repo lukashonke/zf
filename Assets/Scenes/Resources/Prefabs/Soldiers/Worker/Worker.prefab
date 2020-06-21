@@ -338,7 +338,8 @@ MonoBehaviour:
   fastRetreatChance: 100
   interractionDistance: 0.5
   fetchAmmoSpeed: 5
-  dailyWage: 1000
+  dailyWage: 400
+  hirePrice: 400
   activityUpdateInterval: 0.5
   isPausingActivities: 0
   aiUpdateInterval: 0.5
