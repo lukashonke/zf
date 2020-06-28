@@ -44,6 +44,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public WorkerFocus focus = WorkerFocus.None;
         [JsonProperty] public int maximumCarryDeadBody = 3;
 
+        [JsonProperty] public float carrySlowDown = 0.85f;
+
         public List<Entity> carrying = new List<Entity>();
         [JsonProperty] private List<long> carryingIds;
 
@@ -71,6 +73,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             {
                 carrying.AddRange(carryingIds.Select(Gamesystem.Instance.GetEntityById));
             }
+
+            RecalculateMovementSpeed();
         }
 
         public virtual void Carry(Entity target)
@@ -80,6 +84,18 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 target.SetCarriedBy(this);
                 carrying.Add(target);
             }
+
+            RecalculateMovementSpeed();
+        }
+
+        public override float GetCarryMovementBonus()
+        {
+            if (carrying.Any())
+            {
+                return carrySlowDown;
+            }
+
+            return 1f;
         }
 
         public virtual void Drop(Entity entity, Vector3 position, Room room, bool removePhysics)
@@ -95,19 +111,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
             
             carrying.Remove(entity);
+
+            RecalculateMovementSpeed();
         }
 
         public bool IsLookingForWork()
         {
             return focus != WorkerFocus.None && activities.All(a => a.GetActivityType() != ActivityType.Work);
-        }
-
-        public void StopWork()
-        {
-            foreach (var activity in activities.Where(a => a.GetActivityType() == ActivityType.Work))
-            {
-                activity.Terminate();
-            }
         }
 
         public void StopActivity(Type t)
@@ -340,26 +350,30 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         private bool ForceBringDeadZombie(Zombie zombie)
         {
+            UnpauseActivities();
+
             if (GetActivity(typeof(CarryDeadActivity)) is CarryDeadActivity activity)
             {
                 return activity.ForceSetBodyToCarry(this, zombie);
             }
             else
             {
-                AddActivity(new CarryDeadActivity(this, zombie));
+                SetMainActivity(new CarryDeadActivity(this, zombie));
                 return true;
             }
         }
 
         private bool ForceReloadTrap(Trap trap)
         {
+            UnpauseActivities();
+
             if (GetActivity(typeof(ReloadTrapActivity)) is ReloadTrapActivity activity)
             {
                 return activity.AddTrap(trap, this);
             }
             else
             {
-                AddActivity(new ReloadTrapActivity(trap));
+                SetMainActivity(new ReloadTrapActivity(trap));
                 return true;
             }
         }
@@ -376,6 +390,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                     {
                         if (GetActivity(typeof(CarryDeadActivity)) is CarryDeadActivity activity)
                         {
+                            UnpauseActivities();
                             if (activity.ForceBringDeadBodiesBack(this))
                             {
                                 Message("I'll bring it back");
@@ -399,17 +414,38 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                         return true;
                     }
                 }
-                else if (collider.GetEntity() is Trap trap && trap.isAlive && !trap.assignedWorkers.Any())
+                else if (collider.GetEntity() is Trap trap && trap.isAlive)
                 {
-                    if (ForceReloadTrap(trap))
+                    if (!trap.assignedWorkers.Any() || trap.assignedWorkers.Contains(this))
                     {
-                        Message("I'll reload it");
-                        return true;
+                        if (ForceReloadTrap(trap))
+                        {
+                            Message("I'll reload it");
+                            return true;
+                        }
                     }
                 }
             }
 
+            if (HasWorkActivity())
+            {
+                PauseActivities();
+            }
+
             return false;
+        }
+
+        private void UnpauseActivities()
+        {
+            if (isPausingActivities)
+            {
+                isPausingActivities = false;
+            }
+        }
+
+        private void PauseActivities()
+        {
+            isPausingActivities = true;
         }
 
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
@@ -429,6 +465,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                     OnContextMenuAction();
                 }
             }
+        }
+
+        public override void OnRetreat(bool panic)
+        {
+            base.OnRetreat(panic);
+
+            StopWork();
         }
     }
 }

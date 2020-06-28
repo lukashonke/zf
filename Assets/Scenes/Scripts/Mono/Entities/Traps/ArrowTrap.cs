@@ -6,8 +6,9 @@ using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Data;
 using Assets.Scenes.Scripts.Data.Ai;
 using Assets.Scenes.Scripts.Data.Ai.Modules;
-using Assets.Scenes.Scripts.Data.Ai.Modules.Trap;
+using Assets.Scenes.Scripts.Data.Ai.Modules.Traps;
 using Assets.Scenes.Scripts.Data.Upgrades.ArrowTraps;
+using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Interfaces;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Projectiles;
@@ -55,6 +56,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             Ai = new BaseAi(this, 0f);
             Ai.Modules = new List<AiModule>();
             Ai.Modules.Add(new FireInIntervalModule(fireInterval));
+            Ai.Modules.Add(new TriggerResetModule(fireInterval));
         }
 
         public override void Reload(bool sendMsg)
@@ -165,6 +167,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             sb.AppendLine($"Ammo price: ${ammoRoundPrice}/1");
 
             return sb.ToString();
+        }
+
+        public override Entity GetAttackThisEntity()
+        {
+            return this.parentEntity?.GetEntity() ?? this;
         }
     }
 }

@@ -11,6 +11,12 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono
 {
+    public enum ZombieStatus
+    {
+        Normal,
+        //TODO
+    }
+
     public class Gamestatus : MonoBehaviour
     {
         public static Gamestatus Instance;
@@ -18,6 +24,9 @@ namespace Assets.Scenes.Scripts.Mono
         public int money;
 
         public TextMeshProUGUI moneyText;
+        public TextMeshProUGUI zombieStatusText;
+
+        public int zombieStatus;
 
         public List<Worker> FreeWorkers = new List<Worker>();
 
@@ -28,7 +37,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         public void Start()
         {
-            StartCoroutine(UpdateMoney());
+            StartCoroutine(UpdateStatusTexts());
         }
 
         public bool Buy(int price, bool force=false)
@@ -78,11 +87,14 @@ namespace Assets.Scenes.Scripts.Mono
             return roundsToBuy;
         }
 
-        public IEnumerator UpdateMoney()
+        public IEnumerator UpdateStatusTexts()
         {
             while (true)
             {
                 moneyText.text = $"Cash: {Utils.FormatMoney(money)} $";
+
+                zombieStatusText.text = $"Unknown zombie status";
+
                 yield return new WaitForSeconds(.5f);
             }
         }

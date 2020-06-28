@@ -314,6 +314,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             return this;
         }
 
+        public virtual Entity GetAttackThisEntity()
+        {
+            return this;
+        }
+
         public virtual bool CanGenerateAggressionInOthers()
         {
             return true;

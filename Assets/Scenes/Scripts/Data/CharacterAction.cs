@@ -5,7 +5,6 @@ using System.Text;
 using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using TMPro;
-using UnityEditor.UIElements;
 using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data

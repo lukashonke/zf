@@ -147,11 +147,13 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
                         {
                             //TODO chance ze jen ztuhne a stoji na miste
                             SetStatus(player, characterAi, SoldierStatus.Panic);
+                            player.OnRetreat(true);
                             Gamesystem.Instance.GamespaceCanvas.AddMessage(player.GetPosition(), "PANIC", 1f);
                         }
                         else if(player.status != SoldierStatus.FastRetreat && CalcDoFastRetreat(player, characterAi))
                         {
                             SetStatus(player, characterAi, SoldierStatus.FastRetreat);
+                            player.OnRetreat(false);
                             Gamesystem.Instance.GamespaceCanvas.AddMessage(player.GetPosition(), "retreat!", 1f);
                         }
                     }

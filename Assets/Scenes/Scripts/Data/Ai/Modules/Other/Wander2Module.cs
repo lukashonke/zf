@@ -78,7 +78,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
                 if(character is Mono.Entities.Characters.Zombie zombie && zombie.GetRandomPathAim().HasValue)
                 {
                     rp.aim = zombie.GetRandomPathAim().Value;
-                    rp.aimStrength = 0.5f;
+                    rp.aimStrength = 1f;
                     //rp.spread = Random.Range(1000, 4000);
                 }
                 else

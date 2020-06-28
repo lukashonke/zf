@@ -218,7 +218,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public void RecalculateMovementSpeed()
         {
-            SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementBoost));
+            SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementBoost) * GetCarryMovementBonus());
+        }
+
+        public virtual float GetCarryMovementBonus()
+        {
+            return 1f;
         }
 
         public override void OnKill(Entity target)
@@ -705,18 +710,20 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public void SetAttackTarget(Entity target)
         {
-            if (target == attackTarget) return;
+            target = target?.GetAttackThisEntity();
 
-            if (attackTarget != null)
+            if (target == this.attackTarget) return;
+
+            if (this.attackTarget != null)
             {
-                attackTarget.attackers.Remove(this);
+                this.attackTarget.attackers.Remove(this);
             }
 
-            attackTarget = target;
+            this.attackTarget = target;
 
-            if (attackTarget != null)
+            if (this.attackTarget != null)
             {
-                attackTarget.attackers.Add(this);
+                this.attackTarget.attackers.Add(this);
             }
         }
 

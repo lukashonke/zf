@@ -9,6 +9,7 @@ using Assets.Scenes.Scripts.Data.Ai.Modules;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Interfaces;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
+using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Util;
 using Newtonsoft.Json;
 using UnityEngine;
@@ -25,6 +26,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         protected bool parentInitialized = false;
 
         [ES3NonSerializable][JsonIgnore] public List<Character> assignedWorkers = new List<Character>();
+
+        public bool IsTriggered { get; set; }
+
+        public float triggerAutoResetInterval = .75f;
+        public float nextTriggerResetTime = 0f;
 
         public Trap()
         {
@@ -100,7 +106,19 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             // check if collision was triggered by the child triggerer object
             if (triggerParent != null)
             {
-                IsTriggered = true;
+                if (CanTrigger(collider))
+                {
+                    IsTriggered = true;
+                    nextTriggerResetTime = Time.time + triggerAutoResetInterval;
+                }
+
+                if (collider?.gameObject?.GetEntity() is Structure structure)
+                {
+                    if (!structure.isPlaceholder)
+                    {
+                        Refresh();
+                    }
+                }
             }
         }
 
@@ -111,7 +129,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             // check if collision was triggered by the child triggerer object
             if (triggerParent != null)
             {
-                IsTriggered = false;
+                if (CanTrigger(collider))
+                {
+                    IsTriggered = false;
+                }
             }
         }
 
@@ -122,8 +143,25 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             // check if collision was triggered by the child triggerer object
             if (!IsTriggered && triggerParent != null)
             {
-                IsTriggered = true;
+                if (CanTrigger(collider))
+                { 
+                    IsTriggered = true;
+                    nextTriggerResetTime = Time.time + triggerAutoResetInterval;
+                }
             }
+        }
+
+        private bool CanTrigger(Collider2D collider)
+        {
+            if (collider.gameObject != null && collider.gameObject.GetEntity() is Character character)
+            {
+                if (character.isAlive && !(character is Structure))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         public override void FixedUpdate()
@@ -168,7 +206,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
         public override bool CanGenerateAggressionInOthers()
         {
-            return false;
+            return true;
         }
 
         public override void DeleteMe(bool destroyGameobject=true)
@@ -255,8 +293,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
             return null;
         }
-
-        public bool IsTriggered { get; set; }
 
         public override void DrawContextMenuActions()
         {

@@ -527,5 +527,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             return randomPathAim;
         }
+
+
     }
 }

@@ -327,7 +327,7 @@ MonoBehaviour:
   meleeCriticalHitChance: 500
   meleeCriticalDamageMultiplier: 10
   currentMovementSpeedMultiplier: 1
-  currentMovementBoost: 1
+  currentMovementBoost: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
@@ -350,6 +350,7 @@ MonoBehaviour:
   reloadTrapSpeed: 2
   focus: 0
   maximumCarryDeadBody: 1
+  carrySlowDown: 0.85
   carrying: []
 --- !u!114 &-2783398491626598872
 MonoBehaviour:

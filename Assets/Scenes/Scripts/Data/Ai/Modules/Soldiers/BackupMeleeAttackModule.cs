@@ -19,13 +19,6 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
         {
         }
 
-        public override void OnAttack(Character character, BaseAi characterAi, Entity target, int damage)
-        {
-            base.OnAttack(character, characterAi, target, damage);
-
-            //character.SetMovementAutorotation(true);
-        }
-
         public override void OnUpdate(Character character, BaseAi characterAi)
         {
             var player = (Player) character;

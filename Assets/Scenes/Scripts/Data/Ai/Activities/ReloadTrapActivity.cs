@@ -32,9 +32,12 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
         {
             var worker = (Worker) character;
 
-            if (t != null && t.isAlive && !assignedTraps.Contains(t))
+            if (t != null && t.isAlive)
             {
-                assignedTraps.Add(t);
+                if (!assignedTraps.Contains(t))
+                {
+                    assignedTraps.Add(t);
+                }
 
                 return true;
             }
@@ -88,6 +91,10 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                 return SUCCESS;
             }
 
+            var worker = (Worker) character;
+
+            //TODO musi projit alespon k jedny pasti
+
             if (currentLoadingTrap != null && !currentLoadingTrap.isAlive)
             {
                 currentLoadingTrap.assignedWorkers.Remove(character);
@@ -104,11 +111,22 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
             // check if no trap needs loading - wait for next update
             if (this.assignedTraps.Where(t => t.isAlive).All(t => !t.CanReload()))
             {
+                var closest = this.assignedTraps.Where(t => t.isAlive)
+                    .Select(t => t.GetWorkerAccessPointWorldPos())
+                    .Where(t => t.HasValue).Select(t => t.Value)
+                    .Where(t => Utils.PathExists(worker.GetPosition(), t))
+                    .OrderBy(t => Utils.Dist(worker.GetPosition(), t))
+                    .ToArray();
+
+                if (closest.Any())
+                {
+                    worker.SetMoveTarget(() => closest.First(), false, null, () => PathNotAccessibleAction(character), true);
+                }
+
                 currentLoadingTrap = null;
                 return SUCCESS;
             }
 
-            var worker = (Worker) character;
             if (currentLoadingTrap == null)
             {
                 currentLoadingTrap = this.assignedTraps.Where(t => t.isAlive && t.CanReload()).Where(t => !roundLoadedTraps.Contains(t)).OrderBy(t => Utils.Dist(t.GetPosition(), worker.GetPosition()))

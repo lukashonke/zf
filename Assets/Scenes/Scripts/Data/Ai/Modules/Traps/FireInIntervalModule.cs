@@ -4,7 +4,7 @@ using Assets.Scenes.Scripts.Interfaces;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using UnityEngine;
 
-namespace Assets.Scenes.Scripts.Data.Ai.Modules.Trap
+namespace Assets.Scenes.Scripts.Data.Ai.Modules.Traps
 {
     public class FireInIntervalModule : AiModule
     {

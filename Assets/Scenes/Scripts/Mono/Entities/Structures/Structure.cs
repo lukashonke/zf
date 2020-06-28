@@ -60,6 +60,24 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
                 }
 
                 UpdatePathfindingGraph(GetPathfindingBounds(), false);
+
+                RefreshTrapTriggers();
+            }
+        }
+
+        private void RefreshTrapTriggers()
+        {
+            var objectsAtPos = Utils.GetObjectsAtPosition(GetPosition(), 1f);
+            foreach (Collider2D po in objectsAtPos)
+            {
+                if (po.gameObject != null)
+                {
+                    var trigger = po.gameObject.GetComponent<TriggerParent>();
+                    if (trigger != null)
+                    {
+                        trigger.RefreshScale();
+                    }
+                }
             }
         }
 
@@ -147,6 +165,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             //AstarPath.active.UpdateGraphs(bounds, 0.25f);
 
             UpdatePathfindingGraph(bounds, true);
+
+            RefreshTrapTriggers();
         }
 
         public void AddChildObject(Entity obj)

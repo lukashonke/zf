@@ -37,6 +37,20 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             //InvokeRepeating("Cleanup", 3, 3);
         }
 
+        public void StopWork()
+        {
+            foreach (var activity in activities.Where(a => a.GetActivityType() == ActivityType.Work))
+            {
+                activity.Terminate();
+            }
+        }
+
+        public void SetMainActivity(Activity a)
+        {
+            StopWork();
+            ((PlayerAi)this.Ai).AddActivity(this, a);
+        }
+
         public void AddActivity(Activity a)
         {
             ((PlayerAi)this.Ai).AddActivity(this, a);
@@ -57,6 +71,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public bool HasCombatActivity()
         {
             return this.activities.Any(a => a.GetActivityType() == ActivityType.Combat);
+        }
+
+        public bool HasWorkActivity()
+        {
+            return this.activities.Any(a => a.GetActivityType() == ActivityType.Work);
         }
 
         public override void OnCollisionEnter2D(Collision2D collision)
@@ -217,6 +236,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public virtual void PayDailyWage()
         {
             Gamestatus.Instance.Buy(dailyWage);
+        }
+
+        public virtual void OnRetreat(bool panic)
+        {
+
         }
     }
 }

@@ -60,13 +60,6 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombies
             }
         }
 
-        public override void OnAttack(Character character, BaseAi characterAi, Entity target, int damage)
-        {
-            base.OnAttack(character, characterAi, target, damage);
-
-            //TODO call this from AI
-        }
-
         public override void OnKill(Character character, BaseAi characterAi, Entity target)
         {
             base.OnKill(character, characterAi, target);
