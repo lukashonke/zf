@@ -13,7 +13,9 @@ namespace Assets.Scenes.Scripts.Interfaces
     public interface ICanFire
     {
         void Fire(Vector3 target);
+        void Fire(GameObject target);
 
         bool CanFire(Vector3 target);
+        bool CanFire(GameObject target);
     }
 }

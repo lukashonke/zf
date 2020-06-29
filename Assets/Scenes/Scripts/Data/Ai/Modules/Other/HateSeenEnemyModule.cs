@@ -35,6 +35,8 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
         {
             var collliders = Physics2D.OverlapCircleAll(character.GetPosition(), visibilityRange);
 
+            int visibleEnemies = 0;
+
             foreach (Collider2D colllider in collliders)
             {
                 if (colllider.gameObject == null)
@@ -59,6 +61,8 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
                     continue;
                 }
 
+                visibleEnemies++;
+
                 characterAi.AddAggression(targetEntity, aggressionAddPerTick, firstAggressionAddPerTick);
 
                 if (breakRampageModule && character is Mono.Entities.Characters.Zombie zombie)
@@ -66,6 +70,8 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
                     zombie.ResetRampage();
                 }
             }
+
+            character.visibleZombies = visibleEnemies;
         }
     }
 }

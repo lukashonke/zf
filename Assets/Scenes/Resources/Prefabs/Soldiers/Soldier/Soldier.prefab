@@ -213,13 +213,15 @@ MonoBehaviour:
   maxHp: 30
   corpseHp: 50
   isAlive: 0
+  size: 1
   isPlaceholder: 0
   isRegistered: 0
   carriedBy: {fileID: 0}
   carriedById: 0
-  tempTarget: {fileID: 0}
+  forceWalkToTarget: {fileID: 0}
   bloodPrefabs: []
   attackTargetId: 0
+  attackTargetDistance: 0
   moveSpeed: 1
   deadBodySlowOthersMul: 0.5
   primaryAttackDistance: 10
@@ -243,6 +245,7 @@ MonoBehaviour:
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
+  visibleZombies: 0
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
   status: 0
@@ -267,13 +270,9 @@ MonoBehaviour:
   magazineAmmo: 10
   isReloading: 0
   shootDamage: 10
-  totalAmmoCapacity: 100
-  currentAmmoCapacity: 100
-  maxShootDistance: 10
-  baseAccuracy: 500
-  baseCriticalRate: 50
-  accuracyGainPerDistUnitCloser: 40
-  critRateGainPerDistUnitCloser: 50
+  totalAmmoCapacity: 10000
+  currentAmmoCapacity: 10000
+  maxShootDistance: 15
   maxAngleToShoot: 8
   isHoldingFire: 0
   ammoRoundPrice: 1
@@ -284,6 +283,102 @@ MonoBehaviour:
   guardTarget: {x: 0, y: 0, z: 0}
   shootEmitNoiseDistance: 20
   shootEmitNoiseAggro: 10
+  aimDifficultyCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.31830713
+      value: 0.13653205
+      inSlope: 0.6507586
+      outSlope: 0.6507586
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.9971924
+      value: 0.912735
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  aimEffectivityReductionPerRange:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1.0000331
+      value: 0.25000167
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  burstFireAimReductionPerRange:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.9951782
+      value: 0.35333252
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  aimStrengthPerSecond: 250
+  critRatePerSecond: 225
+  maxAimStrength: 800
+  maxCritRate: 800
+  minAccuracy: 50
+  minCritRate: 10
+  forcedFireMode: 3
+  currentFireMode: 0
+  semiautoFireRounds: 3
+  semiautoRoundReduceAimEffectivity: 100
+  distanceToSwapBurstFire: 0
+  distanceToSwapFullAuto: -1
+  canFullAutoFire: 0
+  canBurstFire: 0
+  aimingMovementSpeedPenalty: 0.8
 --- !u!114 &7742578782498104350
 MonoBehaviour:
   m_ObjectHideFlags: 0

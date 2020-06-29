@@ -79,7 +79,7 @@ namespace Assets.Scenes.Scripts.Util
 
         public static bool ChanceCheck(int chancePercent, int maxChance=100)
         {
-            if (chancePercent == maxChance) return true;
+            if (chancePercent >= maxChance) return true;
             if (chancePercent <= 0) return false;
             return Random.Range(0, maxChance) < chancePercent;
         }
@@ -318,6 +318,11 @@ namespace Assets.Scenes.Scripts.Util
             if (sr != null) sr.color = new Color(sr.color.r, sr.color.g, sr.color.b, .5f);
 
             return newPlaceholder;
+        }
+
+        public static int GetAimDifficulty(AnimationCurve aimingCurve, float distance, float maxDistance, float targetSize)
+        {
+            return (int) ((aimingCurve.Evaluate(distance/maxDistance)) * 1000 / targetSize);
         }
     }
 }

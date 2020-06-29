@@ -16,6 +16,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
     public class Projectile : Entity
     {
         public Entity owner;
+        public GameObject originalTarget;
+        public bool isMiss;
+
+        public int aimDifficulty;
+        public int aimStrength;
+        public float aimDuration;
+        public float targetRange;
+        public int critRate;
 
         public int dealtDamage = -1;
 
@@ -28,6 +36,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
         public int pierceChance = 0;
         public int pierceMaxCount = 1;
         public int pierceChanceDecreaseWhenPenetrated = 0;
+        public int piercedCount = 0;
 
         public bool destroyOnContact = false;
 
@@ -71,6 +80,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
                     return;
                 }
 
+                if (isMiss && colliding == originalTarget)
+                {
+                    return;
+                }
+
                 if (hitEntity is Structure && hitEntity.IsFriendly(this))
                 {
                     this.gameObject.transform.parent = hitEntity.transform;    
@@ -109,7 +123,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
 
                 if (ownerCharacter != null)
                 {
-                    ownerCharacter.CalculateCritical(ref damage, AttackType.Ranged, hitEntity);
+                    ownerCharacter.CalculateCritical(this, ref damage, AttackType.Ranged, hitEntity);
                 }
 
                 var finalDamage = damage + Random.Range(-damageRandomAdd, damageRandomAdd);
@@ -128,6 +142,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
                     {
                         projectileStop = false;
                         pierceChance -= pierceChanceDecreaseWhenPenetrated;
+                        piercedCount++;
                     }
                 }
 

@@ -33,6 +33,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
     [JsonObject(MemberSerialization.OptIn)]
     public class Worker : Player
     {
+        [Space(10f)]
+        [Header("Worker settings")]
+
         [JsonProperty] public float aiUpdateInterval = 0.5f;
         [JsonProperty] public float visibilityRange = 15f;
         [JsonProperty] public float aggressionReduceInterval = 2f;

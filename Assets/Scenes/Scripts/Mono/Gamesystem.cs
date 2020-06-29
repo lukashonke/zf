@@ -41,6 +41,7 @@ namespace Assets.Scenes.Scripts.Mono
         public GameObject soldierPrefab;
         public GameObject soldierSmgPrefab;
         public GameObject soldierRiflePrefab;
+        public GameObject soldierCrossbowPrefab;
         public GameObject workerPrefab;
         public GameObject zombieBaitPrefab;
         public GameObject infectedPrefab;
@@ -431,7 +432,12 @@ namespace Assets.Scenes.Scripts.Mono
 
         private Dictionary<GridNode, GameObject> pathBlockedPrefabs = new Dictionary<GridNode, GameObject>();
 
-        public void OnPathfindingDeadBodyUpdate(GridNode node, Vector3 position, int prevCount, int newCount)
+        public class DeadBodyPile
+        {
+            //TODO
+        }
+
+        public void RegisterDeadBody(GridNode node, Vector3 position, int prevCount, int newCount, bool register)
         {
             if (prevCount <= GridNode.maxDeadBodyCount && newCount > GridNode.maxDeadBodyCount)
             {

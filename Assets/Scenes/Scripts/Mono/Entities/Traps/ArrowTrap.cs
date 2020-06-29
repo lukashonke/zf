@@ -117,9 +117,19 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             nextFireTime = Time.time + fireInterval;
         }
 
+        public void Fire(GameObject target)
+        {
+            throw new NotImplementedException();
+        }
+
         public bool CanFire(Vector3 target)
         {
             return IsTriggered && ammo > 0 && Time.time > nextFireTime;
+        }
+
+        public bool CanFire(GameObject target)
+        {
+            throw new NotImplementedException();
         }
 
         public override void DrawContextMenuActions()

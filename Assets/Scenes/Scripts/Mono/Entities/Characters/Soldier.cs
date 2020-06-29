@@ -31,9 +31,20 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         Patrol
     }
 
+    public enum FireMode
+    {
+        Single,
+        Burst,
+        FullAuto,
+        AI
+    }
+
     [JsonObject(MemberSerialization.OptIn)]
     public class Soldier : Player, ICanFire, ICanAutoFire
     {
+        [Space(10f)]
+        [Header("Soldier settings")]
+
         public GameObject muzzle;
         public ParticleSystem shootEffect;
 
@@ -54,14 +65,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         /// TODO do settings
         /// </summary>
         [JsonProperty] public int shootDamage = 10;
-        [JsonProperty] public int totalAmmoCapacity = 50; // TODO ammo capacity + replenish
+        [JsonProperty] public int totalAmmoCapacity = 50;
         [JsonProperty] public int currentAmmoCapacity = 50;
         [JsonProperty] public float maxShootDistance = 10f;
 
-        [JsonProperty] public int baseAccuracy = 500; // accuracy at max range
-        [JsonProperty] public int baseCriticalRate = 50; // crit rate at max range
-        [JsonProperty] public int accuracyGainPerDistUnitCloser = 50;
-        [JsonProperty] public int critRateGainPerDistUnitCloser = 50;
         [JsonProperty] public float maxAngleToShoot = 8f;
         [JsonProperty] public bool isHoldingFire = false;
 
@@ -79,8 +86,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public int shootEmitNoiseDistance = 20;
         [JsonProperty] public int shootEmitNoiseAggro = 10;
 
-        protected Func<Vector3?> autoShootTarget = null;
-        protected float nextShoottime = 0;
+        protected Func<GameObject> autoShootTarget = null;
+        protected float nextMinShootTime = 0;
+
+        public AnimationCurve aimDifficultyCurve;
 
         public Soldier()
         {
@@ -107,7 +116,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             //Ai.Modules.Add(new AttackMostHatedModule(aiUpdateInterval));
             Ai.Modules.Add(new AttackClosestModule(aiUpdateInterval, true, () => true));
             //Ai.Modules.Add(new FireAttackModule(aiUpdateInterval, shootInterval, maxShootDistance));
-            Ai.Modules.Add(new AutoFireAttackModule(aiUpdateInterval, maxShootDistance));
+            Ai.Modules.Add(new AimedFireAttackModule(aiUpdateInterval, maxShootDistance));
             Ai.Modules.Add(new KeepRotationAtAttackTargetModule(aiUpdateInterval));
             Ai.Modules.Add(new ReloadWhenIdleModule(aiUpdateInterval));
             //Ai.Modules.Add(new KeepDistanceFromAttackTargetModule(aiUpdateInterval));
@@ -124,104 +133,206 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             base.FixedUpdate();
         }
 
+        private bool aimingStarted;
+        private float aimingStartedTime;
+        private float aimDuration;
+        
+
+        [Space(10f)]
+        [Header("Shooting settings")]
+
+        public AnimationCurve aimEffectivityReductionPerRange;
+        public AnimationCurve burstFireAimReductionPerRange;
+
+        // jsons
+        public int aimStrengthPerSecond = 250;
+        public int critRatePerSecond = 225;
+        public int maxAimStrength = 800;
+        public int maxCritRate = 800;
+        public int minAccuracy = 50;
+        public int minCritRate = 10;
+
+        public FireMode forcedFireMode = FireMode.AI;
+        public FireMode currentFireMode;
+        public int semiautoFireRounds = 3;
+        public int semiautoRoundReduceAimEffectivity = 100;
+
+        public float distanceToSwapBurstFire = -1;
+        public float distanceToSwapFullAuto = -1;
+
+        public bool canFullAutoFire;
+        public bool canBurstFire;
+
+        private bool semiautoStarted;
+        private int semiautoRoundsLeft = 0;
+        private float nextFireModeCheck = 0;
+        private float fireModeCheckInterval = .5f;
+
+        public float aimingMovementSpeedPenalty = 0.8f;
+
+        private void UpdateAimParameters()
+        {
+            // TODO update aimDuration, etc
+        }
+
+        private float burstFireStarted;
+
         // Update is called once per frame
         public override void Update()
         {
             base.Update();
 
-            if (autoShootTarget != null && !isCurrentlyMeleeAttacking)
+            if (magazineAmmo <= 0 && !isReloading)
             {
-                if (Time.time > nextShoottime)
+                DoReload();
+            }
+
+            if (autoShootTarget != null && !isCurrentlyMeleeAttacking && attackTargetDistance < maxShootDistance)
+            {
+                //TODO update based on stress level and nearby enemies
+
+                var target = autoShootTarget();
+                if (target != null)
                 {
-                    var target = autoShootTarget();
-                    if (target.HasValue)
+                    UpdateAimParameters();
+
+                    float dist = -1;
+
+                    if (!aimingStarted 
+                        && currentFireMode != FireMode.FullAuto
+                        && !semiautoStarted) // full auto doesnt aim
                     {
-                        if (CanFire(target.Value))
+                        aimingStarted = true;
+                        aimingStartedTime = Time.time;
+
+                        var targetEntity = target.GetEntity();
+                        float targetSize = 1f;
+
+                        if (targetEntity != null)
                         {
-                            nextShoottime = Time.time + shootInterval;
-                            Fire(target.Value);
+                            targetSize = targetEntity.size;
                         }
+
+                        dist = Utils.DistSqr(GetPosition(), targetEntity != null ? targetEntity.GetPosition() : target.transform.position);
+
+                        int requiredAimStrength = Utils.GetAimDifficulty(aimDifficultyCurve, dist, maxShootDistance, targetSize) - minAccuracy;
+
+                        aimDuration = ((Math.Min(requiredAimStrength, maxAimStrength)) / (float)aimStrengthPerSecond);
+                        Debug.Log($"{currentWeapon.ToString()} aim duration " + aimDuration);
                     }
+
+                    if (nextFireModeCheck < Time.time)
+                    {
+                        if (forcedFireMode == FireMode.AI)
+                        {
+                            if (dist < 0)
+                            {
+                                var targetEntity = target.GetEntity();
+                                dist = Utils.DistSqr(GetPosition(), targetEntity != null ? targetEntity.GetPosition() : target.transform.position);
+                            }
+
+                            if (canFullAutoFire && dist < distanceToSwapFullAuto)
+                            {
+                                this.currentFireMode = FireMode.FullAuto;
+                            }
+                            else if (canBurstFire && dist < distanceToSwapBurstFire)
+                            {
+                                this.currentFireMode = FireMode.Burst;
+                            }
+                            else
+                            {
+                                this.currentFireMode = FireMode.Single;
+                            }
+                        }
+                        else
+                        {
+                            this.currentFireMode = this.forcedFireMode;
+                        }
+
+                        nextFireModeCheck = Time.time + fireModeCheckInterval;
+                    }
+
+                    if (currentFireMode == FireMode.FullAuto  // full auto doesnt aim
+                        || (aimingStarted && aimingStartedTime + aimDuration < Time.time)
+                        || (semiautoStarted && semiautoRoundsLeft > 0)) // aimed long enought
+                    {
+                        if (CanFire(target) && nextMinShootTime < Time.time)
+                        {
+                            if (currentFireMode == FireMode.Burst && !semiautoStarted)
+                            {
+                                semiautoStarted = true;
+                                semiautoRoundsLeft = semiautoFireRounds;
+                                burstFireStarted = Time.time;
+                            }
+
+                            nextMinShootTime = Time.time + shootInterval;
+                            Fire(target);
+
+                            if (--semiautoRoundsLeft <= 0)
+                            {
+                                semiautoStarted = false;
+                            }
+
+                            aimingStarted = false; // reset aiming
+                            //aimingStartedTime = Time.time;
+
+                            Debug.Log($"{currentWeapon.ToString()} ==============");
+                        }
+                    } 
                 }
             }
+
+            if (attackTarget == null)
+            {
+                aimingStarted = false;
+            }
+
+            RecalculateMovementSpeed();
         }
 
-        public override bool CalculateCritical(ref int damage, AttackType type, Entity hitEntity)
+        public override void RecalculateMovementSpeed()
         {
-            if (type == AttackType.Ranged)
+            SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementBoost) * GetCarryMovementBonus() * (aimingStarted ? aimingMovementSpeedPenalty : 1f));
+        }
+
+        public override bool CalculateCritical(Projectile projectile, ref int damage, AttackType type, Entity hitEntity)
+        {
+            //TODO crit jen u prvního, u dalsich mnohem nizsi sance
+
+            if (projectile != null)
             {
-                var distance = Utils.DistSqr(this.GetPosition(), hitEntity.GetPosition());
-
-                var critChance = this.baseCriticalRate + (int)Math.Round((maxShootDistance - distance) * critRateGainPerDistUnitCloser);
-
-                //Debug.Log($"crit rate: {critChance}");
-
-                bool crit = Utils.ChanceCheck(critChance, 1000);
+                bool crit = Utils.ChanceCheck(projectile.critRate / ((projectile.piercedCount+1)*2), projectile.aimDifficulty);
                 if (crit)
                 {
                     if(type == AttackType.Ranged) damage = (int) Math.Round(damage * primaryCriticalDamageMultiplier);
 
                     Gamesystem.Instance.GamespaceCanvas.AddMessage(hitEntity.GetPosition(), "Critical!", 1f);
                 }
-                /*else
-                {
-                    Gamesystem.Instance.GamespaceCanvas.AddMessage(hitEntity.GetPosition(), $"HIT", 1f);
-                }*/
 
                 return crit;
             }
             else
             {
-                return base.CalculateCritical(ref damage, type, hitEntity);
+                return base.CalculateCritical(projectile, ref damage, type, hitEntity);
             }
         }
 
-        public bool CalculateIsMiss(float distance)
+        public void Fire(GameObject targetGo)
         {
-            var hitChance = this.baseAccuracy + (int)((maxShootDistance - distance) * accuracyGainPerDistUnitCloser);
-
-            hitChance = Math.Min(1000, hitChance);
-
-            //Debug.Log($"hit chance {hitChance}");
-
-            return !Utils.ChanceCheck(hitChance, 1000);
-        }
-
-        public override void Resupply()
-        {
-            base.Resupply();
-
-            var boughtRounds = Gamesystem.Instance.Status.BuyRounds(ammoRoundPrice, totalAmmoCapacity, out int price);
-
-            if (boughtRounds > 0)
-            {
-                magazineAmmo = Math.Min(boughtRounds, magazineCapacity);
-                currentAmmoCapacity = Math.Max(0, boughtRounds - magazineAmmo);
-
-                Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), $"bought ammo for ${price}", 1f);
-            }
-            else
-            {
-                Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), $"we dont have money for ammo!", 1f);
-            }
-        }
-
-        public void Fire(Vector3 target)
-        {
-            if (magazineAmmo > 0)
+            if (targetGo != null)
             {
                 var position = this.muzzle.transform.position;
 
-                var dist = Utils.DistSqr(this.GetPosition(), target);
+                var targetEntity = targetGo.GetEntity();
+                var targetPosition = targetEntity.GetPosition();
+
+                var dist = Utils.DistSqr(this.GetPosition(), targetPosition);
 
                 var bulletInstance = Gamesystem.CreateObject(this.projectile, this.muzzle.transform.position, this.transform.rotation, false);
 
-                //var newRotation = Utils.Utils.GetRotationToTarget(this.GetPosition(), target);
-                //this.SetRotation(newRotation);
-
                 if (rotateBeforeFiring)
                 {
-                    Quaternion newRotation = Quaternion.LookRotation(position - target, Vector3.forward);
+                    Quaternion newRotation = Quaternion.LookRotation(position - targetPosition, Vector3.forward);
                     newRotation.x = 0;
                     newRotation.y = 0;
 
@@ -242,10 +353,65 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                     Physics2D.IgnoreCollision(bulletCollider, this.parentEntity.GetComponent<Collider2D>());
                 }
 
-                bool doMiss = CalculateIsMiss(dist);
+                int aimDifficulty = Utils.GetAimDifficulty(aimDifficultyCurve, dist, maxShootDistance, targetEntity.size); // how difficult to hit target - 100 = range 1; 1000 = range 10
+                var reduction = (1 - aimEffectivityReductionPerRange.Evaluate(dist / maxShootDistance));
+
+                int finalAimingStrength = 0;
+                int finalCritRate = 0;
+                if (this.currentFireMode == FireMode.Single)
+                {
+                    int aimingStrength = (int) Math.Round((Time.time - aimingStartedTime) * (aimStrengthPerSecond));
+
+                    finalAimingStrength = (int) (Math.Min(this.minAccuracy + aimingStrength, aimDifficulty) * reduction);
+                    finalCritRate = (int) (Math.Min(Math.Round((Time.time - aimingStartedTime) * (critRatePerSecond)) + this.minCritRate, aimDifficulty) * reduction);
+                }
+                else if (this.currentFireMode == FireMode.Burst)
+                {
+                    int semiautoRoundIndex = semiautoFireRounds - semiautoRoundsLeft;
+                    int aimingStrength = (int) Math.Round((burstFireStarted - aimingStartedTime) * (aimStrengthPerSecond));
+
+                    finalAimingStrength = (int) (Math.Min(this.minAccuracy + aimingStrength, aimDifficulty) * reduction);
+                    finalCritRate = (int) (Math.Min(Math.Round((burstFireStarted - aimingStartedTime) * (critRatePerSecond)) + this.minCritRate, aimDifficulty) * reduction);
+
+                    if (semiautoRoundIndex > 0)
+                    {
+                        var burstFireReduction = 1 - semiautoRoundIndex * burstFireAimReductionPerRange.Evaluate(dist / maxShootDistance);
+
+                        Debug.Log($"{currentWeapon.ToString()} burst reduction " + burstFireReduction);
+
+                        finalAimingStrength = (int) (finalAimingStrength * burstFireReduction);
+                        finalCritRate = (int) (finalCritRate * burstFireReduction);
+                    }
+                }
+                else if (this.currentFireMode == FireMode.FullAuto)
+                {
+                    int aimingStrength = 0;
+
+                    finalAimingStrength = (int) ((this.minAccuracy + aimingStrength) * reduction);
+                    finalCritRate = (int) (this.minCritRate * reduction);
+                }
+
+                finalCritRate = Math.Min(maxCritRate, finalCritRate);
+
+                Debug.Log($"{currentWeapon.ToString()} aim strength: {finalAimingStrength} / {aimDifficulty} - reduced {reduction} %");
+                Debug.Log($"{currentWeapon.ToString()} crit rate: {finalCritRate} / {aimDifficulty} - reduction {reduction} %");
+
+                Message($"{(int)(finalAimingStrength/(float)aimDifficulty*100)}% (crit {(int)(finalCritRate/(float)aimDifficulty*100)}%)");
+
+                bool doMiss = !Utils.ChanceCheck(finalAimingStrength, aimDifficulty);
                 var missDegrees = doMiss 
-                    ? (Random.Range(5, 10) * (Utils.RandomBoolean() ? -1 : 1)) 
+                    ? (Random.Range(2, 7) * (Utils.RandomBoolean() ? -1 : 1)) 
                     : Random.Range(-1, 1);
+
+                projectile.isMiss = doMiss;
+                projectile.originalTarget = targetGo;
+
+                projectile.aimDifficulty = aimDifficulty;
+                projectile.aimStrength = finalAimingStrength;
+                projectile.targetRange = dist;
+                projectile.critRate = finalCritRate;
+
+                //TODO crit rate set here
 
                 /*if(doMiss)
                     Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), $"MISS", 1f);
@@ -256,9 +422,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 //Debug.Log($"miss: {doMiss}");
                 //Debug.DrawRay(position, heading * 10f, Color.green, 1f);
 
-                var heading = Quaternion.Euler(new Vector3(0, 0, missDegrees)) * (target - position).normalized;
-
-
+                var heading = Quaternion.Euler(new Vector3(0, 0, missDegrees)) * (targetPosition - position).normalized;
                 rb.velocity = heading * projectile.speed;
 
                 if (shootEffect != null)
@@ -267,15 +431,28 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 }
 
                 magazineAmmo--;
-
                 EmitSound(this.shootEmitNoiseDistance, this.shootEmitNoiseAggro);
+
+                animator?.SetTrigger("Shoot");
+            }
+        }
+
+        public override void Resupply()
+        {
+            base.Resupply();
+
+            var boughtRounds = Gamesystem.Instance.Status.BuyRounds(ammoRoundPrice, totalAmmoCapacity, out int price);
+
+            if (boughtRounds > 0)
+            {
+                magazineAmmo = Math.Min(boughtRounds, magazineCapacity);
+                currentAmmoCapacity = Math.Max(0, boughtRounds - magazineAmmo);
+
+                Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), $"bought ammo for ${price}", 1f);
             }
             else
             {
-                if (!isReloading)
-                {
-                    DoReload();
-                }
+                Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), $"we dont have money for ammo!", 1f);
             }
         }
 
@@ -298,7 +475,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             StartCoroutine(Reload());
         }
 
-        public bool CanFire(Vector3 target)
+        public bool CanFire(GameObject target)
         {
             if (isHoldingFire)
             {
@@ -312,7 +489,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 angleToAttackTarget = Utils.AngleToTarget(this.transform.rotation, GetPosition(), attackTarget.GetPosition());
             }
 
-            return !isReloading && status != SoldierStatus.Panic && status != SoldierStatus.FastRetreat && Math.Abs(angleToAttackTarget) < maxAngleToShoot;
+            //TODO nový panic - bude random strilet
+
+            return magazineAmmo > 0 && !isReloading && status != SoldierStatus.Panic && status != SoldierStatus.FastRetreat && Math.Abs(angleToAttackTarget) < maxAngleToShoot;
         }
 
         private IEnumerator Reload()
@@ -353,8 +532,66 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 onClick = OnHoldFire,
                 getText = (ch) => (((Soldier)ch).isHoldingFire ? "Resume fire" : "Hold fire"),
                 getValue = (ch) => (((Soldier)ch).isHoldingFire ? 1 : 0),
+            },
+            new CharacterAction
+            {
+                defaultLabel = "Fire mode",
+                onClick = OnFireModeChange,
+                getText = GetFireModeText,
+                getValue = GetFireModeValue,
             }
         };
+
+        private static void OnFireModeChange(List<Character> arg1, int arg2)
+        {
+            var fireMode = (FireMode) arg2;
+
+            foreach (Soldier soldier in arg1.Where(o => o is Soldier))
+            {
+                soldier.forcedFireMode = fireMode;
+
+                Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "OK", 1f);
+            }
+        }
+
+        private static FireMode GetNextFireMode(Soldier soldier)
+        {
+            List<FireMode> fireModes = new List<FireMode>();
+            fireModes.Add(FireMode.AI);
+            fireModes.Add(FireMode.Single);
+            if(soldier.canBurstFire) fireModes.Add(FireMode.Burst);
+            if(soldier.canFullAutoFire) fireModes.Add(FireMode.FullAuto);
+
+            var index = fireModes.IndexOf(soldier.forcedFireMode);
+
+            FireMode selected;
+            if (index + 1 >= fireModes.Count)
+            {
+                selected = fireModes[0];
+            }
+            else
+            {
+                selected = fireModes[index + 1];
+            }
+
+            return selected;
+        }
+
+        private static int GetFireModeValue(Character arg)
+        {
+            var soldier = (Soldier) arg;
+
+            var selected = GetNextFireMode(soldier);
+
+            return (int) selected;
+        }
+
+        private static string GetFireModeText(Character arg)
+        {
+            var soldier = (Soldier) arg;
+
+            return $"Fire mode: {soldier.forcedFireMode.ToString()}";
+        }
 
         public static List<CharacterAction> GetActions()
         {
@@ -401,7 +638,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
-        public void SetAutoShootTarget(Func<Vector3?> target)
+        public void SetAutoShootTarget(Func<GameObject> target)
         {
             this.autoShootTarget = target;
         }
@@ -475,6 +712,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public override void Cleanup()
         {
 
+        }
+
+        public void Fire(Vector3 target)
+        {
+            throw new NotImplementedException();
+        }
+
+        public bool CanFire(Vector3 target)
+        {
+            throw new NotImplementedException();
         }
 
         public override string GetInfoPanelTitle()

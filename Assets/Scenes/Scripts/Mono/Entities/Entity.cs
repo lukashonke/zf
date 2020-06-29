@@ -18,7 +18,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Entity : MonoBehaviour
     {
-        [JsonProperty] public int prefabId;
+        [JsonProperty][HideInInspector] public int prefabId;
 
         protected long entityId = 0;
 
@@ -27,22 +27,24 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         protected Collider2D collider;
         protected Healthbar healthbar;
 
+        [Header("Entity settings")]
         [JsonProperty] public Team team;
         [JsonProperty] public int hp;
         [JsonProperty] public int maxHp;
-        [JsonProperty] public int corpseHp = 50;
-        [JsonProperty] public bool isAlive;
+        [JsonProperty][HideInInspector] public int corpseHp = 50;
+        [JsonProperty][HideInInspector] public bool isAlive;
+        [JsonProperty] public float size = 1;
 
-        [ES3NonSerializable][JsonIgnore] public HashSet<Entity> attackers = new HashSet<Entity>();
+        [ES3NonSerializable][JsonIgnore][HideInInspector] public HashSet<Entity> attackers = new HashSet<Entity>();
 
-        [ES3NonSerializable][JsonIgnore] public bool isPlaceholder = false;
+        [ES3NonSerializable][JsonIgnore][HideInInspector] public bool isPlaceholder = false;
 
         protected Vector3? rotationTarget;
 
-        [JsonProperty] public bool isRegistered = false;
+        [JsonProperty][HideInInspector] public bool isRegistered = false;
 
-        public Entity carriedBy = null;
-        [JsonProperty] public long carriedById;
+        [HideInInspector]public Entity carriedBy = null;
+        [JsonProperty][HideInInspector] public long carriedById;
 
         public Entity()
         {

@@ -13,6 +13,7 @@ using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using Assets.Scenes.Scripts.Mono.Rooms;
 using Assets.Scenes.Scripts.Util;
 using TMPro;
+using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Mono
 {
@@ -67,6 +68,13 @@ namespace Assets.Scenes.Scripts.Mono
 
             orderItem.SetActive(false);
             ordersPanel.SetActive(false);
+        }
+
+        public Entity GetRandomPlayer()
+        {
+            var alivePlayers = players.Where(p => p.isAlive).ToArray();
+
+            return alivePlayers[Random.Range(0, alivePlayers.Count())];
         }
 
         private Dictionary<Type, List<CharacterAction>> actionsPerObjectType = new Dictionary<Type, List<CharacterAction>>();
@@ -228,6 +236,8 @@ namespace Assets.Scenes.Scripts.Mono
                                 break;
                             }
                         }
+
+                        OnSelected(GetSelected());
      
                         //If we clicked on a Selectable, we don't want to enable our SelectionBox
                         return;

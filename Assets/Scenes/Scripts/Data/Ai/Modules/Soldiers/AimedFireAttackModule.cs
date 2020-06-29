@@ -5,11 +5,11 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
 {
-    public class AutoFireAttackModule : AiModule
+    public class AimedFireAttackModule : AiModule
     {
         private float maxDistanceToFire;
 
-        public AutoFireAttackModule(float updateInterval, float maxDistanceToFire) : base(updateInterval)
+        public AimedFireAttackModule(float updateInterval, float maxDistanceToFire) : base(updateInterval)
         {
             this.maxDistanceToFire = maxDistanceToFire;
         }
@@ -24,24 +24,24 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
             {
                 var firable = (ICanAutoFire) character;
 
-                var dist = Utils.DistSqr(character.attackTarget.GetBoundsPosition(character.GetPosition()), character.GetPosition());
+                //var dist = Utils.DistSqr(character.attackTarget.GetBoundsPosition(character.GetPosition()), character.GetPosition());
 
-                if (dist <= maxDistanceToFire)
+                //if (dist <= maxDistanceToFire)
                 {
                     firable.SetAutoShootTarget(() =>
                     {
-                        if (character.attackTarget != null)
+                        if (character.attackTarget != null && character.attackTarget.gameObject != null)
                         {
-                            return character.attackTarget.GetPosition();
+                            return character.attackTarget.gameObject;
                         }
 
                         return null;
                     });
                 }
-                else
+                /*else
                 {
                     firable.SetAutoShootTarget(null);
-                }
+                }*/
             }
         }
     }

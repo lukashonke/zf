@@ -23,12 +23,15 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Character : Entity
     {
-        public GameObject tempTarget; // used for pathfinding tests TODO DELETE
+        [Space(10f)]
+        [Header("Character settings")]
+
+        public GameObject forceWalkToTarget;
 
         #region references 
 
-        [ES3NonSerializable] [JsonIgnore] public Dictionary<Entity, int> AggressionPoints = new Dictionary<Entity, int>();
-        [JsonProperty] public Dictionary<long, int> AggressionPointsSave = new Dictionary<long, int>();
+        [ES3NonSerializable][JsonIgnore][HideInInspector] public Dictionary<Entity, int> AggressionPoints = new Dictionary<Entity, int>();
+        [JsonProperty][HideInInspector] public Dictionary<long, int> AggressionPointsSave = new Dictionary<long, int>();
 
         protected BaseAi Ai;
         protected Animator animator;
@@ -40,9 +43,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         protected RVOController rvoController;
         protected SpriteRenderer renderer;
 
-        [ES3NonSerializable][JsonIgnore] public GameObject[] bloodPrefabs;
+        [ES3NonSerializable][JsonIgnore][HideInInspector] public GameObject[] bloodPrefabs;
         [ES3NonSerializable][JsonIgnore] public Entity attackTarget { get; private set; }
-        [JsonProperty] public long attackTargetId;
+        [JsonProperty][HideInInspector] public long attackTargetId;
+        [JsonProperty][HideInInspector] public float attackTargetDistance;
 
         private Func<Path> pathToFind = null;
         private bool forceFindPathNow;
@@ -56,7 +60,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public float deadBodySlowOthersMul = 0.5f;
         [JsonProperty] public float primaryAttackDistance = 0.5f;
         [JsonProperty] public float meleeDistance = 0.5f;
-        [JsonProperty] public bool isCurrentlyMeleeAttacking = false;
+        [JsonProperty][HideInInspector] public bool isCurrentlyMeleeAttacking = false;
         [JsonProperty] public int meleeDamage = 10;
         [JsonProperty] public int meleeDamageRandomAdd = 1;
         [JsonProperty] public float minSeekPathPeriod = 0.3f;
@@ -65,9 +69,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public bool canDealCorpseDamage = false;
         [JsonProperty] public int level = 1;
 
-        [JsonProperty] public bool isMeleeAttacking = false;
+        [JsonProperty][HideInInspector] public bool isMeleeAttacking = false;
 
-        [JsonProperty] public bool wandering = false;
+        [JsonProperty][HideInInspector] public bool wandering = false;
 
         // max = 1000%
         [JsonProperty] public int primaryCriticalHitChance = 100;
@@ -75,16 +79,18 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public int meleeCriticalHitChance = 100;
         [JsonProperty] public float meleeCriticalDamageMultiplier = 10;
 
-        [JsonProperty] public float currentMovementSpeedMultiplier = 1f;
-        [JsonProperty] public float currentMovementBoost = 0f;
+        [JsonProperty][HideInInspector] public float currentMovementSpeedMultiplier = 1f;
+        [JsonProperty][HideInInspector] public float currentMovementBoost = 0f;
 
         [JsonProperty] public int projectileCollideWithDeadBodyAndStopChance = 20;
         [JsonProperty] public int projectileColliderWithDeadBodyAndAlterDamageChance = 100;
         [JsonProperty] public float projectileCollideWithDeadBodyAlterMul = 0.8f;
 
-        [JsonProperty] public List<Upgrade> upgrades = new List<Upgrade>();
+        [JsonProperty][HideInInspector] public List<Upgrade> upgrades = new List<Upgrade>();
 
         #endregion
+
+        public int visibleZombies = 0;
 
         #region privates
 
@@ -219,7 +225,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
-        public void RecalculateMovementSpeed()
+        public virtual void RecalculateMovementSpeed()
         {
             SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementBoost) * GetCarryMovementBonus());
         }
@@ -364,7 +370,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
                     if (dist <= meleeDistance)
                     {
-                        CalculateCritical(ref damage, AttackType.Melee, targetEntity);
+                        CalculateCritical(null, ref damage, AttackType.Melee, targetEntity);
 
                         targetEntity.ReceiveDamage(damage, this, this.canDealCorpseDamage);
                         OnDealDamage(targetEntity, damage);
@@ -390,22 +396,22 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public void SetSpeed(float maxSpeed)
         {
-            if (aiPath != null)
+            /*if (aiPath != null)
             {
                 aiPath.maxSpeed = maxSpeed;
             }
             if (zombiePath != null)
             {
                 zombiePath.maxSpeed = maxSpeed;
-            }
+            }*/
             if (zombiePath2 != null)
             {
                 zombiePath2.maxSpeed = maxSpeed;
             }
-            if (aiPathLerp != null)
+            /*if (aiPathLerp != null)
             {
                 aiPathLerp.speed = maxSpeed;
-            }
+            }*/
         }
 
         public void DisableMovement()
@@ -562,8 +568,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 return;
             }
 
-            if (tempTarget != null) {// TODO REMOVE!!!
-                SetMoveTarget(() => tempTarget.transform.position);
+            if (forceWalkToTarget != null) {// TODO REMOVE!!!
+                SetMoveTarget(() => forceWalkToTarget.transform.position);
             }
 
             base.Update();
@@ -723,6 +729,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             this.attackTarget = target;
 
+            if (target != null)
+            {
+                this.attackTargetDistance = Utils.DistSqr(target.GetPosition(), GetPosition());
+            }
+
             if (this.attackTarget != null)
             {
                 this.attackTarget.attackers.Add(this);
@@ -876,7 +887,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
-        public virtual bool CalculateCritical(ref int damage, AttackType type, Entity hitEntity)
+        public virtual bool CalculateCritical(Projectile projectile, ref int damage, AttackType type, Entity hitEntity)
         {
             var crit = CharUtils.CalculateIsCritical(this, type);
             if (crit)
@@ -922,7 +933,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             gridNode.AddDeadBody(GetSavedEntityId());
 
-            Gamesystem.Instance.OnPathfindingDeadBodyUpdate(gridNode, node.position, prevCount, gridNode.deadBodyCount);
+            Gamesystem.Instance.RegisterDeadBody(gridNode, node.position, prevCount, gridNode.deadBodyCount, true);
         }
 
         public virtual void UnregisterDeadBody()
@@ -936,7 +947,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             gridNode.RemoveDeadBody(GetSavedEntityId());
 
-            Gamesystem.Instance.OnPathfindingDeadBodyUpdate(gridNode, node.position, prevCount, gridNode.deadBodyCount);
+            Gamesystem.Instance.RegisterDeadBody(gridNode, node.position, prevCount, gridNode.deadBodyCount, false);
         }
     }
 }

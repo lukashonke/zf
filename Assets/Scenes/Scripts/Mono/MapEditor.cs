@@ -1263,6 +1263,17 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        label = "Soldier - crossbow",
+                        price = Gamesystem.Instance.SoldierHolder.GetSoldierPrice(SoldierHolder.SoldierWeapon.Crossbow),
+                        priceDaily = 3000,
+                        action = Action.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.soldierCrossbowPrefab,
+                        }
+                    },
+                    new BuildMenuItem
+                    {
                         label = "Soldier - SMG",
                         price = Gamesystem.Instance.SoldierHolder.GetSoldierPrice(SoldierHolder.SoldierWeapon.Smg),
                         priceDaily = 3000,
@@ -1313,6 +1324,22 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        label = "Infected Leader",
+                        price = 0,
+                        priceDaily = 0,
+                        action = Action.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.infectedPrefab,
+                            onSpawnAction = (go) =>
+                            {
+                                go.GetZombie().isZombieLeader = true;
+                            }
+                        },
+                        canBuildNearZombies = true
+                    },
+                    new BuildMenuItem
+                    {
                         label = "Infected Runner",
                         price = 0,
                         priceDaily = 0,
@@ -1349,6 +1376,22 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        label = "Zombie Leader",
+                        price = 0,
+                        priceDaily = 0,
+                        action = Action.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.zombiePrefab,
+                            onSpawnAction = (go) =>
+                            {
+                                go.GetZombie().isZombieLeader = true;
+                            }
+                        },
+                        canBuildNearZombies = true
+                    },
+                    new BuildMenuItem
+                    {
                         label = "Possessed",
                         price = 0,
                         priceDaily = 0,
@@ -1356,6 +1399,22 @@ namespace Assets.Scenes.Scripts.Mono
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.Instance.possessedPrefab,
+                        },
+                        canBuildNearZombies = true
+                    },
+                    new BuildMenuItem
+                    {
+                        label = "Possessed",
+                        price = 0,
+                        priceDaily = 0,
+                        action = Action.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.possessedPrefab,
+                            onSpawnAction = (go) =>
+                            {
+                                go.GetZombie().isZombieLeader = true;
+                            }
                         },
                         canBuildNearZombies = true
                     },

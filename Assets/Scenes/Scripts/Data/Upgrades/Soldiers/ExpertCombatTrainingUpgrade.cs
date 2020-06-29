@@ -19,8 +19,8 @@ namespace Assets.Scenes.Scripts.Data.Upgrades.Soldiers
         {
             var soldier = (Soldier) ch;
 
-            soldier.baseAccuracy += 50;
-            soldier.baseCriticalRate += 50;
+            //soldier.baseAccuracy += 50;
+            //soldier.baseCriticalRate += 50; // TODO
         }
 
         public override void Revert(Character ch)

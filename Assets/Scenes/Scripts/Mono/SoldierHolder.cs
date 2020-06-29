@@ -13,12 +13,14 @@ namespace Assets.Scenes.Scripts.Mono
         public GameObject soldierHandgun;
         public GameObject soldierSmg;
         public GameObject soldierRifle;
+        public GameObject soldierCrossbow;
 
         public enum SoldierWeapon
         {
             Handgun,
             Smg,
-            Rifle
+            Rifle,
+            Crossbow
         }
 
         public void ApplyWeaponChange(Soldier soldier, SoldierWeapon weapon)
@@ -37,6 +39,9 @@ namespace Assets.Scenes.Scripts.Mono
                 case SoldierWeapon.Smg:
                     target = soldierSmg;
                     break;
+                case SoldierWeapon.Crossbow:
+                    target = soldierCrossbow;
+                    break;
             }
 
             soldier.GetComponent<Animator>().runtimeAnimatorController = target.GetComponent<Animator>().runtimeAnimatorController;
@@ -47,10 +52,10 @@ namespace Assets.Scenes.Scripts.Mono
             soldierData.totalAmmoCapacity = targetData.totalAmmoCapacity;
             soldierData.maxShootDistance = targetData.maxShootDistance;
             soldierData.maxAngleToShoot = targetData.maxAngleToShoot;
-            soldierData.baseAccuracy = targetData.baseAccuracy;
+            /*soldierData.baseAccuracy = targetData.baseAccuracy;
             soldierData.baseCriticalRate = targetData.baseCriticalRate;
             soldierData.critRateGainPerDistUnitCloser = targetData.critRateGainPerDistUnitCloser;
-            soldierData.accuracyGainPerDistUnitCloser = targetData.accuracyGainPerDistUnitCloser;
+            soldierData.accuracyGainPerDistUnitCloser = targetData.accuracyGainPerDistUnitCloser;*/
             soldierData.magazineCapacity = targetData.magazineCapacity;
             soldierData.shootInterval = targetData.shootInterval;
             soldierData.reloadDuration = targetData.reloadDuration;
@@ -71,6 +76,9 @@ namespace Assets.Scenes.Scripts.Mono
                     break;
                 case SoldierWeapon.Smg:
                     soldier = soldierSmg;
+                    break;
+                case SoldierWeapon.Crossbow:
+                    soldier = soldierCrossbow;
                     break;
             }
 

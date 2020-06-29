@@ -36,7 +36,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
                         if (lastAttack + attackInterval < Time.time)
                         {
                             lastAttack = Time.time;
-                            firable.Fire(character.attackTarget.GetPosition());
+                            firable.Fire(character.attackTarget.gameObject);
                         }
                     }
                 }

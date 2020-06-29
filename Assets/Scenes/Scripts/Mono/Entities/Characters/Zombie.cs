@@ -27,6 +27,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
     [JsonObject(MemberSerialization.OptIn)]
     public class Zombie : Character
     {
+        [Space(10f)]
+        [Header("Zombie settings")]
+
         [ES3NonSerializable][JsonIgnore] public List<Entity> rampageAttackTargets;
         [JsonProperty]public List<long> rampageAttackTargetsSave;
 
@@ -54,6 +57,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public bool canRampageClimbWalls = false;
 
         [JsonProperty] public Vector3? randomPathAim;
+
+        [JsonProperty] public bool isZombieLeader;
+        [JsonProperty] public float zombieLeadRange = 5f;
 
         public Zombie()
         {
@@ -243,8 +249,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             float climbProgress = 0;
 
-            Debug.Log("climbing");
-
             while (ClimbingCoroutineAlive())
             {
                 climbProgress += Time.deltaTime;
@@ -400,6 +404,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             {
                 Ai.Modules.Add(new ZombieRampageModule(rampageUpdateInterval, rampageThresholdSeconds, howMuchCloserPerTickToNotRampage, rampageCircleRadius,  minRampageAggroToAdd, meleeDistance));
             }
+
+            Ai.Modules.Add(new LeadZombieModule(aiUpdateInterval));
 
             Ai.Modules.Add(new Wander2Module(aiUpdateInterval));
             //Ai.Modules.Add(new ModifyGraphNodesModule(ref aiUpdateInterval));
