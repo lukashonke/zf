@@ -11,6 +11,7 @@ using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using Assets.Scenes.Scripts.Mono.Movement.ZP;
 using Assets.Scenes.Scripts.Mono.Rooms;
+using Pathfinding;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -48,6 +49,8 @@ namespace Assets.Scenes.Scripts.Mono
         public GameObject possessedPrefab;
         public GameObject shootingTargetPrefab;
         public GameObject ammoBox;
+
+        public GameObject blockedPathPrefab;
 
         public GameObject baracksRoomPrefab;
         public GameObject storageRoomPrefab;
@@ -424,6 +427,42 @@ namespace Assets.Scenes.Scripts.Mono
             toKeepRoom.RegisterRoom();
 
             toKeepRoom.UpdateRoomCenter();
+        }
+
+        private Dictionary<GridNode, GameObject> pathBlockedPrefabs = new Dictionary<GridNode, GameObject>();
+
+        public void OnPathfindingDeadBodyUpdate(GridNode node, Vector3 position, int prevCount, int newCount)
+        {
+            if (prevCount <= GridNode.maxDeadBodyCount && newCount > GridNode.maxDeadBodyCount)
+            {
+                if (!pathBlockedPrefabs.TryGetValue(node, out var nodeGo))
+                {
+                    var go = CreateObject(blockedPathPrefab, position, Quaternion.identity, true);
+                    pathBlockedPrefabs.Add(node, go);
+                }
+            }
+            else if(prevCount > GridNode.maxDeadBodyCount && newCount <= GridNode.maxDeadBodyCount)
+            {
+                if (pathBlockedPrefabs.TryGetValue(node, out var nodeGo))
+                {
+                    pathBlockedPrefabs.Remove(node);
+                    Destroy(nodeGo);
+                }
+                // remove
+            }
+        }
+
+        public void RemovePathfindingDeadBodyMarks()
+        {
+            foreach (KeyValuePair<GridNode, GameObject> pair in pathBlockedPrefabs)
+            {
+                if(pair.Value != null)
+                {
+                    Destroy(pair.Value);
+                }
+            }
+
+            pathBlockedPrefabs.Clear();
         }
     }
 

@@ -23,7 +23,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public class ArrowTrap : Trap, ICanFire
     {
-        [JsonProperty]public float updateInterval = 0.25f;
+        [JsonProperty]public float updateInterval = 0.5f;
         [JsonProperty]public float fireInterval = 1f;
         [JsonProperty]public int fireSpreadDegrees = 1;
 
@@ -35,6 +35,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         [JsonProperty] public int arrowPierceChance = 0;
         [JsonProperty] public int arrowPierceMaxCount = 0;
         [JsonProperty] public int arrowPierceChanceDecreaseWhenPenetrated = 0;
+
+        public float nextFireTime;
 
         [ES3NonSerializable][JsonIgnore] public GameObject arrow;
 
@@ -55,8 +57,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         {
             Ai = new BaseAi(this, 0f);
             Ai.Modules = new List<AiModule>();
-            Ai.Modules.Add(new FireInIntervalModule(fireInterval));
-            Ai.Modules.Add(new TriggerResetModule(fireInterval));
+            Ai.Modules.Add(new FireInIntervalModule(updateInterval));
+            Ai.Modules.Add(new TriggerResetModule(updateInterval));
         }
 
         public override void Reload(bool sendMsg)
@@ -111,11 +113,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             rb.velocity = heading * projectile.speed;
 
             ammo--;
+
+            nextFireTime = Time.time + fireInterval;
         }
 
         public bool CanFire(Vector3 target)
         {
-            return IsTriggered && ammo > 0;
+            return IsTriggered && ammo > 0 && Time.time > nextFireTime;
         }
 
         public override void DrawContextMenuActions()

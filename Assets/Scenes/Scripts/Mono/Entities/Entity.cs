@@ -450,6 +450,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             carriedBy = entity;
         }
 
+        public virtual void OnCarried()
+        {
+
+        }
+
+        public virtual void OnDropped()
+        {
+
+        }
+
         public virtual Vector3 GetCarryPoint()
         {
             return transform.position;

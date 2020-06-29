@@ -111,17 +111,37 @@ namespace Pathfinding {
 		}
 
         public ConcurrentDictionary<long, bool> claimed = new ConcurrentDictionary<long, bool>();
+        public ConcurrentDictionary<long, bool> deadBodies = new ConcurrentDictionary<long, bool>();
 
         public const int penaltyPerClaimed = 100;
+        public const int penaltyPerDeadBody = 500;
+        public const int maxDeadBodyCount = 3; // otherwise non walkable
+        public const int maxPenaltyDeadBody = 1000000;
 
         public int claimedCount;
+        public int deadBodyCount;
+
+        public void AddDeadBody(long obj)
+        {
+            if (deadBodies.TryAdd(obj, false))
+            {
+                Interlocked.Increment(ref deadBodyCount);
+            }
+        }
+
+        public void RemoveDeadBody(long obj)
+        {
+            if (deadBodies.TryRemove(obj, out _))
+            {
+                Interlocked.Decrement(ref deadBodyCount);
+            }
+        }
 
         public void AddClaimed(long obj, uint penalty)
         {
             if (claimed.TryAdd(obj, false))
             {
                 Interlocked.Increment(ref claimedCount);
-                //Penalty += penalty;
             }
         }
 
@@ -130,7 +150,6 @@ namespace Pathfinding {
             if (claimed.TryRemove(obj, out _))
             {
                 Interlocked.Decrement(ref claimedCount);
-                //Penalty -= penalty;
             }
         }
 

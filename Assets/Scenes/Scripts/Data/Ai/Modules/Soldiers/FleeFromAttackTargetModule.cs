@@ -195,6 +195,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
                             path.spread = 1000;
 
                             path.aim = (finalVector.normalized * 100);
+                            path.traversalProvider = Gamesystem.Instance.SoldierTraversalProvider;
 
                             nextPathRecalc = Time.time + pathRecalcInterval;
                             return path;

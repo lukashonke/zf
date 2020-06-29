@@ -25,8 +25,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
     {
         public GameObject tempTarget; // used for pathfinding tests TODO DELETE
 
-
-
         #region references 
 
         [ES3NonSerializable] [JsonIgnore] public Dictionary<Entity, int> AggressionPoints = new Dictionary<Entity, int>();
@@ -125,6 +123,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             AggressionPoints.Clear();
             AggressionPoints.AddRange(AggressionPointsSave.Select(kp => new KeyValuePair<Entity, int>(Gamesystem.Instance.GetEntityById(kp.Key), kp.Value)).ToList());
+
+            if (!isAlive)
+            {
+                RegisterDeadBody();
+            }
         }
 
         public override void Awake()
@@ -264,6 +267,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             {
                 zombiePath2.canMove = false;
             }
+
+            RegisterDeadBody();
         }
 
         public override void ReceiveDamage(int damage, Entity dealer, bool dealCorpseDamage)
@@ -511,10 +516,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                         p.claimedObject = 0;
                     }
 
-                    /*if (this is Player)
+                    if (this is Player)
                     {
                         p.traversalProvider = Gamesystem.Instance.SoldierTraversalProvider;
-                    }*/
+                    }
 
                     moveTargetNode = AstarPath.active.GetNearest(targetPos).node;
                     resetWhenPathNotAccessible = resetWhenNotAccessible;
@@ -570,11 +575,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             if (seeker != null)
             {
-                //TODO periodically check if path is accessible and if not, call 'whenPathNotAccessible' callback
-                // call the callback only when not arrived yet
-
                 if ((currentPath == null && Time.time > findFirstPathAt) // no path following now
-                    || Time.time > nextPathSeekTime // its time to repath
+                    || (Time.time > nextPathSeekTime && (currentPath == null || currentPath.IsDone())) // its time to repath
                     || resetPath // we want to abort the path
                     || forceFindPathNow) // we force change path
                 {
@@ -888,6 +890,53 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
 
             return crit;
+        }
+
+        public override void OnCarried()
+        {
+            base.OnCarried();
+
+            UnregisterDeadBody();
+        }
+
+        public override void OnDropped()
+        {
+            base.OnDropped();
+
+            RegisterDeadBody();
+        }
+
+        public virtual bool CanRegisterDeadBody()
+        {
+            return false;
+        }
+
+        public virtual void RegisterDeadBody()
+        {
+            if (!CanRegisterDeadBody()) return;
+
+            var node = AstarPath.active.GetNearest(GetPosition());
+            var gridNode = (GridNode) node.node;
+
+            int prevCount = gridNode.deadBodyCount;
+
+            gridNode.AddDeadBody(GetSavedEntityId());
+
+            Gamesystem.Instance.OnPathfindingDeadBodyUpdate(gridNode, node.position, prevCount, gridNode.deadBodyCount);
+        }
+
+        public virtual void UnregisterDeadBody()
+        {
+            if (!CanRegisterDeadBody()) return;
+
+            var node = AstarPath.active.GetNearest(GetPosition());
+            var gridNode = (GridNode) node.node;
+
+            int prevCount = gridNode.deadBodyCount;
+
+            gridNode.RemoveDeadBody(GetSavedEntityId());
+
+            Gamesystem.Instance.OnPathfindingDeadBodyUpdate(gridNode, node.position, prevCount, gridNode.deadBodyCount);
         }
     }
 }

@@ -82,6 +82,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             if (target != null)
             {
                 target.SetCarriedBy(this);
+                target.OnCarried();
                 carrying.Add(target);
             }
 
@@ -108,6 +109,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 {
                     entity.RemovePhysics();
                 }
+                entity.OnDropped();
             }
             
             carrying.Remove(entity);

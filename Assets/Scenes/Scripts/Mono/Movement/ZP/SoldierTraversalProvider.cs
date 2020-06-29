@@ -1,11 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Util;
 using Pathfinding;
+using Debug = UnityEngine.Debug;
 
 namespace Assets.Scenes.Scripts.Mono.Movement.ZP
 {
@@ -13,12 +15,17 @@ namespace Assets.Scenes.Scripts.Mono.Movement.ZP
     {
         public bool CanTraverse (Path path, GraphNode node)
         {
-            return DefaultITraversalProvider.CanTraverse(path, node);
+            return node.Walkable && (path.enabledTags >> (int)node.Tag & 0x1) != 0;
         }
 
         public uint GetTraversalCost (Path path, GraphNode node)
         {
-            return DefaultITraversalProvider.GetTraversalCost(path, node);
+            return path.GetTagPenalty((int)node.Tag) 
+                   + node.Penalty
+                   + GetDeadBodyPenalty(((GridNode) node).deadBodyCount)
+                ;
+
+            //TODO add zombie dead body penalty
 
             /*var pathsSoldier = path.claimedObject;
             if (pathsSoldier != null)
@@ -42,6 +49,25 @@ namespace Assets.Scenes.Scripts.Mono.Movement.ZP
                     return path.GetTagPenalty((int)node.Tag) + node.Penalty;
                 }
             }*/
+        }
+
+        private static uint GetDeadBodyPenalty(int count)
+        {
+            // 1x250 (1-1)
+            // 1x250 + 2x250 = 750 (2-3)
+            // 1x250 + 2x250 + 3x250 = 1500 (3-6)
+            // 1x250 + 2X250 + 3x250 + 4x250 = 2500 (4-10)
+            // 5->15
+            // 6->21
+            // 7->21
+
+            if (count > GridNode.maxDeadBodyCount)
+            {
+                return GridNode.maxPenaltyDeadBody;
+            }
+
+            int mul = (int) ((1 + count) * (count/2f));
+            return (uint) (mul * GridNode.penaltyPerDeadBody);
         }
     }
 }

@@ -319,7 +319,7 @@ MonoBehaviour:
   endReachedDistance: 0.04
   pickNextWaypointDist: 0.04
   enableRotation: 1
-  canMove: 1
+  canMove: 0
   constrainInsideGraph: 0
 --- !u!114 &7499591292181634514
 MonoBehaviour:

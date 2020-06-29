@@ -242,5 +242,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
 
         }
+
+        public override bool CanRegisterDeadBody()
+        {
+            return true;
+        }
     }
 }

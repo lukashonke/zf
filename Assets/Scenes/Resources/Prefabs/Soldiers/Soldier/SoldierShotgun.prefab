@@ -99,8 +99,8 @@ GameObject:
   - component: {fileID: 1814384862}
   - component: {fileID: 1435209577}
   - component: {fileID: 1729501919469560217}
-  - component: {fileID: -7994658693641448683}
   - component: {fileID: 5660358582250578610}
+  - component: {fileID: 8043856239225597092}
   m_Layer: 11
   m_Name: SoldierShotgun
   m_TagString: Untagged
@@ -217,6 +217,7 @@ MonoBehaviour:
   isRegistered: 0
   carriedBy: {fileID: 0}
   carriedById: 0
+  tempTarget: {fileID: 0}
   bloodPrefabs: []
   attackTargetId: 0
   moveSpeed: 1
@@ -250,6 +251,7 @@ MonoBehaviour:
   interractionDistance: 0.5
   fetchAmmoSpeed: 3
   dailyWage: 1000
+  hirePrice: 1000
   activityUpdateInterval: 0.5
   isPausingActivities: 0
   muzzle: {fileID: 3712731638593126599}
@@ -264,6 +266,7 @@ MonoBehaviour:
   magazineCapacity: 10
   magazineAmmo: 10
   isReloading: 0
+  shootDamage: 10
   totalAmmoCapacity: 50
   currentAmmoCapacity: 50
   maxShootDistance: 10
@@ -416,22 +419,6 @@ PolygonCollider2D:
     - - {x: -0.14794922, y: -0.13079631}
       - {x: -0.014245987, y: 0.17393053}
       - {x: 0.15690613, y: -0.124123454}
---- !u!58 &-7994658693641448683
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7742578782498104342}
-  m_Enabled: 0
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  serializedVersion: 2
-  m_Radius: 0.15
 --- !u!114 &5660358582250578610
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -451,6 +438,29 @@ MonoBehaviour:
     colliderType: 1
     maskType: 1
     gameObject: {fileID: 7742578782498104342}
+--- !u!114 &8043856239225597092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7742578782498104342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b090bec917bbe4c3bbc612ef13f7c4a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 1
+  useRaycasting: 1
+  mask:
+    serializedVersion: 2
+    m_Bits: 256
+  thickRaycast: 1
+  thickRaycastRadius: 0.5
+  use2DPhysics: 1
+  raycastOffset: {x: 0, y: 0, z: 0}
+  useGraphRaycasting: 0
+  quality: 1
 --- !u!1001 &3712731638593160803
 PrefabInstance:
   m_ObjectHideFlags: 0

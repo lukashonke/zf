@@ -506,7 +506,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             SellZombie();
         }
-
         
         public override string GetInfoPanelTitle()
         {
@@ -528,6 +527,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             return randomPathAim;
         }
 
-
+        public override bool CanRegisterDeadBody()
+        {
+            return true;
+        }
     }
 }

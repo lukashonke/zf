@@ -275,6 +275,8 @@ namespace Assets.Scenes.Scripts.Mono
             }
             selector.customFloors.Clear();
 
+            Gamesystem.Instance.RemovePathfindingDeadBodyMarks();
+
             Gamesystem.Instance.GameobjectSelector.references.Clear();
         }
 
@@ -288,6 +290,7 @@ namespace Assets.Scenes.Scripts.Mono
             var path = Path.Combine(Application.persistentDataPath, "Saves", $"{name}.dat");
 
             ClearLevel();
+            //TODO znicit graf a prekreslit odznovu
 
             //Gamesystem.Instance.MapEditor.DeleteAllTiles(Gamesystem.Instance.StructuresTilemap);
             //LoadTilemap(Gamesystem.Instance.TerrainTilemap, "terrain", settings);
@@ -308,6 +311,9 @@ namespace Assets.Scenes.Scripts.Mono
             RestoreReferences(selector.traps);
             RestoreReferences(selector.genericObjects);
             RestoreReferences(selector.rooms);
+
+            // TODO are gridnodes refreshed?
+            AstarPath.active.Scan();
 
             Gamesystem.Instance.Status.money = ES3.Load<int>("money", settings);
         }
