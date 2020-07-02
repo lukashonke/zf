@@ -155,7 +155,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         public void SkipTime()
         {
-            totalGameSeconds += 3600 * 4;
+            totalGameSeconds += 3600;
             //ToggleNight();
         }
 

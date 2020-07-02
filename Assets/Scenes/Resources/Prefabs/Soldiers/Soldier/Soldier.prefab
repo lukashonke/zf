@@ -270,8 +270,8 @@ MonoBehaviour:
   magazineAmmo: 10
   isReloading: 0
   shootDamage: 10
-  totalAmmoCapacity: 10000
-  currentAmmoCapacity: 10000
+  totalAmmoCapacity: 100
+  currentAmmoCapacity: 100
   maxShootDistance: 15
   maxAngleToShoot: 8
   isHoldingFire: 0

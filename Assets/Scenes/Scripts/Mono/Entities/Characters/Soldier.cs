@@ -400,8 +400,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
                 bool doMiss = !Utils.ChanceCheck(finalAimingStrength, aimDifficulty);
                 var missDegrees = doMiss 
-                    ? (Random.Range(2, 7) * (Utils.RandomBoolean() ? -1 : 1)) 
-                    : Random.Range(-1, 1);
+                    ? (Random.Range(1, 4) * (Utils.RandomBoolean() ? -1 : 1)) 
+                    : 0;
 
                 projectile.isMiss = doMiss;
                 projectile.originalTarget = targetGo;

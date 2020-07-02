@@ -71,7 +71,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
 
             var position = character.GetPosition();
 
-            if (worker.focus == WorkerFocus.Automatic || worker.focus == WorkerFocus.ReloadTraps)
+            if (worker.focus == WorkerFocus.ReloadTraps)
             {
                 var availableTraps = GameobjectSelector.Instance.traps;
 

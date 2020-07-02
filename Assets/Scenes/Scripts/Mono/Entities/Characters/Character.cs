@@ -478,12 +478,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         private System.Action whenPathNotAccessible = null;
         private GraphNode moveTargetNode = null;
         private bool resetWhenPathNotAccessible = false;
+        private bool forceThisPathUntilComplete = false;
 
-        public bool SetMoveTarget(Func<Vector3> target, bool forceNow=false, float? pathStartTime=null, System.Action pathNotAccessibleAction=null, bool resetWhenNotAccessible=false, bool onlyWhenPathPossible=false)
+        public bool SetMoveTarget(Func<Vector3> target, bool forceChangePath=false, float? pathStartTime=null, System.Action pathNotAccessibleAction=null, bool resetWhenNotAccessible=false, bool onlyWhenPathPossible=false, bool forceThisPathUntilComplete=false)
         {
             if (this is Zombie zombie)
             {
-                if (zombie.isClimbingWall && !forceNow) return false; // TODO zlepsit
+                if (zombie.isClimbingWall && !forceChangePath) return false; // TODO zlepsit
             }
 
             bool alreadyAtDestination = false;
@@ -530,6 +531,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                     moveTargetNode = AstarPath.active.GetNearest(targetPos).node;
                     resetWhenPathNotAccessible = resetWhenNotAccessible;
 
+                    this.forceThisPathUntilComplete = forceThisPathUntilComplete;
+
                     /*if(this is Player && IsClaimingPath())
                     {
                         p.claimedObject = this.gameObject;
@@ -541,7 +544,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
                 whenPathNotAccessible = pathNotAccessibleAction;
                 
-                forceFindPathNow = forceNow;
+                forceFindPathNow = forceChangePath;
                 resetPath = false;
 
                 if (pathStartTime.HasValue)
@@ -579,7 +582,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 Ai.OnUpdate(this);
             }
 
-            if (seeker != null)
+            if (seeker != null && (!forceThisPathUntilComplete || forceFindPathNow))
             {
                 if ((currentPath == null && Time.time > findFirstPathAt) // no path following now
                     || (Time.time > nextPathSeekTime && (currentPath == null || currentPath.IsDone())) // its time to repath
@@ -747,6 +750,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 Ai.OnDestinationReached(this);
             }
 
+            forceThisPathUntilComplete = false;
             currentPath = null;
             //TODO reset other parameters? like MoveTarget
         }

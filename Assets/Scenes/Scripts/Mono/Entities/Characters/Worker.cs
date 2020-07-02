@@ -25,7 +25,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
     public enum WorkerFocus
     {
         None,
-        Automatic,
         ReloadTraps,
         CarryDeadZombies
     }
@@ -133,37 +132,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
-        public void RefreshWorkByChangedFocus(WorkerFocus previousFocus)
-        {
-            switch (focus)
-            {
-                case WorkerFocus.ReloadTraps:
-                    //TODO vyparat z FindWork
-                    break;
-                case WorkerFocus.CarryDeadZombies:
-
-                    if (!HasActivity(typeof(CarryDeadActivity)))
-                    {
-                        AddActivity(new CarryDeadActivity());
-                    }
-
-                    break;
-            }
-
-            if (focus != previousFocus)
-            {
-                if (previousFocus == WorkerFocus.ReloadTraps)
-                {
-                    StopActivity(typeof(ReloadTrapActivity));
-                }
-
-                if (previousFocus == WorkerFocus.CarryDeadZombies)
-                {
-                    StopActivity(typeof(CarryDeadActivity));
-                }
-            }
-        }
-
         public override void Awake()
         {
             base.Awake();
@@ -188,7 +156,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             //Ai.Modules.Add(new WanderModule(aiUpdateInterval));
             Ai.Modules.Add(new FleeFromAttackTargetModule( aiUpdateInterval));
             Ai.Modules.Add(new BackupMeleeAttackModule( aiUpdateInterval,  meleeAttackInterval));
-            Ai.Modules.Add(new FindWorkModule( aiUpdateInterval));
+            //Ai.Modules.Add(new FindWorkModule( aiUpdateInterval));
         }
 
         public override void FixedUpdate()
@@ -261,27 +229,39 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         };
 
+        public virtual void SetWork(WorkerFocus focus)
+        {
+            UnpauseActivities();
+
+            if (this.focus == focus)
+            {
+                return;
+            }
+
+            this.focus = focus;
+
+            switch (focus)
+            {
+                case WorkerFocus.ReloadTraps:
+                {
+                    SetMainActivity(new ReloadTrapActivity(null));
+                    break;
+                }
+                case WorkerFocus.CarryDeadZombies:
+                {
+                    SetMainActivity(new CarryDeadActivity());
+                    break;
+                }
+            }
+        }
+
         private static void OnCarryDeadZombies(List<Character> obj, int val)
         {
             foreach (Worker worker in obj.Where(o => o is Worker))
             {
-                var prevFocus = worker.focus;
-                worker.focus = WorkerFocus.CarryDeadZombies;
-                worker.RefreshWorkByChangedFocus(prevFocus);
+                worker.SetWork(WorkerFocus.CarryDeadZombies);
 
                 Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "fuj", 1f);
-            }
-        }
-
-        private static void OnAutoWork(List<Character> obj, int val)
-        {
-            foreach (Worker worker in obj.Where(o => o is Worker))
-            {
-                var prevFocus = worker.focus;
-                worker.focus = WorkerFocus.Automatic;
-                worker.RefreshWorkByChangedFocus(prevFocus);
-
-                Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "OK!", 1f);
             }
         }
 
@@ -317,9 +297,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             foreach (Worker worker in obj.Where(o => o is Worker))
             {
-                var prevFocus = worker.focus;
-                worker.focus = WorkerFocus.ReloadTraps;
-                worker.RefreshWorkByChangedFocus(prevFocus);
+                worker.SetWork(WorkerFocus.ReloadTraps);
 
                 Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "I will load them up", 1f);
             }

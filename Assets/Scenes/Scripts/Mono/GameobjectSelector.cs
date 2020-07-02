@@ -46,6 +46,13 @@ namespace Assets.Scenes.Scripts.Mono
         private RectTransform rt;
         private bool isSelecting;
 
+        private Dictionary<Type, List<CharacterAction>> actionsPerObjectType = new Dictionary<Type, List<CharacterAction>>();
+        private bool redrawSelected = false;
+        private List<CharacterAction> previousActions;
+
+        private float nextSelectedUpdate;
+        private float selectedUpdateInterval = .5f;
+
         public void Awake()
         {
             Instance = this;
@@ -77,8 +84,6 @@ namespace Assets.Scenes.Scripts.Mono
             return alivePlayers[Random.Range(0, alivePlayers.Count())];
         }
 
-        private Dictionary<Type, List<CharacterAction>> actionsPerObjectType = new Dictionary<Type, List<CharacterAction>>();
-
         private void BuildPanel(Type t, List<CharacterAction> actions)
         {
             foreach (CharacterAction action in actions)
@@ -101,10 +106,6 @@ namespace Assets.Scenes.Scripts.Mono
 
             actionsPerObjectType.Add(t, actions);
         }
-
-        private bool redrawSelected = false;
-
-        private List<CharacterAction> previousActions;
 
         private void OnSelected(List<Character> selected)
         {
@@ -297,6 +298,15 @@ namespace Assets.Scenes.Scripts.Mono
             }
             else
             {
+                if (!redrawSelected)
+                {
+                    if (Time.time > nextSelectedUpdate)
+                    {
+                        nextSelectedUpdate = Time.time + selectedUpdateInterval;
+                        redrawSelected = true;
+                    }
+                }
+
                 if (redrawSelected)
                 {
                     OnSelected(GetSelected());

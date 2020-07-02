@@ -75,7 +75,7 @@ namespace Assets.Scenes.Scripts.Data.Ai
                     List<Activity> toRemove = null;
                     foreach (Activity activity in p.activities)
                     {
-                        if (!p.isAlive && !activity.CanUpdateWhenDead(p))
+                        if (p.gameObject != null && !p.isAlive && !activity.CanUpdateWhenDead(p))
                         {
                             if (toRemove == null) toRemove = new List<Activity>();
                             toRemove.Add(activity);
@@ -90,6 +90,7 @@ namespace Assets.Scenes.Scripts.Data.Ai
                         else if (activity.CanUpdate(p))
                         {
                             var result = activity.Update(p);
+
                             if (result == Activity.SUCCESS)
                             {
                                 // activity ran - no more activity to run

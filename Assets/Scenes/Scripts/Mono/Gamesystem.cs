@@ -404,11 +404,6 @@ namespace Assets.Scenes.Scripts.Mono
             }
         }
 
-        public void UnregisterRoom(Room room)
-        {
-            
-        }
-
         //TODO move to room utils
         public void MergeRoomsOfSameType(List<Room> room, List<Vector3Int> newTiles)
         {

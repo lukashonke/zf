@@ -40,7 +40,7 @@ namespace Assets.Scenes.Scripts.Mono.Rooms
             {
                 if (entity is Zombie zombie)
                 {
-                    zombie.ScheduleBeSold(5f);
+                    zombie.ScheduleBeSold(60f);
                 }
             }
         }

@@ -10,6 +10,7 @@ using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using Assets.Scenes.Scripts.Util;
 using Newtonsoft.Json;
+using Pathfinding;
 using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Activities
@@ -20,12 +21,16 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
         [JsonProperty] public List<long> assignedTrapIds;
         public List<Trap> assignedTraps;
 
+        private bool isLookingForTrap = false;
         private bool isReloading = false;
 
         public ReloadTrapActivity(Trap t)
         {
             this.assignedTraps = new List<Trap>();
-            this.assignedTraps.Add(t);
+            if (t != null && t.isAlive)
+            {
+                this.assignedTraps.Add(t);
+            }
         }
 
         public bool AddTrap(Trap t, Character character)
@@ -73,7 +78,9 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
 
         public override bool CanTerminate(Character player)
         {
-            return assignedTraps == null || !assignedTraps.Any() || assignedTraps.All(t => !t.isAlive);
+            if (assignedTraps == null) return true;
+
+            return false;
         }
 
         public override bool CanUpdate(Character character)
@@ -84,6 +91,71 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
         private Trap currentLoadingTrap;
         private List<Trap> roundLoadedTraps = new List<Trap>();
 
+        private void FindTrap(Worker worker)
+        {
+            if (isLookingForTrap) return;
+
+            isLookingForTrap = true;
+
+            worker.StartCoroutine(FindTrapCoroutine(worker));
+        }
+
+        private IEnumerator FindTrapCoroutine(Worker worker)
+        {
+            var availableTraps = GameobjectSelector.Instance.traps;
+
+            Trap foundTrap = null;
+
+            var traps = availableTraps.Where(t => t.isAlive && t.assignedWorkers.Count == 0).GroupBy(t => t.assignedWorkers.Count).ToList();
+
+            var position = worker.GetPosition();
+
+            foreach (var groupedTraps in traps.OrderBy(t => t.Key))
+            {
+                var possibleTraps = groupedTraps.Select(t => new
+                {
+                    Trap = t,
+                    Path = t.GetWorkerAccessPointWorldPos()
+                }).Where(t => t.Path.HasValue).Where(t => Utils.PathExists(position, t.Path.Value)).ToArray();
+
+                if (possibleTraps.Length == 0)
+                {
+                    continue;
+                }
+
+                Vector3[] possibleTrapPositions = possibleTraps.Select(pt => pt.Path.Value).ToArray();
+
+                // create path
+                var mp = MultiTargetPath.Construct(position, possibleTrapPositions, null, null);
+
+                mp.pathsForAll = true;
+                AstarPath.StartPath(mp);
+                yield return worker.StartCoroutine(mp.WaitForPath());
+
+                var closestPathIndex = mp.chosenTarget;
+
+                if (closestPathIndex > -1)
+                {
+                    var selectedTrap = possibleTraps[closestPathIndex].Trap;
+                    foundTrap = selectedTrap;
+                    break;
+                }
+            }
+
+            if (foundTrap != null)
+            {
+                assignedTraps.Add(foundTrap);
+                foundTrap.assignedWorkers.Add(worker);
+            }
+
+            isLookingForTrap = false;
+        }
+
+        private bool HasAnyTrap(Character character)
+        {
+            return assignedTraps.Any();
+        }
+
         public override int Update(Character character)
         {
             if (isReloading)
@@ -92,13 +164,21 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
             }
 
             var worker = (Worker) character;
-
-            //TODO musi projit alespon k jedny pasti
+            if (!HasAnyTrap(worker))
+            {
+                FindTrap(worker);
+                return SUCCESS;
+            }
 
             if (currentLoadingTrap != null && !currentLoadingTrap.isAlive)
             {
                 currentLoadingTrap.assignedWorkers.Remove(character);
                 currentLoadingTrap = null;
+            }
+
+            if (assignedTraps.Any(t => t == null))
+            {
+                this.assignedTraps = this.assignedTraps.Where(t => t != null).ToList();
             }
 
             // remove dead traps

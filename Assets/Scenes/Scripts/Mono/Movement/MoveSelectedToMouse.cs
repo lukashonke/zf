@@ -139,7 +139,7 @@ namespace Assets.Scenes.Scripts.Mono.Movement
                 var pos = dragStart + directionNormalized * step * i;
                 if (setMoveTarget)
                 {
-                    entity.SetMoveTarget(() => pos, true);
+                    entity.SetMoveTarget(() => pos, true, forceThisPathUntilComplete: true);
                 }
                 else
                 {
@@ -181,7 +181,7 @@ namespace Assets.Scenes.Scripts.Mono.Movement
                 {
                 }*/
 
-                entity.SetMoveTarget(() => target, true);
+                entity.SetMoveTarget(() => target, true, forceThisPathUntilComplete: true);
             }
         }
     }
