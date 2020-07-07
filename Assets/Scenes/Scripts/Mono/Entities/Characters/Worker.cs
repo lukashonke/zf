@@ -51,6 +51,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public List<Entity> carrying = new List<Entity>();
         [JsonProperty] private List<long> carryingIds;
 
+        public GameObject cart;
+
         public Worker()
         {
             this.team = Team.Settlers;
@@ -83,6 +85,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             if (target != null)
             {
+                if (this.cart != null)
+                {
+                    if (!cart.activeSelf)
+                    {
+                        cart.SetActive(true);
+                    }
+                }
+
                 target.SetCarriedBy(this);
                 target.OnCarried();
                 carrying.Add(target);
@@ -113,8 +123,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 }
                 entity.OnDropped();
             }
-            
+
             carrying.Remove(entity);
+
+            if (carrying.Count == 0 && this.cart != null)
+            {
+                if (cart.activeSelf)
+                {
+                    cart.SetActive(false);
+                }
+            }
 
             RecalculateMovementSpeed();
         }
@@ -327,8 +345,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public override Vector3 GetCarryPoint()
         {
+            if (this.cart.IsActive())
+            {
+                return this.cart.transform.position;
+            }
+
             return base.GetCarryPoint();
-            //TODO vytvorit bod pred workerem
         }
 
         private bool ForceBringDeadZombie(Zombie zombie)
@@ -433,7 +455,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
-            new CarryTwoDeadUpgrade(), new CarryThreeDeadUpgrade()
+            new CarryTenDeadUpgrade()
         };
 
         public override void DrawContextMenuActions()

@@ -29,11 +29,11 @@ namespace Assets.Scenes.Scripts.Mono
         {
             if (CanRegisterObject())
             {
-                StartCoroutine(Spawn());
+                //StartCoroutine(Spawn());
             }
         }
 
-        public IEnumerator Spawn()
+        public IEnumerator SpawnContinously()
         {
             while (this.gameObject != null)
             {
@@ -41,12 +41,23 @@ namespace Assets.Scenes.Scripts.Mono
 
                 if (enabled && Gamesystem.Instance.MapEditor.isNight)
                 {
-                    SpawnZombie();
+                    Spawn();
                 }
             }
         }
 
-        public void SpawnZombie()
+        public void Spawn(GameObject prefab)
+        {
+             var o = Gamesystem.CreateObject(prefab, Utils.GenerateRandomPositionAround(GetPosition(), 0.4f, 0.05f), this.transform.rotation, true);
+
+             var zombie = o.GetEntity() as Zombie;
+             if (zombie != null && this.randomPathAim != null && this.randomPathAim.Any())
+             {
+                 zombie.randomPathAim = this.randomPathAim[Random.Range(0, this.randomPathAim.Length)].transform.position;
+             }
+        }
+
+        public void Spawn()
         {
             for (int i = 0; i < numberToSpawn; i++)
             {
@@ -71,11 +82,6 @@ namespace Assets.Scenes.Scripts.Mono
             }
         }
 
-        public void Update()
-        {
-
-        }
-
         public override void DrawContextMenuActions()
         {
             base.DrawContextMenuActions();
@@ -88,26 +94,26 @@ namespace Assets.Scenes.Scripts.Mono
 
             if (GUILayout.Button("Spawn 1"))
             {
-                SpawnZombie();
+                Spawn();
                 OnContextMenuAction();
             }
 
             if (GUILayout.Button("Spawn 3"))
             {
-                SpawnZombie();
-                SpawnZombie();
-                SpawnZombie();
+                Spawn();
+                Spawn();
+                Spawn();
                 OnContextMenuAction();
             }
 
             if (GUILayout.Button("Spawn 6"))
             {
-                SpawnZombie();
-                SpawnZombie();
-                SpawnZombie();
-                SpawnZombie();
-                SpawnZombie();
-                SpawnZombie();
+                Spawn();
+                Spawn();
+                Spawn();
+                Spawn();
+                Spawn();
+                Spawn();
                 OnContextMenuAction();
             }
         }

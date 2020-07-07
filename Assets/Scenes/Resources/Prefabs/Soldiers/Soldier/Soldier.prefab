@@ -267,11 +267,11 @@ MonoBehaviour:
   aggressionReduceInterval: 3
   meleeAttackInterval: 5
   magazineCapacity: 10
-  magazineAmmo: 10
+  magazineAmmo: 15
   isReloading: 0
   shootDamage: 10
-  totalAmmoCapacity: 100
-  currentAmmoCapacity: 100
+  totalAmmoCapacity: 150
+  currentAmmoCapacity: 150
   maxShootDistance: 15
   maxAngleToShoot: 8
   isHoldingFire: 0

@@ -224,7 +224,7 @@ MonoBehaviour:
   attackTargetDistance: 0
   moveSpeed: 1
   deadBodySlowOthersMul: 0.5
-  primaryAttackDistance: 10
+  primaryAttackDistance: 15
   meleeDistance: 0.75
   isCurrentlyMeleeAttacking: 0
   meleeDamage: 10
@@ -259,7 +259,7 @@ MonoBehaviour:
   isPausingActivities: 0
   muzzle: {fileID: 3712731638593126599}
   shootEffect: {fileID: 3712731638608501159}
-  shootInterval: 0.2
+  shootInterval: 0.12
   reloadDuration: 5
   aiUpdateInterval: 0.5
   visibilityRange: 25
@@ -270,8 +270,8 @@ MonoBehaviour:
   magazineAmmo: 50
   isReloading: 0
   shootDamage: 10
-  totalAmmoCapacity: 10000
-  currentAmmoCapacity: 10000
+  totalAmmoCapacity: 500
+  currentAmmoCapacity: 500
   maxShootDistance: 15
   maxAngleToShoot: 8
   isHoldingFire: 0
@@ -353,8 +353,8 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.9999828
-      value: 0.35626322
+      time: 1.001997
+      value: 0.6079417
       inSlope: 0
       outSlope: 0
       tangentMode: 0

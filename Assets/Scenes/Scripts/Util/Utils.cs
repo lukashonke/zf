@@ -265,6 +265,7 @@ namespace Assets.Scenes.Scripts.Util
         {
             NumberFormatInfo nfi = (NumberFormatInfo)CultureInfo.InvariantCulture.NumberFormat.Clone();
             nfi.NumberGroupSeparator = " ";
+            nfi.NumberDecimalDigits = 0;
 
             /*if (money >= 100000)
                 return FormatMoney(money / 1000) + "K";
@@ -272,7 +273,7 @@ namespace Assets.Scenes.Scripts.Util
                 return (money / 1000D).ToString("0.#") + "K";
             }*/
 
-            return string.Format("{0:N}", money);
+            return string.Format("{0:N0}", money);
         }
 
         public static bool RandomBoolean()

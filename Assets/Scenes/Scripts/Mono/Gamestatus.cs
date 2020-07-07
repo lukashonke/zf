@@ -17,6 +17,12 @@ namespace Assets.Scenes.Scripts.Mono
         //TODO
     }
 
+    public class Incomes
+    {
+        public string name;
+        public int money;
+    }
+
     public class Gamestatus : MonoBehaviour
     {
         public static Gamestatus Instance;
@@ -24,11 +30,15 @@ namespace Assets.Scenes.Scripts.Mono
         public int money;
 
         public TextMeshProUGUI moneyText;
+        public TextMeshProUGUI balanceText;
         public TextMeshProUGUI zombieStatusText;
 
         public int zombieStatus;
 
         public List<Worker> FreeWorkers = new List<Worker>();
+
+        public List<Incomes> incomes = new List<Incomes>();
+
 
         void OnEnable()
         {
@@ -37,6 +47,12 @@ namespace Assets.Scenes.Scripts.Mono
 
         public void Start()
         {
+            incomes.Add(new Incomes
+            {
+                name = "Government grant",
+                money = 2000
+            });
+
             StartCoroutine(UpdateStatusTexts());
         }
 
@@ -49,6 +65,14 @@ namespace Assets.Scenes.Scripts.Mono
             }
 
             return false;
+        }
+
+        public void OnDay()
+        {
+            foreach (var income in incomes)
+            {
+                AddMoney(income.money);
+            }
         }
 
         public bool CanBuy(int price)
@@ -91,8 +115,14 @@ namespace Assets.Scenes.Scripts.Mono
         {
             while (true)
             {
-                moneyText.text = $"Cash: {Utils.FormatMoney(money)} $";
+                moneyText.text = $"Cash {Utils.FormatMoney(money)}$";
 
+                int balance = 0;
+
+                balance += incomes.Select(i => i.money).Sum();
+                balance -= Gamesystem.Instance.GameobjectSelector.players.Select(p => p.dailyWage).Sum();
+
+                balanceText.text = $"Balance {(balance > 0 ? "+" : "")}{Utils.FormatMoney(balance)}$/day";
                 zombieStatusText.text = $"Unknown zombie status";
 
                 yield return new WaitForSeconds(.5f);

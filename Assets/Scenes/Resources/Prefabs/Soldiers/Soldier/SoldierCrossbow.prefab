@@ -224,7 +224,7 @@ MonoBehaviour:
   attackTargetDistance: 0
   moveSpeed: 1
   deadBodySlowOthersMul: 0.5
-  primaryAttackDistance: 10
+  primaryAttackDistance: 15
   meleeDistance: 0.75
   isCurrentlyMeleeAttacking: 0
   meleeDamage: 10
@@ -270,8 +270,8 @@ MonoBehaviour:
   magazineAmmo: 1
   isReloading: 0
   shootDamage: 10
-  totalAmmoCapacity: 10000
-  currentAmmoCapacity: 10000
+  totalAmmoCapacity: 30
+  currentAmmoCapacity: 30
   maxShootDistance: 15
   maxAngleToShoot: 8
   isHoldingFire: 0
@@ -365,7 +365,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  aimStrengthPerSecond: 250
+  aimStrengthPerSecond: 300
   critRatePerSecond: 225
   maxAimStrength: 800
   maxCritRate: 800

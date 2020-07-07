@@ -66,6 +66,10 @@ namespace Assets.Scenes.Scripts.Mono
 
         public bool isNight = false;
 
+        public int nightIndex = 0;
+
+        public GameObject skipToNightGo;
+
         void Awake()
         {
 
@@ -97,11 +101,108 @@ namespace Assets.Scenes.Scripts.Mono
                     UpdateDaylight();
                     this.lastMinute = minutes;
                 }
+
+                if (nextUpdateSkipToNightButtonTime < Time.time)
+                {
+                    nextUpdateSkipToNightButtonTime = Time.time + updateSkipToNightButtonInterval;
+                    if (CanSkipToNight())
+                    {
+                        skipToNightGo.SetActive(true);
+                    }
+                    else
+                    {
+                        skipToNightGo.SetActive(false);
+                    }
+                }
             }
+        }
+
+        public void SkipToNight()
+        {
+            if (!CanSkipToNight()) return;
+
+            DateTime now = new DateTime();
+            now = now.AddSeconds(totalGameSeconds);
+
+            if (now.Hour < 18)
+            {
+                //var toAddMinutes = (18 - now.Hour) * 60 - now.Minute;
+
+                now = now.AddHours(-now.Hour).AddMinutes(-now.Minute).AddHours(18);
+
+                double result = now.Subtract(DateTime.MinValue).TotalSeconds;
+
+
+                //totalGameSeconds += toAddMinutes * 60;
+                totalGameSeconds = result;
+            }
+
+            //totalGameSeconds
+
+            skipToNightGo.SetActive(false);
+        }
+
+        public void SkipToDay()
+        {
+            //TODO call when first level is over
+
+            DateTime now = new DateTime();
+            now = now.AddSeconds(totalGameSeconds);
+
+            if (now.Hour < 8)
+            {
+                now = now.AddHours(-now.Hour).AddMinutes(-now.Minute).AddHours(8);
+            }
+            else if (now.Hour <= 23)
+            {
+                now = now.AddDays(1).AddHours(-now.Hour).AddMinutes(-now.Minute).AddHours(8);
+            }
+
+            double result = now.Subtract(DateTime.MinValue).TotalSeconds;
+
+            totalGameSeconds = result;
+        }
+
+        public bool CanSkipToDay()
+        {
+            if (!isNight)
+            {
+                return false;
+            }
+
+            if (Gamesystem.Instance.GameobjectSelector.zombies.Any(z => z.isAlive))
+            {
+                return false;
+            }
+
+            return true;
+        }
+
+        public bool CanSkipToNight()
+        {
+            if (isNight)
+            {
+                return false;
+            }
+
+            if (!Gamesystem.Instance.currentLevel.IsFinished())
+            {
+                return false;
+            }
+
+            if (Gamesystem.Instance.GameobjectSelector.zombies.Any(z => z.isAlive))
+            {
+                return false;
+            }
+
+            return true;
         }
 
         private int daylightStartMinutes = 60 * 6;
         private int daylightEndMinutes = 60 * 18;
+
+        private float nextUpdateSkipToNightButtonTime = 0f;
+        private float updateSkipToNightButtonInterval = 2f;
 
         private void UpdateDaylight()
         {
@@ -165,6 +266,8 @@ namespace Assets.Scenes.Scripts.Mono
 
             if (isNight)
             {
+                nightIndex++;
+
                 Lighting2D.commonSettings.darknessColor = Color.black;
                 Lighting2D.dayLightingSettings.shadowDarkness = 0.9f;
                 foreach (Zombie zombie in Gamesystem.Instance.GameobjectSelector.zombies)
@@ -195,6 +298,8 @@ namespace Assets.Scenes.Scripts.Mono
                     player.OnDay();
                     player.PayDailyWage();
                 }
+
+                Gamesystem.Instance.Status.OnDay();
 
                 foreach (Structure structure in Gamesystem.Instance.GameobjectSelector.structures.SelectMany(s => s.Value))
                     structure.OnDay();

@@ -9,6 +9,7 @@ using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
+using Assets.Scenes.Scripts.Mono.Levels;
 using Assets.Scenes.Scripts.Mono.Movement.ZP;
 using Assets.Scenes.Scripts.Mono.Rooms;
 using Pathfinding;
@@ -27,6 +28,8 @@ namespace Assets.Scenes.Scripts.Mono
     public class Gamesystem : MonoBehaviour
     {
         public static Gamesystem Instance;
+
+        public ILevel currentLevel;
 
         // prefabs
         public GameObject woodenWallPrefab;

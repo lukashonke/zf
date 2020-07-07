@@ -7,23 +7,23 @@ using Assets.Scenes.Scripts.Mono.Entities.Characters;
 
 namespace Assets.Scenes.Scripts.Data.Upgrades.Workers
 {
-    public class CarryTwoDeadUpgrade : Upgrade
+    public class CarryTenDeadUpgrade : Upgrade
     {
         public override string GetName()
         {
-            return "Add 1 dead zombie carry capacity";
+            return "Add 5 dead zombie carry capacity";
         }
 
         public override string GetDescription()
         {
-            return "Can carry 2 dead zombies.";
+            return "Can carry 10 dead zombies.";
         }
 
         public override void Apply(Character ch)
         {
             var trap = (Worker) ch;
 
-            trap.maximumCarryDeadBody = 2; // store previous val
+            trap.maximumCarryDeadBody = 10; // store previous val
         }
 
         public override void Revert(Character ch)
@@ -33,7 +33,7 @@ namespace Assets.Scenes.Scripts.Data.Upgrades.Workers
 
         public override Upgrade Clone()
         {
-            return new CarryTwoDeadUpgrade();
+            return new CarryTenDeadUpgrade();
         }
 
         public override int GetCost()

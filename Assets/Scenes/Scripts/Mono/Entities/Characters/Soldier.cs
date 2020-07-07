@@ -16,6 +16,7 @@ using Assets.Scenes.Scripts.Data.Upgrades.Soldiers;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Interfaces;
 using Assets.Scenes.Scripts.Mono.Entities.Projectiles;
+using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Util;
 using Newtonsoft.Json;
 using UnityEngine;
@@ -393,8 +394,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
                 finalCritRate = Math.Min(maxCritRate, finalCritRate);
 
-                Debug.Log($"{currentWeapon.ToString()} aim strength: {finalAimingStrength} / {aimDifficulty} - reduced {reduction} %");
-                Debug.Log($"{currentWeapon.ToString()} crit rate: {finalCritRate} / {aimDifficulty} - reduction {reduction} %");
+                Debug.Log($"{currentWeapon.ToString()} aim strength: {finalAimingStrength} / {aimDifficulty} - reduced {reduction} %      chance {finalAimingStrength/(float)aimDifficulty}");
+                Debug.Log($"{currentWeapon.ToString()} crit rate: {finalCritRate} / {aimDifficulty} - reduction {reduction} %     chance {finalCritRate/(float)aimDifficulty}");
 
                 Message($"{(int)(finalAimingStrength/(float)aimDifficulty*100)}% (crit {(int)(finalCritRate/(float)aimDifficulty*100)}%)");
 
@@ -434,6 +435,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 EmitSound(this.shootEmitNoiseDistance, this.shootEmitNoiseAggro);
 
                 animator?.SetTrigger("Shoot");
+
+                Gamesystem.Instance.Status.BuyRounds(ammoRoundPrice, 1, out _);
             }
         }
 
@@ -441,19 +444,22 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             base.Resupply();
 
-            var boughtRounds = Gamesystem.Instance.Status.BuyRounds(ammoRoundPrice, totalAmmoCapacity, out int price);
+            //var boughtRounds = Gamesystem.Instance.Status.BuyRounds(ammoRoundPrice, totalAmmoCapacity, out int price);
 
-            if (boughtRounds > 0)
+            magazineAmmo = magazineCapacity;
+            currentAmmoCapacity = totalAmmoCapacity;
+
+            /*if (boughtRounds > 0)
             {
                 magazineAmmo = Math.Min(boughtRounds, magazineCapacity);
                 currentAmmoCapacity = Math.Max(0, boughtRounds - magazineAmmo);
 
-                Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), $"bought ammo for ${price}", 1f);
+                //Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), $"bought ammo for ${price}", 1f);
             }
             else
             {
-                Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), $"we dont have money for ammo!", 1f);
-            }
+                //Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), $"we dont have money for ammo!", 1f);
+            }*/
         }
 
         public void DoReload()
@@ -758,6 +764,15 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                             OverriddeAttackTarget(entity);
                             Gamesystem.Instance.GamespaceCanvas.AddMessage(this.GetPosition(), "I'll kill him!", 1f);
                             return true;
+                        }
+                        else if (entity is AmmoBox)
+                        {
+                            if (!HasActivity(typeof(GoForAmmoActivity)))
+                            {
+                                AddActivity(new GoForAmmoActivity());
+                                Gamesystem.Instance.GamespaceCanvas.AddMessage(this.GetPosition(), "I'll go reload!", 1f);
+                                return true;
+                            }
                         }
                     }
                 }

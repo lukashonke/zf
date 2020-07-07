@@ -43,7 +43,7 @@ namespace Assets.Scenes.Scripts.Data.Upgrades.Workers
 
         public override Type[] GetConditionUpgrades()
         {
-            return new[] {typeof(CarryTwoDeadUpgrade)};
+            return new[] {typeof(CarryTenDeadUpgrade)};
         }
     }
 }
