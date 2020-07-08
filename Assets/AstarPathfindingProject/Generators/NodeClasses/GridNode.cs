@@ -115,7 +115,7 @@ namespace Pathfinding {
 
         public const int penaltyPerClaimed = 100;
         public const int penaltyPerDeadBody = 500;
-        public const int maxDeadBodyCount = 3; // otherwise non walkable
+        public const int maxDeadBodyCount = 9; // otherwise non walkable
         public const int maxPenaltyDeadBody = 1000000;
 
         public int claimedCount;

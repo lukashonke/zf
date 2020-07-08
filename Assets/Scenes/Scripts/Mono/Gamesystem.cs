@@ -13,6 +13,7 @@ using Assets.Scenes.Scripts.Mono.Levels;
 using Assets.Scenes.Scripts.Mono.Movement.ZP;
 using Assets.Scenes.Scripts.Mono.Rooms;
 using Pathfinding;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -30,6 +31,8 @@ namespace Assets.Scenes.Scripts.Mono
         public static Gamesystem Instance;
 
         public ILevel currentLevel;
+
+        public GameObject commandMenu;
 
         // prefabs
         public GameObject woodenWallPrefab;
@@ -467,6 +470,11 @@ namespace Assets.Scenes.Scripts.Mono
             }
 
             pathBlockedPrefabs.Clear();
+        }
+
+        public void OnWaveChange(string s)
+        {
+            currentLevel.OnCommand(s);
         }
     }
 

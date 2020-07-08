@@ -235,7 +235,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public virtual void PayDailyWage()
         {
-            Gamestatus.Instance.Buy(dailyWage);
+            Gamestatus.Instance.Buy(dailyWage, true);
         }
 
         public virtual void OnRetreat(bool panic)

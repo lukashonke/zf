@@ -47,12 +47,6 @@ namespace Assets.Scenes.Scripts.Mono
 
         public void Start()
         {
-            incomes.Add(new Incomes
-            {
-                name = "Government grant",
-                money = 2000
-            });
-
             StartCoroutine(UpdateStatusTexts());
         }
 

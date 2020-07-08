@@ -66,9 +66,8 @@ namespace Assets.Scenes.Scripts.Mono
 
         public bool isNight = false;
 
-        public int nightIndex = 0;
-
         public GameObject skipToNightGo;
+        public GameObject skipToDayGo;
 
         void Awake()
         {
@@ -113,6 +112,15 @@ namespace Assets.Scenes.Scripts.Mono
                     {
                         skipToNightGo.SetActive(false);
                     }
+
+                    if (CanSkipToDay())
+                    {
+                        skipToDayGo.SetActive(true);
+                    }
+                    else
+                    {
+                        skipToDayGo.SetActive(false);
+                    }
                 }
             }
         }
@@ -126,26 +134,19 @@ namespace Assets.Scenes.Scripts.Mono
 
             if (now.Hour < 18)
             {
-                //var toAddMinutes = (18 - now.Hour) * 60 - now.Minute;
-
                 now = now.AddHours(-now.Hour).AddMinutes(-now.Minute).AddHours(18);
 
                 double result = now.Subtract(DateTime.MinValue).TotalSeconds;
 
 
-                //totalGameSeconds += toAddMinutes * 60;
                 totalGameSeconds = result;
             }
-
-            //totalGameSeconds
 
             skipToNightGo.SetActive(false);
         }
 
         public void SkipToDay()
         {
-            //TODO call when first level is over
-
             DateTime now = new DateTime();
             now = now.AddSeconds(totalGameSeconds);
 
@@ -161,11 +162,18 @@ namespace Assets.Scenes.Scripts.Mono
             double result = now.Subtract(DateTime.MinValue).TotalSeconds;
 
             totalGameSeconds = result;
+
+            skipToDayGo.SetActive(false);
         }
 
         public bool CanSkipToDay()
         {
             if (!isNight)
+            {
+                return false;
+            }
+
+            if (!Gamesystem.Instance.currentLevel.CanSkipToDay())
             {
                 return false;
             }
@@ -185,10 +193,10 @@ namespace Assets.Scenes.Scripts.Mono
                 return false;
             }
 
-            if (!Gamesystem.Instance.currentLevel.IsFinished())
+            /*if (!Gamesystem.Instance.currentLevel.IsFinished())
             {
                 return false;
-            }
+            }*/
 
             if (Gamesystem.Instance.GameobjectSelector.zombies.Any(z => z.isAlive))
             {
@@ -266,8 +274,6 @@ namespace Assets.Scenes.Scripts.Mono
 
             if (isNight)
             {
-                nightIndex++;
-
                 Lighting2D.commonSettings.darknessColor = Color.black;
                 Lighting2D.dayLightingSettings.shadowDarkness = 0.9f;
                 foreach (Zombie zombie in Gamesystem.Instance.GameobjectSelector.zombies)
@@ -284,6 +290,8 @@ namespace Assets.Scenes.Scripts.Mono
 
                 foreach (Entity entity in Gamesystem.Instance.GameobjectSelector.genericObjects.SelectMany(s => s.Value))
                     entity.OnNight();
+
+                Gamesystem.Instance.currentLevel.OnNight();
             }
             else
             {
