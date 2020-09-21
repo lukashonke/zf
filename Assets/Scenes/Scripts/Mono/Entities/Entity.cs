@@ -369,9 +369,23 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             return true;
         }
 
+        private Material previousMaterial;
+
         public virtual void OnSelected(bool selected)
         {
-            gameObject.GetComponent<SpriteRenderer>().color = selected ? Color.blue : Color.white;
+            //gameObject.GetComponent<SpriteRenderer>().color = selected ? Color.blue : Color.white;
+
+            var renderer = GetComponent<SpriteRenderer>();
+
+            if (selected)
+            {
+                previousMaterial = renderer.material;
+                renderer.material = Gamesystem.Instance.selectedMaterial;
+            }
+            else
+            {
+                renderer.material = previousMaterial;
+            }
         }
 
         public virtual int GetProjectileCollideWithDeadAndCancelBodyChance()

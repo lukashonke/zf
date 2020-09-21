@@ -75,6 +75,9 @@ namespace Assets.Scenes.Scripts.Mono
         public Tile stonePathFloorTile;
         public Tile concreteFloorTile;
 
+        public Material spriteMaterial;
+        public Material selectedMaterial;
+
         // other
         public GamespaceCanvas GamespaceCanvas;
         public ContextMenuManager ContextMenuManager;

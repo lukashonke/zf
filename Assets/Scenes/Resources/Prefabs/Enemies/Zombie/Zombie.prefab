@@ -126,8 +126,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   prefabId: 4
   team: 1
-  hp: 101
-  maxHp: 101
+  hp: 100
+  maxHp: 100
   corpseHp: 50
   isAlive: 0
   size: 1
