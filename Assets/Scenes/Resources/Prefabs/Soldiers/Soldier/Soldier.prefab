@@ -266,7 +266,7 @@ MonoBehaviour:
   rotateBeforeFiring: 0
   aggressionReduceInterval: 3
   meleeAttackInterval: 5
-  magazineCapacity: 15
+  magazineCapacity: 10
   magazineAmmo: 15
   isReloading: 0
   shootDamage: 10
