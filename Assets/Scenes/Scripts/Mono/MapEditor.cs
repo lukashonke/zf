@@ -10,10 +10,14 @@ using Assets.Scenes.Scripts.Mono.Entities.Environment;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using Assets.Scenes.Scripts.Mono.Rooms;
+using Michsky.UI.ModernUIPack;
 using Pathfinding;
 using TMPro;
+using UnityEditor;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.Tilemaps;
+using UnityEngine.UI;
 using Button = UnityEngine.UI.Button;
 using Object = UnityEngine.Object;
 
@@ -66,9 +70,6 @@ namespace Assets.Scenes.Scripts.Mono
 
         public bool isNight = false;
 
-        public GameObject skipToNightGo;
-        public GameObject skipToDayGo;
-
         void Awake()
         {
 
@@ -104,23 +105,6 @@ namespace Assets.Scenes.Scripts.Mono
                 if (nextUpdateSkipToNightButtonTime < Time.time)
                 {
                     nextUpdateSkipToNightButtonTime = Time.time + updateSkipToNightButtonInterval;
-                    if (CanSkipToNight())
-                    {
-                        skipToNightGo.SetActive(true);
-                    }
-                    else
-                    {
-                        skipToNightGo.SetActive(false);
-                    }
-
-                    if (CanSkipToDay())
-                    {
-                        skipToDayGo.SetActive(true);
-                    }
-                    else
-                    {
-                        skipToDayGo.SetActive(false);
-                    }
                 }
             }
         }
@@ -141,8 +125,6 @@ namespace Assets.Scenes.Scripts.Mono
 
                 totalGameSeconds = result;
             }
-
-            skipToNightGo.SetActive(false);
         }
 
         public void SkipToDay()
@@ -162,8 +144,6 @@ namespace Assets.Scenes.Scripts.Mono
             double result = now.Subtract(DateTime.MinValue).TotalSeconds;
 
             totalGameSeconds = result;
-
-            skipToDayGo.SetActive(false);
         }
 
         public bool CanSkipToDay()
@@ -414,8 +394,6 @@ namespace Assets.Scenes.Scripts.Mono
 
             var tilesV3 = tiles.Select(t => TilemapUtils.TileCenter(t, tilemap)).ToList();
 
-            Debug.Log(string.Join(", ", tilesV3));
-
             foreach (var kp in this.placeholders.ToList())
             {
                 if (!tilesV3.Contains(kp.Key))
@@ -534,6 +512,8 @@ namespace Assets.Scenes.Scripts.Mono
         public void Update()
         {
             UpdateTime();
+
+            UpdateBuildItemHovers();
 
             if (Gamesystem.Instance.MouseOverUi()) return;
 
@@ -1347,7 +1327,9 @@ namespace Assets.Scenes.Scripts.Mono
                         {
                             prefab = Gamesystem.Instance.arrowTrapPrefab,
                             snapToTileCenter = true
-                        }
+                        },
+                        iconPath = "Sprites/Traps/CrossbowTrap/crossbow",
+                        materialPath = "Materials/Trap2Material"
                     },
                     new BuildMenuItem
                     {
@@ -1643,31 +1625,49 @@ namespace Assets.Scenes.Scripts.Mono
         {
             var panel = GameObject.Instantiate(itemSelectorPanel, itemSelectorPanel.transform.parent);
 
-            var transform = panel.GetComponent<RectTransform>();
+            var panelTransform = panel.GetComponent<RectTransform>();
+
+            panelTransform.SetAsFirstSibling();
 
             foreach (BuildMenuItem item in menu.items)
             {
-                var itemGo = GameObject.Instantiate(itemTemplate, transform);
+                var itemGo = GameObject.Instantiate(itemTemplate, panelTransform);
 
                 itemGo.SetActive(true);
 
-                var text = itemGo.GetComponentInChildren<TextMeshProUGUI>();
+                var text = itemGo.GetComponent<ButtonManagerBasic>();
 
                 if (item.priceDaily <= 0)
                 {
-                    text.text = $"{item.label}\n({Utils.FormatMoney(item.price)} $)";
+                    text.buttonText = $"{item.label}";
                 }
                 else
                 {
-                    if (item.price > 0)
+                    text.buttonText = $"{item.label}";
+                    /*if (item.price > 0)
                     {
-                        text.text = $"{item.label}\n({Utils.FormatMoney(item.price)} $ + {Utils.FormatMoney(item.priceDaily)} $/day)";
+                        text.buttonText = $"{item.label}\n({Utils.FormatMoney(item.price)} $ + {Utils.FormatMoney(item.priceDaily)} $/day)";
                     }
                     else
                     {
-                        text.text = $"{item.label}";
-                    }
+                        text.buttonText = $"{item.label}";
+                    }*/
                 }
+
+                if (item.iconPath != null)
+                {
+                    var sprite = Resources.Load<Sprite>(item.iconPath);
+
+                    itemGo.GetChildrenWithName("Icon").First().GetComponent<Image>().overrideSprite = sprite;
+                }
+
+                if (item.materialPath != null)
+                {
+                    var material = Resources.Load<Material>(item.materialPath);
+
+                    itemGo.GetComponent<Image>().material = material;
+                }
+
 
                 var button = itemGo.GetComponent<Button>();
                 button.onClick.AddListener(() =>
@@ -1729,6 +1729,83 @@ namespace Assets.Scenes.Scripts.Mono
         {
             Gamesystem.Instance.Status.Buy(price);
         }
+
+        public Dictionary<GameObject, float> buildMenuHovered = new Dictionary<GameObject, float>();
+
+        private void UpdateBuildItemHovers()
+        {
+            /*if (buildMenuHovered.Count == 0) return;
+
+            foreach (var kp in buildMenuHovered.ToArray())
+            {
+                if (Time.time - kp.Value > 1f)
+                {
+                    var go = kp.Key;
+                    var rect = go.GetComponent<RectTransform>();
+
+                    rect.anchoredPosition3D = new Vector3(
+                        rect.anchoredPosition3D.x,
+                        -47, 
+                        rect.anchoredPosition3D.z);
+
+                    buildMenuHovered.Remove(go);
+                }
+            }*/
+        }
+
+        public void OnBuildItemCategoryHoverEnter(BaseEventData data)
+        {
+            var pointerData = (PointerEventData) data;
+
+            GameObject go;
+            if (pointerData.pointerEnter.GetComponent<EventTrigger>() != null)
+            {
+                go = pointerData.pointerEnter;
+            }
+            else
+            {
+                go = pointerData.pointerEnter.GetComponentInParent<EventTrigger>().gameObject;
+            }
+
+            if (!buildMenuHovered.ContainsKey(go))
+            {
+                var rect = go.GetComponent<RectTransform>();
+
+                rect.anchoredPosition3D = new Vector3(
+                    rect.anchoredPosition3D.x,
+                    -21, 
+                    rect.anchoredPosition3D.z);
+
+                buildMenuHovered.Add(go, Time.time);
+            }
+        }
+
+        public void OnBuildItemCategoryHoverExit(BaseEventData data)
+        {
+            var pointerData = (PointerEventData) data;
+
+            GameObject go;
+            if (pointerData.pointerEnter.GetComponent<EventTrigger>() != null)
+            {
+                go = pointerData.pointerEnter;
+            }
+            else
+            {
+                go = pointerData.pointerEnter.GetComponentInParent<EventTrigger>().gameObject;
+            }
+
+            if (buildMenuHovered.ContainsKey(go))
+            {
+                var rect = go.GetComponent<RectTransform>();
+
+                rect.anchoredPosition3D = new Vector3(
+                    rect.anchoredPosition3D.x,
+                    -47, 
+                    rect.anchoredPosition3D.z);
+
+                buildMenuHovered.Remove(go);
+            }
+        }
     }
 
     public class BuildMenuCategory
@@ -1748,6 +1825,9 @@ namespace Assets.Scenes.Scripts.Mono
         public Action action;
         public BuildTool tool;
         public bool canBuildNearZombies;
+
+        public string iconPath;
+        public string materialPath;
     }
 
     public enum Action

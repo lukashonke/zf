@@ -101,6 +101,13 @@ namespace Assets.Scenes.Scripts.Mono
                     redrawSelected = true;
                 });
 
+                if (action.iconPath != null)
+                {
+                    var sprite = Resources.Load<Sprite>(action.iconPath);
+
+                    actionUiItem.GetChildrenWithName("Icon").First().GetComponent<Image>().overrideSprite = sprite;
+                }
+
                 actionUiItem.SetActive(false);
             }
 

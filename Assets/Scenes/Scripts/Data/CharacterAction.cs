@@ -12,18 +12,17 @@ namespace Assets.Scenes.Scripts.Data
     public class CharacterAction
     {
         public string defaultLabel;
-
         public string shownLabel;
 
         public GameObject buttonGameobject;
-
         public TextMeshProUGUI text;
 
         public Action<List<Character>, int> onClick;
-
         public Func<Character, string> getText;
 
         public Func<Character, int> getValue;
         public Int32 value;
+
+        public string iconPath;
     }
 }

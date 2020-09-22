@@ -237,7 +237,7 @@ MonoBehaviour:
   level: 1
   isMeleeAttacking: 0
   wandering: 0
-  primaryCriticalHitChance: 100
+  primaryCriticalHitChance: 200
   primaryCriticalDamageMultiplier: 10
   meleeCriticalHitChance: 750
   meleeCriticalDamageMultiplier: 10
@@ -260,7 +260,7 @@ MonoBehaviour:
   isPausingActivities: 0
   muzzle: {fileID: 3712731638593126599}
   shootEffect: {fileID: 3712731638608501159}
-  shootInterval: 0.75
+  shootInterval: 0.5
   reloadDuration: 5
   aiUpdateInterval: 0.5
   visibilityRange: 25

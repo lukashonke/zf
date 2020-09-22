@@ -525,12 +525,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             new CharacterAction
             {
                 defaultLabel = "Do nothing",
-                onClick = OnDoNothing
+                onClick = OnDoNothing,
+                iconPath = "Order/ArrowBoldLeft",
             },
             new CharacterAction
             {
                 defaultLabel = "Guard",
-                onClick = OnGuard
+                onClick = OnGuard,
+                iconPath = "Order/Badgeicon 1",
             },
             new CharacterAction
             {

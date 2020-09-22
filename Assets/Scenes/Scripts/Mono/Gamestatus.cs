@@ -109,15 +109,15 @@ namespace Assets.Scenes.Scripts.Mono
         {
             while (true)
             {
-                moneyText.text = $"Cash {Utils.FormatMoney(money)}$";
+                moneyText.text = $"{Utils.FormatMoney(money)}$";
 
-                int balance = 0;
+                /*int balance = 0;
 
                 balance += incomes.Select(i => i.money).Sum();
                 balance -= Gamesystem.Instance.GameobjectSelector.players.Select(p => p.dailyWage).Sum();
 
-                balanceText.text = $"Balance {(balance > 0 ? "+" : "")}{Utils.FormatMoney(balance)}$/day";
-                zombieStatusText.text = $"Unknown zombie status";
+                balanceText.text = $"{(balance > 0 ? "+" : "")}{Utils.FormatMoney(balance)}$/day";
+                zombieStatusText.text = $"Unknown zombie status";*/
 
                 yield return new WaitForSeconds(.5f);
             }
