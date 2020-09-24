@@ -657,7 +657,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             foreach (Upgrade upgrade in CharUtils.GetAvailableUpgrades(this, availableUpgrades))
             {
-                if (GUILayout.Button($"Upgrade: {upgrade.GetName()} ${upgrade.GetCost()}"))
+                if (GUILayout.Button($"Upgrade: {upgrade.GetName()}"))
                 {
                     ApplyUpgrade(upgrade);
                     OnContextMenuAction();
@@ -707,6 +707,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
+        public override List<Upgrade> GetAvailableUpgrades()
+        {
+            return availableUpgrades;
+        }
+
         public void ChangeWeapon(SoldierHolder.SoldierWeapon weapon)
         {
             this.currentWeapon = weapon;
@@ -737,7 +742,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             return $"Soldier (Lv{level})";
         }
 
-        public override string GetInfoPanelDescription()
+        public override string GetInfoPanelStatsDescription()
         {
             StringBuilder sb = new StringBuilder();
 

@@ -54,7 +54,8 @@ namespace Assets.Scenes.Scripts.Mono
 
             this.settings = (Settings) JsonUtility.FromJson(t, typeof(Settings));
 
-            ApplySettings(this.settings);
+            //-- do not apply settings this way anymore..
+            //ApplySettings(this.settings);
         }
 
         private void ApplySettings(Settings s)

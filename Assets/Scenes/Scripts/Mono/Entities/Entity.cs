@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Assets.Scenes.Scripts.Common;
+using Assets.Scenes.Scripts.Data;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Environment;
@@ -9,8 +10,10 @@ using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using UnityEngine.UI;
 using Tree = Assets.Scenes.Scripts.Mono.Entities.Environment.Tree;
 
 namespace Assets.Scenes.Scripts.Mono.Entities
@@ -46,6 +49,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         [HideInInspector]public Entity carriedBy = null;
         [JsonProperty][HideInInspector] public long carriedById;
 
+        private Material defaultMaterial;
+        private GameObject selectedIndicator;
+
         public Entity()
         {
             
@@ -77,6 +83,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities
                 }
             }*/
 
+            var renderer = GetComponent<SpriteRenderer>();
+
+            this.defaultMaterial = renderer.material;
+
             // this is required for objects that were created by the Scene editor
             if (!isRegistered && CanRegisterObject())
             {
@@ -90,6 +100,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             if (collider == null)
             {
                 collider = GetComponent<Collider2D>();
+            }
+
+            selectedIndicator = this.gameObject.GetChildrenWithName("SelectedIndicator").FirstOrDefault()?.gameObject;
+
+            if (selectedIndicator != null)
+            {
+                selectedIndicator.SetActive(false);
             }
         }
 
@@ -306,6 +323,116 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             
         }
 
+        public virtual void FillEntityInfoTab(GameObject infoPanel)
+        {
+            if (GetInfoPanelTitle() != null)
+            {
+                infoPanel.GetChildByNameRecursively("ItemTitle").GetComponent<TextMeshProUGUI>().text = GetInfoPanelTitle();
+            }
+            else
+            {
+                infoPanel.GetChildByNameRecursively("ItemTitle").GetComponent<TextMeshProUGUI>().text = "Info";
+            }
+
+            if (GetInfoPanelBriefDescription() != null)
+            {
+                infoPanel.GetChildByNameRecursively("ItemBriefDescription").GetComponent<TextMeshProUGUI>().text = GetInfoPanelBriefDescription();
+            }
+            else
+            {
+                infoPanel.GetChildByNameRecursively("ItemBriefDescription").GetComponent<TextMeshProUGUI>().text = "";
+            }
+
+            var panelGo = infoPanel.GetChildByNameRecursively("ItemUpgradesPanel");
+
+            foreach (Transform child in panelGo.transform)
+            {
+                if(child.gameObject != Gamesystem.Instance.MapEditor.entityClickUpgradeTemplate) GameObject.Destroy(child.gameObject);
+            }
+
+            if (GetAvailableUpgrades() != null && this is Character ch)
+            {
+                foreach (var upgrade in CharUtils.GetAvailableUpgrades(this, GetAvailableUpgrades()))
+                {
+                    var actionRow = Instantiate(Gamesystem.Instance.MapEditor.entityClickUpgradeTemplate, panelGo.transform);
+
+                    var name = actionRow.GetChildrenWithName("Name").First();
+                    var description = actionRow.GetChildrenWithName("Description").First();
+                    var buyButton = actionRow.GetChildByNameRecursively("BuyButton");
+
+                    var costs = upgrade.GetResourceCost();
+                    int index = 0;
+                    foreach (ItemCost cost in costs)
+                    {
+                        var costGo = actionRow.GetChildByNameRecursively($"CostItem{++index}");
+
+                        if (costGo != null)
+                        {
+                            costGo.GetChildrenWithName("Ammount")[0].GetComponent<TextMeshProUGUI>().text = $"{cost.ammount}";
+                            costGo.GetChildrenWithName("Icon")[0].GetComponent<Image>().sprite = Utils.LoadResource<Sprite>(cost.resource.GetResourceIconPath());
+
+                            costGo.SetActive(true);
+                        }
+                    }
+
+                    if (costs.Length < 3)
+                    {
+                        actionRow.GetChildByNameRecursively($"CostItem3").SetActive(false);
+                        if (costs.Length < 2)
+                        {
+                            actionRow.GetChildByNameRecursively($"CostItem2").SetActive(false);
+                            if (costs.Length < 1)
+                            {
+                                actionRow.GetChildByNameRecursively($"CostItem1").SetActive(false);
+                            }
+                        }
+                    }
+
+                    name.GetComponent<TextMeshProUGUI>().text = upgrade.GetName();
+                    description.GetComponent<TextMeshProUGUI>().text = upgrade.GetDescription();
+
+                    buyButton.GetComponent<Button>().onClick.AddListener(() =>
+                    {
+                        ch.ApplyUpgrade(upgrade);
+                        Gamesystem.Instance.ContextMenuManager.CloseOpenObjectContextMenu();
+                    });
+
+                    actionRow.SetActive(true);
+                }
+            }
+
+            panelGo = infoPanel.GetChildByNameRecursively("ItemActionsPanel");
+
+            foreach (Transform child in panelGo.transform)
+            {
+                if(child.gameObject != Gamesystem.Instance.MapEditor.entityClickActionTemplate) GameObject.Destroy(child.gameObject);
+            }
+
+            if (GetContextActions() != null)
+            {
+                foreach (ContextAction action in GetContextActions())
+                {
+                    var actionRow = Instantiate(Gamesystem.Instance.MapEditor.entityClickActionTemplate, panelGo.transform);
+
+                    var icon = actionRow.GetChildrenWithName("Icon").First();
+                    var button = actionRow.GetChildrenWithName("Button").First();
+
+                    var sprite = Utils.LoadResource<Sprite>(action.IconPath);
+                    icon.GetComponent<Image>().sprite = sprite;
+
+                    button.GetComponentInChildren<TextMeshProUGUI>().text = action.Label;
+
+                    button.GetComponent<Button>().onClick.AddListener(() =>
+                    {
+                        action.Action(this);
+                        Gamesystem.Instance.ContextMenuManager.CloseOpenObjectContextMenu();
+                    });
+
+                    actionRow.SetActive(true);
+                }
+            }
+        }
+
         public void OnContextMenuAction()
         {
             Gamesystem.Instance.ContextMenuManager.OnActionClicked();
@@ -369,8 +496,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             return true;
         }
 
-        private Material previousMaterial;
-
         public virtual void OnSelected(bool selected)
         {
             //gameObject.GetComponent<SpriteRenderer>().color = selected ? Color.blue : Color.white;
@@ -379,12 +504,43 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
             if (selected)
             {
-                previousMaterial = renderer.material;
-                renderer.material = Gamesystem.Instance.selectedMaterial;
+                if (selectedIndicator != null)
+                {
+                    selectedIndicator.SetActive(true);
+                }
+                else
+                {
+                    renderer.material = Gamesystem.Instance.selectedMaterial;
+                }
             }
             else
             {
-                renderer.material = previousMaterial;
+                if (selectedIndicator != null)
+                {
+                    selectedIndicator.SetActive(false);
+                }
+                else
+                {
+                    renderer.material = defaultMaterial;
+                }
+            }
+        }
+
+        public virtual void OnHoverSelected(bool selected)
+        {
+            //gameObject.GetComponent<SpriteRenderer>().color = selected ? Color.blue : Color.white;
+
+            if (IsSelected && selectedIndicator == null) return;
+
+            var renderer = GetComponent<SpriteRenderer>();
+
+            if (selected)
+            {
+                renderer.material = Gamesystem.Instance.hoverSelectedMaterial;
+            }
+            else
+            {
+                renderer.material = defaultMaterial;
             }
         }
 
@@ -494,7 +650,22 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             return null;
         }
 
-        public virtual string GetInfoPanelDescription()
+        public virtual string GetInfoPanelStatsDescription()
+        {
+            return null;
+        }
+
+        public virtual string GetInfoPanelBriefDescription()
+        {
+            return null;
+        }
+
+        public virtual List<Upgrade> GetAvailableUpgrades()
+        {
+            return null;
+        }
+
+        public virtual List<ContextAction> GetContextActions()
         {
             return null;
         }

@@ -331,7 +331,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             return $"Worker (Lv{level})";
         }
 
-        public override string GetInfoPanelDescription()
+        public override string GetInfoPanelStatsDescription()
         {
             StringBuilder sb = new StringBuilder();
 
@@ -464,12 +464,17 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             foreach (Upgrade upgrade in CharUtils.GetAvailableUpgrades(this, availableUpgrades))
             {
-                if (GUILayout.Button($"Upgrade: {upgrade.GetName()} ${upgrade.GetCost()}"))
+                if (GUILayout.Button($"Upgrade: {upgrade.GetName()}"))
                 {
                     ApplyUpgrade(upgrade);
                     OnContextMenuAction();
                 }
             }
+        }
+
+        public override List<Upgrade> GetAvailableUpgrades()
+        {
+            return availableUpgrades;
         }
 
         public override void OnRetreat(bool panic)

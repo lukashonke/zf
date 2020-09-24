@@ -3,10 +3,12 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Mono;
 using Assets.Scenes.Scripts.Mono.Entities;
 using Pathfinding;
 using UnityEngine;
+using UnityEngine.UI;
 using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
 
@@ -16,6 +18,22 @@ namespace Assets.Scenes.Scripts.Util
     {
         public const int wallTag = 1 << 2;
         public const int groundTags = 1 << 0 | 1 << 1;
+
+        public static Dictionary<string, Object> loadedResources = new Dictionary<string, Object>();
+
+        public static T LoadResource<T>(string path) where T : Object
+        {
+            if (loadedResources.ContainsKey(path))
+            {
+                return loadedResources[path] as T;
+            }
+
+            var obj = Resources.Load<T>(path);
+
+            loadedResources.Add(path, obj);
+
+            return obj;
+        }
 
         public static Collider2D[] GetObjectsAtPosition(Vector3 pos, float radius=0.2f)
         {
@@ -324,6 +342,29 @@ namespace Assets.Scenes.Scripts.Util
         public static int GetAimDifficulty(AnimationCurve aimingCurve, float distance, float maxDistance, float targetSize)
         {
             return (int) ((aimingCurve.Evaluate(distance/maxDistance)) * 1000 / targetSize);
+        }
+
+        public static GameObject GetChildByNameRecursively(this GameObject parent, string name)
+        {
+            foreach (Transform child in parent.transform)
+            {
+                if (string.Equals(child.gameObject.name, name, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    return child.gameObject;
+                }
+                else
+                {
+                    var found = GetChildByNameRecursively(child.gameObject, name);
+                    if (found != null) return found;
+                }
+            }
+
+            return null;
+        }
+
+        public static string GetResourceIconPath(this GameResource resource)
+        {
+            return $"Sprites/Icons/Resource/{resource.ToString()}";
         }
     }
 }

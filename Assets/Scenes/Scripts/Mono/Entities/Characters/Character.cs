@@ -881,14 +881,21 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public virtual void ApplyUpgrade(Upgrade upgrade)
         {
-            if (Gamesystem.Instance.Status.CanBuy(upgrade.GetCost()))
+            foreach (ItemCost cost in upgrade.GetResourceCost())
             {
-                upgrades.Add(upgrade.Clone());
-
-                upgrade.Apply(this);
-
-                Gamesystem.Instance.Status.Buy(upgrade.GetCost());
+                if (!Gamesystem.Instance.Status.CanBuy(cost.ammount, cost.resource))
+                {
+                    return;
+                }                
             }
+
+            foreach (ItemCost cost in upgrade.GetResourceCost())
+            {
+                Gamesystem.Instance.Status.Buy(cost.ammount, false, cost.resource);
+            }
+
+            upgrades.Add(upgrade.Clone());
+            upgrade.Apply(this);
         }
 
         public virtual bool CalculateCritical(Projectile projectile, ref int damage, AttackType type, Entity hitEntity)

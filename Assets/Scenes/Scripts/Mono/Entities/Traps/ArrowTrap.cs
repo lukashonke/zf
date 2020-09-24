@@ -132,7 +132,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             throw new NotImplementedException();
         }
 
-        public override void DrawContextMenuActions()
+        public override void DrawContextMenuActions() // TODO DELETE
         {
             base.DrawContextMenuActions();
 
@@ -152,7 +152,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
             foreach (Upgrade upgrade in CharUtils.GetAvailableUpgrades(this, availableUpgrades))
             {
-                if (GUILayout.Button($"Upgrade: {upgrade.GetName()} ${upgrade.GetCost()}"))
+                if (GUILayout.Button($"Upgrade: {upgrade.GetName()}"))
                 {
                     ApplyUpgrade(upgrade);
                     OnContextMenuAction();
@@ -167,12 +167,49 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             new AmmoUpgrade(), new HeightStabilisatorUpgrade(), new LargeAmmoUpgrade(), new PiercingArrowsUpgrade()
         };
 
+        public override List<Upgrade> GetAvailableUpgrades()
+        {
+            return availableUpgrades;
+        }
+
+        public override List<ContextAction> GetContextActions()
+        {
+            return new List<ContextAction>()
+            {
+                new ContextAction
+                {
+                    Label = "Rotate left",
+                    Action = (e) =>
+                    {
+                        transform.Rotate(0, 0, 90);
+                        Refresh();
+                    },
+                    IconPath = "Sprites/Icons/RotateLeft"
+                },
+                new ContextAction
+                {
+                    Label = "Rotate right",
+                    Action = (e) =>
+                    {
+                        transform.Rotate(0, 0, 90);
+                        Refresh();
+                    },
+                    IconPath = "Sprites/Icons/RotateRight"
+                }
+            };
+        }
+
         public override string GetInfoPanelTitle()
         {
             return $"Arrow Trap";
         }
 
-        public override string GetInfoPanelDescription()
+        public override string GetInfoPanelBriefDescription()
+        {
+            return "Shoots arrows in one direction.";
+        }
+
+        public override string GetInfoPanelStatsDescription()
         {
             StringBuilder sb = new StringBuilder();
 

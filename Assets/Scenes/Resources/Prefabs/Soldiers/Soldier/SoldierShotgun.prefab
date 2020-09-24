@@ -121,6 +121,7 @@ Transform:
   m_Children:
   - {fileID: 247026105}
   - {fileID: 3712731638593297639}
+  - {fileID: 6373919818606901027}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -139,6 +140,7 @@ SpriteRenderer:
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -161,7 +163,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 41196777
-  m_SortingLayer: -2
+  m_SortingLayer: -3
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 4b3fcf67941528d4ba3b5004d2032a50, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -213,13 +215,15 @@ MonoBehaviour:
   maxHp: 30
   corpseHp: 50
   isAlive: 0
+  size: 1
   isPlaceholder: 0
   isRegistered: 0
   carriedBy: {fileID: 0}
   carriedById: 0
-  tempTarget: {fileID: 0}
+  forceWalkToTarget: {fileID: 0}
   bloodPrefabs: []
   attackTargetId: 0
+  attackTargetDistance: 0
   moveSpeed: 1
   deadBodySlowOthersMul: 0.5
   primaryAttackDistance: 10
@@ -243,6 +247,7 @@ MonoBehaviour:
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
+  visibleZombies: 0
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
   status: 0
@@ -270,10 +275,6 @@ MonoBehaviour:
   totalAmmoCapacity: 50
   currentAmmoCapacity: 50
   maxShootDistance: 10
-  baseAccuracy: 500
-  baseCriticalRate: 50
-  accuracyGainPerDistUnitCloser: 50
-  critRateGainPerDistUnitCloser: 50
   maxAngleToShoot: 4
   isHoldingFire: 0
   ammoRoundPrice: 1
@@ -284,6 +285,39 @@ MonoBehaviour:
   guardTarget: {x: 0, y: 0, z: 0}
   shootEmitNoiseDistance: 20
   shootEmitNoiseAggro: 10
+  aimDifficultyCurve:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  aimEffectivityReductionPerRange:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  burstFireAimReductionPerRange:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  aimStrengthPerSecond: 250
+  critRatePerSecond: 225
+  maxAimStrength: 800
+  maxCritRate: 800
+  minAccuracy: 50
+  minCritRate: 10
+  forcedFireMode: 3
+  currentFireMode: 0
+  semiautoFireRounds: 3
+  semiautoRoundReduceAimEffectivity: 100
+  distanceToSwapBurstFire: -1
+  distanceToSwapFullAuto: -1
+  canFullAutoFire: 0
+  canBurstFire: 0
+  aimingMovementSpeedPenalty: 0.8
 --- !u!114 &7742578782498104350
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -563,4 +597,79 @@ ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 19800004, guid: 5b3b6337d372a444e82d7da3a83990dd,
     type: 3}
   m_PrefabInstance: {fileID: 3712731638593160803}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7481712464158383449
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 7742578782498104338}
+    m_Modifications:
+    - target: {fileID: 943708460506100485, guid: b2ac6741ae3076d4795fce3aabd1ac73,
+        type: 3}
+      propertyPath: m_Name
+      value: SelectedIndicator
+      objectReference: {fileID: 0}
+    - target: {fileID: 4584901457209666170, guid: b2ac6741ae3076d4795fce3aabd1ac73,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.036
+      objectReference: {fileID: 0}
+    - target: {fileID: 4584901457209666170, guid: b2ac6741ae3076d4795fce3aabd1ac73,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.143
+      objectReference: {fileID: 0}
+    - target: {fileID: 4584901457209666170, guid: b2ac6741ae3076d4795fce3aabd1ac73,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4584901457209666170, guid: b2ac6741ae3076d4795fce3aabd1ac73,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4584901457209666170, guid: b2ac6741ae3076d4795fce3aabd1ac73,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4584901457209666170, guid: b2ac6741ae3076d4795fce3aabd1ac73,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.5315816
+      objectReference: {fileID: 0}
+    - target: {fileID: 4584901457209666170, guid: b2ac6741ae3076d4795fce3aabd1ac73,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.84700716
+      objectReference: {fileID: 0}
+    - target: {fileID: 4584901457209666170, guid: b2ac6741ae3076d4795fce3aabd1ac73,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4584901457209666170, guid: b2ac6741ae3076d4795fce3aabd1ac73,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4584901457209666170, guid: b2ac6741ae3076d4795fce3aabd1ac73,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4584901457209666170, guid: b2ac6741ae3076d4795fce3aabd1ac73,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b2ac6741ae3076d4795fce3aabd1ac73, type: 3}
+--- !u!4 &6373919818606901027 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4584901457209666170, guid: b2ac6741ae3076d4795fce3aabd1ac73,
+    type: 3}
+  m_PrefabInstance: {fileID: 7481712464158383449}
   m_PrefabAsset: {fileID: 0}

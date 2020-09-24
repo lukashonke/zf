@@ -1,4 +1,6 @@
 ﻿using System;
+using Assets.Scenes.Scripts.Common;
+using Assets.Scenes.Scripts.Mono;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 
 namespace Assets.Scenes.Scripts.Data.Upgrades.ArrowTraps
@@ -32,9 +34,9 @@ namespace Assets.Scenes.Scripts.Data.Upgrades.ArrowTraps
             return new LargeAmmoUpgrade();
         }
 
-        public override int GetCost()
+        public override ItemCost[] GetResourceCost()
         {
-            return 4000;
+            return new ItemCost[] { new ItemCost(GameResource.Money, 4000), };
         }
 
         public override Type[] GetConditionUpgrades()

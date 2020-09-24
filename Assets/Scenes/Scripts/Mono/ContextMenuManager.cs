@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -22,9 +23,25 @@ namespace Assets.Scenes.Scripts.Mono
         public Rect tooltipRect;
 
         private List<Entity> selectedEntities = new List<Entity>();
+        private Entity hoverSelected;
+
         private Vector3 menuPosition;
 
-        public void OnGUI()
+        public void Start()
+        {
+            StartCoroutine(HoverSelector());
+        }
+
+        public void CloseOpenObjectContextMenu()
+        {
+            if (menuShown)
+            {
+                var go = Gamesystem.Instance.MapEditor.entityClickInfo;
+                go.SetActive(false);
+            }
+        }
+
+        public void Update()
         {
             if (!enableContextMenus || Gamesystem.Instance.GameobjectSelector.GetSelected().Count > 0) return;
 
@@ -48,12 +65,34 @@ namespace Assets.Scenes.Scripts.Mono
                     }
                 }
 
-                menuPosition = Camera.main.WorldToScreenPoint(pos);
+                if (selectedEntities.Any())
+                {
+                    menuPosition = Camera.main.WorldToScreenPoint(pos);
 
-                menuShown = true;
+                    menuShown = true;
+
+                    var infoTabGo = Gamesystem.Instance.MapEditor.entityClickInfo;
+
+                    // draw first entity info
+                    selectedEntities.First().FillEntityInfoTab(infoTabGo);
+
+                    var rect = infoTabGo.GetComponent<RectTransform>();
+
+                    rect.position = Camera.main.WorldToScreenPoint(pos);
+
+                    infoTabGo.SetActive(true);
+                }
             }
 
-            if (menuShown && selectedEntities.Any())
+            if (menuShown && Input.GetMouseButtonDown(0))
+            {
+                if (!Gamesystem.Instance.MouseOverUi()) // TODo filter this rect only
+                {
+                    CloseOpenObjectContextMenu();
+                }
+            }
+
+            /*if (menuShown && selectedEntities.Any())
             {
                 tooltipRect = new Rect(menuPosition.x, Screen.height - menuPosition.y, 300, 400);
 
@@ -93,7 +132,7 @@ namespace Assets.Scenes.Scripts.Mono
                     mouseInsideUi = false;
                 }
                 //GUILayout.EndScrollView();
-            }
+            }*/
 
             /*if(Input.GetMouseButtonDown(0) && !mouseInsideUi)
             {
@@ -103,9 +142,52 @@ namespace Assets.Scenes.Scripts.Mono
             }*/
         }
 
+        private IEnumerator HoverSelector()
+        {
+            while (true)
+            {
+                var pos = Utils.GetMousePosition();
+                var colliders = Physics2D.OverlapCircleAll(pos, 0.1f);
+
+                if (colliders.Length > 0)
+                {
+                    var entity = colliders.First().gameObject.GetEntity();
+
+                    if (hoverSelected != entity)
+                    {
+                        if (hoverSelected != null)
+                        {
+                            hoverSelected.OnHoverSelected(false);
+                        }
+
+                        this.hoverSelected = entity;
+                        hoverSelected.OnHoverSelected(true);
+                    }
+                }
+                else
+                {
+                    if (hoverSelected != null)
+                    {
+                        hoverSelected.OnHoverSelected(false);
+                        this.hoverSelected = null;
+                    }
+                }
+
+                yield return new WaitForSeconds(.10f);
+            }
+        }
+
         public void OnActionClicked()
         {
             menuShown = false;
         }
+    }
+
+    public class ContextAction
+    {
+        public string Label;
+        public Action<Entity> Action;
+
+        public string IconPath;
     }
 }

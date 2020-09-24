@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Assets.Scenes.Scripts.Common;
+using Assets.Scenes.Scripts.Mono;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 
 namespace Assets.Scenes.Scripts.Data.Upgrades.Workers
@@ -36,9 +38,9 @@ namespace Assets.Scenes.Scripts.Data.Upgrades.Workers
             return new CarryTenDeadUpgrade();
         }
 
-        public override int GetCost()
+        public override ItemCost[] GetResourceCost()
         {
-            return 500;
+            return new ItemCost[] { new ItemCost(GameResource.Money, 500), };
         }
 
         public override Type[] GetConditionUpgrades()

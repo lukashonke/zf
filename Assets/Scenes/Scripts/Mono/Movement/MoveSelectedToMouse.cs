@@ -109,6 +109,8 @@ namespace Assets.Scenes.Scripts.Mono.Movement
 
         private void SetDragDropPositions(List<Character> selected, bool setMoveTarget)
         {
+            if (selected.Count <= 1) return;
+
             if (setMoveTarget)
             {
                 foreach (GameObject o in this.placeholders.ToArray())

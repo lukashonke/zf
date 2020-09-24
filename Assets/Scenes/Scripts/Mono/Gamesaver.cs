@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
@@ -161,7 +162,11 @@ namespace Assets.Scenes.Scripts.Mono
             SaveRooms(settings, selector.rooms.ToList());
             SaveCustomFloors(settings);
 
-            ES3.Save("money", Gamesystem.Instance.Status.money, settings);
+            foreach (var kp in Gamesystem.Instance.Status.resources)
+            {
+                ES3.Save(kp.Key.ToString(), kp.Value, settings);
+            }
+
 
             ES3.StoreCachedFile(settings);
         }
@@ -315,7 +320,12 @@ namespace Assets.Scenes.Scripts.Mono
             // TODO are gridnodes refreshed?
             AstarPath.active.Scan();
 
-            Gamesystem.Instance.Status.money = ES3.Load<int>("money", settings);
+            Gamesystem.Instance.Status.InitializeReferences();
+
+            foreach (GameResource value in Enum.GetValues(typeof(GameResource)))
+            {
+                Gamesystem.Instance.Status.resources[value] = ES3.Load<int>(value.ToString(), settings);
+            }
         }
 
         private void SaveReferences(IEnumerable objects)

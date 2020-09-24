@@ -66,7 +66,7 @@ namespace Assets.Scenes.Scripts.Mono
             {
                 return;
             }
-            var description = entity.GetInfoPanelDescription();
+            var description = entity.GetInfoPanelStatsDescription();
 
             unitInfoPanelTitle.text = title;
             unitInfoPanelText.text = description;

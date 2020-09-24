@@ -496,7 +496,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "Dead body sold", 1f);
 
-            Gamesystem.Instance.Status.AddMoney(sellValue);
+            Gamesystem.Instance.Status.AddResource(sellValue);
 
             DeleteMe();
         }
@@ -518,7 +518,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             return $"Zombie (Lv{level})";
         }
 
-        public override string GetInfoPanelDescription()
+        public override string GetInfoPanelStatsDescription()
         {
             StringBuilder sb = new StringBuilder();
 

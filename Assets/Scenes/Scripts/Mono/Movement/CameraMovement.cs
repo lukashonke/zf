@@ -23,7 +23,12 @@ namespace Assets.Scenes.Scripts.Mono.Movement
 				freeView = false;
 			}
 
-            // pravy tlacitko stisknuty
+            if (Gamesystem.Instance.MouseOverUi())
+            {
+                return;
+            }
+
+            // prostredni tlacitko stisknuty
 			if (Input.GetMouseButton(2))
 			{
 				freeView = true;

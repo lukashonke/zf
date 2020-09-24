@@ -217,9 +217,10 @@ namespace Assets.Scenes.Scripts.Mono
 
             if (Input.GetMouseButtonDown(0))
             {
-                var hitInfo = Utils.GetFirstObjectAtPosition(Camera.main.ScreenToWorldPoint(Input.mousePosition), .2f);
-                if(hitInfo != null)
+                var colliders = Physics2D.OverlapCircleAll(Camera.main.ScreenToWorldPoint(Input.mousePosition), 0.1f);
+                if(colliders.Length > 0)
                 {
+                    var hitInfo = colliders.First();
                     //We check if we clicked on an object with a Selectable component
                     Character s = hitInfo.GetComponentInParent<Character>();
                     if (s != null)

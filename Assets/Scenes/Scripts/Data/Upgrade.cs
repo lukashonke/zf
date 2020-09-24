@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Assets.Scenes.Scripts.Mono;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 
 namespace Assets.Scenes.Scripts.Data
@@ -39,6 +40,6 @@ namespace Assets.Scenes.Scripts.Data
             return null;
         }
 
-        public abstract int GetCost();
+        public abstract ItemCost[] GetResourceCost();
     }
 }

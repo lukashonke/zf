@@ -77,6 +77,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         public Material spriteMaterial;
         public Material selectedMaterial;
+        public Material hoverSelectedMaterial;
 
         // other
         public GamespaceCanvas GamespaceCanvas;
@@ -275,7 +276,7 @@ namespace Assets.Scenes.Scripts.Mono
 
                     break;
                 case 6:
-                    Gamesystem.Instance.Status.money += 10000;
+                    Gamesystem.Instance.Status.AddResource(10000);
 
                     break;
             }

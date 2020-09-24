@@ -6,6 +6,8 @@ using Assets.Scenes.Scripts.Util;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Configuration;
+using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Mono.Entities.Environment;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
@@ -23,21 +25,6 @@ using Object = UnityEngine.Object;
 
 namespace Assets.Scenes.Scripts.Mono
 {
-    public class TileType
-    {
-        public int order;
-        public string name;
-        public Tile tile;
-        public Tilemap tilemap;
-    }
-
-    public class SpawnType
-    {
-        public int order;
-        public string name;
-        public GameObject prefab;
-    }
-
     public class MapEditor : MonoBehaviour
     {
         public TileType[] tileTypes;
@@ -45,6 +32,15 @@ namespace Assets.Scenes.Scripts.Mono
         // new building system
         public GameObject itemSelectorPanel;
         public GameObject itemTemplate;
+
+        public GameObject buildTooltip;
+        public GameObject buildRowTemplate;
+        public GameObject resourcesPanel;
+        public GameObject resourcesPanelContent;
+
+        public GameObject entityClickInfo;
+        public GameObject entityClickActionTemplate;
+        public GameObject entityClickUpgradeTemplate;
 
         public BuildMenuCategory[] buildMenus;
 
@@ -240,6 +236,11 @@ namespace Assets.Scenes.Scripts.Mono
         public void SpeedupTime()
         {
             Time.timeScale += .5f;
+        }
+
+        public void SpeedupTimeMore()
+        {
+            Time.timeScale += 1f;
         }
 
         public void SkipTime()
@@ -529,6 +530,11 @@ namespace Assets.Scenes.Scripts.Mono
                 }
 
                 return;
+            }
+
+            if (Input.GetMouseButtonDown(0))
+            {
+                CloseActiveMenu(false);
             }
 
             if (Input.GetKeyDown(KeyCode.Delete))
@@ -932,7 +938,7 @@ namespace Assets.Scenes.Scripts.Mono
                                     tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, false);
                                 }
 
-                                int totalPrice = 0;
+                                Dictionary<GameResource, ItemCost> costs = new Dictionary<GameResource, ItemCost>();
                                 List<Vector3Int> toBuildOn = new List<Vector3Int>();
 
                                 // filter only empty tiles
@@ -942,14 +948,39 @@ namespace Assets.Scenes.Scripts.Mono
 
                                     if (CanBuildOn(activeBuildingItem, worldPos) && CanBuildAtPosition(worldPos))
                                     {
-                                        totalPrice += activeBuildingItem.price;
+                                        foreach (ItemCost cost in activeBuildingItem.priceItems)
+                                        {
+                                            if (!costs.ContainsKey(cost.resource))
+                                            {
+                                                costs.Add(cost.resource, cost);
+                                            }
+                                            else
+                                            {
+                                                costs[cost.resource].ammount += cost.ammount;
+                                            }
+                                        }
+
                                         toBuildOn.Add(tile);
                                     }
                                 }
 
-                                if (CanBuy(totalPrice))
+                                bool canBuyAll = true;
+                                foreach (KeyValuePair<GameResource, ItemCost> kp in costs)
                                 {
-                                    Buy(totalPrice);
+                                    if (!CanBuy(kp.Value.ammount, kp.Value.resource))
+                                    {
+                                        canBuyAll = false;
+                                        break;
+                                    }
+                                }
+
+                                if (canBuyAll)
+                                {
+                                    foreach (var kp in costs)
+                                    {
+                                        Buy(kp.Value.ammount, kp.Value.resource);
+                                    }
+
                                     foreach (Vector3Int vector3Int in toBuildOn)
                                     {
                                         SpawnObject(TilemapUtils.TileCenter(vector3Int, tilemap), buildingTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity, null);
@@ -1152,6 +1183,14 @@ namespace Assets.Scenes.Scripts.Mono
 
         public void Init()
         {
+            this.buildTooltip.SetActive(false);
+            this.buildRowTemplate.SetActive(false);
+            this.resourcesPanel.SetActive(false);
+
+            this.entityClickInfo.SetActive(false);
+            this.entityClickUpgradeTemplate.SetActive(false);
+            this.entityClickActionTemplate.SetActive(false);
+
             tileTypes = new TileType[]
             {
                 //new TileType{ order = 0, name = "Stone wall", tile = Gamesystem.Instance.stoneWallTile, tilemap = Gamesystem.Instance.StructuresTilemap },
@@ -1162,403 +1201,7 @@ namespace Assets.Scenes.Scripts.Mono
                 //TODO bude nutne kvuli ukladani a nacitani
             };
 
-            buildMenus = new BuildMenuCategory[]
-            {
-                new BuildMenuCategory { label = "Structures", items = new List<BuildMenuItem>()
-                {
-                    new BuildMenuItem
-                    {
-                        label = "Wooden wall",
-                        price = 100,
-                        action = Action.Buy,
-                        tool = BuildTool.Line,
-                        entity = new TiledBuildEntity
-                        {
-                            prefab = Gamesystem.Instance.woodenWallPrefab,
-                            snapToTileCenter = true
-                        }
-                    },
-                    new BuildMenuItem
-                    {
-                        label = "Wooden wall room",
-                        price = 100,
-                        action = Action.Buy,
-                        tool = BuildTool.RectWalls,
-                        entity = new TiledBuildEntity
-                        {
-                            prefab = Gamesystem.Instance.woodenWallPrefab,
-                            snapToTileCenter = true
-                        }
-                    },
-                    new BuildMenuItem
-                    {
-                        label = "Wooden door",
-                        price = 100,
-                        action = Action.Buy,
-                        entity = new TiledBuildEntity
-                        {
-                            prefab = Gamesystem.Instance.woodenDoor,
-                            snapToTileCenter = true
-                        }
-                    },
-                    new BuildMenuItem
-                    {
-                        label = "Destroy",
-                        price = 0,
-                        action = Action.DeleteStructure,
-                        tool = BuildTool.Rect,
-                        entity = new TiledBuildEntity
-                        {
-                        }
-                    }
-                }},
-                new BuildMenuCategory { label = "Rooms", items = new List<BuildMenuItem>()
-                {
-                    new BuildMenuItem
-                    {
-                        label = "Barracks",
-                        action = Action.Buy,
-                        tool = BuildTool.Rect,
-                        entity = new RoomDefineEntity()
-                        {
-                            roomType = RoomType.Barracks,
-                            placeholder = Gamesystem.Instance.roomPlaceholder,
-                            deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder
-                        }
-                    },
-                    new BuildMenuItem
-                    {
-                        label = "Storage",
-                        action = Action.Buy,
-                        tool = BuildTool.Rect,
-                        entity = new RoomDefineEntity()
-                        {
-                            roomType = RoomType.ZombieStorage,
-                            placeholder = Gamesystem.Instance.roomPlaceholder,
-                            deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder
-                        }
-                    },
-                }},
-                new BuildMenuCategory { label = "Decorations", items = new List<BuildMenuItem>()
-                {
-                    new BuildMenuItem
-                    {
-                        label = "Wooden floor",
-                        action = Action.Buy,
-                        tool = BuildTool.Rect,
-                        entity = new TileBuildEntity()
-                        {
-                            placeholder = Gamesystem.Instance.roomPlaceholder,
-                            tile = Gamesystem.Instance.woodenFloorTile,
-                            tilemap = Gamesystem.Instance.CustomFloorsTilemap
-                        }
-                    },
-                    new BuildMenuItem
-                    {
-                        label = "Sand Path",
-                        action = Action.Buy,
-                        tool = BuildTool.Rect,
-                        entity = new TileBuildEntity()
-                        {
-                            placeholder = Gamesystem.Instance.roomPlaceholder,
-                            tile = Gamesystem.Instance.sandPathFloorTile,
-                            tilemap = Gamesystem.Instance.CustomFloorsTilemap
-                        }
-                    },
-                    new BuildMenuItem
-                    {
-                        label = "Stone Path",
-                        action = Action.Buy,
-                        tool = BuildTool.Rect,
-                        entity = new TileBuildEntity()
-                        {
-                            placeholder = Gamesystem.Instance.roomPlaceholder,
-                            tile = Gamesystem.Instance.stonePathFloorTile,
-                            tilemap = Gamesystem.Instance.CustomFloorsTilemap
-                        }
-                    },
-                    new BuildMenuItem
-                    {
-                        label = "Concrete floor",
-                        action = Action.Buy,
-                        tool = BuildTool.Rect,
-                        entity = new TileBuildEntity()
-                        {
-                            placeholder = Gamesystem.Instance.roomPlaceholder,
-                            tile = Gamesystem.Instance.concreteFloorTile,
-                            tilemap = Gamesystem.Instance.CustomFloorsTilemap
-                        }
-                    },
-                }},
-                new BuildMenuCategory { label = "Objects", items = new List<BuildMenuItem>()
-                {
-                    new BuildMenuItem
-                    {
-                        label = "Lamp",
-                        price = 50,
-                        priceDaily = 0,
-                        action = Action.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.Instance.lampPrefab,
-                        }
-                    },
-                    new BuildMenuItem
-                    {
-                        label = "Ammo Box",
-                        price = 50,
-                        priceDaily = 0,
-                        action = Action.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.Instance.ammoBox,
-                            snapToTileCenter = true
-                        }
-                    },
-                }},
-                new BuildMenuCategory { label = "Traps", items = new List<BuildMenuItem>()
-                {
-                    new BuildMenuItem
-                    {
-                        label = "Arrow trap",
-                        price = 2000,
-                        action = Action.Buy,
-                        entity = new SpawnBuildEntity
-                        {
-                            prefab = Gamesystem.Instance.arrowTrapPrefab,
-                            snapToTileCenter = true
-                        },
-                        iconPath = "Sprites/Traps/CrossbowTrap/crossbow",
-                        materialPath = "Materials/Trap2Material"
-                    },
-                    new BuildMenuItem
-                    {
-                        label = "Zombie bait",
-                        price = 500,
-                        action = Action.Buy,
-                        entity = new SpawnBuildEntity
-                        {
-                            prefab = Gamesystem.Instance.zombieBaitPrefab,
-                            snapToTileCenter = true
-                        }
-                    },
-                }},
-                new BuildMenuCategory { label = "Soldiers", items = new List<BuildMenuItem>()
-                {
-                    new BuildMenuItem
-                    {
-                        label = "Soldier - handgun",
-                        price = Gamesystem.Instance.SoldierHolder.GetSoldierPrice(SoldierHolder.SoldierWeapon.Handgun),
-                        priceDaily = 2000,
-                        action = Action.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.Instance.soldierPrefab,
-                        }
-                    },
-                    new BuildMenuItem
-                    {
-                        label = "Soldier - crossbow",
-                        price = Gamesystem.Instance.SoldierHolder.GetSoldierPrice(SoldierHolder.SoldierWeapon.Crossbow),
-                        priceDaily = 3000,
-                        action = Action.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.Instance.soldierCrossbowPrefab,
-                        }
-                    },
-                    new BuildMenuItem
-                    {
-                        label = "Soldier - SMG",
-                        price = Gamesystem.Instance.SoldierHolder.GetSoldierPrice(SoldierHolder.SoldierWeapon.Smg),
-                        priceDaily = 3000,
-                        action = Action.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.Instance.soldierSmgPrefab,
-                            onSpawnAction = (go) => go.GetComponent<Soldier>().ChangeWeapon(SoldierHolder.SoldierWeapon.Smg)
-                        }
-                    },
-                    new BuildMenuItem
-                    {
-                        label = "Soldier - rifle",
-                        price = Gamesystem.Instance.SoldierHolder.GetSoldierPrice(SoldierHolder.SoldierWeapon.Rifle),
-                        priceDaily = 3000,
-                        action = Action.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.Instance.soldierRiflePrefab,
-                            onSpawnAction = (go) => go.GetComponent<Soldier>().ChangeWeapon(SoldierHolder.SoldierWeapon.Rifle)
-                        }
-                    },
-                    new BuildMenuItem
-                    {
-                        label = "Worker",
-                        price = 400,
-                        priceDaily = 400,
-                        action = Action.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.Instance.workerPrefab,
-                        }
-                    }
-                }},
-                new BuildMenuCategory { label = "Admin", items = new List<BuildMenuItem>()
-                {
-                    new BuildMenuItem
-                    {
-                        label = "Infected",
-                        price = 0,
-                        priceDaily = 0,
-                        action = Action.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.Instance.infectedPrefab,
-                        },
-                        canBuildNearZombies = true
-                    },
-                    new BuildMenuItem
-                    {
-                        label = "Infected Leader",
-                        price = 0,
-                        priceDaily = 0,
-                        action = Action.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.Instance.infectedPrefab,
-                            onSpawnAction = (go) =>
-                            {
-                                go.GetZombie().isZombieLeader = true;
-                            }
-                        },
-                        canBuildNearZombies = true
-                    },
-                    new BuildMenuItem
-                    {
-                        label = "Infected Runner",
-                        price = 0,
-                        priceDaily = 0,
-                        action = Action.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.Instance.infectedRunnerPrefab,
-                        },
-                        canBuildNearZombies = true
-                    },
-                    new BuildMenuItem
-                    {
-                        label = "Infected Armored",
-                        price = 0,
-                        priceDaily = 0,
-                        action = Action.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.Instance.infectedArmoredPrefab,
-                        },
-                        canBuildNearZombies = true
-                    },
-                    new BuildMenuItem
-                    {
-                        label = "Zombie",
-                        price = 0,
-                        priceDaily = 0,
-                        action = Action.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.Instance.zombiePrefab,
-                        },
-                        canBuildNearZombies = true
-                    },
-                    new BuildMenuItem
-                    {
-                        label = "Zombie Leader",
-                        price = 0,
-                        priceDaily = 0,
-                        action = Action.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.Instance.zombiePrefab,
-                            onSpawnAction = (go) =>
-                            {
-                                go.GetZombie().isZombieLeader = true;
-                            }
-                        },
-                        canBuildNearZombies = true
-                    },
-                    new BuildMenuItem
-                    {
-                        label = "Possessed",
-                        price = 0,
-                        priceDaily = 0,
-                        action = Action.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.Instance.possessedPrefab,
-                        },
-                        canBuildNearZombies = true
-                    },
-                    new BuildMenuItem
-                    {
-                        label = "Possessed",
-                        price = 0,
-                        priceDaily = 0,
-                        action = Action.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.Instance.possessedPrefab,
-                            onSpawnAction = (go) =>
-                            {
-                                go.GetZombie().isZombieLeader = true;
-                            }
-                        },
-                        canBuildNearZombies = true
-                    },
-                    new BuildMenuItem
-                    {
-                        label = "Dummy zombie",
-                        price = 0,
-                        priceDaily = 0,
-                        action = Action.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.Instance.shootingTargetPrefab,
-                        },
-                        canBuildNearZombies = true
-                    },
-                    new BuildMenuItem
-                    {
-                        label = "Zombie hole",
-                        price = 0,
-                        priceDaily = 0,
-                        action = Action.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.Instance.zombieSpawnerPrefab,
-                            snapToTileCenter = true
-                        },
-                        canBuildNearZombies = true
-                    },
-                    new BuildMenuItem
-                    {
-                        label = "Tree",
-                        price = 0,
-                        priceDaily = 0,
-                        action = Action.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.Instance.treePrefab,
-                        },
-                        canBuildNearZombies = true
-                    },
-                    new BuildMenuItem
-                    {
-                        label = "Delete",
-                        price = 0,
-                        priceDaily = 0,
-                        action = Action.DeleteLiving
-                    }
-                }}
-            };
+            buildMenus = MapEditorItems.BuildItemsTree();
 
             itemSelectorPanel.SetActive(false);
             itemTemplate.SetActive(false);
@@ -1637,22 +1280,7 @@ namespace Assets.Scenes.Scripts.Mono
 
                 var text = itemGo.GetComponent<ButtonManagerBasic>();
 
-                if (item.priceDaily <= 0)
-                {
-                    text.buttonText = $"{item.label}";
-                }
-                else
-                {
-                    text.buttonText = $"{item.label}";
-                    /*if (item.price > 0)
-                    {
-                        text.buttonText = $"{item.label}\n({Utils.FormatMoney(item.price)} $ + {Utils.FormatMoney(item.priceDaily)} $/day)";
-                    }
-                    else
-                    {
-                        text.buttonText = $"{item.label}";
-                    }*/
-                }
+                text.buttonText = $"{item.label}";
 
                 if (item.iconPath != null)
                 {
@@ -1674,6 +1302,18 @@ namespace Assets.Scenes.Scripts.Mono
                 {
                     OnBuildMenuItemSelected(item, menu);
                 });
+
+                var trigger = itemGo.GetComponent<EventTrigger>();
+
+                EventTrigger.Entry entry = new EventTrigger.Entry();
+                entry.eventID = EventTriggerType.PointerEnter;
+                entry.callback.AddListener( (eventData) => { OnBuildItemHoverEnter(itemGo, item); } );
+                trigger.triggers.Add(entry);
+
+                entry = new EventTrigger.Entry();
+                entry.eventID = EventTriggerType.PointerExit;
+                entry.callback.AddListener( (eventData) => { OnBuildItemHoverExit(itemGo, item); } );
+                trigger.triggers.Add(entry);
             }
 
             menu.buildPanel = panel;
@@ -1689,6 +1329,8 @@ namespace Assets.Scenes.Scripts.Mono
 
             DeletePlaceholders();
             DeletePlaceholder();
+
+            this.buildTooltip.SetActive(false);
 
             this.placeholderRotation = Quaternion.identity;
         }
@@ -1710,24 +1352,35 @@ namespace Assets.Scenes.Scripts.Mono
             return true;
         }
 
-        private bool CanBuy(int price)
+        private bool CanBuy(int price, GameResource resource)
         {
-            return Gamesystem.Instance.Status.CanBuy(price);
+            return Gamesystem.Instance.Status.CanBuy(price, resource);
         }
 
         private bool CanBuy(BuildMenuItem item)
         {
-            return Gamesystem.Instance.Status.CanBuy(item.price);
+            foreach (ItemCost cost in item.priceItems)
+            {
+                if (!Gamesystem.Instance.Status.CanBuy(cost.ammount, cost.resource))
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
 
         private void Buy(BuildMenuItem item)
         {
-            Gamesystem.Instance.Status.Buy(item.price);
+            foreach (ItemCost cost in item.priceItems)
+            {
+                Gamesystem.Instance.Status.Buy(cost.ammount, false, cost.resource);
+            }
         }
 
-        private void Buy(int price)
+        private void Buy(int price, GameResource resource)
         {
-            Gamesystem.Instance.Status.Buy(price);
+            Gamesystem.Instance.Status.Buy(price, false, resource);
         }
 
         public Dictionary<GameObject, float> buildMenuHovered = new Dictionary<GameObject, float>();
@@ -1773,7 +1426,7 @@ namespace Assets.Scenes.Scripts.Mono
 
                 rect.anchoredPosition3D = new Vector3(
                     rect.anchoredPosition3D.x,
-                    -21, 
+                    -30.5f, 
                     rect.anchoredPosition3D.z);
 
                 buildMenuHovered.Add(go, Time.time);
@@ -1800,11 +1453,145 @@ namespace Assets.Scenes.Scripts.Mono
 
                 rect.anchoredPosition3D = new Vector3(
                     rect.anchoredPosition3D.x,
-                    -47, 
+                    -52.15f, 
                     rect.anchoredPosition3D.z);
 
                 buildMenuHovered.Remove(go);
             }
+        }
+
+        public void OnBuildItemHoverEnter(GameObject go, BuildMenuItem data)
+        {
+            var rect = go.GetComponent<RectTransform>();
+            var tooltipRect = buildTooltip.GetComponent<RectTransform>();
+            tooltipRect.position = rect.position;
+
+            var buildCostPanel = buildTooltip.GetChildByNameRecursively("ItemCostPanel");
+            var dailyCostPanel = buildTooltip.GetChildByNameRecursively("ItemDailyCostLabel");
+
+            foreach (Transform child in buildCostPanel.transform)
+            {
+                if(child.gameObject != this.buildRowTemplate) GameObject.Destroy(child.gameObject);
+            }
+
+            foreach (Transform child in dailyCostPanel.transform)
+            {
+                if(child.gameObject != this.buildRowTemplate) GameObject.Destroy(child.gameObject);
+            }
+
+            buildTooltip.GetChildByNameRecursively("ItemTitle").GetComponent<TextMeshProUGUI>().text = $"{data.label}";
+
+            buildTooltip.GetChildByNameRecursively("ItemBriefDescription").GetComponent<TextMeshProUGUI>().text = $"{(data.descriptionFunc != null ? data.descriptionFunc() : (data.description ?? ""))}";
+
+            if (data.priceItems.Any())
+            {
+                buildTooltip.GetChildByNameRecursively("ItemCostLabel").SetActive(true);
+                buildTooltip.GetChildByNameRecursively("ItemCostLabel").SetActive(true);
+
+                foreach (ItemCost cost in data.priceItems)
+                {
+                    var costRow = Instantiate(buildRowTemplate, buildCostPanel.transform);
+
+                    var iconGo = costRow.GetChildrenWithName("Icon").First();
+                    var ammountGo = costRow.GetChildrenWithName("Ammount").First();
+
+                    var sprite = Utils.LoadResource<Sprite>(cost.resource.GetResourceIconPath());
+                    iconGo.GetComponent<Image>().overrideSprite = sprite;
+
+                    costRow.SetActive(true);
+
+                    ammountGo.GetComponent<TextMeshProUGUI>().text = $"{cost.ammount} {cost.resource.ToString().ToLower()}";
+                }
+            }
+            else
+            {
+                buildTooltip.GetChildByNameRecursively("ItemCostLabel").SetActive(false);
+                buildTooltip.GetChildByNameRecursively("ItemCostLabel").SetActive(false);
+            }
+
+            if (data.priceDaily.Any())
+            {
+                buildTooltip.GetChildByNameRecursively("ItemDailyCostLabel").SetActive(true);
+                buildTooltip.GetChildByNameRecursively("ItemDailyCostLabel").SetActive(true);
+
+                foreach (ItemCost cost in data.priceDaily)
+                {
+                    var costRow = Instantiate(buildRowTemplate, buildCostPanel.transform);
+
+                    var iconGo = costRow.GetChildrenWithName("Icon").First();
+                    var ammountGo = costRow.GetChildrenWithName("Ammount").First();
+
+                    var sprite = Utils.LoadResource<Sprite>(cost.resource.GetResourceIconPath());
+                    iconGo.GetComponent<Image>().overrideSprite = sprite;
+
+                    costRow.SetActive(true);
+
+                    ammountGo.GetComponent<TextMeshProUGUI>().text = $"{cost.ammount} {cost.resource.ToString().ToLower()} / day";
+                }
+            }
+            else
+            {
+                buildTooltip.GetChildByNameRecursively("ItemDailyCostLabel").SetActive(false);
+                buildTooltip.GetChildByNameRecursively("ItemDailyCostLabel").SetActive(false);
+            }
+
+            this.buildTooltip.SetActive(true);
+        }
+
+        public void OnBuildItemHoverExit(GameObject itemGo, BuildMenuItem data)
+        {
+            this.buildTooltip.SetActive(false);
+        }
+
+        private bool resourcesOpened = false;
+
+        public void OpenResourcesTab()
+        {
+            if (!resourcesOpened)
+            {
+                TransparentResourcesTab(false);
+                this.resourcesPanel.SetActive(true);
+
+                resourcesOpened = true;
+            }
+            else
+            {
+                this.resourcesPanel.SetActive(false);
+
+                resourcesOpened = false;
+            }
+        }
+
+        public void OpenTransparentResourcesTab()
+        {
+            if (resourcesOpened) return;
+            TransparentResourcesTab(true);
+
+            this.resourcesPanel.SetActive(true);
+        }
+
+        private void TransparentResourcesTab(bool b)
+        {
+            var content = this.resourcesPanel.GetChildByNameRecursively("ResourcesContent");
+            this.resourcesPanel.GetChildByNameRecursively("Bar").SetActive(!b);
+            var border = this.resourcesPanel.GetChildByNameRecursively("BackgroundBorder");
+
+            content.GetComponent<Image>().enabled = !b;
+            border.GetComponent<Image>().enabled = !b;
+        }
+
+        public void CloseTransparentResourcesTab()
+        {
+            if (resourcesOpened) return;
+
+            TransparentResourcesTab(false);
+            this.resourcesPanel.SetActive(false);
+        }
+
+        public void CloseResourcesTab()
+        {
+            this.resourcesPanel.SetActive(false);
+            resourcesOpened = false;
         }
     }
 
@@ -1816,18 +1603,46 @@ namespace Assets.Scenes.Scripts.Mono
         public GameObject buildPanel;
     }
 
+    public class ItemCost
+    {
+        public GameResource resource;
+        public int ammount;
+
+        public ItemCost(GameResource resource, int ammount)
+        {
+            this.resource = resource;
+            this.ammount = ammount;
+        }
+    }
+
     public class BuildMenuItem
     {
         public string label;
         public BuildEntity entity;
-        public int price;
-        public int priceDaily;
+        public ItemCost[] priceItems;
+        public ItemCost[] priceDaily;
         public Action action;
         public BuildTool tool;
         public bool canBuildNearZombies;
 
         public string iconPath;
         public string materialPath;
+
+        public string description;
+        public Func<string> descriptionFunc;
+
+        public BuildMenuItem()
+        {
+            if (priceItems == null)
+            {
+                priceItems = new ItemCost[0];
+            }
+
+            if (priceDaily == null)
+            {
+                priceDaily = new ItemCost[0];
+            }
+        }
     }
 
     public enum Action
@@ -1874,5 +1689,20 @@ namespace Assets.Scenes.Scripts.Mono
     {
         public GameObject prefab;
         public Action<GameObject> onSpawnAction;
+    }
+
+    public class TileType
+    {
+        public int order;
+        public string name;
+        public Tile tile;
+        public Tilemap tilemap;
+    }
+
+    public class SpawnType
+    {
+        public int order;
+        public string name;
+        public GameObject prefab;
     }
 }

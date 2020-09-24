@@ -27,8 +27,11 @@ namespace Assets.Scenes.Scripts.Util
             return false;
         }
 
-        public static List<Upgrade> GetAvailableUpgrades(Character ch, List<Upgrade> availableUpgrades)
+        public static List<Upgrade> GetAvailableUpgrades(Entity entity, List<Upgrade> availableUpgrades)
         {
+            var character = entity as Character;
+            if (character == null) return availableUpgrades;
+
             var retValue = new List<Upgrade>();
 
             foreach (Upgrade upgrade in availableUpgrades)
@@ -39,14 +42,14 @@ namespace Assets.Scenes.Scripts.Util
                 if (cond != null)
                 {
                     // nema jeden upgrade ktery uz musi mit - pred tim novym upgradem
-                    if (cond.Any(cu => ch.upgrades.All(u => u.GetType() != cu)))
+                    if (cond.Any(cu => character.upgrades.All(u => u.GetType() != cu)))
                     {
                         canAdd = false;
                     }
                 }
 
                 // uz ma tenhle upgrade
-                if (ch.upgrades.Any(u => u.GetType() == upgrade.GetType()))
+                if (character.upgrades.Any(u => u.GetType() == upgrade.GetType()))
                 {
                     canAdd = false;
                 }
