@@ -30,7 +30,8 @@ namespace Assets.Scenes.Scripts.Mono
                             prefab = Gamesystem.Instance.woodenWallPrefab,
                             snapToTileCenter = true
                         },
-                        description = "shit"
+                        description = "Basic wall to guard against zombies.",
+                        additionalDescription = new List<string>() { "can be breached by zombies" }
                     },
                     new BuildMenuItem
                     {

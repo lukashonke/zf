@@ -1483,6 +1483,26 @@ namespace Assets.Scenes.Scripts.Mono
 
             buildTooltip.GetChildByNameRecursively("ItemBriefDescription").GetComponent<TextMeshProUGUI>().text = $"{(data.descriptionFunc != null ? data.descriptionFunc() : (data.description ?? ""))}";
 
+            List<string> additionalDescription = null;
+            if (data.additionalDescriptionFunc != null)
+            {
+                additionalDescription = data.additionalDescriptionFunc();
+            }
+            else if (data.additionalDescription != null)
+            {
+                additionalDescription = data.additionalDescription.ToList();
+            }
+
+            if (additionalDescription != null)
+            {
+                buildTooltip.GetChildByNameRecursively("ItemAdditionalDescription").SetActive(true);
+                buildTooltip.GetChildByNameRecursively("ItemAdditionalDescription").GetComponent<TextMeshProUGUI>().text = string.Join($"\\n", additionalDescription);
+            }
+            else
+            {
+                buildTooltip.GetChildByNameRecursively("ItemAdditionalDescription").SetActive(false);
+            }
+
             if (data.priceItems.Any())
             {
                 buildTooltip.GetChildByNameRecursively("ItemCostLabel").SetActive(true);
@@ -1630,6 +1650,9 @@ namespace Assets.Scenes.Scripts.Mono
 
         public string description;
         public Func<string> descriptionFunc;
+
+        public List<string> additionalDescription;
+        public Func<List<string>> additionalDescriptionFunc;
 
         public BuildMenuItem()
         {

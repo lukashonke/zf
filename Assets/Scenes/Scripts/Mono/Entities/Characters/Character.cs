@@ -249,7 +249,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             base.OnDie(killer);
 
-            GetComponent<SpriteRenderer>().color = Color.red;
+            GetComponent<SpriteRenderer>().material = Gamesystem.Instance.deadMaterial;
+            defaultMaterial = GetComponent<SpriteRenderer>().material;
 
             if (rvoController != null)
             {

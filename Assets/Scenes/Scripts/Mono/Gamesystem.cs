@@ -78,6 +78,7 @@ namespace Assets.Scenes.Scripts.Mono
         public Material spriteMaterial;
         public Material selectedMaterial;
         public Material hoverSelectedMaterial;
+        public Material deadMaterial;
 
         // other
         public GamespaceCanvas GamespaceCanvas;

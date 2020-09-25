@@ -1,4 +1,6 @@
-﻿using UnityEngine;
+﻿using System;
+using Assets.Scenes.Scripts.Util;
+using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono
 {
@@ -6,35 +8,114 @@ namespace Assets.Scenes.Scripts.Mono
     {
         public int maxHealth;
         public int curHealth;
-   
-        public float healthBarLength;
-   
+
+        public void SetMaxHp(int hp)
+        {
+            this.maxHealth = hp;
+            Recalculate();
+        }
+
+        public void SetHp(int hp)
+        {
+            this.curHealth = hp;
+            //LimitCurrentHealth();
+            Recalculate();
+        }
+
+        private GameObject healthbarSprite;
+        private GameObject healthGo;
+
+        private bool healthbarSpriteVisible;
+
+        // how much HP to show hp bar (percent to max hp)
+        public float displayThresholdPercent = 0.5f;
+        public bool forceDraw = false;
+
+        private float offsetY;
+        private float offsetX;
+
+
         // Use this for initialization
-        void Start () {
-            healthBarLength = Screen.width / 6;
-        }
-   
-        // Update is called once per frame
-        void Update () 
+        void Awake () 
         {
-            AddjustCurrentHealth(0);   
-        }
-   
-        void OnGUI() 
-        {
+            var hbs = this.gameObject.GetChildrenWithName("Healthbar");
 
-            Vector2 targetPos;
-            targetPos = Camera.main.WorldToScreenPoint (transform.position);
-
-            if (curHealth != maxHealth && curHealth > 0)
+            if (hbs.Length > 0)
             {
-                GUI.Box(new Rect(targetPos.x, Screen.height- targetPos.y, 60, 20), curHealth + "/" + maxHealth);
+                healthbarSprite = hbs[0].gameObject;
+
+                foreach (Transform t in healthbarSprite.transform)
+                {
+                    if (t.gameObject.name == "Health")
+                    {
+                        healthGo = t.gameObject;
+                    }
+                }
+
+                healthbarSprite.SetActive(false);
+                healthbarSpriteVisible = false;
+
+                healthbarSprite.transform.parent = this.gameObject.transform.parent;
+
+                healthbarSprite.transform.rotation = Quaternion.identity;
+
+                offsetX = -healthbarSprite.transform.localScale.x;
+                offsetY = Math.Abs((healthbarSprite.transform.position - this.gameObject.transform.position).magnitude);
             }
         }
    
-        public void AddjustCurrentHealth(int adj) {
-            curHealth += adj;
-       
+        void Update ()
+        {
+            //SetHp(curHealth); // TODO delete this
+        }
+
+        void LateUpdate()
+        {
+            if (healthbarSpriteVisible)
+            {
+                this.healthbarSprite.transform.position =
+                    this.gameObject.transform.position + new Vector3(offsetX, offsetY, 0);
+            }
+        }
+
+        void Recalculate()
+        {
+            if (healthbarSprite == null) return;
+
+            if (!forceDraw && (curHealth == maxHealth || curHealth <= 0))
+            {
+                // full hp or no hp = invisible healthbar
+                if (healthbarSpriteVisible)
+                {
+                    healthbarSprite.SetActive(false);
+                    healthbarSpriteVisible = false;
+                }
+                return;
+            }
+
+            var hpPercent = curHealth / (float)maxHealth;
+
+            if (hpPercent <= displayThresholdPercent || forceDraw)
+            {
+                if (!healthbarSpriteVisible)
+                {
+                    healthbarSpriteVisible = true;
+                    healthbarSprite.SetActive(true);
+                }
+
+                var scale = (curHealth / (float) maxHealth) * 1f;
+
+                healthGo.transform.localScale = new Vector3(scale, 1, 1);
+            }
+            else
+            {
+                healthbarSprite.SetActive(false);
+                healthbarSpriteVisible = false;
+            }
+        }
+   
+        public void LimitCurrentHealth() 
+        {
             if (curHealth < 0)
                 curHealth = 0;
        
@@ -43,8 +124,6 @@ namespace Assets.Scenes.Scripts.Mono
        
             if(maxHealth < 1)
                 maxHealth = 1;
-       
-            healthBarLength = (Screen.width / 6) * (curHealth /(float)maxHealth);
         }
     }
 }

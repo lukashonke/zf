@@ -49,8 +49,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         [HideInInspector]public Entity carriedBy = null;
         [JsonProperty][HideInInspector] public long carriedById;
 
-        private Material defaultMaterial;
-        private GameObject selectedIndicator;
+        protected Material defaultMaterial;
+        protected GameObject selectedIndicator;
 
         public Entity()
         {
@@ -84,8 +84,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             }*/
 
             var renderer = GetComponent<SpriteRenderer>();
+            if (renderer != null)
+            {
+                this.defaultMaterial = renderer.material;
+            }
 
-            this.defaultMaterial = renderer.material;
 
             // this is required for objects that were created by the Scene editor
             if (!isRegistered && CanRegisterObject())
@@ -120,8 +123,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             healthbar = this.gameObject.GetComponent<Healthbar>();
             if (healthbar != null)
             {
-                healthbar.curHealth = hp;
-                healthbar.maxHealth = maxHp;
+                healthbar.SetMaxHp(maxHp);
+                healthbar.SetHp(hp);
             }
 
             //if (isPlaceholder)
@@ -238,7 +241,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
                 if (healthbar != null)
                 {
-                    healthbar.curHealth = hp;
+                    healthbar.SetHp(hp);
                 }
 
                 if (hp <= 0)
