@@ -776,31 +776,37 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
-        public override void DrawContextMenuActions()
+        public override IEnumerable<ContextAction> GetContextActions()
         {
-            base.DrawContextMenuActions();
-
-            if (GUILayout.Button("Kill"))
-            {
-                this.ReceiveDamage(this.hp * 100, null, false);
-                OnContextMenuAction();
-            }
-
-            if (GUILayout.Button("Delete"))
-            {
-                DeleteMe();
-                OnContextMenuAction();
-            }
-
-            StringBuilder sb = new StringBuilder();
-
-            foreach (var kp in AggressionPoints)
-            {
-                sb.AppendLine(kp.Key.name + ": " + kp.Value);
-            }
-
-            GUILayout.TextArea(sb.ToString());
+            return base.GetContextActions().Union(
+                new List<ContextAction>()
+                {
+                    new ContextAction
+                    {
+                        Label = "Kill",
+                        Action = (e) =>
+                        {
+                            this.ReceiveDamage(this.hp * 100, null, false);
+                        },
+                        IconPath = "Sprites/Icons/RotateLeft"
+                    },
+                    new ContextAction
+                    {
+                        Label = "Delete",
+                        Action = (e) =>
+                        {
+                            DeleteMe();
+                        },
+                        IconPath = "Sprites/Icons/RotateRight"
+                    },
+                });
         }
+
+        public override IEnumerable<string> GetAdminInfoPanel()
+        {
+            return base.GetAdminInfoPanel().Union(AggressionPoints.Select(ap => $"{ap.Key.name}: {ap.Value}").ToList());
+        }
+
 
         public virtual int AddAggression(Entity target, int points, int firstAddPoints, int? maxAggro=null)
         {

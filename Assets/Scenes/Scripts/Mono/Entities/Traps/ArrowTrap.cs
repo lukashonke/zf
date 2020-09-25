@@ -132,36 +132,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             throw new NotImplementedException();
         }
 
-        public override void DrawContextMenuActions() // TODO DELETE
-        {
-            base.DrawContextMenuActions();
-
-            if (GUILayout.Button("Rotate right"))
-            {
-                this.transform.Rotate(0, 0, -90);
-                Refresh();
-                OnContextMenuAction();
-            }
-
-            if (GUILayout.Button("Rotate left"))
-            {
-                this.transform.Rotate(0, 0, 90);
-                Refresh();
-                OnContextMenuAction();
-            }
-
-            foreach (Upgrade upgrade in CharUtils.GetAvailableUpgrades(this, availableUpgrades))
-            {
-                if (GUILayout.Button($"Upgrade: {upgrade.GetName()}"))
-                {
-                    ApplyUpgrade(upgrade);
-                    OnContextMenuAction();
-                }
-            }
-
-            GUILayout.TextField($"Ammo: {ammo} / {maxAmmo}");
-        }
-
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
             new AmmoUpgrade(), new HeightStabilisatorUpgrade(), new LargeAmmoUpgrade(), new PiercingArrowsUpgrade()
@@ -172,31 +142,32 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             return availableUpgrades;
         }
 
-        public override List<ContextAction> GetContextActions()
+        public override IEnumerable<ContextAction> GetContextActions()
         {
-            return new List<ContextAction>()
-            {
-                new ContextAction
+            return base.GetContextActions().Union(
+                new List<ContextAction>()
                 {
-                    Label = "Rotate left",
-                    Action = (e) =>
+                    new ContextAction
                     {
-                        transform.Rotate(0, 0, 90);
-                        Refresh();
+                        Label = "Rotate left",
+                        Action = (e) =>
+                        {
+                            transform.Rotate(0, 0, 90);
+                            Refresh();
+                        },
+                        IconPath = "Sprites/Icons/RotateLeft"
                     },
-                    IconPath = "Sprites/Icons/RotateLeft"
-                },
-                new ContextAction
-                {
-                    Label = "Rotate right",
-                    Action = (e) =>
+                    new ContextAction
                     {
-                        transform.Rotate(0, 0, 90);
-                        Refresh();
-                    },
-                    IconPath = "Sprites/Icons/RotateRight"
-                }
-            };
+                        Label = "Rotate right",
+                        Action = (e) =>
+                        {
+                            transform.Rotate(0, 0, 90);
+                            Refresh();
+                        },
+                        IconPath = "Sprites/Icons/RotateRight"
+                    }
+                });
         }
 
         public override string GetInfoPanelTitle()

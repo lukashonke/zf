@@ -31,7 +31,9 @@ namespace Assets.Scenes.Scripts.Mono
                             snapToTileCenter = true
                         },
                         description = "Basic wall to guard against zombies.",
-                        additionalDescription = new List<string>() { "can be breached by zombies" }
+                        additionalDescription = new List<string>() { "can be breached by zombies" },
+                        //iconPath = ""
+                        //materialPath = ""
                     },
                     new BuildMenuItem
                     {

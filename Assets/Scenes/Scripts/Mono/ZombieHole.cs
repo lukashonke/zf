@@ -82,40 +82,44 @@ namespace Assets.Scenes.Scripts.Mono
             }
         }
 
-        public override void DrawContextMenuActions()
+        public override IEnumerable<ContextAction> GetContextActions()
         {
-            base.DrawContextMenuActions();
+            return base.GetContextActions().Union(
+                new List<ContextAction>()
+                {
+                    new ContextAction
+                    {
+                        Label = this.enabled ? "Disable" : "Enable",
+                        Action = (e) =>
+                        {
+                            this.enabled = !this.enabled;
+                        },
+                        IconPath = "Sprites/Icons/RotateLeft"
+                    },
+                    new ContextAction
+                    {
+                        Label = "Spawn 1",
+                        Action = (e) =>
+                        {
+                            Spawn();
+                        },
+                        IconPath = "Sprites/Icons/RotateLeft"
+                    },
+                    new ContextAction
+                    {
+                        Label = "Spawn 5",
+                        Action = (e) =>
+                        {
+                            Spawn();
+                            Spawn();
+                            Spawn();
+                            Spawn();
+                            Spawn();
+                        },
+                        IconPath = "Sprites/Icons/RotateLeft"
+                    },
 
-            if (GUILayout.Button(this.enabled ? "Disable" : "Enable"))
-            {
-                this.enabled = !this.enabled;
-                OnContextMenuAction();
-            }
-
-            if (GUILayout.Button("Spawn 1"))
-            {
-                Spawn();
-                OnContextMenuAction();
-            }
-
-            if (GUILayout.Button("Spawn 3"))
-            {
-                Spawn();
-                Spawn();
-                Spawn();
-                OnContextMenuAction();
-            }
-
-            if (GUILayout.Button("Spawn 6"))
-            {
-                Spawn();
-                Spawn();
-                Spawn();
-                Spawn();
-                Spawn();
-                Spawn();
-                OnContextMenuAction();
-            }
+                });
         }
 
         public override void RegisterObject(GameObject prefab)

@@ -321,11 +321,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             StopAllCoroutines();
         }
 
-        public virtual void DrawContextMenuActions()
-        {
-            
-        }
-
         public virtual void FillEntityInfoTab(GameObject infoPanel)
         {
             if (GetInfoPanelTitle() != null)
@@ -346,11 +341,21 @@ namespace Assets.Scenes.Scripts.Mono.Entities
                 infoPanel.GetChildByNameRecursively("ItemBriefDescription").GetComponent<TextMeshProUGUI>().text = "";
             }
 
+            if (GetAdminInfoPanel().Any())
+            {
+                infoPanel.GetChildByNameRecursively("ItemAdminDescription").SetActive(true);
+                infoPanel.GetChildByNameRecursively("ItemAdminDescription").GetComponent<TextMeshProUGUI>().text = string.Join(";", GetAdminInfoPanel());
+            }
+            else
+            {
+                infoPanel.GetChildByNameRecursively("ItemAdminDescription").SetActive(false);
+            }
+
             var panelGo = infoPanel.GetChildByNameRecursively("ItemUpgradesPanel");
 
             foreach (Transform child in panelGo.transform)
             {
-                if(child.gameObject != Gamesystem.Instance.MapEditor.entityClickUpgradeTemplate) GameObject.Destroy(child.gameObject);
+                if(child.gameObject != Gamesystem.Instance.MapEditor.entityClickUpgradeTemplate && child.gameObject.name != "ItemAdminDescription") GameObject.Destroy(child.gameObject);
             }
 
             if (GetAvailableUpgrades() != null && this is Character ch)
@@ -663,14 +668,19 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             return null;
         }
 
+        public virtual IEnumerable<string> GetAdminInfoPanel()
+        {
+            return Enumerable.Empty<string>();
+        }
+
         public virtual List<Upgrade> GetAvailableUpgrades()
         {
             return null;
         }
 
-        public virtual List<ContextAction> GetContextActions()
+        public virtual IEnumerable<ContextAction> GetContextActions()
         {
-            return null;
+            return Enumerable.Empty<ContextAction>();
         }
 
         public virtual void Message(string msg, float lifetime=1f)

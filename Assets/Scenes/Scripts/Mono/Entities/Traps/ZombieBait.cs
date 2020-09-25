@@ -73,15 +73,21 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             base.Update();
         }
 
-        public override void DrawContextMenuActions()
+        public override IEnumerable<ContextAction> GetContextActions()
         {
-            base.DrawContextMenuActions();
-
-            if (GUILayout.Button(this.generateHate ? "Disable" : "Enable"))
-            {
-                this.generateHate = !this.generateHate;
-                OnContextMenuAction();
-            }
+            return base.GetContextActions().Union(
+                new List<ContextAction>()
+                {
+                    new ContextAction
+                    {
+                        Label = this.generateHate ? "Disable" : "Enable",
+                        Action = (e) =>
+                        {
+                            this.generateHate = !this.generateHate;
+                        },
+                        IconPath = "Sprites/Icons/RotateLeft"
+                    },
+                });
         }
 
         public override void RegisterObject(GameObject prefab)

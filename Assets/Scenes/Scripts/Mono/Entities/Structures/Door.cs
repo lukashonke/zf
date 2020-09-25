@@ -213,30 +213,40 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             this.transform.position = basePosition + (openDirection * (openStatus));
         }
 
-        public override void DrawContextMenuActions()
+        public override IEnumerable<ContextAction> GetContextActions()
         {
-            base.DrawContextMenuActions();
-
-            if (GUILayout.Button("Open"))
+            return base.GetContextActions().Union(
+            new List<ContextAction>()
             {
-                Open();
-                OnContextMenuAction();
-            }
-
-            if (GUILayout.Button(!forceOpened ? "Force open" : "Reset force open"))
-            {
-                forceOpened = !forceOpened;
-                Open();
-                OnContextMenuAction();
-            }
-
-            if (GUILayout.Button("Close"))
-            {
-                Close();
-                OnContextMenuAction();
-            }
-
-            //TODO force open and force close
+                new ContextAction
+                {
+                    Label = "Open",
+                    Action = (e) =>
+                    {
+                        Open();
+                    },
+                    IconPath = "Sprites/Icons/RotateLeft"
+                },
+                new ContextAction
+                {
+                    Label = "Close",
+                    Action = (e) =>
+                    {
+                        Close();
+                    },
+                    IconPath = "Sprites/Icons/RotateRight"
+                },
+                new ContextAction
+                {
+                    Label = !forceOpened ? "Force open" : "Reset force open",
+                    Action = (e) =>
+                    {
+                        forceOpened = !forceOpened;
+                        Open();
+                    },
+                    IconPath = "Sprites/Icons/RotateRight"
+                }
+            });
         }
     }
 }

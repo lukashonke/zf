@@ -459,13 +459,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             RecalculateMovementSpeed();
         }
 
-        public override void DrawContextMenuActions()
-        {
-            base.DrawContextMenuActions();
-
-            GUILayout.TextArea($"IsRampaging: " + isRampaging);
-        }
-
         public override bool IsClaimingPath()
         {
             return true;
@@ -516,6 +509,19 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public override string GetInfoPanelTitle()
         {
             return $"Zombie (Lv{level})";
+        }
+
+        public override string GetInfoPanelBriefDescription()
+        {
+            return $"TODO";
+        }
+
+        public override IEnumerable<string> GetAdminInfoPanel()
+        {
+            return base.GetAdminInfoPanel().Union(new[]
+            {
+                $"isRampaging: {isRampaging}"
+            });
         }
 
         public override string GetInfoPanelStatsDescription()

@@ -651,62 +651,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             this.autoShootTarget = target;
         }
 
-        public override void DrawContextMenuActions()
-        {
-            base.DrawContextMenuActions();
-
-            foreach (Upgrade upgrade in CharUtils.GetAvailableUpgrades(this, availableUpgrades))
-            {
-                if (GUILayout.Button($"Upgrade: {upgrade.GetName()}"))
-                {
-                    ApplyUpgrade(upgrade);
-                    OnContextMenuAction();
-                }
-            }
-
-            //TODO swap costs
-
-            if (currentWeapon != SoldierHolder.SoldierWeapon.Handgun && GUILayout.Button("Swap to handgun"))
-            {
-                var difference = Gamesystem.Instance.SoldierHolder.GetPriceDifference(currentWeapon,
-                    SoldierHolder.SoldierWeapon.Handgun);
-
-                if (difference <= 0 || Gamesystem.Instance.Status.CanBuy(difference))
-                {
-                    ChangeWeapon(SoldierHolder.SoldierWeapon.Handgun);
-                    Gamesystem.Instance.Status.Buy(difference);
-                }
-                
-                OnContextMenuAction();
-            }
-
-            if (currentWeapon != SoldierHolder.SoldierWeapon.Smg && GUILayout.Button($"Swap to SMG $({Gamesystem.Instance.SoldierHolder.GetPriceDifference(currentWeapon, SoldierHolder.SoldierWeapon.Smg)})"))
-            {
-                var difference = Gamesystem.Instance.SoldierHolder.GetPriceDifference(currentWeapon,
-                    SoldierHolder.SoldierWeapon.Smg);
-
-                if (difference <= 0 || Gamesystem.Instance.Status.CanBuy(difference))
-                {
-                    ChangeWeapon(SoldierHolder.SoldierWeapon.Smg);
-                    Gamesystem.Instance.Status.Buy(difference);
-                }
-                OnContextMenuAction();
-            }
-
-            if (currentWeapon != SoldierHolder.SoldierWeapon.Rifle && GUILayout.Button($"Swap to Rifle $({Gamesystem.Instance.SoldierHolder.GetPriceDifference(currentWeapon, SoldierHolder.SoldierWeapon.Rifle)})"))
-            {
-                var difference = Gamesystem.Instance.SoldierHolder.GetPriceDifference(currentWeapon,
-                    SoldierHolder.SoldierWeapon.Rifle);
-
-                if (difference <= 0 || Gamesystem.Instance.Status.CanBuy(difference))
-                {
-                    ChangeWeapon(SoldierHolder.SoldierWeapon.Rifle);
-                    Gamesystem.Instance.Status.Buy(difference);
-                }
-                OnContextMenuAction();
-            }
-        }
-
         public override List<Upgrade> GetAvailableUpgrades()
         {
             return availableUpgrades;

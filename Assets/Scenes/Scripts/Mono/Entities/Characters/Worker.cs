@@ -458,20 +458,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             new CarryTenDeadUpgrade()
         };
 
-        public override void DrawContextMenuActions()
-        {
-            base.DrawContextMenuActions();
-
-            foreach (Upgrade upgrade in CharUtils.GetAvailableUpgrades(this, availableUpgrades))
-            {
-                if (GUILayout.Button($"Upgrade: {upgrade.GetName()}"))
-                {
-                    ApplyUpgrade(upgrade);
-                    OnContextMenuAction();
-                }
-            }
-        }
-
         public override List<Upgrade> GetAvailableUpgrades()
         {
             return availableUpgrades;

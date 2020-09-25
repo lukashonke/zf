@@ -294,17 +294,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             return null;
         }
 
-        public override void DrawContextMenuActions()
+        public override IEnumerable<string> GetAdminInfoPanel()
         {
-            base.DrawContextMenuActions();
-
-            if (GUILayout.Button("Refresh"))
+            return base.GetAdminInfoPanel().Union(new[]
             {
-                Refresh();
-                OnContextMenuAction();
-            }
-
-            GUILayout.TextField($"AccessPoint: {GetWorkerAccessPoint().HasValue}");
+                $"HasAccessPoint: {GetWorkerAccessPoint().HasValue}"
+            });
         }
 
         public override void OnDealDamage(Entity targetEntity, int damage)
