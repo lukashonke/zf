@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using Assets.Scenes.Scripts.Data.Ai.Orchestrator;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
@@ -56,11 +57,18 @@ namespace Assets.Scenes.Scripts.Mono
         public GameObject possessedPrefab;
         public GameObject shootingTargetPrefab;
         public GameObject ammoBox;
+        public GameObject storageBox;
+        public GameObject largeStorageBox;
+        public GameObject largeWoodStorageBox;
+        public GameObject largeCorpseStorageBox;
+
+        public GameObject woodResource;
 
         public GameObject blockedPathPrefab;
 
         public GameObject baracksRoomPrefab;
-        public GameObject storageRoomPrefab;
+        public GameObject zombieStorageRoomPrefab;
+        public GameObject resourceStorageRoomPrefab;
 
         private GameObject[] allPrefabs;
         public GameObject[] bloodPrefabs;
@@ -89,6 +97,7 @@ namespace Assets.Scenes.Scripts.Mono
         public Gamesaver Gamesaver;
         public Gamesettings Gamesettings;
         public SoldierHolder SoldierHolder;
+        public ActivityOrchestrator ActivityOrchestrator;
 
         public Grid Grid;
         //public Tilemap TrapsTilemap; // tiles on top of structures - no colliders
@@ -119,6 +128,7 @@ namespace Assets.Scenes.Scripts.Mono
             Gamesaver = GameObject.Find("Gamesaver").GetComponent<Gamesaver>();
             Gamesettings = GameObject.Find("Gamesettings").GetComponent<Gamesettings>();
             SoldierHolder = GetComponent<SoldierHolder>();
+            ActivityOrchestrator = GameObject.Find("ActivityOrchestrator").GetComponent<ActivityOrchestrator>();
 
             Grid = GameObject.Find("Grid").GetComponent<Grid>();
             StructuresTilemap = GameObject.Find("Structures").GetComponent<Tilemap>();
@@ -136,7 +146,8 @@ namespace Assets.Scenes.Scripts.Mono
                 woodenWallPrefab, arrowTrapPrefab, zombieSpawnerPrefab, 
                 zombiePrefab, soldierPrefab, workerPrefab, 
                 zombieBaitPrefab, possessedPrefab, woodenDoor, treePrefab, lampPrefab,
-                shootingTargetPrefab, ammoBox, infectedPrefab, infectedRunnerPrefab, infectedArmoredPrefab
+                shootingTargetPrefab, ammoBox, infectedPrefab, infectedRunnerPrefab, infectedArmoredPrefab, storageBox, largeStorageBox, largeWoodStorageBox, largeCorpseStorageBox,
+                woodResource
             };
 
             prefabsById = new Dictionary<int, GameObject>();
@@ -231,7 +242,8 @@ namespace Assets.Scenes.Scripts.Mono
 
         private bool hasWork = false;
 
-        public void Update()
+        //TODO not used atm
+        /*public void Update()
         {
             if (JobQueue.Any() && !hasWork)
             {
@@ -241,7 +253,7 @@ namespace Assets.Scenes.Scripts.Mono
 
                 cor.Owner.StartCoroutine(Wrap(cor.Owner, cor.Coroutine));
             }
-        }
+        }*/
 
         private IEnumerator Wrap(MonoBehaviour startObject, IEnumerator coroutine)
         {
@@ -407,11 +419,11 @@ namespace Assets.Scenes.Scripts.Mono
         {
             if (entityId.HasValue)
             {
-                room.SetSavedEntityId(entityId.Value);
+                room.SetEntityId(entityId.Value);
             }
             else
             {
-                room.SetSavedEntityId(GetNextEntityId());
+                room.SetEntityId(GetNextEntityId());
             }
         }
 
@@ -514,7 +526,16 @@ namespace Assets.Scenes.Scripts.Mono
 
         Infected = 14,
         InfectedRunner = 15,
-        InfectedArmored = 16
+        InfectedArmored = 16,
+
+        StorageBox = 17,
+        LargeStorageBox = 18,
+
+        TreeResource = 19,
+        StoneResource = 20,
+
+        LargeWoodStorageBox = 21,
+        LargeCorpseStorageBox = 22
     }
 
     public enum TileIds

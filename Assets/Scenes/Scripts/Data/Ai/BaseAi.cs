@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using System.Linq;
 using Assets.Scenes.Scripts.Data.Ai.Activities;
 using Assets.Scenes.Scripts.Data.Ai.Modules;
+using Assets.Scenes.Scripts.Data.Ai.Orchestrator;
+using Assets.Scenes.Scripts.Mono;
 using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Util;
@@ -16,6 +18,8 @@ namespace Assets.Scenes.Scripts.Data.Ai
     {
         private bool activityCoroutineRunning = false;
 
+        private ActivityOrchestrator orchestrator;
+
         private readonly float defaultActivityUpdateInterval;
 
         public PlayerAi(Character owner, float aggressionReduceInterval, float defaultActivityUpdateInterval) : base(owner, aggressionReduceInterval)
@@ -26,6 +30,8 @@ namespace Assets.Scenes.Scripts.Data.Ai
         public override void OnStart(Character character)
         {
             base.OnStart(character);
+
+            this.orchestrator = Gamesystem.Instance.ActivityOrchestrator;
         }
 
         public void OnLoad(Player p)
@@ -127,6 +133,8 @@ namespace Assets.Scenes.Scripts.Data.Ai
                         {
                             // release activity
                             activity.OnRelease(p);
+
+                            orchestrator.OnActivityRelease();
 
                             p.activities.Remove(activity);
                         }

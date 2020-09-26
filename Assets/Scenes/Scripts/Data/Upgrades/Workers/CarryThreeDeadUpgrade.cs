@@ -25,7 +25,7 @@ namespace Assets.Scenes.Scripts.Data.Upgrades.Workers
         {
             var trap = (Worker) ch;
 
-            trap.maximumCarryDeadBody = 3; // store previous val
+            trap.maximumCarry = 3; // store previous val
         }
 
         public override void Revert(Character ch)

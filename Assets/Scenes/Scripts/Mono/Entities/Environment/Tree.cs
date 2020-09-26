@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Assets.Scenes.Scripts.Extensions;
 using Newtonsoft.Json;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -29,6 +30,18 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Environment
                 sr.sprite = sprites[random];
                 this.spriteIndex = random;
             }
+        }
+
+        public override void OnDie(Entity killer)
+        {
+            base.OnDie(killer);
+
+            Destroy(this.gameObject);
+        }
+
+        public override Entity DropOnKill()
+        {
+            return Instantiate(Gamesystem.Instance.woodResource, this.GetPosition(), Quaternion.identity)?.gameObject?.GetEntity();
         }
     }
 }

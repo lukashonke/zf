@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Assets.Scenes.Scripts.Data.Ai.Work;
 using Assets.Scenes.Scripts.Mono;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
@@ -16,7 +15,7 @@ using UnityEngine;
 namespace Assets.Scenes.Scripts.Data.Ai.Activities
 {
     [JsonObject(MemberSerialization.OptIn)]
-    public class ReloadTrapActivity : Activity
+    public class ReloadTrapActivityOLD : Activity
     {
         [JsonProperty] public List<long> assignedTrapIds;
         public List<Trap> assignedTraps;
@@ -24,7 +23,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
         private bool isLookingForTrap = false;
         private bool isReloading = false;
 
-        public ReloadTrapActivity(Trap t)
+        public ReloadTrapActivityOLD(Trap t)
         {
             this.assignedTraps = new List<Trap>();
             if (t != null && t.isAlive)
@@ -76,7 +75,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
             }
         }
 
-        public override bool CanTerminate(Character player)
+        public override bool CanTerminate(Character character)
         {
             if (assignedTraps == null) return true;
 

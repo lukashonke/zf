@@ -5,7 +5,6 @@ using System.Text;
 using System.Threading;
 using Assets.Scenes.Scripts.Data;
 using Assets.Scenes.Scripts.Data.Ai;
-using Assets.Scenes.Scripts.Data.Ai.Work;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities.Projectiles;
 using Assets.Scenes.Scripts.Mono.Movement;

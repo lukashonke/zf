@@ -11,14 +11,16 @@ using Assets.Scenes.Scripts.Data;
 using Assets.Scenes.Scripts.Data.Ai.Activities;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Worker;
-using Assets.Scenes.Scripts.Data.Ai.Work;
 using Assets.Scenes.Scripts.Data.Upgrades.Workers;
 using Assets.Scenes.Scripts.Extensions;
+using Assets.Scenes.Scripts.Mono.Entities.Item;
+using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using Assets.Scenes.Scripts.Mono.Rooms;
 using Assets.Scenes.Scripts.Util;
 using Newtonsoft.Json;
 using UnityEngine;
+using Tree = Assets.Scenes.Scripts.Mono.Entities.Environment.Tree;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 {
@@ -26,7 +28,24 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
     {
         None,
         ReloadTraps,
-        CarryDeadZombies
+        CarryDeadZombies,
+        Woodcutter, // TODO kdyz neexistuje storage worker, tak bude nosit drevo?
+        StorageWorker
+    }
+
+    //TODO switch na roli workera
+
+    public enum WoodcuttingPolicy // TODO switch for this
+    {
+        CarryToClosestStorageBox,
+        DoNothingWhenClosestIsFull
+    }
+
+    public enum CarrierPolicy // TODO switch for this
+    {
+        CarryZombies,
+        CarryResources,
+        CarryAll
     }
 
     [JsonObject(MemberSerialization.OptIn)]
@@ -44,14 +63,21 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public float reloadTrapSpeed = 2f;
 
         [JsonProperty] public WorkerFocus focus = WorkerFocus.None;
-        [JsonProperty] public int maximumCarryDeadBody = 3;
+        [JsonProperty] public int maximumCarry = 3;
 
         [JsonProperty] public float carrySlowDown = 0.85f;
+
+        [JsonProperty] public float harvestHitInterval = 1f;
+
+        [JsonProperty] public WoodcuttingPolicy woodcuttingPolicy = WoodcuttingPolicy.CarryToClosestStorageBox;
+        [JsonProperty] public CarrierPolicy carrierPolicy = CarrierPolicy.CarryAll;
 
         public List<Entity> carrying = new List<Entity>();
         [JsonProperty] private List<long> carryingIds;
 
         public GameObject cart;
+
+        public Entity harvestTarget; // TODO add restore/save
 
         public Worker()
         {
@@ -79,6 +105,27 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
 
             RecalculateMovementSpeed();
+        }
+
+        public void SetHarvestTarget(Entity target)
+        {
+            this.harvestTarget = target;
+        }
+
+        public override void OnKill(Entity target)
+        {
+            base.OnKill(target);
+
+            if (target == this.harvestTarget)
+            {
+                var drop = target.DropOnKill();
+                if (drop != null)
+                {
+                    Carry(drop);
+                }
+
+                this.harvestTarget = null;
+            }
         }
 
         public virtual void Carry(Entity target)
@@ -121,6 +168,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 {
                     entity.RemovePhysics();
                 }
+                else
+                {
+                    entity.AddPhysics();
+                }
                 entity.OnDropped();
             }
 
@@ -137,9 +188,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             RecalculateMovementSpeed();
         }
 
-        public bool IsLookingForWork()
+        public bool HasNoWork()
         {
-            return focus != WorkerFocus.None && activities.All(a => a.GetActivityType() != ActivityType.Work);
+            return focus == WorkerFocus.None; // && activities.All(a => a.GetActivityType() != ActivityType.Work);
         }
 
         public void StopActivity(Type t)
@@ -174,6 +225,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             //Ai.Modules.Add(new WanderModule(aiUpdateInterval));
             Ai.Modules.Add(new FleeFromAttackTargetModule( aiUpdateInterval));
             Ai.Modules.Add(new BackupMeleeAttackModule( aiUpdateInterval,  meleeAttackInterval));
+            Ai.Modules.Add(new HarvestResourceModule(aiUpdateInterval));
             //Ai.Modules.Add(new FindWorkModule( aiUpdateInterval));
         }
 
@@ -218,11 +270,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         private static CharacterAction[] actions = new CharacterAction[]
         {
-            /*new CharacterAction
-            {
-                label = "Auto-work",
-                onClick = OnAutoWork
-            },*/
             new CharacterAction
             {
                 defaultLabel = "Do nothing",
@@ -239,6 +286,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             {
                 defaultLabel = "Reload traps",
                 onClick = OnReloadTraps
+            },
+            new CharacterAction // TODO remove replace with dropdown
+            {
+                defaultLabel = "Cut wood",
+                onClick = OnCutWood
             },
             new CharacterAction
             {
@@ -262,12 +314,17 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             {
                 case WorkerFocus.ReloadTraps:
                 {
-                    SetMainActivity(new ReloadTrapActivity(null));
+                    //SetMainActivity(new ReloadTrapActivity(null));
                     break;
                 }
                 case WorkerFocus.CarryDeadZombies:
                 {
-                    SetMainActivity(new CarryDeadActivity());
+                    //SetMainActivity(new CarryStuffActivity());
+                    break;
+                }
+                case WorkerFocus.Woodcutter: // TODO
+                {
+                    //SetMainActivity(new ChopDownTreeActivityOLD());
                     break;
                 }
             }
@@ -321,6 +378,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
+        private static void OnCutWood(List<Character> obj, int val)
+        {
+            foreach (Worker worker in obj.Where(o => o is Worker))
+            {
+                worker.SetWork(WorkerFocus.Woodcutter);
+
+                Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "I will cut wood", 1f);
+            }
+        }
+
         public static List<CharacterAction> GetActions()
         {
             return actions.ToList();
@@ -338,7 +405,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             sb.AppendLine($"HP: {hp} / {maxHp}");
             sb.AppendLine($"Cost: ${dailyWage} / day");
             sb.AppendLine($"Focus: {focus.ToString()}");
-            sb.AppendLine($"Can carry {maximumCarryDeadBody} dead zombies");
+            sb.AppendLine($"Can carry {maximumCarry} dead zombies");
 
             return sb.ToString();
         }
@@ -357,13 +424,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             UnpauseActivities();
 
-            if (GetActivity(typeof(CarryDeadActivity)) is CarryDeadActivity activity)
+            if (GetActivity(typeof(CarryZombiesActivityOLD)) is CarryZombiesActivityOLD activity)
             {
                 return activity.ForceSetBodyToCarry(this, zombie);
             }
             else
             {
-                SetMainActivity(new CarryDeadActivity(this, zombie));
+                SetMainActivity(new CarryZombiesActivityOLD(this, zombie));
                 return true;
             }
         }
@@ -372,15 +439,90 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             UnpauseActivities();
 
-            if (GetActivity(typeof(ReloadTrapActivity)) is ReloadTrapActivity activity)
+            if (GetActivity(typeof(ReloadTrapActivityOLD)) is ReloadTrapActivityOLD activity)
             {
                 return activity.AddTrap(trap, this);
             }
             else
             {
-                SetMainActivity(new ReloadTrapActivity(trap));
+                SetMainActivity(new ReloadTrapActivityOLD(trap));
                 return true;
             }
+        }
+
+        private bool ForceCarryResource(Resource resource)
+        {
+            UnpauseActivities();
+
+            if (GetActivity(typeof(CarryResourceToStorageActivityOLD)) is CarryResourceToStorageActivityOLD activity)
+            {
+                return activity.ForceSetResourceToCarry(this, resource);
+            }
+            else
+            {
+                SetMainActivity(new CarryResourceToStorageActivityOLD(this, new List<Resource>() { resource }));
+                return true;
+            }
+        }
+
+        private bool ForceChopDownTree(Tree tree)
+        {
+            UnpauseActivities();
+
+            if (GetActivity(typeof(ChopDownTreeActivityOLD)) is ChopDownTreeActivityOLD activity)
+            {
+                return activity.ForceChopDownTree(this, tree);
+            }
+            else
+            {
+                SetMainActivity(new ChopDownTreeActivityOLD(this, tree));
+                return true;
+            }
+        }
+
+        private bool ForceCarryFromStorageBox(StorageBox box)
+        {
+            UnpauseActivities();
+
+            if (GetActivity(typeof(CarryResourceToStorageActivityOLD)) is CarryResourceToStorageActivityOLD activity)
+            {
+                return activity.ForceSetBoxToCarryFrom(this, box);
+            }
+            else
+            {
+                SetMainActivity(new CarryResourceToStorageActivityOLD(this, box));
+                return true;
+            }
+        }
+
+        private bool ForceCarryToStorageBox(StorageBox box)
+        {
+            UnpauseActivities();
+
+            if (this.focus == WorkerFocus.Woodcutter)
+            {
+                if (carrying.Any(c => c is WoodResource))
+                {
+                    if (GetActivity(typeof(ChopDownTreeActivityOLD)) is ChopDownTreeActivityOLD activity)
+                    {
+                        return activity.ForceCarryTreeToBox(this);
+                    }
+                    else
+                    {
+                        SetMainActivity(new ChopDownTreeActivityOLD());
+                        return true;
+                    }
+                }
+            }
+            else
+            {
+                if (GetActivity(typeof(CarryResourceToStorageActivityOLD)) is CarryResourceToStorageActivityOLD activity)
+                {
+                    return activity.ForceBringResourcesBack(this);
+                }
+            }
+
+            return false;
         }
 
         public override bool OnGoToOrder(Vector3 goToPosition)
@@ -393,7 +535,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 {
                     case RoomType.ZombieStorage:
                     {
-                        if (GetActivity(typeof(CarryDeadActivity)) is CarryDeadActivity activity)
+                        if (GetActivity(typeof(CarryZombiesActivityOLD)) is CarryZombiesActivityOLD activity)
                         {
                             UnpauseActivities();
                             if (activity.ForceBringDeadBodiesBack(this))
@@ -428,6 +570,38 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                             Message("I'll reload it");
                             return true;
                         }
+                    }
+                }
+                else if (collider.GetEntity() is Resource resource && resource.carriedBy == null)
+                {
+                    if (ForceCarryResource(resource))
+                    {
+                        Message("I'll bring it to the storage.");
+                        return true;
+                    }
+                }
+                else if (collider.GetEntity() is Tree tree)
+                {
+                    if (ForceChopDownTree(tree))
+                    {
+                        Message("I'll chop it down.");
+                        return true;
+                    }
+                }
+                else if (collider.GetEntity() is LargeWoodStorageBox woodBox)
+                {
+                    if (ForceCarryFromStorageBox(woodBox))
+                    {
+                        Message("I'll move it to the main storage.");
+                        return true;
+                    }
+                }
+                else if (collider.GetEntity() is StorageBox box)
+                {
+                    if (ForceCarryToStorageBox(box))
+                    {
+                        Message("I'll bring it back.");
+                        return true;
                     }
                 }
             }

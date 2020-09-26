@@ -21,7 +21,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Entity : MonoBehaviour
     {
-        [JsonProperty][HideInInspector] public int prefabId;
+        [JsonProperty] public int prefabId;
 
         protected long entityId = 0;
 
@@ -247,13 +247,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities
                 if (hp <= 0)
                 {
                     isAlive = false;
-                    OnDie(dealer);
 
                     if (dealer != null)
                     {
-
                         dealer.OnKill(this);
                     }
+
+                    OnDie(dealer);
                 }
             }
             else if(dealCorpseDamage)
@@ -653,6 +653,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             }
         }
 
+        public virtual void AddPhysics()
+        {
+            foreach (Collider2D component in GetComponents<Collider2D>())
+            {
+                component.enabled = true;
+            }
+        }
+
         public virtual string GetInfoPanelTitle()
         {
             return null;
@@ -664,6 +672,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         }
 
         public virtual string GetInfoPanelBriefDescription()
+        {
+            return null;
+        }
+
+        public virtual Entity DropOnKill()
         {
             return null;
         }

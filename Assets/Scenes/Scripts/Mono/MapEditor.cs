@@ -1117,24 +1117,25 @@ namespace Assets.Scenes.Scripts.Mono
         {
             GameObject roomGo = null;
 
+            Vector3 roomPrefabPos = new Vector3();
+            if(tiles.Any())
+                roomPrefabPos = TilemapUtils.TileCenter(Gamesystem.Instance.StructuresTilemap.WorldToCell(tiles[0]), Gamesystem.Instance.StructuresTilemap);
+
             switch (roomType)
             {
                 case RoomType.Barracks:
                 {
-                    Vector3 roomPrefabPos = new Vector3();
-                    if(tiles.Any())
-                        roomPrefabPos = TilemapUtils.TileCenter(Gamesystem.Instance.StructuresTilemap.WorldToCell(tiles[0]), Gamesystem.Instance.StructuresTilemap);
-
                     roomGo = Instantiate(Gamesystem.Instance.baracksRoomPrefab, roomPrefabPos, Quaternion.identity);
                     break;
                 }
                 case RoomType.ZombieStorage:
                 {
-                    Vector3 roomPrefabPos = new Vector3();
-                    if(tiles.Any())
-                        roomPrefabPos = TilemapUtils.TileCenter(Gamesystem.Instance.StructuresTilemap.WorldToCell(tiles[0]), Gamesystem.Instance.StructuresTilemap);
-
-                    roomGo = Instantiate(Gamesystem.Instance.storageRoomPrefab, roomPrefabPos, Quaternion.identity);
+                    roomGo = Instantiate(Gamesystem.Instance.zombieStorageRoomPrefab, roomPrefabPos, Quaternion.identity);
+                    break;
+                }
+                case RoomType.Storage:
+                {
+                    roomGo = Instantiate(Gamesystem.Instance.resourceStorageRoomPrefab, roomPrefabPos, Quaternion.identity);
                     break;
                 }
             }

@@ -40,6 +40,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         AI
     }
 
+    //TODO reload without box
+
     [JsonObject(MemberSerialization.OptIn)]
     public class Soldier : Player, ICanFire, ICanAutoFire
     {

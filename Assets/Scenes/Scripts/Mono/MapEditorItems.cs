@@ -90,11 +90,23 @@ namespace Assets.Scenes.Scripts.Mono
                         tool = BuildTool.Rect,
                         entity = new RoomDefineEntity()
                         {
-                            roomType = RoomType.ZombieStorage,
+                            roomType = RoomType.Storage,
                             placeholder = Gamesystem.Instance.roomPlaceholder,
                             deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder
                         }
                     },
+                    new BuildMenuItem
+                    {
+                        label = "Zombie Storage",
+                        action = Action.Buy,
+                        tool = BuildTool.Rect,
+                        entity = new RoomDefineEntity()
+                        {
+                            roomType = RoomType.ZombieStorage,
+                            placeholder = Gamesystem.Instance.roomPlaceholder,
+                            deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder
+                        }
+                    }
                 }},
                 new BuildMenuCategory { label = "Decorations", items = new List<BuildMenuItem>()
                 {
@@ -161,12 +173,56 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
-                        label = "Ammo Box",
+                        label = "Ammo Box TODO REMOVE",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 999)},
                         action = Action.Buy,
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.Instance.ammoBox,
+                            snapToTileCenter = true
+                        }
+                    },
+                    new BuildMenuItem
+                    {
+                        label = "Storage Box",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 100)},
+                        action = Action.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.storageBox,
+                            snapToTileCenter = true
+                        }
+                    },
+                    new BuildMenuItem
+                    {
+                        label = "Large Storage Box",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200)},
+                        action = Action.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.largeStorageBox,
+                            snapToTileCenter = true
+                        }
+                    },
+                    new BuildMenuItem
+                    {
+                        label = "Wood Storage Box",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200)},
+                        action = Action.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.largeWoodStorageBox,
+                            snapToTileCenter = true
+                        }
+                    },
+                    new BuildMenuItem
+                    {
+                        label = "Corpse Storage Box",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200)},
+                        action = Action.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.largeCorpseStorageBox,
                             snapToTileCenter = true
                         }
                     },

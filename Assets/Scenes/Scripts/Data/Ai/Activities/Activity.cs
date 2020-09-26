@@ -24,7 +24,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
 
         public abstract bool CanUpdate(Character character);
 
-        public abstract bool CanTerminate(Character player);
+        public abstract bool CanTerminate(Character character);
 
         public abstract int Update(Character character);
 

@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
+using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Util;
 using Newtonsoft.Json;
 using UnityEngine;
@@ -22,11 +23,13 @@ namespace Assets.Scenes.Scripts.Mono.Rooms
             return RoomType.ZombieStorage;
         }
 
+        [Obsolete]
         public Vector3 GetNextPositionForDrop(Entity droppedEntity)
         {
             return TilemapUtils.TileCenter(tiles[lastUsedTile], Gamesystem.Instance.StructuresTilemap);
         }
 
+        [Obsolete]
         public void AddDropped(List<Entity> dropped)
         {
             lastUsedTile++;
@@ -43,6 +46,15 @@ namespace Assets.Scenes.Scripts.Mono.Rooms
                     zombie.ScheduleBeSold(60f);
                 }
             }
+        }
+
+        public StorageBox GetBoxForDrop(BoxType typ)
+        {
+            var structures = this.GetStructuresInRoom();
+
+            var box = structures.OfType<StorageBox>().Where(b => b.GetStorageBoxType() == typ).FirstOrDefault(s => s.IsFree());
+
+            return box;
         }
     }
 }

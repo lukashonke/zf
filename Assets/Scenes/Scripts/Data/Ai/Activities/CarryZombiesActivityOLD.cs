@@ -16,16 +16,16 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Activities
 {
-    public class CarryDeadActivity : Activity
+    public class CarryZombiesActivityOLD : Activity
     {
         [JsonProperty] public bool forceCarryHome;
 
-        public CarryDeadActivity()
+        public CarryZombiesActivityOLD()
         {
 
         }
 
-        public CarryDeadActivity(Character character, Zombie preselectedDeadBody)
+        public CarryZombiesActivityOLD(Character character, Zombie preselectedDeadBody)
         {
             targetDeadZombie = preselectedDeadBody;
             targetDeadZombie.markedCarriedById = character.GetSavedEntityId();
@@ -35,7 +35,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
         {
             if (character is Worker worker)
             {
-                if (worker.carrying.Count < worker.maximumCarryDeadBody)
+                if (worker.carrying.Count < worker.maximumCarry)
                 {
                     if (targetDeadZombie != null)
                     {
@@ -86,7 +86,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                 {
                     if (entity is Zombie zombie)
                     {
-                        worker.Drop(zombie, Utils.GenerateRandomPositionAround(worker.GetPosition(), 0.25f, 0.15f), null, true);
+                        worker.Drop(zombie, Utils.GenerateRandomPositionAround(worker.GetPosition(), 0.25f, 0.15f), null, false);
                     }
                 }
             }
@@ -102,7 +102,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
             return character.attackTarget == null && !findingZombies;
         }
 
-        public override bool CanTerminate(Character player)
+        public override bool CanTerminate(Character character)
         {
             //TODO
             return false;
@@ -143,7 +143,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                 bool moreZombiesToLookFor = false;
 
                 // check if can carry more
-                if (!forceCarryHome && worker.carrying.Count < worker.maximumCarryDeadBody)
+                if (!forceCarryHome && worker.carrying.Count < worker.maximumCarry)
                 {
                     moreZombiesToLookFor = StartFindingZombiesToCarry(worker, workerPosition, true, 10);
                 }

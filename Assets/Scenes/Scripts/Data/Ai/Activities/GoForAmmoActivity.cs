@@ -37,9 +37,9 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
             return true;
         }
 
-        public override bool CanTerminate(Character player)
+        public override bool CanTerminate(Character character)
         {
-            var soldier = (Soldier) player;
+            var soldier = (Soldier) character;
 
             if (foundAmmobox && (targetAmmobox == null || !targetAmmobox.isAlive))
             {

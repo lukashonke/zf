@@ -3,9 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Util;
 using Newtonsoft.Json;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 using Object = UnityEngine.Object;
 
 namespace Assets.Scenes.Scripts.Mono.Rooms
@@ -18,6 +20,11 @@ namespace Assets.Scenes.Scripts.Mono.Rooms
         protected long entityId = 0;
 
         private bool isRegistered = false;
+
+        private float lastFindStructuresInRoom = 0f;
+        private float findStructuresInRoomRecalcInterval = 1f;
+
+        private List<Structure> structures = null;
 
         public Room()
         {
@@ -120,14 +127,42 @@ namespace Assets.Scenes.Scripts.Mono.Rooms
             Destroy(this.gameObject);
         }
 
-        public virtual long GetSavedEntityId()
+        public virtual long GetEntityId()
         {
             return entityId;
         }
 
-        public void SetSavedEntityId(long entityId)
+        public void SetEntityId(long entityId)
         {
             this.entityId = entityId;
+        }
+
+        public List<Structure> GetStructuresInRoom(bool forceFindNew=false)
+        {
+            if (structures == null || lastFindStructuresInRoom + findStructuresInRoomRecalcInterval < Time.time || forceFindNew)
+            {
+                this.structures = FindStructuresInRoom();
+            }
+
+            return this.structures;
+        }
+
+        private List<Structure> FindStructuresInRoom()
+        {
+            GridInformation gridInformation = Gamesystem.Instance.GridInformation;
+
+            var foundStructures = new List<Structure>();
+
+            foreach (Vector3Int tile in tiles)
+            {
+                var s = TilemapUtils.GetStructureAtTile(gridInformation, tile);
+                if (s != null)
+                {
+                    foundStructures.Add(s);
+                }
+            }
+
+            return foundStructures;
         }
 
         public virtual void SaveReferences()

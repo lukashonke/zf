@@ -6,7 +6,6 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Data.Ai.Activities;
-using Assets.Scenes.Scripts.Data.Ai.Work;
 using Assets.Scenes.Scripts.Mono;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Util;
@@ -17,6 +16,7 @@ using Trap = Assets.Scenes.Scripts.Mono.Entities.Traps.Trap;
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
 {
     //TODO predelat do Continous activity?
+    [Obsolete]
     public class FindWorkModule : AiModule
     {
         private bool workEnqueued = false;
@@ -40,7 +40,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
             if (!base.CanUpdate(character, characterAi)) return false;
 
             var worker = (Mono.Entities.Characters.Worker) character;
-            return worker.IsLookingForWork() && character.attackTarget == null;
+            return worker.HasNoWork() && character.attackTarget == null;
         }
 
         public override void OnUpdate(Character character, BaseAi characterAi)
@@ -113,7 +113,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
 
                 if (foundTrap != null)
                 {
-                    worker.AddActivity(new ReloadTrapActivity(foundTrap));
+                    worker.AddActivity(new ReloadTrapActivityOLD(foundTrap));
                     Gamestatus.Instance.FreeWorkers.Remove(worker);
                 }
                 else

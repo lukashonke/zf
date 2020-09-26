@@ -1,0 +1,44 @@
+﻿using Assets.Scenes.Scripts.Mono.Entities.Characters;
+using Assets.Scenes.Scripts.Util;
+using UnityEngine;
+
+namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
+{
+    public class HarvestResourceModule : AiModule
+    {
+        private float nextMeleeAttack = 0f;
+
+        public HarvestResourceModule(float updateInterval) : base(updateInterval)
+        {
+        }
+
+        public override void OnStart(Character character, BaseAi characterAi)
+        {
+        }
+
+        public override void OnUpdate(Character character, BaseAi characterAi)
+        {
+            var worker = (Mono.Entities.Characters.Worker) character;
+
+            if (worker.isCurrentlyMeleeAttacking || worker.status == SoldierStatus.Panic)
+            {
+                return;
+            }
+
+            if (worker.harvestTarget != null)
+            {
+                var dist = Utils.DistSqr(worker.harvestTarget.GetBoundsPosition(worker.GetPosition()), worker.GetPosition());
+
+                if (dist <= worker.meleeDistance)
+                {
+                    if (nextMeleeAttack < Time.time)
+                    {
+                        nextMeleeAttack = Time.time + worker.harvestHitInterval;
+
+                        worker.BeginMeleeAttack(worker.harvestTarget.gameObject);
+                    }
+                }
+            }
+        }
+    }
+}

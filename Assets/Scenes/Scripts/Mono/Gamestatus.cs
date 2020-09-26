@@ -105,6 +105,11 @@ namespace Assets.Scenes.Scripts.Mono
             resources[resource] += money;
         }
 
+        public void RemoveResource(int money, GameResource resource=GameResource.Money)
+        {
+            resources[resource] -= money;
+        }
+
         public int BuyRounds(int pricePerRound, int maxRounds, out int price, GameResource resource=GameResource.Money)
         {
             price = maxRounds * pricePerRound;

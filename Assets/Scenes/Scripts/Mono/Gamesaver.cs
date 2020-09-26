@@ -87,7 +87,7 @@ namespace Assets.Scenes.Scripts.Mono
 
             foreach (Room room in rooms)
             {
-                var key = room.GetSavedEntityId();
+                var key = room.GetEntityId();
 
                 ES3.Save($"{key}-pos", room.gameObject.transform.position, settings);
                 ES3.Save($"{key}-roomType", (int)room.GetRoomType(), settings);
@@ -148,6 +148,8 @@ namespace Assets.Scenes.Scripts.Mono
             SaveReferences(selector.traps);
             SaveReferences(selector.genericObjects.SelectMany(s => s.Value));
             SaveReferences(selector.rooms);
+
+            //TODO SAVE resourceEntities collection
 
             //TODO save structures as prefabs, with HP, etc. - not as tiles
             //SaveTilemap(Gamesystem.Instance.TerrainTilemap, "terrain", settings);

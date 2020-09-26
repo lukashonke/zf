@@ -10,6 +10,7 @@ namespace Assets.Scenes.Scripts.Mono.Rooms
     {
         Unknown,
         Barracks,
-        ZombieStorage
+        ZombieStorage,
+        Storage
     }
 }
