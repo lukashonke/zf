@@ -86,6 +86,8 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
 
         public override bool CanTerminate(Character character)
         {
+            if (findingResources) return false;
+
             if (character is Worker worker)
             {
                 if (worker.carrying.Count < worker.maximumCarry)
@@ -168,7 +170,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
 
             var mp = MultiTargetPath.Construct(position, potentialTargets.Select(pt => pt.pos).ToArray(), null, null);
 
-            //mp.pathsForAll = true;
+            mp.pathsForAll = true;
             AstarPath.StartPath(mp);
             yield return player.StartCoroutine(mp.WaitForPath());
 

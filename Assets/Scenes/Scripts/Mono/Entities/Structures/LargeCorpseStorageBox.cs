@@ -18,7 +18,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             width = 2;
         }
 
-        public override int Capacity()
+        public override int GetCapacity()
         {
             return 50;
         }

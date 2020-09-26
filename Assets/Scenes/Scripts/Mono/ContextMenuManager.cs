@@ -161,7 +161,7 @@ namespace Assets.Scenes.Scripts.Mono
                         }
 
                         this.hoverSelected = entity;
-                        hoverSelected.OnHoverSelected(true);
+                        hoverSelected?.OnHoverSelected(true);
                     }
                 }
                 else

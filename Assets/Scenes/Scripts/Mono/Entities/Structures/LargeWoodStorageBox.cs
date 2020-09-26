@@ -17,7 +17,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             width = 2;
         }
 
-        public override int Capacity()
+        public override int GetCapacity()
         {
             return 50;
         }
@@ -30,9 +30,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
         public List<Resource> resourceEntities = new List<Resource>();
         //TODO save / restore
 
-        public override void AddDropped(List<Resource> dropped)
+        public override void AddDropped(List<Entity> dropped)
         {
-            foreach (Resource entity in dropped)
+            foreach (Resource entity in dropped.OfType<Resource>())
             {
                 var bounds = collider.bounds;
 
@@ -65,15 +65,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 
             if (retValue != null)
             {
-                foreach (Resource resource1 in resourceEntities.Take(retValue.Count))
+                foreach (Resource resource1 in resourceEntities.Take(retValue.Count).ToList())
                 {
                     resource1.DeleteMe();
+                    resourceEntities.Remove(resource1);
                 }
             }
 
             return retValue;
         }
-
-        //TODo render wood inside
     }
 }

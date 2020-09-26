@@ -35,19 +35,19 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             }
         }
 
-        public virtual int Capacity()
+        public virtual int GetCapacity()
         {
             return 100;
         }
 
-        public virtual int StoredResources()
+        public virtual int CountStoredResources()
         {
             return resources.Sum(v => v.Value);
         }
 
         public virtual bool IsFree()
         {
-            return StoredResources() < Capacity();
+            return CountStoredResources() < GetCapacity();
         }
 
         public virtual void AddDropped(List<Entity> dropped)

@@ -48,7 +48,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
         {
             if (character is Worker worker)
             {
-                if (!worker.carrying.Any())
+                if (worker.carrying.Any())
                 {
                     return true;
                 }
@@ -58,7 +58,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
 
         public override void OnRelease(Character character)
         {
-            var worker = (Worker) character;
+            /*var worker = (Worker) character;
             if (worker.carrying.Any())
             {
                 foreach (Entity entity in worker.carrying.ToArray())
@@ -68,7 +68,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                         worker.Drop(resource, Utils.GenerateRandomPositionAround(worker.GetPosition(), 0.25f, 0.15f), null, false);
                     }
                 }
-            }
+            }*/
         }
 
         public override bool CanUpdate(Character character)
@@ -129,17 +129,18 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                     return TERMINATE;
                 }
 
-                var storageRoom = (StorageRoom) room;
 
                 switch (carryingType)
                 {
                     case CarryingType.Zombie:
                     {
+                        var storageRoom = (ZombieStorageRoom) room;
                         targetStorageBox = storageRoom.GetBoxForDrop(BoxType.Corpse);
                         break;
                     }
                     case CarryingType.Resource:
                     {
+                        var storageRoom = (StorageRoom) room;
                         targetStorageBox = storageRoom.GetBoxForDrop(BoxType.Generic);
                         break;
                     }
@@ -151,6 +152,16 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                     Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "We do not have any free storage box.", 1f);
                     return TERMINATE;
                 }
+            }
+
+            if (carryingType == CarryingType.Zombie && !(targetStorageBox is LargeCorpseStorageBox))
+            {
+                return TERMINATE;
+            }
+
+            if (carryingType == CarryingType.Resource && (targetStorageBox is LargeCorpseStorageBox))
+            {
+                return TERMINATE;
             }
 
             if (Utils.Dist(workerPosition, targetStorageBox.GetBoundsPosition(workerPosition)) > 1f)

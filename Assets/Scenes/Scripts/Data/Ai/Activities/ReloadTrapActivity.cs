@@ -15,7 +15,7 @@ using UnityEngine;
 namespace Assets.Scenes.Scripts.Data.Ai.Activities
 {
     [JsonObject(MemberSerialization.OptIn)]
-    public class ReloadTrapActivityOLD : Activity
+    public class ReloadTrapActivity : Activity
     {
         [JsonProperty] public List<long> assignedTrapIds;
         public List<Trap> assignedTraps;
@@ -23,7 +23,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
         private bool isLookingForTrap = false;
         private bool isReloading = false;
 
-        public ReloadTrapActivityOLD(Trap t)
+        public ReloadTrapActivity(Trap t)
         {
             this.assignedTraps = new List<Trap>();
             if (t != null && t.isAlive)
