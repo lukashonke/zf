@@ -32,6 +32,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         [JsonProperty] public bool isPausingActivities = false;
 
+
+
         public virtual void Awake()
         {
             base.Awake();

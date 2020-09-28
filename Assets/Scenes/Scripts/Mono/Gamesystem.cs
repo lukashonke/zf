@@ -76,6 +76,8 @@ namespace Assets.Scenes.Scripts.Mono
         public GameObject roomPlaceholder;
         public GameObject roomDeletePlaceholder;
 
+        public GameObject lineDefault;
+
         public Tile grassTile;
         public Tile defaultRoomFloorTile;
         public Tile woodenFloorTile;
@@ -87,6 +89,7 @@ namespace Assets.Scenes.Scripts.Mono
         public Material selectedMaterial;
         public Material hoverSelectedMaterial;
         public Material deadMaterial;
+        public Material lineMaterial;
 
         // other
         public GamespaceCanvas GamespaceCanvas;

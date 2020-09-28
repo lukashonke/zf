@@ -15,6 +15,7 @@ using Newtonsoft.Json;
 using Pathfinding;
 using Pathfinding.RVO;
 using UnityEngine;
+using UnityEngine.Rendering;
 using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Characters
@@ -96,6 +97,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         private float nextPathSeekTime = 0f;
         private float findFirstPathAt = 0f;
         private GameObject meleeAttackTarget;
+
+        private Dictionary<LineRenderer, Func<Vector3[]>> lineRenderers;
 
         #endregion
 
@@ -571,7 +574,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 return;
             }
 
-            if (forceWalkToTarget != null) {// TODO REMOVE!!!
+            if (forceWalkToTarget != null) {// TODO REMOVE!!! only for debug 
                 SetMoveTarget(() => forceWalkToTarget.transform.position);
             }
 
@@ -690,6 +693,17 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                         animator.SetFloat("MovementSpeed", 0);
                         animator.speed = 1;
                     }
+                }
+            }
+
+
+            if (lineRenderers != null)
+            {
+                foreach (var kp in lineRenderers)
+                {
+                    var val = kp.Value();
+                    kp.Key.positionCount = val.Length;
+                    kp.Key.SetPositions(val);
                 }
             }
         }
@@ -971,5 +985,68 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             return this.seeker;
         }
+
+        //TODO add func to create vector and then update position in Update()
+        public virtual LineRenderer AddLine(Func<Vector3[]> pointsFunc, LineStyle style)
+        {
+            if(lineRenderers == null) lineRenderers = new Dictionary<LineRenderer, Func<Vector3[]>>();
+
+            var go = Instantiate(Gamesystem.Instance.lineDefault, this.gameObject.transform);
+
+            var points = pointsFunc();
+
+            var line = go.GetComponent<LineRenderer>();
+            line.positionCount = points.Length;
+            line.SetPositions(points);
+            lineRenderers.Add(line, pointsFunc);
+
+            switch (style)
+            {
+                case LineStyle.Basic:
+                {
+                    /*line.materials = new[] {Gamesystem.Instance.lineMaterial};
+                    line.numCornerVertices = 8;
+                    line.textureMode = LineTextureMode.Tile;
+                    line.startWidth = 0.5f;
+                    line.endWidth = 0.5f;
+                    line.startColor = new Color(0, 14, 36, 200);
+                    line.endColor = new Color(0, 14, 36, 200);
+                    line.shadowCastingMode = ShadowCastingMode.Off;
+                    line.allowOcclusionWhenDynamic = false;
+                    line.lightProbeUsage = LightProbeUsage.Off;
+                    line.reflectionProbeUsage = ReflectionProbeUsage.Off;
+                    line.shadowBias = 0;*/
+                    break;
+                }
+            }
+
+            return line;
+        }
+
+        public virtual void RemoveLine(LineRenderer line)
+        {
+            lineRenderers.Remove(line);
+            Destroy(line.gameObject);
+
+            if (lineRenderers.Count == 0) lineRenderers = null;
+        }
+
+        public virtual void RemoveLines()
+        {
+            if (lineRenderers == null) return;
+
+            foreach (var kp in lineRenderers)
+            {
+                Destroy(kp.Key.gameObject);
+            }
+
+            lineRenderers.Clear();
+            lineRenderers = null;
+        }
+    }
+
+    public enum LineStyle
+    {
+        Basic
     }
 }

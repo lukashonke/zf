@@ -794,6 +794,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         {
         }
 
+        public virtual void OnEntityInfoOpen(bool b)
+        {
+
+        }
+
         public virtual Seeker GetSeeker()
         {
             return null;

@@ -21,6 +21,7 @@ using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using Assets.Scenes.Scripts.Mono.Rooms;
 using Assets.Scenes.Scripts.Util;
 using Newtonsoft.Json;
+using Pathfinding;
 using UnityEngine;
 using Tree = Assets.Scenes.Scripts.Mono.Entities.Environment.Tree;
 
@@ -214,7 +215,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public override void Start()
         {
             base.Start();
-            StartCoroutine(Recalc());
         }
 
         private void Initialize()
@@ -689,40 +689,140 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
-        private IEnumerator Recalc()
+        private IEnumerator OnHoverSelectedCalculator()
         {
-            while (true)
-            {
-                var storageBoxesToMove = new List<StorageBox>();
+            hoverSelectedCalculactorActive = true;
 
-                if (Gamesystem.Instance.GameobjectSelector.structures.TryGetValue(typeof(LargeWoodStorageBox), out var woodBoxes))
+            while (onHoverSelected || onEntityInfoOpened || IsSelected)
+            {
+                switch (focus)
                 {
-                    storageBoxesToMove.AddRange(woodBoxes.Cast<StorageBox>());
+                    case WorkerFocus.ReloadTraps:
+                    {
+                        RemoveLines();
+                        var activity = activities.OfType<ReloadTrapActivity>().FirstOrDefault();
+
+                        if (activity != null)
+                        {
+                            foreach (Trap trap in activity.assignedTraps)
+                            {
+                                AddLine(() =>
+                                {
+                                    if (trap != null)
+                                    {
+                                        return new Vector3[] {this.GetPosition(), trap.GetPosition()};
+                                    }
+                                    return new Vector3[0];
+                                }, LineStyle.Basic);
+                            }
+                        }
+
+                        break;
+                    }
+                    case WorkerFocus.Woodcutter:
+                    {
+                        List<StorageBox> allBoxes = new List<StorageBox>();
+
+                        if (Gamesystem.Instance.GameobjectSelector.structures.TryGetValue(typeof(LargeWoodStorageBox),
+                            out var woodBoxes))
+                        {
+                            allBoxes.AddRange(woodBoxes.Cast<StorageBox>());
+                        }
+
+                        if(Gamesystem.Instance.GameobjectSelector.structures.TryGetValue(typeof(StorageBox), out var smallBoxes))
+                        {
+                            allBoxes.AddRange(smallBoxes.Cast<StorageBox>());
+                        }
+
+                        if (Gamesystem.Instance.GameobjectSelector.structures.TryGetValue(typeof(LargeStorageBox),
+                            out var largeBoxes))
+                        {
+                            allBoxes.AddRange(largeBoxes.Cast<StorageBox>());
+                        }
+
+                        var position = this.GetPosition();
+
+                        var freeBoxes = allBoxes.OfType<StorageBox>().Where(b => b.IsFree() && b.isAlive).ToList();
+
+                        var potentialTargets = freeBoxes.Select(ab => new { s = ab, pos = ab.GetPosition()}).ToList();
+
+                        var mp = MultiTargetPath.Construct(position, potentialTargets.Select(pt => pt.pos).ToArray(), null, null);
+                        mp.pathsForAll = true;
+
+                        Utils.CopySeekerSettingsToPath(this, mp);
+
+                        //mp.pathsForAll = true;
+                        AstarPath.StartPath(mp);
+                        yield return this.StartCoroutine(mp.WaitForPath());
+
+                        var closestPathIndex = mp.chosenTarget;
+
+                        if (closestPathIndex > -1)
+                        {
+                            var dropBox = (StorageBox) potentialTargets[closestPathIndex].s;
+                            RemoveLines();
+                            AddLine(() =>
+                            {
+                                if(gameObject == null || dropBox == null) return new Vector3[0];
+
+                                return new Vector3[] {this.GetPosition(), dropBox.GetPosition()};
+                            }, LineStyle.Basic);
+                        }
+
+                        break;
+                    }
+                    case WorkerFocus.TransportResources:
+                    {
+                        //TODO
+                        break;
+                    }
                 }
 
-                storageBoxesToMove = storageBoxesToMove.ToList();
-
-                //storageBoxesToMove.OrderBy(b => Utils.Dist(worker.GetPosition(), b.GetPosition())).ToList();
-
-                yield return Utils.ClosestPath(this, this.GetPosition(), storageBoxesToMove.Select(dz => dz.GetPosition()).ToArray(), (index) =>
-                {
-                    if (index > -1)
-                    {
-                        var foundStorageBox = storageBoxesToMove[index];
-
-                        if (foundStorageBox != null)
-                        {
-                            Debug.DrawLine(foundStorageBox.GetPosition(), this.GetPosition(), Color.blue, 0.5f);
-                            closestTarget = foundStorageBox;
-                        }
-                    }
-                });
-
-                yield return new WaitForSeconds(0.5f);
+                yield return new WaitForSeconds(1f);
             }
-            
+
+            hoverSelectedCalculactorActive = false;
+
+            RemoveLines();
         }
 
-        private Entity closestTarget;
+        private bool onHoverSelected;
+        private bool onEntityInfoOpened;
+
+        private bool hoverSelectedCalculactorActive;
+
+        public override void OnHoverSelected(bool selected)
+        {
+            base.OnHoverSelected(selected);
+
+            this.onHoverSelected = selected;
+
+            if (!hoverSelectedCalculactorActive)
+            {
+                StartCoroutine(OnHoverSelectedCalculator());
+            }
+        }
+
+        public override void OnEntityInfoOpen(bool b)
+        {
+            base.OnEntityInfoOpen(b);
+
+            this.onEntityInfoOpened = b;
+
+            if (!hoverSelectedCalculactorActive)
+            {
+                StartCoroutine(OnHoverSelectedCalculator());
+            }
+        }
+
+        public override void OnSelected(bool selected)
+        {
+            base.OnSelected(selected);
+
+            if (!hoverSelectedCalculactorActive)
+            {
+                StartCoroutine(OnHoverSelectedCalculator());
+            }
+        }
     }
 }

@@ -25,6 +25,8 @@ namespace Assets.Scenes.Scripts.Mono
         private List<Entity> selectedEntities = new List<Entity>();
         private Entity hoverSelected;
 
+        private Entity entityInfoOpen;
+
         private Vector3 menuPosition;
 
         public void Start()
@@ -38,6 +40,13 @@ namespace Assets.Scenes.Scripts.Mono
             {
                 var go = Gamesystem.Instance.MapEditor.entityClickInfo;
                 go.SetActive(false);
+
+                if (this.entityInfoOpen != null)
+                {
+                    this.entityInfoOpen.OnEntityInfoOpen(false);
+                }
+
+                this.entityInfoOpen = null;
             }
         }
 
@@ -72,9 +81,15 @@ namespace Assets.Scenes.Scripts.Mono
                     menuShown = true;
 
                     var infoTabGo = Gamesystem.Instance.MapEditor.entityClickInfo;
+                        
+                    var entity = selectedEntities.First();
 
                     // draw first entity info
-                    selectedEntities.First().FillEntityInfoTab(infoTabGo);
+                    entity.FillEntityInfoTab(infoTabGo);
+
+                    this.entityInfoOpen = entity;
+
+                    entity.OnEntityInfoOpen(true);
 
                     var rect = infoTabGo.GetComponent<RectTransform>();
 
