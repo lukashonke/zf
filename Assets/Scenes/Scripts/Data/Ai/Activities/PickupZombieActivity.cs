@@ -194,6 +194,8 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
             var mp = MultiTargetPath.Construct(position, potentialTargets.Select(pt => pt.pos).ToArray(), null, null);
             mp.pathsForAll = true;
 
+            Utils.CopySeekerSettingsToPath(worker, mp);
+
             //mp.pathsForAll = true;
             AstarPath.StartPath(mp);
             yield return worker.StartCoroutine(mp.WaitForPath());

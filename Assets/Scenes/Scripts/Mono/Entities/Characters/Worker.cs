@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Data.Ai;
 using Assets.Scenes.Scripts.Data.Ai.Modules;
@@ -213,6 +214,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public override void Start()
         {
             base.Start();
+            StartCoroutine(Recalc());
         }
 
         private void Initialize()
@@ -622,5 +624,105 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             StopWork();
         }
+
+        public override string GetDropdownLabel(int dropdownIndex)
+        {
+            switch (dropdownIndex)
+            {
+                case 1:
+                {
+                    return "Role";
+                    break;
+                }
+                default: return "";
+            }
+        }
+
+        public override IEnumerable<DropdownItem> GetDropdownItems(int dropdownIndex)
+        {
+            switch (dropdownIndex)
+            {
+                case 1:
+                {
+                    return new[]
+                    {
+                        new DropdownItem
+                        {
+                            name = "None",
+                            value = WorkerFocus.None,
+                            selected = this.focus == WorkerFocus.None
+                        }, 
+                        new DropdownItem
+                        {
+                            name = "Transporter",
+                            value = WorkerFocus.TransportResources,
+                            selected = this.focus == WorkerFocus.TransportResources
+                        }, 
+                        new DropdownItem
+                        {
+                            name = "Woodcutter",
+                            value = WorkerFocus.Woodcutter,
+                            selected = this.focus == WorkerFocus.Woodcutter
+                        },
+                        new DropdownItem
+                        {
+                            name = "Trap reloader",
+                            value = WorkerFocus.ReloadTraps,
+                            selected = this.focus == WorkerFocus.ReloadTraps
+                        },
+                    };
+                }
+                default: return null;
+            }
+        }
+
+        public override void OnDropdownChange(int dropdownIndex, DropdownItem item)
+        {
+            switch (dropdownIndex)
+            {
+                case 1:
+                {
+                    SetWork((WorkerFocus) item.value);
+                    break;
+                }
+                default: throw new NotImplementedException("No dropdown of index " + dropdownIndex);
+            }
+        }
+
+        private IEnumerator Recalc()
+        {
+            while (true)
+            {
+                var storageBoxesToMove = new List<StorageBox>();
+
+                if (Gamesystem.Instance.GameobjectSelector.structures.TryGetValue(typeof(LargeWoodStorageBox), out var woodBoxes))
+                {
+                    storageBoxesToMove.AddRange(woodBoxes.Cast<StorageBox>());
+                }
+
+                storageBoxesToMove = storageBoxesToMove.ToList();
+
+                //storageBoxesToMove.OrderBy(b => Utils.Dist(worker.GetPosition(), b.GetPosition())).ToList();
+
+                yield return Utils.ClosestPath(this, this.GetPosition(), storageBoxesToMove.Select(dz => dz.GetPosition()).ToArray(), (index) =>
+                {
+                    if (index > -1)
+                    {
+                        var foundStorageBox = storageBoxesToMove[index];
+
+                        if (foundStorageBox != null)
+                        {
+                            Debug.DrawLine(foundStorageBox.GetPosition(), this.GetPosition(), Color.blue, 0.5f);
+                            closestTarget = foundStorageBox;
+                        }
+                    }
+                });
+
+                yield return new WaitForSeconds(0.5f);
+            }
+            
+        }
+
+        private Entity closestTarget;
     }
 }

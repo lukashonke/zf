@@ -8,6 +8,7 @@ using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Environment;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Util;
+using Michsky.UI.ModernUIPack;
 using Newtonsoft.Json;
 using Pathfinding;
 using TMPro;
@@ -321,6 +322,68 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             StopAllCoroutines();
         }
 
+        public virtual IEnumerable<DropdownItem> GetDropdownItems(int dropdownIndex)
+        {
+            return null;
+        }
+
+        public virtual string GetDropdownLabel(int dropdownIndex)
+        {
+            return "";
+        }
+
+        protected virtual void OnDropdownChangeIndex(int dropdownIndex, int index)
+        {
+            var items = GetDropdownItems(dropdownIndex).ToList();
+            OnDropdownChange(dropdownIndex, items[index]);
+        }
+
+        public virtual void OnDropdownChange(int dropdownIndex, DropdownItem item)
+        {
+            
+        }
+
+        private void SetupDropdown(GameObject infoPanel, int dropdownIndex)
+        {
+            // ---- first dropdown (worker role)
+            var dropdownItems = GetDropdownItems(dropdownIndex);
+            var dropdownGo1 = infoPanel.GetChildByNameRecursively("ItemDropdown" + dropdownIndex);
+            if (dropdownItems != null)
+            {
+                infoPanel.GetChildByNameRecursively($"ItemDropdown{dropdownIndex}Label").GetComponent<TextMeshProUGUI>().text = GetDropdownLabel(dropdownIndex);
+
+                dropdownGo1.SetActive(true);
+
+                var dropdown1 = dropdownGo1.GetChildrenWithName("Dropdown")[0].GetComponent<CustomDropdown>();
+
+                dropdown1.selectedItemIndex = 0;
+
+                dropdown1.dropdownItems = new List<CustomDropdown.Item>();
+
+                int index = 0;
+                foreach (DropdownItem dropdownItem in dropdownItems)
+                {
+                    dropdown1.CreateNewItem(dropdownItem.name, Utils.LoadResource<Sprite>(dropdownItem.iconPath));
+                    if (dropdownItem.selected)
+                    {
+                        dropdown1.selectedItemIndex = index;
+                    }
+                    index++;
+                }
+
+                dropdown1.dropdownEvent.RemoveAllListeners();
+                dropdown1.dropdownEvent.AddListener(itemIndex =>
+                {
+                    OnDropdownChangeIndex(dropdownIndex, itemIndex);
+                });
+                dropdown1.SetupDropdown();
+            }
+            else
+            {
+                dropdownGo1.SetActive(false);
+            }
+        }
+
         public virtual void FillEntityInfoTab(GameObject infoPanel)
         {
             if (GetInfoPanelTitle() != null)
@@ -350,6 +413,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             {
                 infoPanel.GetChildByNameRecursively("ItemAdminDescription").SetActive(false);
             }
+
+            SetupDropdown(infoPanel, 1);
+            SetupDropdown(infoPanel, 2);
 
             var panelGo = infoPanel.GetChildByNameRecursively("ItemUpgradesPanel");
 
@@ -718,6 +784,19 @@ namespace Assets.Scenes.Scripts.Mono.Entities
                     }
                 }
             }
+        }
+
+        public virtual void OnDrawGizmos()
+        {
+        }
+
+        public virtual void OnDrawGizmosSelected()
+        {
+        }
+
+        public virtual Seeker GetSeeker()
+        {
+            return null;
         }
 
         public abstract void RegisterObject(GameObject prefab);

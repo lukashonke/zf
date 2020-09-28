@@ -96,8 +96,10 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
 
                     // create path
                     var mp = MultiTargetPath.Construct(position, possibleTrapPositions, null, null);
-
                     mp.pathsForAll = true;
+
+                    Utils.CopySeekerSettingsToPath(worker, mp);
+
                     AstarPath.StartPath(mp);
                     yield return character.StartCoroutine(mp.WaitForPath());
 

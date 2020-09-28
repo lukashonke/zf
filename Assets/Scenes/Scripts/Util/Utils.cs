@@ -6,6 +6,8 @@ using System.Linq;
 using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Mono;
 using Assets.Scenes.Scripts.Mono.Entities;
+using Assets.Scenes.Scripts.Mono.Entities.Characters;
+using Newtonsoft.Json.Serialization;
 using Pathfinding;
 using UnityEngine;
 using UnityEngine.UI;
@@ -299,13 +301,61 @@ namespace Assets.Scenes.Scripts.Util
             return Random.Range(0, 2) == 0;
         }
 
-        public static IEnumerator ClosestPath(MonoBehaviour owner, Vector3 from, Vector3[] targets, Action<int> result)
+        public static void CopySeekerSettingsToPath(Entity owner, Path mp)
+        {
+            if (owner is Zombie && ((Zombie)owner).IsClaimingPath())
+            {
+                mp.claimedObject = owner.GetSavedEntityId();
+                mp.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
+            }
+            else
+            {
+                mp.claimedObject = 0;
+            }
+
+            if (owner is Player)
+            {
+                mp.traversalProvider = Gamesystem.Instance.SoldierTraversalProvider;
+            }
+
+            if (owner.GetSeeker() != null)
+            {
+                mp.nnConstraint.graphMask = owner.GetSeeker().graphMask;
+                mp.tagPenalties = owner.GetSeeker().tagPenalties;
+                mp.enabledTags = owner.GetSeeker().traversableTags;
+            }
+        }
+
+        public static IEnumerator ClosestPath(Entity owner, Vector3 from, Vector3[] targets, Action<int> result)
         {
             var mp = MultiTargetPath.Construct(from, targets, null, null);
             mp.pathsForAll = true;
 
+            CopySeekerSettingsToPath(owner, mp);
+
             AstarPath.StartPath(mp);
+            //owner.GetSeeker().StartPath(mp, path => {});
             yield return owner.StartCoroutine(mp.WaitForPath());
+
+            /*if (mp.vectorPaths.Any())
+            {
+                int chosen = mp.chosenTarget;
+                for (int i = 0; i < mp.vectorPaths[chosen].Count; i++)
+                {
+                    Vector3 start, end;
+                    if (i == 0)
+                    {
+                        start = from;
+                        end = mp.vectorPaths[chosen][i];
+                    }
+                    else
+                    {
+                        start = mp.vectorPaths[chosen][i - 1];
+                        end = mp.vectorPaths[chosen][i];
+                    }
+                    Debug.DrawLine(start, end, Color.green, 0.5f);
+                }
+            }*/
 
             result(mp.chosenTarget);
         }

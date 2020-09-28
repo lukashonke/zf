@@ -173,17 +173,6 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
-                        label = "Ammo Box TODO REMOVE",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 999)},
-                        action = Action.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.Instance.ammoBox,
-                            snapToTileCenter = true
-                        }
-                    },
-                    new BuildMenuItem
-                    {
                         label = "Storage Box",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 100)},
                         action = Action.Buy,
@@ -206,23 +195,23 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
-                        label = "Wood Storage Box",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200)},
-                        action = Action.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.Instance.largeWoodStorageBox,
-                            snapToTileCenter = true
-                        }
-                    },
-                    new BuildMenuItem
-                    {
                         label = "Corpse Storage Box",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200)},
                         action = Action.Buy,
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.Instance.largeCorpseStorageBox,
+                            snapToTileCenter = true
+                        }
+                    },
+                    new BuildMenuItem
+                    {
+                        label = "Wood Storage",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200)},
+                        action = Action.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.largeWoodStorageBox,
                             snapToTileCenter = true
                         }
                     },

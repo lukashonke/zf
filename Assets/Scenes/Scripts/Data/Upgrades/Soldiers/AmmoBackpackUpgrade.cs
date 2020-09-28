@@ -5,7 +5,7 @@ using Assets.Scenes.Scripts.Mono.Entities.Characters;
 
 namespace Assets.Scenes.Scripts.Data.Upgrades.Soldiers
 {
-    public class AmmoBackpackUpgrade : Upgrade
+    /*public class AmmoBackpackUpgrade : Upgrade
     {
         public override string GetName()
         {
@@ -40,5 +40,5 @@ namespace Assets.Scenes.Scripts.Data.Upgrades.Soldiers
         {
             return new ItemCost[] { new ItemCost(GameResource.Money, 500), };
         }
-    }
+    }*/
 }

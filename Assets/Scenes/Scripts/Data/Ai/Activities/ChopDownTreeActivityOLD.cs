@@ -167,7 +167,10 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
 
                 var mp = MultiTargetPath.Construct(position, potentialTargets.Select(pt => pt.pos).ToArray(), null, null);
 
-                //mp.pathsForAll = true;
+                mp.pathsForAll = true;
+
+                Utils.CopySeekerSettingsToPath(player, mp);
+
                 AstarPath.StartPath(mp);
                 yield return player.StartCoroutine(mp.WaitForPath());
 
@@ -219,7 +222,10 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
 
                 var mp = MultiTargetPath.Construct(position, potentialTargets.Select(pt => pt.pos).ToArray(), null, null);
 
-                //mp.pathsForAll = true;
+                mp.pathsForAll = true;
+
+                Utils.CopySeekerSettingsToPath(player, mp);
+
                 AstarPath.StartPath(mp);
                 yield return player.StartCoroutine(mp.WaitForPath());
 

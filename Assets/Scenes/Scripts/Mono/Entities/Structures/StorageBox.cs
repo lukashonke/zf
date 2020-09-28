@@ -115,6 +115,26 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
         {
             return BoxType.Generic;
         }
+
+        public override string GetInfoPanelTitle()
+        {
+            return $"Storage Box";
+        }
+
+        public override string GetInfoPanelStatsDescription()
+        {
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine($"Capacity: {CountStoredResources()} / {GetCapacity()}");
+
+            foreach (var kp in resources)
+            {
+                if (kp.Value > 0)
+                    sb.AppendLine($"{kp.Key.ToString()}: {kp.Value}");
+            }
+
+            return sb.ToString();
+        }
     }
 
     public enum BoxType

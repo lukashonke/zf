@@ -966,5 +966,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             Gamesystem.Instance.RegisterDeadBody(gridNode, node.position, prevCount, gridNode.deadBodyCount, false);
         }
+
+        public override Seeker GetSeeker()
+        {
+            return this.seeker;
+        }
     }
 }

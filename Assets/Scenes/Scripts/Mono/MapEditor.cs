@@ -1729,4 +1729,14 @@ namespace Assets.Scenes.Scripts.Mono
         public string name;
         public GameObject prefab;
     }
+
+    public class DropdownItem
+    {
+        public string name;
+        public string iconPath = $"Sprites/Icons/GenericIcon";
+
+        public bool selected;
+
+        public object value;
+    }
 }

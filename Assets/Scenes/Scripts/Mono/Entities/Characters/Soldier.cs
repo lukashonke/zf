@@ -68,8 +68,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         /// TODO do settings
         /// </summary>
         [JsonProperty] public int shootDamage = 10;
-        [JsonProperty] public int totalAmmoCapacity = 50;
-        [JsonProperty] public int currentAmmoCapacity = 50;
         [JsonProperty] public float maxShootDistance = 10f;
 
         [JsonProperty] public float maxAngleToShoot = 8f;
@@ -442,45 +440,15 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
-        public override void Resupply()
-        {
-            base.Resupply();
-
-            //var boughtRounds = Gamesystem.Instance.Status.BuyRounds(ammoRoundPrice, totalAmmoCapacity, out int price);
-
-            magazineAmmo = magazineCapacity;
-            currentAmmoCapacity = totalAmmoCapacity;
-
-            /*if (boughtRounds > 0)
-            {
-                magazineAmmo = Math.Min(boughtRounds, magazineCapacity);
-                currentAmmoCapacity = Math.Max(0, boughtRounds - magazineAmmo);
-
-                //Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), $"bought ammo for ${price}", 1f);
-            }
-            else
-            {
-                //Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), $"we dont have money for ammo!", 1f);
-            }*/
-        }
-
         public void DoReload()
         {
-            if (currentAmmoCapacity == 0)
-            {
-                if (!HasActivity(typeof(GoForAmmoActivity)))
-                {
-                    Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "Outta ammo!", 1f);
-                    AddActivity(new GoForAmmoActivity());
-                }
-                return;
-            }
-
             isReloading = true;
 
             Gamesystem.Instance.GamespaceCanvas.AddMessage(this.GetPosition(), "reloading!", 1f);
 
-            StartCoroutine(Reload());
+            var boughtRounds = Gamesystem.Instance.Status.BuyRounds(ammoRoundPrice, magazineCapacity, out int price);
+
+            StartCoroutine(Reload(boughtRounds));
         }
 
         public bool CanFire(GameObject target)
@@ -502,18 +470,15 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             return magazineAmmo > 0 && !isReloading && status != SoldierStatus.Panic && status != SoldierStatus.FastRetreat && Math.Abs(angleToAttackTarget) < maxAngleToShoot;
         }
 
-        private IEnumerator Reload()
+        private IEnumerator Reload(int roundsBought)
         {
             yield return new WaitForSeconds(reloadDuration);
-            SetGunReloaded();
+            SetGunReloaded(roundsBought);
         }
 
-        private void SetGunReloaded()
+        private void SetGunReloaded(int roundsBought)
         {
-            var toReload = Math.Min(magazineCapacity, currentAmmoCapacity);
-
-            magazineAmmo = toReload;
-            currentAmmoCapacity -= toReload;
+            magazineAmmo = roundsBought;
             isReloading = false;
         }
 
@@ -665,7 +630,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             Gamesystem.Instance.SoldierHolder.ApplyWeaponChange(this, weapon);
 
             magazineAmmo = magazineCapacity;
-            currentAmmoCapacity = totalAmmoCapacity;
         }
 
         public override void Cleanup()
@@ -693,7 +657,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             StringBuilder sb = new StringBuilder();
 
             sb.AppendLine($"HP: {hp} / {maxHp}");
-            sb.AppendLine($"Ammo: {currentAmmoCapacity} / {totalAmmoCapacity}");
             sb.AppendLine($"Magazine: {magazineAmmo} / {magazineCapacity}");
             sb.AppendLine($"Cost: ${dailyWage} / day");
             sb.AppendLine($"Focus: {focus.ToString()}");
@@ -752,7 +715,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
-            new AmmoBackpackUpgrade(), new BodyArmorUpgrade(), new CombatTrainingUpgrade(), new ExpertCombatTrainingUpgrade(), new ExpertMindTrainingUpgrade(), new ExpertMeleeTrainingUpgrade(), new FullBodyArmorUpgrade(), new LongerKnivesUpgrade(), new MeleeTrainingUpgrade(), new MindTrainingUpgrade(), new SharperKnivesUpgrade()
+            new BodyArmorUpgrade(), new CombatTrainingUpgrade(), new ExpertCombatTrainingUpgrade(), new ExpertMindTrainingUpgrade(), new ExpertMeleeTrainingUpgrade(), new FullBodyArmorUpgrade(), new LongerKnivesUpgrade(), new MeleeTrainingUpgrade(), new MindTrainingUpgrade(), new SharperKnivesUpgrade()
         };
     }
 

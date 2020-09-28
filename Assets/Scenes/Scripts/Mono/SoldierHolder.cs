@@ -49,7 +49,6 @@ namespace Assets.Scenes.Scripts.Mono
 
             var targetData = target.GetComponent<Soldier>();
 
-            soldierData.totalAmmoCapacity = targetData.totalAmmoCapacity;
             soldierData.maxShootDistance = targetData.maxShootDistance;
             soldierData.maxAngleToShoot = targetData.maxAngleToShoot;
             /*soldierData.baseAccuracy = targetData.baseAccuracy;

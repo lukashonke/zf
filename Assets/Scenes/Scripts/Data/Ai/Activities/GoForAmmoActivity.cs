@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Assets.Scenes.Scripts.Mono;
@@ -13,6 +14,7 @@ using UnityEngine;
 namespace Assets.Scenes.Scripts.Data.Ai.Activities
 {
     [JsonObject(MemberSerialization.OptIn)]
+    [Obsolete]
     public class GoForAmmoActivity : Activity
     {
         [JsonProperty] public long targetAmmoboxId;
@@ -46,7 +48,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                 return true;
             }
 
-            if (soldier.currentAmmoCapacity >= soldier.totalAmmoCapacity) return true;
+            //if (soldier.currentAmmoCapacity >= soldier.totalAmmoCapacity) return true;
 
             return false;
         }
@@ -63,7 +65,10 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
 
                 var mp = MultiTargetPath.Construct(position, potentialTargets.Select(pt => pt.pos.Value).ToArray(), null, null);
 
-                //mp.pathsForAll = true;
+                mp.pathsForAll = true;
+
+                Utils.CopySeekerSettingsToPath(player, mp);
+
                 AstarPath.StartPath(mp);
                 yield return player.StartCoroutine(mp.WaitForPath());
 
@@ -94,7 +99,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
             {
                 if (Utils.DistSqr(player.GetPosition(), targetAmmobox.GetBoundsPosition(player.GetPosition())) < player.interractionDistance)
                 {
-                    player.Resupply();
+                    //player.Resupply();
                 }
             }
 

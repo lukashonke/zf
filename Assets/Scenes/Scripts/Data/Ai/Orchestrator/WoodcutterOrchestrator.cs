@@ -8,6 +8,7 @@ using Assets.Scenes.Scripts.Data.Ai.Activities;
 using Assets.Scenes.Scripts.Mono;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
+using Assets.Scenes.Scripts.Util;
 using Pathfinding;
 using UnityEngine;
 using Tree = Assets.Scenes.Scripts.Mono.Entities.Environment.Tree;
@@ -27,7 +28,8 @@ namespace Assets.Scenes.Scripts.Data.Ai.Orchestrator
                 var mp = MultiTargetPath.Construct(position, potentialTargets.Select(pt => pt.pos).ToArray(), null, null);
                 mp.pathsForAll = true;
 
-                //mp.pathsForAll = true;
+                Utils.CopySeekerSettingsToPath(worker, mp);
+
                 AstarPath.StartPath(mp);
                 yield return mp.WaitForPath();
 
@@ -75,6 +77,8 @@ namespace Assets.Scenes.Scripts.Data.Ai.Orchestrator
 
                     var mp = MultiTargetPath.Construct(position, potentialTargets.Select(pt => pt.pos).ToArray(), null, null);
                     mp.pathsForAll = true;
+
+                    Utils.CopySeekerSettingsToPath(worker, mp);
 
                     //mp.pathsForAll = true;
                     AstarPath.StartPath(mp);

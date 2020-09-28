@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -7,6 +8,7 @@ using Assets.Scenes.Scripts.Data.Ai;
 using Assets.Scenes.Scripts.Data.Ai.Activities;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
+using Assets.Scenes.Scripts.Util;
 using Newtonsoft.Json;
 using UnityEngine;
 
@@ -35,6 +37,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             base.Awake();
 
             //InvokeRepeating("Cleanup", 3, 3);
+        }
+
+        public override void Start()
+        {
+            base.Start();
         }
 
         public void StopWork()
@@ -209,11 +216,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         }
 
         public virtual void Cleanup()
-        {
-
-        }
-
-        public virtual void Resupply()
         {
 
         }
