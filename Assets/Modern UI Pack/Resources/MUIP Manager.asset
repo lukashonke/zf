@@ -91,12 +91,12 @@ MonoBehaviour:
   switchBackgroundColor: {r: 1, g: 1, b: 1, a: 1}
   switchHandleOnColor: {r: 0.3254902, g: 0.3529412, b: 0.38431373, a: 1}
   switchHandleOffColor: {r: 1, g: 1, b: 1, a: 1}
-  toggleFont: {fileID: 11400000, guid: 4bd810f1cbcb0f446a8f5a31453e243f, type: 2}
-  toggleFontSize: 35
+  toggleFont: {fileID: 11400000, guid: edeeb60f6f06843bc9fde047ef1eeaf4, type: 2}
+  toggleFontSize: 14
   toggleThemeType: 0
-  toggleTextColor: {r: 1, g: 1, b: 1, a: 1}
-  toggleBorderColor: {r: 1, g: 1, b: 1, a: 1}
-  toggleBackgroundColor: {r: 1, g: 1, b: 1, a: 0.29411766}
+  toggleTextColor: {r: 0.23529412, g: 0.23529412, b: 0.23529412, a: 1}
+  toggleBorderColor: {r: 0.23529412, g: 0.23529412, b: 0.23529412, a: 1}
+  toggleBackgroundColor: {r: 0.6784314, g: 0.6784314, b: 0.6784314, a: 0.43137255}
   toggleCheckColor: {r: 1, g: 1, b: 1, a: 1}
   tooltipFont: {fileID: 11400000, guid: 84dd14695854bbc43a5faa24fcf93d0d, type: 2}
   tooltipFontSize: 22

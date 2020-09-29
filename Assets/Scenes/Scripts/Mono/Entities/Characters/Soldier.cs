@@ -61,6 +61,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         [JsonProperty] public int magazineCapacity = 10;
         [JsonProperty] public int magazineAmmo = 10;
+        [JsonProperty] public GameResource ammoType = GameResource.PistolAmmo;
         public bool isReloading = false;
         
         /// <summary>
@@ -435,8 +436,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 EmitSound(this.shootEmitNoiseDistance, this.shootEmitNoiseAggro);
 
                 animator?.SetTrigger("Shoot");
-
-                Gamesystem.Instance.Status.BuyRounds(ammoRoundPrice, 1, out _);
             }
         }
 
@@ -446,9 +445,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             Gamesystem.Instance.GamespaceCanvas.AddMessage(this.GetPosition(), "reloading!", 1f);
 
-            var boughtRounds = Gamesystem.Instance.Status.BuyRounds(ammoRoundPrice, magazineCapacity, out int price);
+            var boughtRounds = Gamesystem.Instance.Status.BuyAmmo(ammoType, magazineCapacity, out int price);
 
-            StartCoroutine(Reload(boughtRounds));
+            if (boughtRounds > 0)
+            {
+                StartCoroutine(Reload(boughtRounds));
+            }
         }
 
         public bool CanFire(GameObject target)

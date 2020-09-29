@@ -30,6 +30,9 @@ namespace Assets.Scenes.Scripts.Mono
 
         public Dictionary<GameResource, int> resources = new Dictionary<GameResource, int>();
         public Dictionary<GameResource, GameObject> resourceObjects = new Dictionary<GameResource, GameObject>();
+        public Dictionary<GameResource, bool> resourceAutobuy = new Dictionary<GameResource, bool>();
+
+        public Dictionary<GameResource, int> priceFor1ForBuying = new Dictionary<GameResource, int>();
 
         public TextMeshProUGUI moneyText;
         public TextMeshProUGUI balanceText;
@@ -48,9 +51,19 @@ namespace Assets.Scenes.Scripts.Mono
             foreach (GameResource o in Enum.GetValues(typeof(GameResource)))
             {
                 resources.Add(o, 0);
+                priceFor1ForBuying.Add(o, 1);
+                resourceAutobuy.Add(o, true);
             }
 
-            AddResource(10000, GameResource.Money);
+            AddResource(10000, GameResource.Money, false);
+
+            priceFor1ForBuying[GameResource.Wood] = 5;
+            priceFor1ForBuying[GameResource.Stone] = 10;
+
+            priceFor1ForBuying[GameResource.Arrow] = 1;
+            priceFor1ForBuying[GameResource.PistolAmmo] = 2;
+            priceFor1ForBuying[GameResource.RifleAmmo] = 4;
+            priceFor1ForBuying[GameResource.ShotgunAmmo] = 3;
         }
 
         public void InitializeReferences()
@@ -73,9 +86,12 @@ namespace Assets.Scenes.Scripts.Mono
 
         public bool Buy(int price, bool force=false, GameResource resource=GameResource.Money)
         {
-            if (force || CanBuy(price))
+            if (force || HasResource(price))
             {
                 resources[resource] -= price;
+                UpdateCurrentResources(false);
+
+                Gamesystem.Instance.GamespaceCanvas.AddSpentResource(resource, -price);
                 return true;
             }
 
@@ -86,13 +102,14 @@ namespace Assets.Scenes.Scripts.Mono
         {
             foreach (var income in incomes)
             {
-                AddResource(income.money);
+                AddResource(income.money, GameResource.Money);
             }
+            UpdateCurrentResources(false);
         }
 
-        public bool CanBuy(int price, GameResource resource=GameResource.Money)
+        public bool HasResource(int ammount, GameResource resource=GameResource.Money)
         {
-            if (resources[resource] >= price)
+            if (resources[resource] >= ammount)
             {
                 return true;
             }
@@ -100,58 +117,102 @@ namespace Assets.Scenes.Scripts.Mono
             return false;
         }
 
-        public void AddResource(int money, GameResource resource=GameResource.Money)
+        public void AddResource(int money, GameResource resource=GameResource.Money, bool updateResources=true)
         {
             resources[resource] += money;
+            if (updateResources)
+            {
+                UpdateCurrentResources(false);
+                Gamesystem.Instance.GamespaceCanvas.AddSpentResource(resource, money);
+            }
+
         }
 
-        public void RemoveResource(int money, GameResource resource=GameResource.Money)
+        public void RemoveResource(int money, GameResource resource=GameResource.Money, bool updateResources=true)
         {
             resources[resource] -= money;
+
+            if (updateResources)
+            {
+                UpdateCurrentResources(false);
+                Gamesystem.Instance.GamespaceCanvas.AddSpentResource(resource, -money);
+            }
         }
 
-        public int BuyRounds(int pricePerRound, int maxRounds, out int price, GameResource resource=GameResource.Money)
+        public int BuyAmmo(GameResource ammo, int maxRounds, out int price, GameResource buyWith=GameResource.Money)
         {
-            price = maxRounds * pricePerRound;
-            int roundsToBuy;
+            var stocked = resources[ammo];
 
-            if (resources[resource] >= price)
+            if (stocked >= maxRounds)
             {
-                roundsToBuy = maxRounds;
+                RemoveResource(maxRounds, ammo, false);
+                price = 0;
+                return maxRounds;
             }
-            else
+            else if(resourceAutobuy[ammo])
             {
-                roundsToBuy = resources[resource] / pricePerRound;
+                var toBuy = maxRounds - stocked;
+
+                var pricePerRound = priceFor1ForBuying[ammo];
+
+                price = toBuy * pricePerRound;
+
+                int roundsBought;
+
+                if (resources[buyWith] >= price)
+                {
+                    roundsBought = toBuy;
+                }
+                else
+                {
+                    roundsBought = resources[buyWith] / pricePerRound;
+                }
+
+                price = roundsBought * pricePerRound;
+                this.resources[buyWith] -= price;
+
+                Gamesystem.Instance.GamespaceCanvas.AddSpentResource(buyWith, -price);
+
+                return toBuy;
             }
 
-            price = roundsToBuy * pricePerRound;
+            price = 0;
+            return 0;
+        }
 
-            this.resources[resource] -= price;
+        private void UpdateCurrentResources(bool updateRatios)
+        {
+            moneyText.text = $"{Utils.FormatMoney(resources[GameResource.Money])}$";
 
-            return roundsToBuy;
+            foreach (var kp in resources)
+            {
+                foreach (Transform child in resourceObjects[kp.Key].transform)
+                {
+                    if (child.gameObject.name == "Value")
+                    {
+                        if (kp.Key == GameResource.Money)
+                        {
+                            child.gameObject.GetComponent<TextMeshProUGUI>().text = kp.Value.ToString() + $"$";
+                        }
+                        else
+                        {
+                            child.gameObject.GetComponent<TextMeshProUGUI>().text = kp.Value.ToString();
+                        }
+                    }
+                    else if (updateRatios && child.gameObject.name == "Ratio")
+                    {
+                        child.gameObject.GetComponent<TextMeshProUGUI>().text = $"buy 10 for {(priceFor1ForBuying[kp.Key]*10)}";
+                    }
+                }
+            }
         }
 
         public IEnumerator UpdateStatusTexts()
         {
+            UpdateCurrentResources(true);
             while (true)
             {
-                moneyText.text = $"{Utils.FormatMoney(resources[GameResource.Money])}$";
-
-                foreach (var kp in resources)
-                {
-                    foreach (Transform child in resourceObjects[kp.Key].transform)
-                    {
-                        if (child.gameObject.name == "Value")
-                        {
-                            child.gameObject.GetComponent<TextMeshProUGUI>().text = kp.Value.ToString();
-                        }
-                        else if (child.gameObject.name == "Ratio")
-                        {
-                            child.gameObject.GetComponent<TextMeshProUGUI>().text = $"buy 1 {kp.Key.ToString()} for 99$";
-                            //TODO buy ratio
-                        }
-                    }
-                }
+                UpdateCurrentResources(false);
 
                 /*int balance = 0;
 
@@ -169,7 +230,7 @@ namespace Assets.Scenes.Scripts.Mono
         {
             Enum.TryParse(resource, out GameResource val);
 
-            return 10;
+            return priceFor1ForBuying[val];
         }
 
         public void Buy10ResourceForMoney(string resource)
@@ -186,15 +247,25 @@ namespace Assets.Scenes.Scripts.Mono
             BuyResourceForMoney(100, val);
         }
 
+        public void OnPistolAmmoAutobuy(bool b) => OnAutobuy(b, GameResource.PistolAmmo);
+        public void OnRifleAmmoAutobuy(bool b) => OnAutobuy(b, GameResource.RifleAmmo);
+        public void OnShotgunAmmoAutobuy(bool b) => OnAutobuy(b, GameResource.ShotgunAmmo);
+        public void OnArrowAutobuy(bool b) => OnAutobuy(b, GameResource.Arrow);
+
+        private void OnAutobuy(bool b, GameResource resource)
+        {
+            resourceAutobuy[resource] = b;
+        }
+
         private void BuyResourceForMoney(int ammount, GameResource resource)
         {
             var price = ammount * GetBuyForMoneyRatio(resource.ToString());
 
-            if (CanBuy(price, GameResource.Money))
+            if (HasResource(price, GameResource.Money))
             {
                 Buy(price, false, GameResource.Money);
 
-                AddResource(ammount, resource);
+                AddResource(ammount, resource, true);
             }
         }
 

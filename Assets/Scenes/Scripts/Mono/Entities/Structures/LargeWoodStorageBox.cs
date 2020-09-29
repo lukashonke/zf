@@ -5,30 +5,27 @@ using System.Text;
 using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Mono.Entities.Item;
+using Newtonsoft.Json;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 {
+    [JsonObject(MemberSerialization.OptIn)]
     public class LargeWoodStorageBox : StorageBox
     {
+        public List<Resource> resourceEntities = new List<Resource>();
+        //TODO save / restore
+
         public LargeWoodStorageBox()
         {
             width = 2;
-        }
-
-        public override int GetCapacity()
-        {
-            return 50;
         }
 
         public override BoxType GetStorageBoxType()
         {
             return BoxType.Wood;
         }
-
-        public List<Resource> resourceEntities = new List<Resource>();
-        //TODO save / restore
 
         public override void AddDropped(List<Entity> dropped)
         {
@@ -57,6 +54,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
                 //Gamesystem.Instance.Status.AddResource(1, entity.GetResourceType());
                 //entity.DeleteMe();
             }
+
+            UpdatePermanentTextInfo();
         }
 
         public override List<Resource> Retrieve(GameResource resource, int ammount)
@@ -71,6 +70,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
                     resourceEntities.Remove(resource1);
                 }
             }
+
+            UpdatePermanentTextInfo();
 
             return retValue;
         }

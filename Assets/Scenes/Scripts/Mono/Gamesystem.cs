@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Data.Ai.Orchestrator;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities;
@@ -209,7 +210,7 @@ namespace Assets.Scenes.Scripts.Mono
                 return true;
             }*/
 
-            if (EventSystem.current.IsPointerOverGameObject())
+            if (EventSystem.current?.IsPointerOverGameObject() ?? false)
             {
                 return true;
             }
@@ -292,7 +293,7 @@ namespace Assets.Scenes.Scripts.Mono
 
                     break;
                 case 6:
-                    Gamesystem.Instance.Status.AddResource(10000);
+                    Gamesystem.Instance.Status.AddResource(10000, GameResource.Money, true);
 
                     break;
             }

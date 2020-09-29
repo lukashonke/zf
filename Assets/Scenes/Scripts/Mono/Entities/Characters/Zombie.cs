@@ -489,7 +489,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "Dead body sold", 1f);
 
-            Gamesystem.Instance.Status.AddResource(sellValue);
+            Gamesystem.Instance.Status.AddResource(sellValue, GameResource.Money, true);
 
             DeleteMe();
         }

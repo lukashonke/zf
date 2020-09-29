@@ -417,5 +417,28 @@ namespace Assets.Scenes.Scripts.Util
         {
             return $"Sprites/Icons/Resource/{resource.ToString()}";
         }
+
+        public static string GetResourceUiName(this GameResource resource)
+        {
+            switch (resource)
+            {
+                case GameResource.Money:
+                    return "$";
+                case GameResource.Wood:
+                    return "Wood";
+                case GameResource.Stone:
+                    return "Stone";
+                case GameResource.Arrow:
+                    return "Arrows";
+                case GameResource.PistolAmmo:
+                    return "Pistol Ammo";
+                case GameResource.RifleAmmo:
+                    return "Rifle Ammo";
+                case GameResource.ShotgunAmmo:
+                    return "Shotgun Ammo";
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(resource), resource, null);
+            }
+        }
     }
 }

@@ -5,11 +5,13 @@ using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Util;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 using Debug = UnityEngine.Debug;
 
 namespace Assets.Scenes.Scripts.Mono
@@ -19,6 +21,16 @@ namespace Assets.Scenes.Scripts.Mono
     /// </summary>
     public class GamespaceCanvas : MonoBehaviour
     {
+        public int spentInfoMaxObjects = 10;
+        public float spentMessageInterval = 0.7f;
+        public float spentInfoLifetime = 1.5f;
+        public GameObject spentInfoGo;
+
+        private int activeMessagesCount;
+        private List<SpentInfoMessage> activeMessages = new List<SpentInfoMessage>();
+        public Queue<SpentInfoMessage> spentInfoQueue = new Queue<SpentInfoMessage>();
+        private float nextShowSpentMessage;
+
         public GameObject text;
 
         public GUIStyle style; // TODO different colors - different style objects
@@ -36,6 +48,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         public void Start()
         {
+            spentInfoGo.SetActive(false);
             StartCoroutine(ObjectSelector());
         }
 
@@ -48,6 +61,15 @@ namespace Assets.Scenes.Scripts.Mono
                 Message = msg,
                 Created = Time.time,
                 FloatUp = floatUp
+            });
+        }
+
+        public void AddSpentResource(GameResource resource, int ammount)
+        {
+            spentInfoQueue.Enqueue(new SpentInfoMessage()
+            {
+                ammount = ammount,
+                resource = resource
             });
         }
 
@@ -131,8 +153,80 @@ namespace Assets.Scenes.Scripts.Mono
             }
         }
 
+        private void SpawnSpentInfo(SpentInfoMessage msg)
+        {
+            var go = Instantiate(spentInfoGo, spentInfoGo.transform.parent);
+            var image = go.GetChildrenComponent<Image>()[0];
+
+            msg.deleteTime = Time.time + spentInfoLifetime;
+
+            image.sprite = Utils.LoadResource<Sprite>(msg.resource.GetResourceIconPath());
+
+            var text = go.GetChildrenComponent<TextMeshProUGUI>()[0];
+            if (msg.ammount > 0)
+            {
+                text.text = $"+{msg.ammount} {msg.resource.GetResourceUiName().ToLower()}";
+                text.color = new Color(0, 1, 0, 0.8f);
+            }
+            else
+            {
+                text.text = $"{msg.ammount} {msg.resource.GetResourceUiName().ToLower()}";
+                text.color = new Color(1, 0, 0, 0.8f);
+            }
+
+            msg.image = image;
+            msg.go = go;
+            msg.text = text;
+
+            go.SetActive(true);
+
+            activeMessages.Add(msg);
+            activeMessagesCount++;
+        }
+
+        private List<SpentInfoMessage> toRemoveList = new List<SpentInfoMessage>();
+
+        protected void Update()
+        {
+            if (activeMessagesCount <= spentInfoMaxObjects && spentInfoQueue.Count > 0 && nextShowSpentMessage < Time.time)
+            {
+                var item = spentInfoQueue.Dequeue();
+
+                nextShowSpentMessage = Time.time + spentMessageInterval;
+
+                SpawnSpentInfo(item);
+            }
+
+            foreach (var kp in activeMessages)
+            {
+                var delta = kp.deleteTime - Time.time;
+
+                if (delta < 0)
+                {
+                    toRemoveList.Add(kp);
+                    Destroy(kp.go);
+                    activeMessagesCount--;
+                }
+                else
+                {
+                    kp.image.color = new Color(kp.image.color.r, kp.image.color.g, kp.image.color.b, delta);
+                    kp.text.color = new Color(kp.text.color.r, kp.text.color.g, kp.text.color.b, delta);
+                    (kp.go.transform as RectTransform).localPosition += new Vector3(0, -Time.deltaTime * 80 * delta, 0);
+                }
+            }
+        }
+
         protected void OnGUI()
         {
+            if (this.toRemoveList.Any())
+            {
+                foreach (var message in this.toRemoveList)
+                {
+                    activeMessages.Remove(message);
+                }
+                toRemoveList.Clear();
+            }
+
             if (messages.Count == 0) return;
 
             List<GamespaceCanvasMessage> toRemove = new List<GamespaceCanvasMessage>();
@@ -187,5 +281,19 @@ namespace Assets.Scenes.Scripts.Mono
 
         public float Created { get; set; }
         //public GameObject Object { get; set; }
+    }
+
+    public class SpentInfoMessage
+    {
+        public GameResource resource;
+        public int ammount;
+
+        public float lifetime;
+
+        public float deleteTime;
+
+        public GameObject go;
+        public Image image;
+        public TextMeshProUGUI text;
     }
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Data;
 using Assets.Scenes.Scripts.Data.Ai;
 using Assets.Scenes.Scripts.Data.Ai.Modules;
@@ -63,7 +64,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
         public override void Reload(bool sendMsg)
         {
-            var boughtRounds = Gamesystem.Instance.Status.BuyRounds(ammoRoundPrice, maxAmmo, out int price);
+            var boughtRounds = Gamesystem.Instance.Status.BuyAmmo(GameResource.Arrow, maxAmmo, out int price);
 
             if (boughtRounds > 0)
             {
@@ -73,7 +74,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             }
             else
             {
-                if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "No money ", 1f);                
+                if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "No ammo!", 1f);                
             }
         }
 

@@ -903,7 +903,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             foreach (ItemCost cost in upgrade.GetResourceCost())
             {
-                if (!Gamesystem.Instance.Status.CanBuy(cost.ammount, cost.resource))
+                if (!Gamesystem.Instance.Status.HasResource(cost.ammount, cost.resource))
                 {
                     return;
                 }                

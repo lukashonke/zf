@@ -9,6 +9,7 @@ namespace Assets.Scenes.Scripts.Common
     public enum Team
     {
         Settlers = 0,
+        
         Zombies = 1
 
     }

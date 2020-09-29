@@ -6,18 +6,29 @@ using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities.Item;
+using Newtonsoft.Json;
 using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 {
+    [JsonObject(MemberSerialization.OptIn)]
     public class StorageBox : Structure
     {
-        public Dictionary<GameResource, int> resources = new Dictionary<GameResource, int>();
+        [JsonProperty] public Dictionary<GameResource, int> resources = new Dictionary<GameResource, int>();
+
+        public int capacity = 100;
         //TODO accept resources + link to storage room if any
 
         public StorageBox()
         {
             width = 1;
+        }
+
+        public override void Start()
+        {
+            base.Start();
+
+            UpdatePermanentTextInfo();
         }
 
         public override bool HasBoundsBox()
@@ -35,19 +46,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             }
         }
 
-        public virtual int GetCapacity()
-        {
-            return 100;
-        }
-
-        public virtual int CountStoredResources()
+        public virtual int GetCountStoredResources()
         {
             return resources.Sum(v => v.Value);
         }
 
         public virtual bool IsFree()
         {
-            return CountStoredResources() < GetCapacity();
+            return GetCountStoredResources() < capacity;
         }
 
         public virtual void AddDropped(List<Entity> dropped)
@@ -61,9 +67,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
                 resources[entity.GetResourceType()] += 1;
 
                 //TODO store inside
-                Gamesystem.Instance.Status.AddResource(1, entity.GetResourceType());
+                Gamesystem.Instance.Status.AddResource(1, entity.GetResourceType(), false);
                 entity.DeleteMe();
             }
+
+            UpdatePermanentTextInfo();
         }
 
         public virtual List<Resource> Retrieve(GameResource resource, int ammount)
@@ -98,6 +106,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
                 }
             }
 
+            UpdatePermanentTextInfo();
+
             return retValue;
         }
 
@@ -105,7 +115,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
         {
             foreach (var kp in resources)
             {
-                Gamesystem.Instance.Status.RemoveResource(kp.Value, kp.Key);
+                Gamesystem.Instance.Status.RemoveResource(kp.Value, kp.Key, false);
             }
 
             base.DeleteMe(destroyGameobject);
@@ -125,7 +135,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
         {
             StringBuilder sb = new StringBuilder();
 
-            sb.AppendLine($"Capacity: {CountStoredResources()} / {GetCapacity()}");
+            sb.AppendLine($"Capacity: {GetCountStoredResources()} / {capacity}");
 
             foreach (var kp in resources)
             {
@@ -134,6 +144,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             }
 
             return sb.ToString();
+        }
+
+        public override string GetPermanentTextInfo()
+        {
+            if (this.permanentInfo != null)
+            {
+                return $"{GetCountStoredResources()} / {capacity}";
+            }
+
+            return null;
         }
     }
 

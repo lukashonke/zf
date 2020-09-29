@@ -6,6 +6,7 @@ using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Object = UnityEngine.Object;
@@ -27,8 +28,17 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 
         // objects built on this structure, eg. traps
         protected List<Entity> childObjects = null;
+        protected GameObject permanentInfo;
 
         public const float structureBoundsIncrease = .125f;
+
+
+        public override void Awake()
+        {
+            base.Awake();
+
+            this.permanentInfo = this.transform.Find("PermanentInfo")?.gameObject;
+        }
 
         public override void Start()
         {
@@ -397,6 +407,21 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             }
 
             return posFound;
+        }
+
+        public virtual string GetPermanentTextInfo()
+        {
+            return null;
+        }
+
+        public virtual void UpdatePermanentTextInfo()
+        {
+            if (this.permanentInfo != null)
+            {
+                var text = GetPermanentTextInfo();
+
+                if (text != null) this.permanentInfo.GetComponent<TextMeshPro>().text = text;
+            }
         }
     }
 }

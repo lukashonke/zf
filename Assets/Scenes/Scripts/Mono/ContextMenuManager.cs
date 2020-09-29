@@ -54,7 +54,7 @@ namespace Assets.Scenes.Scripts.Mono
         {
             if (!enableContextMenus || Gamesystem.Instance.GameobjectSelector.GetSelected().Count > 0) return;
 
-            bool noUIcontrolsInUse = EventSystem.current.currentSelectedGameObject == null;
+            bool noUIcontrolsInUse = EventSystem.current?.currentSelectedGameObject == null;
             if (!noUIcontrolsInUse || Time.timeScale == 0f) return;
 
             if (Input.GetMouseButtonDown(1))

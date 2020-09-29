@@ -9,7 +9,15 @@ namespace Assets.Scenes.Scripts.Common
     public enum GameResource
     {
         Money,
+
+        // resources
         Wood,
-        Stone
+        Stone,
+
+        // ammo
+        Arrow,
+        PistolAmmo,
+        RifleAmmo,
+        ShotgunAmmo
     }
 }

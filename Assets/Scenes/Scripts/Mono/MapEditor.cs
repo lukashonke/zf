@@ -1355,14 +1355,14 @@ namespace Assets.Scenes.Scripts.Mono
 
         private bool CanBuy(int price, GameResource resource)
         {
-            return Gamesystem.Instance.Status.CanBuy(price, resource);
+            return Gamesystem.Instance.Status.HasResource(price, resource);
         }
 
         private bool CanBuy(BuildMenuItem item)
         {
             foreach (ItemCost cost in item.priceItems)
             {
-                if (!Gamesystem.Instance.Status.CanBuy(cost.ammount, cost.resource))
+                if (!Gamesystem.Instance.Status.HasResource(cost.ammount, cost.resource))
                 {
                     return false;
                 }
@@ -1521,7 +1521,7 @@ namespace Assets.Scenes.Scripts.Mono
 
                     costRow.SetActive(true);
 
-                    ammountGo.GetComponent<TextMeshProUGUI>().text = $"{cost.ammount} {cost.resource.ToString().ToLower()}";
+                    ammountGo.GetComponent<TextMeshProUGUI>().text = $"{cost.ammount} {cost.resource.GetResourceUiName().ToLower()}";
                 }
             }
             else
