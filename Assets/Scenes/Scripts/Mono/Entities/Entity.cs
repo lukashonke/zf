@@ -375,6 +375,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
                 dropdown1.dropdownEvent.AddListener(itemIndex =>
                 {
                     OnDropdownChangeIndex(dropdownIndex, itemIndex);
+                    FillEntityInfoTab(infoPanel);
                 });
                 dropdown1.SetupDropdown();
             }
@@ -418,6 +419,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             SetupDropdown(infoPanel, 2);
 
             var panelGo = infoPanel.GetChildByNameRecursively("ItemUpgradesPanel");
+
+            var layout = panelGo.GetComponent<VerticalLayoutGroup>();
+            layout.enabled = false;
+
+            var fitter = panelGo.GetComponent<ContentSizeFitter>();
+            fitter.enabled = false;
 
             foreach (Transform child in panelGo.transform)
             {
@@ -468,7 +475,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities
                     buyButton.GetComponent<Button>().onClick.AddListener(() =>
                     {
                         ch.ApplyUpgrade(upgrade);
-                        Gamesystem.Instance.ContextMenuManager.CloseOpenObjectContextMenu();
+                        //Gamesystem.Instance.ContextMenuManager.CloseOpenObjectContextMenu();
+                        FillEntityInfoTab(infoPanel);
                     });
 
                     actionRow.SetActive(true);
@@ -499,12 +507,22 @@ namespace Assets.Scenes.Scripts.Mono.Entities
                     button.GetComponent<Button>().onClick.AddListener(() =>
                     {
                         action.Action(this);
-                        Gamesystem.Instance.ContextMenuManager.CloseOpenObjectContextMenu();
+
+                        if (action.closeInfoWindowAfterClick)
+                        {
+                            Gamesystem.Instance.ContextMenuManager.CloseOpenObjectContextMenu();
+                        }
+                        else
+                        {
+                            FillEntityInfoTab(infoPanel);
+                        }
                     });
 
                     actionRow.SetActive(true);
                 }
             }
+
+            Gamesystem.Instance.ContextMenuManager.tooltipNeedsRebuild = true;
         }
 
         public void OnContextMenuAction()

@@ -116,12 +116,12 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
                 if (foundTrap != null)
                 {
                     worker.AddActivity(new ReloadTrapActivity(foundTrap));
-                    Gamestatus.Instance.FreeWorkers.Remove(worker);
+                    Gamestatus.Instance.freeWorkers.Remove(worker);
                 }
                 else
                 {
                     // no trap to work on found
-                    Gamestatus.Instance.FreeWorkers.Add(worker);
+                    Gamestatus.Instance.freeWorkers.Add(worker);
                 }
             }
 

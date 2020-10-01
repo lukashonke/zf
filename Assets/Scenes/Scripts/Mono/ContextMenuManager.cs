@@ -11,6 +11,7 @@ using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using Assets.Scenes.Scripts.Util;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 namespace Assets.Scenes.Scripts.Mono
 {
@@ -28,6 +29,8 @@ namespace Assets.Scenes.Scripts.Mono
         private Entity entityInfoOpen;
 
         private Vector3 menuPosition;
+
+        public bool tooltipNeedsRebuild = false;
 
         public void Start()
         {
@@ -52,6 +55,36 @@ namespace Assets.Scenes.Scripts.Mono
 
         public void Update()
         {
+            if (tooltipNeedsRebuild) // ugly workaround for UI bug in unity where layout is not refreshed after adding new items to it
+            {
+                var go = Gamesystem.Instance.MapEditor.entityClickInfo;
+
+                var panelGo = go.GetChildByNameRecursively("ItemUpgradesPanel");
+
+                var layout = panelGo.GetComponent<VerticalLayoutGroup>();
+                layout.enabled = false;
+    
+                var fitter = panelGo.GetComponent<ContentSizeFitter>();
+
+                fitter.enabled = false;
+                Canvas.ForceUpdateCanvases();
+                layout.SetLayoutVertical();
+                fitter.enabled = true;
+
+                layout.enabled = true;
+
+                tooltipNeedsRebuild = false;
+
+                go.SetActive(true);
+            }
+
+            if (Gamesystem.Instance.MapEditor.entityClickInfo.IsActive())
+            {
+                var rect = Gamesystem.Instance.MapEditor.entityClickInfo.GetComponent<RectTransform>();
+
+                rect.position = Camera.main.WorldToScreenPoint(menuPosition);
+            }
+
             if (!enableContextMenus || Gamesystem.Instance.GameobjectSelector.GetSelected().Count > 0) return;
 
             bool noUIcontrolsInUse = EventSystem.current?.currentSelectedGameObject == null;
@@ -76,7 +109,7 @@ namespace Assets.Scenes.Scripts.Mono
 
                 if (selectedEntities.Any())
                 {
-                    menuPosition = Camera.main.WorldToScreenPoint(pos);
+                    menuPosition = pos;
 
                     menuShown = true;
 
@@ -89,13 +122,15 @@ namespace Assets.Scenes.Scripts.Mono
 
                     this.entityInfoOpen = entity;
 
+                    this.tooltipNeedsRebuild = true;
+
                     entity.OnEntityInfoOpen(true);
 
                     var rect = infoTabGo.GetComponent<RectTransform>();
 
                     rect.position = Camera.main.WorldToScreenPoint(pos);
 
-                    infoTabGo.SetActive(true);
+                    //infoTabGo.SetActive(true);
                 }
             }
 
@@ -202,6 +237,8 @@ namespace Assets.Scenes.Scripts.Mono
     {
         public string Label;
         public Action<Entity> Action;
+
+        public bool closeInfoWindowAfterClick;
 
         public string IconPath;
     }

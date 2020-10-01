@@ -1,4 +1,5 @@
-﻿using Assets.Scenes.Scripts.Mono.Entities.Characters;
+﻿using Assets.Scenes.Scripts.Common;
+using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Util;
 using UnityEngine;
 

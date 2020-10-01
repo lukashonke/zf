@@ -24,22 +24,6 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 {
-    public enum SoldierFocus
-    {
-        None,
-        Automatic,
-        Guard,
-        Patrol
-    }
-
-    public enum FireMode
-    {
-        Single,
-        Burst,
-        FullAuto,
-        AI
-    }
-
     //TODO reload without box
 
     [JsonObject(MemberSerialization.OptIn)]
@@ -719,13 +703,5 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             new BodyArmorUpgrade(), new CombatTrainingUpgrade(), new ExpertCombatTrainingUpgrade(), new ExpertMindTrainingUpgrade(), new ExpertMeleeTrainingUpgrade(), new FullBodyArmorUpgrade(), new LongerKnivesUpgrade(), new MeleeTrainingUpgrade(), new MindTrainingUpgrade(), new SharperKnivesUpgrade()
         };
-    }
-
-    public enum SoldierStatus
-    {
-        None,
-        Retreat,
-        FastRetreat,
-        Panic
     }
 }

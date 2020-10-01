@@ -632,7 +632,21 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 case 1:
                 {
                     return "Role";
-                    break;
+                }
+                case 2:
+                {
+                    switch (this.focus)
+                    {
+                        case WorkerFocus.None:
+                            break;
+                        case WorkerFocus.ReloadTraps:
+                            break;
+                        case WorkerFocus.TransportResources:
+                            return "Policy";
+                        case WorkerFocus.Woodcutter:
+                            break;
+                    }
+                    return null;
                 }
                 default: return "";
             }
@@ -672,6 +686,42 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                         },
                     };
                 }
+                case 2:
+                {
+                    switch (this.focus)
+                    {
+                        case WorkerFocus.None:
+                            break;
+                        case WorkerFocus.ReloadTraps:
+                            break;
+                        case WorkerFocus.TransportResources:
+                            return new[]
+                            {
+                                new DropdownItem
+                                {
+                                    name = "Carry all",
+                                    value = CarrierPolicy.CarryAll,
+                                    selected = this.carrierPolicy == CarrierPolicy.CarryAll
+                                }, 
+                                new DropdownItem
+                                {
+                                    name = "Carry zombies",
+                                    value = CarrierPolicy.CarryZombies,
+                                    selected = this.carrierPolicy == CarrierPolicy.CarryZombies
+                                }, 
+                                new DropdownItem
+                                {
+                                    name = "Carry resources",
+                                    value = CarrierPolicy.CarryResources,
+                                    selected = this.carrierPolicy == CarrierPolicy.CarryResources
+                                },
+                            };
+                        case WorkerFocus.Woodcutter:
+                            break;
+                    }
+
+                    return null;
+                }
                 default: return null;
             }
         }
@@ -683,6 +733,22 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 case 1:
                 {
                     SetWork((WorkerFocus) item.value);
+                    break;
+                }
+                case 2:
+                {
+                    switch (this.focus)
+                    {
+                        case WorkerFocus.None:
+                            break;
+                        case WorkerFocus.ReloadTraps:
+                            break;
+                        case WorkerFocus.TransportResources:
+                            carrierPolicy = (CarrierPolicy) item.value;
+                            break;
+                        case WorkerFocus.Woodcutter:
+                            break;
+                    }
                     break;
                 }
                 default: throw new NotImplementedException("No dropdown of index " + dropdownIndex);

@@ -74,6 +74,49 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             UpdatePermanentTextInfo();
         }
 
+        /// <summary>
+        /// returns how much was added
+        /// </summary>
+        public virtual int AddResourceToStorage(GameResource resource, int ammount)
+        {
+            if (!resources.ContainsKey(resource))
+            {
+                resources.Add(resource, 0);
+            }
+
+            int currentStored = GetCountStoredResources();
+            int canBeAdded = this.capacity - currentStored;
+
+            int toAdd = Math.Min(canBeAdded, ammount);
+
+            if (toAdd > 0)
+            {
+                resources[resource] += toAdd;
+            }
+
+            return toAdd;
+        }
+
+        /// <summary>
+        /// returns how many resources have been actually removed
+        /// </summary>
+        public virtual int RemoveResourceFromStorage(GameResource resource, int ammount)
+        {
+            if (!resources.ContainsKey(resource)) return 0;
+
+            if (resources[resource] >= ammount)
+            {
+                resources[resource] -= ammount;
+                return ammount;
+            }
+            else
+            {
+                var toRemove = resources[resource];
+                resources[resource] = 0;
+                return toRemove;
+            } 
+        }
+
         public virtual List<Resource> Retrieve(GameResource resource, int ammount)
         {
             if (!resources.ContainsKey(resource)) return new List<Resource>();
@@ -82,8 +125,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             {
                 resources[resource] -= ammount;
             }
+            else
+            {
+                return new List<Resource>();
+            } 
 
-            else return new List<Resource>();
+            Gamesystem.Instance.Status.RemoveResource(ammount, resource);
 
             List<Resource> retValue = new List<Resource>();
 
@@ -154,6 +201,18 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             }
 
             return null;
+        }
+
+        public override void RegisterObject(GameObject prefab)
+        {
+            base.RegisterObject(prefab);
+            GameobjectSelector.Instance.storages.Add(this);
+        }
+
+        public override void UnregisterObject()
+        {
+            base.UnregisterObject();
+            GameobjectSelector.Instance.storages.Remove(this);
         }
     }
 

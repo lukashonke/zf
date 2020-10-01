@@ -29,6 +29,7 @@ namespace Assets.Scenes.Scripts.Mono
         public List<Zombie> zombies = new List<Zombie>();
         public List<Trap> traps = new List<Trap>();
         public Dictionary<Type, List<Structure>> structures = new Dictionary<Type, List<Structure>>();
+        public List<StorageBox> storages = new List<StorageBox>();
         public Dictionary<Type, List<Entity>> genericObjects = new Dictionary<Type, List<Entity>>();
         public List<Room> rooms = new List<Room>();
         public Dictionary<Vector3Int, int> customFloors = new Dictionary<Vector3Int, int>();

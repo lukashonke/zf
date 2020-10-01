@@ -38,6 +38,9 @@ namespace Assets.Scenes.Scripts.Mono
         public GameObject resourcesPanel;
         public GameObject resourcesPanelContent;
 
+        public GameObject zombieStoragePanel;
+        public GameObject zombieStoragePanelContent;
+
         public GameObject entityClickInfo;
         public GameObject entityClickActionTemplate;
         public GameObject entityClickUpgradeTemplate;
@@ -1188,6 +1191,8 @@ namespace Assets.Scenes.Scripts.Mono
             this.buildRowTemplate.SetActive(false);
             this.resourcesPanel.SetActive(false);
 
+            this.zombieStoragePanel.SetActive(false);
+
             this.entityClickInfo.SetActive(false);
             this.entityClickUpgradeTemplate.SetActive(false);
             this.entityClickActionTemplate.SetActive(false);
@@ -1565,6 +1570,7 @@ namespace Assets.Scenes.Scripts.Mono
         }
 
         private bool resourcesOpened = false;
+        private bool zombieStorageOpened = false;
 
         public void OpenResourcesTab()
         {
@@ -1583,6 +1589,23 @@ namespace Assets.Scenes.Scripts.Mono
             }
         }
 
+        public void OpenZombieStorageTab()
+        {
+            if (!resourcesOpened)
+            {
+                TransparentZombieStorageTab(false);
+                this.zombieStoragePanel.SetActive(true);
+
+                zombieStorageOpened = true;
+            }
+            else
+            {
+                this.zombieStoragePanel.SetActive(false);
+
+                zombieStorageOpened = false;
+            }
+        }
+
         public void OpenTransparentResourcesTab()
         {
             if (resourcesOpened) return;
@@ -1591,10 +1614,28 @@ namespace Assets.Scenes.Scripts.Mono
             this.resourcesPanel.SetActive(true);
         }
 
+        public void OpenTransparentZombieStorageTab()
+        {
+            if (zombieStorageOpened) return;
+            TransparentZombieStorageTab(true);
+
+            this.zombieStoragePanel.SetActive(true);
+        }
+
         private void TransparentResourcesTab(bool b)
         {
             var content = this.resourcesPanel.GetChildByNameRecursively("ResourcesContent");
             this.resourcesPanel.GetChildByNameRecursively("Bar").SetActive(!b);
+            var border = this.resourcesPanel.GetChildByNameRecursively("BackgroundBorder");
+
+            content.GetComponent<Image>().enabled = !b;
+            border.GetComponent<Image>().enabled = !b;
+        }
+
+        private void TransparentZombieStorageTab(bool b)
+        {
+            var content = this.zombieStoragePanel.GetChildByNameRecursively("ZombieStorageContent");
+            this.zombieStoragePanel.GetChildByNameRecursively("Bar").SetActive(!b);
             var border = this.resourcesPanel.GetChildByNameRecursively("BackgroundBorder");
 
             content.GetComponent<Image>().enabled = !b;
@@ -1609,10 +1650,24 @@ namespace Assets.Scenes.Scripts.Mono
             this.resourcesPanel.SetActive(false);
         }
 
+        public void CloseTransparentZombieStorageTab()
+        {
+            if (zombieStorageOpened) return;
+
+            TransparentZombieStorageTab(false);
+            this.zombieStoragePanel.SetActive(false);
+        }
+
         public void CloseResourcesTab()
         {
             this.resourcesPanel.SetActive(false);
             resourcesOpened = false;
+        }
+
+        public void CloseZombieStorageTab()
+        {
+            this.zombieStoragePanel.SetActive(false);
+            zombieStorageOpened = false;
         }
     }
 

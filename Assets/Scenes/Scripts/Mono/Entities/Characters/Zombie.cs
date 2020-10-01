@@ -12,6 +12,7 @@ using Assets.Scenes.Scripts.Data.Ai.Modules.Zombie;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Zombies;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
+using Assets.Scenes.Scripts.Mono.Levels;
 using Assets.Scenes.Scripts.Util;
 using ICSharpCode.SharpZipLib.Zip;
 using Newtonsoft.Json;
@@ -60,6 +61,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         [JsonProperty] public bool isZombieLeader;
         [JsonProperty] public float zombieLeadRange = 5f;
+
+        [JsonProperty] public ZombieType zombieType;
 
         public Zombie()
         {

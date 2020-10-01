@@ -505,6 +505,16 @@ namespace Assets.Scenes.Scripts.Mono
         public IEnumerator Coroutine { get; set; }
     }
 
+    public enum TileIds
+    {
+        Grass = 0,
+        DefaultRoomTile = 1,
+        WoodenFloor = 2,
+        SandPathFloor = 3,
+        StonePathFloor = 4,
+        ConcreteFloor = 5
+    }
+
     // evidence of IDs for setting
     public enum PrefabIds
     {
@@ -540,15 +550,5 @@ namespace Assets.Scenes.Scripts.Mono
 
         LargeWoodStorageBox = 21,
         LargeCorpseStorageBox = 22
-    }
-
-    public enum TileIds
-    {
-        Grass = 0,
-        DefaultRoomTile = 1,
-        WoodenFloor = 2,
-        SandPathFloor = 3,
-        StonePathFloor = 4,
-        ConcreteFloor = 5
     }
 }

@@ -801,7 +801,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                         {
                             this.ReceiveDamage(this.hp * 100, null, false);
                         },
-                        IconPath = "Sprites/Icons/RotateLeft"
+                        IconPath = "Sprites/Icons/RotateLeft",
+                        closeInfoWindowAfterClick = true,
                     },
                     new ContextAction
                     {
@@ -810,7 +811,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                         {
                             DeleteMe();
                         },
-                        IconPath = "Sprites/Icons/RotateRight"
+                        IconPath = "Sprites/Icons/RotateRight",
+                        closeInfoWindowAfterClick = true,
                     },
                 });
         }
