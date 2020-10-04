@@ -632,12 +632,23 @@ namespace Assets.Scenes.Scripts.Mono
             var notAdded = AddResourceToStorage(ammount, resource);
             ammount -= notAdded;
 
-            var price = ammount * GetBuyForMoneyRatio(resource.ToString());
-            if (HasResource(price, GameResource.Money))
+            if (ammount == 0)
             {
-                Buy(price, false, GameResource.Money);
+                Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enought money.", false);
+            }
+            else
+            {
+                var price = ammount * GetBuyForMoneyRatio(resource.ToString());
+                if (HasResource(price, GameResource.Money))
+                {
+                    Buy(price, false, GameResource.Money);
 
-                AddResource(ammount, resource, true);
+                    AddResource(ammount, resource, true);
+                }
+                else
+                {
+                    Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enought storage capacity.", false);
+                }
             }
         }
 

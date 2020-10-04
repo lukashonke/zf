@@ -73,6 +73,15 @@ namespace Assets.Scenes.Scripts.Mono
             });
         }
 
+        public void AddResourceMessage(string msg, bool msgPositive)
+        {
+            spentInfoQueue.Enqueue(new SpentInfoMessage()
+            {
+                message = msg,
+                messagePositive = msgPositive
+            });
+        }
+
         private bool panelShown = false;
         private Entity panelShownForEntity = null;
 
@@ -159,19 +168,36 @@ namespace Assets.Scenes.Scripts.Mono
             var image = go.GetChildrenComponent<Image>()[0];
 
             msg.deleteTime = Time.time + spentInfoLifetime;
-
-            image.sprite = Utils.LoadResource<Sprite>(msg.resource.GetResourceIconPath());
-
             var text = go.GetChildrenComponent<TextMeshProUGUI>()[0];
-            if (msg.ammount > 0)
+
+            if (msg.message != null)
             {
-                text.text = $"+{msg.ammount} {msg.resource.GetResourceUiName().ToLower()}";
-                text.color = new Color(0, 1, 0, 0.8f);
+                text.text = msg.message;
+                image.gameObject.SetActive(false);
+
+                if (msg.messagePositive)
+                {
+                    text.color = new Color(0, 1, 0, 0.8f);
+                }
+                else
+                {
+                    text.color = new Color(1, 0, 0, 0.8f);
+                }
             }
             else
             {
-                text.text = $"{msg.ammount} {msg.resource.GetResourceUiName().ToLower()}";
-                text.color = new Color(1, 0, 0, 0.8f);
+                if (msg.ammount > 0)
+                {
+                    text.text = $"+{msg.ammount} {msg.resource.GetResourceUiName().ToLower()}";
+                    text.color = new Color(0, 1, 0, 0.8f);
+                }
+                else
+                {
+                    text.text = $"{msg.ammount} {msg.resource.GetResourceUiName().ToLower()}";
+                    text.color = new Color(1, 0, 0, 0.8f);
+                }
+
+                image.sprite = Utils.LoadResource<Sprite>(msg.resource.GetResourceIconPath());
             }
 
             msg.image = image;
@@ -188,7 +214,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         protected void Update()
         {
-            if (activeMessagesCount <= spentInfoMaxObjects && spentInfoQueue.Count > 0 && nextShowSpentMessage < Time.time)
+            if (spentInfoQueue.Count > 0 && activeMessagesCount <= spentInfoMaxObjects && nextShowSpentMessage < Time.time)
             {
                 var item = spentInfoQueue.Dequeue();
 
@@ -206,6 +232,7 @@ namespace Assets.Scenes.Scripts.Mono
                     toRemoveList.Add(kp);
                     Destroy(kp.go);
                     activeMessagesCount--;
+                    nextShowSpentMessage = 0;
                 }
                 else
                 {
@@ -285,6 +312,9 @@ namespace Assets.Scenes.Scripts.Mono
 
     public class SpentInfoMessage
     {
+        public string message;
+        public bool messagePositive;
+
         public GameResource resource;
         public int ammount;
 
