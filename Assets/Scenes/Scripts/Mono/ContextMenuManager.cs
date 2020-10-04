@@ -23,7 +23,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         public Rect tooltipRect;
 
-        private List<Entity> selectedEntities = new List<Entity>();
+        private List<Entity> selectedEntitiesViaRightClick = new List<Entity>();
         private Entity hoverSelected;
 
         private Entity entityInfoOpen;
@@ -59,7 +59,7 @@ namespace Assets.Scenes.Scripts.Mono
             {
                 var go = Gamesystem.Instance.MapEditor.entityClickInfo;
 
-                var panelGo = go.GetChildByNameRecursively("ItemUpgradesPanel");
+                /*var panelGo = go.GetChildByNameRecursively("ItemUpgradesPanel");
 
                 var layout = panelGo.GetComponent<VerticalLayoutGroup>();
                 layout.enabled = false;
@@ -71,10 +71,9 @@ namespace Assets.Scenes.Scripts.Mono
                 layout.SetLayoutVertical();
                 fitter.enabled = true;
 
-                layout.enabled = true;
+                layout.enabled = true;*/
 
                 tooltipNeedsRebuild = false;
-
                 go.SetActive(true);
             }
 
@@ -85,7 +84,7 @@ namespace Assets.Scenes.Scripts.Mono
                 rect.position = Camera.main.WorldToScreenPoint(menuPosition);
             }
 
-            if (!enableContextMenus || Gamesystem.Instance.GameobjectSelector.GetSelected().Count > 0) return;
+            if (!enableContextMenus) return;
 
             bool noUIcontrolsInUse = EventSystem.current?.currentSelectedGameObject == null;
             if (!noUIcontrolsInUse || Time.timeScale == 0f) return;
@@ -94,7 +93,7 @@ namespace Assets.Scenes.Scripts.Mono
             {
                 var pos = Utils.GetMousePosition();
 
-                selectedEntities.Clear();
+                selectedEntitiesViaRightClick.Clear();
 
                 var colliders = Physics2D.OverlapCircleAll(pos, 0.1f);
 
@@ -103,34 +102,38 @@ namespace Assets.Scenes.Scripts.Mono
                     var entity = collider1.gameObject.GetEntity();
                     if (entity != null)
                     {
-                        selectedEntities.Add(entity);
+                        selectedEntitiesViaRightClick.Add(entity);
                     }
                 }
 
-                if (selectedEntities.Any())
+                if (selectedEntitiesViaRightClick.Any())
                 {
-                    menuPosition = pos;
+                    var selectedCount = Gamesystem.Instance.GameobjectSelector.GetSelected().Count;
+                    if (selectedCount == 0 || (selectedCount == 1 && Gamesystem.Instance.GameobjectSelector.GetSelected()[0] == selectedEntitiesViaRightClick[0]))
+                    {
+                        menuPosition = pos;
 
-                    menuShown = true;
+                        menuShown = true;
 
-                    var infoTabGo = Gamesystem.Instance.MapEditor.entityClickInfo;
-                        
-                    var entity = selectedEntities.First();
+                        var infoTabGo = Gamesystem.Instance.MapEditor.entityClickInfo;
 
-                    // draw first entity info
-                    entity.FillEntityInfoTab(infoTabGo);
+                        var entity = selectedEntitiesViaRightClick[0];
 
-                    this.entityInfoOpen = entity;
+                        // draw first entity info
+                        entity.FillEntityInfoTab(infoTabGo);
 
-                    this.tooltipNeedsRebuild = true;
+                        this.entityInfoOpen = entity;
 
-                    entity.OnEntityInfoOpen(true);
+                        this.tooltipNeedsRebuild = true;
 
-                    var rect = infoTabGo.GetComponent<RectTransform>();
+                        entity.OnEntityInfoOpen(true);
 
-                    rect.position = Camera.main.WorldToScreenPoint(pos);
+                        var rect = infoTabGo.GetComponent<RectTransform>();
 
-                    //infoTabGo.SetActive(true);
+                        rect.position = Camera.main.WorldToScreenPoint(pos);
+
+                        //infoTabGo.SetActive(true);
+                    }
                 }
             }
 

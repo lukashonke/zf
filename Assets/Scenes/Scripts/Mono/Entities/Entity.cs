@@ -420,11 +420,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
             var panelGo = infoPanel.GetChildByNameRecursively("ItemUpgradesPanel");
 
-            var layout = panelGo.GetComponent<VerticalLayoutGroup>();
+            /*var layout = panelGo.GetComponent<VerticalLayoutGroup>();
             layout.enabled = false;
 
             var fitter = panelGo.GetComponent<ContentSizeFitter>();
-            fitter.enabled = false;
+            fitter.enabled = false;*/
 
             foreach (Transform child in panelGo.transform)
             {

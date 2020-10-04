@@ -1591,7 +1591,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         public void OpenZombieStorageTab()
         {
-            if (!resourcesOpened)
+            if (!zombieStorageOpened)
             {
                 TransparentZombieStorageTab(false);
                 this.zombieStoragePanel.SetActive(true);
