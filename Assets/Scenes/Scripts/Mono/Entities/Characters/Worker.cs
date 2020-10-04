@@ -276,8 +276,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             new CharacterAction
             {
-                defaultLabel = "Do nothing",
-                onClick = OnDoNothing
+                defaultLabel = "Stop work",
+                onClick = OnDoNothing,
+                iconPath = "Sprites/Order/DoNothing"
             },
             new CharacterAction
             {
@@ -285,21 +286,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 onClick = OnWaitHere,
                 getText = (ch) => (((Worker)ch).isPausingActivities ? "Continue work" : "Pause work"),
                 getValue = (ch) => (((Worker)ch).isPausingActivities ? 1 : 0),
-            },
-            new CharacterAction
-            {
-                defaultLabel = "Reload traps",
-                onClick = OnReloadTraps
-            },
-            new CharacterAction // TODO remove replace with dropdown
-            {
-                defaultLabel = "Cut wood",
-                onClick = OnCutWood
-            },
-            new CharacterAction
-            {
-                defaultLabel = "Transport resources",
-                onClick = OnTransportResources
+                iconPath = "Sprites/Order/PauseWork",
+                iconPathFunc = (ch) => (((Worker)ch).isPausingActivities ? "Sprites/Order/ContinueWork": "Sprites/Order/PauseWork"),
             },
         };
 
@@ -313,35 +301,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
 
             this.focus = focus;
-
-            switch (focus)
-            {
-                case WorkerFocus.ReloadTraps:
-                {
-                    //SetMainActivity(new ReloadTrapActivity(null));
-                    break;
-                }
-                case WorkerFocus.TransportResources:
-                {
-                    //SetMainActivity(new CarryStuffActivity());
-                    break;
-                }
-                case WorkerFocus.Woodcutter: // TODO
-                {
-                    //SetMainActivity(new ChopDownTreeActivityOLD());
-                    break;
-                }
-            }
-        }
-
-        private static void OnTransportResources(List<Character> obj, int val)
-        {
-            foreach (Worker worker in obj.Where(o => o is Worker))
-            {
-                worker.SetWork(WorkerFocus.TransportResources);
-
-                Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "I will carry stuff around.", 1f);
-            }
         }
 
         private static void OnDoNothing(List<Character> obj, int val)
@@ -369,26 +328,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 {
                     Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "I'll continue", 1f);
                 }
-            }
-        }
-
-        private static void OnReloadTraps(List<Character> obj, int val)
-        {
-            foreach (Worker worker in obj.Where(o => o is Worker))
-            {
-                worker.SetWork(WorkerFocus.ReloadTraps);
-
-                Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "I will load them up", 1f);
-            }
-        }
-
-        private static void OnCutWood(List<Character> obj, int val)
-        {
-            foreach (Worker worker in obj.Where(o => o is Worker))
-            {
-                worker.SetWork(WorkerFocus.Woodcutter);
-
-                Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "I will cut wood", 1f);
             }
         }
 
@@ -435,6 +374,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             else
             {
                 SetMainActivity(new PickupZombieActivity(this, new List<Zombie>() { zombie }, false));
+
+                if (focus == WorkerFocus.None)
+                {
+                    focus = WorkerFocus.TransportResources;
+                    carrierPolicy = CarrierPolicy.CarryAll;
+                }
+
                 return true;
             }
         }
@@ -450,6 +396,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             else
             {
                 SetMainActivity(new ReloadTrapActivity(trap));
+
+                if (focus == WorkerFocus.None)
+                {
+                    focus = WorkerFocus.ReloadTraps;
+                }
+
                 return true;
             }
         }
@@ -458,13 +410,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             UnpauseActivities();
 
-            if (GetActivity(typeof(CarryResourceToStorageActivityOLD)) is CarryResourceToStorageActivityOLD activity)
+            if (GetActivity(typeof(PickupResourceActivity)) is PickupResourceActivity activity)
             {
-                return activity.ForceSetResourceToCarry(this, resource);
+                return activity.AddResourceToPickup(this, resource);
             }
             else
             {
-                SetMainActivity(new CarryResourceToStorageActivityOLD(this, new List<Resource>() { resource }));
+                SetMainActivity(new PickupResourceActivity(this, new List<Resource>() { resource }));
+                //TODO fix old activity
                 return true;
             }
         }
@@ -474,6 +427,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             UnpauseActivities();
 
             SetMainActivity(new ChopDownTreeActivity(this, tree));
+
+            if (focus == WorkerFocus.None)
+            {
+                focus = WorkerFocus.Woodcutter;
+            }
+
             return true;
         }
 

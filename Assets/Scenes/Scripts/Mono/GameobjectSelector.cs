@@ -107,7 +107,11 @@ namespace Assets.Scenes.Scripts.Mono
                 {
                     var sprite = Resources.Load<Sprite>(action.iconPath);
 
-                    actionUiItem.GetChildrenWithName("Icon").First().GetComponent<Image>().overrideSprite = sprite;
+                    var image = actionUiItem.GetChildrenWithName("Icon").First().GetComponent<Image>();
+
+                    image.overrideSprite = sprite;
+
+                    action.image = image;
                 }
 
                 actionUiItem.SetActive(false);
@@ -147,6 +151,25 @@ namespace Assets.Scenes.Scripts.Mono
                         }
 
                         action.text.text = action.shownLabel;
+
+                        if (action.iconPathFunc != null)
+                        {
+                            var iconPath = action.iconPathFunc(selectedChar);
+
+                            if (selected.Where(t => t.GetType() == type.Key)
+                                .All(s => action.iconPathFunc(s) == iconPath))
+                            {
+                                action.shownIconPath = iconPath;
+                            }
+                            else
+                            {
+                                action.shownIconPath = action.iconPath;
+                            }
+
+                            var sprite = Resources.Load<Sprite>(action.shownIconPath);
+                            action.image.overrideSprite = sprite;
+                        }
+
 
                         if (action.getValue != null)
                         {
@@ -207,7 +230,7 @@ namespace Assets.Scenes.Scripts.Mono
      
         public void Update()
         {
-            if (Gamesystem.Instance.MouseOverUi())
+            if (Gamesystem.Instance.MouseOverUi() && !redrawSelected)
             {
                 return;
             }

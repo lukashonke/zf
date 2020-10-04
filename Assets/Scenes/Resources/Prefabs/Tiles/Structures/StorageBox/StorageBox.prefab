@@ -166,7 +166,7 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   tile: {fileID: 0}
-  capacity: 100
+  capacity: 10000
 --- !u!1001 &6624083885692992124
 PrefabInstance:
   m_ObjectHideFlags: 0

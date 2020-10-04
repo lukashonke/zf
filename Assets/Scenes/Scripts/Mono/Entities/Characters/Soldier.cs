@@ -477,15 +477,18 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             new CharacterAction
             {
-                defaultLabel = "Do nothing",
+                defaultLabel = "Stop",
                 onClick = OnDoNothing,
-                iconPath = "Order/ArrowBoldLeft",
+                iconPath = "Sprites/Order/DoNothing"
             },
             new CharacterAction
             {
-                defaultLabel = "Guard",
+                defaultLabel = "Guard here",
                 onClick = OnGuard,
-                iconPath = "Order/Badgeicon 1",
+                getText = (ch) => (((Soldier)ch).hasGuardTarget ? "Stop guarding" : "Guard here"),
+                getValue = (ch) => (((Soldier)ch).hasGuardTarget ? 1 : 0),
+                iconPath = "Sprites/Order/Guard",
+                iconPathFunc = (ch) => (((Soldier)ch).hasGuardTarget ? "Sprites/Order/Guard" : "Sprites/Order/Guard"),
             },
             new CharacterAction
             {
@@ -493,6 +496,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 onClick = OnHoldFire,
                 getText = (ch) => (((Soldier)ch).isHoldingFire ? "Resume fire" : "Hold fire"),
                 getValue = (ch) => (((Soldier)ch).isHoldingFire ? 1 : 0),
+                iconPath = "Sprites/Order/HoldFire",
+                iconPathFunc = (ch) => (((Soldier)ch).isHoldingFire ? "Sprites/Order/ResumeFire" : "Sprites/Order/HoldFire"),
             },
             new CharacterAction
             {
@@ -500,6 +505,23 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 onClick = OnFireModeChange,
                 getText = GetFireModeText,
                 getValue = GetFireModeValue,
+                iconPath = "Sprites/Order/SingleFire",
+                iconPathFunc = (ch) =>
+                {
+                    switch (((Soldier)ch).forcedFireMode)
+                    {
+                        case FireMode.Single:
+                            return "Sprites/Order/SingleFire";
+                        case FireMode.Burst:
+                            return "Sprites/Order/BurstFire";
+                        case FireMode.FullAuto:
+                            return "Sprites/Order/AutoFire";
+                        case FireMode.AI:
+                            return "Sprites/Order/AIFire";
+                        default:
+                            throw new ArgumentOutOfRangeException();
+                    }
+                },
             }
         };
 
@@ -590,12 +612,23 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             foreach (Soldier soldier in obj.Where(o => o is Soldier))
             {
-                soldier.focus = SoldierFocus.Guard;
+                //TODO this doesnt work with many selected
+                if (val == 1 && soldier.focus == SoldierFocus.Guard)
+                {
+                    soldier.focus = SoldierFocus.None;
 
-                soldier.hasGuardTarget = true;
-                soldier.guardTarget = soldier.GetPosition();
+                    soldier.hasGuardTarget = false;
+                    soldier.guardTarget = soldier.GetPosition();
+                    Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "I will stop guarding this position", 1f);
+                }
+                else if(soldier.focus != SoldierFocus.Guard && val == 0)
+                {
+                    soldier.focus = SoldierFocus.Guard;
 
-                Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "I'll guard this position", 1f);
+                    soldier.hasGuardTarget = true;
+                    soldier.guardTarget = soldier.GetPosition();
+                    Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "I will guard this position", 1f);
+                }
             }
         }
 

@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Assets.Scenes.Scripts.Data
 {
@@ -13,9 +14,11 @@ namespace Assets.Scenes.Scripts.Data
     {
         public string defaultLabel;
         public string shownLabel;
+        public string shownIconPath;
 
         public GameObject buttonGameobject;
         public TextMeshProUGUI text;
+        public Image image;
 
         public Action<List<Character>, int> onClick;
         public Func<Character, string> getText;
@@ -24,5 +27,6 @@ namespace Assets.Scenes.Scripts.Data
         public Int32 value;
 
         public string iconPath;
+        public Func<Character, string> iconPathFunc;
     }
 }

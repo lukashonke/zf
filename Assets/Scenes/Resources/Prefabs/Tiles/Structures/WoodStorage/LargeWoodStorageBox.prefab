@@ -166,7 +166,7 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   tile: {fileID: 0}
-  capacity: 200
+  capacity: 20000
   resourceEntities: []
 --- !u!1001 &123533581235016797
 PrefabInstance:
