@@ -101,6 +101,7 @@ GameObject:
   - component: {fileID: 1729501919469560217}
   - component: {fileID: 5660358582250578610}
   - component: {fileID: 4993296788680839910}
+  - component: {fileID: 437457824081706992}
   m_Layer: 11
   m_Name: Soldier
   m_TagString: Untagged
@@ -271,10 +272,9 @@ MonoBehaviour:
   meleeAttackInterval: 5
   magazineCapacity: 10
   magazineAmmo: 15
+  ammoType: 4
   isReloading: 0
   shootDamage: 10
-  totalAmmoCapacity: 150
-  currentAmmoCapacity: 150
   maxShootDistance: 15
   maxAngleToShoot: 8
   isHoldingFire: 0
@@ -443,7 +443,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 10
   curHealth: 10
-  healthBarLength: 0
+  displayThresholdPercent: 0.5
+  forceDraw: 0
 --- !u!114 &1814384862
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -559,6 +560,37 @@ MonoBehaviour:
   raycastOffset: {x: 0, y: 0, z: 0}
   useGraphRaycasting: 0
   quality: 1
+--- !u!114 &437457824081706992
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7742578782498104342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b130f358dcb26548b2ff0923d496dc6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  team: 0
+  brightness: 1
+  shapeType: 0
+  absoluteOffset: 0
+  offset: {x: 0, y: 0}
+  boxSize: {x: 5, y: 5}
+  circleRadius: 5
+  innerRadius: 1
+  angle: 180
+  texture: {fileID: 0}
+  rotateToForward: 0
+  lineOfSightMask:
+    serializedVersion: 2
+    m_Bits: 256
+  lineOfSightRaycastCount: 100
+  lineOfSightPenetration: 0
+  multithreading: 0
+  cellBased: 0
+  snapToPixelCenter: 0
 --- !u!1001 &2513202191105113179
 PrefabInstance:
   m_ObjectHideFlags: 0

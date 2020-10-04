@@ -72,7 +72,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
 
                 if (Utils.Dist(workerPosition, targetTree.GetBoundsPosition(targetPos)) > 1f)
                 {
-                    character.SetMoveTarget(() => targetTree != null ? targetTree.GetPosition() : worker.GetPosition(), false, 1f);
+                    character.SetMoveTarget(() => targetTree != null ? targetTree.GetBoundsPosition(worker.GetPosition()) : worker.GetPosition(), false, 1f);
                 }
                 else
                 {

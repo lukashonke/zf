@@ -184,6 +184,7 @@ GameObject:
   - component: {fileID: -4992085338670869468}
   - component: {fileID: 357177744}
   - component: {fileID: 8221392855904762312}
+  - component: {fileID: 3573122798736284485}
   m_Layer: 11
   m_Name: Worker
   m_TagString: Untagged
@@ -343,6 +344,7 @@ MonoBehaviour:
   maxHealth: 10
   curHealth: 10
   displayThresholdPercent: 0.5
+  forceDraw: 0
 --- !u!114 &2305963486135583875
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -439,10 +441,14 @@ MonoBehaviour:
   workDistance: 0.75
   reloadTrapSpeed: 2
   focus: 0
-  maximumCarryDeadBody: 5
+  maximumCarry: 3
   carrySlowDown: 0.85
+  harvestHitInterval: 1
+  woodcuttingPolicy: 0
+  carrierPolicy: 2
   carrying: []
   cart: {fileID: 4455152176475213054}
+  harvestTarget: {fileID: 0}
 --- !u!114 &-2783398491626598872
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -531,6 +537,37 @@ MonoBehaviour:
   raycastOffset: {x: 0, y: 0, z: 0}
   useGraphRaycasting: 0
   quality: 1
+--- !u!114 &3573122798736284485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5436768287058948171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b130f358dcb26548b2ff0923d496dc6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  team: 0
+  brightness: 1
+  shapeType: 0
+  absoluteOffset: 0
+  offset: {x: 0, y: 0}
+  boxSize: {x: 5, y: 5}
+  circleRadius: 5
+  innerRadius: 1
+  angle: 180
+  texture: {fileID: 0}
+  rotateToForward: 0
+  lineOfSightMask:
+    serializedVersion: 2
+    m_Bits: 256
+  lineOfSightRaycastCount: 100
+  lineOfSightPenetration: 0
+  multithreading: 0
+  cellBased: 0
+  snapToPixelCenter: 0
 --- !u!1001 &3081483067195291777
 PrefabInstance:
   m_ObjectHideFlags: 0

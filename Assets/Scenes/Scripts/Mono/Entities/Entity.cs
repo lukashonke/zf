@@ -8,6 +8,7 @@ using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Environment;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Util;
+using FoW;
 using Michsky.UI.ModernUIPack;
 using Newtonsoft.Json;
 using Pathfinding;
@@ -30,6 +31,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         protected Rigidbody2D rb;
         protected Collider2D collider;
         protected Healthbar healthbar;
+        protected FogOfWarEvents fowEvents;
 
         [Header("Entity settings")]
         [JsonProperty] public Team team;
@@ -127,6 +129,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities
                 healthbar.SetMaxHp(maxHp);
                 healthbar.SetHp(hp);
             }
+
+            fowEvents = this.gameObject.GetComponent<FogOfWarEvents>();
 
             //if (isPlaceholder)
             {
@@ -820,6 +824,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         public virtual Seeker GetSeeker()
         {
             return null;
+        }
+
+        public virtual void OnFogOfWarEnter()
+        {
+            Debug.Log("fow enter");
+        }
+
+        public virtual void OnFogOfWarExit()
+        {
+            Debug.Log("fow exit");
         }
 
         public abstract void RegisterObject(GameObject prefab);

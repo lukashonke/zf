@@ -922,6 +922,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public virtual bool CalculateCritical(Projectile projectile, ref int damage, AttackType type, Entity hitEntity)
         {
+            if (this is Worker worker && worker.harvestTarget == hitEntity)
+            {
+                return false;
+            }
+
             var crit = CharUtils.CalculateIsCritical(this, type);
             if (crit)
             {
@@ -1044,6 +1049,20 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             lineRenderers.Clear();
             lineRenderers = null;
+        }
+
+        public override void OnFogOfWarEnter()
+        {
+            base.OnFogOfWarEnter();
+
+            renderer.enabled = true;
+        }
+
+        public override void OnFogOfWarExit()
+        {
+            base.OnFogOfWarExit();
+
+            renderer.enabled = false;
         }
     }
 
