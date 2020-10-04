@@ -55,6 +55,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
                 //entity.DeleteMe();
             }
 
+            RecalcTakenCapacity();
             UpdatePermanentTextInfo();
         }
 
@@ -70,8 +71,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
                     resourceEntities.Remove(resource1);
                 }
             }
-
-            UpdatePermanentTextInfo();
 
             return retValue;
         }

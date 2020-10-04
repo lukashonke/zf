@@ -38,19 +38,36 @@ namespace Assets.Scenes.Scripts.Mono
         Keep100
     }
 
+    public class ResourceMetadata
+    {
+        public GameResource resource;
+
+        public bool resourceAutobuy;
+        public int priceFor1;
+
+        public int slotTaken = 100;
+    }
+
+    public class ZombieCorpseMetadata
+    {
+        public bool autosell;
+        public AutosellPolicy policy;
+
+        public int corpseSellPrice;
+    }
+
     public class Gamestatus : MonoBehaviour
     {
         public static Gamestatus Instance;
 
+        public Dictionary<GameResource, ResourceMetadata> resourceMetadata = new Dictionary<GameResource, ResourceMetadata>();
+        public Dictionary<(ZombieClass, ZombieCorpseDamage), ZombieCorpseMetadata> zombieCorpseMetadata = new Dictionary<(ZombieClass, ZombieCorpseDamage), ZombieCorpseMetadata>();
+
         public Dictionary<GameResource, int> resources = new Dictionary<GameResource, int>();
         public Dictionary<GameResource, GameObject> resourceObjects = new Dictionary<GameResource, GameObject>();
         public Dictionary<ZombieClass, GameObject> zombieStorageObjects = new Dictionary<ZombieClass, GameObject>();
-        public Dictionary<GameResource, bool> resourceAutobuy = new Dictionary<GameResource, bool>();
-        public Dictionary<GameResource, int> priceFor1ForBuying = new Dictionary<GameResource, int>();
 
-        public Dictionary<(ZombieClass, ZombieCorpseDamage), AutosellInfo> zombieAutosell = new Dictionary<(ZombieClass, ZombieCorpseDamage), AutosellInfo>();
         public Dictionary<(ZombieClass, ZombieCorpseDamage), int> storedZombies = new Dictionary<(ZombieClass, ZombieCorpseDamage), int>();
-        public Dictionary<(ZombieClass, ZombieCorpseDamage), int> zombieCorpseSellPrice = new Dictionary<(ZombieClass, ZombieCorpseDamage), int>();
 
         private Dictionary<(ZombieClass, ZombieCorpseDamage), TextMeshProUGUI> zombieCorpseDamageTexts = new Dictionary<(ZombieClass, ZombieCorpseDamage), TextMeshProUGUI>(); 
         private Dictionary<ZombieClass, TextMeshProUGUI> zombieCorpseTexts = new Dictionary<ZombieClass, TextMeshProUGUI>();
@@ -72,19 +89,30 @@ namespace Assets.Scenes.Scripts.Mono
             foreach (GameResource o in Enum.GetValues(typeof(GameResource)))
             {
                 resources.Add(o, 0);
-                priceFor1ForBuying.Add(o, 1);
-                resourceAutobuy.Add(o, true);
+                resourceMetadata.Add(o, new ResourceMetadata()
+                {
+                    resourceAutobuy = true,
+                    priceFor1 = 1,
+                    slotTaken = 100
+                });
             }
 
             AddResource(10000, GameResource.Money, false);
 
-            priceFor1ForBuying[GameResource.Wood] = 5;
-            priceFor1ForBuying[GameResource.Stone] = 10;
+            resourceMetadata[GameResource.Wood].priceFor1 = 5;
+            resourceMetadata[GameResource.Stone].priceFor1 = 10;
 
-            priceFor1ForBuying[GameResource.Arrow] = 1;
-            priceFor1ForBuying[GameResource.PistolAmmo] = 2;
-            priceFor1ForBuying[GameResource.RifleAmmo] = 4;
-            priceFor1ForBuying[GameResource.ShotgunAmmo] = 3;
+            resourceMetadata[GameResource.Arrow].priceFor1 = 1;
+            resourceMetadata[GameResource.Arrow].slotTaken = 1;
+
+            resourceMetadata[GameResource.PistolAmmo].priceFor1 = 2;
+            resourceMetadata[GameResource.PistolAmmo].slotTaken = 1;
+
+            resourceMetadata[GameResource.RifleAmmo].priceFor1 = 4;
+            resourceMetadata[GameResource.RifleAmmo].slotTaken = 1;
+
+            resourceMetadata[GameResource.ShotgunAmmo].priceFor1 = 3;
+            resourceMetadata[GameResource.ShotgunAmmo].slotTaken = 1;
 
             foreach (ZombieClass zombieType in Enum.GetValues(typeof(ZombieClass)))
             {
@@ -94,27 +122,26 @@ namespace Assets.Scenes.Scripts.Mono
 
                     storedZombies.Add((zombieType, zombieCorpseDamage), 0);
 
-                    zombieAutosell.Add((zombieType, zombieCorpseDamage), new AutosellInfo()
+                    zombieCorpseMetadata.Add((zombieType, zombieCorpseDamage), new ZombieCorpseMetadata()
                     {
                         autosell = false,
-                        policy = AutosellPolicy.SellAll
+                        policy = AutosellPolicy.SellAll,
+                        corpseSellPrice = 0
                     });
-
-                    zombieCorpseSellPrice.Add((zombieType, zombieCorpseDamage), 0);
                 }
             }
 
-            zombieCorpseSellPrice[(ZombieClass.Infected, ZombieCorpseDamage.Undamaged)] = 10;
-            zombieCorpseSellPrice[(ZombieClass.Infected, ZombieCorpseDamage.MinorDamage)] = 8;
-            zombieCorpseSellPrice[(ZombieClass.Infected, ZombieCorpseDamage.MajorDamage)] = 5;
+            zombieCorpseMetadata[(ZombieClass.Infected, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 10;
+            zombieCorpseMetadata[(ZombieClass.Infected, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 8;
+            zombieCorpseMetadata[(ZombieClass.Infected, ZombieCorpseDamage.MajorDamage)].corpseSellPrice = 5;
 
-            zombieCorpseSellPrice[(ZombieClass.Possessed, ZombieCorpseDamage.Undamaged)] = 20;
-            zombieCorpseSellPrice[(ZombieClass.Possessed, ZombieCorpseDamage.MinorDamage)] = 16;
-            zombieCorpseSellPrice[(ZombieClass.Possessed, ZombieCorpseDamage.MajorDamage)] = 10;
+            zombieCorpseMetadata[(ZombieClass.Possessed, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 20;
+            zombieCorpseMetadata[(ZombieClass.Possessed, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 16;
+            zombieCorpseMetadata[(ZombieClass.Possessed, ZombieCorpseDamage.MajorDamage)].corpseSellPrice = 10;
 
-            zombieCorpseSellPrice[(ZombieClass.Zombie, ZombieCorpseDamage.Undamaged)] = 100;
-            zombieCorpseSellPrice[(ZombieClass.Zombie, ZombieCorpseDamage.MinorDamage)] = 90;
-            zombieCorpseSellPrice[(ZombieClass.Zombie, ZombieCorpseDamage.MajorDamage)] = 50;
+            zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 100;
+            zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 90;
+            zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.MajorDamage)].corpseSellPrice = 50;
         }
 
         public void InitializeReferences()
@@ -148,7 +175,7 @@ namespace Assets.Scenes.Scripts.Mono
                 var iconGo = go.GetChildrenWithName("UncollapseIcon")[0].gameObject;
 
                 var ratioText = go.GetChildrenWithName("Ratio")[0].gameObject.GetComponent<TextMeshProUGUI>();
-                ratioText.text = $"sell value: {zombieCorpseSellPrice[(kp.Key, ZombieCorpseDamage.Undamaged)].ToString()}${Environment.NewLine}extraction: 0 essence";
+                ratioText.text = $"sell value: {zombieCorpseMetadata[(kp.Key, ZombieCorpseDamage.Undamaged)].corpseSellPrice.ToString()}${Environment.NewLine}extraction: 0 essence";
 
                 iconGo.GetComponent<UnityEngine.UI.Button>().onClick.AddListener(() =>
                 {
@@ -168,7 +195,7 @@ namespace Assets.Scenes.Scripts.Mono
                     {
                         if (transform.gameObject.name == "AutosellToggle")
                         {
-                            transform.gameObject.GetComponent<Toggle>().isOn = zombieAutosell[(kp.Key, zombieCorpseDamage)].autosell;
+                            transform.gameObject.GetComponent<Toggle>().isOn = zombieCorpseMetadata[(kp.Key, zombieCorpseDamage)].autosell;
 
                             transform.gameObject.GetComponent<Toggle>().onValueChanged.AddListener(val =>
                             {
@@ -228,11 +255,11 @@ namespace Assets.Scenes.Scripts.Mono
                                 OnHorizontalSelectorEvent(kp.Key, zombieCorpseDamage, pick);
                             });
 
-                            selector.index = (int) zombieAutosell[(kp.Key, zombieCorpseDamage)].policy;
+                            selector.index = (int) zombieCorpseMetadata[(kp.Key, zombieCorpseDamage)].policy;
 
                             policySelectors.Add((kp.Key, zombieCorpseDamage), transform.gameObject);
 
-                            if (!zombieAutosell[(kp.Key, zombieCorpseDamage)].autosell)
+                            if (!zombieCorpseMetadata[(kp.Key, zombieCorpseDamage)].autosell)
                             {
                                 transform.gameObject.SetActive(false);
                             }
@@ -262,7 +289,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         public void OnHorizontalSelectorEvent(ZombieClass zombieClass, ZombieCorpseDamage corpse, int choice)
         {
-            zombieAutosell[(zombieClass, corpse)].policy = (AutosellPolicy) choice;
+            zombieCorpseMetadata[(zombieClass, corpse)].policy = (AutosellPolicy) choice;
         }
 
         public void OnSellZombie(ZombieClass zombieClass, ZombieCorpseDamage corpse, int count)
@@ -285,12 +312,12 @@ namespace Assets.Scenes.Scripts.Mono
 
         public int GetZombieCorpseSellValue(ZombieClass zombieClass, ZombieCorpseDamage corpse)
         {
-            return zombieCorpseSellPrice[(zombieClass, corpse)];
+            return zombieCorpseMetadata[(zombieClass, corpse)].corpseSellPrice;
         }
 
         public void ToggleAutobuyZombieCorpse(ZombieClass zombieClass, ZombieCorpseDamage corpse, bool val)
         {
-            zombieAutosell[(zombieClass, corpse)].autosell = val;
+            zombieCorpseMetadata[(zombieClass, corpse)].autosell = val;
 
             autosellStartTime = Time.time + autosellStartTimeSinceChange;
         }
@@ -348,6 +375,7 @@ namespace Assets.Scenes.Scripts.Mono
                 RemoveFromStorageBoxes(price, resource);
 
                 resources[resource] -= price;
+
                 UpdateCurrentResources(false);
 
                 Gamesystem.Instance.GamespaceCanvas.AddSpentResource(resource, -price);
@@ -405,7 +433,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         private void UpdateAutosellZombieCorpse(ZombieClass typ, ZombieCorpseDamage dmg)
         {
-            var autosellSettings = zombieAutosell[(typ, dmg)];
+            var autosellSettings = zombieCorpseMetadata[(typ, dmg)];
 
             if (autosellSettings.autosell)
             {
@@ -475,11 +503,11 @@ namespace Assets.Scenes.Scripts.Mono
                 price = 0;
                 return maxRounds;
             }
-            else if(resourceAutobuy[ammo])
+            else if(resourceMetadata[ammo].resourceAutobuy)
             {
                 var toBuy = maxRounds - stocked;
 
-                var pricePerRound = priceFor1ForBuying[ammo];
+                var pricePerRound = resourceMetadata[ammo].priceFor1;
 
                 price = toBuy * pricePerRound;
 
@@ -529,7 +557,7 @@ namespace Assets.Scenes.Scripts.Mono
                     }
                     else if (updateRatios && child.gameObject.name == "Ratio")
                     {
-                        child.gameObject.GetComponent<TextMeshProUGUI>().text = $"buy 10 for {(priceFor1ForBuying[kp.Key]*10)}";
+                        child.gameObject.GetComponent<TextMeshProUGUI>().text = $"buy 10 for {(resourceMetadata[kp.Key].priceFor1*10)}";
                     }
                 }
             }
@@ -571,7 +599,7 @@ namespace Assets.Scenes.Scripts.Mono
         {
             Enum.TryParse(resource, out GameResource val);
 
-            return priceFor1ForBuying[val];
+            return resourceMetadata[val].priceFor1;
         }
 
         public void Buy10ResourceForMoney(string resource)
@@ -595,7 +623,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         private void OnAutobuy(bool b, GameResource resource)
         {
-            resourceAutobuy[resource] = b;
+            resourceMetadata[resource].resourceAutobuy = b;
         }
 
         private void BuyResourceForMoney(int ammount, GameResource resource)

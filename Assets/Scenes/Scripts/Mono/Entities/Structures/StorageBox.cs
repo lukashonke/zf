@@ -7,6 +7,7 @@ using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities.Item;
 using Assets.Scenes.Scripts.Mono.Levels;
+using Assets.Scenes.Scripts.Util;
 using Newtonsoft.Json;
 using UnityEngine;
 
@@ -17,8 +18,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
     {
         [JsonProperty] public Dictionary<GameResource, int> resources = new Dictionary<GameResource, int>();
 
-        public int capacity = 100;
-        //TODO accept resources + link to storage room if any
+        public int capacity = 100 * 100;
+
+        protected int storedResourcesCapacity;
 
         public StorageBox()
         {
@@ -29,6 +31,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
         {
             base.Start();
 
+            RecalcTakenCapacity();
             UpdatePermanentTextInfo();
         }
 
@@ -47,14 +50,30 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             }
         }
 
-        public virtual int GetCountStoredResources()
+        public virtual void RecalcTakenCapacity()
         {
-            return resources.Sum(v => v.Value);
+            int sum = 0;
+            foreach (var kp in resources)
+            {
+                sum += kp.Value * kp.Key.GetSlotsTaken();
+            }
+
+            this.storedResourcesCapacity = sum;
+        }
+
+        public virtual int GetTakenCapacity()
+        {
+            return storedResourcesCapacity;
         }
 
         public virtual bool IsFree()
         {
-            return GetCountStoredResources() < capacity;
+            return GetTakenCapacity() < capacity;
+        }
+
+        public virtual int GetRemainingCapacity()
+        {
+            return capacity - GetTakenCapacity();
         }
 
         public virtual void AddDropped(List<Entity> dropped)
@@ -72,6 +91,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
                 entity.DeleteMe();
             }
 
+            RecalcTakenCapacity();
             UpdatePermanentTextInfo();
         }
 
@@ -85,15 +105,20 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
                 resources.Add(resource, 0);
             }
 
-            int currentStored = GetCountStoredResources();
-            int canBeAdded = this.capacity - currentStored;
+            int currentStored = GetTakenCapacity();
+            int remainingCapacity = this.capacity - currentStored;
+            int toBeAddedCapacity = ammount * resource.GetSlotsTaken();
 
-            int toAdd = Math.Min(canBeAdded, ammount);
+            int toAddCapacity = Math.Min(remainingCapacity, toBeAddedCapacity);
+            int toAdd = toAddCapacity / resource.GetSlotsTaken();
 
             if (toAdd > 0)
             {
                 resources[resource] += toAdd;
             }
+
+            RecalcTakenCapacity();
+            UpdatePermanentTextInfo();
 
             return toAdd;
         }
@@ -108,12 +133,20 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             if (resources[resource] >= ammount)
             {
                 resources[resource] -= ammount;
+
+                RecalcTakenCapacity();
+                UpdatePermanentTextInfo();
+
                 return ammount;
             }
             else
             {
                 var toRemove = resources[resource];
                 resources[resource] = 0;
+
+                RecalcTakenCapacity();
+                UpdatePermanentTextInfo();
+
                 return toRemove;
             } 
         }
@@ -162,6 +195,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
                 }
             }
 
+            RecalcTakenCapacity();
             UpdatePermanentTextInfo();
 
             return retValue;
@@ -191,7 +225,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
         {
             StringBuilder sb = new StringBuilder();
 
-            sb.AppendLine($"Capacity: {GetCountStoredResources()} / {capacity}");
+            sb.AppendLine($"Capacity: {GetTakenCapacity()} / {capacity}");
 
             foreach (var kp in resources)
             {
@@ -206,7 +240,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
         {
             if (this.permanentInfo != null)
             {
-                return $"{GetCountStoredResources()} / {capacity}";
+                return $"{GetTakenCapacity()/100f} / {capacity/100f}";
             }
 
             return null;

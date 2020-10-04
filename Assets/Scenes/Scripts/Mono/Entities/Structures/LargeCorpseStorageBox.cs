@@ -58,6 +58,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
                 Gamesystem.Instance.Status.AddZombieCorpse(zombie.zombieClass, ZombieCorpseDamage.Undamaged, 1);
             }
 
+            RecalcTakenCapacity();
             UpdatePermanentTextInfo();
         }
 
@@ -79,6 +80,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
                     zombie.SellZombie();
                 }
 
+                RecalcTakenCapacity();
                 UpdatePermanentTextInfo();
                 return count;
             }
@@ -95,6 +97,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
                     zombie.SellZombie();
                 }
 
+                RecalcTakenCapacity();
                 UpdatePermanentTextInfo();
                 return toRemove;
             }
@@ -105,7 +108,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             return new List<Resource>();
         }
 
-        public override int GetCountStoredResources()
+        public override int GetTakenCapacity()
         {
             return storedZombies.Select(s => s.Value).Sum();
         }

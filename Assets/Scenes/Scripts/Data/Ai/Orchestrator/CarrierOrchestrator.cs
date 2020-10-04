@@ -30,7 +30,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Orchestrator
                 storageBoxesToMove.AddRange(woodBoxes.Cast<StorageBox>());
             }
 
-            storageBoxesToMove = storageBoxesToMove.Where(b => b.GetCountStoredResources() > 0).ToList();
+            storageBoxesToMove = storageBoxesToMove.Where(b => b.GetTakenCapacity() > 0).ToList();
 
             //storageBoxesToMove.OrderBy(b => Utils.Dist(worker.GetPosition(), b.GetPosition())).ToList();
 
@@ -40,7 +40,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Orchestrator
                 {
                     var foundStorageBox = storageBoxesToMove[index];
 
-                    if (foundStorageBox != null && foundStorageBox.GetCountStoredResources() > 0)
+                    if (foundStorageBox != null && foundStorageBox.GetTakenCapacity() > 0)
                     {
                         worker.SetMainActivity(new RetrieveResourceFromStorageActivity(worker, foundStorageBox));
                     }

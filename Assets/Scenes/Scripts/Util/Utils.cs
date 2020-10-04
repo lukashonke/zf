@@ -440,5 +440,10 @@ namespace Assets.Scenes.Scripts.Util
                     throw new ArgumentOutOfRangeException(nameof(resource), resource, null);
             }
         }
+
+        public static int GetSlotsTaken(this GameResource resource)
+        {
+            return Gamestatus.Instance.resourceMetadata[resource].slotTaken;
+        }
     }
 }
