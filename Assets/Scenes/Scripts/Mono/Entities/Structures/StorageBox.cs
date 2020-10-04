@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities.Item;
+using Assets.Scenes.Scripts.Mono.Levels;
 using Newtonsoft.Json;
 using UnityEngine;
 
@@ -115,6 +116,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
                 resources[resource] = 0;
                 return toRemove;
             } 
+        }
+
+        /// <summary>
+        /// returns how many resources have been actually removed
+        /// </summary>
+        public virtual int RemoveZombieCorpseFromStorage(ZombieClass zombieClass, ZombieCorpseDamage corpse, int count)
+        {
+            return 0;
         }
 
         public virtual List<Resource> Retrieve(GameResource resource, int ammount)

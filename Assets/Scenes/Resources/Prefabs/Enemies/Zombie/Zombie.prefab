@@ -187,7 +187,8 @@ MonoBehaviour:
   canRampageClimbWalls: 0
   isZombieLeader: 0
   zombieLeadRange: 5
-  zombieType: 2
+  zombieType: 6
+  zombieClass: 1
   isClimbingWall: 0
   isOnWall: 0
   canClimbDown: 0

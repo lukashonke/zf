@@ -8,8 +8,8 @@ namespace Assets.Scenes.Scripts.Common
 {
     public enum ZombieCorpseDamage
     {
-        None, // 
-        Half, // 
-        High, // almost destroyed body, minimal reward
+        Undamaged, // 
+        MinorDamage, // 
+        MajorDamage, // almost destroyed body, minimal reward
     }
 }

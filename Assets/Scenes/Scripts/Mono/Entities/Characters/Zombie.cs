@@ -63,6 +63,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public float zombieLeadRange = 5f;
 
         [JsonProperty] public ZombieType zombieType;
+        [JsonProperty] public ZombieClass zombieClass;
 
         public Zombie()
         {
@@ -491,8 +492,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public virtual void SellZombie()
         {
             Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "Dead body sold", 1f);
-
-            Gamesystem.Instance.Status.AddResource(sellValue, GameResource.Money, true);
 
             DeleteMe();
         }

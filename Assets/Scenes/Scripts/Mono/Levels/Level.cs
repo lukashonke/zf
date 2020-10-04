@@ -18,6 +18,13 @@ namespace Assets.Scenes.Scripts.Mono.Levels
         void OnCommand(string s);
     }
 
+    public enum ZombieClass
+    {
+        Infected,
+        Possessed,
+        Zombie
+    }
+
     public enum ZombieType
     {
         Infected,

@@ -129,7 +129,6 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                     return TERMINATE;
                 }
 
-
                 switch (carryingType)
                 {
                     case CarryingType.Zombie:

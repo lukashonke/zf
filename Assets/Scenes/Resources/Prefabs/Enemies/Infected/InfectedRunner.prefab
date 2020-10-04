@@ -187,6 +187,8 @@ MonoBehaviour:
   canRampageClimbWalls: 0
   isZombieLeader: 0
   zombieLeadRange: 5
+  zombieType: 1
+  zombieClass: 0
   isClimbingWall: 0
   isOnWall: 0
   canClimbDown: 0
@@ -255,6 +257,7 @@ MonoBehaviour:
   maxHealth: 100
   curHealth: 100
   displayThresholdPercent: 0.5
+  forceDraw: 0
 --- !u!60 &9096001568278885742
 PolygonCollider2D:
   m_ObjectHideFlags: 0

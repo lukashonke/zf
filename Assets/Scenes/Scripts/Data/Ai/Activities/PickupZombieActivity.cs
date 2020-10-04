@@ -174,6 +174,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                 {
                     worker.Carry(nextZombieToPickup);
                     targetDeadZombie.Remove(nextZombieToPickup);
+                    nextZombieToPickup = null;
                     return 100;
                 }
             }
