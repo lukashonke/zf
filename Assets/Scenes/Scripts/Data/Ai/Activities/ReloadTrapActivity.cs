@@ -194,15 +194,21 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
             if (this.assignedTraps.Where(t => t.isAlive).All(t => !t.CanReload()))
             {
                 var closest = this.assignedTraps.Where(t => t.isAlive)
-                    .Select(t => t.GetWorkerAccessPointWorldPos())
-                    .Where(t => t.HasValue).Select(t => t.Value)
-                    .Where(t => Utils.PathExists(worker.GetPosition(), t))
-                    .OrderBy(t => Utils.Dist(worker.GetPosition(), t))
+                    .Select(t => new { trap = t, pos = t.GetWorkerAccessPointWorldPos() })
+                    .Where(t => t.pos.HasValue)
+                    .Where(t => Utils.PathExists(worker.GetPosition(), t.pos.Value))
+                    .OrderBy(t => Utils.Dist(worker.GetPosition(), t.pos.Value))
                     .ToArray();
 
                 if (closest.Any())
                 {
-                    worker.SetMoveTarget(() => closest.First(), false, null, () => PathNotAccessibleAction(character), true);
+                    var closestTrap = closest.First();
+
+                    worker.SetMoveTarget(() => closestTrap.pos.Value, false, null, () => PathNotAccessibleAction(character), true, false, false, () => new IdleRotationTarget()
+                    {
+                        target = closestTrap.trap?.GetPosition(),
+                        resetOnceRotated = false
+                    });
                 }
 
                 currentLoadingTrap = null;
@@ -247,7 +253,11 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
 
                     if (pos.HasValue && Utils.PathExists(worker.GetPosition(), pos.Value))
                     {
-                        worker.SetMoveTarget(() => pos.Value, false, null, () => PathNotAccessibleAction(character), true);
+                        worker.SetMoveTarget(() => pos.Value, false, null, () => PathNotAccessibleAction(character), true, false, false, () => new IdleRotationTarget()
+                        {
+                            target = currentLoadingTrap?.GetPosition(),
+                            resetOnceRotated = false
+                        });
 
                         return 1000; // next update in 1 sec
                     }

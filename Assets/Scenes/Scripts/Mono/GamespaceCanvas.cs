@@ -52,15 +52,16 @@ namespace Assets.Scenes.Scripts.Mono
             StartCoroutine(ObjectSelector());
         }
 
-        public void AddMessage(Vector3 loc, string msg, float lifetime, bool floatUp=true)
+        public void AddMessage(Vector3 loc, string msg, float lifetime, bool floatUp=true, float startTime=0f)
         {
             messages.Add(new GamespaceCanvasMessage
             {
                 Lifetime = lifetime,
                 Location = loc,
                 Message = msg,
-                Created = Time.time,
-                FloatUp = floatUp
+                Created = Time.time + startTime,
+                FloatUp = floatUp,
+                Start = Time.time + startTime
             });
         }
 
@@ -264,7 +265,11 @@ namespace Assets.Scenes.Scripts.Mono
                 {
                     toRemove.Add(message);
                 }
-                else
+                else if (message.Start > Time.time)
+                {
+                    continue;
+                }
+                else 
                 {
                     var position = Camera.main.WorldToScreenPoint(message.Location);
 
@@ -307,6 +312,7 @@ namespace Assets.Scenes.Scripts.Mono
         public bool FloatUp { get; set; } = true;
 
         public float Created { get; set; }
+        public float Start { get; set; }
         //public GameObject Object { get; set; }
     }
 

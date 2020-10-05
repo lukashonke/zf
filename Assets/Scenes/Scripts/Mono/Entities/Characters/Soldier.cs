@@ -488,7 +488,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 getText = (ch) => (((Soldier)ch).hasGuardTarget ? "Stop guarding" : "Guard here"),
                 getValue = (ch) => (((Soldier)ch).hasGuardTarget ? 1 : 0),
                 iconPath = "Sprites/Order/Guard",
-                iconPathFunc = (ch) => (((Soldier)ch).hasGuardTarget ? "Sprites/Order/Guard" : "Sprites/Order/Guard"),
+                iconPathFunc = (ch) => (((Soldier)ch).hasGuardTarget ? "Sprites/Order/StopGuard" : "Sprites/Order/Guard"),
             },
             new CharacterAction
             {
@@ -730,6 +730,26 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             aggroToAdd = Math.Max(1500, aggroToAdd);
 
             Ai.AddAggression(target, aggroToAdd, aggroToAdd);
+        }
+
+        public override bool HasHoverSelectedInfo()
+        {
+            return true;
+        }
+
+        protected override IEnumerator OnHoverSelectedTick()
+        {
+            if (hasGuardTarget)
+            {
+                RemoveLines();
+
+                AddLine(() =>
+                {
+                    return new Vector3[] {this.GetPosition(), guardTarget};
+                }, LineStyle.Basic);
+            }
+
+            return null;
         }
 
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()

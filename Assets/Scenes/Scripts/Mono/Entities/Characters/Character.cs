@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -91,6 +92,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         #endregion
 
         public int visibleZombies = 0;
+
+        protected bool onHoverSelected;
+        protected bool onEntityInfoOpened;
+        protected bool hoverSelectedCalculactorActive;
 
         #region privates
 
@@ -331,13 +336,30 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 newRotation.x = 0;
                 newRotation.y = 0;
 
-                rotationTargetDifference = Utils.RotationAngleDiff(this.transform.rotation, newRotation);
+                //rotationTargetDifference = Utils.RotationAngleDiff(this.transform.rotation, newRotation);
 
                 var nextRotation = Quaternion.RotateTowards(this.transform.rotation, newRotation, rotationSpeed);
 
                 SetRotation(nextRotation);
 
                 //TODO zrusit kdyz se uz otoci
+            }
+            else if (idleRotationTarget != null && idleRotationTarget.Value.target != null && currentPath == null)
+            {
+                Quaternion newRotation = Quaternion.LookRotation(GetPosition() - idleRotationTarget.Value.target.Value, Vector3.forward);
+                newRotation.x = 0;
+                newRotation.y = 0;
+
+                /*rotationTargetDifference = Utils.RotationAngleDiff(this.transform.rotation, newRotation);
+
+                if (rotationTargetDifference < .5f && idleRotationTarget.Value.resetOnceRotated)
+                {
+                    idleRotationTarget = null;
+                }*/
+
+                var nextRotation = Quaternion.RotateTowards(this.transform.rotation, newRotation, rotationSpeed);
+
+                SetRotation(nextRotation);
             }
         }
 
@@ -483,7 +505,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         private bool resetWhenPathNotAccessible = false;
         private bool forceThisPathUntilComplete = false;
 
-        public bool SetMoveTarget(Func<Vector3> target, bool forceChangePath=false, float? pathStartTime=null, System.Action pathNotAccessibleAction=null, bool resetWhenNotAccessible=false, bool onlyWhenPathPossible=false, bool forceThisPathUntilComplete=false)
+        public bool SetMoveTarget(Func<Vector3> target, bool forceChangePath=false, float? pathStartTime=null, System.Action pathNotAccessibleAction=null, bool resetWhenNotAccessible=false, bool onlyWhenPathPossible=false, bool forceThisPathUntilComplete=false, Func<IdleRotationTarget> idleRotationTarget=null)
         {
             if (this is Zombie zombie)
             {
@@ -508,6 +530,15 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                     {
                         return false;
                     }
+                }
+
+                if (idleRotationTarget != null)
+                {
+                    this.idleRotationTarget = idleRotationTarget();
+                }
+                else
+                {
+                    this.idleRotationTarget = null;
                 }
 
                 pathToFind = () =>
@@ -559,6 +590,15 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             {
                 pathToFind = null;
                 resetPath = true;
+
+                if (idleRotationTarget != null)
+                {
+                    this.idleRotationTarget = idleRotationTarget();
+                }
+                else
+                {
+                    this.idleRotationTarget = null;
+                }
             }
 
             return true;
@@ -1064,10 +1104,75 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             renderer.enabled = false;
         }
+
+        protected IEnumerator OnHoverSelectedEnumerator()
+        {
+            hoverSelectedCalculactorActive = true;
+            while (onHoverSelected || onEntityInfoOpened || IsSelected)
+            {
+                yield return OnHoverSelectedTick();
+
+                yield return new WaitForSeconds(.3f);
+            }
+
+            hoverSelectedCalculactorActive = false;
+
+            RemoveLines();
+        }
+
+        protected virtual IEnumerator OnHoverSelectedTick()
+        {
+            return null;
+        }
+
+        public virtual bool HasHoverSelectedInfo()
+        {
+            return false;
+        }
+
+        public override void OnHoverSelected(bool selected)
+        {
+            base.OnHoverSelected(selected);
+
+            this.onHoverSelected = selected;
+
+            if (!hoverSelectedCalculactorActive)
+            {
+                StartCoroutine(OnHoverSelectedEnumerator());
+            }
+        }
+
+        public override void OnEntityInfoOpen(bool b)
+        {
+            base.OnEntityInfoOpen(b);
+
+            this.onEntityInfoOpened = b;
+
+            if (!hoverSelectedCalculactorActive)
+            {
+                StartCoroutine(OnHoverSelectedEnumerator());
+            }
+        }
+
+        public override void OnSelected(bool selected)
+        {
+            base.OnSelected(selected);
+
+            if (!hoverSelectedCalculactorActive)
+            {
+                StartCoroutine(OnHoverSelectedEnumerator());
+            }
+        }
     }
 
     public enum LineStyle
     {
         Basic
+    }
+
+    public struct IdleRotationTarget
+    {
+        public Vector3? target;
+        public bool resetOnceRotated;
     }
 }

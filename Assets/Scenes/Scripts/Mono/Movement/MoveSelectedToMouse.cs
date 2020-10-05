@@ -111,6 +111,15 @@ namespace Assets.Scenes.Scripts.Mono.Movement
         {
             if (selected.Count <= 1) return;
 
+            var dragEnd = Utils.GetMousePosition();
+
+            var direction = Utils.GetDirectionVector(dragEnd, dragStart);
+            var dist = direction.magnitude;
+            var directionNormalized = direction.normalized;
+
+            var rotateTarget = Vector2.Perpendicular(dragEnd - dragStart).normalized;
+            var rotateTargetVector3 = new Vector3(rotateTarget.x, rotateTarget.y, 0);
+
             if (setMoveTarget)
             {
                 foreach (GameObject o in this.placeholders.ToArray())
@@ -122,15 +131,11 @@ namespace Assets.Scenes.Scripts.Mono.Movement
             }
             else
             {
+                //Quaternion.LookRotation(GetPosition() - idleRotationTarget.Value.target.Value, Vector3.forward)
+
                 if(this.placeholders == null)
-                    this.placeholders = selected.Select(s => Utils.CreatePlaceholder(s.gameObject, s.transform.rotation)).ToList();
+                    this.placeholders = selected.Select(s => Utils.CreatePlaceholder(s.gameObject, Quaternion.LookRotation(this.transform.position - (this.transform.position + rotateTargetVector3), Vector3.forward))).ToList();
             }
-
-            var dragEnd = Utils.GetMousePosition();
-
-            var direction = Utils.GetDirectionVector(dragEnd, dragStart);
-            var dist = direction.magnitude;
-            var directionNormalized = direction.normalized;
 
             var step = dist / (selected.Count-1);
 
@@ -141,7 +146,11 @@ namespace Assets.Scenes.Scripts.Mono.Movement
                 var pos = dragStart + directionNormalized * step * i;
                 if (setMoveTarget)
                 {
-                    entity.SetMoveTarget(() => pos, true, forceThisPathUntilComplete: true);
+                    entity.SetMoveTarget(() => pos, true, null, null, false, false, true, () => new IdleRotationTarget()
+                    {
+                        target = pos + rotateTargetVector3,
+                        resetOnceRotated = true
+                    });
                 }
                 else
                 {
@@ -178,6 +187,8 @@ namespace Assets.Scenes.Scripts.Mono.Movement
                 var target = destination + new Vector3(separation.x * column, -separation.y * row, 0);
                 var point = AstarPath.active.GetNearest(target);
                 target = point.position;
+
+
 
                 /*if (!PathUtilities.IsPathPossible(AstarPath.active.GetNearest(entity.GetPosition()).node, AstarPath.active.GetNearest(target).node))
                 {

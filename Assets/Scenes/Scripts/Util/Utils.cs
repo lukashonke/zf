@@ -368,6 +368,9 @@ namespace Assets.Scenes.Scripts.Util
             var newPlaceholder = Gamesystem.CreateObject(prefab, false);
             if(entity != null) entity.isPlaceholder = false;
 
+            placeholderRotation.x = 0;
+            placeholderRotation.y = 0;
+
             newPlaceholder.transform.rotation = placeholderRotation;
 
             var e = newPlaceholder.GetComponentInChildren<Entity>();

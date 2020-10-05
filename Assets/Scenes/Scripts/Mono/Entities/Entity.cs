@@ -46,6 +46,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         [ES3NonSerializable][JsonIgnore][HideInInspector] public bool isPlaceholder = false;
 
         protected Vector3? rotationTarget;
+        protected IdleRotationTarget? idleRotationTarget;
 
         [JsonProperty][HideInInspector] public bool isRegistered = false;
 
@@ -784,9 +785,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             return Enumerable.Empty<ContextAction>();
         }
 
-        public virtual void Message(string msg, float lifetime=1f)
+        public virtual void Message(string msg, float lifetime=1f, float startTime=0f)
         {
-            Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), msg, lifetime);
+            Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), msg, lifetime, true, startTime);
         }
 
         public virtual void EmitSound(int range, int aggro)
