@@ -19,7 +19,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
         public GameObject originalTarget;
         public bool isMiss;
 
-        public int aimDifficulty;
         public int aimStrength;
         public float aimDuration;
         public float targetRange;

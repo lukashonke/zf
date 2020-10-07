@@ -24,8 +24,6 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 {
-    //TODO reload without box
-
     [JsonObject(MemberSerialization.OptIn)]
     public class Soldier : Player, ICanFire, ICanAutoFire
     {
@@ -35,49 +33,83 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public GameObject muzzle;
         public ParticleSystem shootEffect;
 
-        [JsonProperty] public float shootInterval = 0.5f;
-        [JsonProperty] public float fullAutoShootInterval = 0.2f;
-        [JsonProperty] public float reloadDuration = 5f;
+        protected StatusbarData aimBar;
+        protected StatusbarData reloadBar;
+        protected StatusbarData stressBar;
+
+        [JsonProperty] public float aggressionReduceInterval = 2f;
         [JsonProperty] public float aiUpdateInterval = 0.5f;
         [JsonProperty] public float visibilityRange = 15f;
         [JsonProperty] public bool rotateBeforeFiring = false;
-        [JsonProperty] public float aggressionReduceInterval = 2f;
+
+        public float aimingMovementSpeedPenalty = 0.8f;
+
         [JsonProperty] public float meleeAttackInterval = 5f;
+
+        [Space(10f)]
+        [Header("Shooting settings")]
+
+        [JsonProperty] public float shootInterval = 0.5f;
+        [JsonProperty] public float fullAutoShootInterval = 0.2f;
+        [JsonProperty] public float reloadDuration = 5f;
 
         [JsonProperty] public int magazineCapacity = 10;
         [JsonProperty] public int magazineAmmo = 10;
         [JsonProperty] public GameResource ammoType = GameResource.PistolAmmo;
+        
         public bool isReloading = false;
 
-        protected StatusbarData aimBar;
-        protected StatusbarData reloadBar;
-        protected StatusbarData stressBar;
         
-        /// <summary>
-        /// 1000 = 100% hit chance
-        /// TODO do settings
-        /// </summary>
         [JsonProperty] public int shootDamage = 10;
         [JsonProperty] public float maxShootDistance = 10f;
 
         [JsonProperty] public float maxAngleToShoot = 8f;
         [JsonProperty] public bool isHoldingFire = false;
 
-        [JsonProperty] public int ammoRoundPrice = 1;
-
         [ES3NonSerializable][JsonIgnore] public GameObject projectile;
 
         [JsonProperty] public SoldierFocus focus;
-
         [JsonProperty] public SoldierHolder.SoldierWeapon currentWeapon = SoldierHolder.SoldierWeapon.Handgun;
 
         [JsonProperty] public bool hasGuardTarget = false;
         [JsonProperty] public Vector3 guardTarget;
 
-        [JsonProperty] public int shootEmitNoiseDistance = 20;
+        [JsonProperty] public int shootEmitNoiseIntensity = 150;
+
+        public AnimationCurve aimingDurationCurve;
+        public AnimationCurve aimEffectivityReductionPerRange;
+        public AnimationCurve critRateEffectivityReductionPerRange;
+
+        public AnimationCurve fullAutoAimEffectivityReductionPerRange;
+        public AnimationCurve fullAutoCritRateEffectivityReductionPerRange;
+
+        // jsons
+        public int minAccuracy = 50;
+        public int minCritRate = 10;
+        public float minAimingDuration = 0.1f;
+
+        public FireMode forcedFireMode = FireMode.AI;
+        public FireMode currentFireMode;
+        public int semiautoFireRounds = 3;
+        public int burstFireReduceChancePerNextShot = 100;
+
+        public float distanceToSwapBurstFire = -1;
+        public float distanceToSwapFullAuto = -1;
+
+        public bool canFullAutoFire;
+        public bool canBurstFire;
+
+        private bool semiautoStarted;
+        private int semiautoRoundsLeft = 0;
+        private float nextFireModeCheck = 0;
+        private float fireModeCheckInterval = .5f;
 
         protected Func<GameObject> autoShootTarget = null;
         protected float nextMinShootTime = 0;
+
+        private bool aimingStarted;
+        private float aimDuration;
+        private float aimingTime;
 
         public Soldier()
         {
@@ -117,7 +149,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             //Ai.Modules.Add(new KeepDistanceFromAttackTargetModule(aiUpdateInterval));
             //Ai.Modules.Add(new EvadeAttackTargetModule(aiUpdateInterval));
             //Ai.Modules.Add(new WanderModule(aiUpdateInterval));
-            //Ai.Modules.Add(new FleeFromAttackTargetModule(aiUpdateInterval)); // TODO REENABLE
+            Ai.Modules.Add(new FleeFromAttackTargetModule(aiUpdateInterval));
             Ai.Modules.Add(new BackupMeleeAttackModule(.25f, meleeAttackInterval));
             Ai.Modules.Add(new GuardPositionModule(aiUpdateInterval));
             Ai.Modules.Add(new BarracksModule(aiUpdateInterval));
@@ -127,49 +159,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             base.FixedUpdate();
         }
-
-        private bool aimingStarted;
-        private float aimingStartedTime;
-        private float aimDuration;
-        private float aimingTime;
-
-        [Space(10f)]
-        [Header("Shooting settings")]
-
-        public AnimationCurve aimingDuration;
-        public AnimationCurve aimEffectivityReductionPerRange;
-        public AnimationCurve critRateEffectivityReductionPerRange;
-
-        public AnimationCurve aimDifficultyCurve;
-        public AnimationCurve burstFireAimReductionPerRange;
-
-        // jsons
-        public int aimStrengthPerSecond = 250;
-        public int critRatePerSecond = 225;
-        public int maxAimStrength = 800;
-        public int maxCritRate = 800;
-        public int minAccuracy = 50;
-        public int minCritRate = 10;
-        public int fullAutoAccuracy = 30;
-        public int fullCritRate = 5;
-
-        public FireMode forcedFireMode = FireMode.AI;
-        public FireMode currentFireMode;
-        public int semiautoFireRounds = 3;
-        public int semiautoRoundReduceAimEffectivity = 100;
-
-        public float distanceToSwapBurstFire = -1;
-        public float distanceToSwapFullAuto = -1;
-
-        public bool canFullAutoFire;
-        public bool canBurstFire;
-
-        private bool semiautoStarted;
-        private int semiautoRoundsLeft = 0;
-        private float nextFireModeCheck = 0;
-        private float fireModeCheckInterval = .5f;
-
-        public float aimingMovementSpeedPenalty = 0.8f;
 
         private void UpdateAimParameters()
         {
@@ -204,10 +193,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                         && !semiautoStarted) // full auto doesnt aim
                     {
                         aimingStarted = true;
-                        aimingStartedTime = Time.time;
 
                         var targetEntity = target.GetEntity();
-                        float targetSize = 1f;
+                        float targetSize = 1f; // TODO zahrnout nejak spis do aiming duration
 
                         if (targetEntity != null)
                         {
@@ -215,14 +203,15 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                         }
 
                         dist = Utils.Dist1(GetPosition(), targetEntity != null ? targetEntity.GetPosition() : target.transform.position);
+                        attackTargetDistance = dist;
 
-                        int requiredAimStrength = Math.Max(Utils.GetAimDifficulty(aimDifficultyCurve, dist, maxShootDistance, targetSize) - minAccuracy, 0);
+                        //int requiredAimStrength = Math.Max(Utils.GetAimDifficulty(aimDifficultyCurve, dist, maxShootDistance, targetSize) - minAccuracy, 0);
+                        //aimDuration = shootInterval + Math.Min(requiredAimStrength, maxAimStrength) / (float)aimStrengthPerSecond;
 
-                        aimDuration = shootInterval + Math.Min(requiredAimStrength, maxAimStrength) / (float)aimStrengthPerSecond;
-                        aimingTime = 0;
-
+                        aimDuration = Math.Max(minAimingDuration, aimingDurationCurve.Evaluate(dist / 10f));
                         Debug.Log($"{currentWeapon.ToString()} aim duration " + aimDuration);
 
+                        aimingTime = 0;
                         aimBar.show = true;
                         aimBar.maxValue = (int) (aimDuration * 1000); // to ms
                         aimBar.value = 0;
@@ -290,13 +279,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                                 burstFireStarted = Time.time;
                             }
 
-                            if (currentFireMode == FireMode.FullAuto)
+                            if (currentFireMode == FireMode.FullAuto || currentFireMode == FireMode.Burst)
                             {
                                 nextMinShootTime = Time.time + fullAutoShootInterval;
-                            }
-                            else
-                            {
-                                nextMinShootTime = Time.time + shootInterval;
                             }
 
                             Fire(target);
@@ -307,7 +292,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                             }
 
                             aimingStarted = false; // reset aiming
-                            //aimingStartedTime = Time.time;
 
                             Debug.Log($"{currentWeapon.ToString()} ==============");
                         }
@@ -329,45 +313,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
 
             RecalculateMovementSpeed();
-        }
-
-        public override void RecalculateMovementSpeed()
-        {
-            switch (status)
-            {
-                case SoldierStatus.None:
-                case SoldierStatus.Retreat:
-                    SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementBoost) * GetCarryMovementBonus() * (aimingStarted ? aimingMovementSpeedPenalty : 1f));
-                    break;
-                case SoldierStatus.FastRetreat:
-                case SoldierStatus.Panic:
-                    SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementBoost) * GetCarryMovementBonus());
-                    break;
-                default:
-                    throw new ArgumentOutOfRangeException();
-            }
-        }
-
-        public override bool CalculateCritical(Projectile projectile, ref int damage, AttackType type, Entity hitEntity)
-        {
-            //TODO crit jen u prvního, u dalsich mnohem nizsi sance
-
-            if (projectile != null)
-            {
-                bool crit = Utils.ChanceCheck(projectile.critRate / ((projectile.piercedCount+1)*2), projectile.aimDifficulty);
-                if (crit)
-                {
-                    if(type == AttackType.Ranged) damage = (int) Math.Round(damage * primaryCriticalDamageMultiplier);
-
-                    Gamesystem.Instance.GamespaceCanvas.AddMessage(hitEntity.GetPosition(), "Critical!", 1f);
-                }
-
-                return crit;
-            }
-            else
-            {
-                return base.CalculateCritical(projectile, ref damage, type, hitEntity);
-            }
         }
 
         public void Fire(GameObject targetGo)
@@ -412,55 +357,71 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                     Physics2D.IgnoreCollision(bulletCollider, this.parentEntity.GetComponent<Collider2D>());
                 }
 
-                /*int aimDifficulty = Utils.GetAimDifficulty(aimDifficultyCurve, dist, maxShootDistance, targetEntity.size); // how difficult to hit target - 100 = range 1; 1000 = range 10
-                var aimReductionPerDistance = (1 - aimEffectivityReductionPerRange.Evaluate(dist / 10f));
-                var critReduction = (1 - critRateEffectivityReductionPerRange.Evaluate(dist / 10f));
+                int hitChance; // 100% - 1000
+                int critChance; // 100% - 1000
 
-                int finalAimingStrength = 0;
-                int finalCritRate = 0;
-                if (this.currentFireMode == FireMode.Single)
+                switch (this.currentFireMode)
                 {
-                    int aimingStrength = (int) Math.Round(aimingTime * aimStrengthPerSecond); // jak moc zameroval
-                    int criticalAimingStrength = (int) Math.Round(aimingTime * critRatePerSecond); // jak moc zameroval na hlavu
+                    case FireMode.Single:
 
-                    finalAimingStrength = (int) (Math.Min(this.minAccuracy, aimingStrength) * aimReductionPerDistance);
-                    finalCritRate = (int) (Math.Min(this.minCritRate, criticalAimingStrength) * critReduction);
+                        float singleFireAccuracyChanceBonusMul = 1f; // TODO bonuses from upgrades, etc. apply here
+                        float singleFireCritChanceBonusMul = 1f;
 
-                    //finalAimingStrength = (int) (Math.Min(this.minAccuracy + aimingStrength, aimDifficulty) * reduction);
-                    //finalCritRate = (int) (Math.Min(Math.Round((aimingTime) * (critRatePerSecond)) + this.minCritRate, aimDifficulty) * critReduction);
+                        var aimReductionPerDistance = (1 - aimEffectivityReductionPerRange.Evaluate(dist / 10f));
+                        var critReduction = (1 - critRateEffectivityReductionPerRange.Evaluate(dist / 10f));
+
+                        hitChance = (int)Mathf.Clamp(1 * aimReductionPerDistance * singleFireAccuracyChanceBonusMul * 1000, minAccuracy, 1000);
+                        critChance = (int)Mathf.Clamp(1 * critReduction * singleFireCritChanceBonusMul * 1000, minCritRate, 1000);
+
+                        Debug.Log($"{currentWeapon.ToString()} accuracy reduced {aimReductionPerDistance}%      hit chance {hitChance / 1000f}");
+                        Debug.Log($"{currentWeapon.ToString()} crit rate reduction {critReduction}%    crit chance {critChance / 1000f}");
+
+                        break;
+                    case FireMode.Burst:
+
+                        int semiautoRoundIndex = semiautoFireRounds - semiautoRoundsLeft;
+
+                        float burstFireAccuracyChanceBonusMul = 1f; // TODO bonuses from upgrades, etc. apply here
+                        float burstFireCritChanceBonusMul = 1f;
+
+                        var burstFireAimReductionPerDistance = (1 - aimEffectivityReductionPerRange.Evaluate(dist / 10f));
+                        var burstFireCritReduction = (1 - critRateEffectivityReductionPerRange.Evaluate(dist / 10f));
+
+                        hitChance = (int)Mathf.Clamp(1 * burstFireAimReductionPerDistance * burstFireAccuracyChanceBonusMul * 1000, minAccuracy, 1000);
+                        critChance = (int)Mathf.Clamp(1 * burstFireCritReduction * burstFireCritChanceBonusMul * 1000, minCritRate, 1000);    
+
+                        if (semiautoRoundIndex > 0)
+                        {
+                            hitChance = Mathf.Clamp(hitChance - burstFireReduceChancePerNextShot * semiautoRoundIndex, minAccuracy, 1000);
+                            critChance = Mathf.Clamp(critChance - burstFireReduceChancePerNextShot * semiautoRoundIndex, minCritRate, 1000);
+                        }
+
+                        Debug.Log($"{currentWeapon.ToString()} accuracy reduced {burstFireAimReductionPerDistance}%      hit chance {hitChance / 1000f}");
+                        Debug.Log($"{currentWeapon.ToString()} crit rate reduction {burstFireCritReduction}%    crit chance {critChance / 1000f}");
+
+                        break;
+                    case FireMode.FullAuto:
+
+                        float fullAutoFireAccuracyChanceBonusMul = 1f; // TODO bonuses from upgrades, etc. apply here
+                        float fullAutoFireCritChanceBonusMul = 1f;
+
+                        var fullAutoAimReductionPerDistance = (1 - fullAutoAimEffectivityReductionPerRange.Evaluate(dist / 10f));
+                        var fullAutoCritReduction = (1 - fullAutoCritRateEffectivityReductionPerRange.Evaluate(dist / 10f));
+
+                        hitChance = (int)Mathf.Clamp(1 * fullAutoAimReductionPerDistance * fullAutoFireAccuracyChanceBonusMul * 1000, minAccuracy, 1000);
+                        critChance = (int)Mathf.Clamp(1 * fullAutoCritReduction * fullAutoFireCritChanceBonusMul * 1000, minCritRate, 1000);
+
+                        Debug.Log($"{currentWeapon.ToString()} accuracy reduced {fullAutoAimReductionPerDistance}%      hit chance {hitChance / 1000f}");
+                        Debug.Log($"{currentWeapon.ToString()} crit rate reduction {fullAutoCritReduction}%    crit chance {critChance / 1000f}");
+
+                        break;
+                    default:
+                        throw new ArgumentOutOfRangeException();
                 }
-                else if (this.currentFireMode == FireMode.Burst) // TODO rework
-                {
-                    int semiautoRoundIndex = semiautoFireRounds - semiautoRoundsLeft;
-                    int aimingStrength = (int) Math.Round((burstFireStarted - aimingStartedTime) * (aimStrengthPerSecond));
 
-                    finalAimingStrength = (int) (Math.Min(this.minAccuracy + aimingStrength, aimDifficulty) * aimReductionPerDistance);
-                    finalCritRate = (int) (Math.Min(Math.Round((burstFireStarted - aimingStartedTime) * (critRatePerSecond)) + this.minCritRate, aimDifficulty) * aimReductionPerDistance);
+                Message($"{(int)(hitChance / 1000f * 100)}% (crit {(int)(critChance / 1000f * 100)}%)");
 
-                    if (semiautoRoundIndex > 0)
-                    {
-                        var burstFireReduction = 1 - semiautoRoundIndex * burstFireAimReductionPerRange.Evaluate(dist / 10f);
-
-                        Debug.Log($"{currentWeapon.ToString()} burst reduction " + burstFireReduction);
-
-                        finalAimingStrength = (int) (finalAimingStrength * burstFireReduction);
-                        finalCritRate = (int) (finalCritRate * burstFireReduction);
-                    }
-                }
-                else if (this.currentFireMode == FireMode.FullAuto)
-                {
-                    finalAimingStrength = (int) (this.fullAutoAccuracy * aimReductionPerDistance);
-                    finalCritRate = (int) (this.fullCritRate * aimReductionPerDistance);
-                }
-
-                finalCritRate = Math.Min(maxCritRate, finalCritRate);*/
-
-                Debug.Log($"{currentWeapon.ToString()} aim strength: {finalAimingStrength} / {aimDifficulty} - reduced {aimReductionPerDistance} %      chance {finalAimingStrength/(float)aimDifficulty}");
-                Debug.Log($"{currentWeapon.ToString()} crit rate: {finalCritRate} / {aimDifficulty} - reduction {aimReductionPerDistance} %     chance {finalCritRate/(float)aimDifficulty}");
-
-                Message($"{(int)(finalAimingStrength/(float)aimDifficulty*100)}% (crit {(int)(finalCritRate/(float)aimDifficulty*100)}%)");
-
-                bool doMiss = !Utils.ChanceCheck(finalAimingStrength, aimDifficulty);
+                bool doMiss = !Utils.ChanceCheck(hitChance, ShootingConstants.MaxChance);
                 var missDegrees = doMiss 
                     ? (Random.Range(1, 4) * (Utils.RandomBoolean() ? -1 : 1)) 
                     : 0;
@@ -468,12 +429,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 projectile.isMiss = doMiss;
                 projectile.originalTarget = targetGo;
 
-                projectile.aimDifficulty = aimDifficulty;
-                projectile.aimStrength = finalAimingStrength;
                 projectile.targetRange = dist;
-                projectile.critRate = finalCritRate;
-
-                //TODO crit rate set here
+                projectile.critRate = critChance;
 
                 /*if(doMiss)
                     Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), $"MISS", 1f);
@@ -493,9 +450,48 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 }
 
                 magazineAmmo--;
-                EmitSound(this.shootEmitNoiseDistance); // TODO use this instead of 
+                EmitSound(this.shootEmitNoiseIntensity); // TODO use this instead of 
 
                 animator?.SetTrigger("Shoot");
+            }
+        }
+
+        public override void RecalculateMovementSpeed()
+        {
+            switch (status)
+            {
+                case SoldierStatus.None:
+                case SoldierStatus.Retreat:
+                    SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementBoost) * GetCarryMovementBonus() * (aimingStarted ? aimingMovementSpeedPenalty : 1f));
+                    break;
+                case SoldierStatus.FastRetreat:
+                case SoldierStatus.Panic:
+                    SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementBoost) * GetCarryMovementBonus());
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
+        }
+
+        public override bool CalculateCritical(Projectile projectile, ref int damage, AttackType type, Entity hitEntity)
+        {
+            //TODO crit jen u prvního, u dalsich mnohem nizsi sance
+
+            if (projectile != null)
+            {
+                bool crit = Utils.ChanceCheck(projectile.critRate / (projectile.piercedCount+1), ShootingConstants.MaxChance);
+                if (crit)
+                {
+                    if(type == AttackType.Ranged) damage = (int) Math.Round(damage * primaryCriticalDamageMultiplier);
+
+                    Gamesystem.Instance.GamespaceCanvas.AddMessage(hitEntity.GetPosition(), "Critical!", 1f);
+                }
+
+                return crit;
+            }
+            else
+            {
+                return base.CalculateCritical(projectile, ref damage, type, hitEntity);
             }
         }
 

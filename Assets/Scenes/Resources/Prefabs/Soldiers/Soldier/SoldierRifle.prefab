@@ -269,14 +269,15 @@ MonoBehaviour:
   isPausingActivities: 0
   muzzle: {fileID: 3712731638593126599}
   shootEffect: {fileID: 3712731638608501159}
-  shootInterval: 0.3
-  fullAutoShootInterval: 0.2
-  reloadDuration: 5
+  aggressionReduceInterval: 3
   aiUpdateInterval: 0.5
   visibilityRange: 12
   rotateBeforeFiring: 0
-  aggressionReduceInterval: 3
+  aimingMovementSpeedPenalty: 0.8
   meleeAttackInterval: 5
+  shootInterval: 0.3
+  fullAutoShootInterval: 0.18
+  reloadDuration: 5
   magazineCapacity: 30
   magazineAmmo: 30
   ammoType: 4
@@ -285,30 +286,29 @@ MonoBehaviour:
   maxShootDistance: 12
   maxAngleToShoot: 8
   isHoldingFire: 0
-  ammoRoundPrice: 1
   projectile: {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
   focus: 0
   currentWeapon: 2
   hasGuardTarget: 0
   guardTarget: {x: 0, y: 0, z: 0}
-  shootEmitNoiseDistance: 150
-  aimDifficultyCurve:
+  shootEmitNoiseIntensity: 150
+  aimingDurationCurve:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: -0.000015435508
-      value: 0.0002927836
-      inSlope: 0.2534191
-      outSlope: 0.2534191
+      time: 0.10076904
+      value: 0.305188
+      inSlope: 0.4499646
+      outSlope: 0.4499646
       tangentMode: 34
       weightedMode: 0
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 1.2018188
-      value: 0.30486053
-      inSlope: 0.2534191
-      outSlope: 0.2534191
+      time: 1.2011108
+      value: 0.80030286
+      inSlope: 0.4499646
+      outSlope: 0.4499646
       tangentMode: 34
       weightedMode: 0
       inWeight: 0.33333334
@@ -320,19 +320,19 @@ MonoBehaviour:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: 0.0005569458
-      value: 0.050575197
-      inSlope: 0.099561885
-      outSlope: 0.099561885
+      time: 0.1
+      value: 0.1
+      inSlope: 0.09090909
+      outSlope: 0.09090909
       tangentMode: 34
       weightedMode: 0
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 1.1999134
-      value: 0.16998538
-      inSlope: 0.099561885
-      outSlope: 0.099561885
+      time: 1.2
+      value: 0.2
+      inSlope: 0.09090909
+      outSlope: 0.09090909
       tangentMode: 34
       weightedMode: 0
       inWeight: 0.33333334
@@ -344,19 +344,19 @@ MonoBehaviour:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: -0.00001162081
-      value: 0.15132427
-      inSlope: 0.14922217
-      outSlope: 0.14922217
+      time: 0.1
+      value: 0.17
+      inSlope: 0.12727273
+      outSlope: 0.12727273
       tangentMode: 34
       weightedMode: 0
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 1.1998291
-      value: 0.3303671
-      inSlope: 0.14922217
-      outSlope: 0.14922217
+      time: 1.2
+      value: 0.31
+      inSlope: 0.12727273
+      outSlope: 0.12727273
       tangentMode: 34
       weightedMode: 0
       inWeight: 0.33333334
@@ -364,47 +364,65 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  burstFireAimReductionPerRange:
+  fullAutoAimEffectivityReductionPerRange:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
+      time: 0.1
+      value: 0.25
+      inSlope: 0.5
+      outSlope: 0.5
+      tangentMode: 34
       weightedMode: 0
       inWeight: 0
-      outWeight: 0
+      outWeight: 0.33333334
     - serializedVersion: 3
-      time: 0.9951782
-      value: 0.35333252
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
+      time: 1.2
+      value: 0.8
+      inSlope: 0.5
+      outSlope: 0.5
+      tangentMode: 34
       weightedMode: 0
-      inWeight: 0
+      inWeight: 0.33333334
       outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  aimStrengthPerSecond: 275
-  critRatePerSecond: 250
-  maxAimStrength: 800
-  maxCritRate: 800
-  minAccuracy: 50
+  fullAutoCritRateEffectivityReductionPerRange:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0.1
+      value: 0.4
+      inSlope: 0.53636366
+      outSlope: 0.53636366
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1.2
+      value: 0.99
+      inSlope: 0.53636366
+      outSlope: 0.53636366
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  minAccuracy: 10
   minCritRate: 10
-  fullAutoAccuracy: 30
-  fullCritRate: 5
+  minAimingDuration: 0.1
   forcedFireMode: 3
   currentFireMode: 0
   semiautoFireRounds: 3
-  semiautoRoundReduceAimEffectivity: 100
+  burstFireReduceChancePerNextShot: 100
   distanceToSwapBurstFire: 10
   distanceToSwapFullAuto: 4
   canFullAutoFire: 1
   canBurstFire: 0
-  aimingMovementSpeedPenalty: 0.8
 --- !u!114 &7742578782498104350
 MonoBehaviour:
   m_ObjectHideFlags: 0
