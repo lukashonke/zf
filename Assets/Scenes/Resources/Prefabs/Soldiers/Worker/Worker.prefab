@@ -184,7 +184,7 @@ GameObject:
   - component: {fileID: -4992085338670869468}
   - component: {fileID: 357177744}
   - component: {fileID: 8221392855904762312}
-  - component: {fileID: 3573122798736284485}
+  - component: {fileID: 9194295868232146760}
   m_Layer: 11
   m_Name: Worker
   m_TagString: Untagged
@@ -385,6 +385,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   prefabId: 7
+  fowVisible: 0
   team: 0
   hp: 30
   maxHp: 30
@@ -395,7 +396,6 @@ MonoBehaviour:
   isRegistered: 0
   carriedBy: {fileID: 0}
   carriedById: 0
-  forceWalkToTarget: {fileID: 0}
   bloodPrefabs: []
   attackTargetId: 0
   attackTargetDistance: 0
@@ -411,7 +411,10 @@ MonoBehaviour:
   rotationSpeed: 10
   canDealCorpseDamage: 0
   level: 1
+  lastHeardSoundIntensity: 0
+  hearSoundMinIntensity: 50
   isMeleeAttacking: 0
+  followingNoise: 0
   wandering: 0
   primaryCriticalHitChance: 100
   primaryCriticalDamageMultiplier: 10
@@ -422,7 +425,7 @@ MonoBehaviour:
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
-  visibleZombies: 0
+  seeingZombies: 0
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
   status: 0
@@ -537,7 +540,7 @@ MonoBehaviour:
   raycastOffset: {x: 0, y: 0, z: 0}
   useGraphRaycasting: 0
   quality: 1
---- !u!114 &3573122798736284485
+--- !u!114 &9194295868232146760
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -553,19 +556,19 @@ MonoBehaviour:
   brightness: 1
   shapeType: 0
   absoluteOffset: 0
-  offset: {x: 0, y: 0}
+  offset: {x: 0, y: 3}
   boxSize: {x: 5, y: 5}
-  circleRadius: 5
+  circleRadius: 8
   innerRadius: 1
   angle: 180
   texture: {fileID: 0}
-  rotateToForward: 0
+  rotateToForward: 1
   lineOfSightMask:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 8960
   lineOfSightRaycastCount: 100
   lineOfSightPenetration: 0
-  multithreading: 0
+  multithreading: 1
   cellBased: 0
   snapToPixelCenter: 0
 --- !u!1001 &3081483067195291777

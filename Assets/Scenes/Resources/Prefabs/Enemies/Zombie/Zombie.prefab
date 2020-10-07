@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: 77427806581187482}
   - component: {fileID: 3470297156089684736}
   - component: {fileID: 4902601764634921938}
+  - component: {fileID: 5047943362086125473}
   m_Layer: 10
   m_Name: Zombie
   m_TagString: Untagged
@@ -177,7 +178,7 @@ MonoBehaviour:
   meleeAttackInterval: 1
   aiUpdateInterval: 0.5
   rampageUpdateInterval: 1
-  visibilityRange: 25
+  visibilityRange: 12
   aggressionReduceInterval: 3
   howMuchCloserPerTickToNotRampage: 0.5
   rampageCircleRadius: 9
@@ -389,6 +390,52 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &5047943362086125473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7315946960774672195}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82e78508c6d76e84b954af6619d8c000, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  team: 0
+  minFogStrength: 0.2
+  onFogEnter:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7315946960774672192}
+        m_TargetAssemblyTypeName: Assets.Scenes.Scripts.Mono.Entities.Characters.Character,
+          Assembly-CSharp
+        m_MethodName: OnFogOfWarEnter
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onFogExit:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7315946960774672192}
+        m_TargetAssemblyTypeName: Assets.Scenes.Scripts.Mono.Entities.Characters.Character,
+          Assembly-CSharp
+        m_MethodName: OnFogOfWarExit
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1001 &1413027552179364678
 PrefabInstance:
   m_ObjectHideFlags: 0

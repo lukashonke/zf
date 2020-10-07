@@ -178,7 +178,7 @@ MonoBehaviour:
   meleeAttackInterval: 1
   aiUpdateInterval: 0.5
   rampageUpdateInterval: 1
-  visibilityRange: 25
+  visibilityRange: 12
   aggressionReduceInterval: 3
   howMuchCloserPerTickToNotRampage: 0.5
   rampageCircleRadius: 9

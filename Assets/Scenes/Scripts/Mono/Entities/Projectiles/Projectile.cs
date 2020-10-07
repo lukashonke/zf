@@ -3,12 +3,14 @@ using System.Collections.Generic;
 using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
+using Assets.Scenes.Scripts.Mono.Entities.Environment;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Util;
 using Newtonsoft.Json;
 using UnityEngine;
 using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
+using Tree = Assets.Scenes.Scripts.Mono.Entities.Environment.Tree;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
 {
@@ -76,6 +78,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
 
                 if ((hitEntity is Character) && hitEntity.IsFriendly(this))
                 {
+                    return;
+                }
+
+                if (hitEntity is NaturalObject)
+                {
+                    // ignore trees
                     return;
                 }
 

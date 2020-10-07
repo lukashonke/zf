@@ -102,6 +102,7 @@ GameObject:
   - component: {fileID: 5660358582250578610}
   - component: {fileID: -4106818672118828597}
   - component: {fileID: 6059500271320615579}
+  - component: {fileID: 4847224476293618832}
   m_Layer: 11
   m_Name: SoldierCrossbow
   m_TagString: Untagged
@@ -292,7 +293,7 @@ MonoBehaviour:
   currentWeapon: 3
   hasGuardTarget: 0
   guardTarget: {x: 0, y: 0, z: 0}
-  shootEmitNoiseIntensity: 150
+  shootEmitNoiseIntensity: 0
   aimingDurationCurve:
     serializedVersion: 2
     m_Curve:
@@ -578,6 +579,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &4847224476293618832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7742578782498104342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b130f358dcb26548b2ff0923d496dc6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  team: 0
+  brightness: 1
+  shapeType: 0
+  absoluteOffset: 0
+  offset: {x: 0, y: 3}
+  boxSize: {x: 5, y: 5}
+  circleRadius: 8
+  innerRadius: 1
+  angle: 180
+  texture: {fileID: 0}
+  rotateToForward: 1
+  lineOfSightMask:
+    serializedVersion: 2
+    m_Bits: 8960
+  lineOfSightRaycastCount: 100
+  lineOfSightPenetration: 0
+  multithreading: 1
+  cellBased: 0
+  snapToPixelCenter: 0
 --- !u!1001 &1400763613768397329
 PrefabInstance:
   m_ObjectHideFlags: 0

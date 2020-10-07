@@ -173,6 +173,16 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        label = "Battery CCTV",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
+                        action = Action.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.cctv,
+                        }
+                    },
+                    new BuildMenuItem
+                    {
                         label = "Storage Box",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 100)},
                         action = Action.Buy,

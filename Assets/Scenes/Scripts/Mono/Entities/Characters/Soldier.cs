@@ -205,9 +205,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                         dist = Utils.Dist1(GetPosition(), targetEntity != null ? targetEntity.GetPosition() : target.transform.position);
                         attackTargetDistance = dist;
 
-                        //int requiredAimStrength = Math.Max(Utils.GetAimDifficulty(aimDifficultyCurve, dist, maxShootDistance, targetSize) - minAccuracy, 0);
-                        //aimDuration = shootInterval + Math.Min(requiredAimStrength, maxAimStrength) / (float)aimStrengthPerSecond;
-
                         aimDuration = Math.Max(minAimingDuration, aimingDurationCurve.Evaluate(dist / 10f));
                         Debug.Log($"{currentWeapon.ToString()} aim duration " + aimDuration);
 
@@ -450,7 +447,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 }
 
                 magazineAmmo--;
-                EmitSound(this.shootEmitNoiseIntensity); // TODO use this instead of 
+                EmitSound(this.shootEmitNoiseIntensity);
 
                 animator?.SetTrigger("Shoot");
             }
