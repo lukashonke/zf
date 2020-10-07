@@ -50,6 +50,7 @@ TrailRenderer:
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 0
   m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -71,8 +72,8 @@ TrailRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 41196777
+  m_SortingLayer: -3
   m_SortingOrder: 0
   m_Time: 0.4
   m_Parameters:
@@ -174,11 +175,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   prefabId: 0
+  fowVisible: 0
   team: 0
   hp: 0
   maxHp: 0
   corpseHp: 50
   isAlive: 0
+  size: 1
   isPlaceholder: 0
   isRegistered: 0
   carriedBy: {fileID: 0}
@@ -186,6 +189,10 @@ MonoBehaviour:
   owner: {fileID: 0}
   originalTarget: {fileID: 0}
   isMiss: 0
+  aimStrength: 0
+  aimDuration: 0
+  targetRange: 0
+  critRate: 0
   dealtDamage: 0
   speed: 30
   range: 0
@@ -195,6 +202,7 @@ MonoBehaviour:
   pierceChance: 0
   pierceMaxCount: 1
   pierceChanceDecreaseWhenPenetrated: 0
+  piercedCount: 0
   destroyOnContact: 1
   ignores: []
 --- !u!61 &-521866968115288612

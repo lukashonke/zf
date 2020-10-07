@@ -64,7 +64,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
             }
         }
 
-        public void OnCollisionOrTriggerEnter(GameObject colliding, bool isTrigger)
+        public void OnCollisionOrTriggerEnter(GameObject colliding, bool isFromTriggerMethod, bool isCollidingViaTriggerCollider)
         {
             if (dealtDamage >= pierceMaxCount) return;
 
@@ -83,7 +83,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
 
                 if (hitEntity is NaturalObject)
                 {
-                    // ignore trees
+                    if (!isCollidingViaTriggerCollider)
+                    {
+                        // ignore trees
+                        this.DeleteMe();
+                    }
+                    
                     return;
                 }
 
@@ -97,13 +102,19 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
                     this.gameObject.transform.parent = hitEntity.transform;    
                     if (destroyOnContact)
                     {
-                        this.DeleteMe();                    
+                        if(!isCollidingViaTriggerCollider)
+                        {
+                            this.DeleteMe();                    
+                        }
                     }
                     else
                     {
-                        rb.velocity = new Vector2();
-                        Destroy(rb);
-                        Destroy(this.GetComponent<Collider2D>());
+                        if (!isCollidingViaTriggerCollider)
+                        {
+                            rb.velocity = new Vector2();
+                            Destroy(rb);
+                            Destroy(this.GetComponent<Collider2D>());
+                        }
                     }
 
                     return;
@@ -174,14 +185,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
         {
             base.OnCollisionEnter2D(collision);
 
-            OnCollisionOrTriggerEnter(collision.gameObject, false);
+            OnCollisionOrTriggerEnter(collision.gameObject, false, false); // TODO check if collders have to be trigger
         }
 
         public override void OnTriggerEnter2D(Collider2D collider)
         {
             base.OnTriggerEnter2D(collider);
 
-            OnCollisionOrTriggerEnter(collider.gameObject, true);
+            OnCollisionOrTriggerEnter(collider.gameObject, true, collider.isTrigger);
         }
 
         public override void OnCollisionExit2D(Collision2D collision)
