@@ -13,6 +13,12 @@ using Object = UnityEngine.Object;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 {
+    public enum StructureType
+    {
+        Door,
+        Wall
+    }
+
     /// <summary>
     /// represents a static structure, eg. piece of wall
     /// </summary>
@@ -138,6 +144,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             {
                 DeleteMe();
             }
+
+            //Gamesystem.Instance.FogOfWar.SetFog(GetBoundsBox(), 0);
         }
 
         public override void OnDie(Entity killer)

@@ -513,6 +513,30 @@ namespace Assets.Scenes.Scripts.Mono
             return Gamesystem.Instance.GetRoomAtTile(tile) == null;
         }
 
+        private Dictionary<GameObject, Material> savedMaterials = new Dictionary<GameObject, Material>();
+
+        private void SetPlaceholderPossibleToBuild(GameObject o, bool v)
+        {
+            if (!savedMaterials.ContainsKey(o))
+            {
+                savedMaterials.Add(o, o.GetComponentInChildren<SpriteRenderer>().material);
+            }
+
+            var renderer = o.GetComponentInChildren<SpriteRenderer>();
+
+            if (!v)
+            {
+                renderer.material = Gamesystem.Instance.unbuildableMaterial;
+            }
+            else
+            {
+                renderer.material = savedMaterials[o];
+            }
+        }
+
+        private float nextPlaceholdersBuildabilityUpdate;
+        private float placeholdersBuildabilityUpdateInterval = .15f;
+
         public void Update()
         {
             UpdateTime();
@@ -556,6 +580,37 @@ namespace Assets.Scenes.Scripts.Mono
                     {
                         this.placeholder.transform.Rotate(0, 0, -90);
                         this.placeholderRotation = this.placeholder.transform.rotation;
+                    }
+                }
+
+                if (this.placeholder != null && nextPlaceholdersBuildabilityUpdate < Time.time)
+                {
+                    nextPlaceholdersBuildabilityUpdate = Time.time + placeholdersBuildabilityUpdateInterval;
+
+                    if (CanBuildAtPosition(mousePositionWorld))
+                    {
+                        SetPlaceholderPossibleToBuild(this.placeholder, true);
+                    }
+                    else
+                    {
+                        SetPlaceholderPossibleToBuild(this.placeholder, false);
+                    }
+                }
+
+                if (this.placeholders != null && nextPlaceholdersBuildabilityUpdate < Time.time)
+                {
+                    nextPlaceholdersBuildabilityUpdate = Time.time + placeholdersBuildabilityUpdateInterval;
+
+                    foreach (var kp in this.placeholders)
+                    {
+                        if (CanBuildAtPosition(kp.Key))
+                        {
+                            SetPlaceholderPossibleToBuild(kp.Value, true);
+                        }
+                        else
+                        {
+                            SetPlaceholderPossibleToBuild(kp.Value, false);
+                        }
                     }
                 }
 
@@ -646,6 +701,8 @@ namespace Assets.Scenes.Scripts.Mono
 
                             List<Bounds> boundsList = new List<Bounds>();
 
+                            bool showMessage = true;
+
                             // filter only empty tiles
                             foreach (Vector3Int tile in tiles)
                             {
@@ -658,6 +715,11 @@ namespace Assets.Scenes.Scripts.Mono
 
                                     boundsList.Add(bounds);
                                 }
+                            }
+
+                            if (tiles.Length > 0 && boundsList.Count == 0)
+                            {
+                                Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Cannot build here", false);
                             }
 
                             StartCoroutine(UpdatePathfinding(boundsList));
@@ -1375,6 +1437,49 @@ namespace Assets.Scenes.Scripts.Mono
         {
             if (this.activeBuildingItem != null && this.activeBuildingItem.canBuildNearZombies) return true;
 
+            if (Gamesystem.Instance.FogOfWar.GetFogValue(pos) > 1)
+            {
+                Debug.Log(Gamesystem.Instance.FogOfWar.GetFogValue(pos));
+                //TODO picovina na fog of war kdyz je zed
+                return false;
+            }
+
+            if (activeBuildingItem != null)
+            {
+                if (activeBuildingItem.requiredRooms != null)
+                {
+                    var room = RoomUtils.GetRoomAtPosition(pos);
+
+                    if (room == null || !activeBuildingItem.requiredRooms.Contains(room.GetRoomType()))
+                    {
+                        return false;
+                    }
+                }
+
+                if (activeBuildingItem.buildOnGround) // check if there is no structure
+                {
+                    var tilePos = Gamesystem.Instance.StructuresTilemap.WorldToCell(pos);
+
+                    var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, tilePos);
+                    if (structure != null)
+                    {
+                        return false;
+                    }
+                }
+
+                if (activeBuildingItem.requiredStructures != null)
+                {
+                    var tilePos = Gamesystem.Instance.StructuresTilemap.WorldToCell(pos);
+
+                    var structure = TilemapUtils.GetStructureAtTile(Gamesystem.Instance.GridInformation, tilePos);
+
+                    if (structure == null || !activeBuildingItem.requiredStructures.Contains(structure.GetType()))
+                    {
+                        return false;
+                    }
+                }
+            }
+
             var colliders = Utils.GetObjectsAtPosition(pos, buildNoZombiesAreaRadius);
             foreach (var collider1 in colliders)
             {
@@ -1739,6 +1844,10 @@ namespace Assets.Scenes.Scripts.Mono
 
         public List<string> additionalDescription;
         public Func<List<string>> additionalDescriptionFunc;
+
+        public List<RoomType> requiredRooms;
+        public List<Type> requiredStructures;
+        public bool buildOnGround;
 
         public BuildMenuItem()
         {

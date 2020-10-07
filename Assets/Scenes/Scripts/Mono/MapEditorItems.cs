@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
+using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using Assets.Scenes.Scripts.Mono.Rooms;
 
@@ -22,7 +23,7 @@ namespace Assets.Scenes.Scripts.Mono
                     new BuildMenuItem
                     {
                         label = "Wooden wall",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 100)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 1)},
                         action = Action.Buy,
                         tool = BuildTool.Line,
                         entity = new TiledBuildEntity
@@ -38,7 +39,7 @@ namespace Assets.Scenes.Scripts.Mono
                     new BuildMenuItem
                     {
                         label = "Wooden wall room",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 100)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 1)},
                         action = Action.Buy,
                         tool = BuildTool.RectWalls,
                         entity = new TiledBuildEntity
@@ -50,7 +51,7 @@ namespace Assets.Scenes.Scripts.Mono
                     new BuildMenuItem
                     {
                         label = "Wooden door",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 100)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 1)},
                         action = Action.Buy,
                         entity = new TiledBuildEntity
                         {
@@ -97,7 +98,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
-                        label = "Zombie Storage",
+                        label = "Zombie Morgue",
                         action = Action.Buy,
                         tool = BuildTool.Rect,
                         entity = new RoomDefineEntity()
@@ -190,7 +191,8 @@ namespace Assets.Scenes.Scripts.Mono
                         {
                             prefab = Gamesystem.Instance.storageBox,
                             snapToTileCenter = true
-                        }
+                        },
+                        requiredRooms = new List<RoomType> {RoomType.Storage }
                     },
                     new BuildMenuItem
                     {
@@ -201,7 +203,8 @@ namespace Assets.Scenes.Scripts.Mono
                         {
                             prefab = Gamesystem.Instance.largeStorageBox,
                             snapToTileCenter = true
-                        }
+                        },
+                        requiredRooms = new List<RoomType> {RoomType.Storage }
                     },
                     new BuildMenuItem
                     {
@@ -212,7 +215,8 @@ namespace Assets.Scenes.Scripts.Mono
                         {
                             prefab = Gamesystem.Instance.largeCorpseStorageBox,
                             snapToTileCenter = true
-                        }
+                        },
+                        requiredRooms = new List<RoomType> {RoomType.ZombieStorage }
                     },
                     new BuildMenuItem
                     {
@@ -240,7 +244,8 @@ namespace Assets.Scenes.Scripts.Mono
                         },
                         iconPath = "Sprites/Traps/CrossbowTrap/crossbow",
                         materialPath = "Materials/Trap2Material",
-                        description = new ArrowTrap().GetInfoPanelBriefDescription()
+                        description = new ArrowTrap().GetInfoPanelBriefDescription(),
+                        requiredStructures = new List<Type>() { typeof(WoodenWall) }
                     },
                     new BuildMenuItem
                     {
@@ -251,7 +256,8 @@ namespace Assets.Scenes.Scripts.Mono
                         {
                             prefab = Gamesystem.Instance.zombieBaitPrefab,
                             snapToTileCenter = true
-                        }
+                        },
+                        buildOnGround = true
                     },
                 }},
                 new BuildMenuCategory { label = "Soldiers", items = new List<BuildMenuItem>()

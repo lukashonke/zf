@@ -7,6 +7,7 @@ using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Mono;
 using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
+using FoW;
 using Newtonsoft.Json.Serialization;
 using Pathfinding;
 using UnityEngine;
@@ -392,6 +393,9 @@ namespace Assets.Scenes.Scripts.Util
 
             var c = newPlaceholder.GetComponentInChildren<Collider2D>();
             if (c != null) Object.Destroy(c);
+
+            var fow = newPlaceholder.GetComponentInChildren<FogOfWarUnit>();
+            if (fow != null) Object.Destroy(fow);
 
             var sr = newPlaceholder.GetComponentInChildren<SpriteRenderer>();
             if (sr != null) sr.color = new Color(sr.color.r, sr.color.g, sr.color.b, .5f);

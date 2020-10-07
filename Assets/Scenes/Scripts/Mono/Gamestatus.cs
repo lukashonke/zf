@@ -628,13 +628,19 @@ namespace Assets.Scenes.Scripts.Mono
 
         private void BuyResourceForMoney(int ammount, GameResource resource)
         {
+            if (GameobjectSelector.Instance.storages.Count == 0)
+            {
+                Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("You have no storage room", false);
+                return;
+            }
+
             // first add to storage boxes if capacity allows
             var notAdded = AddResourceToStorage(ammount, resource);
             ammount -= notAdded;
 
             if (ammount == 0)
             {
-                Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enought money.", false);
+                Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enought money", false);
             }
             else
             {

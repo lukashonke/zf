@@ -14,6 +14,7 @@ using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using Assets.Scenes.Scripts.Mono.Levels;
 using Assets.Scenes.Scripts.Mono.Movement.ZP;
 using Assets.Scenes.Scripts.Mono.Rooms;
+using FoW;
 using Pathfinding;
 using TMPro;
 using UnityEngine;
@@ -89,6 +90,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         public Material spriteMaterial;
         public Material selectedMaterial;
+        public Material unbuildableMaterial;
         public Material hoverSelectedMaterial;
         public Material deadMaterial;
         public Material lineMaterial;
@@ -103,6 +105,7 @@ namespace Assets.Scenes.Scripts.Mono
         public Gamesettings Gamesettings;
         public SoldierHolder SoldierHolder;
         public ActivityOrchestrator ActivityOrchestrator;
+        public FogOfWarTeam FogOfWar;
 
         public Grid Grid;
         //public Tilemap TrapsTilemap; // tiles on top of structures - no colliders
@@ -134,6 +137,7 @@ namespace Assets.Scenes.Scripts.Mono
             Gamesettings = GameObject.Find("Gamesettings").GetComponent<Gamesettings>();
             SoldierHolder = GetComponent<SoldierHolder>();
             ActivityOrchestrator = GameObject.Find("ActivityOrchestrator").GetComponent<ActivityOrchestrator>();
+            FogOfWar = GameObject.Find("FogOfWar").GetComponent<FogOfWarTeam>();
 
             Grid = GameObject.Find("Grid").GetComponent<Grid>();
             StructuresTilemap = GameObject.Find("Structures").GetComponent<Tilemap>();

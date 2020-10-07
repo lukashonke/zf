@@ -9,6 +9,8 @@ using UnityEngine.Tilemaps;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 {
+    //TODO use this object for all walls
+
     [JsonObject(MemberSerialization.OptIn)]
     public class WoodenWall : Structure
     {
