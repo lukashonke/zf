@@ -29,7 +29,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
 
                 if (firable != null && firable.CanFire(character.attackTarget.GetPosition()))
                 {
-                    var dist = Utils.DistSqr(character.attackTarget.GetBoundsPosition(character.GetPosition()), character.GetPosition());
+                    var dist = Utils.Dist1(character.attackTarget.GetBoundsPosition(character.GetPosition()), character.GetPosition());
 
                     if (dist <= maxDistanceToFire)
                     {

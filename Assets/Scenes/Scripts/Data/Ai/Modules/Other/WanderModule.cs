@@ -11,6 +11,7 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 {
+    [Obsolete]
     public class WanderModule : AiModule
     {
         [Tooltip("Minimum distance ahead of the current position to look ahead for a destination")]
@@ -85,7 +86,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
         {
             target.z = 0;
 
-            return Utils.Dist(character.GetPosition(), target) < 1;
+            return Utils.Dist2(character.GetPosition(), target) < 1;
         }
 
         private bool TrySetTarget(Character character)

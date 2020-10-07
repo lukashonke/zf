@@ -13,7 +13,7 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 {
-    public class Wander2Module : AiModule
+    public class RandomWanderModule : AiModule
     {
         [Tooltip("Minimum distance ahead of the current position to look ahead for a destination")]
         public float minWanderDistance = 1;
@@ -35,7 +35,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 
         private Vector3? wanderTarget;
 
-        public Wander2Module(float updateInterval) : base(updateInterval)
+        public RandomWanderModule(float updateInterval) : base(updateInterval)
         {
         }
 
@@ -63,12 +63,12 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
                 {
                     nextWanderTime = Time.time + Random.Range(minPauseDuration, maxPauseDuration);
 
-                    TrySetTarget(character);
+                    TrySetRandomWanderTarget(character);
                 }
             }
         }
 
-        private bool TrySetTarget(Character character)
+        private bool TrySetRandomWanderTarget(Character character)
         {
             Func<Path> pathFunc = () =>
             {

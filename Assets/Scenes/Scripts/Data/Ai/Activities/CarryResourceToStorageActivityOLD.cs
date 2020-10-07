@@ -157,7 +157,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
 
             if (storageFromSource != null)
             {
-                if (Utils.Dist(workerPosition, storageFromSource.GetBoundsPosition(workerPosition)) > .5f)
+                if (Utils.Dist2(workerPosition, storageFromSource.GetBoundsPosition(workerPosition)) > .5f)
                 {
                     character.SetMoveTarget(() => storageFromSource != null ? storageFromSource.GetPosition() : worker.GetPosition(), false, 1f);
                 }
@@ -218,7 +218,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                     }
                 }
 
-                if (Utils.Dist(workerPosition, targetStorageBox.GetBoundsPosition(workerPosition)) > 1f)
+                if (Utils.Dist2(workerPosition, targetStorageBox.GetBoundsPosition(workerPosition)) > 1f)
                 {
                     Func<Vector3> posFunc = () =>
                     {
@@ -253,7 +253,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
 
                     var targetPos = nextResourceToPickup.GetPosition();
 
-                    if (Utils.Dist(workerPosition, targetPos) > .5f)
+                    if (Utils.Dist2(workerPosition, targetPos) > .5f)
                     {
                         character.SetMoveTarget(() => nextResourceToPickup != null ? nextResourceToPickup.GetPosition() : worker.GetPosition(), false, 1f);
                     }

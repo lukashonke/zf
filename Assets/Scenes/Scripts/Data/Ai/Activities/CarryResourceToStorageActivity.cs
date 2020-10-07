@@ -163,7 +163,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                 return TERMINATE;
             }
 
-            if (Utils.Dist(workerPosition, targetStorageBox.GetBoundsPosition(workerPosition)) > 1f)
+            if (Utils.Dist2(workerPosition, targetStorageBox.GetBoundsPosition(workerPosition)) > 1f)
             {
                 Func<Vector3> posFunc = () =>
                 {

@@ -83,7 +83,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
             var worker = (Worker) character;
             var workerPosition = character.GetPosition();
 
-            if (Utils.Dist(workerPosition, storageFromSource.GetBoundsPosition(workerPosition)) > .5f)
+            if (Utils.Dist2(workerPosition, storageFromSource.GetBoundsPosition(workerPosition)) > .5f)
             {
                 character.SetMoveTarget(() => storageFromSource != null ? storageFromSource.GetPosition() : worker.GetPosition(), false, 1f);
             }

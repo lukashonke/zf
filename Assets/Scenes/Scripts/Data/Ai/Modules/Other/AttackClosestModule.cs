@@ -33,7 +33,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
                 characterAi.ResetAggression(e);
             }
 
-            var allHated = character.AggressionPoints.Select(v => v.Key).OrderBy(c => Utils.Dist(character.GetPosition(), c.GetBoundsPosition(character.GetPosition()))).ToList();
+            var allHated = character.AggressionPoints.Select(v => v.Key).OrderBy(c => Utils.Dist2(character.GetPosition(), c.GetBoundsPosition(character.GetPosition()))).ToList();
 
             int skip = 0;
 
@@ -52,7 +52,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 
                 if (distanceCheck)
                 {
-                    if (Utils.DistSqr(character.GetPosition(), hated.GetPosition()) < character.primaryAttackDistance && Utils.CanSee(character.GetPosition(), hated.GetPosition()))
+                    if (Utils.Dist1(character.GetPosition(), hated.GetPosition()) < character.primaryAttackDistance && Utils.CanSee(character.GetPosition(), hated.GetPosition()))
                     {
                         if (character.attackTarget == null)
                         {

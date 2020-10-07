@@ -25,7 +25,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
 
             if (soldier.focus == SoldierFocus.Guard && soldier.hasGuardTarget && soldier.attackTarget == null && !soldier.isCurrentlyMeleeAttacking && !soldier.HasCombatActivity())
             {
-                if (Utils.Dist(soldier.GetPosition(), soldier.guardTarget) > maxDistToReturn)
+                if (Utils.Dist2(soldier.GetPosition(), soldier.guardTarget) > maxDistToReturn)
                 {
                     Func<Vector3> pos = () => soldier.guardTarget;
 

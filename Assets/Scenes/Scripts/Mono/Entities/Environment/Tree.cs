@@ -15,6 +15,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Environment
     {
         protected SpriteRenderer sr;
 
+        /// <summary>
+        /// how much noise emited when someone cuts this tree to harvest it
+        /// </summary>
+        [JsonProperty] public int harvestSoundEmited = 90;
+
         [ES3NonSerializable][JsonIgnore] public Sprite[] sprites;
 
         [JsonProperty] public int spriteIndex = 0;

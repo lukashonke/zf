@@ -614,6 +614,10 @@ namespace Assets.Scenes.Scripts.Mono
                                 var bounds = new Bounds(xpos, new Vector3(1, 1));
                                 StartCoroutine(UpdatePathfinding(bounds));
                             }
+                            else
+                            {
+                                Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Cannot build here", false);
+                            }
                         }
                         else if (activeBuildingItem.tool == BuildTool.Line || activeBuildingItem.tool == BuildTool.RectWalls || activeBuildingItem.tool == BuildTool.Rect)
                         {
@@ -905,15 +909,26 @@ namespace Assets.Scenes.Scripts.Mono
                         {
                             if (activeBuildingItem.tool == BuildTool.Single)
                             {
-                                if (CanBuy(activeBuildingItem) && CanBuildAtPosition(mousePositionWorld))
+                                if (CanBuy(activeBuildingItem))
                                 {
-                                    Buy(activeBuildingItem);
+                                    if (CanBuildAtPosition(mousePositionWorld))
+                                    {
+                                        Buy(activeBuildingItem);
 
-                                    SpawnObject(TilemapUtils.TileCenter(tilePos, tilemap), buildingTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity, null);
+                                        SpawnObject(TilemapUtils.TileCenter(tilePos, tilemap), buildingTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity, null);
 
-                                    var xpos = tilemap.CellToWorld(tilePos);
-                                    var bounds = new Bounds(xpos, new Vector3(1, 1));
-                                    StartCoroutine(UpdatePathfinding(bounds));
+                                        var xpos = tilemap.CellToWorld(tilePos);
+                                        var bounds = new Bounds(xpos, new Vector3(1, 1));
+                                        StartCoroutine(UpdatePathfinding(bounds));
+                                    }
+                                    else
+                                    {
+                                        Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Cannot build here", false);
+                                    }
+                                }
+                                else
+                                {
+                                    Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enought resources", false);
                                 }
                             }
                             else if (activeBuildingItem.tool == BuildTool.Line || activeBuildingItem.tool == BuildTool.RectWalls)
@@ -955,7 +970,7 @@ namespace Assets.Scenes.Scripts.Mono
                                         {
                                             if (!costs.ContainsKey(cost.resource))
                                             {
-                                                costs.Add(cost.resource, cost);
+                                                costs.Add(cost.resource, new ItemCost(cost.resource, cost.ammount));
                                             }
                                             else
                                             {
@@ -988,6 +1003,10 @@ namespace Assets.Scenes.Scripts.Mono
                                     {
                                         SpawnObject(TilemapUtils.TileCenter(vector3Int, tilemap), buildingTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity, null);
                                     }
+                                }
+                                else
+                                {
+                                    Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enought resources", false);
                                 }
 
                                 DeletePlaceholders();
@@ -1056,10 +1075,21 @@ namespace Assets.Scenes.Scripts.Mono
 
                         if (Input.GetMouseButtonDown(0))
                         {
-                            if (CanBuy(activeBuildingItem) && CanBuildAtPosition(targetPos))
+                            if (CanBuy(activeBuildingItem))
                             {
-                                Buy(activeBuildingItem);
-                                SpawnObject(targetPos, spawnTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity, spawnTile.onSpawnAction);
+                                if (CanBuildAtPosition(targetPos))
+                                {
+                                    Buy(activeBuildingItem);
+                                    SpawnObject(targetPos, spawnTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity, spawnTile.onSpawnAction);
+                                }
+                                else
+                                {
+                                    Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Cannot build here", false);
+                                }
+                            }
+                            else
+                            {
+                                Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enought resources", false);
                             }
                         }
                         else

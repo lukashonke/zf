@@ -11,6 +11,7 @@ using Assets.Scenes.Scripts.Mono.Entities.Projectiles;
 using Assets.Scenes.Scripts.Mono.Movement;
 using Assets.Scenes.Scripts.Mono.Movement.ZP;
 using Assets.Scenes.Scripts.Util;
+using FoW;
 using JetBrains.Annotations;
 using Newtonsoft.Json;
 using Pathfinding;
@@ -18,6 +19,7 @@ using Pathfinding.RVO;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Random = UnityEngine.Random;
+using Tree = Assets.Scenes.Scripts.Mono.Entities.Environment.Tree;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 {
@@ -27,7 +29,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [Space(10f)]
         [Header("Character settings")]
 
-        public GameObject forceWalkToTarget;
+        //public GameObject forceWalkToTarget;
 
         #region references 
 
@@ -36,9 +38,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         protected BaseAi Ai;
         protected Animator animator;
-        protected CustomAiPath aiPath;
-        protected CustomAiPathLerp aiPathLerp;
-        protected ZombiePath zombiePath;
         protected ZombiePath2 zombiePath2;
         protected Seeker seeker;
         protected RVOController rvoController;
@@ -70,8 +69,17 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public bool canDealCorpseDamage = false;
         [JsonProperty] public int level = 1;
 
+        [JsonProperty] public Vector3? lastHeardSound;
+        [JsonProperty] public int lastHeardSoundIntensity;
+
+        /// <summary>
+        /// jake zvuky je schopen jeste slyset
+        /// </summary>
+        [JsonProperty] public float hearSoundMinIntensity = 50; // 50db - well hearing zombie can hear 30db
+
         [JsonProperty][HideInInspector] public bool isMeleeAttacking = false;
 
+        [JsonProperty][HideInInspector] public bool followingNoise = false;
         [JsonProperty][HideInInspector] public bool wandering = false;
 
         // max = 1000%
@@ -91,7 +99,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         #endregion
 
-        public int visibleZombies = 0;
+        public int seeingZombies = 0; // TODO pridat ukazatel
 
         protected bool onHoverSelected;
         protected bool onEntityInfoOpened;
@@ -179,6 +187,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             if (Ai != null)
             {
                 Ai.OnStart(this);
+            }
+
+            if (fowEvents != null) 
+            {
+                // entity accepts fog of war events - so make him invisible until fow makes him visible
+                renderer.enabled = false;
+                fowVisible = false;
             }
         }
 
@@ -389,7 +404,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 var targetEntity = meleeAttackTarget.GetEntity();
                 if (targetEntity != null)
                 {
-                    var dist = Utils.DistSqr(this.GetPosition(), targetEntity.GetBoundsPosition(this.GetPosition()));
+                    var dist = Utils.Dist1(this.GetPosition(), targetEntity.GetBoundsPosition(this.GetPosition()));
 
                     int damage = meleeDamage + Random.Range(-meleeDamageRandomAdd, meleeDamageRandomAdd);
 
@@ -399,6 +414,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
                         targetEntity.ReceiveDamage(damage, this, this.canDealCorpseDamage);
                         OnDealDamage(targetEntity, damage);
+
+                        if (this is Worker worker && worker.harvestTarget == targetEntity)
+                        {
+                            if (targetEntity is Tree tree)
+                            {
+                                EmitSound(tree.harvestSoundEmited);
+                            }
+                        }
                     }
 
                     this.OnAttack(targetEntity, damage);
@@ -421,73 +444,25 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public void SetSpeed(float maxSpeed)
         {
-            /*if (aiPath != null)
-            {
-                aiPath.maxSpeed = maxSpeed;
-            }
-            if (zombiePath != null)
-            {
-                zombiePath.maxSpeed = maxSpeed;
-            }*/
             if (zombiePath2 != null)
             {
                 zombiePath2.maxSpeed = maxSpeed;
             }
-            /*if (aiPathLerp != null)
-            {
-                aiPathLerp.speed = maxSpeed;
-            }*/
         }
 
         public void DisableMovement()
         {
-            if (aiPath != null)
-            {
-                aiPath.maxSpeed = 0;
-                //aiPath.enabled = false;
-                //animator.enabled = false;
-                /*aiPath.canMove = false;
-                aiPath.enableRotation = false;*/
-            }
-
-            if (zombiePath != null)
-            {
-                zombiePath.maxSpeed = 0;
-            }
             if (zombiePath2 != null)
             {
                 zombiePath2.maxSpeed = 0;
-            }
-            if (aiPathLerp != null)
-            {
-                aiPathLerp.speed = 0;
-                /*aiPathLerp.enabled = false;
-                animator.enabled = false;
-                aiPathLerp.canMove = false;
-                aiPathLerp.enableRotation = false;*/
             }
         }
 
         public float GetSpeed()
         {
-            if (aiPath != null)
-            {
-                return aiPath.maxSpeed;
-            }
-
-            if (zombiePath != null)
-            {
-                return zombiePath.maxSpeed;
-            }
-
             if (zombiePath2 != null)
             {
                 return zombiePath2.maxSpeed;
-            }
-
-            if (aiPathLerp != null)
-            {
-                return aiPathLerp.speed;
             }
 
             return 0f;
@@ -516,7 +491,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             if (zombiePath2 != null)
             {
-                if (target != null && Utils.Dist(GetPosition(), target()) < zombiePath2.endReachedDistance)
+                if (target != null && Utils.Dist2(GetPosition(), target()) < zombiePath2.endReachedDistance)
                 {
                     alreadyAtDestination = true;
                 }
@@ -614,9 +589,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 return;
             }
 
-            if (forceWalkToTarget != null) {// TODO REMOVE!!! only for debug 
+            /*if (forceWalkToTarget != null) {// TODO REMOVE!!! only for debug 
                 SetMoveTarget(() => forceWalkToTarget.transform.position);
-            }
+            }*/
 
             base.Update();
 
@@ -638,17 +613,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
                     if (resetPath) // we want to reset the path
                     {
-                        if (zombiePath != null)
-                        {
-                            zombiePath.SetPath(null);
-                        }
-                        else if (zombiePath2 != null)
+                        if (zombiePath2 != null)
                         {
                             zombiePath2.SetPath(null);
                         }
                         currentPath = null;
                         resetPath = false;
                         wandering = false;
+                        followingNoise = false;
                         moveTargetNode = null;
                         whenPathNotAccessible = null;
                     }
@@ -657,11 +629,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                         nextPathSeekTime = Time.time + Random.Range(minSeekPathPeriod, maxSeekPathPeriod);
 
                         currentPath = pathToFind();
-
-                        if (zombiePath != null)
-                        {
-                            zombiePath.SetPath(currentPath);
-                        }
 
                         if (zombiePath2 != null)
                         {
@@ -700,20 +667,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 {
                     if (HasMoveTarget())
                     {
-                        if (zombiePath != null)
-                        {
-                            if (zombiePath.velocity.sqrMagnitude <= 0.01)
-                            {
-                                animator.SetFloat("MovementSpeed", 0);
-                                animator.speed = 0;
-                            }
-                            else
-                            {
-                                animator.SetFloat("MovementSpeed", GetSpeed());
-                                animator.speed = Mathf.Max(0.6f, zombiePath.velocity.magnitude);
-                            }
-                        }
-
                         if (zombiePath2 != null)
                         {
                             if (zombiePath2.velocity.sqrMagnitude <= 0.01)
@@ -777,7 +730,15 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             target = target?.GetAttackThisEntity();
 
-            if (target == this.attackTarget) return;
+            if (target != null)
+            {
+                this.attackTargetDistance = Utils.Dist1(target.GetPosition(), GetPosition());
+            }
+
+            if (target == this.attackTarget)
+            {
+                return;
+            };
 
             if (this.attackTarget != null)
             {
@@ -788,7 +749,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             if (target != null)
             {
-                this.attackTargetDistance = Utils.DistSqr(target.GetPosition(), GetPosition());
+                this.attackTargetDistance = Utils.Dist1(target.GetPosition(), GetPosition());
             }
 
             if (this.attackTarget != null)
@@ -811,21 +772,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public void SetMovementAutorotation(bool value)
         {
-            if (aiPath != null)
-            {
-                this.aiPath.enableRotation = value;
-            }
-            if (zombiePath != null)
-            {
-                this.zombiePath.enableRotation = value;
-            }
             if (zombiePath2 != null)
             {
                 this.zombiePath2.enableRotation = value;
-            }
-            if (aiPathLerp != null)
-            {
-                this.aiPathLerp.enableRotation = value;
             }
         }
 
@@ -906,6 +855,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public virtual void SetWandering(bool val)
         {
             wandering = val;
+        }
+
+        public virtual void SetFollowingNoise(bool val)
+        {
+            followingNoise = val;
         }
 
         private List<GraphNode> claimed = new List<GraphNode>();
@@ -1095,6 +1049,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             base.OnFogOfWarEnter();
 
+            //TODO vola se vzdy kdyz vstoupi dovnitr
+
             renderer.enabled = true;
         }
 
@@ -1161,6 +1117,25 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             if (!hoverSelectedCalculactorActive)
             {
                 StartCoroutine(OnHoverSelectedEnumerator());
+            }
+        }
+
+        public virtual bool CanHearSound()
+        {
+            //return Time.time > nextAcceptHearSoundTime; // might be buggy (eg first low sound then a big one)
+            return true;
+        }
+
+        public virtual void OnHearSound(Entity source, int intensity)
+        {
+            if (intensity <= hearSoundMinIntensity) return; // sound is too low for this zombie to perceive
+
+            if (!lastHeardSound.HasValue // no previous sound heard
+                || lastHeardSoundIntensity < intensity) // new sound is more intense than previous
+            {
+                lastHeardSound = source.GetPosition(); // save source of sound position 
+                lastHeardSoundIntensity = intensity;
+                //nextAcceptHearSoundTime = Time.time + hearSoundAcceptInterval; // if he hears too many noises at the same time, ignores the rest
             }
         }
     }

@@ -51,7 +51,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
                 foreach (Zombie zombie in Gamesystem.Instance.GameobjectSelector.zombies)
                 {
-                    if (zombie.isAlive && Utils.Dist(zombie.GetPosition(), GetPosition()) < range*range)
+                    if (zombie.isAlive && Utils.Dist2(zombie.GetPosition(), GetPosition()) < range*range)
                     {
                         if (Utils.PathExists(zombie.GetPosition(), node))
                         {

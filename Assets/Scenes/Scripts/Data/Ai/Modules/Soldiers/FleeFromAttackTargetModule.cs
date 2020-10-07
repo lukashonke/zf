@@ -127,7 +127,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
             {
                 if (CanChangeStatus(player, characterAi))
                 {
-                    var dist = Utils.DistSqr(character.GetPosition(), character.attackTarget.GetPosition());
+                    var dist = Utils.Dist1(character.GetPosition(), character.attackTarget.GetPosition());
                     if (dist > GetRetreatDistance(player))
                     {
                         if (player.status == SoldierStatus.FastRetreat)

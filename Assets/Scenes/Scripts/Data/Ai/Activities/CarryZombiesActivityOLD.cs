@@ -157,7 +157,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                         roomTarget = storageRoom.GetNextPositionForDrop(worker.carrying.First());
                     }
 
-                    if (Utils.Dist(workerPosition, roomTarget.Value) > 1f)
+                    if (Utils.Dist2(workerPosition, roomTarget.Value) > 1f)
                     {
                         Func<Vector3> posFunc = () =>
                         {
@@ -206,7 +206,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                 {
                     var targetPos = targetDeadZombie.GetPosition();
 
-                    if (Utils.Dist(workerPosition, targetPos) > .5f)
+                    if (Utils.Dist2(workerPosition, targetPos) > .5f)
                     {
                         character.SetMoveTarget(() => targetDeadZombie != null ? targetDeadZombie.GetPosition() : worker.GetPosition(), false, 1f);
                     }
@@ -229,7 +229,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
             var deadZombies = Gamesystem.Instance.GameobjectSelector.zombies
                 .Where(z => !z.isAlive && z.carriedBy == null && z.markedCarriedById == null && !z.isInZombieStorage);
 
-            var deadZombiesFiltered = deadZombies.Select(dz => new {zomb = dz, dist = Utils.Dist(fromPosition, dz.GetPosition())}).Where(dz => dz.dist < maxDistSqr).OrderBy(dz => dz.dist).ToArray();
+            var deadZombiesFiltered = deadZombies.Select(dz => new {zomb = dz, dist = Utils.Dist2(fromPosition, dz.GetPosition())}).Where(dz => dz.dist < maxDistSqr).OrderBy(dz => dz.dist).ToArray();
 
             if (!deadZombiesFiltered.Any())
             {

@@ -65,6 +65,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public ZombieType zombieType;
         [JsonProperty] public ZombieClass zombieClass;
 
+        protected StatusbarData zombieRageBar;
+
         public Zombie()
         {
             this.team = Team.Zombies;
@@ -108,6 +110,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public override void Start()
         {
             base.Start();
+
+            if (statusbar != null)
+            {
+                zombieRageBar = statusbar.LoadBar(StatusbarTypes.ZombieRage, false);
+                zombieRageBar.maxValue = 100;
+            }
         }
 
         [JsonProperty] public bool isClimbingWall = false;
@@ -215,7 +223,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             SetMoveTarget(() => start, true);
 
-            while (ClimbingCoroutineAlive() && Utils.DistSqr(this.GetPosition(), start) > 0.2f)
+            while (ClimbingCoroutineAlive() && Utils.Dist1(this.GetPosition(), start) > 0.2f)
             {
                 yield return new WaitForSeconds(0.25f);
             }
@@ -344,7 +352,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             SetWalkOnStructure(false);
 
-            while (ClimbingCoroutineAlive() && Utils.DistSqr(this.GetPosition(), nextTarget) > 0.1f)
+            while (ClimbingCoroutineAlive() && Utils.Dist1(this.GetPosition(), nextTarget) > 0.1f)
             {
                 var direction = nextTarget - GetPosition();
                 this.transform.position = this.transform.position + (direction.normalized * Time.deltaTime);
@@ -411,7 +419,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             Ai.Modules.Add(new LeadZombieModule(aiUpdateInterval));
 
-            Ai.Modules.Add(new Wander2Module(aiUpdateInterval));
+            Ai.Modules.Add(new RandomWanderModule(aiUpdateInterval));
+
+            Ai.Modules.Add(new FollowNoiseModule(aiUpdateInterval));
             //Ai.Modules.Add(new ModifyGraphNodesModule(ref aiUpdateInterval));
         }
 
@@ -460,6 +470,23 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             {
                 currentMovementBoost = 0f;
             }
+
+            RecalculateMovementSpeed();
+        }
+
+        public override void SetFollowingNoise(bool val)
+        {
+            base.SetFollowingNoise(val);
+
+            if (val)
+            {
+                currentMovementBoost = -0.2f;
+            }
+            else
+            {
+                currentMovementBoost = 0f;
+            }
+
             RecalculateMovementSpeed();
         }
 
@@ -473,6 +500,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             rampagePercent = 0f;
             isRampaging = false;
             Ai.ForgetRampageAttackTargets();
+
+            if (zombieRageBar != null)
+            {
+                zombieRageBar.show = false;
+
+                statusbar.Recalculate(zombieRageBar);
+            }
         }
 
         public override void OnDay()
@@ -544,6 +578,26 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public override bool CanRegisterDeadBody()
         {
             return true;
+        }
+
+        public void SetRampagePercent(float val)
+        {
+            this.rampagePercent = val;
+
+            if (zombieRageBar != null)
+            {
+                if (rampagePercent > 0f)
+                {
+                    zombieRageBar.show = true;
+                    zombieRageBar.value = (int) (val * 100);
+                    statusbar.Recalculate(zombieRageBar);
+                }
+                else
+                {
+                    zombieRageBar.show = false;
+                    statusbar.Recalculate(zombieRageBar);
+                }
+            }
         }
     }
 }

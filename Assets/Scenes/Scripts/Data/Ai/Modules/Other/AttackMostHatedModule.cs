@@ -38,7 +38,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
                     continue;
                 }
 
-                if (Utils.DistSqr(character.GetPosition(), hated.GetPosition()) < character.primaryAttackDistance && Utils.CanSee(character.GetPosition(), hated.GetPosition()))
+                if (Utils.Dist1(character.GetPosition(), hated.GetPosition()) < character.primaryAttackDistance && Utils.CanSee(character.GetPosition(), hated.GetPosition()))
                 {
                     if (hated != character.attackTarget)
                     {

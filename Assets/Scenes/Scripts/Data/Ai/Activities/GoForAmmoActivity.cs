@@ -97,7 +97,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
 
             if (CanUpdate(player) && !CanTerminate(player))
             {
-                if (Utils.DistSqr(player.GetPosition(), targetAmmobox.GetBoundsPosition(player.GetPosition())) < player.interractionDistance)
+                if (Utils.Dist1(player.GetPosition(), targetAmmobox.GetBoundsPosition(player.GetPosition())) < player.interractionDistance)
                 {
                     //player.Resupply();
                 }
@@ -116,7 +116,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
             else if (targetAmmobox != null && !isFetchingAmmo)
             {
                 var player = (Player) character;
-                if (Utils.DistSqr(player.GetPosition(), targetAmmobox.GetBoundsPosition(player.GetPosition())) < player.interractionDistance)
+                if (Utils.Dist1(player.GetPosition(), targetAmmobox.GetBoundsPosition(player.GetPosition())) < player.interractionDistance)
                 {
                     player.StartCoroutine(Reload(player));
                 }
@@ -128,7 +128,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
 
                         if (pos.HasValue)
                         {
-                            if (Utils.DistSqr(player.GetPosition(), pos.Value) < player.interractionDistance)
+                            if (Utils.Dist1(player.GetPosition(), pos.Value) < player.interractionDistance)
                             {
                                 // move a bit closer towards the object
                                 player.SetMoveTarget(() => targetAmmobox.GetBoundsPosition(player.GetPosition()), false, null, () => PathNotAccessibleAction(character), true);

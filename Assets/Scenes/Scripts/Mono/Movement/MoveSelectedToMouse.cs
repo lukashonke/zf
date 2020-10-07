@@ -98,7 +98,7 @@ namespace Assets.Scenes.Scripts.Mono.Movement
                     }
                     else
                     {
-                        if (Utils.Dist(dragStart, Utils.GetMousePosition()) > .5f)
+                        if (Utils.Dist2(dragStart, Utils.GetMousePosition()) > .5f)
                         {
                             isDragging = true;
                         }

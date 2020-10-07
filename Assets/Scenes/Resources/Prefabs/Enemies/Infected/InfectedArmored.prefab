@@ -20,6 +20,7 @@ GameObject:
   - component: {fileID: 6116663251601507596}
   - component: {fileID: 7499591292181634514}
   - component: {fileID: 301210100777349799}
+  - component: {fileID: 5113569188010390827}
   m_Layer: 10
   m_Name: InfectedArmored
   m_TagString: Untagged
@@ -39,6 +40,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 4332069039620298639}
+  - {fileID: 8762729892176722828}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -127,6 +129,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   prefabId: 16
+  fowVisible: 0
   team: 1
   hp: 60
   maxHp: 60
@@ -137,7 +140,6 @@ MonoBehaviour:
   isRegistered: 0
   carriedBy: {fileID: 0}
   carriedById: 0
-  forceWalkToTarget: {fileID: 0}
   bloodPrefabs: []
   attackTargetId: 0
   attackTargetDistance: 0
@@ -153,7 +155,10 @@ MonoBehaviour:
   rotationSpeed: 10
   canDealCorpseDamage: 0
   level: 1
+  lastHeardSoundIntensity: 0
+  hearSoundMinIntensity: 50
   isMeleeAttacking: 0
+  followingNoise: 0
   wandering: 0
   primaryCriticalHitChance: 100
   primaryCriticalDamageMultiplier: 10
@@ -164,7 +169,7 @@ MonoBehaviour:
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
-  visibleZombies: 0
+  seeingZombies: 0
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
   rampageAttackTargets: []
@@ -372,6 +377,93 @@ MonoBehaviour:
   bezierTangentLength: 0.4
   offset: 0.2
   factor: 0.1
+--- !u!114 &5113569188010390827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7315946960774672195}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1001 &3039470027679027206
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 7315946960774672197}
+    m_Modifications:
+    - target: {fileID: 6031768551048784778, guid: 896264c65bd50ae47b946fa74a75e0f6,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 896264c65bd50ae47b946fa74a75e0f6,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.59
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 896264c65bd50ae47b946fa74a75e0f6,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 896264c65bd50ae47b946fa74a75e0f6,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 896264c65bd50ae47b946fa74a75e0f6,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 896264c65bd50ae47b946fa74a75e0f6,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 896264c65bd50ae47b946fa74a75e0f6,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 896264c65bd50ae47b946fa74a75e0f6,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 896264c65bd50ae47b946fa74a75e0f6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 896264c65bd50ae47b946fa74a75e0f6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 896264c65bd50ae47b946fa74a75e0f6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784782, guid: 896264c65bd50ae47b946fa74a75e0f6,
+        type: 3}
+      propertyPath: m_Name
+      value: ZombieRageBar
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 896264c65bd50ae47b946fa74a75e0f6, type: 3}
+--- !u!4 &8762729892176722828 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6031768551048784778, guid: 896264c65bd50ae47b946fa74a75e0f6,
+    type: 3}
+  m_PrefabInstance: {fileID: 3039470027679027206}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8046732265866902533
 PrefabInstance:
   m_ObjectHideFlags: 0

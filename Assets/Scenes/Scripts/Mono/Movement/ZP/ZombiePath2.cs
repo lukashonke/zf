@@ -62,7 +62,7 @@ namespace Assets.Scenes.Scripts.Mono.Movement.ZP
                 {
                     // If you want maximum performance you can check the squared distance instead to get rid of a
                     // square root calculation. But that is outside the scope of this tutorial.
-                    distanceToWaypoint = Utils.Dist(pos, path.vectorPath[currentWaypoint]);
+                    distanceToWaypoint = Utils.Dist2(pos, path.vectorPath[currentWaypoint]);
                     if (distanceToWaypoint < pickNextWaypointDist) 
                     {
                         // Check if there is another waypoint or if we have reached the end of the path

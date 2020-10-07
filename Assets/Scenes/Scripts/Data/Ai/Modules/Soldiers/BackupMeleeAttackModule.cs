@@ -31,7 +31,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
 
             if (player.attackTarget != null)
             {
-                var dist = Utils.DistSqr(player.attackTarget.GetBoundsPosition(player.GetPosition()), player.GetPosition());
+                var dist = Utils.Dist1(player.attackTarget.GetBoundsPosition(player.GetPosition()), player.GetPosition());
 
                 if (dist <= player.meleeDistance)
                 {

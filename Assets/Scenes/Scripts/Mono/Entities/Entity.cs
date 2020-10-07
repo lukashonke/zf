@@ -6,6 +6,7 @@ using Assets.Scenes.Scripts.Data;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Environment;
+using Assets.Scenes.Scripts.Mono.Entities.Projectiles;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Util;
 using FoW;
@@ -31,7 +32,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         protected Rigidbody2D rb;
         protected Collider2D collider;
         protected Healthbar healthbar;
+        protected Statusbar statusbar;
         protected FogOfWarEvents fowEvents;
+
+        public bool fowVisible;
 
         [Header("Entity settings")]
         [JsonProperty] public Team team;
@@ -93,7 +97,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities
                 this.defaultMaterial = renderer.material;
             }
 
-
             // this is required for objects that were created by the Scene editor
             if (!isRegistered && CanRegisterObject())
             {
@@ -130,6 +133,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities
                 healthbar.SetMaxHp(maxHp);
                 healthbar.SetHp(hp);
             }
+
+            statusbar = this.gameObject.GetComponent<Statusbar>();
 
             fowEvents = this.gameObject.GetComponent<FogOfWarEvents>();
 
@@ -275,7 +280,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
         public virtual void OnDie(Entity killer)
         {
-
+            if (statusbar != null)
+            {
+                statusbar.HideAll();
+            }
         }
 
         public Vector3 GetForwardVector()
@@ -627,11 +635,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         {
             //gameObject.GetComponent<SpriteRenderer>().color = selected ? Color.blue : Color.white;
 
+            if (this is Projectile) return;
+
             if (IsSelected && selectedIndicator == null) return;
 
             var renderer = GetComponent<SpriteRenderer>();
 
-            if (selected)
+            if (renderer != null && selected)
             {
                 renderer.material = Gamesystem.Instance.hoverSelectedMaterial;
             }
@@ -790,22 +800,18 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), msg, lifetime, true, startTime);
         }
 
-        public virtual void EmitSound(int range, int aggro)
+        //TODO davkovat - pri auto palbe jen prvni a pak kazdy n-ty vystrel, aby to nebylo moc narocne
+        public virtual void EmitSound(int intensity)
         {
-            var colliders = Utils.GetObjectsAtPosition(GetPosition(), range);
+            if (intensity < 10) return;
 
-            foreach (Collider2D collider1 in colliders)
+            foreach (Zombie zombie in Gamesystem.Instance.GameobjectSelector.zombies)
             {
-                var entity = collider1.GetEntity() as Character;
+                if (!zombie.isAlive || !zombie.CanHearSound()) continue;
 
-                if (entity != null && !IsFriendly(entity))
-                {
-                    var res = entity.AddAggression(this, aggro, aggro);
-                    if (res == 1)
-                    {
-                        entity.Message("uaaaa!", 1f);
-                    }
-                }
+                var dist = Utils.Dist2(zombie.GetPosition(), this.GetPosition());
+
+                zombie.OnHearSound(this, (int) Utils.GetSoundIntensity(intensity, dist));
             }
         }
 
@@ -827,14 +833,21 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             return null;
         }
 
+        public virtual bool IsFogOfWarVisible()
+        {
+            if (fowEvents == null) return true;
+
+            return fowVisible;
+        }
+
         public virtual void OnFogOfWarEnter()
         {
-            Debug.Log("fow enter");
+            fowVisible = true;
         }
 
         public virtual void OnFogOfWarExit()
         {
-            Debug.Log("fow exit");
+            fowVisible = false;
         }
 
         public abstract void RegisterObject(GameObject prefab);

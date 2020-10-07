@@ -71,12 +71,18 @@ namespace Assets.Scenes.Scripts.Util
             return new Vector3(v.x, v.y);
         }
 
-        public static float Dist(Vector3 x, Vector3 y)
+        /// <summary>
+        /// faster - vrati druhou mocninu
+        /// </summary>
+        public static float Dist2(Vector3 x, Vector3 y)
         {
             return (x - y).sqrMagnitude;
         }
 
-        public static float DistSqr(Vector3 x, Vector3 y)
+        /// <summary>
+        /// vypocita presnout vzdalenost, vyuziva odmocninu, pomale
+        /// </summary>
+        public static float Dist1(Vector3 x, Vector3 y)
         {
             return (x - y).magnitude;
         }
@@ -395,7 +401,7 @@ namespace Assets.Scenes.Scripts.Util
 
         public static int GetAimDifficulty(AnimationCurve aimingCurve, float distance, float maxDistance, float targetSize)
         {
-            return (int) ((aimingCurve.Evaluate(distance/maxDistance)) * 1000 / targetSize);
+            return (int) Math.Max(0, aimingCurve.Evaluate(distance/10f) * 1000 / targetSize);
         }
 
         public static GameObject GetChildByNameRecursively(this GameObject parent, string name)
@@ -447,6 +453,13 @@ namespace Assets.Scenes.Scripts.Util
         public static int GetSlotsTaken(this GameResource resource)
         {
             return Gamestatus.Instance.resourceMetadata[resource].slotTaken;
+        }
+
+        public static float GetSoundIntensity(float originalIntensity, float distance2)
+        {
+            const float soundDecreaseCoefficient = 17f;
+
+            return Math.Max(0, originalIntensity + Mathf.Log(1 / distance2) * soundDecreaseCoefficient);
         }
     }
 }

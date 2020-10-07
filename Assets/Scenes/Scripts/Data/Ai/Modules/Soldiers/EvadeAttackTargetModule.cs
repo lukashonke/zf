@@ -29,7 +29,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
         {
             if (character.attackTarget != null)
             {
-                if (Utils.Dist(character.GetPosition(), character.attackTarget.GetPosition()) > evadeDistance)
+                if (Utils.Dist2(character.GetPosition(), character.attackTarget.GetPosition()) > evadeDistance)
                 {
                     return;
                 }

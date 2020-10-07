@@ -46,7 +46,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 
                 Entity targetEntity = colllider.gameObject.GetEntity();
 
-                if (targetEntity == null || targetEntity == character || !targetEntity.isAlive || character.IsFriendly(targetEntity) || targetEntity is Projectile)
+                if (targetEntity == null || targetEntity == character || !targetEntity.isAlive || !targetEntity.IsFogOfWarVisible() || character.IsFriendly(targetEntity) || targetEntity is Projectile)
                 {
                     continue;
                 }
@@ -71,7 +71,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
                 }
             }
 
-            character.visibleZombies = visibleEnemies;
+            character.seeingZombies = visibleEnemies;
         }
     }
 }

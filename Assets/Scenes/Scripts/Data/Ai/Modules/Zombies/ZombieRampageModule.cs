@@ -51,7 +51,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombies
 
         private void UpdateZombieRampageStatus(Mono.Entities.Characters.Zombie zombie)
         {
-            zombie.rampagePercent = rampageStatusPercent;
+            zombie.SetRampagePercent(rampageStatusPercent);
             zombie.GetComponent<SpriteRenderer>().color = new Color(1-zombie.rampagePercent, 1, 1-zombie.rampagePercent);
 
             if (zombie.rampagePercent == 0)
@@ -77,11 +77,14 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombies
                 return;
             }
 
-            if (character.attackTarget != null)
+            Vector3? target = character.attackTarget?.GetPosition()
+                              ?? character.lastHeardSound;
+
+            if (target != null)
             {
                 if (canStartRampage)
                 {
-                    var distanceToPreviouslySaved = Utils.DistSqr(zombie.GetPosition(), savedTargetPosition.Value);
+                    var distanceToPreviouslySaved = Utils.Dist1(zombie.GetPosition(), savedTargetPosition.Value);
 
                     float movedByDistance = savedDistance.Value - distanceToPreviouslySaved;
 
@@ -102,10 +105,10 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombies
 
                 //Debug.Log(rampageStatusPercent);
 
-                var currentDistance = Utils.DistSqr(zombie.GetPosition(), character.attackTarget.GetPosition());
+                var currentDistance = Utils.Dist1(zombie.GetPosition(), target.Value);
 
                 savedDistance = currentDistance;
-                savedTargetPosition = character.attackTarget.GetPosition();
+                savedTargetPosition = target.Value;
                 savedTime = Time.time;
 
                 if (!canStartRampage)
@@ -125,13 +128,13 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombies
 
             if (noActionDuration > rampageThresholdSeconds)
             {
-                DoRampage(zombie, characterAi);
+                DoRampage(target, zombie, characterAi);
             }
         }
 
-        private void DoRampage(Mono.Entities.Characters.Zombie zombie, BaseAi characterAi)
+        private void DoRampage(Vector3? target, Mono.Entities.Characters.Zombie zombie, BaseAi characterAi)
         {
-            if (zombie.isRampaging)
+            if (zombie.isRampaging || target == null)
             {
                 return;
             }
@@ -150,9 +153,9 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombies
             }
             else
             {*/
-                var linecasts = Utils.LinecastAll(zombie.GetPosition(), zombie.attackTarget.GetPosition(), false).Select(c => new PotentialTarget(c.transform.gameObject, c.collider, c.distance * c.distance, rampageDistRandomizer, c.transform.gameObject.GetEntity()?.attackers.Count ?? 0));
+                var linecasts = Utils.LinecastAll(zombie.GetPosition(), target.Value, false).Select(c => new PotentialTarget(c.transform.gameObject, c.collider, c.distance * c.distance, rampageDistRandomizer, c.transform.gameObject.GetEntity()?.attackers.Count ?? 0));
                 var areaCasts = Utils.OverlapCircleAll(zombie.GetPosition(), rampageCircleRadius, false).Select(c =>
-                    new PotentialTarget(c.gameObject, c.GetComponent<Collider2D>(), Utils.Dist(zombie.GetPosition(), c.transform.position), rampageDistRandomizer, c.gameObject.GetEntity()?.attackers?.Count ?? 0));
+                    new PotentialTarget(c.gameObject, c.GetComponent<Collider2D>(), Utils.Dist2(zombie.GetPosition(), c.transform.position), rampageDistRandomizer, c.gameObject.GetEntity()?.attackers?.Count ?? 0));
 
                 //var potentialTargets = linecasts.Union(areaCasts).OrderByDescending(c => c.attackPriority).ThenBy(c => c.currentAttackers).ThenBy(c => c.distance).ToArray();
                 var potentialTargets = linecasts.Union(areaCasts).ToArray();
@@ -199,7 +202,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombies
                     && (!onlyIfCanReachByFoot || Utils.CanReachTileFromSide(zombiePos, potentialTargetEntity.GetPosition()))
                 )
                 {
-                    var dist = Utils.DistSqr(zombiePos, potentialTargetEntity.GetBoundsPosition(zombiePos));
+                    var dist = Utils.Dist1(zombiePos, potentialTargetEntity.GetBoundsPosition(zombiePos));
 
                     if (dist <= meleeAttackRange)
                     {

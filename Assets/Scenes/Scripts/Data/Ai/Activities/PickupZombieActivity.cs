@@ -166,7 +166,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
             }
             else
             {
-                if (Utils.Dist(workerPosition, nextZombieToPickup.GetPosition()) > .5f)
+                if (Utils.Dist2(workerPosition, nextZombieToPickup.GetPosition()) > .5f)
                 {
                     character.SetMoveTarget(() => nextZombieToPickup != null ? nextZombieToPickup.GetPosition() : worker.GetPosition(), false, 1f);
                 }
@@ -221,9 +221,9 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
             var maxDistSqr = maxDistance * maxDistance;
 
             var deadZombies = Gamesystem.Instance.GameobjectSelector.zombies
-                .Where(z => !z.isAlive && z.carriedBy == null && z.markedCarriedById == null && !z.isInZombieStorage);
+                .Where(z => !z.isAlive && z.IsFogOfWarVisible() && z.carriedBy == null && z.markedCarriedById == null && !z.isInZombieStorage);
 
-            var deadZombiesFiltered = deadZombies.Select(dz => new {zomb = dz, dist = Utils.Dist(fromPosition, dz.GetPosition())}).Where(dz => dz.dist < maxDistSqr).OrderBy(dz => dz.dist).ToArray();
+            var deadZombiesFiltered = deadZombies.Select(dz => new {zomb = dz, dist = Utils.Dist2(fromPosition, dz.GetPosition())}).Where(dz => dz.dist < maxDistSqr).OrderBy(dz => dz.dist).ToArray();
 
             if (!deadZombiesFiltered.Any())
             {

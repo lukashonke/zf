@@ -24,7 +24,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
         {
             if (character.attackTarget != null)
             {
-                if (Utils.DistSqr(character.GetPosition(), character.attackTarget.GetPosition()) > fleedDistance)
+                if (Utils.Dist1(character.GetPosition(), character.attackTarget.GetPosition()) > fleedDistance)
                 {
                     return;
                 }

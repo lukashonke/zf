@@ -106,7 +106,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                 }
                 else 
                 {
-                    if (Utils.Dist(workerPosition, targetDropBox.GetPosition()) > 1f)
+                    if (Utils.Dist2(workerPosition, targetDropBox.GetPosition()) > 1f)
                     {
                         Func<Vector3> posFunc = () =>
                         {
@@ -141,7 +141,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
             {
                 var targetPos = targetTree.GetPosition();
 
-                if (Utils.Dist(workerPosition, targetTree.GetBoundsPosition(targetPos)) > 1f)
+                if (Utils.Dist2(workerPosition, targetTree.GetBoundsPosition(targetPos)) > 1f)
                 {
                     character.SetMoveTarget(() => targetTree != null ? targetTree.GetPosition() : worker.GetPosition(), false, 1f);
                 }

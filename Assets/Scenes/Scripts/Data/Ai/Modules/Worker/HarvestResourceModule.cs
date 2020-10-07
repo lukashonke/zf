@@ -28,7 +28,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
 
             if (worker.harvestTarget != null)
             {
-                var dist = Utils.DistSqr(worker.harvestTarget.GetBoundsPosition(worker.GetPosition()), worker.GetPosition());
+                var dist = Utils.Dist1(worker.harvestTarget.GetBoundsPosition(worker.GetPosition()), worker.GetPosition());
 
                 if (dist <= worker.meleeDistance)
                 {

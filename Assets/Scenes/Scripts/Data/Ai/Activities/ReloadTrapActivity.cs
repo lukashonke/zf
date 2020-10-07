@@ -197,7 +197,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                     .Select(t => new { trap = t, pos = t.GetWorkerAccessPointWorldPos() })
                     .Where(t => t.pos.HasValue)
                     .Where(t => Utils.PathExists(worker.GetPosition(), t.pos.Value))
-                    .OrderBy(t => Utils.Dist(worker.GetPosition(), t.pos.Value))
+                    .OrderBy(t => Utils.Dist2(worker.GetPosition(), t.pos.Value))
                     .ToArray();
 
                 if (closest.Any())
@@ -217,7 +217,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
 
             if (currentLoadingTrap == null)
             {
-                currentLoadingTrap = this.assignedTraps.Where(t => t.isAlive && t.CanReload()).Where(t => !roundLoadedTraps.Contains(t)).OrderBy(t => Utils.Dist(t.GetPosition(), worker.GetPosition()))
+                currentLoadingTrap = this.assignedTraps.Where(t => t.isAlive && t.CanReload()).Where(t => !roundLoadedTraps.Contains(t)).OrderBy(t => Utils.Dist2(t.GetPosition(), worker.GetPosition()))
                     .FirstOrDefault();
 
                 if (currentLoadingTrap == null)
@@ -238,7 +238,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                 }
             }
 
-            if (Utils.DistSqr(worker.GetPosition(), currentLoadingTrap.GetBoundsPosition(worker.GetPosition())) < worker.workDistance)
+            if (Utils.Dist1(worker.GetPosition(), currentLoadingTrap.GetBoundsPosition(worker.GetPosition())) < worker.workDistance)
             {
                 if (currentLoadingTrap.CanReload())
                 {
@@ -309,7 +309,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
 
             if (CanUpdate(worker) && !CanTerminate(worker))
             {
-                if (Utils.DistSqr(worker.GetPosition(), trap.GetBoundsPosition(worker.GetPosition())) < worker.workDistance)
+                if (Utils.Dist1(worker.GetPosition(), trap.GetBoundsPosition(worker.GetPosition())) < worker.workDistance)
                 {
                     trap.Reload(true);
                 }

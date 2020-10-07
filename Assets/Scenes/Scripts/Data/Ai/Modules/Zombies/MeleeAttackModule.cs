@@ -34,7 +34,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombies
 
             if (character.attackTarget != null && character.attackTarget.isAlive)
             {
-                var dist = Utils.DistSqr(character.attackTarget.GetBoundsPosition(character.GetPosition()), character.GetPosition());
+                var dist = Utils.Dist1(character.attackTarget.GetBoundsPosition(character.GetPosition()), character.GetPosition());
 
                 if (dist <= character.meleeDistance)
                 {
