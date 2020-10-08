@@ -775,7 +775,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             return null;
         }
 
-        public virtual Entity DropOnKill()
+        public virtual List<Entity> DropOnKill()
         {
             return null;
         }

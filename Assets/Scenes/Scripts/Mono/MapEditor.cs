@@ -1441,7 +1441,7 @@ namespace Assets.Scenes.Scripts.Mono
         {
             if (this.activeBuildingItem != null && this.activeBuildingItem.canBuildNearZombies) return true;
 
-            if (Gamesystem.Instance.FogOfWar.GetFogValue(pos) > 1)
+            if (Gamesystem.Instance.FogOfWar.GetFogValue(pos) == 255) // TODO nechat takto? 
             {
                 if (activeBuildingItem == null || activeBuildingItem.requiredStructures == null)
                 {

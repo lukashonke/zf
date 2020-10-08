@@ -444,7 +444,7 @@ MonoBehaviour:
   workDistance: 0.75
   reloadTrapSpeed: 2
   focus: 0
-  maximumCarry: 3
+  maximumCarry: 5
   carrySlowDown: 0.85
   harvestHitInterval: 1
   woodcuttingPolicy: 0

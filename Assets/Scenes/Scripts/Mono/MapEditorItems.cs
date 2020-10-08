@@ -170,7 +170,8 @@ namespace Assets.Scenes.Scripts.Mono
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.Instance.lampPrefab,
-                        }
+                        },
+                        buildOnGround = true
                     },
                     new BuildMenuItem
                     {
@@ -180,7 +181,8 @@ namespace Assets.Scenes.Scripts.Mono
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.Instance.cctv,
-                        }
+                        },
+                        buildOnGround = true
                     },
                     new BuildMenuItem
                     {
@@ -192,7 +194,8 @@ namespace Assets.Scenes.Scripts.Mono
                             prefab = Gamesystem.Instance.storageBox,
                             snapToTileCenter = true
                         },
-                        requiredRooms = new List<RoomType> {RoomType.Storage }
+                        requiredRooms = new List<RoomType> {RoomType.Storage },
+                        buildOnGround = true
                     },
                     new BuildMenuItem
                     {
@@ -204,7 +207,8 @@ namespace Assets.Scenes.Scripts.Mono
                             prefab = Gamesystem.Instance.largeStorageBox,
                             snapToTileCenter = true
                         },
-                        requiredRooms = new List<RoomType> {RoomType.Storage }
+                        requiredRooms = new List<RoomType> {RoomType.Storage },
+                        buildOnGround = true
                     },
                     new BuildMenuItem
                     {
@@ -216,7 +220,8 @@ namespace Assets.Scenes.Scripts.Mono
                             prefab = Gamesystem.Instance.largeCorpseStorageBox,
                             snapToTileCenter = true
                         },
-                        requiredRooms = new List<RoomType> {RoomType.ZombieStorage }
+                        requiredRooms = new List<RoomType> {RoomType.ZombieStorage },
+                        buildOnGround = true
                     },
                     new BuildMenuItem
                     {
@@ -227,7 +232,8 @@ namespace Assets.Scenes.Scripts.Mono
                         {
                             prefab = Gamesystem.Instance.largeWoodStorageBox,
                             snapToTileCenter = true
-                        }
+                        },
+                        buildOnGround = true
                     },
                 }},
                 new BuildMenuCategory { label = "Traps", items = new List<BuildMenuItem>()
@@ -271,7 +277,8 @@ namespace Assets.Scenes.Scripts.Mono
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.Instance.soldierPrefab,
-                        }
+                        },
+                        buildOnGround = true
                     },
                     new BuildMenuItem
                     {
@@ -282,7 +289,8 @@ namespace Assets.Scenes.Scripts.Mono
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.Instance.soldierCrossbowPrefab,
-                        }
+                        },
+                        buildOnGround = true
                     },
                     new BuildMenuItem
                     {
@@ -294,7 +302,8 @@ namespace Assets.Scenes.Scripts.Mono
                         {
                             prefab = Gamesystem.Instance.soldierSmgPrefab,
                             onSpawnAction = (go) => go.GetComponent<Soldier>().ChangeWeapon(SoldierHolder.SoldierWeapon.Smg)
-                        }
+                        },
+                        buildOnGround = true
                     },
                     new BuildMenuItem
                     {
@@ -306,7 +315,8 @@ namespace Assets.Scenes.Scripts.Mono
                         {
                             prefab = Gamesystem.Instance.soldierRiflePrefab,
                             onSpawnAction = (go) => go.GetComponent<Soldier>().ChangeWeapon(SoldierHolder.SoldierWeapon.Rifle)
-                        }
+                        },
+                        buildOnGround = true
                     },
                     new BuildMenuItem
                     {
@@ -317,8 +327,9 @@ namespace Assets.Scenes.Scripts.Mono
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.Instance.workerPrefab,
-                        }
-                    }
+                        },
+                        buildOnGround = true
+                    },
                 }},
                 new BuildMenuCategory { label = "Admin", items = new List<BuildMenuItem>()
                 {

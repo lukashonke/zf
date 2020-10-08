@@ -125,7 +125,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 var drop = target.DropOnKill();
                 if (drop != null)
                 {
-                    Carry(drop);
+                    foreach (var entity in drop)
+                    {
+                        if(this.carrying.Count < maximumCarry)
+                            Carry(entity);
+                    }
                 }
 
                 this.harvestTarget = null;

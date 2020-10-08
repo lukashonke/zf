@@ -46,9 +46,17 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Environment
             Destroy(this.gameObject);
         }
 
-        public override Entity DropOnKill()
+        public override List<Entity> DropOnKill()
         {
-            return Instantiate(Gamesystem.Instance.woodResource, this.GetPosition(), Quaternion.identity)?.gameObject?.GetEntity();
+            List<Entity> res = new List<Entity>();
+            const int droppedWood = 5;
+            for (int i = 0; i < droppedWood; i++)
+            {
+                res.Add(Instantiate(Gamesystem.Instance.woodResource, this.GetPosition(), Quaternion.identity)
+                    ?.gameObject?.GetEntity());
+            }
+
+            return res;
         }
     }
 }
