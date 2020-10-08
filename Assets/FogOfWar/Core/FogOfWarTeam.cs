@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Assets.Scenes.Scripts.Mono;
 using UnityEngine;
 
 namespace FoW
@@ -279,6 +280,8 @@ namespace FoW
         /// <param name="value"></param>
         public void SetFog(Bounds bounds, byte value)
         {
+            //TODO zjistit jak funguje a specialne nastavit nejak fogValuesTotal !!! 
+
             Rect rect = new Rect();
             rect.min = FogOfWarConversion.WorldToFog(bounds.min, plane, mapOffset, mapResolution, mapSize);
             rect.max = FogOfWarConversion.WorldToFog(bounds.max, plane, mapOffset, mapResolution, mapSize);
@@ -297,6 +300,25 @@ namespace FoW
                 for (int x = xmin; x < xmax; ++x)
                     _fogValuesTotal[y * mapResolution.x + x] = value;
             }
+        }
+
+        public void SetFog(Vector3 worldPos, byte value)
+        {
+            Vector2Int mappos = WorldPositionToFogPosition(worldPos);
+            mappos.x = Mathf.Clamp(mappos.x, 0, mapResolution.x - 1);
+            mappos.y = Mathf.Clamp(mappos.y, 0, mapResolution.y - 1);
+            _fogValuesTotal[mappos.y * mapResolution.x + mappos.x] = value;
+        }
+
+        public void DrawNearestFog(Vector3 worldPos)
+        {
+            var fow = Gamesystem.Instance.FogOfWar;
+            Vector2 fogworldpos = FogOfWarConversion.WorldToFogPlane(worldPos, fow.plane);
+            fogworldpos = FogOfWarConversion.SnapWorldPositionToNearestFogPixel(fow, fogworldpos);
+
+            var world = FogOfWarConversion.FogPlaneToWorld(fogworldpos.x, fogworldpos.y, worldPos.y, fow.plane);
+
+            Debug.DrawLine(worldPos, world, Color.gray, 1f);
         }
 
         /// <summary>

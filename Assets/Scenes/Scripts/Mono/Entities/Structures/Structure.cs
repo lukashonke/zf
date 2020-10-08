@@ -78,6 +78,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
                 UpdatePathfindingGraph(GetPathfindingBounds(), false);
 
                 RefreshTrapTriggers();
+
+                Gamesystem.Instance.FogOfWar.SetFog(GetPosition(), 0);
             }
         }
 
@@ -145,7 +147,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
                 DeleteMe();
             }
 
-            //Gamesystem.Instance.FogOfWar.SetFog(GetBoundsBox(), 0);
+            //Gamesystem.Instance.FogOfWar.SetFog(GetPosition(), 0);
+            //this works but might not be needed
         }
 
         public override void OnDie(Entity killer)

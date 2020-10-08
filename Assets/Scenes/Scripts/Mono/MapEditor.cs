@@ -543,6 +543,10 @@ namespace Assets.Scenes.Scripts.Mono
 
             UpdateBuildItemHovers();
 
+            /*var mousePos = Utils.GetMousePosition();
+            Debug.Log(Gamesystem.Instance.FogOfWar.GetFogValue(mousePos));
+            Gamesystem.Instance.FogOfWar.DrawNearestFog(mousePos);*/
+
             if (Gamesystem.Instance.MouseOverUi()) return;
 
             if (Input.GetKeyDown(KeyCode.Space))
@@ -1439,9 +1443,10 @@ namespace Assets.Scenes.Scripts.Mono
 
             if (Gamesystem.Instance.FogOfWar.GetFogValue(pos) > 1)
             {
-                Debug.Log(Gamesystem.Instance.FogOfWar.GetFogValue(pos));
-                //TODO picovina na fog of war kdyz je zed
-                return false;
+                if (activeBuildingItem == null || activeBuildingItem.requiredStructures == null)
+                {
+                    return false;
+                }
             }
 
             if (activeBuildingItem != null)
