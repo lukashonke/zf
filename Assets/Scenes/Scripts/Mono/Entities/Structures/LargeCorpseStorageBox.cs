@@ -103,7 +103,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             }
         }
 
-        public override List<Resource> Retrieve(GameResource resource, int ammount)
+        public override List<Resource> Retrieve(GameResource resource, int ammount, bool removeFromGlobalStorage)
         {
             return new List<Resource>();
         }

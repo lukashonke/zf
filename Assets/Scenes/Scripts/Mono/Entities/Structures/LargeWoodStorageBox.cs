@@ -59,9 +59,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             UpdatePermanentTextInfo();
         }
 
-        public override List<Resource> Retrieve(GameResource resource, int ammount)
+        public override List<Resource> Retrieve(GameResource resource, int ammount, bool removeFromGlobalStorage)
         {
-            var retValue = base.Retrieve(resource, ammount);
+            var retValue = base.Retrieve(resource, ammount, false);
 
             if (retValue != null)
             {
@@ -73,6 +73,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             }
 
             return retValue;
+        }
+
+        public override bool ResourcesStoredCountToGlobalResources()
+        {
+            return false;
         }
     }
 }

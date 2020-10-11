@@ -773,6 +773,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             return $"Soldier (Lv{level})";
         }
 
+        public override string GetInfoPanelBriefDescription()
+        {
+            return "Soldier takes care of stuff when all lines of defences fail.";
+        }
+
         public override string GetInfoPanelStatsDescription()
         {
             StringBuilder sb = new StringBuilder();

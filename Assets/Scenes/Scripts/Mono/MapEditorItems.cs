@@ -23,7 +23,7 @@ namespace Assets.Scenes.Scripts.Mono
                     new BuildMenuItem
                     {
                         label = "Wooden wall",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 1)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 2)},
                         action = Action.Buy,
                         tool = BuildTool.Line,
                         entity = new TiledBuildEntity
@@ -39,25 +39,29 @@ namespace Assets.Scenes.Scripts.Mono
                     new BuildMenuItem
                     {
                         label = "Wooden wall room",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 1)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 2)},
                         action = Action.Buy,
                         tool = BuildTool.RectWalls,
                         entity = new TiledBuildEntity
                         {
                             prefab = Gamesystem.Instance.woodenWallPrefab,
                             snapToTileCenter = true
-                        }
+                        },
+                        description = "Basic wall to guard against zombies.",
+                        additionalDescription = new List<string>() { "can be breached by zombies" },
                     },
                     new BuildMenuItem
                     {
                         label = "Wooden door",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 1)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 2)},
                         action = Action.Buy,
                         entity = new TiledBuildEntity
                         {
                             prefab = Gamesystem.Instance.woodenDoor,
                             snapToTileCenter = true
                         }
+                        ,description = "Basic wall to guard against zombies.",
+                        additionalDescription = new List<string>() { "can be breached by zombies" },
                     },
                     new BuildMenuItem
                     {
@@ -94,7 +98,9 @@ namespace Assets.Scenes.Scripts.Mono
                             roomType = RoomType.Storage,
                             placeholder = Gamesystem.Instance.roomPlaceholder,
                             deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder
-                        }
+                        },
+                        description = "Defined space for storing resources into storage boxes.",
+                        additionalDescription = new List<string>() { "only 1 can be defined" },
                     },
                     new BuildMenuItem
                     {
@@ -106,7 +112,9 @@ namespace Assets.Scenes.Scripts.Mono
                             roomType = RoomType.ZombieStorage,
                             placeholder = Gamesystem.Instance.roomPlaceholder,
                             deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder
-                        }
+                        },
+                        description = "Defined space for storing dead zombies into storage boxes.",
+                        additionalDescription = new List<string>() { "only 1 can be defined" }, 
                     }
                 }},
                 new BuildMenuCategory { label = "Decorations", items = new List<BuildMenuItem>()
@@ -121,7 +129,8 @@ namespace Assets.Scenes.Scripts.Mono
                             placeholder = Gamesystem.Instance.roomPlaceholder,
                             tile = Gamesystem.Instance.woodenFloorTile,
                             tilemap = Gamesystem.Instance.CustomFloorsTilemap
-                        }
+                        },
+                        description = "Decorative flooring.",
                     },
                     new BuildMenuItem
                     {
@@ -133,7 +142,8 @@ namespace Assets.Scenes.Scripts.Mono
                             placeholder = Gamesystem.Instance.roomPlaceholder,
                             tile = Gamesystem.Instance.sandPathFloorTile,
                             tilemap = Gamesystem.Instance.CustomFloorsTilemap
-                        }
+                        },
+                        description = "Decorative flooring.",
                     },
                     new BuildMenuItem
                     {
@@ -145,7 +155,8 @@ namespace Assets.Scenes.Scripts.Mono
                             placeholder = Gamesystem.Instance.roomPlaceholder,
                             tile = Gamesystem.Instance.stonePathFloorTile,
                             tilemap = Gamesystem.Instance.CustomFloorsTilemap
-                        }
+                        },
+                        description = "Decorative flooring.",
                     },
                     new BuildMenuItem
                     {
@@ -157,7 +168,8 @@ namespace Assets.Scenes.Scripts.Mono
                             placeholder = Gamesystem.Instance.roomPlaceholder,
                             tile = Gamesystem.Instance.concreteFloorTile,
                             tilemap = Gamesystem.Instance.CustomFloorsTilemap
-                        }
+                        },
+                        description = "Decorative flooring.",
                     },
                 }},
                 new BuildMenuCategory { label = "Objects", items = new List<BuildMenuItem>()
@@ -171,18 +183,20 @@ namespace Assets.Scenes.Scripts.Mono
                         {
                             prefab = Gamesystem.Instance.lampPrefab,
                         },
-                        buildOnGround = true
+                        buildOnGround = true,
+                        description = "Decorative lamp.",
                     },
                     new BuildMenuItem
                     {
                         label = "Battery CCTV",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200), new ItemCost(GameResource.Wood, 1)},
                         action = Action.Buy,
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.Instance.cctv,
                         },
-                        buildOnGround = true
+                        buildOnGround = true,
+                        description = "Enables vision over area. Runs on batteries so electricity is not needed.",
                     },
                     new BuildMenuItem
                     {
@@ -195,12 +209,14 @@ namespace Assets.Scenes.Scripts.Mono
                             snapToTileCenter = true
                         },
                         requiredRooms = new List<RoomType> {RoomType.Storage },
-                        buildOnGround = true
+                        buildOnGround = true,
+                        description = "Small Box for storing resources.",
+                        additionalDescription = new List<string>() { "must be built in storage room" }, 
                     },
                     new BuildMenuItem
                     {
                         label = "Large Storage Box",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 150)},
                         action = Action.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -208,7 +224,9 @@ namespace Assets.Scenes.Scripts.Mono
                             snapToTileCenter = true
                         },
                         requiredRooms = new List<RoomType> {RoomType.Storage },
-                        buildOnGround = true
+                        buildOnGround = true,
+                        description = "Large Box for storing resources.",
+                        additionalDescription = new List<string>() { "must be built in storage room" }, 
                     },
                     new BuildMenuItem
                     {
@@ -221,7 +239,9 @@ namespace Assets.Scenes.Scripts.Mono
                             snapToTileCenter = true
                         },
                         requiredRooms = new List<RoomType> {RoomType.ZombieStorage },
-                        buildOnGround = true
+                        buildOnGround = true,
+                        description = "Large Box for storing dead zombies.",
+                        additionalDescription = new List<string>() { "must be built in zombie morgue" }, 
                     },
                     new BuildMenuItem
                     {
@@ -233,7 +253,8 @@ namespace Assets.Scenes.Scripts.Mono
                             prefab = Gamesystem.Instance.largeWoodStorageBox,
                             snapToTileCenter = true
                         },
-                        buildOnGround = true
+                        buildOnGround = true,
+                        description = "Place where your woodcutters put wood before it gets transported to the central storage room.",
                     },
                 }},
                 new BuildMenuCategory { label = "Traps", items = new List<BuildMenuItem>()
@@ -241,7 +262,7 @@ namespace Assets.Scenes.Scripts.Mono
                     new BuildMenuItem
                     {
                         label = "Arrow trap",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 2000)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 20)},
                         action = Action.Buy,
                         entity = new SpawnBuildEntity
                         {
@@ -250,20 +271,22 @@ namespace Assets.Scenes.Scripts.Mono
                         },
                         iconPath = "Sprites/Traps/CrossbowTrap/crossbow",
                         materialPath = "Materials/Trap2Material",
+                        requiredStructures = new List<Type>() { typeof(WoodenWall) },
                         description = new ArrowTrap().GetInfoPanelBriefDescription(),
-                        requiredStructures = new List<Type>() { typeof(WoodenWall) }
+                        additionalDescription = new List<string>() { "every shot consumes arrows" }, 
                     },
                     new BuildMenuItem
                     {
                         label = "Zombie bait",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 20)},
                         action = Action.Buy,
                         entity = new SpawnBuildEntity
                         {
                             prefab = Gamesystem.Instance.zombieBaitPrefab,
                             snapToTileCenter = true
                         },
-                        buildOnGround = true
+                        buildOnGround = true,
+                        description = new ZombieBait().GetInfoPanelBriefDescription(),
                     },
                 }},
                 new BuildMenuCategory { label = "Soldiers", items = new List<BuildMenuItem>()
@@ -278,7 +301,9 @@ namespace Assets.Scenes.Scripts.Mono
                         {
                             prefab = Gamesystem.Instance.soldierPrefab,
                         },
-                        buildOnGround = true
+                        buildOnGround = true,
+                        description = "Basic soldier wielding a 9mm handgun.",
+                        additionalDescription = new List<string>() { "wage is paid every day", "consumes pistol ammo per shooting", "wields a knife" }, 
                     },
                     new BuildMenuItem
                     {
@@ -290,7 +315,9 @@ namespace Assets.Scenes.Scripts.Mono
                         {
                             prefab = Gamesystem.Instance.soldierCrossbowPrefab,
                         },
-                        buildOnGround = true
+                        buildOnGround = true,
+                        description = "Basic soldier wielding a crossbow. Excellent at taking down single zombies silently.",
+                        additionalDescription = new List<string>() { "wage is paid every day", "consumes arrow per shooting", "wields a knife" }, 
                     },
                     new BuildMenuItem
                     {
@@ -303,7 +330,9 @@ namespace Assets.Scenes.Scripts.Mono
                             prefab = Gamesystem.Instance.soldierSmgPrefab,
                             onSpawnAction = (go) => go.GetComponent<Soldier>().ChangeWeapon(SoldierHolder.SoldierWeapon.Smg)
                         },
-                        buildOnGround = true
+                        buildOnGround = true,
+                        description = "Basic soldier wielding a machine gun. Excellent at taking down groups of zombies from close distance.",
+                        additionalDescription = new List<string>() { "wage is paid every day", "consumes pistol ammo per shooting", "wields a knife" }, 
                     },
                     new BuildMenuItem
                     {
@@ -316,7 +345,9 @@ namespace Assets.Scenes.Scripts.Mono
                             prefab = Gamesystem.Instance.soldierRiflePrefab,
                             onSpawnAction = (go) => go.GetComponent<Soldier>().ChangeWeapon(SoldierHolder.SoldierWeapon.Rifle)
                         },
-                        buildOnGround = true
+                        buildOnGround = true,
+                        description = "Basic soldier wielding a rifle. Excellent at taking down groups of zombies from medium to long distance.",
+                        additionalDescription = new List<string>() { "wage is paid every day", "consumes rifle ammo per shooting", "wields a knife" }, 
                     },
                     new BuildMenuItem
                     {
@@ -328,7 +359,9 @@ namespace Assets.Scenes.Scripts.Mono
                         {
                             prefab = Gamesystem.Instance.workerPrefab,
                         },
-                        buildOnGround = true
+                        buildOnGround = true,
+                        description = "Basic worker that will do all that chores around the base, such as transporting resources, dead bodies, mining or crafting in workshop.",
+                        additionalDescription = new List<string>() { "can have different roles", "wields a knife" }, 
                     },
                 }},
                 new BuildMenuCategory { label = "Admin", items = new List<BuildMenuItem>()

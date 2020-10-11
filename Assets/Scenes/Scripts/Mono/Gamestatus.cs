@@ -334,7 +334,7 @@ namespace Assets.Scenes.Scripts.Mono
             if (resource == GameResource.Money) return;
 
             int toRemove = price;
-            foreach (var storage in GameobjectSelector.Instance.storages)
+            foreach (var storage in GameobjectSelector.Instance.storages.Where(r => r.ResourcesStoredCountToGlobalResources()))
             {
                 toRemove -= storage.RemoveResourceFromStorage(resource, price);
                 if (toRemove <= 0) break;
@@ -344,7 +344,7 @@ namespace Assets.Scenes.Scripts.Mono
         private void RemoveFromStorageBoxes(ZombieClass zombieClass, ZombieCorpseDamage corpse, int count)
         {
             int toRemove = count;
-            foreach (var storage in GameobjectSelector.Instance.storages)
+            foreach (var storage in GameobjectSelector.Instance.storages.Where(r => r.ResourcesStoredCountToGlobalResources()))
             {
                 toRemove -= storage.RemoveZombieCorpseFromStorage(zombieClass, corpse, count);
                 if (toRemove <= 0) break;
@@ -359,7 +359,7 @@ namespace Assets.Scenes.Scripts.Mono
             if (resource == GameResource.Money) return 0;
 
             int toAdd = ammount;
-            foreach (var storage in GameobjectSelector.Instance.storages)
+            foreach (var storage in GameobjectSelector.Instance.storages.Where(r => r.ResourcesStoredCountToGlobalResources()))
             {
                 toAdd -= storage.AddResourceToStorage(resource, ammount);
                 if (toAdd <= 0) break;
@@ -628,7 +628,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         private void BuyResourceForMoney(int ammount, GameResource resource)
         {
-            if (GameobjectSelector.Instance.storages.Count == 0)
+            if (!GameobjectSelector.Instance.storages.Any(r => r.ResourcesStoredCountToGlobalResources()))
             {
                 Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("You have no storage room", false);
                 return;

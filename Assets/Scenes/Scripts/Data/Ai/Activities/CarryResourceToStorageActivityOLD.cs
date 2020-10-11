@@ -168,7 +168,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
 
                     foreach (var kp in storageFromSource.resources.ToList())
                     {
-                        var retrieved = storageFromSource.Retrieve(kp.Key, Math.Min(toTake, kp.Value));
+                        var retrieved = storageFromSource.Retrieve(kp.Key, Math.Min(toTake, kp.Value), true);
 
                         if (retrieved != null)
                         {

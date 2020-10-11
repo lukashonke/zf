@@ -99,5 +99,15 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         {
             GameobjectSelector.Instance.RemoveGenericObject(this);
         }
+
+        public override string GetInfoPanelTitle()
+        {
+            return $"Zombie Bait";
+        }
+
+        public override string GetInfoPanelBriefDescription()
+        {
+            return "Special object which attracts zombies to attack it.";
+        }
     }
 }

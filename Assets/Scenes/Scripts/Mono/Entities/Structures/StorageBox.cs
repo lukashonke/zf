@@ -159,7 +159,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             return 0;
         }
 
-        public virtual List<Resource> Retrieve(GameResource resource, int ammount)
+        public virtual List<Resource> Retrieve(GameResource resource, int ammount, bool removeFromGlobalStorage)
         {
             if (!resources.ContainsKey(resource)) return new List<Resource>();
 
@@ -170,9 +170,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             else
             {
                 return new List<Resource>();
-            } 
+            }
 
-            Gamesystem.Instance.Status.RemoveResource(ammount, resource);
+            if (removeFromGlobalStorage)
+            {
+                Gamesystem.Instance.Status.RemoveResource(ammount, resource);
+            }
+
 
             List<Resource> retValue = new List<Resource>();
 
@@ -256,6 +260,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
         {
             base.UnregisterObject();
             GameobjectSelector.Instance.storages.Remove(this);
+        }
+
+        public virtual bool ResourcesStoredCountToGlobalResources()
+        {
+            return true;
         }
     }
 
