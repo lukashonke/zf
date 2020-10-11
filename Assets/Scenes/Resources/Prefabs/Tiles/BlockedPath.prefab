@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2602225404878774959}
   - component: {fileID: 355623309711148828}
+  - component: {fileID: 7160628099157522281}
+  - component: {fileID: 4227886215241438859}
   m_Layer: 0
   m_Name: BlockedPath
   m_TagString: Untagged
@@ -46,6 +48,7 @@ SpriteRenderer:
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -81,3 +84,54 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!61 &7160628099157522281
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7909237941860941475}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.97656244, y: 0.97656244}
+    newSize: {x: 7.8124995, y: 7.8124995}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 0.97656244, y: 0.97656244}
+  m_EdgeRadius: 0
+--- !u!114 &4227886215241438859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7909237941860941475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af1299cf87349254c969c3b41476291c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prefabId: 24
+  fowVisible: 0
+  team: 0
+  hp: 0
+  maxHp: 0
+  corpseHp: 50
+  isAlive: 0
+  size: 1
+  isPlaceholder: 0
+  isRegistered: 0
+  carriedBy: {fileID: 0}
+  carriedById: 0
+  tile: {fileID: 0}

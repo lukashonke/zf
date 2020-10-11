@@ -102,6 +102,7 @@ GameObject:
   - component: {fileID: 5660358582250578610}
   - component: {fileID: 8043856239225597092}
   - component: {fileID: 4676532351127611973}
+  - component: {fileID: 4868500599747308354}
   m_Layer: 11
   m_Name: SoldierShotgun
   m_TagString: Untagged
@@ -269,13 +270,15 @@ MonoBehaviour:
   isPausingActivities: 0
   muzzle: {fileID: 3712731638593126599}
   shootEffect: {fileID: 3712731638608501159}
-  shootInterval: 3
-  reloadDuration: 5
+  aggressionReduceInterval: 3
   aiUpdateInterval: 0.5
   visibilityRange: 15
   rotateBeforeFiring: 0
-  aggressionReduceInterval: 3
+  aimingMovementSpeedPenalty: 0.8
   meleeAttackInterval: 5
+  shootInterval: 3
+  fullAutoShootInterval: 0.2
+  reloadDuration: 5
   magazineCapacity: 10
   magazineAmmo: 10
   ammoType: 4
@@ -284,14 +287,13 @@ MonoBehaviour:
   maxShootDistance: 10
   maxAngleToShoot: 4
   isHoldingFire: 0
-  ammoRoundPrice: 1
   projectile: {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
   focus: 0
   currentWeapon: 0
   hasGuardTarget: 0
   guardTarget: {x: 0, y: 0, z: 0}
-  shootEmitNoiseDistance: 150
-  aimDifficultyCurve:
+  shootEmitNoiseIntensity: 150
+  aimingDurationCurve:
     serializedVersion: 2
     m_Curve: []
     m_PreInfinity: 2
@@ -309,27 +311,29 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  burstFireAimReductionPerRange:
+  fullAutoAimEffectivityReductionPerRange:
     serializedVersion: 2
     m_Curve: []
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  aimStrengthPerSecond: 250
-  critRatePerSecond: 225
-  maxAimStrength: 800
-  maxCritRate: 800
+  fullAutoCritRateEffectivityReductionPerRange:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   minAccuracy: 50
   minCritRate: 10
+  minAimingDuration: 0.1
   forcedFireMode: 3
   currentFireMode: 0
   semiautoFireRounds: 3
-  semiautoRoundReduceAimEffectivity: 100
+  burstFireReduceChancePerNextShot: 100
   distanceToSwapBurstFire: -1
   distanceToSwapFullAuto: -1
   canFullAutoFire: 0
   canBurstFire: 0
-  aimingMovementSpeedPenalty: 0.8
 --- !u!114 &7742578782498104350
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -355,7 +359,7 @@ MonoBehaviour:
       m_Bits: 4294967295
     useGraphRaycasting: 0
   traversableTags: -1
-  tagPenalties: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  tagPenalties: 00000000000000000000000040420f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1
 --- !u!95 &7742578782498104343
@@ -501,7 +505,7 @@ MonoBehaviour:
   useRaycasting: 1
   mask:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 33024
   thickRaycast: 1
   thickRaycastRadius: 0.5
   use2DPhysics: 1
@@ -520,6 +524,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &4868500599747308354
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7742578782498104342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b130f358dcb26548b2ff0923d496dc6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  team: 0
+  brightness: 1
+  shapeType: 0
+  absoluteOffset: 0
+  offset: {x: 0, y: 3}
+  boxSize: {x: 5, y: 5}
+  circleRadius: 8
+  innerRadius: 1
+  angle: 180
+  texture: {fileID: 0}
+  rotateToForward: 1
+  lineOfSightMask:
+    serializedVersion: 2
+    m_Bits: 768
+  lineOfSightRaycastCount: 100
+  lineOfSightPenetration: 0
+  multithreading: 1
+  cellBased: 0
+  snapToPixelCenter: 0
 --- !u!1001 &1163685281340020013
 PrefabInstance:
   m_ObjectHideFlags: 0

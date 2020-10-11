@@ -43,6 +43,15 @@ namespace Assets.Scenes.Scripts.Util
             return Physics2D.OverlapCircleAll(pos, radius);
         }
 
+        public static Collider2D[] GetObjectsAtSquare(Vector3 pos, float sizeX, float sizeY)
+        {
+            float halfX = sizeX / 2f;
+            float halfY = sizeY / 2f;
+
+            Debug.DrawLine(new Vector2(pos.x, pos.y), new Vector2(pos.x + sizeX, pos.y + sizeY), Color.red, 2f);
+            return Physics2D.OverlapAreaAll(new Vector2(pos.x, pos.y), new Vector2(pos.x + sizeX, pos.y + sizeY));
+        }
+
         public static Collider2D GetFirstObjectAtPosition(Vector3 pos, float radius)
         {
             return Physics2D.OverlapCircle(pos, radius);

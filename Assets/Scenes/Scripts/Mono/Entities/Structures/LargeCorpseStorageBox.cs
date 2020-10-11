@@ -110,7 +110,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 
         public override int GetTakenCapacity()
         {
-            return storedZombies.Select(s => s.Value).Sum();
+            return storedZombies.Select(s => s.Value * 100).Sum();
         }
     }
 }

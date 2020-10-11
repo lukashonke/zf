@@ -1426,6 +1426,8 @@ namespace Assets.Scenes.Scripts.Mono
         {
             CloseActiveMenu(false);
 
+            Gamesystem.Instance.GameobjectSelector.ClearSelected();
+
             this.activeBuildingCategory = category;
             this.activeBuildingItem = menuItem;
 

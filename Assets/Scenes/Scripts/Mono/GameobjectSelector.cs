@@ -230,6 +230,12 @@ namespace Assets.Scenes.Scripts.Mono
      
         public void Update()
         {
+            var cellPos = Gamesystem.Instance.StructuresTilemap.WorldToCell(Utils.GetMousePosition());
+            //var tilePos = Gamesystem.Instance.StructuresTilemap.CellToWorld(cellPos);
+            Utils.GetObjectsAtSquare(cellPos, 1f, 1f);
+
+            Debug.DrawLine(cellPos, Utils.GetMousePosition(), Color.blue, 2f);
+
             if (Gamesystem.Instance.MouseOverUi() && !redrawSelected)
             {
                 return;
@@ -238,6 +244,11 @@ namespace Assets.Scenes.Scripts.Mono
             if (Gamesystem.Instance.MapEditor.IsEnabled())
             {
                 return;
+            }
+
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                ClearSelected();
             }
 
             if (Input.GetMouseButtonDown(0))
@@ -347,6 +358,8 @@ namespace Assets.Scenes.Scripts.Mono
                 }
             }
         }
+
+
 
         /// <summary>
         /// Add or remove a Selectable from our selection

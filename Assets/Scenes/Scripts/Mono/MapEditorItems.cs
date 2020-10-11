@@ -189,7 +189,7 @@ namespace Assets.Scenes.Scripts.Mono
                     new BuildMenuItem
                     {
                         label = "Battery CCTV",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200), new ItemCost(GameResource.Wood, 1)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200), new ItemCost(GameResource.Wood, 5)},
                         action = Action.Buy,
                         entity = new SpawnBuildEntity()
                         {

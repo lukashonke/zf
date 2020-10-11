@@ -88,14 +88,17 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public int meleeCriticalHitChance = 100;
         [JsonProperty] public float meleeCriticalDamageMultiplier = 10;
 
-        [JsonProperty][HideInInspector] public float currentMovementSpeedMultiplier = 1f;
+        [JsonProperty] public float currentMovementSpeedMultiplier = 1f;
         [JsonProperty][HideInInspector] public float currentMovementBoost = 0f;
+        [JsonProperty] public Dictionary<long, float> movementSpeedMultipliers = new Dictionary<long, float>();
 
         [JsonProperty] public int projectileCollideWithDeadBodyAndStopChance = 20;
         [JsonProperty] public int projectileColliderWithDeadBodyAndAlterDamageChance = 100;
         [JsonProperty] public float projectileCollideWithDeadBodyAlterMul = 0.8f;
 
         [JsonProperty][HideInInspector] public List<Upgrade> upgrades = new List<Upgrade>();
+
+        [JsonProperty] public long blockedPathLinkedWithEntityId;
 
         #endregion
 
@@ -958,28 +961,30 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             if (!CanRegisterDeadBody()) return;
 
-            var node = AstarPath.active.GetNearest(GetPosition());
+            /*var node = AstarPath.active.GetNearest(GetPosition());
             var gridNode = (GridNode) node.node;
 
             int prevCount = gridNode.deadBodyCount;
 
-            gridNode.AddDeadBody(GetSavedEntityId());
+            gridNode.AddDeadBody(GetSavedEntityId());*/
 
-            Gamesystem.Instance.RegisterDeadBody(gridNode, node.position, prevCount, gridNode.deadBodyCount, true);
+            //Gamesystem.Instance.RegisterDeadBody(gridNode, node.position, prevCount, gridNode.deadBodyCount, true);
+            Gamesystem.Instance.RefreshDeadBodyPile(GetPosition());
         }
 
         public virtual void UnregisterDeadBody()
         {
             if (!CanRegisterDeadBody()) return;
 
-            var node = AstarPath.active.GetNearest(GetPosition());
+            /*var node = AstarPath.active.GetNearest(GetPosition());
             var gridNode = (GridNode) node.node;
 
             int prevCount = gridNode.deadBodyCount;
 
-            gridNode.RemoveDeadBody(GetSavedEntityId());
+            gridNode.RemoveDeadBody(GetSavedEntityId());*/
 
-            Gamesystem.Instance.RegisterDeadBody(gridNode, node.position, prevCount, gridNode.deadBodyCount, false);
+            //Gamesystem.Instance.RegisterDeadBody(gridNode, node.position, prevCount, gridNode.deadBodyCount, false);
+            Gamesystem.Instance.RefreshDeadBodyPile(GetPosition());
         }
 
         public override Seeker GetSeeker()

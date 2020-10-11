@@ -10,10 +10,12 @@ using Assets.Scenes.Scripts.Data.Ai.Orchestrator;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
+using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using Assets.Scenes.Scripts.Mono.Levels;
 using Assets.Scenes.Scripts.Mono.Movement.ZP;
 using Assets.Scenes.Scripts.Mono.Rooms;
+using Assets.Scenes.Scripts.Util;
 using FoW;
 using Pathfinding;
 using TMPro;
@@ -121,6 +123,9 @@ namespace Assets.Scenes.Scripts.Mono
 
         public Queue<QueueJob> JobQueue = new Queue<QueueJob>();
 
+        private Dictionary<Vector3Int, BlockedPath> pathBlockedPrefabs = new Dictionary<Vector3Int, BlockedPath>();
+        public int maxDeadBodyCountBeforePathBlocked = 3;
+
         public void OnEnable()
         {
             Instance = this;
@@ -156,7 +161,7 @@ namespace Assets.Scenes.Scripts.Mono
                 zombiePrefab, soldierPrefab, workerPrefab, 
                 zombieBaitPrefab, possessedPrefab, woodenDoor, treePrefab, lampPrefab,
                 shootingTargetPrefab, ammoBox, infectedPrefab, infectedRunnerPrefab, infectedArmoredPrefab, storageBox, largeStorageBox, largeWoodStorageBox, largeCorpseStorageBox,
-                woodResource, cctv
+                woodResource, cctv, blockedPathPrefab
             };
 
             prefabsById = new Dictionary<int, GameObject>();
@@ -457,41 +462,80 @@ namespace Assets.Scenes.Scripts.Mono
             toKeepRoom.UpdateRoomCenter();
         }
 
-        private Dictionary<GridNode, GameObject> pathBlockedPrefabs = new Dictionary<GridNode, GameObject>();
-
-        public class DeadBodyPile
+        public BlockedPath GetPathBlock(Collider2D[] objects)
         {
-            //TODO
-        }
-
-        public void RegisterDeadBody(GridNode node, Vector3 position, int prevCount, int newCount, bool register)
-        {
-            if (prevCount <= GridNode.maxDeadBodyCount && newCount > GridNode.maxDeadBodyCount)
+            foreach (var o in objects)
             {
-                if (!pathBlockedPrefabs.TryGetValue(node, out var nodeGo))
+                var entity = o.gameObject.GetEntity();
+
+                if (entity is BlockedPath path)
                 {
-                    var go = CreateObject(blockedPathPrefab, position, Quaternion.identity, true);
-                    pathBlockedPrefabs.Add(node, go);
+                    return path;
                 }
             }
-            else if(prevCount > GridNode.maxDeadBodyCount && newCount <= GridNode.maxDeadBodyCount)
+
+            return null;
+        }
+
+        public List<Character> CountDeadBodies(Collider2D[] objects, bool uncarried, BlockedPath path)
+        {
+            List<Character> dead = new List<Character>();
+            foreach (var o in objects)
             {
-                if (pathBlockedPrefabs.TryGetValue(node, out var nodeGo))
+                var entity = o.gameObject.GetEntity();
+
+                if (entity != null && entity is Character character)
                 {
-                    pathBlockedPrefabs.Remove(node);
-                    Destroy(nodeGo);
+                    if (!character.isAlive && (!uncarried || character.carriedBy == null) && (path == null || character.blockedPathLinkedWithEntityId == 0 || character.blockedPathLinkedWithEntityId == path.GetSavedEntityId()))
+                    {
+                        dead.Add(character);
+                    }
                 }
-                // remove
+            }
+
+            return dead;
+        }
+
+        public void RefreshDeadBodyPile(Vector3 position)
+        {
+            var cellPos = StructuresTilemap.WorldToCell(position);
+            var tilePos = StructuresTilemap.CellToWorld(cellPos);
+
+            Collider2D[] objectsAtTile = Utils.GetObjectsAtSquare(tilePos, 1f, 1f);
+
+            var existingPathblock = GetPathBlock(objectsAtTile);
+            var deadBodies = CountDeadBodies(objectsAtTile, true, existingPathblock);
+
+            if (deadBodies.Any())
+            {
+                if (existingPathblock == null)
+                {
+                    var go = CreateObject(blockedPathPrefab, new Vector3(tilePos.x + .5f, tilePos.y + .5f), Quaternion.identity, true);
+                    ((BlockedPath)go.GetEntity()).SetCorpses(deadBodies);
+                    pathBlockedPrefabs.Add(cellPos, (BlockedPath) go.GetEntity());
+                }
+                else
+                {
+                    existingPathblock.SetCorpses(deadBodies);
+                }
+            }
+            else
+            {
+                if (existingPathblock != null)
+                {
+                    existingPathblock.DeleteMe();
+                    pathBlockedPrefabs.Remove(cellPos);
+                }
             }
         }
 
         public void RemovePathfindingDeadBodyMarks()
         {
-            foreach (KeyValuePair<GridNode, GameObject> pair in pathBlockedPrefabs)
+            foreach (var pair in pathBlockedPrefabs)
             {
                 if(pair.Value != null)
                 {
-                    Destroy(pair.Value);
+                    pair.Value.DeleteMe();
                 }
             }
 
@@ -556,6 +600,7 @@ namespace Assets.Scenes.Scripts.Mono
         LargeWoodStorageBox = 21,
         LargeCorpseStorageBox = 22,
 
-        Cctv = 23
+        Cctv = 23,
+        BlockedPath = 24
     }
 }
