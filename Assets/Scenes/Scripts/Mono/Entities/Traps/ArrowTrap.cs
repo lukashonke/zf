@@ -24,7 +24,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public class ArrowTrap : Trap, ICanFire
     {
-        protected StatusbarData aimBar;
         protected StatusbarData reloadBar;
 
         [JsonProperty]public float updateInterval = 0.5f;
@@ -116,20 +115,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
                 {
                     Fire(Vector3.zero);
                 }
-
-
-                //isAlive && ammo > 0 && Time.time > nextFireTime;
-
-                //reloadBar.maxValue = (int) (reloadDuration*1000); // as milliseconds
-                //reloadBar.value = 0;
-            }
-            else
-            {
-                if (aimBar.shown)
-                {
-                    aimBar.show = false;
-                    statusbar.Recalculate(aimBar);
-                }
             }
         }
 
@@ -144,7 +129,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
             if (statusbar != null)
             {
-                aimBar = statusbar.LoadBar(StatusbarTypes.Aimbar, false);
                 reloadBar = statusbar.LoadBar(StatusbarTypes.Reloadbar, false);
             }
         }
@@ -159,11 +143,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
                     ammo--;
                 }
             }
-
-            /*aimBar.show = true;
-            aimBar.maxValue = (int) (fireInterval*1000);
-            aimBar.value = 0;
-            statusbar.Recalculate(aimBar);*/
 
             nextFireTime = Time.time + fireInterval;
         }

@@ -14,7 +14,7 @@ namespace Assets.Scenes.Scripts.Data.Upgrades.ArrowTraps
 
         public override string GetDescription()
         {
-            return "critical hit chance increased from 10% to 20%";
+            return "critical chance increased from 10% to 20%";
         }
 
         public override void Apply(Character ch)
