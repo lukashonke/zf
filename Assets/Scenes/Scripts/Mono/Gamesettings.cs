@@ -211,7 +211,7 @@ namespace Assets.Scenes.Scripts.Mono
             worker.aggressionReduceInterval = s.worker.aggressionReduceInterval;
             worker.meleeAttackInterval = s.worker.meleeAttackInterval;
             worker.workDistance = s.worker.workDistance;
-            worker.reloadTrapSpeed = s.worker.reloadTrapSpeed;
+            worker.reloadTrapSpeedMul = s.worker.reloadTrapSpeed;
 
             PrefabUtility.SaveAsPrefabAsset(go, path);
             PrefabUtility.UnloadPrefabContents(go);

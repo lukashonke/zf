@@ -305,13 +305,20 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
 
             Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "reloading", 1f);
 
-            yield return new WaitForSeconds(worker.reloadTrapSpeed);
+            trap.StartReloading(trap.reloadTrapSpeed * worker.reloadTrapSpeedMul);
+
+            yield return new WaitForSeconds(trap.reloadTrapSpeed * worker.reloadTrapSpeedMul);
 
             if (CanUpdate(worker) && !CanTerminate(worker))
             {
                 if (Utils.Dist1(worker.GetPosition(), trap.GetBoundsPosition(worker.GetPosition())) < worker.workDistance)
                 {
+                    trap.StopReloading();
                     trap.Reload(true);
+                }
+                else
+                {
+                    trap.StopReloading();
                 }
             }
 

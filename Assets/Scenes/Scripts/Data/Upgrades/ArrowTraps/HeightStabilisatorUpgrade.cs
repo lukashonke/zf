@@ -9,12 +9,12 @@ namespace Assets.Scenes.Scripts.Data.Upgrades.ArrowTraps
     {
         public override string GetName()
         {
-            return "Increases critical hit chance to 20%";
+            return "Height Calibration";
         }
 
         public override string GetDescription()
         {
-            return "10 shots before needing to reload.";
+            return "critical hit chance increased from 10% to 20%";
         }
 
         public override void Apply(Character ch)

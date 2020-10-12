@@ -230,11 +230,11 @@ namespace Assets.Scenes.Scripts.Mono
      
         public void Update()
         {
-            var cellPos = Gamesystem.Instance.StructuresTilemap.WorldToCell(Utils.GetMousePosition());
+            /*var cellPos = Gamesystem.Instance.StructuresTilemap.WorldToCell(Utils.GetMousePosition());
             //var tilePos = Gamesystem.Instance.StructuresTilemap.CellToWorld(cellPos);
             Utils.GetObjectsAtSquare(cellPos, 1f, 1f);
 
-            Debug.DrawLine(cellPos, Utils.GetMousePosition(), Color.blue, 2f);
+            Debug.DrawLine(cellPos, Utils.GetMousePosition(), Color.blue, 2f);*/
 
             if (Gamesystem.Instance.MouseOverUi() && !redrawSelected)
             {

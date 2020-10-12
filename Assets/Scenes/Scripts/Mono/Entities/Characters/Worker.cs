@@ -62,7 +62,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public float meleeAttackInterval = 5f;
 
         [JsonProperty] public float workDistance = 0.75f;
-        [JsonProperty] public float reloadTrapSpeed = 2f;
+        [JsonProperty] public float reloadTrapSpeedMul = 1f;
 
         [JsonProperty] public WorkerFocus focus = WorkerFocus.None;
         [JsonProperty] public int maximumCarry = 3;

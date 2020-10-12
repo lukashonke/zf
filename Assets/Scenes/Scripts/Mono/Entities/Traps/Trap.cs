@@ -23,6 +23,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
     {
         protected TriggerParent triggerParent;
 
+        [JsonProperty] public float reloadTrapSpeed = 2f;
+
         protected bool parentInitialized = false;
 
         [ES3NonSerializable][JsonIgnore] public List<Character> assignedWorkers = new List<Character>();
@@ -31,6 +33,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
         public float triggerAutoResetInterval = .75f;
         public float nextTriggerResetTime = 0f;
+
+        public bool isReloading = false;
 
         public Trap()
         {
@@ -62,9 +66,19 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             return false;
         }
 
+        public virtual void StartReloading(float workerReloadTrapSpeedMul)
+        {
+            isReloading = true;
+        }
+
+        public virtual void StopReloading()
+        {
+            isReloading = false;
+        }
+
         public virtual void Reload(bool sendMsg)
         {
-
+            isReloading = false;
         }
 
         public virtual void Refresh()

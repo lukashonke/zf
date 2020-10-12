@@ -4,23 +4,23 @@ using Assets.Scenes.Scripts.Mono.Entities.Characters;
 
 namespace Assets.Scenes.Scripts.Data.Upgrades.ArrowTraps
 {
-    public class AmmoUpgrade : Upgrade
+    public class AmmoMagazineUpgrade : Upgrade
     {
         public override string GetName()
         {
-            return "Add ammo magazine";
+            return "Ammo Magazine";
         }
 
         public override string GetDescription()
         {
-            return "3 shots before needing to reload.";
+            return "5 shots before needing to reload";
         }
 
         public override void Apply(Character ch)
         {
             var trap = (Mono.Entities.Traps.ArrowTrap) ch;
 
-            trap.maxAmmo = 3; // store previous val
+            trap.maxAmmo = 5; // store previous val
         }
 
         public override void Revert(Character ch)
@@ -30,7 +30,7 @@ namespace Assets.Scenes.Scripts.Data.Upgrades.ArrowTraps
 
         public override Upgrade Clone()
         {
-            return new AmmoUpgrade();
+            return new AmmoMagazineUpgrade();
         }
 
         public override ItemCost[] GetResourceCost()

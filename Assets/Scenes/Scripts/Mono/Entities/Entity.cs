@@ -291,7 +291,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             return Utils.GetHeading(this.transform);
         }
 
-        public Vector3 GetForwardVector(int angle)
+        public Vector3 GetForwardVector(float angle)
         {
             if (angle == 0)
                 return GetForwardVector();

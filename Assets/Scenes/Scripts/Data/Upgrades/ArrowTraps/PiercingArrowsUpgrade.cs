@@ -5,6 +5,7 @@ using Assets.Scenes.Scripts.Mono.Entities.Characters;
 
 namespace Assets.Scenes.Scripts.Data.Upgrades.ArrowTraps
 {
+    [Obsolete]
     public class PiercingArrowsUpgrade : Upgrade
     {
         public override string GetName()

@@ -5,23 +5,23 @@ using Assets.Scenes.Scripts.Mono.Entities.Characters;
 
 namespace Assets.Scenes.Scripts.Data.Upgrades.ArrowTraps
 {
-    public class LargeAmmoUpgrade : Upgrade
+    public class LargeAmmoMagazineUpgrade : Upgrade
     {
         public override string GetName()
         {
-            return "Add large ammo magazine";
+            return "Large ammo magazine";
         }
 
         public override string GetDescription()
         {
-            return "10 shots before needing to reload.";
+            return "20 shots before needing to reload.";
         }
 
         public override void Apply(Character ch)
         {
             var trap = (Mono.Entities.Traps.ArrowTrap) ch;
 
-            trap.maxAmmo = 10; // store previous val
+            trap.maxAmmo = 20; // store previous val
         }
 
         public override void Revert(Character ch)
@@ -31,7 +31,7 @@ namespace Assets.Scenes.Scripts.Data.Upgrades.ArrowTraps
 
         public override Upgrade Clone()
         {
-            return new LargeAmmoUpgrade();
+            return new LargeAmmoMagazineUpgrade();
         }
 
         public override ItemCost[] GetResourceCost()
@@ -41,7 +41,7 @@ namespace Assets.Scenes.Scripts.Data.Upgrades.ArrowTraps
 
         public override Type[] GetConditionUpgrades()
         {
-            return new[] {typeof(AmmoUpgrade)};
+            return new[] {typeof(AmmoMagazineUpgrade)};
         }
     }
 }

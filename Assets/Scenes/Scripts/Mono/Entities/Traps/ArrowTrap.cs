@@ -24,12 +24,17 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public class ArrowTrap : Trap, ICanFire
     {
+        protected StatusbarData aimBar;
+        protected StatusbarData reloadBar;
+
         [JsonProperty]public float updateInterval = 0.5f;
         [JsonProperty]public float fireInterval = 1f;
-        [JsonProperty]public int fireSpreadDegrees = 1;
+        [JsonProperty]public float fireSpreadDegrees = 1;
 
         [JsonProperty]public int maxAmmo = 1;
         [JsonProperty]public int ammo;
+
+        [JsonProperty]public int arrowsShot = 1;
 
         [JsonProperty] public int ammoRoundPrice = 1;
 
@@ -58,12 +63,23 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         {
             Ai = new BaseAi(this, 0f);
             Ai.Modules = new List<AiModule>();
-            Ai.Modules.Add(new FireInIntervalModule(updateInterval));
-            Ai.Modules.Add(new TriggerResetModule(updateInterval));
+            //Ai.Modules.Add(new FireInIntervalModule(updateInterval));
+            //Ai.Modules.Add(new TriggerResetModule(updateInterval));
+        }
+
+        public override void StartReloading(float workerReloadTrapSpeedMul)
+        {
+            base.StartReloading(workerReloadTrapSpeedMul);
+
+            reloadBar.show = true;
+            reloadBar.maxValue = (int) (workerReloadTrapSpeedMul * 1000);
+            reloadBar.value = 0;
         }
 
         public override void Reload(bool sendMsg)
         {
+            base.Reload(sendMsg);
+
             var boughtRounds = Gamesystem.Instance.Status.BuyAmmo(GameResource.Arrow, maxAmmo, out int price);
 
             if (boughtRounds > 0)
@@ -78,17 +94,81 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             }
         }
 
+        public override void Update()
+        {
+            base.Update();
+
+            if (isReloading)
+            {
+                reloadBar.value += (int) (Time.deltaTime * 1000);
+
+                statusbar.Recalculate(reloadBar);
+            }
+            else if (reloadBar.shown)
+            {
+                reloadBar.show = false;
+                statusbar.Recalculate(reloadBar);
+            }
+
+            if (IsTriggered && isAlive)
+            {
+                if (CanFire(Vector3.zero))
+                {
+                    Fire(Vector3.zero);
+                }
+
+
+                //isAlive && ammo > 0 && Time.time > nextFireTime;
+
+                //reloadBar.maxValue = (int) (reloadDuration*1000); // as milliseconds
+                //reloadBar.value = 0;
+            }
+            else
+            {
+                if (aimBar.shown)
+                {
+                    aimBar.show = false;
+                    statusbar.Recalculate(aimBar);
+                }
+            }
+        }
+
         public override bool CanReload()
         {
-            return ammo < maxAmmo;
+            return ammo == 0;
         }
 
         public override void Start()
         {
             base.Start();
+
+            if (statusbar != null)
+            {
+                aimBar = statusbar.LoadBar(StatusbarTypes.Aimbar, false);
+                reloadBar = statusbar.LoadBar(StatusbarTypes.Reloadbar, false);
+            }
         }
 
         public void Fire(Vector3 target)
+        {
+            for (int i = 0; i < arrowsShot; i++)
+            {
+                if (ammo > 0)
+                {
+                    FireOneArrow(target);
+                    ammo--;
+                }
+            }
+
+            /*aimBar.show = true;
+            aimBar.maxValue = (int) (fireInterval*1000);
+            aimBar.value = 0;
+            statusbar.Recalculate(aimBar);*/
+
+            nextFireTime = Time.time + fireInterval;
+        }
+
+        private void FireOneArrow(Vector3 target)
         {
             var arrowInstance = Gamesystem.CreateObject(arrow, this.GetPosition(), this.transform.rotation, false);
 
@@ -112,10 +192,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             }
 
             rb.velocity = heading * projectile.speed;
-
-            ammo--;
-
-            nextFireTime = Time.time + fireInterval;
         }
 
         public void Fire(GameObject target)
@@ -125,7 +201,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
         public bool CanFire(Vector3 target)
         {
-            return IsTriggered && ammo > 0 && Time.time > nextFireTime;
+            return isAlive && ammo > 0 && Time.time > nextFireTime;
         }
 
         public bool CanFire(GameObject target)
@@ -135,7 +211,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
-            new AmmoUpgrade(), new HeightStabilisatorUpgrade(), new LargeAmmoUpgrade(), new PiercingArrowsUpgrade()
+            new AmmoMagazineUpgrade(), 
+            new LargeAmmoMagazineUpgrade(), 
+            new HugeAmmoMagazineUpgrade(), 
+            new HeightStabilisatorUpgrade(), 
+            new FasterFireUpgrade(),
+            new ReloadSpeedUpgrade(),
+            new DualshotUpgrade(),
+            //new PiercingArrowsUpgrade()
         };
 
         public override List<Upgrade> GetAvailableUpgrades()
