@@ -87,6 +87,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public float primaryCriticalDamageMultiplier = 10;
         [JsonProperty] public int meleeCriticalHitChance = 100;
         [JsonProperty] public float meleeCriticalDamageMultiplier = 10;
+        [JsonProperty] public float meleeAttackDuration = .5f;
 
         [JsonProperty] public float currentMovementSpeedMultiplier = 1f;
         [JsonProperty][HideInInspector] public float currentMovementBoost = 0f;
@@ -113,6 +114,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         private float nextPathSeekTime = 0f;
         private float findFirstPathAt = 0f;
         private GameObject meleeAttackTarget;
+        
 
         private Dictionary<LineRenderer, Func<Vector3[]>> lineRenderers;
 
@@ -381,6 +383,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
+        
+
         public void BeginMeleeAttack(GameObject target)
         {
             if (!isCurrentlyMeleeAttacking)
@@ -392,7 +396,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 isCurrentlyMeleeAttacking = true;
                 meleeAttackTarget = target;
                 animator?.SetTrigger("MeleeAttack");
+
+                Invoke("ResetMeleeAttack", meleeAttackDuration);
             }
+        }
+
+        public void ResetMeleeAttack()
+        {
+            isCurrentlyMeleeAttacking = false;
         }
 
         public virtual void MeleeAttackHit()

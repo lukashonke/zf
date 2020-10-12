@@ -22,7 +22,7 @@ namespace Assets.Scenes.Scripts.Mono.Movement.ZP
         {
             return path.GetTagPenalty((int)node.Tag) 
                    + node.Penalty
-                   + GetDeadBodyPenalty(((GridNode) node).deadBodyCount)
+                   + GetDeadBodyPenalty(((GridNode) node).corpseCount)
                 ;
 
             //TODO add zombie dead body penalty
@@ -51,8 +51,10 @@ namespace Assets.Scenes.Scripts.Mono.Movement.ZP
             }*/
         }
 
-        private static uint GetDeadBodyPenalty(int count)
+        private static uint GetDeadBodyPenalty(uint count)
         {
+            return count * GridNode.penaltyPerDeadBody;
+
             // 1x250 (1-1)
             // 1x250 + 2x250 = 750 (2-3)
             // 1x250 + 2x250 + 3x250 = 1500 (3-6)
@@ -61,13 +63,8 @@ namespace Assets.Scenes.Scripts.Mono.Movement.ZP
             // 6->21
             // 7->21
 
-            if (count > GridNode.maxDeadBodyCount)
-            {
-                return GridNode.maxPenaltyDeadBody;
-            }
-
-            int mul = (int) ((1 + count) * (count/2f));
-            return (uint) (mul * GridNode.penaltyPerDeadBody);
+            /*int mul = (int) ((1 + count) * (count/2f));
+            return (uint) (mul * GridNode.penaltyPerDeadBody);*/
         }
     }
 }

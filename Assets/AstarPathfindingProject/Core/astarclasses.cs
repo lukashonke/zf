@@ -535,6 +535,9 @@ namespace Pathfinding {
 		/// </summary>
 		public int addPenalty;
 
+        public bool setCorpseCount;
+        public uint corpseCount;
+
 		/// <summary>If true, all nodes' walkable variable will be set to <see cref="setWalkability"/></summary>
 		public bool modifyWalkability;
 
@@ -643,6 +646,11 @@ namespace Pathfinding {
 				if (modifyWalkability) {
 					node.Walkable = setWalkability;
 				}
+
+                if (setCorpseCount)
+                {
+                    node.corpseCount = corpseCount;
+                }
 
 				//Update tags
 				if (modifyTag) node.Tag = (uint)setTag;

@@ -16,9 +16,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
     public class BlockedPath : Structure
     {
         public int corpsesCountBeforeUnwalkable = 7;
+        public int minCorpsesToShowUp = 2;
 
         public int corpsesCount = 0;
-        public float slowDownPerCorpse = .1f;
+        public float slowDownPerCorpse = .05f;
 
         public override void Start()
         {
@@ -34,16 +35,24 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
                 character.blockedPathLinkedWithEntityId = this.GetSavedEntityId();
             }
 
+            var sr = this.GetComponent<SpriteRenderer>();
             UpdatePathfindingGraph(GetPathfindingBounds(), false);
 
-            var sr = this.GetComponent<SpriteRenderer>();
-            if (corpsesCount < corpsesCountBeforeUnwalkable)
+            if (corpsesCount < minCorpsesToShowUp)
             {
-                sr.color = new Color(1, 1, 1, corpsesCount / (float)corpsesCountBeforeUnwalkable);
+                sr.enabled = false;
             }
             else
             {
-                sr.color = new Color(1, 0, 0, corpsesCount / (float)corpsesCountBeforeUnwalkable);
+                sr.enabled = true;
+                if (corpsesCount < corpsesCountBeforeUnwalkable)
+                {
+                    sr.color = new Color(1, 1, 1, corpsesCount / (float)corpsesCountBeforeUnwalkable);
+                }
+                else
+                {
+                    sr.color = new Color(1, 0, 0, corpsesCount / (float)corpsesCountBeforeUnwalkable);
+                }
             }
         }
 
@@ -95,20 +104,19 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
         {
             var update = new GraphUpdateObject(bounds);
 
-            //TODO also add some pathfinding penalty
-
             if (corpsesCount >= corpsesCountBeforeUnwalkable && !destroying)
             {
-                //update.addPenalty = 10000 * corpsesCount; // TODO does not work - soldier does not avoid that
                 update.modifyTag = true;
                 update.setTag = 3;
             }
             else
             {
-                //update.addPenalty = 0;
                 update.modifyTag = true;
                 update.setTag = 0;
             }
+
+            update.setCorpseCount = true;
+            update.corpseCount = (uint) corpsesCount;
 
             AstarPath.active.UpdateGraphs(update, Single.MinValue);
         }

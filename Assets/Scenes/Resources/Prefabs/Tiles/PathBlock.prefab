@@ -109,6 +109,10 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   tile: {fileID: 0}
+  corpsesCountBeforeUnwalkable: 5
+  minCorpsesToShowUp: 2
+  corpsesCount: 0
+  slowDownPerCorpse: 0.05
 --- !u!61 &8745483111674829241
 BoxCollider2D:
   m_ObjectHideFlags: 0

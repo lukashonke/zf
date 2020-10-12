@@ -219,6 +219,8 @@ namespace Pathfinding {
 			}
 		}
 
+        public uint corpseCount;
+
 		/// <summary>
 		/// Penalty cost for walking on this node.
 		/// This can be used to make it harder/slower to walk over certain nodes.
