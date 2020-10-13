@@ -21,7 +21,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public class Trap : Character, ITriggerable
     {
-        protected TriggerParent triggerParent;
+        protected TrapTrigger.TrapTrigger trapTrigger;
+
+        [JsonProperty] public List<Vector3Int> tiles = new List<Vector3Int>();
 
         [JsonProperty] public float reloadTrapSpeed = 2f;
 
@@ -45,20 +47,56 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         {
             base.Awake();
 
-            if (triggerParent == null)
+            if (trapTrigger == null)
             {
-                triggerParent = GetComponentInChildren<TriggerParent>();
-            }
-
-            if (triggerParent == null)
-            {
-                IsTriggered = false;
+                trapTrigger = GetComponentInChildren<TrapTrigger.TrapTrigger>();
             }
         }
 
         public override void Start()
         {
             base.Start();
+
+            if (trapTrigger != null)
+            {
+                if (this.tiles.Any())
+                {
+                    trapTrigger.AddTiles(this.tiles.ToArray());
+                }
+                else
+                {
+                    InitDefaultTrapTiles();
+                    Invoke("InitDefaultTrapTiles", .5f);
+                }
+            }
+        }
+
+        public void InitDefaultTrapTiles()
+        {
+            trapTrigger.AddTiles(GetDefaultTriggerTiles().ToArray());
+        }
+
+        public virtual List<Vector3Int> GetDefaultTriggerTiles()
+        {
+            var heading = Utils.GetHeading(GetTransform());
+
+            var tilemaps = new Tilemap[]
+            {
+                Gamesystem.Instance.StructuresTilemap, 
+                Gamesystem.Instance.TerrainTilemap,
+                //Gamesystem.Instance.TrapsTilemap
+            };
+
+            List<List<Vector3Int>> tilesOfTilemaps = new List<List<Vector3Int>>();
+
+            foreach (var tilemap in tilemaps)
+            {
+                TilemapUtils.FirstTileInDirection(GetPosition(), TilemapUtils.Cast(heading), tilemap, out List<Vector3Int> tiles);
+
+                tilesOfTilemaps.Add(tiles);
+            }
+
+            return tilesOfTilemaps.OrderBy(t => t.Count).First();
         }
 
         public virtual bool CanReload()
@@ -85,9 +123,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         {
             if (isPlaceholder) return;
 
-            if (triggerParent != null)
+            if (trapTrigger != null)
             {
-                triggerParent.RefreshScale();
+                trapTrigger.RefreshScale();
             }
 
             Gamestatus.Instance.RefreshTrapWorkers();
@@ -118,7 +156,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             base.OnTriggerEnter2D(collider);
 
             // check if collision was triggered by the child triggerer object
-            if (triggerParent != null)
+            if (trapTrigger != null)
             {
                 if (CanTrigger(collider))
                 {
@@ -141,7 +179,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             base.OnTriggerExit2D(collider);
 
             // check if collision was triggered by the child triggerer object
-            if (triggerParent != null)
+            if (trapTrigger != null)
             {
                 if (CanTrigger(collider))
                 {
@@ -155,7 +193,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             base.OnTriggerStay2D(collider);
 
             // check if collision was triggered by the child triggerer object
-            if (!IsTriggered && triggerParent != null)
+            if (!IsTriggered && trapTrigger != null)
             {
                 if (CanTrigger(collider))
                 { 
@@ -336,6 +374,26 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
             if(GetComponent<DayLightingCollider2D>())
                 GetComponent<DayLightingCollider2D>().enabled = false;
+        }
+
+        public virtual void OnTrapTriggerUpdate(Vector3Int[] tiles, bool add)
+        {
+            if (add)
+            {
+                this.tiles = this.tiles.Union(tiles).Distinct().ToList();
+                trapTrigger.AddTiles(tiles);
+            }
+            else
+            {
+                this.tiles = this.tiles.Except(tiles).Distinct().ToList();
+                trapTrigger.RemoveTiles(tiles);
+            }
+
+            Debug.Log("add " + add);
+            foreach (var VARIABLE in tiles)
+            {
+                Debug.Log(VARIABLE);
+            }
         }
     }
 }

@@ -49,7 +49,7 @@ namespace Assets.Scenes.Scripts.Mono
             foreach (var tilemap in tilemaps)
             {
                 var currentPos = tilemap.WorldToCell(triggerable.GetPosition());
-                var firstStructure = TilemapUtils.FirstTileInDirection(triggerable.GetPosition(), TilemapUtils.Cast(heading), tilemap);
+                var firstStructure = TilemapUtils.FirstTileInDirection(triggerable.GetPosition(), TilemapUtils.Cast(heading), tilemap, out var tiles);
 
                 if (firstStructure.HasValue)
                 {

@@ -35,11 +35,13 @@ namespace Assets.Scenes.Scripts.Util
             Gamesystem.Instance.GamespaceCanvas.AddMessage(pos, $"{tilePos.x},{tilePos.y}", 10f, false);
         }
 
-        public static Vector3Int? FirstTileInDirection(Vector3 fromPos, Vector3Int direction, Tilemap tilemap, int limit=100)
+        public static Vector3Int? FirstTileInDirection(Vector3 fromPos, Vector3Int direction, Tilemap tilemap, out List<Vector3Int> tilesContained, int limit=100)
         {
             var tilePos = tilemap.WorldToCell(fromPos);
 
             DebugHighlightTiles(fromPos, tilemap, false);
+
+            tilesContained = new List<Vector3Int>();
 
             tilePos += direction;
             TileBase tile = tilemap.GetTile(tilePos);
@@ -49,6 +51,8 @@ namespace Assets.Scenes.Scripts.Util
             {
                 tilePos += direction;
                 fromPos += direction;
+
+                tilesContained.Add(tilemap.WorldToCell(fromPos));
 
                 DebugHighlightTiles(fromPos, tilemap, false);
 

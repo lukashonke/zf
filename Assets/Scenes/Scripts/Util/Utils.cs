@@ -171,6 +171,7 @@ namespace Assets.Scenes.Scripts.Util
 
         public const int OBSTACLES_LAYER = 8;
         public const int DOOR_LAYER = 13;
+        public const int TRIGGER_TRAP_LAYER = 12;
 
         public static bool CanSee(Vector3 source, Vector3 target)
         {

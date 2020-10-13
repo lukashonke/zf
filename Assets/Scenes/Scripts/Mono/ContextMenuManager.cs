@@ -89,6 +89,8 @@ namespace Assets.Scenes.Scripts.Mono
             bool noUIcontrolsInUse = EventSystem.current?.currentSelectedGameObject == null;
             if (!noUIcontrolsInUse || Time.timeScale == 0f) return;
 
+            if (Gamesystem.Instance.MapEditor.IsEnabled()) return;
+
             if (Input.GetMouseButtonDown(1))
             {
                 var pos = Utils.GetMousePosition();
@@ -100,7 +102,7 @@ namespace Assets.Scenes.Scripts.Mono
                 foreach (Collider2D collider1 in colliders)
                 {
                     var entity = collider1.gameObject.GetEntity();
-                    if (entity != null)
+                    if (entity != null && entity.GetInfoPanelTitle() != null)
                     {
                         selectedEntitiesViaRightClick.Add(entity);
                     }

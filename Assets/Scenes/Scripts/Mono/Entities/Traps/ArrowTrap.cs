@@ -229,6 +229,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
                             Refresh();
                         },
                         IconPath = "Sprites/Icons/RotateRight"
+                    },
+                    new ContextAction
+                    {
+                        Label = "Change trigger",
+                        Action = (e) =>
+                        {
+                            Gamesystem.Instance.MapEditor.StartSettingTrigger(this);
+                        },
+                        closeInfoWindowAfterClick = true,
+                        IconPath = "Sprites/Icons/RotateRight"
                     }
                 });
         }

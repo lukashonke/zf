@@ -253,7 +253,7 @@ namespace Assets.Scenes.Scripts.Mono
 
             if (Input.GetMouseButtonDown(0))
             {
-                var colliders = Physics2D.OverlapCircleAll(Camera.main.ScreenToWorldPoint(Input.mousePosition), 0.1f);
+                var colliders = Physics2D.OverlapCircleAll(Camera.main.ScreenToWorldPoint(Input.mousePosition), 0.1f, ~(1 << Utils.TRIGGER_TRAP_LAYER));
                 if(colliders.Length > 0)
                 {
                     var hitInfo = colliders.First();

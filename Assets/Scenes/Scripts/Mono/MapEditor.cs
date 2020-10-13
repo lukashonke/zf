@@ -45,6 +45,8 @@ namespace Assets.Scenes.Scripts.Mono
         public GameObject entityClickActionTemplate;
         public GameObject entityClickUpgradeTemplate;
 
+        public GameObject finishTrapTriggerButton;
+
         public BuildMenuCategory[] buildMenus;
 
         private BuildMenuCategory openedMenuCategory;
@@ -68,6 +70,9 @@ namespace Assets.Scenes.Scripts.Mono
         public float buildNoZombiesAreaRadius = 5f;
 
         public bool isNight = false;
+
+        public bool isChangingTrigger = false;
+        public Trap changingTriggerTrap;
 
         void Awake()
         {
@@ -346,7 +351,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         public bool IsEnabled()
         {
-            return activeBuildingItem != null;
+            return activeBuildingItem != null || isChangingTrigger;
         }
 
         /*public void DeleteAllTiles()
@@ -492,6 +497,7 @@ namespace Assets.Scenes.Scripts.Mono
 
             this.activeBuildingCategory = buildMenus.First(w => w.label == "Structures");
             this.activeBuildingItem = this.activeBuildingCategory.items.First(i => i.label == "Destroy");
+            isChangingTrigger = false;
         }
 
         public bool CanBuildRoomAt(RoomDefineEntity room, Vector3Int tile)
@@ -573,7 +579,81 @@ namespace Assets.Scenes.Scripts.Mono
                 PreselectDestroyTool();
             }
 
-            if (activeBuildingItem != null)
+            if (isChangingTrigger)
+            {
+                // RIGHT CLICK - CLOSE MENU
+                if (Input.GetKeyDown(KeyCode.Escape))
+                {
+                    ConfirmTrapTrigger();
+                    return;
+                }
+
+                var mousePositionWorld = Utils.GetMousePosition();
+                var tilemap = Gamesystem.Instance.StructuresTilemap;
+                var tilePos = tilemap.WorldToCell(mousePositionWorld);
+
+                if (this.placeholder == null)
+                {
+                    this.placeholder = CreatePlaceholder(Gamesystem.Instance.roomPlaceholder);
+                }
+
+                if (Input.GetMouseButtonDown(0))
+                {
+                    mouseClickFrom = mousePositionWorld;
+                    isDragging = true;
+                    isDeleteDragging = false;
+                }
+                else if (Input.GetMouseButtonDown(1))
+                {
+                    mouseClickFrom = mousePositionWorld;
+                    isDragging = true;
+                    isDeleteDragging = true;
+                }
+                else if (Input.GetMouseButtonUp(0))
+                {
+                    if (isDragging)
+                    {
+                        var tiles = TilemapUtils.GetTilesInRect(tilemap, mouseClickFrom, mousePositionWorld, false);
+
+                        changingTriggerTrap.OnTrapTriggerUpdate(tiles, true);
+                    }
+
+                    isDragging = false;
+                    isDeleteDragging = false;
+                    DeletePlaceholder();
+                    DeletePlaceholders();
+                }
+                else if (Input.GetMouseButtonUp(1))
+                {
+                    if (isDragging)
+                    {
+                        var tiles = TilemapUtils.GetTilesInRect(tilemap, mouseClickFrom, mousePositionWorld, false);
+
+                        changingTriggerTrap.OnTrapTriggerUpdate(tiles, false);
+                    }
+
+                    isDragging = false;
+                    isDeleteDragging = false;
+                    DeletePlaceholder();
+                    DeletePlaceholders();
+                }
+                else if (isDragging)
+                {
+                    Vector3Int[] tiles = null;
+                    UnmarkAll();
+
+                    tiles = TilemapUtils.GetTilesInRect(tilemap, mouseClickFrom, mousePositionWorld, false);
+
+                    var selectedPlaceholder = isDeleteDragging ? Gamesystem.Instance.roomDeletePlaceholder : Gamesystem.Instance.roomPlaceholder;
+                    CreateAndUpdatePlaceholders(selectedPlaceholder, tiles, Gamesystem.Instance.StructuresTilemap);
+                }
+                else
+                {
+                    var newPos = TilemapUtils.TileCenter(tilePos, tilemap);
+                    this.placeholder.transform.position = newPos;
+                }
+            }
+            else if (activeBuildingItem != null)
             {
                 var mousePositionWorld = Utils.GetMousePosition();
 
@@ -1293,6 +1373,8 @@ namespace Assets.Scenes.Scripts.Mono
             this.entityClickUpgradeTemplate.SetActive(false);
             this.entityClickActionTemplate.SetActive(false);
 
+            this.finishTrapTriggerButton.SetActive(false);
+
             tileTypes = new TileType[]
             {
                 //new TileType{ order = 0, name = "Stone wall", tile = Gamesystem.Instance.stoneWallTile, tilemap = Gamesystem.Instance.StructuresTilemap },
@@ -1327,6 +1409,7 @@ namespace Assets.Scenes.Scripts.Mono
             {
                 activeBuildingItem = null;
                 activeBuildingCategory = null;
+                isChangingTrigger = false;
 
                 DeletePlaceholder();
 
@@ -1430,6 +1513,7 @@ namespace Assets.Scenes.Scripts.Mono
 
             this.activeBuildingCategory = category;
             this.activeBuildingItem = menuItem;
+            this.isChangingTrigger = false;
 
             DeletePlaceholders();
             DeletePlaceholder();
@@ -1810,6 +1894,25 @@ namespace Assets.Scenes.Scripts.Mono
         {
             this.zombieStoragePanel.SetActive(false);
             zombieStorageOpened = false;
+        }
+
+        public void ConfirmTrapTrigger()
+        {
+            CloseActiveMenu(true);
+            DeletePlaceholders();
+            isDragging = false;
+            isDeleteDragging = false;
+            isChangingTrigger = false;
+
+            finishTrapTriggerButton.SetActive(false);
+        }
+
+        public void StartSettingTrigger(Trap t)
+        {
+            isChangingTrigger = true;
+            changingTriggerTrap = t;
+
+            finishTrapTriggerButton.SetActive(true);
         }
     }
 

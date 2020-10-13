@@ -1,0 +1,316 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Assets.Scenes.Scripts.Interfaces;
+using Assets.Scenes.Scripts.Util;
+using UnityEngine;
+
+namespace Assets.Scenes.Scripts.Mono.TrapTrigger
+{
+    public class TrapTrigger : MonoBehaviour
+    {
+        //protected List<TrapTriggerChild> childs = new List<TrapTriggerChild>();
+
+        protected List<Vector3Int> tiles = new List<Vector3Int>();
+
+        public void AddTiles(Vector3Int[] tiles)
+        {
+            this.tiles = this.tiles.Union(tiles).Distinct().ToList();
+
+            Redraw();
+        }
+
+        public void RemoveTiles(Vector3Int[] tiles)
+        {
+            this.tiles = this.tiles.Except(tiles).Distinct().ToList();
+
+            Redraw();
+        }
+
+        class Shape
+        {
+            public List<Vector3Int> tiles = new List<Vector3Int>();
+        }
+
+        public void Redraw()
+        {
+            foreach (Transform child in this.transform)
+            {
+                Destroy(child.gameObject);
+            }
+
+            List<Shape> shapes = new List<Shape>();
+
+            var sorted = tiles.OrderBy(t => t.y).ThenBy(t => t.x).ToList();
+
+            Shape currentShape = null;
+
+            int limit = 1000;
+
+            while (sorted.Any() && --limit>0)
+            {
+                currentShape = new Shape();
+                shapes.Add(currentShape);
+
+                FillShape(currentShape, sorted);
+            }
+
+            foreach (var shape in shapes)
+            {
+                Debug.Log("shape: " + string.Join(", ", shape.tiles.Select(t => $"{t.x} {t.y}")));
+
+                /*var newChild = Instantiate(Gamesystem.Instance.trapTriggerCollider, this.transform);
+                newChild.transform.position = this.gameObject.transform.position;
+
+                var collider = newChild.GetComponent<EdgeCollider2D>();
+
+                SetEdgeColliderPoints(collider, shape);*/
+                // TODO finish optimizations
+                // find borders border points
+                // fill edge collider with those points in the right order
+                // remove colliders from sprites
+                // hide sprites unless object is selected
+            }
+            
+            foreach (var shape in shapes)
+            {
+                Draw(shape);
+            }
+        }
+
+        private void Draw(Shape shape)
+        {
+            var dict = shape.tiles.ToDictionary(t => (t.x, t.y), t => t);
+
+            var tilemap = Gamesystem.Instance.StructuresTilemap;
+
+            float thickness = 0.25f;
+
+            foreach (var tile in shape.tiles)
+            {
+                var newChild = Instantiate(Gamesystem.Instance.trapTriggerChild, this.transform);
+                newChild.transform.position = tilemap.CellToWorld(tile) + new Vector3(.5f, .5f);
+
+                bool rightHasTile = false;
+                bool leftHasTile = false;
+                bool upHasTile = false;
+                bool downHasTile = false;
+
+                if (dict.ContainsKey((tile.x + 1, tile.y)))
+                {
+                    rightHasTile = true;
+                }
+
+                if(dict.ContainsKey((tile.x - 1, tile.y)))
+                {
+                    leftHasTile = true;
+                }
+
+                if(dict.ContainsKey((tile.x, tile.y + 1)))
+                {
+                    upHasTile = true;
+                }
+
+                if(dict.ContainsKey((tile.x, tile.y - 1)))
+                {
+                    downHasTile = true;
+                }
+
+                bool horizontal = rightHasTile && leftHasTile;
+                bool vertical = upHasTile && downHasTile;
+
+                if (horizontal && vertical)
+                {
+                    newChild.transform.localScale = new Vector3(1, 1, 1);
+                }
+                else if (horizontal)
+                {
+                    if (upHasTile)
+                    {
+                        var height = 1 - thickness;
+                        newChild.transform.position += new Vector3(0, thickness/2f);
+                        newChild.transform.localScale = new Vector3(1, height);
+                    }
+                    else if (downHasTile)
+                    {
+                        var height = 1 - thickness;
+                        newChild.transform.position += new Vector3(0, -thickness/2f);
+                        newChild.transform.localScale = new Vector3(1, height);
+                    }
+                    else
+                    {
+                        var height = 1 - thickness*2;
+                        newChild.transform.localScale = new Vector3(1, height);
+                    }
+                }
+                else if (vertical)
+                {
+                    if (rightHasTile)
+                    {
+                        var width = 1 - thickness;
+                        newChild.transform.position += new Vector3(thickness/2f, 0);
+                        newChild.transform.localScale = new Vector3(width, 1);
+                    }
+                    else if (leftHasTile)
+                    {
+                        var width = 1 - thickness;
+                        newChild.transform.position += new Vector3(-thickness/2f, 0);
+                        newChild.transform.localScale = new Vector3(width, 1);
+                    }
+                    else
+                    {
+                        var width = 1 - thickness*2;
+                        newChild.transform.localScale = new Vector3(width, 1);
+                    }
+                }
+                else if (!leftHasTile && !rightHasTile && !upHasTile && !downHasTile)
+                {
+                    var width = 1 - thickness*2;
+                    var height = 1 - thickness*2;
+                    newChild.transform.localScale = new Vector3(width, height);
+                }
+                else
+                {
+                    var height = 1f;
+                    var width = 1f;
+                    var center = newChild.transform.position;
+
+                    if (upHasTile)
+                    {
+                        height -= thickness;
+
+                        if (!rightHasTile && !leftHasTile)
+                        {
+                            width -= thickness * 2;
+                        }
+
+                        center += new Vector3(0, thickness/2f);
+                    }
+
+                    if (downHasTile)
+                    {
+                        height -= thickness;
+                        if (!rightHasTile && !leftHasTile)
+                        {
+                            width -= thickness * 2;
+                        }
+                        center += new Vector3(0, -thickness/2f);
+                    }
+
+                    if (rightHasTile)
+                    {
+                        width -= thickness;
+                        if (!upHasTile && !downHasTile)
+                        {
+                            height -= thickness * 2;
+                        }
+                        center += new Vector3(thickness/2f, 0);
+                    }
+
+                    if (leftHasTile)
+                    {
+                        width -= thickness;
+                        if (!upHasTile && !downHasTile)
+                        {
+                            height -= thickness * 2;
+                        }
+                        center += new Vector3(-thickness/2f, 0);
+                    }
+
+                    newChild.transform.localScale = new Vector3(width, height);
+                    newChild.transform.position = center;
+                }
+            }
+        }
+
+        private void SetEdgeColliderPoints(EdgeCollider2D collider, Shape shape)
+        {
+            var dict = shape.tiles.ToDictionary(t => (t.x, t.y), t => t);
+
+            var borderLeftTiles = new List<Vector3Int>();
+            var borderUpTiles = new List<Vector3Int>();
+            var borderRightTiles = new List<Vector3Int>();
+            var borderDownTiles = new List<Vector3Int>();
+
+            foreach (var tile in shape.tiles)
+            {
+                if (!dict.ContainsKey((tile.x + 1, tile.y)))
+                {
+                    borderRightTiles.Add(tile);
+                    continue;
+                }
+
+                if(dict.ContainsKey((tile.x - 1, tile.y))) 
+                {
+                    borderLeftTiles.Add(tile);
+                    continue;
+                }
+
+                if(dict.ContainsKey((tile.x, tile.y + 1))) 
+                {
+                    borderUpTiles.Add(tile);
+                    continue;
+                }
+
+                if(dict.ContainsKey((tile.x, tile.y - 1))) 
+                {
+                    borderDownTiles.Add(tile);
+                    continue;
+                }
+            }
+
+            foreach (Vector3Int tile in borderLeftTiles)
+            {
+                
+            }
+        }
+
+        private void FillShape(Shape shape, List<Vector3Int> tiles)
+        {
+            var dict = tiles.ToDictionary(t => (t.x, t.y), t => t);
+
+            Queue<Vector3Int> queue = new Queue<Vector3Int>();
+            queue.Enqueue(tiles.First());
+
+            var queued = new List<Vector3Int>();
+
+            int limit = 10000;
+
+            while (queue.Any() && --limit > 0)
+            {
+                var tile = queue.Dequeue();
+
+                if (queued.Contains(tile))
+                    continue;
+
+                queued.Add(tile);
+
+                if(dict.ContainsKey((tile.x + 1, tile.y))) queue.Enqueue(dict[(tile.x + 1, tile.y)]);
+                if(dict.ContainsKey((tile.x - 1, tile.y))) queue.Enqueue(dict[(tile.x - 1, tile.y)]);
+                if(dict.ContainsKey((tile.x, tile.y + 1))) queue.Enqueue(dict[(tile.x, tile.y + 1)]);
+                if(dict.ContainsKey((tile.x, tile.y - 1))) queue.Enqueue(dict[(tile.x, tile.y - 1)]);
+
+                shape.tiles.Add(tile);
+            }
+
+            foreach (var t in shape.tiles)
+            {
+                tiles.Remove(t);
+            }
+        }
+
+        public void Awake()
+        {
+            
+        }
+
+        public void Start()
+        {
+        }
+
+        public void RefreshScale()
+        {
+
+        }
+    }
+}

@@ -97,6 +97,10 @@ namespace Assets.Scenes.Scripts.Mono
         public Material deadMaterial;
         public Material lineMaterial;
 
+        public GameObject trapTrigger;
+        public GameObject trapTriggerChild;
+        public GameObject trapTriggerCollider;
+
         // other
         public GamespaceCanvas GamespaceCanvas;
         public ContextMenuManager ContextMenuManager;
