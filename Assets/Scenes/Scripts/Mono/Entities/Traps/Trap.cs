@@ -36,6 +36,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         public float triggerAutoResetInterval = .75f;
         public float nextTriggerResetTime = 0f;
 
+        public int maxTriggerDistanceFromTrap = 10;
+
         public bool isReloading = false;
 
         public Trap()
@@ -65,7 +67,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
                 }
                 else
                 {
-                    InitDefaultTrapTiles();
+                    //InitDefaultTrapTiles();
                     Invoke("InitDefaultTrapTiles", .5f);
                 }
             }
@@ -73,7 +75,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
         public void InitDefaultTrapTiles()
         {
+            if(this.tiles.Any())
+                trapTrigger.RemoveTiles(this.tiles.ToArray());
             trapTrigger.AddTiles(GetDefaultTriggerTiles().ToArray());
+
+            ShowTrigger(false);
         }
 
         public virtual List<Vector3Int> GetDefaultTriggerTiles()
@@ -388,12 +394,39 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
                 this.tiles = this.tiles.Except(tiles).Distinct().ToList();
                 trapTrigger.RemoveTiles(tiles);
             }
+        }
 
-            Debug.Log("add " + add);
-            foreach (var VARIABLE in tiles)
+        public override void OnSelected(bool selected)
+        {
+            base.OnSelected(selected);
+
+            if (!forceTriggerShown)
             {
-                Debug.Log(VARIABLE);
+                ShowTrigger(selected);
             }
+        }
+
+        public override void OnHoverSelected(bool selected)
+        {
+            base.OnHoverSelected(selected);
+
+            if (!forceTriggerShown)
+            {
+                ShowTrigger(selected);
+            }
+        }
+
+        private bool forceTriggerShown = false;
+        public void ForceShowTrigger(bool show)
+        {
+            forceTriggerShown = show;
+
+            ShowTrigger(show);
+        }
+
+        public void ShowTrigger(bool show)
+        {
+            trapTrigger.SetShown(show);
         }
     }
 }

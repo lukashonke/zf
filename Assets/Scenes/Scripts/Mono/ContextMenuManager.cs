@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
+using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
 using Assets.Scenes.Scripts.Util;
 using UnityEngine;
@@ -202,11 +203,22 @@ namespace Assets.Scenes.Scripts.Mono
             while (true)
             {
                 var pos = Utils.GetMousePosition();
-                var colliders = Physics2D.OverlapCircleAll(pos, 0.1f);
+                var colliders = Physics2D.OverlapCircleAll(pos, 0.1f, ~(1 << Utils.TRIGGER_TRAP_LAYER));
 
                 if (colliders.Length > 0)
                 {
-                    var entity = colliders.First().gameObject.GetEntity();
+                    Entity entity = null;
+
+                    foreach (var collider1 in colliders)
+                    {
+                        var e = collider1.gameObject.GetEntity();
+
+                        if (!(e is WoodenWall))
+                        {
+                            entity = e;
+                            break;
+                        }
+                    }
 
                     if (hoverSelected != entity)
                     {

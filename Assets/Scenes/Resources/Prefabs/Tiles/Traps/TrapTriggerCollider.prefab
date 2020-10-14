@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6622124830080622958}
   - component: {fileID: 1614136013638067488}
-  - component: {fileID: 1131644249964995102}
   m_Layer: 12
   m_Name: TrapTriggerCollider
   m_TagString: Untagged
@@ -44,23 +43,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a307707a31a49504fa5252caebfd43b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!68 &1131644249964995102
-EdgeCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9117282708778538655}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  m_EdgeRadius: 0
-  m_Points: []
-  m_AdjacentStartPoint: {x: 0, y: 0}
-  m_AdjacentEndPoint: {x: 0, y: 0}
-  m_UseAdjacentStartPoint: 0
-  m_UseAdjacentEndPoint: 0

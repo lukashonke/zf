@@ -615,6 +615,8 @@ namespace Assets.Scenes.Scripts.Mono
                     {
                         var tiles = TilemapUtils.GetTilesInRect(tilemap, mouseClickFrom, mousePositionWorld, false);
 
+                        tiles = tiles.Where(t => CanBuildTrapTrigger(t, Gamesystem.Instance.StructuresTilemap.WorldToCell(changingTriggerTrap.GetPosition()), changingTriggerTrap.maxTriggerDistanceFromTrap)).ToArray();
+
                         changingTriggerTrap.OnTrapTriggerUpdate(tiles, true);
                     }
 
@@ -643,6 +645,8 @@ namespace Assets.Scenes.Scripts.Mono
                     UnmarkAll();
 
                     tiles = TilemapUtils.GetTilesInRect(tilemap, mouseClickFrom, mousePositionWorld, false);
+
+                    tiles = tiles.Where(t => CanBuildTrapTrigger(t, Gamesystem.Instance.StructuresTilemap.WorldToCell(changingTriggerTrap.GetPosition()), changingTriggerTrap.maxTriggerDistanceFromTrap)).ToArray();
 
                     var selectedPlaceholder = isDeleteDragging ? Gamesystem.Instance.roomDeletePlaceholder : Gamesystem.Instance.roomPlaceholder;
                     CreateAndUpdatePlaceholders(selectedPlaceholder, tiles, Gamesystem.Instance.StructuresTilemap);
@@ -1896,8 +1900,40 @@ namespace Assets.Scenes.Scripts.Mono
             zombieStorageOpened = false;
         }
 
+        public bool CanBuildTrapTrigger(Vector3Int vector, Vector3Int sourcePosition, int maxDistance)
+        {
+            if (Math.Abs(vector.x - sourcePosition.x) > maxDistance)
+            {
+                return false;
+            }
+
+            if (Math.Abs(vector.y - sourcePosition.y) > maxDistance)
+            {
+                return false;
+            }
+
+            var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, vector);
+            if (structure != null)
+            {
+                return false;
+            }
+
+            if (Gamesystem.Instance.TerrainTilemap.GetTile(vector) != null)
+            {
+                return false;
+            }
+
+            return true;
+        }
+
         public void ConfirmTrapTrigger()
         {
+            if (changingTriggerTrap != null)
+            {
+                changingTriggerTrap.ForceShowTrigger(false);
+                changingTriggerTrap = null;
+            }
+
             CloseActiveMenu(true);
             DeletePlaceholders();
             isDragging = false;
@@ -1911,6 +1947,8 @@ namespace Assets.Scenes.Scripts.Mono
         {
             isChangingTrigger = true;
             changingTriggerTrap = t;
+
+            t.ForceShowTrigger(true);
 
             finishTrapTriggerButton.SetActive(true);
         }

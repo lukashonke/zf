@@ -41,6 +41,8 @@ namespace Assets.Scenes.Scripts.Mono.TrapTrigger
 
             List<Shape> shapes = new List<Shape>();
 
+            var tilemap = Gamesystem.Instance.StructuresTilemap;
+
             var sorted = tiles.OrderBy(t => t.y).ThenBy(t => t.x).ToList();
 
             Shape currentShape = null;
@@ -59,8 +61,7 @@ namespace Assets.Scenes.Scripts.Mono.TrapTrigger
             {
                 Debug.Log("shape: " + string.Join(", ", shape.tiles.Select(t => $"{t.x} {t.y}")));
 
-                /*var newChild = Instantiate(Gamesystem.Instance.trapTriggerCollider, this.transform);
-                newChild.transform.position = this.gameObject.transform.position;
+                /*
 
                 var collider = newChild.GetComponent<EdgeCollider2D>();
 
@@ -70,15 +71,42 @@ namespace Assets.Scenes.Scripts.Mono.TrapTrigger
                 // fill edge collider with those points in the right order
                 // remove colliders from sprites
                 // hide sprites unless object is selected
+
+                
             }
             
             foreach (var shape in shapes)
             {
-                Draw(shape);
+                var objects = Draw(shape);
+
+                //TODO clipper nedela co ma
+
+                /*List<List<Vector2>> pointsOfPoints = new List<List<Vector2>>();
+
+                foreach (var go in objects)
+                {
+                    var b = go.GetComponent<BoxCollider2D>().bounds;
+
+                    List<Vector2> points = new List<Vector2>();
+                    points.Add(new Vector2(b.min.x, b.min.y + b.size.y));
+                    points.Add(new Vector2(b.max.x, b.max.y));
+                    points.Add(new Vector2(b.min.x + b.size.x, b.min.y));
+                    points.Add(new Vector2(b.min.x, b.min.y));
+
+                    pointsOfPoints.Add(points);
+                }
+
+                var singlePolygon = ColliderUtils.UniteCollisionPolygons(pointsOfPoints);
+                singlePolygon = ColliderUtils.RemoveClosePointsInPolygons(singlePolygon);
+
+                var newChild = Instantiate(Gamesystem.Instance.trapTriggerCollider, this.transform);
+                newChild.transform.position = Vector3.zero;
+
+                ColliderUtils.CreateCollider(newChild, singlePolygon);*/
             }
         }
 
-        private void Draw(Shape shape)
+        private List<GameObject> Draw(Shape shape)
         {
             var dict = shape.tiles.ToDictionary(t => (t.x, t.y), t => t);
 
@@ -86,10 +114,14 @@ namespace Assets.Scenes.Scripts.Mono.TrapTrigger
 
             float thickness = 0.25f;
 
+            var retValue = new List<GameObject>();
+
             foreach (var tile in shape.tiles)
             {
                 var newChild = Instantiate(Gamesystem.Instance.trapTriggerChild, this.transform);
                 newChild.transform.position = tilemap.CellToWorld(tile) + new Vector3(.5f, .5f);
+
+                retValue.Add(newChild);
 
                 bool rightHasTile = false;
                 bool leftHasTile = false;
@@ -221,6 +253,8 @@ namespace Assets.Scenes.Scripts.Mono.TrapTrigger
                     newChild.transform.position = center;
                 }
             }
+
+            return retValue;
         }
 
         private void SetEdgeColliderPoints(EdgeCollider2D collider, Shape shape)
@@ -311,6 +345,14 @@ namespace Assets.Scenes.Scripts.Mono.TrapTrigger
         public void RefreshScale()
         {
 
+        }
+
+        public void SetShown(bool val)
+        {
+            foreach (SpriteRenderer componentsInChild in GetComponentsInChildren<SpriteRenderer>())
+            {
+                componentsInChild.enabled = val;
+            }
         }
     }
 }
