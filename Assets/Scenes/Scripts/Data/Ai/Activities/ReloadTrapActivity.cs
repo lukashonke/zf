@@ -321,6 +321,10 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
                     trap.StopReloading();
                 }
             }
+            else
+            {
+                trap.StopReloading();
+            }
 
             this.currentLoadingTrap = null;
 

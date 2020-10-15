@@ -34,7 +34,7 @@ namespace Assets.Scenes.Scripts.Util
                 {
                     allPolygonsPath.Add(new IntPoint(Mathf.Floor(polygons[i][j].x * scalingFactor), Mathf.Floor(polygons[i][j].y * scalingFactor)));
                 }
-                clipper.AddPath(allPolygonsPath, PolyType.ptSubject, true);
+                var s = clipper.AddPath(allPolygonsPath, PolyType.ptSubject, true);
 
             }
 
@@ -42,7 +42,7 @@ namespace Assets.Scenes.Scripts.Util
             Paths solution = new Paths();
 
             //having added all the Paths added to the clipper object, we tell clipper to execute an union
-            clipper.Execute(ClipType.ctUnion, solution);
+            bool success = clipper.Execute(ClipType.ctUnion, solution, PolyFillType.pftNonZero, PolyFillType.pftNonZero);
 
             //the union may not end perfectly, so we're gonna do an offset in our polygons, that is, expand them outside a little bit
             ClipperOffset offset = new ClipperOffset();
@@ -70,11 +70,13 @@ namespace Assets.Scenes.Scripts.Util
         }
 
         //create the collider in unity from the list of polygons
-        public static void CreateCollider(GameObject obj, List<List<Vector2>> polygons)
+        public static void CreateCollider(GameObject obj, List<List<Vector2>> polygons, bool isTrigger)
         {
             PolygonCollider2D collider = obj.AddComponent<PolygonCollider2D>();
 
             collider.pathCount = polygons.Count;
+
+            collider.isTrigger = isTrigger;
 
             for (int i = 0; i < polygons.Count; i++)
             {

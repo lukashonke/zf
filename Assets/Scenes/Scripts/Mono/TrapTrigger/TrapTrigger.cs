@@ -81,17 +81,19 @@ namespace Assets.Scenes.Scripts.Mono.TrapTrigger
 
                 //TODO clipper nedela co ma
 
-                /*List<List<Vector2>> pointsOfPoints = new List<List<Vector2>>();
+                List<List<Vector2>> pointsOfPoints = new List<List<Vector2>>();
 
                 foreach (var go in objects)
                 {
-                    var b = go.GetComponent<BoxCollider2D>().bounds;
-
                     List<Vector2> points = new List<Vector2>();
-                    points.Add(new Vector2(b.min.x, b.min.y + b.size.y));
-                    points.Add(new Vector2(b.max.x, b.max.y));
-                    points.Add(new Vector2(b.min.x + b.size.x, b.min.y));
-                    points.Add(new Vector2(b.min.x, b.min.y));
+
+                    var x = go.transform.position.x - go.transform.localScale.x / 2f;
+                    var y = go.transform.position.y - go.transform.localScale.y / 2f;
+
+                    points.Add(new Vector2(x, y + go.transform.localScale.y));
+                    points.Add(new Vector2(x + go.transform.localScale.x, y + go.transform.localScale.y));
+                    points.Add(new Vector2(x + go.transform.localScale.x, y));
+                    points.Add(new Vector2(x, y));
 
                     pointsOfPoints.Add(points);
                 }
@@ -102,7 +104,7 @@ namespace Assets.Scenes.Scripts.Mono.TrapTrigger
                 var newChild = Instantiate(Gamesystem.Instance.trapTriggerCollider, this.transform);
                 newChild.transform.position = Vector3.zero;
 
-                ColliderUtils.CreateCollider(newChild, singlePolygon);*/
+                ColliderUtils.CreateCollider(newChild, singlePolygon, isTrigger: true);
             }
         }
 
@@ -120,8 +122,6 @@ namespace Assets.Scenes.Scripts.Mono.TrapTrigger
             {
                 var newChild = Instantiate(Gamesystem.Instance.trapTriggerChild, this.transform);
                 newChild.transform.position = tilemap.CellToWorld(tile) + new Vector3(.5f, .5f);
-
-                retValue.Add(newChild);
 
                 bool rightHasTile = false;
                 bool leftHasTile = false;
@@ -252,6 +252,8 @@ namespace Assets.Scenes.Scripts.Mono.TrapTrigger
                     newChild.transform.localScale = new Vector3(width, height);
                     newChild.transform.position = center;
                 }
+
+                retValue.Add(newChild);
             }
 
             return retValue;
