@@ -21,6 +21,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
         public int corpsesCount = 0;
         public float slowDownPerCorpse = .05f;
 
+        public List<Entity> affectedList;
+
         public override void Start()
         {
             base.Start();
@@ -56,6 +58,25 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             }
         }
 
+        public override List<Entity> GetAffectedList()
+        {
+            return affectedList;
+        }
+
+        public override void AddAffectd(Entity e)
+        {
+            if(affectedList == null) affectedList = new List<Entity>();
+
+            affectedList.Add(e);
+        }
+
+        public override void RemoveAffected(Entity e)
+        {
+            if (affectedList == null) return;
+
+            affectedList.Remove(e);
+        }
+
         public override void OnTriggerEnter2D(Collider2D collider)
         {
             base.OnTriggerEnter2D(collider);
@@ -80,7 +101,18 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
                 }
 
                 collisionEntity.RecalculateMovementSpeed();
+
+                AddAffectd(collisionEntity);
+                StartCheckAffectedValidityCoroutine();
             }
+        }
+
+        public override bool IsStillAffectedByThis(Entity entity)
+        {
+            if (!entity.isAlive) return false;
+
+            // TODO check if still within bounds or collider intersects
+            return true;
         }
 
         public override void OnTriggerExit2D(Collider2D collision)
@@ -97,6 +129,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
                 }
 
                 collisionEntity.RecalculateMovementSpeed();
+
+                RemoveAffected(collisionEntity);
             }
         }
 

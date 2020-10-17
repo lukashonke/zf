@@ -493,7 +493,7 @@ namespace Assets.Scenes.Scripts.Mono
             }
         }
 
-        public int BuyAmmo(GameResource ammo, int maxRounds, out int price, GameResource buyWith=GameResource.Money)
+        public int GetOrBuyAmmo(GameResource ammo, int maxRounds, out int price, GameResource buyWith=GameResource.Money)
         {
             var stocked = resources[ammo];
 

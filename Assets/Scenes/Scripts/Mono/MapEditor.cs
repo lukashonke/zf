@@ -74,6 +74,8 @@ namespace Assets.Scenes.Scripts.Mono
         public bool isChangingTrigger = false;
         public Trap changingTriggerTrap;
 
+        public bool noCostMode;
+
         void Awake()
         {
 
@@ -347,6 +349,11 @@ namespace Assets.Scenes.Scripts.Mono
         {
             Gamesystem.Instance.GameobjectSelector.ClearSelected();
             Gamesystem.Instance.GameobjectSelector.isSelectingZombies = val;
+        }
+
+        public void NoCostModeCHange(bool val)
+        {
+            noCostMode = val;
         }
 
         public bool IsEnabled()
@@ -1399,6 +1406,8 @@ namespace Assets.Scenes.Scripts.Mono
                 menu.mainButton = GameObject.Find($"BuildMenu_{menu.label}");
                 BuildMenu(menu);
             }
+
+            noCostMode = GameObject.Find("NoCostModeToggle").GetComponent<Toggle>().isOn;
         }
 
         private void CloseActiveMenu(bool stopBuildingCompletely)
@@ -1590,11 +1599,15 @@ namespace Assets.Scenes.Scripts.Mono
 
         private bool CanBuy(int price, GameResource resource)
         {
+            if (noCostMode) return true;
+
             return Gamesystem.Instance.Status.HasResource(price, resource);
         }
 
         private bool CanBuy(BuildMenuItem item)
         {
+            if (noCostMode) return true;
+
             foreach (ItemCost cost in item.priceItems)
             {
                 if (!Gamesystem.Instance.Status.HasResource(cost.ammount, cost.resource))
@@ -1608,6 +1621,8 @@ namespace Assets.Scenes.Scripts.Mono
 
         private void Buy(BuildMenuItem item)
         {
+            if (noCostMode) return;
+
             foreach (ItemCost cost in item.priceItems)
             {
                 Gamesystem.Instance.Status.Buy(cost.ammount, false, cost.resource);
@@ -1616,6 +1631,8 @@ namespace Assets.Scenes.Scripts.Mono
 
         private void Buy(int price, GameResource resource)
         {
+            if (noCostMode) return;
+
             Gamesystem.Instance.Status.Buy(price, false, resource);
         }
 

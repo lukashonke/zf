@@ -251,11 +251,13 @@ MonoBehaviour:
   primaryCriticalDamageMultiplier: 10
   meleeCriticalHitChance: 750
   meleeCriticalDamageMultiplier: 10
+  meleeAttackDuration: 0.5
   currentMovementSpeedMultiplier: 1
   currentMovementBoost: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
+  blockedPathLinkedWithEntityId: 0
   seeingZombies: 0
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
@@ -414,7 +416,7 @@ MonoBehaviour:
       m_Bits: 4294967295
     useGraphRaycasting: 0
   traversableTags: -5
-  tagPenalties: 00000000000000000000000040420f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  tagPenalties: 00000000000000000000000040420f00a0860100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1
 --- !u!95 &7742578782498104343
@@ -560,7 +562,7 @@ MonoBehaviour:
   useRaycasting: 1
   mask:
     serializedVersion: 2
-    m_Bits: 33024
+    m_Bits: 98560
   thickRaycast: 1
   thickRaycastRadius: 0.5
   use2DPhysics: 1

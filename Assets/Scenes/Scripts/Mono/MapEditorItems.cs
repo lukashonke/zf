@@ -261,7 +261,7 @@ namespace Assets.Scenes.Scripts.Mono
                 {
                     new BuildMenuItem
                     {
-                        label = "Arrow trap",
+                        label = "Crossbow trap",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 20)},
                         action = Action.Buy,
                         entity = new SpawnBuildEntity
@@ -274,6 +274,37 @@ namespace Assets.Scenes.Scripts.Mono
                         requiredStructures = new List<Type>() { typeof(WoodenWall) },
                         description = new ArrowTrap().GetInfoPanelBriefDescription(),
                         additionalDescription = new List<string>() { "every shot consumes arrows" }, 
+                    },
+                    new BuildMenuItem
+                    {
+                        label = "Spread Crossbow trap",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 25)},
+                        action = Action.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.Instance.spreadArrowTrap,
+                            snapToTileCenter = true
+                        },
+                        iconPath = "Sprites/Traps/CrossbowTrap/crossbow",
+                        materialPath = "Materials/Trap2Material",
+                        requiredStructures = new List<Type>() { typeof(WoodenWall) },
+                        description = new SpreadArrowTrap().GetInfoPanelBriefDescription(),
+                        additionalDescription = new List<string>() { "every shot consumes arrows" }, 
+                    },
+                    new BuildMenuItem
+                    {
+                        label = "Mud trap",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 100)},
+                        action = Action.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.Instance.mudTrap,
+                            snapToTileCenter = true
+                        },
+                        materialPath = "Materials/Trap2Material",
+                        buildOnGround = true,
+                        description = new MudTrap().GetInfoPanelBriefDescription(),
+                        additionalDescription = new List<string>() { "slows down zombies and soldiers" }, 
                     },
                     new BuildMenuItem
                     {

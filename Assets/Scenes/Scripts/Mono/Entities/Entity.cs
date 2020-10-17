@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Assets.Scenes.Scripts.Common;
@@ -59,6 +60,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
         protected Material defaultMaterial;
         protected GameObject selectedIndicator;
+
+        protected bool affectedCoroutineCheckActive = false;
 
         public Entity()
         {
@@ -848,6 +851,62 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         public virtual void OnFogOfWarExit()
         {
             fowVisible = false;
+        }
+
+        public virtual void StartCheckAffectedValidityCoroutine()
+        {
+            if (affectedCoroutineCheckActive) return;
+
+            affectedCoroutineCheckActive = true;
+
+            StartCoroutine(CheckAffectedValidityCoroutine());
+        }
+
+        private IEnumerator CheckAffectedValidityCoroutine()
+        {
+            var slowedDownList = GetAffectedList();
+
+            if (slowedDownList != null)
+            {
+                while (slowedDownList.Count > 0)
+                {
+                    bool wait = true;
+                    foreach (var character in slowedDownList)
+                    {
+                        if (!IsStillAffectedByThis(character))
+                        {
+                            slowedDownList.Remove(character);
+                            wait = false;
+                            break;
+                        }
+                    }
+
+                    if (wait)
+                    {
+                        yield return new WaitForSeconds(.5f);
+                    }
+                }
+            }
+
+            affectedCoroutineCheckActive = false;
+        }
+
+        public virtual bool IsStillAffectedByThis(Entity entity)
+        {
+            return false;
+        }
+
+        public virtual List<Entity> GetAffectedList()
+        {
+            return null;
+        }
+
+        public virtual void AddAffectd(Entity e)
+        {
+        }
+
+        public virtual void RemoveAffected(Entity e)
+        {
         }
 
         public abstract void RegisterObject(GameObject prefab);

@@ -46,6 +46,8 @@ namespace Assets.Scenes.Scripts.Mono
         public GameObject lampPrefab;
 
         public GameObject arrowTrapPrefab;
+        public GameObject spreadArrowTrap;
+        public GameObject mudTrap;
         public GameObject zombieSpawnerPrefab;
 
         public GameObject zombiePrefab;
@@ -165,7 +167,7 @@ namespace Assets.Scenes.Scripts.Mono
                 zombiePrefab, soldierPrefab, workerPrefab, 
                 zombieBaitPrefab, possessedPrefab, woodenDoor, treePrefab, lampPrefab,
                 shootingTargetPrefab, ammoBox, infectedPrefab, infectedRunnerPrefab, infectedArmoredPrefab, storageBox, largeStorageBox, largeWoodStorageBox, largeCorpseStorageBox,
-                woodResource, cctv, blockedPathPrefab
+                woodResource, cctv, blockedPathPrefab, spreadArrowTrap, mudTrap
             };
 
             prefabsById = new Dictionary<int, GameObject>();
@@ -605,6 +607,9 @@ namespace Assets.Scenes.Scripts.Mono
         LargeCorpseStorageBox = 22,
 
         Cctv = 23,
-        BlockedPath = 24
+        BlockedPath = 24,
+
+        SpreadArrowTrap = 25,
+        MudTrap = 26
     }
 }

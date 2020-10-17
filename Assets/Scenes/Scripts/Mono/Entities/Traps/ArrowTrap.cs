@@ -22,10 +22,8 @@ using Random = UnityEngine.Random;
 namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 {
     [JsonObject(MemberSerialization.OptIn)]
-    public class ArrowTrap : Trap, ICanFire
+    public class ArrowTrap : ReloadingTrap, ICanFire
     {
-        protected StatusbarData reloadBar;
-
         [JsonProperty]public float updateInterval = 0.5f;
         [JsonProperty]public float fireInterval = 1f;
         [JsonProperty]public float fireSpreadDegrees = 1;
@@ -34,8 +32,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         [JsonProperty]public int ammo;
 
         [JsonProperty]public int arrowsShot = 1;
-
-        [JsonProperty] public int ammoRoundPrice = 1;
 
         [JsonProperty] public int arrowPierceChance = 0;
         [JsonProperty] public int arrowPierceMaxCount = 0;
@@ -66,20 +62,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             //Ai.Modules.Add(new TriggerResetModule(updateInterval));
         }
 
-        public override void StartReloading(float workerReloadTrapSpeedMul)
-        {
-            base.StartReloading(workerReloadTrapSpeedMul);
-
-            reloadBar.show = true;
-            reloadBar.maxValue = (int) (workerReloadTrapSpeedMul * 1000);
-            reloadBar.value = 0;
-        }
-
         public override void Reload(bool sendMsg)
         {
             base.Reload(sendMsg);
 
-            var boughtRounds = Gamesystem.Instance.Status.BuyAmmo(GameResource.Arrow, maxAmmo, out int price);
+            var boughtRounds = Gamesystem.Instance.Status.GetOrBuyAmmo(GameResource.Arrow, maxAmmo, out int price);
 
             if (boughtRounds > 0)
             {
@@ -97,18 +84,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         {
             base.Update();
 
-            if (isReloading)
-            {
-                reloadBar.value += (int) (Time.deltaTime * 1000);
-
-                statusbar.Recalculate(reloadBar);
-            }
-            else if (reloadBar.shown)
-            {
-                reloadBar.show = false;
-                statusbar.Recalculate(reloadBar);
-            }
-
             if (IsTriggered && isAlive)
             {
                 if (CanFire(Vector3.zero))
@@ -121,16 +96,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         public override bool CanReload()
         {
             return ammo == 0;
-        }
-
-        public override void Start()
-        {
-            base.Start();
-
-            if (statusbar != null)
-            {
-                reloadBar = statusbar.LoadBar(StatusbarTypes.Reloadbar, false);
-            }
         }
 
         public void Fire(Vector3 target)
@@ -245,7 +210,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
         public override string GetInfoPanelTitle()
         {
-            return $"Arrow Trap";
+            return $"Crossbow Trap";
         }
 
         public override string GetInfoPanelBriefDescription()
@@ -259,7 +224,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
             sb.AppendLine($"HP: {hp} / {maxHp}");
             sb.AppendLine($"Ammo: {ammo} / {maxAmmo}");
-            sb.AppendLine($"Ammo price: ${ammoRoundPrice}/1");
 
             return sb.ToString();
         }

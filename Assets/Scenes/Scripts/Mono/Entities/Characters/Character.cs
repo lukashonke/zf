@@ -240,8 +240,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             base.OnTriggerExit2D(collision);
 
-            //TODO neni mozna spolehlive zavolano
-
             var collisionEntity = collision.gameObject.GetCharacter();
             if (collisionEntity != null && !collisionEntity.isAlive)
             {

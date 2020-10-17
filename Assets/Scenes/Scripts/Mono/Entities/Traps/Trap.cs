@@ -19,12 +19,11 @@ using Object = UnityEngine.Object;
 namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 {
     [JsonObject(MemberSerialization.OptIn)]
-    public class Trap : Character, ITriggerable
+    public abstract class Trap : Character, ITriggerable
     {
         protected TrapTrigger.TrapTrigger trapTrigger;
 
         [JsonProperty] public List<Vector3Int> tiles = new List<Vector3Int>();
-
         [JsonProperty] public float reloadTrapSpeed = 2f;
 
         protected bool parentInitialized = false;
@@ -39,6 +38,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         public int maxTriggerDistanceFromTrap = 10;
 
         public bool isReloading = false;
+
+        public bool canBeActivatedByFriendly = true;
 
         public Trap()
         {
@@ -211,7 +212,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
         private bool CanTrigger(Collider2D collider)
         {
-            if (collider.gameObject != null && collider.gameObject.GetEntity() is Character character)
+            //proc se to zaseklo
+
+            if (collider.gameObject != null && collider.gameObject.GetEntity() is Character character && (canBeActivatedByFriendly || character.team != this.team))
             {
                 if (character.isAlive && !(character is Structure))
                 {

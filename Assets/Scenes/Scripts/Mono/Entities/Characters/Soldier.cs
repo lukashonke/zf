@@ -498,7 +498,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             Gamesystem.Instance.GamespaceCanvas.AddMessage(this.GetPosition(), "reloading!", 1f);
 
-            var boughtRounds = Gamesystem.Instance.Status.BuyAmmo(ammoType, magazineCapacity, out int price);
+            var boughtRounds = Gamesystem.Instance.Status.GetOrBuyAmmo(ammoType, magazineCapacity, out int price);
 
             if (boughtRounds > 0)
             {
