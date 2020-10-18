@@ -59,27 +59,7 @@ namespace Assets.Scenes.Scripts.Mono.TrapTrigger
 
             foreach (var shape in shapes)
             {
-                Debug.Log("shape: " + string.Join(", ", shape.tiles.Select(t => $"{t.x} {t.y}")));
-
-                /*
-
-                var collider = newChild.GetComponent<EdgeCollider2D>();
-
-                SetEdgeColliderPoints(collider, shape);*/
-                // TODO finish optimizations
-                // find borders border points
-                // fill edge collider with those points in the right order
-                // remove colliders from sprites
-                // hide sprites unless object is selected
-
-                
-            }
-            
-            foreach (var shape in shapes)
-            {
                 var objects = Draw(shape);
-
-                //TODO clipper nedela co ma
 
                 List<List<Vector2>> pointsOfPoints = new List<List<Vector2>>();
 
@@ -101,12 +81,16 @@ namespace Assets.Scenes.Scripts.Mono.TrapTrigger
                 var singlePolygon = ColliderUtils.UniteCollisionPolygons(pointsOfPoints);
                 singlePolygon = ColliderUtils.RemoveClosePointsInPolygons(singlePolygon);
 
-                var newChild = Instantiate(Gamesystem.Instance.trapTriggerCollider, this.transform);
-                newChild.transform.position = Vector3.zero;
+                var trapTriggerColliderGo = Instantiate(Gamesystem.Instance.trapTriggerCollider, this.transform);
+                trapTriggerColliderGo.transform.position = Vector3.zero;
 
-                ColliderUtils.CreateCollider(newChild, singlePolygon, isTrigger: true);
+                ColliderUtils.CreateCollider(trapTriggerColliderGo, singlePolygon, isTrigger: true);
+
+                trapTriggerCollider = trapTriggerColliderGo.GetComponent<PolygonCollider2D>();
             }
         }
+
+        public PolygonCollider2D trapTriggerCollider;
 
         private List<GameObject> Draw(Shape shape)
         {

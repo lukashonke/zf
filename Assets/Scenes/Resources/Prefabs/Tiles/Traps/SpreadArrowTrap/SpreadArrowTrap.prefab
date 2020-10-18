@@ -150,11 +150,12 @@ MonoBehaviour:
   tiles: []
   reloadTrapSpeed: 2
   assignedWorkers: []
+  triggeredBy: []
   triggerAutoResetInterval: 0.75
   nextTriggerResetTime: 0
   maxTriggerDistanceFromTrap: 10
   isReloading: 0
-  canBeActivatedByFriendly: 1
+  canBeActivatedByFriendly: 0
   updateInterval: 0.5
   fireInterval: 1
   fireSpreadDegrees: 1
@@ -164,6 +165,7 @@ MonoBehaviour:
   arrowPierceChance: 0
   arrowPierceMaxCount: 0
   arrowPierceChanceDecreaseWhenPenetrated: 0
+  defaultColliderRange: 2
   nextFireTime: 0
   arrow: {fileID: 8996022978090475691, guid: f3376b9c7dae5ff4c8890e10856d02e6, type: 3}
 --- !u!61 &2775801344614722605

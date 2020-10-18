@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -31,8 +32,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         [ES3NonSerializable][JsonIgnore] public List<Character> assignedWorkers = new List<Character>();
 
         public bool IsTriggered { get; set; }
+        public List<Collider2D> triggeredBy = new List<Collider2D>();
 
-        public float triggerAutoResetInterval = .75f;
+        public float triggerAutoResetInterval = .75f; // TODO obsolete remove
         public float nextTriggerResetTime = 0f;
 
         public int maxTriggerDistanceFromTrap = 10;
@@ -168,6 +170,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
                 if (CanTrigger(collider))
                 {
                     IsTriggered = true;
+                    triggeredBy.Add(collider);
+                    StartCheckTriggerValidityCoroutine();
                     nextTriggerResetTime = Time.time + triggerAutoResetInterval;
                 }
 
@@ -191,6 +195,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
                 if (CanTrigger(collider))
                 {
                     IsTriggered = false;
+                    triggeredBy.Remove(collider);
                 }
             }
         }
@@ -430,6 +435,73 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         public void ShowTrigger(bool show)
         {
             trapTrigger.SetShown(show);
+        }
+
+        protected bool isTriggerCheckCoroutineActive = false;
+        protected float triggerValidityCheckInterval = .3f;
+
+        public virtual void StartCheckTriggerValidityCoroutine()
+        {
+            if (isTriggerCheckCoroutineActive) return;
+
+            isTriggerCheckCoroutineActive = true;
+
+            StartCoroutine(TriggerValidityCheckCoroutine());
+        }
+
+        public virtual bool IsStillTriggeringThisTrap(Collider2D collider)
+        {
+            var entity = collider.gameObject.GetEntity();
+            if (entity == null) return false;
+
+            if (!entity.isAlive) return false;
+
+            bool isInside = false;
+
+            if (this.trapTrigger.trapTriggerCollider.OverlapPoint(entity.GetPosition()))
+            {
+                isInside = true;
+            }
+            else if (this.trapTrigger.trapTriggerCollider.IsTouching(entity.GetPhysicsCollider()))
+            {
+                isInside = true;
+            }
+
+            if (isInside)
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        private IEnumerator TriggerValidityCheckCoroutine()
+        {
+            if (triggeredBy != null)
+            {
+                while (triggeredBy.Count > 0)
+                {
+                    bool wait = true;
+                    foreach (var entity in triggeredBy)
+                    {
+                        if (!IsStillTriggeringThisTrap(entity))
+                        {
+                            triggeredBy.Remove(entity);
+                            wait = false;
+                            break;
+                        }
+                    }
+
+                    if (wait)
+                    {
+                        yield return new WaitForSeconds(triggerValidityCheckInterval);
+                    }
+                }
+
+                IsTriggered = false;
+            }
+
+            isTriggerCheckCoroutineActive = false;
         }
     }
 }

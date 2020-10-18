@@ -77,32 +77,52 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             affectedList.Remove(e);
         }
 
+        public override void ApplyAffectedBonuses(Entity e, bool val)
+        {
+            var collisionChar = (Character)e;
+
+            if (val)
+            {
+                var multiplier = slowDownPerCorpse * corpsesCount;
+
+                if (!collisionChar.movementSpeedMultipliers.ContainsKey(GetSavedEntityId()))
+                {
+                    collisionChar.movementSpeedMultipliers.Add(GetSavedEntityId(), multiplier);
+                    collisionChar.currentMovementSpeedMultiplier = Math.Max(0.1f, collisionChar.currentMovementSpeedMultiplier - multiplier); // apply new multiplier
+                }
+                else
+                {
+                    var existing = collisionChar.movementSpeedMultipliers[GetSavedEntityId()];
+                    collisionChar.currentMovementSpeedMultiplier = Math.Min(1f, collisionChar.currentMovementSpeedMultiplier + existing); // remove existing multiplier
+
+                    collisionChar.movementSpeedMultipliers[GetSavedEntityId()] = multiplier;
+                    collisionChar.currentMovementSpeedMultiplier = Math.Max(0.1f, collisionChar.currentMovementSpeedMultiplier - multiplier); // apply new multiplier
+                }
+
+                collisionChar.RecalculateMovementSpeed();
+            }
+            else
+            {
+                if (collisionChar.movementSpeedMultipliers.TryGetValue(GetSavedEntityId(), out var multiplier))
+                {
+                    collisionChar.movementSpeedMultipliers.Remove(GetSavedEntityId());
+                    collisionChar.currentMovementSpeedMultiplier = Math.Min(1f, collisionChar.currentMovementSpeedMultiplier + multiplier);
+                }
+
+                collisionChar.RecalculateMovementSpeed();
+            }
+        }
+
         public override void OnTriggerEnter2D(Collider2D collider)
         {
             base.OnTriggerEnter2D(collider);
 
-            var collisionEntity = collider.gameObject.GetCharacter();
-            if (collisionEntity != null && collisionEntity.isAlive)
+            var collisionChar = collider.gameObject.GetCharacter();
+            if (collisionChar != null && collisionChar.isAlive)
             {
-                var multiplier = slowDownPerCorpse * corpsesCount;
+                ApplyAffectedBonuses(collisionChar, true);
 
-                if (!collisionEntity.movementSpeedMultipliers.ContainsKey(GetSavedEntityId()))
-                {
-                    collisionEntity.movementSpeedMultipliers.Add(GetSavedEntityId(), multiplier);
-                    collisionEntity.currentMovementSpeedMultiplier = Math.Max(0.1f, collisionEntity.currentMovementSpeedMultiplier - multiplier); // apply new multiplier
-                }
-                else
-                {
-                    var existing = collisionEntity.movementSpeedMultipliers[GetSavedEntityId()];
-                    collisionEntity.currentMovementSpeedMultiplier = Math.Min(1f, collisionEntity.currentMovementSpeedMultiplier + existing); // remove existing multiplier
-
-                    collisionEntity.movementSpeedMultipliers[GetSavedEntityId()] = multiplier;
-                    collisionEntity.currentMovementSpeedMultiplier = Math.Max(0.1f, collisionEntity.currentMovementSpeedMultiplier - multiplier); // apply new multiplier
-                }
-
-                collisionEntity.RecalculateMovementSpeed();
-
-                AddAffectd(collisionEntity);
+                AddAffectd(collisionChar);
                 StartCheckAffectedValidityCoroutine();
             }
         }
@@ -111,26 +131,35 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
         {
             if (!entity.isAlive) return false;
 
-            // TODO check if still within bounds or collider intersects
-            return true;
+            bool isInside = false;
+
+            if (this.triggerCollider.bounds.Contains(entity.GetPosition()))
+            {
+                isInside = true;
+            }
+            else if (this.triggerCollider.IsTouching(entity.GetPhysicsCollider()))
+            {
+                isInside = true;
+            }
+
+            if (isInside)
+            {
+                return true;
+            }
+
+            return false;
         }
 
         public override void OnTriggerExit2D(Collider2D collision)
         {
             base.OnTriggerExit2D(collision);
 
-            var collisionEntity = collision.gameObject.GetCharacter();
-            if (collisionEntity != null && collisionEntity.isAlive)
+            var collisionChar = collision.gameObject.GetCharacter();
+            if (collisionChar != null && collisionChar.isAlive)
             {
-                if (collisionEntity.movementSpeedMultipliers.TryGetValue(GetSavedEntityId(), out var multiplier))
-                {
-                    collisionEntity.movementSpeedMultipliers.Remove(GetSavedEntityId());
-                    collisionEntity.currentMovementSpeedMultiplier = Math.Min(1f, collisionEntity.currentMovementSpeedMultiplier + multiplier);
-                }
+                ApplyAffectedBonuses(collisionChar, false);
 
-                collisionEntity.RecalculateMovementSpeed();
-
-                RemoveAffected(collisionEntity);
+                RemoveAffected(collisionChar);
             }
         }
 

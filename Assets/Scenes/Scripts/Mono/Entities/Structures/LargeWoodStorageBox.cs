@@ -31,7 +31,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
         {
             foreach (Resource entity in dropped.OfType<Resource>())
             {
-                var bounds = collider.bounds;
+                var bounds = triggerCollider.bounds;
 
                 Vector2 rectPos = this.transform.position;
 

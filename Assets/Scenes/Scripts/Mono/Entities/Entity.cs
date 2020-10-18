@@ -31,7 +31,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
         protected GameObject parentEntity;
         protected Rigidbody2D rb;
-        protected Collider2D collider;
+
+        // if entity has a trigger collider, its here. Otherwise any other collider is here
+        protected Collider2D triggerCollider;
+
+        // if entity has a non-Trigger collider, its here. Otherwise any collider is here.
+        protected Collider2D physicsCollider;
         protected Healthbar healthbar;
         protected Statusbar statusbar;
         protected FogOfWarEvents fowEvents;
@@ -62,6 +67,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         protected GameObject selectedIndicator;
 
         protected bool affectedCoroutineCheckActive = false;
+
+        protected float affectedValidityCheckInterval = .5f;
 
         public Entity()
         {
@@ -109,10 +116,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
             rb = GetComponent<Rigidbody2D>();
 
-            collider = GetComponents<Collider2D>().SingleOrDefault(t => t.isTrigger);
-            if (collider == null)
+            triggerCollider = GetComponents<Collider2D>().SingleOrDefault(t => t.isTrigger);
+            if (triggerCollider == null)
             {
-                collider = GetComponent<Collider2D>();
+                triggerCollider = GetComponent<Collider2D>();
+            }
+
+            physicsCollider = GetComponents<Collider2D>().SingleOrDefault(t => !t.isTrigger);
+            if (physicsCollider == null)
+            {
+                physicsCollider = GetComponent<Collider2D>();
             }
 
             selectedIndicator = this.gameObject.GetChildrenWithName("SelectedIndicator").FirstOrDefault()?.gameObject;
@@ -200,7 +213,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
         public Vector3 GetBoundsPosition(Vector2 from, bool extendedCollider=false)
         {
-            if (collider == null) return GetPosition();
+            if (triggerCollider == null) return GetPosition();
 
             if (extendedCollider && HasBoundsBox())
             {
@@ -208,7 +221,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             }
             else
             {
-                return collider.ClosestPoint(from);
+                return triggerCollider.ClosestPoint(from);
             }
         }
 
@@ -871,11 +884,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities
                 while (slowedDownList.Count > 0)
                 {
                     bool wait = true;
-                    foreach (var character in slowedDownList)
+                    foreach (var entity in slowedDownList)
                     {
-                        if (!IsStillAffectedByThis(character))
+                        if (!IsStillAffectedByThis(entity))
                         {
-                            slowedDownList.Remove(character);
+                            ApplyAffectedBonuses(entity, false);
+                            slowedDownList.Remove(entity);
                             wait = false;
                             break;
                         }
@@ -883,7 +897,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
                     if (wait)
                     {
-                        yield return new WaitForSeconds(.5f);
+                        yield return new WaitForSeconds(affectedValidityCheckInterval);
                     }
                 }
             }
@@ -905,8 +919,23 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         {
         }
 
+        public virtual void ApplyAffectedBonuses(Entity e, bool val)
+        {
+
+        }
+
         public virtual void RemoveAffected(Entity e)
         {
+        }
+
+        public virtual Collider2D GetTriggerCollider()
+        {
+            return triggerCollider;
+        }
+
+        public virtual Collider2D GetPhysicsCollider()
+        {
+            return physicsCollider;
         }
 
         public abstract void RegisterObject(GameObject prefab);

@@ -36,7 +36,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Environment
                 this.spriteIndex = random;
             }
 
-            collider = GetComponents<Collider2D>().SingleOrDefault(t => !t.isTrigger);
+            triggerCollider = GetComponents<Collider2D>().SingleOrDefault(t => !t.isTrigger);
         }
 
         public override void OnDie(Entity killer)

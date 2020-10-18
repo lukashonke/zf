@@ -265,11 +265,8 @@ namespace Assets.Scenes.Scripts.Util
             return retValue;
         }
 
-        public static Vector3Int[] GetTilesInRect(Tilemap tilemap, Vector3 from, Vector3 to, bool borderOnly)
+        public static Vector3Int[] GetTilesInRect(Vector3Int fromInt, Vector3Int toInt, bool borderOnly)
         {
-            var fromInt = tilemap.WorldToCell(from);
-            var toInt = tilemap.WorldToCell(to);
-
             int fromX = Math.Min(fromInt.x, toInt.x);
             int targetX = Math.Max(fromInt.x, toInt.x);
 
@@ -290,27 +287,14 @@ namespace Assets.Scenes.Scripts.Util
             }
 
             return tiles.ToArray();
+        }
 
-            /*var a = fromInt;
-            var b = toInt;
+        public static Vector3Int[] GetTilesInRect(Tilemap tilemap, Vector3 from, Vector3 to, bool borderOnly)
+        {
+            var fromInt = tilemap.WorldToCell(from);
+            var toInt = tilemap.WorldToCell(to);
 
-            if(a == b) return new Vector3Int[] {a};
-
-            // is actually a line
-            if (a.x == b.x || a.y == b.y) return GetTilesInLine(tilemap, from, to);
-
-            b = new Vector3Int(toInt.x, fromInt.y, a.z);
-            var c = toInt;
-            var d = new Vector3Int(fromInt.x, toInt.y, a.z);
-
-            var borders = GetTilesInLine(tilemap, a, b)
-                .Union(GetTilesInLine(tilemap, b, c))
-                .Union(GetTilesInLine(tilemap, c, d))
-                .Union(GetTilesInLine(tilemap, d, a));
-
-            //return new Vector3Int[] {a, b, c, d};
-            return borders.ToArray();*/
-            
+            return GetTilesInRect(fromInt, toInt, borderOnly);
         }
 
         public static Vector3Int PositionToTilePos(Vector3 pos, Tilemap tilemap)

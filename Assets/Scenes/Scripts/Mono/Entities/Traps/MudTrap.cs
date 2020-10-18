@@ -43,25 +43,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             affectedList.Remove(e);
         }
 
-        public override bool IsStillAffectedByThis(Entity entity)
+        public override void ApplyAffectedBonuses(Entity e, bool val)
         {
-            if(!entity.isAlive)
-            {
-                return false;
-            }
+            var collisionChar = (Character)e;
 
-            return true;
-
-            //collider.bounds.In
-            //TODO finish
-        }
-
-        public override void OnTriggerEnter2D(Collider2D collider)
-        {
-            base.OnTriggerEnter2D(collider);
-
-            var collisionChar = collider.gameObject.GetCharacter();
-            if (collisionChar != null && collisionChar.isAlive)
+            if (val)
             {
                 if (!collisionChar.movementSpeedMultipliers.ContainsKey(GetSavedEntityId()))
                 {
@@ -77,10 +63,54 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
                     collisionChar.currentMovementSpeedMultiplier = Math.Max(0.1f, collisionChar.currentMovementSpeedMultiplier - slowDownMul); // apply new multiplier
                 }
 
-                collisionChar.currentMovementSpeedMultiplier = Math.Max(0.25f,
-                    collisionChar.currentMovementSpeedMultiplier - slowDownMul);
+                collisionChar.RecalculateMovementSpeed();
+            }
+            else
+            {
+                if (collisionChar.movementSpeedMultipliers.TryGetValue(GetSavedEntityId(), out var multiplier))
+                {
+                    collisionChar.movementSpeedMultipliers.Remove(GetSavedEntityId());
+                    collisionChar.currentMovementSpeedMultiplier = Math.Min(1f, collisionChar.currentMovementSpeedMultiplier + multiplier);
+                }
 
                 collisionChar.RecalculateMovementSpeed();
+            }
+        }
+
+        public override bool IsStillAffectedByThis(Entity entity)
+        {
+            if(!entity.isAlive)
+            {
+                return false;
+            }
+
+            bool isInside = false;
+
+            if (this.triggerCollider.bounds.Contains(entity.GetPosition()))
+            {
+                isInside = true;
+            }
+            else if (this.triggerCollider.IsTouching(entity.GetPhysicsCollider()))
+            {
+                isInside = true;
+            }
+
+            if (isInside)
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        public override void OnTriggerEnter2D(Collider2D collider)
+        {
+            base.OnTriggerEnter2D(collider);
+
+            var collisionChar = collider.gameObject.GetCharacter();
+            if (collisionChar != null && collisionChar.isAlive)
+            {
+                ApplyAffectedBonuses(collisionChar, true);
 
                 affectedList.Add(collisionChar);
                 StartCheckAffectedValidityCoroutine();
@@ -94,13 +124,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             var collisionChar = collision.gameObject.GetCharacter();
             if (collisionChar != null && collisionChar.isAlive)
             {
-                if (collisionChar.movementSpeedMultipliers.TryGetValue(GetSavedEntityId(), out var multiplier))
-                {
-                    collisionChar.movementSpeedMultipliers.Remove(GetSavedEntityId());
-                    collisionChar.currentMovementSpeedMultiplier = Math.Min(1f, collisionChar.currentMovementSpeedMultiplier + multiplier);
-                }
-
-                collisionChar.RecalculateMovementSpeed();
+                ApplyAffectedBonuses(collisionChar, false);
 
                 affectedList.Remove(collisionChar);
             }
@@ -113,7 +137,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             if (!destroying)
             {
                 update.modifyTag = true;
-                update.setTag = 4; // TODO not reflected - raycast modifier messes it up
+                update.setTag = 4;
             }
             else
             {

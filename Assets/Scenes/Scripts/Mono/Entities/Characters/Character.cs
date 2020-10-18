@@ -282,7 +282,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 rvoController.enabled = false;
             }
 
-            collider.isTrigger = true;
+            triggerCollider.isTrigger = true;
 
             SetAttackTarget(null);
 

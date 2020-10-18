@@ -147,7 +147,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             if (val)
             {
-                collider.enabled = false; // set collision layer instead
+                triggerCollider.enabled = false; // set collision layer instead
                 rvoController.enabled = false;
 
                 if (usePenalties)
@@ -163,7 +163,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
             else
             {
-                collider.enabled = true;
+                triggerCollider.enabled = true;
                 rvoController.enabled = true;
 
                 if (usePenalties)

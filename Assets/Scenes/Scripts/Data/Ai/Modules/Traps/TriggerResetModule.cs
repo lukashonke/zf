@@ -1,8 +1,10 @@
-﻿using Assets.Scenes.Scripts.Mono.Entities.Characters;
+﻿using System;
+using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Traps
 {
+    [Obsolete]
     public class TriggerResetModule : AiModule
     {
         public TriggerResetModule(float updateInterval) : base(updateInterval)

@@ -28,7 +28,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         [JsonProperty]public float fireInterval = 1f;
         [JsonProperty]public float fireSpreadDegrees = 1;
 
-        [JsonProperty]public int maxAmmo = 1;
+        [JsonProperty]public int maxAmmo;
         [JsonProperty]public int ammo;
 
         [JsonProperty]public int arrowsShot = 8;
@@ -36,6 +36,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         [JsonProperty] public int arrowPierceChance = 0;
         [JsonProperty] public int arrowPierceMaxCount = 0;
         [JsonProperty] public int arrowPierceChanceDecreaseWhenPenetrated = 0;
+
+        [JsonProperty] public int defaultColliderRange = 2;
 
         public float nextFireTime;
 
@@ -58,6 +60,44 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         {
             Ai = new BaseAi(this, 0f);
             Ai.Modules = new List<AiModule>();
+        }
+
+        public override List<Vector3Int> GetDefaultTriggerTiles()
+        {
+            var tilemaps = new Tilemap[]
+            {
+                Gamesystem.Instance.StructuresTilemap, 
+                Gamesystem.Instance.TerrainTilemap,
+                //Gamesystem.Instance.TrapsTilemap
+            };
+
+            var tilePos = Gamesystem.Instance.StructuresTilemap.WorldToCell(GetPosition());
+
+            var toCheck = TilemapUtils.GetTilesInRect(tilePos + new Vector3Int(-defaultColliderRange, -defaultColliderRange, 0),
+                tilePos + new Vector3Int(defaultColliderRange, defaultColliderRange, 0), false);
+
+            List<Vector3Int> finalResult = new List<Vector3Int>();
+
+            foreach (var pos in toCheck)
+            {
+                bool add = true;
+                foreach (var tilemap in tilemaps)
+                {
+                    var tile = tilemap.GetTile(pos);
+                    if (tile != null)
+                    {
+                        add = false;
+                        break;
+                    }
+                }
+
+                if (add)
+                {
+                    finalResult.Add(pos);
+                }
+            }
+
+            return finalResult;
         }
 
         public override void Reload(bool sendMsg)
