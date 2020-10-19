@@ -177,7 +177,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 DoReload();
             }
 
-            if (autoShootTarget != null && !isCurrentlyMeleeAttacking && attackTargetDistance < maxShootDistance && !isReloading)
+            if (autoShootTarget != null && !isCurrentlyMeleeAttacking && attackTargetDistance < maxShootDistance && !isReloading && !attackingDisabled)
             {
                 //TODO update based on stress level and nearby enemies
 

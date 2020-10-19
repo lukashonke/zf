@@ -21,6 +21,8 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombies
 
         public override void OnUpdate(Character character, BaseAi characterAi)
         {
+            if (character.attackingDisabled) return;
+
             if (character.isCurrentlyMeleeAttacking)
             {
                 if (nextMeleeAttack < Time.time)

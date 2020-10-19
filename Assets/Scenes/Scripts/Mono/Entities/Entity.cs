@@ -30,7 +30,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         protected long entityId = 0;
 
         protected GameObject parentEntity;
-        protected Rigidbody2D rb;
+        public Rigidbody2D rb;
 
         // if entity has a trigger collider, its here. Otherwise any other collider is here
         protected Collider2D triggerCollider;
@@ -116,13 +116,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
             rb = GetComponent<Rigidbody2D>();
 
-            triggerCollider = GetComponents<Collider2D>().SingleOrDefault(t => t.isTrigger);
+            triggerCollider = GetComponents<Collider2D>().FirstOrDefault(t => t.isTrigger);
             if (triggerCollider == null)
             {
                 triggerCollider = GetComponent<Collider2D>();
             }
 
-            physicsCollider = GetComponents<Collider2D>().SingleOrDefault(t => !t.isTrigger);
+            physicsCollider = GetComponents<Collider2D>().FirstOrDefault(t => !t.isTrigger);
             if (physicsCollider == null)
             {
                 physicsCollider = GetComponent<Collider2D>();
@@ -936,6 +936,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         public virtual Collider2D GetPhysicsCollider()
         {
             return physicsCollider;
+        }
+
+        public virtual void SetRooted(bool b, Entity affector)
+        {
+            
         }
 
         public abstract void RegisterObject(GameObject prefab);

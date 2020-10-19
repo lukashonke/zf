@@ -308,6 +308,21 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        label = "Wall Spike trap",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 100)},
+                        action = Action.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.Instance.wallSpikesTrap,
+                            snapToTileCenter = true
+                        },
+                        materialPath = "Materials/Trap2Material",
+                        buildOnWallSide = true,
+                        description = new WallSpikesTrap().GetInfoPanelBriefDescription(),
+                        additionalDescription = new List<string>() { "TODO" }, 
+                    },
+                    new BuildMenuItem
+                    {
                         label = "Zombie bait",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 20)},
                         action = Action.Buy,

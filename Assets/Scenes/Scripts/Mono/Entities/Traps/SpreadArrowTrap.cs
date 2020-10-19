@@ -177,8 +177,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
             rb.velocity = heading * projectile.speed;
             rb.SetRotation(angle);
-
-            //TODO strili i na workera - doladit
         }
 
         public void Fire(GameObject target)
@@ -198,14 +196,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
-            new AmmoMagazineUpgrade(), 
-            new LargeAmmoMagazineUpgrade(), 
-            new HugeAmmoMagazineUpgrade(), 
-            new HeightStabilisatorUpgrade(), 
-            new FasterFireUpgrade(),
-            new ReloadSpeedUpgrade(),
-            new DualshotUpgrade(),
-            //new PiercingArrowsUpgrade()
         };
 
         public override List<Upgrade> GetAvailableUpgrades()
@@ -218,7 +208,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             return base.GetContextActions().Union(
                 new List<ContextAction>()
                 {
-                    new ContextAction
+                    /*new ContextAction
                     {
                         Label = "Rotate left",
                         Action = (e) =>
@@ -237,7 +227,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
                             Refresh();
                         },
                         IconPath = "Sprites/Icons/RotateRight"
-                    },
+                    },*/
                     new ContextAction
                     {
                         Label = "Change trigger",

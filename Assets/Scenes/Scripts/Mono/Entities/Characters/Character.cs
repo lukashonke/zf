@@ -109,6 +109,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         protected bool onEntityInfoOpened;
         protected bool hoverSelectedCalculactorActive;
 
+        [JsonProperty]public bool isRooted = false;
+        public Entity rootedBy = null;
+        [JsonProperty]public long rootedById; // TODO doprogramovat pri save
+
+        [JsonProperty]public bool attackingDisabled = false;
+
         #region privates
 
         private float nextPathSeekTime = 0f;
@@ -136,6 +142,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             AggressionPointsSave.Clear();
             AggressionPointsSave.AddRange(AggressionPoints.Where(kp => kp.Key != null).Select(kp => new KeyValuePair<long, int>(kp.Key.GetSavedEntityId(), kp.Value)).ToList());
+
+            rootedById = rootedBy?.GetSavedEntityId() ?? 0;
         }
 
         public override void RestoreReferences()
@@ -153,6 +161,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             if (!isAlive)
             {
                 RegisterDeadBody();
+            }
+
+            if (rootedById > 0)
+            {
+                SetRooted(isRooted, Gamesystem.Instance.GetEntityById(rootedById)); 
             }
         }
 
@@ -348,7 +361,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             if (!isAlive)
                 return;
 
-            if (rotationTarget != null)
+            if (rotationTarget != null && !isRooted)
             {
                 Quaternion newRotation = Quaternion.LookRotation(GetPosition() - rotationTarget.Value, Vector3.forward);
                 newRotation.x = 0;
@@ -462,11 +475,31 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
+        public void DisableAttacking()
+        {
+            attackingDisabled = true;
+        }
+
+        public void EnableAttacking()
+        {
+            attackingDisabled = false;
+        }
+
         public void DisableMovement()
         {
             if (zombiePath2 != null)
             {
                 zombiePath2.maxSpeed = 0;
+                zombiePath2.canMove = false;
+            }
+        }
+
+        public void EnableMovement()
+        {
+            if (zombiePath2 != null)
+            {
+                zombiePath2.maxSpeed = moveSpeed;
+                zombiePath2.canMove = true;
             }
         }
 
@@ -494,6 +527,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public bool SetMoveTarget(Func<Vector3> target, bool forceChangePath=false, float? pathStartTime=null, System.Action pathNotAccessibleAction=null, bool resetWhenNotAccessible=false, bool onlyWhenPathPossible=false, bool forceThisPathUntilComplete=false, Func<IdleRotationTarget> idleRotationTarget=null)
         {
+            if (isRooted) return false;
+
             if (this is Zombie zombie)
             {
                 if (zombie.isClimbingWall && !forceChangePath) return false; // TODO zlepsit
@@ -735,6 +770,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public bool HasMoveTarget()
         {
+            if (isRooted) return false;
             return pathToFind != null || currentPath != null;
         }
 
@@ -1150,6 +1186,24 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 lastHeardSound = source.GetPosition(); // save source of sound position 
                 lastHeardSoundIntensity = intensity;
                 //nextAcceptHearSoundTime = Time.time + hearSoundAcceptInterval; // if he hears too many noises at the same time, ignores the rest
+            }
+        }
+
+        public override void SetRooted(bool b, Entity affector)
+        {
+            isRooted = b;
+
+            if (b)
+            {
+                if (this.rb != null)
+                {
+                    this.rb.velocity = Vector2.zero;
+                }
+                DisableMovement();
+            }
+            else
+            {
+                EnableMovement();
             }
         }
     }

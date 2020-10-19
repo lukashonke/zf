@@ -24,6 +24,8 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
         {
             var player = (Player) character;
 
+            if (character.attackingDisabled) return;
+
             if (player.isCurrentlyMeleeAttacking || player.status == SoldierStatus.Panic)
             {
                 return;

@@ -159,9 +159,9 @@ MonoBehaviour:
   updateInterval: 0.5
   fireInterval: 1
   fireSpreadDegrees: 1
-  maxAmmo: 8
-  ammo: 8
-  arrowsShot: 8
+  maxAmmo: 16
+  ammo: 16
+  arrowsShot: 16
   arrowPierceChance: 0
   arrowPierceMaxCount: 0
   arrowPierceChanceDecreaseWhenPenetrated: 0

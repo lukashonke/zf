@@ -548,7 +548,7 @@ namespace Assets.Scenes.Scripts.Mono
         }
 
         private float nextPlaceholdersBuildabilityUpdate;
-        private float placeholdersBuildabilityUpdateInterval = .15f;
+        private float placeholdersBuildabilityUpdateInterval = .05f;
 
         public void Update()
         {
@@ -757,7 +757,7 @@ namespace Assets.Scenes.Scripts.Mono
                         if (activeBuildingItem.tool == BuildTool.Single)
                         {
                             var xpos = tilemap.CellToWorld(tilePos);
-                            if (CanBuildAtPosition(xpos))
+                            if (CanBuildAtPosition(xpos, true))
                             {
                                 RemoveTile(tilePos);
 
@@ -803,7 +803,7 @@ namespace Assets.Scenes.Scripts.Mono
                             {
                                 var xpos = tilemap.CellToWorld(tile);
 
-                                if (CanBuildAtPosition(xpos))
+                                if (CanBuildAtPosition(xpos, true))
                                 {
                                     RemoveTile(tile);
                                     var bounds = new Bounds(xpos, new Vector3(1, 1));
@@ -1068,7 +1068,7 @@ namespace Assets.Scenes.Scripts.Mono
                             {
                                 if (CanBuy(activeBuildingItem))
                                 {
-                                    if (CanBuildAtPosition(mousePositionWorld))
+                                    if (CanBuildAtPosition(mousePositionWorld, true))
                                     {
                                         Buy(activeBuildingItem);
 
@@ -1234,7 +1234,7 @@ namespace Assets.Scenes.Scripts.Mono
                         {
                             if (CanBuy(activeBuildingItem))
                             {
-                                if (CanBuildAtPosition(targetPos))
+                                if (CanBuildAtPosition(targetPos, true))
                                 {
                                     Buy(activeBuildingItem);
                                     SpawnObject(targetPos, spawnTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity, spawnTile.onSpawnAction);
@@ -1536,7 +1536,7 @@ namespace Assets.Scenes.Scripts.Mono
             this.placeholderRotation = Quaternion.identity;
         }
 
-        private bool CanBuildAtPosition(Vector3 pos)
+        private bool CanBuildAtPosition(Vector3 pos, bool sendMsg=false)
         {
             if (this.activeBuildingItem != null && this.activeBuildingItem.canBuildNearZombies) return true;
 
@@ -1571,6 +1571,26 @@ namespace Assets.Scenes.Scripts.Mono
                     }
                 }
 
+                if (activeBuildingItem.buildOnWallSide)
+                {
+                    var tilemap = Gamesystem.Instance.StructuresTilemap;
+
+                    var tilePos = tilemap.WorldToCell(pos);
+
+                    var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, tilePos);
+                    if (structure != null)
+                    {
+                        return false;
+                    }
+
+                    var neighbourStructureTiles = TilemapUtils.GetSurroundingTiles(tilePos, tilemap);
+
+                    if (neighbourStructureTiles.All(t => t == null))
+                    {
+                        return false;
+                    }
+                }
+
                 if (activeBuildingItem.requiredStructures != null)
                 {
                     var tilePos = Gamesystem.Instance.StructuresTilemap.WorldToCell(pos);
@@ -1590,6 +1610,7 @@ namespace Assets.Scenes.Scripts.Mono
                 var entity = collider1.GetEntity();
                 if (entity is Zombie zombie && zombie.isAlive)
                 {
+                    if(sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Enemies are nearby.", false);
                     return false;
                 }
             }
@@ -2013,6 +2034,7 @@ namespace Assets.Scenes.Scripts.Mono
         public List<RoomType> requiredRooms;
         public List<Type> requiredStructures;
         public bool buildOnGround;
+        public bool buildOnWallSide;
 
         public BuildMenuItem()
         {
