@@ -10,7 +10,8 @@ namespace Assets.Scenes.Scripts.Mono
         Aimbar,
         Reloadbar,
         Stress,
-        ZombieRage // TODO implement
+        ZombieRage, // TODO implement
+        MeleeReload
     }
 
     public class StatusbarData
@@ -54,6 +55,9 @@ namespace Assets.Scenes.Scripts.Mono
                     break;
                 case StatusbarTypes.ZombieRage:
                     go = this.gameObject.GetChildrenWithName("ZombieRageBar")[0].gameObject;
+                    break;
+                case StatusbarTypes.MeleeReload:
+                    go = this.gameObject.GetChildrenWithName("MeleeBar")[0].gameObject;
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(typ), typ, null);

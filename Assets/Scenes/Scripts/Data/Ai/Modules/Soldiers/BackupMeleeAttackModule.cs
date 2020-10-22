@@ -2,6 +2,7 @@
 using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Util;
+using UnityEditorInternal;
 using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
@@ -9,7 +10,6 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
     public class BackupMeleeAttackModule : AiModule
     {
         public float meleeAttackInterval;
-        private float nextMeleeAttack = 0f;
 
         public BackupMeleeAttackModule(float updateInterval, float attackInterval) : base(updateInterval)
         {
@@ -28,6 +28,11 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
 
             if (player.isCurrentlyMeleeAttacking || player.status == SoldierStatus.Panic)
             {
+                if (player.status == SoldierStatus.Panic)
+                {
+                    Debug.Log("panicking cant melee");
+                }
+
                 return;
             }
 
@@ -37,9 +42,14 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
 
                 if (dist <= player.meleeDistance)
                 {
-                    if (nextMeleeAttack < Time.time)
+                    if (player.nextMeleeAttack < Time.time)
                     {
-                        nextMeleeAttack = Time.time + meleeAttackInterval;
+                        player.nextMeleeAttack = Time.time + meleeAttackInterval;
+
+                        if (player.meleeBar != null)
+                        {
+                            player.meleeBarShown = true;
+                        }
 
                         player.SetMeleeAttacking(true);
 

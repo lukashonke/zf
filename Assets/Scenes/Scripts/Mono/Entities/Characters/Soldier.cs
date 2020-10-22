@@ -35,7 +35,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         protected StatusbarData aimBar;
         protected StatusbarData reloadBar;
-        protected StatusbarData stressBar;
 
         [JsonProperty] public float aggressionReduceInterval = 2f;
         [JsonProperty] public float aiUpdateInterval = 0.5f;
@@ -43,8 +42,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public bool rotateBeforeFiring = false;
 
         public float aimingMovementSpeedPenalty = 0.8f;
-
-        [JsonProperty] public float meleeAttackInterval = 5f;
 
         [Space(10f)]
         [Header("Shooting settings")]
@@ -131,7 +128,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             {
                 aimBar = statusbar.LoadBar(StatusbarTypes.Aimbar, false);
                 reloadBar = statusbar.LoadBar(StatusbarTypes.Reloadbar, false);
-                stressBar = statusbar.LoadBar(StatusbarTypes.Stress, false);
             }
         }
 

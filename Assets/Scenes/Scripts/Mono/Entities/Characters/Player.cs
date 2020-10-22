@@ -18,11 +18,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
     [JsonObject(MemberSerialization.OptIn)]
     public class Player : Character
     {
+        public StatusbarData stressBar;
+        public StatusbarData meleeBar;
+
         [JsonProperty] public SoldierStatus status;
         [JsonProperty] public float panicChancePerSingleZombie = 5f;
         [JsonProperty] public float fastRetreatChance = 100f;
         [JsonProperty] public float interractionDistance = 0.5f;
         [JsonProperty] public float fetchAmmoSpeed = 3f;
+
+        [JsonProperty] public float meleeAttackInterval = 5f;
 
         [JsonProperty] public int dailyWage = 1000;
         [JsonProperty] public int hirePrice = 1000;
@@ -33,6 +38,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         [JsonProperty] public bool isPausingActivities = false;
 
+        public float nextMeleeAttack = 0f;
+        public bool meleeBarShown = false;
 
 
         public virtual void Awake()
@@ -45,6 +52,37 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public override void Start()
         {
             base.Start();
+
+            if (statusbar != null)
+            {
+                stressBar = statusbar.LoadBar(StatusbarTypes.Stress, false);
+                meleeBar = statusbar.LoadBar(StatusbarTypes.MeleeReload, false);
+            }
+        }
+
+        public override void Update()
+        {
+            base.Update();
+
+            if (meleeBarShown)
+            {
+                if (!meleeBar.shown)
+                {
+                    meleeBar.show = true;
+                    meleeBar.maxValue = (int) (meleeAttackInterval * 1000);
+                    meleeBar.value = 0;
+                }
+
+                meleeBar.value += (int) (Time.deltaTime * 1000);
+
+                if (meleeBar.value >= meleeBar.maxValue)
+                {
+                    meleeBar.show = false;
+                    meleeBarShown = false;
+                }
+
+                statusbar.Recalculate(meleeBar);
+            }
         }
 
         public void StopWork()

@@ -59,7 +59,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public float aiUpdateInterval = 0.5f;
         [JsonProperty] public float visibilityRange = 15f;
         [JsonProperty] public float aggressionReduceInterval = 2f;
-        [JsonProperty] public float meleeAttackInterval = 5f;
+        
 
         [JsonProperty] public float workDistance = 0.75f;
         [JsonProperty] public float reloadTrapSpeedMul = 1f;

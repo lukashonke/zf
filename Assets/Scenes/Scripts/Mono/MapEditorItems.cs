@@ -293,6 +293,21 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        label = "Push trap",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 25)},
+                        action = Action.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.Instance.pushTrap,
+                            snapToTileCenter = true
+                        },
+                        materialPath = "Materials/Trap2Material",
+                        requiredStructures = new List<Type>() { typeof(WoodenWall) },
+                        description = new PushTrap().GetInfoPanelBriefDescription(),
+                        additionalDescription = new List<string>() { "TODO" }, 
+                    },
+                    new BuildMenuItem
+                    {
                         label = "Mud trap",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 100)},
                         action = Action.Buy,
