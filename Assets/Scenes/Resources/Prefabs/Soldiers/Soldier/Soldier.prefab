@@ -272,10 +272,13 @@ MonoBehaviour:
   fastRetreatChance: 100
   interractionDistance: 0.5
   fetchAmmoSpeed: 3
+  meleeAttackInterval: 5
   dailyWage: 2000
   hirePrice: 2000
   activityUpdateInterval: 0.5
   isPausingActivities: 0
+  nextMeleeAttack: 0
+  meleeBarShown: 0
   muzzle: {fileID: 3712731638593126599}
   shootEffect: {fileID: 3712731638608501159}
   aggressionReduceInterval: 3
@@ -283,7 +286,6 @@ MonoBehaviour:
   visibilityRange: 12
   rotateBeforeFiring: 0
   aimingMovementSpeedPenalty: 0.8
-  meleeAttackInterval: 5
   shootInterval: 0.3
   fullAutoShootInterval: 0
   reloadDuration: 5
@@ -457,7 +459,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 10
   curHealth: 10
-  displayThresholdPercent: 0.5
+  displayThresholdPercent: 0.99
   forceDraw: 0
 --- !u!114 &1814384862
 MonoBehaviour:

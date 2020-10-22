@@ -13,6 +13,7 @@ using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Interfaces;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Projectiles;
+using Assets.Scenes.Scripts.Mono.Entities.Traps.PushTrapUtils;
 using Assets.Scenes.Scripts.Util;
 using Newtonsoft.Json;
 using UnityEngine;
@@ -25,6 +26,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
     public class PushTrap : ReloadingTrap, ICanFire
     {
         [JsonProperty]public float updateInterval = 0.5f;
+
+        public PushTrapHandle handle;
+        public Vector3 handleDefaultPos;
 
         public bool fired = false;
 
@@ -41,6 +45,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
             Initialize();
             Reload(false);
+
+            handle = GetComponentInChildren<PushTrapHandle>();
+            handleDefaultPos = handle.transform.localPosition;
         }
 
         private void Initialize()
@@ -56,6 +63,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             base.Reload(sendMsg);
 
             fired = false;
+
+            isRetracting = true;
         }
 
         public override void Update()
@@ -69,7 +78,44 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
                     Fire(Vector3.zero);
                 }
             }
+
+            if (isShootingForward || isRetracting)
+            {
+                if (isShootingForward)
+                {
+                    if (status < 1)
+                    {
+                        status += Time.deltaTime / shootSpeed;
+                    }
+                    else
+                    {
+                        status = 1f;
+                        isShootingForward = false;
+                    }
+                }
+
+                if (isRetracting && isReloading)
+                {
+                    if (status > 0)
+                    {
+                        status -= Time.deltaTime / reloadTrapSpeed;
+                    }
+                    else
+                    {
+                        status = 0;
+                        isRetracting = false;
+                    }
+                }
+
+                handle.transform.localPosition = Vector3.Lerp(handleDefaultPos, new Vector3(handleDefaultPos.x, handleDefaultPos.y + 1, handleDefaultPos.z), status);
+            }
         }
+
+        private bool isShootingForward = false;
+        private bool isRetracting = false;
+
+        private float status = 0f;
+        public float shootSpeed = .5f;
 
         public override List<Vector3Int> GetDefaultTriggerTiles()
         {
@@ -94,7 +140,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         {
             var tilemap = Gamesystem.Instance.StructuresTilemap;
 
-            var heading = Utils.GetHeading(GetTransform());
+            isShootingForward = true;
+
+            fired = true;
+
+            /*var heading = Utils.GetHeading(GetTransform());
 
             var tileHeading = TilemapUtils.Cast(heading);
             var tilePos = tilemap.WorldToCell(GetPosition());
@@ -115,7 +165,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
                         character.rb.velocity = heading * 10f;
                     }
                 }
-            }
+            }*/
         }
 
         public void Fire(GameObject target)
@@ -193,6 +243,25 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         public override Entity GetAttackThisEntity()
         {
             return this.parentEntity?.GetEntity() ?? this;
+        }
+
+        public override void OnTriggerEnter2D(Collider2D collider)
+        {
+            var heading = Utils.GetHeading(GetTransform());
+
+            var character = collider.gameObject.GetCharacter();
+            if (character != null && character.isAlive && character.rb != null)
+            {
+                if (character.rb != null)
+                {
+                    character.rb.velocity = heading * 10f / character.size;
+                }
+            }
+        }
+
+        public override void OnTriggerExit2D(Collider2D collider)
+        {
+            base.OnTriggerExit2D(collider);
         }
     }
 }

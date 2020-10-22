@@ -28,7 +28,7 @@ namespace Assets.Scenes.Scripts.Mono
         private bool healthbarSpriteVisible;
 
         // how much HP to show hp bar (percent to max hp)
-        public float displayThresholdPercent = 0.5f;
+        public float displayThresholdPercent = 0.99f;
         public bool forceDraw = false;
 
         private float offsetY;

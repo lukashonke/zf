@@ -164,16 +164,40 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             {
                 currentMovementBoost = 0.6f;
                 RecalculateMovementSpeed();
+
+                if (stressBar != null)
+                {
+                    stressBar.maxValue = 1000;
+                    stressBar.value = 1000;
+                    stressBar.show = true;
+                    statusbar.Recalculate(stressBar);
+                }
             }
             else if (status == SoldierStatus.FastRetreat)
             {
                 currentMovementBoost = 0.5f;
                 RecalculateMovementSpeed();
+
+                if (stressBar != null)
+                {
+                    stressBar.maxValue = 0;
+                    stressBar.value = 0;
+                    stressBar.show = false;
+                    statusbar.Recalculate(stressBar);
+                }
             }
             else
             {
                 currentMovementBoost = 0;
                 RecalculateMovementSpeed();
+
+                if (stressBar != null)
+                {
+                    stressBar.maxValue = 0;
+                    stressBar.value = 0;
+                    stressBar.show = false;
+                    statusbar.Recalculate(stressBar);
+                }
             }
         }
 
