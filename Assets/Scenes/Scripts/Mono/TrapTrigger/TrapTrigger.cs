@@ -352,9 +352,11 @@ namespace Assets.Scenes.Scripts.Mono.TrapTrigger
 
         public void SetShown(bool val)
         {
-            foreach (SpriteRenderer componentsInChild in GetComponentsInChildren<SpriteRenderer>())
+            foreach (GameObject child in childs)
             {
-                componentsInChild.enabled = val;
+                var spriteRenderer = child.GetComponent<SpriteRenderer>();
+                if(spriteRenderer != null)
+                    spriteRenderer.enabled = val;
             }
         }
     }

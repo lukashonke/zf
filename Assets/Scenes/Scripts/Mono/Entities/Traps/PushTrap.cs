@@ -28,6 +28,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         [JsonProperty]public float updateInterval = 0.5f;
 
         public PushTrapHandle handle;
+        public Rigidbody2D handleRb;
         public Vector3 handleDefaultPos;
 
         public bool fired = false;
@@ -47,6 +48,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             Reload(false);
 
             handle = GetComponentInChildren<PushTrapHandle>();
+            handleRb = handle.gameObject.GetComponent<Rigidbody2D>();
             handleDefaultPos = handle.transform.localPosition;
         }
 
@@ -78,6 +80,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
                     Fire(Vector3.zero);
                 }
             }
+        }
+
+        public override void FixedUpdate()
+        {
+            base.FixedUpdate();
 
             if (isShootingForward || isRetracting)
             {
@@ -85,10 +92,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
                 {
                     if (status < 1)
                     {
+                        handleRb.velocity = new Vector2(0, 1/shootSpeed);
                         status += Time.deltaTime / shootSpeed;
                     }
                     else
                     {
+                        handleRb.velocity = Vector2.zero;
                         status = 1f;
                         isShootingForward = false;
                     }
@@ -98,16 +107,18 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
                 {
                     if (status > 0)
                     {
+                        handleRb.velocity -= new Vector2(0, 1/reloadTrapSpeed);
                         status -= Time.deltaTime / reloadTrapSpeed;
                     }
                     else
                     {
                         status = 0;
                         isRetracting = false;
+                        handleRb.velocity = Vector2.zero;
                     }
                 }
 
-                handle.transform.localPosition = Vector3.Lerp(handleDefaultPos, new Vector3(handleDefaultPos.x, handleDefaultPos.y + 1, handleDefaultPos.z), status);
+                //handle.transform.localPosition = Vector3.Lerp(handleDefaultPos, new Vector3(handleDefaultPos.x, handleDefaultPos.y + 1, handleDefaultPos.z), status);
             }
         }
 
@@ -245,8 +256,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             return this.parentEntity?.GetEntity() ?? this;
         }
 
-        public override void OnTriggerEnter2D(Collider2D collider)
+        public void OnHandleCollision(Collider2D collider)
         {
+            if (!isShootingForward)
+            {
+                return;
+            }
+
             var heading = Utils.GetHeading(GetTransform());
 
             var character = collider.gameObject.GetCharacter();
@@ -259,9 +275,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             }
         }
 
-        public override void OnTriggerExit2D(Collider2D collider)
+        public void OnHandleCollision(Collision2D collision)
         {
-            base.OnTriggerExit2D(collider);
+
         }
     }
 }

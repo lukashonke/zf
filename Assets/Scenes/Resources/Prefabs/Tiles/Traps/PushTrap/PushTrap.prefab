@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3203050805584372301}
   - component: {fileID: 3903114556665701760}
   - component: {fileID: 5465418520211006163}
-  m_Layer: 8
+  m_Layer: 17
   m_Name: PushBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -345,6 +345,7 @@ MonoBehaviour:
   canBeActivatedByFriendly: 1
   updateInterval: 0.5
   handle: {fileID: 0}
+  handleRb: {fileID: 0}
   handleDefaultPos: {x: 0, y: 0, z: 0}
   fired: 0
   arrow: {fileID: 0}
