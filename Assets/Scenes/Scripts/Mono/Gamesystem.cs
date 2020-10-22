@@ -39,6 +39,8 @@ namespace Assets.Scenes.Scripts.Mono
 
         public GameObject commandMenu;
 
+        public GameObject trapTriggersParent;
+
         // prefabs
         public GameObject woodenWallPrefab;
         public GameObject woodenDoor;

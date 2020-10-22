@@ -7,12 +7,13 @@ namespace Assets.Scenes.Scripts.Mono.TrapTrigger
     {
         protected ITriggerable triggerable;
 
+        public void SetTriggerTarget(ITriggerable triggerable)
+        {
+            this.triggerable = triggerable;
+        }
+
         public void Awake()
         {
-            if (triggerable == null)
-            {
-                triggerable = GetComponentInParent<ITriggerable>();
-            }
         }
 
         public void Start()

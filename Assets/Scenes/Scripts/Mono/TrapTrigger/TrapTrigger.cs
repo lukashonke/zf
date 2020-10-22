@@ -13,6 +13,8 @@ namespace Assets.Scenes.Scripts.Mono.TrapTrigger
 
         protected List<Vector3Int> tiles = new List<Vector3Int>();
 
+
+
         public void AddTiles(Vector3Int[] tiles)
         {
             this.tiles = this.tiles.Union(tiles).Distinct().ToList();
@@ -32,12 +34,21 @@ namespace Assets.Scenes.Scripts.Mono.TrapTrigger
             public List<Vector3Int> tiles = new List<Vector3Int>();
         }
 
+        public List<GameObject> childs = new List<GameObject>();
+
         public void Redraw()
         {
-            foreach (Transform child in this.transform)
+            foreach (Transform child in transform)
             {
                 Destroy(child.gameObject);
             }
+
+            foreach (GameObject child in childs)
+            {
+                Destroy(child);
+            }
+
+            childs.Clear();
 
             List<Shape> shapes = new List<Shape>();
 
@@ -81,7 +92,9 @@ namespace Assets.Scenes.Scripts.Mono.TrapTrigger
                 var singlePolygon = ColliderUtils.UniteCollisionPolygons(pointsOfPoints);
                 singlePolygon = ColliderUtils.RemoveClosePointsInPolygons(singlePolygon);
 
-                var trapTriggerColliderGo = Instantiate(Gamesystem.Instance.trapTriggerCollider, this.transform);
+                var trapTriggerColliderGo = Instantiate(Gamesystem.Instance.trapTriggerCollider, Gamesystem.Instance.trapTriggersParent.transform);
+                trapTriggerColliderGo.GetComponent<TrapTriggerChild>().SetTriggerTarget(GetComponentInParent<ITriggerable>());
+                childs.Add(trapTriggerColliderGo);
                 trapTriggerColliderGo.transform.position = Vector3.zero;
 
                 ColliderUtils.CreateCollider(trapTriggerColliderGo, singlePolygon, isTrigger: true);
@@ -96,6 +109,8 @@ namespace Assets.Scenes.Scripts.Mono.TrapTrigger
         {
             var dict = shape.tiles.ToDictionary(t => (t.x, t.y), t => t);
 
+            var parentTriggertable = GetComponentInParent<ITriggerable>();
+
             var tilemap = Gamesystem.Instance.StructuresTilemap;
 
             float thickness = 0.25f;
@@ -104,7 +119,9 @@ namespace Assets.Scenes.Scripts.Mono.TrapTrigger
 
             foreach (var tile in shape.tiles)
             {
-                var newChild = Instantiate(Gamesystem.Instance.trapTriggerChild, this.transform);
+                var newChild = Instantiate(Gamesystem.Instance.trapTriggerChild, Gamesystem.Instance.trapTriggersParent.transform);
+                childs.Add(newChild);
+                newChild.GetComponent<TrapTriggerChild>().SetTriggerTarget(parentTriggertable);
                 newChild.transform.position = tilemap.CellToWorld(tile) + new Vector3(.5f, .5f);
 
                 bool rightHasTile = false;
