@@ -8,6 +8,7 @@ using Assets.Scenes.Scripts.Data;
 using Assets.Scenes.Scripts.Data.Ai;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities.Projectiles;
+using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Mono.Movement;
 using Assets.Scenes.Scripts.Mono.Movement.ZP;
 using Assets.Scenes.Scripts.Util;
@@ -115,6 +116,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         [JsonProperty]public bool attackingDisabled = false;
 
+        public float selfMovementBlockedUntil;
+        public float nextCollisionDamageTime;
+
+        public float collisionDamageInterval = 1f;
+
         #region privates
 
         private float nextPathSeekTime = 0f;
@@ -215,9 +221,39 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             }
         }
 
+        public override void ApplyCollisionDamage(Entity collidedWith, float velocity)
+        {
+            base.ApplyCollisionDamage(collidedWith, velocity);
+
+            if (velocity > 1)
+            {
+                if (nextCollisionDamageTime < Time.time)
+                {
+                    nextCollisionDamageTime = Time.time + collisionDamageInterval;
+
+                    var damage = collidedWith.GetCollisionDamage(velocity);
+
+                    if (damage > 0)
+                    {
+                        ReceiveDamage(damage, collidedWith, false);
+                    }
+                }
+            }
+
+            Debug.Log("velocity collision " + velocity);
+        }
+
         public override void OnCollisionEnter2D(Collision2D collision)
         {
             base.OnCollisionEnter2D(collision);
+
+            var collidedWith = collision.collider.gameObject.GetEntity();
+            if (collidedWith is Structure)
+            {
+                var velocity = collision.relativeVelocity.magnitude;
+
+                ApplyCollisionDamage(collidedWith, velocity);
+            }
         }
 
         public override void OnCollisionExit2D(Collision2D collision)
@@ -1205,6 +1241,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             {
                 EnableMovement();
             }
+        }
+
+        public virtual void SetMovementBlockedUntil(float time)
+        {
+            selfMovementBlockedUntil = time;
         }
     }
 

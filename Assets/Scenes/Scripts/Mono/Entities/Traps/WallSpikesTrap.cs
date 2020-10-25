@@ -12,15 +12,19 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 {
     public class WallSpikesTrap : StationaryTrap
     {
-        [JsonProperty] public int damageDealt = 2;
+        [JsonProperty] public int minDamageDealt = 1;
         [JsonProperty] public float damageDealInterval = 2f;
-        [JsonProperty] public float holdEnemyInterval = 3f;
+        [JsonProperty] public float holdEnemyInterval = 2f;
 
-        [JsonProperty] public int baseChanceToHoldEnemy = 30;
+        [JsonProperty] public int baseChanceToHoldEnemy = 25;
         [JsonProperty] public int holdingEnemies = 0;
+        [JsonProperty] public int maxHoldingEnemies = 5;
         [JsonProperty] public int holdChanceDecreasePerEnemy = 15;
-        [JsonProperty] public int holdChanceIncreasePerFastVelocity = 65;
+        [JsonProperty] public int holdChanceIncreasePerVelocityPoint = 65;
         [JsonProperty] public int holdChanceDecreasePerEnemyFastVelocity = 15;
+        [JsonProperty] public int holdChanceMaxVelocityToBoostChance = 10;
+
+        [JsonProperty] public float velocityToDamageMultiplier = 2f;
 
         private float nextHoldEnemy;
         private float nextDealDamage;
@@ -32,28 +36,36 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             var entity = collider.gameObject.GetCharacter();
             if (entity != null)
             {
-                if (nextDealDamage < Time.time)
+                if (holdingEnemies >= maxHoldingEnemies)
                 {
-                    nextDealDamage = Time.time + damageDealInterval;
-                    entity.ReceiveDamage(damageDealt, this, false);
+                    // too many enemies spiked on the trap. The trap is no more doing anything.
+                    return;
                 }
 
-                bool isHighVelocity = entity.rb.velocity.magnitude > 1f;
+                var collisionVelocity = (int) entity.rb.velocity.magnitude;
+                bool isHighVelocity = collisionVelocity >= 1;
 
-                Debug.Log("velocity on impact " + entity.rb.velocity);
-                 
-                int chance;
-
-                if (isHighVelocity)
+                int spikeRootChance;
+                if (!isHighVelocity)
                 {
-                    chance = baseChanceToHoldEnemy + holdChanceIncreasePerFastVelocity - (holdingEnemies * holdChanceDecreasePerEnemyFastVelocity);
+                    if (nextDealDamage < Time.time)
+                    {
+                        nextDealDamage = Time.time + damageDealInterval;
+                        entity.ReceiveDamage(minDamageDealt, this, false);
+                    }
+
+                    spikeRootChance = baseChanceToHoldEnemy - (holdingEnemies * holdChanceDecreasePerEnemy);
                 }
                 else
                 {
-                    chance = baseChanceToHoldEnemy - (holdingEnemies * holdChanceDecreasePerEnemy);
+                    spikeRootChance = baseChanceToHoldEnemy + (holdChanceIncreasePerVelocityPoint * Math.Min(holdChanceMaxVelocityToBoostChance, collisionVelocity)) - (holdingEnemies * holdChanceDecreasePerEnemyFastVelocity);
                 }
 
-                if (nextHoldEnemy < Time.time && Utils.ChanceCheck(chance))
+                Debug.Log("velocity on impact " + entity.rb.velocity + ", chance " + spikeRootChance);
+
+                spikeRootChance = Mathf.Clamp(spikeRootChance, 0, 100);
+
+                if (nextHoldEnemy < Time.time && Utils.ChanceCheck(spikeRootChance))
                 {
                     nextHoldEnemy = Time.time + holdEnemyInterval;
                     entity.SetRooted(true, this);
@@ -65,6 +77,18 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         public override void OnTriggerExit2D(Collider2D collision)
         {
             base.OnTriggerExit2D(collision);
+        }
+
+        public override int GetCollisionDamage(float velocity)
+        {
+            //TODO not applied because collider is trigger
+
+            float damage = velocityToDamageMultiplier * velocity;
+            float effectivity = 1 - holdingEnemies / (float)maxHoldingEnemies;
+
+            Debug.Log("effectivity: " + effectivity);
+
+            return (int) (damage * effectivity);
         }
 
         /*public override void OnCollisionEnter2D(Collision2D collision)

@@ -71,7 +71,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             }
         }
 
-
+        public override int GetCollisionDamage(float velocity)
+        {
+            return 0;
+        }
 
         /*public override void OnTriggerExit2D(Collider2D collision)
         {

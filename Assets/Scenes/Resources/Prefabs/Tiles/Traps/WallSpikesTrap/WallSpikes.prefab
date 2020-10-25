@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 3454188952894375351}
   - component: {fileID: 7038082691048601767}
   - component: {fileID: 6453434535354300095}
-  - component: {fileID: 5357491064726255923}
+  - component: {fileID: 7881332326978694369}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -102,8 +102,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 41196777
+  m_SortingLayer: -3
   m_SortingOrder: 0
   m_Sprite: {fileID: 5778521319000198238, guid: 8cdd847ab4f914d4cb3d23e9eb98958d,
     type: 3}
@@ -130,7 +130,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0.22738095}
+  m_Offset: {x: 0, y: 0.14441633}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
@@ -141,7 +141,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1, y: 0.4547619}
+  m_Size: {x: 1, y: 0.28883266}
   m_EdgeRadius: 0
 --- !u!114 &6453434535354300095
 MonoBehaviour:
@@ -156,6 +156,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   prefabId: 27
+  rb: {fileID: 0}
   fowVisible: 0
   team: 0
   hp: 10
@@ -168,8 +169,19 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   tile: {fileID: 0}
---- !u!61 &5357491064726255923
-BoxCollider2D:
+  minDamageDealt: 1
+  damageDealInterval: 2
+  holdEnemyInterval: 2
+  baseChanceToHoldEnemy: 25
+  holdingEnemies: 0
+  maxHoldingEnemies: 5
+  holdChanceDecreasePerEnemy: 15
+  holdChanceIncreasePerVelocityPoint: 12
+  holdChanceDecreasePerEnemyFastVelocity: 15
+  holdChanceMaxVelocityToBoostChance: 7
+  velocityToDamageMultiplier: 2
+--- !u!68 &7881332326978694369
+EdgeCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -178,19 +190,15 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0.16747183}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0}
-    oldSize: {x: 1, y: 0.4547619}
-    newSize: {x: 4.2, y: 0.38}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 1, y: 0.33494365}
+  m_Offset: {x: 0, y: -0.15}
   m_EdgeRadius: 0
+  m_Points:
+  - {x: -0.5, y: 0.22738095}
+  - {x: 0.5, y: 0.22738095}
+  m_AdjacentStartPoint: {x: 0, y: 0}
+  m_AdjacentEndPoint: {x: 0, y: 0}
+  m_UseAdjacentStartPoint: 0
+  m_UseAdjacentEndPoint: 0

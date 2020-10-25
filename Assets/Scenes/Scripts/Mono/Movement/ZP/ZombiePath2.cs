@@ -43,9 +43,14 @@ namespace Assets.Scenes.Scripts.Mono.Movement.ZP
 
         private int currentWaypoint = 0;
 
+        public bool CanMoveByItself()
+        {
+            return rb.velocity.sqrMagnitude < 0.05f && character.selfMovementBlockedUntil < Time.time;
+        }
+
         protected virtual void FixedUpdate() 
         {
-            if (canMove && path != null/*interpolator.valid*/) 
+            if (canMove && path != null/*interpolator.valid*/ && CanMoveByItself()) 
             {
                 var pos = rb.position;
 

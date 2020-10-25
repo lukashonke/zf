@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 3203050805584372301}
   - component: {fileID: 3903114556665701760}
   - component: {fileID: 5465418520211006163}
+  - component: {fileID: 1069554144127394012}
+  - component: {fileID: 5291448512906261095}
   m_Layer: 17
   m_Name: PushBar
   m_TagString: Untagged
@@ -95,7 +97,7 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: -0.7011905}
@@ -123,7 +125,51 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cebc5d32551b16740be64789da0af287, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  handleDefaultPos: {x: 0, y: 0, z: 0}
+  handleDefaultRot: 0
   parent: {fileID: 0}
+  rb: {fileID: 0}
+  handleJoint: {fileID: 0}
+--- !u!50 &1069554144127394012
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 207373514838079304}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 400
+  m_LinearDrag: 10
+  m_AngularDrag: 1000
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 1
+  m_Constraints: 0
+--- !u!232 &5291448512906261095
+DistanceJoint2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 207373514838079304}
+  m_Enabled: 1
+  serializedVersion: 4
+  m_EnableCollision: 0
+  m_ConnectedRigidBody: {fileID: 0}
+  m_BreakForce: Infinity
+  m_BreakTorque: Infinity
+  m_AutoConfigureConnectedAnchor: 0
+  m_Anchor: {x: 0, y: -0.7}
+  m_ConnectedAnchor: {x: 0, y: 0}
+  m_AutoConfigureDistance: 0
+  m_Distance: 1.37
+  m_MaxDistanceOnly: 1
 --- !u!1 &8795879104090344160
 GameObject:
   m_ObjectHideFlags: 0
@@ -138,6 +184,7 @@ GameObject:
   - component: {fileID: 8537545540527422045}
   - component: {fileID: 4609867099861056740}
   - component: {fileID: -254675638674645140}
+  - component: {fileID: 6681634270365891811}
   m_Layer: 8
   m_Name: PushTrap
   m_TagString: Untagged
@@ -332,6 +379,9 @@ MonoBehaviour:
   rootedBy: {fileID: 0}
   rootedById: 0
   attackingDisabled: 0
+  selfMovementBlockedUntil: 0
+  nextCollisionDamageTime: 0
+  collisionDamageInterval: 1
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
   tiles: []
@@ -342,14 +392,34 @@ MonoBehaviour:
   nextTriggerResetTime: 0
   maxTriggerDistanceFromTrap: 10
   isReloading: 0
-  canBeActivatedByFriendly: 1
+  canBeActivatedByFriendly: 0
   updateInterval: 0.5
   handle: {fileID: 0}
-  handleRb: {fileID: 0}
-  handleDefaultPos: {x: 0, y: 0, z: 0}
   fired: 0
+  shootForwardDuration: 1
+  shootSpeed: 20
   arrow: {fileID: 0}
-  shootSpeed: 0.2
+--- !u!50 &6681634270365891811
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8795879104090344160}
+  m_BodyType: 2
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1001 &1243069793062011689
 PrefabInstance:
   m_ObjectHideFlags: 0

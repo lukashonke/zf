@@ -277,7 +277,7 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDrag: 5
+  m_LinearDrag: 3
   m_AngularDrag: 5
   m_GravityScale: 1
   m_Material: {fileID: 0}
@@ -436,6 +436,9 @@ MonoBehaviour:
   rootedBy: {fileID: 0}
   rootedById: 0
   attackingDisabled: 0
+  selfMovementBlockedUntil: 0
+  nextCollisionDamageTime: 0
+  collisionDamageInterval: 1
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
   status: 0

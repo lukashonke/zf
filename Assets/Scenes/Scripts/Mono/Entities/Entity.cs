@@ -943,6 +943,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             
         }
 
+        public virtual void ApplyCollisionDamage(Entity collidedWith, float velocity)
+        {
+
+        }
+
+        public virtual int GetCollisionDamage(float velocity)
+        {
+            return (int) velocity;
+        }
+
         public abstract void RegisterObject(GameObject prefab);
         public abstract void UnregisterObject();
     }

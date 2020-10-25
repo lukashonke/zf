@@ -28,10 +28,19 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         [JsonProperty]public float updateInterval = 0.5f;
 
         public PushTrapHandle handle;
-        public Rigidbody2D handleRb;
-        public Vector3 handleDefaultPos;
-
         public bool fired = false;
+        public float shootForwardDuration = 1f;
+        public float shootSpeed = .5f;
+
+        protected float minReloadTime;
+
+        private Vector3 retractedPosition;
+        private float retractedRotation;
+
+        private bool isShootingForward = false;
+        private bool isRetracting = false;
+
+        private float status = 0f;
 
         [ES3NonSerializable][JsonIgnore] public GameObject arrow;
 
@@ -48,8 +57,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             Reload(false);
 
             handle = GetComponentInChildren<PushTrapHandle>();
-            handleRb = handle.gameObject.GetComponent<Rigidbody2D>();
-            handleDefaultPos = handle.transform.localPosition;
         }
 
         private void Initialize()
@@ -92,41 +99,35 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
                 {
                     if (status < 1)
                     {
-                        handleRb.velocity = new Vector2(0, 1/shootSpeed);
-                        status += Time.deltaTime / shootSpeed;
+                        status += Time.deltaTime / shootForwardDuration;
                     }
                     else
                     {
-                        handleRb.velocity = Vector2.zero;
                         status = 1f;
                         isShootingForward = false;
+
+                        retractedPosition = handle.rb.position;
+                        retractedRotation = handle.rb.rotation;
                     }
                 }
 
                 if (isRetracting && isReloading)
                 {
+                    handle.rb.SetRotation(Mathf.Lerp(handle.handleDefaultRot, retractedRotation, status));
+                    handle.rb.position = (Vector3.Lerp(handle.handleDefaultPos, retractedPosition, status));
+
                     if (status > 0)
                     {
-                        handleRb.velocity -= new Vector2(0, 1/reloadTrapSpeed);
                         status -= Time.deltaTime / reloadTrapSpeed;
                     }
                     else
                     {
                         status = 0;
                         isRetracting = false;
-                        handleRb.velocity = Vector2.zero;
                     }
                 }
-
-                //handle.transform.localPosition = Vector3.Lerp(handleDefaultPos, new Vector3(handleDefaultPos.x, handleDefaultPos.y + 1, handleDefaultPos.z), status);
             }
         }
-
-        private bool isShootingForward = false;
-        private bool isRetracting = false;
-
-        private float status = 0f;
-        public float shootSpeed = .5f;
 
         public override List<Vector3Int> GetDefaultTriggerTiles()
         {
@@ -144,7 +145,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
         public override bool CanReload()
         {
-            return fired;
+            return fired && minReloadTime < Time.time;
         }
 
         public void Fire(Vector3 target)
@@ -153,30 +154,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
             isShootingForward = true;
 
+            minReloadTime = Time.time + 1f;
+
+            handle.rb.velocity = new Vector2(0, shootSpeed);
+
             fired = true;
-
-            /*var heading = Utils.GetHeading(GetTransform());
-
-            var tileHeading = TilemapUtils.Cast(heading);
-            var tilePos = tilemap.WorldToCell(GetPosition());
-
-            var firstTile = tilePos + tileHeading;
-
-            var targetPos = tilemap.CellToWorld(firstTile);
-
-            var obj = Utils.GetObjectsAtSquare(targetPos, 1, 1);
-
-            foreach (var collider in obj)
-            {
-                var character = collider.gameObject.GetCharacter();
-                if (character != null && character.isAlive && character.rb != null)
-                {
-                    if (character.rb != null)
-                    {
-                        character.rb.velocity = heading * 10f;
-                    }
-                }
-            }*/
         }
 
         public void Fire(GameObject target)
@@ -256,14 +238,14 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             return this.parentEntity?.GetEntity() ?? this;
         }
 
-        public void OnHandleCollision(Collider2D collider)
+        public void OnHandleTriggerCollision(Collider2D collider)
         {
             if (!isShootingForward)
             {
                 return;
             }
 
-            var heading = Utils.GetHeading(GetTransform());
+            /*var heading = Utils.GetHeading(GetTransform());
 
             var character = collider.gameObject.GetCharacter();
             if (character != null && character.isAlive && character.rb != null)
@@ -272,12 +254,16 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
                 {
                     character.rb.velocity = heading * 10f / character.size;
                 }
-            }
+            }*/
         }
 
-        public void OnHandleCollision(Collision2D collision)
+        public void OnHandlePhysicsCollision(Collision2D collision)
         {
-
+            var character = collision.collider.gameObject.GetCharacter();
+            if (character != null && character.isAlive)
+            {
+                character.SetMovementBlockedUntil(Time.time + .5f);
+            }
         }
     }
 }
