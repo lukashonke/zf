@@ -953,6 +953,21 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             return (int) velocity;
         }
 
+        public virtual void OnPlayerDestroy()
+        {
+            var item = Gamesystem.Instance.MapEditor.GetBuildMenuItem((PrefabIds) prefabId);
+
+            if (item != null)
+            {
+                var cost = item.sellItems;
+
+                foreach (var itemCost in cost)
+                {
+                    Gamestatus.Instance.AddResource(itemCost.ammount, itemCost.resource, true, true);
+                }
+            }
+        }
+
         public abstract void RegisterObject(GameObject prefab);
         public abstract void UnregisterObject();
     }

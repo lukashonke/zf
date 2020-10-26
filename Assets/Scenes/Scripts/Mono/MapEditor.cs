@@ -325,6 +325,7 @@ namespace Assets.Scenes.Scripts.Mono
             var structure = TilemapUtils.GetStructureAtTile(Gamesystem.Instance.GridInformation, posInt);
             if (structure != null)
             {
+                structure.OnPlayerDestroy();
                 structure.DeleteMe();
             }
         }
@@ -809,6 +810,18 @@ namespace Assets.Scenes.Scripts.Mono
                                     var bounds = new Bounds(xpos, new Vector3(1, 1));
 
                                     boundsList.Add(bounds);
+                                }
+                            }
+
+                            var hoverSelected = Gamesystem.Instance.ContextMenuManager.hoverSelected;
+
+                            if (hoverSelected != null)
+                            {
+                                if (hoverSelected is PlayerObject)
+                                {
+                                    hoverSelected.OnPlayerDestroy();
+                                    hoverSelected.DeleteMe();
+                                    Gamesystem.Instance.ContextMenuManager.hoverSelected = null;
                                 }
                             }
 
@@ -1990,6 +2003,20 @@ namespace Assets.Scenes.Scripts.Mono
 
             finishTrapTriggerButton.SetActive(true);
         }
+
+        public BuildMenuItem GetBuildMenuItem(PrefabIds id)
+        {
+            foreach (var mapEditorBuildMenu in Gamesystem.Instance.MapEditor.buildMenus)
+            {
+                foreach (BuildMenuItem menuItem in mapEditorBuildMenu.items)
+                {
+                    if (menuItem.id == id)
+                        return menuItem;
+                }
+            }
+
+            return null;
+        }
     }
 
     public class BuildMenuCategory
@@ -2014,9 +2041,12 @@ namespace Assets.Scenes.Scripts.Mono
 
     public class BuildMenuItem
     {
+        public PrefabIds id;
+
         public string label;
         public BuildEntity entity;
         public ItemCost[] priceItems;
+        public ItemCost[] sellItems;
         public ItemCost[] priceDaily;
         public Action action;
         public BuildTool tool;
@@ -2046,6 +2076,11 @@ namespace Assets.Scenes.Scripts.Mono
             if (priceDaily == null)
             {
                 priceDaily = new ItemCost[0];
+            }
+
+            if (sellItems == null)
+            {
+                sellItems = new ItemCost[0];
             }
         }
     }

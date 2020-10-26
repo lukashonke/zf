@@ -38,10 +38,5 @@ namespace Assets.Scenes.Scripts.Extensions
         {
             return obj.GetComponent<Structure>();
         }
-
-        /*public static Character GetMono(this GameObject obj)
-        {
-            return obj.GetComponent<Character>();
-        }*/
     }
 }

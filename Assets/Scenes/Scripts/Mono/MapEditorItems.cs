@@ -22,8 +22,10 @@ namespace Assets.Scenes.Scripts.Mono
                 {
                     new BuildMenuItem
                     {
+                        id = PrefabIds.WoodenWall,
                         label = "Wooden wall",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 2)},
+                        sellItems = new ItemCost[] { new ItemCost(GameResource.Wood, 1) },
                         action = Action.Buy,
                         tool = BuildTool.Line,
                         entity = new TiledBuildEntity
@@ -38,6 +40,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.WoodenWall,
                         label = "Wooden wall room",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 2)},
                         action = Action.Buy,
@@ -52,6 +55,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.WoodenDoor,
                         label = "Wooden door",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 2)},
                         action = Action.Buy,
@@ -176,6 +180,7 @@ namespace Assets.Scenes.Scripts.Mono
                 {
                     new BuildMenuItem
                     {
+                        id = PrefabIds.Lamp,
                         label = "Lamp",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
                         action = Action.Buy,
@@ -188,6 +193,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.Cctv,
                         label = "Battery CCTV",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200), new ItemCost(GameResource.Wood, 5)},
                         action = Action.Buy,
@@ -200,6 +206,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.StorageBox,
                         label = "Storage Box",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 100)},
                         action = Action.Buy,
@@ -215,6 +222,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.LargeStorageBox,
                         label = "Large Storage Box",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 150)},
                         action = Action.Buy,
@@ -230,6 +238,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.LargeCorpseStorageBox,
                         label = "Corpse Storage Box",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200)},
                         action = Action.Buy,
@@ -245,6 +254,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.LargeWoodStorageBox,
                         label = "Wood Storage",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200)},
                         action = Action.Buy,
@@ -261,6 +271,7 @@ namespace Assets.Scenes.Scripts.Mono
                 {
                     new BuildMenuItem
                     {
+                        id = PrefabIds.ArrowTrap,
                         label = "Crossbow trap",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 20)},
                         action = Action.Buy,
@@ -277,6 +288,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.SpreadArrowTrap,
                         label = "Spread Crossbow trap",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 25)},
                         action = Action.Buy,
@@ -293,6 +305,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.PushTrap,
                         label = "Push trap",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 25)},
                         action = Action.Buy,
@@ -308,6 +321,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.MudTrap,
                         label = "Mud trap",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 100)},
                         action = Action.Buy,
@@ -323,6 +337,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.WallSpikesTrap,
                         label = "Wall Spike trap",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 100)},
                         action = Action.Buy,
@@ -338,6 +353,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.Zombiebait,
                         label = "Zombie bait",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 20)},
                         action = Action.Buy,
@@ -354,6 +370,7 @@ namespace Assets.Scenes.Scripts.Mono
                 {
                     new BuildMenuItem
                     {
+                        id = PrefabIds.Soldier,
                         label = "Soldier - handgun",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 2000)},
                         priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, 2000)},
@@ -368,6 +385,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.Soldier,
                         label = "Soldier - crossbow",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 2000)},
                         priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, 2000)},
@@ -382,6 +400,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.Soldier,
                         label = "Soldier - SMG",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 3000)},
                         priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, 3000)},
@@ -397,6 +416,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.Soldier,
                         label = "Soldier - rifle",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 3000)},
                         priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, 3000)},
@@ -412,6 +432,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.Worker,
                         label = "Worker",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 400)},
                         priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, 400)},
@@ -429,6 +450,7 @@ namespace Assets.Scenes.Scripts.Mono
                 {
                     new BuildMenuItem
                     {
+                        id = PrefabIds.Infected,
                         label = "Infected",
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
@@ -441,6 +463,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.Infected,
                         label = "Infected Leader",
                         action = Action.Buy,
                         entity = new SpawnBuildEntity()
@@ -455,6 +478,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.InfectedRunner,
                         label = "Infected Runner",
                         action = Action.Buy,
                         entity = new SpawnBuildEntity()
@@ -465,6 +489,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.InfectedArmored,
                         label = "Infected Armored",
                         action = Action.Buy,
                         entity = new SpawnBuildEntity()
@@ -475,6 +500,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.Zombie,
                         label = "Zombie",
                         action = Action.Buy,
                         entity = new SpawnBuildEntity()
@@ -485,6 +511,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.Zombie,
                         label = "Zombie Leader",
                         action = Action.Buy,
                         entity = new SpawnBuildEntity()
@@ -499,6 +526,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.Possessed,
                         label = "Possessed",
                         action = Action.Buy,
                         entity = new SpawnBuildEntity()
@@ -509,7 +537,8 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
-                        label = "Possessed",
+                        id = PrefabIds.Possessed,
+                        label = "Possessed Leader",
                         action = Action.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -523,6 +552,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.Zombie,
                         label = "Dummy zombie",
                         action = Action.Buy,
                         entity = new SpawnBuildEntity()
@@ -533,6 +563,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.ZombieSpawner,
                         label = "Zombie hole",
                         action = Action.Buy,
                         entity = new SpawnBuildEntity()
@@ -544,6 +575,7 @@ namespace Assets.Scenes.Scripts.Mono
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.Tree,
                         label = "Tree",
                         action = Action.Buy,
                         entity = new SpawnBuildEntity()

@@ -25,7 +25,7 @@ namespace Assets.Scenes.Scripts.Mono
         public Rect tooltipRect;
 
         private List<Entity> selectedEntitiesViaRightClick = new List<Entity>();
-        private Entity hoverSelected;
+        public Entity hoverSelected;
 
         private Entity entityInfoOpen;
 
