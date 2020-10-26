@@ -213,7 +213,7 @@ namespace Assets.Scenes.Scripts.Mono
                     {
                         var e = collider1.gameObject.GetEntity();
 
-                        if (!(e is WoodenWall))
+                        if (!(e is Wall))
                         {
                             entity = e;
                             break;

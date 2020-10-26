@@ -1,10 +1,7 @@
-﻿using System;
+﻿using Assets.Scenes.Scripts.Extensions;
+using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Assets.Scenes.Scripts.Extensions;
-using Newtonsoft.Json;
 using UnityEngine;
 using Random = UnityEngine.Random;
 

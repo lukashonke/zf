@@ -221,7 +221,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombies
             {
                 Gamesystem.Instance.GamespaceCanvas.AddMessage(zombie.GetPosition(), "Aaaaaay!!", 1f);
 
-                if (zombie.canRampageClimbWalls && target is WoodenWall)
+                if (zombie.canRampageClimbWalls && target is Wall)
                 {
                     zombie.AttemptClimbWall(target);
                 }
@@ -271,7 +271,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombies
                 {
                     Gamesystem.Instance.GamespaceCanvas.AddMessage(zombie.GetPosition(), "Aaaaaa!!", 1f);
 
-                    if (zombie.canRampageClimbWalls && potentialTargetEntity is WoodenWall)
+                    if (zombie.canRampageClimbWalls && potentialTargetEntity is Wall)
                     {
                         zombie.AttemptClimbWall(potentialTargetEntity);
                     }

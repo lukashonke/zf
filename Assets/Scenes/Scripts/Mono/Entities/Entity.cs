@@ -1,24 +1,21 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using Assets.Scenes.Scripts.Common;
+﻿using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Data;
-using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Environment;
 using Assets.Scenes.Scripts.Mono.Entities.Projectiles;
-using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Util;
 using FoW;
 using Michsky.UI.ModernUIPack;
 using Newtonsoft.Json;
 using Pathfinding;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using UnityEngine.UI;
-using Tree = Assets.Scenes.Scripts.Mono.Entities.Environment.Tree;
 
 namespace Assets.Scenes.Scripts.Mono.Entities
 {
@@ -29,17 +26,17 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
         protected long entityId = 0;
 
-        protected GameObject parentEntity;
         public Rigidbody2D rb;
+        public GameObject parentEntity;
 
         // if entity has a trigger collider, its here. Otherwise any other collider is here
-        protected Collider2D triggerCollider;
+        public Collider2D triggerCollider;
 
         // if entity has a non-Trigger collider, its here. Otherwise any collider is here.
-        protected Collider2D physicsCollider;
-        protected Healthbar healthbar;
-        protected Statusbar statusbar;
-        protected FogOfWarEvents fowEvents;
+        public Collider2D physicsCollider;
+        public Healthbar healthbar;
+        public Statusbar statusbar;
+        public FogOfWarEvents fowEvents;
 
         public bool fowVisible;
 

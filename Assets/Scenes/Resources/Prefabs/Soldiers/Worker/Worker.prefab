@@ -181,11 +181,11 @@ GameObject:
   - component: {fileID: 2305963486135583875}
   - component: {fileID: 5718090602093780603}
   - component: {fileID: -2783398491626598872}
-  - component: {fileID: -4992085338670869468}
   - component: {fileID: 357177744}
   - component: {fileID: 8221392855904762312}
   - component: {fileID: 9194295868232146760}
   - component: {fileID: 1640441826745554458}
+  - component: {fileID: 4599896766418238910}
   m_Layer: 11
   m_Name: Worker
   m_TagString: Untagged
@@ -389,6 +389,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   prefabId: 7
   rb: {fileID: 0}
+  parentEntity: {fileID: 0}
+  triggerCollider: {fileID: 0}
+  physicsCollider: {fileID: 0}
+  healthbar: {fileID: 0}
+  statusbar: {fileID: 0}
+  fowEvents: {fileID: 0}
   fowVisible: 0
   team: 0
   hp: 30
@@ -485,34 +491,6 @@ MonoBehaviour:
   enableRotation: 1
   canMove: 1
   constrainInsideGraph: 0
---- !u!60 &-4992085338670869468
-PolygonCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5436768287058948171}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.7466666, y: 0.96538717}
-    newSize: {x: 0.29, y: 0.28}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Points:
-    m_Paths:
-    - - {x: -0.14794922, y: -0.13079631}
-      - {x: -0.014245987, y: 0.17393053}
-      - {x: 0.15690613, y: -0.124123454}
 --- !u!114 &357177744
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -598,6 +576,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!61 &4599896766418238910
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5436768287058948171}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.03198147, y: -0.101943254}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.7466666, y: 0.96538717}
+    newSize: {x: 0.29, y: 0.28}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 0.45614815, y: 0.35160685}
+  m_EdgeRadius: 0
 --- !u!1001 &1896274251958130626
 PrefabInstance:
   m_ObjectHideFlags: 0

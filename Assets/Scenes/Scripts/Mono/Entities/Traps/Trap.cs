@@ -1,21 +1,15 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Assets.Scenes.Scripts.Common;
-using Assets.Scenes.Scripts.Data.Ai;
-using Assets.Scenes.Scripts.Data.Ai.Modules;
+﻿using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Interfaces;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Util;
 using Newtonsoft.Json;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using Object = UnityEngine.Object;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 {

@@ -219,7 +219,7 @@ namespace Assets.Scenes.Scripts.Mono
             // worker
             path = "Assets/Scenes/Resources/Prefabs/Tiles/Structures/WoodenWall.prefab";
             go = PrefabUtility.LoadPrefabContents(path);
-            var wall = go.GetComponent<WoodenWall>();
+            var wall = go.GetComponent<Wall>();
 
             wall.hp = s.woodenWall.hp;
             wall.maxHp = s.woodenWall.hp;

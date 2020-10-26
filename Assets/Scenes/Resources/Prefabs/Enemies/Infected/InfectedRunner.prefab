@@ -15,13 +15,13 @@ GameObject:
   - component: {fileID: 7315946960774672250}
   - component: {fileID: 8702750734133715455}
   - component: {fileID: 7315946960774672254}
-  - component: {fileID: 9096001568278885742}
   - component: {fileID: -4260504730755098326}
   - component: {fileID: 6116663251601507596}
   - component: {fileID: 7499591292181634514}
   - component: {fileID: 301210100777349799}
   - component: {fileID: -5531901542423458593}
   - component: {fileID: 6830898016303288669}
+  - component: {fileID: -167476721184435297}
   m_Layer: 10
   m_Name: InfectedRunner
   m_TagString: Untagged
@@ -130,6 +130,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   prefabId: 15
+  rb: {fileID: 0}
+  parentEntity: {fileID: 0}
+  triggerCollider: {fileID: 0}
+  physicsCollider: {fileID: 0}
+  healthbar: {fileID: 0}
+  statusbar: {fileID: 0}
+  fowEvents: {fileID: 0}
   fowVisible: 0
   team: 1
   hp: 15
@@ -165,12 +172,21 @@ MonoBehaviour:
   primaryCriticalDamageMultiplier: 10
   meleeCriticalHitChance: 10
   meleeCriticalDamageMultiplier: 10
+  meleeAttackDuration: 0.5
   currentMovementSpeedMultiplier: 1
   currentMovementBoost: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
+  blockedPathLinkedWithEntityId: 0
   seeingZombies: 0
+  isRooted: 0
+  rootedBy: {fileID: 0}
+  rootedById: 0
+  attackingDisabled: 0
+  selfMovementBlockedUntil: 0
+  nextCollisionDamageTime: 0
+  collisionDamageInterval: 1
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
   rampageAttackTargets: []
@@ -264,34 +280,6 @@ MonoBehaviour:
   curHealth: 100
   displayThresholdPercent: 0.5
   forceDraw: 0
---- !u!60 &9096001568278885742
-PolygonCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7315946960774672195}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.74, y: 0.80333334}
-    newSize: {x: 0.52, y: 0.58}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Points:
-    m_Paths:
-    - - {x: -0.14794922, y: -0.13079631}
-      - {x: -0.014245987, y: 0.17393053}
-      - {x: 0.15690613, y: -0.124123454}
 --- !u!114 &-4260504730755098326
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -436,6 +424,32 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!61 &-167476721184435297
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7315946960774672195}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.03198147, y: -0.101943254}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.74, y: 0.80333334}
+    newSize: {x: 0.52, y: 0.58}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 0.45614815, y: 0.35160685}
+  m_EdgeRadius: 0
 --- !u!1001 &811340381612968664
 PrefabInstance:
   m_ObjectHideFlags: 0

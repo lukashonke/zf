@@ -190,7 +190,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 var entity = position.GetEntity();
                 if (entity != null && entity != this)
                 {
-                    if (entity is WoodenWall)
+                    if (entity is Wall)
                     {
                         s = (Structure) entity;
                     }

@@ -54,7 +54,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             base.Awake();
 
             Initialize();
-            Reload(false);
+            fired = false;
 
             handle = GetComponentInChildren<PushTrapHandle>();
         }

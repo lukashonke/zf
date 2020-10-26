@@ -98,11 +98,11 @@ GameObject:
   - component: {fileID: 859874379}
   - component: {fileID: 1814384862}
   - component: {fileID: 1435209577}
-  - component: {fileID: 1729501919469560217}
   - component: {fileID: 5660358582250578610}
   - component: {fileID: -2247172064946855933}
   - component: {fileID: 33549632530626748}
   - component: {fileID: 2111463774410382006}
+  - component: {fileID: 8489850898906807045}
   m_Layer: 11
   m_Name: SoldierMachinegun
   m_TagString: Untagged
@@ -218,6 +218,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   prefabId: 6
   rb: {fileID: 0}
+  parentEntity: {fileID: 0}
+  triggerCollider: {fileID: 0}
+  physicsCollider: {fileID: 0}
+  healthbar: {fileID: 0}
+  statusbar: {fileID: 0}
+  fowEvents: {fileID: 0}
   fowVisible: 0
   team: 0
   hp: 30
@@ -265,6 +271,9 @@ MonoBehaviour:
   rootedBy: {fileID: 0}
   rootedById: 0
   attackingDisabled: 0
+  selfMovementBlockedUntil: 0
+  nextCollisionDamageTime: 0
+  collisionDamageInterval: 1
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
   status: 0
@@ -272,10 +281,13 @@ MonoBehaviour:
   fastRetreatChance: 100
   interractionDistance: 0.5
   fetchAmmoSpeed: 3
+  meleeAttackInterval: 5
   dailyWage: 3000
   hirePrice: 3000
   activityUpdateInterval: 0.5
   isPausingActivities: 0
+  nextMeleeAttack: 0
+  meleeBarShown: 0
   muzzle: {fileID: 3712731638593126599}
   shootEffect: {fileID: 3712731638608501159}
   aggressionReduceInterval: 3
@@ -283,7 +295,6 @@ MonoBehaviour:
   visibilityRange: 12
   rotateBeforeFiring: 0
   aimingMovementSpeedPenalty: 0.85
-  meleeAttackInterval: 5
   shootInterval: 0.3
   fullAutoShootInterval: 0.12
   reloadDuration: 5
@@ -540,34 +551,6 @@ MonoBehaviour:
   enableRotation: 1
   canMove: 1
   constrainInsideGraph: 0
---- !u!60 &1729501919469560217
-PolygonCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7742578782498104342}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.69, y: 1.0452071}
-    newSize: {x: 0.29, y: 0.28}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Points:
-    m_Paths:
-    - - {x: -0.14794922, y: -0.13079631}
-      - {x: -0.014245987, y: 0.17393053}
-      - {x: 0.15690613, y: -0.124123454}
 --- !u!114 &5660358582250578610
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -653,6 +636,32 @@ MonoBehaviour:
   multithreading: 1
   cellBased: 0
   snapToPixelCenter: 0
+--- !u!61 &8489850898906807045
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7742578782498104342}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.03198147, y: -0.101943254}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.69, y: 1.0452071}
+    newSize: {x: 0.29, y: 0.28}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 0.45614815, y: 0.35160685}
+  m_EdgeRadius: 0
 --- !u!1001 &3003161489706521519
 PrefabInstance:
   m_ObjectHideFlags: 0
