@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4652225885312241061}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: WallSpikes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44,7 +44,7 @@ GameObject:
   - component: {fileID: 7038082691048601767}
   - component: {fileID: 6453434535354300095}
   - component: {fileID: 7881332326978694369}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: GameObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -157,6 +157,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   prefabId: 27
   rb: {fileID: 0}
+  parentEntity: {fileID: 0}
+  triggerCollider: {fileID: 0}
+  physicsCollider: {fileID: 0}
+  healthbar: {fileID: 0}
+  statusbar: {fileID: 0}
+  fowEvents: {fileID: 0}
   fowVisible: 0
   team: 0
   hp: 10

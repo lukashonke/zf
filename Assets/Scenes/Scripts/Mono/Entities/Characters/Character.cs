@@ -121,6 +121,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public float collisionDamageInterval = 1f;
 
+        public bool isRandomRageMoving = false;
+
         #region privates
 
         private float nextPathSeekTime = 0f;
@@ -225,7 +227,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             base.ApplyCollisionDamage(collidedWith, velocity);
 
-            if (velocity > 1)
+            if (velocity > 2)
             {
                 if (nextCollisionDamageTime < Time.time)
                 {

@@ -1621,7 +1621,7 @@ namespace Assets.Scenes.Scripts.Mono
             foreach (var collider1 in colliders)
             {
                 var entity = collider1.GetEntity();
-                if (entity is Zombie zombie && zombie.isAlive)
+                if (entity is Zombie zombie && zombie.isAlive && Utils.CanSee(zombie.GetPosition(), pos))
                 {
                     if(sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Enemies are nearby.", false);
                     return false;

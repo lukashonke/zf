@@ -17,6 +17,7 @@ using Assets.Scenes.Scripts.Util;
 using ICSharpCode.SharpZipLib.Zip;
 using Newtonsoft.Json;
 using Pathfinding;
+using UnityEditorInternal;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Random = UnityEngine.Random;
@@ -64,6 +65,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         [JsonProperty] public ZombieType zombieType;
         [JsonProperty] public ZombieClass zombieClass;
+
+        public bool damagedByUnknownTarget = false;
+        public Vector3? damagedByUnknownTargetPos = null;
 
         protected StatusbarData zombieRageBar;
 
@@ -422,6 +426,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             Ai.Modules.Add(new RandomWanderModule(aiUpdateInterval));
 
             Ai.Modules.Add(new FollowNoiseModule(aiUpdateInterval));
+
+            Ai.Modules.Add(new RageWhenDamagedModule(aiUpdateInterval));
             //Ai.Modules.Add(new ModifyGraphNodesModule(ref aiUpdateInterval));
         }
 
@@ -597,6 +603,17 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                     zombieRageBar.show = false;
                     statusbar.Recalculate(zombieRageBar);
                 }
+            }
+        }
+
+        public override void ReceiveDamage(int damage, Entity dealer, bool dealCorpseDamage)
+        {
+            base.ReceiveDamage(damage, dealer, dealCorpseDamage);
+
+            if (attackTarget == null)
+            {
+                damagedByUnknownTarget = true;
+                damagedByUnknownTargetPos = dealer?.GetPosition();
             }
         }
     }

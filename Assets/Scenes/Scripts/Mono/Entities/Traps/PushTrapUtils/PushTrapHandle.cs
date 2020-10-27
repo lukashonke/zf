@@ -16,15 +16,25 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps.PushTrapUtils
         public PushTrap parent;
         public Rigidbody2D rb;
         public DistanceJoint2D handleJoint;
+        public Collider2D collider;
 
-        private void Awake()
+        void Awake()
         {
             parent = GetComponentInParent<PushTrap>();
             rb = GetComponent<Rigidbody2D>();
             handleJoint = GetComponent<DistanceJoint2D>();
+            collider = GetComponent<Collider2D>();
+        }
 
+        void Start()
+        {
             handleDefaultPos = rb.position;
             handleDefaultRot = rb.rotation;
+        }
+
+        public void SwitchCollider(bool b)
+        {
+            collider.enabled = b;
         }
 
         public void OnCollisionEnter2D(Collision2D collision)

@@ -398,7 +398,7 @@ MonoBehaviour:
   nextTriggerResetTime: 0
   maxTriggerDistanceFromTrap: 10
   isReloading: 0
-  canBeActivatedByFriendly: 0
+  canBeActivatedByFriendly: 1
   updateInterval: 0.5
   handle: {fileID: 0}
   fired: 0

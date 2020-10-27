@@ -266,7 +266,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
         public override bool CanGenerateAggressionInOthers()
         {
-            return true;
+            return false;
         }
 
         public override void DeleteMe(bool destroyGameobject=true)

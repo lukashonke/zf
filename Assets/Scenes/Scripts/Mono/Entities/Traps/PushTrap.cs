@@ -29,7 +29,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
         public PushTrapHandle handle;
         public bool fired = false;
-        public float shootForwardDuration = 1f;
+        public float shootDuration = .5f;
         public float shootSpeed = .5f;
 
         protected float minReloadTime;
@@ -67,13 +67,18 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             //Ai.Modules.Add(new TriggerResetModule(updateInterval));
         }
 
+        public override void StartReloading(float workerReloadTrapSpeedMul)
+        {
+            base.StartReloading(workerReloadTrapSpeedMul);
+
+            isRetracting = true;
+        }
+
         public override void Reload(bool sendMsg)
         {
             base.Reload(sendMsg);
 
             fired = false;
-
-            isRetracting = true;
         }
 
         public override void Update()
@@ -97,14 +102,21 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             {
                 if (isShootingForward)
                 {
+                    if (handle.rb.velocity.sqrMagnitude < .01f)
+                    {
+                        handle.SwitchCollider(false);
+                    }
+
                     if (status < 1)
                     {
-                        status += Time.deltaTime / shootForwardDuration;
+                        status += Time.deltaTime / shootDuration;
                     }
                     else
                     {
                         status = 1f;
                         isShootingForward = false;
+
+                        handle.SwitchCollider(false);
 
                         retractedPosition = handle.rb.position;
                         retractedRotation = handle.rb.rotation;
@@ -156,7 +168,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
             minReloadTime = Time.time + 1f;
 
-            handle.rb.velocity = new Vector2(0, shootSpeed);
+            var heading = GetForwardVector(0);
+
+            handle.rb.velocity = heading * shootSpeed;
+
+            handle.SwitchCollider(true);
 
             fired = true;
         }
@@ -260,7 +276,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         public void OnHandlePhysicsCollision(Collision2D collision)
         {
             var character = collision.collider.gameObject.GetCharacter();
-            if (character != null && character.isAlive)
+            if (character != null && character.isAlive && collision.relativeVelocity.sqrMagnitude > 4)
             {
                 character.SetMovementBlockedUntil(Time.time + .5f);
             }

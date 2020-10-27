@@ -53,7 +53,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 
         public override void OnUpdate(Character character, BaseAi characterAi)
         {
-            if (character.attackTarget != null)
+            if (character.attackTarget != null || (character is Mono.Entities.Characters.Zombie zombie && zombie.isRandomRageMoving))
             {
                 character.SetWandering(false);
             }

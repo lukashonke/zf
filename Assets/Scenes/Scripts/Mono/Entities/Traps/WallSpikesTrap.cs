@@ -2,6 +2,7 @@
 using Assets.Scenes.Scripts.Util;
 using Newtonsoft.Json;
 using System;
+using Pathfinding;
 using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Traps
@@ -85,6 +86,24 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
             Debug.Log("effectivity: " + effectivity);
 
             return (int) (damage * effectivity);
+        }
+
+        public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
+        {
+            /*var update = new GraphUpdateObject(bounds);
+
+            if (!destroying)
+            {
+                update.modifyTag = true;
+                update.setTag = 5;
+            }
+            else
+            {
+                update.modifyTag = true;
+                update.setTag = 0;
+            }
+
+            AstarPath.active.UpdateGraphs(update, Single.MinValue);*/
         }
 
         /*public override void OnCollisionEnter2D(Collision2D collision)

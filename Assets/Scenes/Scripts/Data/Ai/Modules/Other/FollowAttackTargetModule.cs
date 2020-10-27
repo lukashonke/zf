@@ -29,7 +29,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
             }
             else // reset - nothing to hate
             {
-                if (!character.wandering && !character.followingNoise)
+                if (!character.wandering && !character.followingNoise && !character.isRandomRageMoving)
                 {
                     character.SetMoveTarget(null);
                 }
