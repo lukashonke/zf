@@ -1140,6 +1140,15 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             //TODO vola se vzdy kdyz vstoupi dovnitr
 
             renderer.enabled = true;
+
+            if (statusbar != null)
+            {
+                foreach (var kp in statusbar.data)
+                {
+                    kp.Value.mainSr.enabled = true;
+                    kp.Value.progressSr.enabled = true;
+                }
+            }
         }
 
         public override void OnFogOfWarExit()
@@ -1147,6 +1156,15 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             base.OnFogOfWarExit();
 
             renderer.enabled = false;
+
+            if (statusbar != null)
+            {
+                foreach (var kp in statusbar.data)
+                {
+                    kp.Value.mainSr.enabled = false;
+                    kp.Value.progressSr.enabled = false;
+                }
+            }
         }
 
         protected IEnumerator OnHoverSelectedEnumerator()

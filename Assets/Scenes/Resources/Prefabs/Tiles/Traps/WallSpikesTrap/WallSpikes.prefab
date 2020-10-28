@@ -178,13 +178,14 @@ MonoBehaviour:
   minDamageDealt: 1
   damageDealInterval: 2
   holdEnemyInterval: 2
-  baseChanceToHoldEnemy: 25
+  baseChanceToHoldEnemy: 5
   holdingEnemies: 0
   maxHoldingEnemies: 5
-  holdChanceDecreasePerEnemy: 15
-  holdChanceIncreasePerVelocityPoint: 12
-  holdChanceDecreasePerEnemyFastVelocity: 15
+  holdChanceDecreasePerEnemy: 16
+  holdChanceIncreasePerVelocityPoint: 16
+  holdChanceDecreasePerEnemyFastVelocity: 16
   holdChanceMaxVelocityToBoostChance: 7
+  minVelocityToBeSpiked: 2
   velocityToDamageMultiplier: 2
 --- !u!68 &7881332326978694369
 EdgeCollider2D:

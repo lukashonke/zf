@@ -434,5 +434,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
                 if (text != null) this.permanentInfo.GetComponent<TextMeshPro>().text = text;
             }
         }
+
+        public override bool CanGenerateAggressionInOthers()
+        {
+            return false;
+        }
     }
 }

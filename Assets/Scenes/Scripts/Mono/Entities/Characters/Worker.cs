@@ -297,6 +297,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public virtual void SetWork(WorkerFocus focus)
         {
+            StopWork();
+
             UnpauseActivities();
 
             if (this.focus == focus)

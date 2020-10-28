@@ -27,6 +27,9 @@ namespace Assets.Scenes.Scripts.Mono
         public GameObject mainObject;
         public GameObject progressObject;
 
+        public SpriteRenderer mainSr;
+        public SpriteRenderer progressSr;
+
         public float offsetY;
         public float offsetX;
     }
@@ -74,6 +77,9 @@ namespace Assets.Scenes.Scripts.Mono
             d.mainObject = go;
             d.progressObject = go.GetChildrenWithName("Progress")[0].gameObject;
             d.refreshAutomatically = refreshAutomatically;
+
+            d.mainSr = go.GetComponent<SpriteRenderer>();
+            d.progressSr = d.progressObject.GetComponent<SpriteRenderer>();
 
             data.Add(typ, d);
 

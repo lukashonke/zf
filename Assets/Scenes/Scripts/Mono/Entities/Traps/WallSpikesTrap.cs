@@ -2,6 +2,7 @@
 using Assets.Scenes.Scripts.Util;
 using Newtonsoft.Json;
 using System;
+using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Pathfinding;
 using UnityEngine;
 
@@ -20,6 +21,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
         [JsonProperty] public int holdChanceIncreasePerVelocityPoint = 65;
         [JsonProperty] public int holdChanceDecreasePerEnemyFastVelocity = 15;
         [JsonProperty] public int holdChanceMaxVelocityToBoostChance = 10;
+        [JsonProperty] public float minVelocityToBeSpiked = 2;
 
         [JsonProperty] public float velocityToDamageMultiplier = 2f;
 
@@ -40,7 +42,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
                 }
 
                 var collisionVelocity = (int) entity.rb.velocity.magnitude;
-                bool isHighVelocity = collisionVelocity >= 1;
+                bool isHighVelocity = collisionVelocity >= minVelocityToBeSpiked;
 
                 int spikeRootChance;
                 if (!isHighVelocity)
@@ -52,6 +54,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
                     }
 
                     spikeRootChance = baseChanceToHoldEnemy - (holdingEnemies * holdChanceDecreasePerEnemy);
+
+                    if (!CanSpikeAtLowVelocity(entity)) spikeRootChance = 0;
                 }
                 else
                 {
@@ -69,6 +73,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
                     entity.Message("Spiked!");
                 }
             }
+        }
+
+        private bool CanSpikeAtLowVelocity(Entity e)
+        {
+            // only zombies are dumb to be spiked when moving at slow speed
+            return e is Zombie;
         }
 
         public override void OnTriggerExit2D(Collider2D collision)

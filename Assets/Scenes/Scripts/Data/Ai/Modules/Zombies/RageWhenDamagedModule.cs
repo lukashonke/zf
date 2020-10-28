@@ -48,11 +48,11 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombies
                 var range = Random.Range(8000, 25000);
                 RandomPath rp = RandomPath.Construct(zombie.GetPosition(), range);
 
-                if (zombie.damagedByUnknownTargetPos.HasValue)
+                /*if (zombie.damagedByUnknownTargetPos.HasValue)
                 {
                     rp.aim = zombie.damagedByUnknownTargetPos.Value;
                     rp.aimStrength = 1000f;
-                }
+                }*/
 
                 rp.spread = 1000;
 
