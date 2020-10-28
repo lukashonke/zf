@@ -102,6 +102,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   prefabId: 25
+  rb: {fileID: 0}
+  parentEntity: {fileID: 0}
+  triggerCollider: {fileID: 0}
+  physicsCollider: {fileID: 0}
+  healthbar: {fileID: 0}
+  statusbar: {fileID: 0}
+  fowEvents: {fileID: 0}
   fowVisible: 0
   team: 0
   hp: 10
@@ -145,6 +152,14 @@ MonoBehaviour:
   projectileCollideWithDeadBodyAlterMul: 0.8
   blockedPathLinkedWithEntityId: 0
   seeingZombies: 0
+  isRooted: 0
+  rootedBy: {fileID: 0}
+  rootedById: 0
+  attackingDisabled: 0
+  selfMovementBlockedUntil: 0
+  nextCollisionDamageTime: 0
+  collisionDamageInterval: 1
+  isRandomRageMoving: 0
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
   tiles: []

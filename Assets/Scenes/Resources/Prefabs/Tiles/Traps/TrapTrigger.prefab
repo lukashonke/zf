@@ -44,6 +44,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4bb16beb88550f46bd1da4d9d71d3f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  childs: []
+  trapTriggerCollider: {fileID: 0}
 --- !u!1001 &5108703879911797989
 PrefabInstance:
   m_ObjectHideFlags: 0
