@@ -48,6 +48,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         CarryAll
     }
 
+    /// <summary>
+    /// worker is bought by player and is for doing all non-combat activities in player's base
+    /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
     public class Worker : Player
     {

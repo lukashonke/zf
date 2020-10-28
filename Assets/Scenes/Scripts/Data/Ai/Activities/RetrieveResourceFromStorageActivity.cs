@@ -18,6 +18,10 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Activities
 {
+    /// <summary>
+    /// Go and pickup resources from a specified storage box.
+    /// Activity ends when resources are picked or no more can be carried.
+    /// </summary>
     public class RetrieveResourceFromStorageActivity : Activity
     {
         private StorageBox storageFromSource;

@@ -13,6 +13,9 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 {
+    /// <summary>
+    /// if noise was heard and nothing better to do, follow the noise position
+    /// </summary>
     public class FollowNoiseModule : AiModule
     {
         public FollowNoiseModule(float updateInterval) : base(updateInterval)

@@ -9,6 +9,11 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules
 {
+    /// <summary>
+    /// Low-level modules to specify Entity AI, such as 'seeing enemies neaerby', 'fleeing when enemy is too close', 'attacking if enemy is too close', etc.
+    /// They run in a very short fixed interval (eg. every 0.25ms).
+    /// Opposed to Activities, these are suited for simple always running tasks that define main behaviour of the enemy.
+    /// </summary>
     public abstract class AiModule
     {
         //public float lastUpdate;

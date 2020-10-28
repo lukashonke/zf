@@ -13,6 +13,11 @@ using Assets.Scenes.Scripts.Mono.Rooms;
 
 namespace Assets.Scenes.Scripts.Mono
 {
+    /// <summary>
+    /// contains list of things that can be built.
+    /// TODO move to some ingame editor so it can be edited from game too
+    /// TODO make it specific for the current game scenario
+    /// </summary>
     public static class MapEditorItems
     {
         public static BuildMenuCategory[] BuildItemsTree()

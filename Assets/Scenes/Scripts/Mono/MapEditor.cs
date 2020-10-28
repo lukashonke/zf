@@ -26,6 +26,9 @@ using Object = UnityEngine.Object;
 
 namespace Assets.Scenes.Scripts.Mono
 {
+    /// <summary>
+    /// Handles building, destroying, purchasing things by player
+    /// </summary>
     public class MapEditor : MonoBehaviour
     {
         public TileType[] tileTypes;

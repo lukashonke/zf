@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
 {
+    /// <summary>
+    /// if attack target exists, set him the main 'autoshoot' target. Autoshooting is handled in Entity's Update() method to work better.
+    /// </summary>
     public class AimedFireAttackModule : AiModule
     {
         private float maxDistanceToFire;

@@ -15,6 +15,9 @@ using Tree = Assets.Scenes.Scripts.Mono.Entities.Environment.Tree;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Orchestrator
 {
+    /// <summary>
+    /// methods for worker of role Woodcutter
+    /// </summary>
     public class WoodcutterOrchestrator
     {
         public IEnumerator FindAndChopTree(Worker worker)

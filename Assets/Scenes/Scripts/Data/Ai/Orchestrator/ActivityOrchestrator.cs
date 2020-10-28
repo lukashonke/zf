@@ -13,6 +13,10 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Orchestrator
 {
+    /// <summary>
+    /// used for instructing (mostly) workers what to do, based on their role
+    /// Woodcutters will find and cut wood, Transporters will carry stuff around, etc.
+    /// </summary>
     public class ActivityOrchestrator : MonoBehaviour
     {
         private float nextUpdate;

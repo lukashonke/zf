@@ -10,6 +10,9 @@ using UnityEngine.EventSystems;
 
 namespace Assets.Scenes.Scripts.Mono.Movement
 {
+    /// <summary>
+    /// Script to move selected entites using right click to specified position
+    /// </summary>
     public class MoveSelectedToMouse : MonoBehaviour
     {
         // Use this for initialization

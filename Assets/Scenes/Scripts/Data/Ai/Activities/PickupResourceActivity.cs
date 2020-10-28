@@ -18,6 +18,10 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Activities
 {
+    /// <summary>
+    /// Go and pickup a single or multiple resources
+    /// Activity ends when resources are picked up or the entity cannot carry anymore resources
+    /// </summary>
     public class PickupResourceActivity : Activity
     {
         private bool findingResources = false;

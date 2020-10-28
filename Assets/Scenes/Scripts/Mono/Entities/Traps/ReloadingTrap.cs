@@ -8,6 +8,9 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 {
+    /// <summary>
+    /// represents a trap that must be reloaded after firing (or is reloaded automatically)
+    /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class ReloadingTrap : Trap
     {

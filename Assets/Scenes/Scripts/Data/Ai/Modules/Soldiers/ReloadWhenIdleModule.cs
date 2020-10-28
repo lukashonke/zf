@@ -2,6 +2,9 @@
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
 {
+    /// <summary>
+    /// if no enemy is nearby, reload gun if needed
+    /// </summary>
     public class ReloadWhenIdleModule : AiModule
     {
         public ReloadWhenIdleModule(float updateInterval) : base(updateInterval)

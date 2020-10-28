@@ -20,6 +20,9 @@ using UnityEngine.UI;
 
 namespace Assets.Scenes.Scripts.Mono.Entities
 {
+    /// <summary>
+    /// base game's object. Can be zombie, soldier, wall, door, projectile, etc. 
+    /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Entity : MonoBehaviour
     {
@@ -65,7 +68,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         protected GameObject selectedIndicator;
 
         protected bool affectedCoroutineCheckActive = false;
-
         protected float affectedValidityCheckInterval = .5f;
 
         public Entity()

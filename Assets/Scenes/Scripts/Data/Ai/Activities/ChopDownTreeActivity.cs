@@ -6,6 +6,10 @@ using Tree = Assets.Scenes.Scripts.Mono.Entities.Environment.Tree;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Activities
 {
+    /// <summary>
+    /// Go and chop down a single tree. 
+    /// Activity ends when the tree is destroyed. 
+    /// </summary>
     public class ChopDownTreeActivity : Activity
     {
         private Tree targetTree;

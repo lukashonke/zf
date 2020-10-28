@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
 {
+    /// <summary>
+    /// trigger Fire() method if attack target exists and is within range
+    /// </summary>
     public class FireAttackModule : AiModule
     {
         public float attackInterval;

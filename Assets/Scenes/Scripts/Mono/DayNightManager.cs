@@ -12,6 +12,9 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono
 {
+    /// <summary>
+    /// handles day-night cycle
+    /// </summary>
     public class DayNightManager : MonoBehaviour
     {
         public TextMeshProUGUI timeLabel;

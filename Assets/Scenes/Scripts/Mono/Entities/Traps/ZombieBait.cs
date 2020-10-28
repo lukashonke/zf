@@ -10,6 +10,10 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 {
+    /// <summary>
+    /// Special trap which does one thing - attracts nearby zombies to attack it.
+    /// TODO create variants that attract certain types of zombies
+    /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
     public class ZombieBait : Character
     {

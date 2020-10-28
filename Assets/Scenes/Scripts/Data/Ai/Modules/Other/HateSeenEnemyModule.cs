@@ -8,6 +8,9 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 {
+    /// <summary>
+    /// if sees an enemy, add him to the Hated list
+    /// </summary>
     public class HateSeenEnemyModule : AiModule
     {
         public float visibilityRange = 15f;

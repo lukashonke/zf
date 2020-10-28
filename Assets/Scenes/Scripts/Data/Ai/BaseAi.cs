@@ -14,6 +14,9 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai
 {
+    /// <summary>
+    /// represents worker or soldier AI that can also use Activities
+    /// </summary>
     public class PlayerAi : BaseAi
     {
         private bool activityCoroutineRunning = false;
@@ -151,6 +154,9 @@ namespace Assets.Scenes.Scripts.Data.Ai
         }
     }
 
+    /// <summary>
+    /// represents simple AI controlled by AiModules.
+    /// </summary>
     public class BaseAi
     {
         private readonly Character owner;

@@ -29,7 +29,7 @@ using Object = UnityEngine.Object;
 namespace Assets.Scenes.Scripts.Mono
 {
     /// <summary>
-    /// links all game modules together
+    /// links all game modules together. Contains references to other managers.
     /// contains prefab references
     /// handles registration of new gameobjects
     /// </summary>

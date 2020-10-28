@@ -7,6 +7,9 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombies
 {
+    /// <summary>
+    /// if damaged by something unknown, run randomly
+    /// </summary>
     public class RageWhenDamagedModule : AiModule
     {
         private float nextRageTime;

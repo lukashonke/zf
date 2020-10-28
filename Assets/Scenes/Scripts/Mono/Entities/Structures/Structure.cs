@@ -20,7 +20,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
     }
 
     /// <summary>
-    /// represents a static structure, eg. piece of wall
+    /// represents a static structure, eg. piece of wall, that is usually built by player
     /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Structure : Entity
@@ -37,7 +37,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
         protected GameObject permanentInfo;
 
         public const float structureBoundsIncrease = .125f;
-
 
         public override void Awake()
         {

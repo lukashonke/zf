@@ -11,6 +11,10 @@ using Debug = UnityEngine.Debug;
 
 namespace Assets.Scenes.Scripts.Mono.Movement.ZP
 {
+    /// <summary>
+    /// modifier for pathfinding for soldiers
+    /// applies penalties on certain nodes, etc.
+    /// </summary>
     public class SoldierTraversalProvider : ITraversalProvider 
     {
         public bool CanTraverse (Path path, GraphNode node)

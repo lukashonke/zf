@@ -11,6 +11,9 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Util
 {
+    /// <summary>
+    /// helper class
+    /// </summary>
     public class PotentialTarget
     {
         public PotentialTarget(GameObject gameObject, Collider2D collider, float distance, float distanceRandomMul, int currentAttackers)

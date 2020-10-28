@@ -10,6 +10,9 @@ using GraphNode = Pathfinding.GraphNode;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 {
+    /// <summary>
+    /// //TODO remove?
+    /// </summary>
     public class ModifyGraphNodesModule : AiModule
     {
         public ModifyGraphNodesModule(float updateInterval) : base(updateInterval)

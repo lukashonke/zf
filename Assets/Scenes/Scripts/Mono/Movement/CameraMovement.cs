@@ -2,6 +2,9 @@
 
 namespace Assets.Scenes.Scripts.Mono.Movement
 {
+    /// <summary>
+    /// player camera movement script + zoom in out 
+    /// </summary>
     public class CameraMovement : MonoBehaviour
     {
         public float scrollSpeed = 0.3f;

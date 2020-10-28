@@ -3,6 +3,10 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono.TrapTrigger
 {
+    /// <summary>
+    /// Single trigger for the trap.
+    /// Resends collision notifications to the linked parent.
+    /// </summary>
     public class TrapTriggerChild : MonoBehaviour
     {
         protected ITriggerable triggerable;

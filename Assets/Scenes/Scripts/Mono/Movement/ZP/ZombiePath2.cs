@@ -12,6 +12,9 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono.Movement.ZP
 {
+    /// <summary>
+    /// Main movement script for all game entities
+    /// </summary>
     public class ZombiePath2 : MonoBehaviour
     {
         // references

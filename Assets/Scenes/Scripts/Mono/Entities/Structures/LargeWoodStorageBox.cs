@@ -11,6 +11,9 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 {
+    /// <summary>
+    /// represent a box for storing wood
+    /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
     public class LargeWoodStorageBox : StorageBox
     {

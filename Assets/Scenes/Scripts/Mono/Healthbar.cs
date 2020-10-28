@@ -4,6 +4,10 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono
 {
+    /// <summary>
+    /// Healthbar of entity
+    /// TODO replace with generic StatusBar
+    /// </summary>
     public class Healthbar : MonoBehaviour
     {
         public int maxHealth;

@@ -3,6 +3,10 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Environment
 {
+    /// <summary>
+    /// some nature object in the game world.
+    /// Eg. stone, tree
+    /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
     public class NaturalObject : Entity
     {

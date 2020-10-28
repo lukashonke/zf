@@ -8,6 +8,7 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 {
+    [Obsolete("functionality removed from game")]
     [JsonObject(MemberSerialization.OptIn)]
     public class AmmoBox : Structure
     {

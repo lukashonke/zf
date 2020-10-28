@@ -13,6 +13,9 @@ using UnityEngine.Tilemaps;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 {
+    /// <summary>
+    /// Represents player buildable trap
+    /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Trap : Character, ITriggerable
     {

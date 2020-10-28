@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombies
 {
+    /// <summary>
+    /// if attack target is nearby, melee attack him
+    /// </summary>
     public class MeleeAttackModule : AiModule
     {
         public float meleeAttackInterval;

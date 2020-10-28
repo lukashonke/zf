@@ -23,6 +23,9 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 {
+    /// <summary>
+    /// soldier combats zombies that are not killed by traps
+    /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
     public class Soldier : Player, ICanFire, ICanAutoFire
     {

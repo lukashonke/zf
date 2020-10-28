@@ -14,6 +14,10 @@ using Tree = Assets.Scenes.Scripts.Mono.Entities.Environment.Tree;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
 {
+    /// <summary>
+    /// Represents a shot projectile
+    /// TODO optimize so this does not inherit from Entity?
+    /// </summary>
     public class Projectile : Entity
     {
         public Entity owner;

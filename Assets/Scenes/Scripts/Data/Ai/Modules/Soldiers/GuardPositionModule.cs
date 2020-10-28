@@ -7,6 +7,9 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
 {
+    /// <summary>
+    /// Guard a certain position if such position is specified
+    /// </summary>
     public class GuardPositionModule : AiModule
     {
         public float maxDistToReturn = 1f;

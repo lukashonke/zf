@@ -6,6 +6,9 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
 {
+    /// <summary>
+    /// if enemy gets too close, melee attack him
+    /// </summary>
     public class BackupMeleeAttackModule : AiModule
     {
         public float meleeAttackInterval;

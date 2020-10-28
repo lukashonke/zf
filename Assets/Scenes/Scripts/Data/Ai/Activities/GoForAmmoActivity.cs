@@ -14,7 +14,7 @@ using UnityEngine;
 namespace Assets.Scenes.Scripts.Data.Ai.Activities
 {
     [JsonObject(MemberSerialization.OptIn)]
-    [Obsolete]
+    [Obsolete("functionality removed  from game")]
     public class GoForAmmoActivity : Activity
     {
         [JsonProperty] public long targetAmmoboxId;

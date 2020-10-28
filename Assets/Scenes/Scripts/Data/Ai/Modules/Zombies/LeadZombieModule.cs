@@ -7,6 +7,9 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombies
 {
+    /// <summary>
+    /// used by zombie leaders. This zombie can order other zombies to attack something.
+    /// </summary>
     public class LeadZombieModule : AiModule
     {
         private Entity selectedTarget;
@@ -27,6 +30,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombies
 
             if (selectedTarget == null || !selectedTarget.isAlive)
             {
+                //TODO this is cheating - leader must see them, not pick up randomly
                 selectedTarget = Gamesystem.Instance.GameobjectHolder.GetRandomPlayer();
             }
 

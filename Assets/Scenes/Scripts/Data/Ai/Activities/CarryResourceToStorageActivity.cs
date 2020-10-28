@@ -19,7 +19,7 @@ using Random = UnityEngine.Random;
 namespace Assets.Scenes.Scripts.Data.Ai.Activities
 {
     /// <summary>
-    /// Carries a resource to a storage box
+    /// Carries a resource to a storage box.
     /// </summary>
     public class CarryResourceToStorageActivity : Activity
     {

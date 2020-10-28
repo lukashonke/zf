@@ -7,6 +7,9 @@ using Newtonsoft.Json;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Orchestrator
 {
+    /// <summary>
+    /// entity orchestration data
+    /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
     public class OrchestratorData
     {

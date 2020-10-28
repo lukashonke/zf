@@ -13,6 +13,9 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 {
+    /// <summary>
+    /// represents a box for storing corpses
+    /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
     public class LargeCorpseStorageBox : StorageBox
     {

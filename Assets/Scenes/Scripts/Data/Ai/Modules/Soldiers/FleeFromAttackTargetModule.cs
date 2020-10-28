@@ -9,6 +9,9 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
 {
+    /// <summary>
+    /// Run away 'cleverly' if zombie gets too close
+    /// </summary>
     public class FleeFromAttackTargetModule : AiModule
     {
         public float retreatDistance = 3;

@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 {
+    /// <summary>
+    /// from the AggressionPoints collection, attack the one that is hated the most
+    /// </summary>
     public class AttackMostHatedModule : AiModule
     {
         public AttackMostHatedModule(float updateInterval) : base(updateInterval)

@@ -8,7 +8,7 @@ using UnityEngine;
 namespace Assets.Scenes.Scripts.Interfaces
 {
     /// <summary>
-    /// Interface for firing controlled in the MonoBehaviour component - allows more precist controls
+    /// Interface for firing controlled in the MonoBehaviour component - allows more precist controls in Update() methods every game frame
     /// </summary>
     public interface ICanAutoFire
     {

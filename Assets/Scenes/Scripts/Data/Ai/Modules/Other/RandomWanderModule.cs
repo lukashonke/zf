@@ -13,6 +13,9 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 {
+    /// <summary>
+    /// Walk around if nothing better to do. Computes random path using A*
+    /// </summary>
     public class RandomWanderModule : AiModule
     {
         [Tooltip("Minimum distance ahead of the current position to look ahead for a destination")]

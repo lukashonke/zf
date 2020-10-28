@@ -5,6 +5,9 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 {
+    /// <summary>
+    /// if attack target exists, follow him
+    /// </summary>
     public class FollowAttackTargetModule : AiModule
     {
         public FollowAttackTargetModule(float updateInterval) : base(updateInterval)

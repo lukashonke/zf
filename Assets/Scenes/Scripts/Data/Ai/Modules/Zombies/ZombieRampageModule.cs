@@ -10,6 +10,9 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombies
 {
+    /// <summary>
+    /// if zombie has an attack target but cannot get close to it, this module makes him go Rampage = attack randomly nearby walls, traps, etc.
+    /// </summary>
     public class ZombieRampageModule : AiModule
     {
         private float rampageThresholdSeconds;

@@ -12,6 +12,10 @@ using UnityEngine.Tilemaps;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 {
+    /// <summary>
+    /// special helper object that is created automatically on places with many corpses. 
+    /// Used to apply pathfinding penalty on this place and block or slow down movement. 
+    /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
     public class BlockedPath : Structure
     {

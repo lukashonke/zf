@@ -5,6 +5,9 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 {
+    /// <summary>
+    /// follow most hated enemy
+    /// </summary>
     public class FollowMostHatedModule : AiModule
     {
         public bool setAsAttackTarget = true;

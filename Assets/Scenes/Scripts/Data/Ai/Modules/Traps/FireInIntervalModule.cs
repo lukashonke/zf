@@ -6,6 +6,9 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Traps
 {
+    /// <summary>
+    /// fire trap in fixed interval
+    /// </summary>
     public class FireInIntervalModule : AiModule
     {
         public FireInIntervalModule(float updateInterval) : base(updateInterval)

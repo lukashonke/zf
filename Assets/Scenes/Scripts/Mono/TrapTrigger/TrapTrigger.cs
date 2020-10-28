@@ -7,6 +7,10 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono.TrapTrigger
 {
+    /// <summary>
+    /// main object for trap trigger. Contains list of tiles if someone steps on, the trap is triggered
+    /// This object creates child trigger objects that contains Unity Colliders
+    /// </summary>
     public class TrapTrigger : MonoBehaviour
     {
         //protected List<TrapTriggerChild> childs = new List<TrapTriggerChild>();

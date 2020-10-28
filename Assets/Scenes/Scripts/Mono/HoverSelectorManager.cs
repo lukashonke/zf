@@ -13,6 +13,9 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono
 {
+    /// <summary>
+    /// Handles hovering over entities and showing hover info
+    /// </summary>
     public class HoverSelectorManager : MonoBehaviour
     {
         public Entity hoverSelected;

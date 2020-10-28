@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Worker
 {
+    /// <summary>
+    /// if a targeted resource is nearby, harvest it
+    /// </summary>
     public class HarvestResourceModule : AiModule
     {
         private float nextMeleeAttack = 0f;

@@ -14,6 +14,9 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Orchestrator
 {
+    /// <summary>
+    /// methods for worker of role Carrier
+    /// </summary>
     public class CarrierOrchestrator
     {
         public void CarryResourcesToStorage(Worker worker)

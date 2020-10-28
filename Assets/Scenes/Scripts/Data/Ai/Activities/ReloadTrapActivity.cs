@@ -14,6 +14,9 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Activities
 {
+    /// <summary>
+    /// Go and reload trap(s)
+    /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
     public class ReloadTrapActivity : Activity
     {

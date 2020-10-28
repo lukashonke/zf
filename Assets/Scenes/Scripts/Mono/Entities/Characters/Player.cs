@@ -15,6 +15,9 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 {
+    /// <summary>
+    /// represents an entity that can is controlled by player - worker or soldier
+    /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
     public class Player : Character
     {

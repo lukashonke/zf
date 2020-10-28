@@ -17,6 +17,10 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Activities
 {
+    /// <summary>
+    /// Go and pickup zombie(s)
+    /// Activity ends when zombies were picked or no more can be carried
+    /// </summary>
     public class PickupZombieActivity : Activity
     {
         private bool findingZombies = false;

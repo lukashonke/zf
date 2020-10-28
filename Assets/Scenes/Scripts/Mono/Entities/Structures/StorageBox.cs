@@ -13,6 +13,9 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 {
+    /// <summary>
+    /// represents a generic box for storing resources of all kinds
+    /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
     public class StorageBox : Structure
     {

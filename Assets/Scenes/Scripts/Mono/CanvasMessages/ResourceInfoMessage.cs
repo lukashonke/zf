@@ -5,7 +5,10 @@ using UnityEngine.UI;
 
 namespace Assets.Scenes.Scripts.Mono.CanvasMessages
 {
-    public class SpentInfoMessage
+    /// <summary>
+    /// onscreen info that a resource was spent or received
+    /// </summary>
+    public class ResourceInfoMessage
     {
         public string message;
         public bool messagePositive;

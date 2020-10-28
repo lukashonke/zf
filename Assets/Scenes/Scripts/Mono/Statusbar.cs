@@ -34,6 +34,10 @@ namespace Assets.Scenes.Scripts.Mono
         public float offsetX;
     }
 
+    /// <summary>
+    /// Represents a generic progress bar linked to Entity.
+    /// Eg reloading progress, aiming progress, etc.
+    /// </summary>
     public class Statusbar : MonoBehaviour
     {
         public Dictionary<StatusbarTypes, StatusbarData> data = new Dictionary<StatusbarTypes, StatusbarData>();

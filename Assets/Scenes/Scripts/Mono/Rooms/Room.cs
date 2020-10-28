@@ -12,6 +12,10 @@ using Object = UnityEngine.Object;
 
 namespace Assets.Scenes.Scripts.Mono.Rooms
 {
+    /// <summary>
+    /// Represents a room that was drawn by player on the ground. A room has XY tiles and a purpose.
+    /// Objects can be placed into the room.
+    /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
     public class Room : MonoBehaviour
     {

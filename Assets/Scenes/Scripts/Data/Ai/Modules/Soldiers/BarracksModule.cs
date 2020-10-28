@@ -8,6 +8,10 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers
 {
+    /// <summary>
+    /// if barracks exists and nothing better to do, go there
+    /// TODO remove from game, this is a test functionality
+    /// </summary>
     public class BarracksModule : AiModule
     {
         public float maxDistToReturn = 1f;

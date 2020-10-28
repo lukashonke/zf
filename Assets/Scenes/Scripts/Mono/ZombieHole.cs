@@ -14,6 +14,10 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Mono
 {
+    /// <summary>
+    /// zombies crawl outta this
+    /// TODO make it better
+    /// </summary>
     public class ZombieHole : Entity
     {
         public GameObject[] randomPathAim;

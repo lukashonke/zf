@@ -14,6 +14,9 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 {
+    /// <summary>
+    /// door that can be opened by friendly entities
+    /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
     public class Door : Structure
     {

@@ -28,8 +28,8 @@ namespace Assets.Scenes.Scripts.Mono
         public GameObject spentInfoGo;
 
         private int activeMessagesCount;
-        private List<SpentInfoMessage> activeMessages = new List<SpentInfoMessage>();
-        public Queue<SpentInfoMessage> spentInfoQueue = new Queue<SpentInfoMessage>();
+        private List<ResourceInfoMessage> activeMessages = new List<ResourceInfoMessage>();
+        public Queue<ResourceInfoMessage> spentInfoQueue = new Queue<ResourceInfoMessage>();
         private float nextShowSpentMessage;
 
         public GameObject text;
@@ -38,7 +38,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         public List<GamespaceCanvasMessage> messages = new List<GamespaceCanvasMessage>();
 
-        private List<SpentInfoMessage> toRemoveList = new List<SpentInfoMessage>();
+        private List<ResourceInfoMessage> toRemoveList = new List<ResourceInfoMessage>();
 
         public void Awake()
         {
@@ -149,7 +149,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         public void AddSpentResource(GameResource resource, int ammount)
         {
-            spentInfoQueue.Enqueue(new SpentInfoMessage()
+            spentInfoQueue.Enqueue(new ResourceInfoMessage()
             {
                 ammount = ammount,
                 resource = resource
@@ -158,14 +158,14 @@ namespace Assets.Scenes.Scripts.Mono
 
         public void AddResourceMessage(string msg, bool msgPositive)
         {
-            spentInfoQueue.Enqueue(new SpentInfoMessage()
+            spentInfoQueue.Enqueue(new ResourceInfoMessage()
             {
                 message = msg,
                 messagePositive = msgPositive
             });
         }
 
-        private void SpawnSpentInfo(SpentInfoMessage msg)
+        private void SpawnSpentInfo(ResourceInfoMessage msg)
         {
             var go = Instantiate(spentInfoGo, spentInfoGo.transform.parent);
             var image = go.GetChildrenComponent<Image>()[0];

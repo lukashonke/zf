@@ -3,6 +3,12 @@ using Newtonsoft.Json;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Activities
 {
+    /// <summary>
+    /// Represents an 'order' or 'activity' that can contain multiple steps Entity needs to do. 
+    /// Activity can start and end. Activities are mostly used by Workers.
+    /// Activity example: go and pickup an item; go and chop down a tree; go and reload trap; etc.
+    /// Entity can have multiple activities ordered by priority (tho this is was not needed yet and thus is not implemented)
+    /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Activity
     {
@@ -18,18 +24,41 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
             this.state = state;
         }
 
+        /// <summary>
+        /// Method called once when the activity starts
+        /// </summary>
         public abstract bool OnStart(Character character);
 
+        /// <summary>
+        /// Method called once when the activity is released (ends).
+        /// </summary>
+        /// <param name="character"></param>
         public abstract void OnRelease(Character character);
 
+        /// <summary>
+        /// Determines if the Update method can be called
+        /// </summary>
         public abstract bool CanUpdate(Character character);
 
+        /// <summary>
+        /// If this returns true, the activity will be returned. Runs as often as Update()
+        /// </summary>
         public abstract bool CanTerminate(Character character);
 
+        /// <summary>
+        /// Runs update logic of this activity.
+        /// </summary>
+        /// <returns>Number > 0 -> how many ms to wait till next update call. -10 = terminate this activity. -2 = this activity was not run, run the next activity in queue.</returns>
         public abstract int Update(Character character);
 
+        /// <summary>
+        /// Saves Activity references (used for JSON serialization in Save/Load)
+        /// </summary>
         public abstract void SaveReferences(Character owner);
 
+        /// <summary>
+        /// Restores references from loaded JSON file for this activity
+        /// </summary>
         public abstract void RestoreReferences(Character owner);
 
         public virtual bool CanUpdateWhenDead(Character owner)

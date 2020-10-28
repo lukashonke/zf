@@ -9,6 +9,9 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 {
+    /// <summary>
+    /// from the AggressionPoints collection, attack the one that is closest
+    /// </summary>
     public class AttackClosestModule : AiModule
     {
         public bool distanceCheck;

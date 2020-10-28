@@ -9,6 +9,10 @@ using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Item
 {
+    /// <summary>
+    /// represents a dropped Resource item on the ground.
+    /// Can be picked up by worker.
+    /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Resource : Entity
     {

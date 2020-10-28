@@ -26,6 +26,9 @@ using Tree = Assets.Scenes.Scripts.Mono.Entities.Environment.Tree;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 {
+    /// <summary>
+    /// Represents a living entity - zombie, soldier, worker, etc.
+    /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Character : Entity
     {
