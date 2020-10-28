@@ -19,17 +19,6 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules
             this.updateInterval = updateInterval;
         }
 
-        /*public bool CanUpdate()
-        {
-            if (Time.time >= lastUpdate + updateInterval)
-            {
-                lastUpdate = Time.time;
-                return true;
-            }
-
-            return false;
-        }*/
-
         public virtual bool CanUpdate(Character character, BaseAi characterAi)
         {
             return character.isAlive;

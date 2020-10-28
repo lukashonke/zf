@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Extensions;
+using Assets.Scenes.Scripts.Mono.Building;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Util;
 using Newtonsoft.Json;

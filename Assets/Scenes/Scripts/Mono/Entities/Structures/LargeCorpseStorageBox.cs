@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Item;
-using Assets.Scenes.Scripts.Mono.Levels;
+using Assets.Scenes.Scripts.Mono.Scenarios;
 using Newtonsoft.Json;
 using UnityEngine;
 using Random = UnityEngine.Random;

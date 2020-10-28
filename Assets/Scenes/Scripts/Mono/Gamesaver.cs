@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Common;
+using Assets.Scenes.Scripts.Mono.Building;
 using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
@@ -19,16 +20,8 @@ using Entity = Assets.Scenes.Scripts.Mono.Entities.Entity;
 
 namespace Assets.Scenes.Scripts.Mono
 {
-    public struct SavedTile
-    {
-        public Vector3Int pos;
-        public TileType TileType;
-        public Matrix4x4 matrix;
-        //public Quaternion rotation;
-    }
-
     /// <summary>
-    /// handles saving and loading
+    /// handles saving and loading of game
     /// </summary>
     public class Gamesaver : MonoBehaviour
     {
@@ -44,40 +37,86 @@ namespace Assets.Scenes.Scripts.Mono
             Instance = this;
         }
 
-        private void SaveTilemap(Tilemap tilemap, string name, ES3Settings settings)
+        public void Save(string name)
         {
+            var path = Path.Combine(Application.persistentDataPath, "Saves", $"{name}.dat");
+
+            var selector = GameobjectHolder.Instance;
             var mapEditor = Gamesystem.Instance.MapEditor;
+            var grid = Gamesystem.Instance.Grid;
 
-            List<SavedTile> tiles = new List<SavedTile>();
+            var settings = new ES3Settings(ES3.Location.Cache);
 
-            foreach (var pos in tilemap.cellBounds.allPositionsWithin)
-            {   
-                Vector3Int localPlace = new Vector3Int(pos.x, pos.y, pos.z);
-                var tilebase = tilemap.GetTile(localPlace);
-                if (tilebase != null)
-                {
-                    var buildType = mapEditor.tileTypes.FirstOrDefault(m => m.tile == tilebase);
-                    if (buildType != null) // can be built - save it
-                    {
-                        tiles.Add(new SavedTile
-                        {
-                            pos = localPlace, TileType = buildType, matrix = tilemap.GetTransformMatrix(pos)
-                        });
-                    }
-                }
+            // save references - all object references are stored as ID (long) references
+            SaveReferences(selector.structures.SelectMany(s => s.Value));
+            SaveReferences(selector.players);
+            SaveReferences(selector.zombies);
+            SaveReferences(selector.traps);
+            SaveReferences(selector.genericObjects.SelectMany(s => s.Value));
+            SaveReferences(selector.rooms);
+
+            //TODO SAVE resourceEntities collection
+            //SaveTilemap(Gamesystem.Instance.TerrainTilemap, "terrain", settings);
+            //SaveTilemap(Gamesystem.Instance.GroundTilemap, "ground", settings);
+
+            SaveObjects(settings, "structures", selector.structures.SelectMany(s => s.Value).ToList());
+            SaveObjects(settings, "soldiers", selector.players.Where(p => p is Soldier).ToList());
+            SaveObjects(settings, "workers", selector.players.Where(p => p is Worker).ToList());
+            SaveObjects(settings, "zombies", selector.zombies.ToList());
+            SaveObjects(settings, "traps", selector.traps.ToList());
+            SaveObjects(settings, "other", selector.genericObjects.SelectMany(s => s.Value).ToList());
+            SaveRooms(settings, selector.rooms.ToList());
+            SaveCustomFloors(settings);
+
+            foreach (var kp in Gamesystem.Instance.Status.resources)
+            {
+                ES3.Save(kp.Key.ToString(), kp.Value, settings);
             }
 
-            ES3.Save($"tilemap-{name}", tiles, settings);
+            ES3.StoreCachedFile(settings);
         }
 
-        private void LoadTilemap(Tilemap tilemap, string name, ES3Settings settings)
+        public void Load(string name)
         {
-            List<SavedTile> tiles = ES3.Load<List<SavedTile>>($"tilemap-{name}", settings);
+            ES3.CacheFile("SaveFile.es3");
+            var settings = new ES3Settings(ES3.Location.Cache);
 
-            foreach (SavedTile savedTile in tiles)
+            var selector = GameobjectHolder.Instance;
+
+            var path = Path.Combine(Application.persistentDataPath, "Saves", $"{name}.dat");
+
+            ClearLevel();
+
+            //TODO znicit graf a prekreslit odznovu
+
+            //Gamesystem.Instance.MapEditor.DeleteAllTiles(Gamesystem.Instance.StructuresTilemap);
+            //LoadTilemap(Gamesystem.Instance.TerrainTilemap, "terrain", settings);
+            //LoadTilemap(Gamesystem.Instance.GroundTilemap, "ground", settings);
+
+            LoadObjects<Structure>(settings, "structures");
+            LoadObjects<Soldier>(settings, "soldiers");
+            LoadObjects<Worker>(settings, "workers");
+            LoadObjects<Zombie>(settings, "zombies");
+            LoadObjects<Trap>(settings, "traps");
+            LoadObjects<Entity>(settings, "other");
+            LoadRooms(settings);
+            LoadCustomFloors(settings);
+
+            RestoreReferences(selector.structures);
+            RestoreReferences(selector.players);
+            RestoreReferences(selector.zombies);
+            RestoreReferences(selector.traps);
+            RestoreReferences(selector.genericObjects);
+            RestoreReferences(selector.rooms);
+
+            // TODO are gridnodes refreshed?
+            AstarPath.active.Scan();
+
+            Gamesystem.Instance.Status.InitializeReferences();
+
+            foreach (GameResource value in Enum.GetValues(typeof(GameResource)))
             {
-                tilemap.SetTile(savedTile.pos, savedTile.TileType.tile);
-                tilemap.SetTransformMatrix(savedTile.pos, savedTile.matrix);
+                Gamesystem.Instance.Status.resources[value] = ES3.Load<int>(value.ToString(), settings);
             }
         }
 
@@ -92,8 +131,8 @@ namespace Assets.Scenes.Scripts.Mono
                 ES3.Save($"{key}-pos", room.gameObject.transform.position, settings);
                 ES3.Save($"{key}-roomType", (int)room.GetRoomType(), settings);
 
+                // serialize main object into json
                 var json = JsonConvert.SerializeObject(room, jsonSettings);
-                //ES3.Save($"{key}-data", room, settings);
                 ES3.Save($"{key}-data", json, settings);
 
                 ids.Add(key);
@@ -122,60 +161,18 @@ namespace Assets.Scenes.Scripts.Mono
                 ES3.Save($"{key}-pos", entity.gameObject.transform.position, settings);
                 ES3.Save($"{key}-rot", entity.gameObject.transform.rotation, settings);
                 ES3.Save($"{key}-prefabId", entity.prefabId, settings);
+
+                // serialize main object into json
                 var json = JsonConvert.SerializeObject(o, jsonSettings);
-                //ES3.Save($"{key}-data", o, settings);
                 ES3.Save($"{key}-data", json, settings);
             }
 
             ES3.Save(groupName, ids);
         }
 
-        public void Save(string name)
-        {
-            var path = Path.Combine(Application.persistentDataPath, "Saves", $"{name}.dat");
-
-            var selector = GameobjectSelector.Instance;
-            var mapEditor = Gamesystem.Instance.MapEditor;
-
-            var settings = new ES3Settings(ES3.Location.Cache);
-
-            // tilemaps
-            var grid = Gamesystem.Instance.Grid;
-
-            SaveReferences(selector.structures.SelectMany(s => s.Value));
-            SaveReferences(selector.players);
-            SaveReferences(selector.zombies);
-            SaveReferences(selector.traps);
-            SaveReferences(selector.genericObjects.SelectMany(s => s.Value));
-            SaveReferences(selector.rooms);
-
-            //TODO SAVE resourceEntities collection
-
-            //TODO save structures as prefabs, with HP, etc. - not as tiles
-            //SaveTilemap(Gamesystem.Instance.TerrainTilemap, "terrain", settings);
-            //SaveTilemap(Gamesystem.Instance.GroundTilemap, "ground", settings);
-
-            SaveObjects(settings, "structures", selector.structures.SelectMany(s => s.Value).ToList());
-            SaveObjects(settings, "soldiers", selector.players.Where(p => p is Soldier).ToList());
-            SaveObjects(settings, "workers", selector.players.Where(p => p is Worker).ToList());
-            SaveObjects(settings, "zombies", selector.zombies.ToList());
-            SaveObjects(settings, "traps", selector.traps.ToList());
-            SaveObjects(settings, "other", selector.genericObjects.SelectMany(s => s.Value).ToList());
-            SaveRooms(settings, selector.rooms.ToList());
-            SaveCustomFloors(settings);
-
-            foreach (var kp in Gamesystem.Instance.Status.resources)
-            {
-                ES3.Save(kp.Key.ToString(), kp.Value, settings);
-            }
-
-
-            ES3.StoreCachedFile(settings);
-        }
-
         private void SaveCustomFloors(ES3Settings settings)
         {
-            ES3.Save("customfloor", Gamesystem.Instance.GameobjectSelector.customFloors, settings);
+            ES3.Save("customfloor", Gamesystem.Instance.GameobjectHolder.customFloors, settings);
         }
 
         private void LoadCustomFloors(ES3Settings settings)
@@ -196,7 +193,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         private void LoadRooms(ES3Settings settings)
         {
-            List<long> ids = ES3.Load<System.Collections.Generic.List<long>>("rooms");
+            List<long> ids = ES3.Load<List<long>>("rooms");
 
             foreach (long id in ids)
             {
@@ -207,8 +204,6 @@ namespace Assets.Scenes.Scripts.Mono
                 ES3.Save($"{id}-pos", go.gameObject.transform.position, settings);
 
                 var json = ES3.Load<string>($"{id}-data", settings);
-                //ES3.LoadInto($"{key}-data", go.GetComponent<Room>(), settings);
-
                 JsonConvert.PopulateObject(json, go.GetComponent<Room>(), jsonSettings);
 
                 go.GetComponent<Room>().Reinitialize();
@@ -229,8 +224,6 @@ namespace Assets.Scenes.Scripts.Mono
                 go.transform.position = ES3.Load<Vector3>($"{id}-pos", settings);
                 go.transform.rotation = ES3.Load<Quaternion>($"{id}-rot", settings);
 
-                //ES3.LoadInto($"{id}-data", go.GetComponent<T>(), settings);
-
                 var json = ES3.Load<string>($"{id}-data", settings);
                 JsonConvert.PopulateObject(json, go.GetComponentInChildren<T>(), jsonSettings);
             }
@@ -238,7 +231,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         private void ClearLevel()
         {
-            var selector = GameobjectSelector.Instance;
+            var selector = GameobjectHolder.Instance;
 
             foreach (var structure in selector.structures.SelectMany(s => s.Value).ToArray())
             {
@@ -284,50 +277,7 @@ namespace Assets.Scenes.Scripts.Mono
 
             Gamesystem.Instance.RemovePathfindingDeadBodyMarks();
 
-            Gamesystem.Instance.GameobjectSelector.references.Clear();
-        }
-
-        public void Load(string name)
-        {
-            ES3.CacheFile("SaveFile.es3");
-            var settings = new ES3Settings(ES3.Location.Cache);
-
-            var selector = GameobjectSelector.Instance;
-
-            var path = Path.Combine(Application.persistentDataPath, "Saves", $"{name}.dat");
-
-            ClearLevel();
-            //TODO znicit graf a prekreslit odznovu
-
-            //Gamesystem.Instance.MapEditor.DeleteAllTiles(Gamesystem.Instance.StructuresTilemap);
-            //LoadTilemap(Gamesystem.Instance.TerrainTilemap, "terrain", settings);
-            //LoadTilemap(Gamesystem.Instance.GroundTilemap, "ground", settings);
-
-            LoadObjects<Structure>(settings, "structures");
-            LoadObjects<Soldier>(settings, "soldiers");
-            LoadObjects<Worker>(settings, "workers");
-            LoadObjects<Zombie>(settings, "zombies");
-            LoadObjects<Trap>(settings, "traps");
-            LoadObjects<Entity>(settings, "other");
-            LoadRooms(settings);
-            LoadCustomFloors(settings);
-
-            RestoreReferences(selector.structures);
-            RestoreReferences(selector.players);
-            RestoreReferences(selector.zombies);
-            RestoreReferences(selector.traps);
-            RestoreReferences(selector.genericObjects);
-            RestoreReferences(selector.rooms);
-
-            // TODO are gridnodes refreshed?
-            AstarPath.active.Scan();
-
-            Gamesystem.Instance.Status.InitializeReferences();
-
-            foreach (GameResource value in Enum.GetValues(typeof(GameResource)))
-            {
-                Gamesystem.Instance.Status.resources[value] = ES3.Load<int>(value.ToString(), settings);
-            }
+            Gamesystem.Instance.GameobjectHolder.references.Clear();
         }
 
         private void SaveReferences(IEnumerable objects)
@@ -359,5 +309,52 @@ namespace Assets.Scenes.Scripts.Mono
                 }
             }
         }
+
+        /*[Obsolete("saving tilemaps was replaced by saving and restoring gameobjects")]
+        private void SaveTilemap(Tilemap tilemap, string name, ES3Settings settings)
+        {
+            var mapEditor = Gamesystem.Instance.MapEditor;
+
+            List<SavedTile> tiles = new List<SavedTile>();
+
+            foreach (var pos in tilemap.cellBounds.allPositionsWithin)
+            {   
+                Vector3Int localPlace = new Vector3Int(pos.x, pos.y, pos.z);
+                var tilebase = tilemap.GetTile(localPlace);
+                if (tilebase != null)
+                {
+                    var buildType = mapEditor.tileTypes.FirstOrDefault(m => m.tile == tilebase);
+                    if (buildType != null) // can be built - save it
+                    {
+                        tiles.Add(new SavedTile
+                        {
+                            pos = localPlace, TileType = buildType, matrix = tilemap.GetTransformMatrix(pos)
+                        });
+                    }
+                }
+            }
+
+            ES3.Save($"tilemap-{name}", tiles, settings);
+        }
+
+        [Obsolete("saving tilemaps was replaced by saving and restoring gameobjects")]
+        private void LoadTilemap(Tilemap tilemap, string name, ES3Settings settings)
+        {
+            List<SavedTile> tiles = ES3.Load<List<SavedTile>>($"tilemap-{name}", settings);
+
+            foreach (SavedTile savedTile in tiles)
+            {
+                tilemap.SetTile(savedTile.pos, savedTile.TileType.tile);
+                tilemap.SetTransformMatrix(savedTile.pos, savedTile.matrix);
+            }
+        }*/
+    }
+
+    public struct SavedTile
+    {
+        public Vector3Int pos;
+        public TileType TileType;
+        public Matrix4x4 matrix;
+        //public Quaternion rotation;
     }
 }

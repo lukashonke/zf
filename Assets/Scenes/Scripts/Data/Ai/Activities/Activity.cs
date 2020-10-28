@@ -54,17 +54,6 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
         Combat
     }
 
-    public enum ActivityUpdateResult // TODO replace with int where its a ms or negative = status
-    {
-        //TODO control next update interval with this
-
-        Ok,
-
-
-        NotRun,
-        TerminateActivity
-    }
-
     public enum Status
     {
         New,
@@ -72,10 +61,10 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
         Terminated
     }
 
-    public enum ActivityPriority
+    public enum ActivityPriority // TODO implement ?
     {
         Low, // only if no other activity runs
         Standard,
-        High // priority above others
+        High // priority above others: eg. player explicit orders
     }
 }

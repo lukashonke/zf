@@ -17,7 +17,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Environment
         /// </summary>
         [JsonProperty] public int harvestSoundEmited = 90;
 
-        [ES3NonSerializable][JsonIgnore] public Sprite[] sprites;
+        public Sprite[] sprites;
 
         [JsonProperty] public int spriteIndex = 0;
 

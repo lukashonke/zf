@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Mono;
+using Assets.Scenes.Scripts.Mono.Building;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 
 namespace Assets.Scenes.Scripts.Data

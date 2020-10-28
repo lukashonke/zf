@@ -1,6 +1,7 @@
 ﻿using System;
 using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Mono;
+using Assets.Scenes.Scripts.Mono.Building;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 
 namespace Assets.Scenes.Scripts.Data.Upgrades.Soldiers

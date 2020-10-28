@@ -6,7 +6,8 @@ using System.Text;
 using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
-using Assets.Scenes.Scripts.Mono.Levels;
+using Assets.Scenes.Scripts.Mono.Scenarios;
+using Assets.Scenes.Scripts.Mono.Storages;
 using Assets.Scenes.Scripts.Util;
 using Michsky.UI.ModernUIPack;
 using TMPro;
@@ -15,47 +16,9 @@ using UnityEngine.UI;
 
 namespace Assets.Scenes.Scripts.Mono
 {
-    //TODO munici do skladiste.. ale asi jako zasobniky
-    // jako sloty - wood 1 slot, ammo 1/100 slotu
-
-    public class Incomes
-    {
-        public string name;
-        public int money;
-    }
-
-    public class AutosellInfo
-    {
-        public bool autosell;
-        public AutosellPolicy policy;
-    }
-
-    public enum AutosellPolicy // on change change in occurences
-    {
-        SellAll,
-        Keep5,
-        Keep10,
-        Keep100
-    }
-
-    public class ResourceMetadata
-    {
-        public GameResource resource;
-
-        public bool resourceAutobuy;
-        public int priceFor1;
-
-        public int slotTaken = 100;
-    }
-
-    public class ZombieCorpseMetadata
-    {
-        public bool autosell;
-        public AutosellPolicy policy;
-
-        public int corpseSellPrice;
-    }
-
+    /// <summary>
+    /// handles UI information and resource management
+    /// </summary>
     public class Gamestatus : MonoBehaviour
     {
         public static Gamestatus Instance;
@@ -81,6 +44,8 @@ namespace Assets.Scenes.Scripts.Mono
 
         public List<Worker> freeWorkers = new List<Worker>();
         public List<Incomes> incomes = new List<Incomes>();
+
+        private GameObject openedZombieStorageItem;
 
         void OnEnable()
         {
@@ -334,7 +299,7 @@ namespace Assets.Scenes.Scripts.Mono
             if (resource == GameResource.Money) return;
 
             int toRemove = price;
-            foreach (var storage in GameobjectSelector.Instance.storages.Where(r => r.ResourcesStoredCountToGlobalResources()))
+            foreach (var storage in GameobjectHolder.Instance.storages.Where(r => r.ResourcesStoredCountToGlobalResources()))
             {
                 toRemove -= storage.RemoveResourceFromStorage(resource, price);
                 if (toRemove <= 0) break;
@@ -344,7 +309,7 @@ namespace Assets.Scenes.Scripts.Mono
         private void RemoveFromStorageBoxes(ZombieClass zombieClass, ZombieCorpseDamage corpse, int count)
         {
             int toRemove = count;
-            foreach (var storage in GameobjectSelector.Instance.storages.Where(r => r.ResourcesStoredCountToGlobalResources()))
+            foreach (var storage in GameobjectHolder.Instance.storages.Where(r => r.ResourcesStoredCountToGlobalResources()))
             {
                 toRemove -= storage.RemoveZombieCorpseFromStorage(zombieClass, corpse, count);
                 if (toRemove <= 0) break;
@@ -359,7 +324,7 @@ namespace Assets.Scenes.Scripts.Mono
             if (resource == GameResource.Money) return 0;
 
             int toAdd = ammount;
-            foreach (var storage in GameobjectSelector.Instance.storages.Where(r => r.ResourcesStoredCountToGlobalResources()))
+            foreach (var storage in GameobjectHolder.Instance.storages.Where(r => r.ResourcesStoredCountToGlobalResources()))
             {
                 toAdd -= storage.AddResourceToStorage(resource, ammount);
                 if (toAdd <= 0) break;
@@ -628,7 +593,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         private void BuyResourceForMoney(int ammount, GameResource resource)
         {
-            if (!GameobjectSelector.Instance.storages.Any(r => r.ResourcesStoredCountToGlobalResources()))
+            if (!GameobjectHolder.Instance.storages.Any(r => r.ResourcesStoredCountToGlobalResources()))
             {
                 Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("You have no storage room", false);
                 return;
@@ -668,8 +633,6 @@ namespace Assets.Scenes.Scripts.Mono
                 }
             }
         }
-
-        private GameObject openedZombieStorageItem;
 
         public void OnZombieStorageItemCollapse(GameObject zombieGameobject)
         {

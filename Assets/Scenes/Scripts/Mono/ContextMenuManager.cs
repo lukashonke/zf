@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -16,63 +15,30 @@ using UnityEngine.UI;
 
 namespace Assets.Scenes.Scripts.Mono
 {
+    /// <summary>
+    /// handles Context Menu of entities (right click on entities)
+    /// </summary>
     public class ContextMenuManager : MonoBehaviour
     {
         public bool enableContextMenus = true;
         public bool menuShown = false;
         public bool mouseInsideUi = false;
 
-        public Rect tooltipRect;
+        public bool tooltipNeedsRebuild = false;
 
         private List<Entity> selectedEntitiesViaRightClick = new List<Entity>();
-        public Entity hoverSelected;
-
         private Entity entityInfoOpen;
-
         private Vector3 menuPosition;
-
-        public bool tooltipNeedsRebuild = false;
 
         public void Start()
         {
-            StartCoroutine(HoverSelector());
-        }
-
-        public void CloseOpenObjectContextMenu()
-        {
-            if (menuShown)
-            {
-                var go = Gamesystem.Instance.MapEditor.entityClickInfo;
-                go.SetActive(false);
-
-                if (this.entityInfoOpen != null)
-                {
-                    this.entityInfoOpen.OnEntityInfoOpen(false);
-                }
-
-                this.entityInfoOpen = null;
-            }
         }
 
         public void Update()
         {
-            if (tooltipNeedsRebuild) // ugly workaround for UI bug in unity where layout is not refreshed after adding new items to it
+            if (tooltipNeedsRebuild) // ugly workaround for UI 
             {
                 var go = Gamesystem.Instance.MapEditor.entityClickInfo;
-
-                /*var panelGo = go.GetChildByNameRecursively("ItemUpgradesPanel");
-
-                var layout = panelGo.GetComponent<VerticalLayoutGroup>();
-                layout.enabled = false;
-    
-                var fitter = panelGo.GetComponent<ContentSizeFitter>();
-
-                fitter.enabled = false;
-                Canvas.ForceUpdateCanvases();
-                layout.SetLayoutVertical();
-                fitter.enabled = true;
-
-                layout.enabled = true;*/
 
                 tooltipNeedsRebuild = false;
                 go.SetActive(true);
@@ -147,100 +113,21 @@ namespace Assets.Scenes.Scripts.Mono
                     CloseOpenObjectContextMenu();
                 }
             }
-
-            /*if (menuShown && selectedEntities.Any())
-            {
-                tooltipRect = new Rect(menuPosition.x, Screen.height - menuPosition.y, 300, 400);
-
-                GUILayout.BeginArea(tooltipRect, GUI.skin.box);
-                GUILayout.BeginScrollView(Vector2.zero, GUI.skin.box);
-
-                if (GUILayout.Button("Close"))
-                {
-                    menuShown = false;
-                }
-
-                GUILayout.Label("Commands");
-
-                foreach (var entity in selectedEntities)
-                {
-                    try
-                    {
-                        entity.DrawContextMenuActions();
-                    }
-                    catch (Exception e)
-                    {
-                        // ignore
-                    }
-                }
-
-                GUILayout.EndScrollView();
-                GUILayout.EndArea();
-
-                var pos = Event.current.mousePosition;
-
-                if (tooltipRect.Contains(pos))
-                {
-                    mouseInsideUi = true;
-                }
-                else
-                {
-                    mouseInsideUi = false;
-                }
-                //GUILayout.EndScrollView();
-            }*/
-
-            /*if(Input.GetMouseButtonDown(0) && !mouseInsideUi)
-            {
-                selectedEntities.Clear();
-
-                menuShown = false;
-            }*/
         }
 
-        private IEnumerator HoverSelector()
+        public void CloseOpenObjectContextMenu()
         {
-            while (true)
+            if (menuShown)
             {
-                var pos = Utils.GetMousePosition();
-                var colliders = Physics2D.OverlapCircleAll(pos, 0.1f, ~(1 << Utils.TRIGGER_TRAP_LAYER));
+                var go = Gamesystem.Instance.MapEditor.entityClickInfo;
+                go.SetActive(false);
 
-                if (colliders.Length > 0)
+                if (this.entityInfoOpen != null)
                 {
-                    Entity entity = null;
-
-                    foreach (var collider1 in colliders)
-                    {
-                        var e = collider1.gameObject.GetEntity();
-
-                        if (!(e is Wall))
-                        {
-                            entity = e;
-                            break;
-                        }
-                    }
-
-                    if (hoverSelected != entity)
-                    {
-                        if (hoverSelected != null)
-                        {
-                            hoverSelected.OnHoverSelected(false);
-                        }
-
-                        this.hoverSelected = entity;
-                        hoverSelected?.OnHoverSelected(true);
-                    }
-                }
-                else
-                {
-                    if (hoverSelected != null)
-                    {
-                        hoverSelected.OnHoverSelected(false);
-                        this.hoverSelected = null;
-                    }
+                    this.entityInfoOpen.OnEntityInfoOpen(false);
                 }
 
-                yield return new WaitForSeconds(.10f);
+                this.entityInfoOpen = null;
             }
         }
 
@@ -248,15 +135,5 @@ namespace Assets.Scenes.Scripts.Mono
         {
             menuShown = false;
         }
-    }
-
-    public class ContextAction
-    {
-        public string Label;
-        public Action<Entity> Action;
-
-        public bool closeInfoWindowAfterClick;
-
-        public string IconPath;
     }
 }

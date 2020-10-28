@@ -12,6 +12,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Assets.Scenes.Scripts.Mono.Building;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -48,9 +49,9 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         [JsonProperty][HideInInspector] public bool isAlive;
         [JsonProperty] public float size = 1;
 
-        [ES3NonSerializable][JsonIgnore][HideInInspector] public HashSet<Entity> attackers = new HashSet<Entity>();
+        [HideInInspector] public HashSet<Entity> attackers = new HashSet<Entity>();
 
-        [ES3NonSerializable][JsonIgnore][HideInInspector] public bool isPlaceholder = false;
+        [HideInInspector] public bool isPlaceholder = false;
 
         protected Vector3? rotationTarget;
         protected IdleRotationTarget? idleRotationTarget;
@@ -153,7 +154,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
 
             //if (isPlaceholder)
             {
-                if (Gamesystem.Instance.MapEditor.isNight)
+                if (Gamesystem.Instance.DayNightManager.isNight)
                 {
                     OnNight();
                 }
@@ -818,7 +819,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
         {
             if (intensity < 10) return;
 
-            foreach (Zombie zombie in Gamesystem.Instance.GameobjectSelector.zombies)
+            foreach (Zombie zombie in Gamesystem.Instance.GameobjectHolder.zombies)
             {
                 if (!zombie.isAlive || !zombie.CanHearSound()) continue;
 

@@ -27,7 +27,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombies
 
             if (selectedTarget == null || !selectedTarget.isAlive)
             {
-                selectedTarget = Gamesystem.Instance.GameobjectSelector.GetRandomPlayer();
+                selectedTarget = Gamesystem.Instance.GameobjectHolder.GetRandomPlayer();
             }
 
             const int aggressionToAdd = 25;

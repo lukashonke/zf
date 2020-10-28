@@ -12,9 +12,9 @@ using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
-using Assets.Scenes.Scripts.Mono.Levels;
 using Assets.Scenes.Scripts.Mono.Movement.ZP;
 using Assets.Scenes.Scripts.Mono.Rooms;
+using Assets.Scenes.Scripts.Mono.Scenarios;
 using Assets.Scenes.Scripts.Util;
 using FoW;
 using Pathfinding;
@@ -29,13 +29,15 @@ using Object = UnityEngine.Object;
 namespace Assets.Scenes.Scripts.Mono
 {
     /// <summary>
-    /// links to other objects
+    /// links all game modules together
+    /// contains prefab references
+    /// handles registration of new gameobjects
     /// </summary>
     public class Gamesystem : MonoBehaviour
     {
         public static Gamesystem Instance;
 
-        public ILevel currentLevel;
+        public IScenario currentScenario;
 
         public GameObject commandMenu;
 
@@ -114,10 +116,11 @@ namespace Assets.Scenes.Scripts.Mono
         public MapEditor MapEditor;
         public Gamestatus Status;
         public Gamesaver Gamesaver;
-        public Gamesettings Gamesettings;
-        public SoldierHolder SoldierHolder;
         public ActivityOrchestrator ActivityOrchestrator;
         public FogOfWarTeam FogOfWar;
+        public DayNightManager DayNightManager;
+        public HoverSelectorManager HoverSelectorManager;
+        public GameobjectHolder GameobjectHolder;
 
         public Grid Grid;
         //public Tilemap TrapsTilemap; // tiles on top of structures - no colliders
@@ -131,10 +134,11 @@ namespace Assets.Scenes.Scripts.Mono
         public ZombieTraversalProvider ZombieTraversalProvider;
         public SoldierTraversalProvider SoldierTraversalProvider;
 
-        public Queue<QueueJob> JobQueue = new Queue<QueueJob>();
-
         private Dictionary<Vector3Int, BlockedPath> pathBlockedPrefabs = new Dictionary<Vector3Int, BlockedPath>();
-        public int maxDeadBodyCountBeforePathBlocked = 3;
+
+        public Dropdown gameactionDropdown;
+
+        private bool initialEntitiesRegistered = false;
 
         public void OnEnable()
         {
@@ -149,10 +153,11 @@ namespace Assets.Scenes.Scripts.Mono
             MapEditor = GameObject.Find("MapEditor").GetComponent<MapEditor>();
             Status = GameObject.Find("Gamestatus").GetComponent<Gamestatus>();
             Gamesaver = GameObject.Find("Gamesaver").GetComponent<Gamesaver>();
-            Gamesettings = GameObject.Find("Gamesettings").GetComponent<Gamesettings>();
-            SoldierHolder = GetComponent<SoldierHolder>();
             ActivityOrchestrator = GameObject.Find("ActivityOrchestrator").GetComponent<ActivityOrchestrator>();
             FogOfWar = GameObject.Find("FogOfWar").GetComponent<FogOfWarTeam>();
+            DayNightManager = GameObject.Find("DayNightManager").GetComponent<DayNightManager>();
+            HoverSelectorManager = GameObject.Find("HoverSelectorManager").GetComponent<HoverSelectorManager>();
+            GameobjectHolder = GameObject.Find("GameobjectHolder").GetComponent<GameobjectHolder>();
 
             Grid = GameObject.Find("Grid").GetComponent<Grid>();
             StructuresTilemap = GameObject.Find("Structures").GetComponent<Tilemap>();
@@ -238,55 +243,29 @@ namespace Assets.Scenes.Scripts.Mono
             return false;
         }
 
-        private bool initialEntitiesRegistered = false;
-
         public void Start()
         {
             // when started from editor, there might be some objects that weren't registered before
             if (!initialEntitiesRegistered)
             {
-                foreach (var entity in GameobjectSelector.players)
+                foreach (var entity in GameobjectHolder.players)
                     RegisterObject(entity.gameObject, null, null);
 
-                foreach (var entity in GameobjectSelector.zombies)
+                foreach (var entity in GameobjectHolder.zombies)
                     RegisterObject(entity.gameObject, null, null);
 
-                foreach (var entity in GameobjectSelector.genericObjects.SelectMany(s => s.Value))
+                foreach (var entity in GameobjectHolder.genericObjects.SelectMany(s => s.Value))
                     RegisterObject(entity.gameObject, null, null);
 
-                foreach (var entity in GameobjectSelector.traps)
+                foreach (var entity in GameobjectHolder.traps)
                     RegisterObject(entity.gameObject, null, null);
 
-                foreach (var entity in GameobjectSelector.structures.SelectMany(s => s.Value))
+                foreach (var entity in GameobjectHolder.structures.SelectMany(s => s.Value))
                     RegisterObject(entity.gameObject, null, null);
 
                 initialEntitiesRegistered = true;
             }
         }
-
-        private bool hasWork = false;
-
-        //TODO not used atm
-        /*public void Update()
-        {
-            if (JobQueue.Any() && !hasWork)
-            {
-                var cor = JobQueue.Dequeue();
-
-                hasWork = true;
-
-                cor.Owner.StartCoroutine(Wrap(cor.Owner, cor.Coroutine));
-            }
-        }*/
-
-        private IEnumerator Wrap(MonoBehaviour startObject, IEnumerator coroutine)
-        {
-            yield return startObject.StartCoroutine(coroutine);
-
-            hasWork = false;
-        }
-
-        public Dropdown gameactionDropdown;
 
         public void GameAction(int index)
         {
@@ -296,7 +275,6 @@ namespace Assets.Scenes.Scripts.Mono
                     ResetScene(null);
                     break;
                 case 2:
-                    Gamesettings.Load();
                     break;
                 case 3:
                     Gamesaver.Save("default");
@@ -407,14 +385,14 @@ namespace Assets.Scenes.Scripts.Mono
                         lastEntityId = entity.GetSavedEntityId();
                     }
 
-                    Instance.GameobjectSelector.references.Add(entity.GetSavedEntityId(), entity);
+                    Instance.GameobjectHolder.references.Add(entity.GetSavedEntityId(), entity);
                 }
             }
         }
 
         public Entity GetEntityById(long entityId)
         {
-            var retValue = GameobjectSelector.references[entityId];
+            var retValue = GameobjectHolder.references[entityId];
             if (retValue == null)
             {
                 return null;
@@ -436,7 +414,7 @@ namespace Assets.Scenes.Scripts.Mono
                 CustomFloorsTilemap.SetTile(tile, defaultRoomFloorTile);
             }
 
-            GameobjectSelector.rooms.Add(room);
+            GameobjectHolder.rooms.Add(room);
         }
 
         public void AssignRoomEntityId(Room room, long? entityId)
@@ -554,68 +532,7 @@ namespace Assets.Scenes.Scripts.Mono
 
         public void OnWaveChange(string s)
         {
-            currentLevel.OnCommand(s);
+            currentScenario.OnCommand(s);
         }
-    }
-
-    public struct QueueJob
-    {
-        public MonoBehaviour Owner { get; set; }
-        public IEnumerator Coroutine { get; set; }
-    }
-
-    public enum TileIds
-    {
-        Grass = 0,
-        DefaultRoomTile = 1,
-        WoodenFloor = 2,
-        SandPathFloor = 3,
-        StonePathFloor = 4,
-        ConcreteFloor = 5
-    }
-
-    // evidence of IDs for setting
-    public enum PrefabIds
-    {
-        WoodenWall = 1,
-        ArrowTrap = 2,
-
-        ZombieSpawner = 3,
-
-        Zombie = 4,
-        Possessed = 5,
-
-        Soldier = 6,
-        Worker = 7,
-
-        Zombiebait = 8,
-        WoodenDoor = 9,
-
-        Tree = 10,
-        Lamp = 11,
-
-        ShootingTarget = 12,
-        AmmoBox = 13,
-
-        Infected = 14,
-        InfectedRunner = 15,
-        InfectedArmored = 16,
-
-        StorageBox = 17,
-        LargeStorageBox = 18,
-
-        TreeResource = 19,
-        StoneResource = 20,
-
-        LargeWoodStorageBox = 21,
-        LargeCorpseStorageBox = 22,
-
-        Cctv = 23,
-        BlockedPath = 24,
-
-        SpreadArrowTrap = 25,
-        MudTrap = 26,
-        WallSpikesTrap = 27,
-        PushTrap = 28
     }
 }

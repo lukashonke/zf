@@ -18,12 +18,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Item
 
         public override void RegisterObject(GameObject prefab)
         {
-            GameobjectSelector.Instance.AddGenericObject(this);
+            GameobjectHolder.Instance.AddGenericObject(this);
         }
 
         public override void UnregisterObject()
         {
-            GameobjectSelector.Instance.RemoveGenericObject(this);
+            GameobjectHolder.Instance.RemoveGenericObject(this);
         }
     }
 }

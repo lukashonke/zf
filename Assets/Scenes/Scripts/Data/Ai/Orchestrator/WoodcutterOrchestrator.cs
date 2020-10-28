@@ -19,7 +19,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Orchestrator
     {
         public IEnumerator FindAndChopTree(Worker worker)
         {
-            if (Gamesystem.Instance.GameobjectSelector.genericObjects.TryGetValue(typeof(Tree), out var trees))
+            if (Gamesystem.Instance.GameobjectHolder.genericObjects.TryGetValue(typeof(Tree), out var trees))
             {
                 var position = worker.GetPosition();
 
@@ -52,18 +52,18 @@ namespace Assets.Scenes.Scripts.Data.Ai.Orchestrator
                 {
                     List<StorageBox> allBoxes = new List<StorageBox>();
 
-                    if (Gamesystem.Instance.GameobjectSelector.structures.TryGetValue(typeof(LargeWoodStorageBox),
+                    if (Gamesystem.Instance.GameobjectHolder.structures.TryGetValue(typeof(LargeWoodStorageBox),
                         out var woodBoxes))
                     {
                         allBoxes.AddRange(woodBoxes.Cast<StorageBox>());
                     }
 
-                    if(Gamesystem.Instance.GameobjectSelector.structures.TryGetValue(typeof(StorageBox), out var smallBoxes))
+                    if(Gamesystem.Instance.GameobjectHolder.structures.TryGetValue(typeof(StorageBox), out var smallBoxes))
                     {
                         allBoxes.AddRange(smallBoxes.Cast<StorageBox>());
                     }
 
-                    if (Gamesystem.Instance.GameobjectSelector.structures.TryGetValue(typeof(LargeStorageBox),
+                    if (Gamesystem.Instance.GameobjectHolder.structures.TryGetValue(typeof(LargeStorageBox),
                         out var largeBoxes))
                     {
                         allBoxes.AddRange(largeBoxes.Cast<StorageBox>());

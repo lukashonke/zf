@@ -11,7 +11,6 @@ using Assets.Scenes.Scripts.Data.Ai.Activities;
 using Assets.Scenes.Scripts.Data.Ai.Modules;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Other;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers;
-using Assets.Scenes.Scripts.Data.Ai.Modules.Zombie;
 using Assets.Scenes.Scripts.Data.Upgrades.Soldiers;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Interfaces;
@@ -63,10 +62,10 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         [JsonProperty] public float maxAngleToShoot = 8f;
         [JsonProperty] public bool isHoldingFire = false;
 
-        [ES3NonSerializable][JsonIgnore] public GameObject projectile;
+        public GameObject projectile;
 
         [JsonProperty] public SoldierFocus focus;
-        [JsonProperty] public SoldierHolder.SoldierWeapon currentWeapon = SoldierHolder.SoldierWeapon.Handgun;
+        [JsonProperty] public SoldierWeapon currentWeapon = SoldierWeapon.Handgun;
 
         [JsonProperty] public bool hasGuardTarget = false;
         [JsonProperty] public Vector3 guardTarget;
@@ -107,6 +106,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         private bool aimingStarted;
         private float aimDuration;
         private float aimingTime;
+        private float burstFireStarted;
 
         public Soldier()
         {
@@ -160,8 +160,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             // TODO update aimDuration, etc
         }
-
-        private float burstFireStarted;
 
         // Update is called once per frame
         public override void Update()
@@ -519,7 +517,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 angleToAttackTarget = Math.Abs(Utils.AngleToTarget(this.transform.rotation, GetPosition(), attackTarget.GetPosition()));
             }
 
-            //TODO nový panic - bude random strilet
+            //TODO nový panic rezim - bude random strilet
 
             return magazineAmmo > 0 && !isReloading && status != SoldierStatus.Panic && status != SoldierStatus.FastRetreat && angleToAttackTarget < maxAngleToShoot;
         }
@@ -740,18 +738,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
             return availableUpgrades;
         }
 
-        public void ChangeWeapon(SoldierHolder.SoldierWeapon weapon)
+        public void ChangeWeapon(SoldierWeapon weapon)
         {
             this.currentWeapon = weapon;
 
-            Gamesystem.Instance.SoldierHolder.ApplyWeaponChange(this, weapon);
+            //Gamesystem.Instance.SoldierHolder.ApplyWeaponChange(this, weapon);
 
             magazineAmmo = magazineCapacity;
-        }
-
-        public override void Cleanup()
-        {
-
         }
 
         public void Fire(Vector3 target)

@@ -4,7 +4,6 @@ using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Data.Ai;
 using Assets.Scenes.Scripts.Data.Ai.Modules;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Other;
-using Assets.Scenes.Scripts.Data.Ai.Modules.Zombie;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -15,6 +14,7 @@ using Assets.Scenes.Scripts.Data.Ai.Modules.Worker;
 using Assets.Scenes.Scripts.Data.Ai.Orchestrator;
 using Assets.Scenes.Scripts.Data.Upgrades.Workers;
 using Assets.Scenes.Scripts.Extensions;
+using Assets.Scenes.Scripts.Mono.Building;
 using Assets.Scenes.Scripts.Mono.Entities.Item;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
@@ -35,15 +35,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         Woodcutter, // TODO kdyz neexistuje storage worker, tak bude nosit drevo?
     }
 
-    //TODO switch na roli workera
-
     public enum WoodcuttingPolicy // TODO switch for this
     {
         CarryToClosestStorageBox,
         DoNothingWhenClosestIsFull
     }
 
-    public enum CarrierPolicy // TODO switch for this
+    public enum CarrierPolicy
     {
         CarryZombies,
         CarryResources,
@@ -768,18 +766,18 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 {
                     List<StorageBox> allBoxes = new List<StorageBox>();
 
-                    if (Gamesystem.Instance.GameobjectSelector.structures.TryGetValue(typeof(LargeWoodStorageBox),
+                    if (Gamesystem.Instance.GameobjectHolder.structures.TryGetValue(typeof(LargeWoodStorageBox),
                         out var woodBoxes))
                     {
                         allBoxes.AddRange(woodBoxes.Cast<StorageBox>());
                     }
 
-                    if(Gamesystem.Instance.GameobjectSelector.structures.TryGetValue(typeof(StorageBox), out var smallBoxes))
+                    if(Gamesystem.Instance.GameobjectHolder.structures.TryGetValue(typeof(StorageBox), out var smallBoxes))
                     {
                         allBoxes.AddRange(smallBoxes.Cast<StorageBox>());
                     }
 
-                    if (Gamesystem.Instance.GameobjectSelector.structures.TryGetValue(typeof(LargeStorageBox),
+                    if (Gamesystem.Instance.GameobjectHolder.structures.TryGetValue(typeof(LargeStorageBox),
                         out var largeBoxes))
                     {
                         allBoxes.AddRange(largeBoxes.Cast<StorageBox>());
@@ -818,6 +816,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 }
                 case WorkerFocus.TransportResources:
                 {
+                    //TODO ukazat sipkou kam ponese
+
                     //TODO
                     break;
                 }

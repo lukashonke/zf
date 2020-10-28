@@ -7,12 +7,13 @@ using Newtonsoft.Json;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Orchestrator
 {
+    [JsonObject(MemberSerialization.OptIn)]
     public class OrchestratorData
     {
-        [JsonIgnore] public float nextOrchestrationTime;
+        public float nextOrchestrationTime;
 
-        [JsonIgnore] public float nextZombieFindTime;
+        public float nextZombieFindTime;
 
-        [JsonIgnore] public float nextResourceToCarryFindTime;
+        public float nextResourceToCarryFindTime;
     }
 }

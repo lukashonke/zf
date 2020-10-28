@@ -112,8 +112,8 @@ namespace Assets.Scenes.Scripts.Mono.Rooms
         {
             RegisterTiles(this.tiles);
 
-            if(!Gamesystem.Instance.GameobjectSelector.rooms.Contains(this))
-                Gamesystem.Instance.GameobjectSelector.rooms.Add(this);
+            if(!Gamesystem.Instance.GameobjectHolder.rooms.Contains(this))
+                Gamesystem.Instance.GameobjectHolder.rooms.Add(this);
 
             //UpdateRoomCenter();
         }
@@ -122,7 +122,7 @@ namespace Assets.Scenes.Scripts.Mono.Rooms
         {
             UnregisterTiles(this.tiles);
 
-            Gamesystem.Instance.GameobjectSelector.rooms.Remove(this);
+            Gamesystem.Instance.GameobjectHolder.rooms.Remove(this);
 
             Destroy(this.gameObject);
         }

@@ -4,6 +4,7 @@ using Newtonsoft.Json;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Assets.Scenes.Scripts.Mono.Building;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -46,7 +47,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
                 //int order = 0;
 
-                foreach (Zombie zombie in Gamesystem.Instance.GameobjectSelector.zombies)
+                foreach (Zombie zombie in Gamesystem.Instance.GameobjectHolder.zombies)
                 {
                     if (zombie.isAlive && Utils.Dist2(zombie.GetPosition(), GetPosition()) < range*range)
                     {
@@ -89,12 +90,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
         public override void RegisterObject(GameObject prefab)
         {
-            GameobjectSelector.Instance.AddGenericObject(this);
+            GameobjectHolder.Instance.AddGenericObject(this);
         }
 
         public override void UnregisterObject()
         {
-            GameobjectSelector.Instance.RemoveGenericObject(this);
+            GameobjectHolder.Instance.RemoveGenericObject(this);
         }
 
         public override string GetInfoPanelTitle()

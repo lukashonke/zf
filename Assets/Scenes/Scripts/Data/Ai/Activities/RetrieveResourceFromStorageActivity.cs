@@ -30,7 +30,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
 
         public bool SetBoxToCarryFrom(Character character, StorageBox box)
         {
-            if (character is Worker worker)
+            if (character is Worker)
             {
                 storageFromSource = box;
                 return true;

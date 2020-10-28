@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Extensions;
+using Assets.Scenes.Scripts.Mono.Building;
 using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Util;
@@ -39,7 +40,7 @@ namespace Assets.Scenes.Scripts.Mono
             {
                 yield return new WaitForSeconds(zombieSpawnInterval + Random.Range(-zombieSpawnIntervalRandomAdd, zombieSpawnIntervalRandomAdd));
 
-                if (enabled && Gamesystem.Instance.MapEditor.isNight)
+                if (enabled && Gamesystem.Instance.DayNightManager.isNight)
                 {
                     Spawn();
                 }
@@ -124,12 +125,12 @@ namespace Assets.Scenes.Scripts.Mono
 
         public override void RegisterObject(GameObject prefab)
         {
-            GameobjectSelector.Instance.AddGenericObject(this);
+            GameobjectHolder.Instance.AddGenericObject(this);
         }
 
         public override void UnregisterObject()
         {
-            GameobjectSelector.Instance.RemoveGenericObject(this);
+            GameobjectHolder.Instance.RemoveGenericObject(this);
         }
     }
 }

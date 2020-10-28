@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net.Configuration;
 using Assets.Scenes.Scripts.Common;
+using Assets.Scenes.Scripts.Mono.Building;
 using Assets.Scenes.Scripts.Mono.Entities.Environment;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Mono.Entities.Traps;
@@ -60,21 +61,21 @@ namespace Assets.Scenes.Scripts.Mono
         private bool isDragging = false;
         private bool isDeleteDragging = false;
 
-        private double totalGameSeconds = 21601;
-        public double secondsPerSecond = 60;
-
-        public TextMeshProUGUI timeLabel;
-        private int lastSecond;
-        private int lastMinute;
-
         public float buildNoZombiesAreaRadius = 5f;
-
-        public bool isNight = false;
 
         public bool isChangingTrigger = false;
         public Trap changingTriggerTrap;
 
         public bool noCostMode;
+
+        private Dictionary<GameObject, Color> marked = new Dictionary<GameObject, Color>();
+        private Vector3Int? markedTile;
+        private Quaternion placeholderRotation = Quaternion.identity;
+
+        private Dictionary<GameObject, Material> savedMaterials = new Dictionary<GameObject, Material>();
+
+        private float nextPlaceholdersBuildabilityUpdate;
+        private float placeholdersBuildabilityUpdateInterval = .05f;
 
         void Awake()
         {
@@ -86,475 +87,44 @@ namespace Assets.Scenes.Scripts.Mono
             Init();
         }
 
-        private void UpdateTime()
+        public void Init()
         {
-            totalGameSeconds += secondsPerSecond * Time.deltaTime;
+            this.buildTooltip.SetActive(false);
+            this.buildRowTemplate.SetActive(false);
+            this.resourcesPanel.SetActive(false);
 
-            int currentSeconds = (int)totalGameSeconds;
+            this.zombieStoragePanel.SetActive(false);
 
-            if (currentSeconds != lastSecond) // only when seconds change
+            this.entityClickInfo.SetActive(false);
+            this.entityClickUpgradeTemplate.SetActive(false);
+            this.entityClickActionTemplate.SetActive(false);
+
+            this.finishTrapTriggerButton.SetActive(false);
+
+            /*tileTypes = new TileType[]
             {
-                this.lastSecond = currentSeconds;
+                //new TileType{ order = 0, name = "Stone wall", tile = Gamesystem.Instance.stoneWallTile, tilemap = Gamesystem.Instance.StructuresTilemap },
+                //new TileType{ order = 1, name = "Wood wall", tile = Gamesystem.Instance.woodenWallTile, tilemap = Gamesystem.Instance.StructuresTilemap},
+                //new BuildType{ order = 2, name = "Arrow trap", tile = Gamesystem.Instance.arrowTrapTile, tilemap = Gamesystem.Instance.TrapsTilemap },
+                //new BuildType{ order = 3, name = "Zombie hole", tile = Gamesystem.Instance.zombieSpawnerTile, tilemap = Gamesystem.Instance.StructuresTilemap },
+            };*/
 
-                int minutes = currentSeconds / 60 % 60;
-                int hours = currentSeconds / 3600 % 24;
-                int days = currentSeconds / (86400) % 24;
+            buildMenus = MapEditorItems.BuildItemsTree();
 
-                timeLabel.text = $"{hours:D2}:{minutes:D2} D{days}";
+            itemSelectorPanel.SetActive(false);
+            itemTemplate.SetActive(false);
 
-                if (lastMinute != minutes)
-                {
-                    UpdateDaylight();
-                    this.lastMinute = minutes;
-                }
-
-                if (nextUpdateSkipToNightButtonTime < Time.time)
-                {
-                    nextUpdateSkipToNightButtonTime = Time.time + updateSkipToNightButtonInterval;
-                }
-            }
-        }
-
-        public void SkipToNight()
-        {
-            if (!CanSkipToNight()) return;
-
-            DateTime now = new DateTime();
-            now = now.AddSeconds(totalGameSeconds);
-
-            if (now.Hour < 18)
+            foreach (BuildMenuCategory menu in buildMenus)
             {
-                now = now.AddHours(-now.Hour).AddMinutes(-now.Minute).AddHours(18);
-
-                double result = now.Subtract(DateTime.MinValue).TotalSeconds;
-
-
-                totalGameSeconds = result;
-            }
-        }
-
-        public void SkipToDay()
-        {
-            DateTime now = new DateTime();
-            now = now.AddSeconds(totalGameSeconds);
-
-            if (now.Hour < 8)
-            {
-                now = now.AddHours(-now.Hour).AddMinutes(-now.Minute).AddHours(8);
-            }
-            else if (now.Hour <= 23)
-            {
-                now = now.AddDays(1).AddHours(-now.Hour).AddMinutes(-now.Minute).AddHours(8);
+                menu.mainButton = GameObject.Find($"BuildMenu_{menu.label}");
+                BuildMenu(menu);
             }
 
-            double result = now.Subtract(DateTime.MinValue).TotalSeconds;
-
-            totalGameSeconds = result;
+            noCostMode = GameObject.Find("NoCostModeToggle").GetComponent<Toggle>().isOn;
         }
-
-        public bool CanSkipToDay()
-        {
-            if (!isNight)
-            {
-                return false;
-            }
-
-            if (!Gamesystem.Instance.currentLevel.CanSkipToDay())
-            {
-                return false;
-            }
-
-            if (Gamesystem.Instance.GameobjectSelector.zombies.Any(z => z.isAlive))
-            {
-                return false;
-            }
-
-            return true;
-        }
-
-        public bool CanSkipToNight()
-        {
-            if (isNight)
-            {
-                return false;
-            }
-
-            /*if (!Gamesystem.Instance.currentLevel.IsFinished())
-            {
-                return false;
-            }*/
-
-            if (Gamesystem.Instance.GameobjectSelector.zombies.Any(z => z.isAlive))
-            {
-                return false;
-            }
-
-            return true;
-        }
-
-        private int daylightStartMinutes = 60 * 6;
-        private int daylightEndMinutes = 60 * 18;
-
-        private float nextUpdateSkipToNightButtonTime = 0f;
-        private float updateSkipToNightButtonInterval = 2f;
-
-        private void UpdateDaylight()
-        {
-            int dayMinutes = (int)totalGameSeconds / 60 % 1440;
-
-            float diff = 360 * (dayMinutes / (float)(daylightStartMinutes + daylightEndMinutes));
-
-            int diffInt = (int) diff;
-
-            Lighting2D.dayLightingSettings.sunDirection = diffInt;
-
-            if (dayMinutes <= daylightStartMinutes || dayMinutes >= daylightEndMinutes)
-            {
-                if(!isNight) ToggleNight(true);
-            }
-            else
-            {
-                if(isNight) ToggleNight(false);
-            }
-
-            /*if (dayMinutes > daylightEndMinutes)
-            {
-                ToggleNight(true);
-            }
-
-            if (dayMinutes > daylightStartMinutes)
-            {
-                ToggleNight(false);
-            }*/
-
-            // tma = 0
-            // svetlo = 1
-
-            //Lighting2D.commonSettings.darknessColor = new Color(0, 0, 0);
-        }
-
-        public void StopTime()
-        {
-            Time.timeScale = 0;
-        }
-
-        public void ResumeTime()
-        {
-            Time.timeScale = 1;
-        }
-
-        public void SpeedupTime()
-        {
-            Time.timeScale += .5f;
-        }
-
-        public void SpeedupTimeMore()
-        {
-            Time.timeScale += 1f;
-        }
-
-        public void SkipTime()
-        {
-            totalGameSeconds += 3600;
-            //ToggleNight();
-        }
-
-        public void ToggleNight(bool setNight)
-        {
-            isNight = setNight;
-
-            if (isNight)
-            {
-                Lighting2D.commonSettings.darknessColor = Color.black;
-                Lighting2D.dayLightingSettings.shadowDarkness = 0.9f;
-                foreach (Zombie zombie in Gamesystem.Instance.GameobjectSelector.zombies)
-                    zombie.OnNight();
-
-                foreach (Player player in Gamesystem.Instance.GameobjectSelector.players)
-                    player.OnNight();
-
-                foreach (Structure structure in Gamesystem.Instance.GameobjectSelector.structures.SelectMany(s => s.Value))
-                    structure.OnNight();
-
-                foreach (Trap trap in Gamesystem.Instance.GameobjectSelector.traps)
-                    trap.OnNight();
-
-                foreach (Entity entity in Gamesystem.Instance.GameobjectSelector.genericObjects.SelectMany(s => s.Value))
-                    entity.OnNight();
-
-                Gamesystem.Instance.currentLevel.OnNight();
-            }
-            else
-            {
-                Lighting2D.commonSettings.darknessColor = Color.white;
-                Lighting2D.dayLightingSettings.shadowDarkness = 0.7f;
-
-                foreach (Zombie zombie in Gamesystem.Instance.GameobjectSelector.zombies)
-                    zombie.OnDay();
-
-                foreach (Player player in Gamesystem.Instance.GameobjectSelector.players)
-                {
-                    player.OnDay();
-                    player.PayDailyWage();
-                }
-
-                Gamesystem.Instance.Status.OnDay();
-
-                foreach (Structure structure in Gamesystem.Instance.GameobjectSelector.structures.SelectMany(s => s.Value))
-                    structure.OnDay();
-
-                foreach (Trap trap in Gamesystem.Instance.GameobjectSelector.traps)
-                    trap.OnDay();
-
-                foreach (Entity entity in Gamesystem.Instance.GameobjectSelector.genericObjects.SelectMany(s => s.Value))
-                    entity.OnDay();
-            }
-        }
-
-        private void SpawnObject(Vector3 pos, GameObject prefab, Quaternion rotation, Action<GameObject> spawnTileOnSpawnAction)
-        {
-            var go = Gamesystem.CreateObject(prefab, pos, rotation, true);
-            if (spawnTileOnSpawnAction != null && go != null)
-            {
-                spawnTileOnSpawnAction(go);
-            }
-        }
-
-        private void RemoveTile(Vector3Int posInt)
-        {
-            var structure = TilemapUtils.GetStructureAtTile(Gamesystem.Instance.GridInformation, posInt);
-            if (structure != null)
-            {
-                structure.OnPlayerDestroy();
-                structure.DeleteMe();
-            }
-        }
-
-        private IEnumerator UpdatePathfinding(Bounds bounds)
-        {
-            yield return new WaitForEndOfFrame();
-            AstarPath.active.UpdateGraphs(bounds);
-        }
-
-        private IEnumerator UpdatePathfinding(List<Bounds> bounds)
-        {
-            yield return new WaitForEndOfFrame();
-
-            foreach (Bounds bound in bounds)
-            {
-                AstarPath.active.UpdateGraphs(bound);
-            }
-        }
-
-        public void SelectZombieChange(bool val)
-        {
-            Gamesystem.Instance.GameobjectSelector.ClearSelected();
-            Gamesystem.Instance.GameobjectSelector.isSelectingZombies = val;
-        }
-
-        public void NoCostModeCHange(bool val)
-        {
-            noCostMode = val;
-        }
-
-        public bool IsEnabled()
-        {
-            return activeBuildingItem != null || isChangingTrigger;
-        }
-
-        /*public void DeleteAllTiles()
-        {
-            DeleteAllTiles(Gamesystem.Instance.StructuresTilemap);
-            DeleteAllTiles(Gamesystem.Instance.TerrainTilemap);
-        }*/
-
-        public void DeleteAllTiles(Tilemap tilemap)
-        {
-            var gridInformation = Gamesystem.Instance.GridInformation;
-            foreach (var pos in tilemap.cellBounds.allPositionsWithin)
-            {   
-                Vector3Int localPlace = new Vector3Int(pos.x, pos.y, pos.z);
-                var tilebase = tilemap.GetTile(localPlace);
-                if (tilebase != null)
-                {
-                    tilemap.SetTile(localPlace, null);
-                    gridInformation.ErasePositionProperty(localPlace, "Structure");
-                }
-            }
-        }
-
-        private void DeletePlaceholders()
-        {
-            if (this.placeholders != null)
-            {
-                foreach (var kp in placeholders)
-                {
-                    Destroy(kp.Value);
-                }
-
-                this.placeholders = null;
-            }
-        }
-
-        private void CreateAndUpdatePlaceholders(GameObject prefab, Vector3Int[] tiles, Tilemap tilemap)
-        {
-            if (tiles.Length == 0)
-            {
-                DeletePlaceholders();
-                return;
-            }
-
-            if (this.placeholders == null)
-            {
-                this.placeholders = new Dictionary<Vector3, GameObject>();
-            }
-
-            var tilesV3 = tiles.Select(t => TilemapUtils.TileCenter(t, tilemap)).ToList();
-
-            foreach (var kp in this.placeholders.ToList())
-            {
-                if (!tilesV3.Contains(kp.Key))
-                {
-                    Destroy(kp.Value);
-                    this.placeholders.Remove(kp.Key);
-                }
-            }
-
-            foreach (var vector3Int in tilesV3)
-            {
-                if (!this.placeholders.ContainsKey(vector3Int))
-                {
-                    var newPlaceholder = CreatePlaceholder(prefab);
-                    this.placeholders.Add(vector3Int, newPlaceholder);
-
-                    newPlaceholder.transform.position = vector3Int;
-                }
-            }
-        }
-
-        private GameObject CreatePlaceholder(GameObject prefab)
-        {
-            return Utils.CreatePlaceholder(prefab, placeholderRotation);
-        }
-
-        private Dictionary<GameObject, Color> marked = new Dictionary<GameObject, Color>();
-        private Vector3Int? markedTile;
-        private Quaternion placeholderRotation = Quaternion.identity;
-
-        private void Mark(GameObject obj)
-        {
-            if (marked.ContainsKey(obj)) return;
-
-            var sr = obj.GetComponentInChildren<SpriteRenderer>();
-            if (sr != null)
-            {
-                marked.Add(obj, sr.color);
-                sr.color = new Color(sr.color.r * 0.5f, sr.color.g * 0.5f, sr.color.b * 0.5f, sr.color.a);
-            }
-        }
-
-        private void Mark(Vector3Int posInt)
-        {
-            var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, posInt);
-            if (structure != null)
-            {
-                Mark(structure);
-            }
-        }
-
-        private void UnmarkAll()
-        {
-            if (marked.Any())
-            {
-                foreach (var o in marked)
-                {
-                    if (o.Key == null) continue;
-                    var sr = o.Key.GetComponentInChildren<SpriteRenderer>();
-                    sr.color = o.Value;
-                }
-
-                marked.Clear();
-            }
-        }
-
-        private bool CanBuildOn(BuildMenuItem item, Vector3 pos)
-        {
-            if (item.entity is TiledBuildEntity tiledItem)
-            {
-                var tilePos = Gamesystem.Instance.StructuresTilemap.WorldToCell(pos);
-
-                var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, tilePos);
-                if (structure != null)
-                {
-                    return false;
-                }
-
-                if (Gamesystem.Instance.TerrainTilemap.GetTile(tilePos) != null)
-                {
-                    return false;
-                }
-            }
-
-            return true;
-        }
-
-        private void PreselectDestroyTool()
-        {
-            CloseActiveMenu(true);
-            DeletePlaceholders();
-
-            this.activeBuildingCategory = buildMenus.First(w => w.label == "Structures");
-            this.activeBuildingItem = this.activeBuildingCategory.items.First(i => i.label == "Destroy");
-            isChangingTrigger = false;
-        }
-
-        public bool CanBuildRoomAt(RoomDefineEntity room, Vector3Int tile)
-        {
-            var r = Gamesystem.Instance.GetRoomAtTile(tile);
-
-            if (r == null) return true;
-
-            if (r.GetRoomType() != room.roomType)
-            {
-                return false;
-            }
-
-            return true;
-        }
-
-        public bool GetIfNoRoomAt(Vector3Int tile)
-        {
-            return Gamesystem.Instance.GetRoomAtTile(tile) == null;
-        }
-
-        private Dictionary<GameObject, Material> savedMaterials = new Dictionary<GameObject, Material>();
-
-        private void SetPlaceholderPossibleToBuild(GameObject o, bool v)
-        {
-            if (!savedMaterials.ContainsKey(o))
-            {
-                savedMaterials.Add(o, o.GetComponentInChildren<SpriteRenderer>().material);
-            }
-
-            var renderer = o.GetComponentInChildren<SpriteRenderer>();
-
-            if (!v)
-            {
-                renderer.material = Gamesystem.Instance.unbuildableMaterial;
-            }
-            else
-            {
-                renderer.material = savedMaterials[o];
-            }
-        }
-
-        private float nextPlaceholdersBuildabilityUpdate;
-        private float placeholdersBuildabilityUpdateInterval = .05f;
 
         public void Update()
         {
-            UpdateTime();
-
             UpdateBuildItemHovers();
 
             /*var mousePos = Utils.GetMousePosition();
@@ -719,7 +289,7 @@ namespace Assets.Scenes.Scripts.Mono
                     isDeleteDragging = false;
                 }
                 // DELETE STRUCTURES
-                else if (activeBuildingItem.action == Action.DeleteStructure)
+                else if (activeBuildingItem.action == BuildAction.DeleteStructure)
                 {
                     var tilemap = Gamesystem.Instance.StructuresTilemap;
                     var tilePos = tilemap.WorldToCell(mousePositionWorld);
@@ -813,7 +383,7 @@ namespace Assets.Scenes.Scripts.Mono
                                 }
                             }
 
-                            var hoverSelected = Gamesystem.Instance.ContextMenuManager.hoverSelected;
+                            var hoverSelected = Gamesystem.Instance.HoverSelectorManager.hoverSelected;
 
                             if (hoverSelected != null)
                             {
@@ -821,7 +391,7 @@ namespace Assets.Scenes.Scripts.Mono
                                 {
                                     hoverSelected.OnPlayerDestroy();
                                     hoverSelected.DeleteMe();
-                                    Gamesystem.Instance.ContextMenuManager.hoverSelected = null;
+                                    Gamesystem.Instance.HoverSelectorManager.hoverSelected = null;
                                 }
                             }
 
@@ -838,7 +408,7 @@ namespace Assets.Scenes.Scripts.Mono
                     }
                 }
                 // DELETE LIVING
-                else if (activeBuildingItem.action == Action.DeleteLiving)
+                else if (activeBuildingItem.action == BuildAction.DeleteLiving)
                 {
                     var colliders = Physics2D.OverlapCircleAll(mousePositionWorld, .3f);
 
@@ -1013,7 +583,7 @@ namespace Assets.Scenes.Scripts.Mono
                                     foreach (Vector3Int tile in tiles)
                                     {
                                         tilemap.SetTile(tile, null);
-                                        Gamesystem.Instance.GameobjectSelector.customFloors.Remove(tile);
+                                        Gamesystem.Instance.GameobjectHolder.customFloors.Remove(tile);
                                     }
                                 }
                                 else
@@ -1023,7 +593,7 @@ namespace Assets.Scenes.Scripts.Mono
                                     foreach (Vector3Int tile in tiles)
                                     {
                                         tilemap.SetTile(tile, simpleTile.tile);
-                                        Gamesystem.Instance.GameobjectSelector.customFloors[tile] = tileId;
+                                        Gamesystem.Instance.GameobjectHolder.customFloors[tile] = tileId;
                                     }
                                 }
 
@@ -1283,37 +853,80 @@ namespace Assets.Scenes.Scripts.Mono
             }
         }
 
-        private void UnsetRoomAtTiles(BuildMenuItem buildMenuItem, Vector3Int[] tiles)
+        public void StopTime()
         {
-            var existingRooms = tiles.Select(t => Gamesystem.Instance.GetRoomAtTile(t)).Where(r => r != null).Distinct().ToList();
+            Time.timeScale = 0;
+        }
 
-            foreach (Room existingRoom in existingRooms)
+        public void ResumeTime()
+        {
+            Time.timeScale = 1;
+        }
+
+        public void SpeedupTime()
+        {
+            Time.timeScale += .5f;
+        }
+
+        public void SpeedupTimeMore()
+        {
+            Time.timeScale += 1f;
+        }
+
+        public void SelectZombieChange(bool val)
+        {
+            Gamesystem.Instance.GameobjectSelector.ClearSelected();
+            Gamesystem.Instance.GameobjectSelector.isSelectingZombies = val;
+        }
+
+        public void NoCostModeCHange(bool val)
+        {
+            noCostMode = val;
+        }
+
+        public bool IsEnabled()
+        {
+            return activeBuildingItem != null || isChangingTrigger;
+        }
+
+        /*public void DeleteAllTiles()
+        {
+            DeleteAllTiles(Gamesystem.Instance.StructuresTilemap);
+            DeleteAllTiles(Gamesystem.Instance.TerrainTilemap);
+        }*/
+
+        public void DeleteAllTiles(Tilemap tilemap)
+        {
+            var gridInformation = Gamesystem.Instance.GridInformation;
+            foreach (var pos in tilemap.cellBounds.allPositionsWithin)
+            {   
+                Vector3Int localPlace = new Vector3Int(pos.x, pos.y, pos.z);
+                var tilebase = tilemap.GetTile(localPlace);
+                if (tilebase != null)
+                {
+                    tilemap.SetTile(localPlace, null);
+                    gridInformation.ErasePositionProperty(localPlace, "Structure");
+                }
+            }
+        }
+
+        public bool CanBuildRoomAt(RoomDefineEntity room, Vector3Int tile)
+        {
+            var r = Gamesystem.Instance.GetRoomAtTile(tile);
+
+            if (r == null) return true;
+
+            if (r.GetRoomType() != room.roomType)
             {
-                existingRoom.Reduce(tiles.ToList());
+                return false;
             }
 
-            foreach (Room existingRoom in existingRooms)
-            {
-                if (!existingRoom.tiles.Any())
-                {
-                    existingRoom.UnregisterRoom();
-                }
-                else
-                {
-                    var createdDividedRoomParts = RoomUtils.GetInconsistentRoomSegments(existingRoom);
+            return true;
+        }
 
-                    if (createdDividedRoomParts.Count >= 2)
-                    {
-                        var first = existingRoom;
-                        first.Initialize(createdDividedRoomParts.First());
-
-                        foreach (var otherPart in createdDividedRoomParts.Skip(1))
-                        {
-                            CreateNewRoom(first.GetRoomType(), otherPart.ToArray());
-                        }
-                    }
-                }
-            }
+        public bool GetIfNoRoomAt(Vector3Int tile)
+        {
+            return Gamesystem.Instance.GetRoomAtTile(tile) == null;
         }
 
         public GameObject CreateNewRoom(RoomType roomType, Vector3Int[] tiles)
@@ -1357,6 +970,214 @@ namespace Assets.Scenes.Scripts.Mono
             return roomGo;
         }
 
+        private void SpawnObject(Vector3 pos, GameObject prefab, Quaternion rotation, Action<GameObject> spawnTileOnSpawnAction)
+        {
+            var go = Gamesystem.CreateObject(prefab, pos, rotation, true);
+            if (spawnTileOnSpawnAction != null && go != null)
+            {
+                spawnTileOnSpawnAction(go);
+            }
+        }
+
+        private void RemoveTile(Vector3Int posInt)
+        {
+            var structure = TilemapUtils.GetStructureAtTile(Gamesystem.Instance.GridInformation, posInt);
+            if (structure != null)
+            {
+                structure.OnPlayerDestroy();
+                structure.DeleteMe();
+            }
+        }
+
+        private IEnumerator UpdatePathfinding(Bounds bounds)
+        {
+            yield return new WaitForEndOfFrame();
+            AstarPath.active.UpdateGraphs(bounds);
+        }
+
+        private IEnumerator UpdatePathfinding(List<Bounds> bounds)
+        {
+            yield return new WaitForEndOfFrame();
+
+            foreach (Bounds bound in bounds)
+            {
+                AstarPath.active.UpdateGraphs(bound);
+            }
+        }
+
+        private void DeletePlaceholders()
+        {
+            if (this.placeholders != null)
+            {
+                foreach (var kp in placeholders)
+                {
+                    Destroy(kp.Value);
+                }
+
+                this.placeholders = null;
+            }
+        }
+
+        private void CreateAndUpdatePlaceholders(GameObject prefab, Vector3Int[] tiles, Tilemap tilemap)
+        {
+            if (tiles.Length == 0)
+            {
+                DeletePlaceholders();
+                return;
+            }
+
+            if (this.placeholders == null)
+            {
+                this.placeholders = new Dictionary<Vector3, GameObject>();
+            }
+
+            var tilesV3 = tiles.Select(t => TilemapUtils.TileCenter(t, tilemap)).ToList();
+
+            foreach (var kp in this.placeholders.ToList())
+            {
+                if (!tilesV3.Contains(kp.Key))
+                {
+                    Destroy(kp.Value);
+                    this.placeholders.Remove(kp.Key);
+                }
+            }
+
+            foreach (var vector3Int in tilesV3)
+            {
+                if (!this.placeholders.ContainsKey(vector3Int))
+                {
+                    var newPlaceholder = CreatePlaceholder(prefab);
+                    this.placeholders.Add(vector3Int, newPlaceholder);
+
+                    newPlaceholder.transform.position = vector3Int;
+                }
+            }
+        }
+
+        private GameObject CreatePlaceholder(GameObject prefab)
+        {
+            return Utils.CreatePlaceholder(prefab, placeholderRotation);
+        }
+
+        private void Mark(GameObject obj)
+        {
+            if (marked.ContainsKey(obj)) return;
+
+            var sr = obj.GetComponentInChildren<SpriteRenderer>();
+            if (sr != null)
+            {
+                marked.Add(obj, sr.color);
+                sr.color = new Color(sr.color.r * 0.5f, sr.color.g * 0.5f, sr.color.b * 0.5f, sr.color.a);
+            }
+        }
+
+        private void Mark(Vector3Int posInt)
+        {
+            var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, posInt);
+            if (structure != null)
+            {
+                Mark(structure);
+            }
+        }
+
+        private void UnmarkAll()
+        {
+            if (marked.Any())
+            {
+                foreach (var o in marked)
+                {
+                    if (o.Key == null) continue;
+                    var sr = o.Key.GetComponentInChildren<SpriteRenderer>();
+                    sr.color = o.Value;
+                }
+
+                marked.Clear();
+            }
+        }
+
+        private bool CanBuildOn(BuildMenuItem item, Vector3 pos)
+        {
+            if (item.entity is TiledBuildEntity tiledItem)
+            {
+                var tilePos = Gamesystem.Instance.StructuresTilemap.WorldToCell(pos);
+
+                var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, tilePos);
+                if (structure != null)
+                {
+                    return false;
+                }
+
+                if (Gamesystem.Instance.TerrainTilemap.GetTile(tilePos) != null)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        private void PreselectDestroyTool()
+        {
+            CloseActiveMenu(true);
+            DeletePlaceholders();
+
+            this.activeBuildingCategory = buildMenus.First(w => w.label == "Structures");
+            this.activeBuildingItem = this.activeBuildingCategory.items.First(i => i.label == "Destroy");
+            isChangingTrigger = false;
+        }
+
+        private void SetPlaceholderPossibleToBuild(GameObject o, bool v)
+        {
+            if (!savedMaterials.ContainsKey(o))
+            {
+                savedMaterials.Add(o, o.GetComponentInChildren<SpriteRenderer>().material);
+            }
+
+            var renderer = o.GetComponentInChildren<SpriteRenderer>();
+
+            if (!v)
+            {
+                renderer.material = Gamesystem.Instance.unbuildableMaterial;
+            }
+            else
+            {
+                renderer.material = savedMaterials[o];
+            }
+        }
+
+        private void UnsetRoomAtTiles(BuildMenuItem buildMenuItem, Vector3Int[] tiles)
+        {
+            var existingRooms = tiles.Select(t => Gamesystem.Instance.GetRoomAtTile(t)).Where(r => r != null).Distinct().ToList();
+
+            foreach (Room existingRoom in existingRooms)
+            {
+                existingRoom.Reduce(tiles.ToList());
+            }
+
+            foreach (Room existingRoom in existingRooms)
+            {
+                if (!existingRoom.tiles.Any())
+                {
+                    existingRoom.UnregisterRoom();
+                }
+                else
+                {
+                    var createdDividedRoomParts = RoomUtils.GetInconsistentRoomSegments(existingRoom);
+
+                    if (createdDividedRoomParts.Count >= 2)
+                    {
+                        var first = existingRoom;
+                        first.Initialize(createdDividedRoomParts.First());
+
+                        foreach (var otherPart in createdDividedRoomParts.Skip(1))
+                        {
+                            CreateNewRoom(first.GetRoomType(), otherPart.ToArray());
+                        }
+                    }
+                }
+            }
+        }
+
         private void SetRoomAtTiles(BuildMenuItem buildMenuItem, Vector3Int[] tiles)
         {
             GameObject roomGo = null;
@@ -1383,44 +1204,6 @@ namespace Assets.Scenes.Scripts.Mono
             {
                 Gamesystem.Instance.MergeRoomsOfSameType(existingRoomsExtendingNewRoom.ToList(), tiles.ToList());
             }
-        }
-
-        public void Init()
-        {
-            this.buildTooltip.SetActive(false);
-            this.buildRowTemplate.SetActive(false);
-            this.resourcesPanel.SetActive(false);
-
-            this.zombieStoragePanel.SetActive(false);
-
-            this.entityClickInfo.SetActive(false);
-            this.entityClickUpgradeTemplate.SetActive(false);
-            this.entityClickActionTemplate.SetActive(false);
-
-            this.finishTrapTriggerButton.SetActive(false);
-
-            tileTypes = new TileType[]
-            {
-                //new TileType{ order = 0, name = "Stone wall", tile = Gamesystem.Instance.stoneWallTile, tilemap = Gamesystem.Instance.StructuresTilemap },
-                //new TileType{ order = 1, name = "Wood wall", tile = Gamesystem.Instance.woodenWallTile, tilemap = Gamesystem.Instance.StructuresTilemap},
-                //new BuildType{ order = 2, name = "Arrow trap", tile = Gamesystem.Instance.arrowTrapTile, tilemap = Gamesystem.Instance.TrapsTilemap },
-                //new BuildType{ order = 3, name = "Zombie hole", tile = Gamesystem.Instance.zombieSpawnerTile, tilemap = Gamesystem.Instance.StructuresTilemap },
-
-                //TODO bude nutne kvuli ukladani a nacitani
-            };
-
-            buildMenus = MapEditorItems.BuildItemsTree();
-
-            itemSelectorPanel.SetActive(false);
-            itemTemplate.SetActive(false);
-
-            foreach (BuildMenuCategory menu in buildMenus)
-            {
-                menu.mainButton = GameObject.Find($"BuildMenu_{menu.label}");
-                BuildMenu(menu);
-            }
-
-            noCostMode = GameObject.Find("NoCostModeToggle").GetComponent<Toggle>().isOn;
         }
 
         private void CloseActiveMenu(bool stopBuildingCompletely)
@@ -2017,142 +1800,5 @@ namespace Assets.Scenes.Scripts.Mono
 
             return null;
         }
-    }
-
-    public class BuildMenuCategory
-    {
-        public string label;
-        public GameObject mainButton;
-        public List<BuildMenuItem> items;
-        public GameObject buildPanel;
-    }
-
-    public class ItemCost
-    {
-        public GameResource resource;
-        public int ammount;
-
-        public ItemCost(GameResource resource, int ammount)
-        {
-            this.resource = resource;
-            this.ammount = ammount;
-        }
-    }
-
-    public class BuildMenuItem
-    {
-        public PrefabIds id;
-
-        public string label;
-        public BuildEntity entity;
-        public ItemCost[] priceItems;
-        public ItemCost[] sellItems;
-        public ItemCost[] priceDaily;
-        public Action action;
-        public BuildTool tool;
-        public bool canBuildNearZombies;
-
-        public string iconPath;
-        public string materialPath;
-
-        public string description;
-        public Func<string> descriptionFunc;
-
-        public List<string> additionalDescription;
-        public Func<List<string>> additionalDescriptionFunc;
-
-        public List<RoomType> requiredRooms;
-        public List<Type> requiredStructures;
-        public bool buildOnGround;
-        public bool buildOnWallSide;
-
-        public BuildMenuItem()
-        {
-            if (priceItems == null)
-            {
-                priceItems = new ItemCost[0];
-            }
-
-            if (priceDaily == null)
-            {
-                priceDaily = new ItemCost[0];
-            }
-
-            if (sellItems == null)
-            {
-                sellItems = new ItemCost[0];
-            }
-        }
-    }
-
-    public enum Action
-    {
-        None,
-        Buy,
-        DeleteLiving,
-        DeleteStructure
-    }
-
-    public enum BuildTool
-    {
-        Single = 0,
-        Line = 1,
-        RectWalls = 2,
-        Rect = 3
-    }
-
-    public abstract class BuildEntity
-    {
-        public bool snapToTileCenter;
-    }
-
-    public class TiledBuildEntity : BuildEntity
-    {
-        public GameObject prefab;
-    }
-
-    public class TileBuildEntity : BuildEntity
-    {
-        public GameObject placeholder;
-        public Tile tile;
-        public Tilemap tilemap;
-    }
-
-    public class RoomDefineEntity : BuildEntity
-    {
-        public RoomType roomType;
-        public GameObject placeholder;
-        public GameObject deletePlaceholder;
-    }
-
-    public class SpawnBuildEntity : BuildEntity
-    {
-        public GameObject prefab;
-        public Action<GameObject> onSpawnAction;
-    }
-
-    public class TileType
-    {
-        public int order;
-        public string name;
-        public Tile tile;
-        public Tilemap tilemap;
-    }
-
-    public class SpawnType
-    {
-        public int order;
-        public string name;
-        public GameObject prefab;
-    }
-
-    public class DropdownItem
-    {
-        public string name;
-        public string iconPath = $"Sprites/Icons/GenericIcon";
-
-        public bool selected;
-
-        public object value;
     }
 }

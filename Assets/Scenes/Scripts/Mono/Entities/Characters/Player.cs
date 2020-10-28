@@ -45,8 +45,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public virtual void Awake()
         {
             base.Awake();
-
-            //InvokeRepeating("Cleanup", 3, 3);
         }
 
         public override void Start()
@@ -220,12 +218,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public override void RegisterObject(GameObject prefab)
         {
-            Gamesystem.Instance.GameobjectSelector.players.Add(this);
+            Gamesystem.Instance.GameobjectHolder.players.Add(this);
         }
 
         public override void UnregisterObject()
         {
-            Gamesystem.Instance.GameobjectSelector.players.Remove(this);
+            Gamesystem.Instance.GameobjectHolder.players.Remove(this);
         }
 
         public override void OnDay()
@@ -273,16 +271,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
                 ((PlayerAi)Ai).OnLoad(this);
             }
-        }
-
-        public void CleanupInternal()
-        {
-
-        }
-
-        public virtual void Cleanup()
-        {
-
         }
 
         public virtual bool OnGoToOrder(Vector3 goToPosition)

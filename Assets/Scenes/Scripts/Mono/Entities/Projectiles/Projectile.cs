@@ -14,7 +14,6 @@ using Tree = Assets.Scenes.Scripts.Mono.Entities.Environment.Tree;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Projectiles
 {
-    [ES3NonSerializable]
     public class Projectile : Entity
     {
         public Entity owner;

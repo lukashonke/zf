@@ -8,11 +8,10 @@ using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Data.Ai;
 using Assets.Scenes.Scripts.Data.Ai.Modules;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Other;
-using Assets.Scenes.Scripts.Data.Ai.Modules.Zombie;
 using Assets.Scenes.Scripts.Data.Ai.Modules.Zombies;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
-using Assets.Scenes.Scripts.Mono.Levels;
+using Assets.Scenes.Scripts.Mono.Scenarios;
 using Assets.Scenes.Scripts.Util;
 using ICSharpCode.SharpZipLib.Zip;
 using Newtonsoft.Json;
@@ -24,15 +23,13 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 {
-    //TODO jak sundat mrtvolu ze strechy - zatim tam nemuze chcipnout, ale poresit 
-
     [JsonObject(MemberSerialization.OptIn)]
     public class Zombie : Character
     {
         [Space(10f)]
         [Header("Zombie settings")]
 
-        [ES3NonSerializable][JsonIgnore] public List<Entity> rampageAttackTargets;
+        public List<Entity> rampageAttackTargets;
         [JsonProperty]public List<long> rampageAttackTargetsSave;
 
         [JsonProperty]public float meleeAttackInterval = 1f;
@@ -68,6 +65,17 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public bool damagedByUnknownTarget = false;
         public Vector3? damagedByUnknownTargetPos = null;
+
+        // --- climbing
+
+        [JsonProperty] public bool isClimbingWall = false;
+        [JsonProperty] public bool isOnWall = false; 
+        [JsonProperty] public bool canClimbDown = false;
+        [JsonProperty] public Vector3? climbDownPlace;
+
+        [JsonProperty] public float climbUpDuration = 2f;
+        [JsonProperty] public float climbDownDuration = .5f;
+        [JsonProperty] public int minZombiesAroundToClimb = 10;
 
         protected StatusbarData zombieRageBar;
 
@@ -121,15 +129,6 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 zombieRageBar.maxValue = 100;
             }
         }
-
-        [JsonProperty] public bool isClimbingWall = false;
-        [JsonProperty] public bool isOnWall = false; 
-        [JsonProperty] public bool canClimbDown = false;
-        [JsonProperty] public Vector3? climbDownPlace;
-
-        [JsonProperty] public float climbUpDuration = 2f;
-        [JsonProperty] public float climbDownDuration = .5f;
-        [JsonProperty] public int minZombiesAroundToClimb = 10;
 
         public void AttemptClimbWall(Entity target)
         {
@@ -381,12 +380,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         public override void RegisterObject(GameObject prefab)
         {
-            Gamesystem.Instance.GameobjectSelector.zombies.Add(this);
+            Gamesystem.Instance.GameobjectHolder.zombies.Add(this);
         }
 
         public override void UnregisterObject()
         {
-            Gamesystem.Instance.GameobjectSelector.zombies.Remove(this);
+            Gamesystem.Instance.GameobjectHolder.zombies.Remove(this);
         }
 
         public override void OnKill(Entity target)

@@ -220,7 +220,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
         {
             var maxDistSqr = maxDistance * maxDistance;
 
-            var deadZombies = Gamesystem.Instance.GameobjectSelector.zombies
+            var deadZombies = Gamesystem.Instance.GameobjectHolder.zombies
                 .Where(z => !z.isAlive && z.IsFogOfWarVisible() && z.carriedBy == null && z.markedCarriedById == null && !z.isInZombieStorage);
 
             var deadZombiesFiltered = deadZombies.Select(dz => new {zomb = dz, dist = Utils.Dist2(fromPosition, dz.GetPosition())}).Where(dz => dz.dist < maxDistSqr).OrderBy(dz => dz.dist).ToArray();

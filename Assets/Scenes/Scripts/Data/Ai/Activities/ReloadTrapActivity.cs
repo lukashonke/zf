@@ -101,7 +101,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
 
         private IEnumerator FindTrapCoroutine(Worker worker)
         {
-            var availableTraps = GameobjectSelector.Instance.traps;
+            var availableTraps = GameobjectHolder.Instance.traps;
 
             Trap foundTrap = null;
 

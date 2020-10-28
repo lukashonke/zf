@@ -11,6 +11,7 @@ using Assets.Scenes.Scripts.Data.Ai.Modules.Traps;
 using Assets.Scenes.Scripts.Data.Upgrades.ArrowTraps;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Interfaces;
+using Assets.Scenes.Scripts.Mono.Building;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Mono.Entities.Projectiles;
 using Assets.Scenes.Scripts.Util;
@@ -41,7 +42,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
         public float nextFireTime;
 
-        [ES3NonSerializable][JsonIgnore] public GameObject arrow;
+        public GameObject arrow;
 
         public SpreadArrowTrap()
         {

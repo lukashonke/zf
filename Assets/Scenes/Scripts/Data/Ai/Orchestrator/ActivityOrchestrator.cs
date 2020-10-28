@@ -82,7 +82,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Orchestrator
 
         public void RunWorkers()
         {
-            var workers = GameobjectSelector.Instance.players.OfType<Worker>().ToList(); //TODO optimize
+            var workers = GameobjectHolder.Instance.players.OfType<Worker>().ToList(); //TODO optimize
 
             foreach (Worker worker in workers)
             {

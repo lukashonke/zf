@@ -25,7 +25,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Structure : Entity
     {
-        [JsonIgnore] [ES3NonSerializable] public Tile tile;
+        public Tile tile;
 
         protected Vector3Int startPosition;
         protected Vector3Int[] tilesPositions;
@@ -90,11 +90,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
             {
                 if (po.gameObject != null)
                 {
-                    var trigger = po.gameObject.GetComponent<TriggerParent>();
+                    //TODO refresh trigger on this position
+
+                    /*var trigger = po.gameObject.GetComponent<TriggerParent>();
                     if (trigger != null)
                     {
                         trigger.RefreshScale();
-                    }
+                    }*/
                 }
             }
         }
@@ -343,12 +345,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 
         public override void RegisterObject(GameObject prefab)
         {
-            GameobjectSelector.Instance.AddStructure(this);
+            GameobjectHolder.Instance.AddStructure(this);
         }
 
         public override void UnregisterObject()
         {
-            GameobjectSelector.Instance.RemoveStructure(this);
+            GameobjectHolder.Instance.RemoveStructure(this);
         }
 
         public override void OnNight()

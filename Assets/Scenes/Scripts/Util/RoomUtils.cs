@@ -16,7 +16,7 @@ namespace Assets.Scenes.Scripts.Util
         {
             var posInt = Gamesystem.Instance.GroundTilemap.WorldToCell(pos);
 
-            foreach (Room room in Gamesystem.Instance.GameobjectSelector.rooms)
+            foreach (Room room in Gamesystem.Instance.GameobjectHolder.rooms)
             {
                 if (room.tiles.Any(t => t == posInt))
                 {
@@ -30,7 +30,7 @@ namespace Assets.Scenes.Scripts.Util
         public static Room GetNearestRoom(RoomType roomType, Vector3 pos)
         {
             //TODO sort by dist
-            return Gamesystem.Instance.GameobjectSelector.rooms.FirstOrDefault(r => r.GetRoomType() == roomType);
+            return Gamesystem.Instance.GameobjectHolder.rooms.FirstOrDefault(r => r.GetRoomType() == roomType);
         }
 
         public static Vector3 GetRandomRoomPosition(Room room)

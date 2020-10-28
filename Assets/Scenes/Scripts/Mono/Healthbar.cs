@@ -9,19 +9,6 @@ namespace Assets.Scenes.Scripts.Mono
         public int maxHealth;
         public int curHealth;
 
-        public void SetMaxHp(int hp)
-        {
-            this.maxHealth = hp;
-            Recalculate();
-        }
-
-        public void SetHp(int hp)
-        {
-            this.curHealth = hp;
-            //LimitCurrentHealth();
-            Recalculate();
-        }
-
         private GameObject healthbarSprite;
         private GameObject healthGo;
 
@@ -33,7 +20,6 @@ namespace Assets.Scenes.Scripts.Mono
 
         private float offsetY;
         private float offsetX;
-
 
         // Use this for initialization
         void Awake () 
@@ -76,6 +62,19 @@ namespace Assets.Scenes.Scripts.Mono
                 this.healthbarSprite.transform.position =
                     this.gameObject.transform.position + new Vector3(offsetX, offsetY, 0);
             }
+        }
+
+        public void SetMaxHp(int hp)
+        {
+            this.maxHealth = hp;
+            Recalculate();
+        }
+
+        public void SetHp(int hp)
+        {
+            this.curHealth = hp;
+            //LimitCurrentHealth();
+            Recalculate();
         }
 
         void Recalculate()

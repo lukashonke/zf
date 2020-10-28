@@ -7,8 +7,6 @@ namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 {
     public class AttackMostHatedModule : AiModule
     {
-        public bool onlyVisible = true;
-
         public AttackMostHatedModule(float updateInterval) : base(updateInterval)
         {
         }

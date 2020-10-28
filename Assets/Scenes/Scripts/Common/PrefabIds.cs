@@ -1,0 +1,46 @@
+﻿namespace Assets.Scenes.Scripts.Common
+{
+    public enum PrefabIds
+    {
+        WoodenWall = 1,
+        ArrowTrap = 2,
+
+        ZombieSpawner = 3,
+
+        Zombie = 4,
+        Possessed = 5,
+
+        Soldier = 6,
+        Worker = 7,
+
+        Zombiebait = 8,
+        WoodenDoor = 9,
+
+        Tree = 10,
+        Lamp = 11,
+
+        ShootingTarget = 12,
+        AmmoBox = 13,
+
+        Infected = 14,
+        InfectedRunner = 15,
+        InfectedArmored = 16,
+
+        StorageBox = 17,
+        LargeStorageBox = 18,
+
+        TreeResource = 19,
+        StoneResource = 20,
+
+        LargeWoodStorageBox = 21,
+        LargeCorpseStorageBox = 22,
+
+        Cctv = 23,
+        BlockedPath = 24,
+
+        SpreadArrowTrap = 25,
+        MudTrap = 26,
+        WallSpikesTrap = 27,
+        PushTrap = 28
+    }
+}

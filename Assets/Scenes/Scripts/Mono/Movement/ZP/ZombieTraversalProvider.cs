@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Assets.Scenes.Scripts.Common;
 using Pathfinding;
 using UnityEngine;
 
@@ -26,8 +27,8 @@ namespace Assets.Scenes.Scripts.Mono.Movement.ZP
                     {
                         return (path.GetTagPenalty((int)node.Tag) 
                             + node.Penalty 
-                            + ((uint)((GridNode) node).claimedCount * Gamesettings.Instance.settings.pathfinding.PenaltyPerClaimedNode) 
-                            - Gamesettings.Instance.settings.pathfinding.PenaltyReducePerClaimed
+                            + ((uint)((GridNode) node).claimedCount * PathfindingConstants.PenaltyPerClaimedNode) 
+                            - PathfindingConstants.PenaltyReducePerClaimed
                             + GetDeadBodyPenalty(((GridNode) node).corpseCount)
                             );
                     }
@@ -38,7 +39,7 @@ namespace Assets.Scenes.Scripts.Mono.Movement.ZP
                     {
                         return path.GetTagPenalty((int)node.Tag) 
                                + node.Penalty 
-                               + ((uint)((GridNode) node).claimedCount * Gamesettings.Instance.settings.pathfinding.PenaltyPerClaimedNode)
+                               + ((uint)((GridNode) node).claimedCount * PathfindingConstants.PenaltyPerClaimedNode)
                                + GetDeadBodyPenalty(((GridNode) node).corpseCount)
                             ;
                     }        
@@ -49,7 +50,7 @@ namespace Assets.Scenes.Scripts.Mono.Movement.ZP
             {
                 return path.GetTagPenalty((int)node.Tag) 
                        + node.Penalty 
-                       + ((uint)((GridNode) node).claimedCount * Gamesettings.Instance.settings.pathfinding.PenaltyPerClaimedNode)
+                       + ((uint)((GridNode) node).claimedCount * PathfindingConstants.PenaltyPerClaimedNode)
                        + GetDeadBodyPenalty(((GridNode) node).corpseCount)
                     ;
             }

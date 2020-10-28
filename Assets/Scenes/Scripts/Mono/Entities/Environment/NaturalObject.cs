@@ -8,12 +8,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Environment
     {
         public override void RegisterObject(GameObject prefab)
         {
-            GameobjectSelector.Instance.AddGenericObject(this);
+            GameobjectHolder.Instance.AddGenericObject(this);
         }
 
         public override void UnregisterObject()
         {
-            GameobjectSelector.Instance.RemoveGenericObject(this);
+            GameobjectHolder.Instance.RemoveGenericObject(this);
         }
 
         public virtual bool IsFriendly(Entity target)

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Extensions;
 using Assets.Scenes.Scripts.Mono.Entities.Item;
-using Assets.Scenes.Scripts.Mono.Levels;
+using Assets.Scenes.Scripts.Mono.Scenarios;
 using Assets.Scenes.Scripts.Util;
 using Newtonsoft.Json;
 using UnityEngine;
@@ -253,13 +253,13 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
         public override void RegisterObject(GameObject prefab)
         {
             base.RegisterObject(prefab);
-            GameobjectSelector.Instance.storages.Add(this);
+            GameobjectHolder.Instance.storages.Add(this);
         }
 
         public override void UnregisterObject()
         {
             base.UnregisterObject();
-            GameobjectSelector.Instance.storages.Remove(this);
+            GameobjectHolder.Instance.storages.Remove(this);
         }
 
         public virtual bool ResourcesStoredCountToGlobalResources()

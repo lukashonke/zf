@@ -4,9 +4,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading;
+using Assets.Scenes.Scripts.Common;
 using Assets.Scenes.Scripts.Data;
 using Assets.Scenes.Scripts.Data.Ai;
 using Assets.Scenes.Scripts.Extensions;
+using Assets.Scenes.Scripts.Mono.Building;
 using Assets.Scenes.Scripts.Mono.Entities.Projectiles;
 using Assets.Scenes.Scripts.Mono.Entities.Structures;
 using Assets.Scenes.Scripts.Mono.Movement;
@@ -34,7 +36,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
         #region references 
 
-        [ES3NonSerializable][JsonIgnore][HideInInspector] public Dictionary<Entity, int> AggressionPoints = new Dictionary<Entity, int>();
+        [HideInInspector] public Dictionary<Entity, int> AggressionPoints = new Dictionary<Entity, int>();
         [JsonProperty][HideInInspector] public Dictionary<long, int> AggressionPointsSave = new Dictionary<long, int>();
 
         protected BaseAi Ai;
@@ -44,8 +46,8 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         protected RVOController rvoController;
         protected SpriteRenderer renderer;
 
-        [ES3NonSerializable][JsonIgnore][HideInInspector] public GameObject[] bloodPrefabs;
-        [ES3NonSerializable][JsonIgnore] public Entity attackTarget { get; private set; }
+        [HideInInspector] public GameObject[] bloodPrefabs;
+        public Entity attackTarget { get; private set; }
         [JsonProperty][HideInInspector] public long attackTargetId;
         [JsonProperty][HideInInspector] public float attackTargetDistance;
 
@@ -442,6 +444,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                 {
                     rvoController.locked = true;
                 }*/
+
                 isCurrentlyMeleeAttacking = true;
                 meleeAttackTarget = target;
                 animator?.SetTrigger("MeleeAttack");
@@ -954,7 +957,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             foreach (var node in p.path)
             {
-                ((GridNode)node).AddClaimed(this.GetSavedEntityId(), Gamesettings.Instance.settings.pathfinding.PenaltyPerClaimedNode);
+                ((GridNode)node).AddClaimed(this.GetSavedEntityId(), PathfindingConstants.PenaltyPerClaimedNode);
                 claimed.Add(node);
             }
         }
@@ -963,7 +966,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         {
             foreach (var node in claimed)
             {
-                ((GridNode)node).RemoveClaimed(this.GetSavedEntityId(), Gamesettings.Instance.settings.pathfinding.PenaltyPerClaimedNode);
+                ((GridNode)node).RemoveClaimed(this.GetSavedEntityId(), PathfindingConstants.PenaltyPerClaimedNode);
             }
             claimed.Clear();
         }

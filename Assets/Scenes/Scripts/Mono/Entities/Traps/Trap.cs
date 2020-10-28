@@ -23,7 +23,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
         protected bool parentInitialized = false;
 
-        [ES3NonSerializable][JsonIgnore] public List<Character> assignedWorkers = new List<Character>();
+        public List<Character> assignedWorkers = new List<Character>();
 
         public bool IsTriggered { get; set; }
         public List<Collider2D> triggeredBy = new List<Collider2D>();
@@ -284,12 +284,12 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
         public override void RegisterObject(GameObject prefab)
         {
-            GameobjectSelector.Instance.traps.Add(this);
+            GameobjectHolder.Instance.traps.Add(this);
         }
 
         public override void UnregisterObject()
         {
-            GameobjectSelector.Instance.traps.Remove(this);
+            GameobjectHolder.Instance.traps.Remove(this);
         }
 
         public Vector3Int? GetWorkerAccessPoint()

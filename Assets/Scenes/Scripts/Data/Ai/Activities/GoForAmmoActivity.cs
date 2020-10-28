@@ -57,7 +57,7 @@ namespace Assets.Scenes.Scripts.Data.Ai.Activities
         {
             lookingForAmmoboxes = true;
 
-            if (Gamesystem.Instance.GameobjectSelector.structures.TryGetValue(typeof(AmmoBox), out var ammoboxes))
+            if (Gamesystem.Instance.GameobjectHolder.structures.TryGetValue(typeof(AmmoBox), out var ammoboxes))
             {
                 var position = player.GetPosition();
 

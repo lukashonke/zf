@@ -3,7 +3,7 @@ using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-namespace Assets.Scenes.Scripts.Data.Ai.Modules.Zombie
+namespace Assets.Scenes.Scripts.Data.Ai.Modules.Other
 {
     public class FollowMostHatedModule : AiModule
     {
