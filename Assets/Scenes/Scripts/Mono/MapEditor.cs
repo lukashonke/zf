@@ -367,8 +367,6 @@ namespace Assets.Scenes.Scripts.Mono
 
                             List<Bounds> boundsList = new List<Bounds>();
 
-                            bool showMessage = true;
-
                             // filter only empty tiles
                             foreach (Vector3Int tile in tiles)
                             {
@@ -1180,9 +1178,6 @@ namespace Assets.Scenes.Scripts.Mono
 
         private void SetRoomAtTiles(BuildMenuItem buildMenuItem, Vector3Int[] tiles)
         {
-            GameObject roomGo = null;
-            Room room = null;
-
             var buildingRoom = ((RoomDefineEntity) buildMenuItem.entity);
 
             // zjistit jestli vytvarim novou room nebo jestli extenduju jednu ze stavajicich

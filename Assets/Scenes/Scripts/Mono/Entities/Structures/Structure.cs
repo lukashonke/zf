@@ -318,12 +318,11 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
 
                 return new Bounds(center, new Vector3(width, height));
             }
-
-            return new Bounds();
         }
 
-        void OnDrawGizmos()
+        public override void OnDrawGizmos()
         {
+            base.OnDrawGizmos();
             if (HasBoundsBox())
             {
                 try
@@ -331,7 +330,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Structures
                     //var b = GetBoundsBox();
                     //Gizmos.DrawWireCube(b.center, b.size);
                 }
-                catch (Exception e)
+                catch (Exception)
                 {
                     // ignore
                 }

@@ -70,8 +70,6 @@ namespace Assets.Scenes.Scripts.Util
         {
             RaycastHit2D hit = Physics2D.Raycast(pos, Vector2.zero);
 
-            if (hit == null) return null;
-
             return hit.transform.gameObject;
         }
 

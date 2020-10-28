@@ -16,7 +16,6 @@ using Assets.Scenes.Scripts.Util;
 using ICSharpCode.SharpZipLib.Zip;
 using Newtonsoft.Json;
 using Pathfinding;
-using UnityEditorInternal;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Random = UnityEngine.Random;
@@ -146,7 +145,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
 
             ResetRampage();
 
-            const bool usePenalties = true;
+            bool usePenalties = true;
 
             if (val)
             {

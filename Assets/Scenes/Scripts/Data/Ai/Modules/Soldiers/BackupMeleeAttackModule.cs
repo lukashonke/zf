@@ -2,7 +2,6 @@
 using Assets.Scenes.Scripts.Mono.Entities;
 using Assets.Scenes.Scripts.Mono.Entities.Characters;
 using Assets.Scenes.Scripts.Util;
-using UnityEditorInternal;
 using UnityEngine;
 
 namespace Assets.Scenes.Scripts.Data.Ai.Modules.Soldiers

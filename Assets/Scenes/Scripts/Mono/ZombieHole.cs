@@ -18,7 +18,7 @@ namespace Assets.Scenes.Scripts.Mono
     {
         public GameObject[] randomPathAim;
 
-        public bool enabled = true;
+        public new bool enabled = true;
 
         public float zombieSpawnInterval;
         public float zombieSpawnIntervalRandomAdd;
@@ -26,8 +26,10 @@ namespace Assets.Scenes.Scripts.Mono
         public int zombieChance = 20;
         public int numberToSpawn = 1;
 
-        public void Start()
+        public override void Start()
         {
+            base.Start();
+
             if (CanRegisterObject())
             {
                 //StartCoroutine(Spawn());

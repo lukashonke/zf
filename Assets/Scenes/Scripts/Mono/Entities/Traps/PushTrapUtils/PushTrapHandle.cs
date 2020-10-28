@@ -16,7 +16,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps.PushTrapUtils
         public PushTrap parent;
         public Rigidbody2D rb;
         public DistanceJoint2D handleJoint;
-        public Collider2D collider;
+        public new Collider2D collider;
 
         void Awake()
         {

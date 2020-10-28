@@ -215,7 +215,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Traps
 
             if (collider.gameObject != null && collider.gameObject.GetEntity() is Character character && (canBeActivatedByFriendly || character.team != this.team))
             {
-                if (character.isAlive && !(character is Structure))
+                if (character.isAlive)
                 {
                     return true;
                 }

@@ -796,7 +796,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                             Gamesystem.Instance.GamespaceCanvas.AddMessage(this.GetPosition(), "I'll kill him!", 1f);
                             return true;
                         }
-                        else if (entity is AmmoBox)
+                        /*else if (entity is AmmoBox)
                         {
                             if (!HasActivity(typeof(GoForAmmoActivity)))
                             {
@@ -804,7 +804,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
                                 Gamesystem.Instance.GamespaceCanvas.AddMessage(this.GetPosition(), "I'll go reload!", 1f);
                                 return true;
                             }
-                        }
+                        }*/
                     }
                 }
             }

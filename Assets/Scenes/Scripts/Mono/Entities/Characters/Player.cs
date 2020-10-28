@@ -42,7 +42,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         public bool meleeBarShown = false;
 
 
-        public virtual void Awake()
+        public override void Awake()
         {
             base.Awake();
         }

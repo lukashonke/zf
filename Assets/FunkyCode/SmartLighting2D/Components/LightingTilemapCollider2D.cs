@@ -327,7 +327,7 @@ public class LightingTilemapCollider2D : MonoBehaviour {
 		public Vector2 colliderOffset = new Vector2(0, 0);
 		public BoundsInt area;
 
-		public new Vector2Int arraySize = new Vector2Int();
+		public Vector2Int arraySize;
 	}
 
 	public class IsometricMap {

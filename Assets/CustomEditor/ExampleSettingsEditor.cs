@@ -1,4 +1,6 @@
-﻿using System;
+﻿#if UNITY_EDITOR
+
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,6 +11,7 @@ using UnityEngine;
 
 namespace Assets.CustomEditor
 {
+    
     [UnityEditor.CustomEditor(typeof(ExampleSettings),true)] // 1
     public class ExampleSettingsEditor : Editor
     {
@@ -23,4 +26,6 @@ namespace Assets.CustomEditor
             EditorGUI.EndDisabledGroup();
         }
     }
+    
 }
+#endif

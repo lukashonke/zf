@@ -16,7 +16,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Environment
             GameobjectHolder.Instance.RemoveGenericObject(this);
         }
 
-        public virtual bool IsFriendly(Entity target)
+        public override bool IsFriendly(Entity target)
         {
             return true;
         }

@@ -35,6 +35,8 @@ MonoBehaviour:
     - AstarPathfindingProjectEditor
     - PsdPlugin
     - PackageToolsEditor
+    - AH_AssemblyDefinition
+    - Heureka_GlobalAssemblyDefinition
     showAdvancedSettings: 0
   addMgrToSceneAutomatically: 0
   autoUpdateReferences: 1

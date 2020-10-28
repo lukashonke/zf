@@ -192,7 +192,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities
             {
                 return this.transform.position;
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 // happens sometimes for 1 frame when object forcefully deleted
                 return Vector3.zero;

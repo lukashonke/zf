@@ -115,8 +115,6 @@ namespace Assets.Scenes.Scripts.Data.Ai.Orchestrator
                             EnqueueCoroutine(worker, worker, woodcutterOrchestrator.FindClosestBoxToCarryResourcesTo(worker));
                             continue;
                         }
-
-                        break;
                     }
                     case WorkerFocus.TransportResources:
                     {

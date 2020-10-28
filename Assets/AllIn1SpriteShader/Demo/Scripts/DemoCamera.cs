@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using UnityEngine;
+#pragma warning disable 649
 
 public class DemoCamera : MonoBehaviour
 {

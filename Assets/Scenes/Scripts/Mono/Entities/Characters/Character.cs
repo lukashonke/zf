@@ -44,7 +44,7 @@ namespace Assets.Scenes.Scripts.Mono.Entities.Characters
         protected ZombiePath2 zombiePath2;
         protected Seeker seeker;
         protected RVOController rvoController;
-        protected SpriteRenderer renderer;
+        protected new SpriteRenderer renderer;
 
         [HideInInspector] public GameObject[] bloodPrefabs;
         public Entity attackTarget { get; private set; }
