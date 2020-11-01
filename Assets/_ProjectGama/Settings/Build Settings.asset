@@ -1,0 +1,5178 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b35c4d4d77b7fc46afe1dd43ddc3cdb, type: 3}
+  m_Name: Build Settings
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects:
+    - {fileID: 0}
+    - {fileID: 3494488319911573077, guid: 70fe2c95703ca2f4fb1682c07b2fd85f, type: 3}
+    - {fileID: 3494488319911573077, guid: bb57a5eec15bd6846953cd103262b9e3, type: 3}
+    - {fileID: 0}
+    - {fileID: 4280654991731866680, guid: 1a29959830c0bdd4491339daab768489, type: 3}
+    - {fileID: 4280654991731866680, guid: 99089e46c2a3bd44cbfd174aa4a3dffb, type: 3}
+    - {fileID: 0}
+    - {fileID: 11400000, guid: 44083d9fb3e49754bb320ea3f27c0079, type: 2}
+    - {fileID: 0}
+    - {fileID: 11400000, guid: 256850cdead6e7f48ad3e99517f5399d, type: 2}
+    - {fileID: 11400000, guid: cd282f0a3573e9148b1c8a59989b944b, type: 2}
+    - {fileID: 11400000, guid: 42b1f14ece9afba4bb0ed1cbd478857d, type: 2}
+    - {fileID: 0}
+    - {fileID: 2101307183541214743, guid: b8add7250685c2d4fa05f6488b60c3b0, type: 3}
+    - {fileID: 2306889248763664602, guid: 2c23f571d08cd054e9fd8d7c191540ab, type: 3}
+    - {fileID: 1302649538763812383, guid: d46c648cf45365e42a6e221e83230f97, type: 3}
+    - {fileID: 5966447498515307276, guid: 73f008b9763fa544cb3989fecac7892a, type: 3}
+    - {fileID: 5966447498515307276, guid: fa8cf5472baa5ef41ae9eec9b36369d7, type: 3}
+    - {fileID: 5966447498515307276, guid: d2c7c26bd7b226444a2bd30dc955fe33, type: 3}
+    - {fileID: 0}
+    - {fileID: 8795879104090344160, guid: a182350df14b52c42b6dc35affdbe19a, type: 3}
+    - {fileID: 8795879104090344160, guid: 9ee7fe8fd3f711945ba7ea689c8f4fd5, type: 3}
+    - {fileID: 8795879104090344160, guid: 36113427698d71b49a599ef80e94b1ad, type: 3}
+    - {fileID: 4951417741800214609, guid: 739a5eb264374884caf8f0907b82bf5a, type: 3}
+    - {fileID: 4730649405698225348, guid: 9957ce0e553a0094ba782249724b6a91, type: 3}
+    - {fileID: 4221405765708741739, guid: 5584e6d05ef1b8943b8a51e5450bff4a, type: 3}
+    - {fileID: 0}
+    - {fileID: 7742578782498104342, guid: b1962fd2cd1ac8b4c89422c47b3b8f0c, type: 3}
+    - {fileID: 7742578782498104342, guid: f76e5a61a553ee44198e84d153655ad5, type: 3}
+    - {fileID: 7742578782498104342, guid: bdb079d37a5d6fa42b44997acc3e8f8d, type: 3}
+    - {fileID: 7742578782498104342, guid: 0d38c0c81a7fc25448b78be50af863fe, type: 3}
+    - {fileID: 5436768287058948171, guid: c69b7a4516cdc8a47a680e57c64c5bbd, type: 3}
+    - {fileID: 0}
+    - {fileID: 7315946960774672195, guid: 958da33045f95544d87cacd22bfd67e4, type: 3}
+    - {fileID: 7315946960774672195, guid: 9bd642b29d617d647a66a794d34bcbb9, type: 3}
+    - {fileID: 7315946960774672195, guid: 2e703b7f969bebe4993b34d6cddfddce, type: 3}
+    - {fileID: 7315946960774672195, guid: 3d64177c212136f4eaa5046a20862aa5, type: 3}
+    - {fileID: 7315946960774672195, guid: 6596de54795b22249ada1760e10e90dc, type: 3}
+    - {fileID: 7315946960774672195, guid: 35801611ece1873459058cd9010ece12, type: 3}
+    - {fileID: 7133796177211762843, guid: 9f8e7fb38f8b1a143b616330c92a218e, type: 3}
+    - {fileID: 8424574509163431537, guid: d8cd543d13342e844953705830d3655c, type: 3}
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: Items
+      Entry: 7
+      Data: 0|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuCategory[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 7
+    - Name: 
+      Entry: 7
+      Data: 1|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuCategory, Assembly-CSharp
+    - Name: label
+      Entry: 1
+      Data: Structures
+    - Name: mainButton
+      Entry: 10
+      Data: 0
+    - Name: items
+      Entry: 7
+      Data: 2|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 4
+    - Name: 
+      Entry: 7
+      Data: 3|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 1
+    - Name: label
+      Entry: 1
+      Data: Wooden wall
+    - Name: entity
+      Entry: 7
+      Data: 4|Assets._ProjectGama.Scripts.Mono.Building.TiledBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: true
+    - Name: prefab
+      Entry: 10
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 5|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 6|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 1
+    - Name: ammount
+      Entry: 3
+      Data: 2
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 7|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 8|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 1
+    - Name: ammount
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 9|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 1
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 1
+      Data: Basic wall to guard against zombies.
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 7
+      Data: 10|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 1
+      Data: can be breached by zombies
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 11|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 1
+    - Name: label
+      Entry: 1
+      Data: Wooden wall room
+    - Name: entity
+      Entry: 7
+      Data: 12|Assets._ProjectGama.Scripts.Mono.Building.TiledBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: true
+    - Name: prefab
+      Entry: 10
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 13|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 14|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 1
+    - Name: ammount
+      Entry: 3
+      Data: 2
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 15|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 16|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 2
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 1
+      Data: Basic wall to guard against zombies.
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 7
+      Data: 17|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 1
+      Data: can be breached by zombies
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 18|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 9
+    - Name: label
+      Entry: 1
+      Data: Wooden door
+    - Name: entity
+      Entry: 7
+      Data: 19|Assets._ProjectGama.Scripts.Mono.Building.TiledBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: true
+    - Name: prefab
+      Entry: 10
+      Data: 2
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 20|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 21|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 1
+    - Name: ammount
+      Entry: 3
+      Data: 2
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 22|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 23|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 1
+      Data: Basic wall to guard against zombies.
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 7
+      Data: 24|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 1
+      Data: can be breached by zombies
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 25|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 0
+    - Name: label
+      Entry: 1
+      Data: Destroy
+    - Name: entity
+      Entry: 7
+      Data: 26|Assets._ProjectGama.Scripts.Mono.Building.TiledBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: false
+    - Name: prefab
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 27|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 28|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 29|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 3
+    - Name: tool
+      Entry: 3
+      Data: 3
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 6
+      Data: 
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 6
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: buildPanel
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 30|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuCategory, Assembly-CSharp
+    - Name: label
+      Entry: 1
+      Data: Rooms
+    - Name: mainButton
+      Entry: 10
+      Data: 3
+    - Name: items
+      Entry: 7
+      Data: 31|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 3
+    - Name: 
+      Entry: 7
+      Data: 32|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 0
+    - Name: label
+      Entry: 1
+      Data: Barracks
+    - Name: entity
+      Entry: 7
+      Data: 33|Assets._ProjectGama.Scripts.Mono.Building.RoomDefineEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: false
+    - Name: roomType
+      Entry: 3
+      Data: 1
+    - Name: placeholder
+      Entry: 10
+      Data: 4
+    - Name: deletePlaceholder
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 34|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 35|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 36|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 3
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 6
+      Data: 
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 6
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 37|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 0
+    - Name: label
+      Entry: 1
+      Data: Storage
+    - Name: entity
+      Entry: 7
+      Data: 38|Assets._ProjectGama.Scripts.Mono.Building.RoomDefineEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: false
+    - Name: roomType
+      Entry: 3
+      Data: 3
+    - Name: placeholder
+      Entry: 10
+      Data: 4
+    - Name: deletePlaceholder
+      Entry: 10
+      Data: 5
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 39|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 40|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 41|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 3
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 1
+      Data: Defined space for storing resources into storage boxes.
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 7
+      Data: 42|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 1
+      Data: only 1 can be defined
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 43|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 0
+    - Name: label
+      Entry: 1
+      Data: Zombie Morgue
+    - Name: entity
+      Entry: 7
+      Data: 44|Assets._ProjectGama.Scripts.Mono.Building.RoomDefineEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: false
+    - Name: roomType
+      Entry: 3
+      Data: 2
+    - Name: placeholder
+      Entry: 10
+      Data: 4
+    - Name: deletePlaceholder
+      Entry: 10
+      Data: 5
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 45|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 46|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 47|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 3
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 1
+      Data: Defined space for storing dead zombies into storage boxes.
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 7
+      Data: 48|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 1
+      Data: only 1 can be defined
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: buildPanel
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 49|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuCategory, Assembly-CSharp
+    - Name: label
+      Entry: 1
+      Data: Decorations
+    - Name: mainButton
+      Entry: 10
+      Data: 6
+    - Name: items
+      Entry: 7
+      Data: 50|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 4
+    - Name: 
+      Entry: 7
+      Data: 51|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 0
+    - Name: label
+      Entry: 1
+      Data: Wooden floor
+    - Name: entity
+      Entry: 7
+      Data: 52|Assets._ProjectGama.Scripts.Mono.Building.TileBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: false
+    - Name: placeholder
+      Entry: 10
+      Data: 4
+    - Name: tile
+      Entry: 10
+      Data: 7
+    - Name: tilemap
+      Entry: 10
+      Data: 8
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 53|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 54|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 55|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 3
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 1
+      Data: Decorative flooring.
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 6
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 56|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 0
+    - Name: label
+      Entry: 1
+      Data: Sand Path
+    - Name: entity
+      Entry: 7
+      Data: 57|Assets._ProjectGama.Scripts.Mono.Building.TileBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: false
+    - Name: placeholder
+      Entry: 10
+      Data: 4
+    - Name: tile
+      Entry: 10
+      Data: 9
+    - Name: tilemap
+      Entry: 10
+      Data: 8
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 58|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 59|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 60|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 3
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 1
+      Data: Decorative flooring.
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 6
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 61|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 0
+    - Name: label
+      Entry: 1
+      Data: Stone Path
+    - Name: entity
+      Entry: 7
+      Data: 62|Assets._ProjectGama.Scripts.Mono.Building.TileBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: false
+    - Name: placeholder
+      Entry: 10
+      Data: 4
+    - Name: tile
+      Entry: 10
+      Data: 10
+    - Name: tilemap
+      Entry: 10
+      Data: 8
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 63|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 64|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 65|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 3
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 1
+      Data: Decorative flooring.
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 6
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 66|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 0
+    - Name: label
+      Entry: 1
+      Data: Concrete floor
+    - Name: entity
+      Entry: 7
+      Data: 67|Assets._ProjectGama.Scripts.Mono.Building.TileBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: false
+    - Name: placeholder
+      Entry: 10
+      Data: 4
+    - Name: tile
+      Entry: 10
+      Data: 11
+    - Name: tilemap
+      Entry: 10
+      Data: 8
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 68|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 69|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 70|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 3
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 1
+      Data: Decorative flooring.
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 6
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: buildPanel
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 71|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuCategory, Assembly-CSharp
+    - Name: label
+      Entry: 1
+      Data: Objects
+    - Name: mainButton
+      Entry: 10
+      Data: 12
+    - Name: items
+      Entry: 7
+      Data: 72|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 6
+    - Name: 
+      Entry: 7
+      Data: 73|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 11
+    - Name: label
+      Entry: 1
+      Data: Lamp
+    - Name: entity
+      Entry: 7
+      Data: 74|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: false
+    - Name: prefab
+      Entry: 10
+      Data: 13
+    - Name: onSpawnAction
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 75|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 76|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 0
+    - Name: ammount
+      Entry: 3
+      Data: 50
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 77|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 78|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 1
+      Data: Decorative lamp.
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 6
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: true
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 79|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 23
+    - Name: label
+      Entry: 1
+      Data: Battery CCTV
+    - Name: entity
+      Entry: 7
+      Data: 80|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: false
+    - Name: prefab
+      Entry: 10
+      Data: 14
+    - Name: onSpawnAction
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 81|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 7
+      Data: 82|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 0
+    - Name: ammount
+      Entry: 3
+      Data: 200
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 83|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 1
+    - Name: ammount
+      Entry: 3
+      Data: 5
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 84|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 85|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 1
+      Data: Enables vision over area. Runs on batteries so electricity is not needed.
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 6
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: true
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 86|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 17
+    - Name: label
+      Entry: 1
+      Data: Storage Box
+    - Name: entity
+      Entry: 7
+      Data: 87|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: true
+    - Name: prefab
+      Entry: 10
+      Data: 15
+    - Name: onSpawnAction
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 88|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 89|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 0
+    - Name: ammount
+      Entry: 3
+      Data: 100
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 90|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 91|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 1
+      Data: Small Box for storing resources.
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 7
+      Data: 92|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 1
+      Data: must be built in storage room
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 7
+      Data: 93|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Rooms.RoomType,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 3
+      Data: 3
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: true
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 94|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 18
+    - Name: label
+      Entry: 1
+      Data: Large Storage Box
+    - Name: entity
+      Entry: 7
+      Data: 95|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: true
+    - Name: prefab
+      Entry: 10
+      Data: 16
+    - Name: onSpawnAction
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 96|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 97|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 0
+    - Name: ammount
+      Entry: 3
+      Data: 150
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 98|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 99|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 1
+      Data: Large Box for storing resources.
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 7
+      Data: 100|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 1
+      Data: must be built in storage room
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 7
+      Data: 101|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Rooms.RoomType,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 3
+      Data: 3
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: true
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 102|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 22
+    - Name: label
+      Entry: 1
+      Data: Corpse Storage Box
+    - Name: entity
+      Entry: 7
+      Data: 103|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: true
+    - Name: prefab
+      Entry: 10
+      Data: 17
+    - Name: onSpawnAction
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 104|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 105|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 0
+    - Name: ammount
+      Entry: 3
+      Data: 200
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 106|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 107|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 1
+      Data: Large Box for storing dead zombies.
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 7
+      Data: 108|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 1
+      Data: must be built in zombie morgue
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 7
+      Data: 109|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Rooms.RoomType,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 3
+      Data: 2
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: true
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 110|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 21
+    - Name: label
+      Entry: 1
+      Data: Wood Storage
+    - Name: entity
+      Entry: 7
+      Data: 111|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: true
+    - Name: prefab
+      Entry: 10
+      Data: 18
+    - Name: onSpawnAction
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 112|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 113|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 0
+    - Name: ammount
+      Entry: 3
+      Data: 200
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 114|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 115|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 1
+      Data: Place where your woodcutters put wood before it gets transported to the
+        central storage room.
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 6
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: true
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: buildPanel
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 116|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuCategory, Assembly-CSharp
+    - Name: label
+      Entry: 1
+      Data: Traps
+    - Name: mainButton
+      Entry: 10
+      Data: 19
+    - Name: items
+      Entry: 7
+      Data: 117|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 6
+    - Name: 
+      Entry: 7
+      Data: 118|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 2
+    - Name: label
+      Entry: 1
+      Data: Crossbow trap
+    - Name: entity
+      Entry: 7
+      Data: 119|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: true
+    - Name: prefab
+      Entry: 10
+      Data: 20
+    - Name: onSpawnAction
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 120|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 121|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 1
+    - Name: ammount
+      Entry: 3
+      Data: 20
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 122|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 123|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 1
+      Data: Sprites/Traps/CrossbowTrap/crossbow
+    - Name: materialPath
+      Entry: 1
+      Data: Materials/Trap2Material
+    - Name: description
+      Entry: 1
+      Data: Shoots arrows in one direction.
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 7
+      Data: 124|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 1
+      Data: every shot consumes arrows
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 7
+      Data: 125|System.Collections.Generic.List`1[[System.Type, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 126|System.RuntimeType, mscorlib
+    - Name: 
+      Entry: 1
+      Data: Assets._ProjectGama.Scripts.Mono.Entities.Structures.Wall, Assembly-CSharp
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 127|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 25
+    - Name: label
+      Entry: 1
+      Data: Spread Crossbow trap
+    - Name: entity
+      Entry: 7
+      Data: 128|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: true
+    - Name: prefab
+      Entry: 10
+      Data: 21
+    - Name: onSpawnAction
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 129|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 130|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 1
+    - Name: ammount
+      Entry: 3
+      Data: 25
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 131|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 132|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 1
+      Data: Sprites/Traps/CrossbowTrap/crossbow
+    - Name: materialPath
+      Entry: 1
+      Data: Materials/Trap2Material
+    - Name: description
+      Entry: 1
+      Data: Shoots arrows around itself.
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 7
+      Data: 133|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 1
+      Data: every shot consumes arrows
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 7
+      Data: 134|System.Collections.Generic.List`1[[System.Type, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 9
+      Data: 126
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 135|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 28
+    - Name: label
+      Entry: 1
+      Data: Push trap
+    - Name: entity
+      Entry: 7
+      Data: 136|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: true
+    - Name: prefab
+      Entry: 10
+      Data: 22
+    - Name: onSpawnAction
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 137|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 138|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 1
+    - Name: ammount
+      Entry: 3
+      Data: 25
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 139|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 140|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 1
+      Data: Materials/Trap2Material
+    - Name: description
+      Entry: 1
+      Data: TODO.
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 7
+      Data: 141|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 1
+      Data: TODO
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 7
+      Data: 142|System.Collections.Generic.List`1[[System.Type, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 9
+      Data: 126
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 143|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 26
+    - Name: label
+      Entry: 1
+      Data: Mud trap
+    - Name: entity
+      Entry: 7
+      Data: 144|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: true
+    - Name: prefab
+      Entry: 10
+      Data: 23
+    - Name: onSpawnAction
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 145|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 146|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 0
+    - Name: ammount
+      Entry: 3
+      Data: 100
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 147|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 148|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 1
+      Data: Materials/Trap2Material
+    - Name: description
+      Entry: 6
+      Data: 
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 7
+      Data: 149|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 1
+      Data: slows down zombies and soldiers
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: true
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 150|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 27
+    - Name: label
+      Entry: 1
+      Data: Wall Spike trap
+    - Name: entity
+      Entry: 7
+      Data: 151|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: true
+    - Name: prefab
+      Entry: 10
+      Data: 24
+    - Name: onSpawnAction
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 152|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 153|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 0
+    - Name: ammount
+      Entry: 3
+      Data: 100
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 154|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 155|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 1
+      Data: Materials/Trap2Material
+    - Name: description
+      Entry: 6
+      Data: 
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 7
+      Data: 156|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 1
+      Data: TODO
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: true
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 157|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 8
+    - Name: label
+      Entry: 1
+      Data: Zombie bait
+    - Name: entity
+      Entry: 7
+      Data: 158|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: true
+    - Name: prefab
+      Entry: 10
+      Data: 25
+    - Name: onSpawnAction
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 159|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 160|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 1
+    - Name: ammount
+      Entry: 3
+      Data: 20
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 161|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 162|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 1
+      Data: Special object which attracts zombies to attack it.
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 6
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: true
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: buildPanel
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 163|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuCategory, Assembly-CSharp
+    - Name: label
+      Entry: 1
+      Data: Soldiers
+    - Name: mainButton
+      Entry: 10
+      Data: 26
+    - Name: items
+      Entry: 7
+      Data: 164|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 5
+    - Name: 
+      Entry: 7
+      Data: 165|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 6
+    - Name: label
+      Entry: 1
+      Data: Soldier - handgun
+    - Name: entity
+      Entry: 7
+      Data: 166|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: false
+    - Name: prefab
+      Entry: 10
+      Data: 27
+    - Name: onSpawnAction
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 167|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 168|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 0
+    - Name: ammount
+      Entry: 3
+      Data: 2000
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 169|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 170|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 171|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 0
+    - Name: ammount
+      Entry: 3
+      Data: 2000
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 1
+      Data: Basic soldier wielding a 9mm handgun.
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 7
+      Data: 172|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 3
+    - Name: 
+      Entry: 1
+      Data: wage is paid every day
+    - Name: 
+      Entry: 1
+      Data: consumes pistol ammo per shooting
+    - Name: 
+      Entry: 1
+      Data: wields a knife
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: true
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 173|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 6
+    - Name: label
+      Entry: 1
+      Data: Soldier - crossbow
+    - Name: entity
+      Entry: 7
+      Data: 174|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: false
+    - Name: prefab
+      Entry: 10
+      Data: 28
+    - Name: onSpawnAction
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 175|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 176|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 0
+    - Name: ammount
+      Entry: 3
+      Data: 2000
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 177|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 178|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 179|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 0
+    - Name: ammount
+      Entry: 3
+      Data: 2000
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 1
+      Data: Basic soldier wielding a crossbow. Excellent at taking down single zombies
+        silently.
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 7
+      Data: 180|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 3
+    - Name: 
+      Entry: 1
+      Data: wage is paid every day
+    - Name: 
+      Entry: 1
+      Data: consumes arrow per shooting
+    - Name: 
+      Entry: 1
+      Data: wields a knife
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: true
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 181|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 6
+    - Name: label
+      Entry: 1
+      Data: Soldier - SMG
+    - Name: entity
+      Entry: 7
+      Data: 182|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: false
+    - Name: prefab
+      Entry: 10
+      Data: 29
+    - Name: onSpawnAction
+      Entry: 7
+      Data: 183|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
+        mscorlib
+    - Name: target
+      Entry: 7
+      Data: 184|Assets._ProjectGama.Scripts.Scriptable.BuildingSettings+<>c, Assembly-CSharp
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: declaringType
+      Entry: 7
+      Data: 185|System.RuntimeType, mscorlib
+    - Name: 
+      Entry: 1
+      Data: Assets._ProjectGama.Scripts.Scriptable.BuildingSettings+<>c, Assembly-CSharp
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: methodName
+      Entry: 1
+      Data: <InitDefault>b__1_0
+    - Name: delegateType
+      Entry: 7
+      Data: 186|System.RuntimeType, mscorlib
+    - Name: 
+      Entry: 1
+      Data: System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: signature
+      Entry: 7
+      Data: 187|System.Type[], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 188|System.RuntimeType, mscorlib
+    - Name: 
+      Entry: 1
+      Data: UnityEngine.GameObject, UnityEngine.CoreModule
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 189|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 190|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 0
+    - Name: ammount
+      Entry: 3
+      Data: 3000
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 191|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 192|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 193|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 0
+    - Name: ammount
+      Entry: 3
+      Data: 3000
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 1
+      Data: Basic soldier wielding a machine gun. Excellent at taking down groups
+        of zombies from close distance.
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 7
+      Data: 194|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 3
+    - Name: 
+      Entry: 1
+      Data: wage is paid every day
+    - Name: 
+      Entry: 1
+      Data: consumes pistol ammo per shooting
+    - Name: 
+      Entry: 1
+      Data: wields a knife
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: true
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 195|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 6
+    - Name: label
+      Entry: 1
+      Data: Soldier - rifle
+    - Name: entity
+      Entry: 7
+      Data: 196|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: false
+    - Name: prefab
+      Entry: 10
+      Data: 30
+    - Name: onSpawnAction
+      Entry: 7
+      Data: 197|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
+        mscorlib
+    - Name: target
+      Entry: 9
+      Data: 184
+    - Name: declaringType
+      Entry: 9
+      Data: 185
+    - Name: methodName
+      Entry: 1
+      Data: <InitDefault>b__1_1
+    - Name: delegateType
+      Entry: 9
+      Data: 186
+    - Name: signature
+      Entry: 7
+      Data: 198|System.Type[], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 9
+      Data: 188
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 199|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 200|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 0
+    - Name: ammount
+      Entry: 3
+      Data: 3000
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 201|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 202|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 203|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 0
+    - Name: ammount
+      Entry: 3
+      Data: 3000
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 1
+      Data: Basic soldier wielding a rifle. Excellent at taking down groups of zombies
+        from medium to long distance.
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 7
+      Data: 204|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 3
+    - Name: 
+      Entry: 1
+      Data: wage is paid every day
+    - Name: 
+      Entry: 1
+      Data: consumes rifle ammo per shooting
+    - Name: 
+      Entry: 1
+      Data: wields a knife
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: true
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 205|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 7
+    - Name: label
+      Entry: 1
+      Data: Worker
+    - Name: entity
+      Entry: 7
+      Data: 206|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: false
+    - Name: prefab
+      Entry: 10
+      Data: 31
+    - Name: onSpawnAction
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 207|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 208|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 0
+    - Name: ammount
+      Entry: 3
+      Data: 400
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 209|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 210|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 211|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 0
+    - Name: ammount
+      Entry: 3
+      Data: 400
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 1
+      Data: Basic worker that will do all that chores around the base, such as transporting
+        resources, dead bodies, mining or crafting in workshop.
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 7
+      Data: 212|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 1
+      Data: can have different roles
+    - Name: 
+      Entry: 1
+      Data: wields a knife
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: true
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: buildPanel
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 213|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuCategory, Assembly-CSharp
+    - Name: label
+      Entry: 1
+      Data: Admin
+    - Name: mainButton
+      Entry: 10
+      Data: 32
+    - Name: items
+      Entry: 7
+      Data: 214|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 12
+    - Name: 
+      Entry: 7
+      Data: 215|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 14
+    - Name: label
+      Entry: 1
+      Data: Infected
+    - Name: entity
+      Entry: 7
+      Data: 216|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: false
+    - Name: prefab
+      Entry: 10
+      Data: 33
+    - Name: onSpawnAction
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 217|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 218|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 219|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: true
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 6
+      Data: 
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 6
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 220|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 14
+    - Name: label
+      Entry: 1
+      Data: Infected Leader
+    - Name: entity
+      Entry: 7
+      Data: 221|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: false
+    - Name: prefab
+      Entry: 10
+      Data: 33
+    - Name: onSpawnAction
+      Entry: 7
+      Data: 222|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
+        mscorlib
+    - Name: target
+      Entry: 9
+      Data: 184
+    - Name: declaringType
+      Entry: 9
+      Data: 185
+    - Name: methodName
+      Entry: 1
+      Data: <InitDefault>b__1_2
+    - Name: delegateType
+      Entry: 9
+      Data: 186
+    - Name: signature
+      Entry: 7
+      Data: 223|System.Type[], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 9
+      Data: 188
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 224|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 225|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 226|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: true
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 6
+      Data: 
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 6
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 227|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 15
+    - Name: label
+      Entry: 1
+      Data: Infected Runner
+    - Name: entity
+      Entry: 7
+      Data: 228|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: false
+    - Name: prefab
+      Entry: 10
+      Data: 34
+    - Name: onSpawnAction
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 229|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 230|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 231|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: true
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 6
+      Data: 
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 6
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 232|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 16
+    - Name: label
+      Entry: 1
+      Data: Infected Armored
+    - Name: entity
+      Entry: 7
+      Data: 233|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: false
+    - Name: prefab
+      Entry: 10
+      Data: 35
+    - Name: onSpawnAction
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 234|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 235|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 236|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: true
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 6
+      Data: 
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 6
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 237|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 4
+    - Name: label
+      Entry: 1
+      Data: Zombie
+    - Name: entity
+      Entry: 7
+      Data: 238|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: false
+    - Name: prefab
+      Entry: 10
+      Data: 36
+    - Name: onSpawnAction
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 239|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 240|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 241|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: true
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 6
+      Data: 
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 6
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 242|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 4
+    - Name: label
+      Entry: 1
+      Data: Zombie Leader
+    - Name: entity
+      Entry: 7
+      Data: 243|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: false
+    - Name: prefab
+      Entry: 10
+      Data: 36
+    - Name: onSpawnAction
+      Entry: 7
+      Data: 244|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
+        mscorlib
+    - Name: target
+      Entry: 9
+      Data: 184
+    - Name: declaringType
+      Entry: 9
+      Data: 185
+    - Name: methodName
+      Entry: 1
+      Data: <InitDefault>b__1_3
+    - Name: delegateType
+      Entry: 9
+      Data: 186
+    - Name: signature
+      Entry: 7
+      Data: 245|System.Type[], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 9
+      Data: 188
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 246|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 247|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 248|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: true
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 6
+      Data: 
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 6
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 249|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 5
+    - Name: label
+      Entry: 1
+      Data: Possessed
+    - Name: entity
+      Entry: 7
+      Data: 250|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: false
+    - Name: prefab
+      Entry: 10
+      Data: 37
+    - Name: onSpawnAction
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 251|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 252|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 253|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: true
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 6
+      Data: 
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 6
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 254|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 5
+    - Name: label
+      Entry: 1
+      Data: Possessed Leader
+    - Name: entity
+      Entry: 7
+      Data: 255|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: false
+    - Name: prefab
+      Entry: 10
+      Data: 37
+    - Name: onSpawnAction
+      Entry: 7
+      Data: 256|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
+        mscorlib
+    - Name: target
+      Entry: 9
+      Data: 184
+    - Name: declaringType
+      Entry: 9
+      Data: 185
+    - Name: methodName
+      Entry: 1
+      Data: <InitDefault>b__1_4
+    - Name: delegateType
+      Entry: 9
+      Data: 186
+    - Name: signature
+      Entry: 7
+      Data: 257|System.Type[], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 9
+      Data: 188
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 258|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 259|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 260|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: true
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 6
+      Data: 
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 6
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 261|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 4
+    - Name: label
+      Entry: 1
+      Data: Dummy zombie
+    - Name: entity
+      Entry: 7
+      Data: 262|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: false
+    - Name: prefab
+      Entry: 10
+      Data: 38
+    - Name: onSpawnAction
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 263|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 264|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 265|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: true
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 6
+      Data: 
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 6
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 266|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 3
+    - Name: label
+      Entry: 1
+      Data: Zombie hole
+    - Name: entity
+      Entry: 7
+      Data: 267|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: true
+    - Name: prefab
+      Entry: 10
+      Data: 39
+    - Name: onSpawnAction
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 268|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 269|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 270|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: true
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 6
+      Data: 
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 6
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 271|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 10
+    - Name: label
+      Entry: 1
+      Data: Tree
+    - Name: entity
+      Entry: 7
+      Data: 272|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+    - Name: snapToTileCenter
+      Entry: 5
+      Data: false
+    - Name: prefab
+      Entry: 10
+      Data: 40
+    - Name: onSpawnAction
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 273|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 274|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 275|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 1
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: true
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 6
+      Data: 
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 6
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 276|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+    - Name: id
+      Entry: 3
+      Data: 0
+    - Name: label
+      Entry: 1
+      Data: Delete
+    - Name: entity
+      Entry: 6
+      Data: 
+    - Name: priceItems
+      Entry: 7
+      Data: 277|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: sellItems
+      Entry: 7
+      Data: 278|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: priceDaily
+      Entry: 7
+      Data: 279|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: action
+      Entry: 3
+      Data: 2
+    - Name: tool
+      Entry: 3
+      Data: 0
+    - Name: canBuildNearZombies
+      Entry: 5
+      Data: false
+    - Name: iconPath
+      Entry: 6
+      Data: 
+    - Name: materialPath
+      Entry: 6
+      Data: 
+    - Name: description
+      Entry: 6
+      Data: 
+    - Name: descriptionFunc
+      Entry: 6
+      Data: 
+    - Name: additionalDescription
+      Entry: 6
+      Data: 
+    - Name: additionalDescriptionFunc
+      Entry: 6
+      Data: 
+    - Name: requiredRooms
+      Entry: 6
+      Data: 
+    - Name: requiredStructures
+      Entry: 6
+      Data: 
+    - Name: buildOnGround
+      Entry: 5
+      Data: false
+    - Name: buildOnWallSide
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: buildPanel
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 

@@ -15,6 +15,7 @@ namespace Assets._ProjectGama.Scripts.Mono
     /// TODO move to some ingame editor so it can be edited from game too
     /// TODO make it specific for the current game scenario
     /// </summary>
+    [Obsolete("replaced by BuildingSettings (which can be edited from Unity Editor")]
     public static class MapEditorItems
     {
         public static BuildMenuCategory[] BuildItemsTree()

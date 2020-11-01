@@ -13,6 +13,7 @@ using FoW;
 using Michsky.UI.ModernUIPack;
 using Newtonsoft.Json;
 using Pathfinding;
+using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -26,21 +27,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Entity : MonoBehaviour
     {
-        [JsonProperty] public int prefabId;
+        [FoldoutGroup("Object")][JsonProperty] public PrefabIds prefabId;
+        [FoldoutGroup("Object")] public long entityId;
 
-        protected long entityId = 0;
-
-        public Rigidbody2D rb;
-        public GameObject parentEntity;
+        [FoldoutGroup("References")] public Rigidbody2D rb;
+        [FoldoutGroup("References")] public GameObject parentEntity;
 
         // if entity has a trigger collider, its here. Otherwise any other collider is here
-        public Collider2D triggerCollider;
+        [FoldoutGroup("References")] public Collider2D triggerCollider;
 
         // if entity has a non-Trigger collider, its here. Otherwise any collider is here.
-        public Collider2D physicsCollider;
-        public Healthbar healthbar;
-        public Statusbar statusbar;
-        public FogOfWarEvents fowEvents;
+        [FoldoutGroup("References")] public Collider2D physicsCollider;
+        [FoldoutGroup("References")] public FogOfWarEvents fowEvents;
+
+        [FoldoutGroup("References")] public Healthbar healthbar;
+        [FoldoutGroup("References")] public Statusbar statusbar;
 
         public bool fowVisible;
 
@@ -955,7 +956,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         public virtual void OnPlayerDestroy()
         {
-            var item = Gamesystem.Instance.MapEditor.GetBuildMenuItem((PrefabIds) prefabId);
+            var item = Gamesystem.Instance.MapEditor.GetBuildMenuItem(prefabId);
 
             if (item != null)
             {

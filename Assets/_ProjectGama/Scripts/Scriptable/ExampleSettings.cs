@@ -1,4 +1,15 @@
-﻿using UnityEngine;
+﻿using System;
+using System.Collections.Generic;
+using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono;
+using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
+using Assets._ProjectGama.Scripts.Mono.Rooms;
+using Assets.Scenes.Scripts.Common;
+using Sirenix.OdinInspector;
+using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Scriptable
 {

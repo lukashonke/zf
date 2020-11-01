@@ -6,7 +6,7 @@ using System.Reflection;
  
 public class testEditor
 {
-    [MenuItem("Zombiki/PrintAllGO")]
+    [MenuItem("Tools/Project Gama/PrintAllGO")]
     static void PrintAllGO()
     {
         PropertyInfo inspectorModeInfo = typeof(SerializedObject).GetProperty("inspectorMode", BindingFlags.NonPublic | BindingFlags.Instance);

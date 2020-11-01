@@ -106,7 +106,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 //new BuildType{ order = 3, name = "Zombie hole", tile = Gamesystem.Instance.zombieSpawnerTile, tilemap = Gamesystem.Instance.StructuresTilemap },
             };*/
 
-            buildMenus = MapEditorItems.BuildItemsTree();
+            buildMenus = Gamesystem.Instance.buildingSettings.Items;
 
             itemSelectorPanel.SetActive(false);
             itemTemplate.SetActive(false);

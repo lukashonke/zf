@@ -155,7 +155,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 ES3.Save($"{key}-pos", entity.gameObject.transform.position, settings);
                 ES3.Save($"{key}-rot", entity.gameObject.transform.rotation, settings);
-                ES3.Save($"{key}-prefabId", entity.prefabId, settings);
+                ES3.Save($"{key}-prefabId", (int)entity.prefabId, settings);
 
                 // serialize main object into json
                 var json = JsonConvert.SerializeObject(o, jsonSettings);

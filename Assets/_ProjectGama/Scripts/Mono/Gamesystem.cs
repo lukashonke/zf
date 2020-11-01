@@ -9,6 +9,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Movement.ZP;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
+using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
 using Assets.Scenes.Scripts.Common;
 using FoW;
@@ -26,6 +27,7 @@ namespace Assets._ProjectGama.Scripts.Mono
     /// contains prefab references
     /// handles registration of new gameobjects
     /// </summary>
+    [ExecuteInEditMode]
     public class Gamesystem : MonoBehaviour
     {
         public static Gamesystem Instance;
@@ -35,6 +37,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public GameObject commandMenu;
 
         public GameObject trapTriggersParent;
+
+        public BuildingSettings buildingSettings;
 
         // prefabs
         public GameObject woodenWallPrefab;
@@ -182,7 +186,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     continue;
                 }
 
-                prefabsById.Add(prefab.GetEntity().prefabId, prefab);
+                prefabsById.Add((int)prefab.GetEntity().prefabId, prefab);
             }
 
             tilesById = new Dictionary<int, Tile>();
