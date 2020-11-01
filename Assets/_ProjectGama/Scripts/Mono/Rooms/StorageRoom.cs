@@ -1,0 +1,36 @@
+﻿using System.Linq;
+using Assets._ProjectGama.Scripts.Mono.Entities;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Util;
+using Newtonsoft.Json;
+using UnityEngine;
+
+namespace Assets._ProjectGama.Scripts.Mono.Rooms
+{
+    //TODO when deleted, remove resources as well
+
+    [JsonObject(MemberSerialization.OptIn)]
+    public class StorageRoom : Room
+    {
+        [JsonProperty] public int lastUsedTile = 0;
+
+        public override RoomType GetRoomType()
+        {
+            return RoomType.Storage;
+        }
+
+        public Vector3 GetNextPositionForDrop(Entity droppedEntity)
+        {
+            return TilemapUtils.TileCenter(tiles[lastUsedTile], Gamesystem.Instance.StructuresTilemap);
+        }
+
+        public StorageBox GetBoxForDrop(BoxType typ)
+        {
+            var structures = this.GetStructuresInRoom();
+
+            var box = structures.OfType<StorageBox>().Where(b => b.GetStorageBoxType() == typ).FirstOrDefault(s => s.IsFree());
+
+            return box;
+        }
+    }
+}

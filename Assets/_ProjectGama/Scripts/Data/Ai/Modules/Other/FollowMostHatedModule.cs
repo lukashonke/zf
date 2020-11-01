@@ -1,0 +1,50 @@
+﻿using System;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using UnityEngine;
+using Random = UnityEngine.Random;
+
+namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
+{
+    /// <summary>
+    /// follow most hated enemy
+    /// </summary>
+    public class FollowMostHatedModule : AiModule
+    {
+        public bool setAsAttackTarget = true;
+
+        public FollowMostHatedModule(float updateInterval) : base(updateInterval)
+        {
+        }
+
+        public override void OnStart(Character character, BaseAi characterAi)
+        {
+        }
+
+        public override void OnUpdate(Character character, BaseAi characterAi)
+        {
+            var hated = characterAi.GetMostHatedEntity().Key;
+            if (hated != null)
+            {
+                Func<Vector3> pos = () => hated.GetBoundsPosition(character.GetPosition(), true);
+                character.SetMoveTarget(pos, false, Random.Range(0, 1f));
+
+                if (setAsAttackTarget)
+                {
+                    character.SetAttackTarget(hated);
+                }
+            }
+            else // reset - nothing to hate
+            {
+                if (!character.wandering && !character.followingNoise && !character.isRandomRageMoving)
+                {
+                    character.SetMoveTarget(null);
+                }
+
+                if (setAsAttackTarget)
+                {
+                    character.SetAttackTarget(null);
+                }
+            }
+        }
+    }
+}

@@ -1,5 +1,5 @@
 ﻿using System.Collections.Generic;
-using Assets.Scenes.Scripts.Mono;
+using Assets._ProjectGama.Scripts.Mono;
 using UnityEngine;
 
 namespace FoW

@@ -1,0 +1,131 @@
+﻿using System;
+using UnityEngine;
+
+namespace Assets._ProjectGama.Scripts.Mono
+{
+    /// <summary>
+    /// Healthbar of entity
+    /// TODO replace with generic StatusBar
+    /// </summary>
+    public class Healthbar : MonoBehaviour
+    {
+        public int maxHealth;
+        public int curHealth;
+
+        private GameObject healthbarSprite;
+        private GameObject healthGo;
+
+        private bool healthbarSpriteVisible;
+
+        // how much HP to show hp bar (percent to max hp)
+        public float displayThresholdPercent = 0.99f;
+        public bool forceDraw = false;
+
+        private float offsetY;
+        private float offsetX;
+
+        // Use this for initialization
+        void Awake () 
+        {
+            var hbs = this.gameObject.GetChildrenWithName("Healthbar");
+
+            if (hbs.Length > 0)
+            {
+                healthbarSprite = hbs[0].gameObject;
+
+                foreach (Transform t in healthbarSprite.transform)
+                {
+                    if (t.gameObject.name == "Health")
+                    {
+                        healthGo = t.gameObject;
+                    }
+                }
+
+                healthbarSprite.SetActive(false);
+                healthbarSpriteVisible = false;
+
+                healthbarSprite.transform.parent = this.gameObject.transform.parent;
+
+                healthbarSprite.transform.rotation = Quaternion.identity;
+
+                offsetX = -healthbarSprite.transform.localScale.x;
+                offsetY = Math.Abs((healthbarSprite.transform.position - this.gameObject.transform.position).magnitude);
+            }
+        }
+   
+        void Update ()
+        {
+            //SetHp(curHealth); // TODO delete this
+        }
+
+        void LateUpdate()
+        {
+            if (healthbarSpriteVisible)
+            {
+                this.healthbarSprite.transform.position =
+                    this.gameObject.transform.position + new Vector3(offsetX, offsetY, 0);
+            }
+        }
+
+        public void SetMaxHp(int hp)
+        {
+            this.maxHealth = hp;
+            Recalculate();
+        }
+
+        public void SetHp(int hp)
+        {
+            this.curHealth = hp;
+            //LimitCurrentHealth();
+            Recalculate();
+        }
+
+        void Recalculate()
+        {
+            if (healthbarSprite == null) return;
+
+            if (!forceDraw && (curHealth == maxHealth || curHealth <= 0))
+            {
+                // full hp or no hp = invisible healthbar
+                if (healthbarSpriteVisible)
+                {
+                    healthbarSprite.SetActive(false);
+                    healthbarSpriteVisible = false;
+                }
+                return;
+            }
+
+            var hpPercent = curHealth / (float)maxHealth;
+
+            if (hpPercent <= displayThresholdPercent || forceDraw)
+            {
+                if (!healthbarSpriteVisible)
+                {
+                    healthbarSpriteVisible = true;
+                    healthbarSprite.SetActive(true);
+                }
+
+                var scale = (curHealth / (float) maxHealth) * 1f;
+
+                healthGo.transform.localScale = new Vector3(scale, 1, 1);
+            }
+            else
+            {
+                healthbarSprite.SetActive(false);
+                healthbarSpriteVisible = false;
+            }
+        }
+   
+        public void LimitCurrentHealth() 
+        {
+            if (curHealth < 0)
+                curHealth = 0;
+       
+            if (curHealth > maxHealth)
+                curHealth = maxHealth;
+       
+            if(maxHealth < 1)
+                maxHealth = 1;
+        }
+    }
+}

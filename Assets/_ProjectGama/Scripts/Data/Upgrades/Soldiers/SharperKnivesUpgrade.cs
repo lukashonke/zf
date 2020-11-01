@@ -1,0 +1,41 @@
+﻿using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets.Scenes.Scripts.Common;
+
+namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
+{
+    public class SharperKnivesUpgrade : Upgrade
+    {
+        public override string GetName()
+        {
+            return "SharperKnivesUpgrade";
+        }
+
+        public override string GetDescription()
+        {
+            return "TODO";
+        }
+
+        public override void Apply(Character ch)
+        {
+            var soldier = (Soldier) ch;
+
+            soldier.meleeDamage = 20; // store previous val
+        }
+
+        public override void Revert(Character ch)
+        {
+            
+        }
+
+        public override Upgrade Clone()
+        {
+            return new SharperKnivesUpgrade();
+        }
+
+        public override ItemCost[] GetResourceCost()
+        {
+            return new ItemCost[] { new ItemCost(GameResource.Money, 500), };
+        }
+    }
+}

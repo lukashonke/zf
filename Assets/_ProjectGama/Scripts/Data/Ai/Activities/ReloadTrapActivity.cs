@@ -1,0 +1,334 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using Assets._ProjectGama.Scripts.Mono;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
+using Assets._ProjectGama.Scripts.Util;
+using Newtonsoft.Json;
+using Pathfinding;
+using UnityEngine;
+
+namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
+{
+    /// <summary>
+    /// Go and reload trap(s)
+    /// </summary>
+    [JsonObject(MemberSerialization.OptIn)]
+    public class ReloadTrapActivity : Activity
+    {
+        [JsonProperty] public List<long> assignedTrapIds;
+        public List<Trap> assignedTraps;
+
+        private bool isLookingForTrap = false;
+        private bool isReloading = false;
+
+        public ReloadTrapActivity(Trap t)
+        {
+            this.assignedTraps = new List<Trap>();
+            if (t != null && t.isAlive)
+            {
+                this.assignedTraps.Add(t);
+            }
+        }
+
+        public bool AddTrap(Trap t, Character character)
+        {
+            var worker = (Worker) character;
+
+            if (t != null && t.isAlive)
+            {
+                if (!assignedTraps.Contains(t))
+                {
+                    assignedTraps.Add(t);
+                }
+
+                return true;
+            }
+
+            return false;
+        }
+
+        public override bool OnStart(Character character)
+        {
+            if (assignedTraps != null)
+            {
+                foreach (Trap trap in assignedTraps)
+                {
+                    trap.assignedWorkers.Add(character);
+                }
+            }
+
+            return true;
+        }
+
+        public override void OnRelease(Character character)
+        {
+            if (assignedTraps != null)
+            {
+                foreach (Trap trap in assignedTraps)
+                {
+                    trap.assignedWorkers.Remove(character);
+                }
+
+                assignedTraps = null;
+            }
+        }
+
+        public override bool CanTerminate(Character character)
+        {
+            if (assignedTraps == null) return true;
+
+            return false;
+        }
+
+        public override bool CanUpdate(Character character)
+        {
+            return character.attackTarget == null;
+        }
+
+        private Trap currentLoadingTrap;
+        private List<Trap> roundLoadedTraps = new List<Trap>();
+
+        private void FindTrap(Worker worker)
+        {
+            if (isLookingForTrap) return;
+
+            isLookingForTrap = true;
+
+            worker.StartCoroutine(FindTrapCoroutine(worker));
+        }
+
+        private IEnumerator FindTrapCoroutine(Worker worker)
+        {
+            var availableTraps = GameobjectHolder.Instance.traps;
+
+            Trap foundTrap = null;
+
+            var traps = availableTraps.Where(t => t.isAlive && t.assignedWorkers.Count == 0).GroupBy(t => t.assignedWorkers.Count).ToList();
+
+            var position = worker.GetPosition();
+
+            foreach (var groupedTraps in traps.OrderBy(t => t.Key))
+            {
+                var possibleTraps = groupedTraps.Select(t => new
+                {
+                    Trap = t,
+                    Path = t.GetWorkerAccessPointWorldPos()
+                }).Where(t => t.Path.HasValue).Where(t => Utils.PathExists(position, t.Path.Value)).ToArray();
+
+                if (possibleTraps.Length == 0)
+                {
+                    continue;
+                }
+
+                Vector3[] possibleTrapPositions = possibleTraps.Select(pt => pt.Path.Value).ToArray();
+
+                // create path
+                var mp = MultiTargetPath.Construct(position, possibleTrapPositions, null, null);
+
+                mp.pathsForAll = true;
+
+                Utils.CopySeekerSettingsToPath(worker, mp);
+
+                AstarPath.StartPath(mp);
+                yield return worker.StartCoroutine(mp.WaitForPath());
+
+                var closestPathIndex = mp.chosenTarget;
+
+                if (closestPathIndex > -1)
+                {
+                    var selectedTrap = possibleTraps[closestPathIndex].Trap;
+                    foundTrap = selectedTrap;
+                    break;
+                }
+            }
+
+            if (foundTrap != null)
+            {
+                assignedTraps.Add(foundTrap);
+                foundTrap.assignedWorkers.Add(worker);
+            }
+
+            isLookingForTrap = false;
+        }
+
+        private bool HasAnyTrap(Character character)
+        {
+            return assignedTraps.Any();
+        }
+
+        public override int Update(Character character)
+        {
+            if (isReloading)
+            {
+                return SUCCESS;
+            }
+
+            var worker = (Worker) character;
+            if (!HasAnyTrap(worker))
+            {
+                FindTrap(worker);
+                return SUCCESS;
+            }
+
+            if (currentLoadingTrap != null && !currentLoadingTrap.isAlive)
+            {
+                currentLoadingTrap.assignedWorkers.Remove(character);
+                currentLoadingTrap = null;
+            }
+
+            if (assignedTraps.Any(t => t == null))
+            {
+                this.assignedTraps = this.assignedTraps.Where(t => t != null).ToList();
+            }
+
+            // remove dead traps
+            foreach (Trap trap in this.assignedTraps.Where(t => !t.isAlive).ToArray())
+            {
+                trap.assignedWorkers.Remove(character);
+                this.assignedTraps.Remove(trap);
+            }
+
+            // check if no trap needs loading - wait for next update
+            if (this.assignedTraps.Where(t => t.isAlive).All(t => !t.CanReload()))
+            {
+                var closest = this.assignedTraps.Where(t => t.isAlive)
+                    .Select(t => new { trap = t, pos = t.GetWorkerAccessPointWorldPos() })
+                    .Where(t => t.pos.HasValue)
+                    .Where(t => Utils.PathExists(worker.GetPosition(), t.pos.Value))
+                    .OrderBy(t => Utils.Dist2(worker.GetPosition(), t.pos.Value))
+                    .ToArray();
+
+                if (closest.Any())
+                {
+                    var closestTrap = closest.First();
+
+                    worker.SetMoveTarget(() => closestTrap.pos.Value, false, null, () => PathNotAccessibleAction(character), true, false, false, () => new IdleRotationTarget()
+                    {
+                        target = closestTrap.trap?.GetPosition(),
+                        resetOnceRotated = false
+                    });
+                }
+
+                currentLoadingTrap = null;
+                return SUCCESS;
+            }
+
+            if (currentLoadingTrap == null)
+            {
+                currentLoadingTrap = this.assignedTraps.Where(t => t.isAlive && t.CanReload()).Where(t => !roundLoadedTraps.Contains(t)).OrderBy(t => Utils.Dist2(t.GetPosition(), worker.GetPosition()))
+                    .FirstOrDefault();
+
+                if (currentLoadingTrap == null)
+                {
+                    if (!roundLoadedTraps.Any()) // zadny pasti k nabiti - prerusit aktivitu
+                    {
+                        return TERMINATE;
+                    }
+                    else
+                    {
+                        roundLoadedTraps.Clear();
+                        return 0; // restart immediatelly
+                    }
+                }
+                else
+                {
+                    roundLoadedTraps.Add(currentLoadingTrap);   
+                }
+            }
+
+            if (Utils.Dist1(worker.GetPosition(), currentLoadingTrap.GetBoundsPosition(worker.GetPosition())) < worker.workDistance)
+            {
+                if (currentLoadingTrap.CanReload())
+                {
+                    worker.StartCoroutine(Reload(worker, currentLoadingTrap));
+                }
+            }
+            else // go closer
+            {
+                if (!character.HasMoveTarget())
+                {
+                    var pos = currentLoadingTrap.GetWorkerAccessPointWorldPos();
+
+                    if (pos.HasValue && Utils.PathExists(worker.GetPosition(), pos.Value))
+                    {
+                        worker.SetMoveTarget(() => pos.Value, false, null, () => PathNotAccessibleAction(character), true, false, false, () => new IdleRotationTarget()
+                        {
+                            target = currentLoadingTrap?.GetPosition(),
+                            resetOnceRotated = false
+                        });
+
+                        return 1000; // next update in 1 sec
+                    }
+                    else
+                    {
+                        Debug.LogWarning("no access point to assigned trap. Refresh");
+                        
+                        return TERMINATE;
+                    }
+                }
+            }
+
+            return SUCCESS;
+        }
+
+        private void PathNotAccessibleAction(Character character)
+        {
+            this.Terminate();
+        }
+
+        public override void SaveReferences(Character owner)
+        {
+            if (assignedTraps != null)
+            {
+                assignedTrapIds = assignedTraps.Select(t => t.GetSavedEntityId()).ToList();
+            }
+        }
+
+        public override void RestoreReferences(Character owner)
+        {
+            if (assignedTrapIds != null)
+            {
+                assignedTraps = assignedTrapIds.Select(id => (Trap) Gamesystem.Instance.GetEntityById(id)).ToList();
+            }
+        }
+
+        public override ActivityType GetActivityType()
+        {
+            return ActivityType.Work;
+        }
+
+        private IEnumerator Reload(Worker worker, Trap trap)
+        {
+            isReloading = true;
+
+            Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "reloading", 1f);
+
+            trap.StartReloading(trap.reloadTrapSpeed * worker.reloadTrapSpeedMul);
+
+            yield return new WaitForSeconds(trap.reloadTrapSpeed * worker.reloadTrapSpeedMul);
+
+            if (CanUpdate(worker) && !CanTerminate(worker))
+            {
+                if (Utils.Dist1(worker.GetPosition(), trap.GetBoundsPosition(worker.GetPosition())) < worker.workDistance)
+                {
+                    trap.StopReloading();
+                    trap.Reload(true);
+                }
+                else
+                {
+                    trap.StopReloading();
+                }
+            }
+            else
+            {
+                trap.StopReloading();
+            }
+
+            this.currentLoadingTrap = null;
+
+            isReloading = false;
+        }
+    }
+}

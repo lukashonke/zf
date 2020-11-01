@@ -33,9 +33,9 @@ MonoBehaviour:
     - Assembly-CSharp
     - AstarPathfindingProject
     - AstarPathfindingProjectEditor
+    - AH_AssemblyDefinition
     - PsdPlugin
     - PackageToolsEditor
-    - AH_AssemblyDefinition
     - Heureka_GlobalAssemblyDefinition
     showAdvancedSettings: 1
   addMgrToSceneAutomatically: 0

@@ -1,0 +1,59 @@
+﻿using System.Collections.Generic;
+using System.Linq;
+using Assets._ProjectGama.Scripts.Extensions;
+using Newtonsoft.Json;
+using UnityEngine;
+using Random = UnityEngine.Random;
+
+namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
+{
+    [JsonObject(MemberSerialization.OptIn)]
+    public class Tree : NaturalObject
+    {
+        protected SpriteRenderer sr;
+
+        /// <summary>
+        /// how much noise emited when someone cuts this tree to harvest it
+        /// </summary>
+        [JsonProperty] public int harvestSoundEmited = 90;
+
+        public Sprite[] sprites;
+
+        [JsonProperty] public int spriteIndex = 0;
+
+        public override void Awake()
+        {
+            base.Awake();
+
+            if (sprites.Any())
+            {
+                sr = GetComponent<SpriteRenderer>();
+                var random = Random.Range(0, sprites.Length - 1);
+                sr.sprite = sprites[random];
+                this.spriteIndex = random;
+            }
+
+            triggerCollider = GetComponents<Collider2D>().SingleOrDefault(t => !t.isTrigger);
+        }
+
+        public override void OnDie(Entity killer)
+        {
+            base.OnDie(killer);
+
+            Destroy(this.gameObject);
+        }
+
+        public override List<Entity> DropOnKill()
+        {
+            List<Entity> res = new List<Entity>();
+            const int droppedWood = 5;
+            for (int i = 0; i < droppedWood; i++)
+            {
+                res.Add(Instantiate(Gamesystem.Instance.woodResource, this.GetPosition(), Quaternion.identity)
+                    ?.gameObject?.GetEntity());
+            }
+
+            return res;
+        }
+    }
+}

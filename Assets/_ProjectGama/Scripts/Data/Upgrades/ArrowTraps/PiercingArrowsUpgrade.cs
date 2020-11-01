@@ -1,0 +1,46 @@
+﻿using System;
+using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
+using Assets.Scenes.Scripts.Common;
+
+namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTraps
+{
+    [Obsolete]
+    public class PiercingArrowsUpgrade : Upgrade
+    {
+        public override string GetName()
+        {
+            return "Arrow penetrate multiple targets";
+        }
+
+        public override string GetDescription()
+        {
+            return "TODO";
+        }
+
+        public override void Apply(Character ch)
+        {
+            var trap = (ArrowTrap) ch;
+
+            trap.arrowPierceChance = 500;
+            trap.arrowPierceMaxCount = 2;
+            trap.arrowPierceChanceDecreaseWhenPenetrated = 0;
+        }
+
+        public override void Revert(Character ch)
+        {
+            
+        }
+
+        public override Upgrade Clone()
+        {
+            return new PiercingArrowsUpgrade();
+        }
+
+        public override ItemCost[] GetResourceCost()
+        {
+            return new ItemCost[] { new ItemCost(GameResource.Money, 2000), };
+        }
+    }
+}

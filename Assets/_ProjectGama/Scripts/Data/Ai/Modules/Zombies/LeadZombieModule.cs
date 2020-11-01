@@ -1,0 +1,71 @@
+﻿using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono;
+using Assets._ProjectGama.Scripts.Mono.Entities;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Util;
+using UnityEngine;
+
+namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
+{
+    /// <summary>
+    /// used by zombie leaders. This zombie can order other zombies to attack something.
+    /// </summary>
+    public class LeadZombieModule : AiModule
+    {
+        private Entity selectedTarget;
+
+        public LeadZombieModule(float updateInterval) : base(updateInterval)
+        {
+        }
+
+        public override void OnStart(Character character, BaseAi characterAi)
+        {
+        }
+
+        public override void OnUpdate(Character character, BaseAi characterAi)
+        {
+            var zombie = (Zombie) character;
+
+            if (!zombie.isZombieLeader) return;
+
+            if (selectedTarget == null || !selectedTarget.isAlive)
+            {
+                //TODO this is cheating - leader must see them, not pick up randomly
+                selectedTarget = Gamesystem.Instance.GameobjectHolder.GetRandomPlayer();
+            }
+
+            const int aggressionToAdd = 25;
+
+            if (selectedTarget != null)
+            {
+                character.AddAggression(selectedTarget, aggressionToAdd, aggressionToAdd, aggressionToAdd);
+
+                var collliders = Physics2D.OverlapCircleAll(character.GetPosition(), zombie.zombieLeadRange);
+
+                foreach (Collider2D colllider in collliders)
+                {
+                    if (colllider.gameObject == null) continue;
+
+                    Entity targetEntity = colllider.gameObject.GetEntity();
+
+                    if (targetEntity == null || targetEntity == character || !targetEntity.isAlive || !targetEntity.IsFriendly(character) || !(targetEntity is Zombie))
+                    {
+                        continue;
+                    }
+
+                    if (!Utils.CanSee(targetEntity.GetPosition(), character.GetPosition()))
+                    {
+                        continue;
+                    }
+
+                    var targetZombie = (Zombie) targetEntity;
+
+                    if (targetZombie.AddAggression(selectedTarget, aggressionToAdd, aggressionToAdd, aggressionToAdd) == 1)
+                    {
+                        targetZombie.Message("uaauuu", 1f);
+                    }
+                }
+            }
+        }
+    }
+}

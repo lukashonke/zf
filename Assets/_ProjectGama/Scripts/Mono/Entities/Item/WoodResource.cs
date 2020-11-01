@@ -1,0 +1,14 @@
+﻿using Assets.Scenes.Scripts.Common;
+using Newtonsoft.Json;
+
+namespace Assets._ProjectGama.Scripts.Mono.Entities.Item
+{
+    [JsonObject(MemberSerialization.OptIn)]
+    public class WoodResource : Resource
+    {
+        public override GameResource GetResourceType()
+        {
+            return GameResource.Wood;
+        }
+    }
+}

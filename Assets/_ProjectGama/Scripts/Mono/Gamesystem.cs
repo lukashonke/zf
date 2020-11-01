@@ -1,0 +1,531 @@
+﻿using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using Assets._ProjectGama.Scripts.Data.Ai.Orchestrator;
+using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono.Entities;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Mono.Movement.ZP;
+using Assets._ProjectGama.Scripts.Mono.Rooms;
+using Assets._ProjectGama.Scripts.Mono.Scenarios;
+using Assets._ProjectGama.Scripts.Util;
+using Assets.Scenes.Scripts.Common;
+using FoW;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using UnityEngine.Tilemaps;
+using UnityEngine.UI;
+using Object = UnityEngine.Object;
+
+namespace Assets._ProjectGama.Scripts.Mono
+{
+    /// <summary>
+    /// links all game modules together. Contains references to other managers.
+    /// contains prefab references
+    /// handles registration of new gameobjects
+    /// </summary>
+    public class Gamesystem : MonoBehaviour
+    {
+        public static Gamesystem Instance;
+
+        public IScenario currentScenario;
+
+        public GameObject commandMenu;
+
+        public GameObject trapTriggersParent;
+
+        // prefabs
+        public GameObject woodenWallPrefab;
+        public GameObject woodenDoor;
+        public GameObject treePrefab;
+        public GameObject lampPrefab;
+
+        public GameObject arrowTrapPrefab;
+        public GameObject spreadArrowTrap;
+        public GameObject mudTrap;
+        public GameObject wallSpikesTrap;
+        public GameObject pushTrap;
+        public GameObject zombieSpawnerPrefab;
+
+        public GameObject zombiePrefab;
+        public GameObject soldierPrefab;
+        public GameObject soldierSmgPrefab;
+        public GameObject soldierRiflePrefab;
+        public GameObject soldierCrossbowPrefab;
+        public GameObject workerPrefab;
+        public GameObject zombieBaitPrefab;
+        public GameObject infectedPrefab;
+        public GameObject infectedRunnerPrefab;
+        public GameObject infectedArmoredPrefab;
+        public GameObject possessedPrefab;
+        public GameObject shootingTargetPrefab;
+        public GameObject ammoBox;
+        public GameObject storageBox;
+        public GameObject largeStorageBox;
+        public GameObject largeWoodStorageBox;
+        public GameObject largeCorpseStorageBox;
+        public GameObject cctv;
+
+        public GameObject woodResource;
+
+        public GameObject blockedPathPrefab;
+
+        public GameObject baracksRoomPrefab;
+        public GameObject zombieStorageRoomPrefab;
+        public GameObject resourceStorageRoomPrefab;
+
+        private GameObject[] allPrefabs;
+        public GameObject[] bloodPrefabs;
+
+        public GameObject roomPlaceholder;
+        public GameObject roomDeletePlaceholder;
+
+        public GameObject lineDefault;
+
+        public Tile grassTile;
+        public Tile defaultRoomFloorTile;
+        public Tile woodenFloorTile;
+        public Tile sandPathFloorTile;
+        public Tile stonePathFloorTile;
+        public Tile concreteFloorTile;
+
+        public Material spriteMaterial;
+        public Material selectedMaterial;
+        public Material unbuildableMaterial;
+        public Material hoverSelectedMaterial;
+        public Material deadMaterial;
+        public Material lineMaterial;
+
+        public GameObject trapTrigger;
+        public GameObject trapTriggerChild;
+        public GameObject trapTriggerCollider;
+
+        // other
+        public GamespaceCanvas GamespaceCanvas;
+        public ContextMenuManager ContextMenuManager;
+        public GameobjectSelector GameobjectSelector;
+        public MapEditor MapEditor;
+        public Gamestatus Status;
+        public Gamesaver Gamesaver;
+        public ActivityOrchestrator ActivityOrchestrator;
+        public FogOfWarTeam FogOfWar;
+        public DayNightManager DayNightManager;
+        public HoverSelectorManager HoverSelectorManager;
+        public GameobjectHolder GameobjectHolder;
+
+        public Grid Grid;
+        //public Tilemap TrapsTilemap; // tiles on top of structures - no colliders
+        public Tilemap StructuresTilemap; // structures that cannot be walked on - eg. walls
+        public Tilemap GroundTilemap; // walkable (grass, path, etc.)
+        public Tilemap TerrainTilemap; // terrain elements that cannot be walked on - eg. rocks, tree
+        public Tilemap CustomFloorsTilemap;
+
+        public GridInformation GridInformation;
+
+        public ZombieTraversalProvider ZombieTraversalProvider;
+        public SoldierTraversalProvider SoldierTraversalProvider;
+
+        private Dictionary<Vector3Int, BlockedPath> pathBlockedPrefabs = new Dictionary<Vector3Int, BlockedPath>();
+
+        public Dropdown gameactionDropdown;
+
+        private bool initialEntitiesRegistered = false;
+
+        public void OnEnable()
+        {
+            Instance = this;
+
+            ZombieTraversalProvider = new ZombieTraversalProvider();
+            SoldierTraversalProvider = new SoldierTraversalProvider();
+
+            GamespaceCanvas = GameObject.Find("GamespaceCanvas").GetComponent<GamespaceCanvas>();
+            ContextMenuManager = GameObject.Find("ContextMenuManager").GetComponent<ContextMenuManager>();
+            GameobjectSelector = GameObject.Find("GameobjectSelector").GetComponent<GameobjectSelector>();
+            MapEditor = GameObject.Find("MapEditor").GetComponent<MapEditor>();
+            Status = GameObject.Find("Gamestatus").GetComponent<Gamestatus>();
+            Gamesaver = GameObject.Find("Gamesaver").GetComponent<Gamesaver>();
+            ActivityOrchestrator = GameObject.Find("ActivityOrchestrator").GetComponent<ActivityOrchestrator>();
+            FogOfWar = GameObject.Find("FogOfWar").GetComponent<FogOfWarTeam>();
+            DayNightManager = GameObject.Find("DayNightManager").GetComponent<DayNightManager>();
+            HoverSelectorManager = GameObject.Find("HoverSelectorManager").GetComponent<HoverSelectorManager>();
+            GameobjectHolder = GameObject.Find("GameobjectHolder").GetComponent<GameobjectHolder>();
+
+            Grid = GameObject.Find("Grid").GetComponent<Grid>();
+            StructuresTilemap = GameObject.Find("Structures").GetComponent<Tilemap>();
+            //TrapsTilemap = GameObject.Find("Traps").GetComponent<Tilemap>();
+            GroundTilemap = GameObject.Find("Ground").GetComponent<Tilemap>();
+            TerrainTilemap = GameObject.Find("Terrain").GetComponent<Tilemap>();
+            CustomFloorsTilemap = GameObject.Find("CustomFloors").GetComponent<Tilemap>();
+            GridInformation = GameObject.Find("Grid").GetComponent<GridInformation>();
+
+            SceneManager.sceneLoaded += SceneManagerOnsceneLoaded;
+
+            //TODO replace with a more robust solution
+            allPrefabs = new GameObject[]
+            {
+                woodenWallPrefab, arrowTrapPrefab, zombieSpawnerPrefab, 
+                zombiePrefab, soldierPrefab, workerPrefab, 
+                zombieBaitPrefab, possessedPrefab, woodenDoor, treePrefab, lampPrefab,
+                shootingTargetPrefab, ammoBox, infectedPrefab, infectedRunnerPrefab, infectedArmoredPrefab, storageBox, largeStorageBox, largeWoodStorageBox, largeCorpseStorageBox,
+                woodResource, cctv, blockedPathPrefab, spreadArrowTrap, mudTrap, wallSpikesTrap, pushTrap
+            };
+
+            prefabsById = new Dictionary<int, GameObject>();
+
+            foreach (GameObject prefab in allPrefabs)
+            {
+                if (prefab.GetEntity() == null)
+                {
+                    Debug.LogWarning($"prefab {prefab} has null entity");
+                    continue;
+                }
+
+                prefabsById.Add(prefab.GetEntity().prefabId, prefab);
+            }
+
+            tilesById = new Dictionary<int, Tile>();
+            tilesById.Add((int)TileIds.Grass, grassTile);
+            tilesById.Add((int)TileIds.DefaultRoomTile, defaultRoomFloorTile);
+            tilesById.Add((int)TileIds.WoodenFloor, woodenFloorTile);
+            tilesById.Add((int)TileIds.SandPathFloor, sandPathFloorTile);
+            tilesById.Add((int)TileIds.StonePathFloor, stonePathFloorTile);
+            tilesById.Add((int)TileIds.ConcreteFloor, concreteFloorTile);
+        }
+
+        private Dictionary<int, GameObject> prefabsById;
+        public GameObject GetPrefabById(int id)
+        {
+            prefabsById.TryGetValue(id, out var prefab);
+            return prefab;
+        }
+
+        private Dictionary<int, Tile> tilesById;
+        public Tile GetTileById(int id)
+        {
+            tilesById.TryGetValue(id, out var tile);
+            return tile;
+        }
+
+        public int GetTileId(Tile tile)
+        {
+            return tilesById.First(t => t.Value == tile).Key;
+        }
+
+        public bool MouseOverUi()
+        {
+            if (ContextMenuManager.menuShown)
+            {
+                if (ContextMenuManager.mouseInsideUi)
+                {
+                    return true;
+                }
+            }
+
+            /*if (EventSystem.current.currentSelectedGameObject != null)
+            {
+                return true;
+            }*/
+
+            if (EventSystem.current?.IsPointerOverGameObject() ?? false)
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        public void Start()
+        {
+            // when started from editor, there might be some objects that weren't registered before
+            if (!initialEntitiesRegistered)
+            {
+                foreach (var entity in GameobjectHolder.players)
+                    RegisterObject(entity.gameObject, null, null);
+
+                foreach (var entity in GameobjectHolder.zombies)
+                    RegisterObject(entity.gameObject, null, null);
+
+                foreach (var entity in GameobjectHolder.genericObjects.SelectMany(s => s.Value))
+                    RegisterObject(entity.gameObject, null, null);
+
+                foreach (var entity in GameobjectHolder.traps)
+                    RegisterObject(entity.gameObject, null, null);
+
+                foreach (var entity in GameobjectHolder.structures.SelectMany(s => s.Value))
+                    RegisterObject(entity.gameObject, null, null);
+
+                initialEntitiesRegistered = true;
+            }
+        }
+
+        public void GameAction(int index)
+        {
+            switch (index)
+            {
+                case 1:
+                    ResetScene(null);
+                    break;
+                case 2:
+                    break;
+                case 3:
+                    Gamesaver.Save("default");
+                    break;
+                case 4:
+
+                    //ResetScene(() => Gamesaver.Load("default")); // TODO reset
+                    Gamesaver.Load("default"); // todo replace this with above
+
+                    break;
+                case 5:
+                    //MapEditor.DeleteAllTiles();
+                    //TODO replace with delete all structures?
+
+                    break;
+                case 6:
+                    Gamesystem.Instance.Status.AddResource(10000, GameResource.Money, true);
+
+                    break;
+            }
+
+            gameactionDropdown.value = 0;
+        }
+
+        private System.Action callOnSceneLoaded;
+        public void ResetScene(System.Action callOnSceneLoaded)
+        {
+            this.callOnSceneLoaded = callOnSceneLoaded;
+
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name, LoadSceneMode.Single);
+        }
+
+        private void SceneManagerOnsceneLoaded(Scene arg0, LoadSceneMode arg1)
+        {
+            if (this.callOnSceneLoaded != null)
+            {
+                this.callOnSceneLoaded();
+                this.callOnSceneLoaded = null;
+            }
+        }
+
+        private static long lastEntityId = 0;
+        public static long GetNextEntityId()
+        {
+            Interlocked.Increment(ref lastEntityId);
+            return lastEntityId;
+        }
+
+        public static GameObject CreateObject(GameObject prefab, Vector3 position, Quaternion rotation, bool register, long? entityId=null)
+        {
+            var go = Instantiate(prefab, position, rotation);
+
+            if (register)
+            {
+                RegisterObject(go, prefab, entityId);
+            }
+
+            return go;
+        }
+
+        public static GameObject CreateObject(GameObject prefab, Vector3 position, bool register, long? entityId=null)
+        {
+            var go = Instantiate(prefab, position, Quaternion.identity);
+
+            if (register)
+            {
+                RegisterObject(go, prefab, entityId);
+            }
+
+            return go;
+        }
+
+        public static GameObject CreateObject(GameObject prefab, bool register, long? entityId=null)
+        {
+            var go = Instantiate(prefab);
+
+            if (register)
+            {
+                RegisterObject(go, prefab, entityId);
+            }
+
+            return go;
+        }
+
+        private static void RegisterObject(GameObject go, GameObject prefab, long? entityId)
+        {
+            if (prefab != null)
+            { // TODO delete
+                var preEntity = prefab.GetEntity();
+            }
+
+            var entity = go.GetEntity();
+            if (entity != null)
+            {
+                if (entity.CanRegisterObject())
+                {
+                    if (entityId.HasValue)
+                    {
+                        entity.SetSavedEntityId(entityId.Value);
+                    }
+                    else
+                    {
+                        entity.SetSavedEntityId(GetNextEntityId());
+                    }
+
+                    if (lastEntityId < entity.GetSavedEntityId())
+                    {
+                        lastEntityId = entity.GetSavedEntityId();
+                    }
+
+                    Instance.GameobjectHolder.references.Add(entity.GetSavedEntityId(), entity);
+                }
+            }
+        }
+
+        public Entity GetEntityById(long entityId)
+        {
+            var retValue = GameobjectHolder.references[entityId];
+            if (retValue == null)
+            {
+                return null;
+            }
+
+            return retValue;
+        }
+
+        public Room GetRoomAtTile(Vector3Int tile)
+        {
+            return GridInformation.GetPositionProperty(tile, "Room", (Object) null) as Room;
+        }
+
+        public void ClaimRoomTiles(Room room, Vector3Int[] tiles)
+        {
+            foreach (Vector3Int tile in tiles)
+            {
+                GridInformation.SetPositionProperty(tile, "Room", (Object) room);
+                CustomFloorsTilemap.SetTile(tile, defaultRoomFloorTile);
+            }
+
+            GameobjectHolder.rooms.Add(room);
+        }
+
+        public void AssignRoomEntityId(Room room, long? entityId)
+        {
+            if (entityId.HasValue)
+            {
+                room.SetEntityId(entityId.Value);
+            }
+            else
+            {
+                room.SetEntityId(GetNextEntityId());
+            }
+        }
+
+        //TODO move to room utils
+        public void MergeRoomsOfSameType(List<Room> room, List<Vector3Int> newTiles)
+        {
+            var toKeepRoom = room.First();
+
+            foreach (Room toRemote in room.Skip(1))
+            {
+                toRemote.UnregisterRoom();
+                toKeepRoom.Extend(toRemote.tiles);
+            }
+
+            if (newTiles != null)
+            {
+                toKeepRoom.Extend(newTiles);
+            }
+
+            toKeepRoom.RegisterRoom();
+
+            toKeepRoom.UpdateRoomCenter();
+        }
+
+        public BlockedPath GetPathBlock(Collider2D[] objects)
+        {
+            foreach (var o in objects)
+            {
+                var entity = o.gameObject.GetEntity();
+
+                if (entity is BlockedPath path)
+                {
+                    return path;
+                }
+            }
+
+            return null;
+        }
+
+        public List<Character> CountDeadBodies(Collider2D[] objects, bool uncarried, BlockedPath path)
+        {
+            List<Character> dead = new List<Character>();
+            foreach (var o in objects)
+            {
+                var entity = o.gameObject.GetEntity();
+
+                if (entity != null && entity is Character character)
+                {
+                    if (!character.isAlive && (!uncarried || character.carriedBy == null) && (path == null || character.blockedPathLinkedWithEntityId == 0 || character.blockedPathLinkedWithEntityId == path.GetSavedEntityId()))
+                    {
+                        dead.Add(character);
+                    }
+                }
+            }
+
+            return dead;
+        }
+
+        public void RefreshDeadBodyPile(Vector3 position)
+        {
+            var cellPos = StructuresTilemap.WorldToCell(position);
+            var tilePos = StructuresTilemap.CellToWorld(cellPos);
+
+            Collider2D[] objectsAtTile = Utils.GetObjectsAtSquare(tilePos, 1f, 1f);
+
+            var existingPathblock = GetPathBlock(objectsAtTile);
+            var deadBodies = CountDeadBodies(objectsAtTile, true, existingPathblock);
+
+            if (deadBodies.Any())
+            {
+                if (existingPathblock == null)
+                {
+                    var go = CreateObject(blockedPathPrefab, new Vector3(tilePos.x + .5f, tilePos.y + .5f), Quaternion.identity, true);
+                    ((BlockedPath)go.GetEntity()).SetCorpses(deadBodies);
+                    pathBlockedPrefabs.Add(cellPos, (BlockedPath) go.GetEntity());
+                }
+                else
+                {
+                    existingPathblock.SetCorpses(deadBodies);
+                }
+            }
+            else
+            {
+                if (existingPathblock != null)
+                {
+                    existingPathblock.DeleteMe();
+                    pathBlockedPrefabs.Remove(cellPos);
+                }
+            }
+        }
+
+        public void RemovePathfindingDeadBodyMarks()
+        {
+            foreach (var pair in pathBlockedPrefabs)
+            {
+                if(pair.Value != null)
+                {
+                    pair.Value.DeleteMe();
+                }
+            }
+
+            pathBlockedPrefabs.Clear();
+        }
+
+        public void OnWaveChange(string s)
+        {
+            currentScenario.OnCommand(s);
+        }
+    }
+}

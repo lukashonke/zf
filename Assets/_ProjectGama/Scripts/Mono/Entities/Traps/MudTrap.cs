@@ -1,0 +1,147 @@
+﻿using System;
+using System.Collections.Generic;
+using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Pathfinding;
+using UnityEngine;
+
+namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
+{
+    public class MudTrap : StationaryTrap
+    {
+        public float slowDownMul = 0.25f;
+
+        public List<Entity> affectedList = new List<Entity>();
+
+        public override void Start()
+        {
+            base.Start();
+
+            UpdatePathfindingGraph(GetPathfindingBounds(), false);
+        }
+
+        public override List<Entity> GetAffectedList()
+        {
+            return affectedList;
+        }
+
+        public override void AddAffectd(Entity e)
+        {
+            if(affectedList == null) affectedList = new List<Entity>();
+
+            affectedList.Add(e);
+        }
+
+        public override void RemoveAffected(Entity e)
+        {
+            if (affectedList == null) return;
+
+            affectedList.Remove(e);
+        }
+
+        public override void ApplyAffectedBonuses(Entity e, bool val)
+        {
+            var collisionChar = (Character)e;
+
+            if (val)
+            {
+                if (!collisionChar.movementSpeedMultipliers.ContainsKey(GetSavedEntityId()))
+                {
+                    collisionChar.movementSpeedMultipliers.Add(GetSavedEntityId(), slowDownMul);
+                    collisionChar.currentMovementSpeedMultiplier = Math.Max(0.1f, collisionChar.currentMovementSpeedMultiplier - slowDownMul); // apply new multiplier
+                }
+                else
+                {
+                    var existing = collisionChar.movementSpeedMultipliers[GetSavedEntityId()];
+                    collisionChar.currentMovementSpeedMultiplier = Math.Min(1f, collisionChar.currentMovementSpeedMultiplier + existing); // remove existing multiplier
+
+                    collisionChar.movementSpeedMultipliers[GetSavedEntityId()] = slowDownMul;
+                    collisionChar.currentMovementSpeedMultiplier = Math.Max(0.1f, collisionChar.currentMovementSpeedMultiplier - slowDownMul); // apply new multiplier
+                }
+
+                collisionChar.RecalculateMovementSpeed();
+            }
+            else
+            {
+                if (collisionChar.movementSpeedMultipliers.TryGetValue(GetSavedEntityId(), out var multiplier))
+                {
+                    collisionChar.movementSpeedMultipliers.Remove(GetSavedEntityId());
+                    collisionChar.currentMovementSpeedMultiplier = Math.Min(1f, collisionChar.currentMovementSpeedMultiplier + multiplier);
+                }
+
+                collisionChar.RecalculateMovementSpeed();
+            }
+        }
+
+        public override bool IsStillAffectedByThis(Entity entity)
+        {
+            if(!entity.isAlive)
+            {
+                return false;
+            }
+
+            bool isInside = false;
+
+            if (this.triggerCollider.bounds.Contains(entity.GetPosition()))
+            {
+                isInside = true;
+            }
+            else if (this.triggerCollider.IsTouching(entity.GetPhysicsCollider()))
+            {
+                isInside = true;
+            }
+
+            if (isInside)
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        public override void OnTriggerEnter2D(Collider2D collider)
+        {
+            base.OnTriggerEnter2D(collider);
+
+            var collisionChar = collider.gameObject.GetCharacter();
+            if (collisionChar != null && collisionChar.isAlive)
+            {
+                ApplyAffectedBonuses(collisionChar, true);
+
+                affectedList.Add(collisionChar);
+                StartCheckAffectedValidityCoroutine();
+            }
+        }
+
+        public override void OnTriggerExit2D(Collider2D collision)
+        {
+            base.OnTriggerExit2D(collision);
+
+            var collisionChar = collision.gameObject.GetCharacter();
+            if (collisionChar != null && collisionChar.isAlive)
+            {
+                ApplyAffectedBonuses(collisionChar, false);
+
+                affectedList.Remove(collisionChar);
+            }
+        }
+
+        public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
+        {
+            var update = new GraphUpdateObject(bounds);
+
+            if (!destroying)
+            {
+                update.modifyTag = true;
+                update.setTag = 4;
+            }
+            else
+            {
+                update.modifyTag = true;
+                update.setTag = 0;
+            }
+
+            AstarPath.active.UpdateGraphs(update, Single.MinValue);
+        }
+    }
+}
