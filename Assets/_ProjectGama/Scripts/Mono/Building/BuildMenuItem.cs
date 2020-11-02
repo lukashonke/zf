@@ -15,7 +15,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         public ItemCost[] priceItems;
         public ItemCost[] sellItems;
         public ItemCost[] priceDaily;
-        public BuildAction action;
+        [HideInInspector]public BuildAction action;
         public BuildTool tool;
         public bool canBuildNearZombies;
 
@@ -23,10 +23,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         public Material material;
 
         public string description;
-        public Func<string> descriptionFunc;
+        [HideInInspector]public Func<string> descriptionFunc;
 
         public List<string> additionalDescription;
-        public Func<List<string>> additionalDescriptionFunc;
+        [HideInInspector]public Func<List<string>> additionalDescriptionFunc;
 
         public List<RoomType> requiredRooms;
         public List<Type> requiredStructures;

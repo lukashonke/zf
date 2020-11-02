@@ -16,7 +16,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
     [CreateAssetMenu(fileName = "Build Settings", menuName = "Gama/Configuration/Build Settings")]
     public class BuildingSettings : SerializedScriptableObject
     {
-        [Searchable]
+        [ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "label")]
         public BuildMenuCategory[] Items;
 
         [Button]
