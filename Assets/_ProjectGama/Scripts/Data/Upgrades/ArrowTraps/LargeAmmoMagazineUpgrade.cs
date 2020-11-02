@@ -1,8 +1,8 @@
 ﻿using System;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
-using Assets.Scenes.Scripts.Common;
 
 namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTraps
 {

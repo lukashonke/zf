@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
@@ -9,7 +10,6 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
-using Assets.Scenes.Scripts.Common;
 using Michsky.UI.ModernUIPack;
 using TMPro;
 using UnityEngine;
@@ -1268,20 +1268,19 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 text.buttonText = $"{item.label}";
 
-                if (item.iconPath != null)
+                if (item.icon != null)
                 {
-                    var sprite = Resources.Load<Sprite>(item.iconPath);
+                    var sprite = item.icon;
 
                     itemGo.GetChildrenWithName("Icon").First().GetComponent<Image>().overrideSprite = sprite;
                 }
 
-                if (item.materialPath != null)
+                if (item.material != null)
                 {
-                    var material = Resources.Load<Material>(item.materialPath);
+                    var material = item.material;
 
                     itemGo.GetComponent<Image>().material = material;
                 }
-
 
                 var button = itemGo.GetComponent<Button>();
                 button.onClick.AddListener(() =>
@@ -1577,7 +1576,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     var iconGo = costRow.GetChildrenWithName("Icon").First();
                     var ammountGo = costRow.GetChildrenWithName("Ammount").First();
 
-                    var sprite = Utils.LoadResource<Sprite>(cost.resource.GetResourceIconPath());
+                    var sprite = cost.resource.GetResourceIcon();
                     iconGo.GetComponent<Image>().overrideSprite = sprite;
 
                     costRow.SetActive(true);
@@ -1603,7 +1602,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     var iconGo = costRow.GetChildrenWithName("Icon").First();
                     var ammountGo = costRow.GetChildrenWithName("Ammount").First();
 
-                    var sprite = Utils.LoadResource<Sprite>(cost.resource.GetResourceIconPath());
+                    var sprite = cost.resource.GetResourceIcon();
                     iconGo.GetComponent<Image>().overrideSprite = sprite;
 
                     costRow.SetActive(true);

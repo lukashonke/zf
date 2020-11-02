@@ -190,24 +190,6 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
             }
         }
 
-        public void SetModuleActivated(Character character, Type t, bool activate)
-        {
-            bool any = false;
-            foreach (AiModule module in Modules)
-            {
-                if (module.GetType() == t)
-                {
-                    module.Activate(character, this, activate);
-                    any = true;
-                }
-            }
-
-            if (!any)
-            {
-                Debug.LogWarning("no module found to be activated of type " + t);
-            }
-        }
-
         private IEnumerator UpdateModuleCoroutine(AiModule module, float interval, Character character)
         {
             while (character.isAlive)
@@ -317,7 +299,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
         /// </summary>
         public int AddAggression(Entity target, int points, int firstAdd, int? maxAggro=null)
         {
-            if (target.isPlaceholder) return 0; // no aggro added
+            if (target.isBuildingPlaceholder) return 0; // no aggro added
 
             if (maxAggro.HasValue)
             {

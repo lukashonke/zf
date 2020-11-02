@@ -1,4 +1,4 @@
-﻿namespace Assets.Scenes.Scripts.Common
+﻿namespace Assets._ProjectGama.Scripts.Common
 {
     public enum PrefabIds
     {

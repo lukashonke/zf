@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
@@ -10,7 +11,6 @@ using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
-using Assets.Scenes.Scripts.Common;
 using Newtonsoft.Json;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -179,7 +179,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                             transform.Rotate(0, 0, 90);
                             Refresh();
                         },
-                        IconPath = "Sprites/Icons/RotateLeft"
+                        Icon = Gamesystem.Instance.rotateLeftIcon
                     },
                     new ContextAction
                     {
@@ -189,7 +189,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                             transform.Rotate(0, 0, 90);
                             Refresh();
                         },
-                        IconPath = "Sprites/Icons/RotateRight"
+                        Icon = Gamesystem.Instance.rotateRightIcon
                     },
                     new ContextAction
                     {
@@ -199,7 +199,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                             Gamesystem.Instance.MapEditor.StartSettingTrigger(this);
                         },
                         closeInfoWindowAfterClick = true,
-                        IconPath = "Sprites/Icons/RotateRight"
+                        Icon = Gamesystem.Instance.changeTriggerIcon
                     }
                 });
         }

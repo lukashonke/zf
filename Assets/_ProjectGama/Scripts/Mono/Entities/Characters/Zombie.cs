@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules.Other;
@@ -10,7 +11,6 @@ using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Util;
-using Assets.Scenes.Scripts.Common;
 using Newtonsoft.Json;
 using Pathfinding;
 using UnityEngine;
@@ -441,9 +441,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }*/
         }
 
-        public override void DeleteMe(bool destroyGameobject=true)
+        public override void DeleteMe()
         {
-            base.DeleteMe(destroyGameobject);
+            base.DeleteMe();
         }
 
         public override void OnEnable()
@@ -600,9 +600,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public override void ReceiveDamage(int damage, Entity dealer, bool dealCorpseDamage)
+        public override void ReceiveDamage(int damage, Entity dealer)
         {
-            base.ReceiveDamage(damage, dealer, dealCorpseDamage);
+            base.ReceiveDamage(damage, dealer);
 
             if (attackTarget == null)
             {

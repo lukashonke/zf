@@ -49,7 +49,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     if (nextDealDamage < Time.time)
                     {
                         nextDealDamage = Time.time + damageDealInterval;
-                        entity.ReceiveDamage(minDamageDealt, this, false);
+                        entity.ReceiveDamage(minDamageDealt, this);
                     }
 
                     spikeRootChance = baseChanceToHoldEnemy - (holdingEnemies * holdChanceDecreasePerEnemy);

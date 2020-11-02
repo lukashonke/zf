@@ -3,18 +3,29 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
-using Assets.Scenes.Scripts.Common;
 using Newtonsoft.Json;
 using UnityEngine;
 using Entity = Assets._ProjectGama.Scripts.Mono.Entities.Entity;
 
 namespace Assets._ProjectGama.Scripts.Mono
 {
+    public class StoreReferenceAttribute : Attribute
+    {
+        public string referencePropertyName;
+
+        public StoreReferenceAttribute(string referencePropertyName)
+        {
+            this.referencePropertyName = referencePropertyName;
+        }
+    }
+
     /// <summary>
     /// handles saving and loading of game
     /// </summary>
@@ -220,8 +231,27 @@ namespace Assets._ProjectGama.Scripts.Mono
                 go.transform.rotation = ES3.Load<Quaternion>($"{id}-rot", settings);
 
                 var json = ES3.Load<string>($"{id}-data", settings);
-                JsonConvert.PopulateObject(json, go.GetComponentInChildren<T>(), jsonSettings);
+
+                var comp = go.GetComponentInChildren<T>();
+                JsonConvert.PopulateObject(json, comp, jsonSettings);
+
+                //TODO pohrat si s tim
+                var properties = comp.GetType().GetProperties().Where(prop => Attribute.IsDefined(prop, typeof(StoreReferenceAttribute)));
+
+                RestoreProperty<T>(comp, properties);
             }
+        }
+
+        private void RestoreProperty<T>(T owner, IEnumerable<PropertyInfo> properties)
+        {
+            //TODO restore property value ?? 
+
+            /*foreach (PropertyInfo property in properties)
+            {
+                if()
+            }*/
+
+            //TODO diff types - list, simple reference, etc
         }
 
         private void ClearLevel()

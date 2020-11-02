@@ -98,7 +98,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         {
                             this.enabled = !this.enabled;
                         },
-                        IconPath = "Sprites/Icons/RotateLeft"
+                        Icon = Gamesystem.Instance.enableDisableIcon
                     },
                     new ContextAction
                     {
@@ -107,7 +107,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         {
                             Spawn();
                         },
-                        IconPath = "Sprites/Icons/RotateLeft"
+                        Icon = Gamesystem.Instance.genericIcon
                     },
                     new ContextAction
                     {
@@ -120,7 +120,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                             Spawn();
                             Spawn();
                         },
-                        IconPath = "Sprites/Icons/RotateLeft"
+                        Icon = Gamesystem.Instance.genericIcon
                     },
 
                 });

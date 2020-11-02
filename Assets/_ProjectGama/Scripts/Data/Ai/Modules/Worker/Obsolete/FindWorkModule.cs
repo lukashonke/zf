@@ -25,11 +25,6 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Worker.Obsolete
 
         }
 
-        public override void Activate(Character character, BaseAi characterAi, bool activated)
-        {
-            base.Activate(character, characterAi, activated);
-        }
-
         public override bool CanUpdate(Character character, BaseAi characterAi)
         {
             if (!base.CanUpdate(character, characterAi)) return false;

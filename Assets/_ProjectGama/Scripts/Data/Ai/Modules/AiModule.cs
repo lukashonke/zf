@@ -10,7 +10,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules
     /// </summary>
     public abstract class AiModule
     {
-        //public float lastUpdate;
+        /// <summary>
+        /// how often is Update() method called for this module
+        /// </summary>
         public float updateInterval;
 
         protected AiModule(float updateInterval)
@@ -26,11 +28,6 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules
         public virtual void OnStart(Character character, BaseAi characterAi)
         {
 
-        }
-
-        public virtual void Activate(Character character, BaseAi characterAi, bool activated)
-        {
-            // some modules can be specifically activated
         }
 
         public virtual void OnAttack(Character character, BaseAi characterAi, Entity target, int damage)

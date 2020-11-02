@@ -1,5 +1,5 @@
-﻿using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
-using Assets.Scenes.Scripts.Common;
+﻿using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 
 namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
 {

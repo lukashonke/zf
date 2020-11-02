@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Extensions;
@@ -10,7 +11,6 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Movement.ZP;
 using Assets._ProjectGama.Scripts.Util;
-using Assets.Scenes.Scripts.Common;
 using Newtonsoft.Json;
 using Pathfinding;
 using Pathfinding.RVO;
@@ -218,7 +218,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 // entity accepts fog of war events - so make him invisible until fow makes him visible
                 renderer.enabled = false;
-                fowVisible = false;
+                currentlyVisibleDueToFow = false;
             }
         }
 
@@ -236,7 +236,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                     if (damage > 0)
                     {
-                        ReceiveDamage(damage, collidedWith, false);
+                        ReceiveDamage(damage, collidedWith);
                     }
                 }
             }
@@ -353,9 +353,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             RegisterDeadBody();
         }
 
-        public override void ReceiveDamage(int damage, Entity dealer, bool dealCorpseDamage)
+        public override void ReceiveDamage(int damage, Entity dealer)
         {
-            base.ReceiveDamage(damage, dealer, dealCorpseDamage);
+            base.ReceiveDamage(damage, dealer);
 
             if (!isAlive)
             {
@@ -475,7 +475,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         CalculateCritical(null, ref damage, AttackType.Melee, targetEntity);
 
-                        targetEntity.ReceiveDamage(damage, this, this.canDealCorpseDamage);
+                        targetEntity.ReceiveDamage(damage, this);
                         OnDealDamage(targetEntity, damage);
 
                         if (this is Worker worker && worker.harvestTarget == targetEntity)
@@ -874,9 +874,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         Label = "Kill",
                         Action = (e) =>
                         {
-                            this.ReceiveDamage(this.hp * 100, null, false);
+                            this.ReceiveDamage(this.hp * 100, null);
                         },
-                        IconPath = "Sprites/Icons/RotateLeft",
+                        Icon = Gamesystem.Instance.killIcon,
                         closeInfoWindowAfterClick = true,
                     },
                     new ContextAction
@@ -886,7 +886,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         {
                             DeleteMe();
                         },
-                        IconPath = "Sprites/Icons/RotateRight",
+                        Icon = Gamesystem.Instance.deleteIcon,
                         closeInfoWindowAfterClick = true,
                     },
                 });

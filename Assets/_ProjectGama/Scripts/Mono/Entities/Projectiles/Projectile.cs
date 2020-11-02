@@ -145,7 +145,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
                 }
 
                 var finalDamage = damage + Random.Range(-damageRandomAdd, damageRandomAdd);
-                hitEntity.ReceiveDamage(finalDamage, this, false);
+                hitEntity.ReceiveDamage(finalDamage, this);
 
                 if (ownerCharacter != null)
                 {

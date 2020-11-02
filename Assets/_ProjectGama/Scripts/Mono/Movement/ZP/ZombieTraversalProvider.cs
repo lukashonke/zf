@@ -1,4 +1,4 @@
-﻿using Assets.Scenes.Scripts.Common;
+﻿using Assets._ProjectGama.Scripts.Common;
 using Pathfinding;
 
 namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP

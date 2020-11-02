@@ -261,9 +261,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                     redrawSelected = true;
                 });
 
-                if (action.iconPath != null)
+                if (action.icon != null)
                 {
-                    var sprite = Resources.Load<Sprite>(action.iconPath);
+                    var sprite = action.icon;
 
                     var image = actionUiItem.GetChildrenWithName("Icon").First().GetComponent<Image>();
 
@@ -310,21 +310,21 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                         action.text.text = action.shownLabel;
 
-                        if (action.iconPathFunc != null)
+                        if (action.iconFunc != null)
                         {
-                            var iconPath = action.iconPathFunc(selectedChar);
+                            var icon = action.iconFunc(selectedChar);
 
                             if (selected.Where(t => t.GetType() == type.Key)
-                                .All(s => action.iconPathFunc(s) == iconPath))
+                                .All(s => action.iconFunc(s) == icon))
                             {
-                                action.shownIconPath = iconPath;
+                                action.shownIcon = icon;
                             }
                             else
                             {
-                                action.shownIconPath = action.iconPath;
+                                action.shownIcon = action.icon;
                             }
 
-                            var sprite = Resources.Load<Sprite>(action.shownIconPath);
+                            var sprite = action.shownIcon;
                             action.image.overrideSprite = sprite;
                         }
 

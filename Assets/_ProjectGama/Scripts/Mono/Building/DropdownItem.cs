@@ -1,9 +1,11 @@
-﻿namespace Assets._ProjectGama.Scripts.Mono.Building
+﻿using UnityEngine;
+
+namespace Assets._ProjectGama.Scripts.Mono.Building
 {
     public class DropdownItem
     {
         public string name;
-        public string iconPath = $"Sprites/Icons/GenericIcon";
+        public Sprite icon;
 
         public bool selected;
 

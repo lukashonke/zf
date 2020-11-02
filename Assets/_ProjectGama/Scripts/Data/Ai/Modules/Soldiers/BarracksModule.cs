@@ -1,8 +1,8 @@
 ﻿using System;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
-using Assets.Scenes.Scripts.Common;
 using UnityEngine;
 using Random = UnityEngine.Random;
 

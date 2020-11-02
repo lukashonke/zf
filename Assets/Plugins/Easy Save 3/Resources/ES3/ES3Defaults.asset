@@ -34,11 +34,11 @@ MonoBehaviour:
     - AstarPathfindingProject
     - Sirenix.OdinInspector.CompatibilityLayer
     - AstarPathfindingProjectEditor
+    - Sirenix.OdinInspector.CompatibilityLayer.Editor
     - AH_AssemblyDefinition
     - PsdPlugin
     - PackageToolsEditor
     - Heureka_GlobalAssemblyDefinition
-    - Sirenix.OdinInspector.CompatibilityLayer.Editor
     - Sirenix.OdinInspector.Modules.UnityMathematics
     showAdvancedSettings: 1
   addMgrToSceneAutomatically: 0

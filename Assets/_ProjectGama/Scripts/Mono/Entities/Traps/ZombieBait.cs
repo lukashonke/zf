@@ -87,7 +87,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                         {
                             this.generateHate = !this.generateHate;
                         },
-                        IconPath = "Sprites/Icons/RotateLeft"
+                        Icon = Gamesystem.Instance.enableDisableIcon
                     },
                 });
         }

@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Entities.Item;
-using Assets.Scenes.Scripts.Common;
 using Newtonsoft.Json;
 using UnityEngine;
 using Random = UnityEngine.Random;

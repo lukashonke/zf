@@ -1,7 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
-using Assets.Scenes.Scripts.Common;
+using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Building
 {
@@ -18,8 +19,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         public BuildTool tool;
         public bool canBuildNearZombies;
 
-        public string iconPath;
-        public string materialPath;
+        public Sprite icon;
+        public Material material;
 
         public string description;
         public Func<string> descriptionFunc;

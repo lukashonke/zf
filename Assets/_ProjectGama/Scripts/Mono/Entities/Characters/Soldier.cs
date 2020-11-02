@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
@@ -13,7 +14,6 @@ using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Util;
-using Assets.Scenes.Scripts.Common;
 using Newtonsoft.Json;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -110,7 +110,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public Soldier()
         {
-            this.team = Team.Settlers;
+            this.team = Team.Player;
         }
 
         public override void Awake()
@@ -193,7 +193,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                         if (targetEntity != null)
                         {
-                            targetSize = targetEntity.size;
+                            targetSize = targetEntity.physicalSize;
                         }
 
                         dist = Utils.Dist1(GetPosition(), targetEntity != null ? targetEntity.GetPosition() : target.transform.position);
@@ -564,62 +564,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             isReloading = false;
         }
 
-        public override void DeleteMe(bool destroyGameobject=true)
+        public override void DeleteMe()
         {
-            base.DeleteMe(destroyGameobject);
+            base.DeleteMe();
         }
-
-        private static CharacterAction[] actions = new CharacterAction[]
-        {
-            new CharacterAction
-            {
-                defaultLabel = "Stop",
-                onClick = OnDoNothing,
-                iconPath = "Sprites/Order/DoNothing"
-            },
-            new CharacterAction
-            {
-                defaultLabel = "Guard here",
-                onClick = OnGuard,
-                getText = (ch) => (((Soldier)ch).hasGuardTarget ? "Stop guarding" : "Guard here"),
-                getValue = (ch) => (((Soldier)ch).hasGuardTarget ? 1 : 0),
-                iconPath = "Sprites/Order/Guard",
-                iconPathFunc = (ch) => (((Soldier)ch).hasGuardTarget ? "Sprites/Order/StopGuard" : "Sprites/Order/Guard"),
-            },
-            new CharacterAction
-            {
-                defaultLabel = "Hold fire",
-                onClick = OnHoldFire,
-                getText = (ch) => (((Soldier)ch).isHoldingFire ? "Resume fire" : "Hold fire"),
-                getValue = (ch) => (((Soldier)ch).isHoldingFire ? 1 : 0),
-                iconPath = "Sprites/Order/HoldFire",
-                iconPathFunc = (ch) => (((Soldier)ch).isHoldingFire ? "Sprites/Order/ResumeFire" : "Sprites/Order/HoldFire"),
-            },
-            new CharacterAction
-            {
-                defaultLabel = "Fire mode",
-                onClick = OnFireModeChange,
-                getText = GetFireModeText,
-                getValue = GetFireModeValue,
-                iconPath = "Sprites/Order/SingleFire",
-                iconPathFunc = (ch) =>
-                {
-                    switch (((Soldier)ch).forcedFireMode)
-                    {
-                        case FireMode.Single:
-                            return "Sprites/Order/SingleFire";
-                        case FireMode.Burst:
-                            return "Sprites/Order/BurstFire";
-                        case FireMode.FullAuto:
-                            return "Sprites/Order/AutoFire";
-                        case FireMode.AI:
-                            return "Sprites/Order/AIFire";
-                        default:
-                            throw new ArgumentOutOfRangeException();
-                    }
-                },
-            }
-        };
 
         private static void OnFireModeChange(List<Character> arg1, int arg2)
         {
@@ -672,8 +620,70 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return $"Fire mode: {soldier.forcedFireMode.ToString()}";
         }
 
+        private static CharacterAction[] actions;
         public static List<CharacterAction> GetActions()
         {
+            if (actions == null)
+            {
+                actions = new CharacterAction[]
+                {
+                    new CharacterAction
+                    {
+                        defaultLabel = "Stop",
+                        onClick = OnDoNothing,
+                        icon = Gamesystem.Instance.orderStopIcon
+                    },
+                    new CharacterAction
+                    {
+                        defaultLabel = "Guard here",
+                        onClick = OnGuard,
+                        getText = (ch) => (((Soldier) ch).hasGuardTarget ? "Stop guarding" : "Guard here"),
+                        getValue = (ch) => (((Soldier) ch).hasGuardTarget ? 1 : 0),
+                        icon = Gamesystem.Instance.orderGuardIcon,
+                        iconFunc = (ch) =>
+                            (((Soldier) ch).hasGuardTarget
+                                ? Gamesystem.Instance.orderStopGuardIcon
+                                : Gamesystem.Instance.orderGuardIcon),
+                    },
+                    new CharacterAction
+                    {
+                        defaultLabel = "Hold fire",
+                        onClick = OnHoldFire,
+                        getText = (ch) => (((Soldier) ch).isHoldingFire ? "Resume fire" : "Hold fire"),
+                        getValue = (ch) => (((Soldier) ch).isHoldingFire ? 1 : 0),
+                        icon = Gamesystem.Instance.orderHoldFireIcon,
+                        iconFunc = (ch) =>
+                            (((Soldier) ch).isHoldingFire
+                                ? Gamesystem.Instance.orderResumeFireIcon
+                                : Gamesystem.Instance.orderHoldFireIcon),
+                    },
+                    new CharacterAction
+                    {
+                        defaultLabel = "Fire mode",
+                        onClick = OnFireModeChange,
+                        getText = GetFireModeText,
+                        getValue = GetFireModeValue,
+                        icon = Gamesystem.Instance.orderSingleFireIcon,
+                        iconFunc = (ch) =>
+                        {
+                            switch (((Soldier) ch).forcedFireMode)
+                            {
+                                case FireMode.Single:
+                                    return Gamesystem.Instance.orderSingleFireIcon;
+                                case FireMode.Burst:
+                                    return Gamesystem.Instance.orderBurstFireIcon;
+                                case FireMode.FullAuto:
+                                    return Gamesystem.Instance.orderAutoFireIcon;
+                                case FireMode.AI:
+                                    return Gamesystem.Instance.orderAiFireIcon;
+                                default:
+                                    throw new ArgumentOutOfRangeException();
+                            }
+                        },
+                    }
+                };
+            }
+
             return actions.ToList();
         }
 

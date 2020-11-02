@@ -1,4 +1,4 @@
-﻿using Assets.Scenes.Scripts.Common;
+﻿using Assets._ProjectGama.Scripts.Common;
 using Newtonsoft.Json;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Item

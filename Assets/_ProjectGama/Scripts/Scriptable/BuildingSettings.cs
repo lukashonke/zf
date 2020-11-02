@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Building;
@@ -7,7 +8,6 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
-using Assets.Scenes.Scripts.Common;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -69,8 +69,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.Instance.woodenDoor,
                             snapToTileCenter = true
-                        }
-                        ,description = "Basic wall to guard against zombies.",
+                        },
+                        description = "Basic wall to guard against zombies.",
                         additionalDescription = new List<string>() { "can be breached by zombies" },
                     },
                     new BuildMenuItem
@@ -286,8 +286,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.Instance.arrowTrapPrefab,
                             snapToTileCenter = true
                         },
-                        iconPath = "Sprites/Traps/CrossbowTrap/crossbow",
-                        materialPath = "Materials/Trap2Material",
+                        icon = Gamesystem.Instance.genericIcon,
+                        material = Gamesystem.Instance.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new ArrowTrap().GetInfoPanelBriefDescription(),
                         additionalDescription = new List<string>() { "every shot consumes arrows" }, 
@@ -303,8 +303,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.Instance.spreadArrowTrap,
                             snapToTileCenter = true
                         },
-                        iconPath = "Sprites/Traps/CrossbowTrap/crossbow",
-                        materialPath = "Materials/Trap2Material",
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new SpreadArrowTrap().GetInfoPanelBriefDescription(),
                         additionalDescription = new List<string>() { "every shot consumes arrows" }, 
@@ -320,7 +318,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.Instance.pushTrap,
                             snapToTileCenter = true
                         },
-                        materialPath = "Materials/Trap2Material",
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new PushTrap().GetInfoPanelBriefDescription(),
                         additionalDescription = new List<string>() { "TODO" }, 
@@ -336,7 +333,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.Instance.mudTrap,
                             snapToTileCenter = true
                         },
-                        materialPath = "Materials/Trap2Material",
                         buildOnGround = true,
                         description = new MudTrap().GetInfoPanelBriefDescription(),
                         additionalDescription = new List<string>() { "slows down zombies and soldiers" }, 
@@ -352,7 +348,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.Instance.wallSpikesTrap,
                             snapToTileCenter = true
                         },
-                        materialPath = "Materials/Trap2Material",
                         buildOnWallSide = true,
                         description = new WallSpikesTrap().GetInfoPanelBriefDescription(),
                         additionalDescription = new List<string>() { "TODO" }, 

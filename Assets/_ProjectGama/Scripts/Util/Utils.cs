@@ -3,10 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
-using Assets.Scenes.Scripts.Common;
 using FoW;
 using Pathfinding;
 using UnityEngine;
@@ -22,7 +22,8 @@ namespace Assets._ProjectGama.Scripts.Util
 
         public static Dictionary<string, Object> loadedResources = new Dictionary<string, Object>();
 
-        public static T LoadResource<T>(string path) where T : Object
+        //TODO do not use
+        /*public static T LoadResource<T>(string path) where T : Object
         {
             if (loadedResources.ContainsKey(path))
             {
@@ -34,7 +35,7 @@ namespace Assets._ProjectGama.Scripts.Util
             loadedResources.Add(path, obj);
 
             return obj;
-        }
+        }*/
 
         public static Collider2D[] GetObjectsAtPosition(Vector3 pos, float radius=0.2f)
         {
@@ -377,9 +378,9 @@ namespace Assets._ProjectGama.Scripts.Util
         {
             var entity = prefab.GetComponentInChildren<Entity>();
 
-            if(entity != null) entity.isPlaceholder = true;
+            if(entity != null) entity.isBuildingPlaceholder = true;
             var newPlaceholder = Gamesystem.CreateObject(prefab, false);
-            if(entity != null) entity.isPlaceholder = false;
+            if(entity != null) entity.isBuildingPlaceholder = false;
 
             placeholderRotation.x = 0;
             placeholderRotation.y = 0;
@@ -432,9 +433,27 @@ namespace Assets._ProjectGama.Scripts.Util
             return null;
         }
 
-        public static string GetResourceIconPath(this GameResource resource)
+        public static Sprite GetResourceIcon(this GameResource resource)
         {
-            return $"Sprites/Icons/Resource/{resource.ToString()}";
+            switch (resource)
+            {
+                case GameResource.Money:
+                    return Gamesystem.Instance.resourceMoneyIcon;
+                case GameResource.Wood:
+                    return Gamesystem.Instance.resourceWoodIcon;
+                case GameResource.Stone:
+                    return Gamesystem.Instance.resourceStoneIcon;
+                case GameResource.Arrow:
+                    return Gamesystem.Instance.resourceArrowsIcon;
+                case GameResource.PistolAmmo:
+                    return Gamesystem.Instance.resourceAmmoIcon;
+                case GameResource.RifleAmmo:
+                    return Gamesystem.Instance.resourceAmmoIcon;
+                case GameResource.ShotgunAmmo:
+                    return Gamesystem.Instance.resourceShotgunAmmoIcon;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(resource), resource, null);
+            }
         }
 
         public static string GetResourceUiName(this GameResource resource)

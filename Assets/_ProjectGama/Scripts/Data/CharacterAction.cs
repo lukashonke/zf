@@ -11,7 +11,7 @@ namespace Assets._ProjectGama.Scripts.Data
     {
         public string defaultLabel;
         public string shownLabel;
-        public string shownIconPath;
+        public Sprite shownIcon;
 
         public GameObject buttonGameobject;
         public TextMeshProUGUI text;
@@ -23,7 +23,7 @@ namespace Assets._ProjectGama.Scripts.Data
         public Func<Character, int> getValue;
         public Int32 value;
 
-        public string iconPath;
-        public Func<Character, string> iconPathFunc;
+        public Sprite icon;
+        public Func<Character, Sprite> iconFunc;
     }
 }

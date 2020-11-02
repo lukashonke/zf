@@ -1,8 +1,8 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.CanvasMessages;
 using Assets._ProjectGama.Scripts.Util;
-using Assets.Scenes.Scripts.Common;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -192,7 +192,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     text.color = new Color(1, 0, 0, 0.8f);
                 }
 
-                image.sprite = Utils.LoadResource<Sprite>(msg.resource.GetResourceIconPath());
+                image.sprite = msg.resource.GetResourceIcon();
             }
 
             msg.image = image;

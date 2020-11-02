@@ -229,7 +229,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     {
                         Open();
                     },
-                    IconPath = "Sprites/Icons/RotateLeft"
+                    Icon = Gamesystem.Instance.openIcon
                 },
                 new ContextAction
                 {
@@ -238,7 +238,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     {
                         Close();
                     },
-                    IconPath = "Sprites/Icons/RotateRight"
+                    Icon = Gamesystem.Instance.closeIcon
                 },
                 new ContextAction
                 {
@@ -248,7 +248,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                         forceOpened = !forceOpened;
                         Open();
                     },
-                    IconPath = "Sprites/Icons/RotateRight"
+                    Icon = Gamesystem.Instance.autoOpenIcon
                 }
             });
         }

@@ -1,12 +1,12 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
-using Assets.Scenes.Scripts.Common;
 using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -42,7 +42,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public Trap()
         {
-            this.team = Team.Settlers;
+            this.team = Team.Player;
         }
 
         public override void Awake()
@@ -127,7 +127,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public virtual void Refresh()
         {
-            if (isPlaceholder) return;
+            if (isBuildingPlaceholder) return;
 
             if (trapTrigger != null)
             {
@@ -139,7 +139,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public bool IsPlaceholder()
         {
-            return isPlaceholder;
+            return isBuildingPlaceholder;
         }
 
         public override void OnCollisionEnter2D(Collision2D collision)
@@ -174,7 +174,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                 if (collider?.gameObject?.GetEntity() is Structure structure)
                 {
-                    if (!structure.isPlaceholder)
+                    if (!structure.isBuildingPlaceholder)
                     {
                         Refresh();
                     }
@@ -272,9 +272,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return false;
         }
 
-        public override void DeleteMe(bool destroyGameobject=true)
+        public override void DeleteMe()
         {
-            base.DeleteMe(destroyGameobject);
+            base.DeleteMe();
 
             /*if (isInTilemap)
             {

@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Item;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Util;
-using Assets.Scenes.Scripts.Common;
 using Newtonsoft.Json;
 using UnityEngine;
 
@@ -207,14 +207,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return retValue;
         }
 
-        public override void DeleteMe(bool destroyGameobject = true)
+        public override void DeleteMe()
         {
             foreach (var kp in resources)
             {
                 Gamesystem.Instance.Status.RemoveResource(kp.Value, kp.Key, false);
             }
 
-            base.DeleteMe(destroyGameobject);
+            base.DeleteMe();
         }
 
         public virtual BoxType GetStorageBoxType()

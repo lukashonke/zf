@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Activities;
@@ -19,7 +20,6 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
-using Assets.Scenes.Scripts.Common;
 using Newtonsoft.Json;
 using Pathfinding;
 using UnityEngine;
@@ -86,7 +86,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public Worker()
         {
-            this.team = Team.Settlers;
+            this.team = Team.Player;
         }
 
         public override void SaveReferences()
@@ -249,9 +249,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             base.Update();
         }
 
-        public override void DeleteMe(bool destroyGameobject=true)
+        public override void DeleteMe()
         {
-            base.DeleteMe(destroyGameobject);
+            base.DeleteMe();
         }
 
         public override void OnEnable()
@@ -277,24 +277,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             this.OnAnimationEvent(eventId);
         }
 
-        private static CharacterAction[] actions = new CharacterAction[]
-        {
-            new CharacterAction
-            {
-                defaultLabel = "Stop work",
-                onClick = OnDoNothing,
-                iconPath = "Sprites/Order/DoNothing"
-            },
-            new CharacterAction
-            {
-                defaultLabel = "Pause work",
-                onClick = OnWaitHere,
-                getText = (ch) => (((Worker)ch).isPausingActivities ? "Continue work" : "Pause work"),
-                getValue = (ch) => (((Worker)ch).isPausingActivities ? 1 : 0),
-                iconPath = "Sprites/Order/PauseWork",
-                iconPathFunc = (ch) => (((Worker)ch).isPausingActivities ? "Sprites/Order/ContinueWork": "Sprites/Order/PauseWork"),
-            },
-        };
 
         public virtual void SetWork(WorkerFocus focus)
         {
@@ -338,8 +320,31 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
+        private static CharacterAction[] actions;
         public static List<CharacterAction> GetActions()
         {
+            if (actions == null)
+            {
+                actions = new CharacterAction[]
+                {
+                    new CharacterAction
+                    {
+                        defaultLabel = "Stop work",
+                        onClick = OnDoNothing,
+                        icon = Gamesystem.Instance.orderStopIcon
+                    },
+                    new CharacterAction
+                    {
+                        defaultLabel = "Pause work",
+                        onClick = OnWaitHere,
+                        getText = (ch) => (((Worker)ch).isPausingActivities ? "Continue work" : "Pause work"),
+                        getValue = (ch) => (((Worker)ch).isPausingActivities ? 1 : 0),
+                        icon = Gamesystem.Instance.orderPauseWorkIcon,
+                        iconFunc = (ch) => (((Worker)ch).isPausingActivities ? Gamesystem.Instance.orderContinueWorkIcon : Gamesystem.Instance.orderPauseWorkIcon),
+                    },
+                };
+            }
+
             return actions.ToList();
         }
 

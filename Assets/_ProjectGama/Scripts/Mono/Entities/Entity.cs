@@ -2,13 +2,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Util;
-using Assets.Scenes.Scripts.Common;
 using FoW;
 using Michsky.UI.ModernUIPack;
 using Newtonsoft.Json;
@@ -27,43 +27,53 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Entity : MonoBehaviour
     {
-        [FoldoutGroup("Object")][JsonProperty] public PrefabIds prefabId;
-        [FoldoutGroup("Object")] public long entityId;
-
         [FoldoutGroup("References")] public Rigidbody2D rb;
         [FoldoutGroup("References")] public GameObject parentEntity;
+        [FoldoutGroup("References")] public Collider2D triggerCollider; // if entity has a trigger collider, its here. Otherwise any other collider is here
+        [FoldoutGroup("References")] public Collider2D physicsCollider; // if entity has a non-Trigger collider, its here. Otherwise any collider is here.
+        [FoldoutGroup("References")] public FogOfWarEvents fowEvents; // fog of war event subscriber
 
-        // if entity has a trigger collider, its here. Otherwise any other collider is here
-        [FoldoutGroup("References")] public Collider2D triggerCollider;
-
-        // if entity has a non-Trigger collider, its here. Otherwise any collider is here.
-        [FoldoutGroup("References")] public Collider2D physicsCollider;
-        [FoldoutGroup("References")] public FogOfWarEvents fowEvents;
-
-        [FoldoutGroup("References")] public Healthbar healthbar;
+        [FoldoutGroup("References")] public Healthbar healthbar; // TODO healthbar should be replaced by more generic statusbar
         [FoldoutGroup("References")] public Statusbar statusbar;
 
-        public bool fowVisible;
+        /// <summary>
+        /// Required for save / load functionality.
+        /// The enum is there only to reserve 'unique IDs' for prefabs. 
+        /// </summary>
+        [JsonProperty][FoldoutGroup("Object")] public PrefabIds prefabId;
+        /// <summary>
+        /// ID of the living entity
+        /// </summary>
+        [FoldoutGroup("Object")] public long entityId;
 
-        [Header("Entity settings")]
-        [JsonProperty] public Team team;
-        [JsonProperty] public int hp;
-        [JsonProperty] public int maxHp;
-        [JsonProperty][HideInInspector] public int corpseHp = 50;
-        [JsonProperty][HideInInspector] public bool isAlive;
-        [JsonProperty] public float size = 1;
+        /// <summary>
+        /// If true, this is not a real living object, but only a half faded out 'placeholder' that the player is currently building
+        /// </summary>
+        [HideInInspector] public bool isBuildingPlaceholder = false;
+        [JsonProperty][HideInInspector] public bool isRegistered = false;
 
-        [HideInInspector] public HashSet<Entity> attackers = new HashSet<Entity>();
+        [JsonProperty][BoxGroup("Main")] public Team team;
 
-        [HideInInspector] public bool isPlaceholder = false;
+        /// <summary>
+        /// relative size of this entity. 
+        /// Default is 1. 
+        /// If bigger, it is easier to be hit by projectiles, if smaller, it is more difficult.
+        /// </summary>
+        [JsonProperty][BoxGroup("Main")] public float physicalSize = 1;
+
+        [JsonProperty][BoxGroup("Health")][HorizontalGroup("Health/Hp")][MinValue(0)][MaxValue("maxHp")] public int hp;
+        [JsonProperty][BoxGroup("Health")][HorizontalGroup("Health/Hp")][MinValue(0)][MaxValue(1000000)] public int maxHp;
+        [JsonProperty][BoxGroup("Health")][ReadOnly] public bool isAlive;
+
+        [BoxGroup("Main")] public HashSet<Entity> attackers = new HashSet<Entity>();
+
+        [StoreReference(nameof(carriedById))][BoxGroup("Main")] public Entity carriedBy = null;
+        [JsonProperty][HideInInspector] public long carriedById;
+
+        [BoxGroup("Main")] public bool currentlyVisibleDueToFow;
 
         protected Vector3? rotationTarget;
         protected IdleRotationTarget? idleRotationTarget;
-
-        [JsonProperty][HideInInspector] public bool isRegistered = false;
-
-        [HideInInspector]public Entity carriedBy = null;
-        [JsonProperty][HideInInspector] public long carriedById;
 
         protected Material defaultMaterial;
         protected GameObject selectedIndicator;
@@ -261,7 +271,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         }
 
-        public virtual void ReceiveDamage(int damage, Entity dealer, bool dealCorpseDamage)
+        public virtual void ReceiveDamage(int damage, Entity dealer)
         {
             if (isAlive)
             {
@@ -282,15 +292,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                     }
 
                     OnDie(dealer);
-                }
-            }
-            else if(dealCorpseDamage)
-            {
-                corpseHp -= damage;
-
-                if (corpseHp <= 0)
-                {
-                    DeleteMe();
                 }
             }
         }
@@ -393,7 +394,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 int index = 0;
                 foreach (DropdownItem dropdownItem in dropdownItems)
                 {
-                    dropdown1.CreateNewItem(dropdownItem.name, Utils.LoadResource<Sprite>(dropdownItem.iconPath));
+                    dropdown1.CreateNewItem(dropdownItem.name, dropdownItem.icon ?? Gamesystem.Instance.genericIcon);
                     if (dropdownItem.selected)
                     {
                         dropdown1.selectedItemIndex = index;
@@ -480,7 +481,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                         if (costGo != null)
                         {
                             costGo.GetChildrenWithName("Ammount")[0].GetComponent<TextMeshProUGUI>().text = $"{cost.ammount}";
-                            costGo.GetChildrenWithName("Icon")[0].GetComponent<Image>().sprite = Utils.LoadResource<Sprite>(cost.resource.GetResourceIconPath());
+                            costGo.GetChildrenWithName("Icon")[0].GetComponent<Image>().sprite = cost.resource.GetResourceIcon();
 
                             costGo.SetActive(true);
                         }
@@ -529,7 +530,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                     var icon = actionRow.GetChildrenWithName("Icon").First();
                     var button = actionRow.GetChildrenWithName("Button").First();
 
-                    var sprite = Utils.LoadResource<Sprite>(action.IconPath);
+                    var sprite = action.Icon;
                     icon.GetComponent<Image>().sprite = sprite;
 
                     button.GetComponentInChildren<TextMeshProUGUI>().text = action.Label;
@@ -575,7 +576,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             return true;
         }
 
-        public virtual void DeleteMe(bool destroyGameobject=true)
+        public virtual void DeleteMe()
+        {
+            GameObject.Destroy(this.gameObject);
+        }
+
+        public virtual void OnDestroy()
         {
             if (CanRegisterObject())
             {
@@ -587,11 +593,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             if (IsSelected)
             {
                 IsSelected = false;
-            }
-
-            if (destroyGameobject)
-            {
-                GameObject.Destroy(this.gameObject);
             }
 
             CancelInvoke();
@@ -720,7 +721,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         public bool CanRegisterObject()
         {
-            return !isPlaceholder;
+            return !isBuildingPlaceholder;
         }
 
         public virtual void OnNight()
@@ -854,17 +855,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         {
             if (fowEvents == null) return true;
 
-            return fowVisible;
+            return currentlyVisibleDueToFow;
         }
 
         public virtual void OnFogOfWarEnter()
         {
-            fowVisible = true;
+            currentlyVisibleDueToFow = true;
         }
 
         public virtual void OnFogOfWarExit()
         {
-            fowVisible = false;
+            currentlyVisibleDueToFow = false;
         }
 
         public virtual void StartCheckAffectedValidityCoroutine()

@@ -4,6 +4,7 @@ using System.Linq;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
+using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -23,7 +24,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Structure : Entity
     {
-        public Tile tile;
+        [BoxGroup("Structure")] public Tile tile;
 
         protected Vector3Int startPosition;
         protected Vector3Int[] tilesPositions;
@@ -155,11 +156,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             base.OnDie(killer);
         }
 
-        public override void DeleteMe(bool destroyGameobject=true)
+        public override void DeleteMe()
         {
             var bounds = GetPathfindingBounds();
 
-            base.DeleteMe(destroyGameobject);
+            base.DeleteMe();
 
             if (tile != null && CanRegisterObject())
             {
