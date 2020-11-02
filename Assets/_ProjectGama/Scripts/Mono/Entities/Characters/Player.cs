@@ -7,6 +7,7 @@ using Assets._ProjectGama.Scripts.Data.Ai.Activities;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Newtonsoft.Json;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
@@ -17,29 +18,42 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     [JsonObject(MemberSerialization.OptIn)]
     public class Player : Character
     {
-        public StatusbarData stressBar;
-        public StatusbarData meleeBar;
+        [FoldoutGroup("References")]public StatusbarData stressBar;
+        [FoldoutGroup("References")]public StatusbarData meleeBar;
 
-        [JsonProperty] public SoldierStatus status;
-        [JsonProperty] public float panicChancePerSingleZombie = 5f;
-        [JsonProperty] public float fastRetreatChance = 100f;
-        [JsonProperty] public float interractionDistance = 0.5f;
-        [JsonProperty] public float fetchAmmoSpeed = 3f;
+        [JsonProperty][FoldoutGroup("AI")]
+        public SoldierStatus status;
 
-        [JsonProperty] public float meleeAttackInterval = 5f;
+        [JsonProperty][FoldoutGroup("AI")][Tooltip("Chance to panic per single zombie seen")] 
+        public float panicChancePerSingleZombie = 5f;
 
-        [JsonProperty] public int dailyWage = 1000;
-        [JsonProperty] public int hirePrice = 1000;
+        [JsonProperty][FoldoutGroup("AI")][Tooltip("Chance to fast retreat if enemy is too close")] 
+        public float fastRetreatChance = 100f;
 
-        [JsonProperty] public float activityUpdateInterval = .5f;
+        [JsonProperty][FoldoutGroup("AI")]
+        public float interractionDistance = 0.5f;
 
-        [JsonProperty] public List<Activity> activities = new List<Activity>();
+        [JsonProperty][FoldoutGroup("Combat")]
+        public float meleeAttackInterval = 5f;
 
-        [JsonProperty] public bool isPausingActivities = false;
+        [JsonProperty][FoldoutGroup("Main")]
+        public int dailyWage = 1000;
+        [JsonProperty][FoldoutGroup("Main")]
+        public int hirePrice = 1000;
 
-        public float nextMeleeAttack = 0f;
+        [JsonProperty][FoldoutGroup("AI")]
+        public float activityUpdateInterval = .5f;
+
+        [JsonProperty][FoldoutGroup("AI")]
+        public List<Activity> activities = new List<Activity>();
+
+        [JsonProperty][FoldoutGroup("AI")]
+        public bool isPausingActivities = false;
+
+        [HideInInspector] 
+        public float nextMeleeAttackTime = 0f;
+        [HideInInspector] 
         public bool meleeBarShown = false;
-
 
         public override void Awake()
         {
@@ -159,7 +173,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             if (status == SoldierStatus.Panic)
             {
-                currentMovementBoost = 0.6f;
+                currentMovementSpeedAdd = 0.6f;
                 RecalculateMovementSpeed();
 
                 if (stressBar != null)
@@ -172,7 +186,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
             else if (status == SoldierStatus.FastRetreat)
             {
-                currentMovementBoost = 0.5f;
+                currentMovementSpeedAdd = 0.5f;
                 RecalculateMovementSpeed();
 
                 if (stressBar != null)
@@ -185,7 +199,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
             else
             {
-                currentMovementBoost = 0;
+                currentMovementSpeedAdd = 0;
                 RecalculateMovementSpeed();
 
                 if (stressBar != null)

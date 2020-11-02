@@ -12,6 +12,7 @@ using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Random = UnityEngine.Random;
@@ -21,24 +22,36 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public class SpreadArrowTrap : ReloadingTrap, ICanFire
     {
-        [JsonProperty]public float updateInterval = 0.5f;
-        [JsonProperty]public float fireInterval = 1f;
-        [JsonProperty]public float fireSpreadDegrees = 1;
+        [FoldoutGroup("References")]
+        public GameObject arrow;
 
-        [JsonProperty]public int maxAmmo;
-        [JsonProperty]public int ammo;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public float fireInterval = 1f;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public float fireSpreadDegrees = 1;
 
-        [JsonProperty]public int arrowsShot = 8;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public int maxAmmo;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public int ammo;
 
-        [JsonProperty] public int arrowPierceChance = 0;
-        [JsonProperty] public int arrowPierceMaxCount = 0;
-        [JsonProperty] public int arrowPierceChanceDecreaseWhenPenetrated = 0;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public int arrowsShot = 8;
 
-        [JsonProperty] public int defaultColliderRange = 2;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public int arrowPierceChance = 0;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public int arrowPierceMaxCount = 0;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public int arrowPierceChanceDecreaseWhenPenetrated = 0;
 
+        [JsonProperty][FoldoutGroup("Trap")]
+        public int defaultColliderRange = 2;
+
+        [FoldoutGroup("Trap")][ReadOnly]
         public float nextFireTime;
 
-        public GameObject arrow;
+        
 
         public SpreadArrowTrap()
         {

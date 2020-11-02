@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class DemoCollisionEvents : MonoBehaviour {
     static public Texture texture;
-    
-    LightingCollider2D collider;
+
+    new LightingCollider2D collider;
     List<Vector2D> collisionPoints = null;
     Transform lightTransform;
 

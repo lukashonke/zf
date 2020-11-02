@@ -3,26 +3,39 @@ using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 {
     public class WallSpikesTrap : StationaryTrap
     {
-        [JsonProperty] public int minDamageDealt = 1;
-        [JsonProperty] public float damageDealInterval = 2f;
-        [JsonProperty] public float holdEnemyInterval = 2f;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public int minDamageDealt = 1;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public float damageDealInterval = 2f;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public float holdEnemyInterval = 2f;
 
-        [JsonProperty] public int baseChanceToHoldEnemy = 25;
-        [JsonProperty] public int holdingEnemies = 0;
-        [JsonProperty] public int maxHoldingEnemies = 5;
-        [JsonProperty] public int holdChanceDecreasePerEnemy = 15;
-        [JsonProperty] public int holdChanceIncreasePerVelocityPoint = 65;
-        [JsonProperty] public int holdChanceDecreasePerEnemyFastVelocity = 15;
-        [JsonProperty] public int holdChanceMaxVelocityToBoostChance = 10;
-        [JsonProperty] public float minVelocityToBeSpiked = 2;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public int baseChanceToHoldEnemy = 25;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public int holdingEnemies = 0;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public int maxHoldingEnemies = 5;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public int holdChanceDecreasePerEnemy = 15;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public int holdChanceIncreasePerVelocityPoint = 65;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public int holdChanceDecreasePerEnemyFastVelocity = 15;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public int holdChanceMaxVelocityToBoostChance = 10;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public float minVelocityToBeSpiked = 2;
 
-        [JsonProperty] public float velocityToDamageMultiplier = 2f;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public float velocityToDamageMultiplier = 2f;
 
         private float nextHoldEnemy;
         private float nextDealDamage;

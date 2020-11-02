@@ -11,6 +11,7 @@ using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps.PushTrapUtils;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
@@ -18,14 +19,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public class PushTrap : ReloadingTrap, ICanFire
     {
-        [JsonProperty]public float updateInterval = 0.5f;
-
+        [FoldoutGroup("References")]
         public PushTrapHandle handle;
+        [FoldoutGroup("References")]
+        public GameObject arrow;
+
+        [JsonProperty][FoldoutGroup("Trap")]
         public bool fired = false;
+
+        [JsonProperty][FoldoutGroup("Trap")]
         public float shootDuration = .5f;
+        [JsonProperty][FoldoutGroup("Trap")]
         public float shootSpeed = .5f;
 
-        protected float minReloadTime;
+        private float minReloadTime;
 
         private Vector3 retractedPosition;
         private float retractedRotation;
@@ -34,8 +41,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         private bool isRetracting = false;
 
         private float status = 0f;
-
-        public GameObject arrow;
 
         public PushTrap()
         {

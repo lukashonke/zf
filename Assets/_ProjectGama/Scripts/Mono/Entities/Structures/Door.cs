@@ -7,6 +7,7 @@ using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Newtonsoft.Json;
 using Pathfinding;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
@@ -17,16 +18,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public class Door : Structure
     {
-        [JsonProperty] public Vector3 openDirection;
+        [JsonProperty][FoldoutGroup("Door")]
+        public Vector3 openDirection;
         
+
+        [JsonProperty][FoldoutGroup("Door")]
+        public bool opened = false;
+        [JsonProperty][FoldoutGroup("Door")]
+        public bool targetOpened = true;
+        [JsonProperty][FoldoutGroup("Door")]
+        public bool forceOpened = false;
+        [JsonProperty][FoldoutGroup("Door")]
+        public float openSpeed = 1f;
+
         private float openStatus; // closed = 0, opened = 100
         private float openTarget;
-
-        [JsonProperty]public bool opened = false;
-        [JsonProperty]public bool targetOpened = true;
-        [JsonProperty]public bool forceOpened = false;
-        [JsonProperty]public float openSpeed = 1f;
-
         private bool isMoving = false;
         private Vector3 basePosition;
 

@@ -8,6 +8,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Item;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
@@ -18,8 +19,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public class StorageBox : Structure
     {
-        [JsonProperty] public Dictionary<GameResource, int> resources = new Dictionary<GameResource, int>();
+        [JsonProperty][FoldoutGroup("Storage")]
+        public Dictionary<GameResource, int> resources = new Dictionary<GameResource, int>();
 
+        [JsonProperty][FoldoutGroup("Storage")]
         public int capacity = 100 * 100;
 
         protected int storedResourcesCapacity;

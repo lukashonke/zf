@@ -43,9 +43,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
 
                 if (dist <= player.meleeDistance)
                 {
-                    if (player.nextMeleeAttack < Time.time)
+                    if (player.nextMeleeAttackTime < Time.time)
                     {
-                        player.nextMeleeAttack = Time.time + meleeAttackInterval;
+                        player.nextMeleeAttackTime = Time.time + meleeAttackInterval;
 
                         if (player.meleeBar != null)
                         {

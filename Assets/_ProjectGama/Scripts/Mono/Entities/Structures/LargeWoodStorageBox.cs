@@ -3,6 +3,7 @@ using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Entities.Item;
 using Newtonsoft.Json;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -14,6 +15,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public class LargeWoodStorageBox : StorageBox
     {
+        [FoldoutGroup("Storage")]
         public List<Resource> resourceEntities = new List<Resource>();
         //TODO save / restore
 

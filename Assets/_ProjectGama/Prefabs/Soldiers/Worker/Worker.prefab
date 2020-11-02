@@ -387,30 +387,165 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b4cdedba9b76ca48b8a68a493183abb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  prefabId: 7
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: attackers
+      Entry: 7
+      Data: 0|System.Collections.Generic.HashSet`1[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
+        Assembly-CSharp]], System.Core
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: AggressionPoints
+      Entry: 7
+      Data: 1|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
+        Assembly-CSharp],[System.Int32, mscorlib]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 2|System.Collections.Generic.ObjectEqualityComparer`1[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: AggressionPointsSave
+      Entry: 7
+      Data: 3|System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Int32,
+        mscorlib]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 4|System.Collections.Generic.GenericEqualityComparer`1[[System.Int64,
+        mscorlib]], mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: lastHeardSound
+      Entry: 7
+      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: movementSpeedMultipliers
+      Entry: 7
+      Data: 5|System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Single,
+        mscorlib]], mscorlib
+    - Name: comparer
+      Entry: 9
+      Data: 4
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: upgrades
+      Entry: 7
+      Data: 6|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Upgrade,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: stressBar
+      Entry: 6
+      Data: 
+    - Name: meleeBar
+      Entry: 6
+      Data: 
+    - Name: activities
+      Entry: 7
+      Data: 7|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Ai.Activities.Activity,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: orchestratorData
+      Entry: 7
+      Data: 8|Assets._ProjectGama.Scripts.Data.Ai.Orchestrator.OrchestratorData,
+        Assembly-CSharp
+    - Name: nextOrchestrationTime
+      Entry: 4
+      Data: 0
+    - Name: nextZombieFindTime
+      Entry: 4
+      Data: 0
+    - Name: nextResourceToCarryFindTime
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
   rb: {fileID: 0}
   parentEntity: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
+  fowEvents: {fileID: 0}
   healthbar: {fileID: 0}
   statusbar: {fileID: 0}
-  fowEvents: {fileID: 0}
-  fowVisible: 0
+  prefabId: 7
+  entityId: 0
+  isBuildingPlaceholder: 0
+  isRegistered: 0
   team: 0
+  physicalSize: 1
   hp: 30
   maxHp: 30
-  corpseHp: 50
   isAlive: 0
-  size: 1
-  isPlaceholder: 0
-  isRegistered: 0
   carriedBy: {fileID: 0}
   carriedById: 0
+  currentlyVisibleDueToFow: 0
   bloodPrefabs: []
+  attackTarget: {fileID: 0}
   attackTargetId: 0
   attackTargetDistance: 0
   moveSpeed: 1
-  deadBodySlowOthersMul: 0.5
   primaryAttackDistance: 10
   meleeDistance: 0.75
   isCurrentlyMeleeAttacking: 0
@@ -419,7 +554,6 @@ MonoBehaviour:
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
   rotationSpeed: 10
-  canDealCorpseDamage: 0
   level: 1
   lastHeardSoundIntensity: 0
   hearSoundMinIntensity: 50
@@ -445,6 +579,7 @@ MonoBehaviour:
   selfMovementBlockedUntil: 0
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1
+  isRandomRageMoving: 0
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
   status: 0

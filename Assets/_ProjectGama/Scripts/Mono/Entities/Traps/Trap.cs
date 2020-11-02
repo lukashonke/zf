@@ -8,6 +8,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -19,26 +20,33 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Trap : Character, ITriggerable
     {
-        protected TrapTrigger.TrapTrigger trapTrigger;
+        [FoldoutGroup("References")]
+        public TrapTrigger.TrapTrigger trapTrigger;
 
-        [JsonProperty] public List<Vector3Int> tiles = new List<Vector3Int>();
-        [JsonProperty] public float reloadTrapSpeed = 2f;
+        [FoldoutGroup("Trap")]
+        public List<Vector3Int> tiles = new List<Vector3Int>();
+        [JsonProperty][FoldoutGroup("Trap")]
+        public float reloadTrapSpeed = 2f;
 
-        protected bool parentInitialized = false;
-
+        [FoldoutGroup("Trap")]
         public List<Character> assignedWorkers = new List<Character>();
 
+        [JsonProperty][FoldoutGroup("Trap")]
         public bool IsTriggered { get; set; }
+
+        [FoldoutGroup("Trap")]
         public List<Collider2D> triggeredBy = new List<Collider2D>();
 
-        public float triggerAutoResetInterval = .75f; // TODO obsolete remove
-        public float nextTriggerResetTime = 0f;
-
+        [JsonProperty][FoldoutGroup("Trap")]
         public int maxTriggerDistanceFromTrap = 10;
 
+        [JsonProperty][FoldoutGroup("Trap")]
         public bool isReloading = false;
 
+        [JsonProperty][FoldoutGroup("Trap")]
         public bool canBeActivatedByFriendly = true;
+
+        protected bool parentInitialized = false;
 
         public Trap()
         {
@@ -169,7 +177,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     IsTriggered = true;
                     triggeredBy.Add(collider);
                     StartCheckTriggerValidityCoroutine();
-                    nextTriggerResetTime = Time.time + triggerAutoResetInterval;
                 }
 
                 if (collider?.gameObject?.GetEntity() is Structure structure)
@@ -207,7 +214,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 if (CanTrigger(collider))
                 { 
                     IsTriggered = true;
-                    nextTriggerResetTime = Time.time + triggerAutoResetInterval;
                 }
             }
         }

@@ -12,6 +12,7 @@ using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Newtonsoft.Json;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -20,22 +21,31 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public class ArrowTrap : ReloadingTrap, ICanFire
     {
-        [JsonProperty]public float updateInterval = 0.5f;
-        [JsonProperty]public float fireInterval = 1f;
-        [JsonProperty]public float fireSpreadDegrees = 1;
-
-        [JsonProperty]public int maxAmmo = 1;
-        [JsonProperty]public int ammo;
-
-        [JsonProperty]public int arrowsShot = 1;
-
-        [JsonProperty] public int arrowPierceChance = 0;
-        [JsonProperty] public int arrowPierceMaxCount = 0;
-        [JsonProperty] public int arrowPierceChanceDecreaseWhenPenetrated = 0;
-
-        public float nextFireTime;
-
+        [FoldoutGroup("References")]
         public GameObject arrow;
+
+        [JsonProperty][FoldoutGroup("Trap")]
+        public float fireInterval = 1f;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public float fireSpreadDegrees = 1;
+
+        [JsonProperty][FoldoutGroup("Trap")]
+        public int maxAmmo = 1;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public int ammo;
+
+        [JsonProperty][FoldoutGroup("Trap")]
+        public int arrowsShot = 1;
+
+        [JsonProperty][FoldoutGroup("Trap")]
+        public int arrowPierceChance = 0;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public int arrowPierceMaxCount = 0;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public int arrowPierceChanceDecreaseWhenPenetrated = 0;
+
+        [FoldoutGroup("Trap")][ReadOnly]
+        public float nextFireTime;
 
         public ArrowTrap()
         {

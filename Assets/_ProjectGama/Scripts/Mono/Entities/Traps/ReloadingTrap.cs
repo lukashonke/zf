@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
@@ -9,7 +10,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class ReloadingTrap : Trap
     {
-        protected StatusbarData reloadBar;
+        [FoldoutGroup("References")]
+        public StatusbarData reloadBar;
 
         public override void Update()
         {

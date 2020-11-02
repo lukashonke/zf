@@ -21,8 +21,8 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
         {
             var soldier = (Soldier) ch;
 
-            soldier.meleeCriticalHitChance = 900970; // store previous val
-            soldier.meleeAttackInterval = 4f;
+            //soldier.meleeCriticalHitChance = 900; // store previous val
+            //soldier.meleeAttackInterval = 4f;
         }
 
         public override void Revert(Character ch)

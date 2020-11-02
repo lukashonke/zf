@@ -8,11 +8,13 @@ using Assets._ProjectGama.Scripts.Data.Ai.Modules;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules.Other;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies;
 using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -21,58 +23,94 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     [JsonObject(MemberSerialization.OptIn)]
     public class Zombie : Character
     {
-        [Space(10f)]
-        [Header("Zombie settings")]
+        [FoldoutGroup("References")]
+        public StatusbarData zombieRageBar;
 
+        [JsonProperty][FoldoutGroup("AI")]
+        public float meleeAttackInterval = 1f;
+        [JsonProperty][FoldoutGroup("AI")]
+        public float aiUpdateInterval = 0.5f;
+        [JsonProperty][FoldoutGroup("AI")]
+        public float visibilityRange = 5f;
+        [JsonProperty][FoldoutGroup("AI")]
+        public float aggressionReduceInterval = 3f;
+
+        [FoldoutGroup("Zombie")]
         public List<Entity> rampageAttackTargets;
-        [JsonProperty]public List<long> rampageAttackTargetsSave;
+        [JsonProperty][HideInInspector]
+        public List<long> rampageAttackTargetsSave;
 
-        [JsonProperty]public float meleeAttackInterval = 1f;
-        [JsonProperty]public float aiUpdateInterval = 0.5f;
-        [JsonProperty]public float rampageUpdateInterval = 1f;
-        [JsonProperty]public float visibilityRange = 5f;
-        [JsonProperty]public float aggressionReduceInterval = 3f;
+        [JsonProperty][FoldoutGroup("Zombie")]
+        public float rampageUpdateInterval = 1f;
+        [JsonProperty][FoldoutGroup("Zombie")]
+        public float howMuchCloserPerTickToNotRampage = 0.25f;
+        [JsonProperty][FoldoutGroup("Zombie")]
+        public float rampageCircleRadius = 9;
+        [JsonProperty][FoldoutGroup("Zombie")]
+        public int minRampageAggroToAdd = 30;
 
-        [JsonProperty]public float howMuchCloserPerTickToNotRampage = 0.25f;
-        [JsonProperty]public float rampageCircleRadius = 9;
-        [JsonProperty]public int minRampageAggroToAdd = 30;
+        [JsonProperty][FoldoutGroup("Combat")]
+        public int criticalHitChance = 10;
+        [JsonProperty][FoldoutGroup("Combat")]
+        public float criticalDamageMultiplier = 10;
 
-        [JsonProperty]public float rampageThresholdSeconds = 15f;
+        [JsonProperty][FoldoutGroup("Zombie")]
+        public float rampageThresholdSeconds = 15f;
 
-        [JsonProperty]public bool isRampaging = false;
-        [JsonProperty]public float rampagePercent = 0f;
+        [JsonProperty][FoldoutGroup("Zombie")]
+        public bool isRampaging = false;
+        [JsonProperty][FoldoutGroup("Zombie")]
+        public float rampagePercent = 0f;
 
-        [JsonProperty] public long? markedCarriedById = null;
-        [JsonProperty] public bool isInZombieStorage = false;
-        [JsonProperty] public int sellValue = 1000;
+        [JsonProperty][FoldoutGroup("Zombie")]
+        public long? markedCarriedById = null;
+        [JsonProperty][FoldoutGroup("Zombie")]
+        public bool isInZombieStorage = false;
+        [JsonProperty][FoldoutGroup("Zombie")]
+        public int sellValue = 1000;
 
-        [JsonProperty] public bool canRampage = true;
-        [JsonProperty] public bool canRampageDestroy = true;
-        [JsonProperty] public bool canRampageClimbWalls = false;
+        [JsonProperty][FoldoutGroup("Zombie")]
+        public bool canRampage = true;
+        [JsonProperty][FoldoutGroup("Zombie")]
+        public bool canRampageDestroy = true;
+        [JsonProperty][FoldoutGroup("Zombie")]
+        public bool canRampageClimbWalls = false;
 
-        [JsonProperty] public Vector3? randomPathAim;
+        [JsonProperty][FoldoutGroup("Zombie")]
+        public Vector3? randomPathAim;
 
-        [JsonProperty] public bool isZombieLeader;
-        [JsonProperty] public float zombieLeadRange = 5f;
+        [JsonProperty][FoldoutGroup("Zombie")]
+        public bool isZombieLeader;
+        [JsonProperty][FoldoutGroup("Zombie")]
+        public float zombieLeadRange = 5f;
 
-        [JsonProperty] public ZombieType zombieType;
-        [JsonProperty] public ZombieClass zombieClass;
+        [JsonProperty][FoldoutGroup("Zombie")]
+        public ZombieType zombieType;
+        [JsonProperty][FoldoutGroup("Zombie")]
+        public ZombieClass zombieClass;
 
+        [FoldoutGroup("Zombie")]
         public bool damagedByUnknownTarget = false;
+        [FoldoutGroup("Zombie")]
         public Vector3? damagedByUnknownTargetPos = null;
 
         // --- climbing
 
-        [JsonProperty] public bool isClimbingWall = false;
-        [JsonProperty] public bool isOnWall = false; 
-        [JsonProperty] public bool canClimbDown = false;
-        [JsonProperty] public Vector3? climbDownPlace;
+        [JsonProperty][FoldoutGroup("Zombie")]
+        public bool isClimbingWall = false;
+        [JsonProperty][FoldoutGroup("Zombie")]
+        public bool isOnWall = false; 
+        [JsonProperty][FoldoutGroup("Zombie")] 
+        public bool canClimbDown = false;
+        [JsonProperty][FoldoutGroup("Zombie")] 
+        public Vector3? climbDownPlace;
 
-        [JsonProperty] public float climbUpDuration = 2f;
-        [JsonProperty] public float climbDownDuration = .5f;
-        [JsonProperty] public int minZombiesAroundToClimb = 10;
-
-        protected StatusbarData zombieRageBar;
+        [JsonProperty][FoldoutGroup("Zombie")] 
+        public float climbUpDuration = 2f;
+        [JsonProperty][FoldoutGroup("Zombie")] 
+        public float climbDownDuration = .5f;
+        [JsonProperty][FoldoutGroup("Zombie")] 
+        public int minZombiesAroundToClimb = 10;
 
         public Zombie()
         {
@@ -464,11 +502,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (val)
             {
-                currentMovementBoost = -0.5f;
+                currentMovementSpeedAdd = -0.5f;
             }
             else
             {
-                currentMovementBoost = 0f;
+                currentMovementSpeedAdd = 0f;
             }
 
             RecalculateMovementSpeed();
@@ -480,11 +518,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (val)
             {
-                currentMovementBoost = -0.2f;
+                currentMovementSpeedAdd = -0.2f;
             }
             else
             {
-                currentMovementBoost = 0f;
+                currentMovementSpeedAdd = 0f;
             }
 
             RecalculateMovementSpeed();
@@ -541,7 +579,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             SellZombie();
         }
-        
+
+        public override int GetCriticalHitChance(AttackType attackType)
+        {
+            return criticalHitChance;
+        }
+
+        public override float GetCriticalDamageMultiplier(AttackType type)
+        {
+            return criticalDamageMultiplier;
+        }
+
         public override string GetInfoPanelTitle()
         {
             return $"Zombie (Lv{level})";

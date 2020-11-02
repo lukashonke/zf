@@ -25,7 +25,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
     /// base game's object. Can be zombie, soldier, wall, door, projectile, etc. 
     /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
-    public abstract class Entity : MonoBehaviour
+    public abstract class Entity : SerializedMonoBehaviour
     {
         [FoldoutGroup("References")] public Rigidbody2D rb;
         [FoldoutGroup("References")] public GameObject parentEntity;
@@ -40,37 +40,53 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// Required for save / load functionality.
         /// The enum is there only to reserve 'unique IDs' for prefabs. 
         /// </summary>
-        [JsonProperty][FoldoutGroup("Object")] public PrefabIds prefabId;
+        [JsonProperty][FoldoutGroup("Object")] 
+        public PrefabIds prefabId;
         /// <summary>
         /// ID of the living entity
         /// </summary>
-        [FoldoutGroup("Object")] public long entityId;
+        [FoldoutGroup("Object")]
+        public long entityId;
 
         /// <summary>
         /// If true, this is not a real living object, but only a half faded out 'placeholder' that the player is currently building
         /// </summary>
-        [HideInInspector] public bool isBuildingPlaceholder = false;
-        [JsonProperty][HideInInspector] public bool isRegistered = false;
+        [HideInInspector] 
+        public bool isBuildingPlaceholder = false;
+        [JsonProperty][HideInInspector] 
+        public bool isRegistered = false;
 
-        [JsonProperty][BoxGroup("Main")] public Team team;
+        [JsonProperty][FoldoutGroup("Main")] 
+        public Team team;
 
         /// <summary>
         /// relative size of this entity. 
         /// Default is 1. 
         /// If bigger, it is easier to be hit by projectiles, if smaller, it is more difficult.
         /// </summary>
-        [JsonProperty][BoxGroup("Main")] public float physicalSize = 1;
+        [JsonProperty][FoldoutGroup("Main")] 
+        public float physicalSize = 1;
 
-        [JsonProperty][BoxGroup("Health")][HorizontalGroup("Health/Hp")][MinValue(0)][MaxValue("maxHp")] public int hp;
-        [JsonProperty][BoxGroup("Health")][HorizontalGroup("Health/Hp")][MinValue(0)][MaxValue(1000000)] public int maxHp;
-        [JsonProperty][BoxGroup("Health")][ReadOnly] public bool isAlive;
+        [JsonProperty][FoldoutGroup("Health")][HorizontalGroup("Health/Hp")][MinValue(0)][MaxValue("maxHp")] 
+        public int hp;
+        [JsonProperty][FoldoutGroup("Health")][HorizontalGroup("Health/Hp")][MinValue(0)][MaxValue(1000000)] 
+        public int maxHp;
+        [JsonProperty][FoldoutGroup("Health")][ReadOnly] 
+        public bool isAlive;
 
-        [BoxGroup("Main")] public HashSet<Entity> attackers = new HashSet<Entity>();
+        #if UNITY_EDITOR
+        [FoldoutGroup("AI")] public List<Entity> attackers = new List<Entity>(); // list is visible in Unity Editor
+        #else
+        public HashSet<Entity> attackers = new HashSet<Entity>(); // use more performant hashset on production build
+        #endif
 
-        [StoreReference(nameof(carriedById))][BoxGroup("Main")] public Entity carriedBy = null;
-        [JsonProperty][HideInInspector] public long carriedById;
+        [StoreReference(nameof(carriedById))][FoldoutGroup("Main")] 
+        public Entity carriedBy = null;
+        [JsonProperty][HideInInspector] 
+        public long carriedById;
 
-        [BoxGroup("Main")] public bool currentlyVisibleDueToFow;
+        [FoldoutGroup("Main")] 
+        public bool currentlyVisibleDueToFow;
 
         protected Vector3? rotationTarget;
         protected IdleRotationTarget? idleRotationTarget;

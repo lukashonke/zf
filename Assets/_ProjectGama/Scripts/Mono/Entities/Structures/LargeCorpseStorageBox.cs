@@ -6,6 +6,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Item;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Newtonsoft.Json;
+using Sirenix.OdinInspector;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 {
@@ -15,8 +16,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public class LargeCorpseStorageBox : StorageBox
     {
-        [JsonProperty] public Dictionary<(ZombieClass, ZombieCorpseDamage), int> storedZombies = new Dictionary<(ZombieClass, ZombieCorpseDamage), int>();
+        [JsonProperty][FoldoutGroup("Storage")]
+        public Dictionary<(ZombieClass, ZombieCorpseDamage), int> storedZombies = new Dictionary<(ZombieClass, ZombieCorpseDamage), int>();
 
+        [FoldoutGroup("Storage")]
         public Dictionary<(ZombieClass, ZombieCorpseDamage), List<Zombie>> storedZombieGos = new Dictionary<(ZombieClass, ZombieCorpseDamage), List<Zombie>>();
         //TODO save / restore
 

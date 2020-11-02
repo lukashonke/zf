@@ -75,7 +75,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                 }
             }
 
-            character.seeingZombies = visibleEnemies;
+            character.enemiesSeenCount = visibleEnemies;
         }
     }
 }

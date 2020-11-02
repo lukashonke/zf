@@ -91,7 +91,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             isFetchingAmmo = true;
             Gamesystem.Instance.GamespaceCanvas.AddMessage(player.GetPosition(), "fetching ammo", 1f);
 
-            yield return new WaitForSeconds(player.fetchAmmoSpeed);
+            yield return new WaitForSeconds(0);//player.fetchAmmoSpeed);
 
             if (CanUpdate(player) && !CanTerminate(player))
             {

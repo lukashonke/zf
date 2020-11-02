@@ -16,12 +16,14 @@ using Assets._ProjectGama.Scripts.Data.Upgrades.Workers;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Item;
+using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using Tree = Assets._ProjectGama.Scripts.Mono.Entities.Environment.Tree;
 
@@ -54,34 +56,51 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     [JsonObject(MemberSerialization.OptIn)]
     public class Worker : Player
     {
-        [Space(10f)]
-        [Header("Worker settings")]
+        [JsonProperty][FoldoutGroup("AI")]
+        public float aiUpdateInterval = 0.5f;
 
-        [JsonProperty] public float aiUpdateInterval = 0.5f;
-        [JsonProperty] public float visibilityRange = 15f;
-        [JsonProperty] public float aggressionReduceInterval = 2f;
-        
+        [JsonProperty][FoldoutGroup("AI")]
+        public float visibilityRange = 15f;
+        [JsonProperty][FoldoutGroup("AI")]
+        public float aggressionReduceInterval = 2f;
 
-        [JsonProperty] public float workDistance = 0.75f;
-        [JsonProperty] public float reloadTrapSpeedMul = 1f;
+        [JsonProperty][FoldoutGroup("Combat")]
+        public int criticalHitChance = 500;
+        [JsonProperty][FoldoutGroup("Combat")]
+        public float criticalDamageMultiplier = 10;
 
-        [JsonProperty] public WorkerFocus focus = WorkerFocus.None;
-        [JsonProperty] public int maximumCarry = 3;
+        [JsonProperty][FoldoutGroup("Worker")]
+        public float workDistance = 0.75f;
+        [JsonProperty][FoldoutGroup("Worker")]
+        public float reloadTrapSpeedMul = 1f;
 
-        [JsonProperty] public float carrySlowDown = 0.85f;
+        [JsonProperty][FoldoutGroup("Worker")]
+        public WorkerFocus focus = WorkerFocus.None;
+        [JsonProperty][FoldoutGroup("Worker")]
+        public int maximumCarry = 3;
 
-        [JsonProperty] public float harvestHitInterval = 1f;
+        [JsonProperty][FoldoutGroup("Worker")]
+        public float carrySlowDown = 0.85f;
 
-        [JsonProperty] public WoodcuttingPolicy woodcuttingPolicy = WoodcuttingPolicy.CarryToClosestStorageBox;
-        [JsonProperty] public CarrierPolicy carrierPolicy = CarrierPolicy.CarryAll;
+        [JsonProperty][FoldoutGroup("Worker")]
+        public float harvestHitInterval = 1f;
 
-        [JsonProperty] public OrchestratorData orchestratorData = new OrchestratorData();
+        [JsonProperty][FoldoutGroup("Worker")]
+        public WoodcuttingPolicy woodcuttingPolicy = WoodcuttingPolicy.CarryToClosestStorageBox;
+        [JsonProperty][FoldoutGroup("Worker")]
+        public CarrierPolicy carrierPolicy = CarrierPolicy.CarryAll;
 
+        [JsonProperty][FoldoutGroup("Worker")]
+        public OrchestratorData orchestratorData = new OrchestratorData();
+
+        [FoldoutGroup("Worker")]
         public List<Entity> carrying = new List<Entity>();
-        [JsonProperty] private List<long> carryingIds;
+        [JsonProperty][HideInInspector] private List<long> carryingIds;
 
+        [FoldoutGroup("Worker")]
         public GameObject cart;
 
+        [FoldoutGroup("Worker")]
         public Entity harvestTarget; // TODO add restore/save
 
         public Worker()
@@ -605,6 +624,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             base.OnRetreat(panic);
 
             StopWork();
+        }
+
+        public override int GetCriticalHitChance(AttackType attackType)
+        {
+            return criticalHitChance;
+        }
+
+        public override float GetCriticalDamageMultiplier(AttackType type)
+        {
+            return criticalDamageMultiplier;
         }
 
         public override string GetDropdownLabel(int dropdownIndex)

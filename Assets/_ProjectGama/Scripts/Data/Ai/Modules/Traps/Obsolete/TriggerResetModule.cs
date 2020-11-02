@@ -16,13 +16,13 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Traps.Obsolete
         {
             var trap = (Trap) character;
 
-            if (trap.IsTriggered)
+            /*if (trap.IsTriggered)
             {
                 if (trap.nextTriggerResetTime < Time.time)
                 {
                     trap.IsTriggered = false;
                 }
-            }
+            }*/
         }
     }
 }

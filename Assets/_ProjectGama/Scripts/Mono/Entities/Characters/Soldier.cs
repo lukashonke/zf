@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using Assets._ProjectGama.Scripts.Common;
@@ -15,6 +16,7 @@ using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -26,74 +28,116 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     [JsonObject(MemberSerialization.OptIn)]
     public class Soldier : Player, ICanFire, ICanAutoFire
     {
-        [Space(10f)]
-        [Header("Soldier settings")]
-
+        [FoldoutGroup("References")]
         public GameObject muzzle;
+        [FoldoutGroup("References")]
         public ParticleSystem shootEffect;
-
-        protected StatusbarData aimBar;
-        protected StatusbarData reloadBar;
-
-        [JsonProperty] public float aggressionReduceInterval = 2f;
-        [JsonProperty] public float aiUpdateInterval = 0.5f;
-        [JsonProperty] public float visibilityRange = 15f;
-        [JsonProperty] public bool rotateBeforeFiring = false;
-
-        public float aimingMovementSpeedPenalty = 0.8f;
-
-        [Space(10f)]
-        [Header("Shooting settings")]
-
-        [JsonProperty] public float shootInterval = 0.5f;
-        [JsonProperty] public float fullAutoShootInterval = 0.2f;
-        [JsonProperty] public float reloadDuration = 5f;
-
-        [JsonProperty] public int magazineCapacity = 10;
-        [JsonProperty] public int magazineAmmo = 10;
-        [JsonProperty] public GameResource ammoType = GameResource.PistolAmmo;
-        
-        public bool isReloading = false;
-
-        
-        [JsonProperty] public int shootDamage = 10;
-        [JsonProperty] public float maxShootDistance = 10f;
-
-        [JsonProperty] public float maxAngleToShoot = 8f;
-        [JsonProperty] public bool isHoldingFire = false;
-
+        [FoldoutGroup("Reference")]
         public GameObject projectile;
 
-        [JsonProperty] public SoldierFocus focus;
-        [JsonProperty] public SoldierWeapon currentWeapon = SoldierWeapon.Handgun;
+        [FoldoutGroup("References")]
+        public StatusbarData aimBar;
+        [FoldoutGroup("References")]
+        public StatusbarData reloadBar;
 
-        [JsonProperty] public bool hasGuardTarget = false;
-        [JsonProperty] public Vector3 guardTarget;
+        [JsonProperty][FoldoutGroup("AI")]
+        public float aggressionReduceInterval = 2f;
+        [JsonProperty][FoldoutGroup("AI")]
+        public float aiUpdateInterval = 0.5f;
+        [JsonProperty][FoldoutGroup("AI")]
+        public float visibilityRange = 15f;
 
-        [JsonProperty] public int shootEmitNoiseIntensity = 150;
+        [JsonProperty][FoldoutGroup("Combat")]
+        public bool rotateBeforeFiring = false;
 
+        [JsonProperty][FoldoutGroup("Combat")] 
+        public int meleeCriticalHitChance = 750;
+        [JsonProperty][FoldoutGroup("Combat")] 
+        public float meleeCriticalDamageMultiplier = 10;
+        [JsonProperty][FoldoutGroup("Combat")] 
+        public float rangedCriticalDamageMultiplier = 10;
+
+        [JsonProperty][FoldoutGroup("Combat")] 
+        public float aimingMovementSpeedPenalty = 0.8f;
+        [JsonProperty][FoldoutGroup("Combat")]
+        public SoldierFocus focus;
+
+        [JsonProperty][FoldoutGroup("Combat")]
+        public bool hasGuardTarget = false;
+        [JsonProperty][FoldoutGroup("Combat")]
+        public Vector3 guardTarget;
+
+        [JsonProperty][FoldoutGroup("Shooting")]
+        public float shootInterval = 0.5f;
+        [JsonProperty][FoldoutGroup("Shooting")]
+        public float fullAutoShootInterval = 0.2f;
+        [JsonProperty][FoldoutGroup("Shooting")] 
+        public float reloadDuration = 5f;
+
+        [JsonProperty][FoldoutGroup("Shooting")] 
+        public int magazineCapacity = 10;
+        [JsonProperty][FoldoutGroup("Shooting")] 
+        public int magazineAmmo = 10;
+        [JsonProperty][FoldoutGroup("Shooting")] 
+        public GameResource ammoType = GameResource.PistolAmmo;
+        
+        [FoldoutGroup("Shooting")][HideInInspector]
+        public bool isReloading = false;
+        
+        [JsonProperty][FoldoutGroup("Shooting")]
+        public int shootDamage = 10;
+        [JsonProperty][FoldoutGroup("Shooting")]
+        public float maxShootDistance = 10f;
+
+        [JsonProperty][FoldoutGroup("Shooting")]
+        public float maxAngleToShoot = 8f;
+        [JsonProperty][FoldoutGroup("Shooting")]
+        public bool isHoldingFire = false;
+        
+        [JsonProperty][FoldoutGroup("Shooting")]
+        public SoldierWeapon currentWeapon = SoldierWeapon.Handgun;
+
+        [JsonProperty][FoldoutGroup("Shooting")]
+        public int shootEmitNoiseIntensity = 150;
+
+        [FoldoutGroup("Shooting")]
         public AnimationCurve aimingDurationCurve;
+        [FoldoutGroup("Shooting")]
         public AnimationCurve aimEffectivityReductionPerRange;
+        [FoldoutGroup("Shooting")]
         public AnimationCurve critRateEffectivityReductionPerRange;
-
+        [FoldoutGroup("Shooting")]
         public AnimationCurve fullAutoAimEffectivityReductionPerRange;
+        [FoldoutGroup("Shooting")]
         public AnimationCurve fullAutoCritRateEffectivityReductionPerRange;
 
-        // jsons
+        [JsonProperty][FoldoutGroup("Shooting")]
         public int minAccuracy = 50;
+        [JsonProperty][FoldoutGroup("Shooting")]
         public int minCritRate = 10;
+        [JsonProperty][FoldoutGroup("Shooting")]
         public float minAimingDuration = 0.1f;
 
+        [JsonProperty][FoldoutGroup("Shooting")]
         public FireMode forcedFireMode = FireMode.AI;
+        [JsonProperty][FoldoutGroup("Shooting")]
         public FireMode currentFireMode;
+        [JsonProperty][FoldoutGroup("Shooting")]
         public int semiautoFireRounds = 3;
+        [JsonProperty][FoldoutGroup("Shooting")]
         public int burstFireReduceChancePerNextShot = 100;
 
+        [JsonProperty][FoldoutGroup("Shooting")]
         public float distanceToSwapBurstFire = -1;
+        [JsonProperty][FoldoutGroup("Shooting")]
         public float distanceToSwapFullAuto = -1;
 
+        [JsonProperty][FoldoutGroup("Shooting")]
         public bool canFullAutoFire;
+        [JsonProperty][FoldoutGroup("Shooting")]
         public bool canBurstFire;
+
+        #region privates
 
         private bool semiautoStarted;
         private int semiautoRoundsLeft = 0;
@@ -107,6 +151,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         private float aimDuration;
         private float aimingTime;
         private float burstFireStarted;
+
+        #endregion
 
         public Soldier()
         {
@@ -453,27 +499,49 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 case SoldierStatus.None:
                 case SoldierStatus.Retreat:
-                    SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementBoost) * GetCarryMovementBonus() * (aimingStarted ? aimingMovementSpeedPenalty : 1f));
+                    SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementSpeedAdd) * GetCarryMovementBonus() * (aimingStarted ? aimingMovementSpeedPenalty : 1f));
                     break;
                 case SoldierStatus.FastRetreat:
                 case SoldierStatus.Panic:
-                    SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementBoost) * GetCarryMovementBonus());
+                    SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementSpeedAdd) * GetCarryMovementBonus());
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();
             }
         }
 
+        public override int GetCriticalHitChance(AttackType type)
+        {
+            if (type == AttackType.Melee)
+            {
+                return meleeCriticalHitChance;
+            }
+
+            // ranged attacks are computed differently
+            return 0;
+        }
+
+        public override float GetCriticalDamageMultiplier(AttackType type)
+        {
+            switch (type)
+            {
+                case AttackType.Ranged:
+                    return rangedCriticalDamageMultiplier;
+                case AttackType.Melee:
+                    return meleeCriticalDamageMultiplier;
+                default:
+                    return 1;
+            }
+        }
+
         public override bool CalculateCritical(Projectile projectile, ref int damage, AttackType type, Entity hitEntity)
         {
-            //TODO crit jen u prvního, u dalsich mnohem nizsi sance
-
             if (projectile != null)
             {
                 bool crit = Utils.ChanceCheck(projectile.critRate / (projectile.piercedCount+1), ShootingConstants.MaxChance);
                 if (crit)
                 {
-                    if(type == AttackType.Ranged) damage = (int) Math.Round(damage * primaryCriticalDamageMultiplier);
+                    if(type == AttackType.Ranged) damage = (int) Math.Round(damage * GetCriticalDamageMultiplier(type));
 
                     Gamesystem.Instance.GamespaceCanvas.AddMessage(hitEntity.GetPosition(), "Critical!", 1f);
                 }

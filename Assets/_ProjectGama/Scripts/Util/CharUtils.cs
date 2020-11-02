@@ -14,9 +14,7 @@ namespace Assets._ProjectGama.Scripts.Util
         {
             if (entity is Character ownerCharacter)
             {
-                var chance = attackType == AttackType.Melee
-                    ? ownerCharacter.meleeCriticalHitChance
-                    : ownerCharacter.primaryCriticalHitChance;
+                var chance = ownerCharacter.GetCriticalHitChance(attackType);
 
                 if (chance > 0)
                 {

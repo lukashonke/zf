@@ -21,7 +21,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTraps
         {
             var trap = (ArrowTrap) ch;
 
-            trap.primaryCriticalHitChance = 200;
+            //trap.primaryCriticalHitChance = 200;
         }
 
         public override void Revert(Character ch)

@@ -2,15 +2,19 @@
 using System.Collections.Generic;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Newtonsoft.Json;
 using Pathfinding;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 {
     public class MudTrap : StationaryTrap
     {
+        [JsonProperty][FoldoutGroup("Trap")]
         public float slowDownMul = 0.25f;
 
+        [FoldoutGroup("Trap")]
         public List<Entity> affectedList = new List<Entity>();
 
         public override void Start()

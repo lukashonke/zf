@@ -5,6 +5,7 @@ using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -17,12 +18,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public class ZombieBait : Character
     {
-        [JsonProperty]public float baitSendInterval = 5f;
-        [JsonProperty]public float baitSendIntervalRandom = 1f;
-        [JsonProperty]public int aggroGenerated = 10;
-        [JsonProperty]public float range = 15;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public float baitSendInterval = 5f;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public float baitSendIntervalRandom = 1f;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public int aggroGenerated = 10;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public float range = 15;
 
-        [JsonProperty]public bool generateHate = true;
+        [JsonProperty][FoldoutGroup("Trap")]
+        public bool generateHate = true;
 
         public override void Start()
         {

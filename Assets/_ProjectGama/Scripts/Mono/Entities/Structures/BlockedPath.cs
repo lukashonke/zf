@@ -4,6 +4,7 @@ using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Newtonsoft.Json;
 using Pathfinding;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
@@ -15,12 +16,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public class BlockedPath : Structure
     {
+        [JsonProperty][FoldoutGroup("Blocked Path")]
         public int corpsesCountBeforeUnwalkable = 7;
+        [JsonProperty][FoldoutGroup("Blocked Path")]
         public int minCorpsesToShowUp = 2;
 
+        [JsonProperty][FoldoutGroup("Blocked Path")]
         public int corpsesCount = 0;
+        [JsonProperty][FoldoutGroup("Blocked Path")]
         public float slowDownPerCorpse = .05f;
 
+        [FoldoutGroup("Blocked Path")]
         public List<Entity> affectedList;
 
         public override void Start()

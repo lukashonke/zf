@@ -14,6 +14,7 @@ using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
 using Pathfinding.RVO;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
 using Tree = Assets._ProjectGama.Scripts.Mono.Entities.Environment.Tree;
@@ -26,108 +27,138 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Character : Entity
     {
-        [Space(10f)]
-        [Header("Character settings")]
-
-        //public GameObject forceWalkToTarget;
-
         #region references 
 
-        [HideInInspector] public Dictionary<Entity, int> AggressionPoints = new Dictionary<Entity, int>();
-        [JsonProperty][HideInInspector] public Dictionary<long, int> AggressionPointsSave = new Dictionary<long, int>();
+        [FoldoutGroup("References")]
+        public BaseAi Ai;
 
-        protected BaseAi Ai;
-        protected Animator animator;
-        protected ZombiePath2 zombiePath2;
-        protected Seeker seeker;
-        protected RVOController rvoController;
-        protected new SpriteRenderer renderer;
-
-        [HideInInspector] public GameObject[] bloodPrefabs;
-        public Entity attackTarget { get; private set; }
-        [JsonProperty][HideInInspector] public long attackTargetId;
-        [JsonProperty][HideInInspector] public float attackTargetDistance;
-
-        private Func<Path> pathToFind = null;
-        private bool forceFindPathNow;
-        private bool resetPath;
-        protected Path currentPath;
+        [FoldoutGroup("References")]protected Animator animator;
+        [FoldoutGroup("References")]protected ZombiePath2 zombiePath2;
+        [FoldoutGroup("References")]protected Seeker seeker;
+        [FoldoutGroup("References")]protected RVOController rvoController;
+        [FoldoutGroup("References")]protected new SpriteRenderer renderer;
 
         #endregion
-        #region configurables
 
-        [JsonProperty] public float moveSpeed = 1f;
-        [JsonProperty] public float deadBodySlowOthersMul = 0.5f;
-        [JsonProperty] public float primaryAttackDistance = 0.5f;
-        [JsonProperty] public float meleeDistance = 0.5f;
-        [JsonProperty][HideInInspector] public bool isCurrentlyMeleeAttacking = false;
-        [JsonProperty] public int meleeDamage = 10;
-        [JsonProperty] public int meleeDamageRandomAdd = 1;
-        [JsonProperty] public float minSeekPathPeriod = 0.3f;
-        [JsonProperty] public float maxSeekPathPeriod = 1.5f;
-        [JsonProperty] public int rotationSpeed = 10;
-        [JsonProperty] public bool canDealCorpseDamage = false;
-        [JsonProperty] public int level = 1;
+        [JsonProperty][FoldoutGroup("Main")][PropertyTooltip("Currently not used.")] 
+        public int level = 1;
 
-        [JsonProperty] public Vector3? lastHeardSound;
-        [JsonProperty] public int lastHeardSoundIntensity;
+        [FoldoutGroup("AI")] 
+        public Dictionary<Entity, int> AggressionPoints = new Dictionary<Entity, int>();
+        [JsonProperty][HideInInspector] 
+        public Dictionary<long, int> AggressionPointsSave = new Dictionary<long, int>();
+
+        [HideInInspector]
+        public GameObject[] bloodPrefabs;
+        [FoldoutGroup("AI")] 
+        public Entity attackTarget;
+        [JsonProperty][HideInInspector] 
+        public long attackTargetId;
+        [JsonProperty][FoldoutGroup("AI")][ReadOnly]
+        public float attackTargetDistance;
+
+        [JsonProperty][FoldoutGroup("AI")] 
+        public Vector3? lastHeardSound;
+        [JsonProperty][FoldoutGroup("AI")] 
+        public int lastHeardSoundIntensity;
 
         /// <summary>
         /// jake zvuky je schopen jeste slyset
         /// </summary>
-        [JsonProperty] public float hearSoundMinIntensity = 50; // 50db - well hearing zombie can hear 30db
+        [JsonProperty][FoldoutGroup("AI")] 
+        public float hearSoundMinIntensity = 50; // 50db - well hearing zombie can hear 30db
 
-        [JsonProperty][HideInInspector] public bool isMeleeAttacking = false;
+        [JsonProperty][FoldoutGroup("AI")][ReadOnly] 
+        public bool followingNoise = false;
+        [JsonProperty][FoldoutGroup("AI")][ReadOnly] 
+        public bool wandering = false;
 
-        [JsonProperty][HideInInspector] public bool followingNoise = false;
-        [JsonProperty][HideInInspector] public bool wandering = false;
+        [JsonProperty][FoldoutGroup("AI")][ReadOnly] 
+        public int enemiesSeenCount = 0; // TODO pridat ukazatel pres StatusBar
 
-        // max = 1000%
-        [JsonProperty] public int primaryCriticalHitChance = 100;
-        [JsonProperty] public float primaryCriticalDamageMultiplier = 10;
-        [JsonProperty] public int meleeCriticalHitChance = 100;
-        [JsonProperty] public float meleeCriticalDamageMultiplier = 10;
-        [JsonProperty] public float meleeAttackDuration = .5f;
+        [FoldoutGroup("AI")][ReadOnly] 
+        public float aiMovementBlockedUntil;
+        [JsonProperty][FoldoutGroup("AI")][Tooltip("Is moving randomly due to being in rage")] 
+        public bool isRandomRageMoving = false;
+        
+        [JsonProperty][FoldoutGroup("Movement")][HorizontalGroup("Movement/Speeds")][PropertyTooltip("How fast is entity moving")] 
+        public float moveSpeed;
+        [JsonProperty][FoldoutGroup("Movement")][HorizontalGroup("Movement/Reseek")][PropertyTooltip("How often to reseek path (min value)")] 
+        public float minSeekPathPeriod = 0.3f;
+        [JsonProperty][FoldoutGroup("Movement")][HorizontalGroup("Movement/Reseek")][PropertyTooltip("How often to reseek path (max value)")]
+        public float maxSeekPathPeriod = 1.5f;
+        [JsonProperty][FoldoutGroup("Movement")][HorizontalGroup("Movement/Speeds")] [PropertyTooltip("How fast is entity rotating")] 
+        public int rotationSpeed = 10;
+        [JsonProperty][FoldoutGroup("Movement")][PropertyTooltip("Movement speed is multiplied by this value")]
+        public float currentMovementSpeedMultiplier = 1f;
+        [JsonProperty][FoldoutGroup("Movement")][PropertyTooltip("This value (positive or negative) is added to the movement speed")] 
+        public float currentMovementSpeedAdd = 0f;
+        [JsonProperty][FoldoutGroup("Movement")][PropertyTooltip("Entities affecting movement speed of this entity")] 
+        public Dictionary<long, float> movementSpeedMultipliers = new Dictionary<long, float>();
+        [FoldoutGroup("Movement")][ReadOnly]
+        public float nextPathAccessibleCheck = 0f;
+        [JsonProperty][FoldoutGroup("Movement")]
+        public float pathAccessibleCheckInterval = .5f;
 
-        [JsonProperty] public float currentMovementSpeedMultiplier = 1f;
-        [JsonProperty][HideInInspector] public float currentMovementBoost = 0f;
-        [JsonProperty] public Dictionary<long, float> movementSpeedMultipliers = new Dictionary<long, float>();
+        [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("Max distance to select attack target")] 
+        public float primaryAttackDistance = 0.5f;
+        [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("How far can attack in melee")] 
+        public float meleeDistance = 0.5f;
+        [JsonProperty][FoldoutGroup("Combat")][ReadOnly] 
+        public bool isCurrentlyMeleeAttacking = false;
+        [JsonProperty][FoldoutGroup("Combat")][HorizontalGroup("Combat/MeleeDamage")] 
+        public int meleeDamage = 10;
+        [JsonProperty][FoldoutGroup("Combat")][HorizontalGroup("Combat/MeleeDamage")] 
+        public int meleeDamageRandomAdd = 1;
+        [JsonProperty][FoldoutGroup("Combat")][ReadOnly] 
+        public bool isMeleeAttacking = false;
+        [JsonProperty][FoldoutGroup("Combat")]
+        public float meleeAttackDuration = .5f;
 
-        [JsonProperty] public int projectileCollideWithDeadBodyAndStopChance = 20;
-        [JsonProperty] public int projectileColliderWithDeadBodyAndAlterDamageChance = 100;
-        [JsonProperty] public float projectileCollideWithDeadBodyAlterMul = 0.8f;
+        [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("Chance that a dead body of this entity will stop a projectile if it passes thru")] 
+        public int projectileCollideWithDeadBodyAndStopChance = 20;
+        [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("Chance that projectile passing thru this dead body will change projectile damage")] 
+        public int projectileColliderWithDeadBodyAndAlterDamageChance = 100;
+        [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("Projectile damage is multiplied by this value if it passes thru this dead body")]
+        public float projectileCollideWithDeadBodyAlterMul = 0.8f;
 
-        [JsonProperty][HideInInspector] public List<Upgrade> upgrades = new List<Upgrade>();
+        [JsonProperty][FoldoutGroup("Upgrades")]
+        public List<Upgrade> upgrades = new List<Upgrade>();
 
-        [JsonProperty] public long blockedPathLinkedWithEntityId;
+        [JsonProperty][FoldoutGroup("Combat")]
+        public long blockedPathLinkedWithEntityId;
 
-        #endregion
+        [JsonProperty][FoldoutGroup("Combat")][Tooltip("Rooted entity cannot move")]
+        public bool isRooted = false;
+        [FoldoutGroup("Combat")][Tooltip("Rooted entity cannot move")]
+        public Entity rootedBy = null;
+        [JsonProperty][HideInInspector] 
+        public long rootedById;
 
-        public int seeingZombies = 0; // TODO pridat ukazatel
+        [JsonProperty][FoldoutGroup("Combat")][ReadOnly]
+        public bool attackingDisabled = false;
+
+        
+
+        [FoldoutGroup("Combat")][ReadOnly] 
+        public float nextCollisionDamageTime;
+        [JsonProperty][FoldoutGroup("Combat")][Tooltip("How often can collision damage be received")]
+        public float collisionDamageInterval = 1f;
+
+        #region privates
 
         protected bool onHoverSelected;
         protected bool onEntityInfoOpened;
         protected bool hoverSelectedCalculactorActive;
 
-        [JsonProperty]public bool isRooted = false;
-        public Entity rootedBy = null;
-        [JsonProperty]public long rootedById; // TODO doprogramovat pri save
-
-        [JsonProperty]public bool attackingDisabled = false;
-
-        public float selfMovementBlockedUntil;
-        public float nextCollisionDamageTime;
-
-        public float collisionDamageInterval = 1f;
-
-        public bool isRandomRageMoving = false;
-
-        #region privates
-
         private float nextPathSeekTime = 0f;
         private float findFirstPathAt = 0f;
         private GameObject meleeAttackTarget;
-        
+
+        private Func<Path> pathToFind = null;
+        private bool forceFindPathNow;
+        private bool resetPath;
+        protected Path currentPath;
 
         private Dictionary<LineRenderer, Func<Vector3[]>> lineRenderers;
 
@@ -275,34 +306,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override void OnTriggerEnter2D(Collider2D collider)
         {
             base.OnTriggerEnter2D(collider);
-
-            var collisionEntity = collider.gameObject.GetCharacter();
-            if (collisionEntity != null && !collisionEntity.isAlive)
-            {
-                currentMovementSpeedMultiplier = Math.Max(0.25f,
-                    currentMovementSpeedMultiplier - collisionEntity.deadBodySlowOthersMul);
-
-                RecalculateMovementSpeed();
-            }
         }
 
         public override void OnTriggerExit2D(Collider2D collision)
         {
             base.OnTriggerExit2D(collision);
-
-            var collisionEntity = collision.gameObject.GetCharacter();
-            if (collisionEntity != null && !collisionEntity.isAlive)
-            {
-                currentMovementSpeedMultiplier = Math.Min(1f,
-                    currentMovementSpeedMultiplier + collisionEntity.deadBodySlowOthersMul);
-
-                RecalculateMovementSpeed();
-            }
         }
 
         public virtual void RecalculateMovementSpeed()
         {
-            SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementBoost) * GetCarryMovementBonus());
+            SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementSpeedAdd) * GetCarryMovementBonus());
         }
 
         public virtual float GetCarryMovementBonus()
@@ -664,9 +677,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return true;
         }
 
-        public float nextPathAccessibleCheck = 0f;
-        public float pathAccessibleCheckInterval = .5f;
-
         public override void Update()
         {
             if (!isAlive)
@@ -1010,10 +1020,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             var crit = CharUtils.CalculateIsCritical(this, type);
             if (crit)
             {
-                if(type == AttackType.Ranged)
-                    damage = (int) Math.Round(damage * primaryCriticalDamageMultiplier);
-                else if(type == AttackType.Melee)
-                    damage = (int) Math.Round(damage * meleeCriticalDamageMultiplier);
+                damage = (int) Math.Round(damage * GetCriticalDamageMultiplier(type));
 
                 Gamesystem.Instance.GamespaceCanvas.AddMessage(hitEntity.GetPosition(), "Critical!", 1f);
             }
@@ -1232,6 +1239,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return true;
         }
 
+        public virtual int GetCriticalHitChance(AttackType type)
+        {
+            return 0;
+        }
+
+        public virtual float GetCriticalDamageMultiplier(AttackType type)
+        {
+            return 1;
+        }
+
         public virtual void OnHearSound(Entity source, int intensity)
         {
             if (intensity <= hearSoundMinIntensity) return; // sound is too low for this zombie to perceive
@@ -1265,7 +1282,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public virtual void SetMovementBlockedUntil(float time)
         {
-            selfMovementBlockedUntil = time;
+            aiMovementBlockedUntil = time;
         }
     }
 

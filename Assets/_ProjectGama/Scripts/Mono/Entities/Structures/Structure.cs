@@ -24,6 +24,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Structure : Entity
     {
+        //TODO Tile dat pryc u Structures a pouzivat jen GridInformation na ulozeni infa o tom kde je Structure
         [BoxGroup("Structure")] public Tile tile;
 
         protected Vector3Int startPosition;

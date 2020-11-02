@@ -10,7 +10,7 @@ public class DemoPlayerController : MonoBehaviour
 
     SpriteRenderer spriteRenderer;
 
-    LightingCollider2D collider;
+    new LightingCollider2D collider;
     
     void Start() {
         spriteRenderer = body.GetComponent<SpriteRenderer>();
