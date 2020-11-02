@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
@@ -80,7 +81,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public HashSet<Entity> attackers = new HashSet<Entity>(); // use more performant hashset on production build
         #endif
 
-        [StoreReference(nameof(carriedById))][FoldoutGroup("Main")] 
+        [StoreReferenceUsing(nameof(carriedById))][FoldoutGroup("Main")] 
         public Entity carriedBy = null;
         [JsonProperty][HideInInspector] 
         public long carriedById;
@@ -104,18 +105,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         public virtual void SaveReferences()
         {
-            if (carriedBy != null)
-            {
-                carriedById = carriedBy.GetSavedEntityId();
-            }
         }
 
         public virtual void RestoreReferences()
         {
-            if (carriedById > 0)
-            {
-                carriedBy = Gamesystem.Instance.GetEntityById(carriedById);
-            }
         }
 
         public virtual void Awake()

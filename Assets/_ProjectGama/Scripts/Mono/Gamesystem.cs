@@ -385,11 +385,6 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private static void RegisterObject(GameObject go, GameObject prefab, long? entityId)
         {
-            if (prefab != null)
-            { // TODO delete
-                var preEntity = prefab.GetEntity();
-            }
-
             var entity = go.GetEntity();
             if (entity != null)
             {

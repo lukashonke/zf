@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
@@ -16,16 +17,6 @@ using Entity = Assets._ProjectGama.Scripts.Mono.Entities.Entity;
 
 namespace Assets._ProjectGama.Scripts.Mono
 {
-    public class StoreReferenceAttribute : Attribute
-    {
-        public string referencePropertyName;
-
-        public StoreReferenceAttribute(string referencePropertyName)
-        {
-            this.referencePropertyName = referencePropertyName;
-        }
-    }
-
     /// <summary>
     /// handles saving and loading of game
     /// </summary>
@@ -108,6 +99,11 @@ namespace Assets._ProjectGama.Scripts.Mono
             LoadRooms(settings);
             LoadCustomFloors(settings);
 
+            foreach (Entity val in GameobjectHolder.Instance.references.Values)
+            {
+                RestoreProperty(val);
+            }
+
             RestoreReferences(selector.structures);
             RestoreReferences(selector.players);
             RestoreReferences(selector.zombies);
@@ -156,11 +152,14 @@ namespace Assets._ProjectGama.Scripts.Mono
                 var entity = (Entity) o;
                 var key = entity.GetSavedEntityId();
 
+
                 if (key == 0)
                 {
                     Debug.LogError($"{o} has entity id 0. Why? Skipping save.");
                     continue;
                 }
+
+                SaveProperty(o);
 
                 ids.Add(key);
 
@@ -234,24 +233,56 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 var comp = go.GetComponentInChildren<T>();
                 JsonConvert.PopulateObject(json, comp, jsonSettings);
-
-                //TODO pohrat si s tim
-                var properties = comp.GetType().GetProperties().Where(prop => Attribute.IsDefined(prop, typeof(StoreReferenceAttribute)));
-
-                RestoreProperty<T>(comp, properties);
             }
         }
 
-        private void RestoreProperty<T>(T owner, IEnumerable<PropertyInfo> properties)
+        private void SaveProperty(object owner)
         {
-            //TODO restore property value ?? 
+            var fields = owner.GetType().GetFields().ToList();
+            //var types = owner.GetType().Assembly.GetTypes().Where(t => t.IsSubclassOf(owner.GetType())).ToList();
+            //var allProperties = owner.GetType().Assembly.GetTypes().Where(t => t.IsSubclassOf(owner.GetType())).SelectMany(t => t.GetFields()).ToList();
+            var properties = fields.Where(prop => Attribute.IsDefined(prop, typeof(StoreReferenceUsingAttribute)));
 
-            /*foreach (PropertyInfo property in properties)
+            foreach (var property in properties)
             {
-                if()
-            }*/
+                var entityValue = property.GetValue(owner) as Entity;
 
-            //TODO diff types - list, simple reference, etc
+                if (entityValue != null)
+                {
+                    var entityValueId = entityValue.entityId;
+
+                    var referencePropertyName = ((StoreReferenceUsingAttribute) Attribute.GetCustomAttribute(property, typeof(StoreReferenceUsingAttribute))).referencePropertyName;
+                    var referenceProperty = owner.GetType().GetField(referencePropertyName);
+
+                    if (referenceProperty.FieldType == typeof(long))
+                    {
+                        referenceProperty.SetValue(owner, entityValueId);
+                    }
+                    //TODO support for collections
+                }
+            }
+        }
+
+        private void RestoreProperty(object owner)
+        {
+            var properties = owner.GetType().GetFields().Where(prop => Attribute.IsDefined(prop, typeof(StoreReferenceUsingAttribute)));
+
+            foreach (var property in properties)
+            {
+                var referencePropertyName = ((StoreReferenceUsingAttribute) Attribute.GetCustomAttribute(property, typeof(StoreReferenceUsingAttribute))).referencePropertyName;
+                var referenceProperty = owner.GetType().GetField(referencePropertyName);
+
+                if (referenceProperty.FieldType == typeof(long))
+                {
+                    long value = (long) referenceProperty.GetValue(owner);
+
+                    if (value > 0)
+                    {
+                        property.SetValue(owner, Gamesystem.Instance.GetEntityById(value));
+                    }
+                    //TODO support for collections
+                }
+            }
         }
 
         private void ClearLevel()

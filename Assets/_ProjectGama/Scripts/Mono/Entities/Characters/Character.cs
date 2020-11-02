@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Extensions;
@@ -130,7 +131,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("Rooted entity cannot move")]
         public bool isRooted = false;
-        [FoldoutGroup("Combat")][Tooltip("Rooted entity cannot move")]
+        [FoldoutGroup("Combat")][StoreReferenceUsing(nameof(rootedById))][Tooltip("Rooted entity cannot move")]
         public Entity rootedBy = null;
         [JsonProperty][HideInInspector] 
         public long rootedById;
@@ -180,8 +181,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             AggressionPointsSave.Clear();
             AggressionPointsSave.AddRange(AggressionPoints.Where(kp => kp.Key != null).Select(kp => new KeyValuePair<long, int>(kp.Key.GetSavedEntityId(), kp.Value)).ToList());
-
-            rootedById = rootedBy?.GetSavedEntityId() ?? 0;
         }
 
         public override void RestoreReferences()
@@ -199,11 +198,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (!isAlive)
             {
                 RegisterDeadBody();
-            }
-
-            if (rootedById > 0)
-            {
-                SetRooted(isRooted, Gamesystem.Instance.GetEntityById(rootedById)); 
             }
         }
 

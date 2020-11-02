@@ -445,9 +445,30 @@ public abstract class ES3Writer : IDisposable
 	 */
 	protected void Merge(ES3Reader reader)
 	{
-		foreach(KeyValuePair<string,ES3Data> kvp in reader.RawEnumerator)
-			if(!keysToDelete.Contains(kvp.Key))
-				Write(kvp.Key, kvp.Value.type.type, kvp.Value.bytes);
+        try
+        {
+            foreach(KeyValuePair<string,ES3Data> kvp in reader.RawEnumerator)
+                if (!keysToDelete.Contains(kvp.Key))
+                {
+
+                    try
+                    {
+                        Write(kvp.Key, kvp.Value.type.type, kvp.Value.bytes);
+
+                    }
+                    catch (Exception e)
+                    {
+                        Console.WriteLine(e);
+                        throw;
+                    }
+                }
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw;
+        }
+		
 	}
 
 	/// <summary>Stores the contents of the writer and overwrites any existing keys if overwriting is enabled.</summary>

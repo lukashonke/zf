@@ -109,7 +109,11 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void InitializeReferences()
         {
+            zombieCorpseTexts.Clear();
+            zombieCorpseDamageTexts.Clear();
+            zombieCorpseDamageTexts.Clear();
             resourceObjects.Clear();
+            policySelectors.Clear();
 
             var resourcesGo = Gamesystem.Instance.MapEditor.resourcesPanelContent;
             foreach (KeyValuePair<GameResource, int> kp in resources)
