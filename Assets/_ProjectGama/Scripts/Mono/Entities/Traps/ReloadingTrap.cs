@@ -10,7 +10,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class ReloadingTrap : Trap
     {
-        [FoldoutGroup("References")]
+        [FoldoutGroup("References")][HideInInspector]
         public StatusbarData reloadBar;
 
         public override void Update()

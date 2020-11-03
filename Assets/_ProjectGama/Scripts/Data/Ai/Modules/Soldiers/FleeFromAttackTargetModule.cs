@@ -69,7 +69,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
 
         private bool CanChangeStatus(Player player, BaseAi characterAi)
         {
-            if (player.status == SoldierStatus.FastRetreat || player.status == SoldierStatus.Retreat || player.status == SoldierStatus.None)
+            if (player.mentalStatus == SoldierMentalStatus.FastRetreat || player.mentalStatus == SoldierMentalStatus.Retreat || player.mentalStatus == SoldierMentalStatus.None)
             {
                 return true;
             }
@@ -81,30 +81,30 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
             return false;
         }
 
-        private void SetStatus(Player player, BaseAi characterAi, SoldierStatus st)
+        private void SetStatus(Player player, BaseAi characterAi, SoldierMentalStatus st)
         {
-            if(st == player.status) return;
+            if(st == player.mentalStatus) return;
 
-            if (player.status != SoldierStatus.None && st == SoldierStatus.None)
+            if (player.mentalStatus != SoldierMentalStatus.None && st == SoldierMentalStatus.None)
             {
                 player.SetMoveTarget(null);
             }
 
             player.SetSoldierStatus(st);
 
-            if (st == SoldierStatus.Panic)
+            if (st == SoldierMentalStatus.Panic)
             {
                 nextStatusChange = Time.time + panicDuration;
             }
-            else if (st == SoldierStatus.FastRetreat)
+            else if (st == SoldierMentalStatus.FastRetreat)
             {
                 nextStatusChange = Time.time + fastRetreatDuration;
             }
-            else if (st == SoldierStatus.Retreat)
+            else if (st == SoldierMentalStatus.Retreat)
             {
                 nextStatusChange = 0; // retreat doesnt last long
             }
-            else if (st == SoldierStatus.None)
+            else if (st == SoldierMentalStatus.None)
             {
                 nextStatusChange = 0;
             }
@@ -133,13 +133,13 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
                     var dist = Utils.Dist1(character.GetPosition(), character.attackTarget.GetPosition());
                     if (dist > GetRetreatDistance(player))
                     {
-                        if (player.status == SoldierStatus.FastRetreat)
+                        if (player.mentalStatus == SoldierMentalStatus.FastRetreat)
                         {
-                            SetStatus(player, characterAi, SoldierStatus.Retreat);
+                            SetStatus(player, characterAi, SoldierMentalStatus.Retreat);
                         }
                         else
                         {
-                            SetStatus(player, characterAi, SoldierStatus.None);
+                            SetStatus(player, characterAi, SoldierMentalStatus.None);
                         }
 
                         return;
@@ -147,37 +147,37 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
 
                     if (dist < fastRetreatDistance) // too close - panic run away
                     {
-                        if (player.status != SoldierStatus.Panic && CalcDoPanic(player, characterAi))
+                        if (player.mentalStatus != SoldierMentalStatus.Panic && CalcDoPanic(player, characterAi))
                         {
                             //TODO chance ze jen ztuhne a stoji na miste
-                            SetStatus(player, characterAi, SoldierStatus.Panic);
+                            SetStatus(player, characterAi, SoldierMentalStatus.Panic);
                             player.OnRetreat(true);
                             Gamesystem.Instance.GamespaceCanvas.AddMessage(player.GetPosition(), "PANIC", 1f);
                         }
-                        else if(player.status != SoldierStatus.FastRetreat && CalcDoFastRetreat(player, characterAi))
+                        else if(player.mentalStatus != SoldierMentalStatus.FastRetreat && CalcDoFastRetreat(player, characterAi))
                         {
-                            SetStatus(player, characterAi, SoldierStatus.FastRetreat);
+                            SetStatus(player, characterAi, SoldierMentalStatus.FastRetreat);
                             player.OnRetreat(false);
                             Gamesystem.Instance.GamespaceCanvas.AddMessage(player.GetPosition(), "retreat!", 1f);
                         }
                     }
                     else  // not close enought, but retreat slowly
                     {
-                        if (player.status != SoldierStatus.FastRetreat && player.status != SoldierStatus.Retreat)
+                        if (player.mentalStatus != SoldierMentalStatus.FastRetreat && player.mentalStatus != SoldierMentalStatus.Retreat)
                         {
-                            SetStatus(player, characterAi, SoldierStatus.Retreat);
+                            SetStatus(player, characterAi, SoldierMentalStatus.Retreat);
                         }
                     }
                 }
 
-                if (player.status == SoldierStatus.Panic || player.status == SoldierStatus.FastRetreat || player.status == SoldierStatus.Retreat)
+                if (player.mentalStatus == SoldierMentalStatus.Panic || player.mentalStatus == SoldierMentalStatus.FastRetreat || player.mentalStatus == SoldierMentalStatus.Retreat)
                 {
                     if (nextPathRecalc < Time.time)
                     {
                         int strength = 1000;
-                        if(player.status == SoldierStatus.Panic) strength = 6000;
-                        if(player.status == SoldierStatus.FastRetreat) strength = 6000;
-                        if(player.status == SoldierStatus.Retreat) strength = 3500;
+                        if(player.mentalStatus == SoldierMentalStatus.Panic) strength = 6000;
+                        if(player.mentalStatus == SoldierMentalStatus.FastRetreat) strength = 6000;
+                        if(player.mentalStatus == SoldierMentalStatus.Retreat) strength = 3500;
 
                         var start = character.GetPosition();
                         var targets = character.AggressionPoints.Select(s => s.Key).Where(s => s != null);
@@ -211,7 +211,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
             }
             else
             {
-                SetStatus(player, characterAi, SoldierStatus.None);
+                SetStatus(player, characterAi, SoldierMentalStatus.None);
             }
         }
     }

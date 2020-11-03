@@ -12,6 +12,11 @@ namespace Assets._ProjectGama.Scripts.Extensions
             return obj.GetComponentInChildren<Entity>();
         }
 
+        public static Player GetPlayer(this GameObject obj)
+        {
+            return obj.GetComponentInChildren<Player>();
+        }
+
         public static Entity GetEntity(this Collider2D coll)
         {
             if (coll == null || coll.gameObject == null) return null;
@@ -20,17 +25,17 @@ namespace Assets._ProjectGama.Scripts.Extensions
 
         public static Character GetCharacter(this GameObject obj)
         {
-            return obj.GetComponent<Character>();
+            return obj.GetComponentInChildren<Character>();
         }
 
         public static Zombie GetZombie(this GameObject obj)
         {
-            return obj.GetComponent<Zombie>();
+            return obj.GetComponentInChildren<Zombie>();
         }
 
         public static Structure GetStructure(this GameObject obj)
         {
-            return obj.GetComponent<Structure>();
+            return obj.GetComponentInChildren<Structure>();
         }
     }
 }

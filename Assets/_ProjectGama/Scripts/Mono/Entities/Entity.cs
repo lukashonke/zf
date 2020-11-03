@@ -28,36 +28,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Entity : SerializedMonoBehaviour
     {
-        [FoldoutGroup("References")] public Rigidbody2D rb;
         [FoldoutGroup("References")] public GameObject parentEntity;
-        [FoldoutGroup("References")] public Collider2D triggerCollider; // if entity has a trigger collider, its here. Otherwise any other collider is here
-        [FoldoutGroup("References")] public Collider2D physicsCollider; // if entity has a non-Trigger collider, its here. Otherwise any collider is here.
-        [FoldoutGroup("References")] public FogOfWarEvents fowEvents; // fog of war event subscriber
+        [HideInInspector][FoldoutGroup("References")] public Rigidbody2D rb;
+        [HideInInspector][FoldoutGroup("References")] public Collider2D triggerCollider; // if entity has a trigger collider, its here. Otherwise any other collider is here
+        [HideInInspector][FoldoutGroup("References")] public Collider2D physicsCollider; // if entity has a non-Trigger collider, its here. Otherwise any collider is here.
+        [HideInInspector][FoldoutGroup("References")] public FogOfWarEvents fowEvents; // fog of war event subscriber
 
-        [FoldoutGroup("References")] public Healthbar healthbar; // TODO healthbar should be replaced by more generic statusbar
-        [FoldoutGroup("References")] public Statusbar statusbar;
+        [HideInInspector][FoldoutGroup("References")] public Healthbar healthbar; // TODO healthbar should be replaced by more generic statusbar
+        [HideInInspector][FoldoutGroup("References")] public Statusbar statusbar;
+        [HideInInspector][FoldoutGroup("References")] protected GameObject selectedIndicator;
 
-        /// <summary>
-        /// Required for save / load functionality.
-        /// The enum is there only to reserve 'unique IDs' for prefabs. 
-        /// </summary>
-        [JsonProperty][FoldoutGroup("Object")] 
+        [JsonProperty][FoldoutGroup("Object")] [Tooltip("Required for save / load functionality. The enum is there only to reserve 'unique IDs' for prefabs. ")]
         public PrefabIds prefabId;
-        /// <summary>
-        /// ID of the living entity
-        /// </summary>
-        [FoldoutGroup("Object")]
+        [FoldoutGroup("Object")][Tooltip("ID of the living entity")]
         public long entityId;
 
-        /// <summary>
-        /// If true, this is not a real living object, but only a half faded out 'placeholder' that the player is currently building
-        /// </summary>
-        [HideInInspector] 
+        [HideInInspector][Tooltip("If true, this is not a real living object, but only a half faded out 'placeholder' that the player is currently building")]
         public bool isBuildingPlaceholder = false;
-        [JsonProperty][HideInInspector] 
+        [JsonProperty][HideInInspector][Tooltip("If true, this entity is registered in the GameobjectHolder and its reference is stored and accessable.")]
         public bool isRegistered = false;
 
-        [JsonProperty][FoldoutGroup("Main")] 
+        [JsonProperty][FoldoutGroup("Main")][Tooltip("Whether this entity is in the zombie team or in the player's team. Affects who this entity attacks.")]
         public Team team;
 
         /// <summary>
@@ -65,35 +56,41 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// Default is 1. 
         /// If bigger, it is easier to be hit by projectiles, if smaller, it is more difficult.
         /// </summary>
-        [JsonProperty][FoldoutGroup("Main")] 
+        [JsonProperty][FoldoutGroup("Main")][Tooltip("Default 1. Affects accuracy of projectiles, etc. Bigger entities are easier to hit. Smaller are more difficult to hit.")]
         public float physicalSize = 1;
 
-        [JsonProperty][FoldoutGroup("Health")][HorizontalGroup("Health/Hp")][MinValue(0)][MaxValue("maxHp")] 
+        [JsonProperty][FoldoutGroup("Health")][HorizontalGroup("Health/Hp")][MinValue(0)][MaxValue("maxHp")][Tooltip("How much health points does the entity currently have")]
         public int hp;
-        [JsonProperty][FoldoutGroup("Health")][HorizontalGroup("Health/Hp")][MinValue(0)][MaxValue(1000000)] 
+        [JsonProperty][FoldoutGroup("Health")][HorizontalGroup("Health/Hp")][MinValue(0)][MaxValue(1000000)][Tooltip("Max number of health points")]
         public int maxHp;
-        [JsonProperty][FoldoutGroup("Health")][ReadOnly] 
+        [JsonProperty][FoldoutGroup("Health")][ReadOnly][Tooltip("Specifies if entity is alive or dead.")]
         public bool isAlive;
 
         #if UNITY_EDITOR
-        [FoldoutGroup("AI")] public List<Entity> attackers = new List<Entity>(); // list is visible in Unity Editor
+        [FoldoutGroup("AI")][Tooltip("List of entities that currently have this entity as attack target.")]
+        public List<Entity> attackers = new List<Entity>(); // list is visible in Unity Editor
         #else
         public HashSet<Entity> attackers = new HashSet<Entity>(); // use more performant hashset on production build
         #endif
 
-        [StoreReferenceUsing(nameof(carriedById))][FoldoutGroup("Main")] 
+        [StoreEntityReferenceUsing(nameof(carriedById))][FoldoutGroup("Main")][Tooltip("Who is currently carrying this entity")]
         public Entity carriedBy = null;
         [JsonProperty][HideInInspector] 
         public long carriedById;
 
-        [FoldoutGroup("Main")] 
+        [FoldoutGroup("Main")][Tooltip("Is this entity visible in fog of war?")]
         public bool currentlyVisibleDueToFow;
 
-        protected Vector3? rotationTarget;
-        protected IdleRotationTarget? idleRotationTarget;
+        [FoldoutGroup("Main")][Tooltip("Point towards which this entity is ALWAYS rotated (including when moving). Used eg. when shooting at a target.")]
+        public Vector3? rotationTarget;
 
+        [FoldoutGroup("Main")][Tooltip("Points towards which this entity is rotated ONLY if it has nothing to do.")]
+        public IdleRotationTarget? idleRotationTarget;
+
+        /// <summary>
+        /// saved material of this entity
+        /// </summary>
         protected Material defaultMaterial;
-        protected GameObject selectedIndicator;
 
         protected bool affectedCoroutineCheckActive = false;
         protected float affectedValidityCheckInterval = .5f;
@@ -231,6 +228,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             return default(Bounds);
         }
 
+        /// <summary>
+        /// Gets closes points from the 'from' position to the collider of this object.
+        /// In other words, returns nearest edge point of this object.
+        /// </summary>
         public Vector3 GetBoundsPosition(Vector2 from, bool extendedCollider=false)
         {
             if (triggerCollider == null) return GetPosition();

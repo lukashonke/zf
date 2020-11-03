@@ -17,8 +17,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
     [JsonObject(MemberSerialization.OptIn)]
     public class ReloadTrapActivity : Activity
     {
-        [JsonProperty] public List<long> assignedTrapIds;
         public List<Trap> assignedTraps;
+        [JsonProperty] public List<long> assignedTrapIds;
 
         private bool isLookingForTrap = false;
         private bool isReloading = false;

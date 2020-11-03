@@ -24,7 +24,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Worker
         {
             var worker = (Mono.Entities.Characters.Worker) character;
 
-            if (worker.isCurrentlyMeleeAttacking || worker.status == SoldierStatus.Panic)
+            if (worker.isCurrentlyMeleeAttacking || worker.mentalStatus == SoldierMentalStatus.Panic)
             {
                 return;
             }

@@ -19,17 +19,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public class PushTrap : ReloadingTrap, ICanFire
     {
-        [FoldoutGroup("References")]
+        [FoldoutGroup("References")][PropertyTooltip("Handle which physically pushes enemies away.")]
         public PushTrapHandle handle;
-        [FoldoutGroup("References")]
-        public GameObject arrow;
 
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty][FoldoutGroup("Trap")][PropertyTooltip("If true, this trap was activated and to use it again, it needs to be reloaded.")]
         public bool fired = false;
 
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty][FoldoutGroup("Trap")][PropertyTooltip("TODO -- ?? How long does it take for this trap to fully retract - fire.")]
         public float shootDuration = .5f;
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty][FoldoutGroup("Trap")][PropertyTooltip("TODO")]
         public float shootSpeed = .5f;
 
         private float minReloadTime;

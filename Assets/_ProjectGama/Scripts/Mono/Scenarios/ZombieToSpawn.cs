@@ -9,7 +9,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         Zombie
     }
 
-    public enum ZombieType
+    public enum ZombieSubClass
     {
         Infected,
         InfectedRunner,
@@ -27,7 +27,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         public bool isIgnored;
         public bool wasSpawned;
 
-        public ZombieType type;
+        public ZombieSubClass type;
 
         public int count = 1;
 
@@ -35,19 +35,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
         public int holeIndex;
 
-        public static GameObject GetPrefab(ZombieType type)
+        public static GameObject GetPrefab(ZombieSubClass type)
         {
             switch (type)
             {
-                case ZombieType.Infected: return Gamesystem.Instance.infectedPrefab;
-                case ZombieType.InfectedRunner: return Gamesystem.Instance.infectedRunnerPrefab;
-                case ZombieType.InfectedArmored: return Gamesystem.Instance.infectedArmoredPrefab;
-                case ZombieType.Possessed: return Gamesystem.Instance.possessedPrefab;
-                case ZombieType.PossessedRunner: return null;
-                case ZombieType.PossessedArmored: return null;
-                case ZombieType.Zombie: return Gamesystem.Instance.infectedPrefab;
-                case ZombieType.ZombieRunner: return null;
-                case ZombieType.ZombieArmored: return null;
+                case ZombieSubClass.Infected: return Gamesystem.Instance.infectedPrefab;
+                case ZombieSubClass.InfectedRunner: return Gamesystem.Instance.infectedRunnerPrefab;
+                case ZombieSubClass.InfectedArmored: return Gamesystem.Instance.infectedArmoredPrefab;
+                case ZombieSubClass.Possessed: return Gamesystem.Instance.possessedPrefab;
+                case ZombieSubClass.PossessedRunner: return null;
+                case ZombieSubClass.PossessedArmored: return null;
+                case ZombieSubClass.Zombie: return Gamesystem.Instance.infectedPrefab;
+                case ZombieSubClass.ZombieRunner: return null;
+                case ZombieSubClass.ZombieArmored: return null;
             }
 
             return null;

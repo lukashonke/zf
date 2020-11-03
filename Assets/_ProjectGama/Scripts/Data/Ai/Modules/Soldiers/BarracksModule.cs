@@ -28,7 +28,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
         {
             var soldier = (Soldier) character;
 
-            if (soldier.focus == SoldierFocus.None && soldier.attackTarget == null && !soldier.isCurrentlyMeleeAttacking && !soldier.HasMoveTarget())
+            if (soldier.soldierGuardingFocus == SoldierFocus.None && soldier.attackTarget == null && !soldier.isCurrentlyMeleeAttacking && !soldier.HasMoveTarget())
             {
                 var room = RoomUtils.GetNearestRoom(RoomType.Barracks, soldier.GetPosition());
                 if (room != null)

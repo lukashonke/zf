@@ -23,27 +23,28 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [FoldoutGroup("References")]
         public TrapTrigger.TrapTrigger trapTrigger;
 
-        [FoldoutGroup("Trap")]
-        public List<Vector3Int> tiles = new List<Vector3Int>();
-        [JsonProperty][FoldoutGroup("Trap")]
+        [FoldoutGroup("Trap")][PropertyTooltip("List of tiles where this trap can be triggered.")]
+        public List<Vector3Int> triggerTiles = new List<Vector3Int>();
+
+        [JsonProperty][FoldoutGroup("Trap")][PropertyTooltip("How long it takes a worker to reload this trap.")]
         public float reloadTrapSpeed = 2f;
 
-        [FoldoutGroup("Trap")]
+        [FoldoutGroup("Trap")][PropertyTooltip("List of workers that are assigned to handle or reload this trap.")]
         public List<Character> assignedWorkers = new List<Character>();
 
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty][FoldoutGroup("Trap")][PropertyTooltip("If true, this trap is currently triggered.")]
         public bool IsTriggered { get; set; }
 
-        [FoldoutGroup("Trap")]
+        [FoldoutGroup("Trap")][PropertyTooltip("List of 2D colliders that are currently triggering this trap.")]
         public List<Collider2D> triggeredBy = new List<Collider2D>();
 
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty][FoldoutGroup("Trap")][PropertyTooltip("Max distance from this trap in which player can still draw/specify a trigger. This is to not have triggers too far away from this trap.")]
         public int maxTriggerDistanceFromTrap = 10;
 
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty][FoldoutGroup("Trap")][PropertyTooltip("If true, this trap is being reloaded")]
         public bool isReloading = false;
 
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty][FoldoutGroup("Trap")][PropertyTooltip("If true, this trap can be activated even by friendly entities. (which can be fatal to them)")]
         public bool canBeActivatedByFriendly = true;
 
         protected bool parentInitialized = false;
@@ -69,9 +70,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             if (trapTrigger != null)
             {
-                if (this.tiles.Any())
+                if (this.triggerTiles.Any())
                 {
-                    trapTrigger.AddTiles(this.tiles.ToArray());
+                    trapTrigger.AddTiles(this.triggerTiles.ToArray());
                 }
                 else
                 {
@@ -83,8 +84,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public void InitDefaultTrapTiles()
         {
-            if(this.tiles.Any())
-                trapTrigger.RemoveTiles(this.tiles.ToArray());
+            if(this.triggerTiles.Any())
+                trapTrigger.RemoveTiles(this.triggerTiles.ToArray());
             trapTrigger.AddTiles(GetDefaultTriggerTiles().ToArray());
 
             ShowTrigger(false);
@@ -397,12 +398,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             if (add)
             {
-                this.tiles = this.tiles.Union(tiles).Distinct().ToList();
+                this.triggerTiles = this.triggerTiles.Union(tiles).Distinct().ToList();
                 trapTrigger.AddTiles(tiles);
             }
             else
             {
-                this.tiles = this.tiles.Except(tiles).Distinct().ToList();
+                this.triggerTiles = this.triggerTiles.Except(tiles).Distinct().ToList();
                 trapTrigger.RemoveTiles(tiles);
             }
         }

@@ -241,7 +241,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             var fields = owner.GetType().GetFields().ToList();
             //var types = owner.GetType().Assembly.GetTypes().Where(t => t.IsSubclassOf(owner.GetType())).ToList();
             //var allProperties = owner.GetType().Assembly.GetTypes().Where(t => t.IsSubclassOf(owner.GetType())).SelectMany(t => t.GetFields()).ToList();
-            var properties = fields.Where(prop => Attribute.IsDefined(prop, typeof(StoreReferenceUsingAttribute)));
+            var properties = fields.Where(prop => Attribute.IsDefined(prop, typeof(StoreEntityReferenceUsingAttribute)));
 
             foreach (var property in properties)
             {
@@ -251,7 +251,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     var entityValueId = entityValue.entityId;
 
-                    var referencePropertyName = ((StoreReferenceUsingAttribute) Attribute.GetCustomAttribute(property, typeof(StoreReferenceUsingAttribute))).referencePropertyName;
+                    var referencePropertyName = ((StoreEntityReferenceUsingAttribute) Attribute.GetCustomAttribute(property, typeof(StoreEntityReferenceUsingAttribute))).referencePropertyName;
                     var referenceProperty = owner.GetType().GetField(referencePropertyName);
 
                     if (referenceProperty.FieldType == typeof(long))
@@ -265,11 +265,11 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private void RestoreProperty(object owner)
         {
-            var properties = owner.GetType().GetFields().Where(prop => Attribute.IsDefined(prop, typeof(StoreReferenceUsingAttribute)));
+            var properties = owner.GetType().GetFields().Where(prop => Attribute.IsDefined(prop, typeof(StoreEntityReferenceUsingAttribute)));
 
             foreach (var property in properties)
             {
-                var referencePropertyName = ((StoreReferenceUsingAttribute) Attribute.GetCustomAttribute(property, typeof(StoreReferenceUsingAttribute))).referencePropertyName;
+                var referencePropertyName = ((StoreEntityReferenceUsingAttribute) Attribute.GetCustomAttribute(property, typeof(StoreEntityReferenceUsingAttribute))).referencePropertyName;
                 var referenceProperty = owner.GetType().GetField(referencePropertyName);
 
                 if (referenceProperty.FieldType == typeof(long))

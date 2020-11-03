@@ -16,6 +16,7 @@ using Newtonsoft.Json;
 using Pathfinding;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
@@ -23,93 +24,93 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     [JsonObject(MemberSerialization.OptIn)]
     public class Zombie : Character
     {
-        [FoldoutGroup("References")]
+        [FoldoutGroup("References")][HideInInspector]
         public StatusbarData zombieRageBar;
 
-        [JsonProperty][FoldoutGroup("AI")]
+        [JsonProperty][FoldoutGroup("AI")][BoxGroup("Combat/Melee")][PropertyTooltip("How often can melee attack.")]
         public float meleeAttackInterval = 1f;
-        [JsonProperty][FoldoutGroup("AI")]
+        [JsonProperty][FoldoutGroup("AI")][PropertyTooltip("How often are AI modules updated. Lower value means more responsive AI.")]
         public float aiUpdateInterval = 0.5f;
-        [JsonProperty][FoldoutGroup("AI")]
+        [JsonProperty][FoldoutGroup("AI")][PropertyTooltip("Max distance in which other entities can be seen.")]
         public float visibilityRange = 5f;
-        [JsonProperty][FoldoutGroup("AI")]
+        [JsonProperty][FoldoutGroup("AI")][PropertyTooltip("All historically hated entities are continously 'forgotten' by decreasing their hatred value. This interval specifies how often is hatred reduced. Lower value means if forgets hated objects more quickly.")]
         public float aggressionReduceInterval = 3f;
 
-        [FoldoutGroup("Zombie")]
+        [FoldoutGroup("Combat")][BoxGroup("Combat/Rampage")][PropertyTooltip("List of entities that were selected as zombie rampage targets.")]
         public List<Entity> rampageAttackTargets;
         [JsonProperty][HideInInspector]
         public List<long> rampageAttackTargetsSave;
 
-        [JsonProperty][FoldoutGroup("Zombie")]
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Rampage")][PropertyTooltip("How often is rampage AI module updated.")]
         public float rampageUpdateInterval = 1f;
-        [JsonProperty][FoldoutGroup("Zombie")]
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Rampage")][PropertyTooltip("If distance between this zombie and its attack target is reduced by this ammount, it will reset zombie rampage buildup status.")]
         public float howMuchCloserPerTickToNotRampage = 0.25f;
-        [JsonProperty][FoldoutGroup("Zombie")]
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Rampage")][PropertyTooltip("Circle radius in which zombie rampage targets are selected.")]
         public float rampageCircleRadius = 9;
-        [JsonProperty][FoldoutGroup("Zombie")]
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Rampage")][PropertyTooltip("Minimum amount of aggression each rampage target receives in this zombie's AI. However aggression is usually 'currently most hated enemy * 2'.")]
         public int minRampageAggroToAdd = 30;
 
-        [JsonProperty][FoldoutGroup("Combat")]
-        public int criticalHitChance = 10;
-        [JsonProperty][FoldoutGroup("Combat")]
-        public float criticalDamageMultiplier = 10;
-
-        [JsonProperty][FoldoutGroup("Zombie")]
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Rampage")][PropertyTooltip("If this zombie cannot get any closer to its attack target for this long, it will go rampage. If it moves a bit closer, the counter resets.")]
         public float rampageThresholdSeconds = 15f;
 
-        [JsonProperty][FoldoutGroup("Zombie")]
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Rampage")][PropertyTooltip("If true, zombie is currently zombie rampaging.")]
         public bool isRampaging = false;
-        [JsonProperty][FoldoutGroup("Zombie")]
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Rampage")][PropertyTooltip("How much percent is building zombie rampage. When it reaches 100%, zombie will go rampage.")]
         public float rampagePercent = 0f;
 
-        [JsonProperty][FoldoutGroup("Zombie")]
-        public long? markedCarriedById = null;
-        [JsonProperty][FoldoutGroup("Zombie")]
-        public bool isInZombieStorage = false;
-        [JsonProperty][FoldoutGroup("Zombie")]
-        public int sellValue = 1000;
-
-        [JsonProperty][FoldoutGroup("Zombie")]
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Rampage")][PropertyTooltip("If false, this zombie cannot go zombie rampage.")]
         public bool canRampage = true;
-        [JsonProperty][FoldoutGroup("Zombie")]
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Rampage")][PropertyTooltip("If true, when zombie goes rampage, he will destroy nearby objects.")]
         public bool canRampageDestroy = true;
-        [JsonProperty][FoldoutGroup("Zombie")]
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Rampage")][PropertyTooltip("If true, when zombie goes rampage, he will attempt to climb nearest walls.")]
         public bool canRampageClimbWalls = false;
 
-        [JsonProperty][FoldoutGroup("Zombie")]
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][PropertyTooltip("Critical change of melee attack. Max is 1000.")]
+        public int criticalHitChance = 10;
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][PropertyTooltip("If critical hit, damage is multiplied by this value.")]
+        public float criticalDamageMultiplier = 10;
+
+        [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("Which entity marked this dead zombie as target for carrying. Used as 'reservation' for pick up and carry.")]
+        public long? markedCarriedById = null;
+        [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("If true, this dead zombie was moved to zombie storage by workers.")]
+        public bool isInZombieStorage = false;
+        [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("How much money is received if player sells this zombie dead body.")]
+        public int sellValue = 1000;
+
+        [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("When zombie is idle and roams around randomly, this is the position his random movement 'sort of' aim to. In time, he will there.")]
         public Vector3? randomPathAim;
 
-        [JsonProperty][FoldoutGroup("Zombie")]
+        [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("If true, this zombie is a 'leader' and if all nearby zombies will have the same attack target as this zombie.")]
         public bool isZombieLeader;
-        [JsonProperty][FoldoutGroup("Zombie")]
+        [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("If this zombie is a 'leader', this is the max distance in which other zombies will be affected.")]
         public float zombieLeadRange = 5f;
 
-        [JsonProperty][FoldoutGroup("Zombie")]
-        public ZombieType zombieType;
-        [JsonProperty][FoldoutGroup("Zombie")]
+        [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("Main class of the zombie. This is to categorize zombies in zombie storage.")]
         public ZombieClass zombieClass;
+        [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("Subclass of zombie - eg. Zombie Runner, Armored zombie, etc. This is to further diversify zombies types.")]
+        public ZombieSubClass zombieSubClass;
 
-        [FoldoutGroup("Zombie")]
+        [FoldoutGroup("Combat")][PropertyTooltip("If true, this zombie was recently damaged but the zombie has no attack target.")]
         public bool damagedByUnknownTarget = false;
-        [FoldoutGroup("Zombie")]
+        [FoldoutGroup("Combat")][PropertyTooltip("Position of the attacker who damaged this zombie while it had no attack target.")]
         public Vector3? damagedByUnknownTargetPos = null;
 
         // --- climbing
 
-        [JsonProperty][FoldoutGroup("Zombie")]
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Climb Walls")][PropertyTooltip("If true, this zombie is currently trying to climb a wall (not on it yet).")]
         public bool isClimbingWall = false;
-        [JsonProperty][FoldoutGroup("Zombie")]
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Climb Walls")][PropertyTooltip("If true, this zombie has climbed and is currently on a wall.")]
         public bool isOnWall = false; 
-        [JsonProperty][FoldoutGroup("Zombie")] 
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Climb Walls")][PropertyTooltip("If true, this zombie has climbed a wall and can now climb down.")]
         public bool canClimbDown = false;
-        [JsonProperty][FoldoutGroup("Zombie")] 
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Climb Walls")][PropertyTooltip("Position where the zombie will be able to climb down from the wall. Selected using pathfinding.")]
         public Vector3? climbDownPlace;
 
-        [JsonProperty][FoldoutGroup("Zombie")] 
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Climb Walls")][PropertyTooltip("How long does it take this zombie to climb a wall when all condititions are met.")]
         public float climbUpDuration = 2f;
-        [JsonProperty][FoldoutGroup("Zombie")] 
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Climb Walls")][PropertyTooltip("How long does it take this zombie to climb down from a wall when all conditions are met.")]
         public float climbDownDuration = .5f;
-        [JsonProperty][FoldoutGroup("Zombie")] 
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Climb Walls")][PropertyTooltip("How many zombies must be around this zombie in order to be able to climb a wall. The idea is the zombies help themselves to climb a wall, like in World War Z.")]
         public int minZombiesAroundToClimb = 10;
 
         public Zombie()
@@ -220,7 +221,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             var positions = Utils.GetObjectsAtPosition(GetPosition(), .5f);
 
             int count = 0;
-            Structure s = null;
+            Structure structureToClimb = null;
             foreach (Collider2D position in positions)
             {
                 var entity = position.GetEntity();
@@ -228,7 +229,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     if (entity is Wall)
                     {
-                        s = (Structure) entity;
+                        structureToClimb = (Structure) entity;
                     }
                     else if (entity is Zombie zombie && !zombie.isOnWall)
                     {
@@ -239,7 +240,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (count >= minZombiesAroundToClimb)
             {
-                return s;
+                return structureToClimb;
             }
 
             return null;
@@ -450,7 +451,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (canRampage)
             {
-                Ai.Modules.Add(new ZombieRampageModule(rampageUpdateInterval, rampageThresholdSeconds, howMuchCloserPerTickToNotRampage, rampageCircleRadius,  minRampageAggroToAdd, meleeDistance));
+                Ai.Modules.Add(new ZombieRampageModule(rampageUpdateInterval));
             }
 
             Ai.Modules.Add(new LeadZombieModule(aiUpdateInterval));

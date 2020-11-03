@@ -56,51 +56,51 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     [JsonObject(MemberSerialization.OptIn)]
     public class Worker : Player
     {
-        [JsonProperty][FoldoutGroup("AI")]
+        [JsonProperty][FoldoutGroup("AI")][PropertyTooltip("How often are AI modules updated. Lower value means more responsive AI.")]
         public float aiUpdateInterval = 0.5f;
 
-        [JsonProperty][FoldoutGroup("AI")]
+        [JsonProperty][FoldoutGroup("AI")][PropertyTooltip("Max distance in which other entities can be seen.")]
         public float visibilityRange = 15f;
-        [JsonProperty][FoldoutGroup("AI")]
+        [JsonProperty][FoldoutGroup("AI")][PropertyTooltip("All historically hated entities are continously 'forgotten' by decreasing their hatred value. This interval specifies how often is hatred reduced. Lower value means if forgets hated objects more quickly.")]
         public float aggressionReduceInterval = 2f;
 
-        [JsonProperty][FoldoutGroup("Combat")]
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][PropertyTooltip("Critical hit chance when attacking. Max is 1000.")]
         public int criticalHitChance = 500;
-        [JsonProperty][FoldoutGroup("Combat")]
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][PropertyTooltip("If critical hit, damage is multiplied by this value.")]
         public float criticalDamageMultiplier = 10;
 
-        [JsonProperty][FoldoutGroup("Worker")]
+        [JsonProperty][FoldoutGroup("Worker")][PropertyTooltip("Max distance in which this worker can still closely work. Eg. reload a trap.")] 
         public float workDistance = 0.75f;
-        [JsonProperty][FoldoutGroup("Worker")]
+        [JsonProperty][FoldoutGroup("Worker")][PropertyTooltip("Duration it takes to reload a trap is multiplied by this number. 1 means no change.")]
         public float reloadTrapSpeedMul = 1f;
 
-        [JsonProperty][FoldoutGroup("Worker")]
+        [JsonProperty][FoldoutGroup("Worker")][PropertyTooltip("Current focus (role) of the worker. Defines what kind of automatic work this worker is doing. Eg. woodcutting, transporting resources, reloading traps, etc.")]
         public WorkerFocus focus = WorkerFocus.None;
-        [JsonProperty][FoldoutGroup("Worker")]
+        [JsonProperty][FoldoutGroup("Worker")][PropertyTooltip("Max number of items that can be carried by this worker.")]
         public int maximumCarry = 3;
 
-        [JsonProperty][FoldoutGroup("Worker")]
+        [JsonProperty][FoldoutGroup("Worker")][PropertyTooltip("How much is worker slowed down if it carries anything.")]
         public float carrySlowDown = 0.85f;
 
-        [JsonProperty][FoldoutGroup("Worker")]
+        [JsonProperty][FoldoutGroup("Worker")][PropertyTooltip("How often is it hitting harvested resource (eg. hitting tree with axe).")]
         public float harvestHitInterval = 1f;
 
-        [JsonProperty][FoldoutGroup("Worker")]
+        [JsonProperty][FoldoutGroup("Worker")][PropertyTooltip("Policy for woodcutters.")]
         public WoodcuttingPolicy woodcuttingPolicy = WoodcuttingPolicy.CarryToClosestStorageBox;
-        [JsonProperty][FoldoutGroup("Worker")]
+        [JsonProperty][FoldoutGroup("Worker")][PropertyTooltip("Policy for resource / zombie carriers.")]
         public CarrierPolicy carrierPolicy = CarrierPolicy.CarryAll;
 
-        [JsonProperty][FoldoutGroup("Worker")]
+        [JsonProperty][FoldoutGroup("Worker")][PropertyTooltip("Additional data used for AI Activity Orchestrator.")]
         public OrchestratorData orchestratorData = new OrchestratorData();
 
-        [FoldoutGroup("Worker")]
+        [FoldoutGroup("Worker")][PropertyTooltip("List of entities this worker is carrying.")]
         public List<Entity> carrying = new List<Entity>();
         [JsonProperty][HideInInspector] private List<long> carryingIds;
 
-        [FoldoutGroup("Worker")]
+        [FoldoutGroup("Worker")][PropertyTooltip("Reference to worker's cart to store items in.")]
         public GameObject cart;
 
-        [FoldoutGroup("Worker")]
+        [FoldoutGroup("Worker")][PropertyTooltip("Targeted resource to be harvested by this worker.")]
         public Entity harvestTarget; // TODO add restore/save
 
         public Worker()

@@ -20,8 +20,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
     {
         private bool activityCoroutineRunning = false;
 
+        /// <summary>
+        /// Activity orchestrator which controls this AI's activities
+        /// </summary>
         private ActivityOrchestrator orchestrator;
 
+        /// <summary>
+        /// How often is Activity's Update() method can be called
+        /// </summary>
         private readonly float defaultActivityUpdateInterval;
 
         public PlayerAi(Character owner, float aggressionReduceInterval, float defaultActivityUpdateInterval) : base(owner, aggressionReduceInterval)
@@ -158,20 +164,35 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
     /// </summary>
     public class BaseAi
     {
-        private readonly Character owner;
-
+        /// <summary>
+        /// list of Ai modules owned by this AI
+        /// </summary>
         public List<AiModule> Modules;
 
+        /// <summary>
+        /// how often to decrease hated entities hatred amount
+        /// </summary>
         public float aggressionReduceInterval;
-        public int aggressionReduceAmmount = 1;
-        public int aggressionReduceAmmountWhenNoPath = 2;
 
+        /// <summary>
+        /// how many points to reduce every 'aggressionReduceInterval' from all hated entities
+        /// </summary>
+        public int aggressionReduceAmmount;
+
+        /// <summary>
+        /// it might be wanted to forget hated quicker when it's not possible to reach him
+        /// </summary>
+        public int aggressionReduceAmmountWhenNoMovementPathPossible;
+
+        private readonly Character owner;
         private bool coroutinesStarted = false;
 
-        public BaseAi(Character owner, float aggressionReduceInterval)
+        public BaseAi(Character owner, float aggressionReduceInterval, int aggressionReduceAmmount = 1, int aggressionReduceAmmountWhenNoMovementPathPossible = 2)
         {
             this.owner = owner;
+            this.aggressionReduceAmmount = aggressionReduceAmmount;
             this.aggressionReduceInterval = aggressionReduceInterval;
+            this.aggressionReduceAmmountWhenNoMovementPathPossible = aggressionReduceAmmountWhenNoMovementPathPossible;
         }
 
         public virtual void OnStart(Character character)
@@ -376,7 +397,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
                     }
                     else
                     {
-                        owner.AggressionPoints[entity] -= aggressionReduceAmmountWhenNoPath;
+                        owner.AggressionPoints[entity] -= aggressionReduceAmmountWhenNoMovementPathPossible;
                     }
                     
                     if (owner.AggressionPoints[entity] <= 0)

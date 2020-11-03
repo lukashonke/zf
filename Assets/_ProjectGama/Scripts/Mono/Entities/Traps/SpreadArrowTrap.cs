@@ -22,36 +22,34 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public class SpreadArrowTrap : ReloadingTrap, ICanFire
     {
-        [FoldoutGroup("References")]
+        [FoldoutGroup("References")][PropertyTooltip("Projectile fired by this trap.")]
         public GameObject arrow;
 
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty][FoldoutGroup("Trap")][PropertyTooltip("Max rate of fire of this trap (doesn't include reload duration).")]
         public float fireInterval = 1f;
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty][FoldoutGroup("Trap")][PropertyTooltip("Random degree number that is added or subtracted from the aiming direction. Higher value means higher random spread of fired projectiles.")]
         public float fireSpreadDegrees = 1;
 
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty] [FoldoutGroup("Trap")] [PropertyTooltip("Max number of projectiles loaded into this trap.")]
         public int maxAmmo;
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty][FoldoutGroup("Trap")][PropertyTooltip("Current number of projectiles loaded into this trap.")]
         public int ammo;
 
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty][FoldoutGroup("Trap")][PropertyTooltip("Per shot, how many projectiles are fired.")]
         public int arrowsShot = 8;
 
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty][FoldoutGroup("Trap")][PropertyTooltip("Chance that a projectile fired by this trap will pierce its target and continue.")]
         public int arrowPierceChance = 0;
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty][FoldoutGroup("Trap")][PropertyTooltip("Max number of enemies that can be hit by this projectile.")]
         public int arrowPierceMaxCount = 0;
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty][FoldoutGroup("Trap")][PropertyTooltip("When an enemy is pierced by this projectile, how much is the chance of piercing decreased if it hits another enemy.")]
         public int arrowPierceChanceDecreaseWhenPenetrated = 0;
 
-        [JsonProperty][FoldoutGroup("Trap")]
-        public int defaultColliderRange = 2;
-
-        [FoldoutGroup("Trap")][ReadOnly]
+        [FoldoutGroup("Trap")][ReadOnly][PropertyTooltip("Next time when this trap will be able to shoot.")]
         public float nextFireTime;
 
-        
+        [JsonProperty][FoldoutGroup("Trap")][PropertyTooltip("Tiles in this distance from the trap will be triggers of this trap, by default when the trap is built.")]
+        public int defaultColliderRange = 2;
 
         public SpreadArrowTrap()
         {

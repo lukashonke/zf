@@ -26,7 +26,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
         {
             var soldier = (Soldier) character;
 
-            if (soldier.focus == SoldierFocus.Guard && soldier.hasGuardTarget && soldier.attackTarget == null && !soldier.isCurrentlyMeleeAttacking && !soldier.HasCombatActivity())
+            if (soldier.soldierGuardingFocus == SoldierFocus.Guard && soldier.hasGuardTarget && soldier.attackTarget == null && !soldier.isCurrentlyMeleeAttacking && !soldier.HasCombatActivity())
             {
                 if (Utils.Dist2(soldier.GetPosition(), soldier.guardTarget) > maxDistToReturn)
                 {

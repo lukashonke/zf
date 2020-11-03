@@ -15,12 +15,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
     /// </summary>
     public class ZombieRampageModule : AiModule
     {
-        private float rampageThresholdSeconds;
-        private float howMuchCloserPerTickToNotRampage;
-        private float rampageCircleRadius;
-        private int minRampageAggroToAdd;
         private float rampageDistRandomizer = 1f;
-        private float meleeAttackRange;
 
         private float noActionDuration;
         private float rampageStatusPercent;
@@ -31,14 +26,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         private float savedTime;
         private float? savedDistance;
 
-        public ZombieRampageModule(float updateInterval, float rampageThresholdSeconds, float howMuchCloserPerTickToNotRampage, float rampageCircleRadius, int minRampageAggroToAdd, float meleeAttackRange) : base(updateInterval)
+        public ZombieRampageModule(float updateInterval) : base(updateInterval)
         {
-            this.rampageThresholdSeconds = rampageThresholdSeconds;
-            this.howMuchCloserPerTickToNotRampage = howMuchCloserPerTickToNotRampage;
-            this.rampageCircleRadius = rampageCircleRadius;
-            this.minRampageAggroToAdd = minRampageAggroToAdd;
-            this.meleeAttackRange = meleeAttackRange;
-
             ResetRampage();
         }
 
@@ -91,7 +80,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
 
                     float movedByDistance = savedDistance.Value - distanceToPreviouslySaved;
 
-                    if (movedByDistance > howMuchCloserPerTickToNotRampage)
+                    if (movedByDistance > zombie.howMuchCloserPerTickToNotRampage)
                     {
                         // moved closer - no rampaging
                         noActionDuration = 0f;
@@ -100,7 +89,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                     else
                     {
                         noActionDuration += Time.time - savedTime;
-                        rampageStatusPercent = Math.Min(1f, noActionDuration / rampageThresholdSeconds);
+                        rampageStatusPercent = Math.Min(1f, noActionDuration / zombie.rampageThresholdSeconds);
                     }
 
                     UpdateZombieRampageStatus(zombie);
@@ -129,7 +118,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                 }
             }
 
-            if (noActionDuration > rampageThresholdSeconds)
+            if (noActionDuration > zombie.rampageThresholdSeconds)
             {
                 DoRampage(target, zombie, characterAi);
             }
@@ -157,7 +146,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
             else
             {*/
                 var linecasts = Utils.LinecastAll(zombie.GetPosition(), target.Value, false).Select(c => new PotentialTarget(c.transform.gameObject, c.collider, c.distance * c.distance, rampageDistRandomizer, c.transform.gameObject.GetEntity()?.attackers.Count ?? 0));
-                var areaCasts = Utils.OverlapCircleAll(zombie.GetPosition(), rampageCircleRadius, false).Select(c =>
+                var areaCasts = Utils.OverlapCircleAll(zombie.GetPosition(), zombie.rampageCircleRadius, false).Select(c =>
                     new PotentialTarget(c.gameObject, c.GetComponent<Collider2D>(), Utils.Dist2(zombie.GetPosition(), c.transform.position), rampageDistRandomizer, c.gameObject.GetEntity()?.attackers?.Count ?? 0));
 
                 //var potentialTargets = linecasts.Union(areaCasts).OrderByDescending(c => c.attackPriority).ThenBy(c => c.currentAttackers).ThenBy(c => c.distance).ToArray();
@@ -207,13 +196,13 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                 {
                     var dist = Utils.Dist1(zombiePos, potentialTargetEntity.GetBoundsPosition(zombiePos));
 
-                    if (dist <= meleeAttackRange)
+                    if (dist <= zombie.meleeDistance)
                     {
                         target = potentialTargetEntity;
                         break;
                     }
 
-                    if (dist > meleeAttackRange)
+                    if (dist > zombie.meleeDistance)
                     {
                         break;
                     }
@@ -228,7 +217,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                 {
                     zombie.AttemptClimbWall(target);
                 }
-                else
+                else if(zombie.canRampageDestroy)
                 {
                     RampageAttack(zombie, target, characterAi);
                 }
@@ -246,7 +235,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
             target.GetComponent<SpriteRenderer>().color = Color.gray;
 
             var mostHated = characterAi.GetMostHatedEntity();
-            int aggroToAdd = Math.Max(minRampageAggroToAdd, mostHated.Key != null ? mostHated.Value * 2 : 30);
+            int aggroToAdd = Math.Max(zombie.minRampageAggroToAdd, mostHated.Key != null ? mostHated.Value * 2 : zombie.minRampageAggroToAdd);
 
             characterAi.AddRampageAttackTarget(target);
             characterAi.AddAggression(target, aggroToAdd, aggroToAdd);

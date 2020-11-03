@@ -36,7 +36,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             return new ZombieToSpawn()
             {
                 count = count,
-                type = ZombieType.Infected,
+                type = ZombieSubClass.Infected,
                 holeIndex = hole,
                 delaySec = delay,
                 isIgnored = !Utils.ChanceCheck(chance, 100)

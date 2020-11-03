@@ -8,15 +8,14 @@ namespace Assets._ProjectGama.Scripts.Mono.TrapTrigger
 {
     /// <summary>
     /// main object for trap trigger. Contains list of tiles if someone steps on, the trap is triggered
-    /// This object creates child trigger objects that contains Unity Colliders
+    /// This object creates physical child trigger objects that contains Unity Colliders using relatively complex algorithm
     /// </summary>
     public class TrapTrigger : MonoBehaviour
     {
-        //protected List<TrapTriggerChild> childs = new List<TrapTriggerChild>();
-
         protected List<Vector3Int> tiles = new List<Vector3Int>();
+        public List<GameObject> childs = new List<GameObject>();
 
-
+        public PolygonCollider2D trapTriggerCollider;
 
         public void AddTiles(Vector3Int[] tiles)
         {
@@ -31,13 +30,6 @@ namespace Assets._ProjectGama.Scripts.Mono.TrapTrigger
 
             Redraw();
         }
-
-        class Shape
-        {
-            public List<Vector3Int> tiles = new List<Vector3Int>();
-        }
-
-        public List<GameObject> childs = new List<GameObject>();
 
         public void Redraw()
         {
@@ -54,8 +46,6 @@ namespace Assets._ProjectGama.Scripts.Mono.TrapTrigger
             childs.Clear();
 
             List<Shape> shapes = new List<Shape>();
-
-            var tilemap = Gamesystem.Instance.StructuresTilemap;
 
             var sorted = tiles.OrderBy(t => t.y).ThenBy(t => t.x).ToList();
 
@@ -105,8 +95,6 @@ namespace Assets._ProjectGama.Scripts.Mono.TrapTrigger
                 trapTriggerCollider = trapTriggerColliderGo.GetComponent<PolygonCollider2D>();
             }
         }
-
-        public PolygonCollider2D trapTriggerCollider;
 
         private List<GameObject> Draw(Shape shape)
         {
@@ -361,6 +349,11 @@ namespace Assets._ProjectGama.Scripts.Mono.TrapTrigger
                 if(spriteRenderer != null)
                     spriteRenderer.enabled = val;
             }
+        }
+
+        class Shape
+        {
+            public List<Vector3Int> tiles = new List<Vector3Int>();
         }
     }
 }
