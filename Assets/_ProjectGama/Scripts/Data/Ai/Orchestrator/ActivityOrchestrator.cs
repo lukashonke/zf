@@ -11,23 +11,25 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
 {
     /// <summary>
     /// used for instructing (mostly) workers what to do, based on their role
-    /// Woodcutters will find and cut wood, Transporters will carry stuff around, etc.
+    /// Eg.: Woodcutters will find and cut wood, Transporters will carry stuff around, etc.
     /// </summary>
     public class ActivityOrchestrator : MonoBehaviour
     {
-        private float nextUpdate;
         public float updateInterval = 0.1f;
-
-        private Queue<QueueJob> jobQueue = new Queue<QueueJob>();
-
-        private HashSet<Entity> queuedJobsForEntities = new HashSet<Entity>();
-        private Dictionary<Entity, QueueJob> finishedJobs = new Dictionary<Entity, QueueJob>();
-
-        private WoodcutterOrchestrator woodcutterOrchestrator;
-        private CarrierOrchestrator carrierOrchestrator;
 
         public int maxConcurrentJobs = 10;
         public int activeCoroutines = 0;
+
+        private float nextUpdate;
+
+        // queue of coroutines to be run
+        private Queue<QueueJob> jobQueue = new Queue<QueueJob>();
+
+        // which entities already have a queued job (used so we dont queue more than job for them)
+        private HashSet<Entity> queuedJobsForEntities = new HashSet<Entity>();
+
+        private WoodcutterOrchestrator woodcutterOrchestrator;
+        private CarrierOrchestrator carrierOrchestrator;
 
         public ActivityOrchestrator()
         {
@@ -47,48 +49,15 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             }
         }
 
-        public void RunJobs()
-        {
-            if (activeCoroutines < maxConcurrentJobs)
-            {
-                if (jobQueue.Any())
-                {
-                    var job = jobQueue.Dequeue();
-
-                    activeCoroutines++;
-
-                    if (job.CoroutineOwner != null)
-                    {
-                        job.CoroutineOwner.StartCoroutine(Wrap(job));
-                    }
-                }
-            }
-        }
-
-        private IEnumerator Wrap(QueueJob job)
-        {
-            try
-            {
-                yield return job.CoroutineOwner.StartCoroutine(job.Coroutine);
-
-            }
-            finally
-            {
-                activeCoroutines--;
-
-                queuedJobsForEntities.Remove(job.Entity);
-            }
-        }
-
-        public void RunWorkers()
+        private void RunWorkers()
         {
             var workers = GameobjectHolder.Instance.players.OfType<Worker>().ToList(); //TODO optimize
 
             foreach (Worker worker in workers)
             {
-                if (queuedJobsForEntities.Contains(worker)) continue; // already queued job for this worker
-                if (worker.HasWorkActivity()) continue;
-                if (worker.orchestratorData.nextOrchestrationTime > Time.time) continue;
+                if (queuedJobsForEntities.Contains(worker)) continue; // already queued a job for this worker
+                if (worker.HasWorkActivity()) continue; // worker already has an in progress work activity
+                if (worker.orchestratorData.nextOrchestrationTime > Time.time) continue; // cant orchestrate work for the worker yet
 
                 switch (worker.focus)
                 {
@@ -171,6 +140,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             }
         }
 
+        /// <summary>
+        /// enqueue Coroutine to be run in a safe way. 
+        /// only 'maxConcurrentJobs' number of coroutines can be run simultaneously. 
+        /// this ensures it. Too many coroutines at the same time can bring performance issues.
+        /// </summary>
         public void EnqueueCoroutine(Entity entity, MonoBehaviour owner, IEnumerator coroutine)
         {
             jobQueue.Enqueue(new QueueJob()
@@ -183,18 +157,62 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             queuedJobsForEntities.Add(entity);
         }
 
-        public class QueueJob
+        /// <summary>
+        /// only 'maxConcurrentJobs' number of coroutines can be run simultaneously.
+        /// This method starts coroutines in queue if capacity allows it.
+        /// </summary>
+        private void RunJobs()
         {
+            if (activeCoroutines < maxConcurrentJobs)
+            {
+                if (jobQueue.Any())
+                {
+                    var job = jobQueue.Dequeue();
 
+                    activeCoroutines++;
 
-            public Entity Entity { get; set; }
-            public MonoBehaviour CoroutineOwner { get; set; }
-            public IEnumerator Coroutine { get; set; }
+                    if (job.CoroutineOwner != null)
+                    {
+                        job.CoroutineOwner.StartCoroutine(Wrap(job));
+                    }
+                }
+            }
         }
 
+        /// <summary>
+        /// called when an Activity was released
+        /// </summary>
         public void OnActivityRelease()
         {
 
+        }
+
+        /// <summary>
+        /// wraps a QueueJob into a coroutine and yield waits for it
+        /// </summary>
+        private IEnumerator Wrap(QueueJob job)
+        {
+            try
+            {
+                yield return job.CoroutineOwner.StartCoroutine(job.Coroutine);
+
+            }
+            finally
+            {
+                activeCoroutines--;
+
+                queuedJobsForEntities.Remove(job.Entity);
+            }
+        }
+
+        /// <summary>
+        /// a Coroutine that can be queued
+        /// </summary>
+        public class QueueJob
+        {
+            public Entity Entity { get; set; }
+            public MonoBehaviour CoroutineOwner { get; set; }
+            public IEnumerator Coroutine { get; set; }
         }
     }
 }

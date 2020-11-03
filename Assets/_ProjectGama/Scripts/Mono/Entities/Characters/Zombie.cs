@@ -166,7 +166,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         private void Initialize()
         {
-            Ai = new BaseAi(this, aggressionReduceInterval);
+            Ai = new ZombieAi(this, aggressionReduceInterval);
             Ai.Modules = new List<AiModule>();
             Ai.Modules.Add(new HateSeenEnemyModule(aiUpdateInterval, visibilityRange));
             //Ai.Modules.Add(new FollowMostHatedModule(ref aiUpdateInterval));
