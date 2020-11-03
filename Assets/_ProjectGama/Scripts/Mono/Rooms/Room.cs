@@ -16,7 +16,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
     [JsonObject(MemberSerialization.OptIn)]
     public class Room : MonoBehaviour
     {
-        [JsonProperty] public List<Vector3Int> tiles = new List<Vector3Int>();
+        [JsonProperty][Tooltip("Tiles where this room is.")]
+        public List<Vector3Int> tiles = new List<Vector3Int>();
         
         protected long entityId = 0;
 

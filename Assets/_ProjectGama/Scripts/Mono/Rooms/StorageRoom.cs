@@ -12,8 +12,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
     [JsonObject(MemberSerialization.OptIn)]
     public class StorageRoom : Room
     {
-        [JsonProperty] public int lastUsedTile = 0;
-
         public override RoomType GetRoomType()
         {
             return RoomType.Storage;
@@ -21,7 +19,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
 
         public Vector3 GetNextPositionForDrop(Entity droppedEntity)
         {
-            return TilemapUtils.TileCenter(tiles[lastUsedTile], Gamesystem.Instance.StructuresTilemap);
+            return TilemapUtils.TileCenter(tiles[0], Gamesystem.Instance.StructuresTilemap);
         }
 
         public StorageBox GetBoxForDrop(BoxType typ)

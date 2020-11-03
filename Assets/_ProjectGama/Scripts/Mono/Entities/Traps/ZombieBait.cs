@@ -18,16 +18,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public class ZombieBait : Character
     {
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("TODO")]
+        [JsonProperty][FoldoutGroup("Trap")][Tooltip("How often this bait sends pulses to enemies around to attract them to attack this bait.")]
         public float baitSendInterval = 5f;
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("TODO")]
+        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Random number added or substracted to the send interval.")]
         public float baitSendIntervalRandom = 1f;
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("TODO")]
+        [JsonProperty][FoldoutGroup("Trap")][Tooltip("How much aggression is given to the enemies.")]
         public int aggroGenerated = 10;
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("TODO")]
+        [JsonProperty][FoldoutGroup("Trap")][Tooltip("How far enemies are affected by this zombie bait.")]
         public float range = 15;
 
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("TODO")]
+        [JsonProperty][FoldoutGroup("Trap")][Tooltip("If false, this trap is disabled and not generating hate.")]
         public bool generateHate = true;
 
         public override void Start()

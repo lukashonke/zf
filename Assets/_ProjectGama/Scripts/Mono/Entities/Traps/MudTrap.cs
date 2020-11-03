@@ -14,7 +14,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [JsonProperty][FoldoutGroup("Trap")][PropertyTooltip("How much are entities slowed down when walking over this trap. 0.25 represents slow down by 25%.")]
         public float slowDownMul = 0.25f;
 
-        [FoldoutGroup("Trap")]
+        [FoldoutGroup("Trap")][Tooltip("List of entities affected by this trap.")]
         public List<Entity> affectedList = new List<Entity>();
 
         public override void Start()

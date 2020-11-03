@@ -10,31 +10,31 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 {
     public class WallSpikesTrap : StationaryTrap
     {
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Minimum damage this trap deals to entities that touched this trap.")]
         public int minDamageDealt = 1;
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty][FoldoutGroup("Trap")][Tooltip("How often can this trap give damage. This number is shared for all entities that touch this trap.")]
         public float damageDealInterval = 2f;
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty][FoldoutGroup("Trap")][Tooltip("How often can this trap hold (spike) new enemies.  This number is shared for all entities that touch this trap.")]
         public float holdEnemyInterval = 2f;
 
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Base chance to hold (spike) an enemy to this trap.")]
         public int baseChanceToHoldEnemy = 25;
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Current number of enemies held (spiked) to this trap.")]
         public int holdingEnemies = 0;
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Max number of enemies that can be held (spiked) to this trap.")]
         public int maxHoldingEnemies = 5;
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty][FoldoutGroup("Trap")][Tooltip("How much the chance to hold (spike) an enemy decreases by number of enemies that are already spiked.")]
         public int holdChanceDecreasePerEnemy = 15;
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty][FoldoutGroup("Trap")][Tooltip("How much the chance to hold (spike) and enemy increases with per 1 velocity point in the collision between entity and this trap.")]
         public int holdChanceIncreasePerVelocityPoint = 65;
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty][FoldoutGroup("Trap")][Tooltip("How much the chance to hold (spike) an enemy decreases by number of enemies that are already spiked. This value is used collision velocity > 'minVelocityToBeSpiked'.")]
         public int holdChanceDecreasePerEnemyFastVelocity = 15;
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Maximum collision velocity when hold chance and damage is still increased. If velocity is higher than this, it is capped at 10.")]
         public int holdChanceMaxVelocityToBoostChance = 10;
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Minimal collision velocity with entity and this object to calculate chance to be spiked (held) to this trap")]
         public float minVelocityToBeSpiked = 2;
 
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty][FoldoutGroup("Trap")][Tooltip("When enemy hits this trap with velocity, the received damage = velocity * this value.")]
         public float velocityToDamageMultiplier = 2f;
 
         private float nextHoldEnemy;
