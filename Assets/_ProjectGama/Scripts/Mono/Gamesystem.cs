@@ -225,6 +225,30 @@ namespace Assets._ProjectGama.Scripts.Mono
             tilesById.Add((int)TileIds.ConcreteFloor, concreteFloorTile);
         }
 
+        public void Start()
+        {
+            // when started from editor, there might be some objects that weren't registered before
+            if (!initialEntitiesRegistered)
+            {
+                foreach (var entity in GameobjectHolder.players)
+                    RegisterObject(entity.gameObject, null, null);
+
+                foreach (var entity in GameobjectHolder.zombies)
+                    RegisterObject(entity.gameObject, null, null);
+
+                foreach (var entity in GameobjectHolder.genericObjects.SelectMany(s => s.Value))
+                    RegisterObject(entity.gameObject, null, null);
+
+                foreach (var entity in GameobjectHolder.traps)
+                    RegisterObject(entity.gameObject, null, null);
+
+                foreach (var entity in GameobjectHolder.structures.SelectMany(s => s.Value))
+                    RegisterObject(entity.gameObject, null, null);
+
+                initialEntitiesRegistered = true;
+            }
+        }
+
         private Dictionary<int, GameObject> prefabsById;
         public GameObject GetPrefabById(int id)
         {
@@ -265,30 +289,6 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
 
             return false;
-        }
-
-        public void Start()
-        {
-            // when started from editor, there might be some objects that weren't registered before
-            if (!initialEntitiesRegistered)
-            {
-                foreach (var entity in GameobjectHolder.players)
-                    RegisterObject(entity.gameObject, null, null);
-
-                foreach (var entity in GameobjectHolder.zombies)
-                    RegisterObject(entity.gameObject, null, null);
-
-                foreach (var entity in GameobjectHolder.genericObjects.SelectMany(s => s.Value))
-                    RegisterObject(entity.gameObject, null, null);
-
-                foreach (var entity in GameobjectHolder.traps)
-                    RegisterObject(entity.gameObject, null, null);
-
-                foreach (var entity in GameobjectHolder.structures.SelectMany(s => s.Value))
-                    RegisterObject(entity.gameObject, null, null);
-
-                initialEntitiesRegistered = true;
-            }
         }
 
         public void GameAction(int index)

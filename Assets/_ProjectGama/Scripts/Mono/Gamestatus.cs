@@ -45,6 +45,9 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private GameObject openedZombieStorageItem;
 
+        private float autosellStartTime;
+        private float autosellStartTimeSinceChange = 15f;
+
         void OnEnable()
         {
             Instance = this;
@@ -105,6 +108,13 @@ namespace Assets._ProjectGama.Scripts.Mono
             zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 100;
             zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 90;
             zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.MajorDamage)].corpseSellPrice = 50;
+        }
+
+        public void Start()
+        {
+            InitializeReferences();
+
+            StartCoroutine(UpdateStatusTexts());
         }
 
         public void InitializeReferences()
@@ -289,13 +299,6 @@ namespace Assets._ProjectGama.Scripts.Mono
             autosellStartTime = Time.time + autosellStartTimeSinceChange;
         }
 
-        public void Start()
-        {
-            InitializeReferences();
-
-            StartCoroutine(UpdateStatusTexts());
-        }
-
         private void RemoveFromStorageBoxes(int price, GameResource resource)
         {
             if (resource == GameResource.Money) return;
@@ -394,9 +397,6 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             UpdateCurrentResources(false);
         }
-
-        private float autosellStartTime;
-        private float autosellStartTimeSinceChange = 15f;
 
         private void UpdateAutosellZombieCorpse(ZombieClass typ, ZombieCorpseDamage dmg)
         {

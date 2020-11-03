@@ -137,6 +137,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         #region privates
 
+        private float angleToAttackTarget;
+        private float nextAngleToAttackTargetTime;
+        private float angleToAttackTimeInterval = .25f;
+
         private bool semiautoStarted;
         private int semiautoRoundsLeft = 0;
         private float nextFireModeCheck = 0;
@@ -198,11 +202,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override void FixedUpdate()
         {
             base.FixedUpdate();
-        }
-
-        private void UpdateAimParameters()
-        {
-            // TODO update aimDuration, etc
         }
 
         // Update is called once per frame
@@ -348,6 +347,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             RecalculateMovementSpeed();
+        }
+
+        private void UpdateAimParameters()
+        {
+            // TODO update aimDuration, etc
         }
 
         public void Fire(GameObject targetGo)
@@ -565,10 +569,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 StartCoroutine(Reload(boughtRounds));
             }
         }
-
-        private float angleToAttackTarget;
-        private float nextAngleToAttackTargetTime;
-        private float angleToAttackTimeInterval = .25f;
 
         public bool CanFire(GameObject target)
         {

@@ -74,6 +74,9 @@ namespace Assets._ProjectGama.Scripts.Mono
         private float nextPlaceholdersBuildabilityUpdate;
         private float placeholdersBuildabilityUpdateInterval = .05f;
 
+        private bool resourcesOpened = false;
+        private bool zombieStorageOpened = false;
+
         void Awake()
         {
 
@@ -1623,9 +1626,6 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             this.buildTooltip.SetActive(false);
         }
-
-        private bool resourcesOpened = false;
-        private bool zombieStorageOpened = false;
 
         public void OpenResourcesTab()
         {
