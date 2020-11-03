@@ -316,8 +316,13 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
         }
 
         /// <summary>
-        /// 0 = not added, 1 = added first aggro, 2 = added more aggro
+        /// Add aggression of this AI towards 'target'
         /// </summary>
+        /// <param name="target">who is being hated</param>
+        /// <param name="points">aggression points to add</param>
+        /// <param name="firstAdd">if this AI doesnt have 'target' yet, this is the ammount of aggression that will be added</param>
+        /// <param name="maxAggro">max number of aggro that can be towards 'target'</param>
+        /// <returns>0 = not added, 1 = added first aggro, 2 = added more aggro</returns>
         public int AddAggression(Entity target, int points, int firstAdd, int? maxAggro=null)
         {
             if (target.isBuildingPlaceholder) return 0; // no aggro added
@@ -383,7 +388,6 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
                     if (zombie.rampageAttackTargets != null && zombie.rampageAttackTargets.Contains(entity))
                         continue;
                 }
-                
 
                 if (entity == null || !entity.isAlive)
                 {
