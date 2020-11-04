@@ -14,11 +14,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
         {
         }
 
-        public override void OnStart(Character character, BaseAi characterAi)
+        public override void OnStart(Character character)
         {
         }
 
-        public override void OnUpdate(Character character, BaseAi characterAi)
+        public override void OnUpdate(Character character)
         {
             var target = character.attackTarget;
             if (target != null)

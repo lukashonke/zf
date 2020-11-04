@@ -10,17 +10,20 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Worker
     /// </summary>
     public class HarvestResourceModule : AiModule
     {
-        private float nextMeleeAttack = 0f;
+        /// <summary>
+        /// time when next harvest attack can be triggered (eg hit tree with axe)
+        /// </summary>
+        private float nextHarvestAttack = 0f;
 
         public HarvestResourceModule(float updateInterval) : base(updateInterval)
         {
         }
 
-        public override void OnStart(Character character, BaseAi characterAi)
+        public override void OnStart(Character character)
         {
         }
 
-        public override void OnUpdate(Character character, BaseAi characterAi)
+        public override void OnUpdate(Character character)
         {
             var worker = (Mono.Entities.Characters.Worker) character;
 
@@ -35,9 +38,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Worker
 
                 if (dist <= worker.meleeDistance)
                 {
-                    if (nextMeleeAttack < Time.time)
+                    if (nextHarvestAttack < Time.time)
                     {
-                        nextMeleeAttack = Time.time + worker.harvestHitInterval;
+                        nextHarvestAttack = Time.time + worker.harvestHitInterval;
 
                         worker.BeginMeleeAttack(worker.harvestTarget.gameObject);
                     }

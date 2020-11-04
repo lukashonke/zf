@@ -187,7 +187,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             Ai.Modules.Add(new FollowNoiseModule(aiUpdateInterval));
 
-            Ai.Modules.Add(new RageWhenDamagedModule(aiUpdateInterval));
+            Ai.Modules.Add(new RandomRageMovementWhenDamagedModule(aiUpdateInterval));
             //Ai.Modules.Add(new ModifyGraphNodesModule(ref aiUpdateInterval));
         }
 

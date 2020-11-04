@@ -6,10 +6,14 @@ using UnityEngine;
 namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
 {
     /// <summary>
-    /// if enemy gets too close, melee attack him
+    /// if enemy gets too close, melee attack him.
+    /// Backup melee attack = melee attack which is not a primary attack of the entity (eg shooting soldier who also has a backup melee weapon)
     /// </summary>
     public class BackupMeleeAttackModule : AiModule
     {
+        /// <summary>
+        /// how often can backup melee attack be activated
+        /// </summary>
         public float meleeAttackInterval;
 
         public BackupMeleeAttackModule(float updateInterval, float attackInterval) : base(updateInterval)
@@ -17,11 +21,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
             this.meleeAttackInterval = attackInterval;
         }
 
-        public override void OnStart(Character character, BaseAi characterAi)
+        public override void OnStart(Character character)
         {
         }
 
-        public override void OnUpdate(Character character, BaseAi characterAi)
+        public override void OnUpdate(Character character)
         {
             var player = (Player) character;
 

@@ -12,7 +12,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Traps.Obsolete
         {
         }
 
-        public override void OnUpdate(Character character, BaseAi characterAi)
+        public override void OnUpdate(Character character)
         {
             var trap = (Trap) character;
 

@@ -11,13 +11,13 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
         {
         }
 
-        public override void OnStart(Character character, BaseAi characterAi)
+        public override void OnStart(Character character)
         {
         }
 
-        public override void OnUpdate(Character character, BaseAi characterAi)
+        public override void OnUpdate(Character character)
         {
-            if (characterAi.GetMostHatedEntity().Key == null)
+            if (character.Ai.GetMostHatedEntity().Key == null)
             {
                 var soldier = character as Soldier;
                 if (soldier != null)

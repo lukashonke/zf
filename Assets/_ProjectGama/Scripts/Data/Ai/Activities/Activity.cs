@@ -8,6 +8,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
     /// Activity can start and end. Activities are mostly used by Workers.
     /// Activity example: go and pickup an item; go and chop down a tree; go and reload trap; etc.
     /// Entity can have multiple activities ordered by priority (tho this is was not needed yet and thus is not implemented)
+    ///
+    /// NOTE: all methods accept Character who is the owner of this activity. Activity itself does not reference to its owner Character
     /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Activity
@@ -61,6 +63,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
         /// </summary>
         public abstract void RestoreReferences(Character owner);
 
+        /// <summary>
+        /// returns if this activity runs even if the activity owner is dead
+        /// </summary>
         public virtual bool CanUpdateWhenDead(Character owner)
         {
             return false;

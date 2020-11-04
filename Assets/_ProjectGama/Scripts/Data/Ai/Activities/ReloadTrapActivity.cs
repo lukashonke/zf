@@ -17,11 +17,32 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
     [JsonObject(MemberSerialization.OptIn)]
     public class ReloadTrapActivity : Activity
     {
+        /// <summary>
+        /// list of traps this activity is assigned to reload
+        /// </summary>
         public List<Trap> assignedTraps;
         [JsonProperty] public List<long> assignedTrapIds;
 
+        /// <summary>
+        /// if true, worker is currently looking for a trap to reload
+        /// </summary>
         private bool isLookingForTrap = false;
+
+        /// <summary>
+        /// if true, worker is currently reloading a trap now
+        /// </summary>
         private bool isReloading = false;
+
+        /// <summary>
+        /// current trap to be reloaded
+        /// </summary>
+        private Trap currentLoadingTrap;
+
+        /// <summary>
+        /// list of traps that were already reloaded in the 'round robin' style.
+        /// When all traps to be reloaded are in this list, this list will clear and the round will restart
+        /// </summary>
+        private List<Trap> roundLoadedTraps = new List<Trap>();
 
         public ReloadTrapActivity(Trap t)
         {
@@ -32,10 +53,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             }
         }
 
+        /// <summary>
+        /// adds trap to the list of reloaded traps
+        /// </summary>
         public bool AddTrap(Trap t, Character character)
         {
-            var worker = (Worker) character;
-
             if (t != null && t.isAlive)
             {
                 if (!assignedTraps.Contains(t))
@@ -86,9 +108,6 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
         {
             return character.attackTarget == null;
         }
-
-        private Trap currentLoadingTrap;
-        private List<Trap> roundLoadedTraps = new List<Trap>();
 
         private void FindTrap(Worker worker)
         {

@@ -4,9 +4,9 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 namespace Assets._ProjectGama.Scripts.Data.Ai.Modules
 {
     /// <summary>
-    /// Low-level modules to specify Entity AI, such as 'seeing enemies neaerby', 'fleeing when enemy is too close', 'attacking if enemy is too close', etc.
+    /// Low-level modules to specify basic Entity AI, such as 'seeing enemies nearby', 'fleeing when enemy is too close', 'attacking if enemy is too close', etc.
     /// They run in a very short fixed interval (eg. every 0.25ms).
-    /// Opposed to Activities, these are suited for simple always running tasks that define main behaviour of the enemy.
+    /// Opposed to Activities, these are suited for simple ALWAYS running tasks that define main behaviour of the enemy.
     /// </summary>
     public abstract class AiModule
     {
@@ -20,32 +20,51 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules
             this.updateInterval = updateInterval;
         }
 
-        public virtual bool CanUpdate(Character character, BaseAi characterAi)
+        /// <summary>
+        /// if true, OnUpdate() method can run
+        /// </summary>
+        public virtual bool CanUpdate(Character character)
         {
             return character.isAlive;
         }
 
-        public virtual void OnStart(Character character, BaseAi characterAi)
+        /// <summary>
+        /// run module update. Happens 2-4 times / second, depends on 'updateInterval'
+        /// </summary>
+        public virtual void OnUpdate(Character character)
         {
 
         }
 
-        public virtual void OnAttack(Character character, BaseAi characterAi, Entity target, int damage)
+        /// <summary>
+        /// called from player's Start()
+        /// </summary>
+        public virtual void OnStart(Character character)
         {
 
         }
 
-        public virtual void OnKill(Character character, BaseAi characterAi, Entity target)
+        /// <summary>
+        /// called when character attacks an entity
+        /// </summary>
+        public virtual void OnAttack(Character character, Entity target, int damage)
         {
 
         }
 
+        /// <summary>
+        /// called when character kills an entity
+        /// </summary>
+        public virtual void OnKill(Character character, Entity target)
+        {
+
+        }
+
+        /// <summary>
+        /// called when character reaches its move target
+        /// </summary>
+        /// <param name="character"></param>
         public virtual void OnDestinationReached(Character character)
-        {
-
-        }
-
-        public virtual void OnUpdate(Character character, BaseAi characterAi)
         {
 
         }

@@ -11,7 +11,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
         {
         }
 
-        public override void OnStart(Character character, BaseAi characterAi)
+        public override void OnStart(Character character)
         {
         }
 
@@ -23,7 +23,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
             }
         }
 
-        public override void OnUpdate(Character character, BaseAi characterAi)
+        public override void OnUpdate(Character character)
         {
             if (character.attackTarget != null)
             {

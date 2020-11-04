@@ -20,20 +20,20 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Worker.Obsolete
         {
         }
 
-        public override void OnStart(Character character, BaseAi characterAi)
+        public override void OnStart(Character character)
         {
 
         }
 
-        public override bool CanUpdate(Character character, BaseAi characterAi)
+        public override bool CanUpdate(Character character)
         {
-            if (!base.CanUpdate(character, characterAi)) return false;
+            if (!base.CanUpdate(character)) return false;
 
             var worker = (Mono.Entities.Characters.Worker) character;
             return worker.HasNoWork() && character.attackTarget == null;
         }
 
-        public override void OnUpdate(Character character, BaseAi characterAi)
+        public override void OnUpdate(Character character)
         {
             if (workEnqueued)
             {
@@ -52,7 +52,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Worker.Obsolete
 
         public IEnumerator FindWork(Character character, BaseAi characterAi)
         {
-            if (!CanUpdate(character, characterAi))
+            if (!CanUpdate(character))
             {
                 yield break;
             }

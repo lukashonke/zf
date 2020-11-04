@@ -8,34 +8,42 @@ using Random = UnityEngine.Random;
 namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
 {
     /// <summary>
-    /// if damaged by something unknown, run randomly
+    /// if damaged by something unknown, run randomly.
+    /// Triggers only if entity has no attack target and was recently damaged by something.
     /// </summary>
-    public class RageWhenDamagedModule : AiModule
+    public class RandomRageMovementWhenDamagedModule : AiModule
     {
-        private float nextRageTime;
-        private float nextRageTimeInterval = 2f;
+        /// <summary>
+        /// when next random rage movement can happen
+        /// </summary>
+        private float nextRandomRageMovementTime;
 
-        public RageWhenDamagedModule(float updateInterval) : base(updateInterval)
+        /// <summary>
+        /// how often can trigger random rage movement
+        /// </summary>
+        private float randomRageMovementTimeInterval = 2f;
+
+        public RandomRageMovementWhenDamagedModule(float updateInterval) : base(updateInterval)
         {
         }
 
-        public override void OnStart(Character character, BaseAi characterAi)
+        public override void OnStart(Character character)
         {
         }
 
         public override void OnDestinationReached(Character character)
         {
-            nextRageTime = 0;
+            nextRandomRageMovementTime = 0;
             character.isRandomRageMoving = false;
         }
 
-        public override void OnUpdate(Character character, BaseAi characterAi)
+        public override void OnUpdate(Character character)
         {
             var zombie = (Zombie)character;
 
-            if (zombie.damagedByUnknownTarget && Time.time > nextRageTime)
+            if (zombie.damagedByUnknownTarget && Time.time > nextRandomRageMovementTime)
             {
-                nextRageTime = Time.time + nextRageTimeInterval;
+                nextRandomRageMovementTime = Time.time + randomRageMovementTimeInterval;
 
                 zombie.damagedByUnknownTarget = false;
                 zombie.isRandomRageMoving = true;

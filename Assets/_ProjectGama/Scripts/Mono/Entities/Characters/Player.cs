@@ -280,7 +280,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     activity.OnStart(this);
                 }
 
-                ((PlayerAi)Ai).OnLoad(this);
+                ((PlayerAi)Ai).LoadActivities(this);
             }
         }
 

@@ -14,17 +14,15 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
     /// </summary>
     public class BarracksModule : AiModule
     {
-        public float maxDistToReturn = 1f;
-
         public BarracksModule(float updateInterval) : base(updateInterval)
         {
         }
 
-        public override void OnStart(Character character, BaseAi characterAi)
+        public override void OnStart(Character character)
         {
         }
 
-        public override void OnUpdate(Character character, BaseAi characterAi)
+        public override void OnUpdate(Character character)
         {
             var soldier = (Soldier) character;
 

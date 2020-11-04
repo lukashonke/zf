@@ -9,7 +9,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
     /// </summary>
     public class MeleeAttackModule : AiModule
     {
+        /// <summary>
+        /// how often can melee triggered by this module attack happen
+        /// </summary>
         public float meleeAttackInterval;
+
+        /// <summary>
+        /// when can next melee attack happen
+        /// </summary>
         private float nextMeleeAttack = 0f;
 
         public MeleeAttackModule(float updateInterval, float attackInterval) : base(updateInterval)
@@ -17,11 +24,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
             this.meleeAttackInterval = attackInterval;
         }
 
-        public override void OnStart(Character character, BaseAi characterAi)
+        public override void OnStart(Character character)
         {
         }
 
-        public override void OnUpdate(Character character, BaseAi characterAi)
+        public override void OnUpdate(Character character)
         {
             if (character.attackingDisabled) return;
 

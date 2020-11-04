@@ -10,31 +10,73 @@ using UnityEngine;
 namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
 {
     /// <summary>
-    /// Run away 'cleverly' if zombie gets too close
+    /// Run away 'cleverly' if zombie gets too close.
+    /// If zombie is getting close, soldier will start to walk backwards, still able to shoot at target.
+    /// If zombie gets very close, soldier will turn and run away. 
+    /// If too many zombies are around, soldier might panic and become uncontrollable.
     /// </summary>
     public class FleeFromAttackTargetModule : AiModule
     {
+        /// <summary>
+        /// distance between soldier and his attack target when soldier will start retreating (he will slowly walk backwards, still shooting at target)
+        /// </summary>
         public float retreatDistance = 3;
+
+        /// <summary>
+        /// distance between soldier and his attack target when soldier will start retreating QUICKLY (means he will turn around and run away)
+        /// </summary>
         public float fastRetreatDistance = 1.5f;
 
-        private float nextStatusChange = 0;
+        /// <summary>
+        /// time when a next status change can happen
+        /// </summary>
+        private float nextRetreatStatusChange = 0;
 
+        /// <summary>
+        /// if panic is triggered, how long will it last
+        /// </summary>
         private float panicDuration = 10f;
+
+        /// <summary>
+        /// how long does a fast retreat (run away) take
+        /// </summary>
         private float fastRetreatDuration = 3f;
 
-        public float nextPathRecalc = 0;
+        /// <summary>
+        /// how often can a new flee path be calculated
+        /// </summary>
         public float pathRecalcInterval = 0.75f;
 
-        public float nextPanicCalc = 0;
+        /// <summary>
+        /// time when a new flee path can be calculated
+        /// </summary>
+        public float nextPathRecalc = 0;
+
+        /// <summary>
+        /// how often can panic be triggered
+        /// </summary>
         public float panicCalcInterval = 10f;
+
+        /// <summary>
+        /// time when a next panic status change can be trigerred
+        /// </summary>
+        public float nextPanicCalc = 0;
+
+        /// <summary>
+        /// time when a new fast retreat can be triggered
+        /// </summary>
         public float nextFastRetreatCalc = 0;
+
+        /// <summary>
+        /// how often can fast retreat be triggered
+        /// </summary>
         public float fastRetreatCalcInterval = 1f;
 
         public FleeFromAttackTargetModule(float updateInterval) : base(updateInterval)
         {
         }
 
-        public override void OnStart(Character character, BaseAi characterAi)
+        public override void OnStart(Character character)
         {
         }
 
@@ -74,14 +116,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
                 return true;
             }
 
-            if (nextStatusChange < Time.time)
+            if (nextRetreatStatusChange < Time.time)
             {
                 return true;
             }
             return false;
         }
 
-        private void SetStatus(Player player, BaseAi characterAi, SoldierMentalStatus st)
+        private void SetStatus(Player player, SoldierMentalStatus st)
         {
             if(st == player.mentalStatus) return;
 
@@ -94,19 +136,19 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
 
             if (st == SoldierMentalStatus.Panic)
             {
-                nextStatusChange = Time.time + panicDuration;
+                nextRetreatStatusChange = Time.time + panicDuration;
             }
             else if (st == SoldierMentalStatus.FastRetreat)
             {
-                nextStatusChange = Time.time + fastRetreatDuration;
+                nextRetreatStatusChange = Time.time + fastRetreatDuration;
             }
             else if (st == SoldierMentalStatus.Retreat)
             {
-                nextStatusChange = 0; // retreat doesnt last long
+                nextRetreatStatusChange = 0; // retreat doesnt last long
             }
             else if (st == SoldierMentalStatus.None)
             {
-                nextStatusChange = 0;
+                nextRetreatStatusChange = 0;
             }
 
             nextPathRecalc = 0;
@@ -122,24 +164,24 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
             return retreatDistance;
         }
 
-        public override void OnUpdate(Character character, BaseAi characterAi)
+        public override void OnUpdate(Character character)
         {
             var player = (Player) character;
 
             if (character.attackTarget != null)
             {
-                if (CanChangeStatus(player, characterAi))
+                if (CanChangeStatus(player, character.Ai))
                 {
                     var dist = Utils.Dist1(character.GetPosition(), character.attackTarget.GetPosition());
                     if (dist > GetRetreatDistance(player))
                     {
                         if (player.mentalStatus == SoldierMentalStatus.FastRetreat)
                         {
-                            SetStatus(player, characterAi, SoldierMentalStatus.Retreat);
+                            SetStatus(player, SoldierMentalStatus.Retreat);
                         }
                         else
                         {
-                            SetStatus(player, characterAi, SoldierMentalStatus.None);
+                            SetStatus(player, SoldierMentalStatus.None);
                         }
 
                         return;
@@ -147,16 +189,16 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
 
                     if (dist < fastRetreatDistance) // too close - panic run away
                     {
-                        if (player.mentalStatus != SoldierMentalStatus.Panic && CalcDoPanic(player, characterAi))
+                        if (player.mentalStatus != SoldierMentalStatus.Panic && CalcDoPanic(player, character.Ai))
                         {
                             //TODO chance ze jen ztuhne a stoji na miste
-                            SetStatus(player, characterAi, SoldierMentalStatus.Panic);
+                            SetStatus(player, SoldierMentalStatus.Panic);
                             player.OnRetreat(true);
                             Gamesystem.Instance.GamespaceCanvas.AddMessage(player.GetPosition(), "PANIC", 1f);
                         }
-                        else if(player.mentalStatus != SoldierMentalStatus.FastRetreat && CalcDoFastRetreat(player, characterAi))
+                        else if(player.mentalStatus != SoldierMentalStatus.FastRetreat && CalcDoFastRetreat(player, character.Ai))
                         {
-                            SetStatus(player, characterAi, SoldierMentalStatus.FastRetreat);
+                            SetStatus(player, SoldierMentalStatus.FastRetreat);
                             player.OnRetreat(false);
                             Gamesystem.Instance.GamespaceCanvas.AddMessage(player.GetPosition(), "retreat!", 1f);
                         }
@@ -165,7 +207,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
                     {
                         if (player.mentalStatus != SoldierMentalStatus.FastRetreat && player.mentalStatus != SoldierMentalStatus.Retreat)
                         {
-                            SetStatus(player, characterAi, SoldierMentalStatus.Retreat);
+                            SetStatus(player, SoldierMentalStatus.Retreat);
                         }
                     }
                 }
@@ -211,7 +253,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
             }
             else
             {
-                SetStatus(player, characterAi, SoldierMentalStatus.None);
+                SetStatus(player, SoldierMentalStatus.None);
             }
         }
     }

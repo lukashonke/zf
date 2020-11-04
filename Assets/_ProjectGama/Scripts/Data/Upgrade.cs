@@ -4,6 +4,9 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 
 namespace Assets._ProjectGama.Scripts.Data
 {
+    /// <summary>
+    /// represents an Upgrade that can be added to Soldier, Worker, Trap,...
+    /// </summary>
     public abstract class Upgrade
     {
         public virtual string GetName()

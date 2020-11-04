@@ -13,18 +13,18 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
         {
         }
 
-        public override void OnStart(Character character, BaseAi characterAi)
+        public override void OnStart(Character character)
         {
         }
 
-        public override void OnUpdate(Character character, BaseAi characterAi)
+        public override void OnUpdate(Character character)
         {
             bool attacking = false;
             int order = 0;
 
             while (!attacking)
             {
-                var hated = characterAi.GetMostHatedEntity(++order).Key;
+                var hated = character.Ai.GetMostHatedEntity(++order).Key;
 
                 if (hated == null)
                 {
@@ -34,7 +34,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
                 if (!hated.isAlive)
                 {
-                    characterAi.ResetAggression(hated);
+                    character.Ai.ResetAggression(hated);
                     continue;
                 }
 

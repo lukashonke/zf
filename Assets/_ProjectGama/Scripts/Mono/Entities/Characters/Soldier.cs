@@ -187,7 +187,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             //Ai.Modules.Add(new AttackMostHatedModule(aiUpdateInterval));
             Ai.Modules.Add(new AttackClosestModule(aiUpdateInterval, true, () => true));
             //Ai.Modules.Add(new FireAttackModule(aiUpdateInterval, shootInterval, maxShootDistance));
-            Ai.Modules.Add(new AimedFireAttackModule(aiUpdateInterval, maxShootDistance));
+            Ai.Modules.Add(new AutoFireAttackModule(aiUpdateInterval));
             Ai.Modules.Add(new KeepRotationAtAttackTargetModule(aiUpdateInterval));
             Ai.Modules.Add(new ReloadWhenIdleModule(aiUpdateInterval));
             //Ai.Modules.Add(new KeepDistanceFromAttackTargetModule(aiUpdateInterval));
@@ -703,7 +703,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         defaultLabel = "Guard here",
                         onClick = OnGuard,
-                        getText = (ch) => (((Soldier) ch).hasGuardTarget ? "Stop guarding" : "Guard here"),
+                        getLabelFunc = (ch) => (((Soldier) ch).hasGuardTarget ? "Stop guarding" : "Guard here"),
                         getValue = (ch) => (((Soldier) ch).hasGuardTarget ? 1 : 0),
                         icon = Gamesystem.Instance.orderGuardIcon,
                         iconFunc = (ch) =>
@@ -715,7 +715,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         defaultLabel = "Hold fire",
                         onClick = OnHoldFire,
-                        getText = (ch) => (((Soldier) ch).isHoldingFire ? "Resume fire" : "Hold fire"),
+                        getLabelFunc = (ch) => (((Soldier) ch).isHoldingFire ? "Resume fire" : "Hold fire"),
                         getValue = (ch) => (((Soldier) ch).isHoldingFire ? 1 : 0),
                         icon = Gamesystem.Instance.orderHoldFireIcon,
                         iconFunc = (ch) =>
@@ -727,7 +727,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         defaultLabel = "Fire mode",
                         onClick = OnFireModeChange,
-                        getText = GetFireModeText,
+                        getLabelFunc = GetFireModeText,
                         getValue = GetFireModeValue,
                         icon = Gamesystem.Instance.orderSingleFireIcon,
                         iconFunc = (ch) =>

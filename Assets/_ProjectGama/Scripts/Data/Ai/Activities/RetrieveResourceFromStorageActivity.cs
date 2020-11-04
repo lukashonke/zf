@@ -9,9 +9,13 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
     /// <summary>
     /// Go and pickup resources from a specified storage box.
     /// Activity ends when resources are picked or no more can be carried.
+    /// TODO add parameter to restrict what kind of resource will be retrieved. Now it retrieves all kinds of resources
     /// </summary>
     public class RetrieveResourceFromStorageActivity : Activity
     {
+        /// <summary>
+        /// storage box to retrieve a resource from
+        /// </summary>
         private StorageBox storageFromSource;
 
         // pick up resources from some storage and move them elsewhere - to main storage usually

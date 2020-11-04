@@ -8,35 +8,30 @@ using Random = UnityEngine.Random;
 namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 {
     /// <summary>
-    /// Walk around if nothing better to do. Computes random path using A*
+    /// Walk around if nothing better to do. Computes a random path using A*'s RandomPath
     /// </summary>
     public class RandomWanderModule : AiModule
     {
-        [Tooltip("Minimum distance ahead of the current position to look ahead for a destination")]
-        public float minWanderDistance = 1;
-        [Tooltip("Maximum distance ahead of the current position to look ahead for a destination")]
-        public float maxWanderDistance = 4;
-        [Tooltip("The amount that the agent rotates direction")]
-        public float wanderRate = 2;
-        [Tooltip("The minimum length of time that the agent should pause at each destination")]
+        /// <summary>
+        /// min duration to wait after random path ended, before selecting a new random path
+        /// </summary>
         public float minPauseDuration = 0;
-        [Tooltip("The maximum length of time that the agent should pause at each destination (zero to disable)")]
+
+        /// <summary>
+        /// max duration to wait after random path ended, before selecting a new random path
+        /// </summary>
         public float maxPauseDuration = 0;
-        [Tooltip("The maximum number of retries per tick (set higher if using a slow tick time)")]
-        public int targetRetries = 1;
 
-        private float pauseTime;
-        private float destinationReachTime;
-
+        /// <summary>
+        /// time when next random path can be selected
+        /// </summary>
         private float nextWanderTime = 0;
-
-        private Vector3? wanderTarget;
 
         public RandomWanderModule(float updateInterval) : base(updateInterval)
         {
         }
 
-        public override void OnStart(Character character, BaseAi characterAi)
+        public override void OnStart(Character character)
         {
         }
 
@@ -48,7 +43,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
             }
         }
 
-        public override void OnUpdate(Character character, BaseAi characterAi)
+        public override void OnUpdate(Character character)
         {
             if (character.attackTarget != null || (character is Zombie zombie && zombie.isRandomRageMoving))
             {

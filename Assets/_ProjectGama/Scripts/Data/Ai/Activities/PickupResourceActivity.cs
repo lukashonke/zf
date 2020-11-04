@@ -9,27 +9,40 @@ using Pathfinding;
 namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 {
     /// <summary>
-    /// Go and pickup a single or multiple resources
+    /// Go and pickup a single or multiple resources. 
     /// Activity ends when resources are picked up or the entity cannot carry anymore resources
     /// </summary>
     public class PickupResourceActivity : Activity
     {
+        /// <summary>
+        /// if true, worker is now calculating path to the nearest resource
+        /// </summary>
         private bool findingResources = false;
 
-        private List<Resource> targetDroppedResource;
+        /// <summary>
+        /// list of resources to pickup
+        /// </summary>
+        private List<Resource> resourcesToPickup;
+
+        /// <summary>
+        /// next resource to pick from list 'resourcesToPickup'
+        /// </summary>
         private Resource nextResourceToPickup;
 
         // pick up resources lying on the ground and carry them to main storage usually
         public PickupResourceActivity(Character character, List<Resource> preselectedDroppedResource)
         {
-            targetDroppedResource = preselectedDroppedResource;
+            resourcesToPickup = preselectedDroppedResource;
 
-            foreach (var resource in targetDroppedResource)
+            foreach (var resource in resourcesToPickup)
             {
                 resource.markedCarriedById = character.GetSavedEntityId();
             }
         }
 
+        /// <summary>
+        /// add a resource to the list of resources to be picked up in this activity
+        /// </summary>
         public bool AddResourceToPickup(Character character, Resource target)
         {
             if (character is Worker worker)
@@ -37,7 +50,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 if (worker.carrying.Count < worker.maximumCarry)
                 {
                     target.markedCarriedById = worker.GetSavedEntityId();
-                    targetDroppedResource.Add(target);
+                    resourcesToPickup.Add(target);
                     return true;
                 }
             }
@@ -55,7 +68,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 }
             }
 
-            if (!targetDroppedResource.Any()) return false;
+            if (!resourcesToPickup.Any()) return false;
 
             return false;
         }
@@ -63,13 +76,13 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
         public override void OnRelease(Character character)
         {
             // untarget any remaining resources
-            if (targetDroppedResource.Any())
+            if (resourcesToPickup.Any())
             {
-                foreach (var resource in targetDroppedResource)
+                foreach (var resource in resourcesToPickup)
                 {
                     resource.markedCarriedById = null;
                 }
-                targetDroppedResource.Clear();
+                resourcesToPickup.Clear();
             }
         }
 
@@ -90,7 +103,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 }
             }
 
-            if (!targetDroppedResource.Any()) return true;
+            if (!resourcesToPickup.Any()) return true;
 
             return true;
         }
@@ -102,19 +115,19 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 return 100; // try again in 100ms
             }
 
-            foreach (Resource resource in targetDroppedResource.ToArray())
+            foreach (Resource resource in resourcesToPickup.ToArray())
             {
                 // resource already carried or targeted by someone else
                 if (resource.markedCarriedById != character.GetSavedEntityId() || resource.carriedById != character.GetSavedEntityId())
                 {
-                    targetDroppedResource.Remove(resource);
+                    resourcesToPickup.Remove(resource);
                 }
             }
 
             var worker = (Worker) character;
             var workerPosition = character.GetPosition();
 
-            if (targetDroppedResource.Any())
+            if (resourcesToPickup.Any())
             {
                 if (nextResourceToPickup == null)
                 {
@@ -132,7 +145,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 {
                     worker.Carry(nextResourceToPickup);
                     nextResourceToPickup = null;
-                    targetDroppedResource.Remove(nextResourceToPickup);
+                    resourcesToPickup.Remove(nextResourceToPickup);
                     return 100;
                 }
             }
@@ -160,7 +173,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
             var position = player.GetPosition();
 
-            var potentialTargets = targetDroppedResource.Where(tr => tr.carriedBy == null).Select(ab => new { s = ab, pos = ab.GetPosition()}).ToList();
+            var potentialTargets = resourcesToPickup.Where(tr => tr.carriedBy == null).Select(ab => new { s = ab, pos = ab.GetPosition()}).ToList();
 
             var mp = MultiTargetPath.Construct(position, potentialTargets.Select(pt => pt.pos).ToArray(), null, null);
 

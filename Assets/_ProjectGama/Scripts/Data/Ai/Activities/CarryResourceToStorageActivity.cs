@@ -16,6 +16,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
     /// </summary>
     public class CarryResourceToStorageActivity : Activity
     {
+        /// <summary>
+        /// storage box where the resource will be carried to
+        /// </summary>
         private StorageBox targetStorageBox;
 
         /// <summary>
@@ -31,6 +34,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             this.SetTargetStorageBox(target);
         }
 
+        /// <summary>
+        /// sets storage box to carry resources to
+        /// </summary>
         public bool SetTargetStorageBox(StorageBox storageBox)
         {
             targetStorageBox = storageBox;

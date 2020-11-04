@@ -12,7 +12,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
     /// </summary>
     public class AttackClosestModule : AiModule
     {
+        /// <summary>
+        /// if true, will check if potential target is within primary attack distance
+        /// </summary>
         public bool distanceCheck;
+
+        /// <summary>
+        /// function which if returns true, then this entity will check if path to the potential attack target exists
+        /// </summary>
         public Func<bool> checkIfReachableFunc;
 
         public AttackClosestModule(float updateInterval, bool distanceCheck, Func<bool> checkIfReachableFunc) : base(updateInterval)
@@ -21,17 +28,17 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
             this.checkIfReachableFunc = checkIfReachableFunc;
         }
 
-        public override void OnStart(Character character, BaseAi characterAi)
+        public override void OnStart(Character character)
         {
         }
 
-        public override void OnUpdate(Character character, BaseAi characterAi)
+        public override void OnUpdate(Character character)
         {
             bool attacking = false;
 
             foreach (Entity e in character.AggressionPoints.Select(v => v.Key).Where(e => !e.isAlive).ToArray())
             {
-                characterAi.ResetAggression(e);
+                character.Ai.ResetAggression(e);
             }
 
             var allHated = character.AggressionPoints.Select(v => v.Key).OrderBy(c => Utils.Dist2(character.GetPosition(), c.GetBoundsPosition(character.GetPosition()))).ToList();

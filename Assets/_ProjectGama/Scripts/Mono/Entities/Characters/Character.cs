@@ -203,7 +203,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (Ai != null)
             {
-                Ai.OnStart(this);
+                Ai.OnStart();
             }
 
             if (fowEvents != null) 
@@ -300,7 +300,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (Ai != null)
             {
-                Ai.OnUpdate(this);
+                Ai.OnUpdate();
             }
 
             if (seeker != null && (!forceThisPathUntilComplete || forceFindPathNow))
@@ -659,7 +659,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             if (Ai != null)
             {
-                this.Ai.OnAttack(this, target, damage);
+                this.Ai.OnAttack(target, damage);
             }
         }
 
@@ -846,7 +846,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             if (Ai != null)
             {
-                Ai.OnDestinationReached(this);
+                Ai.OnDestinationReached();
             }
 
             forceThisPathUntilComplete = false;

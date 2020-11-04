@@ -291,10 +291,10 @@ namespace Assets._ProjectGama.Scripts.Mono
                     {
                         var selectedChar = selected.First(t => t.GetType() == type.Key);
 
-                        if (action.getText != null)
+                        if (action.getLabelFunc != null)
                         {
-                            string val = action.getText(selectedChar);
-                            if (selected.Where(t => t.GetType() == type.Key).All(s => action.getText(s) == val))
+                            string val = action.getLabelFunc(selectedChar);
+                            if (selected.Where(t => t.GetType() == type.Key).All(s => action.getLabelFunc(s) == val))
                             {
                                 action.shownLabel = val;
                             }

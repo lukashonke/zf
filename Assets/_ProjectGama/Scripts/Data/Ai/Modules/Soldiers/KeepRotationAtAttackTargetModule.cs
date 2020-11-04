@@ -12,11 +12,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
         {
         }
 
-        public override void OnStart(Character character, BaseAi characterAi)
+        public override void OnStart(Character character)
         {
         }
 
-        public override void OnUpdate(Character character, BaseAi characterAi)
+        public override void OnUpdate(Character character)
         {
             var player = (Player) character;
             if (character.attackTarget != null && player.mentalStatus != SoldierMentalStatus.Panic && player.mentalStatus != SoldierMentalStatus.FastRetreat)

@@ -7,6 +7,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 {
     /// <summary>
     /// //TODO remove?
+    /// this module is supposed to update Pathfinding nodes in entity's current position
     /// </summary>
     public class ModifyGraphNodesModule : AiModule
     {
@@ -14,14 +15,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
         {
         }
 
-        public override void OnStart(Character character, BaseAi characterAi)
+        public override void OnStart(Character character)
         {
             
         }
 
         private List<GraphNode> previousUpdate = new List<GraphNode>();
 
-        public override void OnUpdate(Character character, BaseAi characterAi)
+        public override void OnUpdate(Character character)
         {
             foreach (GraphNode graphNode in previousUpdate)
             {

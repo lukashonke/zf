@@ -12,17 +12,21 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
     /// </summary>
     public class LeadZombieModule : AiModule
     {
+        /// <summary>
+        /// this is sort of cheating (TODO).
+        /// ZombieLeader will be given random soldier to attack even if he doesnt see him. This player is stored into this variable.
+        /// </summary>
         private Entity selectedTarget;
 
         public LeadZombieModule(float updateInterval) : base(updateInterval)
         {
         }
 
-        public override void OnStart(Character character, BaseAi characterAi)
+        public override void OnStart(Character character)
         {
         }
 
-        public override void OnUpdate(Character character, BaseAi characterAi)
+        public override void OnUpdate(Character character)
         {
             var zombie = (Zombie) character;
 

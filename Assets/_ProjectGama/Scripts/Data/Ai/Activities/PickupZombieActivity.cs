@@ -15,12 +15,30 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
     /// </summary>
     public class PickupZombieActivity : Activity
     {
+        /// <summary>
+        /// if true, worker is now finding nearest zombies
+        /// </summary>
         private bool findingZombies = false;
 
+        /// <summary>
+        /// if true, then after picking up the target zombie, worker will also look for other nearby zombies to pick up
+        /// (if he has capacity to pick them up)
+        /// </summary>
         private bool searchForAdditionalCorpsesNearby;
+
+        /// <summary>
+        /// if true and 'searchForAdditionalCorpsesNearby' is true, worker searched for nearby zombies and found none 
+        /// </summary>
         private bool noMoreAdditionalCorpsesNearby;
 
-        private List<Zombie> targetDeadZombie;
+        /// <summary>
+        /// list of zombies to pickup
+        /// </summary>
+        private List<Zombie> targetDeadZombies;
+
+        /// <summary>
+        /// next zombie from 'targetDeadZombies' to be picked up
+        /// </summary>
         private Zombie nextZombieToPickup;
 
         public PickupZombieActivity(Character character, List<Zombie> preselectedDeadBody, bool searchForAdditionalCorpsesNearby)
@@ -28,7 +46,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             this.searchForAdditionalCorpsesNearby = searchForAdditionalCorpsesNearby;
             this.noMoreAdditionalCorpsesNearby = false;
 
-            this.targetDeadZombie = new List<Zombie>();
+            this.targetDeadZombies = new List<Zombie>();
 
             foreach (Zombie zombie in preselectedDeadBody)
             {
@@ -36,6 +54,13 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             }
         }
 
+        /// <summary>
+        /// adds a zombie to the list of zombies to be picked up in this activity
+        /// </summary>
+        /// <param name="character">owner of this activity</param>
+        /// <param name="target">zombie to pickup</param>
+        /// <param name="overrideExistingOrders">if true, other zombies already targeted for pickup in this activity will be removed and onl this zombie will be targeted</param>
+        /// <returns></returns>
         public bool AddZombieToCarry(Character character, Zombie target, bool overrideExistingOrders)
         {
             if (target == null) return false;
@@ -46,15 +71,15 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 {
                     if (overrideExistingOrders)
                     {
-                        foreach (Zombie zombie in targetDeadZombie)
+                        foreach (Zombie zombie in targetDeadZombies)
                         {
                             if (zombie == null) continue;
                             zombie.markedCarriedById = null;    
                         }
-                        targetDeadZombie.Clear();
+                        targetDeadZombies.Clear();
                     }
 
-                    targetDeadZombie.Add(target);
+                    targetDeadZombies.Add(target);
                     target.markedCarriedById = worker.GetSavedEntityId();
                     return true;
                 }
@@ -73,19 +98,19 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 }
             }
 
-            if (!targetDeadZombie.Any()) return false;
+            if (!targetDeadZombies.Any()) return false;
 
             return true;
         }
 
         public override void OnRelease(Character character)
         {
-            foreach (Zombie zombie in targetDeadZombie)
+            foreach (Zombie zombie in targetDeadZombies)
             {
                 if (zombie == null) continue;
                 zombie.markedCarriedById = null;
             }
-            targetDeadZombie.Clear();
+            targetDeadZombies.Clear();
         }
 
         public override bool CanUpdate(Character character)
@@ -107,7 +132,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
             if (searchForAdditionalCorpsesNearby && !noMoreAdditionalCorpsesNearby) return false;
 
-            if (!targetDeadZombie.Any()) return true;
+            if (!targetDeadZombies.Any()) return true;
 
             return false;
         }
@@ -119,12 +144,12 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 return 100; // try again in 100ms
             }
 
-            foreach (Zombie zombie in targetDeadZombie.ToArray())
+            foreach (Zombie zombie in targetDeadZombies.ToArray())
             {
                 // resource already carried or targeted by someone else
                 if (zombie.markedCarriedById != character.GetSavedEntityId() || (zombie.carriedBy != null && zombie.carriedById != character.GetSavedEntityId()))
                 {
-                    targetDeadZombie.Remove(zombie);
+                    targetDeadZombies.Remove(zombie);
                 }
             }
 
@@ -133,7 +158,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
             if (nextZombieToPickup == null)
             {
-                if (targetDeadZombie.Any())
+                if (targetDeadZombies.Any())
                 {
                     worker.StartCoroutine(FindClosestZombieToPickup(worker));
                     return 100;
@@ -169,7 +194,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 else
                 {
                     worker.Carry(nextZombieToPickup);
-                    targetDeadZombie.Remove(nextZombieToPickup);
+                    targetDeadZombies.Remove(nextZombieToPickup);
                     nextZombieToPickup = null;
                     return 100;
                 }
@@ -184,7 +209,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
             var position = worker.GetPosition();
 
-            var potentialTargets = targetDeadZombie
+            var potentialTargets = targetDeadZombies
                 .Where(z => !z.isAlive && z.carriedBy == null && (z.markedCarriedById == null || z.markedCarriedById == worker.GetSavedEntityId()) && !z.isInZombieStorage)
                 .Select(ab => new { s = ab, pos = ab.GetPosition()}).ToList();
 
@@ -242,7 +267,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                     {
                         foundZombie.markedCarriedById = worker.GetSavedEntityId();
 
-                        targetDeadZombie.Add(foundZombie);
+                        targetDeadZombies.Add(foundZombie);
                     }
                 }
                 else

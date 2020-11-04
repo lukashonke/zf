@@ -14,14 +14,34 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
     /// </summary>
     public class HateSeenEnemyModule : AiModule
     {
+        /// <summary>
+        /// how far this entity can see enemies to hate them
+        /// </summary>
         public float visibilityRange;
 
+        /// <summary>
+        /// structures seen are also added to the aggression list. Means zombie might attack structures.
+        /// </summary>
         public bool canHateStructures = false;
+
+        /// <summary>
+        /// traps seen are also added to the aggression list. Means zombie might attack traps.
+        /// </summary>
         public bool canHateTraps = false;
 
+        /// <summary>
+        /// ammount of aggression to be added to the enemy which was just spoted for the first time
+        /// </summary>
         public int firstAggressionAddPerTick = 1000;
+
+        /// <summary>
+        /// ammount of aggression to add per already visible enemies. Runs in every Update() loop (about 2-4 times / sec)
+        /// </summary>
         public int aggressionAddPerTick = 1;
 
+        /// <summary>
+        /// if true and this is a zombie, if this zombie is in zombie rampage, zombie rampage will stop once he sees an enemy
+        /// </summary>
         public bool breakRampageModule = true;
 
         //public bool onlyInFrontOfEnemy = false; // TODO program using CircleCast in front of character
@@ -31,11 +51,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
             this.visibilityRange = visibilityRange;
         }
 
-        public override void OnStart(Character character, BaseAi characterAi)
+        public override void OnStart(Character character)
         {
         }
 
-        public override void OnUpdate(Character character, BaseAi characterAi)
+        public override void OnUpdate(Character character)
         {
             var collliders = Physics2D.OverlapCircleAll(character.GetPosition(), visibilityRange);
 
@@ -67,7 +87,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
                 visibleEnemies++;
 
-                characterAi.AddAggression(targetEntity, aggressionAddPerTick, firstAggressionAddPerTick);
+                character.Ai.AddAggression(targetEntity, aggressionAddPerTick, firstAggressionAddPerTick);
 
                 if (breakRampageModule && character is Zombie zombie)
                 {

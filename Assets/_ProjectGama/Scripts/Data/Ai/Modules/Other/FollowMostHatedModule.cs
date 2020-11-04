@@ -10,19 +10,22 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
     /// </summary>
     public class FollowMostHatedModule : AiModule
     {
+        /// <summary>
+        /// if true, the most hated will also be set as attack target
+        /// </summary>
         public bool setAsAttackTarget = true;
 
         public FollowMostHatedModule(float updateInterval) : base(updateInterval)
         {
         }
 
-        public override void OnStart(Character character, BaseAi characterAi)
+        public override void OnStart(Character character)
         {
         }
 
-        public override void OnUpdate(Character character, BaseAi characterAi)
+        public override void OnUpdate(Character character)
         {
-            var hated = characterAi.GetMostHatedEntity().Key;
+            var hated = character.Ai.GetMostHatedEntity().Key;
             if (hated != null)
             {
                 Func<Vector3> pos = () => hated.GetBoundsPosition(character.GetPosition(), true);

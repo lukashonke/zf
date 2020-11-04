@@ -15,7 +15,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Traps
         {
         }
 
-        public override void OnStart(Character character, BaseAi characterAi)
+        public override void OnStart(Character character)
         {
             if (character is ICanFire)
             {
@@ -27,7 +27,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Traps
             }
         }
 
-        public override void OnUpdate(Character character, BaseAi characterAi)
+        public override void OnUpdate(Character character)
         {
             
         }

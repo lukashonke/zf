@@ -15,6 +15,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
     /// </summary>
     public class ZombieRampageModule : AiModule
     {
+        //TODO add comments and clean up the code
+
         private float rampageDistRandomizer = 1f;
 
         private float noActionDuration;
@@ -52,12 +54,12 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
             }
         }
 
-        public override void OnKill(Character character, BaseAi characterAi, Entity target)
+        public override void OnKill(Character character, Entity target)
         {
-            base.OnKill(character, characterAi, target);
+            base.OnKill(character, target);
         }
 
-        public override void OnUpdate(Character character, BaseAi characterAi)
+        public override void OnUpdate(Character character)
         {
             var zombie = (Zombie) character;
 
@@ -120,7 +122,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
 
             if (noActionDuration > zombie.rampageThresholdSeconds)
             {
-                DoRampage(target, zombie, characterAi);
+                DoRampage(target, zombie, zombie.Ai);
             }
         }
 
@@ -281,7 +283,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
             return false;
         }
 
-        public override void OnStart(Character character, BaseAi characterAi)
+        public override void OnStart(Character character)
         {
             var zombie = character as Zombie;
             if (zombie == null)

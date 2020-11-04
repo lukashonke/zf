@@ -10,8 +10,19 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
     /// </summary>
     public class FireAttackModule : AiModule
     {
+        /// <summary>
+        /// how often can this module shoot
+        /// </summary>
         public float attackInterval;
+
+        /// <summary>
+        /// max distance between attack target and this entity to still shoot
+        /// </summary>
         private float maxDistanceToFire;
+
+        /// <summary>
+        /// time when last shoot was done
+        /// </summary>
         private float lastAttack;
 
         public FireAttackModule(float updateInterval, float attackInterval, float maxDistanceToFire) : base(updateInterval)
@@ -20,11 +31,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
             this.maxDistanceToFire = maxDistanceToFire;
         }
 
-        public override void OnStart(Character character, BaseAi characterAi)
+        public override void OnStart(Character character)
         {
         }
 
-        public override void OnUpdate(Character character, BaseAi characterAi)
+        public override void OnUpdate(Character character)
         {
             if (character.attackTarget != null && !character.isCurrentlyMeleeAttacking)
             {

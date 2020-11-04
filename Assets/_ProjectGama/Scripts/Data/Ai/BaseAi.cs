@@ -16,6 +16,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
     public class BaseAi
     {
         /// <summary>
+        /// owner of this AI
+        /// </summary>
+        protected readonly Character owner;
+
+        /// <summary>
         /// list of Ai modules owned by this AI
         /// </summary>
         public List<AiModule> Modules;
@@ -35,8 +40,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
         /// </summary>
         public int aggressionReduceAmmountWhenNoMovementPathPossible;
 
-        protected readonly Character owner;
-        protected bool coroutinesStarted = false;
+        protected bool moduleCoroutinesStarted = false;
 
         public BaseAi(Character owner, float aggressionReduceInterval, int aggressionReduceAmmount = 1, int aggressionReduceAmmountWhenNoMovementPathPossible = 2)
         {
@@ -50,19 +54,19 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
         /// called from player's Start()
         /// </summary>
         /// <param name="character"></param>
-        public virtual void OnStart(Character character)
+        public virtual void OnStart()
         {
             if (Modules == null) return;
 
             //Timing.RunCoroutine()
             if (aggressionReduceInterval > 0)
             {
-                character.StartCoroutine(ReduceAggressionsCoroutine(character));
+                owner.StartCoroutine(ReduceAggressionsCoroutine());
             }
 
             foreach (AiModule module in Modules)
             {
-                module.OnStart(character, this);
+                module.OnStart(owner);
             }
         }
 
@@ -70,11 +74,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
         /// <summary>
         /// called from player's Update()
         /// </summary>
-        public void OnUpdate(Character character)
+        public void OnUpdate()
         {
-            if (!coroutinesStarted) //TODO start coroutines in a better place, not here
+            if (!moduleCoroutinesStarted) //TODO start coroutines in a better place, not here
             {
-                coroutinesStarted = true;
+                moduleCoroutinesStarted = true;
 
                 foreach (var kp in Modules.GroupBy(m => m.updateInterval))
                 {
@@ -82,11 +86,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
 
                     if (kp.Count() == 1)
                     {
-                        character.StartCoroutine(UpdateModuleCoroutine(kp.First(), interval, character));
+                        owner.StartCoroutine(UpdateModuleCoroutine(kp.First(), interval));
                     }
                     else
                     {
-                        character.StartCoroutine(UpdateModuleCoroutine(kp.ToList(), interval, character));
+                        owner.StartCoroutine(UpdateModuleCoroutine(kp.ToList(), interval));
                     }
                 }
             }
@@ -95,17 +99,17 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
         /// <summary>
         /// starts update coroutine for a single AiModule
         /// </summary>
-        private IEnumerator UpdateModuleCoroutine(AiModule module, float interval, Character character)
+        private IEnumerator UpdateModuleCoroutine(AiModule module, float interval)
         {
-            while (character.isAlive)
+            while (owner.isAlive)
             {
                 yield return new WaitForSeconds(interval);
 
-                if (character.isAlive)
+                if (owner.isAlive)
                 {
-                    if (module.CanUpdate(character, this))
+                    if (module.CanUpdate(owner))
                     {
-                        module.OnUpdate(character, this);
+                        module.OnUpdate(owner);
                     }
                 }
             }
@@ -114,17 +118,17 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
         /// <summary>
         /// starts update coroutine for multiple AiModule ran at the same interval
         /// </summary>
-        private IEnumerator UpdateModuleCoroutine(List<AiModule> modules, float interval, Character character)
+        private IEnumerator UpdateModuleCoroutine(List<AiModule> modules, float interval)
         {
-            while (character.isAlive)
+            while (owner.isAlive)
             {
                 yield return new WaitForSeconds(interval);
 
                 foreach (AiModule module in modules)
                 {
-                    if (module.CanUpdate(character, this))
+                    if (module.CanUpdate(owner))
                     {
-                        module.OnUpdate(character, this);
+                        module.OnUpdate(owner);
                     }
                 }
             }
@@ -133,33 +137,33 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
         /// <summary>
         /// called when character reaches its move target
         /// </summary>
-        public void OnDestinationReached(Character character)
+        public void OnDestinationReached()
         {
             foreach (var module in Modules)
             {
-                module.OnDestinationReached(character);
+                module.OnDestinationReached(owner);
             }
         }
 
         /// <summary>
         /// called when character attacks an entity
         /// </summary>
-        public void OnAttack(Character character, Entity target, int damage)
+        public void OnAttack(Entity target, int damage)
         {
             foreach (var module in Modules)
             {
-                module.OnAttack(character, this, target, damage);
+                module.OnAttack(owner, target, damage);
             }
         }
 
         /// <summary>
         /// called when character kills an entity
         /// </summary>
-        public void OnKill(Character character, Entity target)
+        public void OnKill(Entity target)
         {
             foreach (var module in Modules)
             {
-                module.OnKill(character, this, target);
+                module.OnKill(owner, target);
             }
         }
 
@@ -250,11 +254,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
         /// <summary>
         /// starts coroutine to regularly reduce all stored aggressions (as if forgetting them)
         /// </summary>
-        private IEnumerator ReduceAggressionsCoroutine(Character character)
+        private IEnumerator ReduceAggressionsCoroutine()
         {
-            while (character.isAlive)
+            while (owner.isAlive)
             {
-                ReduceAggressions(character);
+                ReduceAggressions();
 
                 yield return new WaitForSeconds(aggressionReduceInterval);
             }
@@ -263,9 +267,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
         /// <summary>
         /// goes through all hated entities and reduces their aggression points slightly (as if forgetting)
         /// </summary>
-        private void ReduceAggressions(Character character)
+        private void ReduceAggressions()
         {
-            var node = Utils.GetNodeAtPos(character.GetPosition());
+            var node = Utils.GetNodeAtPos(owner.GetPosition());
 
             foreach (Entity entity in owner.AggressionPoints.Keys.ToArray())
             {

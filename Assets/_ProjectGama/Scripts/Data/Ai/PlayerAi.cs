@@ -37,9 +37,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
         /// <summary>
         /// called in Player's Start()
         /// </summary>
-        public override void OnStart(Character character)
+        public override void OnStart()
         {
-            base.OnStart(character);
+            base.OnStart();
 
             this.orchestrator = Gamesystem.Instance.ActivityOrchestrator;
         }
@@ -47,7 +47,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
         /// <summary>
         /// called in Player's Load()
         /// </summary>
-        public void OnLoad(Player p)
+        public void LoadActivities(Player p)
         {
             if (p.activities.Any() && !activityCoroutineRunning)
             {

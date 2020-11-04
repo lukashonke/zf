@@ -19,6 +19,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             SetTreeToChopDown(character, target);
         }
 
+        /// <summary>
+        /// sets the tree to be chop down
+        /// </summary>
         public bool SetTreeToChopDown(Character character, Tree target)
         {
             if (character is Worker worker && !IsCarryingWood(worker))

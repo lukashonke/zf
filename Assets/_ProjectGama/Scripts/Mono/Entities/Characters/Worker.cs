@@ -389,7 +389,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         defaultLabel = "Pause work",
                         onClick = OnWaitHere,
-                        getText = (ch) => (((Worker)ch).isPausingActivities ? "Continue work" : "Pause work"),
+                        getLabelFunc = (ch) => (((Worker)ch).isPausingActivities ? "Continue work" : "Pause work"),
                         getValue = (ch) => (((Worker)ch).isPausingActivities ? 1 : 0),
                         icon = Gamesystem.Instance.orderPauseWorkIcon,
                         iconFunc = (ch) => (((Worker)ch).isPausingActivities ? Gamesystem.Instance.orderContinueWorkIcon : Gamesystem.Instance.orderPauseWorkIcon),
