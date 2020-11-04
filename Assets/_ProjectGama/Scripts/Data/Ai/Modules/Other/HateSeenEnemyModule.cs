@@ -14,7 +14,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
     /// </summary>
     public class HateSeenEnemyModule : AiModule
     {
-        public float visibilityRange = 15f;
+        public float visibilityRange;
 
         public bool canHateStructures = false;
         public bool canHateTraps = false;

@@ -100,14 +100,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             
         }
 
-        public virtual void SaveReferences()
-        {
-        }
-
-        public virtual void RestoreReferences()
-        {
-        }
-
         public virtual void Awake()
         {
             /*if (!isPlaceholder)
@@ -979,6 +971,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 }
             }
         }
+        
+        public virtual void SaveReferences()
+        {
+        }
+
+        public virtual void RestoreReferences()
+        {
+        }
+
 
         public abstract void RegisterObject(GameObject prefab);
         public abstract void UnregisterObject();

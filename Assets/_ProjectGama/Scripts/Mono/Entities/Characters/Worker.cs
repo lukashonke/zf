@@ -32,21 +32,54 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     public enum WorkerFocus
     {
         None,
+
+        /// <summary>
+        /// workers role is to reload traps
+        /// </summary>
         ReloadTraps,
+
+        /// <summary>
+        /// workers role is to transport resources and dead zombies
+        /// </summary>
         TransportResources,
-        Woodcutter, // TODO kdyz neexistuje storage worker, tak bude nosit drevo?
+
+        /// <summary>
+        /// workers role is to cut wood
+        /// </summary>
+        Woodcutter,
     }
 
-    public enum WoodcuttingPolicy // TODO switch for this
+    public enum WoodcuttingPolicy // TODO UI switch for this
     {
+        /// <summary>
+        /// worker carries harvested wood to any nearby storage box.
+        /// </summary>
         CarryToClosestStorageBox,
+
+        /// <summary>
+        /// worker carries harvested wood ONLY to the nearest storage box. If its full, worker stops working.
+        /// This is to prevent him from going through potentially dangerous areas.
+        ///
+        /// TODO implement this 
+        /// </summary>
         DoNothingWhenClosestIsFull
     }
 
     public enum CarrierPolicy
     {
+        /// <summary>
+        /// worker carries dead zombies only
+        /// </summary>
         CarryZombies,
+
+        /// <summary>
+        /// worker carries resources only
+        /// </summary>
         CarryResources,
+
+        /// <summary>
+        /// worker carries all - dead zombies and resources
+        /// </summary>
         CarryAll
     }
 
@@ -106,6 +139,34 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public Worker()
         {
             this.team = Team.Player;
+        }
+
+        public override void Awake()
+        {
+            base.Awake();
+
+            Initialize();
+        }
+
+        public override void Start()
+        {
+            base.Start();
+        }
+
+        private void Initialize()
+        {
+            Ai = new PlayerAi(this, aggressionReduceInterval, activityUpdateInterval);
+            Ai.Modules = new List<AiModule>();
+            Ai.Modules.Add(new HateSeenEnemyModule( aiUpdateInterval,  visibilityRange));
+            Ai.Modules.Add(new AttackMostHatedModule( aiUpdateInterval));
+            Ai.Modules.Add(new KeepRotationAtAttackTargetModule( aiUpdateInterval));
+            //Ai.Modules.Add(new KeepDistanceFromAttackTargetModule(aiUpdateInterval));
+            //Ai.Modules.Add(new EvadeAttackTargetModule(aiUpdateInterval));
+            //Ai.Modules.Add(new WanderModule(aiUpdateInterval));
+            Ai.Modules.Add(new FleeFromAttackTargetModule( aiUpdateInterval));
+            Ai.Modules.Add(new BackupMeleeAttackModule( aiUpdateInterval,  meleeAttackInterval));
+            Ai.Modules.Add(new HarvestResourceModule(aiUpdateInterval));
+            //Ai.Modules.Add(new FindWorkModule( aiUpdateInterval));
         }
 
         public override void SaveReferences()
@@ -227,34 +288,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 activity.Terminate();
             }
-        }
-
-        public override void Awake()
-        {
-            base.Awake();
-
-            Initialize();
-        }
-
-        public override void Start()
-        {
-            base.Start();
-        }
-
-        private void Initialize()
-        {
-            Ai = new PlayerAi(this, aggressionReduceInterval, activityUpdateInterval);
-            Ai.Modules = new List<AiModule>();
-            Ai.Modules.Add(new HateSeenEnemyModule( aiUpdateInterval,  visibilityRange));
-            Ai.Modules.Add(new AttackMostHatedModule( aiUpdateInterval));
-            Ai.Modules.Add(new KeepRotationAtAttackTargetModule( aiUpdateInterval));
-            //Ai.Modules.Add(new KeepDistanceFromAttackTargetModule(aiUpdateInterval));
-            //Ai.Modules.Add(new EvadeAttackTargetModule(aiUpdateInterval));
-            //Ai.Modules.Add(new WanderModule(aiUpdateInterval));
-            Ai.Modules.Add(new FleeFromAttackTargetModule( aiUpdateInterval));
-            Ai.Modules.Add(new BackupMeleeAttackModule( aiUpdateInterval,  meleeAttackInterval));
-            Ai.Modules.Add(new HarvestResourceModule(aiUpdateInterval));
-            //Ai.Modules.Add(new FindWorkModule( aiUpdateInterval));
         }
 
         public override void FixedUpdate()

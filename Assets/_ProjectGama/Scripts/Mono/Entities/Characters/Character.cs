@@ -144,6 +144,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         #region privates
 
+        protected float rotationTargetDifference; // how many degrees are missing to be rotated against target
+
+        private System.Action whenPathNotAccessible = null;
+        private GraphNode moveTargetNode = null;
+        private bool resetWhenPathNotAccessible = false;
+        private bool forceThisPathUntilComplete = false;
+
         protected bool onHoverSelected;
         protected bool onEntityInfoOpened;
         protected bool hoverSelectedCalculactorActive;
@@ -164,6 +171,47 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public Character()
         {
             
+        }
+
+        public override void Awake()
+        {
+            base.Awake();
+
+            seeker = GetComponent<Seeker>();
+            rvoController = GetComponent<RVOController>();
+            renderer = GetComponent<SpriteRenderer>();
+            animator = GetComponent<Animator>();
+            zombiePath2 = GetComponent<ZombiePath2>();
+            bloodPrefabs = Gamesystem.Instance.bloodPrefabs;
+
+            if (seeker != null)
+            {
+                seeker.pathCallback += PathCallback;
+            }
+        }
+
+        public override void Start()
+        {
+            base.Start();
+
+            if (renderer != null)
+            {
+                renderer.sortingOrder = Random.Range(1, 1000);
+            }
+            
+            SetSpeed(moveSpeed);
+
+            if (Ai != null)
+            {
+                Ai.OnStart(this);
+            }
+
+            if (fowEvents != null) 
+            {
+                // entity accepts fog of war events - so make him invisible until fow makes him visible
+                renderer.enabled = false;
+                currentlyVisibleDueToFow = false;
+            }
         }
 
         public override void SaveReferences()
@@ -196,203 +244,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 RegisterDeadBody();
             }
         }
-
-        public override void Awake()
-        {
-            base.Awake();
-
-            seeker = GetComponent<Seeker>();
-            rvoController = GetComponent<RVOController>();
-            renderer = GetComponent<SpriteRenderer>();
-            animator = GetComponent<Animator>();
-            zombiePath2 = GetComponent<ZombiePath2>();
-            bloodPrefabs = Gamesystem.Instance.bloodPrefabs;
-
-            if (seeker != null)
-            {
-                seeker.pathCallback += PathCallback;
-            }
-        }
-
-        private void PathCallback(Path p)
-        {
-            PathClaim(p);
-        }
-
-        public override void Start()
-        {
-            base.Start();
-
-            if (renderer != null)
-            {
-                renderer.sortingOrder = Random.Range(1, 1000);
-            }
-            
-            SetSpeed(moveSpeed);
-
-            if (Ai != null)
-            {
-                Ai.OnStart(this);
-            }
-
-            if (fowEvents != null) 
-            {
-                // entity accepts fog of war events - so make him invisible until fow makes him visible
-                renderer.enabled = false;
-                currentlyVisibleDueToFow = false;
-            }
-        }
-
-        public override void ApplyCollisionDamage(Entity collidedWith, float velocity)
-        {
-            base.ApplyCollisionDamage(collidedWith, velocity);
-
-            if (velocity > 2)
-            {
-                if (nextCollisionDamageTime < Time.time)
-                {
-                    nextCollisionDamageTime = Time.time + collisionDamageInterval;
-
-                    var damage = collidedWith.GetCollisionDamage(velocity);
-
-                    if (damage > 0)
-                    {
-                        ReceiveDamage(damage, collidedWith);
-                    }
-                }
-            }
-
-            Debug.Log("velocity collision " + velocity);
-        }
-
-        public override void OnCollisionEnter2D(Collision2D collision)
-        {
-            base.OnCollisionEnter2D(collision);
-
-            var collidedWith = collision.collider.gameObject.GetEntity();
-            if (collidedWith is Structure)
-            {
-                var velocity = collision.relativeVelocity.magnitude;
-
-                ApplyCollisionDamage(collidedWith, velocity);
-            }
-        }
-
-        public override void OnCollisionExit2D(Collision2D collision)
-        {
-            base.OnCollisionExit2D(collision);
-        }
-
-        public override void OnCollisionStay2D(Collision2D collision)
-        {
-            base.OnCollisionStay2D(collision);
-        }
-
-        public override void OnTriggerStay2D(Collider2D collision)
-        {
-            base.OnTriggerStay2D(collision);
-        }
-
-        public override void OnTriggerEnter2D(Collider2D collider)
-        {
-            base.OnTriggerEnter2D(collider);
-        }
-
-        public override void OnTriggerExit2D(Collider2D collision)
-        {
-            base.OnTriggerExit2D(collision);
-        }
-
-        public virtual void RecalculateMovementSpeed()
-        {
-            SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementSpeedAdd) * GetCarryMovementBonus());
-        }
-
-        public virtual float GetCarryMovementBonus()
-        {
-            return 1f;
-        }
-
-        public override void OnKill(Entity target)
-        {
-            base.OnKill(target);
-
-            if (Ai != null)
-            {
-                Ai.ResetAggression(target);
-            }
-        }
-
-        public override void OnDie(Entity killer)
-        {
-            base.OnDie(killer);
-
-            GetComponent<SpriteRenderer>().material = Gamesystem.Instance.deadMaterial;
-            defaultMaterial = GetComponent<SpriteRenderer>().material;
-
-            if (rvoController != null)
-            {
-                rvoController.enabled = false;
-            }
-
-            triggerCollider.isTrigger = true;
-
-            SetAttackTarget(null);
-
-            SetMoveTarget(null);
-
-            if (animator != null)
-            {
-                Destroy(animator);
-            }
-
-            PathUnclaim();
-
-            if (zombiePath2 != null)
-            {
-                zombiePath2.canMove = false;
-            }
-
-            RegisterDeadBody();
-        }
-
-        public override void ReceiveDamage(int damage, Entity dealer)
-        {
-            base.ReceiveDamage(damage, dealer);
-
-            if (!isAlive)
-            {
-                DisableMovement();
-            }
-            else
-            {
-                if (dealer != null)
-                {
-                    DoBleed(GetPosition());
-
-                    if (Ai != null)
-                    {
-                        if (dealer.GetRepresentingEntity().CanGenerateAggressionInOthers())
-                        {
-                            Ai.AddAggression(dealer.GetRepresentingEntity(), damage, damage*10);
-                        }
-                    }
-                }
-            }
-        }
-
-        public void DoBleed(Vector3 position)
-        {
-            if (bloodPrefabs == null || bloodPrefabs.Length == 0) return;
-
-            var bloodPrefab = bloodPrefabs[Random.Range(0, bloodPrefabs.Length - 1)];
-
-            var blood = Gamesystem.CreateObject(bloodPrefab, position, Quaternion.Euler(270, 0, 0), false);
-
-            GameObject.Destroy(blood, Random.Range(30f, 60f));
-        }
-
-        protected float rotationTargetDifference; // how many degrees are missing to be rotated against target
 
         public override void FixedUpdate()
         {
@@ -432,239 +283,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                 SetRotation(nextRotation);
             }
-        }
-
-        
-
-        public void BeginMeleeAttack(GameObject target)
-        {
-            if (!isCurrentlyMeleeAttacking)
-            {
-                /*if (rvoController != null)
-                {
-                    rvoController.locked = true;
-                }*/
-
-                isCurrentlyMeleeAttacking = true;
-                meleeAttackTarget = target;
-                animator?.SetTrigger("MeleeAttack");
-
-                Invoke("ResetMeleeAttack", meleeAttackDuration);
-            }
-        }
-
-        public void ResetMeleeAttack()
-        {
-            isCurrentlyMeleeAttacking = false;
-        }
-
-        public virtual void MeleeAttackHit()
-        {
-            /*if (rvoController != null)
-            {
-                rvoController.locked = false;
-            }*/
-
-            if (isCurrentlyMeleeAttacking && meleeAttackTarget != null && isAlive)
-            {
-                var targetEntity = meleeAttackTarget.GetEntity();
-                if (targetEntity != null)
-                {
-                    var dist = Utils.Dist1(this.GetPosition(), targetEntity.GetBoundsPosition(this.GetPosition()));
-
-                    int damage = meleeDamage + Random.Range(-meleeDamageRandomAdd, meleeDamageRandomAdd);
-
-                    if (dist <= meleeDistance)
-                    {
-                        CalculateCritical(null, ref damage, AttackType.Melee, targetEntity);
-
-                        targetEntity.ReceiveDamage(damage, this);
-                        OnDealDamage(targetEntity, damage);
-
-                        if (this is Worker worker && worker.harvestTarget == targetEntity)
-                        {
-                            if (targetEntity is Tree tree)
-                            {
-                                EmitSound(tree.harvestSoundEmited);
-                            }
-                        }
-                    }
-
-                    this.OnAttack(targetEntity, damage);
-                }
-            }
-        }
-
-        public void OnAttack(Entity target, int damage)
-        {
-            if (Ai != null)
-            {
-                this.Ai.OnAttack(this, target, damage);
-            }
-        }
-
-        public virtual void OnDealDamage(Entity targetEntity, int damage)
-        {
-
-        }
-
-        public void SetSpeed(float maxSpeed)
-        {
-            if (zombiePath2 != null)
-            {
-                zombiePath2.maxSpeed = maxSpeed;
-            }
-        }
-
-        public void DisableAttacking()
-        {
-            attackingDisabled = true;
-        }
-
-        public void EnableAttacking()
-        {
-            attackingDisabled = false;
-        }
-
-        public void DisableMovement()
-        {
-            if (zombiePath2 != null)
-            {
-                zombiePath2.maxSpeed = 0;
-                zombiePath2.canMove = false;
-            }
-        }
-
-        public void EnableMovement()
-        {
-            if (zombiePath2 != null)
-            {
-                zombiePath2.maxSpeed = moveSpeed;
-                zombiePath2.canMove = true;
-            }
-        }
-
-        public float GetSpeed()
-        {
-            if (zombiePath2 != null)
-            {
-                return zombiePath2.maxSpeed;
-            }
-
-            return 0f;
-        }
-
-        public void SetPath(Func<Path> p, bool forceNow=false)
-        {
-            pathToFind = p;
-            resetPath = p == null;
-            forceFindPathNow = forceNow;
-        }
-
-        private System.Action whenPathNotAccessible = null;
-        private GraphNode moveTargetNode = null;
-        private bool resetWhenPathNotAccessible = false;
-        private bool forceThisPathUntilComplete = false;
-
-        public bool SetMoveTarget(Func<Vector3> target, bool forceChangePath=false, float? pathStartTime=null, System.Action pathNotAccessibleAction=null, bool resetWhenNotAccessible=false, bool onlyWhenPathPossible=false, bool forceThisPathUntilComplete=false, Func<IdleRotationTarget> idleRotationTarget=null)
-        {
-            if (isRooted) return false;
-
-            if (this is Zombie zombie)
-            {
-                if (zombie.isClimbingWall && !forceChangePath) return false; // TODO zlepsit
-            }
-
-            bool alreadyAtDestination = false;
-
-            if (zombiePath2 != null)
-            {
-                if (target != null && Utils.Dist2(GetPosition(), target()) < zombiePath2.endReachedDistance)
-                {
-                    alreadyAtDestination = true;
-                }
-            }
-
-            if (target != null && !alreadyAtDestination)
-            {
-                if (onlyWhenPathPossible)
-                {
-                    if (!Utils.PathExists(GetPosition(), target()))
-                    {
-                        return false;
-                    }
-                }
-
-                if (idleRotationTarget != null)
-                {
-                    this.idleRotationTarget = idleRotationTarget();
-                }
-                else
-                {
-                    this.idleRotationTarget = null;
-                }
-
-                pathToFind = () =>
-                {
-                    var targetPos = target();
-
-                    var p = ABPath.Construct(GetPosition(), targetPos, null);
-
-                    if (this is Zombie && IsClaimingPath())
-                    {
-                        p.claimedObject = this.GetSavedEntityId();
-                        p.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
-                    }
-                    else
-                    {
-                        p.claimedObject = 0;
-                    }
-
-                    if (this is Player)
-                    {
-                        p.traversalProvider = Gamesystem.Instance.SoldierTraversalProvider;
-                    }
-
-                    moveTargetNode = AstarPath.active.GetNearest(targetPos).node;
-                    resetWhenPathNotAccessible = resetWhenNotAccessible;
-
-                    this.forceThisPathUntilComplete = forceThisPathUntilComplete;
-
-                    /*if(this is Player && IsClaimingPath())
-                    {
-                        p.claimedObject = this.gameObject;
-                        p.traversalProvider = Gamesystem.Instance.SoldierTraversalProvider;
-                    }*/
-
-                    return p;
-                };
-
-                whenPathNotAccessible = pathNotAccessibleAction;
-                
-                forceFindPathNow = forceChangePath;
-                resetPath = false;
-
-                if (pathStartTime.HasValue)
-                {
-                    findFirstPathAt = Time.time + pathStartTime.Value;
-                }
-            }
-            else
-            {
-                pathToFind = null;
-                resetPath = true;
-
-                if (idleRotationTarget != null)
-                {
-                    this.idleRotationTarget = idleRotationTarget();
-                }
-                else
-                {
-                    this.idleRotationTarget = null;
-                }
-            }
-
-            return true;
         }
 
         public override void Update()
@@ -786,6 +404,386 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
+        public virtual float GetCarryMovementBonus()
+        {
+            return 1f;
+        }
+
+        public void SetPath(Func<Path> p, bool forceNow=false)
+        {
+            pathToFind = p;
+            resetPath = p == null;
+            forceFindPathNow = forceNow;
+        }
+
+        public bool SetMoveTarget(Func<Vector3> target, bool forceChangePath=false, float? pathStartTime=null, System.Action pathNotAccessibleAction=null, bool resetWhenNotAccessible=false, bool onlyWhenPathPossible=false, bool forceThisPathUntilComplete=false, Func<IdleRotationTarget> idleRotationTarget=null)
+        {
+            if (isRooted) return false;
+
+            if (this is Zombie zombie)
+            {
+                if (zombie.isClimbingWall && !forceChangePath) return false; // TODO zlepsit
+            }
+
+            bool alreadyAtDestination = false;
+
+            if (zombiePath2 != null)
+            {
+                if (target != null && Utils.Dist2(GetPosition(), target()) < zombiePath2.endReachedDistance)
+                {
+                    alreadyAtDestination = true;
+                }
+            }
+
+            if (target != null && !alreadyAtDestination)
+            {
+                if (onlyWhenPathPossible)
+                {
+                    if (!Utils.PathExists(GetPosition(), target()))
+                    {
+                        return false;
+                    }
+                }
+
+                if (idleRotationTarget != null)
+                {
+                    this.idleRotationTarget = idleRotationTarget();
+                }
+                else
+                {
+                    this.idleRotationTarget = null;
+                }
+
+                pathToFind = () =>
+                {
+                    var targetPos = target();
+
+                    var p = ABPath.Construct(GetPosition(), targetPos, null);
+
+                    if (this is Zombie && IsClaimingPath())
+                    {
+                        p.claimedObject = this.GetSavedEntityId();
+                        p.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
+                    }
+                    else
+                    {
+                        p.claimedObject = 0;
+                    }
+
+                    if (this is Player)
+                    {
+                        p.traversalProvider = Gamesystem.Instance.SoldierTraversalProvider;
+                    }
+
+                    moveTargetNode = AstarPath.active.GetNearest(targetPos).node;
+                    resetWhenPathNotAccessible = resetWhenNotAccessible;
+
+                    this.forceThisPathUntilComplete = forceThisPathUntilComplete;
+
+                    /*if(this is Player && IsClaimingPath())
+                    {
+                        p.claimedObject = this.gameObject;
+                        p.traversalProvider = Gamesystem.Instance.SoldierTraversalProvider;
+                    }*/
+
+                    return p;
+                };
+
+                whenPathNotAccessible = pathNotAccessibleAction;
+                
+                forceFindPathNow = forceChangePath;
+                resetPath = false;
+
+                if (pathStartTime.HasValue)
+                {
+                    findFirstPathAt = Time.time + pathStartTime.Value;
+                }
+            }
+            else
+            {
+                pathToFind = null;
+                resetPath = true;
+
+                if (idleRotationTarget != null)
+                {
+                    this.idleRotationTarget = idleRotationTarget();
+                }
+                else
+                {
+                    this.idleRotationTarget = null;
+                }
+            }
+
+            return true;
+        }
+
+        public override void OnKill(Entity target)
+        {
+            base.OnKill(target);
+
+            if (Ai != null)
+            {
+                Ai.ResetAggression(target);
+            }
+        }
+
+        public override void OnDie(Entity killer)
+        {
+            base.OnDie(killer);
+
+            GetComponent<SpriteRenderer>().material = Gamesystem.Instance.deadMaterial;
+            defaultMaterial = GetComponent<SpriteRenderer>().material;
+
+            if (rvoController != null)
+            {
+                rvoController.enabled = false;
+            }
+
+            triggerCollider.isTrigger = true;
+
+            SetAttackTarget(null);
+
+            SetMoveTarget(null);
+
+            if (animator != null)
+            {
+                Destroy(animator);
+            }
+
+            PathUnclaim();
+
+            if (zombiePath2 != null)
+            {
+                zombiePath2.canMove = false;
+            }
+
+            RegisterDeadBody();
+        }
+
+        public override void ReceiveDamage(int damage, Entity dealer)
+        {
+            base.ReceiveDamage(damage, dealer);
+
+            if (!isAlive)
+            {
+                DisableMovement();
+            }
+            else
+            {
+                if (dealer != null)
+                {
+                    DoBleed(GetPosition());
+
+                    if (Ai != null)
+                    {
+                        if (dealer.GetRepresentingEntity().CanGenerateAggressionInOthers())
+                        {
+                            Ai.AddAggression(dealer.GetRepresentingEntity(), damage, damage*10);
+                        }
+                    }
+                }
+            }
+        }
+
+        public void DoBleed(Vector3 position)
+        {
+            if (bloodPrefabs == null || bloodPrefabs.Length == 0) return;
+
+            var bloodPrefab = bloodPrefabs[Random.Range(0, bloodPrefabs.Length - 1)];
+
+            var blood = Gamesystem.CreateObject(bloodPrefab, position, Quaternion.Euler(270, 0, 0), false);
+
+            GameObject.Destroy(blood, Random.Range(30f, 60f));
+        }
+
+        public void BeginMeleeAttack(GameObject target)
+        {
+            if (!isCurrentlyMeleeAttacking)
+            {
+                /*if (rvoController != null)
+                {
+                    rvoController.locked = true;
+                }*/
+
+                isCurrentlyMeleeAttacking = true;
+                meleeAttackTarget = target;
+                animator?.SetTrigger("MeleeAttack");
+
+                Invoke("ResetMeleeAttack", meleeAttackDuration);
+            }
+        }
+
+        public void ResetMeleeAttack()
+        {
+            isCurrentlyMeleeAttacking = false;
+        }
+
+        public virtual void MeleeAttackHit()
+        {
+            /*if (rvoController != null)
+            {
+                rvoController.locked = false;
+            }*/
+
+            if (isCurrentlyMeleeAttacking && meleeAttackTarget != null && isAlive)
+            {
+                var targetEntity = meleeAttackTarget.GetEntity();
+                if (targetEntity != null)
+                {
+                    var dist = Utils.Dist1(this.GetPosition(), targetEntity.GetBoundsPosition(this.GetPosition()));
+
+                    int damage = meleeDamage + Random.Range(-meleeDamageRandomAdd, meleeDamageRandomAdd);
+
+                    if (dist <= meleeDistance)
+                    {
+                        CalculateCritical(null, ref damage, AttackType.Melee, targetEntity);
+
+                        targetEntity.ReceiveDamage(damage, this);
+                        OnDealDamage(targetEntity, damage);
+
+                        if (this is Worker worker && worker.harvestTarget == targetEntity)
+                        {
+                            if (targetEntity is Tree tree)
+                            {
+                                EmitSound(tree.harvestSoundEmited);
+                            }
+                        }
+                    }
+
+                    this.OnAttack(targetEntity, damage);
+                }
+            }
+        }
+
+        public void OnAttack(Entity target, int damage)
+        {
+            if (Ai != null)
+            {
+                this.Ai.OnAttack(this, target, damage);
+            }
+        }
+
+        public virtual void OnDealDamage(Entity targetEntity, int damage)
+        {
+
+        }
+
+        public void SetSpeed(float maxSpeed)
+        {
+            if (zombiePath2 != null)
+            {
+                zombiePath2.maxSpeed = maxSpeed;
+            }
+        }
+
+        public void DisableAttacking()
+        {
+            attackingDisabled = true;
+        }
+
+        public void EnableAttacking()
+        {
+            attackingDisabled = false;
+        }
+
+        public void DisableMovement()
+        {
+            if (zombiePath2 != null)
+            {
+                zombiePath2.maxSpeed = 0;
+                zombiePath2.canMove = false;
+            }
+        }
+
+        public void EnableMovement()
+        {
+            if (zombiePath2 != null)
+            {
+                zombiePath2.maxSpeed = moveSpeed;
+                zombiePath2.canMove = true;
+            }
+        }
+
+        public float GetSpeed()
+        {
+            if (zombiePath2 != null)
+            {
+                return zombiePath2.maxSpeed;
+            }
+
+            return 0f;
+        }
+
+        private void PathCallback(Path p)
+        {
+            PathClaim(p);
+        }
+
+        public override void ApplyCollisionDamage(Entity collidedWith, float velocity)
+        {
+            base.ApplyCollisionDamage(collidedWith, velocity);
+
+            if (velocity > 2)
+            {
+                if (nextCollisionDamageTime < Time.time)
+                {
+                    nextCollisionDamageTime = Time.time + collisionDamageInterval;
+
+                    var damage = collidedWith.GetCollisionDamage(velocity);
+
+                    if (damage > 0)
+                    {
+                        ReceiveDamage(damage, collidedWith);
+                    }
+                }
+            }
+
+            Debug.Log("velocity collision " + velocity);
+        }
+
+        public override void OnCollisionEnter2D(Collision2D collision)
+        {
+            base.OnCollisionEnter2D(collision);
+
+            var collidedWith = collision.collider.gameObject.GetEntity();
+            if (collidedWith is Structure)
+            {
+                var velocity = collision.relativeVelocity.magnitude;
+
+                ApplyCollisionDamage(collidedWith, velocity);
+            }
+        }
+
+        public override void OnCollisionExit2D(Collision2D collision)
+        {
+            base.OnCollisionExit2D(collision);
+        }
+
+        public override void OnCollisionStay2D(Collision2D collision)
+        {
+            base.OnCollisionStay2D(collision);
+        }
+
+        public override void OnTriggerStay2D(Collider2D collision)
+        {
+            base.OnTriggerStay2D(collision);
+        }
+
+        public override void OnTriggerEnter2D(Collider2D collider)
+        {
+            base.OnTriggerEnter2D(collider);
+        }
+
+        public override void OnTriggerExit2D(Collider2D collision)
+        {
+            base.OnTriggerExit2D(collision);
+        }
+
+        public virtual void RecalculateMovementSpeed()
+        {
+            SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementSpeedAdd) * GetCarryMovementBonus());
+        }
+
         enum AnimationEvents
         {
             AttackHit = 1,
@@ -896,7 +894,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             return base.GetAdminInfoPanel().Union(AggressionPoints.Select(ap => $"{ap.Key.name}: {ap.Value}").ToList());
         }
-
 
         public virtual int AddAggression(Entity target, int points, int firstAddPoints, int? maxAggro=null)
         {

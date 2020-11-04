@@ -15,8 +15,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         /// <summary>
         /// how much noise emited when someone cuts this tree to harvest it
         /// </summary>
-        [JsonProperty] public int harvestSoundEmited = 90;
+        [JsonProperty][Tooltip("How much sound is emited when worker hits this tree.")]
+        public int harvestSoundEmited = 90;
 
+        [Tooltip("List of sprites that can be given to this entity.")]
         public Sprite[] sprites;
 
         [JsonProperty] public int spriteIndex = 0;

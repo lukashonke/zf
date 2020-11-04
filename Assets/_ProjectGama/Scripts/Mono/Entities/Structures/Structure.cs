@@ -82,6 +82,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
         }
 
+        public override void Update()
+        {
+            base.Update();
+
+            if (!isAlive) // TODO je tohle potreba?
+            {
+                DeleteMe();
+            }
+
+            //Gamesystem.Instance.FogOfWar.SetFog(GetPosition(), 0);
+            //this works but might not be needed
+        }
+
         private void RefreshTrapTriggers()
         {
             var objectsAtPos = Utils.GetObjectsAtPosition(GetPosition(), 1f);
@@ -137,19 +150,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
                 return tiles;
             }
-        }
-
-        public override void Update()
-        {
-            base.Update();
-
-            if (!isAlive)
-            {
-                DeleteMe();
-            }
-
-            //Gamesystem.Instance.FogOfWar.SetFog(GetPosition(), 0);
-            //this works but might not be needed
         }
 
         public override void OnDie(Entity killer)

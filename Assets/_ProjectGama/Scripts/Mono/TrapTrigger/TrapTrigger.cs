@@ -17,6 +17,15 @@ namespace Assets._ProjectGama.Scripts.Mono.TrapTrigger
 
         public PolygonCollider2D trapTriggerCollider;
 
+        public void Awake()
+        {
+            
+        }
+
+        public void Start()
+        {
+        }
+
         public void AddTiles(Vector3Int[] tiles)
         {
             this.tiles = this.tiles.Union(tiles).Distinct().ToList();
@@ -325,15 +334,6 @@ namespace Assets._ProjectGama.Scripts.Mono.TrapTrigger
             {
                 tiles.Remove(t);
             }
-        }
-
-        public void Awake()
-        {
-            
-        }
-
-        public void Start()
-        {
         }
 
         public void RefreshScale()
