@@ -7,32 +7,50 @@ namespace Assets._ProjectGama.Scripts.Extensions
 {
     public static class GameobjectExtensions
     {
+        /// <summary>
+        /// return Entity object in the gameobject or any of its children
+        /// </summary>
         public static Entity GetEntity(this GameObject obj)
         {
             return obj.GetComponentInChildren<Entity>();
         }
 
+        /// <summary>
+        /// return Player object in the gameobject or any of its children
+        /// </summary>
         public static Player GetPlayer(this GameObject obj)
         {
             return obj.GetComponentInChildren<Player>();
         }
 
+        /// <summary>
+        /// return Entity object in the collider's gameobject or any of its children
+        /// </summary>
         public static Entity GetEntity(this Collider2D coll)
         {
             if (coll == null || coll.gameObject == null) return null;
             return coll.gameObject.GetEntity();
         }
 
+        /// <summary>
+        /// return Character object in the gameobject or any of its children
+        /// </summary>
         public static Character GetCharacter(this GameObject obj)
         {
             return obj.GetComponentInChildren<Character>();
         }
 
+        /// <summary>
+        /// return Zombie object in the gameobject or any of its children
+        /// </summary>
         public static Zombie GetZombie(this GameObject obj)
         {
             return obj.GetComponentInChildren<Zombie>();
         }
 
+        /// <summary>
+        /// return Structure object in the gameobject or any of its children
+        /// </summary>
         public static Structure GetStructure(this GameObject obj)
         {
             return obj.GetComponentInChildren<Structure>();

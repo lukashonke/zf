@@ -7,11 +7,11 @@ using Random = UnityEngine.Random;
 namespace Assets._ProjectGama.Scripts.Util
 {
     /// <summary>
-    /// helper class
+    /// helper class for Zombie Rampage
     /// </summary>
-    public class PotentialTarget
+    public class ZombieRampagePotentialTarget
     {
-        public PotentialTarget(GameObject gameObject, Collider2D collider, float distance, float distanceRandomMul, int currentAttackers)
+        public ZombieRampagePotentialTarget(GameObject gameObject, Collider2D collider, float distance, float distanceRandomMul, int currentAttackers)
         {
             this.distance = distance + (Random.Range(0, distanceRandomMul));
             this.collider = collider;

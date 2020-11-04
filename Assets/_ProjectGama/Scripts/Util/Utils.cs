@@ -20,22 +20,9 @@ namespace Assets._ProjectGama.Scripts.Util
         public const int wallTag = 1 << 2;
         public const int groundTags = 1 << 0 | 1 << 1;
 
-        public static Dictionary<string, Object> loadedResources = new Dictionary<string, Object>();
-
-        //TODO do not use
-        /*public static T LoadResource<T>(string path) where T : Object
-        {
-            if (loadedResources.ContainsKey(path))
-            {
-                return loadedResources[path] as T;
-            }
-
-            var obj = Resources.Load<T>(path);
-
-            loadedResources.Add(path, obj);
-
-            return obj;
-        }*/
+        public const int OBSTACLES_LAYER = 8;
+        public const int DOOR_LAYER = 13;
+        public const int TRIGGER_TRAP_LAYER = 12;
 
         public static Collider2D[] GetObjectsAtPosition(Vector3 pos, float radius=0.2f)
         {
@@ -44,9 +31,6 @@ namespace Assets._ProjectGama.Scripts.Util
 
         public static Collider2D[] GetObjectsAtSquare(Vector3 pos, float sizeX, float sizeY)
         {
-            float halfX = sizeX / 2f;
-            float halfY = sizeY / 2f;
-
             Debug.DrawLine(new Vector2(pos.x, pos.y), new Vector2(pos.x + sizeX, pos.y + sizeY), Color.red, 2f);
             return Physics2D.OverlapAreaAll(new Vector2(pos.x, pos.y), new Vector2(pos.x + sizeX, pos.y + sizeY));
         }
@@ -165,10 +149,6 @@ namespace Assets._ProjectGama.Scripts.Util
 			Quaternion r = Quaternion.LookRotation(target);
 			return r;
 		}*/
-
-        public const int OBSTACLES_LAYER = 8;
-        public const int DOOR_LAYER = 13;
-        public const int TRIGGER_TRAP_LAYER = 12;
 
         public static bool CanSee(Vector3 source, Vector3 target)
         {
@@ -374,6 +354,9 @@ namespace Assets._ProjectGama.Scripts.Util
             result(mp.chosenTarget);
         }
 
+        /// <summary>
+        /// creates a prefab instance as 'Placeholder' - not a working object, but a semi-transparent object that shows where something will be built
+        /// </summary>
         public static GameObject CreatePlaceholder(GameObject prefab, Quaternion placeholderRotation)
         {
             var entity = prefab.GetComponentInChildren<Entity>();

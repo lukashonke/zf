@@ -50,7 +50,7 @@ namespace Assets._ProjectGama.Scripts.Data
         public Action<List<Character>, int> onClick;
 
         /// <summary>
-        /// get 'value' of the order. Used to keep state
+        /// get 'value' of the order. Used to keep state and is passed to 'onClick' method.
         /// </summary>
         public Func<Character, int> getValue;
 

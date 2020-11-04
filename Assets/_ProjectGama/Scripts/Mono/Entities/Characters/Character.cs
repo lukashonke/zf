@@ -1002,7 +1002,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 return false;
             }
 
-            var crit = CharUtils.CalculateIsCritical(this, type);
+            var crit = CharUtils.CalculateIsCriticalAttack(this, type);
             if (crit)
             {
                 damage = (int) Math.Round(damage * GetCriticalDamageMultiplier(type));
@@ -1135,7 +1135,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (statusbar != null)
             {
-                foreach (var kp in statusbar.data)
+                foreach (var kp in statusbar.statusBars)
                 {
                     kp.Value.mainSr.enabled = true;
                     kp.Value.progressSr.enabled = true;
@@ -1151,7 +1151,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (statusbar != null)
             {
-                foreach (var kp in statusbar.data)
+                foreach (var kp in statusbar.statusBars)
                 {
                     kp.Value.mainSr.enabled = false;
                     kp.Value.progressSr.enabled = false;

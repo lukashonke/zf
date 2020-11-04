@@ -12,8 +12,8 @@ using Random = UnityEngine.Random;
 namespace Assets._ProjectGama.Scripts.Mono
 {
     /// <summary>
-    /// zombies crawl outta this
-    /// TODO make it better
+    /// zombies crawl outta this = main spawner of zombie at the moment.
+    /// TODO make it MUCH better
     /// </summary>
     public class ZombieHole : Entity
     {

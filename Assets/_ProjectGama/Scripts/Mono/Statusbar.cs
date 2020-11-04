@@ -18,9 +18,19 @@ namespace Assets._ProjectGama.Scripts.Mono
         public int maxValue;
         public int value;
 
+        /// <summary>
+        /// if true, this statusbar is refreshed every game's frame, not manually via calling Recalculate()
+        /// </summary>
         public bool refreshAutomatically;
 
+        /// <summary>
+        /// if true, this statusbar is marked to be shown
+        /// </summary>
         public bool show;
+
+        /// <summary>
+        /// if true, this statusbar is currently shown
+        /// </summary>
         public bool shown;
 
         public GameObject mainObject;
@@ -39,9 +49,9 @@ namespace Assets._ProjectGama.Scripts.Mono
     /// </summary>
     public class Statusbar : MonoBehaviour
     {
-        public Dictionary<StatusbarTypes, StatusbarData> data = new Dictionary<StatusbarTypes, StatusbarData>();
-        private int count;
-        private int countShown;
+        public Dictionary<StatusbarTypes, StatusbarData> statusBars = new Dictionary<StatusbarTypes, StatusbarData>();
+
+        private int countShownStatusbars;
 
         public StatusbarData LoadBar(StatusbarTypes typ, bool refreshAutomatically)
         {
@@ -84,18 +94,16 @@ namespace Assets._ProjectGama.Scripts.Mono
             d.mainSr = go.GetComponent<SpriteRenderer>();
             d.progressSr = d.progressObject.GetComponent<SpriteRenderer>();
 
-            data.Add(typ, d);
-
-            count++;
+            statusBars.Add(typ, d);
 
             return d;
         }
    
         void LateUpdate()
         {
-            if (countShown > 0)
+            if (countShownStatusbars > 0)
             {
-                foreach (var kp in data)
+                foreach (var kp in statusBars)
                 {
                     if (kp.Value.shown)
                     {
@@ -116,7 +124,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 data.mainObject.SetActive(false);
                 data.shown = false;
-                countShown--;
+                countShownStatusbars--;
                 return;
             }
             
@@ -125,7 +133,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 data.mainObject.SetActive(true);
                 data.shown = true;
 
-                countShown++;
+                countShownStatusbars++;
             }
 
             if (data.shown)
@@ -140,7 +148,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void HideAll()
         {
-            foreach (var kp in data)
+            foreach (var kp in statusBars)
             {
                 kp.Value.show = false;
                 Recalculate(kp.Value);
