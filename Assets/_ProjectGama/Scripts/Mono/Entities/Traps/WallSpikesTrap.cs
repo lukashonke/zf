@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
@@ -81,10 +82,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 if (nextHoldEnemy < Time.time && Utils.ChanceCheck(spikeRootChance))
                 {
                     nextHoldEnemy = Time.time + holdEnemyInterval;
+                    holdingEnemies++;
                     entity.SetRooted(true, this);
-                    entity.Message("Spiked!");
+                    entity.SetBleeding(true);
+                    entity.Message("Spiked!");                 
                 }
             }
+        }
+    
+        public void RemoveSpikedEnemy(Character character)
+        {
+            this.holdingEnemies--;
         }
 
         private bool CanSpikeAtLowVelocity(Entity e)

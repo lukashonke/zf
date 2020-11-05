@@ -10,6 +10,7 @@ using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Movement.ZP;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
@@ -136,6 +137,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][HideInInspector] 
         public long rootedById;
 
+        [JsonProperty][PropertyTooltip("If true, this entity is bleeding and taking damage from it.")]
+        public bool isBleeding = false;
+        public int bleedDamage = 1;
+        public float bleedInterval = 2f;
+
+        public Entity myTrap;
 
         [FoldoutGroup("Combat")][ReadOnly][PropertyTooltip("Time when next collision damage can occur.")]
         public float nextCollisionDamageTime;
@@ -1258,6 +1265,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     this.rb.velocity = Vector2.zero;
                 }
                 DisableMovement();
+                myTrap = affector;
             }
             else
             {
@@ -1269,6 +1277,26 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             aiMovementBlockedUntil = time;
         }
+
+        public void SetBleeding(bool bleeding)
+        {
+            if(bleeding != isBleeding)
+            {
+                this.isBleeding = bleeding;
+                if (bleeding) StartCoroutine(BleedCoroutine());
+            }
+        }
+
+        private IEnumerator BleedCoroutine()
+        {
+            while(isAlive && isBleeding)
+            {
+                ReceiveDamage(bleedDamage, null);
+                Message("Bleeding!");
+                yield return new WaitForSeconds(bleedInterval);
+            }
+        }
+
     }
 
     public enum LineStyle
