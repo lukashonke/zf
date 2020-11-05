@@ -9,6 +9,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
 {
     //TODO when deleted, remove resources as well
 
+    /// <summary>
+    /// represents room that can contain Storage Box for storing resources
+    /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
     public class StorageRoom : Room
     {
@@ -17,10 +20,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             return RoomType.Storage;
         }
 
-        public Vector3 GetNextPositionForDrop(Entity droppedEntity)
+        /*public Vector3 GetNextPositionForDrop(Entity droppedEntity)
         {
             return TilemapUtils.TileCenter(tiles[0], Gamesystem.Instance.StructuresTilemap);
-        }
+        }*/
 
         public StorageBox GetBoxForDrop(BoxType typ)
         {

@@ -8,29 +8,100 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
 {
     public class BuildMenuItem
     {
+        /// <summary>
+        /// Id of prefab built by this item
+        /// </summary>
         public PrefabIds id;
 
+        /// <summary>
+        /// UI label
+        /// </summary>
         public string label;
+
+        /// <summary>
+        /// what is built by this item
+        /// </summary>
         public BuildEntity entity;
+
+        /// <summary>
+        /// how much it costs
+        /// </summary>
         public ItemCost[] priceItems;
+
+        /// <summary>
+        /// how much is received back when this item is built.. and then sold.
+        /// </summary>
         public ItemCost[] sellItems;
+
+        /// <summary>
+        /// how much this costs daily
+        /// TODO this value is only displayed in UI, but not used in game
+        /// </summary>
         public ItemCost[] priceDaily;
+
+        /// <summary>
+        /// what does this button do (build, destroy,..)
+        /// </summary>
         [HideInInspector]public BuildAction action;
+
+        /// <summary>
+        /// drag n drop tool (single building, drawing line, drawing rectangle, drawing rectangle 'walls'
+        /// </summary>
         public BuildTool tool;
+
+        /// <summary>
+        /// true if this can be built even if zombies are nearby the building position
+        /// </summary>
         public bool canBuildNearZombies;
 
+        /// <summary>
+        /// UI icon
+        /// </summary>
         public Sprite icon;
+
+        /// <summary>
+        /// UI material
+        /// </summary>
         public Material material;
 
+        /// <summary>
+        /// UI description
+        /// </summary>
         public string description;
+
+        /// <summary>
+        /// func to retrieve UI description dynamically
+        /// </summary>
         [HideInInspector]public Func<string> descriptionFunc;
 
+        /// <summary>
+        /// additional UI description
+        /// </summary>
         public List<string> additionalDescription;
+
+        /// <summary>
+        /// func to retrieve additional UI description dynamically
+        /// </summary>
         [HideInInspector]public Func<List<string>> additionalDescriptionFunc;
 
+        /// <summary>
+        /// can only be built in one of these room types
+        /// </summary>
         public List<RoomType> requiredRooms;
+
+        /// <summary>
+        /// can only be built on top of structures of the following types
+        /// </summary>
         public List<Type> requiredStructures;
+
+        /// <summary>
+        /// can only be built on empty ground (not on structure)
+        /// </summary>
         public bool buildOnGround;
+
+        /// <summary>
+        /// can only be built as attached to wall side (next to a wall)
+        /// </summary>
         public bool buildOnWallSide;
 
         public BuildMenuItem()

@@ -3,7 +3,7 @@
 namespace Assets._ProjectGama.Scripts.Mono.Movement
 {
     /// <summary>
-    /// player camera movement script + zoom in out 
+    /// player camera movement script + zoom in out. Handles controls, mouse wheel, etc.
     /// </summary>
     public class CameraMovement : MonoBehaviour
     {

@@ -9,6 +9,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
 {
     /// <summary>
     /// Main movement script for all game entities
+    /// Complex and took a long time to get it right. 
     /// </summary>
     public class ZombiePath2 : MonoBehaviour
     {

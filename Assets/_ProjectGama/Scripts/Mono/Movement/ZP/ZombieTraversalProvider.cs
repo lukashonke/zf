@@ -6,6 +6,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
     /// <summary>
     /// modifier for pathfinding for zombies
     /// applies penalties on certain nodes, etc.
+    /// Makes it possible for zombies to modify their rules for finding paths
     /// </summary>
     public class ZombieTraversalProvider : ITraversalProvider
     {

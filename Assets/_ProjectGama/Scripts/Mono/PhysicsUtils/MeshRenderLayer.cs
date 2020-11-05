@@ -10,7 +10,6 @@ namespace Assets._ProjectGama.Scripts.Mono.PhysicsUtils
 
         void OnEnable()
         {
-            Debug.Log("active");
             SetSortingLayer();
         }
 

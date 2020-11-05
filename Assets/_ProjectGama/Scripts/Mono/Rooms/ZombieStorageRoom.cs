@@ -10,39 +10,15 @@ using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Rooms
 {
+    /// <summary>
+    /// represents room which can contain zombie storage boxes to store zombie corpses
+    /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
     public class ZombieStorageRoom : Room
     {
-        [JsonProperty] public int lastUsedTile = 0;
-
         public override RoomType GetRoomType()
         {
             return RoomType.ZombieStorage;
-        }
-
-        [Obsolete]
-        public Vector3 GetNextPositionForDrop(Entity droppedEntity)
-        {
-            return TilemapUtils.TileCenter(tiles[lastUsedTile], Gamesystem.Instance.StructuresTilemap);
-        }
-
-        [Obsolete]
-        public void AddDropped(List<Entity> dropped)
-        {
-            lastUsedTile++;
-
-            if (tiles.Count <= lastUsedTile)
-            {
-                lastUsedTile = 0;
-            }
-
-            foreach (Entity entity in dropped)
-            {
-                if (entity is Zombie zombie)
-                {
-                    zombie.ScheduleBeSold(60f);
-                }
-            }
         }
 
         public StorageBox GetBoxForDrop(BoxType typ)

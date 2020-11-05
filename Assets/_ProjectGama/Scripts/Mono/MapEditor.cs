@@ -27,8 +27,6 @@ namespace Assets._ProjectGama.Scripts.Mono
     /// </summary>
     public class MapEditor : MonoBehaviour
     {
-        public TileType[] tileTypes;
-
         // new building system
         public GameObject itemSelectorPanel;
         public GameObject itemTemplate;

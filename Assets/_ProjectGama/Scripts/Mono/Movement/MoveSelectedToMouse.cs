@@ -8,7 +8,8 @@ using UnityEngine;
 namespace Assets._ProjectGama.Scripts.Mono.Movement
 {
     /// <summary>
-    /// Script to move selected entites using right click to specified position
+    /// Script to move selected entites using right click to specified position.
+    /// Allows holding mouse and dragging to create simple formations.
     /// </summary>
     public class MoveSelectedToMouse : MonoBehaviour
     {

@@ -3,6 +3,7 @@ using UnityEngine.EventSystems;
 
 namespace Assets._ProjectGama.Scripts.Mono.Obsolete
 {
+    //TODO is it still used?
     [RequireComponent(typeof(EventTrigger))]
     public class MouseInputUIBlocker : MonoBehaviour
     {

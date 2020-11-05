@@ -49,6 +49,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             Initialize(this.tiles);
         }
 
+        /// <summary>
+        /// initializes room with a list of tiles. Removes old tiles.
+        /// </summary>
+        /// <param name="tiles"></param>
         public void Initialize(List<Vector3Int> tiles)
         {
             if (this.tiles.Any())
@@ -63,6 +67,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             UpdateRoomCenter();
         }
 
+        /// <summary>
+        /// extend room with new tiles
+        /// </summary>
         public void Extend(List<Vector3Int> tiles)
         {
             var addedTiles = tiles.Except(this.tiles);
@@ -72,6 +79,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             this.tiles = this.tiles.Union(tiles).Distinct().ToList();
         }
 
+        /// <summary>
+        /// remove tiles from the room's tiles
+        /// </summary>
+        /// <param name="tiles"></param>
         public void Reduce(List<Vector3Int> tiles)
         {
             var removedTiles = this.tiles.Intersect(tiles);
@@ -90,24 +101,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
         public virtual RoomType GetRoomType()
         {
             return RoomType.Unknown;
-        }
-
-        private void RegisterTiles(IEnumerable<Vector3Int> tiles)
-        {
-            foreach (Vector3Int tile in tiles)
-            {
-                Gamesystem.Instance.GridInformation.SetPositionProperty(tile, "Room", (Object) this);
-                Gamesystem.Instance.CustomFloorsTilemap.SetTile(tile, Gamesystem.Instance.defaultRoomFloorTile);
-            }
-        }
-
-        private void UnregisterTiles(IEnumerable<Vector3Int> tiles)
-        {
-            foreach (Vector3Int tile in tiles)
-            {
-                Gamesystem.Instance.GridInformation.ErasePositionProperty(tile, "Room");
-                Gamesystem.Instance.CustomFloorsTilemap.SetTile(tile, null);
-            }
         }
 
         public virtual void RegisterRoom()
@@ -129,6 +122,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             Destroy(this.gameObject);
         }
 
+        private void RegisterTiles(IEnumerable<Vector3Int> tiles)
+        {
+            foreach (Vector3Int tile in tiles)
+            {
+                Gamesystem.Instance.GridInformation.SetPositionProperty(tile, "Room", (Object) this);
+                Gamesystem.Instance.CustomFloorsTilemap.SetTile(tile, Gamesystem.Instance.defaultRoomFloorTile);
+            }
+        }
+
+        private void UnregisterTiles(IEnumerable<Vector3Int> tiles)
+        {
+            foreach (Vector3Int tile in tiles)
+            {
+                Gamesystem.Instance.GridInformation.ErasePositionProperty(tile, "Room");
+                Gamesystem.Instance.CustomFloorsTilemap.SetTile(tile, null);
+            }
+        }
+
         public virtual long GetEntityId()
         {
             return entityId;
@@ -139,6 +150,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             this.entityId = entityId;
         }
 
+        /// <summary>
+        /// returns list of structures located in the room.
+        /// Caches the value so its quick.
+        /// </summary>
+        /// <param name="forceFindNew">force search for structures again</param>
+        /// <returns></returns>
         public List<Structure> GetStructuresInRoom(bool forceFindNew=false)
         {
             if (structures == null || lastFindStructuresInRoom + findStructuresInRoomRecalcInterval < Time.time || forceFindNew)

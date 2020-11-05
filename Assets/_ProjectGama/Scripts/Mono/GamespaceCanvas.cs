@@ -25,7 +25,6 @@ namespace Assets._ProjectGama.Scripts.Mono
         private float nextShowResourceInfoTime;
         private List<ResourceInfoMessage> toRemoveList = new List<ResourceInfoMessage>();
 
-        public GameObject text;
         public GUIStyle style; // TODO different colors - different style objects
         public List<GamespaceCanvasMessage> messages = new List<GamespaceCanvasMessage>();
 

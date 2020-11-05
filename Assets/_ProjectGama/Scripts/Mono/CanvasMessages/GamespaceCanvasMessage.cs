@@ -2,6 +2,9 @@
 
 namespace Assets._ProjectGama.Scripts.Mono.CanvasMessages
 {
+    /// <summary>
+    /// generic onscreen message
+    /// </summary>
     public class GamespaceCanvasMessage
     {
         public Vector3 Location { get; set; }

@@ -1,10 +1,13 @@
 ﻿namespace Assets._ProjectGama.Scripts.Mono.Storages
 {
-    public enum AutosellPolicy // on change change in occurences
+    /// <summary>
+    /// define what happens with stored zombies. 
+    /// </summary>
+    public enum AutosellPolicy 
     {
-        SellAll,
-        Keep5,
-        Keep10,
-        Keep100
+        SellAll, // sell all stored zombie corpse
+        Keep5, // keep 5, sell rest
+        Keep10, // keep 10, sell rest
+        Keep100 // keep 100, sell rest
     }
 }

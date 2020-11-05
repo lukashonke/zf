@@ -411,12 +411,4 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }*/
     }
-
-    public struct SavedTile
-    {
-        public Vector3Int pos;
-        public TileType TileType;
-        public Matrix4x4 matrix;
-        //public Quaternion rotation;
-    }
 }

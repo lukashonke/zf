@@ -4,16 +4,16 @@ namespace Assets._ProjectGama.Scripts.Mono.PhysicsUtils
 {
     public class FreezeRotation : MonoBehaviour
     {
-        private Quaternion selectedIndicatorRotation;
+        private Quaternion storedRotation;
 
         public void Start()
         {
-            selectedIndicatorRotation = transform.rotation;
+            storedRotation = transform.rotation;
         }
 
         public void LateUpdate()
         {
-            transform.rotation = selectedIndicatorRotation;
+            transform.rotation = storedRotation;
         }
     }
 }

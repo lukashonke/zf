@@ -5,6 +5,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
     /// <summary>
     /// modifier for pathfinding for soldiers
     /// applies penalties on certain nodes, etc.
+    /// Makes it possible for soldiers to modify their rules for finding paths
     /// </summary>
     public class SoldierTraversalProvider : ITraversalProvider 
     {

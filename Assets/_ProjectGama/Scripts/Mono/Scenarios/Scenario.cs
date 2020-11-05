@@ -20,6 +20,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         void OnCommand(string s);
     }
 
+    /// <summary>
+    /// represents very basic scenario - eg. what happens in the world over time
+    /// </summary>
     [Obsolete("needs rework to be editable from ingame not hardcoded")]
     public class Scenario : MonoBehaviour, IScenario
     {

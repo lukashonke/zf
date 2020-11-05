@@ -12,7 +12,7 @@ using UnityEngine.UI;
 namespace Assets._ProjectGama.Scripts.Mono
 {
     /// <summary>
-    /// Manages selection via Drag n drop and updates available orders based on selection
+    /// Manages selection via Drag n drop and updates available orders (eg. Move, Stop, Guard,...) based on selection
     /// </summary>
     public class GameobjectSelector : MonoBehaviour
     {

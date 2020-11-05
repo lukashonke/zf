@@ -12,7 +12,14 @@ namespace Assets._ProjectGama.Scripts.Mono.TrapTrigger
     /// </summary>
     public class TrapTrigger : MonoBehaviour
     {
+        /// <summary>
+        /// tiles that trigger the trap
+        /// </summary>
         protected List<Vector3Int> tiles = new List<Vector3Int>();
+
+        /// <summary>
+        /// gameobjects that create the physical trigger with Colliders 
+        /// </summary>
         public List<GameObject> childs = new List<GameObject>();
 
         public PolygonCollider2D trapTriggerCollider;
@@ -26,6 +33,9 @@ namespace Assets._ProjectGama.Scripts.Mono.TrapTrigger
         {
         }
 
+        /// <summary>
+        /// add tiles that trigger the trap
+        /// </summary>
         public void AddTiles(Vector3Int[] tiles)
         {
             this.tiles = this.tiles.Union(tiles).Distinct().ToList();
@@ -33,6 +43,9 @@ namespace Assets._ProjectGama.Scripts.Mono.TrapTrigger
             Redraw();
         }
 
+        /// <summary>
+        /// remove tiles that trigger the trap
+        /// </summary>
         public void RemoveTiles(Vector3Int[] tiles)
         {
             this.tiles = this.tiles.Except(tiles).Distinct().ToList();
@@ -40,6 +53,9 @@ namespace Assets._ProjectGama.Scripts.Mono.TrapTrigger
             Redraw();
         }
 
+        /// <summary>
+        /// destroy and redraw physical triggers with Colliders
+        /// </summary>
         public void Redraw()
         {
             foreach (Transform child in transform)

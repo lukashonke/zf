@@ -8,7 +8,7 @@ using UnityEngine.Tilemaps;
 
 namespace Assets._ProjectGama.Scripts.Mono.Obsolete
 {
-    [Obsolete("use TrapTrigget instead")]
+    [Obsolete("use TrapTrigger instead")]
     public class TriggerParent : MonoBehaviour
     {
         public int tilesForward = 1;
