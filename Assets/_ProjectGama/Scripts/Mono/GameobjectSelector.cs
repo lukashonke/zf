@@ -110,7 +110,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                             }
                         }
 
-                        OnSelected(GetSelected());
+                        OnSelectionChange(GetSelected());
      
                         //If we clicked on a Selectable, we don't want to enable our SelectionBox
                         return;
@@ -166,7 +166,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
 
                 //TODO jen kdyz se zmeni vyber ?
-                OnSelected(selected);
+                OnSelectionChange(selected);
             }
             else
             {
@@ -181,7 +181,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (redrawSelected)
                 {
-                    OnSelected(GetSelected());
+                    OnSelectionChange(GetSelected());
                     redrawSelected = false;
                 }
             }
@@ -274,7 +274,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             actionsPerObjectType.Add(t, actions);
         }
 
-        private void OnSelected(List<Character> selected)
+        private void OnSelectionChange(List<Character> selected)
         {
             var actions = new List<CharacterAction>();
 
