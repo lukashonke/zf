@@ -29,6 +29,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             StartCoroutine(ObjectSelector());
         }
 
+        /// <summary>
+        /// runs coroutine which updates mouse hovering over entities
+        /// </summary>
         private IEnumerator HoverSelector()
         {
             while (true)
@@ -75,8 +78,12 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        //TODO merge coroutines
+        //TODO merge coroutines !
 
+        /// <summary>
+        /// TODO very likely this does the same thing as HoverSelector
+        /// only calls different methods and triggers displaying info UI near the entity
+        /// </summary>
         public IEnumerator ObjectSelector()
         {
             while (true)

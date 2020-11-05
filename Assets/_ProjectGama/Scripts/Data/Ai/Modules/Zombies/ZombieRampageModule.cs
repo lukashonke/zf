@@ -147,9 +147,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
             }
             else
             {*/
-                var linecasts = Utils.LinecastAll(zombie.GetPosition(), target.Value, false).Select(c => new PotentialTarget(c.transform.gameObject, c.collider, c.distance * c.distance, rampageDistRandomizer, c.transform.gameObject.GetEntity()?.attackers.Count ?? 0));
+                var linecasts = Utils.LinecastAll(zombie.GetPosition(), target.Value, false).Select(c => new ZombieRampagePotentialTarget(c.transform.gameObject, c.collider, c.distance * c.distance, rampageDistRandomizer, c.transform.gameObject.GetEntity()?.attackers.Count ?? 0));
                 var areaCasts = Utils.OverlapCircleAll(zombie.GetPosition(), zombie.rampageCircleRadius, false).Select(c =>
-                    new PotentialTarget(c.gameObject, c.GetComponent<Collider2D>(), Utils.Dist2(zombie.GetPosition(), c.transform.position), rampageDistRandomizer, c.gameObject.GetEntity()?.attackers?.Count ?? 0));
+                    new ZombieRampagePotentialTarget(c.gameObject, c.GetComponent<Collider2D>(), Utils.Dist2(zombie.GetPosition(), c.transform.position), rampageDistRandomizer, c.gameObject.GetEntity()?.attackers?.Count ?? 0));
 
                 //var potentialTargets = linecasts.Union(areaCasts).OrderByDescending(c => c.attackPriority).ThenBy(c => c.currentAttackers).ThenBy(c => c.distance).ToArray();
                 var potentialTargets = linecasts.Union(areaCasts).ToArray();
@@ -177,7 +177,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
             
         }
 
-        private bool FindRampageMeleeDistanceTarget(PotentialTarget[] casts, Zombie zombie, BaseAi characterAi, bool onlySeen, bool onlyIfCanReachByFoot)
+        private bool FindRampageMeleeDistanceTarget(ZombieRampagePotentialTarget[] casts, Zombie zombie, BaseAi characterAi, bool onlySeen, bool onlyIfCanReachByFoot)
         {
             Entity target = null;
 
@@ -243,14 +243,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
             characterAi.AddAggression(target, aggroToAdd, aggroToAdd);
         }
 
-        private bool FindRampageTarget(PotentialTarget[] casts, Zombie zombie, BaseAi characterAi, bool onlySeen, bool onlyIfCanReachByFoot)
+        private bool FindRampageTarget(ZombieRampagePotentialTarget[] casts, Zombie zombie, BaseAi characterAi, bool onlySeen, bool onlyIfCanReachByFoot)
         {
             casts = casts.OrderByDescending(c => c.attackPriority).ThenBy(c => c.currentAttackers)
                 .ThenBy(c => c.distance).ToArray();
 
             var zombiePos = zombie.GetPosition();
 
-            foreach (PotentialTarget cast in casts)
+            foreach (ZombieRampagePotentialTarget cast in casts)
             {
                 if (cast.collider.gameObject == zombie.gameObject) continue;
 

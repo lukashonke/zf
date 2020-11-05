@@ -14,6 +14,9 @@ namespace Assets._ProjectGama.Scripts.Util
     {
         public static bool debug = false;
 
+        /// <summary>
+        /// casts 'world position vector' to 'tilemap vector'
+        /// </summary>
         public static Vector3Int Cast(Vector3 v)
         {
             return new Vector3Int((int)Math.Round(v.x), (int)Math.Round(v.y), (int)Math.Round(v.z));

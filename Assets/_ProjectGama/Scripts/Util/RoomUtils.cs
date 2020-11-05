@@ -26,11 +26,11 @@ namespace Assets._ProjectGama.Scripts.Util
 
         public static Room GetNearestRoom(RoomType roomType, Vector3 pos)
         {
-            //TODO sort by dist
+            //TODO sort by dist !!! effectively
             return Gamesystem.Instance.GameobjectHolder.rooms.FirstOrDefault(r => r.GetRoomType() == roomType);
         }
 
-        public static Vector3 GetRandomRoomPosition(Room room)
+        public static Vector3 GetRandomPositionInRoom(Room room)
         {
             return TilemapUtils.TileCenter(room.tiles[Random.Range(0, room.tiles.Count - 1)], Gamesystem.Instance.StructuresTilemap);
         }
@@ -45,6 +45,9 @@ namespace Assets._ProjectGama.Scripts.Util
             return new Vector3((maxX + minX) / 2f, (maxY + minY) / 2f);
         }
 
+        /// <summary>
+        /// vrati skupiny ("ostruvky") tiles, které spolu nesousedí.
+        /// </summary>
         public static List<List<Vector3Int>> GetInconsistentRoomSegments(Room room)
         {
             if(!room.tiles.Any()) return new List<List<Vector3Int>>();
@@ -64,6 +67,9 @@ namespace Assets._ProjectGama.Scripts.Util
             return retValue;
         }
 
+        /// <summary>
+        /// from 'alltiles', returns which tiles are neighbours of 'pos'
+        /// </summary>
         private static Vector3Int[] GetNeighbours(Vector3Int pos, Vector3Int[] allTiles)
         {
             var positions = new Vector3Int[]
@@ -79,6 +85,10 @@ namespace Assets._ProjectGama.Scripts.Util
             return positions.Where(allTiles.Contains).ToArray();
         }
 
+        /// <summary>
+        /// Breadth-first search
+        /// takes a starting tile and runs through all tiles
+        /// </summary>
         public static HashSet<Vector3Int> BFS(Vector3Int start, Vector3Int[] allTiles) 
         {
             var visited = new HashSet<Vector3Int>();

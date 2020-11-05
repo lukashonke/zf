@@ -10,7 +10,10 @@ namespace Assets._ProjectGama.Scripts.Util
 {
     public static class CharUtils
     {
-        public static bool CalculateIsCritical(Entity entity, AttackType attackType)
+        /// <summary>
+        /// calculates chance check if attack was critical
+        /// </summary>
+        public static bool CalculateIsCriticalAttack(Entity entity, AttackType attackType)
         {
             if (entity is Character ownerCharacter)
             {
@@ -25,6 +28,9 @@ namespace Assets._ProjectGama.Scripts.Util
             return false;
         }
 
+        /// <summary>
+        /// return list of upgrades that are available for purchase for the entity
+        /// </summary>
         public static List<Upgrade> GetAvailableUpgrades(Entity entity, List<Upgrade> availableUpgrades)
         {
             var character = entity as Character;

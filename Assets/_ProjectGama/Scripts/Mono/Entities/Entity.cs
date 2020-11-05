@@ -95,6 +95,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         protected bool affectedCoroutineCheckActive = false;
         protected float affectedValidityCheckInterval = .5f;
 
+        private bool isSelected;
+
         public Entity()
         {
             
@@ -600,7 +602,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             CancelInvoke();
         }
 
-        private bool isSelected;
         public bool IsSelected
         {
             get

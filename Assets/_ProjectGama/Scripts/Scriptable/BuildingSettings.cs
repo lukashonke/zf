@@ -13,6 +13,10 @@ using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Scriptable
 {
+    /// <summary>
+    /// represents a tree of items that can be built and purchased by player (bottom bar in UI).
+    /// Editable from ingame and automatically serialized into file.
+    /// </summary>
     [CreateAssetMenu(fileName = "Build Settings", menuName = "Gama/Configuration/Build Settings")]
     public class BuildingSettings : SerializedScriptableObject
     {

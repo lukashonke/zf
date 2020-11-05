@@ -12,6 +12,9 @@ using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Scriptable
 {
+    /// <summary>
+    /// example scriptable object
+    /// </summary>
     [CreateAssetMenu(fileName = "Example Settings", menuName = "Gama/Configuration/Example Settings")]
     public class ExampleSettings : ScriptableObject
     {
