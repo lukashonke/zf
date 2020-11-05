@@ -49,17 +49,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             if (val)
             {
-                if (!collisionChar.movementSpeedMultipliers.ContainsKey(GetSavedEntityId()))
+                if (!collisionChar.movementSpeedMultipliers.ContainsKey(GetEntityId()))
                 {
-                    collisionChar.movementSpeedMultipliers.Add(GetSavedEntityId(), slowDownMul);
+                    collisionChar.movementSpeedMultipliers.Add(GetEntityId(), slowDownMul);
                     collisionChar.currentMovementSpeedMultiplier = Math.Max(0.1f, collisionChar.currentMovementSpeedMultiplier - slowDownMul); // apply new multiplier
                 }
                 else
                 {
-                    var existing = collisionChar.movementSpeedMultipliers[GetSavedEntityId()];
+                    var existing = collisionChar.movementSpeedMultipliers[GetEntityId()];
                     collisionChar.currentMovementSpeedMultiplier = Math.Min(1f, collisionChar.currentMovementSpeedMultiplier + existing); // remove existing multiplier
 
-                    collisionChar.movementSpeedMultipliers[GetSavedEntityId()] = slowDownMul;
+                    collisionChar.movementSpeedMultipliers[GetEntityId()] = slowDownMul;
                     collisionChar.currentMovementSpeedMultiplier = Math.Max(0.1f, collisionChar.currentMovementSpeedMultiplier - slowDownMul); // apply new multiplier
                 }
 
@@ -67,9 +67,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
             else
             {
-                if (collisionChar.movementSpeedMultipliers.TryGetValue(GetSavedEntityId(), out var multiplier))
+                if (collisionChar.movementSpeedMultipliers.TryGetValue(GetEntityId(), out var multiplier))
                 {
-                    collisionChar.movementSpeedMultipliers.Remove(GetSavedEntityId());
+                    collisionChar.movementSpeedMultipliers.Remove(GetEntityId());
                     collisionChar.currentMovementSpeedMultiplier = Math.Min(1f, collisionChar.currentMovementSpeedMultiplier + multiplier);
                 }
 

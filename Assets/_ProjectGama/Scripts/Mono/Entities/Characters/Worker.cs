@@ -176,7 +176,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (carrying.Any())
             {
                 carryingIds = new List<long>();
-                carryingIds.AddRange(carrying.Select(c => c.GetSavedEntityId()));
+                carryingIds.AddRange(carrying.Select(c => c.GetEntityId()));
             }
         }
 

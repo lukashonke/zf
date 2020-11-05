@@ -10,6 +10,10 @@ using Object = UnityEngine.Object;
 
 namespace Assets._ProjectGama.Scripts.Util
 {
+    /// <summary>
+    /// utility methods for working with Unity Tilemaps
+    /// https://docs.unity3d.com/Manual/class-Tilemap.html
+    /// </summary>
     public static class TilemapUtils
     {
         public static bool debug = false;
@@ -22,20 +26,16 @@ namespace Assets._ProjectGama.Scripts.Util
             return new Vector3Int((int)Math.Round(v.x), (int)Math.Round(v.y), (int)Math.Round(v.z));
         }
 
-        public static void DebugHighlightTiles(Vector3 pos, Tilemap tilemap, bool onlyIfExists)
-        {
-            if (!debug) return;
-
-            var tilePos = tilemap.WorldToCell(pos);
-
-            if (onlyIfExists && tilemap.GetTile(tilemap.WorldToCell(pos)) == null)
-            {
-                return;
-            }
-
-            Gamesystem.Instance.GamespaceCanvas.AddMessage(pos, $"{tilePos.x},{tilePos.y}", 10f, false);
-        }
-
+        /// <summary>
+        /// from a fixed position, in a fixed direction, find first Tile in a Tilemap.
+        /// Example usage: find first structure (in Structures tilemap) from some position in some direction
+        /// </summary>
+        /// <param name="fromPos">position to start looking from</param>
+        /// <param name="direction">direction to look in</param>
+        /// <param name="tilemap">tilemap with tiles. Example Structures tilemap</param>
+        /// <param name="tilesContained">returns all tile positions which do not have any tile in the specified tilemap</param>
+        /// <param name="limit">limit how far (how many tiles) to look</param>
+        /// <returns></returns>
         public static Vector3Int? FirstTileInDirection(Vector3 fromPos, Vector3Int direction, Tilemap tilemap, out List<Vector3Int> tilesContained, int limit=100)
         {
             var tilePos = tilemap.WorldToCell(fromPos);
@@ -64,7 +64,10 @@ namespace Assets._ProjectGama.Scripts.Util
             return null;
         }
 
-        public static TileBase GetTilesAtPosition(Vector3Int posInt, Tilemap tilemaps)
+        /// <summary>
+        /// returns Tile at a position in a tilemap. Returns null if no tile is there
+        /// </summary>
+        public static TileBase GetTileAtPosition(Vector3Int posInt, Tilemap tilemaps)
         {
             return tilemaps.GetTile(posInt);
         }
@@ -86,11 +89,14 @@ namespace Assets._ProjectGama.Scripts.Util
                 new Vector3Int(tilePosition.x, tilePosition.y - 1, tilePosition.z)
             };
 
-            TileBase[] tilesAtPositions = positions.Select(p => GetTilesAtPosition(p, tilemap)).ToArray();
+            TileBase[] tilesAtPositions = positions.Select(p => GetTileAtPosition(p, tilemap)).ToArray();
 
             return tilesAtPositions;
         }
 
+        /// <summary>
+        /// returns Tiles in a position from a list of tilemaps.
+        /// </summary>
         public static TileBase[] GetTilesAtPosition(Vector3Int posInt, params Tilemap[] tilemaps)
         {
             if (tilemaps.Length == 1)
@@ -113,6 +119,9 @@ namespace Assets._ProjectGama.Scripts.Util
             }
         }
 
+        /// <summary>
+        /// returns world position at a center of a tile in a tilemap
+        /// </summary>
         public static Vector3 TileCenter(Vector3Int posInt, Tilemap tilemap)
         {
             var pos = tilemap.CellToWorld(posInt);
@@ -124,15 +133,28 @@ namespace Assets._ProjectGama.Scripts.Util
             return pos;
         }
 
-        public static Vector3Int[] GetTilesInLine(Tilemap tilemap, Vector3 from, Vector3 to)
+        /// <summary>
+        /// returns tiles (if any tiles exist) from one position to another. 
+        /// </summary>
+        /// <param name="tilemap">tiles will be searched in this tilemap</param>
+        /// <param name="from">world position from</param>
+        /// <param name="to">world position to</param>
+        /// <returns></returns>
+        public static Vector3Int[] GetTilePositionsInLine(Tilemap tilemap, Vector3 from, Vector3 to)
         {
             var fromInt = tilemap.WorldToCell(from);
             var toInt = tilemap.WorldToCell(to);
 
-            return GetTilesInLine(tilemap, fromInt, toInt);
+            return GetTilePositionsInLine(fromInt, toInt);
         }
 
-        public static Vector3Int[] GetTilesInLine(Tilemap tilemap, Vector3Int fromInt, Vector3Int toInt)
+        /// <summary>
+        /// returns tiles (if any tiles exist) from one position to another. 
+        /// </summary>
+        /// <param name="fromInt">tile position from</param>
+        /// <param name="toInt">tile position to</param>
+        /// <returns></returns>
+        public static Vector3Int[] GetTilePositionsInLine(Vector3Int fromInt, Vector3Int toInt)
         {
             if (fromInt == toInt) return new[] {fromInt};
 
@@ -174,14 +196,16 @@ namespace Assets._ProjectGama.Scripts.Util
         }
 
         /// <summary>
+        /// if input:
+        /// TTTTT
+        /// TTTTT
+        /// TTTTT
         /// - selects X
         /// XXXXX
         /// XTTTX
         /// XXXXX
         /// </summary>
-        /// <param name="rectTiles"></param>
-        /// <returns></returns>
-        public static List<Vector3Int> GetRectangleBorderTiles(Vector3Int[] rectTiles)
+        public static List<Vector3Int> GetRectangleBorderTilePositions(Vector3Int[] rectTiles)
         {
             int minX = rectTiles.Min(t => t.x);
             int maxX = rectTiles.Max(t => t.x);
@@ -205,17 +229,18 @@ namespace Assets._ProjectGama.Scripts.Util
         }
 
         /// <summary>
-        /// Selects X: (if offset=1)
+        /// If input:
+        /// TTTTT
+        /// TTTTT
+        /// TTTTT
+        /// -> selects X: (example assumes offset=1)
         /// XXXXXXX
         /// XTTTTTX
         /// XTTTTTX
         /// XTTTTTX
         /// XXXXXXX
         /// </summary>
-        /// <param name="rectTiles"></param>
-        /// <param name="offset"></param>
-        /// <returns></returns>
-        public static List<Vector3Int> GetRectangleNextToBorderTiles(Vector3Int[] rectTiles, int offset=1)
+        public static List<Vector3Int> GetRectangleNextToBorderTilePositions(Vector3Int[] rectTiles, int offset=1)
         {
             var retValue = new List<Vector3Int>();
 
@@ -247,26 +272,18 @@ namespace Assets._ProjectGama.Scripts.Util
                 }
             }
 
-            /*int minX = rectTiles.Min(t => t.x) - offset;
-            int maxX = rectTiles.Max(t => t.x) + offset;
-            int minY = rectTiles.Min(t => t.y) - offset;
-            int maxY = rectTiles.Max(t => t.y) + offset;
-
-            for (int x = minX; x <= maxX; x++)
-            {
-                for (int y = minY; y <= maxY; y++)
-                {
-                    if (x == minX || x == maxX || y == minY || y == maxY)
-                    {
-                        retValue.Add(new Vector3Int(x, y, 0));
-                    }
-                }
-            }*/
-
             return retValue;
         }
 
-        public static Vector3Int[] GetTilesInRect(Vector3Int fromInt, Vector3Int toInt, bool borderOnly)
+        /// <summary>
+        /// create a rectangle with FROM position (bottom left corner) and TO position (top right corner)
+        /// returns all tile positions that are within this rectangle
+        /// </summary>
+        /// <param name="fromInt">from position</param>
+        /// <param name="toInt">to position</param>
+        /// <param name="borderOnly">if true, returns only border tile position</param>
+        /// <returns></returns>
+        public static Vector3Int[] GetTilePositionsInRect(Vector3Int fromInt, Vector3Int toInt, bool borderOnly)
         {
             int fromX = Math.Min(fromInt.x, toInt.x);
             int targetX = Math.Max(fromInt.x, toInt.x);
@@ -290,14 +307,18 @@ namespace Assets._ProjectGama.Scripts.Util
             return tiles.ToArray();
         }
 
-        public static Vector3Int[] GetTilesInRect(Tilemap tilemap, Vector3 from, Vector3 to, bool borderOnly)
+        // same as GetTilePositionsInRect but uses world position
+        public static Vector3Int[] GetTilePositionsInRect(Tilemap tilemap, Vector3 from, Vector3 to, bool borderOnly)
         {
             var fromInt = tilemap.WorldToCell(from);
             var toInt = tilemap.WorldToCell(to);
 
-            return GetTilesInRect(fromInt, toInt, borderOnly);
+            return GetTilePositionsInRect(fromInt, toInt, borderOnly);
         }
 
+        /// <summary>
+        /// convert world position to tile position
+        /// </summary>
         public static Vector3Int PositionToTilePos(Vector3 pos, Tilemap tilemap)
         {
             var posInt = tilemap.WorldToCell(pos);
@@ -305,14 +326,36 @@ namespace Assets._ProjectGama.Scripts.Util
             return posInt;
         }
 
+        /// <summary>
+        /// returns Structure gameobject at a certain tile position. 
+        /// Can return null
+        /// </summary>
         public static GameObject GetStructureGameobjectAtTile(GridInformation gridInformation, Vector3Int posInt)
         {
             return gridInformation.GetPositionProperty(posInt, "Structure", (Object) null) as GameObject;
         }
 
+        /// <summary>
+        /// returns Structure at a certain tile position. 
+        /// Can return null
+        /// </summary>
         public static Structure GetStructureAtTile(GridInformation gridInformation, Vector3Int posInt)
         {
             return (gridInformation.GetPositionProperty(posInt, "Structure", (Object) null) as GameObject)?.GetEntity() as Structure;
+        }
+
+        private static void DebugHighlightTiles(Vector3 pos, Tilemap tilemap, bool onlyIfExists)
+        {
+            if (!debug) return;
+
+            var tilePos = tilemap.WorldToCell(pos);
+
+            if (onlyIfExists && tilemap.GetTile(tilemap.WorldToCell(pos)) == null)
+            {
+                return;
+            }
+
+            Gamesystem.Instance.GamespaceCanvas.AddMessage(pos, $"{tilePos.x},{tilePos.y}", 10f, false);
         }
     }
 }

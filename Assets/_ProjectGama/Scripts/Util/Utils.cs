@@ -15,31 +15,58 @@ using Random = UnityEngine.Random;
 
 namespace Assets._ProjectGama.Scripts.Util
 {
+    /// <summary>
+    /// utility methods for all kinds of usages
+    /// </summary>
     public static class Utils
     {
-        public const int wallTag = 1 << 2;
-        public const int groundTags = 1 << 0 | 1 << 1;
+        // Note: 
+        // << is bitshift operator
+        // '1 << 5' means: 00000000001 -> 00000100000
+        // so in terms of Unity Layers, '1 << 2' means 'select only layer 2' (000000010)
+        // '1 << 2 | 1 << 3' means 'select layers 2 or 3'
 
-        public const int OBSTACLES_LAYER = 8;
+        public const int wallLayerTag = 1 << 2;
+        public const int groundLayerTags = 1 << 0 | 1 << 1;
+
+        public const int UNWALKABLE_LAYER = 8;
         public const int DOOR_LAYER = 13;
         public const int TRIGGER_TRAP_LAYER = 12;
 
+        /// <summary>
+        /// Get a list of all colliders that fall within a circular area.
+        /// </summary>
         public static Collider2D[] GetObjectsAtPosition(Vector3 pos, float radius=0.2f)
         {
             return Physics2D.OverlapCircleAll(pos, radius);
         }
 
+        /// <summary>
+        /// get a list of all colliders within a squared area.
+        /// </summary>
+        /// <param name="pos">bottom left corner of the square</param>
+        /// <param name="sizeX">size in x direction</param>
+        /// <param name="sizeY">size in y direction</param>
+        /// <returns></returns>
         public static Collider2D[] GetObjectsAtSquare(Vector3 pos, float sizeX, float sizeY)
         {
             Debug.DrawLine(new Vector2(pos.x, pos.y), new Vector2(pos.x + sizeX, pos.y + sizeY), Color.red, 2f);
             return Physics2D.OverlapAreaAll(new Vector2(pos.x, pos.y), new Vector2(pos.x + sizeX, pos.y + sizeY));
         }
 
+        /// <summary>
+        /// returns a collider that falls within a circular area
+        /// </summary>
         public static Collider2D GetFirstObjectAtPosition(Vector3 pos, float radius)
         {
             return Physics2D.OverlapCircle(pos, radius);
         }
 
+        /// <summary>
+        /// returns an object that is in a mouse position.
+        /// (there can be many objects at that position so this method is usually useless)
+        /// </summary>
+        /// <returns></returns>
         public static GameObject GetObjectAtMousePosition()
         {
             RaycastHit2D hit = Physics2D.Raycast(Camera.main.ScreenToWorldPoint(Input.mousePosition), Vector2.zero);
@@ -49,6 +76,9 @@ namespace Assets._ProjectGama.Scripts.Util
             return hit.transform.gameObject;
         }
 
+        /// <summary>
+        /// returns an object at a position (by raycasting)
+        /// </summary>
         public static GameObject GetObjectAtPosition(Vector3 pos)
         {
             RaycastHit2D hit = Physics2D.Raycast(pos, Vector2.zero);
@@ -56,6 +86,10 @@ namespace Assets._ProjectGama.Scripts.Util
             return hit.transform.gameObject;
         }
 
+        /// <summary>
+        /// returns position in world where mouse is currently at
+        /// </summary>
+        /// <returns></returns>
         public static Vector3 GetMousePosition()
         {
             var v = Camera.main.ScreenToWorldPoint(Input.mousePosition);
@@ -63,7 +97,8 @@ namespace Assets._ProjectGama.Scripts.Util
         }
 
         /// <summary>
-        /// faster - vrati druhou mocninu
+        /// distance between x and y. 
+        /// - faster - vrati druhou mocninu
         /// </summary>
         public static float Dist2(Vector3 x, Vector3 y)
         {
@@ -71,13 +106,16 @@ namespace Assets._ProjectGama.Scripts.Util
         }
 
         /// <summary>
-        /// vypocita presnout vzdalenost, vyuziva odmocninu, pomale
+        /// vypocita presnout vzdalenost (vyuziva odmocninu, tato metoda je vyrazne pomalejsi nez dist2)
         /// </summary>
         public static float Dist1(Vector3 x, Vector3 y)
         {
             return (x - y).magnitude;
         }
 
+        /// <summary>
+        /// calculates rotation difference in degrees from a certain position of already existing rotation... to a target position
+        /// </summary>
         public static float AngleToTarget(Quaternion fromRotation, Vector3 from, Vector3 target)
         {
             Quaternion newRotation = Quaternion.LookRotation(from - target, Vector3.forward);
@@ -87,6 +125,9 @@ namespace Assets._ProjectGama.Scripts.Util
             return Utils.RotationAngleDiff(fromRotation, newRotation);
         }
 
+        /// <summary>
+        /// returns difference in degrees between two rotations
+        /// </summary>
         public static float RotationAngleDiff(Quaternion a, Quaternion b)
         {
             float angleA = a.eulerAngles.z;
@@ -94,6 +135,10 @@ namespace Assets._ProjectGama.Scripts.Util
             return Mathf.DeltaAngle(angleA, angleB);
         }
 
+        /// <summary>
+        /// does a random chance check
+        /// </summary>
+        /// <returns>true if chance check passed, otherwise false</returns>
         public static bool ChanceCheck(int chancePercent, int maxChance=100)
         {
             if (chancePercent >= maxChance) return true;
@@ -101,11 +146,16 @@ namespace Assets._ProjectGama.Scripts.Util
             return Random.Range(0, maxChance) < chancePercent;
         }
 
-        public static RaycastHit2D[] LinecastAll(Vector3 x, Vector3 y, bool applyLayerMask)
+        /// <summary>
+        /// casts a list between two points and returns all objects between them as Raycast hits
+        /// </summary>
+        /// <param name="filterObstaclesLayerOnly">ignore all objects that are not on Obstacles layer</param>
+        /// <returns></returns>
+        public static RaycastHit2D[] LinecastAll(Vector3 x, Vector3 y, bool filterObstaclesLayerOnly)
         {
-            if (applyLayerMask)
+            if (filterObstaclesLayerOnly)
             {
-                return Physics2D.LinecastAll(x, y, 1 << OBSTACLES_LAYER);
+                return Physics2D.LinecastAll(x, y, 1 << UNWALKABLE_LAYER);
             }
             else
             {
@@ -113,11 +163,16 @@ namespace Assets._ProjectGama.Scripts.Util
             }
         }
 
-        public static Collider2D[] OverlapCircleAll(Vector3 x, float radius, bool applyLayerMask)
+        /// <summary>
+        /// casts a circle in a point with some radius and returns all colliders that fall within that area
+        /// </summary>
+        /// <param name="filterObstaclesLayerOnly">ignore all objects that are not on Obstacles layer</param>
+        /// <returns></returns>
+        public static Collider2D[] OverlapCircleAll(Vector3 x, float radius, bool filterObstaclesLayerOnly)
         {
-            if (applyLayerMask)
+            if (filterObstaclesLayerOnly)
             {
-                return Physics2D.OverlapCircleAll(x, radius, 1 << OBSTACLES_LAYER);
+                return Physics2D.OverlapCircleAll(x, radius, 1 << UNWALKABLE_LAYER);
             }
             else
             {
@@ -125,48 +180,45 @@ namespace Assets._ProjectGama.Scripts.Util
             }
         }
 
+        /// <summary>
+        /// returns heading of Transform - direction where that Transform is rotated
+        /// </summary>
+        /// <param name="transform"></param>
+        /// <returns></returns>
         public static Vector3 GetHeading(Transform transform)
         {
             float angleRad = (transform.rotation.eulerAngles.z + 90) * Mathf.Deg2Rad;
             return new Vector3(Mathf.Cos(angleRad), Mathf.Sin(angleRad), 0);
         }
 
+        /// <summary>
+        /// calculates direction vector from one position to another
+        /// </summary>
         public static Vector3 GetDirectionVector(Vector3 from, Vector3 to)
         {
             return from - to;
         }
 
-        /*public static Quaternion GetRotationToDirectionVector(Vector3 vector)
-        {
-            return Quaternion.LookRotation(vector, Vector3.forward);
-        }
-
-        public static Quaternion GetRotationToTarget(Vector3 sourcePos, Vector3 targetPos)
-		{
-            targetPos.z = 0;
-
-			Vector3 target = targetPos - sourcePos;
-			Quaternion r = Quaternion.LookRotation(target);
-			return r;
-		}*/
-
+        /// <summary>
+        /// returns true if two points in game can see one another. There must be no walls or door between them
+        /// </summary>
         public static bool CanSee(Vector3 source, Vector3 target)
         {
-            if (Physics2D.Linecast(source, target, 1 << OBSTACLES_LAYER | 1 << DOOR_LAYER))
+            // find if there is any object between two positions on layer DOOR and OBSTACLES
+            if (Physics2D.Linecast(source, target, 1 << UNWALKABLE_LAYER | 1 << DOOR_LAYER))
                 return false;
+
+            // no wall or door between both positions
             return true;
         }
 
-        public static bool CanSeeIncludeObstacles(GameObject source, GameObject target)
-        {
-            var hits = Physics2D.LinecastAll(source.transform.position, target.transform.position);
-
-            return !hits.Any(h => h.transform.gameObject != source && h.transform.gameObject != target);
-        }
-
+        /// <summary>
+        /// returns true if two points in game can see one another. There must be no walls or door between them.
+        /// This method allows specifying array of gameobjects that are ignored from the visibility check. 
+        /// </summary>
         public static bool CanSeeExcept(GameObject obj, GameObject target, params GameObject[] except)
         {
-            var result = Physics2D.LinecastAll(obj.transform.position, target.transform.position, 1 << OBSTACLES_LAYER);
+            var result = Physics2D.LinecastAll(obj.transform.position, target.transform.position, 1 << UNWALKABLE_LAYER);
             foreach (RaycastHit2D hit in result)
             {
                 if (hit.transform.gameObject == obj || hit.transform.gameObject == target || except.Any(t => t == hit.transform.gameObject))
@@ -205,13 +257,14 @@ namespace Assets._ProjectGama.Scripts.Util
             }
         }
 
+        /// <summary>
+        /// generate random world position around one point.
+        /// Doesn't check walkable / unwalkable areas, etc.
+        /// </summary>
         public static Vector3 GenerateRandomPositionAround(Vector3 pos, float maxRange, float minRange)
         {
-            return GenerateRandomPositionAround(pos, pos, maxRange, minRange);
-        }
+            //LH TODO rework
 
-        public static Vector3 GenerateRandomPositionAround(Vector3 from, Vector3 pos, float maxRange, float minRange)
-        {
             int limit = 6;
             while (--limit > 0)
             {
@@ -226,6 +279,8 @@ namespace Assets._ProjectGama.Scripts.Util
 
                 Vector3 v = new Vector3(pos.x + randX, pos.y +randY, 0);
 
+                //TODO check if position is not within walls or smth? 
+
                 return v;
             }
 
@@ -234,6 +289,10 @@ namespace Assets._ProjectGama.Scripts.Util
             return pos;
         }
 
+        /// <summary>
+        /// returns true if path is possible between two points. 
+        /// doesnt consider how difficult that path is, just if its possible at all
+        /// </summary>
         public static bool PathExists(Vector3 a, Vector3 b)
         {
             GraphNode node1 = AstarPath.active.GetNearest(a, NNConstraint.Default).node;
@@ -242,11 +301,18 @@ namespace Assets._ProjectGama.Scripts.Util
             return PathUtilities.IsPathPossible(node1, node2);
         }
 
+        /// <summary>
+        /// returns Pathfidning node that is nearest the given world position
+        /// </summary>
         public static GraphNode GetNodeAtPos(Vector3 a)
         {
             return AstarPath.active.GetNearest(a, NNConstraint.Default).node;
         }
 
+        /// <summary>
+        /// returns true if path is possible between a world position and a Pathfinding node. 
+        /// doesnt consider how difficult that path is, just if its possible at all
+        /// </summary>
         public static bool PathExists(Vector3 a, GraphNode targetNode)
         {
             GraphNode node1 = AstarPath.active.GetNearest(a, NNConstraint.Default).node;
@@ -254,6 +320,14 @@ namespace Assets._ProjectGama.Scripts.Util
             return PathUtilities.IsPathPossible(node1, targetNode);
         }
 
+        /// <summary>
+        /// returns true if path exists between two points, BUT if path between 'from' and 'target's is not possible, it also checks this:
+        /// - take tile of 'target' position
+        /// - take all neighbour tiles (4 tiles)
+        /// check if path is possible between 'from' position to (at least) one of the tiles' position. 
+        ///
+        /// Used for finding out which Traps can be reloaded by a worker (worker can reach at least one side of the trap)
+        /// </summary>
         public static bool CanReachTileFromSide(Vector3 from, Vector3 target)
         {
             var fromNode = GetNodeAtPos(from);
@@ -275,6 +349,11 @@ namespace Assets._ProjectGama.Scripts.Util
             return possibleTiles.Any(t => PathExists(TilemapUtils.TileCenter(t, Gamesystem.Instance.GroundTilemap), fromNode));
         }
 
+        /// <summary>
+        /// format money into a string for UI
+        /// </summary>
+        /// <param name="money"></param>
+        /// <returns></returns>
         public static string FormatMoney(int money)
         {
             NumberFormatInfo nfi = (NumberFormatInfo)CultureInfo.InvariantCulture.NumberFormat.Clone();
@@ -295,32 +374,44 @@ namespace Assets._ProjectGama.Scripts.Util
             return Random.Range(0, 2) == 0;
         }
 
-        public static void CopySeekerSettingsToPath(Entity owner, Path mp)
+        /// <summary>
+        /// copies Seeker objects settings from an entity (path preferences, penalties, etc) to a generic Pathfinding path that is not linked with any Entity yet
+        /// </summary>
+        public static void CopySeekerSettingsToPath(Entity owner, Path path)
         {
             if (owner is Zombie && ((Zombie)owner).IsClaimingPath())
             {
-                mp.claimedObject = owner.GetSavedEntityId();
-                mp.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
+                path.claimedObject = owner.GetEntityId();
+                path.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
             }
             else
             {
-                mp.claimedObject = 0;
+                path.claimedObject = 0;
             }
 
             if (owner is Player)
             {
-                mp.traversalProvider = Gamesystem.Instance.SoldierTraversalProvider;
+                path.traversalProvider = Gamesystem.Instance.SoldierTraversalProvider;
             }
 
             if (owner.GetSeeker() != null)
             {
-                mp.nnConstraint.graphMask = owner.GetSeeker().graphMask;
-                mp.tagPenalties = owner.GetSeeker().tagPenalties;
-                mp.enabledTags = owner.GetSeeker().traversableTags;
+                path.nnConstraint.graphMask = owner.GetSeeker().graphMask;
+                path.tagPenalties = owner.GetSeeker().tagPenalties;
+                path.enabledTags = owner.GetSeeker().traversableTags;
             }
         }
 
-        public static IEnumerator ClosestPath(Entity owner, Vector3 from, Vector3[] targets, Action<int> result)
+        /// <summary>
+        /// A coroutine.
+        /// From a list of possible positions, find position that has the shortest path to the 'from' position. 
+        /// </summary>
+        /// <param name="owner">Entity with a Pathfinding's Seeker that defines path preferences/penalties, etc.</param>
+        /// <param name="from">position to find paths from</param>
+        /// <param name="targets">list of possible targets</param>
+        /// <param name="result">action delegate to specify what to do with the found target</param>
+        /// <returns></returns>
+        public static IEnumerator FindTargetWithShortestPath(Entity owner, Vector3 from, Vector3[] targets, Action<int> result)
         {
             var mp = MultiTargetPath.Construct(from, targets, null, null);
             mp.pathsForAll = true;
@@ -355,7 +446,8 @@ namespace Assets._ProjectGama.Scripts.Util
         }
 
         /// <summary>
-        /// creates a prefab instance as 'Placeholder' - not a working object, but a semi-transparent object that shows where something will be built
+        /// creates a prefab instance as 'Placeholder' - not a working object, but a semi-transparent object that shows where something will be built.
+        /// This Placeholder object is ignored by other objects (its invisible to them), doesn't have collider, etc.
         /// </summary>
         public static GameObject CreatePlaceholder(GameObject prefab, Quaternion placeholderRotation)
         {
@@ -393,11 +485,10 @@ namespace Assets._ProjectGama.Scripts.Util
             return newPlaceholder;
         }
 
-        public static int GetAimDifficulty(AnimationCurve aimingCurve, float distance, float maxDistance, float targetSize)
-        {
-            return (int) Math.Max(0, aimingCurve.Evaluate(distance/10f) * 1000 / targetSize);
-        }
-
+        /// <summary>
+        /// finds a child gameobject in parent gameobject, by name
+        /// looks recursively into all children levels
+        /// </summary>
         public static GameObject GetChildByNameRecursively(this GameObject parent, string name)
         {
             foreach (Transform child in parent.transform)
@@ -416,6 +507,9 @@ namespace Assets._ProjectGama.Scripts.Util
             return null;
         }
 
+        /// <summary>
+        /// returns UI icon for a game resource (eg Wood)
+        /// </summary>
         public static Sprite GetResourceIcon(this GameResource resource)
         {
             switch (resource)
@@ -439,6 +533,9 @@ namespace Assets._ProjectGama.Scripts.Util
             }
         }
 
+        /// <summary>
+        /// returns UI name for a game resource (eg Wood)
+        /// </summary>
         public static string GetResourceUiName(this GameResource resource)
         {
             switch (resource)
@@ -462,16 +559,27 @@ namespace Assets._ProjectGama.Scripts.Util
             }
         }
 
+        /// <summary>
+        /// get how many storage slots are taken by a single GameResource. Wood takes more slots than Arrow.
+        /// </summary>
+        /// <param name="resource"></param>
+        /// <returns></returns>
         public static int GetSlotsTaken(this GameResource resource)
         {
             return Gamestatus.Instance.resourceMetadata[resource].slotTaken;
         }
 
-        public static float GetSoundIntensity(float originalIntensity, float distance2)
+        /// <summary>
+        /// Returns how loud a sound is after it travels some distance
+        /// </summary>
+        /// <param name="originalIntensity">original loudness of the sound</param>
+        /// <param name="distanceTraveled">how far sound traveled</param>
+        /// <returns>new loudness of the sound</returns>
+        public static float GetSoundIntensity(float originalIntensity, float distanceTraveled)
         {
             const float soundDecreaseCoefficient = 17f;
 
-            return Math.Max(0, originalIntensity + Mathf.Log(1 / distance2) * soundDecreaseCoefficient);
+            return Math.Max(0, originalIntensity + Mathf.Log(1 / distanceTraveled) * soundDecreaseCoefficient);
         }
     }
 }

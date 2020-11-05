@@ -55,8 +55,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 selectionBox.gameObject.SetActive(false);
             }
 
-            BuildPanel(typeof(Soldier), Soldier.GetActions());
-            BuildPanel(typeof(Worker), Worker.GetActions());
+            BuildActionPanel(typeof(Soldier), Soldier.GetActions());
+            BuildActionPanel(typeof(Worker), Worker.GetActions());
 
             orderItem.SetActive(false);
             ordersPanel.SetActive(false);
@@ -64,12 +64,6 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void Update()
         {
-            /*var cellPos = Gamesystem.Instance.StructuresTilemap.WorldToCell(Utils.GetMousePosition());
-            //var tilePos = Gamesystem.Instance.StructuresTilemap.CellToWorld(cellPos);
-            Utils.GetObjectsAtSquare(cellPos, 1f, 1f);
-
-            Debug.DrawLine(cellPos, Utils.GetMousePosition(), Color.blue, 2f);*/
-
             if (Gamesystem.Instance.MouseOverUi() && !redrawSelected)
             {
                 return;
@@ -208,6 +202,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
+        /// <summary>
+        /// returns entities that can be selected
+        /// </summary>
         public IEnumerable GetSelectables()
         {
             if (isSelectingZombies)
@@ -223,7 +220,6 @@ namespace Assets._ProjectGama.Scripts.Mono
         /// <summary>
         /// Returns all Selectable objects with isSelected set to true
         /// </summary>
-        /// <returns></returns>
         public List<Character> GetSelected()
         {
             if (isSelectingZombies)
@@ -244,7 +240,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             GameobjectHolder.Instance.players.ForEach(x => x.IsSelected = false);
         }
 
-        private void BuildPanel(Type t, List<CharacterAction> actions)
+        private void BuildActionPanel(Type t, List<CharacterAction> actions)
         {
             foreach (CharacterAction action in actions)
             {

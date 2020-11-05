@@ -8,8 +8,9 @@ using Random = UnityEngine.Random;
 namespace Assets._ProjectGama.Scripts.Util
 {
     /// <summary>
-    /// taken from some old project
+    /// LH: taken from some old project
     /// </summary>
+    [Obsolete]
     public static class LegacyUtils
 	{
 		public const int OBSTACLES_LAYER = 12;

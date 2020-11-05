@@ -15,7 +15,7 @@ using UnityEngine.UI;
 namespace Assets._ProjectGama.Scripts.Mono
 {
     /// <summary>
-    /// handles UI information and resource management
+    /// handles UI information and game resource management (wood, money, etc)
     /// </summary>
     public class Gamestatus : MonoBehaviour
     {
@@ -38,9 +38,6 @@ namespace Assets._ProjectGama.Scripts.Mono
         public TextMeshProUGUI balanceText;
         public TextMeshProUGUI zombieStatusText;
 
-        public int zombieStatus;
-
-        public List<Worker> freeWorkers = new List<Worker>();
         public List<Incomes> incomes = new List<Incomes>();
 
         private GameObject openedZombieStorageItem;
@@ -186,7 +183,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         {
                             transform.gameObject.GetComponent<Button>().onClick.AddListener(() =>
                             {
-                                OnSellZombie(kp.Key, zombieCorpseDamage, 1);
+                                SellZombie(kp.Key, zombieCorpseDamage, 1);
                             });
                         }
 
@@ -194,7 +191,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         {
                             transform.gameObject.GetComponent<Button>().onClick.AddListener(() =>
                             {
-                                OnSellZombie(kp.Key, zombieCorpseDamage, 10);
+                                SellZombie(kp.Key, zombieCorpseDamage, 10);
                             });
                         }
 
@@ -246,6 +243,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
+        /// <summary>
+        /// updates UI labels about zombie corpses stored in storage
+        /// </summary>
         private void UpdateZombieStorageCount()
         {
             foreach (var kp in zombieCorpseTexts)
@@ -269,7 +269,10 @@ namespace Assets._ProjectGama.Scripts.Mono
             zombieCorpseMetadata[(zombieClass, corpse)].policy = (AutosellPolicy) choice;
         }
 
-        public void OnSellZombie(ZombieClass zombieClass, ZombieCorpseDamage corpse, int count)
+        /// <summary>
+        /// takes a zombie corpse and deletes it. Receives money. 
+        /// </summary>
+        public void SellZombie(ZombieClass zombieClass, ZombieCorpseDamage corpse, int count)
         {
             var currentCount = storedZombies[(zombieClass, corpse)];
 
@@ -299,14 +302,14 @@ namespace Assets._ProjectGama.Scripts.Mono
             autosellStartTime = Time.time + autosellStartTimeSinceChange;
         }
 
-        private void RemoveFromStorageBoxes(int price, GameResource resource)
+        private void RemoveFromStorageBoxes(int ammount, GameResource resource)
         {
             if (resource == GameResource.Money) return;
 
-            int toRemove = price;
+            int toRemove = ammount;
             foreach (var storage in GameobjectHolder.Instance.storages.Where(r => r.ResourcesStoredCountToGlobalResources()))
             {
-                toRemove -= storage.RemoveResourceFromStorage(resource, price);
+                toRemove -= storage.RemoveResourceFromStorage(resource, ammount);
                 if (toRemove <= 0) break;
             }
         }
@@ -322,7 +325,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         }
 
         /// <summary>
-        /// returns how much was NOT added
+        /// returns how much was NOT added because it could not fit any storage capacity
         /// </summary>
         private int AddResourceToStorage(int ammount, GameResource resource)
         {
@@ -338,30 +341,28 @@ namespace Assets._ProjectGama.Scripts.Mono
             return toAdd;
         }
 
-        public bool Buy(int price, bool force=false, GameResource resource=GameResource.Money)
+        /// <summary>
+        /// consumes amount of resources of specified type
+        /// </summary>
+        /// <param name="priceToPay">how much to pay</param>
+        /// <param name="force">if false, only buys if player has enought resources</param>
+        /// <param name="resourceToPayWith">what type of resource to use for paying</param>
+        /// <returns>true if successful, false if not enought resource and !force</returns>
+        public bool Pay(int priceToPay, bool force=false, GameResource resourceToPayWith=GameResource.Money)
         {
-            if (force || HasResource(price))
+            if (force || HasResource(priceToPay))
             {
-                RemoveFromStorageBoxes(price, resource);
+                RemoveFromStorageBoxes(priceToPay, resourceToPayWith);
 
-                resources[resource] -= price;
+                resources[resourceToPayWith] -= priceToPay;
 
                 UpdateCurrentResources(false);
 
-                Gamesystem.Instance.GamespaceCanvas.AddSpentResource(resource, -price);
+                Gamesystem.Instance.GamespaceCanvas.AddResourceInfoMessage(resourceToPayWith, -priceToPay);
                 return true;
             }
 
             return false;
-        }
-
-        public void OnDay()
-        {
-            foreach (var income in incomes)
-            {
-                AddResource(income.money, GameResource.Money, false, true);
-            }
-            UpdateCurrentResources(false);
         }
 
         public bool HasResource(int ammount, GameResource resource=GameResource.Money)
@@ -374,37 +375,129 @@ namespace Assets._ProjectGama.Scripts.Mono
             return false;
         }
 
-        public void AddResource(int money, GameResource resource=GameResource.Money, bool updateResources=true, bool addToStorageBoxes=false)
+        public void AddResource(int ammount, GameResource resourceToAdd=GameResource.Money, bool updateResources=true, bool addToStorageBoxes=false)
         {
-            var toAdd = money;
+            var toAdd = ammount;
             if (addToStorageBoxes)
             {
-                var notAdded = AddResourceToStorage(money, resource);
-                toAdd = money - notAdded;
+                var notAdded = AddResourceToStorage(ammount, resourceToAdd);
+                toAdd = ammount - notAdded;
             }
 
-            resources[resource] += toAdd;
+            resources[resourceToAdd] += toAdd;
             if (updateResources)
             {
                 UpdateCurrentResources(false);
-                Gamesystem.Instance.GamespaceCanvas.AddSpentResource(resource, toAdd);
+                Gamesystem.Instance.GamespaceCanvas.AddResourceInfoMessage(resourceToAdd, toAdd);
             }
         }
 
-        public void AddZombieCorpse(ZombieClass typ, ZombieCorpseDamage dmg, int count)
+        public void RemoveResource(int money, GameResource resource=GameResource.Money, bool updateResources=true, bool removeFromStorageBoxes=false)
         {
-            storedZombies[(typ, dmg)] += count;
+            resources[resource] -= money;
+
+            if (removeFromStorageBoxes)
+            {
+                RemoveFromStorageBoxes(money, resource);
+            }
+
+            if (updateResources)
+            {
+                UpdateCurrentResources(false);
+                Gamesystem.Instance.GamespaceCanvas.AddResourceInfoMessage(resource, -money);
+            }
+        }
+
+        public void AddZombieCorpse(ZombieClass zombieClass, ZombieCorpseDamage zombieCorpseDamageType, int count)
+        {
+            storedZombies[(zombieClass, zombieCorpseDamageType)] += count;
 
             UpdateCurrentResources(false);
         }
 
-        private void UpdateAutosellZombieCorpse(ZombieClass typ, ZombieCorpseDamage dmg)
+        public bool HasZombieCorpse(ZombieClass zombieClass, ZombieCorpseDamage zombieCorpseDamageType, int count)
         {
-            var autosellSettings = zombieCorpseMetadata[(typ, dmg)];
+            return storedZombies[(zombieClass, zombieCorpseDamageType)] >= count;
+        }
+
+        public void RemoveZombieCorpse(ZombieClass zombieClass, ZombieCorpseDamage zombieCorpseDamageType, int count)
+        {
+            storedZombies[(zombieClass, zombieCorpseDamageType)] -= count;
+
+            UpdateCurrentResources(false);
+        }
+
+        /// <summary>
+        /// either takes ammo from storage (if there is any ammo), or buys it for money
+        /// </summary>
+        /// <param name="ammoType">ammo type</param>
+        /// <param name="maxRounds">how many rounds to take (ideally)</param>
+        /// <param name="price">output - how much did it cost</param>
+        /// <returns></returns>
+        public int GetOrBuyAmmo(GameResource ammoType, int maxRounds, out int price)
+        {
+            var stocked = resources[ammoType];
+
+            if (stocked >= maxRounds)
+            {
+                RemoveResource(maxRounds, ammoType, false, true);
+                price = 0;
+                return maxRounds;
+            }
+            else if(resourceMetadata[ammoType].resourceAutobuy)
+            {
+                var toBuy = maxRounds - stocked;
+
+                var pricePerRound = resourceMetadata[ammoType].priceFor1;
+
+                price = toBuy * pricePerRound;
+
+                int roundsBought;
+
+                GameResource buyWith = GameResource.Money;
+
+                if (resources[buyWith] >= price)
+                {
+                    roundsBought = toBuy;
+                }
+                else
+                {
+                    roundsBought = resources[buyWith] / pricePerRound;
+                }
+
+                price = roundsBought * pricePerRound;
+                this.resources[buyWith] -= price;
+
+                RemoveFromStorageBoxes(price, buyWith);
+
+                Gamesystem.Instance.GamespaceCanvas.AddResourceInfoMessage(buyWith, -price);
+
+                return toBuy;
+            }
+
+            price = 0;
+            return 0;
+        }
+
+        /// <summary>
+        /// called when Daytime starts
+        /// </summary>
+        public void OnDay()
+        {
+            foreach (var income in incomes)
+            {
+                AddResource(income.money, GameResource.Money, false, true);
+            }
+            UpdateCurrentResources(false);
+        }
+
+        private void UpdateAutosellZombieCorpse(ZombieClass zombieClass, ZombieCorpseDamage zombieCorpseDamageType)
+        {
+            var autosellSettings = zombieCorpseMetadata[(zombieClass, zombieCorpseDamageType)];
 
             if (autosellSettings.autosell)
             {
-                var countStoredZombies = storedZombies[(typ, dmg)];
+                var countStoredZombies = storedZombies[(zombieClass, zombieCorpseDamageType)];
                 int toKeep = 0;
                 switch (autosellSettings.policy)
                 {
@@ -427,80 +520,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                 int toSell = countStoredZombies <= toKeep ? 0 : countStoredZombies - toKeep;
                 if (toSell > 0)
                 {
-                    OnSellZombie(typ, dmg, toSell);
+                    SellZombie(zombieClass, zombieCorpseDamageType, toSell);
                 }
             }
-        }
-
-        public bool HasZombieCorpse(ZombieClass typ, ZombieCorpseDamage dmg, int count)
-        {
-            return storedZombies[(typ, dmg)] >= count;
-        }
-
-        public void RemoveZombieCorpse(ZombieClass typ, ZombieCorpseDamage dmg, int count)
-        {
-            storedZombies[(typ, dmg)] -= count;
-
-            UpdateCurrentResources(false);
-        }
-
-        public void RemoveResource(int money, GameResource resource=GameResource.Money, bool updateResources=true, bool removeFromStorageBoxes=false)
-        {
-            resources[resource] -= money;
-
-            if (removeFromStorageBoxes)
-            {
-                RemoveFromStorageBoxes(money, resource);
-            }
-
-            if (updateResources)
-            {
-                UpdateCurrentResources(false);
-                Gamesystem.Instance.GamespaceCanvas.AddSpentResource(resource, -money);
-            }
-        }
-
-        public int GetOrBuyAmmo(GameResource ammo, int maxRounds, out int price, GameResource buyWith=GameResource.Money)
-        {
-            var stocked = resources[ammo];
-
-            if (stocked >= maxRounds)
-            {
-                RemoveResource(maxRounds, ammo, false, true);
-                price = 0;
-                return maxRounds;
-            }
-            else if(resourceMetadata[ammo].resourceAutobuy)
-            {
-                var toBuy = maxRounds - stocked;
-
-                var pricePerRound = resourceMetadata[ammo].priceFor1;
-
-                price = toBuy * pricePerRound;
-
-                int roundsBought;
-
-                if (resources[buyWith] >= price)
-                {
-                    roundsBought = toBuy;
-                }
-                else
-                {
-                    roundsBought = resources[buyWith] / pricePerRound;
-                }
-
-                price = roundsBought * pricePerRound;
-                this.resources[buyWith] -= price;
-
-                RemoveFromStorageBoxes(price, buyWith);
-
-                Gamesystem.Instance.GamespaceCanvas.AddSpentResource(buyWith, -price);
-
-                return toBuy;
-            }
-
-            price = 0;
-            return 0;
         }
 
         private void UpdateCurrentResources(bool updateRatios)
@@ -548,15 +570,6 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                     autosellStartTime = Time.time + 5f;
                 }
-               
-
-                /*int balance = 0;
-
-                balance += incomes.Select(i => i.money).Sum();
-                balance -= Gamesystem.Instance.GameobjectSelector.players.Select(p => p.dailyWage).Sum();
-
-                balanceText.text = $"{(balance > 0 ? "+" : "")}{Utils.FormatMoney(balance)}$/day";
-                zombieStatusText.text = $"Unknown zombie status";*/
 
                 yield return new WaitForSeconds(1f);
             }
@@ -614,7 +627,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 var price = ammount * GetBuyForMoneyRatio(resource.ToString());
                 if (HasResource(price, GameResource.Money))
                 {
-                    Buy(price, false, GameResource.Money);
+                    Pay(price, false, GameResource.Money);
 
                     AddResource(ammount, resource, true);
                 }
@@ -627,13 +640,13 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void RefreshTrapWorkers()
         {
-            if (freeWorkers.Any())
+            /*if (workersFreeToDoWork.Any())
             {
-                foreach (Worker freeWorker in freeWorkers)
+                foreach (Worker freeWorker in workersFreeToDoWork)
                 {
                     freeWorker.RefreshWork();
                 }
-            }
+            }*/
         }
 
         public void OnZombieStorageItemCollapse(GameObject zombieGameobject)
@@ -676,7 +689,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 openedZombieStorageItem = zombieGameobject;
             }
 
-            // TODO skryvat i horizontal picker kdyz neni autobusy oznacen
+            // TODO skryvat i horizontal picker kdyz neni autobuy oznacen
         }
     }
 }

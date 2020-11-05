@@ -17,11 +17,13 @@ using UnityEngine.EventSystems;
 using UnityEngine.Tilemaps;
 using UnityEngine.UI;
 using Button = UnityEngine.UI.Button;
+using Object = UnityEngine.Object;
 
 namespace Assets._ProjectGama.Scripts.Mono
 {
     /// <summary>
-    /// Handles building, destroying, purchasing things by player
+    /// Handles building, destroying, purchasing things by player.
+    /// This class is relatively complicated, you may wanna stay out of it 
     /// </summary>
     public class MapEditor : MonoBehaviour
     {
@@ -47,6 +49,13 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public BuildMenuCategory[] buildMenus;
 
+        public float buildNoZombiesAreaRadius = 5f;
+
+        public bool isChangingTrigger = false;
+        public Trap changingTriggerTrap;
+
+        public bool noCostMode;
+
         private BuildMenuCategory openedMenuCategory;
         private BuildMenuCategory activeBuildingCategory;
         private BuildMenuItem activeBuildingItem;
@@ -57,13 +66,6 @@ namespace Assets._ProjectGama.Scripts.Mono
         private Vector3 mouseClickFrom;
         private bool isDragging = false;
         private bool isDeleteDragging = false;
-
-        public float buildNoZombiesAreaRadius = 5f;
-
-        public bool isChangingTrigger = false;
-        public Trap changingTriggerTrap;
-
-        public bool noCostMode;
 
         private Dictionary<GameObject, Color> marked = new Dictionary<GameObject, Color>();
         private Vector3Int? markedTile;
@@ -191,7 +193,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     if (isDragging)
                     {
-                        var tiles = TilemapUtils.GetTilesInRect(tilemap, mouseClickFrom, mousePositionWorld, false);
+                        var tiles = TilemapUtils.GetTilePositionsInRect(tilemap, mouseClickFrom, mousePositionWorld, false);
 
                         tiles = tiles.Where(t => CanBuildTrapTrigger(t, Gamesystem.Instance.StructuresTilemap.WorldToCell(changingTriggerTrap.GetPosition()), changingTriggerTrap.maxTriggerDistanceFromTrap)).ToArray();
 
@@ -207,7 +209,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     if (isDragging)
                     {
-                        var tiles = TilemapUtils.GetTilesInRect(tilemap, mouseClickFrom, mousePositionWorld, false);
+                        var tiles = TilemapUtils.GetTilePositionsInRect(tilemap, mouseClickFrom, mousePositionWorld, false);
 
                         changingTriggerTrap.OnTrapTriggerUpdate(tiles, false);
                     }
@@ -222,7 +224,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     Vector3Int[] tiles = null;
                     UnmarkAll();
 
-                    tiles = TilemapUtils.GetTilesInRect(tilemap, mouseClickFrom, mousePositionWorld, false);
+                    tiles = TilemapUtils.GetTilePositionsInRect(tilemap, mouseClickFrom, mousePositionWorld, false);
 
                     tiles = tiles.Where(t => CanBuildTrapTrigger(t, Gamesystem.Instance.StructuresTilemap.WorldToCell(changingTriggerTrap.GetPosition()), changingTriggerTrap.maxTriggerDistanceFromTrap)).ToArray();
 
@@ -301,15 +303,15 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                         if (activeBuildingItem.tool == BuildTool.Line)
                         {
-                            tiles = TilemapUtils.GetTilesInLine(tilemap, mouseClickFrom, mousePositionWorld);
+                            tiles = TilemapUtils.GetTilePositionsInLine(tilemap, mouseClickFrom, mousePositionWorld);
                         }
                         else if (activeBuildingItem.tool == BuildTool.RectWalls)
                         {
-                            tiles = TilemapUtils.GetTilesInRect(tilemap, mouseClickFrom, mousePositionWorld, true);
+                            tiles = TilemapUtils.GetTilePositionsInRect(tilemap, mouseClickFrom, mousePositionWorld, true);
                         }
                         else if (activeBuildingItem.tool == BuildTool.Rect)
                         {
-                            tiles = TilemapUtils.GetTilesInRect(tilemap, mouseClickFrom, mousePositionWorld, false);
+                            tiles = TilemapUtils.GetTilePositionsInRect(tilemap, mouseClickFrom, mousePositionWorld, false);
                         }
 
                         foreach (var vector3Int in tiles)
@@ -354,15 +356,15 @@ namespace Assets._ProjectGama.Scripts.Mono
                             Vector3Int[] tiles = null;
                             if (activeBuildingItem.tool == BuildTool.Line)
                             {
-                                tiles = TilemapUtils.GetTilesInLine(tilemap, mouseClickFrom, mousePositionWorld);
+                                tiles = TilemapUtils.GetTilePositionsInLine(tilemap, mouseClickFrom, mousePositionWorld);
                             }
                             else if (activeBuildingItem.tool == BuildTool.RectWalls)
                             {
-                                tiles = TilemapUtils.GetTilesInRect(tilemap, mouseClickFrom, mousePositionWorld, true);
+                                tiles = TilemapUtils.GetTilePositionsInRect(tilemap, mouseClickFrom, mousePositionWorld, true);
                             }
                             else if (activeBuildingItem.tool == BuildTool.Rect)
                             {
-                                tiles = TilemapUtils.GetTilesInRect(tilemap, mouseClickFrom, mousePositionWorld, false);
+                                tiles = TilemapUtils.GetTilePositionsInRect(tilemap, mouseClickFrom, mousePositionWorld, false);
                             }
 
                             List<Bounds> boundsList = new List<Bounds>();
@@ -381,7 +383,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                 }
                             }
 
-                            var hoverSelected = Gamesystem.Instance.HoverSelectorManager.hoverSelected;
+                            var hoverSelected = Gamesystem.Instance.HoverSelectorManager.currentlyHoverSelectedEntity;
 
                             if (hoverSelected != null)
                             {
@@ -389,7 +391,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                 {
                                     hoverSelected.OnPlayerDestroy();
                                     hoverSelected.DeleteMe();
-                                    Gamesystem.Instance.HoverSelectorManager.hoverSelected = null;
+                                    Gamesystem.Instance.HoverSelectorManager.currentlyHoverSelectedEntity = null;
                                 }
                             }
 
@@ -458,15 +460,15 @@ namespace Assets._ProjectGama.Scripts.Mono
                                 Vector3Int[] tiles = null;
                                 if (activeBuildingItem.tool == BuildTool.Line)
                                 {
-                                    tiles = TilemapUtils.GetTilesInLine(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld);
+                                    tiles = TilemapUtils.GetTilePositionsInLine(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld);
                                 }
                                 else if (activeBuildingItem.tool == BuildTool.RectWalls)
                                 {
-                                    tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, true);
+                                    tiles = TilemapUtils.GetTilePositionsInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, true);
                                 }
                                 else if (activeBuildingItem.tool == BuildTool.Rect)
                                 {
-                                    tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, false);
+                                    tiles = TilemapUtils.GetTilePositionsInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, false);
                                 }
 
                                 if (isDeleteDragging)
@@ -519,15 +521,15 @@ namespace Assets._ProjectGama.Scripts.Mono
                                     Vector3Int[] tiles = null;
                                     if (activeBuildingItem.tool == BuildTool.Line)
                                     {
-                                        tiles = TilemapUtils.GetTilesInLine(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld);
+                                        tiles = TilemapUtils.GetTilePositionsInLine(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld);
                                     }
                                     else if (activeBuildingItem.tool == BuildTool.RectWalls)
                                     {
-                                        tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, true);
+                                        tiles = TilemapUtils.GetTilePositionsInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, true);
                                     }
                                     else if (activeBuildingItem.tool == BuildTool.Rect)
                                     {
-                                        tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, false);
+                                        tiles = TilemapUtils.GetTilePositionsInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, false);
                                     }
 
                                     var selectedPlaceholder = isDeleteDragging ? room.deletePlaceholder : room.placeholder;
@@ -565,15 +567,15 @@ namespace Assets._ProjectGama.Scripts.Mono
                                 Vector3Int[] tiles = null;
                                 if (activeBuildingItem.tool == BuildTool.Line)
                                 {
-                                    tiles = TilemapUtils.GetTilesInLine(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld);
+                                    tiles = TilemapUtils.GetTilePositionsInLine(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld);
                                 }
                                 else if (activeBuildingItem.tool == BuildTool.RectWalls)
                                 {
-                                    tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, true);
+                                    tiles = TilemapUtils.GetTilePositionsInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, true);
                                 }
                                 else if (activeBuildingItem.tool == BuildTool.Rect)
                                 {
-                                    tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, false);
+                                    tiles = TilemapUtils.GetTilePositionsInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, false);
                                 }
 
                                 if (isDeleteDragging)
@@ -615,15 +617,15 @@ namespace Assets._ProjectGama.Scripts.Mono
                                     Vector3Int[] tiles = null;
                                     if (activeBuildingItem.tool == BuildTool.Line)
                                     {
-                                        tiles = TilemapUtils.GetTilesInLine(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld);
+                                        tiles = TilemapUtils.GetTilePositionsInLine(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld);
                                     }
                                     else if (activeBuildingItem.tool == BuildTool.RectWalls)
                                     {
-                                        tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, true);
+                                        tiles = TilemapUtils.GetTilePositionsInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, true);
                                     }
                                     else if (activeBuildingItem.tool == BuildTool.Rect)
                                     {
-                                        tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, false);
+                                        tiles = TilemapUtils.GetTilePositionsInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, false);
                                     }
 
                                     var selectedPlaceholder = simpleTile.placeholder;
@@ -683,15 +685,15 @@ namespace Assets._ProjectGama.Scripts.Mono
                                 Vector3Int[] tiles = null;
                                 if (activeBuildingItem.tool == BuildTool.Line)
                                 {
-                                    tiles = TilemapUtils.GetTilesInLine(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld);
+                                    tiles = TilemapUtils.GetTilePositionsInLine(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld);
                                 }
                                 else if (activeBuildingItem.tool == BuildTool.RectWalls)
                                 {
-                                    tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, true);
+                                    tiles = TilemapUtils.GetTilePositionsInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, true);
                                 }
                                 else if (activeBuildingItem.tool == BuildTool.Rect)
                                 {
-                                    tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, false);
+                                    tiles = TilemapUtils.GetTilePositionsInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, false);
                                 }
 
                                 Dictionary<GameResource, ItemCost> costs = new Dictionary<GameResource, ItemCost>();
@@ -766,15 +768,15 @@ namespace Assets._ProjectGama.Scripts.Mono
                                     Vector3Int[] tiles = null;
                                     if (activeBuildingItem.tool == BuildTool.Line)
                                     {
-                                        tiles = TilemapUtils.GetTilesInLine(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld);
+                                        tiles = TilemapUtils.GetTilePositionsInLine(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld);
                                     }
                                     else if (activeBuildingItem.tool == BuildTool.RectWalls)
                                     {
-                                        tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, true);
+                                        tiles = TilemapUtils.GetTilePositionsInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, true);
                                     }
                                     else if (activeBuildingItem.tool == BuildTool.Rect)
                                     {
-                                        tiles = TilemapUtils.GetTilesInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, false);
+                                        tiles = TilemapUtils.GetTilePositionsInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, false);
                                     }
 
                                     CreateAndUpdatePlaceholders(buildingTile.prefab, tiles, Gamesystem.Instance.StructuresTilemap);
@@ -910,7 +912,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public bool CanBuildRoomAt(RoomDefineEntity room, Vector3Int tile)
         {
-            var r = Gamesystem.Instance.GetRoomAtTile(tile);
+            var r = GetRoomAtTile(tile);
 
             if (r == null) return true;
 
@@ -924,7 +926,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public bool GetIfNoRoomAt(Vector3Int tile)
         {
-            return Gamesystem.Instance.GetRoomAtTile(tile) == null;
+            return GetRoomAtTile(tile) == null;
         }
 
         public GameObject CreateNewRoom(RoomType roomType, Vector3Int[] tiles)
@@ -963,7 +965,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             room.RegisterRoom();
             room.UpdateRoomCenter();
 
-            Gamesystem.Instance.AssignRoomEntityId(room, null);
+            AssignRoomEntityId(room, null);
 
             return roomGo;
         }
@@ -1145,7 +1147,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private void UnsetRoomAtTiles(BuildMenuItem buildMenuItem, Vector3Int[] tiles)
         {
-            var existingRooms = tiles.Select(t => Gamesystem.Instance.GetRoomAtTile(t)).Where(r => r != null).Distinct().ToList();
+            var existingRooms = tiles.Select(t => GetRoomAtTile(t)).Where(r => r != null).Distinct().ToList();
 
             foreach (Room existingRoom in existingRooms)
             {
@@ -1182,9 +1184,9 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             // zjistit jestli vytvarim novou room nebo jestli extenduju jednu ze stavajicich
 
-            var borderTiles = TilemapUtils.GetRectangleNextToBorderTiles(tiles);
+            var borderTiles = TilemapUtils.GetRectangleNextToBorderTilePositions(tiles);
 
-            var possibleExistingRooms = tiles.Union(borderTiles).Select(t => Gamesystem.Instance.GetRoomAtTile(t)).Where(r => r != null).Distinct().ToList();
+            var possibleExistingRooms = tiles.Union(borderTiles).Select(t => GetRoomAtTile(t)).Where(r => r != null).Distinct().ToList();
 
             // mistnosti ktere se spoji do novhn
             var existingRoomsExtendingNewRoom = possibleExistingRooms.Where(r => r.GetRoomType() == buildingRoom.roomType);
@@ -1197,8 +1199,57 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
             else
             {
-                Gamesystem.Instance.MergeRoomsOfSameType(existingRoomsExtendingNewRoom.ToList(), tiles.ToList());
+                MergeRoomsOfSameType(existingRoomsExtendingNewRoom.ToList(), tiles.ToList());
             }
+        }
+
+        public Room GetRoomAtTile(Vector3Int tile)
+        {
+            return Gamesystem.Instance.GridInformation.GetPositionProperty(tile, "Room", (Object) null) as Room;
+        }
+
+        public void ClaimRoomTiles(Room room, Vector3Int[] tiles)
+        {
+            foreach (Vector3Int tile in tiles)
+            {
+                Gamesystem.Instance.GridInformation.SetPositionProperty(tile, "Room", (Object) room);
+                Gamesystem.Instance.CustomFloorsTilemap.SetTile(tile, Gamesystem.Instance.defaultRoomFloorTile);
+            }
+
+            Gamesystem.Instance.GameobjectHolder.rooms.Add(room);
+        }
+
+        public void AssignRoomEntityId(Room room, long? entityId)
+        {
+            if (entityId.HasValue)
+            {
+                room.SetEntityId(entityId.Value);
+            }
+            else
+            {
+                room.SetEntityId(Gamesystem.GetNextEntityId());
+            }
+        }
+
+        //TODO move to room utils
+        public void MergeRoomsOfSameType(List<Room> room, List<Vector3Int> newTiles)
+        {
+            var toKeepRoom = room.First();
+
+            foreach (Room toRemote in room.Skip(1))
+            {
+                toRemote.UnregisterRoom();
+                toKeepRoom.Extend(toRemote.tiles);
+            }
+
+            if (newTiles != null)
+            {
+                toKeepRoom.Extend(newTiles);
+            }
+
+            toKeepRoom.RegisterRoom();
+
+            toKeepRoom.UpdateRoomCenter();
         }
 
         private void CloseActiveMenu(bool stopBuildingCompletely)
@@ -1436,7 +1487,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             foreach (ItemCost cost in item.priceItems)
             {
-                Gamesystem.Instance.Status.Buy(cost.ammount, false, cost.resource);
+                Gamesystem.Instance.Status.Pay(cost.ammount, false, cost.resource);
             }
         }
 
@@ -1444,7 +1495,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             if (noCostMode) return;
 
-            Gamesystem.Instance.Status.Buy(price, false, resource);
+            Gamesystem.Instance.Status.Pay(price, false, resource);
         }
 
         public Dictionary<GameObject, float> buildMenuHovered = new Dictionary<GameObject, float>();

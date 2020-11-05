@@ -712,12 +712,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             return tilemap.WorldToCell(this.GetPosition());
         }
 
-        public void SetSavedEntityId(long entityId)
+        public void SetEntityId(long entityId)
         {
             this.entityId = entityId;
         }
 
-        public virtual long GetSavedEntityId()
+        public virtual long GetEntityId()
         {
             return entityId;
         }

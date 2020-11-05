@@ -159,7 +159,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [HideInInspector]public ZombieTraversalProvider ZombieTraversalProvider;
         [HideInInspector]public SoldierTraversalProvider SoldierTraversalProvider;
 
-        private Dictionary<Vector3Int, BlockedPath> pathBlockedPrefabs = new Dictionary<Vector3Int, BlockedPath>();
+        private Dictionary<Vector3Int, BlockedPath> blockedPaths = new Dictionary<Vector3Int, BlockedPath>();
 
         private GameObject[] allPrefabs;
         private bool initialEntitiesRegistered = false;
@@ -231,19 +231,19 @@ namespace Assets._ProjectGama.Scripts.Mono
             if (!initialEntitiesRegistered)
             {
                 foreach (var entity in GameobjectHolder.players)
-                    RegisterObject(entity.gameObject, null, null);
+                    RegisterObject(entity.gameObject, null);
 
                 foreach (var entity in GameobjectHolder.zombies)
-                    RegisterObject(entity.gameObject, null, null);
+                    RegisterObject(entity.gameObject, null);
 
                 foreach (var entity in GameobjectHolder.genericObjects.SelectMany(s => s.Value))
-                    RegisterObject(entity.gameObject, null, null);
+                    RegisterObject(entity.gameObject, null);
 
                 foreach (var entity in GameobjectHolder.traps)
-                    RegisterObject(entity.gameObject, null, null);
+                    RegisterObject(entity.gameObject, null);
 
                 foreach (var entity in GameobjectHolder.structures.SelectMany(s => s.Value))
-                    RegisterObject(entity.gameObject, null, null);
+                    RegisterObject(entity.gameObject, null);
 
                 initialEntitiesRegistered = true;
             }
@@ -268,6 +268,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             return tilesById.First(t => t.Value == tile).Key;
         }
 
+        /// <summary>
+        /// returns true if mouse is currently over any UI elements
+        /// </summary>
         public bool MouseOverUi()
         {
             if (ContextMenuManager.menuShown)
@@ -291,6 +294,213 @@ namespace Assets._ProjectGama.Scripts.Mono
             return false;
         }
 
+        private static long lastEntityId = 0;
+        public static long GetNextEntityId()
+        {
+            Interlocked.Increment(ref lastEntityId);
+            return lastEntityId;
+        }
+
+        /// <summary>
+        /// spawn and register object by cloning a prefab
+        /// </summary>
+        /// <param name="prefab">prefab to clone</param>
+        /// <param name="position">position where to spawn the new prefab clone</param>
+        /// <param name="rotation">rotation new object should have</param>
+        /// <param name="register">register reference to the new object. Should be true for most objects.</param>
+        /// <param name="entityId">give a specific entity ID to the new object. Used when restoring game from a saved file.</param>
+        /// <returns></returns>
+        public static GameObject CreateObject(GameObject prefab, Vector3 position, Quaternion rotation, bool register, long? entityId=null)
+        {
+            var go = Instantiate(prefab, position, rotation);
+
+            if (register)
+            {
+                RegisterObject(go, entityId);
+            }
+
+            return go;
+        }
+
+        /// <summary>
+        /// spawn and register object by cloning a prefab
+        /// </summary>
+        /// <param name="prefab">prefab to clone</param>
+        /// <param name="position">position where to spawn the new prefab clone</param>
+        /// <param name="register">register reference to the new object. Should be true for most objects.</param>
+        /// <param name="entityId">give a specific entity ID to the new object. Used when restoring game from a saved file.</param>
+        /// <returns></returns>
+        public static GameObject CreateObject(GameObject prefab, Vector3 position, bool register, long? entityId=null)
+        {
+            var go = Instantiate(prefab, position, Quaternion.identity);
+
+            if (register)
+            {
+                RegisterObject(go, entityId);
+            }
+
+            return go;
+        }
+
+        /// <summary>
+        /// spawn and register object by cloning a prefab
+        /// </summary>
+        /// <param name="prefab">prefab to clone</param>
+        /// <param name="register">register reference to the new object. Should be true for most objects.</param>
+        /// <param name="entityId">give a specific entity ID to the new object. Used when restoring game from a saved file.</param>
+        /// <returns></returns>
+        public static GameObject CreateObject(GameObject prefab, bool register, long? entityId=null)
+        {
+            var go = Instantiate(prefab);
+
+            if (register)
+            {
+                RegisterObject(go, entityId);
+            }
+
+            return go;
+        }
+
+        /// <summary>
+        /// register reference to a GameObject.
+        /// </summary>
+        private static void RegisterObject(GameObject go, long? entityId)
+        {
+            var entity = go.GetEntity();
+            if (entity != null)
+            {
+                if (entity.CanRegisterObject())
+                {
+                    if (entityId.HasValue)
+                    {
+                        entity.SetEntityId(entityId.Value);
+                    }
+                    else
+                    {
+                        entity.SetEntityId(GetNextEntityId());
+                    }
+
+                    if (lastEntityId < entity.GetEntityId())
+                    {
+                        lastEntityId = entity.GetEntityId();
+                    }
+
+                    Instance.GameobjectHolder.references.Add(entity.GetEntityId(), entity);
+                }
+            }
+        }
+
+        /// <summary>
+        /// returns entity by entity ID (if the entity was registered)
+        /// </summary>
+        public Entity GetEntityById(long entityId)
+        {
+            var retValue = GameobjectHolder.references[entityId];
+            if (retValue == null)
+            {
+                return null;
+            }
+
+            return retValue;
+        }
+
+        /// <summary>
+        /// counts dead bodies from a list of colliders
+        /// </summary>
+        /// <param name="objects">list of objects to count dead bodies from</param>
+        /// <param name="onlyUncarriedBodies">if true, only dead bodies that are not currently carried by someone</param>
+        /// <param name="blockedPath">if this is not null, only dead bodies belonging to this blocked path are counted</param>
+        /// <returns></returns>
+        public List<Character> CountDeadBodies(Collider2D[] objects, bool onlyUncarriedBodies, BlockedPath blockedPath)
+        {
+            List<Character> dead = new List<Character>();
+            foreach (var o in objects)
+            {
+                var entity = o.gameObject.GetEntity();
+
+                if (entity != null && entity is Character character)
+                {
+                    if (!character.isAlive && (!onlyUncarriedBodies || character.carriedBy == null) && (blockedPath == null || character.blockedPathLinkedWithEntityId == 0 || character.blockedPathLinkedWithEntityId == blockedPath.GetEntityId()))
+                    {
+                        dead.Add(character);
+                    }
+                }
+            }
+
+            return dead;
+        }
+
+        /// <summary>
+        /// checks if there are enought dead bodies near a position to create a BlockedPath object. 
+        /// BlockedPath either applies slow down to nearby objects, or blocks pathfinding completely.
+        /// BlockedPath also applies penalty to Pathfinding nodes visible only to smart entities (workers, soldiers), so they can avoid positions with BlockedPath. 
+        /// </summary>
+        /// <param name="position"></param>
+        public void RecalculateBlockedPathAtPosition(Vector3 position)
+        {
+            var cellPos = StructuresTilemap.WorldToCell(position);
+            var tilePos = StructuresTilemap.CellToWorld(cellPos);
+
+            Collider2D[] objectsAtTile = Utils.GetObjectsAtSquare(tilePos, 1f, 1f);
+
+            var existingPathblock = GetPathBlockFromObjects(objectsAtTile);
+            var deadBodies = CountDeadBodies(objectsAtTile, true, existingPathblock);
+
+            if (deadBodies.Any())
+            {
+                if (existingPathblock == null)
+                {
+                    var go = CreateObject(blockedPathPrefab, new Vector3(tilePos.x + .5f, tilePos.y + .5f), Quaternion.identity, true);
+                    ((BlockedPath)go.GetEntity()).SetCorpses(deadBodies);
+                    blockedPaths.Add(cellPos, (BlockedPath) go.GetEntity());
+                }
+                else
+                {
+                    existingPathblock.SetCorpses(deadBodies);
+                }
+            }
+            else
+            {
+                if (existingPathblock != null)
+                {
+                    existingPathblock.DeleteMe();
+                    blockedPaths.Remove(cellPos);
+                }
+            }
+        }
+
+        public void RemoveAllBlockedPaths()
+        {
+            foreach (var pair in blockedPaths)
+            {
+                if(pair.Value != null)
+                {
+                    pair.Value.DeleteMe();
+                }
+            }
+
+            blockedPaths.Clear();
+        }
+
+        private BlockedPath GetPathBlockFromObjects(Collider2D[] objects)
+        {
+            foreach (var o in objects)
+            {
+                var entity = o.gameObject.GetEntity();
+
+                if (entity is BlockedPath path)
+                {
+                    return path;
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// game action from the quick UI dropdown in the top right corner
+        /// </summary>
+        /// <param name="index">dropdown choice selected</param>
         public void GameAction(int index)
         {
             switch (index)
@@ -323,6 +533,11 @@ namespace Assets._ProjectGama.Scripts.Mono
             gameactionDropdown.value = 0;
         }
 
+        public void OnWaveChange(string s)
+        {
+            currentScenario.OnCommand(s);
+        }
+
         private System.Action callOnSceneLoaded;
         public void ResetScene(System.Action callOnSceneLoaded)
         {
@@ -338,220 +553,6 @@ namespace Assets._ProjectGama.Scripts.Mono
                 this.callOnSceneLoaded();
                 this.callOnSceneLoaded = null;
             }
-        }
-
-        private static long lastEntityId = 0;
-        public static long GetNextEntityId()
-        {
-            Interlocked.Increment(ref lastEntityId);
-            return lastEntityId;
-        }
-
-        public static GameObject CreateObject(GameObject prefab, Vector3 position, Quaternion rotation, bool register, long? entityId=null)
-        {
-            var go = Instantiate(prefab, position, rotation);
-
-            if (register)
-            {
-                RegisterObject(go, prefab, entityId);
-            }
-
-            return go;
-        }
-
-        public static GameObject CreateObject(GameObject prefab, Vector3 position, bool register, long? entityId=null)
-        {
-            var go = Instantiate(prefab, position, Quaternion.identity);
-
-            if (register)
-            {
-                RegisterObject(go, prefab, entityId);
-            }
-
-            return go;
-        }
-
-        public static GameObject CreateObject(GameObject prefab, bool register, long? entityId=null)
-        {
-            var go = Instantiate(prefab);
-
-            if (register)
-            {
-                RegisterObject(go, prefab, entityId);
-            }
-
-            return go;
-        }
-
-        private static void RegisterObject(GameObject go, GameObject prefab, long? entityId)
-        {
-            var entity = go.GetEntity();
-            if (entity != null)
-            {
-                if (entity.CanRegisterObject())
-                {
-                    if (entityId.HasValue)
-                    {
-                        entity.SetSavedEntityId(entityId.Value);
-                    }
-                    else
-                    {
-                        entity.SetSavedEntityId(GetNextEntityId());
-                    }
-
-                    if (lastEntityId < entity.GetSavedEntityId())
-                    {
-                        lastEntityId = entity.GetSavedEntityId();
-                    }
-
-                    Instance.GameobjectHolder.references.Add(entity.GetSavedEntityId(), entity);
-                }
-            }
-        }
-
-        public Entity GetEntityById(long entityId)
-        {
-            var retValue = GameobjectHolder.references[entityId];
-            if (retValue == null)
-            {
-                return null;
-            }
-
-            return retValue;
-        }
-
-        public Room GetRoomAtTile(Vector3Int tile)
-        {
-            return GridInformation.GetPositionProperty(tile, "Room", (Object) null) as Room;
-        }
-
-        public void ClaimRoomTiles(Room room, Vector3Int[] tiles)
-        {
-            foreach (Vector3Int tile in tiles)
-            {
-                GridInformation.SetPositionProperty(tile, "Room", (Object) room);
-                CustomFloorsTilemap.SetTile(tile, defaultRoomFloorTile);
-            }
-
-            GameobjectHolder.rooms.Add(room);
-        }
-
-        public void AssignRoomEntityId(Room room, long? entityId)
-        {
-            if (entityId.HasValue)
-            {
-                room.SetEntityId(entityId.Value);
-            }
-            else
-            {
-                room.SetEntityId(GetNextEntityId());
-            }
-        }
-
-        //TODO move to room utils
-        public void MergeRoomsOfSameType(List<Room> room, List<Vector3Int> newTiles)
-        {
-            var toKeepRoom = room.First();
-
-            foreach (Room toRemote in room.Skip(1))
-            {
-                toRemote.UnregisterRoom();
-                toKeepRoom.Extend(toRemote.tiles);
-            }
-
-            if (newTiles != null)
-            {
-                toKeepRoom.Extend(newTiles);
-            }
-
-            toKeepRoom.RegisterRoom();
-
-            toKeepRoom.UpdateRoomCenter();
-        }
-
-        public BlockedPath GetPathBlock(Collider2D[] objects)
-        {
-            foreach (var o in objects)
-            {
-                var entity = o.gameObject.GetEntity();
-
-                if (entity is BlockedPath path)
-                {
-                    return path;
-                }
-            }
-
-            return null;
-        }
-
-        public List<Character> CountDeadBodies(Collider2D[] objects, bool uncarried, BlockedPath path)
-        {
-            List<Character> dead = new List<Character>();
-            foreach (var o in objects)
-            {
-                var entity = o.gameObject.GetEntity();
-
-                if (entity != null && entity is Character character)
-                {
-                    if (!character.isAlive && (!uncarried || character.carriedBy == null) && (path == null || character.blockedPathLinkedWithEntityId == 0 || character.blockedPathLinkedWithEntityId == path.GetSavedEntityId()))
-                    {
-                        dead.Add(character);
-                    }
-                }
-            }
-
-            return dead;
-        }
-
-        public void RefreshDeadBodyPile(Vector3 position)
-        {
-            var cellPos = StructuresTilemap.WorldToCell(position);
-            var tilePos = StructuresTilemap.CellToWorld(cellPos);
-
-            Collider2D[] objectsAtTile = Utils.GetObjectsAtSquare(tilePos, 1f, 1f);
-
-            var existingPathblock = GetPathBlock(objectsAtTile);
-            var deadBodies = CountDeadBodies(objectsAtTile, true, existingPathblock);
-
-            if (deadBodies.Any())
-            {
-                if (existingPathblock == null)
-                {
-                    var go = CreateObject(blockedPathPrefab, new Vector3(tilePos.x + .5f, tilePos.y + .5f), Quaternion.identity, true);
-                    ((BlockedPath)go.GetEntity()).SetCorpses(deadBodies);
-                    pathBlockedPrefabs.Add(cellPos, (BlockedPath) go.GetEntity());
-                }
-                else
-                {
-                    existingPathblock.SetCorpses(deadBodies);
-                }
-            }
-            else
-            {
-                if (existingPathblock != null)
-                {
-                    existingPathblock.DeleteMe();
-                    pathBlockedPrefabs.Remove(cellPos);
-                }
-            }
-        }
-
-        public void RemovePathfindingDeadBodyMarks()
-        {
-            foreach (var pair in pathBlockedPrefabs)
-            {
-                if(pair.Value != null)
-                {
-                    pair.Value.DeleteMe();
-                }
-            }
-
-            pathBlockedPrefabs.Clear();
-        }
-
-        public void OnWaveChange(string s)
-        {
-            currentScenario.OnCommand(s);
         }
     }
 }

@@ -220,11 +220,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (attackTarget != null)
             {
-                attackTargetId = attackTarget.GetSavedEntityId();
+                attackTargetId = attackTarget.GetEntityId();
             }
 
             AggressionPointsSave.Clear();
-            AggressionPointsSave.AddRange(AggressionPoints.Where(kp => kp.Key != null).Select(kp => new KeyValuePair<long, int>(kp.Key.GetSavedEntityId(), kp.Value)).ToList());
+            AggressionPointsSave.AddRange(AggressionPoints.Where(kp => kp.Key != null).Select(kp => new KeyValuePair<long, int>(kp.Key.GetEntityId(), kp.Value)).ToList());
         }
 
         public override void RestoreReferences()
@@ -462,7 +462,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                     if (this is Zombie && IsClaimingPath())
                     {
-                        p.claimedObject = this.GetSavedEntityId();
+                        p.claimedObject = this.GetEntityId();
                         p.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
                     }
                     else
@@ -949,7 +949,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             foreach (var node in p.path)
             {
-                ((GridNode)node).AddClaimed(this.GetSavedEntityId(), PathfindingConstants.PenaltyPerClaimedNode);
+                ((GridNode)node).AddClaimed(this.GetEntityId(), PathfindingConstants.PenaltyPerClaimedNode);
                 claimed.Add(node);
             }
         }
@@ -958,7 +958,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             foreach (var node in claimed)
             {
-                ((GridNode)node).RemoveClaimed(this.GetSavedEntityId(), PathfindingConstants.PenaltyPerClaimedNode);
+                ((GridNode)node).RemoveClaimed(this.GetEntityId(), PathfindingConstants.PenaltyPerClaimedNode);
             }
             claimed.Clear();
         }
@@ -988,7 +988,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             foreach (ItemCost cost in upgrade.GetResourceCost())
             {
-                Gamesystem.Instance.Status.Buy(cost.ammount, false, cost.resource);
+                Gamesystem.Instance.Status.Pay(cost.ammount, false, cost.resource);
             }
 
             upgrades.Add(upgrade.Clone());
@@ -1044,7 +1044,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             gridNode.AddDeadBody(GetSavedEntityId());*/
 
             //Gamesystem.Instance.RegisterDeadBody(gridNode, node.position, prevCount, gridNode.deadBodyCount, true);
-            Gamesystem.Instance.RefreshDeadBodyPile(GetPosition());
+            Gamesystem.Instance.RecalculateBlockedPathAtPosition(GetPosition());
         }
 
         public virtual void UnregisterDeadBody()
@@ -1059,7 +1059,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             gridNode.RemoveDeadBody(GetSavedEntityId());*/
 
             //Gamesystem.Instance.RegisterDeadBody(gridNode, node.position, prevCount, gridNode.deadBodyCount, false);
-            Gamesystem.Instance.RefreshDeadBodyPile(GetPosition());
+            Gamesystem.Instance.RecalculateBlockedPathAtPosition(GetPosition());
         }
 
         public override Seeker GetSeeker()

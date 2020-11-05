@@ -161,7 +161,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
         {
             if (targetAmmobox != null)
             {
-                targetAmmoboxId = targetAmmobox.GetSavedEntityId();
+                targetAmmoboxId = targetAmmobox.GetEntityId();
             }
         }
 
