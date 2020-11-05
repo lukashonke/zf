@@ -36,7 +36,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
             foreach (var resource in resourcesToPickup)
             {
-                resource.markedCarriedById = character.GetSavedEntityId();
+                resource.markedCarriedById = character.GetEntityId();
             }
         }
 
@@ -49,7 +49,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             {
                 if (worker.carrying.Count < worker.maximumCarry)
                 {
-                    target.markedCarriedById = worker.GetSavedEntityId();
+                    target.markedCarriedById = worker.GetEntityId();
                     resourcesToPickup.Add(target);
                     return true;
                 }
@@ -118,7 +118,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             foreach (Resource resource in resourcesToPickup.ToArray())
             {
                 // resource already carried or targeted by someone else
-                if (resource.markedCarriedById != character.GetSavedEntityId() || resource.carriedById != character.GetSavedEntityId())
+                if (resource.markedCarriedById != character.GetEntityId() || resource.carriedById != character.GetEntityId())
                 {
                     resourcesToPickup.Remove(resource);
                 }

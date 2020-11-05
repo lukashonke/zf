@@ -33,7 +33,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
 
             //storageBoxesToMove.OrderBy(b => Utils.Dist(worker.GetPosition(), b.GetPosition())).ToList();
 
-            yield return Utils.ClosestPath(worker, worker.GetPosition(), storageBoxesToMove.Select(dz => dz.GetPosition()).ToArray(), (index) =>
+            yield return Utils.FindTargetWithShortestPath(worker, worker.GetPosition(), storageBoxesToMove.Select(dz => dz.GetPosition()).ToArray(), (index) =>
             {
                 if (index > -1)
                 {
@@ -66,7 +66,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
 
             var targets = deadZombiesFiltered.Select(dz => dz.zomb.GetPosition()).ToArray();
 
-            yield return Utils.ClosestPath(worker, fromPosition, targets, (index) =>
+            yield return Utils.FindTargetWithShortestPath(worker, fromPosition, targets, (index) =>
             {
                 if (index > -1)
                 {

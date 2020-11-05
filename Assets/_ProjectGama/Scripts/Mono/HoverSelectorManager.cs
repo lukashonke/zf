@@ -14,10 +14,11 @@ namespace Assets._ProjectGama.Scripts.Mono
     /// </summary>
     public class HoverSelectorManager : MonoBehaviour
     {
-        public Entity hoverSelected;
+        public Entity currentlyHoverSelectedEntity;
 
-        private bool panelShown = false;
-        private Entity panelShownForEntity = null;
+
+        private bool unitInfoPanelShown = false;
+        private Entity unitInfoPanelShownForEntity = null;
 
         public GameObject unitInfoPanelTemplate;
         public TextMeshProUGUI unitInfoPanelTitle;
@@ -30,7 +31,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         }
 
         /// <summary>
-        /// runs coroutine which updates mouse hovering over entities
+        /// runs coroutine which updates mouse hovering over entities.
+        /// for every mouse hovered entity, calls Entity.OnHoverSelected(true | false)
         /// </summary>
         private IEnumerator HoverSelector()
         {
@@ -54,23 +56,23 @@ namespace Assets._ProjectGama.Scripts.Mono
                         }
                     }
 
-                    if (hoverSelected != entity)
+                    if (currentlyHoverSelectedEntity != entity)
                     {
-                        if (hoverSelected != null)
+                        if (currentlyHoverSelectedEntity != null)
                         {
-                            hoverSelected.OnHoverSelected(false);
+                            currentlyHoverSelectedEntity.OnHoverSelected(false);
                         }
 
-                        this.hoverSelected = entity;
-                        hoverSelected?.OnHoverSelected(true);
+                        this.currentlyHoverSelectedEntity = entity;
+                        currentlyHoverSelectedEntity?.OnHoverSelected(true);
                     }
                 }
                 else
                 {
-                    if (hoverSelected != null)
+                    if (currentlyHoverSelectedEntity != null)
                     {
-                        hoverSelected.OnHoverSelected(false);
-                        this.hoverSelected = null;
+                        currentlyHoverSelectedEntity.OnHoverSelected(false);
+                        this.currentlyHoverSelectedEntity = null;
                     }
                 }
 
@@ -82,13 +84,13 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         /// <summary>
         /// TODO very likely this does the same thing as HoverSelector
-        /// only calls different methods and triggers displaying info UI near the entity
+        /// this method calls method DisplayInfoPanel and HideInfoPanel on mouse hovered objects
         /// </summary>
         public IEnumerator ObjectSelector()
         {
             while (true)
             { 
-                if (!panelShown)
+                if (!unitInfoPanelShown)
                 {
                     yield return new WaitForSeconds(0.5f);
                 }
@@ -126,9 +128,13 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
+        /// <summary>
+        /// shows some text UI panel near the Entity with quick info about the Entity.
+        /// there can be only one panel at a time.
+        /// </summary>
         private void DisplayInfoPanel(Entity entity)
         {
-            if (panelShownForEntity != entity && panelShown)
+            if (unitInfoPanelShownForEntity != entity && unitInfoPanelShown)
             {
                 HideInfoPanel();
             }
@@ -143,22 +149,25 @@ namespace Assets._ProjectGama.Scripts.Mono
             unitInfoPanelTitle.text = title;
             unitInfoPanelText.text = description;
 
-            if (panelShownForEntity != entity)
+            if (unitInfoPanelShownForEntity != entity)
             {
                 unitInfoPanelTemplate.SetActive(true);
                 //unitInfoPanelTemplate.GetComponent<RectTransform>().position = Input.mousePosition;
             }
             unitInfoPanelTemplate.GetComponent<RectTransform>().position = Camera.main.WorldToScreenPoint(entity.GetPosition() + new Vector3(0, entity.transform.localScale.y / 2f, 0));
 
-            panelShownForEntity = entity;
-            panelShown = true;
+            unitInfoPanelShownForEntity = entity;
+            unitInfoPanelShown = true;
         }
 
+        /// <summary>
+        /// hides panel shown by DisplayInfoPanel()
+        /// </summary>
         private void HideInfoPanel()
         {
             unitInfoPanelTemplate.SetActive(false);
-            panelShown = false;
-            panelShownForEntity = null;
+            unitInfoPanelShown = false;
+            unitInfoPanelShownForEntity = null;
         }
     }
 }

@@ -80,7 +80,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                     }
 
                     targetDeadZombies.Add(target);
-                    target.markedCarriedById = worker.GetSavedEntityId();
+                    target.markedCarriedById = worker.GetEntityId();
                     return true;
                 }
             }
@@ -147,7 +147,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             foreach (Zombie zombie in targetDeadZombies.ToArray())
             {
                 // resource already carried or targeted by someone else
-                if (zombie.markedCarriedById != character.GetSavedEntityId() || (zombie.carriedBy != null && zombie.carriedById != character.GetSavedEntityId()))
+                if (zombie.markedCarriedById != character.GetEntityId() || (zombie.carriedBy != null && zombie.carriedById != character.GetEntityId()))
                 {
                     targetDeadZombies.Remove(zombie);
                 }
@@ -210,7 +210,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             var position = worker.GetPosition();
 
             var potentialTargets = targetDeadZombies
-                .Where(z => !z.isAlive && z.carriedBy == null && (z.markedCarriedById == null || z.markedCarriedById == worker.GetSavedEntityId()) && !z.isInZombieStorage)
+                .Where(z => !z.isAlive && z.carriedBy == null && (z.markedCarriedById == null || z.markedCarriedById == worker.GetEntityId()) && !z.isInZombieStorage)
                 .Select(ab => new { s = ab, pos = ab.GetPosition()}).ToList();
 
             var mp = MultiTargetPath.Construct(position, potentialTargets.Select(pt => pt.pos).ToArray(), null, null);
@@ -255,7 +255,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
             findingZombies = true;
 
-            worker.StartCoroutine(Utils.ClosestPath(worker, fromPosition, targets, (index) =>
+            worker.StartCoroutine(Utils.FindTargetWithShortestPath(worker, fromPosition, targets, (index) =>
             {
                 findingZombies = false;
 
@@ -265,7 +265,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
                     if (mark && foundZombie != null && !foundZombie.isAlive && foundZombie.carriedBy == null && foundZombie.markedCarriedById == null && !foundZombie.isInZombieStorage)
                     {
-                        foundZombie.markedCarriedById = worker.GetSavedEntityId();
+                        foundZombie.markedCarriedById = worker.GetEntityId();
 
                         targetDeadZombies.Add(foundZombie);
                     }

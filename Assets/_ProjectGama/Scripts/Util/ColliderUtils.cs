@@ -7,7 +7,7 @@ using Paths = System.Collections.Generic.List<System.Collections.Generic.List<As
 
 namespace Assets._ProjectGama.Scripts.Util
 {
-    // copied from internet
+    // LH: copied from internet
     public static class ColliderUtils
     {
         //this function takes a list of polygons as a parameter, this list of polygons represent all the polygons that constitute collision in your level.

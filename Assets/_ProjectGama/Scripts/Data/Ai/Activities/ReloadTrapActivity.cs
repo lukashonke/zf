@@ -301,7 +301,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
         {
             if (assignedTraps != null)
             {
-                assignedTrapIds = assignedTraps.Select(t => t.GetSavedEntityId()).ToList();
+                assignedTrapIds = assignedTraps.Select(t => t.GetEntityId()).ToList();
             }
         }
 

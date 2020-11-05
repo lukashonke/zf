@@ -24,9 +24,12 @@ namespace Assets._ProjectGama.Scripts.Util
             return null;
         }
 
+        /// <summary>
+        /// get nearest room of a certain type from a specified position
+        /// </summary>
         public static Room GetNearestRoom(RoomType roomType, Vector3 pos)
         {
-            //TODO sort by dist !!! effectively
+            //TODO sort by dist !!! it doesnt take 'pos' into account at all now
             return Gamesystem.Instance.GameobjectHolder.rooms.FirstOrDefault(r => r.GetRoomType() == roomType);
         }
 

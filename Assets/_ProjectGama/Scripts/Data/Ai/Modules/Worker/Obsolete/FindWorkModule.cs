@@ -106,12 +106,12 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Worker.Obsolete
                 if (foundTrap != null)
                 {
                     worker.AddActivity(new ReloadTrapActivity(foundTrap));
-                    Gamestatus.Instance.freeWorkers.Remove(worker);
+                    //Gamestatus.Instance.workersFreeToDoWork.Remove(worker);
                 }
                 else
                 {
                     // no trap to work on found
-                    Gamestatus.Instance.freeWorkers.Add(worker);
+                    //Gamestatus.Instance.workersFreeToDoWork.Add(worker);
                 }
             }
 

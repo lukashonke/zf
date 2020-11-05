@@ -144,7 +144,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (rampageAttackTargets != null)
             {
                 rampageAttackTargetsSave = new List<long>();
-                rampageAttackTargetsSave.AddRange(rampageAttackTargets.Where(a => a != null).Select(a => a.GetSavedEntityId()));
+                rampageAttackTargetsSave.AddRange(rampageAttackTargets.Where(a => a != null).Select(a => a.GetEntityId()));
             }
         }
 
@@ -273,8 +273,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 }
                 else
                 {
-                    seeker.traversableTags /= Utils.wallTag;
-                    seeker.traversableTags = seeker.traversableTags & (~Utils.groundTags);    
+                    seeker.traversableTags /= Utils.wallLayerTag;
+                    seeker.traversableTags = seeker.traversableTags & (~Utils.groundLayerTags);    
                 }
             }
             else
@@ -289,8 +289,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 }
                 else
                 {
-                    seeker.traversableTags /= Utils.groundTags;
-                    seeker.traversableTags = seeker.traversableTags & (~Utils.wallTag);                        
+                    seeker.traversableTags /= Utils.groundLayerTags;
+                    seeker.traversableTags = seeker.traversableTags & (~Utils.wallLayerTag);                        
                 }
             }
         }
@@ -370,7 +370,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             SetWalkOnStructure(true);
 
             var constraint = new NNConstraint();
-            constraint.tags = Utils.wallTag;
+            constraint.tags = Utils.wallLayerTag;
 
             var nearestWallNode = AstarPath.active.GetNearest(GetPosition(), constraint);
             var nextTarget = nearestWallNode.position;
@@ -406,7 +406,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             canClimbDown = true;
 
             var c = new NNConstraint();
-            c.tags = Utils.groundTags;
+            c.tags = Utils.groundLayerTags;
 
             yield return new WaitForSeconds(1f);
 
@@ -438,7 +438,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (!pos.HasValue)
             {
                 var c = new NNConstraint();
-                c.tags = Utils.groundTags;
+                c.tags = Utils.groundLayerTags;
 
                 var n = AstarPath.active.GetNearest(GetPosition(), c);
 
@@ -461,7 +461,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             SetMoveTarget(null, true);
 
             var constraint = new NNConstraint();
-            constraint.tags = Utils.groundTags;
+            constraint.tags = Utils.groundLayerTags;
 
             var node = AstarPath.active.GetNearest(GetPosition(), constraint);
             var nextTarget = node.position;

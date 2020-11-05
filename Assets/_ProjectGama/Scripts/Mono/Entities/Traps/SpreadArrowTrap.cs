@@ -81,7 +81,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             var tilePos = Gamesystem.Instance.StructuresTilemap.WorldToCell(GetPosition());
 
-            var toCheck = TilemapUtils.GetTilesInRect(tilePos + new Vector3Int(-defaultColliderRange, -defaultColliderRange, 0),
+            var toCheck = TilemapUtils.GetTilePositionsInRect(tilePos + new Vector3Int(-defaultColliderRange, -defaultColliderRange, 0),
                 tilePos + new Vector3Int(defaultColliderRange, defaultColliderRange, 0), false);
 
             List<Vector3Int> finalResult = new List<Vector3Int>();

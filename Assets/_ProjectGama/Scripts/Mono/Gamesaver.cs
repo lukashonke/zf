@@ -34,6 +34,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             Instance = this;
         }
 
+        /// <summary>
+        /// save game to file
+        /// </summary>
         public void Save(string name)
         {
             var path = Path.Combine(Application.persistentDataPath, "Saves", $"{name}.dat");
@@ -73,6 +76,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             ES3.StoreCachedFile(settings);
         }
 
+        /// <summary>
+        /// load game from file
+        /// </summary>
         public void Load(string name)
         {
             ES3.CacheFile("SaveFile.es3");
@@ -150,7 +156,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             foreach (object o in list)
             {
                 var entity = (Entity) o;
-                var key = entity.GetSavedEntityId();
+                var key = entity.GetEntityId();
 
 
                 if (key == 0)
@@ -331,7 +337,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
             selector.customFloors.Clear();
 
-            Gamesystem.Instance.RemovePathfindingDeadBodyMarks();
+            Gamesystem.Instance.RemoveAllBlockedPaths();
 
             Gamesystem.Instance.GameobjectHolder.references.Clear();
         }

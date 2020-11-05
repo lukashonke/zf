@@ -14,23 +14,20 @@ namespace Assets._ProjectGama.Scripts.Mono
     /// </summary>
     public class GamespaceCanvas : MonoBehaviour
     {
-        public int spentInfoMaxObjects = 10;
-        public float spentMessageInterval = 0.7f;
-        public float spentInfoLifetime = 1.5f;
-        public GameObject spentInfoGo;
+        public int resourceInfoMaxObjects = 5;
+        public float resourceInfoInterval = 0.25f;
+        public float resourceInfoLifetime = 1.5f;
+        public GameObject resourceInfoGo;
 
         private int activeMessagesCount;
-        private List<ResourceInfoMessage> activeMessages = new List<ResourceInfoMessage>();
-        public Queue<ResourceInfoMessage> spentInfoQueue = new Queue<ResourceInfoMessage>();
-        private float nextShowSpentMessage;
+        private List<ResourceInfoMessage> activeResourceInfoMessages = new List<ResourceInfoMessage>();
+        public Queue<ResourceInfoMessage> resourceInfoQueue = new Queue<ResourceInfoMessage>();
+        private float nextShowResourceInfoTime;
+        private List<ResourceInfoMessage> toRemoveList = new List<ResourceInfoMessage>();
 
         public GameObject text;
-
         public GUIStyle style; // TODO different colors - different style objects
-
         public List<GamespaceCanvasMessage> messages = new List<GamespaceCanvasMessage>();
-
-        private List<ResourceInfoMessage> toRemoveList = new List<ResourceInfoMessage>();
 
         public void Awake()
         {
@@ -39,21 +36,21 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void Start()
         {
-            spentInfoGo.SetActive(false);
+            resourceInfoGo.SetActive(false);
         }
 
         public void Update()
         {
-            if (spentInfoQueue.Count > 0 && activeMessagesCount <= spentInfoMaxObjects && nextShowSpentMessage < Time.time)
+            if (resourceInfoQueue.Count > 0 && activeMessagesCount <= resourceInfoMaxObjects && nextShowResourceInfoTime < Time.time)
             {
-                var item = spentInfoQueue.Dequeue();
+                var item = resourceInfoQueue.Dequeue();
 
-                nextShowSpentMessage = Time.time + spentMessageInterval;
+                nextShowResourceInfoTime = Time.time + resourceInfoInterval;
 
                 SpawnSpentInfo(item);
             }
 
-            foreach (var kp in activeMessages)
+            foreach (var kp in activeResourceInfoMessages)
             {
                 var delta = kp.deleteTime - Time.time;
 
@@ -62,7 +59,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     toRemoveList.Add(kp);
                     Destroy(kp.go);
                     activeMessagesCount--;
-                    nextShowSpentMessage = 0;
+                    nextShowResourceInfoTime = 0;
                 }
                 else
                 {
@@ -79,7 +76,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 foreach (var message in this.toRemoveList)
                 {
-                    activeMessages.Remove(message);
+                    activeResourceInfoMessages.Remove(message);
                 }
                 toRemoveList.Clear();
             }
@@ -126,12 +123,20 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        public void AddMessage(Vector3 loc, string msg, float lifetime, bool floatUp=true, float startTime=0f)
+        /// <summary>
+        /// displays UI message on the specific world position
+        /// </summary>
+        /// <param name="position"></param>
+        /// <param name="msg">text to display</param>
+        /// <param name="lifetime">how long will message be there</param>
+        /// <param name="floatUp">message will float up after creation</param>
+        /// <param name="startTime">0 or Time value when the message will be displayed</param>
+        public void AddMessage(Vector3 position, string msg, float lifetime, bool floatUp=true, float startTime=0f)
         {
             messages.Add(new GamespaceCanvasMessage
             {
                 Lifetime = lifetime,
-                Location = loc,
+                Location = position,
                 Message = msg,
                 Created = Time.time + startTime,
                 FloatUp = floatUp,
@@ -139,30 +144,38 @@ namespace Assets._ProjectGama.Scripts.Mono
             });
         }
 
-        public void AddSpentResource(GameResource resource, int ammount)
+        /// <summary>
+        /// display UI info about resources change (received resources or spent resources)
+        /// </summary>
+        public void AddResourceInfoMessage(GameResource resource, int ammount)
         {
-            spentInfoQueue.Enqueue(new ResourceInfoMessage()
+            resourceInfoQueue.Enqueue(new ResourceInfoMessage()
             {
                 ammount = ammount,
                 resource = resource
             });
         }
 
-        public void AddResourceMessage(string msg, bool msgPositive)
+        /// <summary>
+        /// display UI info about resources change (generic info like 'Not enought resources')
+        /// </summary>
+        /// <param name="message">text to display</param>
+        /// <param name="msgPositive">if true, message is green. Otherwise message is red.</param>
+        public void AddResourceMessage(string message, bool msgPositive)
         {
-            spentInfoQueue.Enqueue(new ResourceInfoMessage()
+            resourceInfoQueue.Enqueue(new ResourceInfoMessage()
             {
-                message = msg,
+                message = message,
                 messagePositive = msgPositive
             });
         }
 
         private void SpawnSpentInfo(ResourceInfoMessage msg)
         {
-            var go = Instantiate(spentInfoGo, spentInfoGo.transform.parent);
+            var go = Instantiate(resourceInfoGo, resourceInfoGo.transform.parent);
             var image = go.GetChildrenComponent<Image>()[0];
 
-            msg.deleteTime = Time.time + spentInfoLifetime;
+            msg.deleteTime = Time.time + resourceInfoLifetime;
             var text = go.GetChildrenComponent<TextMeshProUGUI>()[0];
 
             if (msg.message != null)
@@ -201,7 +214,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             go.SetActive(true);
 
-            activeMessages.Add(msg);
+            activeResourceInfoMessages.Add(msg);
             activeMessagesCount++;
         }
 

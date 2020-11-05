@@ -11,6 +11,11 @@ namespace Assets._ProjectGama.Scripts.Util
     /// </summary>
     public class ZombieRampagePotentialTarget
     {
+        public Collider2D collider;
+        public float distance;
+        public int attackPriority;
+        public int currentAttackers;
+
         public ZombieRampagePotentialTarget(GameObject gameObject, Collider2D collider, float distance, float distanceRandomMul, int currentAttackers)
         {
             this.distance = distance + (Random.Range(0, distanceRandomMul));
@@ -35,10 +40,5 @@ namespace Assets._ProjectGama.Scripts.Util
                 attackPriority = 10;
             }
         }
-
-        public Collider2D collider;
-        public float distance;
-        public int attackPriority;
-        public int currentAttackers;
     }
 }

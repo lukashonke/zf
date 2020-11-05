@@ -40,7 +40,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
             foreach (var character in corpses)
             {
-                character.blockedPathLinkedWithEntityId = this.GetSavedEntityId();
+                character.blockedPathLinkedWithEntityId = this.GetEntityId();
             }
 
             var sr = this.GetComponent<SpriteRenderer>();
@@ -91,17 +91,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 var multiplier = slowDownPerCorpse * corpsesCount;
 
-                if (!collisionChar.movementSpeedMultipliers.ContainsKey(GetSavedEntityId()))
+                if (!collisionChar.movementSpeedMultipliers.ContainsKey(GetEntityId()))
                 {
-                    collisionChar.movementSpeedMultipliers.Add(GetSavedEntityId(), multiplier);
+                    collisionChar.movementSpeedMultipliers.Add(GetEntityId(), multiplier);
                     collisionChar.currentMovementSpeedMultiplier = Math.Max(0.1f, collisionChar.currentMovementSpeedMultiplier - multiplier); // apply new multiplier
                 }
                 else
                 {
-                    var existing = collisionChar.movementSpeedMultipliers[GetSavedEntityId()];
+                    var existing = collisionChar.movementSpeedMultipliers[GetEntityId()];
                     collisionChar.currentMovementSpeedMultiplier = Math.Min(1f, collisionChar.currentMovementSpeedMultiplier + existing); // remove existing multiplier
 
-                    collisionChar.movementSpeedMultipliers[GetSavedEntityId()] = multiplier;
+                    collisionChar.movementSpeedMultipliers[GetEntityId()] = multiplier;
                     collisionChar.currentMovementSpeedMultiplier = Math.Max(0.1f, collisionChar.currentMovementSpeedMultiplier - multiplier); // apply new multiplier
                 }
 
@@ -109,9 +109,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
             else
             {
-                if (collisionChar.movementSpeedMultipliers.TryGetValue(GetSavedEntityId(), out var multiplier))
+                if (collisionChar.movementSpeedMultipliers.TryGetValue(GetEntityId(), out var multiplier))
                 {
-                    collisionChar.movementSpeedMultipliers.Remove(GetSavedEntityId());
+                    collisionChar.movementSpeedMultipliers.Remove(GetEntityId());
                     collisionChar.currentMovementSpeedMultiplier = Math.Min(1f, collisionChar.currentMovementSpeedMultiplier + multiplier);
                 }
 
