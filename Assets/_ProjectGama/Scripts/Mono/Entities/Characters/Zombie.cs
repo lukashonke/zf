@@ -10,6 +10,7 @@ using Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
@@ -478,6 +479,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             isOnWall = false;
 
             isClimbingWall = false;
+        }
+
+        public override void SetCarriedBy(Entity entity)
+        {
+            base.SetCarriedBy(entity);
+
+            if(this.myTrap is WallSpikesTrap wallSpikesTrap)
+            {
+                wallSpikesTrap.RemoveSpikedEnemy(this);
+            }          
         }
 
         public override void DeleteMe()
