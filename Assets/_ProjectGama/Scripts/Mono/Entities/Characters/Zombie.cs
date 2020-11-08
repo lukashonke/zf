@@ -238,11 +238,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public override void OnDealDamage(Entity targetEntity, int damage)
-        {
-            base.OnDealDamage(targetEntity, damage);
-        }
-
         public void AttemptClimbWall(Entity target)
         {
             if (isClimbingWall)

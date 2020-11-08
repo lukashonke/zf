@@ -904,7 +904,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Ai.AddAggression(target, aggroToAdd, aggroToAdd);
         }
 
-        public override bool HasHoverSelectedInfo()
+        public override bool ShowInfoOnMouseHover()
         {
             return true;
         }

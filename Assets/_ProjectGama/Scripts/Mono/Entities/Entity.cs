@@ -818,7 +818,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
                     buyButton.GetComponent<Button>().onClick.AddListener(() =>
                     {
-                        ch.ApplyUpgrade(upgrade);
+                        ch.BuyAndApplyUpgrade(upgrade);
                         //Gamesystem.Instance.ContextMenuManager.CloseOpenObjectContextMenu();
                         FillContextMenuInfoPanel(infoPanel);
                     });

@@ -186,10 +186,10 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
         /// </summary>
         /// <param name="target">towards who to add aggression</param>
         /// <param name="points">aggression points to add</param>
-        /// <param name="firstAdd">if this AI doesnt have 'target' yet, this is the ammount of aggression that will be added</param>
+        /// <param name="firstAddPoints">if this AI doesnt have 'target' yet, this is the ammount of aggression that will be added</param>
         /// <param name="maxAggro">max number of aggression that can exist towards 'target'</param>
         /// <returns>0 = not added, 1 = added first aggro, 2 = added more aggro</returns>
-        public int AddAggression(Entity target, int points, int firstAdd, int? maxAggro=null)
+        public int AddAggression(Entity target, int points, int firstAddPoints, int? maxAggro=null)
         {
             if (target.isBuildingPlaceholder) return 0; // no aggro added
 
@@ -197,7 +197,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
             {
                 if (!owner.AggressionPoints.ContainsKey(target))
                 {
-                    owner.AggressionPoints.Add(target, Math.Min(firstAdd, maxAggro.Value));
+                    owner.AggressionPoints.Add(target, Math.Min(firstAddPoints, maxAggro.Value));
                     return 1;
                 }
                 else
@@ -214,7 +214,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
             {
                 if (!owner.AggressionPoints.ContainsKey(target))
                 {
-                    owner.AggressionPoints.Add(target, firstAdd);
+                    owner.AggressionPoints.Add(target, firstAddPoints);
                     return 1;
                 }
                 else

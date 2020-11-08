@@ -372,17 +372,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             });
         }
 
-        public override void OnDealDamage(Entity targetEntity, int damage)
-        {
-            base.OnDealDamage(targetEntity, damage);
-
-            if(GetComponent<LightingCollider2D>() != null)
-                GetComponent<LightingCollider2D>().enabled = false;
-
-            if(GetComponent<DayLightingCollider2D>())
-                GetComponent<DayLightingCollider2D>().enabled = true;
-        }
-
         public override void OnNight()
         {
             base.OnNight();

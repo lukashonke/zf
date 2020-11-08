@@ -43,7 +43,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers.Obsolete
         {
             // Calculate the current distance to the target and the current speed
             var distance = (toEvade.GetPosition() - character.GetPosition()).magnitude;
-            var speed = character.GetSpeed();
+            var speed = character.GetMoveSpeed();
 
             float futurePrediction = 0;
             // Set the future prediction to max prediction if the speed is too small to give an accurate prediction

@@ -318,12 +318,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             //Gamesystem.Instance.GameobjectSelector.selectables.Remove(this);
         }
 
-        public override void RefreshWork()
-        {
-            base.RefreshWork();
-            //ResetWork();
-        }
-
         public void AnimationEvent(int eventId)
         {
             this.OnAnimationEvent(eventId);
@@ -798,7 +792,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public override bool HasHoverSelectedInfo()
+        public override bool ShowInfoOnMouseHover()
         {
             return true;
         }

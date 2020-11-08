@@ -193,7 +193,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (seeker != null)
             {
-                seeker.pathCallback += PathCallback;
+                seeker.pathCallback += PathFindFinishedCallback;
             }
         }
 
@@ -386,7 +386,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             }
                             else
                             {
-                                animator.SetFloat("MovementSpeed", GetSpeed());
+                                animator.SetFloat("MovementSpeed", GetMoveSpeed());
                                 animator.speed = Mathf.Max(0.6f, zombiePath2.velocity.magnitude);
                             }
                         }
@@ -411,25 +411,45 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
+        /// <summary>
+        /// movement speed is multiplied by this value if entity is carrying any other entites (such as carrying wood or dead body).
+        /// </summary>
         public virtual float GetCarryMovementBonus()
         {
             return 1f;
         }
 
-        public void SetPath(Func<Path> p, bool forceNow=false)
+        /// <summary>
+        /// sets a specific Pathfinding path to this entity to follow it
+        /// </summary>
+        /// <param name="pathFunc">function that returns the path to be set</param>
+        /// <param name="forceChangePathNow">force path change ASAP - usually in the next game frame</param>
+        public void SetPath(Func<Path> pathFunc, bool forceChangePathNow=false)
         {
-            pathToFind = p;
-            resetPath = p == null;
-            forceFindPathNow = forceNow;
+            pathToFind = pathFunc;
+            resetPath = pathFunc == null;
+            forceFindPathNow = forceChangePathNow;
         }
 
-        public bool SetMoveTarget(Func<Vector3> target, bool forceChangePath=false, float? pathStartTime=null, System.Action pathNotAccessibleAction=null, bool resetWhenNotAccessible=false, bool onlyWhenPathPossible=false, bool forceThisPathUntilComplete=false, Func<IdleRotationTarget> idleRotationTarget=null)
+        /// <summary>
+        /// sets a position for this entity to move to
+        /// </summary>
+        /// <param name="target">func that returns position to move to</param>
+        /// <param name="forceChangePathNow">force path change ASAP - usually in the next game frame</param>
+        /// <param name="pathStartTime">delay in seconds before setting this path</param>
+        /// <param name="pathNotAccessibleAction">If (in the future) path is not possible, this Action will be called</param>
+        /// <param name="resetWhenNotAccessible">If (in the future) path is not possible, it will reset move target and the entity will stop</param>
+        /// <param name="onlyWhenPathPossible">Check immediatelly before assigning this move target if path is possible. If not, return false and do nothing.</param>
+        /// <param name="forceThisPathUntilComplete">If true, no other path will be possible to set until entity moves to the target. It can be overriden only with 'forceChangePathNow' parameter</param>
+        /// <param name="idleRotationTarget">Target to rotate towards immediatelly after path is completed</param>
+        /// <returns>false if path could not be set, otherwise true</returns>
+        public bool SetMoveTarget(Func<Vector3> target, bool forceChangePathNow=false, float? pathStartTime=null, System.Action pathNotAccessibleAction=null, bool resetWhenNotAccessible=false, bool onlyWhenPathPossible=false, bool forceThisPathUntilComplete=false, Func<IdleRotationTarget> idleRotationTarget=null)
         {
             if (isRooted) return false;
 
             if (this is Zombie zombie)
             {
-                if (zombie.isClimbingWall && !forceChangePath) return false; // TODO zlepsit
+                if (zombie.isClimbingWall && !forceChangePathNow) return false; // TODO zlepsit
             }
 
             bool alreadyAtDestination = false;
@@ -498,7 +518,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                 whenPathNotAccessible = pathNotAccessibleAction;
                 
-                forceFindPathNow = forceChangePath;
+                forceFindPathNow = forceChangePathNow;
                 resetPath = false;
 
                 if (pathStartTime.HasValue)
@@ -579,7 +599,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 if (dealer != null)
                 {
-                    DoBleed(GetPosition());
+                    CreateBloodObject(GetPosition());
 
                     if (Ai != null)
                     {
@@ -592,7 +612,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public void DoBleed(Vector3 position)
+        /// <summary>
+        /// spawns blood or blood effects around the entity
+        /// </summary>
+        /// <param name="position">where to spawn it</param>
+        public void CreateBloodObject(Vector3 position)
         {
             if (bloodPrefabs == null || bloodPrefabs.Length == 0) return;
 
@@ -603,6 +627,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             GameObject.Destroy(blood, Random.Range(30f, 60f));
         }
 
+        /// <summary>
+        /// begins physical melee attack (starts animation, etc)
+        /// </summary>
+        /// <param name="target">target to attack</param>
         public void BeginMeleeAttack(GameObject target)
         {
             if (!isCurrentlyMeleeAttacking)
@@ -625,6 +653,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             isCurrentlyMeleeAttacking = false;
         }
 
+        /// <summary>
+        /// called when entity starts melee attacking
+        /// </summary>
+        public virtual void SetMeleeAttacking(bool isMeleeAttacking)
+        {
+            /*if (rvoController != null)
+            {
+                //rvoController.locked = val;
+            }*/
+        }
+
+        /// <summary>
+        /// called when melee attack hit target (melee attack doesn't have to finished by now, its just the weapon hit the target)
+        /// </summary>
         public virtual void MeleeAttackHit()
         {
             /*if (rvoController != null)
@@ -646,7 +688,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         CalculateCritical(null, ref damage, AttackType.Melee, targetEntity);
 
                         targetEntity.ReceiveDamage(damage, this);
-                        OnDealDamage(targetEntity, damage);
 
                         if (this is Worker worker && worker.harvestTarget == targetEntity)
                         {
@@ -662,7 +703,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public void OnAttack(Entity target, int damage)
+        /// <summary>
+        /// called when this entity attacks another entity
+        /// </summary>
+        /// <param name="target">entity attacked</param>
+        /// <param name="damage">damage that was dealt</param>
+        public virtual void OnAttack(Entity target, int damage)
         {
             if (Ai != null)
             {
@@ -670,11 +716,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public virtual void OnDealDamage(Entity targetEntity, int damage)
-        {
-
-        }
-
+        /// <summary>
+        /// sets movement speed of this entity
+        /// </summary>
         public void SetSpeed(float maxSpeed)
         {
             if (zombiePath2 != null)
@@ -683,16 +727,26 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
+        /// <summary>
+        /// make entity not able to attack at all
+        /// </summary>
         public void DisableAttacking()
         {
             attackingDisabled = true;
         }
 
+        /// <summary>
+        /// make entity able to attack
+        /// </summary>
         public void EnableAttacking()
         {
             attackingDisabled = false;
         }
 
+        /// <summary>
+        /// make entity not able to move at all using the movement script
+        /// doesn't mean if cannot be pushed or carried around
+        /// </summary>
         public void DisableMovement()
         {
             if (zombiePath2 != null)
@@ -702,6 +756,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
+        /// <summary>
+        /// enables movement script movement
+        /// </summary>
         public void EnableMovement()
         {
             if (zombiePath2 != null)
@@ -711,7 +768,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public float GetSpeed()
+        public float GetMoveSpeed()
         {
             if (zombiePath2 != null)
             {
@@ -721,7 +778,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return 0f;
         }
 
-        private void PathCallback(Path p)
+        /// <summary>
+        /// called when a pathfinding path was finished calculating
+        /// </summary>
+        private void PathFindFinishedCallback(Path p)
         {
             PathClaim(p);
         }
@@ -786,6 +846,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             base.OnTriggerExit2D(collision);
         }
 
+        /// <summary>
+        /// recalculates movement speed by applying multiple modifiers to slow down, speed up, etc
+        /// </summary>
         public virtual void RecalculateMovementSpeed()
         {
             SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementSpeedAdd) * GetCarryMovementBonus());
@@ -797,6 +860,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             AttackFinished = 2
         }
 
+        /// <summary>
+        /// callback from Unity Animation for when a specific animation event occurs
+        /// </summary>
         public override void OnAnimationEvent(int eventId)
         {
             switch (eventId)
@@ -811,12 +877,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
+        /// <summary>
+        /// returns true if this entity has a move target to move to
+        /// </summary>
         public bool HasMoveTarget()
         {
             if (isRooted) return false;
             return pathToFind != null || currentPath != null;
         }
 
+        /// <summary>
+        /// set main attack target of this entity. Entity will attempt to attack it if possible.
+        /// </summary>
         public void SetAttackTarget(Entity target)
         {
             target = target?.GetAttackThisEntity();
@@ -849,6 +921,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
+        /// <summary>
+        /// called when this entity reaches desired movement target or simply completes a Pathfinding path
+        /// </summary>
         public virtual void OnTargetReached()
         {
             if (Ai != null)
@@ -861,6 +936,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             //TODO reset other parameters? like MoveTarget
         }
 
+        /// <summary>
+        /// if true, entity will rotate in the direction where its moving.
+        /// Used for sprints - its weird to sprint rotated backwards.
+        /// </summary>
         public void SetMovementAutorotation(bool value)
         {
             if (zombiePath2 != null)
@@ -902,6 +981,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return base.GetAdminInfoPanel().Union(AggressionPoints.Select(ap => $"{ap.Key.name}: {ap.Value}").ToList());
         }
 
+        /// <summary>
+        /// add aggression points towards a 'target' entity
+        /// </summary>
+        /// <param name="target">towards who to add aggression</param>
+        /// <param name="points">aggression points to add</param>
+        /// <param name="firstAddPoints">if this AI doesnt have 'target' yet, this is the ammount of aggression that will be added</param>
+        /// <param name="maxAggro">max number of aggression that can exist towards 'target'</param>
+        /// <returns>0 = not added, 1 = added first aggro, 2 = added more aggro</returns>
         public virtual int AddAggression(Entity target, int points, int firstAddPoints, int? maxAggro=null)
         {
             if (this.Ai != null)
@@ -927,24 +1014,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return projectileCollideWithDeadBodyAlterMul;
         }
 
-        public void SetMeleeAttacking(bool val)
-        {
-            /*if (rvoController != null)
-            {
-                //rvoController.locked = val;
-            }*/
-        }
-
-        public virtual void RefreshWork()
-        {
-
-        }
-
+        /// <summary>
+        /// sets this entity is randomly wandering the map
+        /// </summary>
         public virtual void SetWandering(bool val)
         {
             wandering = val;
         }
 
+        /// <summary>
+        /// set this entity is following a noise it heard
+        /// </summary>
         public virtual void SetFollowingNoise(bool val)
         {
             followingNoise = val;
@@ -952,6 +1032,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         private List<GraphNode> claimed = new List<GraphNode>();
 
+        /// <summary>
+        /// 'claim' path. Used to calculate movement of horde of zombies - the more zombies claimed a certain path, the less likely are other zombies to claim the same path. Results in more natural movement.
+        /// </summary>
         public void PathClaim(Path p)
         {
             foreach (var node in p.path)
@@ -970,26 +1053,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             claimed.Clear();
         }
 
+        /// <summary>
+        /// returns true if this entity can 'claim' a path (call <see cref="PathClaim"/>)
+        /// </summary>
+        /// <returns></returns>
         public virtual bool IsClaimingPath()
         {
             return false;
         }
 
-        /*public virtual void AssignWork(WorkerWork work)
-        {
-        }
-
-        public virtual void ResetWork()
-        {
-        }*/
-
-        public virtual void ApplyUpgrade(Upgrade upgrade)
+        /// <summary>
+        /// purchases and applies a single Upgrade to this entity - its bonuses.
+        /// Upgrades are applied by cloning their 'template' instances and calling their Apply method.
+        /// Returns false if player has not enought resources to purchase the upgrade.
+        /// </summary>
+        public virtual bool BuyAndApplyUpgrade(Upgrade upgrade)
         {
             foreach (ItemCost cost in upgrade.GetResourceCost())
             {
                 if (!Gamesystem.Instance.Status.HasResource(cost.ammount, cost.resource))
                 {
-                    return;
+                    return false;
                 }                
             }
 
@@ -1000,8 +1084,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             upgrades.Add(upgrade.Clone());
             upgrade.Apply(this);
+
+            return true;
         }
 
+        /// <summary>
+        /// calculates is this attack was critical and modifies its damage
+        /// </summary>
+        /// <param name="projectile">projectile if attack was ranged, or null</param>
+        /// <param name="damage">damage done</param>
+        /// <param name="type">type of attack (melee or ranged)</param>
+        /// <param name="hitEntity">entity attacked in this attack</param>
+        /// <returns>true if attack was critical</returns>
         public virtual bool CalculateCritical(Projectile projectile, ref int damage, AttackType type, Entity hitEntity)
         {
             if (this is Worker worker && worker.harvestTarget == hitEntity)
@@ -1034,11 +1128,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             RegisterDeadBody();
         }
 
+        /// <summary>
+        /// returns true if dead body of this instance can be registered using <see cref="RegisterDeadBody"/> method
+        /// </summary>
         public virtual bool CanRegisterDeadBody()
         {
             return false;
         }
 
+        /// <summary>
+        /// registers dead body. If many dead bodies are near in one position, it will spawn a special PathBlock object to restrict movement at that position.
+        /// </summary>
         public virtual void RegisterDeadBody()
         {
             if (!CanRegisterDeadBody()) return;
@@ -1054,6 +1154,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Gamesystem.Instance.RecalculateBlockedPathAtPosition(GetPosition());
         }
 
+        /// <summary>
+        /// revert effect of 'RegisterDeadBody', for example when the dead body is carried by worker or deleted
+        /// </summary>
         public virtual void UnregisterDeadBody()
         {
             if (!CanRegisterDeadBody()) return;
@@ -1074,6 +1177,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return this.seeker;
         }
 
+        /// <summary>
+        /// creates a visual line renderer for this character.
+        /// Lines can be used to visualize movement, work, guard targets of entity.
+        /// </summary>
+        /// <param name="pointsFunc">function to return points that will create this line (can be more than 2)</param>
+        /// <param name="style">visual style of the line</param>
+        /// <returns></returns>
         //TODO add func to create vector and then update position in Update()
         public virtual LineRenderer AddLine(Func<Vector3[]> pointsFunc, LineStyle style)
         {
@@ -1111,6 +1221,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return line;
         }
 
+        /// <summary>
+        /// removes a line renderer from rendering
+        /// </summary>
         public virtual void RemoveLine(LineRenderer line)
         {
             lineRenderers.Remove(line);
@@ -1119,6 +1232,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (lineRenderers.Count == 0) lineRenderers = null;
         }
 
+        /// <summary>
+        /// remove all created line renderers
+        /// </summary>
         public virtual void RemoveLines()
         {
             if (lineRenderers == null) return;
@@ -1166,7 +1282,50 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        protected IEnumerator OnHoverSelectedEnumerator()
+        //TODO not used, use it?
+        public virtual bool ShowInfoOnMouseHover()
+        {
+            return false;
+        }
+
+        public override void OnMouseHovered(bool selected)
+        {
+            base.OnMouseHovered(selected);
+
+            this.onHoverSelected = selected;
+
+            if (!hoverSelectedCalculactorActive)
+            {
+                StartCoroutine(OnMouseHoverSelectedEnumerator());
+            }
+        }
+
+        public override void OnEntityContextMenuOpen(bool opened)
+        {
+            base.OnEntityContextMenuOpen(opened);
+
+            this.onEntityInfoOpened = opened;
+
+            if (!hoverSelectedCalculactorActive)
+            {
+                StartCoroutine(OnMouseHoverSelectedEnumerator());
+            }
+        }
+
+        public override void OnSelectedByPlayer(bool selected)
+        {
+            base.OnSelectedByPlayer(selected);
+
+            if (!hoverSelectedCalculactorActive)
+            {
+                StartCoroutine(OnMouseHoverSelectedEnumerator());
+            }
+        }
+
+        /// <summary>
+        /// starts a coroutine that effeciently refreshes informations shown due to entity being mouse hovered by player
+        /// </summary>
+        protected IEnumerator OnMouseHoverSelectedEnumerator()
         {
             hoverSelectedCalculactorActive = true;
             while (onHoverSelected || onEntityInfoOpened || IsSelectedByPlayer)
@@ -1186,61 +1345,36 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return null;
         }
 
-        public virtual bool HasHoverSelectedInfo()
+        /// <summary>
+        /// chance that an attack is a critical attack. 
+        /// </summary>
+        public virtual int GetCriticalHitChance(AttackType type)
         {
-            return false;
+            return 0;
         }
 
-        public override void OnMouseHovered(bool selected)
+        /// <summary>
+        /// damage is multiplied by this number if critical attack happens
+        /// </summary>
+        public virtual float GetCriticalDamageMultiplier(AttackType type)
         {
-            base.OnMouseHovered(selected);
-
-            this.onHoverSelected = selected;
-
-            if (!hoverSelectedCalculactorActive)
-            {
-                StartCoroutine(OnHoverSelectedEnumerator());
-            }
+            return 1;
         }
 
-        public override void OnEntityContextMenuOpen(bool opened)
-        {
-            base.OnEntityContextMenuOpen(opened);
-
-            this.onEntityInfoOpened = opened;
-
-            if (!hoverSelectedCalculactorActive)
-            {
-                StartCoroutine(OnHoverSelectedEnumerator());
-            }
-        }
-
-        public override void OnSelectedByPlayer(bool selected)
-        {
-            base.OnSelectedByPlayer(selected);
-
-            if (!hoverSelectedCalculactorActive)
-            {
-                StartCoroutine(OnHoverSelectedEnumerator());
-            }
-        }
-
+        /// <summary>
+        /// if true, this entity can hear sounds.
+        /// </summary>
         public virtual bool CanHearSound()
         {
             //return Time.time > nextAcceptHearSoundTime; // might be buggy (eg first low sound then a big one)
             return true;
         }
 
-        public virtual int GetCriticalHitChance(AttackType type)
-        {
-            return 0;
-        }
-
-        public virtual float GetCriticalDamageMultiplier(AttackType type)
-        {
-            return 1;
-        }
-
+        /// <summary>
+        /// called when this entity hears a sound
+        /// </summary>
+        /// <param name="source">who created the sound</param>
+        /// <param name="intensity">intensity of the sound in Db</param>
         public virtual void OnHearSound(Entity source, int intensity)
         {
             if (intensity <= hearSoundMinIntensity) return; // sound is too low for this zombie to perceive
@@ -1254,6 +1388,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
+        /// <summary>
+        /// If rooted, this entity is rooted and cannot move or rotate
+        /// </summary>
+        /// <param name="rooted">rooted or not rooted</param>
+        /// <param name="affector">who rooted this entity</param>
         public override void SetRooted(bool rooted, Entity affector)
         {
             isRooted = rooted;
@@ -1273,6 +1412,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
+        /// <summary>
+        /// set AI movement is blocked until some time. Entity cannot move by itself until Time.time > this value
+        /// </summary>
         public virtual void SetMovementBlockedUntil(float time)
         {
             aiMovementBlockedUntil = time;
@@ -1296,7 +1438,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 yield return new WaitForSeconds(bleedInterval);
             }
         }
-
     }
 
     public enum LineStyle
