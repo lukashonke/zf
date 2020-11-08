@@ -225,12 +225,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return BoxType.Generic;
         }
 
-        public override string GetInfoPanelTitle()
+        public override string GetEntityUiTitle()
         {
             return $"Storage Box";
         }
 
-        public override string GetInfoPanelStatsDescription()
+        public override string GetUiStatsDescription()
         {
             StringBuilder sb = new StringBuilder();
 

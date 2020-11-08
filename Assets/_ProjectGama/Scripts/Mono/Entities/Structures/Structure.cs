@@ -322,18 +322,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public override void OnDrawGizmos()
         {
             base.OnDrawGizmos();
-            if (HasBoundsBox())
+            /*if (HasBoundsBox())
             {
                 try
                 {
-                    //var b = GetBoundsBox();
-                    //Gizmos.DrawWireCube(b.center, b.size);
+                    var b = GetBoundsBox();
+                    Gizmos.DrawWireCube(b.center, b.size);
                 }
                 catch (Exception)
                 {
                     // ignore
                 }
-            }
+            }*/
         }
 
         public override bool HasBoundsBox()

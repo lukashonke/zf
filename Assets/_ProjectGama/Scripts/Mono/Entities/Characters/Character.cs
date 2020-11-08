@@ -869,9 +869,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public override IEnumerable<ContextAction> GetContextActions()
+        public override IEnumerable<ContextAction> GetContextMenuActions()
         {
-            return base.GetContextActions().Union(
+            return base.GetContextMenuActions().Union(
                 new List<ContextAction>()
                 {
                     new ContextAction
@@ -1169,7 +1169,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         protected IEnumerator OnHoverSelectedEnumerator()
         {
             hoverSelectedCalculactorActive = true;
-            while (onHoverSelected || onEntityInfoOpened || IsSelected)
+            while (onHoverSelected || onEntityInfoOpened || IsSelectedByPlayer)
             {
                 yield return OnHoverSelectedTick();
 
@@ -1191,9 +1191,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return false;
         }
 
-        public override void OnHoverSelected(bool selected)
+        public override void OnMouseHovered(bool selected)
         {
-            base.OnHoverSelected(selected);
+            base.OnMouseHovered(selected);
 
             this.onHoverSelected = selected;
 
@@ -1203,11 +1203,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public override void OnEntityInfoOpen(bool b)
+        public override void OnEntityContextMenuOpen(bool opened)
         {
-            base.OnEntityInfoOpen(b);
+            base.OnEntityContextMenuOpen(opened);
 
-            this.onEntityInfoOpened = b;
+            this.onEntityInfoOpened = opened;
 
             if (!hoverSelectedCalculactorActive)
             {
@@ -1215,9 +1215,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public override void OnSelected(bool selected)
+        public override void OnSelectedByPlayer(bool selected)
         {
-            base.OnSelected(selected);
+            base.OnSelectedByPlayer(selected);
 
             if (!hoverSelectedCalculactorActive)
             {
@@ -1254,11 +1254,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public override void SetRooted(bool b, Entity affector)
+        public override void SetRooted(bool rooted, Entity affector)
         {
-            isRooted = b;
+            isRooted = rooted;
 
-            if (b)
+            if (rooted)
             {
                 if (this.rb != null)
                 {

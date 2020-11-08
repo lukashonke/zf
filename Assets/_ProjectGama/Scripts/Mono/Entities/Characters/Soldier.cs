@@ -833,17 +833,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             throw new NotImplementedException();
         }
 
-        public override string GetInfoPanelTitle()
+        public override string GetEntityUiTitle()
         {
             return $"Soldier (Lv{level})";
         }
 
-        public override string GetInfoPanelBriefDescription()
+        public override string GetUiBriefDescription()
         {
             return "Soldier takes care of stuff when all lines of defences fail.";
         }
 
-        public override string GetInfoPanelStatsDescription()
+        public override string GetUiStatsDescription()
         {
             StringBuilder sb = new StringBuilder();
 

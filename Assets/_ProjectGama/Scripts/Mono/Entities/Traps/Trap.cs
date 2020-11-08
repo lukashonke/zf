@@ -408,9 +408,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        public override void OnSelected(bool selected)
+        public override void OnSelectedByPlayer(bool selected)
         {
-            base.OnSelected(selected);
+            base.OnSelectedByPlayer(selected);
 
             if (!forceTriggerShown)
             {
@@ -418,9 +418,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        public override void OnHoverSelected(bool selected)
+        public override void OnMouseHovered(bool selected)
         {
-            base.OnHoverSelected(selected);
+            base.OnMouseHovered(selected);
 
             if (!forceTriggerShown)
             {

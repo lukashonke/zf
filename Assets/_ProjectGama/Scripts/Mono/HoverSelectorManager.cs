@@ -10,7 +10,7 @@ using UnityEngine;
 namespace Assets._ProjectGama.Scripts.Mono
 {
     /// <summary>
-    /// Handles hovering over entities and showing hover info
+    /// Handles mouse hovering over entities and showing hover info
     /// </summary>
     public class HoverSelectorManager : MonoBehaviour
     {
@@ -60,18 +60,18 @@ namespace Assets._ProjectGama.Scripts.Mono
                     {
                         if (currentlyHoverSelectedEntity != null)
                         {
-                            currentlyHoverSelectedEntity.OnHoverSelected(false);
+                            currentlyHoverSelectedEntity.OnMouseHovered(false);
                         }
 
                         this.currentlyHoverSelectedEntity = entity;
-                        currentlyHoverSelectedEntity?.OnHoverSelected(true);
+                        currentlyHoverSelectedEntity?.OnMouseHovered(true);
                     }
                 }
                 else
                 {
                     if (currentlyHoverSelectedEntity != null)
                     {
-                        currentlyHoverSelectedEntity.OnHoverSelected(false);
+                        currentlyHoverSelectedEntity.OnMouseHovered(false);
                         this.currentlyHoverSelectedEntity = null;
                     }
                 }
@@ -108,7 +108,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         {
                             var entity = hitInfo[i].gameObject.GetEntity();
 
-                            if (entity != null && entity.GetInfoPanelTitle() != null)
+                            if (entity != null && entity.GetEntityUiTitle() != null)
                             {
                                 DisplayInfoPanel(entity);
                                 break;
@@ -139,12 +139,12 @@ namespace Assets._ProjectGama.Scripts.Mono
                 HideInfoPanel();
             }
 
-            var title = entity.GetInfoPanelTitle();
+            var title = entity.GetEntityUiTitle();
             if (title == null)
             {
                 return;
             }
-            var description = entity.GetInfoPanelStatsDescription();
+            var description = entity.GetUiStatsDescription();
 
             unitInfoPanelTitle.text = title;
             unitInfoPanelText.text = description;

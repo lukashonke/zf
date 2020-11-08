@@ -97,7 +97,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                 if (Input.GetKey(copyKey))
                                 {
                                     //Toggle the selection
-                                    UpdateSelection(s, !s.IsSelected);
+                                    UpdateSelection(s, !s.IsSelectedByPlayer);
                                 }
                                 else
                                 {
@@ -194,11 +194,11 @@ namespace Assets._ProjectGama.Scripts.Mono
         /// <param name="value"></param>
         public void UpdateSelection(Character s, bool value)
         {
-            if (!s.CanBeSelected()) return;
+            if (!s.CanBeSelectedByPlayer()) return;
 
-            if (s.IsSelected != value)
+            if (s.IsSelectedByPlayer != value)
             {
-                s.IsSelected = value;
+                s.IsSelectedByPlayer = value;
             }
         }
 
@@ -224,11 +224,11 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             if (isSelectingZombies)
             {
-                return new List<Character>(GameobjectHolder.Instance.zombies.Where(x => x.IsSelected));
+                return new List<Character>(GameobjectHolder.Instance.zombies.Where(x => x.IsSelectedByPlayer));
             }
             else
             {
-                return new List<Character>(GameobjectHolder.Instance.players.Where(x => x.IsSelected));
+                return new List<Character>(GameobjectHolder.Instance.players.Where(x => x.IsSelectedByPlayer));
             }
         }
      
@@ -237,7 +237,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         /// </summary>
         public void ClearSelected()
         {
-            GameobjectHolder.Instance.players.ForEach(x => x.IsSelected = false);
+            GameobjectHolder.Instance.players.ForEach(x => x.IsSelectedByPlayer = false);
         }
 
         private void BuildActionPanel(Type t, List<CharacterAction> actions)

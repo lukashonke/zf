@@ -197,9 +197,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return availableUpgrades;
         }
 
-        public override IEnumerable<ContextAction> GetContextActions()
+        public override IEnumerable<ContextAction> GetContextMenuActions()
         {
-            return base.GetContextActions().Union(
+            return base.GetContextMenuActions().Union(
                 new List<ContextAction>()
                 {
                     new ContextAction
@@ -225,17 +225,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 });
         }
 
-        public override string GetInfoPanelTitle()
+        public override string GetEntityUiTitle()
         {
             return $"Push Trap";
         }
 
-        public override string GetInfoPanelBriefDescription()
+        public override string GetUiBriefDescription()
         {
             return "TODO.";
         }
 
-        public override string GetInfoPanelStatsDescription()
+        public override string GetUiStatsDescription()
         {
             StringBuilder sb = new StringBuilder();
 

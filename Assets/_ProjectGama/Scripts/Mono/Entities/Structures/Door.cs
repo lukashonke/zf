@@ -223,9 +223,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             this.transform.position = basePosition + (openDirection * (openStatus));
         }
 
-        public override IEnumerable<ContextAction> GetContextActions()
+        public override IEnumerable<ContextAction> GetContextMenuActions()
         {
-            return base.GetContextActions().Union(
+            return base.GetContextMenuActions().Union(
             new List<ContextAction>()
             {
                 new ContextAction

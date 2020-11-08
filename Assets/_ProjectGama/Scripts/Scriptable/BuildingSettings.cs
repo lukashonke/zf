@@ -293,7 +293,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         icon = Gamesystem.Instance.genericIcon,
                         material = Gamesystem.Instance.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
-                        description = new ArrowTrap().GetInfoPanelBriefDescription(),
+                        description = new ArrowTrap().GetUiBriefDescription(),
                         additionalDescription = new List<string>() { "every shot consumes arrows" }, 
                     },
                     new BuildMenuItem
@@ -308,7 +308,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         requiredStructures = new List<Type>() { typeof(Wall) },
-                        description = new SpreadArrowTrap().GetInfoPanelBriefDescription(),
+                        description = new SpreadArrowTrap().GetUiBriefDescription(),
                         additionalDescription = new List<string>() { "every shot consumes arrows" }, 
                     },
                     new BuildMenuItem
@@ -323,7 +323,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         requiredStructures = new List<Type>() { typeof(Wall) },
-                        description = new PushTrap().GetInfoPanelBriefDescription(),
+                        description = new PushTrap().GetUiBriefDescription(),
                         additionalDescription = new List<string>() { "TODO" }, 
                     },
                     new BuildMenuItem
@@ -338,7 +338,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
-                        description = new MudTrap().GetInfoPanelBriefDescription(),
+                        description = new MudTrap().GetUiBriefDescription(),
                         additionalDescription = new List<string>() { "slows down zombies and soldiers" }, 
                     },
                     new BuildMenuItem
@@ -353,7 +353,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         buildOnWallSide = true,
-                        description = new WallSpikesTrap().GetInfoPanelBriefDescription(),
+                        description = new WallSpikesTrap().GetUiBriefDescription(),
                         additionalDescription = new List<string>() { "TODO" }, 
                     },
                     new BuildMenuItem
@@ -368,7 +368,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
-                        description = new ZombieBait().GetInfoPanelBriefDescription(),
+                        description = new ZombieBait().GetUiBriefDescription(),
                     },
                 }},
                 new BuildMenuCategory { label = "Soldiers", items = new List<BuildMenuItem>()

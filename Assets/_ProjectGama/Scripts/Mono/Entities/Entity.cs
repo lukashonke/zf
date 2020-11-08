@@ -95,7 +95,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         protected bool affectedCoroutineCheckActive = false;
         protected float affectedValidityCheckInterval = .5f;
 
-        private bool isSelected;
+        private bool isSelectedByPlayer;
 
         public Entity()
         {
@@ -147,7 +147,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             }
         }
 
-        // Start is called before the first frame update
+        /// <summary>
+        /// Start is called before the first frame update
+        /// </summary>
         public virtual void Start()
         {
             if(maxHp == 0 && hp > 0) Debug.LogWarning($"Entity {this} has zero maxhp. Needs to be corrected");
@@ -187,7 +189,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         {
             if (this.carriedBy != null)
             {
-                this.transform.position = carriedBy.GetCarryPoint();
+                this.transform.position = carriedBy.GetCarryObjectsHoldingPoint();
             }
         }
 
@@ -197,6 +199,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             //Debug.DrawLine(this.transform.position, this.transform.position + GetForwardVector(), Color.red, 1f);
         }
 
+        /// <summary>
+        /// get world position of this entity. 
+        /// If this entity has a RigidBody, returns position of RigidBody.
+        /// </summary>
         public virtual Vector3 GetPosition()
         {
             if (rb != null) return this.rb.position;
@@ -212,25 +218,33 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             }
         }
 
+        /// <summary>
+        /// if true, entity uses a Bounds object to define its outer border, instead of collider. 
+        /// Used on walls for some functions (go to wall - we want player to go to some point near the wall, not to hit the wall border itself)
+        /// </summary>
         public virtual bool HasBoundsBox()
         {
             return false;
         }
 
+        /// <summary>
+        /// if HasBoundsBox() == true, returns the Bounds to represent outer border of the Entity.
+        /// Bounds jsou vetsinou trochu vetsi, nez hlavni collider objektu. 
+        /// </summary>
         public virtual Bounds GetBoundsBox()
         {
             return default(Bounds);
         }
 
         /// <summary>
-        /// Gets closes points from the 'from' position to the collider of this object.
-        /// In other words, returns nearest edge point of this object.
+        /// Gets closes point from the 'from' position to the collider of this object.
+        /// In other words, returns nearest edge point of this object. 
         /// </summary>
-        public Vector3 GetBoundsPosition(Vector2 from, bool extendedCollider=false)
+        public Vector3 GetBoundsPosition(Vector2 from, bool useBoundsBox=false)
         {
             if (triggerCollider == null) return GetPosition();
 
-            if (extendedCollider && HasBoundsBox())
+            if (useBoundsBox && HasBoundsBox())
             {
                 return GetBoundsBox().ClosestPoint(from);
             }
@@ -270,11 +284,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         }
 
+        /// <summary>
+        /// called when this Entity kills another Entity
+        /// </summary>
+        /// <param name="target">entity killed by this entity</param>
         public virtual void OnKill(Entity target)
         {
 
         }
 
+        /// <summary>
+        /// apply damage to this entity
+        /// </summary>
+        /// <param name="damage">ammount of damage</param>
+        /// <param name="dealer">who applied the damage. Can be null</param>
         public virtual void ReceiveDamage(int damage, Entity dealer)
         {
             if (isAlive)
@@ -300,6 +323,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             }
         }
 
+        /// <summary>
+        /// called when this entity dies. 
+        /// </summary>
+        /// <param name="killer">who killed this entity (who gave damage to it last)</param>
         public virtual void OnDie(Entity killer)
         {
             if (statusbar != null)
@@ -308,11 +335,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             }
         }
 
+        /// <summary>
+        /// returns vector pointing in the direction of this entity's rotation
+        /// </summary>
         public Vector3 GetForwardVector()
         {
             return Utils.GetHeading(this.transform);
         }
 
+        /// <summary>
+        /// returns vector pointing in the direction of this entity's rotation AND rotates this vector by specified angle in degrees
+        /// </summary>
         public Vector3 GetForwardVector(float angle)
         {
             if (angle == 0)
@@ -323,9 +356,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         public void SetRotation(Quaternion newRot)
         {
+            //TODO what if this entity does not have RB
+
             this.rb.transform.rotation = newRot;
         }
 
+        /// <summary>
+        /// Returns true if this entity is friendly with the 'target' entity and should not attack it
+        /// </summary>
         public virtual bool IsFriendly(Entity target)
         {
             if (target is NaturalObject) return true;
@@ -333,6 +371,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             return this.team == target.team;
         }
 
+        /// <summary>
+        /// Creates Bounds around the Entity position.
+        /// Used to find Pathfinding points near the Entity.
+        /// </summary>
         public virtual Bounds GetPathfindingBounds()
         {
             var xpos = this.GetPosition();
@@ -341,99 +383,366 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             return bounds;
         }
 
+        /// <summary>
+        /// called to modify Pathfinding nodes by this Entity.
+        /// Eg. Set them unwalkable, change tag, etc.
+        /// </summary>
         public virtual void UpdatePathfindingGraph(Bounds bounds, bool destroying)
         {
             AstarPath.active.UpdateGraphs(bounds);
             //AstarPath.active.FlushGraphUpdates();
         }
 
+        /// <summary>
+        /// Set target towards which this Entity should attempt to rotate
+        /// </summary>
         public void SetRotationTarget(Vector3? position)
         {
             rotationTarget = position;
         }
 
+        /// <summary>
+        /// called when this entity is about to be removed from the world (OnDestroy)
+        /// </summary>
         public void Clear()
         {
             StopAllCoroutines();
         }
 
-        public virtual IEnumerable<DropdownItem> GetDropdownItems(int dropdownIndex)
+        /// <summary>
+        /// returns Entity which is the main owner and creator of this entity
+        /// </summary>
+        public virtual Entity GetRepresentingEntity()
+        {
+            return this;
+        }
+
+        /// <summary>
+        /// returns entity which is set as Attack target when someone wants to attack this entity.
+        /// </summary>
+        public virtual Entity GetAttackThisEntity()
+        {
+            return this;
+        }
+
+        /// <summary>
+        /// If false, this entity can never generate any aggression in others in a standard way.
+        /// Does not mean this entity cannot be attacked or set as someone's attack target.
+        /// </summary>
+        public virtual bool CanGenerateAggressionInOthers()
+        {
+            return true;
+        }
+
+        /// <summary>
+        /// method to destroy this entity from the game world
+        /// </summary>
+        public virtual void DeleteMe()
+        {
+            GameObject.Destroy(this.gameObject);
+        }
+
+        /// <summary>
+        /// called when Unity destroys this MonoBehaviour
+        /// </summary>
+        public virtual void OnDestroy()
+        {
+            if (CanRegisterObject())
+            {
+                UnregisterObject();
+            }
+
+            Clear();
+
+            if (IsSelectedByPlayer)
+            {
+                IsSelectedByPlayer = false;
+            }
+
+            CancelInvoke();
+        }
+
+        /// <summary>
+        /// if player selected this entity via drag n drop selection
+        /// </summary>
+        public bool IsSelectedByPlayer
+        {
+            get
+            {
+                return isSelectedByPlayer;
+            }
+            set 
+            {
+                isSelectedByPlayer = value;
+                OnSelectedByPlayer(value);
+            }
+        }
+
+        /// <summary>
+        /// if this entity can be selected via drag n drop
+        /// </summary>
+        public virtual bool CanBeSelectedByPlayer()
+        {
+            if (!isAlive) return false;
+
+            return true;
+        }
+
+        /// <summary>
+        /// called when this entity was selected via drag n drop
+        /// </summary>
+        /// <param name="selected">true if selected, false if unselected</param>
+        public virtual void OnSelectedByPlayer(bool selected)
+        {
+            var renderer = GetComponent<SpriteRenderer>();
+
+            if (selected)
+            {
+                if (selectedIndicator != null)
+                {
+                    selectedIndicator.SetActive(true);
+                }
+                else
+                {
+                    renderer.material = Gamesystem.Instance.selectedMaterial;
+                }
+            }
+            else
+            {
+                if (selectedIndicator != null)
+                {
+                    selectedIndicator.SetActive(false);
+                }
+                else
+                {
+                    renderer.material = defaultMaterial;
+                }
+            }
+        }
+
+        public virtual void OnMouseHovered(bool selected)
+        {
+            if (this is Projectile) return;
+
+            if (IsSelectedByPlayer && selectedIndicator == null) return;
+
+            var renderer = GetComponent<SpriteRenderer>();
+
+            if (renderer != null && selected)
+            {
+                renderer.material = Gamesystem.Instance.hoverSelectedMaterial;
+            }
+            else
+            {
+                renderer.material = defaultMaterial;
+            }
+        }
+
+        /// <summary>
+        /// Chance that a dead body of this entity will stop a projectile if it passes thru
+        /// </summary>
+        public virtual int GetProjectileCollideWithDeadAndCancelBodyChance()
+        {
+            return 0;
+        }
+
+        /// <summary>
+        /// Chance that projectile passing thru this dead body will change projectile damage
+        /// </summary>
+        public virtual int GetProjectileColliderWithDeadBodyAndAlterDamageChance()
+        {
+            return 0;
+        }
+
+        /// <summary>
+        /// Projectile damage is multiplied by this value if it passes thru this dead body
+        /// </summary>
+        public virtual float GetProjectileCollideWithDeadBodyAlterMul()
+        {
+            return 1f;
+        } 
+
+        /// <summary>
+        /// This function is called when the object becomes enabled and active
+        /// </summary>
+        public virtual void OnEnable()
+        {
+
+        }
+ 
+        /// <summary>
+        /// This function is called when the behaviour becomes disabled.
+        /// This is also called when the object is destroyed and can be used for any cleanup code.
+        /// When scripts are reloaded after compilation has finished, OnDisable will be called, followed by an OnEnable after the script has been loaded.
+        /// </summary>
+        public virtual void OnDisable()
+        {
+
+        }
+
+        public Transform GetTransform()
+        {
+            return transform;
+        }
+
+        /// <summary>
+        /// method that receives events from animations. Such as 'when melee attack animation ends', it calls this method, in order to apply to real damage.
+        /// </summary>
+        public virtual void OnAnimationEvent(int eventId)
+        {
+
+        }
+
+        /// <summary>
+        /// transforms the world position of this entity into a tile position
+        /// </summary>
+        /// <param name="tilemap"></param>
+        public Vector3Int GetTilePosition(Tilemap tilemap)
+        {
+            return tilemap.WorldToCell(this.GetPosition());
+        }
+
+        public void SetEntityId(long entityId)
+        {
+            this.entityId = entityId;
+        }
+
+        public virtual long GetEntityId()
+        {
+            return entityId;
+        }
+
+        /// <summary>
+        /// if true, reference to this entity can be registered into GameobjectHolder (and stored when save/laoding the game)
+        /// </summary>
+        public bool CanRegisterObject()
+        {
+            return !isBuildingPlaceholder;
+        }
+
+        /// <summary>
+        /// called when Night starts
+        /// </summary>
+        public virtual void OnNight()
+        {
+            if(GetComponent<LightingCollider2D>() != null)
+                GetComponent<LightingCollider2D>().enabled = true;
+
+            if(GetComponent<DayLightingCollider2D>())
+                GetComponent<DayLightingCollider2D>().enabled = false;
+        }
+
+        /// <summary>
+        /// called when day starts
+        /// </summary>
+        public virtual void OnDay()
+        {
+            if(GetComponent<LightingCollider2D>() != null)
+                GetComponent<LightingCollider2D>().enabled = false;
+
+            if(GetComponent<DayLightingCollider2D>())
+                GetComponent<DayLightingCollider2D>().enabled = true;
+        }
+
+        /// <summary>
+        /// sets this Entity as physically carried by another entity.
+        /// Example: worker carrying this dead body
+        /// </summary>
+        public virtual void SetCarriedBy(Entity entity)
+        {
+            carriedBy = entity;
+        }
+
+        /// <summary>
+        /// called when this Entity starts being carried
+        /// </summary>
+        public virtual void OnCarried()
+        {
+
+        }
+
+        /// <summary>
+        /// called when this entity is dropped on the ground (stops being carried)
+        /// </summary>
+        public virtual void OnDropped()
+        {
+
+        }
+
+
+        /// <summary>
+        /// returns position where carried entity is 'positioned'. 
+        /// Can be position of hands, position of a cart dragged by worker, etc
+        /// </summary>
+        public virtual Vector3 GetCarryObjectsHoldingPoint()
+        {
+            return transform.position;
+        }
+
+        /// <summary>
+        /// remove or disable all physics related components of this entity.
+        /// </summary>
+        public virtual void RemovePhysics()
+        {
+            foreach (Collider2D component in GetComponents<Collider2D>())
+            {
+                component.enabled = false;
+            }
+        }
+
+        /// <summary>
+        /// (re)enable or give physics related components to this entity
+        /// </summary>
+        public virtual void AddPhysics()
+        {
+            foreach (Collider2D component in GetComponents<Collider2D>())
+            {
+                component.enabled = true;
+            }
+        }
+
+        /// <summary>
+        /// returns UI friendly title of this entity
+        /// </summary>
+        public virtual string GetEntityUiTitle()
         {
             return null;
         }
 
-        public virtual string GetDropdownLabel(int dropdownIndex)
+        /// <summary>
+        /// returns UI friendly quick description of most important stats of this entity
+        /// </summary>
+        /// <returns></returns>
+        public virtual string GetUiStatsDescription()
         {
-            return "";
+            return null;
         }
 
-        protected virtual void OnDropdownChangeIndex(int dropdownIndex, int index)
+        /// <summary>
+        /// returns brief UI friendly description of this entity
+        /// </summary>
+        public virtual string GetUiBriefDescription()
         {
-            var items = GetDropdownItems(dropdownIndex).ToList();
-            OnDropdownChange(dropdownIndex, items[index]);
+            return null;
         }
 
-        public virtual void OnDropdownChange(int dropdownIndex, DropdownItem item)
+        /// <summary>
+        /// fill information about entity to a panel which is shown by right clicking the entity (=context menu)
+        /// </summary>
+        public virtual void FillContextMenuInfoPanel(GameObject infoPanel)
         {
-            
-        }
-
-        private void SetupDropdown(GameObject infoPanel, int dropdownIndex)
-        {
-            // ---- first dropdown (worker role)
-            var dropdownItems = GetDropdownItems(dropdownIndex);
-            var dropdownGo1 = infoPanel.GetChildByNameRecursively("ItemDropdown" + dropdownIndex);
-            if (dropdownItems != null)
+            if (GetEntityUiTitle() != null)
             {
-                infoPanel.GetChildByNameRecursively($"ItemDropdown{dropdownIndex}Label").GetComponent<TextMeshProUGUI>().text = GetDropdownLabel(dropdownIndex);
-
-                dropdownGo1.SetActive(true);
-
-                var dropdown1 = dropdownGo1.GetChildrenWithName("Dropdown")[0].GetComponent<CustomDropdown>();
-
-                dropdown1.selectedItemIndex = 0;
-
-                dropdown1.dropdownItems = new List<CustomDropdown.Item>();
-
-                int index = 0;
-                foreach (DropdownItem dropdownItem in dropdownItems)
-                {
-                    dropdown1.CreateNewItem(dropdownItem.name, dropdownItem.icon ?? Gamesystem.Instance.genericIcon);
-                    if (dropdownItem.selected)
-                    {
-                        dropdown1.selectedItemIndex = index;
-                    }
-                    index++;
-                }
-
-                dropdown1.dropdownEvent.RemoveAllListeners();
-                dropdown1.dropdownEvent.AddListener(itemIndex =>
-                {
-                    OnDropdownChangeIndex(dropdownIndex, itemIndex);
-                    FillEntityInfoTab(infoPanel);
-                });
-                dropdown1.SetupDropdown();
-            }
-            else
-            {
-                dropdownGo1.SetActive(false);
-            }
-        }
-
-        public virtual void FillEntityInfoTab(GameObject infoPanel)
-        {
-            if (GetInfoPanelTitle() != null)
-            {
-                infoPanel.GetChildByNameRecursively("ItemTitle").GetComponent<TextMeshProUGUI>().text = GetInfoPanelTitle();
+                infoPanel.GetChildByNameRecursively("ItemTitle").GetComponent<TextMeshProUGUI>().text = GetEntityUiTitle();
             }
             else
             {
                 infoPanel.GetChildByNameRecursively("ItemTitle").GetComponent<TextMeshProUGUI>().text = "Info";
             }
 
-            if (GetInfoPanelBriefDescription() != null)
+            if (GetUiBriefDescription() != null)
             {
-                infoPanel.GetChildByNameRecursively("ItemBriefDescription").GetComponent<TextMeshProUGUI>().text = GetInfoPanelBriefDescription();
+                infoPanel.GetChildByNameRecursively("ItemBriefDescription").GetComponent<TextMeshProUGUI>().text = GetUiBriefDescription();
             }
             else
             {
@@ -450,8 +759,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 infoPanel.GetChildByNameRecursively("ItemAdminDescription").SetActive(false);
             }
 
-            SetupDropdown(infoPanel, 1);
-            SetupDropdown(infoPanel, 2);
+            SetupContextMenuDropdown(infoPanel, 1);
+            SetupContextMenuDropdown(infoPanel, 2);
 
             var panelGo = infoPanel.GetChildByNameRecursively("ItemUpgradesPanel");
 
@@ -511,7 +820,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                     {
                         ch.ApplyUpgrade(upgrade);
                         //Gamesystem.Instance.ContextMenuManager.CloseOpenObjectContextMenu();
-                        FillEntityInfoTab(infoPanel);
+                        FillContextMenuInfoPanel(infoPanel);
                     });
 
                     actionRow.SetActive(true);
@@ -525,9 +834,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 if(child.gameObject != Gamesystem.Instance.MapEditor.entityClickActionTemplate) GameObject.Destroy(child.gameObject);
             }
 
-            if (GetContextActions() != null)
+            if (GetContextMenuActions() != null)
             {
-                foreach (ContextAction action in GetContextActions())
+                foreach (ContextAction action in GetContextMenuActions())
                 {
                     var actionRow = Instantiate(Gamesystem.Instance.MapEditor.entityClickActionTemplate, panelGo.transform);
 
@@ -549,7 +858,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                         }
                         else
                         {
-                            FillEntityInfoTab(infoPanel);
+                            FillContextMenuInfoPanel(infoPanel);
                         }
                     });
 
@@ -565,263 +874,143 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             Gamesystem.Instance.ContextMenuManager.OnActionClicked();
         }
 
-        public virtual Entity GetRepresentingEntity()
+        /// <summary>
+        /// list of context menu actions that can be done on this entity.
+        /// </summary>
+        public virtual IEnumerable<ContextAction> GetContextMenuActions()
         {
-            return this;
+            return Enumerable.Empty<ContextAction>();
         }
 
-        public virtual Entity GetAttackThisEntity()
+        /// <summary>
+        /// context menu can have dropdowns for selecting various stuff.
+        /// These are the items for them. Can be null
+        /// </summary>
+        /// <param name="dropdownIndex">index of the dropdown (there can be more than one dropdown)</param>
+        public virtual IEnumerable<DropdownItem> GetContextMenuDropdownItems(int dropdownIndex)
         {
-            return this;
+            return null;
         }
 
-        public virtual bool CanGenerateAggressionInOthers()
+        /// <summary>
+        /// context menu can have dropdowns for selecting various stuff.
+        /// This is the title of the dropdown.
+        /// </summary>
+        /// <param name="dropdownIndex">index of the dropdown (there can be more than one dropdown)</param>
+        public virtual string GetContextMenuDropdownLabel(int dropdownIndex)
         {
-            return true;
+            return "";
         }
 
-        public virtual void DeleteMe()
+        /// <summary>
+        /// called when a context menu dropdown changed value
+        /// </summary>
+        /// <param name="dropdownIndex">index of the dropdown (there can be more than one dropdown)</param>
+        /// <param name="index">index of the changed value</param>
+        protected virtual void OnDropdownValueChangeIndex(int dropdownIndex, int index)
         {
-            GameObject.Destroy(this.gameObject);
+            var items = GetContextMenuDropdownItems(dropdownIndex).ToList();
+            OnContextMenuDropdownChange(dropdownIndex, items[index]);
         }
 
-        public virtual void OnDestroy()
+        /// <summary>
+        /// called when a context menu dropdown changed value
+        /// </summary>
+        /// <param name="dropdownIndex">index of the dropdown (there can be more than one dropdown)</param>
+        /// <param name="item">selected dropdown item value</param>
+        public virtual void OnContextMenuDropdownChange(int dropdownIndex, DropdownItem item)
         {
-            if (CanRegisterObject())
+            
+        }
+
+        /// <summary>
+        /// Fill entity info to a dropdown panel
+        /// </summary>
+        private void SetupContextMenuDropdown(GameObject infoPanel, int dropdownIndex)
+        {
+            // ---- first dropdown (worker role)
+            var dropdownItems = GetContextMenuDropdownItems(dropdownIndex);
+            var dropdownGo1 = infoPanel.GetChildByNameRecursively("ItemDropdown" + dropdownIndex);
+            if (dropdownItems != null)
             {
-                UnregisterObject();
-            }
+                infoPanel.GetChildByNameRecursively($"ItemDropdown{dropdownIndex}Label").GetComponent<TextMeshProUGUI>().text = GetContextMenuDropdownLabel(dropdownIndex);
 
-            Clear();
+                dropdownGo1.SetActive(true);
 
-            if (IsSelected)
-            {
-                IsSelected = false;
-            }
+                var dropdown1 = dropdownGo1.GetChildrenWithName("Dropdown")[0].GetComponent<CustomDropdown>();
 
-            CancelInvoke();
-        }
+                dropdown1.selectedItemIndex = 0;
 
-        public bool IsSelected
-        {
-            get
-            {
-                return isSelected;
-            }
-            set 
-            {
-                isSelected = value;
-                OnSelected(value);
-            }
-        }
+                dropdown1.dropdownItems = new List<CustomDropdown.Item>();
 
-        public virtual bool CanBeSelected()
-        {
-            if (!isAlive) return false;
-
-            return true;
-        }
-
-        public virtual void OnSelected(bool selected)
-        {
-            //gameObject.GetComponent<SpriteRenderer>().color = selected ? Color.blue : Color.white;
-
-            var renderer = GetComponent<SpriteRenderer>();
-
-            if (selected)
-            {
-                if (selectedIndicator != null)
+                int index = 0;
+                foreach (DropdownItem dropdownItem in dropdownItems)
                 {
-                    selectedIndicator.SetActive(true);
+                    dropdown1.CreateNewItem(dropdownItem.name, dropdownItem.icon ?? Gamesystem.Instance.genericIcon);
+                    if (dropdownItem.selected)
+                    {
+                        dropdown1.selectedItemIndex = index;
+                    }
+                    index++;
                 }
-                else
+
+                dropdown1.dropdownEvent.RemoveAllListeners();
+                dropdown1.dropdownEvent.AddListener(itemIndex =>
                 {
-                    renderer.material = Gamesystem.Instance.selectedMaterial;
-                }
+                    OnDropdownValueChangeIndex(dropdownIndex, itemIndex);
+                    FillContextMenuInfoPanel(infoPanel);
+                });
+                dropdown1.SetupDropdown();
             }
             else
             {
-                if (selectedIndicator != null)
-                {
-                    selectedIndicator.SetActive(false);
-                }
-                else
-                {
-                    renderer.material = defaultMaterial;
-                }
+                dropdownGo1.SetActive(false);
             }
         }
 
-        public virtual void OnHoverSelected(bool selected)
-        {
-            //gameObject.GetComponent<SpriteRenderer>().color = selected ? Color.blue : Color.white;
-
-            if (this is Projectile) return;
-
-            if (IsSelected && selectedIndicator == null) return;
-
-            var renderer = GetComponent<SpriteRenderer>();
-
-            if (renderer != null && selected)
-            {
-                renderer.material = Gamesystem.Instance.hoverSelectedMaterial;
-            }
-            else
-            {
-                renderer.material = defaultMaterial;
-            }
-        }
-
-        public virtual int GetProjectileCollideWithDeadAndCancelBodyChance()
-        {
-            return 0;
-        }
-
-        public virtual int GetProjectileColliderWithDeadBodyAndAlterDamageChance()
-        {
-            return 0;
-        }
-
-        public virtual float GetProjectileCollideWithDeadBodyAlterMul()
-        {
-            return 1f;
-        } 
-
-        public virtual void OnEnable()
-        {
-
-        }
- 
-        public virtual void OnDisable()
-        {
-
-        }
-
-        public Transform GetTransform()
-        {
-            return transform;
-        }
-
-        public virtual void OnAnimationEvent(int eventId)
-        {
-
-        }
-
-        public Vector3Int GetTilePosition(Tilemap tilemap)
-        {
-            return tilemap.WorldToCell(this.GetPosition());
-        }
-
-        public void SetEntityId(long entityId)
-        {
-            this.entityId = entityId;
-        }
-
-        public virtual long GetEntityId()
-        {
-            return entityId;
-        }
-
-        public bool CanRegisterObject()
-        {
-            return !isBuildingPlaceholder;
-        }
-
-        public virtual void OnNight()
-        {
-            if(GetComponent<LightingCollider2D>() != null)
-                GetComponent<LightingCollider2D>().enabled = true;
-
-            if(GetComponent<DayLightingCollider2D>())
-                GetComponent<DayLightingCollider2D>().enabled = false;
-        }
-
-        public virtual void OnDay()
-        {
-            if(GetComponent<LightingCollider2D>() != null)
-                GetComponent<LightingCollider2D>().enabled = false;
-
-            if(GetComponent<DayLightingCollider2D>())
-                GetComponent<DayLightingCollider2D>().enabled = true;
-        }
-
-        public virtual void SetCarriedBy(Entity entity)
-        {
-            carriedBy = entity;
-        }
-
-        public virtual void OnCarried()
-        {
-
-        }
-
-        public virtual void OnDropped()
-        {
-
-        }
-
-        public virtual Vector3 GetCarryPoint()
-        {
-            return transform.position;
-        }
-
-        public virtual void RemovePhysics()
-        {
-            foreach (Collider2D component in GetComponents<Collider2D>())
-            {
-                component.enabled = false;
-            }
-        }
-
-        public virtual void AddPhysics()
-        {
-            foreach (Collider2D component in GetComponents<Collider2D>())
-            {
-                component.enabled = true;
-            }
-        }
-
-        public virtual string GetInfoPanelTitle()
-        {
-            return null;
-        }
-
-        public virtual string GetInfoPanelStatsDescription()
-        {
-            return null;
-        }
-
-        public virtual string GetInfoPanelBriefDescription()
-        {
-            return null;
-        }
-
+        /// <summary>
+        /// returns list of entities to be dropped when this entity dies
+        /// </summary>
         public virtual List<Entity> DropOnKill()
         {
             return null;
         }
 
+        /// <summary>
+        /// list of additional debug information to display
+        /// currently displayed when right clicking on entity (context menu)
+        /// </summary>
         public virtual IEnumerable<string> GetAdminInfoPanel()
         {
             return Enumerable.Empty<string>();
         }
 
+        /// <summary>
+        /// get list of ALL upgrades that can be applied to this entity.
+        /// Include even upgrades are already applied or do not meet conditions.
+        /// To get a list of upgrades that can be applied NOW, see <see cref="CharUtils.GetAvailableUpgrades"/>
+        /// </summary>
         public virtual List<Upgrade> GetAvailableUpgrades()
         {
             return null;
         }
 
-        public virtual IEnumerable<ContextAction> GetContextActions()
-        {
-            return Enumerable.Empty<ContextAction>();
-        }
-
+        /// <summary>
+        /// displays message above this entity as if the entity was saying it
+        /// </summary>
+        /// <param name="msg">text to display</param>
+        /// <param name="lifetime">how long will the msg be displayed for</param>
+        /// <param name="startTime">when will the msg appear. Can be combined with 'Time.time + some value' to display in the future</param>
         public virtual void Message(string msg, float lifetime=1f, float startTime=0f)
         {
             Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), msg, lifetime, true, startTime);
         }
 
-        //TODO davkovat - pri auto palbe jen prvni a pak kazdy n-ty vystrel, aby to nebylo moc narocne
+        /// <summary>
+        /// called to emit sound by this entity, eg. gunshot or scream.
+        /// </summary>
+        /// <param name="intensity">intensity (in Db) of this sound</param>
+        //TODO davkovat - pri auto palbe jen prvni a pak kazdy n-ty vystrel, kvuli optimalizaci vykonu
         public virtual void EmitSound(int intensity)
         {
             if (intensity < 10) return;
@@ -836,42 +1025,57 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             }
         }
 
-        public virtual void OnDrawGizmos()
-        {
-        }
-
-        public virtual void OnDrawGizmosSelected()
-        {
-        }
-
-        public virtual void OnEntityInfoOpen(bool b)
+        /// <summary>
+        /// called when player opened or closed context menu on this entity.
+        /// Used to start some visual calculations or helpers.
+        /// </summary>
+        public virtual void OnEntityContextMenuOpen(bool opened)
         {
 
         }
 
+        /// <summary>
+        /// get Pathfinding's Seeker for this entity or null if entity cannot move
+        /// </summary>
+        /// <returns></returns>
         public virtual Seeker GetSeeker()
         {
             return null;
         }
 
-        public virtual bool IsFogOfWarVisible()
+        /// <summary>
+        /// true if this entity is visible in fog of war.
+        /// If this entity is a soldier of worker who 'reveals' the FoW, returns true.
+        /// </summary>
+        public virtual bool IsVisibleInFogOfWar()
         {
             if (fowEvents == null) return true;
 
             return currentlyVisibleDueToFow;
         }
 
+        /// <summary>
+        /// called when this entity enters fog of war.
+        /// Used to hide the entity from player (disable SpriteRenderer, etc) 
+        /// </summary>
         public virtual void OnFogOfWarEnter()
         {
             currentlyVisibleDueToFow = true;
         }
 
+        /// <summary>
+        /// called when this entity exits fog of war.
+        /// Used to show this entity to player (enable SpriteRenderer, etc)
+        /// </summary>
         public virtual void OnFogOfWarExit()
         {
             currentlyVisibleDueToFow = false;
         }
 
-        public virtual void StartCheckAffectedValidityCoroutine()
+        /// <summary>
+        /// starts a Coroutine checking if this entity is still affecting some other entities. Such as slowing them down, etc.
+        /// </summary>
+        protected virtual void StartCheckAffectedValidityCoroutine()
         {
             if (affectedCoroutineCheckActive) return;
 
@@ -882,19 +1086,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         private IEnumerator CheckAffectedValidityCoroutine()
         {
-            var slowedDownList = GetAffectedList();
+            var affectedList = GetAffectedList();
 
-            if (slowedDownList != null)
+            if (affectedList != null)
             {
-                while (slowedDownList.Count > 0)
+                while (affectedList.Count > 0)
                 {
                     bool wait = true;
-                    foreach (var entity in slowedDownList)
+                    foreach (var entity in affectedList)
                     {
                         if (!IsStillAffectedByThis(entity))
                         {
                             ApplyAffectedBonuses(entity, false);
-                            slowedDownList.Remove(entity);
+                            affectedList.Remove(entity);
                             wait = false;
                             break;
                         }
@@ -910,54 +1114,93 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             affectedCoroutineCheckActive = false;
         }
 
+        /// <summary>
+        /// returns true if 'entity' is still affected by this entity - eg. is still in area when this entity slows it down, etc.
+        /// </summary>
         public virtual bool IsStillAffectedByThis(Entity entity)
         {
             return false;
         }
 
+        /// <summary>
+        /// get list of entities affected by this entity
+        /// </summary>
         public virtual List<Entity> GetAffectedList()
         {
             return null;
         }
 
-        public virtual void AddAffectd(Entity e)
+        /// <summary>
+        /// add 'entity' to the list of entities affected by this entity
+        /// </summary>
+        public virtual void AddAffected(Entity entity)
         {
         }
 
-        public virtual void ApplyAffectedBonuses(Entity e, bool val)
+        /// <summary>
+        /// apply 'affected' bonuses or debuffs to entity. Such as slow down, etc.
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <param name="affected">true if entity starts being affected. False if it spots being affected.</param>
+        public virtual void ApplyAffectedBonuses(Entity entity, bool affected)
         {
 
         }
 
-        public virtual void RemoveAffected(Entity e)
+        /// <summary>
+        /// remove 'entity' from the list of entities affected by this entity
+        /// </summary>
+        public virtual void RemoveAffected(Entity entity)
         {
         }
 
+        /// <summary>
+        /// gets collider with settings IsTrigger=true.
+        /// if this entity has no such collider, returns any other collider it has
+        /// </summary>
         public virtual Collider2D GetTriggerCollider()
         {
             return triggerCollider;
         }
 
+        /// <summary>
+        /// gets collider with settings IsTrigger=false.
+        /// if this entity has no such collider, returns any other collider it has
+        /// </summary>
         public virtual Collider2D GetPhysicsCollider()
         {
             return physicsCollider;
         }
 
-        public virtual void SetRooted(bool b, Entity affector)
+        /// <summary>
+        /// Sets this entity as rooted in place. Such entity cannot move, it can attack though.
+        /// </summary>
+        public virtual void SetRooted(bool rooted, Entity affector)
         {
             
         }
 
+        /// <summary>
+        /// applies damage to this entity due to collision with another entity (such as wall)
+        /// </summary>
+        /// <param name="collidedWith">with what this entity collider</param>
+        /// <param name="velocity">velocity of collision</param>
         public virtual void ApplyCollisionDamage(Entity collidedWith, float velocity)
         {
 
         }
 
+        /// <summary>
+        /// calculates velocity of collision into damage given by thsi entity
+        /// </summary>
         public virtual int GetCollisionDamage(float velocity)
         {
             return (int) velocity;
         }
 
+        /// <summary>
+        /// called when player intentionally destroys this entity.
+        /// </summary>
         public virtual void OnPlayerDestroy()
         {
             var item = Gamesystem.Instance.MapEditor.GetBuildMenuItem(prefabId);
@@ -972,15 +1215,28 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 }
             }
         }
+
+        public virtual void OnDrawGizmos()
+        {
+        }
+
+        public virtual void OnDrawGizmosSelected()
+        {
+        }
         
+        /// <summary>
+        /// save references to objects to store it to save file
+        /// </summary>
         public virtual void SaveReferences()
         {
         }
 
+        /// <summary>
+        /// restores references to objects to restore after from save file
+        /// </summary>
         public virtual void RestoreReferences()
         {
         }
-
 
         public abstract void RegisterObject(GameObject prefab);
         public abstract void UnregisterObject();

@@ -602,12 +602,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return criticalDamageMultiplier;
         }
 
-        public override string GetInfoPanelTitle()
+        public override string GetEntityUiTitle()
         {
             return $"Zombie (Lv{level})";
         }
 
-        public override string GetInfoPanelBriefDescription()
+        public override string GetUiBriefDescription()
         {
             return $"TODO";
         }
@@ -620,7 +620,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             });
         }
 
-        public override string GetInfoPanelStatsDescription()
+        public override string GetUiStatsDescription()
         {
             StringBuilder sb = new StringBuilder();
 

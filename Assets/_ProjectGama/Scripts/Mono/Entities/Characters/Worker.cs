@@ -329,7 +329,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             this.OnAnimationEvent(eventId);
         }
 
-
         public virtual void SetWork(WorkerFocus focus)
         {
             StopWork();
@@ -400,12 +399,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return actions.ToList();
         }
 
-        public override string GetInfoPanelTitle()
+        public override string GetEntityUiTitle()
         {
             return $"Worker (Lv{level})";
         }
 
-        public override string GetInfoPanelStatsDescription()
+        public override string GetUiStatsDescription()
         {
             StringBuilder sb = new StringBuilder();
 
@@ -417,14 +416,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return sb.ToString();
         }
 
-        public override Vector3 GetCarryPoint()
+        public override Vector3 GetCarryObjectsHoldingPoint()
         {
             if (this.cart.IsActive())
             {
                 return this.cart.transform.position;
             }
 
-            return base.GetCarryPoint();
+            return base.GetCarryObjectsHoldingPoint();
         }
 
         private bool ForceBringDeadZombie(Zombie zombie)
@@ -669,7 +668,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return criticalDamageMultiplier;
         }
 
-        public override string GetDropdownLabel(int dropdownIndex)
+        public override string GetContextMenuDropdownLabel(int dropdownIndex)
         {
             switch (dropdownIndex)
             {
@@ -696,7 +695,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public override IEnumerable<DropdownItem> GetDropdownItems(int dropdownIndex)
+        public override IEnumerable<DropdownItem> GetContextMenuDropdownItems(int dropdownIndex)
         {
             switch (dropdownIndex)
             {
@@ -770,7 +769,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public override void OnDropdownChange(int dropdownIndex, DropdownItem item)
+        public override void OnContextMenuDropdownChange(int dropdownIndex, DropdownItem item)
         {
             switch (dropdownIndex)
             {
