@@ -34,6 +34,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             base.Start();
         }
 
+        /// <summary>
+        /// set list of corpses associated with this BlockedPath entity
+        /// </summary>
         public void SetCorpses(List<Character> corpses)
         {
             corpsesCount = corpses.Count;
@@ -83,6 +86,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             affectedList.Remove(entity);
         }
 
+        /// <summary>
+        /// applies slowdown to all entities passing through this object
+        /// </summary>
         public override void ApplyAffectedBonuses(Entity entity, bool affected)
         {
             var collisionChar = (Character)entity;

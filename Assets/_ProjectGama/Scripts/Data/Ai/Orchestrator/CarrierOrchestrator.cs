@@ -17,7 +17,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
     {
         public void CarryResourcesToStorage(Worker worker)
         {
-            worker.SetMainActivity(new CarryResourceToStorageActivity());
+            worker.SetMainWorkActivity(new CarryResourceToStorageActivity());
         }
 
         public IEnumerator FindResourcesToCarry(Worker worker)
@@ -41,7 +41,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
 
                     if (foundStorageBox != null && foundStorageBox.GetTakenCapacity() > 0)
                     {
-                        worker.SetMainActivity(new RetrieveResourceFromStorageActivity(worker, foundStorageBox));
+                        worker.SetMainWorkActivity(new RetrieveResourceFromStorageActivity(worker, foundStorageBox));
                     }
                 }
             });
@@ -75,7 +75,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                     if (foundZombie != null && !foundZombie.isAlive && foundZombie.carriedBy == null &&
                         foundZombie.markedCarriedById == null && !foundZombie.isInZombieStorage)
                     {
-                        worker.SetMainActivity(new PickupZombieActivity(worker, new List<Zombie>() { foundZombie }, true));
+                        worker.SetMainWorkActivity(new PickupZombieActivity(worker, new List<Zombie>() { foundZombie }, true));
                     }
                 }
             });

@@ -123,7 +123,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
             return false;
         }
 
-        private void SetStatus(Player player, SoldierMentalStatus st)
+        private void SetMentalStatus(Player player, SoldierMentalStatus st)
         {
             if(st == player.mentalStatus) return;
 
@@ -132,7 +132,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
                 player.SetMoveTarget(null);
             }
 
-            player.SetSoldierStatus(st);
+            player.SetMentalStatus(st);
 
             if (st == SoldierMentalStatus.Panic)
             {
@@ -177,11 +177,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
                     {
                         if (player.mentalStatus == SoldierMentalStatus.FastRetreat)
                         {
-                            SetStatus(player, SoldierMentalStatus.Retreat);
+                            SetMentalStatus(player, SoldierMentalStatus.Retreat);
                         }
                         else
                         {
-                            SetStatus(player, SoldierMentalStatus.None);
+                            SetMentalStatus(player, SoldierMentalStatus.None);
                         }
 
                         return;
@@ -192,14 +192,12 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
                         if (player.mentalStatus != SoldierMentalStatus.Panic && CalcDoPanic(player, character.Ai))
                         {
                             //TODO chance ze jen ztuhne a stoji na miste
-                            SetStatus(player, SoldierMentalStatus.Panic);
-                            player.OnRetreat(true);
+                            SetMentalStatus(player, SoldierMentalStatus.Panic);
                             Gamesystem.Instance.GamespaceCanvas.AddMessage(player.GetPosition(), "PANIC", 1f);
                         }
                         else if(player.mentalStatus != SoldierMentalStatus.FastRetreat && CalcDoFastRetreat(player, character.Ai))
                         {
-                            SetStatus(player, SoldierMentalStatus.FastRetreat);
-                            player.OnRetreat(false);
+                            SetMentalStatus(player, SoldierMentalStatus.FastRetreat);
                             Gamesystem.Instance.GamespaceCanvas.AddMessage(player.GetPosition(), "retreat!", 1f);
                         }
                     }
@@ -207,7 +205,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
                     {
                         if (player.mentalStatus != SoldierMentalStatus.FastRetreat && player.mentalStatus != SoldierMentalStatus.Retreat)
                         {
-                            SetStatus(player, SoldierMentalStatus.Retreat);
+                            SetMentalStatus(player, SoldierMentalStatus.Retreat);
                         }
                     }
                 }
@@ -253,7 +251,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
             }
             else
             {
-                SetStatus(player, SoldierMentalStatus.None);
+                SetMentalStatus(player, SoldierMentalStatus.None);
             }
         }
     }

@@ -104,6 +104,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return ammo == 0;
         }
 
+        /// <summary>
+        /// fire this trap on the specified target
+        /// </summary>
         public void Fire(Vector3 target)
         {
             for (int i = 0; i < arrowsShot; i++)

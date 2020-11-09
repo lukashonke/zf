@@ -14,44 +14,100 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
     /// <summary>
     /// Represents a shot projectile
     /// TODO optimize so this does not inherit from Entity?
+    /// TODO use objectpooling 
     /// </summary>
     public class Projectile : Entity
     {
+        /// <summary>
+        /// owner who shit this projectiel
+        /// </summary>
         public Entity owner;
+
+        /// <summary>
+        /// original target of this projectile (who was supposed to be hit by it)
+        /// </summary>
         public GameObject originalTarget;
+
+        /// <summary>
+        /// true if it was determined that this projectile will miss its target
+        /// </summary>
         public bool isMiss;
 
-        public int aimStrength;
-        public float aimDuration;
-        public float targetRange;
+        /// <summary>
+        /// upon hit, chance that this projectile will be a critical hit
+        /// </summary>
         public int critRate;
 
-        public int dealtDamage = -1;
+        /// <summary>
+        /// how many entities received damage from this projectile
+        /// TODO is this needed? duplicate with 'piercedCount'? 
+        /// </summary>
+        public int entitiesDealtDamageTo = 0;
 
+        /// <summary>
+        /// speed / velocity of the projectile - how fast it flies when its shooted
+        /// </summary>
         public float speed;
+
+        /// <summary>
+        /// how far can the projectile fly before it disappears
+        /// </summary>
         public float range;
+
+        /// <summary>
+        /// how long will the projectile live before it disappears.
+        /// If 'range' > 0, this parameter is ignored and lifetime is calculated dynamically.
+        /// </summary>
         public float projectileLifetime;
+
+        /// <summary>
+        /// base damage dealt by this projectiel
+        /// </summary>
         public int damage = 10;
+
+        /// <summary>
+        /// random value that is added or subtracted from the damage
+        /// </summary>
         public int damageRandomAdd = 2;
 
+        /// <summary>
+        /// chance that this projectile will pierce its target and continue (able to hit more than 1 target)
+        /// </summary>
         public int pierceChance = 0;
+
+        /// <summary>
+        /// number of targets that can be hit by this projectile
+        /// </summary>
         public int pierceMaxCount = 1;
+
+        /// <summary>
+        /// how much the 'pierceChance' decreases by each already pierced target
+        /// </summary>
         public int pierceChanceDecreaseWhenPenetrated = 0;
+
+        /// <summary>
+        /// how many enemies were already pierced by this projectile
+        /// </summary>
         public int piercedCount = 0;
 
+        /// <summary>
+        /// upon contact, this projectile is destroy
+        /// (eg. bullet is destroyed immediatelly, arrow stays there for some time)
+        /// </summary>
         public bool destroyOnContact = false;
 
+        /// <summary>
+        /// list of entities that are ignored in collision.
+        /// TODO optimize
+        /// </summary>
         public List<Entity> ignores = null;
 
         public override void Start()
         {
             base.Start();
+
+            // schedule this projectile to be destroyed after some time
             Object.Destroy(this.gameObject, GetProjectileLifetimeFromRange(range));
-        }
-
-        public void Fire(Vector3 direction)
-        {
-
         }
 
         public override void OnKill(Entity target)
@@ -66,7 +122,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 
         public void OnCollisionOrTriggerEnter(GameObject colliding, bool isFromTriggerMethod, bool isCollidingViaTriggerCollider)
         {
-            if (dealtDamage >= pierceMaxCount) return;
+            if (entitiesDealtDamageTo >= pierceMaxCount) return;
 
             if (colliding != null)
             {
@@ -135,7 +191,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
                     }
                 }
 
-                dealtDamage ++;
+                entitiesDealtDamageTo ++;
 
                 var ownerCharacter = this.owner as Character;
 
@@ -205,7 +261,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             base.OnCollisionStay2D(collision);
         }
 
-
         public override void OnTriggerExit2D(Collider2D collision)
         {
             base.OnTriggerExit2D(collision);
@@ -214,11 +269,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         public override void OnTriggerStay2D(Collider2D collision)
         {
             base.OnTriggerStay2D(collision);
-        }
-
-        public void Fire(GameObject target)
-        {
-            //
         }
 
         public float GetProjectileLifetimeFromRange(float range)

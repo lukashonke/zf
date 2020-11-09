@@ -30,7 +30,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Worker.Obsolete
             if (!base.CanUpdate(character)) return false;
 
             var worker = (Mono.Entities.Characters.Worker) character;
-            return worker.HasNoWork() && character.attackTarget == null;
+            return worker.HasNoFocus() && character.attackTarget == null;
         }
 
         public override void OnUpdate(Character character)

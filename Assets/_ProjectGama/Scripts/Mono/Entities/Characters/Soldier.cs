@@ -211,7 +211,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (magazineAmmo <= 0 && !isReloading)
             {
-                DoReload();
+                StartReloading();
             }
 
             if (autoShootTarget != null && !isCurrentlyMeleeAttacking && attackTargetDistance < maxShootDistance && !isReloading && !attackingDisabled)
@@ -351,9 +351,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         private void UpdateAimParameters()
         {
-            // TODO update aimDuration, etc
+            // TODO update aimDuration, based on mental status, here
         }
 
+        /// <summary>
+        /// fires soldier's gun once at 'targetGo' 
+        /// </summary>
         public void Fire(GameObject targetGo)
         {
             if (targetGo != null)
@@ -468,7 +471,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 projectile.isMiss = doMiss;
                 projectile.originalTarget = targetGo;
 
-                projectile.targetRange = dist;
                 projectile.critRate = critChance;
 
                 /*if(doMiss)
@@ -556,7 +558,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public void DoReload()
+        /// <summary>
+        /// starts Coroutine to reload gun
+        /// </summary>
+        public void StartReloading()
         {
             isReloading = true;
 
@@ -566,10 +571,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (boughtRounds > 0)
             {
-                StartCoroutine(Reload(boughtRounds));
+                StartCoroutine(ReloadCoroutine(boughtRounds));
             }
         }
 
+        /// <summary>
+        /// returns true of this soldier can currently fire gun at the target
+        /// </summary>
         public bool CanFire(GameObject target)
         {
             if (isHoldingFire)
@@ -588,7 +596,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return magazineAmmo > 0 && !isReloading && mentalStatus != SoldierMentalStatus.Panic && mentalStatus != SoldierMentalStatus.FastRetreat && angleToAttackTarget < maxAngleToShoot;
         }
 
-        private IEnumerator Reload(int roundsBought)
+        private IEnumerator ReloadCoroutine(int roundsBought)
         {
             if (reloadBar != null)
             {
@@ -635,7 +643,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             base.DeleteMe();
         }
 
-        private static void OnFireModeChange(List<Character> arg1, int arg2)
+        /// <summary>
+        /// called when player requests soldier's FireMode change
+        /// </summary>
+        private static void OnFireModeChangeByPlayerOrder(List<Character> arg1, int arg2)
         {
             var fireMode = (FireMode) arg2;
 
@@ -647,7 +658,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        private static FireMode GetNextFireMode(Soldier soldier)
+        private static FireMode GetNextFireModeForPlayerOrder(Soldier soldier)
         {
             List<FireMode> fireModes = new List<FireMode>();
             fireModes.Add(FireMode.AI);
@@ -670,16 +681,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return selected;
         }
 
-        private static int GetFireModeValue(Character arg)
+        private static int GetFireModeValueForPlayerOrder(Character arg)
         {
             var soldier = (Soldier) arg;
 
-            var selected = GetNextFireMode(soldier);
+            var selected = GetNextFireModeForPlayerOrder(soldier);
 
             return (int) selected;
         }
 
-        private static string GetFireModeText(Character arg)
+        private static string GetFireModeTextForPlayerOrder(Character arg)
         {
             var soldier = (Soldier) arg;
 
@@ -726,9 +737,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     new CharacterAction
                     {
                         defaultLabel = "Fire mode",
-                        onClick = OnFireModeChange,
-                        getLabelFunc = GetFireModeText,
-                        getValue = GetFireModeValue,
+                        onClick = OnFireModeChangeByPlayerOrder,
+                        getLabelFunc = GetFireModeTextForPlayerOrder,
+                        getValue = GetFireModeValueForPlayerOrder,
                         icon = Gamesystem.Instance.orderSingleFireIcon,
                         iconFunc = (ch) =>
                         {
@@ -804,7 +815,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public void SetAutoShootTarget(Func<GameObject> target)
+        /// <summary>
+        /// sets the desired target (obtained by calling the func) as automatic shooting target.
+        /// automatic shooting is done in this soldier's Update() method, not in AI Modules.
+        /// </summary>
+        public virtual void SetAutoShootTarget(Func<GameObject> target)
         {
             this.autoShootTarget = target;
         }
@@ -814,7 +829,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return availableUpgrades;
         }
 
-        public void ChangeWeapon(SoldierWeapon weapon)
+        /// <summary>
+        /// sets weapon of the soldier.
+        /// Does not upgrade visual appearance.
+        /// </summary>
+        public void SetWeapon(SoldierWeapon weapon)
         {
             this.currentWeapon = weapon;
 
@@ -823,11 +842,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             magazineAmmo = magazineCapacity;
         }
 
+        /// <summary>
+        /// Soldier does not implement this method of shooting
+        /// </summary>
         public void Fire(Vector3 target)
         {
             throw new NotImplementedException();
         }
 
+        /// <summary>
+        /// SOldier does not implement this method of shooting
+        /// </summary>
         public bool CanFire(Vector3 target)
         {
             throw new NotImplementedException();
@@ -915,6 +940,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 RemoveLines();
 
+                // render line showing position which is guarded by this soldier
                 AddLine(() =>
                 {
                     return new Vector3[] {this.GetPosition(), guardTarget};

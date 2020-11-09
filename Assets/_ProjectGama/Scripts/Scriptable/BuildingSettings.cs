@@ -413,7 +413,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.Instance.soldierSmgPrefab,
-                            onSpawnAction = (go) => go.GetComponent<Soldier>().ChangeWeapon(SoldierWeapon.Smg)
+                            onSpawnAction = (go) => go.GetComponent<Soldier>().SetWeapon(SoldierWeapon.Smg)
                         },
                         buildOnGround = true,
                         description = "Basic soldier wielding a machine gun. Excellent at taking down groups of zombies from close distance.",
@@ -429,7 +429,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.Instance.soldierRiflePrefab,
-                            onSpawnAction = (go) => go.GetComponent<Soldier>().ChangeWeapon(SoldierWeapon.Rifle)
+                            onSpawnAction = (go) => go.GetComponent<Soldier>().SetWeapon(SoldierWeapon.Rifle)
                         },
                         buildOnGround = true,
                         description = "Basic soldier wielding a rifle. Excellent at taking down groups of zombies from medium to long distance.",

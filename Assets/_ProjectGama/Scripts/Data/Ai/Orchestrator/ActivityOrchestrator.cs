@@ -133,7 +133,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                     }
                     case WorkerFocus.ReloadTraps:
                     {
-                        worker.SetMainActivity(new ReloadTrapActivity(null));
+                        worker.SetMainWorkActivity(new ReloadTrapActivity(null));
                         break;
                     }
                 }

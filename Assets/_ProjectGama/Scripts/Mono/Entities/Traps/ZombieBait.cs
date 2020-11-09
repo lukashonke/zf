@@ -37,6 +37,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             StartCoroutine(SignalAggression());
         }
 
+        /// <summary>
+        /// coroutine that periodically gives aggression towards this trap to zombies within some range
+        /// </summary>
         private IEnumerator SignalAggression()
         {
             yield return new WaitForSeconds(1f);

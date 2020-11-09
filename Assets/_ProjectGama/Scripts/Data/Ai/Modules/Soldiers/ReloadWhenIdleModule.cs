@@ -24,7 +24,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
                 {
                     if (!soldier.isReloading && soldier.magazineAmmo < soldier.magazineCapacity)
                     {
-                        soldier.DoReload();
+                        soldier.StartReloading();
                     }
                 }
             }

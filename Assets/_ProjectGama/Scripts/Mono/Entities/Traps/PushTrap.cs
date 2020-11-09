@@ -158,8 +158,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public void Fire(Vector3 target)
         {
-            var tilemap = Gamesystem.Instance.StructuresTilemap;
-
             isShootingForward = true;
 
             minReloadTime = Time.time + 1f;

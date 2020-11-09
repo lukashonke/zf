@@ -29,7 +29,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return BoxType.Wood;
         }
 
-        public override void AddDropped(List<Entity> dropped)
+        public override void DropAndStoreEntity(List<Entity> dropped)
         {
             foreach (Resource entity in dropped.OfType<Resource>())
             {

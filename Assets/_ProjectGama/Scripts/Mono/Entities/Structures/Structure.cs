@@ -32,8 +32,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         protected int width = 1;
         protected int height = 1;
 
-        // objects built on this structure, eg. traps
+        /// <summary>
+        /// objects built on this structure, eg. traps built upon this structure 
+        /// </summary>
         protected List<Entity> childObjects = null;
+
         protected GameObject permanentInfo;
 
         public const float structureBoundsIncrease = .125f;
@@ -131,6 +134,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             AstarPath.active.UpdateGraphs(update, Single.MinValue);
         }
 
+        /// <summary>
+        /// return list of tiles this structure is positioned on
+        /// </summary>
         private IEnumerable<Vector3Int> GetTiles()
         {
             if (width == 1 && height == 1)
@@ -191,6 +197,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             RefreshTrapTriggers();
         }
 
+        /// <summary>
+        /// add child object to this structure - object that cannot live without this structure.
+        /// Example: trap built upon wall
+        /// </summary>
         public void AddChildObject(Entity obj)
         {
             if(childObjects == null) childObjects = new List<Entity>();
@@ -198,6 +208,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             childObjects.Add(obj);
         }
 
+        /// <summary>
+        /// returns Bounds that represent rectangle which is slightly wider and longer than this structure
+        /// </summary>
         public override Bounds GetBoundsBox()
         {
             //TODO !!! cache this and refresh when neighbour structures change
@@ -373,6 +386,30 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 GetComponent<DayLightingCollider2D>().enabled = true;
         }
 
+        public virtual string GetPermanentTextInfo()
+        {
+            return null;
+        }
+
+        public virtual void UpdatePermanentTextInfo()
+        {
+            if (this.permanentInfo != null)
+            {
+                var text = GetPermanentTextInfo();
+
+                if (text != null) this.permanentInfo.GetComponent<TextMeshPro>().text = text;
+            }
+        }
+
+        public override bool CanGenerateAggressionInOthers()
+        {
+            return false;
+        }
+
+        /// <summary>
+        /// return point near this structure.
+        /// This point is the 'access' point to working with this structure - if someone wants to do something with this structure, this is the position he must go to.
+        /// </summary>
         public Vector3? GetAccessPointWorldPos()
         {
             var posInt = GetAccessPoint();
@@ -385,6 +422,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return null;
         }
 
+        /// <summary>
+        /// return point near this structure in tilemap position
+        /// This point is the 'access' point to working with this structure - if someone wants to do something with this structure, this is the position he must go to 
+        /// </summary>
         public Vector3Int? GetAccessPoint()
         {
             Vector3Int? posFound = null;
@@ -418,26 +459,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
 
             return posFound;
-        }
-
-        public virtual string GetPermanentTextInfo()
-        {
-            return null;
-        }
-
-        public virtual void UpdatePermanentTextInfo()
-        {
-            if (this.permanentInfo != null)
-            {
-                var text = GetPermanentTextInfo();
-
-                if (text != null) this.permanentInfo.GetComponent<TextMeshPro>().text = text;
-            }
-        }
-
-        public override bool CanGenerateAggressionInOthers()
-        {
-            return false;
         }
     }
 }

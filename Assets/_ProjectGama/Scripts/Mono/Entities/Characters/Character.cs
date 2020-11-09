@@ -248,7 +248,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (!isAlive)
             {
-                RegisterDeadBody();
+                RegisterDeadBodyForBlockedPath();
             }
         }
 
@@ -584,7 +584,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 zombiePath2.canMove = false;
             }
 
-            RegisterDeadBody();
+            RegisterDeadBodyForBlockedPath();
         }
 
         public override void ReceiveDamage(int damage, Entity dealer)
@@ -1033,7 +1033,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         private List<GraphNode> claimed = new List<GraphNode>();
 
         /// <summary>
-        /// 'claim' path. Used to calculate movement of horde of zombies - the more zombies claimed a certain path, the less likely are other zombies to claim the same path. Results in more natural movement.
+        /// 'claim' path.
+        /// Used for example to calculate movement of horde of zombies - the more zombies claimed a certain path, the less likely are other zombies to claim the same path. Results in more natural movement.
         /// </summary>
         public void PathClaim(Path p)
         {
@@ -1056,7 +1057,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// <summary>
         /// returns true if this entity can 'claim' a path (call <see cref="PathClaim"/>)
         /// </summary>
-        /// <returns></returns>
         public virtual bool IsClaimingPath()
         {
             return false;
@@ -1118,20 +1118,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.OnCarried();
 
-            UnregisterDeadBody();
+            UnregisterDeadBodyForBlockedPath();
         }
 
         public override void OnDropped()
         {
             base.OnDropped();
 
-            RegisterDeadBody();
+            RegisterDeadBodyForBlockedPath();
         }
 
         /// <summary>
-        /// returns true if dead body of this instance can be registered using <see cref="RegisterDeadBody"/> method
+        /// returns true if dead body of this instance can be registered using <see cref="RegisterDeadBodyForBlockedPath"/> method
         /// </summary>
-        public virtual bool CanRegisterDeadBody()
+        public virtual bool CanRegisterDeadBodyForBlockedPath()
         {
             return false;
         }
@@ -1139,9 +1139,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// <summary>
         /// registers dead body. If many dead bodies are near in one position, it will spawn a special PathBlock object to restrict movement at that position.
         /// </summary>
-        public virtual void RegisterDeadBody()
+        public virtual void RegisterDeadBodyForBlockedPath()
         {
-            if (!CanRegisterDeadBody()) return;
+            if (!CanRegisterDeadBodyForBlockedPath()) return;
 
             /*var node = AstarPath.active.GetNearest(GetPosition());
             var gridNode = (GridNode) node.node;
@@ -1157,9 +1157,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// <summary>
         /// revert effect of 'RegisterDeadBody', for example when the dead body is carried by worker or deleted
         /// </summary>
-        public virtual void UnregisterDeadBody()
+        public virtual void UnregisterDeadBodyForBlockedPath()
         {
-            if (!CanRegisterDeadBody()) return;
+            if (!CanRegisterDeadBodyForBlockedPath()) return;
 
             /*var node = AstarPath.active.GetNearest(GetPosition());
             var gridNode = (GridNode) node.node;
