@@ -1223,6 +1223,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public virtual void OnDrawGizmosSelected()
         {
         }
+
+        /// <summary>
+        /// called when this entity is restored from PoolManager
+        /// </summary>
+        public virtual void OnSpawned()
+        {
+
+        }
+
+        /// <summary>
+        /// called when this entity is despawned and moved back to PoolManager
+        /// </summary>
+        public virtual void OnDespawned()
+        {
+        }
         
         /// <summary>
         /// save references to objects to store it to save file

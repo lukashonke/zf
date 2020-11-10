@@ -12,6 +12,7 @@ using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
+using PathologicalGames;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -162,7 +163,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         private void FireOneArrow(Vector3 target, float angle)
         {
-            var arrowInstance = Gamesystem.CreateObject(arrow, this.GetPosition(), this.transform.rotation, false);
+            var arrowInstance = PoolManager.Pools[Pools.Projectiles].Spawn(arrow, this.GetPosition(), this.transform.rotation, null).gameObject;
 
             var heading = GetForwardVector(angle + Random.Range(-fireSpreadDegrees, fireSpreadDegrees));
 

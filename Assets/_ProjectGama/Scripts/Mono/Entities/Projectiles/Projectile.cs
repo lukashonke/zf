@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
+using PathologicalGames;
 using UnityEngine;
 using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
@@ -18,6 +20,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
     /// </summary>
     public class Projectile : Entity
     {
+        public TrailRenderer trailRenderer;
+
         /// <summary>
         /// owner who shit this projectiel
         /// </summary>
@@ -102,12 +106,76 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         /// </summary>
         public List<Entity> ignores = null;
 
+        private bool despawned = false;
+
+
+        private bool originalIsMiss;
+        private int originalEntitiesDealtDamageTo;
+        private int originalCritRate;
+        private float originalSpeed;
+        private float originalRange;
+        private float originalProjectileLifetime;
+        private int originalDamage;
+        private int originalDamageRandomAdd;
+        private int originalPierceChance;
+        private int originalPierceMaxCount;
+        private int originalPierceChanceDecreaseWhenPenetrated;
+        private int originalPiercedCount;
+        private bool originalDestroyOnContact;
+
         public override void Start()
         {
             base.Start();
 
+            SavePrefabParameters();
+
             // schedule this projectile to be destroyed after some time
-            Object.Destroy(this.gameObject, GetProjectileLifetimeFromRange(range));
+            //Object.Destroy(this.gameObject, GetProjectileLifetimeFromRange(range));
+        }
+
+        private void SavePrefabParameters()
+        {
+            this.originalIsMiss = isMiss;
+            this.originalEntitiesDealtDamageTo = entitiesDealtDamageTo;
+            this.originalCritRate = critRate;
+            this.originalSpeed = speed;
+            this.originalRange = range;
+            this.originalProjectileLifetime = projectileLifetime;
+            this.originalDamage = damage;
+            this.originalDamageRandomAdd = damageRandomAdd;
+            this.originalPierceChance = pierceChance;
+            this.originalPierceMaxCount = pierceMaxCount;
+            this.originalPierceChanceDecreaseWhenPenetrated = pierceChanceDecreaseWhenPenetrated;
+            this.originalPiercedCount = piercedCount;
+            this.originalDestroyOnContact = destroyOnContact;
+        }
+
+        private void RestorePrefabParameters()
+        {
+            this.isMiss = originalIsMiss;
+            this.entitiesDealtDamageTo = originalEntitiesDealtDamageTo;
+            this.critRate = originalCritRate;
+            this.speed = originalSpeed;
+            this.range = originalRange;
+            this.projectileLifetime = originalProjectileLifetime;
+            this.damage = originalDamage;
+            this.damageRandomAdd = originalDamageRandomAdd;
+            this.pierceChance = originalPierceChance;
+            this.pierceMaxCount = originalPierceMaxCount;
+            this.pierceChanceDecreaseWhenPenetrated = originalPierceChanceDecreaseWhenPenetrated;
+            this.piercedCount = originalPiercedCount;
+            this.destroyOnContact = originalDestroyOnContact;
+
+            this.owner = null;
+            this.originalTarget = null;
+            this.ignores = null;
+        }
+
+        public override void Awake()
+        {
+            base.Awake();
+
+            trailRenderer = GetComponent<TrailRenderer>();
         }
 
         public override void OnKill(Entity target)
@@ -118,6 +186,47 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             {
                 owner.OnKill(target);
             }
+        }
+
+        public override void OnSpawned()
+        {
+            despawned = false;
+
+            AddPhysics();
+            PoolManager.Pools[Pools.Projectiles].Despawn(this.transform, GetProjectileLifetimeFromRange(range));
+        }
+
+        public override void OnDespawned()
+        {
+            despawned = true;
+
+            RestorePrefabParameters();
+        }
+
+        public override void DeleteMe()
+        {
+            if (!despawned)
+            {
+                PoolManager.Pools[Pools.Projectiles].Despawn(this.transform);
+            }
+        }
+
+        public override void RemovePhysics()
+        {
+            rb.velocity = new Vector2();
+            rb.isKinematic = true;
+            triggerCollider.enabled = false;
+
+            if (trailRenderer != null)
+            {
+                trailRenderer.Clear();
+            }
+        }
+
+        public override void AddPhysics()
+        {
+            rb.isKinematic = false;
+            triggerCollider.enabled = true;
         }
 
         public void OnCollisionOrTriggerEnter(GameObject colliding, bool isFromTriggerMethod, bool isCollidingViaTriggerCollider)
@@ -160,16 +269,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
                     {
                         if(!isCollidingViaTriggerCollider)
                         {
-                            this.DeleteMe();                    
+                            this.DeleteMe();   
                         }
                     }
                     else
                     {
                         if (!isCollidingViaTriggerCollider)
                         {
-                            rb.velocity = new Vector2();
-                            Destroy(rb);
-                            Destroy(this.GetComponent<Collider2D>());
+                            this.RemovePhysics();
                         }
                     }
 
@@ -229,9 +336,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
                     }
                     else
                     {
-                        rb.velocity = new Vector2();
-                        Destroy(rb);
-                        Destroy(this.GetComponent<Collider2D>());
+                        this.RemovePhysics();
                     }
                 }
             }

@@ -16,6 +16,7 @@ using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
 using Pathfinding.RVO;
+using PathologicalGames;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -622,9 +623,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             var bloodPrefab = bloodPrefabs[Random.Range(0, bloodPrefabs.Length - 1)];
 
-            var blood = Gamesystem.CreateObject(bloodPrefab, position, Quaternion.Euler(270, 0, 0), false);
+            var blood = PoolManager.Pools[Pools.Effects].Spawn(bloodPrefab, position, Quaternion.Euler(270, 0, 0));
 
-            GameObject.Destroy(blood, Random.Range(30f, 60f));
+            PoolManager.Pools[Pools.Effects].Despawn(blood.transform, Random.Range(30f, 60f));
         }
 
         /// <summary>

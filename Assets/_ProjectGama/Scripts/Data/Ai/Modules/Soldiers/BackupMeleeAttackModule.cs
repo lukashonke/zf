@@ -33,11 +33,6 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
 
             if (player.isCurrentlyMeleeAttacking || player.mentalStatus == SoldierMentalStatus.Panic)
             {
-                if (player.mentalStatus == SoldierMentalStatus.Panic)
-                {
-                    Debug.Log("panicking cant melee");
-                }
-
                 return;
             }
 
