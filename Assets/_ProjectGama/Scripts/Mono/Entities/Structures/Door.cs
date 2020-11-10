@@ -18,23 +18,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public class Door : Structure
     {
-        [JsonProperty][FoldoutGroup("Door")]
+        [JsonProperty][FoldoutGroup("Door")][Tooltip("Direction that point where this door moves when it slides open")]
         public Vector3 openDirection;
         
-
-        [JsonProperty][FoldoutGroup("Door")]
+        [JsonProperty][FoldoutGroup("Door")][Tooltip("True if door are opened")]
         public bool opened = false;
-        [JsonProperty][FoldoutGroup("Door")]
+        [JsonProperty][FoldoutGroup("Door")][Tooltip("if true, door is supposed to be opened (it might be opened or it might be opening atm). If false, door is supposed to be closed.")]
         public bool targetOpened = true;
-        [JsonProperty][FoldoutGroup("Door")]
+        [JsonProperty][FoldoutGroup("Door")][Tooltip("force door to be always open")]
         public bool forceOpened = false;
-        [JsonProperty][FoldoutGroup("Door")]
+        [JsonProperty][FoldoutGroup("Door")][Tooltip("how long does it take to open or close the door")]
         public float openSpeed = 1f;
 
         private float openStatus; // closed = 0, opened = 100
         private float openTarget;
         private bool isMoving = false;
         private Vector3 basePosition;
+
+        private int friendlyInside = 0;
 
         public Door()
         {
@@ -52,15 +53,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             base.Start();
 
-            var angles = this.transform.rotation.eulerAngles.z;
-
             openDirection = GetForwardVector(-90);
             this.basePosition = transform.position;
 
             UpdatePathfinding();
         }
-
-        private int friendlyInside = 0;
 
         public override void OnTriggerEnter2D(Collider2D collider)
         {
@@ -71,21 +68,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 friendlyInside++;
 
-                if (friendlyInside == 1)
+                if (friendlyInside == 1) // TODO rework this code
                 {
                     Open();
                 }
             }
         }
 
-        public override int GetCollisionDamage(float velocity)
+        public override void OnTriggerExit2D(Collider2D collider)
         {
-            return 0;
-        }
-
-        /*public override void OnTriggerExit2D(Collider2D collision)
-        {
-            base.OnTriggerExit2D(collision);
+            base.OnTriggerExit2D(collider);
 
             var entity = collider.gameObject?.GetEntity();
             if (entity != null && IsFriendly(entity))
@@ -95,10 +87,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 if (friendlyInside <= 0)
                 {
                     friendlyInside = 0;
-                    //Close(); // TODO problem - collider se hejbe nahoru
                 }
             }
-        }*/
+        }
+
+        public override int GetCollisionDamage(float velocity)
+        {
+            return 0;
+        }
 
         public override void OnCollisionStay2D(Collision2D collision)
         {
@@ -223,9 +219,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             this.transform.position = basePosition + (openDirection * (openStatus));
         }
 
-        public override IEnumerable<ContextAction> GetContextActions()
+        public override IEnumerable<ContextAction> GetContextMenuActions()
         {
-            return base.GetContextActions().Union(
+            return base.GetContextMenuActions().Union(
             new List<ContextAction>()
             {
                 new ContextAction

@@ -29,7 +29,7 @@ namespace Assets._ProjectGama.Scripts.Util
         }
 
         /// <summary>
-        /// return list of upgrades that are available for purchase for the entity
+        /// return list of upgrades that are available for purchase for the entity at THIS moment
         /// </summary>
         public static List<Upgrade> GetAvailableUpgrades(Entity entity, List<Upgrade> availableUpgrades)
         {

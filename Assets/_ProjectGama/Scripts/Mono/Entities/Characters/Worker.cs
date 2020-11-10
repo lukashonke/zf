@@ -192,7 +192,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             RecalculateMovementSpeed();
         }
 
-        public void SetHarvestTarget(Entity target)
+        /// <summary>
+        /// set entity this worker will attempt to get close and harvest (eg. Tree)
+        /// </summary>
+        public virtual void SetHarvestTarget(Entity target)
         {
             this.harvestTarget = target;
         }
@@ -208,8 +211,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     foreach (var entity in drop)
                     {
-                        if(this.carrying.Count < maximumCarry)
+                        if (this.carrying.Count < maximumCarry)
+                        {
                             Carry(entity);
+                        }
                     }
                 }
 
@@ -217,6 +222,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
+        /// <summary>
+        /// this worker will carry the targeted entity
+        /// </summary>
         public virtual void Carry(Entity target)
         {
             if (target != null)
@@ -247,6 +255,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return 1f;
         }
 
+        /// <summary>
+        /// drop a carried entity on the specified position
+        /// </summary>
+        /// <param name="entity">entity to be dropped</param>
+        /// <param name="position">position where to drop it</param>
+        /// <param name="room">room where its being dropped at or null if there's no room</param>
+        /// <param name="removePhysics">if true, remove physics of the dropped item</param>
         public virtual void Drop(Entity entity, Vector3 position, Room room, bool removePhysics)
         {
             if (entity != null)
@@ -277,16 +292,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             RecalculateMovementSpeed();
         }
 
-        public bool HasNoWork()
+        public bool HasNoFocus()
         {
             return focus == WorkerFocus.None; // && activities.All(a => a.GetActivityType() != ActivityType.Work);
         }
 
-        public void StopActivity(Type t)
+        protected override void OnMentalStatusChange(SoldierMentalStatus status)
         {
-            foreach (var activity in activities.Where(a => a.GetType() == t))
+            base.OnMentalStatusChange(status);
+
+            if (status == SoldierMentalStatus.Panic || status == SoldierMentalStatus.FastRetreat)
             {
-                activity.Terminate();
+                StopWorkActivities();
             }
         }
 
@@ -318,21 +335,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             //Gamesystem.Instance.GameobjectSelector.selectables.Remove(this);
         }
 
-        public override void RefreshWork()
+        /// <summary>
+        /// sets new worker focus and stops all previous work activities
+        /// </summary>
+        public virtual void SetWorkFocus(WorkerFocus focus)
         {
-            base.RefreshWork();
-            //ResetWork();
-        }
-
-        public void AnimationEvent(int eventId)
-        {
-            this.OnAnimationEvent(eventId);
-        }
-
-
-        public virtual void SetWork(WorkerFocus focus)
-        {
-            StopWork();
+            StopWorkActivities();
 
             UnpauseActivities();
 
@@ -349,7 +357,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             foreach (Worker worker in obj.Where(o => o is Worker))
             {
                 worker.focus = WorkerFocus.None;
-                worker.StopWork();
+                worker.StopWorkActivities();
 
                 Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "I'll relax", 1f);
             }
@@ -400,12 +408,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return actions.ToList();
         }
 
-        public override string GetInfoPanelTitle()
+        public override string GetEntityUiTitle()
         {
             return $"Worker (Lv{level})";
         }
 
-        public override string GetInfoPanelStatsDescription()
+        public override string GetUiStatsDescription()
         {
             StringBuilder sb = new StringBuilder();
 
@@ -417,14 +425,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return sb.ToString();
         }
 
-        public override Vector3 GetCarryPoint()
+        public override Vector3 GetCarryObjectsHoldingPoint()
         {
             if (this.cart.IsActive())
             {
                 return this.cart.transform.position;
             }
 
-            return base.GetCarryPoint();
+            return base.GetCarryObjectsHoldingPoint();
         }
 
         private bool ForceBringDeadZombie(Zombie zombie)
@@ -437,8 +445,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
             else
             {
-                SetMainActivity(new PickupZombieActivity(this, new List<Zombie>() { zombie }, false));
+                SetMainWorkActivity(new PickupZombieActivity(this, new List<Zombie>() { zombie }, false));
 
+                // if worker has no work focus yet, set his focus to transporting resources
                 if (focus == WorkerFocus.None)
                 {
                     Message("I will be transporting resources", 1f, .5f);
@@ -461,7 +470,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
             else
             {
-                SetMainActivity(new ReloadTrapActivity(trap));
+                SetMainWorkActivity(new ReloadTrapActivity(trap));
 
                 if (focus == WorkerFocus.None)
                 {
@@ -484,8 +493,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
             else
             {
-                SetMainActivity(new PickupResourceActivity(this, new List<Resource>() { resource }));
-                //TODO fix old activity
+                SetMainWorkActivity(new PickupResourceActivity(this, new List<Resource>() { resource }));
                 return true;
             }
         }
@@ -494,7 +502,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             UnpauseActivities();
 
-            SetMainActivity(new ChopDownTreeActivity(this, tree));
+            SetMainWorkActivity(new ChopDownTreeActivity(this, tree));
 
             if (focus == WorkerFocus.None)
             {
@@ -510,7 +518,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             UnpauseActivities();
 
-            SetMainActivity(new RetrieveResourceFromStorageActivity(this, box));
+            SetMainWorkActivity(new RetrieveResourceFromStorageActivity(this, box));
             return true;
         }
 
@@ -520,7 +528,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (this.carrying.Any())
             {
-                SetMainActivity(new CarryResourceToStorageActivity(box));
+                SetMainWorkActivity(new CarryResourceToStorageActivity(box));
                 return true;
             }
 
@@ -652,13 +660,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return availableUpgrades;
         }
 
-        public override void OnRetreat(bool panic)
-        {
-            base.OnRetreat(panic);
-
-            StopWork();
-        }
-
         public override int GetCriticalHitChance(AttackType attackType)
         {
             return criticalHitChance;
@@ -669,7 +670,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return criticalDamageMultiplier;
         }
 
-        public override string GetDropdownLabel(int dropdownIndex)
+        public override string GetContextMenuDropdownLabel(int dropdownIndex)
         {
             switch (dropdownIndex)
             {
@@ -696,7 +697,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public override IEnumerable<DropdownItem> GetDropdownItems(int dropdownIndex)
+        public override IEnumerable<DropdownItem> GetContextMenuDropdownItems(int dropdownIndex)
         {
             switch (dropdownIndex)
             {
@@ -770,13 +771,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public override void OnDropdownChange(int dropdownIndex, DropdownItem item)
+        public override void OnContextMenuDropdownChange(int dropdownIndex, DropdownItem item)
         {
             switch (dropdownIndex)
             {
                 case 1:
                 {
-                    SetWork((WorkerFocus) item.value);
+                    SetWorkFocus((WorkerFocus) item.value);
                     break;
                 }
                 case 2:
@@ -799,7 +800,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public override bool HasHoverSelectedInfo()
+        public override bool ShowInfoOnMouseHover()
         {
             return true;
         }

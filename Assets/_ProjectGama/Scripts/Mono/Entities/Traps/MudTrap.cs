@@ -29,25 +29,25 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return affectedList;
         }
 
-        public override void AddAffectd(Entity e)
+        public override void AddAffected(Entity entity)
         {
             if(affectedList == null) affectedList = new List<Entity>();
 
-            affectedList.Add(e);
+            affectedList.Add(entity);
         }
 
-        public override void RemoveAffected(Entity e)
+        public override void RemoveAffected(Entity entity)
         {
             if (affectedList == null) return;
 
-            affectedList.Remove(e);
+            affectedList.Remove(entity);
         }
 
-        public override void ApplyAffectedBonuses(Entity e, bool val)
+        public override void ApplyAffectedBonuses(Entity entity, bool affected)
         {
-            var collisionChar = (Character)e;
+            var collisionChar = (Character)entity;
 
-            if (val)
+            if (affected)
             {
                 if (!collisionChar.movementSpeedMultipliers.ContainsKey(GetEntityId()))
                 {

@@ -160,8 +160,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (isClimbingWall || isOnWall)
             {
-                SetWalkOnStructure(true);
-                GoAndClimbDown(climbDownPlace);
+                SetWalkOnWall(true);
+                GoToPositionToClimbDown(climbDownPlace);
             }
         }
 
@@ -238,249 +238,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public override void OnDealDamage(Entity targetEntity, int damage)
-        {
-            base.OnDealDamage(targetEntity, damage);
-        }
-
-        public void AttemptClimbWall(Entity target)
-        {
-            if (isClimbingWall)
-            {
-                return;
-            }
-
-            StartCoroutine(ClimbWallCoroutine(target));
-        }
-
-        public virtual void SetWalkOnStructure(bool val)
-        {
-            if (seeker == null) return;
-
-            ResetRampage();
-
-            bool usePenalties = true;
-
-            if (val)
-            {
-                triggerCollider.enabled = false; // set collision layer instead
-                rvoController.enabled = false;
-
-                if (usePenalties)
-                {
-                    seeker.tagPenalties[0] = 1000000;
-                    seeker.tagPenalties[2] = 0;
-                }
-                else
-                {
-                    seeker.traversableTags /= Utils.wallLayerTag;
-                    seeker.traversableTags = seeker.traversableTags & (~Utils.groundLayerTags);    
-                }
-            }
-            else
-            {
-                triggerCollider.enabled = true;
-                rvoController.enabled = true;
-
-                if (usePenalties)
-                {
-                    seeker.tagPenalties[0] = 0;
-                    seeker.tagPenalties[2] = 1000000;
-                }
-                else
-                {
-                    seeker.traversableTags /= Utils.groundLayerTags;
-                    seeker.traversableTags = seeker.traversableTags & (~Utils.wallLayerTag);                        
-                }
-            }
-        }
-
-        private Structure CanClimb()
-        {
-            var positions = Utils.GetObjectsAtPosition(GetPosition(), .5f);
-
-            int count = 0;
-            Structure structureToClimb = null;
-            foreach (Collider2D position in positions)
-            {
-                var entity = position.GetEntity();
-                if (entity != null && entity != this)
-                {
-                    if (entity is Wall)
-                    {
-                        structureToClimb = (Structure) entity;
-                    }
-                    else if (entity is Zombie zombie && !zombie.isOnWall)
-                    {
-                        count++;
-                    }
-                }
-            }
-
-            if (count >= minZombiesAroundToClimb)
-            {
-                return structureToClimb;
-            }
-
-            return null;
-        }
-
-        private bool ClimbingCoroutineAlive()
-        {
-            return isAlive;
-        }
-
-        private IEnumerator ClimbWallCoroutine(Entity target)
-        {
-            isClimbingWall = true;
-            canClimbDown = false;
-
-            var start = target.GetBoundsPosition(this.GetPosition());
-
-            SetMoveTarget(() => start, true);
-
-            while (ClimbingCoroutineAlive() && Utils.Dist1(this.GetPosition(), start) > 0.2f)
-            {
-                yield return new WaitForSeconds(0.25f);
-            }
-
-            if (!ClimbingCoroutineAlive() || !isRampaging) yield break;
-
-            Structure s;
-            while (ClimbingCoroutineAlive() && isRampaging)
-            {
-                SetMoveTarget(() => target.GetPosition(), true); // TODO tohle je divny
-
-                yield return new WaitForSeconds(Random.Range(.5f, 5f));
-
-                s = CanClimb();
-                if (s != null)
-                {
-                    break;
-                }
-            }
-
-            if (!ClimbingCoroutineAlive() || !isRampaging)
-            {
-                isClimbingWall = false;
-                yield break;
-            }
-
-            isOnWall = true;
-            SetWalkOnStructure(true);
-
-            var constraint = new NNConstraint();
-            constraint.tags = Utils.wallLayerTag;
-
-            var nearestWallNode = AstarPath.active.GetNearest(GetPosition(), constraint);
-            var nextTarget = nearestWallNode.position;
-
-            float climbProgress = 0;
-
-            while (ClimbingCoroutineAlive())
-            {
-                climbProgress += Time.deltaTime;
-
-                var climbPercent = climbProgress / climbUpDuration;
-
-                if (climbPercent > 1.25f) // TODO tohle nefunguje uplne dobre
-                {
-                    this.transform.position = nextTarget;
-                    break;
-                }
-                else
-                {
-                    var direction = nextTarget - GetPosition();
-                    this.transform.position = this.transform.position + (direction * climbPercent);
-                }
-
-                yield return new WaitForFixedUpdate();
-            }
-
-            if (attackTarget != null)
-            {
-                SetMoveTarget(() => attackTarget.GetPosition(), true);
-                this.climbDownPlace = attackTarget.GetPosition();
-            }
-
-            canClimbDown = true;
-
-            var c = new NNConstraint();
-            c.tags = Utils.groundLayerTags;
-
-            yield return new WaitForSeconds(1f);
-
-            while (ClimbingCoroutineAlive() && isClimbingWall)
-            {
-                yield return new WaitForFixedUpdate();
-
-                var pos = GetPosition();
-                var nearest = AstarPath.active.GetNearest(pos);
-
-                //Debug.Log("nearest tag " + nearest.node.Tag);
-
-                if (nearest.node.Tag == 1)
-                {
-                    //TODO lepe zavolat ClimbDown a spustit coroutine jakoze slejza
-                    ClimbDown();
-                    break;
-                }
-
-                if (!HasMoveTarget())
-                {
-                    GoAndClimbDown(null);
-                }
-            }
-        }
-
-        private void GoAndClimbDown(Vector3? pos)
-        {
-            if (!pos.HasValue)
-            {
-                var c = new NNConstraint();
-                c.tags = Utils.groundLayerTags;
-
-                var n = AstarPath.active.GetNearest(GetPosition(), c);
-
-                climbDownPlace = n.position;
-            }
-
-            SetMoveTarget(() => climbDownPlace.Value, true);
-        }
-
-        private void ClimbDown()
-        {
-            if (isClimbingWall && canClimbDown)
-            {
-                StartCoroutine(ClimbDownCoroutine());
-            }
-        }
-
-        private IEnumerator ClimbDownCoroutine()
-        {
-            SetMoveTarget(null, true);
-
-            var constraint = new NNConstraint();
-            constraint.tags = Utils.groundLayerTags;
-
-            var node = AstarPath.active.GetNearest(GetPosition(), constraint);
-            var nextTarget = node.position;
-
-            SetWalkOnStructure(false);
-
-            while (ClimbingCoroutineAlive() && Utils.Dist1(this.GetPosition(), nextTarget) > 0.1f)
-            {
-                var direction = nextTarget - GetPosition();
-                this.transform.position = this.transform.position + (direction.normalized * Time.deltaTime);
-
-                yield return new WaitForFixedUpdate();
-            }
-
-            isOnWall = false;
-
-            isClimbingWall = false;
-        }
-
         public override void SetCarriedBy(Entity entity)
         {
             base.SetCarriedBy(entity);
@@ -545,6 +302,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return true;
         }
 
+        /// <summary>
+        /// reset zombie rampage status
+        /// </summary>
         public void ResetRampage()
         {
             rampagePercent = 0f;
@@ -573,23 +333,271 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             GetComponent<LightingCollider2D>().enabled = true;
         }
 
-        public virtual void SellZombie()
+        public virtual void DeleteZombieAsSold()
         {
             Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "Dead body sold", 1f);
 
             DeleteMe();
         }
 
-        public void ScheduleBeSold(float afterTime)
+        /// <summary>
+        /// starts coroutine to climb a wall specified by 'target' entity
+        /// </summary>
+        public void AttemptClimbWall(Entity target)
         {
-            StartCoroutine(BeSold(afterTime));
+            if (isClimbingWall)
+            {
+                return;
+            }
+
+            StartCoroutine(ClimbWallCoroutine(target));
         }
 
-        private IEnumerator BeSold(float afterTime)
+        /// <summary>
+        /// switches pathfinding parameters to use pathfinding for zombies that are on the walls
+        /// </summary>
+        public virtual void SetWalkOnWall(bool isOnWall)
         {
-            yield return new WaitForSeconds(afterTime);
+            if (seeker == null) return;
 
-            SellZombie();
+            ResetRampage();
+
+            bool usePenalties = true;
+
+            if (isOnWall)
+            {
+                triggerCollider.enabled = false; // set collision layer instead
+                rvoController.enabled = false;
+
+                if (usePenalties)
+                {
+                    seeker.tagPenalties[0] = 1000000;
+                    seeker.tagPenalties[2] = 0;
+                }
+                else
+                {
+                    seeker.traversableTags /= Utils.wallLayerTag;
+                    seeker.traversableTags = seeker.traversableTags & (~Utils.groundLayerTags);    
+                }
+            }
+            else
+            {
+                triggerCollider.enabled = true;
+                rvoController.enabled = true;
+
+                if (usePenalties)
+                {
+                    seeker.tagPenalties[0] = 0;
+                    seeker.tagPenalties[2] = 1000000;
+                }
+                else
+                {
+                    seeker.traversableTags /= Utils.groundLayerTags;
+                    seeker.traversableTags = seeker.traversableTags & (~Utils.wallLayerTag);                        
+                }
+            }
+        }
+
+        /// <summary>
+        /// returns wall that can be climbed by this zombie.
+        /// Returns null if it cant climb
+        /// </summary>
+        private Wall GetWallToClimb()
+        {
+            var positions = Utils.GetObjectsAtPosition(GetPosition(), .5f);
+
+            int count = 0;
+            Wall structureToClimb = null;
+            foreach (Collider2D position in positions)
+            {
+                var entity = position.GetEntity();
+                if (entity != null && entity != this)
+                {
+                    if (entity is Wall)
+                    {
+                        structureToClimb = (Wall) entity;
+                    }
+                    else if (entity is Zombie zombie && !zombie.isOnWall)
+                    {
+                        count++;
+                    }
+                }
+            }
+
+            if (count >= minZombiesAroundToClimb)
+            {
+                return structureToClimb;
+            }
+
+            return null;
+        }
+
+        private bool ClimbCoroutineCanRun()
+        {
+            return isAlive;
+        }
+
+        /// <summary>
+        /// main coroutine for climbing up wall
+        /// </summary>
+        private IEnumerator ClimbWallCoroutine(Entity target)
+        {
+            isClimbingWall = true;
+            canClimbDown = false;
+
+            var start = target.GetBoundsPosition(this.GetPosition());
+
+            SetMoveTarget(() => start, true);
+
+            while (ClimbCoroutineCanRun() && Utils.Dist1(this.GetPosition(), start) > 0.2f)
+            {
+                yield return new WaitForSeconds(0.25f);
+            }
+
+            if (!ClimbCoroutineCanRun() || !isRampaging) yield break;
+
+            Structure s;
+            while (ClimbCoroutineCanRun() && isRampaging)
+            {
+                SetMoveTarget(() => target.GetPosition(), true); // TODO tohle je divny
+
+                yield return new WaitForSeconds(Random.Range(.5f, 5f));
+
+                s = GetWallToClimb();
+                if (s != null)
+                {
+                    break;
+                }
+            }
+
+            if (!ClimbCoroutineCanRun() || !isRampaging)
+            {
+                isClimbingWall = false;
+                yield break;
+            }
+
+            isOnWall = true;
+            SetWalkOnWall(true);
+
+            var constraint = new NNConstraint();
+            constraint.tags = Utils.wallLayerTag;
+
+            var nearestWallNode = AstarPath.active.GetNearest(GetPosition(), constraint);
+            var nextTarget = nearestWallNode.position;
+
+            float climbProgress = 0;
+
+            while (ClimbCoroutineCanRun())
+            {
+                climbProgress += Time.deltaTime;
+
+                var climbPercent = climbProgress / climbUpDuration;
+
+                if (climbPercent > 1.25f) // TODO tohle nefunguje uplne dobre
+                {
+                    this.transform.position = nextTarget;
+                    break;
+                }
+                else
+                {
+                    var direction = nextTarget - GetPosition();
+                    this.transform.position = this.transform.position + (direction * climbPercent);
+                }
+
+                yield return new WaitForFixedUpdate();
+            }
+
+            if (attackTarget != null)
+            {
+                SetMoveTarget(() => attackTarget.GetPosition(), true);
+                this.climbDownPlace = attackTarget.GetPosition();
+            }
+
+            canClimbDown = true;
+
+            var c = new NNConstraint();
+            c.tags = Utils.groundLayerTags;
+
+            yield return new WaitForSeconds(1f);
+
+            while (ClimbCoroutineCanRun() && isClimbingWall)
+            {
+                yield return new WaitForFixedUpdate();
+
+                var pos = GetPosition();
+                var nearest = AstarPath.active.GetNearest(pos);
+
+                //Debug.Log("nearest tag " + nearest.node.Tag);
+
+                if (nearest.node.Tag == 1)
+                {
+                    //TODO lepe zavolat ClimbDown a spustit coroutine jakoze slejza
+                    ClimbDown();
+                    break;
+                }
+
+                if (!HasMoveTarget())
+                {
+                    GoToPositionToClimbDown();
+                }
+            }
+        }
+
+        /// <summary>
+        /// find position where zombie can climb down from the wall and go there
+        /// </summary>
+        private void GoToPositionToClimbDown(Vector3? posToClimbDown=null)
+        {
+            if (!posToClimbDown.HasValue) // no position to climb down given - find one
+            {
+                var c = new NNConstraint();
+                c.tags = Utils.groundLayerTags;
+
+                var n = AstarPath.active.GetNearest(GetPosition(), c);
+
+                climbDownPlace = n.position;
+            }
+
+            SetMoveTarget(() => climbDownPlace.Value, true);
+        }
+
+        /// <summary>
+        /// coroutine to climb down from the wall
+        /// </summary>
+        private void ClimbDown()
+        {
+            if (isClimbingWall && canClimbDown)
+            {
+                StartCoroutine(ClimbDownCoroutine());
+            }
+        }
+
+        /// <summary>
+        /// main coroutine for climbing down from wall
+        /// </summary>
+        private IEnumerator ClimbDownCoroutine()
+        {
+            SetMoveTarget(null, true);
+
+            var constraint = new NNConstraint();
+            constraint.tags = Utils.groundLayerTags;
+
+            var node = AstarPath.active.GetNearest(GetPosition(), constraint);
+            var nextTarget = node.position;
+
+            SetWalkOnWall(false);
+
+            while (ClimbCoroutineCanRun() && Utils.Dist1(this.GetPosition(), nextTarget) > 0.1f)
+            {
+                var direction = nextTarget - GetPosition();
+                this.transform.position = this.transform.position + (direction.normalized * Time.deltaTime);
+
+                yield return new WaitForFixedUpdate();
+            }
+
+            isOnWall = false;
+
+            isClimbingWall = false;
         }
 
         public override int GetCriticalHitChance(AttackType attackType)
@@ -602,12 +610,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return criticalDamageMultiplier;
         }
 
-        public override string GetInfoPanelTitle()
+        public override string GetEntityUiTitle()
         {
             return $"Zombie (Lv{level})";
         }
 
-        public override string GetInfoPanelBriefDescription()
+        public override string GetUiBriefDescription()
         {
             return $"TODO";
         }
@@ -620,7 +628,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             });
         }
 
-        public override string GetInfoPanelStatsDescription()
+        public override string GetUiStatsDescription()
         {
             StringBuilder sb = new StringBuilder();
 
@@ -630,16 +638,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return sb.ToString();
         }
 
+        /// <summary>
+        /// When zombie is idle and roams around randomly, this is the position his random movement 'sort of' aim to. In time, he will there.
+        /// </summary>
         public Vector3? GetRandomPathAim()
         {
             return randomPathAim;
         }
 
-        public override bool CanRegisterDeadBody()
+        public override bool CanRegisterDeadBodyForBlockedPath()
         {
             return true;
         }
 
+        /// <summary>
+        /// set how much percent is built until zombie goes rampage. 0 is none, 1 is 100%.
+        /// 1 means zombie goes rampage.
+        /// </summary>
         public void SetRampagePercent(float val)
         {
             this.rampagePercent = val;

@@ -19,12 +19,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public class StorageBox : Structure
     {
-        [JsonProperty][FoldoutGroup("Storage")]
+        [JsonProperty][FoldoutGroup("Storage")][Tooltip("resources and their amounts stored in this box")]
         public Dictionary<GameResource, int> resources = new Dictionary<GameResource, int>();
 
-        [JsonProperty][FoldoutGroup("Storage")]
+        [JsonProperty][FoldoutGroup("Storage")][Tooltip("maximum storage capacity for this box")]
         public int capacity = 100 * 100;
 
+        /// <summary>
+        /// current capacity taken
+        /// </summary>
         protected int storedResourcesCapacity;
 
         public StorageBox()
@@ -55,6 +58,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
         }
 
+        /// <summary>
+        /// recalculate how much storage capacity is already taken by stored resources
+        /// </summary>
         public virtual void RecalcTakenCapacity()
         {
             int sum = 0;
@@ -66,24 +72,37 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             this.storedResourcesCapacity = sum;
         }
 
+        /// <summary>
+        /// returns how much storage capacity is already taken by stored resources
+        /// </summary>
         public virtual int GetTakenCapacity()
         {
             return storedResourcesCapacity;
         }
 
+        /// <summary>
+        /// true if this storage box is not full in terms of storage capacity
+        /// </summary>
         public virtual bool IsFree()
         {
             return GetTakenCapacity() < capacity;
         }
 
+        /// <summary>
+        /// returns how much storage capacity is left to be filled
+        /// </summary>
+        /// <returns></returns>
         public virtual int GetRemainingCapacity()
         {
             return capacity - GetTakenCapacity();
         }
 
-        public virtual void AddDropped(List<Entity> dropped)
+        /// <summary>
+        /// stores a carried entity to this storage
+        /// </summary>
+        public virtual void DropAndStoreEntity(List<Entity> dropped)
         {
-            foreach (Resource entity in dropped.OfType<Resource>())
+            foreach (Resource entity in dropped.OfType<Resource>()) // only entities of type Resource can be stored here
             {
                 if (!resources.ContainsKey(entity.GetResourceType()))
                 {
@@ -101,7 +120,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         }
 
         /// <summary>
-        /// returns how much was added
+        /// store resource to this storage, recalculate capacity and updates storage box UI indicators. 
+        /// returns how much of the resource was actually stored (not all of it might've been stored due to lacking capacity)
         /// </summary>
         public virtual int AddResourceToStorage(GameResource resource, int ammount)
         {
@@ -129,7 +149,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         }
 
         /// <summary>
-        /// returns how many resources have been actually removed
+        /// remove resource from storage, recalculate capacity and updates storage box UI indicators. 
+        /// returns how many resources have been actually removed (it will return less than desired 'ammount' if less resources is stored in the storage)
         /// </summary>
         public virtual int RemoveResourceFromStorage(GameResource resource, int ammount)
         {
@@ -157,13 +178,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         }
 
         /// <summary>
-        /// returns how many resources have been actually removed
+        /// remove zombies from storage, recalculate capacity and updates storage box UI indicators. 
+        /// returns how many zombies have been actually removed (it will return less than desired 'ammount' if less resources is stored in the storage)
         /// </summary>
         public virtual int RemoveZombieCorpseFromStorage(ZombieClass zombieClass, ZombieCorpseDamage corpse, int count)
         {
             return 0;
         }
 
+        /// <summary>
+        /// Retrieve resource from the storage and returns living Entities of type Resource to represent the retrieves resources that can be physically carried
+        /// </summary>
+        /// <param name="resource">resource to retrieve from storage box</param>
+        /// <param name="ammount">desired ammount to retrieve. If less resources than desired ammount is in storage, returns empty list</param>
+        /// <param name="removeFromGlobalStorage">if true, also remove resources from the global storage in Gamestatus</param>
+        /// <returns>entities that represent the retrieved resources</returns>
         public virtual List<Resource> Retrieve(GameResource resource, int ammount, bool removeFromGlobalStorage)
         {
             if (!resources.ContainsKey(resource)) return new List<Resource>();
@@ -181,7 +210,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 Gamesystem.Instance.Status.RemoveResource(ammount, resource);
             }
-
 
             List<Resource> retValue = new List<Resource>();
 
@@ -225,12 +253,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return BoxType.Generic;
         }
 
-        public override string GetInfoPanelTitle()
+        public override string GetEntityUiTitle()
         {
             return $"Storage Box";
         }
 
-        public override string GetInfoPanelStatsDescription()
+        public override string GetUiStatsDescription()
         {
             StringBuilder sb = new StringBuilder();
 
@@ -267,6 +295,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             GameobjectHolder.Instance.storages.Remove(this);
         }
 
+        /// <summary>
+        /// if true, resources stored in this storage are counted in Gamestatus class and stuff can be purchased with these resources.
+        /// False is used for temporary storages where items are stored before transporting them to the main storage
+        /// </summary>
         public virtual bool ResourcesStoredCountToGlobalResources()
         {
             return true;
@@ -275,8 +307,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
     public enum BoxType
     {
+        /// <summary>
+        /// store all kinds of Resources
+        /// </summary>
         Generic,
+
+        /// <summary>
+        /// store only Wood
+        /// </summary>
         Wood,
+
+        /// <summary>
+        /// store only dead zombies
+        /// </summary>
         Corpse
     }
 }

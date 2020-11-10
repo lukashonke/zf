@@ -37,6 +37,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             StartCoroutine(SignalAggression());
         }
 
+        /// <summary>
+        /// coroutine that periodically gives aggression towards this trap to zombies within some range
+        /// </summary>
         private IEnumerator SignalAggression()
         {
             yield return new WaitForSeconds(1f);
@@ -81,9 +84,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             base.Update();
         }
 
-        public override IEnumerable<ContextAction> GetContextActions()
+        public override IEnumerable<ContextAction> GetContextMenuActions()
         {
-            return base.GetContextActions().Union(
+            return base.GetContextMenuActions().Union(
                 new List<ContextAction>()
                 {
                     new ContextAction
@@ -108,12 +111,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             GameobjectHolder.Instance.RemoveGenericObject(this);
         }
 
-        public override string GetInfoPanelTitle()
+        public override string GetEntityUiTitle()
         {
             return $"Zombie Bait";
         }
 
-        public override string GetInfoPanelBriefDescription()
+        public override string GetUiBriefDescription()
         {
             return "Special object which attracts zombies to attack it.";
         }

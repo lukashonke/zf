@@ -49,6 +49,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         protected bool parentInitialized = false;
 
+        protected bool isTriggerCheckCoroutineActive = false;
+        protected float triggerValidityCheckInterval = .3f;
+
+        private bool forceTriggerShown = false;
+
         public Trap()
         {
             this.team = Team.Player;
@@ -82,6 +87,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
+        /// <summary>
+        /// initialize default tiles on which this trap can be triggered
+        /// </summary>
         public void InitDefaultTrapTiles()
         {
             if(this.triggerTiles.Any())
@@ -91,6 +99,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             ShowTrigger(false);
         }
 
+        /// <summary>
+        /// get list of tiles, if something steps on them, this trap will be triggered
+        /// </summary>
         public virtual List<Vector3Int> GetDefaultTriggerTiles()
         {
             var heading = Utils.GetHeading(GetTransform());
@@ -114,26 +125,44 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return tilesOfTilemaps.OrderBy(t => t.Count).First();
         }
 
+        /// <summary>
+        /// true if this trap can be reloaded by worker or automatically
+        /// </summary>
+        /// <returns></returns>
         public virtual bool CanReload()
         {
             return false;
         }
 
+        /// <summary>
+        /// start reloading of this trap
+        /// </summary>
+        /// <param name="workerReloadTrapSpeedMul">trap reload duration will be multiplied by this value</param>
         public virtual void StartReloading(float workerReloadTrapSpeedMul)
         {
             isReloading = true;
         }
 
+        /// <summary>
+        /// stop reloading this trap
+        /// </summary>
         public virtual void StopReloading()
         {
             isReloading = false;
         }
 
+        /// <summary>
+        /// called when trap finished reloading successfully
+        /// </summary>
+        /// <param name="sendMsg">if true, visual message can be shown that the trap was reloaded</param>
         public virtual void Reload(bool sendMsg)
         {
             isReloading = false;
         }
 
+        /// <summary>
+        /// can be called to refresh all sorts of stuff after for example rotating the trap.
+        /// </summary>
         public virtual void Refresh()
         {
             if (isBuildingPlaceholder) return;
@@ -221,7 +250,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         private bool CanTrigger(Collider2D collider)
         {
-            //proc se to zaseklo
+            //TODO proc se to zaseklo?
 
             if (collider.gameObject != null && collider.gameObject.GetEntity() is Character character && (canBeActivatedByFriendly || character.team != this.team))
             {
@@ -244,7 +273,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             base.Update();
 
-            if (!parentInitialized)
+            if (!parentInitialized) // TODO !! do not call this in Update
             {
                 InitializeParentEntity();
             }
@@ -302,6 +331,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             GameobjectHolder.Instance.traps.Remove(this);
         }
 
+        /// <summary>
+        /// return tile position near this trap.
+        /// This position is the 'access' point to working with this trap - if someone wants to do something with this trap - eg. reload it, this is the position he must go to.
+        /// </summary>
         public Vector3Int? GetWorkerAccessPoint()
         {
             const bool onlyFromBehind = false;
@@ -352,6 +385,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return posFound;
         }
 
+        /// <summary>
+        /// return position near this trap.
+        /// This position is the 'access' point to working with this trap - if someone wants to do something with this trap - eg. reload it, this is the position he must go to.
+        /// </summary>
         public Vector3? GetWorkerAccessPointWorldPos()
         {
             var posInt = GetWorkerAccessPoint();
@@ -372,17 +409,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             });
         }
 
-        public override void OnDealDamage(Entity targetEntity, int damage)
-        {
-            base.OnDealDamage(targetEntity, damage);
-
-            if(GetComponent<LightingCollider2D>() != null)
-                GetComponent<LightingCollider2D>().enabled = false;
-
-            if(GetComponent<DayLightingCollider2D>())
-                GetComponent<DayLightingCollider2D>().enabled = true;
-        }
-
         public override void OnNight()
         {
             base.OnNight();
@@ -394,6 +420,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 GetComponent<DayLightingCollider2D>().enabled = false;
         }
 
+        /// <summary>
+        /// called when trap triggering this trap were updated (for example by player)
+        /// </summary>
+        /// <param name="tiles">tiles added to the list of already existing tiles. Might contain duplicates</param>
+        /// <param name="add">if true, tiles are added. If false, tiles are removed</param>
         public virtual void OnTrapTriggerUpdate(Vector3Int[] tiles, bool add)
         {
             if (add)
@@ -408,9 +439,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        public override void OnSelected(bool selected)
+        public override void OnSelectedByPlayer(bool selected)
         {
-            base.OnSelected(selected);
+            base.OnSelectedByPlayer(selected);
 
             if (!forceTriggerShown)
             {
@@ -418,9 +449,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        public override void OnHoverSelected(bool selected)
+        public override void OnMouseHovered(bool selected)
         {
-            base.OnHoverSelected(selected);
+            base.OnMouseHovered(selected);
 
             if (!forceTriggerShown)
             {
@@ -428,7 +459,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        private bool forceTriggerShown = false;
         public void ForceShowTrigger(bool show)
         {
             forceTriggerShown = show;
@@ -441,9 +471,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             trapTrigger.SetShown(show);
         }
 
-        protected bool isTriggerCheckCoroutineActive = false;
-        protected float triggerValidityCheckInterval = .3f;
-
+        /// <summary>
+        /// start coroutine which is checking if entities triggering this trap are still triggering it
+        /// </summary>
         public virtual void StartCheckTriggerValidityCoroutine()
         {
             if (isTriggerCheckCoroutineActive) return;
@@ -453,6 +483,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             StartCoroutine(TriggerValidityCheckCoroutine());
         }
 
+        /// <summary>
+        /// return true if this entity can still trigger this trap (is in the right position on the trigger, etc)
+        /// </summary>
         public virtual bool IsStillTriggeringThisTrap(Collider2D collider)
         {
             var entity = collider.gameObject.GetEntity();

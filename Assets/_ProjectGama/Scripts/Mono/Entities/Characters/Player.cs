@@ -94,7 +94,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public void StopWork()
+        /// <summary>
+        /// stop All activities of type Work
+        /// </summary>
+        public void StopWorkActivities()
         {
             foreach (var activity in activities.Where(a => a.GetActivityType() == ActivityType.Work))
             {
@@ -102,23 +105,66 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
+        /// <summary>
+        /// stops All activities
+        /// </summary>
+        public void StopActivities()
+        {
+            foreach (var activity in activities)
+            {
+                activity.Terminate();
+            }
+        }
+
+        /// <summary>
+        /// sets the specified Activity as the new activity of this entity and stops all previous activities
+        /// </summary>
         public void SetMainActivity(Activity a)
         {
-            StopWork();
+            StopActivities();
             ((PlayerAi)this.Ai).AddActivity(this, a);
         }
 
+        /// <summary>
+        /// sets the specified Activity as the new activity of this entity and stops all previous activities of type Work
+        /// </summary>
+        public void SetMainWorkActivity(Activity a)
+        {
+            StopWorkActivities();
+            ((PlayerAi)this.Ai).AddActivity(this, a);
+        }
+
+        /// <summary>
+        /// adds (and starts) activity to this entity
+        /// </summary>
         public void AddActivity(Activity a)
         {
             ((PlayerAi)this.Ai).AddActivity(this, a);
         }
 
+        /// <summary>
+        /// returns true if player has an activity of type 't'
+        /// </summary>
         public bool HasActivity(Type t)
         {
             //TODO optimize
             return this.activities.Any(a => a.GetType() == t);
         }
 
+        /// <summary>
+        /// stops activity(s) of type if player has that activity
+        /// </summary>
+        public void StopActivity(Type t)
+        {
+            foreach (var activity in activities.Where(a => a.GetType() == t))
+            {
+                activity.Terminate();
+            }
+        }
+
+        /// <summary>
+        /// returns activity of type 't' or null if entity does not have this activity
+        /// </summary>
         public Activity GetActivity(Type t)
         {
             //TODO optimize
@@ -157,7 +203,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public void SetSoldierStatus(SoldierMentalStatus status)
+        /// <summary>
+        /// sets mental status of soldier and updates according stats.
+        /// Eg of status: Retreat, FastRetreat (sprint away), Panic,...
+        /// </summary>
+        public virtual void SetMentalStatus(SoldierMentalStatus status)
         {
             if (isAlive)
             {
@@ -167,7 +217,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public virtual void OnMentalStatusChange(SoldierMentalStatus status)
+        /// <summary>
+        /// updates stats according to new mental status
+        /// </summary>
+        protected virtual void OnMentalStatusChange(SoldierMentalStatus status)
         {
             if (status == SoldierMentalStatus.Panic)
             {
@@ -210,13 +263,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public void SetFlashlight(bool val)
+        /// <summary>
+        /// turns of 'Flashlight' object of player - used in night
+        /// </summary>
+        public void SetFlashlightEnabled(bool enabled)
         {
             foreach (Transform o in gameObject.transform)
             {
                 if (o.gameObject.name == "Flashlight")
                 {
-                    o.gameObject.SetActive(val);
+                    o.gameObject.SetActive(enabled);
                     break;
                 }
             }
@@ -242,7 +298,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             base.OnDay();
 
             GetComponent<LightingCollider2D>().enabled = true;
-            SetFlashlight(false);
+            SetFlashlightEnabled(false);
         }
 
         public override void OnNight()
@@ -250,7 +306,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             base.OnNight();
 
             GetComponent<LightingCollider2D>().enabled = true;
-            SetFlashlight(true);
+            SetFlashlightEnabled(true);
         }
 
         public override void SaveReferences()
@@ -284,11 +340,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
+        /// <summary>
+        /// called when player right clicks and issues an order to a selected Player.
+        /// Used to handle actions when clicked specific objects (such as when clicked at tree, order player to chop it down)
+        /// </summary>
+        /// <returns>true if order was handled by this method and no further action should be done to handle the order, otherwise false</returns>
         public virtual bool OnGoToOrder(Vector3 goToPosition)
         {
             return false;
         }
 
+        /// <summary>
+        /// temporarily pauses all activities. Means Update method of activites will not be called.
+        /// Activites can resume later.
+        /// </summary>
         public virtual void PauseActivities(bool val)
         {
             this.isPausingActivities = val;
@@ -299,17 +364,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
+        /// <summary>
+        /// pay resources required for this soldier every day
+        /// TODO what to do if cant pay?
+        /// </summary>
         public virtual void PayDailyWage()
         {
             Gamestatus.Instance.Pay(dailyWage, true);
         }
 
-        public virtual void OnRetreat(bool panic)
-        {
-
-        }
-
-        public override bool CanRegisterDeadBody()
+        public override bool CanRegisterDeadBodyForBlockedPath()
         {
             return true;
         }

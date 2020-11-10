@@ -23,11 +23,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public Dictionary<(ZombieClass, ZombieCorpseDamage), List<Zombie>> storedZombieGos = new Dictionary<(ZombieClass, ZombieCorpseDamage), List<Zombie>>();
         //TODO save / restore
 
-        public override void Start()
-        {
-            base.Start();
-        }
-
         public LargeCorpseStorageBox()
         {
             width = 2;
@@ -47,7 +42,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return BoxType.Corpse;
         }
 
-        public override void AddDropped(List<Entity> dropped)
+        public override void DropAndStoreEntity(List<Entity> dropped)
         {
             //TODO add zombie corpse management
 
@@ -79,7 +74,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 foreach (var zombie in list.Take(count))
                 {
                     list.Remove(zombie);
-                    zombie.SellZombie();
+                    zombie.DeleteZombieAsSold();
                 }
 
                 RecalcTakenCapacity();
@@ -96,7 +91,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 foreach (var zombie in list.Take(toRemove).ToList())
                 {
                     list.Remove(zombie);
-                    zombie.SellZombie();
+                    zombie.DeleteZombieAsSold();
                 }
 
                 RecalcTakenCapacity();

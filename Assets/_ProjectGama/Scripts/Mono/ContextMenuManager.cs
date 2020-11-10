@@ -17,6 +17,9 @@ namespace Assets._ProjectGama.Scripts.Mono
         public bool menuShown = false;
         public bool mouseInsideUi = false;
 
+        /// <summary>
+        /// required ugly workaround for bugs in Unity, where UI layout is not recalculated sometimes if change happens in the same frame
+        /// </summary>
         public bool tooltipNeedsRebuild = false;
 
         private List<Entity> selectedEntitiesViaRightClick = new List<Entity>();
@@ -62,7 +65,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 foreach (Collider2D collider1 in colliders)
                 {
                     var entity = collider1.gameObject.GetEntity();
-                    if (entity != null && entity.GetInfoPanelTitle() != null)
+                    if (entity != null && entity.GetEntityUiTitle() != null)
                     {
                         selectedEntitiesViaRightClick.Add(entity);
                     }
@@ -82,13 +85,13 @@ namespace Assets._ProjectGama.Scripts.Mono
                         var entity = selectedEntitiesViaRightClick[0];
 
                         // draw first entity info
-                        entity.FillEntityInfoTab(infoTabGo);
+                        entity.FillContextMenuInfoPanel(infoTabGo);
 
                         this.entityInfoOpen = entity;
 
                         this.tooltipNeedsRebuild = true;
 
-                        entity.OnEntityInfoOpen(true);
+                        entity.OnEntityContextMenuOpen(true);
 
                         var rect = infoTabGo.GetComponent<RectTransform>();
 
@@ -117,7 +120,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (this.entityInfoOpen != null)
                 {
-                    this.entityInfoOpen.OnEntityInfoOpen(false);
+                    this.entityInfoOpen.OnEntityContextMenuOpen(false);
                 }
 
                 this.entityInfoOpen = null;

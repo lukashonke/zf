@@ -40,7 +40,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                 {
                     var tree = (Tree) potentialTargets[closestPathIndex].s;
 
-                    worker.SetMainActivity(new ChopDownTreeActivity(worker, tree));
+                    worker.SetMainWorkActivity(new ChopDownTreeActivity(worker, tree));
                 }
             }
         }
@@ -90,7 +90,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                     if (closestPathIndex > -1)
                     {
                         var dropBox = (StorageBox) potentialTargets[closestPathIndex].s;
-                        worker.SetMainActivity(new CarryResourceToStorageActivity(dropBox));
+                        worker.SetMainWorkActivity(new CarryResourceToStorageActivity(dropBox));
                     }
                     else
                     {

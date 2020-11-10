@@ -86,9 +86,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        public override IEnumerable<ContextAction> GetContextActions()
+        public override IEnumerable<ContextAction> GetContextMenuActions()
         {
-            return base.GetContextActions().Union(
+            return base.GetContextMenuActions().Union(
                 new List<ContextAction>()
                 {
                     new ContextAction

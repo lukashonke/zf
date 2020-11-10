@@ -180,7 +180,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                     worker.Drop(entity, targetStorageBox.GetPosition(), room, true);
                 }
 
-                targetStorageBox.AddDropped(toDrop);
+                targetStorageBox.DropAndStoreEntity(toDrop);
 
                 return TERMINATE; // finish this activity
             }

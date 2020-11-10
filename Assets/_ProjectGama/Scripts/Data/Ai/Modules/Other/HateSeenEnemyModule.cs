@@ -70,7 +70,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
                 Entity targetEntity = colllider.gameObject.GetEntity();
 
-                if (targetEntity == null || targetEntity == character || !targetEntity.isAlive || !targetEntity.IsFogOfWarVisible() || character.IsFriendly(targetEntity) || targetEntity is Projectile)
+                if (targetEntity == null || targetEntity == character || !targetEntity.isAlive || !targetEntity.IsVisibleInFogOfWar() || character.IsFriendly(targetEntity) || targetEntity is Projectile)
                 {
                     continue;
                 }
