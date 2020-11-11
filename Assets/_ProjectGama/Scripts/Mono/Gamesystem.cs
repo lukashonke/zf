@@ -89,9 +89,13 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("Prefabs Traps")]public GameObject zombieBaitPrefab;
 
         [FoldoutGroup("Prefabs Characters")]public GameObject soldierPrefab;
+        [FoldoutGroup("Prefabs Characters")]public GameObject soldierSpearmanPrefab;
+        [FoldoutGroup("Prefabs Characters")]public GameObject soldierKnightPrefab;
+        [FoldoutGroup("Prefabs Characters")]public GameObject soldierBlunderbussPrefab;
         [FoldoutGroup("Prefabs Characters")]public GameObject soldierSmgPrefab;
         [FoldoutGroup("Prefabs Characters")]public GameObject soldierRiflePrefab;
         [FoldoutGroup("Prefabs Characters")]public GameObject soldierCrossbowPrefab;
+        [FoldoutGroup("Prefabs Characters")]public GameObject soldierBowPrefab;
         [FoldoutGroup("Prefabs Characters")]public GameObject workerPrefab;
         
         [FoldoutGroup("Prefabs Characters")]public GameObject zombiePrefab;

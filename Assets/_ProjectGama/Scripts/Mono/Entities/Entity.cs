@@ -284,6 +284,36 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         }
 
+        public virtual void OnNotifiedCollisionEnter2D(NotifyParentAboutCollisions collision, Collision2D collision2D)
+        {
+            
+        }
+
+        public virtual void OnNotifiedCollisionExit2D(NotifyParentAboutCollisions collision, Collision2D collision2D)
+        {
+            
+        }
+
+        public virtual void OnNotifiedCollisionStay2D(NotifyParentAboutCollisions collision, Collision2D collision2D)
+        {
+            
+        }
+
+        public virtual void OnNotifiedTriggerEnter2D(NotifyParentAboutCollisions notifyParentAboutCollisions, Collider2D collision)
+        {
+
+        }
+
+        public virtual void OnNotifiedTriggerExit2D(NotifyParentAboutCollisions notifyParentAboutCollisions, Collider2D collision)
+        {
+
+        }
+
+        public virtual void OnNotifiedTriggerStay2D(NotifyParentAboutCollisions notifyParentAboutCollisions, Collider2D collision)
+        {
+
+        }
+
         /// <summary>
         /// called when this Entity kills another Entity
         /// </summary>

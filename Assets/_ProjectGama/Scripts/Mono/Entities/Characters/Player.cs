@@ -30,6 +30,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("AI")][Tooltip("Chance to fast retreat if enemy is too close")] 
         public float fastRetreatChance = 100f;
 
+        [JsonProperty][FoldoutGroup("AI")][Tooltip("distance between soldier and his attack target when soldier will start retreating (he will slowly walk backwards, still shooting at target)")] 
+        public float retreatDistance = 3;
+
+        [JsonProperty][FoldoutGroup("AI")][Tooltip("distance between soldier and his attack target when soldier will start retreating QUICKLY (means he will turn around and run away)")] 
+        public float fastRetreatDistance = 1.5f;
+
+        [JsonProperty][FoldoutGroup("AI")][Tooltip("if panic is triggered, how long will it last")] 
+        public float panicDuration = 10f;
+
+        [JsonProperty][FoldoutGroup("AI")][Tooltip("how long does a fast retreat (run away) take")] 
+        public float fastRetreatDuration = 3f;
+
         [JsonProperty][FoldoutGroup("AI")][Tooltip("Max distance in which this worker can still closely interract with something.")] 
         public float interractionDistance = 0.5f;
 

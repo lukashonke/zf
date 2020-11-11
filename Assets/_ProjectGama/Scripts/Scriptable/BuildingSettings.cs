@@ -391,16 +391,81 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.Soldier,
-                        label = "Soldier - crossbow",
+                        label = "Spearman",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 2000)},
+                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.Instance.soldierPrefab.GetPlayer().dailyWage)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.soldierSpearmanPrefab,
+                            onSpawnAction = (go) => go.GetComponent<Soldier>().SetWeapon(SoldierWeapon.Spear)
+                        },
+                        buildOnGround = true,
+                        description = "TODO",
+                        additionalDescription = new List<string>() { "wage is paid every day", "wields a spear" }, 
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Soldier,
+                        label = "Knight",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 2000)},
+                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.Instance.soldierPrefab.GetPlayer().dailyWage)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.soldierKnightPrefab,
+                            onSpawnAction = (go) => go.GetComponent<Soldier>().SetWeapon(SoldierWeapon.Sword)
+                        },
+                        buildOnGround = true,
+                        description = "TODO",
+                        additionalDescription = new List<string>() { "wage is paid every day", "wields a sword" }, 
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Soldier,
+                        label = "Soldier - Blunderbuss",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 2000)},
+                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.Instance.soldierPrefab.GetPlayer().dailyWage)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.soldierBlunderbussPrefab,
+                            onSpawnAction = (go) => go.GetComponent<Soldier>().SetWeapon(SoldierWeapon.Blunderbuss)
+                        },
+                        buildOnGround = true,
+                        description = "Basic soldier wielding a blunderbuss.",
+                        additionalDescription = new List<string>() { "wage is paid every day", "consumes pistol ammo per shooting", "wields a knife" }, 
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Soldier,
+                        label = "Soldier - Crossbow",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 2000)},
                         priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.Instance.soldierCrossbowPrefab.GetPlayer().dailyWage)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.Instance.soldierCrossbowPrefab,
+                            onSpawnAction = (go) => go.GetComponent<Soldier>().SetWeapon(SoldierWeapon.Crossbow)
                         },
                         buildOnGround = true,
                         description = "Basic soldier wielding a crossbow. Excellent at taking down single zombies silently.",
+                        additionalDescription = new List<string>() { "wage is paid every day", "consumes arrow per shooting", "wields a knife" }, 
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Soldier,
+                        label = "Soldier - bow",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 2000)},
+                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.Instance.soldierCrossbowPrefab.GetPlayer().dailyWage)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.soldierBowPrefab,
+                            onSpawnAction = (go) => go.GetComponent<Soldier>().SetWeapon(SoldierWeapon.Bow)
+                        },
+                        buildOnGround = true,
+                        description = "Basic soldier wielding a bow. Excellent at taking down single zombies silently.",
                         additionalDescription = new List<string>() { "wage is paid every day", "consumes arrow per shooting", "wields a knife" }, 
                     },
                     new BuildMenuItem

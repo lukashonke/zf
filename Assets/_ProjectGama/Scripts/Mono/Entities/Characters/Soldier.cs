@@ -35,6 +35,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public ParticleSystem shootEffect;
         [FoldoutGroup("References")][PropertyTooltip("Prefab of projectile for shooting.")]
         public GameObject projectile;
+        [FoldoutGroup("References")][PropertyTooltip("Weapon soldier holds if separated from soldiers animations.")]
+        public GameObject weapon;
 
         [HideInInspector][FoldoutGroup("References")][PropertyTooltip("Shows progress of aiming.")]
         public StatusbarData aimBar;
@@ -51,6 +53,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("Specifies if soldier is automatically rotated towards its attack target when it fires.")]
         public bool instantRotateTowardsTargetBeforeFiring = false;
 
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][PropertyTooltip("True if this soldier can melee attack.")]
+        public bool hasMeleeAttack = true;
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][PropertyTooltip("Curve for moving melee weapon")]
+        public AnimationCurve meleeAnimationCurve;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][PropertyTooltip("Critical change of melee attack. Max is 1000.")]
         public int meleeCriticalHitChance = 750;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][PropertyTooltip("If melee critical hit, damage is multiplied by this value.")]
@@ -68,6 +74,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("The position to be guarded")]
         public Vector3 guardTarget;
 
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][PropertyTooltip("True if this soldier has ranged attack.")]
+        public bool hasRangedAttack = true;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][PropertyTooltip("When automatic fire (machine gun) is opened, how often will it fire. 0.2 means 5 rounds/sec.")]
         public float fullAutoShootInterval = 0.2f;
         [JsonProperty][FoldoutGroup("Combat")] [BoxGroup("Combat/Ranged")][PropertyTooltip("How long it takes to reload gun (restore magazine to its max capacity).")]
@@ -188,16 +196,111 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             //Ai.Modules.Add(new AttackMostHatedModule(aiUpdateInterval));
             Ai.Modules.Add(new AttackClosestModule(aiUpdateInterval, true, () => true));
             //Ai.Modules.Add(new FireAttackModule(aiUpdateInterval, shootInterval, maxShootDistance));
-            Ai.Modules.Add(new AutoFireAttackModule(aiUpdateInterval));
+
+            if (hasRangedAttack)
+            {
+                Ai.Modules.Add(new AutoFireAttackModule(aiUpdateInterval));
+            }
+
             Ai.Modules.Add(new KeepRotationAtAttackTargetModule(aiUpdateInterval));
             Ai.Modules.Add(new ReloadWhenIdleModule(aiUpdateInterval));
             //Ai.Modules.Add(new KeepDistanceFromAttackTargetModule(aiUpdateInterval));
             //Ai.Modules.Add(new EvadeAttackTargetModule(aiUpdateInterval));
             //Ai.Modules.Add(new WanderModule(aiUpdateInterval));
             Ai.Modules.Add(new FleeFromAttackTargetModule(aiUpdateInterval));
-            Ai.Modules.Add(new BackupMeleeAttackModule(.25f, meleeAttackInterval));
+
+            if (hasMeleeAttack)
+            {
+                Ai.Modules.Add(new SoldierMeleeAttackModule(.25f, meleeAttackInterval));
+            }
+
             Ai.Modules.Add(new GuardPositionModule(aiUpdateInterval));
             Ai.Modules.Add(new BarracksModule(aiUpdateInterval));
+        }
+
+        public override void BeginMeleeAttack(GameObject target)
+        {
+            base.BeginMeleeAttack(target);
+
+            if (currentWeapon == SoldierWeapon.Spear)
+            {
+                StartCoroutine(SpearAttackCoroutine());
+;           }
+        }
+
+        private float meleeAttackStart;
+        private float meleeAttackEnd;
+        private HashSet<Entity> meleeHitEntities;
+
+        //TODO doladit kolizi kopí
+
+        private IEnumerator SpearAttackCoroutine()
+        {
+            meleeAttackStart = 0;
+            meleeAttackEnd = meleeAttackDuration;
+            meleeHitEntities = new HashSet<Entity>();
+
+            var origPosition = new Vector3(weapon.transform.localPosition.x, weapon.transform.localPosition.y,
+                weapon.transform.localPosition.z);
+
+
+            /*rotationTargetDifference = Utils.RotationAngleDiff(this.transform.rotation, newRotation);
+
+            if (rotationTargetDifference < .5f && idleRotationTarget.Value.resetOnceRotated)
+            {
+                idleRotationTarget = null;
+            }*/
+
+            
+
+            while (meleeAttackStart < meleeAttackEnd)
+            {
+                var weaponHeading = Utils.GetLocalHeading(weapon.transform);
+
+                var value = meleeAnimationCurve.Evaluate(meleeAttackStart) - 1;
+
+                meleeAttackStart += Time.deltaTime;
+
+                weapon.transform.localPosition = origPosition + (weaponHeading * value);
+
+                yield return null;
+            }
+
+            weapon.transform.localPosition = origPosition;
+        }
+
+        public override void MeleeAttackAnimationHit()
+        {
+            if (currentWeapon == SoldierWeapon.Spear)
+            {
+                // handled by collision between spear and entity
+            }
+            else
+            {
+                base.MeleeAttackAnimationHit();
+            }
+        }
+
+        public override void OnNotifiedTriggerEnter2D(NotifyParentAboutCollisions notifyParentAboutCollisions, Collider2D collision)
+        {
+            if (isCurrentlyMeleeAttacking && currentWeapon == SoldierWeapon.Spear)
+            {
+                if (notifyParentAboutCollisions.gameObject.name == "Spear")
+                {
+                    var entity = collision.gameObject.GetEntity();
+                    if (entity != null && entity.isAlive && !entity.IsFriendly(this) && !meleeHitEntities.Contains(entity))
+                    {
+                        meleeHitEntities.Add(entity);
+
+                        int damage = meleeDamage + Random.Range(-meleeDamageRandomAdd, meleeDamageRandomAdd);
+                        CalculateCritical(null, ref damage, AttackType.Melee, entity);
+
+                        entity.ReceiveDamage(damage, this);
+
+                        this.OnAttack(entity, damage);
+                    }
+                }
+            }
         }
 
         public override void FixedUpdate()

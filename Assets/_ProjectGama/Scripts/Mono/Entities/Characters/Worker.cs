@@ -164,7 +164,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             //Ai.Modules.Add(new EvadeAttackTargetModule(aiUpdateInterval));
             //Ai.Modules.Add(new WanderModule(aiUpdateInterval));
             Ai.Modules.Add(new FleeFromAttackTargetModule( aiUpdateInterval));
-            Ai.Modules.Add(new BackupMeleeAttackModule( aiUpdateInterval,  meleeAttackInterval));
+            Ai.Modules.Add(new SoldierMeleeAttackModule( aiUpdateInterval,  meleeAttackInterval));
             Ai.Modules.Add(new HarvestResourceModule(aiUpdateInterval));
             //Ai.Modules.Add(new FindWorkModule( aiUpdateInterval));
         }

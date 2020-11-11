@@ -18,29 +18,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
     public class FleeFromAttackTargetModule : AiModule
     {
         /// <summary>
-        /// distance between soldier and his attack target when soldier will start retreating (he will slowly walk backwards, still shooting at target)
-        /// </summary>
-        public float retreatDistance = 3;
-
-        /// <summary>
-        /// distance between soldier and his attack target when soldier will start retreating QUICKLY (means he will turn around and run away)
-        /// </summary>
-        public float fastRetreatDistance = 1.5f;
-
-        /// <summary>
         /// time when a next status change can happen
         /// </summary>
         private float nextRetreatStatusChange = 0;
-
-        /// <summary>
-        /// if panic is triggered, how long will it last
-        /// </summary>
-        private float panicDuration = 10f;
-
-        /// <summary>
-        /// how long does a fast retreat (run away) take
-        /// </summary>
-        private float fastRetreatDuration = 3f;
 
         /// <summary>
         /// how often can a new flee path be calculated
@@ -136,11 +116,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
 
             if (st == SoldierMentalStatus.Panic)
             {
-                nextRetreatStatusChange = Time.time + panicDuration;
+                nextRetreatStatusChange = Time.time + player.panicDuration;
             }
             else if (st == SoldierMentalStatus.FastRetreat)
             {
-                nextRetreatStatusChange = Time.time + fastRetreatDuration;
+                nextRetreatStatusChange = Time.time + player.fastRetreatDuration;
             }
             else if (st == SoldierMentalStatus.Retreat)
             {
@@ -161,7 +141,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
                 return retreatDistance * 2;
             }*/
 
-            return retreatDistance;
+            return player.retreatDistance;
         }
 
         public override void OnUpdate(Character character)
@@ -187,7 +167,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
                         return;
                     }
 
-                    if (dist < fastRetreatDistance) // too close - panic run away
+                    bool isTooClose = player.fastRetreatDistance > 0 && dist < player.fastRetreatDistance;
+
+
+
+                    if (isTooClose) // too close - panic run away
                     {
                         if (player.mentalStatus != SoldierMentalStatus.Panic && CalcDoPanic(player, character.Ai))
                         {

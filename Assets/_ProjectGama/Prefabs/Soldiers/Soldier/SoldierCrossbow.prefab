@@ -428,6 +428,7 @@ MonoBehaviour:
   aiUpdateInterval: 0.5
   visibilityRange: 12
   instantRotateTowardsTargetBeforeFiring: 0
+  hasMeleeAttack: 0
   meleeCriticalHitChance: 750
   meleeCriticalDamageMultiplier: 10
   rangedCriticalDamageMultiplier: 10
@@ -435,6 +436,7 @@ MonoBehaviour:
   soldierGuardingFocus: 0
   hasGuardTarget: 0
   guardTarget: {x: 0, y: 0, z: 0}
+  hasRangedAttack: 1
   fullAutoShootInterval: 0.2
   reloadDuration: 4
   magazineCapacity: 1
@@ -603,7 +605,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 10
   curHealth: 10
-  displayThresholdPercent: 0.5
+  displayThresholdPercent: 0.99
   forceDraw: 0
 --- !u!114 &1814384862
 MonoBehaviour:

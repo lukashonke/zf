@@ -191,6 +191,12 @@ namespace Assets._ProjectGama.Scripts.Util
             return new Vector3(Mathf.Cos(angleRad), Mathf.Sin(angleRad), 0);
         }
 
+        public static Vector3 GetLocalHeading(Transform transform)
+        {
+            float angleRad = (transform.localRotation.eulerAngles.z + 90) * Mathf.Deg2Rad;
+            return new Vector3(Mathf.Cos(angleRad), Mathf.Sin(angleRad), 0);
+        }
+
         /// <summary>
         /// calculates direction vector from one position to another
         /// </summary>

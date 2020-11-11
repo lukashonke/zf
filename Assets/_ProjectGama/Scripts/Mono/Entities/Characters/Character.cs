@@ -632,7 +632,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// begins physical melee attack (starts animation, etc)
         /// </summary>
         /// <param name="target">target to attack</param>
-        public void BeginMeleeAttack(GameObject target)
+        public virtual void BeginMeleeAttack(GameObject target)
         {
             if (!isCurrentlyMeleeAttacking)
             {
@@ -668,7 +668,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// <summary>
         /// called when melee attack hit target (melee attack doesn't have to finished by now, its just the weapon hit the target)
         /// </summary>
-        public virtual void MeleeAttackHit()
+        public virtual void MeleeAttackAnimationHit()
         {
             /*if (rvoController != null)
             {
@@ -869,7 +869,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             switch (eventId)
             {
                 case (int) AnimationEvents.AttackHit:
-                    MeleeAttackHit();
+                    MeleeAttackAnimationHit();
                     break;
                 case (int) AnimationEvents.AttackFinished:
                     isCurrentlyMeleeAttacking = false;

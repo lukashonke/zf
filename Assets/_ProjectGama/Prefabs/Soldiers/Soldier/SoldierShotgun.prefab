@@ -216,86 +216,226 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93c80aec2ac50314fa2e2110d41c866a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  prefabId: 6
-  rb: {fileID: 0}
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: rotationTarget
+      Entry: 7
+      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: idleRotationTarget
+      Entry: 7
+      Data: System.Nullable`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.IdleRotationTarget,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: Ai
+      Entry: 6
+      Data: 
+    - Name: AggressionPoints
+      Entry: 7
+      Data: 0|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
+        Assembly-CSharp],[System.Int32, mscorlib]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 1|System.Collections.Generic.ObjectEqualityComparer`1[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: AggressionPointsSave
+      Entry: 7
+      Data: 2|System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Int32,
+        mscorlib]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 3|System.Collections.Generic.GenericEqualityComparer`1[[System.Int64,
+        mscorlib]], mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: lastHeardSound
+      Entry: 7
+      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: movementSpeedMultipliers
+      Entry: 7
+      Data: 4|System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Single,
+        mscorlib]], mscorlib
+    - Name: comparer
+      Entry: 9
+      Data: 3
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: upgrades
+      Entry: 7
+      Data: 5|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Upgrade,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: stressBar
+      Entry: 6
+      Data: 
+    - Name: meleeBar
+      Entry: 6
+      Data: 
+    - Name: activities
+      Entry: 7
+      Data: 6|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Ai.Activities.Activity,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: aimBar
+      Entry: 6
+      Data: 
+    - Name: reloadBar
+      Entry: 6
+      Data: 
   parentEntity: {fileID: 0}
+  rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
+  fowEvents: {fileID: 0}
   healthbar: {fileID: 0}
   statusbar: {fileID: 0}
-  fowEvents: {fileID: 0}
-  fowVisible: 0
+  prefabId: 6
+  entityId: 0
+  isBuildingPlaceholder: 0
+  isRegistered: 0
   team: 0
+  physicalSize: 1
   hp: 30
   maxHp: 30
-  corpseHp: 50
   isAlive: 0
-  size: 1
-  isPlaceholder: 0
-  isRegistered: 0
+  attackers: []
   carriedBy: {fileID: 0}
   carriedById: 0
+  currentlyVisibleDueToFow: 0
   bloodPrefabs: []
+  level: 1
+  attackTarget: {fileID: 0}
   attackTargetId: 0
   attackTargetDistance: 0
+  lastHeardSoundIntensity: 0
+  hearSoundMinIntensity: 50
+  followingNoise: 0
+  wandering: 0
+  isRandomRageMoving: 0
+  enemiesSeenCount: 0
+  aiMovementBlockedUntil: 0
   moveSpeed: 1
-  deadBodySlowOthersMul: 0.5
+  minSeekPathPeriod: 0.5
+  maxSeekPathPeriod: 1.5
+  rotationSpeed: 10
+  currentMovementSpeedMultiplier: 1
+  currentMovementSpeedAdd: 0
+  nextPathAccessibleCheck: 0
+  pathAccessibleCheckInterval: 0.5
   primaryAttackDistance: 10
   meleeDistance: 0.75
   isCurrentlyMeleeAttacking: 0
   meleeDamage: 10
   meleeDamageRandomAdd: 1
-  minSeekPathPeriod: 0.5
-  maxSeekPathPeriod: 1.5
-  rotationSpeed: 10
-  canDealCorpseDamage: 0
-  level: 1
-  lastHeardSoundIntensity: 0
-  hearSoundMinIntensity: 50
-  isMeleeAttacking: 0
-  followingNoise: 0
-  wandering: 0
-  primaryCriticalHitChance: 200
-  primaryCriticalDamageMultiplier: 10
-  meleeCriticalHitChance: 750
-  meleeCriticalDamageMultiplier: 10
   meleeAttackDuration: 0.5
-  currentMovementSpeedMultiplier: 1
-  currentMovementBoost: 0
+  attackingDisabled: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
   blockedPathLinkedWithEntityId: 0
-  seeingZombies: 0
   isRooted: 0
   rootedBy: {fileID: 0}
   rootedById: 0
-  attackingDisabled: 0
-  selfMovementBlockedUntil: 0
+  isBleeding: 0
+  bleedDamage: 1
+  bleedInterval: 2
+  myTrap: {fileID: 0}
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1
-  nextPathAccessibleCheck: 0
-  pathAccessibleCheckInterval: 0.5
-  status: 0
+  mentalStatus: 0
   panicChancePerSingleZombie: 10
   fastRetreatChance: 100
   interractionDistance: 0.5
-  fetchAmmoSpeed: 3
   meleeAttackInterval: 5
   dailyWage: 1000
-  hirePrice: 1000
   activityUpdateInterval: 0.5
   isPausingActivities: 0
-  nextMeleeAttack: 0
+  nextMeleeAttackTime: 0
   meleeBarShown: 0
   muzzle: {fileID: 3712731638593126599}
   shootEffect: {fileID: 3712731638608501159}
+  projectile: {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
   aggressionReduceInterval: 3
   aiUpdateInterval: 0.5
   visibilityRange: 15
-  rotateBeforeFiring: 0
+  instantRotateTowardsTargetBeforeFiring: 0
+  hasMeleeAttack: 1
+  meleeCriticalHitChance: 750
+  meleeCriticalDamageMultiplier: 10
+  rangedCriticalDamageMultiplier: 10
   aimingMovementSpeedPenalty: 0.8
-  shootInterval: 3
+  soldierGuardingFocus: 0
+  hasGuardTarget: 0
+  guardTarget: {x: 0, y: 0, z: 0}
+  hasRangedAttack: 1
   fullAutoShootInterval: 0.2
   reloadDuration: 5
   magazineCapacity: 10
@@ -306,11 +446,7 @@ MonoBehaviour:
   maxShootDistance: 10
   maxAngleToShoot: 4
   isHoldingFire: 0
-  projectile: {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
-  focus: 0
   currentWeapon: 0
-  hasGuardTarget: 0
-  guardTarget: {x: 0, y: 0, z: 0}
   shootEmitNoiseIntensity: 150
   aimingDurationCurve:
     serializedVersion: 2
@@ -414,7 +550,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 10
   curHealth: 10
-  displayThresholdPercent: 0.5
+  displayThresholdPercent: 0.99
   forceDraw: 0
 --- !u!114 &1814384862
 MonoBehaviour:
