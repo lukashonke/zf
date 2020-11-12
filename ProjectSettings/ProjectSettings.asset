@@ -554,7 +554,7 @@ PlayerSettings:
   webGLThreadsSupport: 0
   webGLDecompressionFallback: 0
   scriptingDefineSymbols:
-    1: ES3GLOBAL_DISABLED;ODIN_INSPECTOR;ODIN_INSPECTOR_3
+    1: ES3GLOBAL_DISABLED;ODIN_INSPECTOR;ODIN_INSPECTOR_3;MOREMOUNTAINS_NICEVIBRATIONS;MOREMOUNTAINS_FEEDBACKS;MOREMOUNTAINS_TOOLS
   platformArchitecture: {}
   scriptingBackend: {}
   il2cppCompilerConfiguration: {}
