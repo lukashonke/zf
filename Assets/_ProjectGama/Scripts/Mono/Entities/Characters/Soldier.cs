@@ -16,6 +16,7 @@ using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
+using PathologicalGames;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -374,7 +375,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                 var dist = Utils.Dist1(this.GetPosition(), targetPosition);
 
-                var bulletInstance = Gamesystem.CreateObject(this.projectile, this.muzzle.transform.position, this.transform.rotation, false);
+                var bulletInstance = PoolManager.Pools[Pools.Projectiles].Spawn(this.projectile, this.muzzle.transform.position, this.transform.rotation, null).gameObject;
 
                 if (instantRotateTowardsTargetBeforeFiring)
                 {

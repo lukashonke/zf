@@ -12,6 +12,7 @@ using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Newtonsoft.Json;
+using PathologicalGames;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -123,7 +124,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         private void FireOneArrow(Vector3 target)
         {
-            var arrowInstance = Gamesystem.CreateObject(arrow, this.GetPosition(), this.transform.rotation, false);
+            var arrowInstance = PoolManager.Pools[Pools.Projectiles].Spawn(arrow, this.GetPosition(), this.transform.rotation, null).gameObject;
 
             var heading = GetForwardVector(Random.Range(-fireSpreadDegrees, fireSpreadDegrees));
 
