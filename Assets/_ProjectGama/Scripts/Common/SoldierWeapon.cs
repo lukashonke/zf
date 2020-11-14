@@ -5,6 +5,12 @@
         Handgun,
         Smg,
         Rifle,
-        Crossbow
+        Crossbow,
+
+        Blunderbuss,
+        Bow,
+        Spear,
+        Sword
+        
     }
 }

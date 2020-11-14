@@ -188,19 +188,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             rb.SetRotation(angle);
         }
 
-        public void Fire(GameObject target)
-        {
-            throw new NotImplementedException();
-        }
-
         public bool CanFire(Vector3 target)
         {
             return isAlive && ammo > 0 && Time.time > nextFireTime;
-        }
-
-        public bool CanFire(GameObject target)
-        {
-            throw new NotImplementedException();
         }
 
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()

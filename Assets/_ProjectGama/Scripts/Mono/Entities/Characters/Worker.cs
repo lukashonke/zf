@@ -15,6 +15,7 @@ using Assets._ProjectGama.Scripts.Data.Ai.Orchestrator;
 using Assets._ProjectGama.Scripts.Data.Upgrades.Workers;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat;
 using Assets._ProjectGama.Scripts.Mono.Entities.Item;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
@@ -145,6 +146,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.Awake();
 
+            if (combat == null)
+            {
+                combat = new GenericMeleeCombat(this);
+            }
+
             Initialize();
         }
 
@@ -164,7 +170,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             //Ai.Modules.Add(new EvadeAttackTargetModule(aiUpdateInterval));
             //Ai.Modules.Add(new WanderModule(aiUpdateInterval));
             Ai.Modules.Add(new FleeFromAttackTargetModule( aiUpdateInterval));
-            Ai.Modules.Add(new BackupMeleeAttackModule( aiUpdateInterval,  meleeAttackInterval));
+
+            if (combat.HasMeleeAttack())
+            {
+                Ai.Modules.Add(new SoldierMeleeAttackModule( aiUpdateInterval,  meleeAttackInterval));
+            }
+
             Ai.Modules.Add(new HarvestResourceModule(aiUpdateInterval));
             //Ai.Modules.Add(new FindWorkModule( aiUpdateInterval));
         }

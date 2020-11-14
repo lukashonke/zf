@@ -13,6 +13,7 @@ using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
 using FoW;
+using MoreMountains.Feedbacks;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -89,9 +90,13 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("Prefabs Traps")]public GameObject zombieBaitPrefab;
 
         [FoldoutGroup("Prefabs Characters")]public GameObject soldierPrefab;
+        [FoldoutGroup("Prefabs Characters")]public GameObject soldierSpearmanPrefab;
+        [FoldoutGroup("Prefabs Characters")]public GameObject soldierKnightPrefab;
+        [FoldoutGroup("Prefabs Characters")]public GameObject soldierBlunderbussPrefab;
         [FoldoutGroup("Prefabs Characters")]public GameObject soldierSmgPrefab;
         [FoldoutGroup("Prefabs Characters")]public GameObject soldierRiflePrefab;
         [FoldoutGroup("Prefabs Characters")]public GameObject soldierCrossbowPrefab;
+        [FoldoutGroup("Prefabs Characters")]public GameObject soldierBowPrefab;
         [FoldoutGroup("Prefabs Characters")]public GameObject workerPrefab;
         
         [FoldoutGroup("Prefabs Characters")]public GameObject zombiePrefab;
@@ -144,6 +149,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("References")]public DayNightManager DayNightManager;
         [FoldoutGroup("References")]public HoverSelectorManager HoverSelectorManager;
         [FoldoutGroup("References")]public GameobjectHolder GameobjectHolder;
+        [FoldoutGroup("References")]public MMFeedback MMFeedback;
 
         [FoldoutGroup("References")]public Grid Grid;
         //public Tilemap TrapsTilemap; // tiles on top of structures - no colliders

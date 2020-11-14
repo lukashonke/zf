@@ -8,6 +8,7 @@ using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
@@ -35,7 +36,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("References")][Tooltip("AI of this entity.")] 
         public BaseAi Ai;
 
-        [HideInInspector]protected Animator animator;
+        [HideInInspector]public Animator animator;
         [HideInInspector]protected ZombiePath2 zombiePath2;
         [HideInInspector]protected Seeker seeker;
         [HideInInspector]protected RVOController rvoController;
@@ -103,6 +104,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Movement")][PropertyTooltip("How often to check if the current move path is possible.")] 
         public float pathAccessibleCheckInterval = .5f;
 
+        [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("Contains logic of special combat behaviour specific to this character. Can be null.")]
+        public CharacterCombat combat;
+
         [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("Max distance in which seen enemies are considered as potential attack targets.")] 
         public float primaryAttackDistance = 0.5f;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][PropertyTooltip("How far can attack in melee")] 
@@ -130,6 +134,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [JsonProperty][FoldoutGroup("Movement")][PropertyTooltip("BlockedPath is a special object spawned in positions with multiple dead bodies. This is the entityId of the BlockedPath object which contains this dead body. Can be 0.")] 
         public long blockedPathLinkedWithEntityId;
+
+        [JsonProperty][FoldoutGroup("Movement")][PropertyTooltip("If true, entity cannot rotate on its own")] 
+        public bool stopAutoRotation;
 
         [JsonProperty][FoldoutGroup("Movement")][PropertyTooltip("If true, this entity is rooted and cannot move or rotate.")]
         public bool isRooted = false;
@@ -165,12 +172,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         private float nextPathSeekTime = 0f;
         private float findFirstPathAt = 0f;
-        private GameObject meleeAttackTarget;
 
         private Func<Path> pathToFind = null;
         private bool forceFindPathNow;
         private bool resetPath;
         protected Path currentPath;
+
+        private List<GraphNode> claimedPathfindingNodes = new List<GraphNode>();
 
         private Dictionary<LineRenderer, Func<Vector3[]>> lineRenderers;
 
@@ -220,6 +228,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 renderer.enabled = false;
                 currentlyVisibleDueToFow = false;
             }
+
+            combat.Start();
         }
 
         public override void SaveReferences()
@@ -260,36 +270,42 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (!isAlive)
                 return;
 
-            if (rotationTarget != null && !isRooted)
+            combat.FixedUpdate();
+
+            if (!stopAutoRotation)
             {
-                Quaternion newRotation = Quaternion.LookRotation(GetPosition() - rotationTarget.Value, Vector3.forward);
-                newRotation.x = 0;
-                newRotation.y = 0;
-
-                //rotationTargetDifference = Utils.RotationAngleDiff(this.transform.rotation, newRotation);
-
-                var nextRotation = Quaternion.RotateTowards(this.transform.rotation, newRotation, rotationSpeed);
-
-                SetRotation(nextRotation);
-
-                //TODO zrusit kdyz se uz otoci
-            }
-            else if (idleRotationTarget != null && idleRotationTarget.Value.target != null && currentPath == null && !isRooted)
-            {
-                Quaternion newRotation = Quaternion.LookRotation(GetPosition() - idleRotationTarget.Value.target.Value, Vector3.forward);
-                newRotation.x = 0;
-                newRotation.y = 0;
-
-                /*rotationTargetDifference = Utils.RotationAngleDiff(this.transform.rotation, newRotation);
-
-                if (rotationTargetDifference < .5f && idleRotationTarget.Value.resetOnceRotated)
+                //TODO call only for needed characters
+                if (rotationTarget != null && !isRooted)
                 {
-                    idleRotationTarget = null;
-                }*/
+                    Quaternion newRotation = Quaternion.LookRotation(GetPosition() - rotationTarget.Value, Vector3.forward);
+                    newRotation.x = 0;
+                    newRotation.y = 0;
 
-                var nextRotation = Quaternion.RotateTowards(this.transform.rotation, newRotation, rotationSpeed);
+                    //rotationTargetDifference = Utils.RotationAngleDiff(this.transform.rotation, newRotation);
 
-                SetRotation(nextRotation);
+                    var nextRotation = Quaternion.RotateTowards(this.transform.rotation, newRotation, rotationSpeed);
+
+                    SetRotation(nextRotation);
+
+                    //TODO zrusit kdyz se uz otoci
+                }
+                else if (idleRotationTarget != null && idleRotationTarget.Value.target != null && currentPath == null && !isRooted)
+                {
+                    Quaternion newRotation = Quaternion.LookRotation(GetPosition() - idleRotationTarget.Value.target.Value, Vector3.forward);
+                    newRotation.x = 0;
+                    newRotation.y = 0;
+
+                    /*rotationTargetDifference = Utils.RotationAngleDiff(this.transform.rotation, newRotation);
+    
+                    if (rotationTargetDifference < .5f && idleRotationTarget.Value.resetOnceRotated)
+                    {
+                        idleRotationTarget = null;
+                    }*/
+
+                    var nextRotation = Quaternion.RotateTowards(this.transform.rotation, newRotation, rotationSpeed);
+
+                    SetRotation(nextRotation);
+                }
             }
         }
 
@@ -310,6 +326,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 Ai.OnUpdate();
             }
+
+            combat.Update();
 
             if (seeker != null && (!forceThisPathUntilComplete || forceFindPathNow))
             {
@@ -399,7 +417,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     }
                 }
             }
-
 
             if (lineRenderers != null)
             {
@@ -602,6 +619,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     CreateBloodObject(GetPosition());
 
+                    StartCoroutine(EffectUtils.Flicker(renderer, renderer.material.color, Color.red, 0.04f, 0.1f));
+
                     if (Ai != null)
                     {
                         if (dealer.GetRepresentingEntity().CanGenerateAggressionInOthers())
@@ -632,19 +651,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// begins physical melee attack (starts animation, etc)
         /// </summary>
         /// <param name="target">target to attack</param>
-        public void BeginMeleeAttack(GameObject target)
+        public virtual void BeginMeleeAttack(GameObject target)
         {
             if (!isCurrentlyMeleeAttacking)
             {
-                /*if (rvoController != null)
-                {
-                    rvoController.locked = true;
-                }*/
+                combat.BeginMeleeAttack(target);
 
                 isCurrentlyMeleeAttacking = true;
-                meleeAttackTarget = target;
-                animator?.SetTrigger("MeleeAttack");
 
+                if (combat.HasMeleeAttackAnimation())
+                {
+                    animator?.SetTrigger("MeleeAttack");
+                }
                 Invoke("ResetMeleeAttack", meleeAttackDuration);
             }
         }
@@ -655,53 +673,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         }
 
         /// <summary>
-        /// called when entity starts melee attacking
+        /// called when melee attack ANIMATION hit target (melee attack doesn't have to finished by now, its just the weapon hit the target)
         /// </summary>
-        public virtual void SetMeleeAttacking(bool isMeleeAttacking)
+        public virtual void MeleeAttackAnimationHit()
         {
-            /*if (rvoController != null)
-            {
-                //rvoController.locked = val;
-            }*/
-        }
-
-        /// <summary>
-        /// called when melee attack hit target (melee attack doesn't have to finished by now, its just the weapon hit the target)
-        /// </summary>
-        public virtual void MeleeAttackHit()
-        {
-            /*if (rvoController != null)
-            {
-                rvoController.locked = false;
-            }*/
-
-            if (isCurrentlyMeleeAttacking && meleeAttackTarget != null && isAlive)
-            {
-                var targetEntity = meleeAttackTarget.GetEntity();
-                if (targetEntity != null)
-                {
-                    var dist = Utils.Dist1(this.GetPosition(), targetEntity.GetBoundsPosition(this.GetPosition()));
-
-                    int damage = meleeDamage + Random.Range(-meleeDamageRandomAdd, meleeDamageRandomAdd);
-
-                    if (dist <= meleeDistance)
-                    {
-                        CalculateCritical(null, ref damage, AttackType.Melee, targetEntity);
-
-                        targetEntity.ReceiveDamage(damage, this);
-
-                        if (this is Worker worker && worker.harvestTarget == targetEntity)
-                        {
-                            if (targetEntity is Tree tree)
-                            {
-                                EmitSound(tree.harvestSoundEmited);
-                            }
-                        }
-                    }
-
-                    this.OnAttack(targetEntity, damage);
-                }
-            }
+            // handled by custom class
+            combat.MeleeAttackAnimationHit();
         }
 
         /// <summary>
@@ -847,6 +824,36 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             base.OnTriggerExit2D(collision);
         }
 
+        public override void OnNotifiedCollisionEnter2D(NotifyParentAboutCollisions collision, Collision2D collision2D)
+        {
+            combat.OnNotifiedCollisionEnter2D(collision, collision2D);
+        }
+
+        public override void OnNotifiedCollisionExit2D(NotifyParentAboutCollisions collision, Collision2D collision2D)
+        {
+            combat.OnNotifiedCollisionExit2D(collision, collision2D);
+        }
+
+        public override void OnNotifiedCollisionStay2D(NotifyParentAboutCollisions collision, Collision2D collision2D)
+        {
+            combat.OnNotifiedCollisionStay2D(collision, collision2D);
+        }
+
+        public override void OnNotifiedTriggerStay2D(NotifyParentAboutCollisions notifyParentAboutCollisions, Collider2D collision)
+        {
+            combat.OnNotifiedTriggerStay2D(notifyParentAboutCollisions, collision);
+        }
+
+        public override void OnNotifiedTriggerExit2D(NotifyParentAboutCollisions notifyParentAboutCollisions, Collider2D collision)
+        {
+            combat.OnNotifiedTriggerExit2D(notifyParentAboutCollisions, collision);
+        }
+
+        public override void OnNotifiedTriggerEnter2D(NotifyParentAboutCollisions notifyParentAboutCollisions, Collider2D collision)
+        {
+            combat.OnNotifiedTriggerEnter2D(notifyParentAboutCollisions, collision);
+        }
+
         /// <summary>
         /// recalculates movement speed by applying multiple modifiers to slow down, speed up, etc
         /// </summary>
@@ -869,7 +876,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             switch (eventId)
             {
                 case (int) AnimationEvents.AttackHit:
-                    MeleeAttackHit();
+                    MeleeAttackAnimationHit();
                     break;
                 case (int) AnimationEvents.AttackFinished:
                     isCurrentlyMeleeAttacking = false;
@@ -1031,8 +1038,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             followingNoise = val;
         }
 
-        private List<GraphNode> claimed = new List<GraphNode>();
-
         /// <summary>
         /// 'claim' path.
         /// Used for example to calculate movement of horde of zombies - the more zombies claimed a certain path, the less likely are other zombies to claim the same path. Results in more natural movement.
@@ -1042,17 +1047,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             foreach (var node in p.path)
             {
                 ((GridNode)node).AddClaimed(this.GetEntityId(), PathfindingConstants.PenaltyPerClaimedNode);
-                claimed.Add(node);
+                claimedPathfindingNodes.Add(node);
             }
         }
 
         public void PathUnclaim()
         {
-            foreach (var node in claimed)
+            foreach (var node in claimedPathfindingNodes)
             {
                 ((GridNode)node).RemoveClaimed(this.GetEntityId(), PathfindingConstants.PenaltyPerClaimedNode);
             }
-            claimed.Clear();
+            claimedPathfindingNodes.Clear();
         }
 
         /// <summary>

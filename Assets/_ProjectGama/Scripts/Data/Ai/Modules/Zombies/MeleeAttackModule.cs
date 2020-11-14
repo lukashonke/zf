@@ -53,22 +53,12 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                     {
                         nextMeleeAttack = Time.time + meleeAttackInterval;
 
-                        character.SetMeleeAttacking(true);
-
                         //character.SetMovementAutorotation(false);
                         //character.SetRotationTarget(characterAi.AttackTarget.GetPosition());
 
                         character.BeginMeleeAttack(character.attackTarget.gameObject);
                     }
                 }
-                else
-                {
-                    character.SetMeleeAttacking(false);
-                }
-            }
-            else
-            {
-                character.SetMeleeAttacking(false);
             }
         }
     }

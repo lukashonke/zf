@@ -7,16 +7,15 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
 {
     /// <summary>
     /// if enemy gets too close, melee attack him.
-    /// Backup melee attack = melee attack which is not a primary attack of the entity (eg shooting soldier who also has a backup melee weapon)
     /// </summary>
-    public class BackupMeleeAttackModule : AiModule
+    public class SoldierMeleeAttackModule : AiModule
     {
         /// <summary>
         /// how often can backup melee attack be activated
         /// </summary>
         public float meleeAttackInterval;
 
-        public BackupMeleeAttackModule(float updateInterval, float attackInterval) : base(updateInterval)
+        public SoldierMeleeAttackModule(float updateInterval, float attackInterval) : base(updateInterval)
         {
             this.meleeAttackInterval = attackInterval;
         }
@@ -51,22 +50,12 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
                             player.meleeBarShown = true;
                         }
 
-                        player.SetMeleeAttacking(true);
-
                         //character.SetMovementAutorotation(false);
                         //character.SetRotationTarget(characterAi.AttackTarget.GetPosition());
 
                         player.BeginMeleeAttack(player.attackTarget.gameObject);
                     }
                 }
-                else
-                {
-                    player.SetMeleeAttacking(false);
-                }
-            }
-            else
-            {
-                player.SetMeleeAttacking(false);
             }
         }
     }
