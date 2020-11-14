@@ -284,31 +284,55 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         }
 
+        /// <summary>
+        /// physical collision event called from an object that is set to notify this entity about collisions.
+        /// Example: a weapon attached to a character
+        /// </summary>
         public virtual void OnNotifiedCollisionEnter2D(NotifyParentAboutCollisions collision, Collision2D collision2D)
         {
             
         }
 
+        /// <summary>
+        /// physical collision event called from an object that is set to notify this entity about collisions.
+        /// Example: a weapon attached to a character
+        /// </summary>
         public virtual void OnNotifiedCollisionExit2D(NotifyParentAboutCollisions collision, Collision2D collision2D)
         {
             
         }
 
+        /// <summary>
+        /// physical collision event called from an object that is set to notify this entity about collisions.
+        /// Example: a weapon attached to a character
+        /// </summary>
         public virtual void OnNotifiedCollisionStay2D(NotifyParentAboutCollisions collision, Collision2D collision2D)
         {
             
         }
 
+        /// <summary>
+        /// trigger collision event called from an object that is set to notify this entity about collisions.
+        /// Example: a weapon attached to a character
+        /// </summary>
         public virtual void OnNotifiedTriggerEnter2D(NotifyParentAboutCollisions notifyParentAboutCollisions, Collider2D collision)
         {
 
         }
 
+        /// <summary>
+        /// trigger collision event called from an object that is set to notify this entity about collisions.
+        /// Example: a weapon attached to a character
+        /// </summary>
         public virtual void OnNotifiedTriggerExit2D(NotifyParentAboutCollisions notifyParentAboutCollisions, Collider2D collision)
         {
 
         }
 
+        /// <summary>
+        /// trigger collision event called from an object that is set to notify this entity about collisions.
+        /// Example: a weapon attached to a character
+        /// </summary>
         public virtual void OnNotifiedTriggerStay2D(NotifyParentAboutCollisions notifyParentAboutCollisions, Collider2D collision)
         {
 

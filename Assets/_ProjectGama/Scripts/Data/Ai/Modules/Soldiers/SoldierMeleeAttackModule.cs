@@ -50,22 +50,12 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
                             player.meleeBarShown = true;
                         }
 
-                        player.SetMeleeAttacking(true);
-
                         //character.SetMovementAutorotation(false);
                         //character.SetRotationTarget(characterAi.AttackTarget.GetPosition());
 
                         player.BeginMeleeAttack(player.attackTarget.gameObject);
                     }
                 }
-                else
-                {
-                    player.SetMeleeAttacking(false);
-                }
-            }
-            else
-            {
-                player.SetMeleeAttacking(false);
             }
         }
     }

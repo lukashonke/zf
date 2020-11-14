@@ -8,6 +8,7 @@ using Assets._ProjectGama.Scripts.Data.Ai.Modules;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules.Other;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies;
 using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
@@ -123,6 +124,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.Awake();
 
+            if (combat == null)
+            {
+                combat = new GenericMeleeCombat(this);
+            }
+
             Initialize();
         }
 
@@ -175,7 +181,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 () => this.isRampaging // check if reachable only if rampaging to destroy nearby reachable wall
                 ));
             Ai.Modules.Add(new FollowAttackTargetModule(aiUpdateInterval));
-            Ai.Modules.Add(new MeleeAttackModule(aiUpdateInterval, meleeAttackInterval));
+
+            if (combat.HasMeleeAttack())
+            {
+                Ai.Modules.Add(new MeleeAttackModule(aiUpdateInterval, meleeAttackInterval));
+            }
 
             if (canRampage)
             {

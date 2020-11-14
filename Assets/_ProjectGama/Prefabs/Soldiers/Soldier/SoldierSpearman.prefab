@@ -326,6 +326,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: combat
+      Entry: 6
+      Data: 
     - Name: upgrades
       Entry: 7
       Data: 5|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Upgrade,
@@ -384,6 +387,7 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
+  animator: {fileID: 0}
   bloodPrefabs: []
   level: 1
   attackTarget: {fileID: 0}
@@ -415,6 +419,7 @@ MonoBehaviour:
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
   blockedPathLinkedWithEntityId: 0
+  stopAutoRotation: 0
   isRooted: 0
   rootedBy: {fileID: 0}
   rootedById: 0
@@ -432,7 +437,7 @@ MonoBehaviour:
   panicDuration: 10
   fastRetreatDuration: 3
   interractionDistance: 0.5
-  meleeAttackInterval: 1.5
+  meleeAttackInterval: 2
   dailyWage: 2000
   activityUpdateInterval: 0.5
   isPausingActivities: 0
@@ -446,7 +451,6 @@ MonoBehaviour:
   aiUpdateInterval: 0.5
   visibilityRange: 12
   instantRotateTowardsTargetBeforeFiring: 0
-  hasMeleeAttack: 1
   meleeAnimationCurve:
     serializedVersion: 2
     m_Curve:
@@ -613,6 +617,7 @@ MonoBehaviour:
   distanceToSwapFullAuto: -1
   canFullAutoFire: 0
   canBurstFire: 0
+  isAiming: 0
 --- !u!114 &7742578782498104350
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -902,7 +907,7 @@ PrefabInstance:
     - target: {fileID: 4518254980117775293, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
         type: 3}
       propertyPath: m_SortingOrder
-      value: 1000
+      value: -1000
       objectReference: {fileID: 0}
     - target: {fileID: 4518254980117775293, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
         type: 3}

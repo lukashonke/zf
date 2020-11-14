@@ -5,6 +5,7 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
@@ -67,6 +68,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             {
                 trapTrigger = GetComponentInChildren<TrapTrigger.TrapTrigger>();
             }
+
+            combat = new NoCombat(this);
         }
 
         public override void Start()

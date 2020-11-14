@@ -171,19 +171,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             fired = true;
         }
 
-        public void Fire(GameObject target)
-        {
-            throw new NotImplementedException();
-        }
-
         public bool CanFire(Vector3 target)
         {
             return isAlive && !fired;
-        }
-
-        public bool CanFire(GameObject target)
-        {
-            throw new NotImplementedException();
         }
 
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()

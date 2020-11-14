@@ -13,6 +13,7 @@ using Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers;
 using Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
@@ -27,7 +28,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     /// soldier combats zombies that are not killed by traps
     /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
-    public class Soldier : Player, ICanFire, ICanAutoFire
+    public class Soldier : Player, ICanAutoFire
     {
         [HideInInspector][FoldoutGroup("References")][PropertyTooltip("Child object where projectiles are spawned.")]
         public GameObject muzzle;
@@ -53,8 +54,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("Specifies if soldier is automatically rotated towards its attack target when it fires.")]
         public bool instantRotateTowardsTargetBeforeFiring = false;
 
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][PropertyTooltip("True if this soldier can melee attack.")]
-        public bool hasMeleeAttack = true;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][PropertyTooltip("Curve for moving melee weapon")]
         public AnimationCurve meleeAnimationCurve;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][PropertyTooltip("Critical change of melee attack. Max is 1000.")]
@@ -144,26 +143,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][PropertyTooltip("If true, soldier can swap to semiauto (burst) fire.")]
         public bool canBurstFire;
 
-        #region privates
-
-        private float angleToAttackTarget;
-        private float nextAngleToAttackTargetTime;
-        private float angleToAttackTimeInterval = .25f;
-
-        private bool semiautoStarted;
-        private int semiautoRoundsLeft = 0;
-        private float nextFireModeCheck = 0;
-        private float fireModeCheckInterval = .5f;
-
-        protected Func<GameObject> autoShootTarget = null;
-        protected float nextMinShootTime = 0;
-
-        private bool aimingStarted;
-        private float aimDuration;
-        private float aimingTime;
-        private float burstFireStarted;
-
-        #endregion
+        [FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][PropertyTooltip("If true, soldier is currently aiming.")]
+        public bool isAiming;
 
         public Soldier()
         {
@@ -173,6 +154,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override void Awake()
         {
             base.Awake();
+
+            if (combat == null)
+            {
+                switch (currentWeapon)
+                {
+                    case SoldierWeapon.Spear:
+                        combat = new SpearmanCombat(this);
+                        break;
+                    case SoldierWeapon.Sword:
+                        combat = new KnightCombat(this);
+                        break;
+                    default:
+                        combat = new ShootingSoldierCombat(this);
+                        break;
+                }
+            }
 
             Initialize();
         }
@@ -195,112 +192,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Ai.Modules.Add(new HateSeenEnemyModule(aiUpdateInterval, visibilityRange));
             //Ai.Modules.Add(new AttackMostHatedModule(aiUpdateInterval));
             Ai.Modules.Add(new AttackClosestModule(aiUpdateInterval, true, () => true));
-            //Ai.Modules.Add(new FireAttackModule(aiUpdateInterval, shootInterval, maxShootDistance));
 
-            if (hasRangedAttack)
+            if (combat.HasAutoShootAttack())
             {
                 Ai.Modules.Add(new AutoFireAttackModule(aiUpdateInterval));
             }
 
             Ai.Modules.Add(new KeepRotationAtAttackTargetModule(aiUpdateInterval));
             Ai.Modules.Add(new ReloadWhenIdleModule(aiUpdateInterval));
-            //Ai.Modules.Add(new KeepDistanceFromAttackTargetModule(aiUpdateInterval));
-            //Ai.Modules.Add(new EvadeAttackTargetModule(aiUpdateInterval));
-            //Ai.Modules.Add(new WanderModule(aiUpdateInterval));
             Ai.Modules.Add(new FleeFromAttackTargetModule(aiUpdateInterval));
 
-            if (hasMeleeAttack)
+            if (combat.HasMeleeAttack())
             {
                 Ai.Modules.Add(new SoldierMeleeAttackModule(.25f, meleeAttackInterval));
             }
 
             Ai.Modules.Add(new GuardPositionModule(aiUpdateInterval));
             Ai.Modules.Add(new BarracksModule(aiUpdateInterval));
-        }
-
-        public override void BeginMeleeAttack(GameObject target)
-        {
-            base.BeginMeleeAttack(target);
-
-            if (currentWeapon == SoldierWeapon.Spear)
-            {
-                StartCoroutine(SpearAttackCoroutine());
-;           }
-        }
-
-        private float meleeAttackStart;
-        private float meleeAttackEnd;
-        private HashSet<Entity> meleeHitEntities;
-
-        //TODO doladit kolizi kopí
-
-        private IEnumerator SpearAttackCoroutine()
-        {
-            meleeAttackStart = 0;
-            meleeAttackEnd = meleeAttackDuration;
-            meleeHitEntities = new HashSet<Entity>();
-
-            var origPosition = new Vector3(weapon.transform.localPosition.x, weapon.transform.localPosition.y,
-                weapon.transform.localPosition.z);
-
-
-            /*rotationTargetDifference = Utils.RotationAngleDiff(this.transform.rotation, newRotation);
-
-            if (rotationTargetDifference < .5f && idleRotationTarget.Value.resetOnceRotated)
-            {
-                idleRotationTarget = null;
-            }*/
-
-            
-
-            while (meleeAttackStart < meleeAttackEnd)
-            {
-                var weaponHeading = Utils.GetLocalHeading(weapon.transform);
-
-                var value = meleeAnimationCurve.Evaluate(meleeAttackStart) - 1;
-
-                meleeAttackStart += Time.deltaTime;
-
-                weapon.transform.localPosition = origPosition + (weaponHeading * value);
-
-                yield return null;
-            }
-
-            weapon.transform.localPosition = origPosition;
-        }
-
-        public override void MeleeAttackAnimationHit()
-        {
-            if (currentWeapon == SoldierWeapon.Spear)
-            {
-                // handled by collision between spear and entity
-            }
-            else
-            {
-                base.MeleeAttackAnimationHit();
-            }
-        }
-
-        public override void OnNotifiedTriggerEnter2D(NotifyParentAboutCollisions notifyParentAboutCollisions, Collider2D collision)
-        {
-            if (isCurrentlyMeleeAttacking && currentWeapon == SoldierWeapon.Spear)
-            {
-                if (notifyParentAboutCollisions.gameObject.name == "Spear")
-                {
-                    var entity = collision.gameObject.GetEntity();
-                    if (entity != null && entity.isAlive && !entity.IsFriendly(this) && !meleeHitEntities.Contains(entity))
-                    {
-                        meleeHitEntities.Add(entity);
-
-                        int damage = meleeDamage + Random.Range(-meleeDamageRandomAdd, meleeDamageRandomAdd);
-                        CalculateCritical(null, ref damage, AttackType.Melee, entity);
-
-                        entity.ReceiveDamage(damage, this);
-
-                        this.OnAttack(entity, damage);
-                    }
-                }
-            }
         }
 
         public override void FixedUpdate()
@@ -313,292 +221,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.Update();
 
-            if (magazineAmmo <= 0 && !isReloading)
-            {
-                StartReloading();
-            }
-
-            if (autoShootTarget != null && !isCurrentlyMeleeAttacking && attackTargetDistance < maxShootDistance && !isReloading && !attackingDisabled)
-            {
-                //TODO update based on stress level and nearby enemies
-
-                var target = autoShootTarget();
-                if (target != null)
-                {
-                    UpdateAimParameters();
-
-                    float dist = -1;
-
-                    if (!aimingStarted 
-                        && currentFireMode != FireMode.FullAuto // not full auto
-                        && !semiautoStarted) // full auto doesnt aim
-                    {
-                        aimingStarted = true;
-
-                        var targetEntity = target.GetEntity();
-                        float targetSize = 1f; // TODO zahrnout nejak spis do aiming duration
-
-                        if (targetEntity != null)
-                        {
-                            targetSize = targetEntity.physicalSize;
-                        }
-
-                        dist = Utils.Dist1(GetPosition(), targetEntity != null ? targetEntity.GetPosition() : target.transform.position);
-                        attackTargetDistance = dist;
-
-                        aimDuration = Math.Max(minAimingDuration, aimingDurationCurve.Evaluate(dist / 10f));
-                        Debug.Log($"{currentWeapon.ToString()} aim duration " + aimDuration);
-
-                        aimingTime = 0;
-                        aimBar.show = true;
-                        aimBar.maxValue = (int) (aimDuration * 1000); // to ms
-                        aimBar.value = 0;
-                    }
-                    else
-                    {
-                        if (CanFire(target))
-                        {
-                            aimingTime += Time.deltaTime;
-                            if (aimBar.show)
-                            {
-                                aimBar.value = (int)(aimingTime * 1000); // to ms
-
-                                statusbar.Recalculate(aimBar);
-                            }
-                        }
-                    }
-
-                    // check if fire mode needs to be switched if set as controlled by AI
-                    if (nextFireModeCheck < Time.time)
-                    {
-                        if (forcedFireMode == FireMode.AI)
-                        {
-                            if (dist < 0)
-                            {
-                                var targetEntity = target.GetEntity();
-                                dist = Utils.Dist1(GetPosition(), targetEntity != null ? targetEntity.GetPosition() : target.transform.position);
-                            }
-
-                            if (canFullAutoFire && dist < distanceToSwapFullAuto)
-                            {
-                                this.currentFireMode = FireMode.FullAuto;
-                            }
-                            else if (canBurstFire && dist < distanceToSwapBurstFire)
-                            {
-                                this.currentFireMode = FireMode.Burst;
-                            }
-                            else
-                            {
-                                this.currentFireMode = FireMode.Single;
-                            }
-                        }
-                        else
-                        {
-                            this.currentFireMode = this.forcedFireMode;
-                        }
-
-                        nextFireModeCheck = Time.time + fireModeCheckInterval;
-                    }
-
-
-                    if (currentFireMode == FireMode.FullAuto  // full auto doesnt aim
-                        || (aimingStarted && aimingTime >= aimDuration)
-                        || (semiautoStarted && semiautoRoundsLeft > 0)) // aimed long enought
-                    {
-                        if (CanFire(target) && nextMinShootTime < Time.time)
-                        {
-                            aimBar.show = false;
-                            statusbar.Recalculate(aimBar);
-
-                            if (currentFireMode == FireMode.Burst && !semiautoStarted)
-                            {
-                                semiautoStarted = true;
-                                semiautoRoundsLeft = semiautoFireRounds;
-                                burstFireStarted = Time.time;
-                            }
-
-                            if (currentFireMode == FireMode.FullAuto || currentFireMode == FireMode.Burst)
-                            {
-                                nextMinShootTime = Time.time + fullAutoShootInterval;
-                            }
-
-                            Fire(target);
-
-                            if (--semiautoRoundsLeft <= 0)
-                            {
-                                semiautoStarted = false;
-                            }
-
-                            aimingStarted = false; // reset aiming
-
-                            Debug.Log($"{currentWeapon.ToString()} ==============");
-                        }
-                    } 
-                }
-            }
-            else
-            {
-                if (aimBar.shown)
-                {
-                    aimBar.show = false;
-                    statusbar.Recalculate(aimBar);
-                }
-            }
-
-            if (attackTarget == null)
-            {
-                aimingStarted = false;
-            }
-
+            //TODO optimize call less often?
             RecalculateMovementSpeed();
-        }
-
-        private void UpdateAimParameters()
-        {
-            // TODO update aimDuration, based on mental status, here
-        }
-
-        /// <summary>
-        /// fires soldier's gun once at 'targetGo' 
-        /// </summary>
-        public void Fire(GameObject targetGo)
-        {
-            if (targetGo != null)
-            {
-                if (aimBar.shown)
-                {
-                    aimBar.show = false;
-                    statusbar.Recalculate(aimBar);
-                }
-
-                var position = this.muzzle.transform.position;
-
-                var targetEntity = targetGo.GetEntity();
-                var targetPosition = targetEntity.GetPosition();
-
-                var dist = Utils.Dist1(this.GetPosition(), targetPosition);
-
-                var bulletInstance = PoolManager.Pools[Pools.Projectiles].Spawn(this.projectile, this.muzzle.transform.position, this.transform.rotation, null).gameObject;
-
-                if (instantRotateTowardsTargetBeforeFiring)
-                {
-                    Quaternion newRotation = Quaternion.LookRotation(position - targetPosition, Vector3.forward);
-                    newRotation.x = 0;
-                    newRotation.y = 0;
-
-                    SetRotation(newRotation);
-                }
-
-                var rb = bulletInstance.GetComponent<Rigidbody2D>();
-                var bulletCollider = bulletInstance.GetComponent<Collider2D>();
-                var projectile = bulletInstance.GetComponent<Projectile>();
-
-                projectile.team = this.team;
-                projectile.owner = this;
-                projectile.damage = this.shootDamage;
-
-                Physics2D.IgnoreCollision(bulletCollider, this.GetComponent<Collider2D>());
-                if (parentEntity != null)
-                {
-                    Physics2D.IgnoreCollision(bulletCollider, this.parentEntity.GetComponent<Collider2D>());
-                }
-
-                int hitChance; // 100% - 1000
-                int critChance; // 100% - 1000
-
-                switch (this.currentFireMode)
-                {
-                    case FireMode.Single:
-
-                        float singleFireAccuracyChanceBonusMul = 1f; // TODO bonuses from upgrades, etc. apply here
-                        float singleFireCritChanceBonusMul = 1f;
-
-                        var aimReductionPerDistance = (1 - aimEffectivityReductionPerRange.Evaluate(dist / 10f));
-                        var critReduction = (1 - critRateEffectivityReductionPerRange.Evaluate(dist / 10f));
-
-                        hitChance = (int)Mathf.Clamp(1 * aimReductionPerDistance * singleFireAccuracyChanceBonusMul * 1000, minAccuracy, 1000);
-                        critChance = (int)Mathf.Clamp(1 * critReduction * singleFireCritChanceBonusMul * 1000, minCritRate, 1000);
-
-                        Debug.Log($"{currentWeapon.ToString()} accuracy reduced {aimReductionPerDistance}%      hit chance {hitChance / 1000f}");
-                        Debug.Log($"{currentWeapon.ToString()} crit rate reduction {critReduction}%    crit chance {critChance / 1000f}");
-
-                        break;
-                    case FireMode.Burst:
-
-                        int semiautoRoundIndex = semiautoFireRounds - semiautoRoundsLeft;
-
-                        float burstFireAccuracyChanceBonusMul = 1f; // TODO bonuses from upgrades, etc. apply here
-                        float burstFireCritChanceBonusMul = 1f;
-
-                        var burstFireAimReductionPerDistance = (1 - aimEffectivityReductionPerRange.Evaluate(dist / 10f));
-                        var burstFireCritReduction = (1 - critRateEffectivityReductionPerRange.Evaluate(dist / 10f));
-
-                        hitChance = (int)Mathf.Clamp(1 * burstFireAimReductionPerDistance * burstFireAccuracyChanceBonusMul * 1000, minAccuracy, 1000);
-                        critChance = (int)Mathf.Clamp(1 * burstFireCritReduction * burstFireCritChanceBonusMul * 1000, minCritRate, 1000);    
-
-                        if (semiautoRoundIndex > 0)
-                        {
-                            hitChance = Mathf.Clamp(hitChance - burstFireReduceChancePerNextShot * semiautoRoundIndex, minAccuracy, 1000);
-                            critChance = Mathf.Clamp(critChance - burstFireReduceChancePerNextShot * semiautoRoundIndex, minCritRate, 1000);
-                        }
-
-                        Debug.Log($"{currentWeapon.ToString()} accuracy reduced {burstFireAimReductionPerDistance}%      hit chance {hitChance / 1000f}");
-                        Debug.Log($"{currentWeapon.ToString()} crit rate reduction {burstFireCritReduction}%    crit chance {critChance / 1000f}");
-
-                        break;
-                    case FireMode.FullAuto:
-
-                        float fullAutoFireAccuracyChanceBonusMul = 1f; // TODO bonuses from upgrades, etc. apply here
-                        float fullAutoFireCritChanceBonusMul = 1f;
-
-                        var fullAutoAimReductionPerDistance = (1 - fullAutoAimEffectivityReductionPerRange.Evaluate(dist / 10f));
-                        var fullAutoCritReduction = (1 - fullAutoCritRateEffectivityReductionPerRange.Evaluate(dist / 10f));
-
-                        hitChance = (int)Mathf.Clamp(1 * fullAutoAimReductionPerDistance * fullAutoFireAccuracyChanceBonusMul * 1000, minAccuracy, 1000);
-                        critChance = (int)Mathf.Clamp(1 * fullAutoCritReduction * fullAutoFireCritChanceBonusMul * 1000, minCritRate, 1000);
-
-                        Debug.Log($"{currentWeapon.ToString()} accuracy reduced {fullAutoAimReductionPerDistance}%      hit chance {hitChance / 1000f}");
-                        Debug.Log($"{currentWeapon.ToString()} crit rate reduction {fullAutoCritReduction}%    crit chance {critChance / 1000f}");
-
-                        break;
-                    default:
-                        throw new ArgumentOutOfRangeException();
-                }
-
-                Message($"{(int)(hitChance / 1000f * 100)}% (crit {(int)(critChance / 1000f * 100)}%)");
-
-                bool doMiss = !Utils.ChanceCheck(hitChance, ShootingConstants.MaxChance);
-                var missDegrees = doMiss 
-                    ? (Random.Range(1, 4) * (Utils.RandomBoolean() ? -1 : 1)) 
-                    : 0;
-
-                projectile.isMiss = doMiss;
-                projectile.originalTarget = targetGo;
-
-                projectile.critRate = critChance;
-
-                /*if(doMiss)
-                    Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), $"MISS", 1f);
-                else
-                {
-                    Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), $"HIT", 1f);
-                }*/
-                //Debug.Log($"miss: {doMiss}");
-                //Debug.DrawRay(position, heading * 10f, Color.green, 1f);
-
-                var heading = Quaternion.Euler(new Vector3(0, 0, missDegrees)) * (targetPosition - position).normalized;
-                rb.velocity = heading * projectile.speed;
-
-                if (shootEffect != null)
-                {
-                    shootEffect.Play(true);
-                }
-
-                magazineAmmo--;
-                EmitSound(this.shootEmitNoiseIntensity);
-
-                animator?.SetTrigger("Shoot");
-            }
         }
 
         public override void RecalculateMovementSpeed()
@@ -607,7 +231,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 case SoldierMentalStatus.None:
                 case SoldierMentalStatus.Retreat:
-                    SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementSpeedAdd) * GetCarryMovementBonus() * (aimingStarted ? aimingMovementSpeedPenalty : 1f));
+                    SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementSpeedAdd) * GetCarryMovementBonus() * (isAiming ? aimingMovementSpeedPenalty : 1f));
                     break;
                 case SoldierMentalStatus.FastRetreat:
                 case SoldierMentalStatus.Panic:
@@ -667,79 +291,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// </summary>
         public void StartReloading()
         {
-            isReloading = true;
-
-            Gamesystem.Instance.GamespaceCanvas.AddMessage(this.GetPosition(), "reloading!", 1f);
-
-            var boughtRounds = Gamesystem.Instance.Status.GetOrBuyAmmo(ammoType, magazineCapacity, out int price);
-
-            if (boughtRounds > 0)
+            if (combat is ShootingSoldierCombat shootingCombat)
             {
-                StartCoroutine(ReloadCoroutine(boughtRounds));
+                shootingCombat.StartReloading();
             }
-        }
-
-        /// <summary>
-        /// returns true of this soldier can currently fire gun at the target
-        /// </summary>
-        public bool CanFire(GameObject target)
-        {
-            if (isHoldingFire)
-            {
-                return false;
-            }
-
-            if (nextAngleToAttackTargetTime < Time.time && attackTarget != null)
-            {
-                nextAngleToAttackTargetTime = Time.time + angleToAttackTimeInterval;
-                angleToAttackTarget = Math.Abs(Utils.AngleToTarget(this.transform.rotation, GetPosition(), attackTarget.GetPosition()));
-            }
-
-            //TODO nový panic rezim - bude random strilet
-
-            return magazineAmmo > 0 && !isReloading && mentalStatus != SoldierMentalStatus.Panic && mentalStatus != SoldierMentalStatus.FastRetreat && angleToAttackTarget < maxAngleToShoot;
-        }
-
-        private IEnumerator ReloadCoroutine(int roundsBought)
-        {
-            if (reloadBar != null)
-            {
-                reloadBar.show = true;
-                reloadBar.maxValue = (int) (reloadDuration*1000); // as milliseconds
-                reloadBar.value = 0;
-            }
-
-            var reloadDurationRemaining = reloadDuration;
-
-            const float reloadRefreshRate = .1f;
-            const int reloadRefreshRateMs = 100;
-
-            while (reloadDurationRemaining > 0)
-            {
-                reloadDurationRemaining -= reloadRefreshRate;
-
-                if (this.statusbar != null)
-                {
-                    this.reloadBar.value += reloadRefreshRateMs;
-                    this.statusbar.Recalculate(reloadBar);
-                }
-
-                yield return new WaitForSeconds(reloadRefreshRate);
-            }
-
-            if (reloadBar != null && statusbar != null)
-            {
-                reloadBar.show = false;
-                this.statusbar?.Recalculate(reloadBar);
-            }
-            
-            SetGunReloaded(roundsBought);
-        }
-
-        private void SetGunReloaded(int roundsBought)
-        {
-            magazineAmmo = roundsBought;
-            isReloading = false;
         }
 
         public override void DeleteMe()
@@ -925,7 +480,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// </summary>
         public virtual void SetAutoShootTarget(Func<GameObject> target)
         {
-            this.autoShootTarget = target;
+            if (combat is ShootingSoldierCombat shootingCombat)
+            {
+                shootingCombat.autoShootTarget = target;
+            }
         }
 
         public override List<Upgrade> GetAvailableUpgrades()
@@ -944,22 +502,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             //Gamesystem.Instance.SoldierHolder.ApplyWeaponChange(this, weapon);
 
             magazineAmmo = magazineCapacity;
-        }
-
-        /// <summary>
-        /// Soldier does not implement this method of shooting
-        /// </summary>
-        public void Fire(Vector3 target)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// SOldier does not implement this method of shooting
-        /// </summary>
-        public bool CanFire(Vector3 target)
-        {
-            throw new NotImplementedException();
         }
 
         public override string GetEntityUiTitle()
