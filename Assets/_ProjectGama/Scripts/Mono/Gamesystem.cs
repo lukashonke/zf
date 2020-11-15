@@ -13,7 +13,6 @@ using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
 using FoW;
-using MoreMountains.Feedbacks;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -149,7 +148,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("References")]public DayNightManager DayNightManager;
         [FoldoutGroup("References")]public HoverSelectorManager HoverSelectorManager;
         [FoldoutGroup("References")]public GameobjectHolder GameobjectHolder;
-        [FoldoutGroup("References")]public MMFeedback MMFeedback;
+        //[FoldoutGroup("References")]public MMFeedback MMFeedback;
 
         [FoldoutGroup("References")]public Grid Grid;
         //public Tilemap TrapsTilemap; // tiles on top of structures - no colliders
