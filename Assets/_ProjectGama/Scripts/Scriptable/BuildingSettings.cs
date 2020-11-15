@@ -8,8 +8,10 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
+using Assets._ProjectGama.Scripts.Util;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Assets._ProjectGama.Scripts.Scriptable
 {
@@ -518,6 +520,27 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 }},
                 new BuildMenuCategory { label = "Admin", items = new List<BuildMenuItem>()
                 {
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Infected,
+                        label = "Infected HORDE",
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.infectedPrefab,
+                            onSpawnAction = go =>
+                            {
+                                for (int i = 0; i < 10; i++)
+                                {
+                                    var pos = Utils.GenerateRandomPositionAround(go.transform.position, 1f, 0.1f);
+                                    Gamesystem.CreateObject(Gamesystem.Instance.infectedPrefab, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
+                                }
+                            }
+                        },
+                        canBuildNearZombies = true
+                    },
                     new BuildMenuItem
                     {
                         id = PrefabIds.Infected,

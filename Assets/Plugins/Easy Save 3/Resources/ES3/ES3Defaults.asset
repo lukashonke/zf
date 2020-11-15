@@ -29,11 +29,13 @@ MonoBehaviour:
     referenceMode: 2
     serializationDepthLimit: 32
     assemblyNames:
+    - spine-unity
     - Assembly-CSharp-firstpass
     - Assembly-CSharp
     - AstarPathfindingProject
     - MoreMountains.Feedbacks
     - Sirenix.OdinInspector.CompatibilityLayer
+    - spine-unity-editor
     - AstarPathfindingProjectEditor
     - Sirenix.OdinInspector.CompatibilityLayer.Editor
     - AH_AssemblyDefinition

@@ -422,7 +422,7 @@ MonoBehaviour:
   meleeBarShown: 0
   muzzle: {fileID: 3712731638593126599}
   shootEffect: {fileID: 3712731638608501159}
-  projectile: {fileID: 100000, guid: 68a575a55feaa1f4a9f4fcb84c421214, type: 3}
+  projectile: {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
   weapon: {fileID: 0}
   aggressionReduceInterval: 3
   aiUpdateInterval: 0.5
