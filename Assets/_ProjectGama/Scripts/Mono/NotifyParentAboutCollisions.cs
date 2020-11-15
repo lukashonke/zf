@@ -14,38 +14,44 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void Start()
         {
+            if (toNotify.isBuildingPlaceholder)
+            {
+                toNotify = null;
+                return;
+            }
+
             Physics2D.IgnoreCollision(GetComponent<Collider2D>(), toNotify.triggerCollider);
             Physics2D.IgnoreCollision(GetComponent<Collider2D>(), toNotify.physicsCollider);
         }
 
         void OnCollisionEnter2D(Collision2D collision)
         {
-            toNotify.OnNotifiedCollisionEnter2D(this, collision);
+            toNotify?.OnNotifiedCollisionEnter2D(this, collision);
         }
 
         void OnCollisionExit2D(Collision2D collision)
         {
-            toNotify.OnNotifiedCollisionExit2D(this, collision);
+            toNotify?.OnNotifiedCollisionExit2D(this, collision);
         }
 
         void OnCollisionStay2D(Collision2D collision)
         {
-            toNotify.OnNotifiedCollisionStay2D(this, collision);
+            toNotify?.OnNotifiedCollisionStay2D(this, collision);
         }
 
         void OnTriggerEnter2D(Collider2D collision)
         {
-            toNotify.OnNotifiedTriggerEnter2D(this, collision);
+            toNotify?.OnNotifiedTriggerEnter2D(this, collision);
         }
 
         void OnTriggerExit2D(Collider2D collision)
         {
-            toNotify.OnNotifiedTriggerExit2D(this, collision);
+            toNotify?.OnNotifiedTriggerExit2D(this, collision);
         }
 
         void OnTriggerStay2D(Collider2D collision)
         {
-            toNotify.OnNotifiedTriggerStay2D(this, collision);
+            toNotify?.OnNotifiedTriggerStay2D(this, collision);
         }
     }
 }
