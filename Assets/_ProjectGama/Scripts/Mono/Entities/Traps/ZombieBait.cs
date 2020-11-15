@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Sirenix.OdinInspector;
@@ -29,6 +30,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("If false, this trap is disabled and not generating hate.")]
         public bool generateHate = true;
+
+        public override void Awake()
+        {
+            base.Awake();
+
+            combat = new NoCombat(this);
+        }
 
         public override void Start()
         {

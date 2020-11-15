@@ -147,9 +147,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
             }
             else
             {*/
-                var linecasts = Utils.LinecastAll(zombie.GetPosition(), target.Value, false).Select(c => new ZombieRampagePotentialTarget(c.transform.gameObject, c.collider, c.distance * c.distance, rampageDistRandomizer, c.transform.gameObject.GetEntity()?.attackers.Count ?? 0));
+                var linecasts = Utils.LinecastAll(zombie.GetPosition(), target.Value, false).Select(c => new ZombieRampagePotentialTarget(c.transform.gameObject, c.collider, c.distance * c.distance, rampageDistRandomizer, c.transform.gameObject.GetEntity()?.attackersCount ?? 0));
                 var areaCasts = Utils.OverlapCircleAll(zombie.GetPosition(), zombie.rampageCircleRadius, false).Select(c =>
-                    new ZombieRampagePotentialTarget(c.gameObject, c.GetComponent<Collider2D>(), Utils.Dist2(zombie.GetPosition(), c.transform.position), rampageDistRandomizer, c.gameObject.GetEntity()?.attackers?.Count ?? 0));
+                    new ZombieRampagePotentialTarget(c.gameObject, c.GetComponent<Collider2D>(), Utils.Dist2(zombie.GetPosition(), c.transform.position), rampageDistRandomizer, c.gameObject.GetEntity()?.attackersCount ?? 0));
 
                 //var potentialTargets = linecasts.Union(areaCasts).OrderByDescending(c => c.attackPriority).ThenBy(c => c.currentAttackers).ThenBy(c => c.distance).ToArray();
                 var potentialTargets = linecasts.Union(areaCasts).ToArray();

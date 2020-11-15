@@ -932,6 +932,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (this.attackTarget != null)
             {
                 this.attackTarget.attackers.Remove(this);
+                this.attackTarget.attackersCount = this.attackTarget.attackers.Count;
             }
 
             this.attackTarget = target;
@@ -944,6 +945,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (this.attackTarget != null)
             {
                 this.attackTarget.attackers.Add(this);
+                this.attackTarget.attackersCount = this.attackTarget.attackers.Count;
             }
         }
 

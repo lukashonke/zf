@@ -55,6 +55,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("Specifies if soldier is automatically rotated towards its attack target when it fires.")]
         public bool instantRotateTowardsTargetBeforeFiring = false;
 
+        [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("How many zombies can attack this soldier. If more zombies are attacking this player, other zombies will ignore him.")]
+        public int maxAttackers = 10;
+
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][PropertyTooltip("Critical change of melee attack. Max is 1000.")]
         public int meleeCriticalHitChance = 750;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][PropertyTooltip("If melee critical hit, damage is multiplied by this value.")]
@@ -599,6 +602,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             return null;
+        }
+
+        public override int GetMaxAttackers()
+        {
+            return maxAttackers;
         }
 
         private static readonly List<Upgrade> genericUpgrades = new List<Upgrade>()

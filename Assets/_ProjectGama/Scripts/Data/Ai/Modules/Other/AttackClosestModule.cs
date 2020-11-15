@@ -1,4 +1,6 @@
 ﻿using System;
+using System.CodeDom;
+using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
@@ -22,6 +24,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
         /// </summary>
         public Func<bool> checkIfReachableFunc;
 
+        /// <summary>
+        /// only attack enemies that dont have too many attackers already
+        /// </summary>
+        public bool onlyThoseWithLessThanMaxAttackers = true;
+
         public AttackClosestModule(float updateInterval, bool distanceCheck, Func<bool> checkIfReachableFunc) : base(updateInterval)
         {
             this.distanceCheck = distanceCheck;
@@ -34,15 +41,32 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
         public override void OnUpdate(Character character)
         {
-            bool attacking = false;
-
             foreach (Entity e in character.AggressionPoints.Select(v => v.Key).Where(e => !e.isAlive).ToArray())
             {
                 character.Ai.ResetAggression(e);
             }
 
-            var allHated = character.AggressionPoints.Select(v => v.Key).OrderBy(c => Utils.Dist2(character.GetPosition(), c.GetBoundsPosition(character.GetPosition()))).ToList();
+            var nearby = character.AggressionPoints.Select(v => v.Key).OrderBy(c => Utils.Dist2(character.GetPosition(), c.GetBoundsPosition(character.GetPosition()))).ToList();
+            List<Entity> allHated = nearby;
 
+            var attacking = FindTarget(character, allHated, onlyThoseWithLessThanMaxAttackers);
+            if (!attacking)
+            {
+                if (onlyThoseWithLessThanMaxAttackers)
+                {
+                    attacking = FindTarget(character, allHated, false);
+                }
+
+                if (!attacking)
+                {
+                    character.SetAttackTarget(null);
+                }
+            }
+        }
+
+        private bool FindTarget(Character character, List<Entity> allHated, bool onlyThoseWithLessThanMaxAttackers)
+        {
+            bool attacking = false;
             int skip = 0;
 
             while (!attacking)
@@ -56,6 +80,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                 if (checkIfReachableFunc() && !Utils.PathExists(character.GetPosition(), hated.GetBoundsPosition(character.GetPosition())))
                 {
                     continue;
+                }
+
+                if (onlyThoseWithLessThanMaxAttackers && (hated.GetMaxAttackers() != -1 && hated.attackersCount >= hated.GetMaxAttackers()))
+                {
+                    if (character.attackTarget != hated)
+                    {
+                        continue;
+                    }
                 }
 
                 if (distanceCheck)
@@ -79,10 +111,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                 }
             }
 
-            if (!attacking)
-            {
-                character.SetAttackTarget(null);
-            }
+            return attacking;
         }
     }
 }

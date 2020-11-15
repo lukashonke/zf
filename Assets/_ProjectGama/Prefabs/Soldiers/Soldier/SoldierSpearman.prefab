@@ -374,6 +374,7 @@ MonoBehaviour:
   maxHp: 30
   isAlive: 0
   attackers: []
+  attackersCount: 0
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
@@ -441,7 +442,8 @@ MonoBehaviour:
   aiUpdateInterval: 0.5
   visibilityRange: 12
   instantRotateTowardsTargetBeforeFiring: 0
-  meleeCriticalHitChance: 750
+  maxAttackers: 10
+  meleeCriticalHitChance: 900
   meleeCriticalDamageMultiplier: 10
   rangedCriticalDamageMultiplier: 10
   aimingMovementSpeedPenalty: 0.8

@@ -73,6 +73,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public HashSet<Entity> attackers = new HashSet<Entity>(); // use more performant hashset on production build
         #endif
 
+        [HideInInspector][Tooltip("Stored size of attackers of make accessing it fast.")]
+        public int attackersCount;
+
         [StoreEntityReferenceUsing(nameof(carriedById))][FoldoutGroup("Main")][Tooltip("Who is currently carrying this entity")]
         public Entity carriedBy = null;
         [JsonProperty][HideInInspector] 
@@ -1268,6 +1271,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                     Gamestatus.Instance.AddResource(itemCost.ammount, itemCost.resource, true, true);
                 }
             }
+        }
+
+        /// <summary>
+        /// How many zombies can attack this soldier. If more zombies are attacking this player, other zombies will ignore him.
+        /// Used to prevent one soldier tanking all zombies.
+        /// </summary>
+        public virtual int GetMaxAttackers()
+        {
+            // -1 = unlimited
+            return -1;
         }
 
         public virtual void OnDrawGizmos()

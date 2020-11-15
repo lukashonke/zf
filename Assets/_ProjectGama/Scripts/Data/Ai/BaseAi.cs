@@ -275,6 +275,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
             {
                 if (owner is Zombie zombie)
                 {
+                    // ignore rampage attack zombies
                     if (zombie.rampageAttackTargets != null && zombie.rampageAttackTargets.Contains(entity))
                         continue;
                 }
