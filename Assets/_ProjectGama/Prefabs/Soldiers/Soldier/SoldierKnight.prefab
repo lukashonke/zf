@@ -152,7 +152,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 6e0e1bc0a7d817d48a520e6646a79e49, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -317,17 +317,7 @@ MonoBehaviour:
       Entry: 6
       Data: 
     - Name: upgrades
-      Entry: 7
-      Data: 5|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Upgrade,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
+      Entry: 6
       Data: 
     - Name: stressBar
       Entry: 6
@@ -337,7 +327,7 @@ MonoBehaviour:
       Data: 
     - Name: activities
       Entry: 7
-      Data: 6|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Ai.Activities.Activity,
+      Data: 5|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Ai.Activities.Activity,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
@@ -367,8 +357,8 @@ MonoBehaviour:
   isRegistered: 0
   team: 0
   physicalSize: 1
-  hp: 30
-  maxHp: 30
+  hp: 150
+  maxHp: 150
   isAlive: 0
   attackers: []
   carriedBy: {fileID: 0}
@@ -387,10 +377,10 @@ MonoBehaviour:
   isRandomRageMoving: 0
   enemiesSeenCount: 0
   aiMovementBlockedUntil: 0
-  moveSpeed: 1
+  moveSpeed: 0.8
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
-  rotationSpeed: 10
+  rotationSpeed: 7
   currentMovementSpeedMultiplier: 1
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
@@ -400,7 +390,7 @@ MonoBehaviour:
   isCurrentlyMeleeAttacking: 0
   meleeDamage: 10
   meleeDamageRandomAdd: 1
-  meleeAttackDuration: 0.5
+  meleeAttackDuration: 0.75
   attackingDisabled: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
@@ -438,12 +428,6 @@ MonoBehaviour:
   aiUpdateInterval: 0.5
   visibilityRange: 12
   instantRotateTowardsTargetBeforeFiring: 0
-  meleeAnimationCurve:
-    serializedVersion: 2
-    m_Curve: []
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
   meleeCriticalHitChance: 750
   meleeCriticalDamageMultiplier: 10
   rangedCriticalDamageMultiplier: 10

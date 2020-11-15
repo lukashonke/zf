@@ -87,5 +87,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         {
             return true;
         }
+
+        public virtual bool CombatHandlesMeleeAttackState()
+        {
+            return false;
+        }
     }
 }

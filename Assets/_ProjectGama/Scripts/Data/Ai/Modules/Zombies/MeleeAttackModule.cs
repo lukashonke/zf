@@ -36,7 +36,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
             {
                 if (nextMeleeAttack < Time.time)
                 {
-                    character.isCurrentlyMeleeAttacking = false;
+                    //TODO this might not be needed anymore, handled by Invoke(ResetCombat)
+                    character.ResetMeleeAttack();
                     Debug.LogError($"Melee attack got stuck, had to clean it up.");
                 }
 

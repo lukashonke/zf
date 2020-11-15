@@ -36,6 +36,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         public IScenario currentScenario;
 
         public BuildingSettings buildingSettings;
+        public CombatSettings combatSettings;
 
         [FoldoutGroup("Icons")]public Sprite genericIcon;
 

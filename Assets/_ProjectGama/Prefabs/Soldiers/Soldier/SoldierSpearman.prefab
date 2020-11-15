@@ -330,17 +330,7 @@ MonoBehaviour:
       Entry: 6
       Data: 
     - Name: upgrades
-      Entry: 7
-      Data: 5|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Upgrade,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
+      Entry: 6
       Data: 
     - Name: stressBar
       Entry: 6
@@ -350,7 +340,7 @@ MonoBehaviour:
       Data: 
     - Name: activities
       Entry: 7
-      Data: 6|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Ai.Activities.Activity,
+      Data: 5|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Ai.Activities.Activity,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
@@ -409,11 +399,11 @@ MonoBehaviour:
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
   primaryAttackDistance: 10
-  meleeDistance: 1.5
+  meleeDistance: 1.7
   isCurrentlyMeleeAttacking: 0
   meleeDamage: 10
   meleeDamageRandomAdd: 1
-  meleeAttackDuration: 0.75
+  meleeAttackDuration: 1.25
   attackingDisabled: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
@@ -432,7 +422,7 @@ MonoBehaviour:
   mentalStatus: 0
   panicChancePerSingleZombie: 5
   fastRetreatChance: 0
-  retreatDistance: 1.5
+  retreatDistance: 1.25
   fastRetreatDistance: 0
   panicDuration: 10
   fastRetreatDuration: 3
@@ -451,57 +441,6 @@ MonoBehaviour:
   aiUpdateInterval: 0.5
   visibilityRange: 12
   instantRotateTowardsTargetBeforeFiring: 0
-  meleeAnimationCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0.0012904853
-      value: 1.0078386
-      inSlope: 0.36747563
-      outSlope: 0.36747563
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.16541283
-      value: 1.0681496
-      inSlope: 2.1351957
-      outSlope: 2.1351957
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.59379745
-    - serializedVersion: 3
-      time: 0.23296586
-      value: 1.9921967
-      inSlope: 2.2006667
-      outSlope: 2.2006667
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 1
-      outWeight: 0.06822226
-    - serializedVersion: 3
-      time: 0.41425154
-      value: 1.1526783
-      inSlope: -1.6780384
-      outSlope: -1.6780384
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.071342334
-      outWeight: 0.1100907
-    - serializedVersion: 3
-      time: 0.7510769
-      value: 1.0018572
-      inSlope: -0.07349994
-      outSlope: -0.07349994
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.29650253
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
   meleeCriticalHitChance: 750
   meleeCriticalDamageMultiplier: 10
   rangedCriticalDamageMultiplier: 10
@@ -847,12 +786,12 @@ PrefabInstance:
     - target: {fileID: 2344376125209424300, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.162
+      value: 0.168
       objectReference: {fileID: 0}
     - target: {fileID: 2344376125209424300, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.425
+      value: 0.45
       objectReference: {fileID: 0}
     - target: {fileID: 2344376125209424300, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
         type: 3}
@@ -899,6 +838,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2344376125209424300, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.1564586
+      objectReference: {fileID: 0}
     - target: {fileID: 3483443768723025771, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
         type: 3}
       propertyPath: m_Name
@@ -922,22 +866,22 @@ PrefabInstance:
     - target: {fileID: 5858432644834721831, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
         type: 3}
       propertyPath: m_Points.Array.data[0].x
-      value: -0.0007198751
+      value: -0.004150176
       objectReference: {fileID: 0}
     - target: {fileID: 5858432644834721831, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
         type: 3}
       propertyPath: m_Points.Array.data[0].y
-      value: 0.36253023
+      value: 0.3604027
       objectReference: {fileID: 0}
     - target: {fileID: 5858432644834721831, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
         type: 3}
       propertyPath: m_Points.Array.data[1].x
-      value: -0.00434193
+      value: 0.00016455678
       objectReference: {fileID: 0}
     - target: {fileID: 5858432644834721831, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
         type: 3}
       propertyPath: m_Points.Array.data[1].y
-      value: 0.63032234
+      value: 0.5904444
       objectReference: {fileID: 0}
     - target: {fileID: 5858432644834721831, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
         type: 3}

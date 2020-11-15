@@ -130,7 +130,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public float projectileCollideWithDeadBodyAlterMul = 0.8f;
 
         [JsonProperty][FoldoutGroup("Upgrades")][PropertyTooltip("List of upgrades owned by this entity.")] 
-        public List<Upgrade> upgrades = new List<Upgrade>();
+        public Dictionary<Type, Upgrade> upgrades = new Dictionary<Type, Upgrade>();
 
         [JsonProperty][FoldoutGroup("Movement")][PropertyTooltip("BlockedPath is a special object spawned in positions with multiple dead bodies. This is the entityId of the BlockedPath object which contains this dead body. Can be 0.")] 
         public long blockedPathLinkedWithEntityId;
@@ -203,6 +203,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (seeker != null)
             {
                 seeker.pathCallback += PathFindFinishedCallback;
+            }
+
+            if (upgrades == null)
+            {
+                upgrades = new Dictionary<Type, Upgrade>();
             }
         }
 
@@ -657,14 +662,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 combat.BeginMeleeAttack(target);
 
-                isCurrentlyMeleeAttacking = true;
-
                 if (combat.HasMeleeAttackAnimation())
                 {
                     animator?.SetTrigger("MeleeAttack");
                 }
-                Invoke("ResetMeleeAttack", meleeAttackDuration);
+
+                if (!combat.CombatHandlesMeleeAttackState())
+                {
+                    SetIsCurrentlyMeleeAttacking();
+                    Invoke("ResetMeleeAttack", meleeAttackDuration);
+                }
             }
+        }
+
+        public void SetIsCurrentlyMeleeAttacking()
+        {
+            isCurrentlyMeleeAttacking = true;
         }
 
         public void ResetMeleeAttack()
@@ -879,7 +892,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     MeleeAttackAnimationHit();
                     break;
                 case (int) AnimationEvents.AttackFinished:
-                    isCurrentlyMeleeAttacking = false;
+
+                    if (!combat.CombatHandlesMeleeAttackState())
+                    {
+                        ResetMeleeAttack();
+                    }
+
                     animator.ResetTrigger("MeleeAttack");
                     break;
             }
@@ -1088,7 +1106,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 Gamesystem.Instance.Status.Pay(cost.ammount, false, cost.resource);
             }
 
-            upgrades.Add(upgrade.Clone());
+            upgrades.Add(upgrade.GetType(), upgrade.Clone());
             upgrade.Apply(this);
 
             return true;

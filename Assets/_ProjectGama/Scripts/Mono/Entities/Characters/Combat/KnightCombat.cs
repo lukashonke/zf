@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers.Knight;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using UnityEngine;
@@ -14,7 +15,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 {
     public class KnightCombat : CharacterCombat
     {
-        private float meleeAttackStart;
+        private float meleeAttackTime;
         private float meleeAttackEnd;
 
         private HashSet<Entity> meleeHitEntities;
@@ -29,8 +30,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
             character.StartCoroutine(RandomSwordMovement());
         }
-
-
 
         public override void BeginMeleeAttack(GameObject target)
         {
@@ -53,9 +52,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             bool adding = true;
             const float speedShake = 2;
 
-            while (character.isAlive && !character.isCurrentlyMeleeAttacking)
+            while (character.isAlive)
             {
-                if (soldier.rb.angularVelocity < 0.001f)
+                if (!character.isCurrentlyMeleeAttacking)
                 {
                     if (adding)
                     {
@@ -69,19 +68,37 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                     }
 
                     weapon.transform.localRotation = Quaternion.Lerp(minRotation, maxRotation, status);
+
                 }
-                
 
                 yield return null;
             }
         }
+
+        public int firstTorque = -10;
+        public float continousTorque = 2;
+
+        private bool isHitting;
 
         private IEnumerator SwordAttackCoroutine()
         {
             var soldier = (Soldier) character;
             var weapon = soldier.weapon;
 
-            meleeAttackStart = 0;
+            AnimationCurve animationCurve;
+            if (soldier.upgrades.ContainsKey(typeof(KnightFullSwingUpgrade)))
+            {
+                animationCurve = Gamesystem.Instance.combatSettings.knightMeleeAnimationFullSwing;
+            }
+            else
+            {
+                animationCurve = Gamesystem.Instance.combatSettings.knightMeleeAnimationHalfSwing;
+            }
+
+            soldier.SetIsCurrentlyMeleeAttacking();
+            isHitting = false;
+
+            meleeAttackTime = 0;
             meleeAttackEnd = soldier.meleeAttackDuration;
             meleeHitEntities = new HashSet<Entity>();
 
@@ -91,31 +108,41 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             var origRotation = soldier.transform.rotation;
             var origWeaponRotation = weapon.transform.localRotation;
 
-            soldier.rb.AddTorque(-4);
+            soldier.rb.AddTorque(firstTorque);
 
             yield return new WaitForSeconds(0.2f);
 
+            soldier.rb.angularVelocity = 0;
+
+            yield return new WaitForSeconds(0.1f);
+
+            isHitting = true;
+
             var origPosition = new Vector3(weapon.transform.localPosition.x, weapon.transform.localPosition.y,
                 weapon.transform.localPosition.z);
-            while (meleeAttackStart < meleeAttackEnd)
+            while (meleeAttackTime < meleeAttackEnd)
             {
-                soldier.rb.AddTorque(2);
+                soldier.rb.AddTorque(animationCurve.Evaluate(meleeAttackTime));
 
-                meleeAttackStart += Time.deltaTime;
+                meleeAttackTime += Time.fixedDeltaTime;
 
-                yield return null;
+                yield return new WaitForFixedUpdate();
             }
 
             soldier.stopAutoRotation = false;
 
+            isHitting = false;
+
             weapon.transform.localPosition = origPosition;
+
+            soldier.ResetMeleeAttack();
         }
 
         public override void OnNotifiedTriggerEnter2D(NotifyParentAboutCollisions notifyParentAboutCollisions, Collider2D collision)
         {
             var soldier = (Soldier) character;
 
-            if (soldier.isCurrentlyMeleeAttacking)
+            if (isHitting && soldier.isCurrentlyMeleeAttacking)
             {
                 if (notifyParentAboutCollisions.gameObject.name == "Sword")
                 {
@@ -143,6 +170,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         public override bool HasMeleeAttackAnimation()
         {
             return false;
+        }
+
+        public override bool CombatHandlesMeleeAttackState()
+        {
+            return true;
         }
     }
 }

@@ -1,0 +1,176 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 395abf4b968395c48bbdf2f3b1f0235f, type: 3}
+  m_Name: Combat Settings
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  knightMeleeAnimationHalfSwing:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 2
+      inSlope: 4.5515027
+      outSlope: 4.5515027
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.09992674
+      value: 2.4548168
+      inSlope: 3.4874437
+      outSlope: 3.4874437
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.17679638
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.29411316
+      value: 1.8729786
+      inSlope: -29.033346
+      outSlope: -29.033346
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.32233447
+      value: 0.3188197
+      inSlope: -27.90079
+      outSlope: -27.90079
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.75115937
+      value: 0.0052732825
+      inSlope: -0.73117584
+      outSlope: -0.73117584
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  knightMeleeAnimationFullSwing:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 2
+      inSlope: -0.7322968
+      outSlope: -0.7322968
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.4454193
+      value: 1.6738209
+      inSlope: -4.0268745
+      outSlope: -4.0268745
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.6187211
+      value: 0.4049999
+      inSlope: -5.1555166
+      outSlope: -5.1555166
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.75042695
+      value: 0.011254728
+      inSlope: -2.9895806
+      outSlope: -2.9895806
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spearmanAnimation:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: -0.5536518
+      outSlope: -0.5536518
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.16003054
+      value: -0.0886012
+      inSlope: 0.03228043
+      outSlope: 0.03228043
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.14532872
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.25463843
+      value: 0.5988978
+      inSlope: -0.00890721
+      outSlope: -0.00890721
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.8804709
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.4923345
+      value: 0.590447
+      inSlope: -0.11843234
+      outSlope: -0.11843234
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.19374736
+    - serializedVersion: 3
+      time: 0.87429494
+      value: 0.016137563
+      inSlope: -0.25921306
+      outSlope: -0.25921306
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.08789462
+    - serializedVersion: 3
+      time: 1.2510414
+      value: 0.000021766871
+      inSlope: -0.042776234
+      outSlope: -0.042776234
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

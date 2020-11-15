@@ -11,6 +11,7 @@ using Assets._ProjectGama.Scripts.Data.Ai.Modules;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules.Other;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers;
 using Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers;
+using Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers.Knight;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat;
@@ -54,8 +55,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("Specifies if soldier is automatically rotated towards its attack target when it fires.")]
         public bool instantRotateTowardsTargetBeforeFiring = false;
 
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][PropertyTooltip("Curve for moving melee weapon")]
-        public AnimationCurve meleeAnimationCurve;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][PropertyTooltip("Critical change of melee attack. Max is 1000.")]
         public int meleeCriticalHitChance = 750;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][PropertyTooltip("If melee critical hit, damage is multiplied by this value.")]
@@ -488,7 +487,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public override List<Upgrade> GetAvailableUpgrades()
         {
-            return availableUpgrades;
+            switch (currentWeapon)
+            {
+                case SoldierWeapon.Sword:
+                    return knightUpgrades;
+                default:
+                    return genericUpgrades;
+            }
         }
 
         /// <summary>
@@ -596,9 +601,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return null;
         }
 
-        private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
+        private static readonly List<Upgrade> genericUpgrades = new List<Upgrade>()
         {
             new BodyArmorUpgrade(), new CombatTrainingUpgrade(), new ExpertCombatTrainingUpgrade(), new ExpertMindTrainingUpgrade(), new ExpertMeleeTrainingUpgrade(), new FullBodyArmorUpgrade(), new LongerKnivesUpgrade(), new MeleeTrainingUpgrade(), new MindTrainingUpgrade(), new SharperKnivesUpgrade()
+        };
+
+        private static readonly List<Upgrade> knightUpgrades = new List<Upgrade>()
+        {
+            new KnightFullSwingUpgrade()
         };
     }
 }
