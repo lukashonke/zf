@@ -40,7 +40,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [HideInInspector]protected ZombiePath2 zombiePath2;
         [HideInInspector]protected Seeker seeker;
         [HideInInspector]protected RVOController rvoController;
-        [HideInInspector]protected new SpriteRenderer renderer;
+        [HideInInspector]public new SpriteRenderer renderer;
         [HideInInspector][PropertyTooltip("Objects spawned when this entity receives damage")] 
         public GameObject[] bloodPrefabs;
 
@@ -581,8 +581,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.OnDie(killer);
 
-            GetComponent<SpriteRenderer>().material = Gamesystem.Instance.deadMaterial;
-            defaultMaterial = GetComponent<SpriteRenderer>().material;
+            if (renderer != null)
+            {
+                renderer.material = Gamesystem.Instance.deadMaterial;
+                defaultMaterial = renderer.material;
+            }
 
             if (rvoController != null)
             {

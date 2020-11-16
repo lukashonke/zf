@@ -98,6 +98,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("Prefabs Characters")]public GameObject soldierCrossbowPrefab;
         [FoldoutGroup("Prefabs Characters")]public GameObject soldierBowPrefab;
         [FoldoutGroup("Prefabs Characters")]public GameObject workerPrefab;
+
+        [FoldoutGroup("Prefabs Characters")]public GameObject soldierSpineTestPrefab;
         
         [FoldoutGroup("Prefabs Characters")]public GameObject zombiePrefab;
         [FoldoutGroup("Prefabs Characters")]public GameObject infectedPrefab;

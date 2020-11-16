@@ -517,6 +517,21 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         description = "Basic worker that will do all that chores around the base, such as transporting resources, dead bodies, mining or crafting in workshop.",
                         additionalDescription = new List<string>() { "can have different roles", "wields a knife" }, 
                     },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Soldier,
+                        label = "Soldier - SPINE test",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 1)},
+                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.Instance.soldierPrefab.GetPlayer().dailyWage)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.soldierSpineTestPrefab,
+                        },
+                        buildOnGround = true,
+                        description = "Test this like shit",
+                        additionalDescription = new List<string>() { "wage is paid every day", "consumes pistol ammo per shooting", "wields a knife" }, 
+                    },
                 }},
                 new BuildMenuCategory { label = "Admin", items = new List<BuildMenuItem>()
                 {

@@ -585,13 +585,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
             var renderer = GetComponent<SpriteRenderer>();
 
-            if (renderer != null && selected)
+            if (renderer != null)
             {
-                renderer.material = Gamesystem.Instance.hoverSelectedMaterial;
-            }
-            else
-            {
-                renderer.material = defaultMaterial;
+                if (selected)
+                {
+                    renderer.material = Gamesystem.Instance.hoverSelectedMaterial;
+                }
+                else
+                {
+                    renderer.material = defaultMaterial;
+                }
             }
         }
 

@@ -46,7 +46,12 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         private void UpdateZombieRampageStatus(Zombie zombie)
         {
             zombie.SetRampagePercent(rampageStatusPercent);
-            zombie.GetComponent<SpriteRenderer>().color = new Color(1-zombie.rampagePercent, 1, 1-zombie.rampagePercent);
+
+
+            if (zombie.renderer != null)
+            {
+                zombie.renderer.color = new Color(1-zombie.rampagePercent, 1, 1-zombie.rampagePercent);
+            }
 
             if (zombie.rampagePercent == 0)
             {
@@ -234,7 +239,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
 
         private void RampageAttack(Zombie zombie, Entity target, BaseAi characterAi)
         {
-            target.GetComponent<SpriteRenderer>().color = Color.gray;
+            //target.GetComponent<SpriteRenderer>().color = Color.gray;
 
             var mostHated = characterAi.GetMostHatedEntity();
             int aggroToAdd = Math.Max(zombie.minRampageAggroToAdd, mostHated.Key != null ? mostHated.Value * 2 : zombie.minRampageAggroToAdd);
