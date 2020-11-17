@@ -37,6 +37,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public BuildingSettings buildingSettings;
         public CombatSettings combatSettings;
+        public LevelSettings levelSettings;
 
         [FoldoutGroup("Icons")]public Sprite genericIcon;
 
@@ -256,6 +257,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 initialEntitiesRegistered = true;
             }
+
+            levelSettings?.ApplyOnStart();
         }
 
         private Dictionary<int, GameObject> prefabsById;

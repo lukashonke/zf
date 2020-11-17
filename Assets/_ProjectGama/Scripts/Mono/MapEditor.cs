@@ -931,6 +931,11 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             GameObject roomGo = null;
 
+            foreach (var tile in tiles)
+            {
+                Debug.Log(tile);
+            }
+
             Vector3 roomPrefabPos = new Vector3();
             if(tiles.Any())
                 roomPrefabPos = TilemapUtils.TileCenter(Gamesystem.Instance.StructuresTilemap.WorldToCell(tiles[0]), Gamesystem.Instance.StructuresTilemap);
@@ -1182,10 +1187,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        private void SetRoomAtTiles(BuildMenuItem buildMenuItem, Vector3Int[] tiles)
+        public void SetRoomAtTiles(RoomType roomType, Vector3Int[] tiles)
         {
-            var buildingRoom = ((RoomDefineEntity) buildMenuItem.entity);
-
             // zjistit jestli vytvarim novou room nebo jestli extenduju jednu ze stavajicich
 
             var borderTiles = TilemapUtils.GetRectangleNextToBorderTilePositions(tiles);
@@ -1193,18 +1196,27 @@ namespace Assets._ProjectGama.Scripts.Mono
             var possibleExistingRooms = tiles.Union(borderTiles).Select(t => GetRoomAtTile(t)).Where(r => r != null).Distinct().ToList();
 
             // mistnosti ktere se spoji do novhn
-            var existingRoomsExtendingNewRoom = possibleExistingRooms.Where(r => r.GetRoomType() == buildingRoom.roomType);
+            var existingRoomsExtendingNewRoom = possibleExistingRooms.Where(r => r.GetRoomType() == roomType);
 
             // TODO find better position
 
             if (!existingRoomsExtendingNewRoom.Any())
             {
-                CreateNewRoom(buildingRoom.roomType, tiles);
+                CreateNewRoom(roomType, tiles);
             }
             else
             {
                 MergeRoomsOfSameType(existingRoomsExtendingNewRoom.ToList(), tiles.ToList());
             }
+        }
+
+        public void SetRoomAtTiles(BuildMenuItem buildMenuItem, Vector3Int[] tiles)
+        {
+            var buildingRoom = ((RoomDefineEntity) buildMenuItem.entity);
+
+            // zjistit jestli vytvarim novou room nebo jestli extenduju jednu ze stavajicich
+
+            SetRoomAtTiles(buildingRoom.roomType, tiles);
         }
 
         public Room GetRoomAtTile(Vector3Int tile)
