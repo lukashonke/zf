@@ -12,7 +12,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
-
+using UnityEngine.Tilemaps;
 
 
 [JsonObject(MemberSerialization.OptIn)]
@@ -44,6 +44,46 @@ public class RotateChainTrap : ReloadingTrap, ICanFire
         chain = GetComponentInChildren<ChainOfRotateTrap>();
     }
 
+    public override List<Vector3Int> GetDefaultTriggerTiles()
+    {
+        var tilemaps = new Tilemap[]
+        {
+            Gamesystem.Instance.StructuresTilemap, 
+            Gamesystem.Instance.TerrainTilemap,
+            //Gamesystem.Instance.TrapsTilemap
+        };
+
+        const int defaultColliderRange = 1;
+
+        var tilePos = Gamesystem.Instance.StructuresTilemap.WorldToCell(GetPosition());
+
+        var toCheck = TilemapUtils.GetTilePositionsInRect(tilePos + new Vector3Int(-defaultColliderRange, -defaultColliderRange, 0),
+            tilePos + new Vector3Int(defaultColliderRange, defaultColliderRange, 0), false);
+
+        List<Vector3Int> finalResult = new List<Vector3Int>();
+
+        foreach (var pos in toCheck)
+        {
+            bool add = true;
+            foreach (var tilemap in tilemaps)
+            {
+                var tile = tilemap.GetTile(pos);
+                if (tile != null)
+                {
+                    add = false;
+                    break;
+                }
+            }
+
+            if (add)
+            {
+                finalResult.Add(pos);
+            }
+        }
+
+        return finalResult;
+    }
+
     public void Update()
     {
         base.Update();
@@ -62,17 +102,6 @@ public class RotateChainTrap : ReloadingTrap, ICanFire
         base.FixedUpdate();
 
         // TODO
-    }
-
-    public override List<Vector3Int> GetDefaultTriggerTiles()
-    {
-        var tilemap = Gamesystem.Instance.StructuresTilemap;
-        var heading = Utils.GetHeading(GetTransform());
-        var tileHeading = TilemapUtils.Cast(heading);
-        var tilePos = tilemap.WorldToCell(GetPosition());
-        var firstTile = tilePos + tileHeading;
-
-        return new List<Vector3Int>() { firstTile };
     }
 
     public override bool CanReload()
