@@ -33,7 +33,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps.PushTrapUtils
 
         public void OnCollisionEnter2D(Collision2D collision)
         {
-            parent.OnHandlePhysicsCollision(collision);
+            parent?.OnHandlePhysicsCollision(collision);
         }
 
         public void OnCollisionExit2D(Collision2D collision)
@@ -46,7 +46,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps.PushTrapUtils
 
         public void OnTriggerEnter2D(Collider2D collision)
         {
-            parent.OnHandleTriggerCollision(collision);
+            parent?.OnHandleTriggerCollision(collision);
         }
 
         public void OnTriggerExit2D(Collider2D collision)

@@ -136,6 +136,31 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: rotationTarget
+      Entry: 7
+      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: idleRotationTarget
+      Entry: 7
+      Data: System.Nullable`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.IdleRotationTarget,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: Ai
+      Entry: 6
+      Data: 
+    - Name: animator
+      Entry: 6
+      Data: 
     - Name: AggressionPoints
       Entry: 7
       Data: 0|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
@@ -201,21 +226,17 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: combat
+      Entry: 6
+      Data: 
     - Name: upgrades
-      Entry: 7
-      Data: 5|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Upgrade,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
+      Entry: 6
       Data: 
-    - Name: 
-      Entry: 8
+    - Name: reloadBar
+      Entry: 6
       Data: 
-  rb: {fileID: 0}
   parentEntity: {fileID: 0}
+  rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
   fowEvents: {fileID: 0}
@@ -231,11 +252,13 @@ MonoBehaviour:
   maxHp: 10
   isAlive: 0
   attackers: []
+  attackersCount: 0
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
-  level: 1
+  renderer: {fileID: 0}
   bloodPrefabs: []
+  level: 1
   attackTarget: {fileID: 0}
   attackTargetId: 0
   attackTargetDistance: 0
@@ -243,9 +266,9 @@ MonoBehaviour:
   hearSoundMinIntensity: 50
   followingNoise: 0
   wandering: 0
+  isRandomRageMoving: 0
   enemiesSeenCount: 0
   aiMovementBlockedUntil: 0
-  isRandomRageMoving: 0
   moveSpeed: 0
   minSeekPathPeriod: 0.3
   maxSeekPathPeriod: 1.5
@@ -259,28 +282,32 @@ MonoBehaviour:
   isCurrentlyMeleeAttacking: 0
   meleeDamage: 1
   meleeDamageRandomAdd: 1
-  isMeleeAttacking: 0
   meleeAttackDuration: 0.5
+  attackingDisabled: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
   blockedPathLinkedWithEntityId: 0
+  stopAutoRotation: 0
   isRooted: 0
   rootedBy: {fileID: 0}
   rootedById: 0
-  attackingDisabled: 0
+  isBleeding: 0
+  bleedDamage: 1
+  bleedInterval: 2
+  attachedToTrap: {fileID: 0}
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1
-  tiles: []
+  trapTrigger: {fileID: 0}
+  triggerTiles: []
   reloadTrapSpeed: 2
   assignedWorkers: []
   triggeredBy: []
-  triggerAutoResetInterval: 1
-  nextTriggerResetTime: 0
   maxTriggerDistanceFromTrap: 10
   isReloading: 0
   canBeActivatedByFriendly: 0
-  updateInterval: 0.5
+  triggerThickness: 0.5
+  arrow: {fileID: 8996022978090475691, guid: f3376b9c7dae5ff4c8890e10856d02e6, type: 3}
   fireInterval: 1
   fireSpreadDegrees: 1
   maxAmmo: 1
@@ -290,7 +317,6 @@ MonoBehaviour:
   arrowPierceMaxCount: 1
   arrowPierceChanceDecreaseWhenPenetrated: 0
   nextFireTime: 0
-  arrow: {fileID: 8996022978090475691, guid: f3376b9c7dae5ff4c8890e10856d02e6, type: 3}
 --- !u!114 &8537545540527422045
 MonoBehaviour:
   m_ObjectHideFlags: 0

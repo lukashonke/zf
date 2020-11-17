@@ -24,6 +24,11 @@ namespace Assets._ProjectGama.Scripts.Mono.TrapTrigger
 
         public PolygonCollider2D trapTriggerCollider;
 
+        /// <summary>
+        /// how thick borders of trigger are. Borders are areas that are not part of the trigger
+        /// </summary>
+        private float borderThickness;
+
         public void Awake()
         {
             
@@ -31,6 +36,11 @@ namespace Assets._ProjectGama.Scripts.Mono.TrapTrigger
 
         public void Start()
         {
+        }
+
+        public void SetThickness(float thickness)
+        {
+            borderThickness = (1 - thickness)/2f;
         }
 
         /// <summary>
@@ -129,8 +139,6 @@ namespace Assets._ProjectGama.Scripts.Mono.TrapTrigger
 
             var tilemap = Gamesystem.Instance.StructuresTilemap;
 
-            float thickness = 0.25f;
-
             var retValue = new List<GameObject>();
 
             foreach (var tile in shape.tiles)
@@ -176,19 +184,19 @@ namespace Assets._ProjectGama.Scripts.Mono.TrapTrigger
                 {
                     if (upHasTile)
                     {
-                        var height = 1 - thickness;
-                        newChild.transform.position += new Vector3(0, thickness/2f);
+                        var height = 1 - borderThickness;
+                        newChild.transform.position += new Vector3(0, borderThickness/2f);
                         newChild.transform.localScale = new Vector3(1, height);
                     }
                     else if (downHasTile)
                     {
-                        var height = 1 - thickness;
-                        newChild.transform.position += new Vector3(0, -thickness/2f);
+                        var height = 1 - borderThickness;
+                        newChild.transform.position += new Vector3(0, -borderThickness/2f);
                         newChild.transform.localScale = new Vector3(1, height);
                     }
                     else
                     {
-                        var height = 1 - thickness*2;
+                        var height = 1 - borderThickness*2;
                         newChild.transform.localScale = new Vector3(1, height);
                     }
                 }
@@ -196,26 +204,26 @@ namespace Assets._ProjectGama.Scripts.Mono.TrapTrigger
                 {
                     if (rightHasTile)
                     {
-                        var width = 1 - thickness;
-                        newChild.transform.position += new Vector3(thickness/2f, 0);
+                        var width = 1 - borderThickness;
+                        newChild.transform.position += new Vector3(borderThickness/2f, 0);
                         newChild.transform.localScale = new Vector3(width, 1);
                     }
                     else if (leftHasTile)
                     {
-                        var width = 1 - thickness;
-                        newChild.transform.position += new Vector3(-thickness/2f, 0);
+                        var width = 1 - borderThickness;
+                        newChild.transform.position += new Vector3(-borderThickness/2f, 0);
                         newChild.transform.localScale = new Vector3(width, 1);
                     }
                     else
                     {
-                        var width = 1 - thickness*2;
+                        var width = 1 - borderThickness*2;
                         newChild.transform.localScale = new Vector3(width, 1);
                     }
                 }
                 else if (!leftHasTile && !rightHasTile && !upHasTile && !downHasTile)
                 {
-                    var width = 1 - thickness*2;
-                    var height = 1 - thickness*2;
+                    var width = 1 - borderThickness*2;
+                    var height = 1 - borderThickness*2;
                     newChild.transform.localScale = new Vector3(width, height);
                 }
                 else
@@ -226,44 +234,44 @@ namespace Assets._ProjectGama.Scripts.Mono.TrapTrigger
 
                     if (upHasTile)
                     {
-                        height -= thickness;
+                        height -= borderThickness;
 
                         if (!rightHasTile && !leftHasTile)
                         {
-                            width -= thickness * 2;
+                            width -= borderThickness * 2;
                         }
 
-                        center += new Vector3(0, thickness/2f);
+                        center += new Vector3(0, borderThickness/2f);
                     }
 
                     if (downHasTile)
                     {
-                        height -= thickness;
+                        height -= borderThickness;
                         if (!rightHasTile && !leftHasTile)
                         {
-                            width -= thickness * 2;
+                            width -= borderThickness * 2;
                         }
-                        center += new Vector3(0, -thickness/2f);
+                        center += new Vector3(0, -borderThickness/2f);
                     }
 
                     if (rightHasTile)
                     {
-                        width -= thickness;
+                        width -= borderThickness;
                         if (!upHasTile && !downHasTile)
                         {
-                            height -= thickness * 2;
+                            height -= borderThickness * 2;
                         }
-                        center += new Vector3(thickness/2f, 0);
+                        center += new Vector3(borderThickness/2f, 0);
                     }
 
                     if (leftHasTile)
                     {
-                        width -= thickness;
+                        width -= borderThickness;
                         if (!upHasTile && !downHasTile)
                         {
-                            height -= thickness * 2;
+                            height -= borderThickness * 2;
                         }
-                        center += new Vector3(-thickness/2f, 0);
+                        center += new Vector3(-borderThickness/2f, 0);
                     }
 
                     newChild.transform.localScale = new Vector3(width, height);

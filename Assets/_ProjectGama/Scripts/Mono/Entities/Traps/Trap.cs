@@ -48,6 +48,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [JsonProperty][FoldoutGroup("Trap")][PropertyTooltip("If true, this trap can be activated even by friendly entities. (which can be fatal to them)")]
         public bool canBeActivatedByFriendly = true;
 
+        [JsonProperty][FoldoutGroup("Trap")][PropertyTooltip("Thickness of trigger")][OnValueChanged("RedrawTrigger")]
+        public float triggerThickness = 0.5f;
+
         protected bool parentInitialized = false;
 
         protected bool isTriggerCheckCoroutineActive = false;
@@ -78,6 +81,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             if (trapTrigger != null)
             {
+                trapTrigger.SetThickness(triggerThickness);
+
                 if (this.triggerTiles.Any())
                 {
                     trapTrigger.AddTiles(this.triggerTiles.ToArray());
@@ -484,6 +489,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             isTriggerCheckCoroutineActive = true;
 
             StartCoroutine(TriggerValidityCheckCoroutine());
+        }
+
+        public void RedrawTrigger()
+        {
+            if (trapTrigger != null)
+            {
+                trapTrigger.Redraw();
+            }
         }
 
         /// <summary>
