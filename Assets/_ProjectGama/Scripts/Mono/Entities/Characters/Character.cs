@@ -645,7 +645,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     CreateBloodObject(GetPosition());
 
-                    StartCoroutine(EffectUtils.Flicker(renderer, renderer.material.color, Color.red, 0.04f, 0.1f));
+                    if (renderer != null)
+                    {
+                        StartCoroutine(EffectUtils.Flicker(renderer, renderer.material.color, Color.red, 0.04f, 0.1f));
+                    }
 
                     if (Ai != null)
                     {

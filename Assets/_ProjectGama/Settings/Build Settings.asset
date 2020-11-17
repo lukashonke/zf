@@ -10,58 +10,59 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9b35c4d4d77b7fc46afe1dd43ddc3cdb, type: 3}
-  m_Name: Building Settings
+  m_Name: Build Settings
   m_EditorClassIdentifier: 
   serializationData:
     SerializedFormat: 2
     SerializedBytes: 
     ReferencedUnityObjects:
+    - {fileID: 0}
     - {fileID: 3494488319911573077, guid: 70fe2c95703ca2f4fb1682c07b2fd85f, type: 3}
     - {fileID: 3494488319911573077, guid: bb57a5eec15bd6846953cd103262b9e3, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     - {fileID: 4280654991731866680, guid: 1a29959830c0bdd4491339daab768489, type: 3}
     - {fileID: 4280654991731866680, guid: 99089e46c2a3bd44cbfd174aa4a3dffb, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     - {fileID: 11400000, guid: 44083d9fb3e49754bb320ea3f27c0079, type: 2}
     - {fileID: 0}
     - {fileID: 11400000, guid: 256850cdead6e7f48ad3e99517f5399d, type: 2}
     - {fileID: 11400000, guid: cd282f0a3573e9148b1c8a59989b944b, type: 2}
     - {fileID: 11400000, guid: 42b1f14ece9afba4bb0ed1cbd478857d, type: 2}
+    - {fileID: 0}
+    - {fileID: 0}
     - {fileID: 2101307183541214743, guid: b8add7250685c2d4fa05f6488b60c3b0, type: 3}
     - {fileID: 2306889248763664602, guid: 2c23f571d08cd054e9fd8d7c191540ab, type: 3}
     - {fileID: 1302649538763812383, guid: d46c648cf45365e42a6e221e83230f97, type: 3}
     - {fileID: 5966447498515307276, guid: 73f008b9763fa544cb3989fecac7892a, type: 3}
     - {fileID: 5966447498515307276, guid: fa8cf5472baa5ef41ae9eec9b36369d7, type: 3}
     - {fileID: 5966447498515307276, guid: d2c7c26bd7b226444a2bd30dc955fe33, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     - {fileID: 8795879104090344160, guid: a182350df14b52c42b6dc35affdbe19a, type: 3}
     - {fileID: 21300000, guid: a392cb367369c234fab00dc51a757a7d, type: 3}
     - {fileID: 2100000, guid: 28cf97ffb3ee00f43a37d527ffb64e24, type: 2}
     - {fileID: 8795879104090344160, guid: 9ee7fe8fd3f711945ba7ea689c8f4fd5, type: 3}
-    - {fileID: 7528935049761168912, guid: 36113427698d71b49a599ef80e94b1ad, type: 3}
+    - {fileID: 8795879104090344160, guid: 36113427698d71b49a599ef80e94b1ad, type: 3}
     - {fileID: 4951417741800214609, guid: 739a5eb264374884caf8f0907b82bf5a, type: 3}
     - {fileID: 4730649405698225348, guid: 9957ce0e553a0094ba782249724b6a91, type: 3}
     - {fileID: 4221405765708741739, guid: 5584e6d05ef1b8943b8a51e5450bff4a, type: 3}
-<<<<<<< HEAD
     - {fileID: 6482010053053118006, guid: c1a50731249408445b4ab881e9338249, type: 3}
     - {fileID: 0}
     - {fileID: 0}
-||||||| c548bd3b
-    - {fileID: 0}
-    - {fileID: 0}
-=======
->>>>>>> a48410205696751d24259776ad5def392cf8067c
     - {fileID: 7742578782498104342, guid: b1962fd2cd1ac8b4c89422c47b3b8f0c, type: 3}
-<<<<<<< HEAD
-||||||| c548bd3b
-    - {fileID: 7742578782498104342, guid: 5c6e5c62b1af76441b2bb5b3d2ead041, type: 3}
-=======
     - {fileID: 7742578782498104342, guid: 605c89c8867214d4e8480183a37a3243, type: 3}
     - {fileID: 7742578782498104342, guid: c31d7dfb6e6629647adc7675cc85fbd4, type: 3}
     - {fileID: 7742578782498104342, guid: 5c6e5c62b1af76441b2bb5b3d2ead041, type: 3}
->>>>>>> a48410205696751d24259776ad5def392cf8067c
     - {fileID: 7742578782498104342, guid: f76e5a61a553ee44198e84d153655ad5, type: 3}
+    - {fileID: 7742578782498104342, guid: 78b57ea9dad337d4cadb7807cd8b3e70, type: 3}
     - {fileID: 7742578782498104342, guid: bdb079d37a5d6fa42b44997acc3e8f8d, type: 3}
     - {fileID: 7742578782498104342, guid: 0d38c0c81a7fc25448b78be50af863fe, type: 3}
     - {fileID: 5436768287058948171, guid: c69b7a4516cdc8a47a680e57c64c5bbd, type: 3}
     - {fileID: 7742578782498104342, guid: a3813a93026c23a499291fbde180ac3d, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     - {fileID: 7315946960774672195, guid: 958da33045f95544d87cacd22bfd67e4, type: 3}
     - {fileID: 7315946960774672195, guid: 9bd642b29d617d647a66a794d34bcbb9, type: 3}
     - {fileID: 7315946960774672195, guid: 2e703b7f969bebe4993b34d6cddfddce, type: 3}
@@ -70,6 +71,7 @@ MonoBehaviour:
     - {fileID: 7315946960774672195, guid: 35801611ece1873459058cd9010ece12, type: 3}
     - {fileID: 7133796177211762843, guid: 9f8e7fb38f8b1a143b616330c92a218e, type: 3}
     - {fileID: 8424574509163431537, guid: d8cd543d13342e844953705830d3655c, type: 3}
+    - {fileID: 0}
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -88,8 +90,8 @@ MonoBehaviour:
       Entry: 1
       Data: Structures
     - Name: mainButton
-      Entry: 6
-      Data: 
+      Entry: 10
+      Data: 0
     - Name: items
       Entry: 7
       Data: 2|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
@@ -114,7 +116,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 0
+      Data: 1
     - Name: 
       Entry: 8
       Data: 
@@ -249,7 +251,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 0
+      Data: 1
     - Name: 
       Entry: 8
       Data: 
@@ -372,7 +374,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 1
+      Data: 2
     - Name: 
       Entry: 8
       Data: 
@@ -584,8 +586,8 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: buildPanel
-      Entry: 6
-      Data: 
+      Entry: 10
+      Data: 3
     - Name: 
       Entry: 8
       Data: 
@@ -596,8 +598,8 @@ MonoBehaviour:
       Entry: 1
       Data: Rooms
     - Name: mainButton
-      Entry: 6
-      Data: 
+      Entry: 10
+      Data: 4
     - Name: items
       Entry: 7
       Data: 31|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
@@ -625,7 +627,7 @@ MonoBehaviour:
       Data: 1
     - Name: placeholder
       Entry: 10
-      Data: 2
+      Data: 5
     - Name: deletePlaceholder
       Entry: 6
       Data: 
@@ -730,10 +732,10 @@ MonoBehaviour:
       Data: 3
     - Name: placeholder
       Entry: 10
-      Data: 2
+      Data: 5
     - Name: deletePlaceholder
       Entry: 10
-      Data: 3
+      Data: 6
     - Name: 
       Entry: 8
       Data: 
@@ -847,10 +849,10 @@ MonoBehaviour:
       Data: 2
     - Name: placeholder
       Entry: 10
-      Data: 2
+      Data: 5
     - Name: deletePlaceholder
       Entry: 10
-      Data: 3
+      Data: 6
     - Name: 
       Entry: 8
       Data: 
@@ -951,8 +953,8 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: buildPanel
-      Entry: 6
-      Data: 
+      Entry: 10
+      Data: 7
     - Name: 
       Entry: 8
       Data: 
@@ -963,8 +965,8 @@ MonoBehaviour:
       Entry: 1
       Data: Decorations
     - Name: mainButton
-      Entry: 6
-      Data: 
+      Entry: 10
+      Data: 8
     - Name: items
       Entry: 7
       Data: 50|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
@@ -989,13 +991,13 @@ MonoBehaviour:
       Data: false
     - Name: placeholder
       Entry: 10
-      Data: 2
+      Data: 5
     - Name: tile
       Entry: 10
-      Data: 4
+      Data: 9
     - Name: tilemap
       Entry: 10
-      Data: 5
+      Data: 10
     - Name: 
       Entry: 8
       Data: 
@@ -1094,13 +1096,13 @@ MonoBehaviour:
       Data: false
     - Name: placeholder
       Entry: 10
-      Data: 2
+      Data: 5
     - Name: tile
       Entry: 10
-      Data: 6
+      Data: 11
     - Name: tilemap
       Entry: 10
-      Data: 5
+      Data: 10
     - Name: 
       Entry: 8
       Data: 
@@ -1199,13 +1201,13 @@ MonoBehaviour:
       Data: false
     - Name: placeholder
       Entry: 10
-      Data: 2
+      Data: 5
     - Name: tile
       Entry: 10
-      Data: 7
+      Data: 12
     - Name: tilemap
       Entry: 10
-      Data: 5
+      Data: 10
     - Name: 
       Entry: 8
       Data: 
@@ -1304,13 +1306,13 @@ MonoBehaviour:
       Data: false
     - Name: placeholder
       Entry: 10
-      Data: 2
+      Data: 5
     - Name: tile
       Entry: 10
-      Data: 8
+      Data: 13
     - Name: tilemap
       Entry: 10
-      Data: 5
+      Data: 10
     - Name: 
       Entry: 8
       Data: 
@@ -1399,8 +1401,8 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: buildPanel
-      Entry: 6
-      Data: 
+      Entry: 10
+      Data: 14
     - Name: 
       Entry: 8
       Data: 
@@ -1411,8 +1413,8 @@ MonoBehaviour:
       Entry: 1
       Data: Objects
     - Name: mainButton
-      Entry: 6
-      Data: 
+      Entry: 10
+      Data: 15
     - Name: items
       Entry: 7
       Data: 72|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
@@ -1437,7 +1439,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 9
+      Data: 16
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -1551,7 +1553,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 10
+      Data: 17
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -1677,7 +1679,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 11
+      Data: 18
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -1816,7 +1818,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 12
+      Data: 19
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -1955,7 +1957,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 13
+      Data: 20
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -2094,7 +2096,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 14
+      Data: 21
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -2199,8 +2201,8 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: buildPanel
-      Entry: 6
-      Data: 
+      Entry: 10
+      Data: 22
     - Name: 
       Entry: 8
       Data: 
@@ -2211,8 +2213,8 @@ MonoBehaviour:
       Entry: 1
       Data: Traps
     - Name: mainButton
-      Entry: 6
-      Data: 
+      Entry: 10
+      Data: 23
     - Name: items
       Entry: 7
       Data: 117|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
@@ -2237,7 +2239,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 15
+      Data: 24
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -2303,10 +2305,10 @@ MonoBehaviour:
       Data: false
     - Name: icon
       Entry: 10
-      Data: 16
+      Data: 25
     - Name: material
       Entry: 10
-      Data: 17
+      Data: 26
     - Name: description
       Entry: 1
       Data: Shoots arrows in one direction.
@@ -2381,7 +2383,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 18
+      Data: 27
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -2519,7 +2521,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 19
+      Data: 28
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -2657,7 +2659,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 20
+      Data: 29
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -2783,7 +2785,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 21
+      Data: 30
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -3147,7 +3149,7 @@ MonoBehaviour:
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
-      Data: 9
+      Data: 10
     - Name: 
       Entry: 7
       Data: 171|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
@@ -3308,8 +3310,8 @@ MonoBehaviour:
       Entry: 5
       Data: false
     - Name: prefab
-      Entry: 6
-      Data: 
+      Entry: 10
+      Data: 36
     - Name: onSpawnAction
       Entry: 7
       Data: 181|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
@@ -3363,49 +3365,7 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: 
-<<<<<<< HEAD
       Entry: 8
-||||||| c548bd3b
-      Entry: 7
-      Data: 157|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-    - Name: id
-      Entry: 3
-      Data: 8
-    - Name: label
-      Entry: 1
-      Data: Zombie bait
-    - Name: entity
-      Entry: 7
-      Data: 158|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
-    - Name: snapToTileCenter
-      Entry: 5
-      Data: true
-    - Name: prefab
-      Entry: 10
-      Data: 31
-    - Name: onSpawnAction
-      Entry: 6
-=======
-      Entry: 7
-      Data: 157|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-    - Name: id
-      Entry: 3
-      Data: 8
-    - Name: label
-      Entry: 1
-      Data: Zombie bait
-    - Name: entity
-      Entry: 7
-      Data: 158|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
-    - Name: snapToTileCenter
-      Entry: 5
-      Data: true
-    - Name: prefab
-      Entry: 10
-      Data: 22
-    - Name: onSpawnAction
-      Entry: 6
->>>>>>> a48410205696751d24259776ad5def392cf8067c
       Data: 
     - Name: 
       Entry: 8
@@ -3528,66 +3488,6 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: 
-<<<<<<< HEAD
-||||||| c548bd3b
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: buildPanel
-      Entry: 10
-      Data: 32
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 163|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuCategory, Assembly-CSharp
-    - Name: label
-      Entry: 1
-      Data: Soldiers
-    - Name: mainButton
-      Entry: 10
-      Data: 33
-    - Name: items
-      Entry: 7
-      Data: 164|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 7
-    - Name: 
-=======
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: buildPanel
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 163|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuCategory, Assembly-CSharp
-    - Name: label
-      Entry: 1
-      Data: Soldiers
-    - Name: mainButton
-      Entry: 6
-      Data: 
-    - Name: items
-      Entry: 7
-      Data: 164|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 10
-    - Name: 
->>>>>>> a48410205696751d24259776ad5def392cf8067c
       Entry: 7
       Data: 193|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
     - Name: id
@@ -3603,18 +3503,8 @@ MonoBehaviour:
       Entry: 5
       Data: false
     - Name: prefab
-<<<<<<< HEAD
-||||||| c548bd3b
       Entry: 10
-      Data: 34
-    - Name: onSpawnAction
-=======
-      Entry: 10
-      Data: 23
-    - Name: onSpawnAction
->>>>>>> a48410205696751d24259776ad5def392cf8067c
-      Entry: 6
-      Data: 
+      Data: 37
     - Name: onSpawnAction
       Entry: 7
       Data: 195|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
@@ -3777,13 +3667,7 @@ MonoBehaviour:
       Data: 6
     - Name: label
       Entry: 1
-<<<<<<< HEAD
       Data: Soldier - Blunderbuss
-||||||| c548bd3b
-      Data: Soldier - blunderbuss
-=======
-      Data: Spearman
->>>>>>> a48410205696751d24259776ad5def392cf8067c
     - Name: entity
       Entry: 7
       Data: 204|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
@@ -3791,16 +3675,8 @@ MonoBehaviour:
       Entry: 5
       Data: false
     - Name: prefab
-<<<<<<< HEAD
-      Entry: 6
-      Data: 
-||||||| c548bd3b
       Entry: 10
-      Data: 35
-=======
-      Entry: 10
-      Data: 24
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 38
     - Name: onSpawnAction
       Entry: 7
       Data: 205|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
@@ -3915,7 +3791,7 @@ MonoBehaviour:
       Data: 
     - Name: description
       Entry: 1
-      Data: TODO
+      Data: Basic soldier wielding a blunderbuss.
     - Name: descriptionFunc
       Entry: 6
       Data: 
@@ -3924,13 +3800,16 @@ MonoBehaviour:
       Data: 212|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
     - Name: 
       Entry: 12
-      Data: 2
+      Data: 3
     - Name: 
       Entry: 1
       Data: wage is paid every day
     - Name: 
       Entry: 1
-      Data: wields a spear
+      Data: consumes pistol ammo per shooting
+    - Name: 
+      Entry: 1
+      Data: wields a knife
     - Name: 
       Entry: 13
       Data: 
@@ -3963,13 +3842,7 @@ MonoBehaviour:
       Data: 6
     - Name: label
       Entry: 1
-<<<<<<< HEAD
       Data: Soldier - Crossbow
-||||||| c548bd3b
-      Data: Soldier - crossbow
-=======
-      Data: Knight
->>>>>>> a48410205696751d24259776ad5def392cf8067c
     - Name: entity
       Entry: 7
       Data: 214|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
@@ -3978,7 +3851,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 25
+      Data: 39
     - Name: onSpawnAction
       Entry: 7
       Data: 215|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
@@ -4066,7 +3939,7 @@ MonoBehaviour:
       Data: 0
     - Name: ammount
       Entry: 3
-      Data: 2000
+      Data: 3000
     - Name: 
       Entry: 8
       Data: 
@@ -4093,7 +3966,8 @@ MonoBehaviour:
       Data: 
     - Name: description
       Entry: 1
-      Data: TODO
+      Data: Basic soldier wielding a crossbow. Excellent at taking down single zombies
+        silently.
     - Name: descriptionFunc
       Entry: 6
       Data: 
@@ -4102,13 +3976,16 @@ MonoBehaviour:
       Data: 222|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
     - Name: 
       Entry: 12
-      Data: 2
+      Data: 3
     - Name: 
       Entry: 1
       Data: wage is paid every day
     - Name: 
       Entry: 1
-      Data: wields a sword
+      Data: consumes arrow per shooting
+    - Name: 
+      Entry: 1
+      Data: wields a knife
     - Name: 
       Entry: 13
       Data: 
@@ -4141,7 +4018,7 @@ MonoBehaviour:
       Data: 6
     - Name: label
       Entry: 1
-      Data: Soldier - Blunderbuss
+      Data: Soldier - bow
     - Name: entity
       Entry: 7
       Data: 224|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
@@ -4149,16 +4026,8 @@ MonoBehaviour:
       Entry: 5
       Data: false
     - Name: prefab
-<<<<<<< HEAD
-      Entry: 6
-      Data: 
-||||||| c548bd3b
       Entry: 10
-      Data: 37
-=======
-      Entry: 10
-      Data: 26
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 40
     - Name: onSpawnAction
       Entry: 7
       Data: 225|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
@@ -4246,7 +4115,7 @@ MonoBehaviour:
       Data: 0
     - Name: ammount
       Entry: 3
-      Data: 2000
+      Data: 3000
     - Name: 
       Entry: 8
       Data: 
@@ -4273,7 +4142,8 @@ MonoBehaviour:
       Data: 
     - Name: description
       Entry: 1
-      Data: Basic soldier wielding a blunderbuss.
+      Data: Basic soldier wielding a bow. Excellent at taking down single zombies
+        silently.
     - Name: descriptionFunc
       Entry: 6
       Data: 
@@ -4288,7 +4158,7 @@ MonoBehaviour:
       Data: wage is paid every day
     - Name: 
       Entry: 1
-      Data: consumes pistol ammo per shooting
+      Data: consumes arrow per shooting
     - Name: 
       Entry: 1
       Data: wields a knife
@@ -4324,7 +4194,7 @@ MonoBehaviour:
       Data: 6
     - Name: label
       Entry: 1
-      Data: Soldier - Crossbow
+      Data: Soldier - SMG
     - Name: entity
       Entry: 7
       Data: 234|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
@@ -4333,13 +4203,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-<<<<<<< HEAD
-      Data: 37
-||||||| c548bd3b
-      Data: 38
-=======
-      Data: 27
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 41
     - Name: onSpawnAction
       Entry: 7
       Data: 235|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
@@ -4391,7 +4255,7 @@ MonoBehaviour:
       Data: 0
     - Name: ammount
       Entry: 3
-      Data: 2000
+      Data: 3000
     - Name: 
       Entry: 8
       Data: 
@@ -4454,8 +4318,8 @@ MonoBehaviour:
       Data: 
     - Name: description
       Entry: 1
-      Data: Basic soldier wielding a crossbow. Excellent at taking down single zombies
-        silently.
+      Data: Basic soldier wielding a machine gun. Excellent at taking down groups
+        of zombies from close distance.
     - Name: descriptionFunc
       Entry: 6
       Data: 
@@ -4470,7 +4334,7 @@ MonoBehaviour:
       Data: wage is paid every day
     - Name: 
       Entry: 1
-      Data: consumes arrow per shooting
+      Data: consumes pistol ammo per shooting
     - Name: 
       Entry: 1
       Data: wields a knife
@@ -4506,7 +4370,7 @@ MonoBehaviour:
       Data: 6
     - Name: label
       Entry: 1
-      Data: Soldier - bow
+      Data: Soldier - rifle
     - Name: entity
       Entry: 7
       Data: 244|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
@@ -4515,13 +4379,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-<<<<<<< HEAD
-      Data: 38
-||||||| c548bd3b
-      Data: 39
-=======
-      Data: 28
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 42
     - Name: onSpawnAction
       Entry: 7
       Data: 245|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
@@ -4573,7 +4431,7 @@ MonoBehaviour:
       Data: 0
     - Name: ammount
       Entry: 3
-      Data: 2000
+      Data: 3000
     - Name: 
       Entry: 8
       Data: 
@@ -4636,434 +4494,6 @@ MonoBehaviour:
       Data: 
     - Name: description
       Entry: 1
-      Data: Basic soldier wielding a bow. Excellent at taking down single zombies
-        silently.
-    - Name: descriptionFunc
-      Entry: 6
-      Data: 
-    - Name: additionalDescription
-      Entry: 7
-      Data: 252|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 3
-    - Name: 
-      Entry: 1
-      Data: wage is paid every day
-    - Name: 
-      Entry: 1
-      Data: consumes arrow per shooting
-    - Name: 
-      Entry: 1
-      Data: wields a knife
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: additionalDescriptionFunc
-      Entry: 6
-      Data: 
-    - Name: requiredRooms
-      Entry: 6
-      Data: 
-    - Name: requiredStructures
-      Entry: 6
-      Data: 
-    - Name: buildOnGround
-      Entry: 5
-      Data: true
-    - Name: buildOnWallSide
-      Entry: 5
-      Data: false
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 253|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-    - Name: id
-      Entry: 3
-      Data: 6
-    - Name: label
-      Entry: 1
-      Data: Soldier - SMG
-    - Name: entity
-      Entry: 7
-      Data: 254|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
-    - Name: snapToTileCenter
-      Entry: 5
-      Data: false
-    - Name: prefab
-      Entry: 10
-<<<<<<< HEAD
-      Data: 39
-||||||| c548bd3b
-      Data: 40
-=======
-      Data: 29
->>>>>>> a48410205696751d24259776ad5def392cf8067c
-    - Name: onSpawnAction
-      Entry: 7
-      Data: 229|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
-        mscorlib
-    - Name: target
-      Entry: 9
-      Data: 176
-    - Name: declaringType
-      Entry: 9
-      Data: 177
-    - Name: methodName
-      Entry: 1
-      Data: <InitDefault>b__1_5
-    - Name: delegateType
-      Entry: 9
-      Data: 178
-    - Name: signature
-      Entry: 7
-      Data: 230|System.Type[], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 9
-      Data: 180
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: priceItems
-      Entry: 7
-<<<<<<< HEAD
-      Data: 255|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 229|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 231|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-<<<<<<< HEAD
-      Data: 256|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
-||||||| c548bd3b
-      Data: 230|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
-=======
-      Data: 232|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
-    - Name: resource
-      Entry: 3
-      Data: 0
-    - Name: ammount
-      Entry: 3
-      Data: 3000
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: sellItems
-      Entry: 7
-<<<<<<< HEAD
-      Data: 257|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 231|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 233|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: priceDaily
-      Entry: 7
-<<<<<<< HEAD
-      Data: 258|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 232|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 234|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-<<<<<<< HEAD
-      Data: 259|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
-||||||| c548bd3b
-      Data: 233|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
-=======
-      Data: 235|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
-    - Name: resource
-      Entry: 3
-      Data: 0
-    - Name: ammount
-      Entry: 3
-      Data: 3000
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: action
-      Entry: 3
-      Data: 1
-    - Name: tool
-      Entry: 3
-      Data: 0
-    - Name: canBuildNearZombies
-      Entry: 5
-      Data: false
-    - Name: icon
-      Entry: 6
-      Data: 
-    - Name: material
-      Entry: 6
-      Data: 
-    - Name: description
-      Entry: 1
-      Data: Basic soldier wielding a machine gun. Excellent at taking down groups
-        of zombies from close distance.
-    - Name: descriptionFunc
-      Entry: 6
-      Data: 
-    - Name: additionalDescription
-      Entry: 7
-<<<<<<< HEAD
-      Data: 260|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
-||||||| c548bd3b
-      Data: 234|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
-=======
-      Data: 236|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
->>>>>>> a48410205696751d24259776ad5def392cf8067c
-    - Name: 
-      Entry: 12
-      Data: 3
-    - Name: 
-      Entry: 1
-      Data: wage is paid every day
-    - Name: 
-      Entry: 1
-      Data: consumes pistol ammo per shooting
-    - Name: 
-      Entry: 1
-      Data: wields a knife
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: additionalDescriptionFunc
-      Entry: 6
-      Data: 
-    - Name: requiredRooms
-      Entry: 6
-      Data: 
-    - Name: requiredStructures
-      Entry: 6
-      Data: 
-    - Name: buildOnGround
-      Entry: 5
-      Data: true
-    - Name: buildOnWallSide
-      Entry: 5
-      Data: false
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-<<<<<<< HEAD
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: buildPanel
-      Entry: 10
-      Data: 40
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-||||||| c548bd3b
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: buildPanel
-      Entry: 10
-      Data: 41
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-=======
->>>>>>> a48410205696751d24259776ad5def392cf8067c
-      Entry: 7
-<<<<<<< HEAD
-      Data: 261|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuCategory, Assembly-CSharp
-||||||| c548bd3b
-      Data: 235|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuCategory, Assembly-CSharp
-=======
-      Data: 237|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-    - Name: id
-      Entry: 3
-      Data: 6
->>>>>>> a48410205696751d24259776ad5def392cf8067c
-    - Name: label
-      Entry: 1
-      Data: Soldier - rifle
-    - Name: entity
-      Entry: 7
-      Data: 238|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
-    - Name: snapToTileCenter
-      Entry: 5
-      Data: false
-    - Name: prefab
-      Entry: 10
-      Data: 30
-    - Name: onSpawnAction
-      Entry: 7
-      Data: 239|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
-        mscorlib
-    - Name: target
-      Entry: 9
-      Data: 176
-    - Name: declaringType
-      Entry: 9
-      Data: 177
-    - Name: methodName
-      Entry: 1
-      Data: <InitDefault>b__1_6
-    - Name: delegateType
-      Entry: 9
-      Data: 178
-    - Name: signature
-      Entry: 7
-      Data: 240|System.Type[], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 9
-      Data: 180
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: priceItems
-      Entry: 7
-      Data: 241|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 242|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
-    - Name: resource
-      Entry: 3
-      Data: 0
-    - Name: ammount
-      Entry: 3
-      Data: 3000
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: sellItems
-      Entry: 7
-      Data: 243|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: priceDaily
-      Entry: 7
-      Data: 244|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 245|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
-    - Name: resource
-      Entry: 3
-      Data: 0
-    - Name: ammount
-      Entry: 3
-      Data: 3000
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: action
-      Entry: 3
-      Data: 1
-    - Name: tool
-      Entry: 3
-      Data: 0
-    - Name: canBuildNearZombies
-      Entry: 5
-      Data: false
-    - Name: icon
-      Entry: 6
-      Data: 
-    - Name: material
-      Entry: 6
-      Data: 
-    - Name: description
-      Entry: 1
       Data: Basic soldier wielding a rifle. Excellent at taking down groups of zombies
         from medium to long distance.
     - Name: descriptionFunc
@@ -5071,7 +4501,7 @@ MonoBehaviour:
       Data: 
     - Name: additionalDescription
       Entry: 7
-      Data: 246|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+      Data: 252|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
     - Name: 
       Entry: 12
       Data: 3
@@ -5110,7 +4540,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 247|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+      Data: 253|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
     - Name: id
       Entry: 3
       Data: 7
@@ -5119,13 +4549,13 @@ MonoBehaviour:
       Data: Worker
     - Name: entity
       Entry: 7
-      Data: 248|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+      Data: 254|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
     - Name: snapToTileCenter
       Entry: 5
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 31
+      Data: 43
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -5134,13 +4564,13 @@ MonoBehaviour:
       Data: 
     - Name: priceItems
       Entry: 7
-      Data: 249|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+      Data: 255|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 250|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+      Data: 256|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
     - Name: resource
       Entry: 3
       Data: 0
@@ -5158,7 +4588,7 @@ MonoBehaviour:
       Data: 
     - Name: sellItems
       Entry: 7
-      Data: 251|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+      Data: 257|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -5170,13 +4600,13 @@ MonoBehaviour:
       Data: 
     - Name: priceDaily
       Entry: 7
-      Data: 252|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+      Data: 258|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 253|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+      Data: 259|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
     - Name: resource
       Entry: 3
       Data: 0
@@ -5216,7 +4646,7 @@ MonoBehaviour:
       Data: 
     - Name: additionalDescription
       Entry: 7
-      Data: 254|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+      Data: 260|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
     - Name: 
       Entry: 12
       Data: 2
@@ -5252,7 +4682,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 255|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+      Data: 261|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
     - Name: id
       Entry: 3
       Data: 6
@@ -5261,13 +4691,13 @@ MonoBehaviour:
       Data: Soldier - SPINE test
     - Name: entity
       Entry: 7
-      Data: 256|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+      Data: 262|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
     - Name: snapToTileCenter
       Entry: 5
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 32
+      Data: 44
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -5276,13 +4706,13 @@ MonoBehaviour:
       Data: 
     - Name: priceItems
       Entry: 7
-      Data: 257|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+      Data: 263|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 258|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+      Data: 264|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
     - Name: resource
       Entry: 3
       Data: 0
@@ -5300,7 +4730,7 @@ MonoBehaviour:
       Data: 
     - Name: sellItems
       Entry: 7
-      Data: 259|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+      Data: 265|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -5312,13 +4742,13 @@ MonoBehaviour:
       Data: 
     - Name: priceDaily
       Entry: 7
-      Data: 260|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+      Data: 266|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 261|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+      Data: 267|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
     - Name: resource
       Entry: 3
       Data: 0
@@ -5357,7 +4787,7 @@ MonoBehaviour:
       Data: 
     - Name: additionalDescription
       Entry: 7
-      Data: 262|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+      Data: 268|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
     - Name: 
       Entry: 12
       Data: 3
@@ -5401,49 +4831,30 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: buildPanel
-      Entry: 6
-      Data: 
+      Entry: 10
+      Data: 45
     - Name: 
       Entry: 8
       Data: 
     - Name: 
       Entry: 7
-      Data: 263|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuCategory, Assembly-CSharp
+      Data: 269|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuCategory, Assembly-CSharp
     - Name: label
       Entry: 1
       Data: Admin
     - Name: mainButton
-<<<<<<< HEAD
       Entry: 10
-      Data: 41
-||||||| c548bd3b
-      Entry: 10
-      Data: 42
-=======
-      Entry: 6
-      Data: 
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 46
     - Name: items
       Entry: 7
-<<<<<<< HEAD
-      Data: 262|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
-||||||| c548bd3b
-      Data: 236|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
-=======
-      Data: 264|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 270|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 13
     - Name: 
       Entry: 7
-<<<<<<< HEAD
-      Data: 263|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-||||||| c548bd3b
-      Data: 237|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-=======
-      Data: 265|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
+      Data: 271|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
     - Name: id
       Entry: 3
       Data: 14
@@ -5452,38 +4863,38 @@ MonoBehaviour:
       Data: Infected HORDE
     - Name: entity
       Entry: 7
-      Data: 266|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
+      Data: 272|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
     - Name: snapToTileCenter
       Entry: 5
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 33
+      Data: 47
     - Name: onSpawnAction
       Entry: 7
-      Data: 267|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
+      Data: 273|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
         mscorlib
     - Name: target
       Entry: 9
-      Data: 176
+      Data: 182
     - Name: declaringType
       Entry: 9
-      Data: 177
+      Data: 183
     - Name: methodName
       Entry: 1
       Data: <InitDefault>b__1_7
     - Name: delegateType
       Entry: 9
-      Data: 178
+      Data: 184
     - Name: signature
       Entry: 7
-      Data: 268|System.Type[], mscorlib
+      Data: 274|System.Type[], mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 9
-      Data: 180
+      Data: 186
     - Name: 
       Entry: 13
       Data: 
@@ -5498,7 +4909,7 @@ MonoBehaviour:
       Data: 
     - Name: priceItems
       Entry: 7
-      Data: 269|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+      Data: 275|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -5510,7 +4921,7 @@ MonoBehaviour:
       Data: 
     - Name: sellItems
       Entry: 7
-      Data: 270|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+      Data: 276|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -5522,7 +4933,7 @@ MonoBehaviour:
       Data: 
     - Name: priceDaily
       Entry: 7
-      Data: 271|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
+      Data: 277|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -5576,8 +4987,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 272|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 278|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
     - Name: id
       Entry: 3
       Data: 14
@@ -5586,25 +4996,13 @@ MonoBehaviour:
       Data: Infected
     - Name: entity
       Entry: 7
-<<<<<<< HEAD
-      Data: 264|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
-||||||| c548bd3b
-      Data: 238|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
-=======
-      Data: 273|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 279|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
     - Name: snapToTileCenter
       Entry: 5
       Data: false
     - Name: prefab
       Entry: 10
-<<<<<<< HEAD
-      Data: 42
-||||||| c548bd3b
-      Data: 43
-=======
-      Data: 33
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 47
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -5613,13 +5011,7 @@ MonoBehaviour:
       Data: 
     - Name: priceItems
       Entry: 7
-<<<<<<< HEAD
-      Data: 265|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 239|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 274|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 280|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -5631,13 +5023,7 @@ MonoBehaviour:
       Data: 
     - Name: sellItems
       Entry: 7
-<<<<<<< HEAD
-      Data: 266|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 240|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 275|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 281|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -5649,13 +5035,7 @@ MonoBehaviour:
       Data: 
     - Name: priceDaily
       Entry: 7
-<<<<<<< HEAD
-      Data: 267|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 241|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 276|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 282|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -5709,13 +5089,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-<<<<<<< HEAD
-      Data: 268|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-||||||| c548bd3b
-      Data: 242|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-=======
-      Data: 277|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 283|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
     - Name: id
       Entry: 3
       Data: 14
@@ -5724,34 +5098,16 @@ MonoBehaviour:
       Data: Infected Leader
     - Name: entity
       Entry: 7
-<<<<<<< HEAD
-      Data: 269|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
-||||||| c548bd3b
-      Data: 243|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
-=======
-      Data: 278|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 284|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
     - Name: snapToTileCenter
       Entry: 5
       Data: false
     - Name: prefab
       Entry: 10
-<<<<<<< HEAD
-      Data: 42
-||||||| c548bd3b
-      Data: 43
-=======
-      Data: 33
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 47
     - Name: onSpawnAction
       Entry: 7
-<<<<<<< HEAD
-      Data: 270|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
-||||||| c548bd3b
-      Data: 244|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
-=======
-      Data: 279|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 285|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
         mscorlib
     - Name: target
       Entry: 9
@@ -5761,25 +5117,13 @@ MonoBehaviour:
       Data: 183
     - Name: methodName
       Entry: 1
-<<<<<<< HEAD
-      Data: <InitDefault>b__1_7
-||||||| c548bd3b
-      Data: <InitDefault>b__1_5
-=======
       Data: <InitDefault>b__1_8
->>>>>>> a48410205696751d24259776ad5def392cf8067c
     - Name: delegateType
       Entry: 9
       Data: 184
     - Name: signature
       Entry: 7
-<<<<<<< HEAD
-      Data: 271|System.Type[], mscorlib
-||||||| c548bd3b
-      Data: 245|System.Type[], mscorlib
-=======
-      Data: 280|System.Type[], mscorlib
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 286|System.Type[], mscorlib
     - Name: 
       Entry: 12
       Data: 1
@@ -5800,13 +5144,7 @@ MonoBehaviour:
       Data: 
     - Name: priceItems
       Entry: 7
-<<<<<<< HEAD
-      Data: 272|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 246|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 281|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 287|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -5818,13 +5156,7 @@ MonoBehaviour:
       Data: 
     - Name: sellItems
       Entry: 7
-<<<<<<< HEAD
-      Data: 273|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 247|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 282|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 288|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -5836,13 +5168,7 @@ MonoBehaviour:
       Data: 
     - Name: priceDaily
       Entry: 7
-<<<<<<< HEAD
-      Data: 274|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 248|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 283|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 289|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -5896,13 +5222,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-<<<<<<< HEAD
-      Data: 275|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-||||||| c548bd3b
-      Data: 249|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-=======
-      Data: 284|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 290|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
     - Name: id
       Entry: 3
       Data: 15
@@ -5911,25 +5231,13 @@ MonoBehaviour:
       Data: Infected Runner
     - Name: entity
       Entry: 7
-<<<<<<< HEAD
-      Data: 276|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
-||||||| c548bd3b
-      Data: 250|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
-=======
-      Data: 285|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 291|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
     - Name: snapToTileCenter
       Entry: 5
       Data: false
     - Name: prefab
       Entry: 10
-<<<<<<< HEAD
-      Data: 43
-||||||| c548bd3b
-      Data: 44
-=======
-      Data: 34
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 48
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -5938,13 +5246,7 @@ MonoBehaviour:
       Data: 
     - Name: priceItems
       Entry: 7
-<<<<<<< HEAD
-      Data: 277|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 251|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 286|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 292|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -5956,13 +5258,7 @@ MonoBehaviour:
       Data: 
     - Name: sellItems
       Entry: 7
-<<<<<<< HEAD
-      Data: 278|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 252|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 287|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 293|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -5974,13 +5270,7 @@ MonoBehaviour:
       Data: 
     - Name: priceDaily
       Entry: 7
-<<<<<<< HEAD
-      Data: 279|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 253|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 288|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 294|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -6034,13 +5324,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-<<<<<<< HEAD
-      Data: 280|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-||||||| c548bd3b
-      Data: 254|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-=======
-      Data: 289|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 295|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
     - Name: id
       Entry: 3
       Data: 16
@@ -6049,25 +5333,13 @@ MonoBehaviour:
       Data: Infected Armored
     - Name: entity
       Entry: 7
-<<<<<<< HEAD
-      Data: 281|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
-||||||| c548bd3b
-      Data: 255|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
-=======
-      Data: 290|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 296|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
     - Name: snapToTileCenter
       Entry: 5
       Data: false
     - Name: prefab
       Entry: 10
-<<<<<<< HEAD
-      Data: 44
-||||||| c548bd3b
-      Data: 45
-=======
-      Data: 35
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 49
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -6076,13 +5348,7 @@ MonoBehaviour:
       Data: 
     - Name: priceItems
       Entry: 7
-<<<<<<< HEAD
-      Data: 282|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 256|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 291|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 297|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -6094,13 +5360,7 @@ MonoBehaviour:
       Data: 
     - Name: sellItems
       Entry: 7
-<<<<<<< HEAD
-      Data: 283|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 257|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 292|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 298|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -6112,13 +5372,7 @@ MonoBehaviour:
       Data: 
     - Name: priceDaily
       Entry: 7
-<<<<<<< HEAD
-      Data: 284|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 258|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 293|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 299|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -6172,13 +5426,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-<<<<<<< HEAD
-      Data: 285|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-||||||| c548bd3b
-      Data: 259|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-=======
-      Data: 294|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 300|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
     - Name: id
       Entry: 3
       Data: 4
@@ -6187,25 +5435,13 @@ MonoBehaviour:
       Data: Zombie
     - Name: entity
       Entry: 7
-<<<<<<< HEAD
-      Data: 286|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
-||||||| c548bd3b
-      Data: 260|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
-=======
-      Data: 295|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 301|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
     - Name: snapToTileCenter
       Entry: 5
       Data: false
     - Name: prefab
       Entry: 10
-<<<<<<< HEAD
-      Data: 45
-||||||| c548bd3b
-      Data: 46
-=======
-      Data: 36
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 50
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -6214,13 +5450,7 @@ MonoBehaviour:
       Data: 
     - Name: priceItems
       Entry: 7
-<<<<<<< HEAD
-      Data: 287|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 261|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 296|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 302|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -6232,13 +5462,7 @@ MonoBehaviour:
       Data: 
     - Name: sellItems
       Entry: 7
-<<<<<<< HEAD
-      Data: 288|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 262|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 297|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 303|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -6250,13 +5474,7 @@ MonoBehaviour:
       Data: 
     - Name: priceDaily
       Entry: 7
-<<<<<<< HEAD
-      Data: 289|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 263|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 298|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 304|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -6310,13 +5528,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-<<<<<<< HEAD
-      Data: 290|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-||||||| c548bd3b
-      Data: 264|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-=======
-      Data: 299|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 305|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
     - Name: id
       Entry: 3
       Data: 4
@@ -6325,34 +5537,16 @@ MonoBehaviour:
       Data: Zombie Leader
     - Name: entity
       Entry: 7
-<<<<<<< HEAD
-      Data: 291|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
-||||||| c548bd3b
-      Data: 265|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
-=======
-      Data: 300|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 306|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
     - Name: snapToTileCenter
       Entry: 5
       Data: false
     - Name: prefab
       Entry: 10
-<<<<<<< HEAD
-      Data: 45
-||||||| c548bd3b
-      Data: 46
-=======
-      Data: 36
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 50
     - Name: onSpawnAction
       Entry: 7
-<<<<<<< HEAD
-      Data: 292|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
-||||||| c548bd3b
-      Data: 266|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
-=======
-      Data: 301|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 307|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
         mscorlib
     - Name: target
       Entry: 9
@@ -6362,25 +5556,13 @@ MonoBehaviour:
       Data: 183
     - Name: methodName
       Entry: 1
-<<<<<<< HEAD
-      Data: <InitDefault>b__1_8
-||||||| c548bd3b
-      Data: <InitDefault>b__1_6
-=======
       Data: <InitDefault>b__1_9
->>>>>>> a48410205696751d24259776ad5def392cf8067c
     - Name: delegateType
       Entry: 9
       Data: 184
     - Name: signature
       Entry: 7
-<<<<<<< HEAD
-      Data: 293|System.Type[], mscorlib
-||||||| c548bd3b
-      Data: 267|System.Type[], mscorlib
-=======
-      Data: 302|System.Type[], mscorlib
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 308|System.Type[], mscorlib
     - Name: 
       Entry: 12
       Data: 1
@@ -6401,13 +5583,7 @@ MonoBehaviour:
       Data: 
     - Name: priceItems
       Entry: 7
-<<<<<<< HEAD
-      Data: 294|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 268|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 303|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 309|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -6419,13 +5595,7 @@ MonoBehaviour:
       Data: 
     - Name: sellItems
       Entry: 7
-<<<<<<< HEAD
-      Data: 295|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 269|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 304|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 310|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -6437,13 +5607,7 @@ MonoBehaviour:
       Data: 
     - Name: priceDaily
       Entry: 7
-<<<<<<< HEAD
-      Data: 296|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 270|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 305|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 311|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -6497,13 +5661,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-<<<<<<< HEAD
-      Data: 297|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-||||||| c548bd3b
-      Data: 271|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-=======
-      Data: 306|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 312|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
     - Name: id
       Entry: 3
       Data: 5
@@ -6512,25 +5670,13 @@ MonoBehaviour:
       Data: Possessed
     - Name: entity
       Entry: 7
-<<<<<<< HEAD
-      Data: 298|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
-||||||| c548bd3b
-      Data: 272|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
-=======
-      Data: 307|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 313|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
     - Name: snapToTileCenter
       Entry: 5
       Data: false
     - Name: prefab
       Entry: 10
-<<<<<<< HEAD
-      Data: 46
-||||||| c548bd3b
-      Data: 47
-=======
-      Data: 37
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 51
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -6539,13 +5685,7 @@ MonoBehaviour:
       Data: 
     - Name: priceItems
       Entry: 7
-<<<<<<< HEAD
-      Data: 299|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 273|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 308|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 314|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -6557,13 +5697,7 @@ MonoBehaviour:
       Data: 
     - Name: sellItems
       Entry: 7
-<<<<<<< HEAD
-      Data: 300|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 274|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 309|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 315|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -6575,13 +5709,7 @@ MonoBehaviour:
       Data: 
     - Name: priceDaily
       Entry: 7
-<<<<<<< HEAD
-      Data: 301|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 275|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 310|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 316|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -6635,13 +5763,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-<<<<<<< HEAD
-      Data: 302|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-||||||| c548bd3b
-      Data: 276|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-=======
-      Data: 311|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 317|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
     - Name: id
       Entry: 3
       Data: 5
@@ -6650,34 +5772,16 @@ MonoBehaviour:
       Data: Possessed Leader
     - Name: entity
       Entry: 7
-<<<<<<< HEAD
-      Data: 303|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
-||||||| c548bd3b
-      Data: 277|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
-=======
-      Data: 312|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 318|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
     - Name: snapToTileCenter
       Entry: 5
       Data: false
     - Name: prefab
       Entry: 10
-<<<<<<< HEAD
-      Data: 46
-||||||| c548bd3b
-      Data: 47
-=======
-      Data: 37
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 51
     - Name: onSpawnAction
       Entry: 7
-<<<<<<< HEAD
-      Data: 304|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
-||||||| c548bd3b
-      Data: 278|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
-=======
-      Data: 313|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 319|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
         mscorlib
     - Name: target
       Entry: 9
@@ -6687,25 +5791,13 @@ MonoBehaviour:
       Data: 183
     - Name: methodName
       Entry: 1
-<<<<<<< HEAD
-      Data: <InitDefault>b__1_9
-||||||| c548bd3b
-      Data: <InitDefault>b__1_7
-=======
       Data: <InitDefault>b__1_10
->>>>>>> a48410205696751d24259776ad5def392cf8067c
     - Name: delegateType
       Entry: 9
       Data: 184
     - Name: signature
       Entry: 7
-<<<<<<< HEAD
-      Data: 305|System.Type[], mscorlib
-||||||| c548bd3b
-      Data: 279|System.Type[], mscorlib
-=======
-      Data: 314|System.Type[], mscorlib
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 320|System.Type[], mscorlib
     - Name: 
       Entry: 12
       Data: 1
@@ -6726,13 +5818,7 @@ MonoBehaviour:
       Data: 
     - Name: priceItems
       Entry: 7
-<<<<<<< HEAD
-      Data: 306|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 280|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 315|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 321|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -6744,13 +5830,7 @@ MonoBehaviour:
       Data: 
     - Name: sellItems
       Entry: 7
-<<<<<<< HEAD
-      Data: 307|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 281|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 316|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 322|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -6762,13 +5842,7 @@ MonoBehaviour:
       Data: 
     - Name: priceDaily
       Entry: 7
-<<<<<<< HEAD
-      Data: 308|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 282|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 317|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 323|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -6822,13 +5896,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-<<<<<<< HEAD
-      Data: 309|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-||||||| c548bd3b
-      Data: 283|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-=======
-      Data: 318|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 324|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
     - Name: id
       Entry: 3
       Data: 4
@@ -6837,25 +5905,13 @@ MonoBehaviour:
       Data: Dummy zombie
     - Name: entity
       Entry: 7
-<<<<<<< HEAD
-      Data: 310|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
-||||||| c548bd3b
-      Data: 284|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
-=======
-      Data: 319|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 325|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
     - Name: snapToTileCenter
       Entry: 5
       Data: false
     - Name: prefab
       Entry: 10
-<<<<<<< HEAD
-      Data: 47
-||||||| c548bd3b
-      Data: 48
-=======
-      Data: 38
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 52
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -6864,13 +5920,7 @@ MonoBehaviour:
       Data: 
     - Name: priceItems
       Entry: 7
-<<<<<<< HEAD
-      Data: 311|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 285|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 320|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 326|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -6882,13 +5932,7 @@ MonoBehaviour:
       Data: 
     - Name: sellItems
       Entry: 7
-<<<<<<< HEAD
-      Data: 312|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 286|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 321|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 327|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -6900,13 +5944,7 @@ MonoBehaviour:
       Data: 
     - Name: priceDaily
       Entry: 7
-<<<<<<< HEAD
-      Data: 313|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 287|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 322|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 328|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -6960,13 +5998,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-<<<<<<< HEAD
-      Data: 314|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-||||||| c548bd3b
-      Data: 288|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-=======
-      Data: 323|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 329|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
     - Name: id
       Entry: 3
       Data: 3
@@ -6975,25 +6007,13 @@ MonoBehaviour:
       Data: Zombie hole
     - Name: entity
       Entry: 7
-<<<<<<< HEAD
-      Data: 315|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
-||||||| c548bd3b
-      Data: 289|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
-=======
-      Data: 324|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 330|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
     - Name: snapToTileCenter
       Entry: 5
       Data: true
     - Name: prefab
       Entry: 10
-<<<<<<< HEAD
-      Data: 48
-||||||| c548bd3b
-      Data: 49
-=======
-      Data: 39
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 53
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -7002,13 +6022,7 @@ MonoBehaviour:
       Data: 
     - Name: priceItems
       Entry: 7
-<<<<<<< HEAD
-      Data: 316|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 290|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 325|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 331|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -7020,13 +6034,7 @@ MonoBehaviour:
       Data: 
     - Name: sellItems
       Entry: 7
-<<<<<<< HEAD
-      Data: 317|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 291|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 326|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 332|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -7038,13 +6046,7 @@ MonoBehaviour:
       Data: 
     - Name: priceDaily
       Entry: 7
-<<<<<<< HEAD
-      Data: 318|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 292|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 327|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 333|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -7098,13 +6100,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-<<<<<<< HEAD
-      Data: 319|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-||||||| c548bd3b
-      Data: 293|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-=======
-      Data: 328|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 334|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
     - Name: id
       Entry: 3
       Data: 10
@@ -7113,25 +6109,13 @@ MonoBehaviour:
       Data: Tree
     - Name: entity
       Entry: 7
-<<<<<<< HEAD
-      Data: 320|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
-||||||| c548bd3b
-      Data: 294|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
-=======
-      Data: 329|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 335|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
     - Name: snapToTileCenter
       Entry: 5
       Data: false
     - Name: prefab
       Entry: 10
-<<<<<<< HEAD
-      Data: 49
-||||||| c548bd3b
-      Data: 50
-=======
-      Data: 40
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 54
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -7140,13 +6124,7 @@ MonoBehaviour:
       Data: 
     - Name: priceItems
       Entry: 7
-<<<<<<< HEAD
-      Data: 321|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 295|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 330|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 336|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -7158,13 +6136,7 @@ MonoBehaviour:
       Data: 
     - Name: sellItems
       Entry: 7
-<<<<<<< HEAD
-      Data: 322|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 296|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 331|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 337|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -7176,13 +6148,7 @@ MonoBehaviour:
       Data: 
     - Name: priceDaily
       Entry: 7
-<<<<<<< HEAD
-      Data: 323|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 297|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 332|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 338|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -7236,13 +6202,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-<<<<<<< HEAD
-      Data: 324|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-||||||| c548bd3b
-      Data: 298|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
-=======
-      Data: 333|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 339|Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp
     - Name: id
       Entry: 3
       Data: 0
@@ -7254,13 +6214,7 @@ MonoBehaviour:
       Data: 
     - Name: priceItems
       Entry: 7
-<<<<<<< HEAD
-      Data: 325|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 299|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 334|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 340|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -7272,13 +6226,7 @@ MonoBehaviour:
       Data: 
     - Name: sellItems
       Entry: 7
-<<<<<<< HEAD
-      Data: 326|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 300|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 335|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 341|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -7290,13 +6238,7 @@ MonoBehaviour:
       Data: 
     - Name: priceDaily
       Entry: 7
-<<<<<<< HEAD
-      Data: 327|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-||||||| c548bd3b
-      Data: 301|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
-=======
-      Data: 336|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 342|Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 0
@@ -7355,16 +6297,8 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: buildPanel
-<<<<<<< HEAD
       Entry: 10
-      Data: 50
-||||||| c548bd3b
-      Entry: 10
-      Data: 51
-=======
-      Entry: 6
-      Data: 
->>>>>>> a48410205696751d24259776ad5def392cf8067c
+      Data: 55
     - Name: 
       Entry: 8
       Data: 
