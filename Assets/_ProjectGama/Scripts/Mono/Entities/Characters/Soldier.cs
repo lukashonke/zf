@@ -167,6 +167,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     case SoldierWeapon.Sword:
                         combat = new KnightCombat(this);
                         break;
+                    case SoldierWeapon.Test:
+                        combat = new GenericMeleeCombat(this);
+                        break;
                     default:
                         combat = new ShootingSoldierCombat(this);
                         break;

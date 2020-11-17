@@ -14,11 +14,13 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Movement.ZP;
 using Assets._ProjectGama.Scripts.Util;
+using Assets._ProjectGama.Scripts.Util.Animation;
 using Newtonsoft.Json;
 using Pathfinding;
 using Pathfinding.RVO;
 using PathologicalGames;
 using Sirenix.OdinInspector;
+using Spine.Unity;
 using UnityEngine;
 using Random = UnityEngine.Random;
 using Tree = Assets._ProjectGama.Scripts.Mono.Entities.Environment.Tree;
@@ -36,7 +38,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("References")][Tooltip("AI of this entity.")] 
         public BaseAi Ai;
 
-        [HideInInspector]public Animator animator;
+        [HideInInspector]public GamaAnimator animator;
         [HideInInspector]protected ZombiePath2 zombiePath2;
         [HideInInspector]protected Seeker seeker;
         [HideInInspector]protected RVOController rvoController;
@@ -196,7 +198,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             seeker = GetComponent<Seeker>();
             rvoController = GetComponent<RVOController>();
             renderer = GetComponent<SpriteRenderer>();
-            animator = GetComponent<Animator>();
+
+            // setup animator - two possibiliites (unity native spritesheet animation or Spine animation)
+            var unityAnimator = GetComponent<Animator>();
+            if (unityAnimator != null)
+            {
+                animator = new GamaUnityAnimator(unityAnimator);
+            }
+            else
+            {
+                var skeletonAnimator = GetComponent<SkeletonAnimation>();
+
+                if (skeletonAnimator != null)
+                {
+                    animator = new GamaSpineAnimator(skeletonAnimator);
+                }
+            }
+
             zombiePath2 = GetComponent<ZombiePath2>();
             bloodPrefabs = Gamesystem.Instance.bloodPrefabs;
 
@@ -395,7 +413,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 if (isCurrentlyMeleeAttacking)
                 {
-                    animator.speed = 1f;
+                    animator.SetSpeed(1f);
                 }
                 else
                 {
@@ -406,19 +424,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             if (zombiePath2.velocity.sqrMagnitude <= 0.01)
                             {
                                 animator.SetFloat("MovementSpeed", 0);
-                                animator.speed = 0;
+                                animator.SetSpeed(0);
                             }
                             else
                             {
                                 animator.SetFloat("MovementSpeed", GetMoveSpeed());
-                                animator.speed = Mathf.Max(0.6f, zombiePath2.velocity.magnitude);
+                                animator.SetSpeed(Mathf.Max(0.6f, zombiePath2.velocity.magnitude));
                             }
                         }
                     }
                     else
                     {
                         animator.SetFloat("MovementSpeed", 0);
-                        animator.speed = 1;
+                        animator.SetSpeed(1);
                     }
                 }
             }
@@ -600,7 +618,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (animator != null)
             {
-                Destroy(animator);
+                animator.Destroy();
             }
 
             PathUnclaim();

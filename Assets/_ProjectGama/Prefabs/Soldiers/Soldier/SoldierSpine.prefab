@@ -93,7 +93,6 @@ GameObject:
   - component: {fileID: 7742578782498104344}
   - component: {fileID: 7742578782498104348}
   - component: {fileID: 7742578782498104350}
-  - component: {fileID: 7742578782498104343}
   - component: {fileID: 859874379}
   - component: {fileID: 1814384862}
   - component: {fileID: 1435209577}
@@ -196,6 +195,9 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: Ai
+      Entry: 6
+      Data: 
+    - Name: animator
       Entry: 6
       Data: 
     - Name: AggressionPoints
@@ -332,7 +334,6 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
-  animator: {fileID: 0}
   renderer: {fileID: 0}
   bloodPrefabs: []
   level: 1
@@ -376,10 +377,10 @@ MonoBehaviour:
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1
   mentalStatus: 0
-  panicChancePerSingleZombie: 10
-  fastRetreatChance: 100
-  retreatDistance: 3
-  fastRetreatDistance: 1.5
+  panicChancePerSingleZombie: 0
+  fastRetreatChance: 0
+  retreatDistance: 0
+  fastRetreatDistance: 0
   panicDuration: 10
   fastRetreatDuration: 3
   interractionDistance: 0.5
@@ -405,7 +406,7 @@ MonoBehaviour:
   soldierGuardingFocus: 0
   hasGuardTarget: 0
   guardTarget: {x: 0, y: 0, z: 0}
-  hasRangedAttack: 1
+  hasRangedAttack: 0
   fullAutoShootInterval: 0
   reloadDuration: 5
   magazineCapacity: 10
@@ -416,7 +417,7 @@ MonoBehaviour:
   maxShootDistance: 10
   maxAngleToShoot: 8
   isHoldingFire: 0
-  currentWeapon: 0
+  currentWeapon: 8
   shootEmitNoiseIntensity: 150
   aimingDurationCurve:
     serializedVersion: 2
@@ -542,25 +543,6 @@ MonoBehaviour:
   tagPenalties: 00000000000000000000000040420f00a0860100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1
---- !u!95 &7742578782498104343
-Animator:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7742578782498104342}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 0476e545977c5b24aabaeeba3f16e835, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!114 &859874379
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -803,11 +785,11 @@ MonoBehaviour:
   separatorSlotNames: []
   zSpacing: 0
   useClipping: 1
-  immutableTriangles: 0
+  immutableTriangles: 1
   pmaVertexColors: 1
   clearStateOnDisable: 0
   tintBlack: 0
-  singleSubmesh: 0
+  singleSubmesh: 1
   fixDrawOrder: 0
   addNormals: 0
   calculateTangents: 0
