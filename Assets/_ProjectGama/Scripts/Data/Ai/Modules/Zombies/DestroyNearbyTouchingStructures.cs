@@ -1,0 +1,116 @@
+﻿using System.Collections.Generic;
+using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono.Entities;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Util;
+using UnityEditor;
+using UnityEngine;
+
+namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
+{
+    /// <summary>
+    /// if touching some enemy Structure constantly (eg. leaning on walls), after some time, start destroying it
+    /// </summary>
+    public class DestroyNearbyTouchingStructures : AiModule
+    {
+        private float nextCheckNearby = 0;
+        private float nextCheckNearbyInterval = 2f;
+
+        private Structure nearestTouchingStructure;
+
+        private float touchingTime = 0;
+        private float touchingToAttackTimeThreshold = 10f;
+
+        public DestroyNearbyTouchingStructures(float updateInterval) : base(updateInterval)
+        {
+        }
+
+        public override void OnStart(Character character)
+        {
+        }
+
+        private Structure GetNearestTouchingStructure(Zombie zombie)
+        {
+            float nearestStructureDist = float.MaxValue;
+            Structure nearestStructure = null;
+
+            var nearby = Utils.GetObjectsAtPosition(zombie.GetPosition(), zombie.physicalSize - 0.33f);
+
+            foreach (Collider2D collider in nearby)
+            {
+                var structure = collider.gameObject.GetStructure();
+                if (structure != null && !structure.IsFriendly(zombie) && zombie.attackTarget != structure)
+                {
+                    var dist = Utils.Dist2(structure.GetPosition(), zombie.GetPosition());
+
+                    if (dist < nearestStructureDist)
+                    {
+                        nearestStructureDist = dist;
+                        nearestStructure = structure;
+                    }
+                }
+            }
+
+            return nearestStructure;
+        }
+
+        public override void OnUpdate(Character character)
+        {
+            if (!character.followingNoise && character.attackTarget == null)
+            {
+                return;
+            }
+
+            var zombie = (Zombie) character;
+
+            if (Time.time > nextCheckNearby)
+            {
+                nextCheckNearby = Time.time + nextCheckNearbyInterval;
+
+                var nearestStructure = GetNearestTouchingStructure(zombie);
+                if (nearestTouchingStructure != nearestStructure)
+                {
+                    nearestTouchingStructure = nearestStructure;
+                    touchingTime = 0;
+                }
+
+            }
+
+            if (nearestTouchingStructure != null)
+            {
+                Debug.DrawLine(zombie.GetPosition(), nearestTouchingStructure.GetPosition(), Color.blue, 0.5f);
+                touchingTime += updateInterval;
+
+                if (touchingTime >= touchingToAttackTimeThreshold)
+                {
+                    var nearest = GetNearestTouchingStructure(zombie);
+
+                    // check one more time if still touching the same structure
+                    if (nearest == nearestTouchingStructure)
+                    {
+                        zombie.AddAggression(nearestTouchingStructure, 500, 500, 500);
+                        touchingTime = 0;
+                        nearestTouchingStructure = null;
+                    }
+                }
+            }
+        }
+
+        public override void OnAttack(Character character, Entity target, int damage)
+        {
+            Reset();
+        }
+
+        public override void OnKill(Character character, Entity target)
+        {
+            Reset();
+        }
+
+        private void Reset()
+        {
+            touchingTime = 0;
+            nearestTouchingStructure = null;
+        }
+    }
+}

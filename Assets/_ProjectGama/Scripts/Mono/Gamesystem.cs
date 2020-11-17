@@ -258,7 +258,10 @@ namespace Assets._ProjectGama.Scripts.Mono
                 initialEntitiesRegistered = true;
             }
 
-            levelSettings?.ApplyOnStart();
+            if (Application.isPlaying)
+            {
+                levelSettings?.ApplyOnStart();
+            }
         }
 
         private Dictionary<int, GameObject> prefabsById;
