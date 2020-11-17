@@ -227,8 +227,8 @@ GameObject:
   - component: {fileID: 387349288430342395}
   - component: {fileID: 6169633328320251531}
   - component: {fileID: 2025508267279614002}
-  - component: {fileID: 6886761834061358010}
   - component: {fileID: 9177327007943868469}
+  - component: {fileID: 5012759372185273294}
   m_Layer: 8
   m_Name: RotateChainTrap
   m_TagString: Untagged
@@ -363,7 +363,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &6886761834061358010
+--- !u!50 &9177327007943868469
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6482010053053118006}
+  m_BodyType: 2
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
+--- !u!114 &5012759372185273294
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -372,7 +393,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6482010053053118006}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bcbd8b86daf6b1e42beb5cd0bc6a5fe6, type: 3}
+  m_Script: {fileID: 11500000, guid: 3e87df6563c2b104b831a07e6ac8ce20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   serializationData:
@@ -471,6 +492,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: combat
+      Entry: 6
+      Data: 
     - Name: upgrades
       Entry: 7
       Data: 5|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Upgrade,
@@ -494,19 +518,20 @@ MonoBehaviour:
   fowEvents: {fileID: 0}
   healthbar: {fileID: 0}
   statusbar: {fileID: 0}
-  prefabId: 28
+  prefabId: 0
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
   team: 0
   physicalSize: 1
-  hp: 10
-  maxHp: 10
+  hp: 0
+  maxHp: 0
   isAlive: 0
   attackers: []
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
+  animator: {fileID: 0}
   bloodPrefabs: []
   level: 1
   attackTarget: {fileID: 0}
@@ -519,7 +544,7 @@ MonoBehaviour:
   isRandomRageMoving: 0
   enemiesSeenCount: 0
   aiMovementBlockedUntil: 0
-  moveSpeed: 1
+  moveSpeed: 0
   minSeekPathPeriod: 0.3
   maxSeekPathPeriod: 1.5
   rotationSpeed: 10
@@ -538,6 +563,7 @@ MonoBehaviour:
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
   blockedPathLinkedWithEntityId: 0
+  stopAutoRotation: 0
   isRooted: 0
   rootedBy: {fileID: 0}
   rootedById: 0
@@ -555,31 +581,8 @@ MonoBehaviour:
   maxTriggerDistanceFromTrap: 10
   isReloading: 0
   canBeActivatedByFriendly: 1
-  handle: {fileID: 0}
+  chain: {fileID: 0}
   fired: 0
-  shootDuration: 0.5
-  shootSpeed: 20
---- !u!50 &9177327007943868469
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6482010053053118006}
-  m_BodyType: 2
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDrag: 0
-  m_AngularDrag: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
 --- !u!1 &8276725884860409656
 GameObject:
   m_ObjectHideFlags: 0

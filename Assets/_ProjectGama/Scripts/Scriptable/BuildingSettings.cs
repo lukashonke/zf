@@ -128,7 +128,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder
                         },
                         description = "Defined space for storing dead zombies into storage boxes.",
-                        additionalDescription = new List<string>() { "only 1 can be defined" }, 
+                        additionalDescription = new List<string>() { "only 1 can be defined" },
                     }
                 }},
                 new BuildMenuCategory { label = "Decorations", items = new List<BuildMenuItem>()
@@ -228,7 +228,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredRooms = new List<RoomType> {RoomType.Storage },
                         buildOnGround = true,
                         description = "Small Box for storing resources.",
-                        additionalDescription = new List<string>() { "must be built in storage room" }, 
+                        additionalDescription = new List<string>() { "must be built in storage room" },
                     },
                     new BuildMenuItem
                     {
@@ -244,7 +244,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredRooms = new List<RoomType> {RoomType.Storage },
                         buildOnGround = true,
                         description = "Large Box for storing resources.",
-                        additionalDescription = new List<string>() { "must be built in storage room" }, 
+                        additionalDescription = new List<string>() { "must be built in storage room" },
                     },
                     new BuildMenuItem
                     {
@@ -260,7 +260,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredRooms = new List<RoomType> {RoomType.ZombieStorage },
                         buildOnGround = true,
                         description = "Large Box for storing dead zombies.",
-                        additionalDescription = new List<string>() { "must be built in zombie morgue" }, 
+                        additionalDescription = new List<string>() { "must be built in zombie morgue" },
                     },
                     new BuildMenuItem
                     {
@@ -294,7 +294,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         material = Gamesystem.Instance.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new ArrowTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() { "every shot consumes arrows" }, 
+                        additionalDescription = new List<string>() { "every shot consumes arrows" },
                     },
                     new BuildMenuItem
                     {
@@ -309,7 +309,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new SpreadArrowTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() { "every shot consumes arrows" }, 
+                        additionalDescription = new List<string>() { "every shot consumes arrows" },
                     },
                     new BuildMenuItem
                     {
@@ -324,7 +324,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new PushTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() { "TODO" }, 
+                        additionalDescription = new List<string>() { "TODO" },
                     },
                     new BuildMenuItem
                     {
@@ -339,7 +339,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         description = new MudTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() { "slows down zombies and soldiers" }, 
+                        additionalDescription = new List<string>() { "slows down zombies and soldiers" },
                     },
                     new BuildMenuItem
                     {
@@ -354,7 +354,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnWallSide = true,
                         description = new WallSpikesTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() { "TODO" }, 
+                        additionalDescription = new List<string>() { "TODO" },
                     },
                     new BuildMenuItem
                     {
@@ -370,6 +370,20 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         buildOnGround = true,
                         description = new ZombieBait().GetUiBriefDescription(),
                     },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.RotateChainTrap,
+                        label = "Rotate chain trap",
+                        priceItems = new ItemCost[] {new ItemCost(GameResource.Money, 100)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.Instance.rotateChainTrap,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = new ZombieBait().GetUiBriefDescription(),
+                    }
                 }},
                 new BuildMenuCategory { label = "Soldiers", items = new List<BuildMenuItem>()
                 {

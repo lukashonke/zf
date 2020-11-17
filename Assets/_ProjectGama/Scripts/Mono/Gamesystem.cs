@@ -87,6 +87,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("Prefabs Traps")]public GameObject pushTrap;
         [FoldoutGroup("Prefabs Traps")]public GameObject zombieSpawnerPrefab;
         [FoldoutGroup("Prefabs Traps")]public GameObject zombieBaitPrefab;
+        [FoldoutGroup("Prefabs Traps")]public GameObject rotateChainTrap; 
 
         [FoldoutGroup("Prefabs Characters")]public GameObject soldierPrefab;
         [FoldoutGroup("Prefabs Characters")]public GameObject soldierSpearmanPrefab;
@@ -203,7 +204,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 woodenWallPrefab, arrowTrapPrefab, zombieSpawnerPrefab, 
                 zombiePrefab, soldierPrefab, workerPrefab, 
-                zombieBaitPrefab, possessedPrefab, woodenDoor, treePrefab, lampPrefab,
+                zombieBaitPrefab, possessedPrefab, woodenDoor, treePrefab, lampPrefab, rotateChainTrap,
                 shootingTargetPrefab, ammoBox, infectedPrefab, infectedRunnerPrefab, infectedArmoredPrefab, storageBox, largeStorageBox, largeWoodStorageBox, largeCorpseStorageBox,
                 woodResource, cctv, blockedPathPrefab, spreadArrowTrap, mudTrap, wallSpikesTrap, pushTrap
             };

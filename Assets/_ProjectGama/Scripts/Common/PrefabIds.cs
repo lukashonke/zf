@@ -41,6 +41,7 @@
         SpreadArrowTrap = 25,
         MudTrap = 26,
         WallSpikesTrap = 27,
-        PushTrap = 28
+        PushTrap = 28,
+        RotateChainTrap = 29
     }
 }
