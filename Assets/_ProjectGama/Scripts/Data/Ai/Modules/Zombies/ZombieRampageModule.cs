@@ -46,7 +46,12 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         private void UpdateZombieRampageStatus(Zombie zombie)
         {
             zombie.SetRampagePercent(rampageStatusPercent);
-            zombie.GetComponent<SpriteRenderer>().color = new Color(1-zombie.rampagePercent, 1, 1-zombie.rampagePercent);
+
+
+            if (zombie.renderer != null)
+            {
+                zombie.renderer.color = new Color(1-zombie.rampagePercent, 1, 1-zombie.rampagePercent);
+            }
 
             if (zombie.rampagePercent == 0)
             {
@@ -147,9 +152,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
             }
             else
             {*/
-                var linecasts = Utils.LinecastAll(zombie.GetPosition(), target.Value, false).Select(c => new ZombieRampagePotentialTarget(c.transform.gameObject, c.collider, c.distance * c.distance, rampageDistRandomizer, c.transform.gameObject.GetEntity()?.attackers.Count ?? 0));
+                var linecasts = Utils.LinecastAll(zombie.GetPosition(), target.Value, false).Select(c => new ZombieRampagePotentialTarget(c.transform.gameObject, c.collider, c.distance * c.distance, rampageDistRandomizer, c.transform.gameObject.GetEntity()?.attackersCount ?? 0));
                 var areaCasts = Utils.OverlapCircleAll(zombie.GetPosition(), zombie.rampageCircleRadius, false).Select(c =>
-                    new ZombieRampagePotentialTarget(c.gameObject, c.GetComponent<Collider2D>(), Utils.Dist2(zombie.GetPosition(), c.transform.position), rampageDistRandomizer, c.gameObject.GetEntity()?.attackers?.Count ?? 0));
+                    new ZombieRampagePotentialTarget(c.gameObject, c.GetComponent<Collider2D>(), Utils.Dist2(zombie.GetPosition(), c.transform.position), rampageDistRandomizer, c.gameObject.GetEntity()?.attackersCount ?? 0));
 
                 //var potentialTargets = linecasts.Union(areaCasts).OrderByDescending(c => c.attackPriority).ThenBy(c => c.currentAttackers).ThenBy(c => c.distance).ToArray();
                 var potentialTargets = linecasts.Union(areaCasts).ToArray();
@@ -234,7 +239,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
 
         private void RampageAttack(Zombie zombie, Entity target, BaseAi characterAi)
         {
-            target.GetComponent<SpriteRenderer>().color = Color.gray;
+            //target.GetComponent<SpriteRenderer>().color = Color.gray;
 
             var mostHated = characterAi.GetMostHatedEntity();
             int aggroToAdd = Math.Max(zombie.minRampageAggroToAdd, mostHated.Key != null ? mostHated.Value * 2 : zombie.minRampageAggroToAdd);

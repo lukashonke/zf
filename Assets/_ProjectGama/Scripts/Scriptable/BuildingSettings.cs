@@ -8,8 +8,10 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
+using Assets._ProjectGama.Scripts.Util;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Assets._ProjectGama.Scripts.Scriptable
 {
@@ -529,9 +531,45 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         description = "Basic worker that will do all that chores around the base, such as transporting resources, dead bodies, mining or crafting in workshop.",
                         additionalDescription = new List<string>() { "can have different roles", "wields a knife" }, 
                     },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Soldier,
+                        label = "Soldier - SPINE test",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 1)},
+                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.Instance.soldierPrefab.GetPlayer().dailyWage)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.soldierSpineTestPrefab,
+                        },
+                        buildOnGround = true,
+                        description = "Test this like shit",
+                        additionalDescription = new List<string>() { "wage is paid every day", "consumes pistol ammo per shooting", "wields a knife" }, 
+                    },
                 }},
                 new BuildMenuCategory { label = "Admin", items = new List<BuildMenuItem>()
                 {
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Infected,
+                        label = "Infected HORDE",
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.infectedPrefab,
+                            onSpawnAction = go =>
+                            {
+                                for (int i = 0; i < 10; i++)
+                                {
+                                    var pos = Utils.GenerateRandomPositionAround(go.transform.position, 1f, 0.1f);
+                                    Gamesystem.CreateObject(Gamesystem.Instance.infectedPrefab, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
+                                }
+                            }
+                        },
+                        canBuildNearZombies = true
+                    },
                     new BuildMenuItem
                     {
                         id = PrefabIds.Infected,

@@ -10,7 +10,9 @@
         Blunderbuss,
         Bow,
         Spear,
-        Sword
+        Sword,
+
+        Test
         
     }
 }

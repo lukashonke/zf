@@ -224,18 +224,11 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-    - Name: upgrades
-      Entry: 7
-      Data: 5|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Upgrade,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
+    - Name: combat
+      Entry: 6
       Data: 
-    - Name: 
-      Entry: 8
+    - Name: upgrades
+      Entry: 6
       Data: 
     - Name: zombieRageBar
       Entry: 6
@@ -289,13 +282,14 @@ MonoBehaviour:
   isRegistered: 0
   team: 1
   physicalSize: 1
-  hp: 1000000
-  maxHp: 101
+  hp: 101000
+  maxHp: 101000
   isAlive: 0
   attackers: []
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
+  animator: {fileID: 0}
   bloodPrefabs: []
   level: 1
   attackTarget: {fileID: 0}
@@ -319,7 +313,7 @@ MonoBehaviour:
   primaryAttackDistance: 0.5
   meleeDistance: 0.5
   isCurrentlyMeleeAttacking: 0
-  meleeDamage: 10
+  meleeDamage: 1
   meleeDamageRandomAdd: 1
   meleeAttackDuration: 0.5
   attackingDisabled: 0
@@ -327,6 +321,7 @@ MonoBehaviour:
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
   blockedPathLinkedWithEntityId: 0
+  stopAutoRotation: 0
   isRooted: 0
   rootedBy: {fileID: 0}
   rootedById: 0

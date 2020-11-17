@@ -11,6 +11,7 @@ using Assets._ProjectGama.Scripts.Data.Ai.Modules;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules.Other;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers;
 using Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers;
+using Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers.Knight;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat;
@@ -54,8 +55,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("Specifies if soldier is automatically rotated towards its attack target when it fires.")]
         public bool instantRotateTowardsTargetBeforeFiring = false;
 
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][PropertyTooltip("Curve for moving melee weapon")]
-        public AnimationCurve meleeAnimationCurve;
+        [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("How many zombies can attack this soldier. If more zombies are attacking this player, other zombies will ignore him.")]
+        public int maxAttackers = 10;
+
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][PropertyTooltip("Critical change of melee attack. Max is 1000.")]
         public int meleeCriticalHitChance = 750;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][PropertyTooltip("If melee critical hit, damage is multiplied by this value.")]
@@ -164,6 +166,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         break;
                     case SoldierWeapon.Sword:
                         combat = new KnightCombat(this);
+                        break;
+                    case SoldierWeapon.Test:
+                        combat = new GenericMeleeCombat(this);
                         break;
                     default:
                         combat = new ShootingSoldierCombat(this);
@@ -488,7 +493,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public override List<Upgrade> GetAvailableUpgrades()
         {
-            return availableUpgrades;
+            switch (currentWeapon)
+            {
+                case SoldierWeapon.Sword:
+                    return knightUpgrades;
+                default:
+                    return genericUpgrades;
+            }
         }
 
         /// <summary>
@@ -596,9 +607,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return null;
         }
 
-        private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
+        public override int GetMaxAttackers()
+        {
+            return maxAttackers;
+        }
+
+        private static readonly List<Upgrade> genericUpgrades = new List<Upgrade>()
         {
             new BodyArmorUpgrade(), new CombatTrainingUpgrade(), new ExpertCombatTrainingUpgrade(), new ExpertMindTrainingUpgrade(), new ExpertMeleeTrainingUpgrade(), new FullBodyArmorUpgrade(), new LongerKnivesUpgrade(), new MeleeTrainingUpgrade(), new MindTrainingUpgrade(), new SharperKnivesUpgrade()
+        };
+
+        private static readonly List<Upgrade> knightUpgrades = new List<Upgrade>()
+        {
+            new KnightFullSwingUpgrade()
         };
     }
 }

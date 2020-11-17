@@ -81,6 +81,24 @@ MonoBehaviour:
     spriteflipX: 0
     spriteflipY: 0
   occlusionSize: 15
+--- !u!255 &3770207330757799049
+FixedJoint2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4697719151662969519}
+  m_Enabled: 0
+  serializedVersion: 4
+  m_EnableCollision: 0
+  m_ConnectedRigidBody: {fileID: 7742578782498104344}
+  m_BreakForce: Infinity
+  m_BreakTorque: Infinity
+  m_AutoConfigureConnectedAnchor: 0
+  m_Anchor: {x: 0, y: 0}
+  m_ConnectedAnchor: {x: 0.5099993, y: 0.28699988}
+  m_DampingRatio: 0
+  m_Frequency: 0
 --- !u!1 &7742578782498104342
 GameObject:
   m_ObjectHideFlags: 0
@@ -152,7 +170,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 6e0e1bc0a7d817d48a520e6646a79e49, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -317,17 +335,7 @@ MonoBehaviour:
       Entry: 6
       Data: 
     - Name: upgrades
-      Entry: 7
-      Data: 5|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Upgrade,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
+      Entry: 6
       Data: 
     - Name: stressBar
       Entry: 6
@@ -337,7 +345,7 @@ MonoBehaviour:
       Data: 
     - Name: activities
       Entry: 7
-      Data: 6|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Ai.Activities.Activity,
+      Data: 5|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Ai.Activities.Activity,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
@@ -367,10 +375,11 @@ MonoBehaviour:
   isRegistered: 0
   team: 0
   physicalSize: 1
-  hp: 30
-  maxHp: 30
+  hp: 150
+  maxHp: 150
   isAlive: 0
   attackers: []
+  attackersCount: 0
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
@@ -387,10 +396,10 @@ MonoBehaviour:
   isRandomRageMoving: 0
   enemiesSeenCount: 0
   aiMovementBlockedUntil: 0
-  moveSpeed: 1
+  moveSpeed: 0.8
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
-  rotationSpeed: 10
+  rotationSpeed: 7
   currentMovementSpeedMultiplier: 1
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
@@ -400,7 +409,7 @@ MonoBehaviour:
   isCurrentlyMeleeAttacking: 0
   meleeDamage: 10
   meleeDamageRandomAdd: 1
-  meleeAttackDuration: 0.5
+  meleeAttackDuration: 0.75
   attackingDisabled: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
@@ -438,13 +447,8 @@ MonoBehaviour:
   aiUpdateInterval: 0.5
   visibilityRange: 12
   instantRotateTowardsTargetBeforeFiring: 0
-  meleeAnimationCurve:
-    serializedVersion: 2
-    m_Curve: []
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  meleeCriticalHitChance: 750
+  maxAttackers: 10
+  meleeCriticalHitChance: 50
   meleeCriticalDamageMultiplier: 10
   rangedCriticalDamageMultiplier: 10
   aimingMovementSpeedPenalty: 0.8
@@ -944,12 +948,12 @@ PrefabInstance:
     - target: {fileID: 4648695844580219704, guid: 7ab71795f7bfee44e99f1cc4ffff1c12,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.268
+      value: 0.51
       objectReference: {fileID: 0}
     - target: {fileID: 4648695844580219704, guid: 7ab71795f7bfee44e99f1cc4ffff1c12,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.53
+      value: 0.287
       objectReference: {fileID: 0}
     - target: {fileID: 4648695844580219704, guid: 7ab71795f7bfee44e99f1cc4ffff1c12,
         type: 3}
@@ -959,22 +963,22 @@ PrefabInstance:
     - target: {fileID: 4648695844580219704, guid: 7ab71795f7bfee44e99f1cc4ffff1c12,
         type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4648695844580219704, guid: 7ab71795f7bfee44e99f1cc4ffff1c12,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4648695844580219704, guid: 7ab71795f7bfee44e99f1cc4ffff1c12,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.14711888
+      value: -0.64305496
       objectReference: {fileID: 0}
     - target: {fileID: 4648695844580219704, guid: 7ab71795f7bfee44e99f1cc4ffff1c12,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9891189
+      value: 0.7658201
       objectReference: {fileID: 0}
     - target: {fileID: 4648695844580219704, guid: 7ab71795f7bfee44e99f1cc4ffff1c12,
         type: 3}
@@ -994,7 +998,7 @@ PrefabInstance:
     - target: {fileID: 4648695844580219704, guid: 7ab71795f7bfee44e99f1cc4ffff1c12,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: -16.92
+      value: -80.04
       objectReference: {fileID: 0}
     - target: {fileID: 7708208150606087183, guid: 7ab71795f7bfee44e99f1cc4ffff1c12,
         type: 3}
@@ -1150,15 +1154,15 @@ ParticleSystem:
     type: 3}
   m_PrefabInstance: {fileID: 3712731638593160803}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &3712731638593297639 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 400004, guid: 5b3b6337d372a444e82d7da3a83990dd,
-    type: 3}
-  m_PrefabInstance: {fileID: 3712731638593160803}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &3712731638593126599 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 100004, guid: 5b3b6337d372a444e82d7da3a83990dd,
+    type: 3}
+  m_PrefabInstance: {fileID: 3712731638593160803}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &3712731638593297639 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 400004, guid: 5b3b6337d372a444e82d7da3a83990dd,
     type: 3}
   m_PrefabInstance: {fileID: 3712731638593160803}
   m_PrefabAsset: {fileID: 0}

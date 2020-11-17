@@ -14,11 +14,13 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Movement.ZP;
 using Assets._ProjectGama.Scripts.Util;
+using Assets._ProjectGama.Scripts.Util.Animation;
 using Newtonsoft.Json;
 using Pathfinding;
 using Pathfinding.RVO;
 using PathologicalGames;
 using Sirenix.OdinInspector;
+using Spine.Unity;
 using UnityEngine;
 using Random = UnityEngine.Random;
 using Tree = Assets._ProjectGama.Scripts.Mono.Entities.Environment.Tree;
@@ -36,11 +38,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("References")][Tooltip("AI of this entity.")] 
         public BaseAi Ai;
 
-        [HideInInspector]public Animator animator;
+        [HideInInspector]public GamaAnimator animator;
         [HideInInspector]protected ZombiePath2 zombiePath2;
         [HideInInspector]protected Seeker seeker;
         [HideInInspector]protected RVOController rvoController;
-        [HideInInspector]protected new SpriteRenderer renderer;
+        [HideInInspector]public new SpriteRenderer renderer;
         [HideInInspector][PropertyTooltip("Objects spawned when this entity receives damage")] 
         public GameObject[] bloodPrefabs;
 
@@ -130,7 +132,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public float projectileCollideWithDeadBodyAlterMul = 0.8f;
 
         [JsonProperty][FoldoutGroup("Upgrades")][PropertyTooltip("List of upgrades owned by this entity.")] 
-        public List<Upgrade> upgrades = new List<Upgrade>();
+        public Dictionary<Type, Upgrade> upgrades = new Dictionary<Type, Upgrade>();
 
         [JsonProperty][FoldoutGroup("Movement")][PropertyTooltip("BlockedPath is a special object spawned in positions with multiple dead bodies. This is the entityId of the BlockedPath object which contains this dead body. Can be 0.")] 
         public long blockedPathLinkedWithEntityId;
@@ -196,13 +198,34 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             seeker = GetComponent<Seeker>();
             rvoController = GetComponent<RVOController>();
             renderer = GetComponent<SpriteRenderer>();
-            animator = GetComponent<Animator>();
+
+            // setup animator - two possibiliites (unity native spritesheet animation or Spine animation)
+            var unityAnimator = GetComponent<Animator>();
+            if (unityAnimator != null)
+            {
+                animator = new GamaUnityAnimator(unityAnimator);
+            }
+            else
+            {
+                var skeletonAnimator = GetComponent<SkeletonAnimation>();
+
+                if (skeletonAnimator != null)
+                {
+                    animator = new GamaSpineAnimator(skeletonAnimator);
+                }
+            }
+
             zombiePath2 = GetComponent<ZombiePath2>();
             bloodPrefabs = Gamesystem.Instance.bloodPrefabs;
 
             if (seeker != null)
             {
                 seeker.pathCallback += PathFindFinishedCallback;
+            }
+
+            if (upgrades == null)
+            {
+                upgrades = new Dictionary<Type, Upgrade>();
             }
         }
 
@@ -390,7 +413,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 if (isCurrentlyMeleeAttacking)
                 {
-                    animator.speed = 1f;
+                    animator.SetSpeed(1f);
                 }
                 else
                 {
@@ -401,19 +424,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             if (zombiePath2.velocity.sqrMagnitude <= 0.01)
                             {
                                 animator.SetFloat("MovementSpeed", 0);
-                                animator.speed = 0;
+                                animator.SetSpeed(0);
                             }
                             else
                             {
                                 animator.SetFloat("MovementSpeed", GetMoveSpeed());
-                                animator.speed = Mathf.Max(0.6f, zombiePath2.velocity.magnitude);
+                                animator.SetSpeed(Mathf.Max(0.6f, zombiePath2.velocity.magnitude));
                             }
                         }
                     }
                     else
                     {
                         animator.SetFloat("MovementSpeed", 0);
-                        animator.speed = 1;
+                        animator.SetSpeed(1);
                     }
                 }
             }
@@ -576,8 +599,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.OnDie(killer);
 
-            GetComponent<SpriteRenderer>().material = Gamesystem.Instance.deadMaterial;
-            defaultMaterial = GetComponent<SpriteRenderer>().material;
+            if (renderer != null)
+            {
+                renderer.material = Gamesystem.Instance.deadMaterial;
+                defaultMaterial = renderer.material;
+            }
 
             if (rvoController != null)
             {
@@ -592,7 +618,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (animator != null)
             {
-                Destroy(animator);
+                animator.Destroy();
             }
 
             PathUnclaim();
@@ -657,14 +683,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 combat.BeginMeleeAttack(target);
 
-                isCurrentlyMeleeAttacking = true;
-
                 if (combat.HasMeleeAttackAnimation())
                 {
                     animator?.SetTrigger("MeleeAttack");
                 }
-                Invoke("ResetMeleeAttack", meleeAttackDuration);
+
+                if (!combat.CombatHandlesMeleeAttackState())
+                {
+                    SetIsCurrentlyMeleeAttacking();
+                    Invoke("ResetMeleeAttack", meleeAttackDuration);
+                }
             }
+        }
+
+        public void SetIsCurrentlyMeleeAttacking()
+        {
+            isCurrentlyMeleeAttacking = true;
         }
 
         public void ResetMeleeAttack()
@@ -879,7 +913,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     MeleeAttackAnimationHit();
                     break;
                 case (int) AnimationEvents.AttackFinished:
-                    isCurrentlyMeleeAttacking = false;
+
+                    if (!combat.CombatHandlesMeleeAttackState())
+                    {
+                        ResetMeleeAttack();
+                    }
+
                     animator.ResetTrigger("MeleeAttack");
                     break;
             }
@@ -914,6 +953,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (this.attackTarget != null)
             {
                 this.attackTarget.attackers.Remove(this);
+                this.attackTarget.attackersCount = this.attackTarget.attackers.Count;
             }
 
             this.attackTarget = target;
@@ -926,6 +966,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (this.attackTarget != null)
             {
                 this.attackTarget.attackers.Add(this);
+                this.attackTarget.attackersCount = this.attackTarget.attackers.Count;
             }
         }
 
@@ -1088,7 +1129,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 Gamesystem.Instance.Status.Pay(cost.ammount, false, cost.resource);
             }
 
-            upgrades.Add(upgrade.Clone());
+            upgrades.Add(upgrade.GetType(), upgrade.Clone());
             upgrade.Apply(this);
 
             return true;

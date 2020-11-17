@@ -17,7 +17,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
     [JsonObject(MemberSerialization.OptIn)]
     public class SpearmanCombat : CharacterCombat
     {
-        private float meleeAttackStart;
+        private float meleeAttackTime;
         private float meleeAttackEnd;
 
         private HashSet<Entity> meleeHitEntities;
@@ -25,6 +25,50 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         public SpearmanCombat(Soldier soldier) : base(soldier)
         {
 
+        }
+
+        public override void Start()
+        {
+            base.Start();
+
+            character.StartCoroutine(RandomSpearMovement());
+        }
+
+        private IEnumerator RandomSpearMovement()
+        {
+            var soldier = (Soldier) character;
+            var weapon = soldier.weapon;
+
+            var weaponRotation = soldier.weapon.transform.localRotation;
+
+            var minRotation = Quaternion.Euler(new Vector3(0, 0, -5)) * weaponRotation;
+            var maxRotation = Quaternion.Euler(new Vector3(0, 0, 5)) * weaponRotation;
+
+            float status = .5f;
+            bool adding = true;
+            const float speedShake = 2;
+
+            while (character.isAlive)
+            {
+                if (!character.isCurrentlyMeleeAttacking)
+                {
+                    if (adding)
+                    {
+                        status += Time.deltaTime * speedShake;
+                        if (status >= 1) adding = false;
+                    }
+                    else
+                    {
+                        status -= Time.deltaTime * speedShake;
+                        if (status <= 0) adding = true;
+                    }
+
+                    weapon.transform.localRotation = Quaternion.Lerp(minRotation, maxRotation, status);
+
+                }
+
+                yield return null;
+            }
         }
 
         public override void BeginMeleeAttack(GameObject target)
@@ -39,26 +83,30 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             var soldier = (Soldier) character;
             var weapon = soldier.weapon;
 
-            meleeAttackStart = 0;
+            soldier.SetIsCurrentlyMeleeAttacking();
+
+            meleeAttackTime = 0;
             meleeAttackEnd = soldier.meleeAttackDuration;
             meleeHitEntities = new HashSet<Entity>();
 
             var origPosition = new Vector3(weapon.transform.localPosition.x, weapon.transform.localPosition.y, weapon.transform.localPosition.z);
 
-            while (meleeAttackStart < meleeAttackEnd)
+            while (meleeAttackTime < meleeAttackEnd)
             {
                 var weaponHeading = Utils.GetLocalHeading(weapon.transform);
 
-                var value = soldier.meleeAnimationCurve.Evaluate(meleeAttackStart) - 1;
+                var value = Gamesystem.Instance.combatSettings.spearmanAnimation.Evaluate(meleeAttackTime);
 
-                meleeAttackStart += Time.deltaTime;
+                meleeAttackTime += Time.fixedDeltaTime;
 
                 weapon.transform.localPosition = origPosition + (weaponHeading * value);
 
-                yield return null;
+                yield return new WaitForFixedUpdate();
             }
 
             weapon.transform.localPosition = origPosition;
+
+            soldier.ResetMeleeAttack();
         }
 
         public override void OnNotifiedTriggerEnter2D(NotifyParentAboutCollisions notifyParentAboutCollisions, Collider2D collision)
@@ -86,6 +134,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         }
 
         public override bool HasMeleeAttack()
+        {
+            return true;
+        }
+
+        public override bool CombatHandlesMeleeAttackState()
         {
             return true;
         }

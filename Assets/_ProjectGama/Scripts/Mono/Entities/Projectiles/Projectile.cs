@@ -386,7 +386,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 
         public override Entity GetRepresentingEntity()
         {
-            return owner;
+            return owner ?? this;
         }
 
         public override void RegisterObject(GameObject prefab)

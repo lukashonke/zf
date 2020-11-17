@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 fileFormatVersion: 2
 guid: 31519a6e3609d2c4790c7a147608a43d
 PrefabImporter:
@@ -5,3 +6,13 @@ PrefabImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+||||||| c548bd3b
+=======
+fileFormatVersion: 2
+guid: 58e978ffe66feac4eb0f7248f8c6c42c
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+>>>>>>> a48410205696751d24259776ad5def392cf8067c

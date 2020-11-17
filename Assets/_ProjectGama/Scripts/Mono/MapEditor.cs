@@ -1086,7 +1086,10 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     if (o.Key == null) continue;
                     var sr = o.Key.GetComponentInChildren<SpriteRenderer>();
-                    sr.color = o.Value;
+                    if (sr != null)
+                    {
+                        sr.color = o.Value;
+                    }
                 }
 
                 marked.Clear();
@@ -1126,20 +1129,23 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private void SetPlaceholderPossibleToBuild(GameObject o, bool v)
         {
-            if (!savedMaterials.ContainsKey(o))
-            {
-                savedMaterials.Add(o, o.GetComponentInChildren<SpriteRenderer>().material);
-            }
-
             var renderer = o.GetComponentInChildren<SpriteRenderer>();
 
-            if (!v)
+            if (renderer != null)
             {
-                renderer.material = Gamesystem.Instance.unbuildableMaterial;
-            }
-            else
-            {
-                renderer.material = savedMaterials[o];
+                if (!savedMaterials.ContainsKey(o))
+                {
+                    savedMaterials.Add(o, renderer.material);
+                }
+
+                if (!v)
+                {
+                    renderer.material = Gamesystem.Instance.unbuildableMaterial;
+                }
+                else
+                {
+                    renderer.material = savedMaterials[o];
+                }
             }
         }
 

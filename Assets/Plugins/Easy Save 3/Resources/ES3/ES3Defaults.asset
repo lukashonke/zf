@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   settings:
     _location: 0
-    path: SaveFile2.es3
+    path: SaveFile.es3
     encryptionType: 0
     compressionType: 0
     encryptionPassword: password
@@ -22,27 +22,31 @@ MonoBehaviour:
     format: 0
     prettyPrint: 1
     bufferSize: 2048
-    saveChildren: 0
+    saveChildren: 1
     typeChecking: 1
     safeReflection: 1
     memberReferenceMode: 0
     referenceMode: 2
     serializationDepthLimit: 32
     assemblyNames:
+    - spine-unity
     - Assembly-CSharp-firstpass
     - Assembly-CSharp
     - AstarPathfindingProject
+    - MoreMountains.Feedbacks
     - Sirenix.OdinInspector.CompatibilityLayer
+    - spine-unity-editor
     - AstarPathfindingProjectEditor
     - Sirenix.OdinInspector.CompatibilityLayer.Editor
     - AH_AssemblyDefinition
     - PsdPlugin
     - PackageToolsEditor
     - Heureka_GlobalAssemblyDefinition
+    - MoreMountains.Feedbacks.Editor
     - Sirenix.OdinInspector.Modules.UnityMathematics
-    showAdvancedSettings: 1
+    showAdvancedSettings: 0
   addMgrToSceneAutomatically: 0
-  autoUpdateReferences: 0
+  autoUpdateReferences: 1
   logDebugInfo: 0
   logWarnings: 1
   logErrors: 1

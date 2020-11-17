@@ -312,18 +312,11 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-    - Name: upgrades
-      Entry: 7
-      Data: 5|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Upgrade,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
+    - Name: combat
+      Entry: 6
       Data: 
-    - Name: 
-      Entry: 8
+    - Name: upgrades
+      Entry: 6
       Data: 
     - Name: stressBar
       Entry: 6
@@ -333,7 +326,7 @@ MonoBehaviour:
       Data: 
     - Name: activities
       Entry: 7
-      Data: 6|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Ai.Activities.Activity,
+      Data: 5|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Ai.Activities.Activity,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
@@ -367,9 +360,11 @@ MonoBehaviour:
   maxHp: 30
   isAlive: 0
   attackers: []
+  attackersCount: 0
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
+  animator: {fileID: 0}
   bloodPrefabs: []
   level: 1
   attackTarget: {fileID: 0}
@@ -393,7 +388,7 @@ MonoBehaviour:
   primaryAttackDistance: 10
   meleeDistance: 0.75
   isCurrentlyMeleeAttacking: 0
-  meleeDamage: 10
+  meleeDamage: 20
   meleeDamageRandomAdd: 1
   meleeAttackDuration: 0.5
   attackingDisabled: 0
@@ -401,6 +396,7 @@ MonoBehaviour:
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
   blockedPathLinkedWithEntityId: 0
+  stopAutoRotation: 0
   isRooted: 0
   rootedBy: {fileID: 0}
   rootedById: 0
@@ -413,6 +409,10 @@ MonoBehaviour:
   mentalStatus: 0
   panicChancePerSingleZombie: 10
   fastRetreatChance: 100
+  retreatDistance: 3
+  fastRetreatDistance: 1.5
+  panicDuration: 10
+  fastRetreatDuration: 3
   interractionDistance: 0.5
   meleeAttackInterval: 5
   dailyWage: 2000
@@ -423,11 +423,12 @@ MonoBehaviour:
   muzzle: {fileID: 3712731638593126599}
   shootEffect: {fileID: 3712731638608501159}
   projectile: {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
+  weapon: {fileID: 0}
   aggressionReduceInterval: 3
   aiUpdateInterval: 0.5
   visibilityRange: 12
   instantRotateTowardsTargetBeforeFiring: 0
-  hasMeleeAttack: 0
+  maxAttackers: 10
   meleeCriticalHitChance: 750
   meleeCriticalDamageMultiplier: 10
   rangedCriticalDamageMultiplier: 10
@@ -543,6 +544,7 @@ MonoBehaviour:
   distanceToSwapFullAuto: -1
   canFullAutoFire: 0
   canBurstFire: 0
+  isAiming: 0
 --- !u!114 &7742578782498104350
 MonoBehaviour:
   m_ObjectHideFlags: 0

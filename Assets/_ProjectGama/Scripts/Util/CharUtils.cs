@@ -46,14 +46,14 @@ namespace Assets._ProjectGama.Scripts.Util
                 if (cond != null)
                 {
                     // nema jeden upgrade ktery uz musi mit - pred tim novym upgradem
-                    if (cond.Any(cu => character.upgrades.All(u => u.GetType() != cu)))
+                    if (cond.Any(cu => character.upgrades.All(u => u.Key != cu)))
                     {
                         canAdd = false;
                     }
                 }
 
                 // uz ma tenhle upgrade
-                if (character.upgrades.Any(u => u.GetType() == upgrade.GetType()))
+                if (character.upgrades.Any(u => u.Key == upgrade.GetType()))
                 {
                     canAdd = false;
                 }
