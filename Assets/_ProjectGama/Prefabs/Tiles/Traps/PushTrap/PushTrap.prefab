@@ -362,6 +362,9 @@ MonoBehaviour:
     - Name: Ai
       Entry: 6
       Data: 
+    - Name: animator
+      Entry: 6
+      Data: 
     - Name: AggressionPoints
       Entry: 7
       Data: 0|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
@@ -427,18 +430,11 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-    - Name: upgrades
-      Entry: 7
-      Data: 5|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Upgrade,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
+    - Name: combat
+      Entry: 6
       Data: 
-    - Name: 
-      Entry: 8
+    - Name: upgrades
+      Entry: 6
       Data: 
     - Name: reloadBar
       Entry: 6
@@ -460,9 +456,11 @@ MonoBehaviour:
   maxHp: 10
   isAlive: 0
   attackers: []
+  attackersCount: 0
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
+  renderer: {fileID: 0}
   bloodPrefabs: []
   level: 1
   attackTarget: {fileID: 0}
@@ -494,9 +492,14 @@ MonoBehaviour:
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
   blockedPathLinkedWithEntityId: 0
+  stopAutoRotation: 0
   isRooted: 0
   rootedBy: {fileID: 0}
   rootedById: 0
+  isBleeding: 0
+  bleedDamage: 1
+  bleedInterval: 2
+  myTrap: {fileID: 0}
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1
   trapTrigger: {fileID: 0}
@@ -506,7 +509,7 @@ MonoBehaviour:
   triggeredBy: []
   maxTriggerDistanceFromTrap: 10
   isReloading: 0
-  canBeActivatedByFriendly: 1
+  canBeActivatedByFriendly: 0
   handle: {fileID: 0}
   fired: 0
   shootDuration: 0.5

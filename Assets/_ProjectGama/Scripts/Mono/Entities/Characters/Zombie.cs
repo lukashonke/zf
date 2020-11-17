@@ -252,7 +252,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.SetCarriedBy(entity);
 
-            if(this.myTrap is WallSpikesTrap wallSpikesTrap)
+            if(this.attachedToTrap is WallSpikesTrap wallSpikesTrap)
             {
                 wallSpikesTrap.RemoveSpikedEnemy(this);
             }          

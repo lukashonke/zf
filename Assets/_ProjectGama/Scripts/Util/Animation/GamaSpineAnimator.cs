@@ -9,6 +9,10 @@ using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Util.Animation
 {
+    /// <summary>
+    /// Uses Spine animator
+    /// http://esotericsoftware.com/
+    /// </summary>
     public class GamaSpineAnimator : GamaAnimator
     {
         private readonly SkeletonAnimation animation;

@@ -149,10 +149,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [JsonProperty][PropertyTooltip("If true, this entity is bleeding and taking damage from it.")]
         public bool isBleeding = false;
+
+        [JsonProperty][PropertyTooltip("Amount of damage received every 'bleedInterval'")]
         public int bleedDamage = 1;
+
+        [JsonProperty][PropertyTooltip("How often is bleed damage received.")]
         public float bleedInterval = 2f;
 
-        public Entity myTrap;
+        public Entity attachedToTrap;
 
         [FoldoutGroup("Combat")][ReadOnly][PropertyTooltip("Time when next collision damage can occur.")]
         public float nextCollisionDamageTime;
@@ -1453,8 +1457,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     this.rb.velocity = Vector2.zero;
                 }
+
                 DisableMovement();
-                myTrap = affector;
+                attachedToTrap = affector;
             }
             else
             {

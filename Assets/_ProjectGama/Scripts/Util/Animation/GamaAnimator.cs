@@ -6,6 +6,10 @@ using System.Threading.Tasks;
 
 namespace Assets._ProjectGama.Scripts.Util.Animation
 {
+    /// <summary>
+    /// Wrapper for animation controller
+    /// Some objects use different animation engines and this controls them in a unified way
+    /// </summary>
     public abstract class GamaAnimator
     {
         public abstract void SetTrigger(string name);
