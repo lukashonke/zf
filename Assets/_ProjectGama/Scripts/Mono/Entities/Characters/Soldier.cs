@@ -87,7 +87,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")] [BoxGroup("Combat/Ranged")][PropertyTooltip("How many rounds are currently in magazine.")]
         public int magazineAmmo = 10;
         [JsonProperty][FoldoutGroup("Combat")] [BoxGroup("Combat/Ranged")][PropertyTooltip("Ammo type consumed by this soldier when shooting.")]
-        public GameResource ammoType = GameResource.PistolAmmo;
+        public GameResource ammoType = GameResource.StoneBullet;
         
         [FoldoutGroup("Combat")][HideInInspector][PropertyTooltip("If true, the soldier is currently reloading and cannot fire.")]
         public bool isReloading = false;

@@ -393,7 +393,7 @@ MonoBehaviour:
   reloadDuration: 5
   magazineCapacity: 10
   magazineAmmo: 10
-  ammoType: 4
+  ammoType: 5
   isReloading: 0
   shootDamage: 10
   maxShootDistance: 10

@@ -14,5 +14,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Storages
         public int priceFor1;
 
         public int slotTaken = 100;
+
+        public int buyFirstButtonAmount = 10;
+        public int buySecondButtonAmount = 100;
     }
 }

@@ -528,12 +528,10 @@ namespace Assets._ProjectGama.Scripts.Util
                     return Gamesystem.Instance.resourceStoneIcon;
                 case GameResource.Arrow:
                     return Gamesystem.Instance.resourceArrowsIcon;
-                case GameResource.PistolAmmo:
+                case GameResource.StoneBullet:
                     return Gamesystem.Instance.resourceAmmoIcon;
-                case GameResource.RifleAmmo:
+                case GameResource.AdvancedBullet:
                     return Gamesystem.Instance.resourceAmmoIcon;
-                case GameResource.ShotgunAmmo:
-                    return Gamesystem.Instance.resourceShotgunAmmoIcon;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(resource), resource, null);
             }
@@ -554,12 +552,10 @@ namespace Assets._ProjectGama.Scripts.Util
                     return "Stone";
                 case GameResource.Arrow:
                     return "Arrows";
-                case GameResource.PistolAmmo:
-                    return "Pistol Ammo";
-                case GameResource.RifleAmmo:
-                    return "Rifle Ammo";
-                case GameResource.ShotgunAmmo:
-                    return "Shotgun Ammo";
+                case GameResource.StoneBullet:
+                    return "Stone Bullet";
+                case GameResource.AdvancedBullet:
+                    return "-advanced- Bullet";
                 default:
                     throw new ArgumentOutOfRangeException(nameof(resource), resource, null);
             }

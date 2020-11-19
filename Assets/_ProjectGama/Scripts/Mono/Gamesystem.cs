@@ -41,6 +41,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public CombatSettings combatSettings;
         [Required]
         public LevelSettings levelSettings;
+        [Required]
+        public TradeSettings tradeSettings;
 
         [Required] [FoldoutGroup("Icons")]public Sprite genericIcon;
 
@@ -155,6 +157,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("References")]public DayNightManager DayNightManager;
         [FoldoutGroup("References")]public HoverSelectorManager HoverSelectorManager;
         [FoldoutGroup("References")]public GameobjectHolder GameobjectHolder;
+        [FoldoutGroup("References")] public LightingManager2D LightingManager;
         //[FoldoutGroup("References")]public MMFeedback MMFeedback;
 
         [FoldoutGroup("References")]public Grid Grid;
@@ -194,6 +197,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             DayNightManager = GameObject.Find("DayNightManager").GetComponent<DayNightManager>();
             HoverSelectorManager = GameObject.Find("HoverSelectorManager").GetComponent<HoverSelectorManager>();
             GameobjectHolder = GameObject.Find("GameobjectHolder").GetComponent<GameobjectHolder>();
+            LightingManager = GameObject.Find("Lighting Manager 2D").GetComponent<LightingManager2D>();
 
             Grid = GameObject.Find("Grid").GetComponent<Grid>();
             StructuresTilemap = GameObject.Find("Structures").GetComponent<Tilemap>();
@@ -543,6 +547,10 @@ namespace Assets._ProjectGama.Scripts.Mono
                     break;
                 case 6:
                     Gamesystem.Instance.Status.AddResource(10000, GameResource.Money, true);
+
+                    break;
+                case 7:
+                    Gamesystem.Instance.LightingManager.GetComponent<LightingManager2D>().enabled = !Gamesystem.Instance.LightingManager.GetComponent<LightingManager2D>().enabled;
 
                     break;
             }

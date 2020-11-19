@@ -10,8 +10,7 @@
 
         // ammo
         Arrow,
-        PistolAmmo,
-        RifleAmmo,
-        ShotgunAmmo
+        StoneBullet,
+        AdvancedBullet
     }
 }

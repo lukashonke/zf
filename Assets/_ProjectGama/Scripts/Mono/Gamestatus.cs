@@ -6,8 +6,10 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Mono.Storages;
+using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
 using Michsky.UI.ModernUIPack;
+using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -68,14 +70,11 @@ namespace Assets._ProjectGama.Scripts.Mono
             resourceMetadata[GameResource.Arrow].priceFor1 = 1;
             resourceMetadata[GameResource.Arrow].slotTaken = 1;
 
-            resourceMetadata[GameResource.PistolAmmo].priceFor1 = 2;
-            resourceMetadata[GameResource.PistolAmmo].slotTaken = 1;
+            resourceMetadata[GameResource.StoneBullet].priceFor1 = 2;
+            resourceMetadata[GameResource.StoneBullet].slotTaken = 1;
 
-            resourceMetadata[GameResource.RifleAmmo].priceFor1 = 4;
-            resourceMetadata[GameResource.RifleAmmo].slotTaken = 1;
-
-            resourceMetadata[GameResource.ShotgunAmmo].priceFor1 = 3;
-            resourceMetadata[GameResource.ShotgunAmmo].slotTaken = 1;
+            resourceMetadata[GameResource.AdvancedBullet].priceFor1 = 4;
+            resourceMetadata[GameResource.AdvancedBullet].slotTaken = 1;
 
             foreach (ZombieClass zombieType in Enum.GetValues(typeof(ZombieClass)))
             {
@@ -240,6 +239,12 @@ namespace Assets._ProjectGama.Scripts.Mono
                         }
                     }
                 }
+            }
+
+            foreach (var resource in Gamesystem.Instance.tradeSettings.resources)
+            {
+                resourceMetadata[resource.resource].buyFirstButtonAmount = resource.boughtAmountFirstButton;
+                resourceMetadata[resource.resource].buySecondButtonAmount = resource.boughtAmountSecondButton;
             }
         }
 
@@ -531,13 +536,30 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             foreach (var kp in resources)
             {
+                TradeItem tradeSettings = Gamesystem.Instance.tradeSettings.resources.FirstOrDefault(t => t.resource == kp.Key);
+
+                bool enableTrade = true;
+
+                if (tradeSettings != null)
+                {
+                    if (!tradeSettings.visibleInResourcesOverview)
+                    {
+                        resourceObjects[kp.Key].gameObject.SetActive(false);
+                        continue;
+                    }
+                    else if (!tradeSettings.canBeBoughtForMoney)
+                    {
+                        enableTrade = false;
+                    }
+                }
+
                 foreach (Transform child in resourceObjects[kp.Key].transform)
                 {
                     if (child.gameObject.name == "Value")
                     {
                         if (kp.Key == GameResource.Money)
                         {
-                            child.gameObject.GetComponent<TextMeshProUGUI>().text = kp.Value.ToString() + $"$";
+                            child.gameObject.GetComponent<TextMeshProUGUI>().text = kp.Value.ToString() + $"";
                         }
                         else
                         {
@@ -547,6 +569,25 @@ namespace Assets._ProjectGama.Scripts.Mono
                     else if (updateRatios && child.gameObject.name == "Ratio")
                     {
                         child.gameObject.GetComponent<TextMeshProUGUI>().text = $"buy 10 for {(resourceMetadata[kp.Key].priceFor1*10)}";
+                    }
+
+                    if (tradeSettings != null && child.gameObject.name == "Buy10")
+                    {
+                        child.gameObject.GetComponentInChildren<TextMeshProUGUI>().text = "+" + tradeSettings.boughtAmountFirstButton;
+                    }
+
+                    if (tradeSettings != null && child.gameObject.name == "Buy100")
+                    {
+                        child.gameObject.GetComponentInChildren<TextMeshProUGUI>().text = "+" + tradeSettings.boughtAmountSecondButton;
+                    }
+
+                    if (!enableTrade)
+                    {
+                        if (child.gameObject.name == "Ratio" || child.gameObject.name == "Buy10" ||
+                            child.gameObject.name == "Buy100" || child.gameObject.name == "AutobuyToggle")
+                        {
+                            child.gameObject.SetActive(false);
+                        }
                     }
                 }
             }
@@ -586,19 +627,18 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             Enum.TryParse(resource, out GameResource val);
 
-            BuyResourceForMoney(10, val);
+            BuyResourceForMoney(resourceMetadata[val].buyFirstButtonAmount, val);
         }
 
         public void Buy100ResourceForMoney(string resource)
         {
             Enum.TryParse(resource, out GameResource val);
 
-            BuyResourceForMoney(100, val);
+            BuyResourceForMoney(resourceMetadata[val].buySecondButtonAmount, val);
         }
 
-        public void OnPistolAmmoAutobuy(bool b) => OnAutobuy(b, GameResource.PistolAmmo);
-        public void OnRifleAmmoAutobuy(bool b) => OnAutobuy(b, GameResource.RifleAmmo);
-        public void OnShotgunAmmoAutobuy(bool b) => OnAutobuy(b, GameResource.ShotgunAmmo);
+        public void OnPistolAmmoAutobuy(bool b) => OnAutobuy(b, GameResource.StoneBullet);
+        public void OnRifleAmmoAutobuy(bool b) => OnAutobuy(b, GameResource.AdvancedBullet);
         public void OnArrowAutobuy(bool b) => OnAutobuy(b, GameResource.Arrow);
 
         private void OnAutobuy(bool b, GameResource resource)

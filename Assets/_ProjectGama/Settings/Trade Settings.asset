@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51251da7e4470f34797f8f882d8a8368, type: 3}
+  m_Name: Trade Settings
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  resources:
+  - resource: 0
+    visibleInResourcesOverview: 1
+    boughtAmountFirstButton: 10
+    boughtAmountSecondButton: 100
+    canBeBoughtForMoney: 0
+    priceFor1WhenBoughtForMoney: 10
+  - resource: 1
+    visibleInResourcesOverview: 1
+    boughtAmountFirstButton: 10
+    boughtAmountSecondButton: 100
+    canBeBoughtForMoney: 1
+    priceFor1WhenBoughtForMoney: 10
+  - resource: 2
+    visibleInResourcesOverview: 1
+    boughtAmountFirstButton: 10
+    boughtAmountSecondButton: 100
+    canBeBoughtForMoney: 1
+    priceFor1WhenBoughtForMoney: 10
+  - resource: 3
+    visibleInResourcesOverview: 1
+    boughtAmountFirstButton: 1
+    boughtAmountSecondButton: 10
+    canBeBoughtForMoney: 1
+    priceFor1WhenBoughtForMoney: 10
+  - resource: 4
+    visibleInResourcesOverview: 1
+    boughtAmountFirstButton: 1
+    boughtAmountSecondButton: 10
+    canBeBoughtForMoney: 0
+    priceFor1WhenBoughtForMoney: 10
+  - resource: 5
+    visibleInResourcesOverview: 0
+    boughtAmountFirstButton: 10
+    boughtAmountSecondButton: 100
+    canBeBoughtForMoney: 0
+    priceFor1WhenBoughtForMoney: 10
