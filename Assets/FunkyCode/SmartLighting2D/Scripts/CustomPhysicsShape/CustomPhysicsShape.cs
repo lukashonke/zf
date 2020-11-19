@@ -18,7 +18,7 @@ public class CustomPhysicsShape {
     private void Generate() {
         polygons = new List<Polygon2D>();
 
-		#if UNITY_2018_1_OR_NEWER
+		#if UNITY_2017_4_OR_NEWER
 
 			int count = sprite.GetPhysicsShapeCount();
 
@@ -35,10 +35,10 @@ public class CustomPhysicsShape {
 					newPolygon.AddPoint(points[id]);
 				}
 
+				newPolygon.Normalize();
+
 				polygons.Add(newPolygon);
 			}
-
-			LightingDebug.totalCustomPhysicsShapes++;
 		#endif
 	}
 
@@ -54,7 +54,6 @@ public class CustomPhysicsShape {
 		if (shapeMeshObject == null) {
 			if (polygons.Count > 0) {
 				shapeMeshObject = new MeshObject(polygons[0].CreateMesh(Vector2.zero, Vector2.zero));	
-				LightingDebug.totalObjectMaskMeshGenerations ++;
 			}
 		}
 		return(shapeMeshObject);

@@ -13,9 +13,8 @@ GameObject:
   - component: {fileID: 6713588047526161907}
   - component: {fileID: -1375155412444295016}
   - component: {fileID: 8332407236808499273}
-  - component: {fileID: 7525363792157459861}
-  - component: {fileID: -2959202583024365290}
   - component: {fileID: 6994607526631511258}
+  - component: {fileID: -5885311673520563932}
   m_Layer: 8
   m_Name: WoodenWall
   m_TagString: Untagged
@@ -194,44 +193,6 @@ MonoBehaviour:
   curHealth: 0
   displayThresholdPercent: 0.5
   forceDraw: 0
---- !u!114 &7525363792157459861
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3494488319911573077}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1a95337dad358f4fbeafc6742a068bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  shape:
-    maskType: 1
-    colliderType: 1
-    height: 0.5
-    transform: {fileID: 5456922204216517019}
-  movement:
-    moved: 0
---- !u!114 &-2959202583024365290
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3494488319911573077}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d49409fd39a1d5647b5d964a9747d4b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  lightingMaskLayer: 0
-  lightingCollisionLayer: 0
-  maskMode: 0
-  shape:
-    colliderType: 1
-    maskType: 0
-    gameObject: {fileID: 3494488319911573077}
 --- !u!114 &6994607526631511258
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -245,7 +206,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 1
-  uniqueID: 4298603979285273231
+  uniqueID: 1299582166894315258
   points: []
   convex: 1
   minBoundsHeight: 1
@@ -262,6 +223,38 @@ MonoBehaviour:
   legacyMode: 0
   serializedVersion: 1
   legacyUseWorldSpace: 0
+--- !u!114 &-5885311673520563932
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3494488319911573077}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a4ab6ba76a19a947b8fd15e8cf78623, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shadowLayer: 0
+  maskLayer: 0
+  shadowType: 1
+  maskType: 1
+  shadowDistance: 0.33
+  mainShape:
+    shadowType: 1
+    maskType: 1
+    transform: {fileID: 5456922204216517019}
+    height: 0.33
+  shapes:
+  - shadowType: 1
+    maskType: 1
+    transform: {fileID: 5456922204216517019}
+    height: 0.33
+  normalMapMode:
+    textureType: 0
+    texture: {fileID: 0}
+    sprite: {fileID: 0}
+  applyToChildren: 0
 --- !u!1001 &6103917477301493910
 PrefabInstance:
   m_ObjectHideFlags: 0

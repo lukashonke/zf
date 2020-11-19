@@ -36,11 +36,13 @@ public class Mesh2D : MonoBehaviour {
 		}
 	}
 
-	void Start () {
+	void OnEnable() {
 		Initialize();
+		
 	}
 
 	void Update() {
+		
 		if (meshRenderer != null && material != meshRenderer.sharedMaterial) {
 			meshRenderer.sharedMaterial = material;
 		}

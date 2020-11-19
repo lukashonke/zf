@@ -187,7 +187,6 @@ GameObject:
   - component: {fileID: 2463665281477452280}
   - component: {fileID: 3792355870377225616}
   - component: {fileID: 387349288430342395}
-  - component: {fileID: 6169633328320251531}
   - component: {fileID: 2025508267279614002}
   - component: {fileID: 9177327007943868469}
   - component: {fileID: 5012759372185273294}
@@ -294,25 +293,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &6169633328320251531
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6482010053053118006}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d49409fd39a1d5647b5d964a9747d4b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  lightingMaskLayer: 0
-  lightingCollisionLayer: 0
-  maskMode: 0
-  shape:
-    colliderType: 1
-    maskType: 0
-    gameObject: {fileID: 6482010053053118006}
 --- !u!114 &2025508267279614002
 MonoBehaviour:
   m_ObjectHideFlags: 0

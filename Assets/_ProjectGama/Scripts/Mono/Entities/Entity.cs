@@ -681,27 +681,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         }
 
         /// <summary>
-        /// called when Night starts
-        /// </summary>
-        public virtual void OnNight()
-        {
-            if(GetComponent<LightingCollider2D>() != null)
-                GetComponent<LightingCollider2D>().enabled = true;
-
-            if(GetComponent<DayLightingCollider2D>())
-                GetComponent<DayLightingCollider2D>().enabled = false;
-        }
-
-        /// <summary>
         /// called when day starts
         /// </summary>
         public virtual void OnDay()
         {
-            if(GetComponent<LightingCollider2D>() != null)
-                GetComponent<LightingCollider2D>().enabled = false;
+            if (GetComponent<LightCollider2D>() != null)
+                GetComponent<LightCollider2D>().enabled = false;
 
-            if(GetComponent<DayLightingCollider2D>())
-                GetComponent<DayLightingCollider2D>().enabled = true;
+            if (GetComponent<DayLightCollider2D>())
+                GetComponent<DayLightCollider2D>().enabled = true;
+        }
+
+        /// <summary>
+        /// called when Night starts
+        /// </summary>
+        public virtual void OnNight()
+        {
+            if(GetComponent<LightCollider2D>() != null)
+                GetComponent<LightCollider2D>().enabled = true;
+
+            if(GetComponent<DayLightCollider2D>())
+                GetComponent<DayLightCollider2D>().enabled = false;
         }
 
         /// <summary>

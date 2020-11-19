@@ -35,40 +35,43 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public IScenario currentScenario;
 
+        [Required]
         public BuildingSettings buildingSettings;
+        [Required]
         public CombatSettings combatSettings;
+        [Required]
         public LevelSettings levelSettings;
 
-        [FoldoutGroup("Icons")]public Sprite genericIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite genericIcon;
 
-        [FoldoutGroup("Icons")]public Sprite rotateLeftIcon;
-        [FoldoutGroup("Icons")]public Sprite rotateRightIcon;
-        [FoldoutGroup("Icons")]public Sprite killIcon;
-        [FoldoutGroup("Icons")]public Sprite deleteIcon;
-        [FoldoutGroup("Icons")]public Sprite openIcon;
-        [FoldoutGroup("Icons")]public Sprite closeIcon;
-        [FoldoutGroup("Icons")]public Sprite autoOpenIcon;
-        [FoldoutGroup("Icons")]public Sprite changeTriggerIcon;
-        [FoldoutGroup("Icons")]public Sprite enableDisableIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite rotateLeftIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite rotateRightIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite killIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite deleteIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite openIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite closeIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite autoOpenIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite changeTriggerIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite enableDisableIcon;
 
-        [FoldoutGroup("Icons")]public Sprite resourceMoneyIcon;
-        [FoldoutGroup("Icons")]public Sprite resourceWoodIcon;
-        [FoldoutGroup("Icons")]public Sprite resourceStoneIcon;
-        [FoldoutGroup("Icons")]public Sprite resourceArrowsIcon;
-        [FoldoutGroup("Icons")]public Sprite resourceAmmoIcon;
-        [FoldoutGroup("Icons")]public Sprite resourceShotgunAmmoIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite resourceMoneyIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite resourceWoodIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite resourceStoneIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite resourceArrowsIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite resourceAmmoIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite resourceShotgunAmmoIcon;
 
-        [FoldoutGroup("Icons")]public Sprite orderAiFireIcon;
-        [FoldoutGroup("Icons")]public Sprite orderAutoFireIcon;
-        [FoldoutGroup("Icons")]public Sprite orderBurstFireIcon;
-        [FoldoutGroup("Icons")]public Sprite orderContinueWorkIcon;
-        [FoldoutGroup("Icons")]public Sprite orderStopIcon;
-        [FoldoutGroup("Icons")]public Sprite orderGuardIcon;
-        [FoldoutGroup("Icons")]public Sprite orderHoldFireIcon;
-        [FoldoutGroup("Icons")]public Sprite orderPauseWorkIcon;
-        [FoldoutGroup("Icons")]public Sprite orderResumeFireIcon;
-        [FoldoutGroup("Icons")]public Sprite orderSingleFireIcon;
-        [FoldoutGroup("Icons")]public Sprite orderStopGuardIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite orderAiFireIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite orderAutoFireIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite orderBurstFireIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite orderContinueWorkIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite orderStopIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite orderGuardIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite orderHoldFireIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite orderPauseWorkIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite orderResumeFireIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite orderSingleFireIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite orderStopGuardIcon;
 
         // prefabs
         [FoldoutGroup("Prefabs Structures")]public GameObject woodenWallPrefab;
@@ -82,64 +85,63 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("Prefabs Structures")]public GameObject largeCorpseStorageBox;
         [FoldoutGroup("Prefabs Structures")]public GameObject cctv;
 
-        [FoldoutGroup("Prefabs Traps")]public GameObject arrowTrapPrefab;
-        [FoldoutGroup("Prefabs Traps")]public GameObject spreadArrowTrap;
-        [FoldoutGroup("Prefabs Traps")]public GameObject mudTrap;
-        [FoldoutGroup("Prefabs Traps")]public GameObject wallSpikesTrap;
-        [FoldoutGroup("Prefabs Traps")]public GameObject pushTrap;
-        [FoldoutGroup("Prefabs Traps")]public GameObject zombieSpawnerPrefab;
-        [FoldoutGroup("Prefabs Traps")]public GameObject zombieBaitPrefab;
-        [FoldoutGroup("Prefabs Traps")]public GameObject rotateChainTrap; 
+        [Required] [FoldoutGroup("Prefabs Traps")]public GameObject arrowTrapPrefab;
+        [Required] [FoldoutGroup("Prefabs Traps")]public GameObject spreadArrowTrap;
+        [Required] [FoldoutGroup("Prefabs Traps")]public GameObject mudTrap;
+        [Required] [FoldoutGroup("Prefabs Traps")]public GameObject wallSpikesTrap;
+        [Required] [FoldoutGroup("Prefabs Traps")]public GameObject pushTrap;
+        [Required] [FoldoutGroup("Prefabs Traps")]public GameObject zombieSpawnerPrefab;
+        [Required] [FoldoutGroup("Prefabs Traps")]public GameObject zombieBaitPrefab;
+        [Required] [FoldoutGroup("Prefabs Traps")]public GameObject rotateChainTrap;
 
-        [FoldoutGroup("Prefabs Characters")]public GameObject soldierPrefab;
-        [FoldoutGroup("Prefabs Characters")]public GameObject soldierSpearmanPrefab;
-        [FoldoutGroup("Prefabs Characters")]public GameObject soldierKnightPrefab;
-        [FoldoutGroup("Prefabs Characters")]public GameObject soldierBlunderbussPrefab;
-        [FoldoutGroup("Prefabs Characters")]public GameObject soldierSmgPrefab;
-        [FoldoutGroup("Prefabs Characters")]public GameObject soldierRiflePrefab;
-        [FoldoutGroup("Prefabs Characters")]public GameObject soldierCrossbowPrefab;
-        [FoldoutGroup("Prefabs Characters")]public GameObject soldierBowPrefab;
-        [FoldoutGroup("Prefabs Characters")]public GameObject workerPrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")]public GameObject soldierPrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")]public GameObject soldierSpearmanPrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")]public GameObject soldierKnightPrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")]public GameObject soldierBlunderbussPrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")]public GameObject soldierSmgPrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")]public GameObject soldierRiflePrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")]public GameObject soldierCrossbowPrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")]public GameObject soldierBowPrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")]public GameObject workerPrefab;
 
-        [FoldoutGroup("Prefabs Characters")]public GameObject soldierSpineTestPrefab;
-        
-        [FoldoutGroup("Prefabs Characters")]public GameObject zombiePrefab;
-        [FoldoutGroup("Prefabs Characters")]public GameObject infectedPrefab;
-        [FoldoutGroup("Prefabs Characters")]public GameObject infectedRunnerPrefab;
-        [FoldoutGroup("Prefabs Characters")]public GameObject infectedArmoredPrefab;
-        [FoldoutGroup("Prefabs Characters")]public GameObject possessedPrefab;
-        [FoldoutGroup("Prefabs Characters")]public GameObject shootingTargetPrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")]public GameObject soldierSpineTestPrefab;
 
-        [FoldoutGroup("Prefabs ResourceObjects")]public GameObject woodResource;
+        [Required] [FoldoutGroup("Prefabs Characters")]public GameObject zombiePrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")]public GameObject infectedPrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")]public GameObject infectedRunnerPrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")]public GameObject infectedArmoredPrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")]public GameObject possessedPrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")]public GameObject shootingTargetPrefab;
 
-        [FoldoutGroup("Prefabs Rooms")]public GameObject baracksRoomPrefab;
-        [FoldoutGroup("Prefabs Rooms")]public GameObject zombieStorageRoomPrefab;
-        [FoldoutGroup("Prefabs Rooms")]public GameObject resourceStorageRoomPrefab;
+        [Required] [FoldoutGroup("Prefabs ResourceObjects")]public GameObject woodResource;
 
-        [FoldoutGroup("Prefabs Misc")]public GameObject blockedPathPrefab;
-        [FoldoutGroup("Prefabs Misc")]public GameObject[] bloodPrefabs;
-        [FoldoutGroup("Prefabs Misc")]public GameObject roomPlaceholder;
-        [FoldoutGroup("Prefabs Misc")]public GameObject roomDeletePlaceholder;
-        [FoldoutGroup("Prefabs Misc")]public GameObject lineDefault;
-        [FoldoutGroup("Prefabs Misc")]public GameObject trapTriggerChild;
-        [FoldoutGroup("Prefabs Misc")]public GameObject trapTriggerCollider;
-        [FoldoutGroup("Prefabs Misc")]public GameObject trapTriggersParent;
+        [Required] [FoldoutGroup("Prefabs Rooms")]public GameObject baracksRoomPrefab;
+        [Required] [FoldoutGroup("Prefabs Rooms")]public GameObject zombieStorageRoomPrefab;
+        [Required] [FoldoutGroup("Prefabs Rooms")]public GameObject resourceStorageRoomPrefab;
 
-        [FoldoutGroup("Prefabs Tiles")]public Tile grassTile;
-        [FoldoutGroup("Prefabs Tiles")]public Tile defaultRoomFloorTile;
-        [FoldoutGroup("Prefabs Tiles")]public Tile woodenFloorTile;
-        [FoldoutGroup("Prefabs Tiles")]public Tile sandPathFloorTile;
-        [FoldoutGroup("Prefabs Tiles")]public Tile stonePathFloorTile;
-        [FoldoutGroup("Prefabs Tiles")]public Tile concreteFloorTile;
+        [Required] [FoldoutGroup("Prefabs Misc")]public GameObject blockedPathPrefab;
+        [Required] [FoldoutGroup("Prefabs Misc")]public GameObject[] bloodPrefabs;
+        [Required] [FoldoutGroup("Prefabs Misc")]public GameObject roomPlaceholder;
+        [Required] [FoldoutGroup("Prefabs Misc")]public GameObject roomDeletePlaceholder;
+        [Required] [FoldoutGroup("Prefabs Misc")]public GameObject lineDefault;
+        [Required] [FoldoutGroup("Prefabs Misc")]public GameObject trapTriggerChild;
+        [Required] [FoldoutGroup("Prefabs Misc")]public GameObject trapTriggerCollider;
+        [Required] [FoldoutGroup("Prefabs Misc")]public GameObject trapTriggersParent;
 
-        [FoldoutGroup("Materials")]public Material spriteMaterial;
-        [FoldoutGroup("Materials")]public Material selectedMaterial;
-        [FoldoutGroup("Materials")]public Material unbuildableMaterial;
-        [FoldoutGroup("Materials")]public Material hoverSelectedMaterial;
-        [FoldoutGroup("Materials")]public Material deadMaterial;
-        [FoldoutGroup("Materials")]public Material lineMaterial;
-        [FoldoutGroup("Materials")]public Material trapGreenUiMaterial;
-        [FoldoutGroup("Materials")]public Material trapBlueUiMaterial;
+        [Required] [FoldoutGroup("Prefabs Tiles")]public Tile grassTile;
+        [Required] [FoldoutGroup("Prefabs Tiles")]public Tile defaultRoomFloorTile;
+        [Required] [FoldoutGroup("Prefabs Tiles")]public Tile woodenFloorTile;
+        [Required] [FoldoutGroup("Prefabs Tiles")]public Tile sandPathFloorTile;
+        [Required] [FoldoutGroup("Prefabs Tiles")]public Tile stonePathFloorTile;
+        [Required] [FoldoutGroup("Prefabs Tiles")]public Tile concreteFloorTile;
+
+        [Required] [FoldoutGroup("Materials")]public Material selectedMaterial;
+        [Required] [FoldoutGroup("Materials")]public Material unbuildableMaterial;
+        [Required] [FoldoutGroup("Materials")]public Material hoverSelectedMaterial;
+        [Required] [FoldoutGroup("Materials")]public Material deadMaterial;
+        [Required] [FoldoutGroup("Materials")]public Material lineMaterial;
+        [Required] [FoldoutGroup("Materials")]public Material trapGreenUiMaterial;
+        [Required] [FoldoutGroup("Materials")]public Material trapBlueUiMaterial;
 
         // other
         [FoldoutGroup("References")]public GamespaceCanvas GamespaceCanvas;

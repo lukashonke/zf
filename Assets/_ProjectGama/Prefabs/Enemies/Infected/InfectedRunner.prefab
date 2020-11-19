@@ -17,11 +17,11 @@ GameObject:
   - component: {fileID: 7315946960774672254}
   - component: {fileID: -4260504730755098326}
   - component: {fileID: 6116663251601507596}
-  - component: {fileID: 7499591292181634514}
   - component: {fileID: 301210100777349799}
   - component: {fileID: -5531901542423458593}
   - component: {fileID: 6830898016303288669}
   - component: {fileID: -167476721184435297}
+  - component: {fileID: -3626260918176572420}
   m_Layer: 10
   m_Name: InfectedRunner
   m_TagString: Untagged
@@ -160,6 +160,9 @@ MonoBehaviour:
     - Name: Ai
       Entry: 6
       Data: 
+    - Name: animator
+      Entry: 6
+      Data: 
     - Name: AggressionPoints
       Entry: 7
       Data: 0|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
@@ -225,18 +228,11 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-    - Name: upgrades
-      Entry: 7
-      Data: 5|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Upgrade,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
+    - Name: combat
+      Entry: 6
       Data: 
-    - Name: 
-      Entry: 8
+    - Name: upgrades
+      Entry: 6
       Data: 
     - Name: zombieRageBar
       Entry: 6
@@ -294,9 +290,11 @@ MonoBehaviour:
   maxHp: 15
   isAlive: 0
   attackers: []
+  attackersCount: 0
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
+  renderer: {fileID: 0}
   bloodPrefabs: []
   level: 1
   attackTarget: {fileID: 0}
@@ -328,9 +326,14 @@ MonoBehaviour:
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
   blockedPathLinkedWithEntityId: 0
+  stopAutoRotation: 0
   isRooted: 0
   rootedBy: {fileID: 0}
   rootedById: 0
+  isBleeding: 0
+  bleedDamage: 1
+  bleedInterval: 2
+  attachedToTrap: {fileID: 0}
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1
   meleeAttackInterval: 1
@@ -472,25 +475,6 @@ MonoBehaviour:
   enableRotation: 1
   canMove: 1
   constrainInsideGraph: 0
---- !u!114 &7499591292181634514
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7315946960774672195}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d49409fd39a1d5647b5d964a9747d4b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  lightingMaskLayer: 0
-  lightingCollisionLayer: 0
-  maskMode: 0
-  shape:
-    colliderType: 1
-    maskType: 1
-    gameObject: {fileID: 7315946960774672195}
 --- !u!114 &301210100777349799
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -597,6 +581,45 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.45614815, y: 0.35160685}
   m_EdgeRadius: 0
+--- !u!114 &-3626260918176572420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7315946960774672195}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5783dbbad6a59184fa58aa75d79bcc02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shadowType: 2
+  shadowLayer: 0
+  shadowEffectLayer: 0
+  shadowDistance: 0
+  shadowTranslucency: 0
+  maskType: 0
+  maskLayer: 0
+  maskEffect: 1
+  mainShape:
+    shadowType: 2
+    maskType: 0
+    shadowDistance: 0
+    shadowTranslucency: 0
+    transform: {fileID: 0}
+  shapes:
+  - shadowType: 2
+    maskType: 0
+    shadowDistance: 0
+    shadowTranslucency: 0
+    transform: {fileID: 0}
+  bumpMapMode:
+    type: 0
+    textureType: 0
+    texture: {fileID: 0}
+    sprite: {fileID: 0}
+  applyToChildren: 0
+  usingEvents: 0
 --- !u!1001 &811340381612968664
 PrefabInstance:
   m_ObjectHideFlags: 0

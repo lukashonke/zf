@@ -309,7 +309,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.OnDay();
 
-            GetComponent<LightingCollider2D>().enabled = true;
+            if (GetComponent<LightCollider2D>() != null)
+                GetComponent<LightCollider2D>().enabled = false;
             SetFlashlightEnabled(false);
         }
 
@@ -317,7 +318,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.OnNight();
 
-            GetComponent<LightingCollider2D>().enabled = true;
+            if (GetComponent<LightCollider2D>() != null)
+                GetComponent<LightCollider2D>().enabled = true;
             SetFlashlightEnabled(true);
         }
 

@@ -9,23 +9,23 @@ public class DemoLightColorChange : MonoBehaviour {
 
     int currentID = 0;
     TimerHelper timer;
-    LightingSource2D lightSource;
+    Light2D lightSource;
 
     void Start() {
         timer = TimerHelper.Create();
 
-        lightSource = GetComponent<LightingSource2D>();
+        lightSource = GetComponent<Light2D>();
     }
 
     void Update() {
-        Color color = lightSource.lightColor;
+        Color color = lightSource.color;
         Color newColor = colors[currentID];
 
         color.r = Mathf.Lerp(color.r, newColor.r, Time.deltaTime * speed);
         color.g = Mathf.Lerp(color.g, newColor.g, Time.deltaTime * speed);
         color.b = Mathf.Lerp(color.b, newColor.b, Time.deltaTime * speed);
 
-        lightSource.lightColor = color;
+        lightSource.color = color;
 
         if (timer.Get() > time) {
             timer.Reset();

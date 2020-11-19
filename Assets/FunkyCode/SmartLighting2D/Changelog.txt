@@ -1,4 +1,122 @@
-﻿### Beta 1.1.2 - 18.02.2020
+﻿### Beta 1.2.2 [08.11.2020]
+Changed: "Lighting Source 2D changed to "Light 2D"
+Changed: "Lighting Collider 2D changed to "Light Collider 2D"
+Changed: "Lighting Tilemap Collider 2D changed to "Light Tilemap Collider 2D"
+Changed: "Lighting Room 2D changed to "LightRoom 2D"
+Changed: "Lighting Tilemap Room 2D changed to "Light Tilemap Room 2D"
+Changed: "Lighting Occlusion 2D changed to "Light Occlusion 2D"
+Changed: "Lighting Tilemap Occlusion 2D changed to "Light Tilemap Occlusion 2D"
+Removed: Lighting Atlas System
+
+### Beta 1.2.1 [04.11.2020]
+Added: Fog Of War (RT): Objects Sorting
+Added: Fog Of War (RT): Filter mode
+Added: Light Settings: Window Scrollbar
+Added: Light Sprite: Serialization (undo + multi edit)
+Added: Super Tilemap Editor: "Tile Collider" shadow type 
+Added: Isometric Tilemap: Z as Y option
+Fixed: Custom headless build errors
+Changed: "Lighting Sprite Renderer 2D" changed to "Light Sprite 2D"
+
+
+### Beta 1.2.0 - 28.10.2020
+ [ADDED] Shadow Effect: Soft Shadows (light presets)
+ [CHANGED] Day Lighting Collider 2D: Serialization improvements
+ [CHANGED] Fog of War (RT): Smoother sprites
+
+
+### Beta 1.1.9 - 26.10.2020
+ [ADDED] Lighting Source 2D: Serialization (undo + multi edit)
+ [ADDED] Lighting Collider 2D: Serialization (undo + multi edit)
+ [ADDED] Lighting Sprite 2D: Bound Gizmos
+ [FIXED] Build errors related to tilemap features
+ [CHANGED] Improved workflow: Internal lighting objects are not touchable
+ [CHANGED] Shadow Engine: Optimization for large objects
+
+
+### Beta 1.1.8 - 22.10.2020
+ [ADDED] Light components now can display bounds
+ [ADDED] Event handling takes tilemaps in account
+ [ADDED] Lighting Setting: Manager instance 
+ [FIXED] Tilemap rotation when using lighting components
+ [FIXED] Day lighting tilemaps
+ [CHANGED] Tilemaps stability
+ [CHANGED] Improved memory management
+ [CHANGED] Performance improvements
+
+
+### Beta 1.1.7 - 19.10.2020
+ [ADDED] New Component: Light Mesh 2D
+ [ADDED] Lighting Collider: Shadow effect layer
+ [ADDED] Lighting Collider: Shadow Distance
+ [ADDED] Lighting Preset: Shadow Effects (perpendicular shadow collision)
+ [ADDED] Lighting Manager: Custom material mode
+ [ADDED] Mesh Mode: Custom material option
+ [ADDED] Day Lighting: Y Sorting
+ [CHANGED] Additive Mode -> Mesh Mode
+ [CHANGED] Layers is now Profile property
+ [FIXED] Shadow casting issues when lights were close to the object
+ [FIXED] Fog of War to work with HDR
+ [REMOVED] Tilemap optimizations (caused several issues)
+
+
+### Beta 1.1.6 - 14.10.2020
+ [ADDED] Light Cycle: New component
+ [ADDED] Light Source: Light Presets
+ [ADDED] Lighting Source: Event Handling include spot angle
+ [ADDED] Lighting Source: Event Handling options
+ [ADDED] Lighting Source: Sorting Ignore field
+ [ADDED] Project Settings: Scene View options
+ [ADDED] Lighting Profile: Day Layers Sorting
+ [ADDED] Lighting Profile: Night Layers Sorting
+ [ADDED] Lighting Manager: active scene profile field
+ [CHANGED] Lighting Manager: now auto updates from latest version
+
+ [REMOVED] LightingSettings2D
+
+
+### Beta 1.1.5 - 12.10.2020
+ [ADDED] Lighting Source: Mask Lit Mode 
+ [ADDED] Lighting Source: Z Axis Sorting 
+ [ADDED] LightingCollider: Composite Collider shadow & mask type
+ [ADDED] LightingCollider: Apply To Children
+ [ADDED] Lighting Tilemap Collider: Hexagon tilemap support
+ [ADDED] Lighting Tilemap Collider: Composite Collider shadow type
+ [ADDED] Lighitng Tilemap Collider: Automatically updated when editing in editor mode
+ [ADDED] DayLightingCollider: Apply To Children
+ [ADDED] Gizmos for the lighting components
+ [CHANGED] GUI Gaps between lighting component fields
+
+
+### Beta 1.1.4 - 05.10.2020
+ [ADDED] Project Settings: Update Method setting
+ [ADDED] LighingCollider2D: Multiple colliders
+ [ADDED] LighingCollider2D: Mask Effect (Lit/Unlit)
+ [ADDED] URP: Fog of War Support
+ [ADDED] Race Demo
+ [CHANGED] Major performance improvement for shadows
+ [CHANGED] DayLightingCollider2D: Less batches for shadows
+ [CHANGED] LightingSource2D: Penumbra Size changed to Outer Angle
+
+
+### Beta 1.1.3 - 28.09.2020
+ [ADDED] Universal Rendering Pipeline support
+
+
+### Beta 1.1.2 - 25.09.2020
+ [ADDED] Plenty quality of life improvements
+ [ADDED] Lighting Scene View
+ [ADDED] Lighting Project settings
+ [ADDED] Fog of War system
+ [ADDED] Buffer Preset System
+ [ADDED] Normal Maps
+ [ADDED] New Layer system
+ [ADDED] Sprite Atlas support
+ [ADDED] Sprite "Tiled" Draw Mode support
+ [ADDED] New daylighting system
+ [CHANGED] STE enabled using SUPER_TILEMAP_EDITOR scripting define variable
+ [CHANGED] Improved Lighting Particle Renderer component
+
 
 ### Beta 1.1.1 - 10.02.2020
  [ADDED] HDR Support

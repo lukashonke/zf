@@ -18,9 +18,9 @@ GameObject:
   - component: {fileID: 3269841833651425558}
   - component: {fileID: -4260504730755098326}
   - component: {fileID: -4877229314817423213}
-  - component: {fileID: 77427806581187482}
   - component: {fileID: -5975263202345834924}
   - component: {fileID: 5153963985612059641}
+  - component: {fileID: -5201941410474436133}
   m_Layer: 10
   m_Name: ShootingTarget
   m_TagString: Untagged
@@ -159,6 +159,9 @@ MonoBehaviour:
     - Name: Ai
       Entry: 6
       Data: 
+    - Name: animator
+      Entry: 6
+      Data: 
     - Name: AggressionPoints
       Entry: 7
       Data: 0|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
@@ -286,10 +289,11 @@ MonoBehaviour:
   maxHp: 101000
   isAlive: 0
   attackers: []
+  attackersCount: 0
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
-  animator: {fileID: 0}
+  renderer: {fileID: 0}
   bloodPrefabs: []
   level: 1
   attackTarget: {fileID: 0}
@@ -328,7 +332,7 @@ MonoBehaviour:
   isBleeding: 0
   bleedDamage: 1
   bleedInterval: 2
-  myTrap: {fileID: 0}
+  attachedToTrap: {fileID: 0}
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1
   meleeAttackInterval: 1
@@ -498,25 +502,6 @@ MonoBehaviour:
   enableRotation: 1
   canMove: 0
   constrainInsideGraph: 0
---- !u!114 &77427806581187482
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7315946960774672195}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d49409fd39a1d5647b5d964a9747d4b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  lightingMaskLayer: 0
-  lightingCollisionLayer: 0
-  maskMode: 0
-  shape:
-    colliderType: 1
-    maskType: 1
-    gameObject: {fileID: 7315946960774672195}
 --- !u!114 &-5975263202345834924
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -575,6 +560,45 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &-5201941410474436133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7315946960774672195}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5783dbbad6a59184fa58aa75d79bcc02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shadowType: 2
+  shadowLayer: 0
+  shadowEffectLayer: 0
+  shadowDistance: 0
+  shadowTranslucency: 0
+  maskType: 0
+  maskLayer: 0
+  maskEffect: 1
+  mainShape:
+    shadowType: 2
+    maskType: 0
+    shadowDistance: 0
+    shadowTranslucency: 0
+    transform: {fileID: 0}
+  shapes:
+  - shadowType: 2
+    maskType: 0
+    shadowDistance: 0
+    shadowTranslucency: 0
+    transform: {fileID: 0}
+  bumpMapMode:
+    type: 0
+    textureType: 0
+    texture: {fileID: 0}
+    sprite: {fileID: 0}
+  applyToChildren: 0
+  usingEvents: 0
 --- !u!1001 &4897885349459104556
 PrefabInstance:
   m_ObjectHideFlags: 0

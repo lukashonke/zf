@@ -2,14 +2,21 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[System.Serializable]
-public class CustomPhysicsShapeManager {
-	static public Dictionary<Sprite, CustomPhysicsShape> dictionary_CustomPhysicsShape = new Dictionary<Sprite, CustomPhysicsShape>();
+public static class CustomPhysicsShapeManager {
+	static public Dictionary<Sprite, CustomPhysicsShape> dictionary = new Dictionary<Sprite, CustomPhysicsShape>();
+
+	static public void Clear() {
+		dictionary = new Dictionary<Sprite, CustomPhysicsShape>();
+	}
 
 	static public CustomPhysicsShape RequesCustomShape(Sprite originalSprite) {
+		if (originalSprite == null) {
+			return(null);
+		}
+		
 		CustomPhysicsShape shape = null;
 
-		bool exist = dictionary_CustomPhysicsShape.TryGetValue(originalSprite, out shape);
+		bool exist = dictionary.TryGetValue(originalSprite, out shape);
 
 		if (exist) {
 			if (shape == null || shape.GetSprite().texture == null) {
@@ -25,21 +32,21 @@ public class CustomPhysicsShapeManager {
     static public CustomPhysicsShape RequestCustomShapeAccess(Sprite originalSprite) {
 		CustomPhysicsShape shape = null;
 
-		bool exist = dictionary_CustomPhysicsShape.TryGetValue(originalSprite, out shape);
+		bool exist = dictionary.TryGetValue(originalSprite, out shape);
 
 		if (exist) {
 			if (shape == null || shape.GetSprite().texture == null) {
-				dictionary_CustomPhysicsShape.Remove(originalSprite);
+				dictionary.Remove(originalSprite);
 
 				shape = AddShape(originalSprite);
 
-				dictionary_CustomPhysicsShape.Add(originalSprite, shape);
+				dictionary.Add(originalSprite, shape);
 			} 
 			return(shape);
 		} else {		
 			shape = AddShape(originalSprite);
 
-			dictionary_CustomPhysicsShape.Add(originalSprite, shape);
+			dictionary.Add(originalSprite, shape);
 
 			return(shape);
 		}

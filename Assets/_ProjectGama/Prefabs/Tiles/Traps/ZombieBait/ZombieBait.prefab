@@ -14,8 +14,6 @@ GameObject:
   - component: {fileID: 4221405765708741741}
   - component: {fileID: 4221405765708741740}
   - component: {fileID: -1495089131030531666}
-  - component: {fileID: 8176636269165750175}
-  - component: {fileID: -8327219779198168475}
   m_Layer: 11
   m_Name: ZombieBait
   m_TagString: Untagged
@@ -148,47 +146,191 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2adbf33c09481594db7d6806bd028861, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: rotationTarget
+      Entry: 7
+      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: idleRotationTarget
+      Entry: 7
+      Data: System.Nullable`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.IdleRotationTarget,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: Ai
+      Entry: 6
+      Data: 
+    - Name: animator
+      Entry: 6
+      Data: 
+    - Name: AggressionPoints
+      Entry: 7
+      Data: 0|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
+        Assembly-CSharp],[System.Int32, mscorlib]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 1|System.Collections.Generic.ObjectEqualityComparer`1[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: AggressionPointsSave
+      Entry: 7
+      Data: 2|System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Int32,
+        mscorlib]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 3|System.Collections.Generic.GenericEqualityComparer`1[[System.Int64,
+        mscorlib]], mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: lastHeardSound
+      Entry: 7
+      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: movementSpeedMultipliers
+      Entry: 7
+      Data: 4|System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Single,
+        mscorlib]], mscorlib
+    - Name: comparer
+      Entry: 9
+      Data: 3
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: combat
+      Entry: 6
+      Data: 
+    - Name: upgrades
+      Entry: 7
+      Data: 5|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Data.Upgrade,
+        Assembly-CSharp]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 6|System.Collections.Generic.ObjectEqualityComparer`1[[System.Type, mscorlib]],
+        mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+  parentEntity: {fileID: 0}
+  rb: {fileID: 0}
+  triggerCollider: {fileID: 0}
+  physicsCollider: {fileID: 0}
+  fowEvents: {fileID: 0}
+  healthbar: {fileID: 0}
+  statusbar: {fileID: 0}
   prefabId: 8
+  entityId: 0
+  isBuildingPlaceholder: 0
+  isRegistered: 0
   team: 0
+  physicalSize: 1
   hp: 205
   maxHp: 205
-  corpseHp: 50
   isAlive: 0
-  size: 1
-  isPlaceholder: 0
-  isRegistered: 0
+  attackers: []
+  attackersCount: 0
   carriedBy: {fileID: 0}
   carriedById: 0
-  forceWalkToTarget: {fileID: 0}
+  currentlyVisibleDueToFow: 0
+  renderer: {fileID: 0}
   bloodPrefabs: []
+  level: 1
+  attackTarget: {fileID: 0}
   attackTargetId: 0
   attackTargetDistance: 0
+  lastHeardSoundIntensity: 0
+  hearSoundMinIntensity: 50
+  followingNoise: 0
+  wandering: 0
+  isRandomRageMoving: 0
+  enemiesSeenCount: 0
+  aiMovementBlockedUntil: 0
   moveSpeed: 0
-  deadBodySlowOthersMul: 0.5
+  minSeekPathPeriod: 0.3
+  maxSeekPathPeriod: 0.5
+  rotationSpeed: 10
+  currentMovementSpeedMultiplier: 1
+  currentMovementSpeedAdd: 0
+  nextPathAccessibleCheck: 0
+  pathAccessibleCheckInterval: 0.5
   primaryAttackDistance: 0.5
   meleeDistance: 0.5
   isCurrentlyMeleeAttacking: 0
   meleeDamage: 1
   meleeDamageRandomAdd: 1
-  minSeekPathPeriod: 0.3
-  maxSeekPathPeriod: 0.5
-  rotationSpeed: 10
-  canDealCorpseDamage: 0
-  level: 1
-  isMeleeAttacking: 0
-  wandering: 0
-  primaryCriticalHitChance: 100
-  primaryCriticalDamageMultiplier: 10
-  meleeCriticalHitChance: 100
-  meleeCriticalDamageMultiplier: 10
-  currentMovementSpeedMultiplier: 1
-  currentMovementBoost: 0
+  meleeAttackDuration: 0.5
+  attackingDisabled: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
-  visibleZombies: 0
-  nextPathAccessibleCheck: 0
-  pathAccessibleCheckInterval: 0.5
+  blockedPathLinkedWithEntityId: 0
+  stopAutoRotation: 0
+  isRooted: 0
+  rootedBy: {fileID: 0}
+  rootedById: 0
+  isBleeding: 0
+  bleedDamage: 1
+  bleedInterval: 2
+  attachedToTrap: {fileID: 0}
+  nextCollisionDamageTime: 0
+  collisionDamageInterval: 1
   baitSendInterval: 5
   baitSendIntervalRandom: 1
   aggroGenerated: 10
@@ -208,42 +350,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 0
   curHealth: 0
-  healthBarLength: 0
---- !u!114 &8176636269165750175
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4221405765708741739}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1a95337dad358f4fbeafc6742a068bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  shape:
-    maskType: 1
-    colliderType: 2
-    height: 0.5
-    transform: {fileID: 4221405765708741648}
-  movement:
-    moved: 0
---- !u!114 &-8327219779198168475
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4221405765708741739}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d49409fd39a1d5647b5d964a9747d4b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  lightingMaskLayer: 0
-  lightingCollisionLayer: 0
-  maskMode: 0
-  shape:
-    colliderType: 1
-    maskType: 0
-    gameObject: {fileID: 4221405765708741739}
+  displayThresholdPercent: 0.99
+  forceDraw: 0

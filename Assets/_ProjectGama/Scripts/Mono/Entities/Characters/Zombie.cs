@@ -335,14 +335,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.OnDay();
 
-            GetComponent<LightingCollider2D>().enabled = false;
+            if(GetComponent<LightCollider2D>() != null) 
+                GetComponent<LightCollider2D>().enabled = false;
         }
 
         public override void OnNight()
         {
             base.OnNight();
 
-            GetComponent<LightingCollider2D>().enabled = true;
+            if (GetComponent<LightCollider2D>() != null)
+                GetComponent<LightCollider2D>().enabled = true;
         }
 
         public virtual void DeleteZombieAsSold()

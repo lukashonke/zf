@@ -30,6 +30,11 @@ namespace Assets._ProjectGama.Scripts.Mono
         private float nextUpdateSkipToNightButtonTime = 0f;
         private float updateSkipToNightButtonInterval = 2f;
 
+        public void Start()
+        {
+
+        }
+
         public void Update()
         {
             UpdateTime();
@@ -118,8 +123,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             if (isNight)
             {
-                Lighting2D.commonSettings.darknessColor = Color.black;
-                Lighting2D.dayLightingSettings.shadowDarkness = 0.9f;
+                Lighting2D.DarknessColor = new Color(0, 0, 0, 0.9f);
+
                 foreach (Zombie zombie in Gamesystem.Instance.GameobjectHolder.zombies)
                     zombie.OnNight();
 
@@ -139,8 +144,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
             else
             {
-                Lighting2D.commonSettings.darknessColor = Color.white;
-                Lighting2D.dayLightingSettings.shadowDarkness = 0.7f;
+                Lighting2D.DarknessColor = new Color(1, 1, 1, 0.7f);
 
                 foreach (Zombie zombie in Gamesystem.Instance.GameobjectHolder.zombies)
                     zombie.OnDay();
@@ -201,7 +205,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             int diffInt = (int) diff;
 
-            Lighting2D.dayLightingSettings.sunDirection = diffInt;
+            Lighting2D.DayLightingSettings.direction = diffInt;
 
             if (dayMinutes <= daylightStartMinutes || dayMinutes >= daylightEndMinutes)
             {

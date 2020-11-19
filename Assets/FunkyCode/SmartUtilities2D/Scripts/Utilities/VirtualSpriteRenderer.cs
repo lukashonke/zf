@@ -11,6 +11,13 @@ public class VirtualSpriteRenderer {
 	public bool flipX = false;
 	public bool flipY = false;
 
+	public SpriteDrawMode drawMode;
+	public SpriteTileMode tileMode;
+
+	public Vector2 size;
+	
+	public VirtualSpriteRenderer() {}
+
 	public VirtualSpriteRenderer(SpriteRenderer spriteRenderer) {
 		Set(spriteRenderer);
 	}
@@ -21,12 +28,15 @@ public class VirtualSpriteRenderer {
 		flipX = spriteRenderer.flipX;
 		flipY = spriteRenderer.flipY;
 
+		tileMode = spriteRenderer.tileMode;
+		drawMode = spriteRenderer.drawMode;
+
+		size = spriteRenderer.size;
+
 		material = spriteRenderer.sharedMaterial;
 
 		color = spriteRenderer.color;
 	}
-
-	public VirtualSpriteRenderer() {}
 }
 
 

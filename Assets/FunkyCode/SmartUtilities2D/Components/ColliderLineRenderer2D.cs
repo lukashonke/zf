@@ -9,12 +9,27 @@ public class ColliderLineRenderer2D : MonoBehaviour {
 
 	private bool edgeCollider = false; // For Edge Collider
 
-	private Polygon2D polygon = null;
+	public Polygon2D polygon = null;
 	private Mesh mesh = null;
 	private float lineWidthSet = 1;
 
 	private SmartMaterial material = null;
 	private static SmartMaterial staticMaterial = null;
+
+	private static List<ColliderLineRenderer2D> list = new List<ColliderLineRenderer2D>();
+
+
+	static public ColliderLineRenderer2D GetList(int id) {
+		return(list[id]);
+	}	
+
+	public void OnEnable() {
+		list.Add(this);
+	}
+
+	public void OnDisable() {
+		list.Remove(this);
+	}
 
 	const float lineOffset = -0.01f;
 
@@ -37,7 +52,7 @@ public class ColliderLineRenderer2D : MonoBehaviour {
 	}
 
 	public void Initialize() {
-		polygon = null;
+
 		mesh = null;
 
 		if (GetComponent<EdgeCollider2D>() != null) {
@@ -51,6 +66,8 @@ public class ColliderLineRenderer2D : MonoBehaviour {
 	}
 
 	void Start () {
+		polygon = null;
+		mesh = null;
 		Initialize();
 	}
 
@@ -72,9 +89,7 @@ public class ColliderLineRenderer2D : MonoBehaviour {
 	}
 
 	public Polygon2D GetPolygon() {
-		if (polygon == null) {
-			polygon = Polygon2DList.CreateFromGameObject (gameObject)[0];
-		}
+	
 		return(polygon);
 	}
 
@@ -85,7 +100,10 @@ public class ColliderLineRenderer2D : MonoBehaviour {
 			DestroyImmediate(mesh);
 		}
 
-		mesh = Max2DMesh.CreatePolygon(transform, GetPolygon(), lineOffset, lineWidth, edgeCollider == false);
+		if (polygon != null) {
+			mesh = Max2DMesh.CreatePolygon(transform, GetPolygon(), lineOffset, lineWidth, edgeCollider == false);
+		}
+		
 	}
 
 	public void Draw() {

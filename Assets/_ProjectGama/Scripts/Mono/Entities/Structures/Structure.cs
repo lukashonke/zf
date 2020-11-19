@@ -364,26 +364,26 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             GameobjectHolder.Instance.RemoveStructure(this);
         }
 
-        public override void OnNight()
-        {
-            base.OnNight();
-
-            if(GetComponent<LightingCollider2D>() != null)
-                GetComponent<LightingCollider2D>().enabled = true;
-
-            if(GetComponent<DayLightingCollider2D>())
-                GetComponent<DayLightingCollider2D>().enabled = false;
-        }
-
         public override void OnDay()
         {
             base.OnDay();
 
-            if(GetComponent<LightingCollider2D>() != null)
-                GetComponent<LightingCollider2D>().enabled = false;
+            if(GetComponent<LightCollider2D>() != null)
+                GetComponent<LightCollider2D>().enabled = false;
 
-            if(GetComponent<DayLightingCollider2D>())
-                GetComponent<DayLightingCollider2D>().enabled = true;
+            if(GetComponent<DayLightCollider2D>())
+                GetComponent<DayLightCollider2D>().enabled = true;
+        }
+
+        public override void OnNight()
+        {
+            base.OnNight();
+
+            if (GetComponent<LightCollider2D>() != null)
+                GetComponent<LightCollider2D>().enabled = true;
+
+            if (GetComponent<DayLightCollider2D>())
+                GetComponent<DayLightCollider2D>().enabled = false;
         }
 
         public virtual string GetPermanentTextInfo()
