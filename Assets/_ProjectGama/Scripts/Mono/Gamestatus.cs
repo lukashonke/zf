@@ -243,8 +243,10 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             foreach (var resource in Gamesystem.Instance.tradeSettings.resources)
             {
+                resources[resource.resource] = resource.initialAmount;
                 resourceMetadata[resource.resource].buyFirstButtonAmount = resource.boughtAmountFirstButton;
                 resourceMetadata[resource.resource].buySecondButtonAmount = resource.boughtAmountSecondButton;
+                resourceMetadata[resource.resource].canBeBoughtForMoney = resource.canBeBoughtForMoney && resource.visibleInResourcesOverview;
             }
         }
 
@@ -441,6 +443,12 @@ namespace Assets._ProjectGama.Scripts.Mono
         /// <returns></returns>
         public int GetOrBuyAmmo(GameResource ammoType, int maxRounds, out int price)
         {
+            if (Gamesystem.Instance.MapEditor.noCostMode)
+            {
+                price = 0;
+                return maxRounds;
+            }
+
             var stocked = resources[ammoType];
 
             if (stocked >= maxRounds)
@@ -449,7 +457,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 price = 0;
                 return maxRounds;
             }
-            else if(resourceMetadata[ammoType].resourceAutobuy)
+            else if(resourceMetadata[ammoType].resourceAutobuy && resourceMetadata[ammoType].canBeBoughtForMoney)
             {
                 var toBuy = maxRounds - stocked;
 

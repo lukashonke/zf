@@ -20,6 +20,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
     public class TradeItem
     {
         public GameResource resource;
+        public int initialAmount;
 
         public bool visibleInResourcesOverview = true;
 

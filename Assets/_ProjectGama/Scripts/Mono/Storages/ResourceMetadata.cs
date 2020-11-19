@@ -17,5 +17,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Storages
 
         public int buyFirstButtonAmount = 10;
         public int buySecondButtonAmount = 100;
+        public bool canBeBoughtForMoney = true;
     }
 }

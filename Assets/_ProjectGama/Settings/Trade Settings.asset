@@ -23,36 +23,42 @@ MonoBehaviour:
     SerializationNodes: []
   resources:
   - resource: 0
+    initialAmount: 10000
     visibleInResourcesOverview: 1
     boughtAmountFirstButton: 10
     boughtAmountSecondButton: 100
     canBeBoughtForMoney: 0
     priceFor1WhenBoughtForMoney: 10
   - resource: 1
+    initialAmount: 0
     visibleInResourcesOverview: 1
     boughtAmountFirstButton: 10
     boughtAmountSecondButton: 100
     canBeBoughtForMoney: 1
     priceFor1WhenBoughtForMoney: 10
   - resource: 2
+    initialAmount: 0
     visibleInResourcesOverview: 1
     boughtAmountFirstButton: 10
     boughtAmountSecondButton: 100
     canBeBoughtForMoney: 1
     priceFor1WhenBoughtForMoney: 10
   - resource: 3
+    initialAmount: 100
     visibleInResourcesOverview: 1
     boughtAmountFirstButton: 1
     boughtAmountSecondButton: 10
     canBeBoughtForMoney: 1
     priceFor1WhenBoughtForMoney: 10
   - resource: 4
+    initialAmount: 0
     visibleInResourcesOverview: 1
     boughtAmountFirstButton: 1
     boughtAmountSecondButton: 10
     canBeBoughtForMoney: 0
     priceFor1WhenBoughtForMoney: 10
   - resource: 5
+    initialAmount: 0
     visibleInResourcesOverview: 0
     boughtAmountFirstButton: 10
     boughtAmountSecondButton: 100

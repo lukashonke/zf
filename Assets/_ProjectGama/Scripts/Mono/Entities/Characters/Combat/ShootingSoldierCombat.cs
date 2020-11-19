@@ -350,13 +350,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
             soldier.isReloading = true;
 
-            Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "reloading!", 1f);
-
             var boughtRounds = Gamesystem.Instance.Status.GetOrBuyAmmo(soldier.ammoType, soldier.magazineCapacity, out int price);
 
             if (boughtRounds > 0)
             {
+                Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "reloading!", 1f);
                 soldier.StartCoroutine(ReloadCoroutine(soldier, boughtRounds));
+            }
+            else
+            {
+                //TODO add some delay before StartReloading is called again
+                soldier.isReloading = false;
             }
         }
 
