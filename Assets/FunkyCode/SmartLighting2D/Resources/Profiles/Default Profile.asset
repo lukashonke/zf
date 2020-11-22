@@ -18,7 +18,7 @@ MonoBehaviour:
       sortingLayer:
         name: Terrain
         Order: -1
-      darknessColor: {r: 0, g: 0, b: 0, a: 0}
+      darknessColor: {r: 0.754717, g: 0.754717, b: 0.754717, a: 0.9}
       lightingResolution: 0.5
       dayLayers:
         list:
@@ -51,7 +51,7 @@ MonoBehaviour:
   dayLightingSettings:
     enable: 1
     alpha: 0.376
-    direction: 125
+    direction: 91
     height: 0.81
     softness:
       enable: 1

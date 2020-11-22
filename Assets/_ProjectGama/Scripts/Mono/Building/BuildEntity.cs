@@ -26,7 +26,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         /// </summary>
         public GameObject placeholder;
         public Tile tile;
-        public Tilemap tilemap;
+        public TileType tileType;
+    }
+
+    public enum TileType
+    {
+        CustomFloor
     }
 
     /// <summary>

@@ -19,7 +19,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public double secondsPerSecond = 60;
 
-        private double totalGameSeconds = 21601;
+        private double totalGameSeconds = 21600;//64801;
 
         private int lastSecond;
         private int lastMinute;
@@ -32,7 +32,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void Start()
         {
-
+            totalGameSeconds = 21600;
         }
 
         public void Update()

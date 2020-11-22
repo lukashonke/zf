@@ -32,6 +32,7 @@ MonoBehaviour:
     - spine-unity
     - Assembly-CSharp-firstpass
     - Assembly-CSharp
+    - Destructible2D
     - AstarPathfindingProject
     - MoreMountains.Feedbacks
     - Sirenix.OdinInspector.CompatibilityLayer

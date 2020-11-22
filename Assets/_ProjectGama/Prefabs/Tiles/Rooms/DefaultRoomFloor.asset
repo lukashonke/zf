@@ -12,8 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: DefaultRoomFloor
   m_EditorClassIdentifier: 
-  m_Sprite: {fileID: -545275243566434120, guid: a06af344dad38ae45a9c9dfb54abe339,
-    type: 3}
+  m_Sprite: {fileID: 21300000, guid: a2e60f45869cd454e89bd10c8c56cbed, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1

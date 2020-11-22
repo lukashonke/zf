@@ -216,3 +216,5 @@ MonoBehaviour:
   tiles: []
   assignedWorker: {fileID: 0}
   assignedWorkerId: 0
+  craftedResource: 3
+  workshopBench: {fileID: 0}

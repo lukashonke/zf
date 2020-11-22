@@ -275,13 +275,15 @@ namespace Assets._ProjectGama.Scripts.Mono
             if (Application.isPlaying)
             {
                 currentLevelSettings?.ApplyOnStart();
-                Invoke("ApplyLevelSettingsPostStart", .2f);
+                Invoke("ApplyLevelSettingsPostStart", 1f);
             }
         }
 
         public void ApplyLevelSettingsPostStart()
         {
             currentLevelSettings?.ApplyPostStart();
+
+            //StructuresTilemap.gameObject.GetComponent<LightTilemapCollider2D>().Update();
         }
 
         private Dictionary<int, GameObject> prefabsById;

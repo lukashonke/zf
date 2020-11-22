@@ -16,19 +16,14 @@ MonoBehaviour:
     SerializedFormat: 2
     SerializedBytes: 
     ReferencedUnityObjects:
-    - {fileID: 0}
     - {fileID: 3494488319911573077, guid: 70fe2c95703ca2f4fb1682c07b2fd85f, type: 3}
     - {fileID: 3494488319911573077, guid: bb57a5eec15bd6846953cd103262b9e3, type: 3}
-    - {fileID: 0}
     - {fileID: 4280654991731866680, guid: 1a29959830c0bdd4491339daab768489, type: 3}
     - {fileID: 4280654991731866680, guid: 99089e46c2a3bd44cbfd174aa4a3dffb, type: 3}
-    - {fileID: 0}
     - {fileID: 11400000, guid: 44083d9fb3e49754bb320ea3f27c0079, type: 2}
-    - {fileID: 0}
     - {fileID: 11400000, guid: 256850cdead6e7f48ad3e99517f5399d, type: 2}
     - {fileID: 11400000, guid: cd282f0a3573e9148b1c8a59989b944b, type: 2}
     - {fileID: 11400000, guid: 42b1f14ece9afba4bb0ed1cbd478857d, type: 2}
-    - {fileID: 0}
     - {fileID: 2101307183541214743, guid: b8add7250685c2d4fa05f6488b60c3b0, type: 3}
     - {fileID: 2306889248763664602, guid: 2c23f571d08cd054e9fd8d7c191540ab, type: 3}
     - {fileID: 1302649538763812383, guid: d46c648cf45365e42a6e221e83230f97, type: 3}
@@ -36,7 +31,6 @@ MonoBehaviour:
     - {fileID: 5966447498515307276, guid: fa8cf5472baa5ef41ae9eec9b36369d7, type: 3}
     - {fileID: 5966447498515307276, guid: d2c7c26bd7b226444a2bd30dc955fe33, type: 3}
     - {fileID: 5966447498515307276, guid: d61c28ec000268c488184f53a688840e, type: 3}
-    - {fileID: 0}
     - {fileID: 8795879104090344160, guid: a182350df14b52c42b6dc35affdbe19a, type: 3}
     - {fileID: 21300000, guid: a392cb367369c234fab00dc51a757a7d, type: 3}
     - {fileID: 2100000, guid: 28cf97ffb3ee00f43a37d527ffb64e24, type: 2}
@@ -46,7 +40,6 @@ MonoBehaviour:
     - {fileID: 4730649405698225348, guid: 9957ce0e553a0094ba782249724b6a91, type: 3}
     - {fileID: 4221405765708741739, guid: 5584e6d05ef1b8943b8a51e5450bff4a, type: 3}
     - {fileID: 6482010053053118006, guid: c1a50731249408445b4ab881e9338249, type: 3}
-    - {fileID: 0}
     - {fileID: 7742578782498104342, guid: b1962fd2cd1ac8b4c89422c47b3b8f0c, type: 3}
     - {fileID: 7742578782498104342, guid: 605c89c8867214d4e8480183a37a3243, type: 3}
     - {fileID: 7742578782498104342, guid: c31d7dfb6e6629647adc7675cc85fbd4, type: 3}
@@ -57,7 +50,6 @@ MonoBehaviour:
     - {fileID: 7742578782498104342, guid: 0d38c0c81a7fc25448b78be50af863fe, type: 3}
     - {fileID: 5436768287058948171, guid: c69b7a4516cdc8a47a680e57c64c5bbd, type: 3}
     - {fileID: 7742578782498104342, guid: a3813a93026c23a499291fbde180ac3d, type: 3}
-    - {fileID: 0}
     - {fileID: 7315946960774672195, guid: 958da33045f95544d87cacd22bfd67e4, type: 3}
     - {fileID: 7315946960774672195, guid: 9bd642b29d617d647a66a794d34bcbb9, type: 3}
     - {fileID: 7315946960774672195, guid: 2e703b7f969bebe4993b34d6cddfddce, type: 3}
@@ -84,8 +76,8 @@ MonoBehaviour:
       Entry: 1
       Data: Structures
     - Name: mainButton
-      Entry: 10
-      Data: 0
+      Entry: 6
+      Data: 
     - Name: items
       Entry: 7
       Data: 2|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
@@ -110,7 +102,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 1
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -245,7 +237,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 1
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -368,7 +360,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 2
+      Data: 1
     - Name: 
       Entry: 8
       Data: 
@@ -592,8 +584,8 @@ MonoBehaviour:
       Entry: 1
       Data: Rooms
     - Name: mainButton
-      Entry: 10
-      Data: 3
+      Entry: 6
+      Data: 
     - Name: items
       Entry: 7
       Data: 31|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
@@ -621,7 +613,7 @@ MonoBehaviour:
       Data: 1
     - Name: placeholder
       Entry: 10
-      Data: 4
+      Data: 2
     - Name: deletePlaceholder
       Entry: 6
       Data: 
@@ -726,10 +718,10 @@ MonoBehaviour:
       Data: 3
     - Name: placeholder
       Entry: 10
-      Data: 4
+      Data: 2
     - Name: deletePlaceholder
       Entry: 10
-      Data: 5
+      Data: 3
     - Name: 
       Entry: 8
       Data: 
@@ -843,10 +835,10 @@ MonoBehaviour:
       Data: 2
     - Name: placeholder
       Entry: 10
-      Data: 4
+      Data: 2
     - Name: deletePlaceholder
       Entry: 10
-      Data: 5
+      Data: 3
     - Name: 
       Entry: 8
       Data: 
@@ -960,10 +952,10 @@ MonoBehaviour:
       Data: 4
     - Name: placeholder
       Entry: 10
-      Data: 4
+      Data: 2
     - Name: deletePlaceholder
       Entry: 10
-      Data: 5
+      Data: 3
     - Name: 
       Entry: 8
       Data: 
@@ -1064,8 +1056,8 @@ MonoBehaviour:
       Entry: 1
       Data: Decorations
     - Name: mainButton
-      Entry: 10
-      Data: 6
+      Entry: 6
+      Data: 
     - Name: items
       Entry: 7
       Data: 55|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
@@ -1090,13 +1082,13 @@ MonoBehaviour:
       Data: false
     - Name: placeholder
       Entry: 10
-      Data: 4
+      Data: 2
     - Name: tile
       Entry: 10
-      Data: 7
-    - Name: tilemap
-      Entry: 10
-      Data: 8
+      Data: 4
+    - Name: tileType
+      Entry: 3
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -1195,13 +1187,13 @@ MonoBehaviour:
       Data: false
     - Name: placeholder
       Entry: 10
-      Data: 4
+      Data: 2
     - Name: tile
       Entry: 10
-      Data: 9
-    - Name: tilemap
-      Entry: 10
-      Data: 8
+      Data: 5
+    - Name: tileType
+      Entry: 3
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -1300,13 +1292,13 @@ MonoBehaviour:
       Data: false
     - Name: placeholder
       Entry: 10
-      Data: 4
+      Data: 2
     - Name: tile
       Entry: 10
-      Data: 10
-    - Name: tilemap
-      Entry: 10
-      Data: 8
+      Data: 6
+    - Name: tileType
+      Entry: 3
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -1405,13 +1397,13 @@ MonoBehaviour:
       Data: false
     - Name: placeholder
       Entry: 10
-      Data: 4
+      Data: 2
     - Name: tile
       Entry: 10
-      Data: 11
-    - Name: tilemap
-      Entry: 10
-      Data: 8
+      Data: 7
+    - Name: tileType
+      Entry: 3
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -1512,8 +1504,8 @@ MonoBehaviour:
       Entry: 1
       Data: Objects
     - Name: mainButton
-      Entry: 10
-      Data: 12
+      Entry: 6
+      Data: 
     - Name: items
       Entry: 7
       Data: 77|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
@@ -1538,7 +1530,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 13
+      Data: 8
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -1652,7 +1644,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 14
+      Data: 9
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -1778,7 +1770,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 15
+      Data: 10
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -1917,7 +1909,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 16
+      Data: 11
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -2056,7 +2048,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 17
+      Data: 12
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -2195,7 +2187,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 18
+      Data: 13
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -2310,7 +2302,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 19
+      Data: 14
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -2451,8 +2443,8 @@ MonoBehaviour:
       Entry: 1
       Data: Traps
     - Name: mainButton
-      Entry: 10
-      Data: 20
+      Entry: 6
+      Data: 
     - Name: items
       Entry: 7
       Data: 130|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
@@ -2477,7 +2469,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 21
+      Data: 15
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -2543,10 +2535,10 @@ MonoBehaviour:
       Data: false
     - Name: icon
       Entry: 10
-      Data: 22
+      Data: 16
     - Name: material
       Entry: 10
-      Data: 23
+      Data: 17
     - Name: description
       Entry: 1
       Data: Shoots arrows in one direction.
@@ -2621,7 +2613,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 24
+      Data: 18
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -2759,7 +2751,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 25
+      Data: 19
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -2897,7 +2889,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 26
+      Data: 20
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -3023,7 +3015,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 27
+      Data: 21
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -3149,7 +3141,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 28
+      Data: 22
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -3263,7 +3255,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 29
+      Data: 23
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -3379,8 +3371,8 @@ MonoBehaviour:
       Entry: 1
       Data: Soldiers
     - Name: mainButton
-      Entry: 10
-      Data: 30
+      Entry: 6
+      Data: 
     - Name: items
       Entry: 7
       Data: 183|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
@@ -3405,7 +3397,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 31
+      Data: 24
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -3549,7 +3541,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 32
+      Data: 25
     - Name: onSpawnAction
       Entry: 7
       Data: 194|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
@@ -3742,7 +3734,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 33
+      Data: 26
     - Name: onSpawnAction
       Entry: 7
       Data: 208|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
@@ -3914,7 +3906,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 34
+      Data: 27
     - Name: onSpawnAction
       Entry: 7
       Data: 218|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
@@ -4089,7 +4081,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 35
+      Data: 28
     - Name: onSpawnAction
       Entry: 7
       Data: 228|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
@@ -4265,7 +4257,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 36
+      Data: 29
     - Name: onSpawnAction
       Entry: 7
       Data: 238|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
@@ -4441,7 +4433,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 37
+      Data: 30
     - Name: onSpawnAction
       Entry: 7
       Data: 248|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
@@ -4617,7 +4609,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 38
+      Data: 31
     - Name: onSpawnAction
       Entry: 7
       Data: 258|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
@@ -4793,7 +4785,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 39
+      Data: 32
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -4935,7 +4927,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 40
+      Data: 33
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -5081,8 +5073,8 @@ MonoBehaviour:
       Entry: 1
       Data: Admin
     - Name: mainButton
-      Entry: 10
-      Data: 41
+      Entry: 6
+      Data: 
     - Name: items
       Entry: 7
       Data: 283|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
@@ -5107,7 +5099,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 42
+      Data: 34
     - Name: onSpawnAction
       Entry: 7
       Data: 286|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
@@ -5240,7 +5232,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 42
+      Data: 34
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -5342,7 +5334,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 42
+      Data: 34
     - Name: onSpawnAction
       Entry: 7
       Data: 298|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
@@ -5475,7 +5467,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 43
+      Data: 35
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -5577,7 +5569,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 44
+      Data: 36
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -5679,7 +5671,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 45
+      Data: 37
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -5781,7 +5773,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 45
+      Data: 37
     - Name: onSpawnAction
       Entry: 7
       Data: 320|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
@@ -5914,7 +5906,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 46
+      Data: 38
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -6016,7 +6008,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 46
+      Data: 38
     - Name: onSpawnAction
       Entry: 7
       Data: 332|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
@@ -6149,7 +6141,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 47
+      Data: 39
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -6251,7 +6243,7 @@ MonoBehaviour:
       Data: true
     - Name: prefab
       Entry: 10
-      Data: 48
+      Data: 40
     - Name: onSpawnAction
       Entry: 6
       Data: 
@@ -6353,7 +6345,7 @@ MonoBehaviour:
       Data: false
     - Name: prefab
       Entry: 10
-      Data: 49
+      Data: 41
     - Name: onSpawnAction
       Entry: 6
       Data: 

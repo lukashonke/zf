@@ -157,7 +157,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             placeholder = Gamesystem.Instance.roomPlaceholder,
                             tile = Gamesystem.Instance.woodenFloorTile,
-                            tilemap = Gamesystem.Instance.CustomFloorsTilemap
+                            tileType = TileType.CustomFloor
                         },
                         description = "Decorative flooring.",
                     },
@@ -170,7 +170,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             placeholder = Gamesystem.Instance.roomPlaceholder,
                             tile = Gamesystem.Instance.sandPathFloorTile,
-                            tilemap = Gamesystem.Instance.CustomFloorsTilemap
+                            tileType = TileType.CustomFloor
                         },
                         description = "Decorative flooring.",
                     },
@@ -183,7 +183,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             placeholder = Gamesystem.Instance.roomPlaceholder,
                             tile = Gamesystem.Instance.stonePathFloorTile,
-                            tilemap = Gamesystem.Instance.CustomFloorsTilemap
+                            tileType = TileType.CustomFloor
                         },
                         description = "Decorative flooring.",
                     },
@@ -196,7 +196,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             placeholder = Gamesystem.Instance.roomPlaceholder,
                             tile = Gamesystem.Instance.concreteFloorTile,
-                            tilemap = Gamesystem.Instance.CustomFloorsTilemap
+                            tileType = TileType.CustomFloor
                         },
                         description = "Decorative flooring.",
                     },

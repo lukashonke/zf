@@ -543,7 +543,16 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                     else if (activeBuildingItem.entity is TileBuildEntity simpleTile)
                     {
-                        var tilemap = simpleTile.tilemap;
+                        Tilemap tilemap;
+                        switch (simpleTile.tileType)
+                        {
+                            case TileType.CustomFloor:
+                                tilemap = Gamesystem.Instance.CustomFloorsTilemap;
+                                break;
+                            default:
+                                throw new ArgumentOutOfRangeException();
+                        }
+
                         var tilePos = tilemap.WorldToCell(mousePositionWorld);
 
                         if (Input.GetMouseButtonDown(0))
