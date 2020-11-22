@@ -7,6 +7,7 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Scriptable;
 using FoW;
 using Pathfinding;
 using UnityEngine;
@@ -94,6 +95,11 @@ namespace Assets._ProjectGama.Scripts.Util
         {
             var v = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             return new Vector3(v.x, v.y);
+        }
+
+        public static Quaternion RandomRotation()
+        {
+            return Quaternion.Euler(0, 0, Random.Range(0, 360));
         }
 
         /// <summary>
@@ -425,30 +431,33 @@ namespace Assets._ProjectGama.Scripts.Util
             CopySeekerSettingsToPath(owner, mp);
 
             AstarPath.StartPath(mp);
-            //owner.GetSeeker().StartPath(mp, path => {});
             yield return owner.StartCoroutine(mp.WaitForPath());
 
-            /*if (mp.vectorPaths.Any())
-            {
-                int chosen = mp.chosenTarget;
-                for (int i = 0; i < mp.vectorPaths[chosen].Count; i++)
-                {
-                    Vector3 start, end;
-                    if (i == 0)
-                    {
-                        start = from;
-                        end = mp.vectorPaths[chosen][i];
-                    }
-                    else
-                    {
-                        start = mp.vectorPaths[chosen][i - 1];
-                        end = mp.vectorPaths[chosen][i];
-                    }
-                    Debug.DrawLine(start, end, Color.green, 0.5f);
-                }
-            }*/
-
             result(mp.chosenTarget);
+        }
+
+        public static IEnumerator FindEntityWithShortestPath(Entity owner, Vector3 from, Entity[] entities, Action<Entity> result)
+        {
+            var targets = entities.Where(e => e != null).Select(e => new {entity = e, pos = e.GetPosition()}).ToArray();
+
+            var mp = MultiTargetPath.Construct(from, targets.Select(t => t.pos).ToArray(), null, null);
+            mp.pathsForAll = true;
+
+            CopySeekerSettingsToPath(owner, mp);
+
+            AstarPath.StartPath(mp);
+            yield return owner.StartCoroutine(mp.WaitForPath());
+
+            if (mp.chosenTarget > -1)
+            {
+                var target = targets[mp.chosenTarget].entity;
+                if (target != null)
+                {
+                    result(target);
+                }
+                else result(null);
+            }
+            else result(null);
         }
 
         /// <summary>
@@ -568,7 +577,7 @@ namespace Assets._ProjectGama.Scripts.Util
         /// <returns></returns>
         public static int GetSlotsTaken(this GameResource resource)
         {
-            return Gamestatus.Instance.resourceMetadata[resource].slotTaken;
+            return Gamestatus.Instance.resourceMetadata[resource].tradeSettings.slotTaken;
         }
 
         /// <summary>
@@ -582,6 +591,24 @@ namespace Assets._ProjectGama.Scripts.Util
             const float soundDecreaseCoefficient = 17f;
 
             return Math.Max(0, originalIntensity + Mathf.Log(1 / distanceTraveled) * soundDecreaseCoefficient);
+        }
+
+        public static bool HasEnoughtResourcesToCraft(List<CraftCost> cost, Dictionary<GameResource, int> resources)
+        {
+            foreach (CraftCost craftCost in cost)
+            {
+                if (!resources.ContainsKey(craftCost.resource))
+                {
+                    return false;
+                }
+
+                if (resources[craftCost.resource] < craftCost.ammount)
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
     }
 }

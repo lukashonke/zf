@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
@@ -15,6 +16,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
     [JsonObject(MemberSerialization.OptIn)]
     public class StorageRoom : Room
     {
+        public List<StorageBox> storageBoxes;
+
         public override RoomType GetRoomType()
         {
             return RoomType.Storage;
@@ -32,6 +35,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             var box = structures.OfType<StorageBox>().Where(b => b.GetStorageBoxType() == typ).FirstOrDefault(s => s.IsFree());
 
             return box;
+        }
+
+        protected override bool CanFunctionInternal()
+        {
+            var structures = this.GetStructuresInRoom(true);
+
+            storageBoxes = structures.OfType<StorageBox>().ToList();
+
+            return storageBoxes.Any();
         }
     }
 }

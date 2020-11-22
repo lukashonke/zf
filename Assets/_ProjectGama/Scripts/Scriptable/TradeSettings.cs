@@ -24,10 +24,26 @@ namespace Assets._ProjectGama.Scripts.Scriptable
 
         public bool visibleInResourcesOverview = true;
 
+        public int slotTaken = 100;
+
         public int boughtAmountFirstButton = 10;
         public int boughtAmountSecondButton = 100;
 
         public bool canBeBoughtForMoney = true;
-        public int priceFor1WhenBoughtForMoney = 10;
+
+        [ShowIf("canBeBoughtForMoney")] public int priceFor1WhenBoughtForMoney = 1;
+
+        public bool canBeCrafted = false;
+
+        [ShowIfGroup("canBeCrafted")] public int craftAmmount = 1;
+        [ShowIfGroup("canBeCrafted")] public List<CraftCost> costToCraft = new List<CraftCost>();
+        [ShowIfGroup("canBeCrafted")] public float craftDuration = 0f;
+    }
+
+    [Serializable]
+    public class CraftCost
+    {
+        public GameResource resource = GameResource.Wood;
+        public int ammount = 1;
     }
 }

@@ -32,3 +32,56 @@ MonoBehaviour:
     - {x: -30, y: 3, z: 0}
     - {x: -29, y: 2, z: 0}
     - {x: -29, y: 3, z: 0}
+  - roomType: 4
+    tiles:
+    - {x: -27, y: -2, z: 0}
+    - {x: -27, y: -1, z: 0}
+    - {x: -27, y: 0, z: 0}
+    - {x: -26, y: -2, z: 0}
+    - {x: -26, y: -1, z: 0}
+    - {x: -26, y: 0, z: 0}
+    - {x: -25, y: -2, z: 0}
+    - {x: -25, y: -1, z: 0}
+    - {x: -25, y: 0, z: 0}
+    - {x: -24, y: -2, z: 0}
+    - {x: -24, y: -1, z: 0}
+    - {x: -24, y: 0, z: 0}
+    - {x: -23, y: -2, z: 0}
+    - {x: -23, y: -1, z: 0}
+    - {x: -23, y: 0, z: 0}
+  - roomType: 2
+    tiles:
+    - {x: -32, y: -2, z: 0}
+    - {x: -32, y: -1, z: 0}
+    - {x: -32, y: 0, z: 0}
+    - {x: -31, y: -2, z: 0}
+    - {x: -31, y: -1, z: 0}
+    - {x: -31, y: 0, z: 0}
+    - {x: -30, y: -2, z: 0}
+    - {x: -30, y: -1, z: 0}
+    - {x: -30, y: 0, z: 0}
+    - {x: -29, y: -2, z: 0}
+    - {x: -29, y: -1, z: 0}
+    - {x: -29, y: 0, z: 0}
+  workerOrders:
+  - worker: {fileID: 0}
+    focus: 1
+    trapsToReload:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - worker: {fileID: 0}
+    focus: 4
+    trapsToReload: []
+  - worker: {fileID: 0}
+    focus: 1
+    trapsToReload:
+    - {fileID: 0}
+    - {fileID: 0}
+  - worker: {fileID: 0}
+    focus: 2
+    trapsToReload: []
+  - worker: {fileID: 0}
+    focus: 3
+    trapsToReload: []

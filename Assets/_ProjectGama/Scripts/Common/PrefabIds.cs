@@ -42,6 +42,9 @@
         MudTrap = 26,
         WallSpikesTrap = 27,
         PushTrap = 28,
-        RotateChainTrap = 29
+        RotateChainTrap = 29,
+
+        WorkshopBench = 30,
+        ArrowResource = 31
     }
 }

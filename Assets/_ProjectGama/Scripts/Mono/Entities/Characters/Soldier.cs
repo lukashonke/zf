@@ -531,7 +531,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             sb.AppendLine($"HP: {hp} / {maxHp}");
             sb.AppendLine($"Magazine: {magazineAmmo} / {magazineCapacity}");
-            sb.AppendLine($"Cost: ${dailyWage} / day");
+            sb.AppendLine($"Cost: {dailyWage}g. / day");
             sb.AppendLine($"Focus: {soldierGuardingFocus.ToString()}");
             if(isReloading) sb.AppendLine($"reloading");
 

@@ -186,6 +186,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return 0;
         }
 
+        public int GetResourcesAmount(GameResource resource)
+        {
+            if (!resources.ContainsKey(resource)) return 0;
+
+            return resources[resource];
+        }
         /// <summary>
         /// Retrieve resource from the storage and returns living Entities of type Resource to represent the retrieves resources that can be physically carried
         /// </summary>

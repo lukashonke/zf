@@ -25,7 +25,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     public abstract class Structure : Entity
     {
         //TODO Tile dat pryc u Structures a pouzivat jen GridInformation na ulozeni infa o tom kde je Structure
-        [BoxGroup("Structure")] public Tile tile;
+        [FoldoutGroup("Structure")] public Tile tile;
 
         protected Vector3Int startPosition;
         protected Vector3Int[] tilesPositions;

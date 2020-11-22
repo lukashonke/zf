@@ -1,7 +1,10 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
 
 namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
@@ -18,10 +21,23 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
         /// </summary>
         private StorageBox storageFromSource;
 
+        /// <summary>
+        /// specify which resources are to be retrieved.
+        /// If null, retrieves any resource
+        /// </summary>
+        public Dictionary<GameResource, int> preferredToRetrieve;
+
         // pick up resources from some storage and move them elsewhere - to main storage usually
         public RetrieveResourceFromStorageActivity(Character character, StorageBox sourceStorageBox)
         {
             SetBoxToCarryFrom(character, sourceStorageBox);
+            preferredToRetrieve = null;
+        }
+
+        public RetrieveResourceFromStorageActivity(Character character, StorageBox sourceStorageBox, Dictionary<GameResource, int> preferredToRetrieve)
+        {
+            SetBoxToCarryFrom(character, sourceStorageBox);
+            this.preferredToRetrieve = preferredToRetrieve;
         }
 
         public bool SetBoxToCarryFrom(Character character, StorageBox box)
@@ -85,26 +101,54 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             }
             else
             {
-                int limit = worker.maximumCarry;
-                var toTake = limit - worker.carrying.Count;
-
-                foreach (var kp in storageFromSource.resources.ToList())
+                if (preferredToRetrieve != null)
                 {
-                    var retrieved = storageFromSource.Retrieve(kp.Key, Math.Min(toTake, kp.Value), true);
-
-                    if (retrieved != null)
+                    foreach (var kp in preferredToRetrieve.ToList())
                     {
-                        foreach (var resource in retrieved)
+                        var amount = storageFromSource.GetResourcesAmount(kp.Key);
+                        if (amount > 0)
                         {
-                            worker.Carry(resource);
+                            var retrieved = storageFromSource.Retrieve(kp.Key, 1, true);
+                            if (retrieved != null)
+                            {
+                                //TODO animation
+                                foreach (var resource in retrieved)
+                                    worker.Carry(resource);
+
+                                preferredToRetrieve[kp.Key] -= 1;
+                                if (preferredToRetrieve[kp.Key] <= 0)
+                                {
+                                    preferredToRetrieve.Remove(kp.Key);
+                                }
+
+                                return 500;
+                            }
                         }
                     }
 
-                    toTake = limit - worker.carrying.Count;
-
-                    if (toTake <= 0)
+                    // no more to pick up from here
+                    storageFromSource = null;
+                    return TERMINATE;
+                }
+                else
+                {
+                    foreach (var kp in storageFromSource.resources.ToList())
                     {
-                        break;
+                        if (kp.Value > 0)
+                        {
+                            var retrieved = storageFromSource.Retrieve(kp.Key, 1, true);
+
+                            if (retrieved != null)
+                            {
+                                foreach (var resource in retrieved)
+                                {
+                                    worker.Carry(resource);
+                                }
+
+                                //TODO pickup animation
+                                return 500;
+                            }
+                        }
                     }
                 }
                     

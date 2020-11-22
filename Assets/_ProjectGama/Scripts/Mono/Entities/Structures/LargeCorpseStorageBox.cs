@@ -109,5 +109,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             return storedZombies.Select(s => s.Value * 100).Sum();
         }
+
+        public override bool ResourcesStoredCountToGlobalResources()
+        {
+            return false;
+        }
     }
 }

@@ -1,10 +1,15 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data.Ai.Activities;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Mono.Rooms;
+using Assets._ProjectGama.Scripts.Scriptable;
+using Assets._ProjectGama.Scripts.Util;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
@@ -30,11 +35,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
 
         private WoodcutterOrchestrator woodcutterOrchestrator;
         private CarrierOrchestrator carrierOrchestrator;
+        private WorkshopWorkerOrchestrator workshopOrchestrator;
+
 
         public ActivityOrchestrator()
         {
             this.woodcutterOrchestrator = new WoodcutterOrchestrator();
             this.carrierOrchestrator = new CarrierOrchestrator();
+            this.workshopOrchestrator = new WorkshopWorkerOrchestrator();
         }
 
         public void Update()
@@ -135,6 +143,28 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                     {
                         worker.SetMainWorkActivity(new ReloadTrapActivity(null));
                         break;
+                    }
+                    case WorkerFocus.WorkshopWorker:
+                    {
+                        if (worker.workshop == null)
+                        {
+                            // no workshop yet, but carrying something - bring it back before becoming a workshop worker
+                            if (worker.carrying.Count > 0)
+                            {
+                                carrierOrchestrator.CarryResourcesToStorage(worker);
+                                continue;
+                            }
+
+                            // kdyz nema workshop room prirazenu, prirad mu ji
+                            worker.workshop = workshopOrchestrator.GetWorkshopToWorkAt();
+                        }
+                        
+                        if (worker.workshop != null && worker.workshop.CanFunction())
+                        {
+                            EnqueueCoroutine(worker, worker, workshopOrchestrator.WorkerWorkshopCoroutine(worker));
+                        }
+
+                        continue;
                     }
                 }
             }

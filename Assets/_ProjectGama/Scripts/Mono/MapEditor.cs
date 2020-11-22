@@ -957,6 +957,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                     roomGo = Instantiate(Gamesystem.Instance.resourceStorageRoomPrefab, roomPrefabPos, Quaternion.identity);
                     break;
                 }
+                case RoomType.Workshop:
+                {
+                    roomGo = Instantiate(Gamesystem.Instance.workshopRoomPrefab, roomPrefabPos, Quaternion.identity);
+                    break;
+                }
             }
 
             if (roomGo == null) return null;

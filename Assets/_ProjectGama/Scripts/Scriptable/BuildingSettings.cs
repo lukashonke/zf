@@ -131,7 +131,20 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         description = "Defined space for storing dead zombies into storage boxes.",
                         additionalDescription = new List<string>() { "only 1 can be defined" },
-                    }
+                    },
+                    new BuildMenuItem
+                    {
+                        label = "Workshop",
+                        action = BuildAction.Buy,
+                        tool = BuildTool.Rect,
+                        entity = new RoomDefineEntity()
+                        {
+                            roomType = RoomType.Workshop,
+                            placeholder = Gamesystem.Instance.roomPlaceholder,
+                            deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder
+                        },
+                        description = "Various items can be crafted here.",
+                    },
                 }},
                 new BuildMenuCategory { label = "Decorations", items = new List<BuildMenuItem>()
                 {
@@ -277,6 +290,22 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         description = "Place where your woodcutters put wood before it gets transported to the central storage room.",
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.WorkshopBench,
+                        label = "Workshop Bench",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 10)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.workshopBench,
+                            snapToTileCenter = true
+                        },
+                        requiredRooms = new List<RoomType> {RoomType.Workshop },
+                        buildOnGround = true,
+                        description = "TODO",
+                        additionalDescription = new List<string>() { "must be built in workshop room" },
                     },
                 }},
                 new BuildMenuCategory { label = "Traps", items = new List<BuildMenuItem>()

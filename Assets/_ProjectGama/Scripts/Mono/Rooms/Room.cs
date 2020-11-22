@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using System.Net.Configuration;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
@@ -23,10 +24,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
 
         private bool isRegistered = false;
 
-        private float lastFindStructuresInRoom = 0f;
+        private float nextFindStructuresInRoom = 0f;
         private float findStructuresInRoomRecalcInterval = 1f;
 
         private List<Structure> structures = null;
+
+        private bool canFunction = false;
+        private float nextCanFunctionCheck = 0;
+        private float nextCanFunctionInterval = 2f;
 
         public Room()
         {
@@ -158,12 +163,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
         /// <returns></returns>
         public List<Structure> GetStructuresInRoom(bool forceFindNew=false)
         {
-            if (structures == null || lastFindStructuresInRoom + findStructuresInRoomRecalcInterval < Time.time || forceFindNew)
+            if (structures == null || Time.time > nextFindStructuresInRoom || forceFindNew)
             {
+                nextFindStructuresInRoom = Time.time + findStructuresInRoomRecalcInterval;
                 this.structures = FindStructuresInRoom();
+
+                OnFoundStructuresInRoom(structures);
             }
 
             return this.structures;
+        }
+
+        /// <summary>
+        /// called right after structures in this room are initalized.
+        /// Can use this method to store some references to structures in the room to have them accessible quickly
+        /// </summary>
+        public virtual void OnFoundStructuresInRoom(List<Structure> structures)
+        {
+
         }
 
         private List<Structure> FindStructuresInRoom()
@@ -177,7 +194,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
                 var s = TilemapUtils.GetStructureAtTile(gridInformation, tile);
                 if (s != null)
                 {
-                    foundStructures.Add(s);
+                    if (!foundStructures.Contains(s))
+                    {
+                        foundStructures.Add(s);
+                    }
                 }
             }
 
@@ -192,6 +212,28 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
         public virtual void RestoreReferences()
         {
 
+        }
+
+        public virtual bool CanFunction(bool forceRefresh=false)
+        {
+            //TODO !! pridat nejaky obarveni mistnosti ze je nefunkcni - ze chybi nabytek a tak
+
+            if (Time.time > nextCanFunctionCheck)
+            {
+                nextCanFunctionCheck = Time.timeScale + nextCanFunctionInterval;
+                canFunction = CanFunctionInternal();
+            }
+
+            return canFunction;
+        }
+
+        /// <summary>
+        /// returns true if all required structures are in this room.
+        /// Value is cached for some time so it can contain less effective code
+        /// </summary>
+        protected virtual bool CanFunctionInternal()
+        {
+            return true;
         }
     }
 }

@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
@@ -186,6 +187,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
 
             AstarPath.active.UpdateGraphs(update, Single.MinValue);
+            
+            /*var nearest = AstarPath.active.GetNearest(GetPosition()).node as GridNode;
+            var grid = nearest.Graph as GridGraph;
+
+            var node = grid.GetNode(nearest.XCoordinateInGrid - 1, nearest.ZCoordinateInGrid);
+            if (node != null)
+            {
+                if (node.Tag == 0)
+                {
+                    node.Tag = 6;
+                }
+            }*/
         }
 
         public override Bounds GetPathfindingBounds()
@@ -219,6 +232,26 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             this.transform.position = basePosition + (openDirection * (openStatus));
         }
 
+        public override string GetEntityUiTitle()
+        {
+            return $"Door";
+        }
+
+        public override string GetUiBriefDescription()
+        {
+            return "TODO";
+        }
+
+        public override string GetUiStatsDescription()
+        {
+            StringBuilder sb = new StringBuilder();
+
+            //TODO
+            //sb.AppendLine($"Status: {stat}");
+
+            return sb.ToString();
+        }
+
         public override IEnumerable<ContextAction> GetContextMenuActions()
         {
             return base.GetContextMenuActions().Union(
@@ -244,7 +277,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 },
                 new ContextAction
                 {
-                    Label = !forceOpened ? "Force open" : "Reset force open",
+                    Label = !forceOpened ? "Force open" : "Reset",
                     Action = (e) =>
                     {
                         forceOpened = !forceOpened;

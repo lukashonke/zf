@@ -5,6 +5,7 @@
         Unknown,
         Barracks,
         ZombieStorage,
-        Storage
+        Storage,
+        Workshop
     }
 }

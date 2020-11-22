@@ -1,0 +1,167 @@
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono;
+using Assets._ProjectGama.Scripts.Mono.Entities;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Item;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Scriptable;
+using Assets._ProjectGama.Scripts.Util;
+using Pathfinding;
+using UnityEditorInternal;
+using UnityEngine;
+using Object = UnityEngine.Object;
+using Random = UnityEngine.Random;
+
+namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
+{
+    /// <summary>
+    /// Go and pickup a single or multiple resources. 
+    /// Activity ends when resources are picked up or the entity cannot carry anymore resources
+    /// </summary>
+    public class CraftResourceActivity : Activity
+    {
+        private WorkshopBench bench;
+
+        private GameResource resourceToCraft;
+
+        private bool isCrafting = false;
+
+        // pick up resources lying on the ground and carry them to main storage usually
+        public CraftResourceActivity(Character character, GameResource resourceToCraft, WorkshopBench benchToCraftAt)
+        {
+            this.resourceToCraft = resourceToCraft;
+            this.bench = benchToCraftAt;
+        }
+
+        public override bool OnStart(Character character)
+        {
+            var worker = (Worker)character;
+
+            if (worker.carrying.Count > 0)
+            {
+                return false;
+            }
+
+            if (!Utils.HasEnoughtResourcesToCraft(
+                Gamestatus.Instance.resourceMetadata[resourceToCraft].tradeSettings.costToCraft, bench.resources))
+            {
+                return false;
+            }
+
+            return true;
+        }
+
+        public override void OnRelease(Character character)
+        {
+        }
+
+        public override bool CanUpdate(Character character)
+        {
+            return character.attackTarget == null;
+        }
+
+        public override bool CanTerminate(Character character)
+        {
+            if (isCrafting) return false;
+
+            var worker = (Worker)character;
+
+            if (!Utils.HasEnoughtResourcesToCraft(
+                Gamestatus.Instance.resourceMetadata[resourceToCraft].tradeSettings.costToCraft, bench.resources))
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        public override int Update(Character character)
+        {
+            var worker = (Worker) character;
+
+            if (isCrafting)
+            {
+                if (bench == null || !bench.isAlive)
+                {
+                    return TERMINATE;
+                }
+
+                worker.workBar.value += 200;
+
+                if (worker.workBar.value >= worker.workBar.maxValue)
+                {
+                    worker.workBar.show = false;
+                    isCrafting = false;
+
+                    var craftedResourceSettings = Gamestatus.Instance.resourceMetadata[resourceToCraft].tradeSettings;
+
+                    foreach (CraftCost cost in craftedResourceSettings.costToCraft)
+                    {
+                        bench.resources[cost.resource] -= cost.ammount;
+                    }
+
+                    for (int i = 0; i < craftedResourceSettings.craftAmmount; i++)
+                    {
+                        var item = Object.Instantiate(Gamesystem.Instance.arrowResource, bench.GetPosition(), Utils.RandomRotation()).GetEntity();
+                        worker.Carry(item);
+                    }
+
+                    worker.statusbar.Recalculate(worker.workBar);
+
+                    return SUCCESS;
+                }
+
+                worker.statusbar.Recalculate(worker.workBar);
+
+                return 200;
+            }
+
+            var workerPosition = character.GetPosition();
+
+            if (Utils.Dist2(workerPosition, bench.GetBoundsPosition(workerPosition)) > 1f)
+            {
+                Func<Vector3> posFunc = () =>
+                {
+                    if (bench == null) return worker.GetPosition();
+                    return bench.GetPosition();
+                };
+
+                character.SetMoveTarget(posFunc, false, Random.Range(0, 1f));
+            }
+            else
+            {
+                isCrafting = true;
+
+                worker.workBar.show = true;
+                worker.workBar.maxValue = (int) (Gamestatus.Instance.resourceMetadata[resourceToCraft].tradeSettings.craftDuration * 1000);
+                worker.workBar.value = 0;
+
+                worker.statusbar.Recalculate(worker.workBar);
+
+                return 200;
+            }
+
+            return SUCCESS;
+        }
+
+        public override void SaveReferences(Character owner)
+        {
+            //TODO
+        }
+
+        public override void RestoreReferences(Character owner)
+        {
+            //TODO
+        }
+
+        public override ActivityType GetActivityType()
+        {
+            return ActivityType.Work;
+        }
+    }
+}

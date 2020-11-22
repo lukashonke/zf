@@ -147,15 +147,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][HideInInspector] 
         public long rootedById;
 
-        [JsonProperty][PropertyTooltip("If true, this entity is bleeding and taking damage from it.")]
+        [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("If true, this entity is bleeding and taking damage from it.")]
         public bool isBleeding = false;
 
-        [JsonProperty][PropertyTooltip("Amount of damage received every 'bleedInterval'")]
+        [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("Amount of damage received every 'bleedInterval'")]
         public int bleedDamage = 1;
 
-        [JsonProperty][PropertyTooltip("How often is bleed damage received.")]
+        [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("How often is bleed damage received.")]
         public float bleedInterval = 2f;
 
+        [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("Trap this character is attached to.")]
         public Entity attachedToTrap;
 
         [FoldoutGroup("Combat")][ReadOnly][PropertyTooltip("Time when next collision damage can occur.")]
@@ -546,6 +547,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         p.traversalProvider = Gamesystem.Instance.SoldierTraversalProvider;
                     }
+
+                    /*if (physicalSize > 1)
+                    { // TODO nefunguje uplne dobre
+                        p.traversalProvider = GridShapeTraversalProvider.SquareShape(3);
+                    }*/
 
                     moveTargetNode = AstarPath.active.GetNearest(targetPos).node;
                     resetWhenPathNotAccessible = resetWhenNotAccessible;

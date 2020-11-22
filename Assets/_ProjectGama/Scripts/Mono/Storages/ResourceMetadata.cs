@@ -1,4 +1,5 @@
 ﻿using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Scriptable;
 
 namespace Assets._ProjectGama.Scripts.Mono.Storages
 {
@@ -10,13 +11,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Storages
     {
         public GameResource resource;
 
+        public TradeItem tradeSettings;
+
         public bool resourceAutobuy;
-        public int priceFor1;
-
-        public int slotTaken = 100;
-
-        public int buyFirstButtonAmount = 10;
-        public int buySecondButtonAmount = 100;
-        public bool canBeBoughtForMoney = true;
     }
 }

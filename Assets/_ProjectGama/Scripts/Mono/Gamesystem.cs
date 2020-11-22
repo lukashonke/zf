@@ -86,6 +86,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("Prefabs Structures")]public GameObject largeWoodStorageBox;
         [FoldoutGroup("Prefabs Structures")]public GameObject largeCorpseStorageBox;
         [FoldoutGroup("Prefabs Structures")]public GameObject cctv;
+        [FoldoutGroup("Prefabs Structures")]public GameObject workshopBench;
+
 
         [Required] [FoldoutGroup("Prefabs Traps")]public GameObject arrowTrapPrefab;
         [Required] [FoldoutGroup("Prefabs Traps")]public GameObject spreadArrowTrap;
@@ -116,10 +118,13 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required] [FoldoutGroup("Prefabs Characters")]public GameObject shootingTargetPrefab;
 
         [Required] [FoldoutGroup("Prefabs ResourceObjects")]public GameObject woodResource;
+        [Required] [FoldoutGroup("Prefabs ResourceObjects")]public GameObject arrowResource;
 
         [Required] [FoldoutGroup("Prefabs Rooms")]public GameObject baracksRoomPrefab;
         [Required] [FoldoutGroup("Prefabs Rooms")]public GameObject zombieStorageRoomPrefab;
         [Required] [FoldoutGroup("Prefabs Rooms")]public GameObject resourceStorageRoomPrefab;
+        [Required] [FoldoutGroup("Prefabs Rooms")]public GameObject workshopRoomPrefab;
+
 
         [Required] [FoldoutGroup("Prefabs Misc")]public GameObject blockedPathPrefab;
         [Required] [FoldoutGroup("Prefabs Misc")]public GameObject[] bloodPrefabs;
@@ -216,7 +221,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 zombiePrefab, soldierPrefab, workerPrefab, 
                 zombieBaitPrefab, possessedPrefab, woodenDoor, treePrefab, lampPrefab, rotateChainTrap,
                 shootingTargetPrefab, ammoBox, infectedPrefab, infectedRunnerPrefab, infectedArmoredPrefab, storageBox, largeStorageBox, largeWoodStorageBox, largeCorpseStorageBox,
-                woodResource, cctv, blockedPathPrefab, spreadArrowTrap, mudTrap, wallSpikesTrap, pushTrap
+                woodResource, cctv, blockedPathPrefab, spreadArrowTrap, mudTrap, wallSpikesTrap, pushTrap,
+                workshopBench, arrowResource
             };
 
             prefabsById = new Dictionary<int, GameObject>();
@@ -267,7 +273,13 @@ namespace Assets._ProjectGama.Scripts.Mono
             if (Application.isPlaying)
             {
                 levelSettings?.ApplyOnStart();
+                Invoke("ApplyLevelSettingsPostStart", .2f);
             }
+        }
+
+        public void ApplyLevelSettingsPostStart()
+        {
+            levelSettings?.ApplyPostStart();
         }
 
         private Dictionary<int, GameObject> prefabsById;

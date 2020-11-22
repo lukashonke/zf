@@ -48,6 +48,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// workers role is to cut wood
         /// </summary>
         Woodcutter,
+
+        /// <summary>
+        /// works in a workshop
+        /// </summary>
+        WorkshopWorker
     }
 
     public enum WoodcuttingPolicy // TODO UI switch for this
@@ -90,6 +95,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     [JsonObject(MemberSerialization.OptIn)]
     public class Worker : Player
     {
+        [HideInInspector][FoldoutGroup("References")]public StatusbarData workBar;
+
         [JsonProperty][FoldoutGroup("AI")][PropertyTooltip("How often are AI modules updated. Lower value means more responsive AI.")]
         public float aiUpdateInterval = 0.5f;
 
@@ -137,6 +144,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Worker")][PropertyTooltip("Targeted resource to be harvested by this worker.")]
         public Entity harvestTarget; // TODO add restore/save
 
+        public WorkshopRoom workshop; // TODO save / restore
+
         public Worker()
         {
             this.team = Team.Player;
@@ -157,6 +166,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override void Start()
         {
             base.Start();
+
+            if (statusbar != null)
+            {
+                workBar = statusbar.LoadBar(StatusbarTypes.Work, false);
+            }
         }
 
         private void Initialize()
@@ -254,6 +268,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             RecalculateMovementSpeed();
+        }
+
+        public virtual int GetCarryingResourceAmount(GameResource resource)
+        {
+            int count = 0;
+
+            foreach (Entity entity in carrying)
+            {
+                if (entity is Resource res)
+                {
+                    if (res.GetResourceType() == resource)
+                    {
+                        count++;
+                    }
+                }
+            }
+
+            return count;
         }
 
         public override float GetCarryMovementBonus()
@@ -429,7 +461,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             StringBuilder sb = new StringBuilder();
 
             sb.AppendLine($"HP: {hp} / {maxHp}");
-            sb.AppendLine($"Cost: ${dailyWage} / day");
+            sb.AppendLine($"Cost: {dailyWage}g / day");
             sb.AppendLine($"Focus: {focus.ToString()}");
             sb.AppendLine($"Can carry {maximumCarry} dead zombies");
 
@@ -471,7 +503,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        private bool ForceReloadTrap(Trap trap)
+        public bool ForceReloadTrap(Trap trap)
         {
             UnpauseActivities();
 
@@ -740,6 +772,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             value = WorkerFocus.ReloadTraps,
                             selected = this.focus == WorkerFocus.ReloadTraps
                         },
+                        new DropdownItem
+                        {
+                            name = "Workshop worker",
+                            value = WorkerFocus.WorkshopWorker,
+                            selected = this.focus == WorkerFocus.WorkshopWorker
+                        },
                     };
                 }
                 case 2:
@@ -803,6 +841,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             carrierPolicy = (CarrierPolicy) item.value;
                             break;
                         case WorkerFocus.Woodcutter:
+                            break;
+                        case WorkerFocus.WorkshopWorker:
                             break;
                     }
                     break;
@@ -901,6 +941,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     //TODO ukazat sipkou kam ponese
 
                     //TODO
+                    break;
+                }
+                case WorkerFocus.WorkshopWorker:
+                {
+                    if (workshop != null)
+                    {
+                        RemoveLines();
+                        AddLine(() =>
+                        {
+                            if(workshop == null) return new Vector3[0];
+
+                            return new Vector3[] {this.GetPosition(), workshop.transform.position};
+                        }, LineStyle.Basic);
+                    }
+
                     break;
                 }
             }

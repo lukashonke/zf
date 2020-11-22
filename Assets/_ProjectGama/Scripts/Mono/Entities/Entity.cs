@@ -63,7 +63,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public int hp;
         [JsonProperty][FoldoutGroup("Health")][HorizontalGroup("Health/Hp")][MinValue(0)][MaxValue(1000000)][Tooltip("Max number of health points")]
         public int maxHp;
-        [JsonProperty][FoldoutGroup("Health")][ReadOnly][Tooltip("Specifies if entity is alive or dead.")]
+        [JsonProperty] [FoldoutGroup("Health")] [ReadOnly] [Tooltip("Specifies if entity is alive or dead.")]
         public bool isAlive;
 
         #if UNITY_EDITOR
@@ -148,6 +148,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             {
                 selectedIndicator.SetActive(false);
             }
+
+            if(maxHp == 0 && hp > 0) Debug.LogWarning($"Entity {this} has zero maxhp. Needs to be corrected");
+
+            isAlive = hp > 0;
         }
 
         /// <summary>
@@ -155,10 +159,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         public virtual void Start()
         {
-            if(maxHp == 0 && hp > 0) Debug.LogWarning($"Entity {this} has zero maxhp. Needs to be corrected");
-
-            isAlive = hp > 0;
-
             healthbar = this.gameObject.GetComponent<Healthbar>();
             if (healthbar != null)
             {
@@ -1292,6 +1292,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         public virtual void OnDrawGizmosSelected()
         {
+        }
+
+        public virtual void ReceiveCarryingEntity(Entity e)
+        {
+
         }
 
         /// <summary>
