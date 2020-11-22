@@ -15,21 +15,16 @@ using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Scriptable
 {
+    // TODO delete 
     [CreateAssetMenu(fileName = "Level Settings", menuName = "Gama/Configuration/Level Settings")]
     public class LevelSettings : SerializedScriptableObject
     {
-        [JsonProperty][Title("Rooms built when this mission is started")]
-        public List<PrebuiltRoom> rooms = new List<PrebuiltRoom>();
-
-        [JsonProperty][Title("Initial worker orders")]
-        public List<InitialWorkerOrder> workerOrders = new List<InitialWorkerOrder>();
-
         /// <summary>
         /// Creates predefined rooms in this level
         /// </summary>
         public void ApplyOnStart()
         {
-            foreach (var room in rooms)
+            /*foreach (var room in rooms)
             {
                 Gamesystem.Instance.MapEditor.CreateNewRoom(room.roomType, room.tiles.ToArray());
             }
@@ -51,7 +46,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         }
                     }
                 }
-            }
+            }*/
         }
 
         public void ApplyPostStart()

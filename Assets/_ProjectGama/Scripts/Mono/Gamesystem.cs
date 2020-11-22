@@ -19,6 +19,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
 using UnityEngine.UI;
+using LevelSettings = Assets._ProjectGama.Scripts.Scriptable.LevelSettings;
 using Object = UnityEngine.Object;
 
 namespace Assets._ProjectGama.Scripts.Mono
@@ -36,11 +37,12 @@ namespace Assets._ProjectGama.Scripts.Mono
         public IScenario currentScenario;
 
         [Required]
+        public Scenarios.LevelSettings currentLevelSettings;
+
+        [Required]
         public BuildingSettings buildingSettings;
         [Required]
         public CombatSettings combatSettings;
-        [Required]
-        public LevelSettings levelSettings;
         [Required]
         public TradeSettings tradeSettings;
 
@@ -272,14 +274,14 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             if (Application.isPlaying)
             {
-                levelSettings?.ApplyOnStart();
+                currentLevelSettings?.ApplyOnStart();
                 Invoke("ApplyLevelSettingsPostStart", .2f);
             }
         }
 
         public void ApplyLevelSettingsPostStart()
         {
-            levelSettings?.ApplyPostStart();
+            currentLevelSettings?.ApplyPostStart();
         }
 
         private Dictionary<int, GameObject> prefabsById;
