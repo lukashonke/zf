@@ -34,7 +34,6 @@ MonoBehaviour:
     - Assembly-CSharp
     - Destructible2D
     - AstarPathfindingProject
-    - MoreMountains.Feedbacks
     - Sirenix.OdinInspector.CompatibilityLayer
     - spine-unity-editor
     - AstarPathfindingProjectEditor
@@ -43,7 +42,6 @@ MonoBehaviour:
     - PsdPlugin
     - PackageToolsEditor
     - Heureka_GlobalAssemblyDefinition
-    - MoreMountains.Feedbacks.Editor
     - Sirenix.OdinInspector.Modules.UnityMathematics
     showAdvancedSettings: 0
   addMgrToSceneAutomatically: 0
