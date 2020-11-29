@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4553287630450876387}
   - component: {fileID: 4553287630450876386}
   m_Layer: 0
-  m_Name: Blood2
+  m_Name: Blood_Critical
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -250,7 +250,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 1.5
+      scalar: 1
       minScalar: 2
       maxCurve:
         serializedVersion: 2

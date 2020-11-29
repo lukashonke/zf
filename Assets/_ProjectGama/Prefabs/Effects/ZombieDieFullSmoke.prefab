@@ -224,8 +224,8 @@ ParticleSystem:
         m_RotationOrder: 4
     startColor:
       serializedVersion: 2
-      minMaxState: 0
-      minColor: {r: 1, g: 1, b: 1, a: 1}
+      minMaxState: 2
+      minColor: {r: 0.5754717, g: 0.5754717, b: 0.5754717, a: 1}
       maxColor: {r: 0.7264151, g: 0.7264151, b: 0.7264151, a: 0.5803922}
       maxGradient:
         serializedVersion: 2
@@ -1374,8 +1374,8 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 0, g: 0, b: 0, a: 1}
-        key1: {r: 0.06666667, g: 0.06666667, b: 0.06666667, a: 1}
+        key0: {r: 0.1792453, g: 0.012682448, b: 0.012682448, a: 1}
+        key1: {r: 0.06666667, g: 0.06666667, b: 0.06666667, a: 0.7411765}
         key2: {r: 0.06666667, g: 0.06666667, b: 0.06666667, a: 0}
         key3: {r: 0.06666667, g: 0.06666667, b: 0.06666667, a: 0}
         key4: {r: 0.06666667, g: 0.06666667, b: 0.06666667, a: 0}
@@ -1390,8 +1390,8 @@ ParticleSystem:
         ctime5: 52428
         ctime6: 0
         ctime7: 0
-        atime0: 13107
-        atime1: 39321
+        atime0: 0
+        atime1: 36237
         atime2: 65535
         atime3: 65535
         atime4: 65535
@@ -4882,7 +4882,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &745864697364092260
 Transform:
   m_ObjectHideFlags: 0
@@ -5086,8 +5086,8 @@ ParticleSystem:
     startColor:
       serializedVersion: 2
       minMaxState: 2
-      minColor: {r: 0.43529415, g: 1, b: 0.4966606, a: 0.8}
-      maxColor: {r: 0.627451, g: 1, b: 0.6518792, a: 0.5019608}
+      minColor: {r: 1, g: 0.48544216, b: 0.43529415, a: 0.8}
+      maxColor: {r: 1, g: 0.6634451, b: 0.627451, a: 0.5019608}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -5840,7 +5840,7 @@ ParticleSystem:
       countCurve:
         serializedVersion: 2
         minMaxState: 0
-        scalar: 15
+        scalar: 30
         minScalar: 30
         maxCurve:
           serializedVersion: 2
@@ -9751,7 +9751,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &745864698078082057
 Transform:
   m_ObjectHideFlags: 0
@@ -9773,7 +9773,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 745864698078082063}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 10
   m_Type: 2
   m_Shape: 0
@@ -14737,7 +14737,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &6719768153881718059
 Transform:
   m_ObjectHideFlags: 0
@@ -14972,7 +14972,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0, g: 0, b: 0, a: 1}
+      maxColor: {r: 0.7924528, g: 0.13082945, b: 0.13082945, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
