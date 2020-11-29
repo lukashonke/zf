@@ -10,6 +10,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Util;
+using DarkTonic.MasterAudio;
 using FoW;
 using Michsky.UI.ModernUIPack;
 using Newtonsoft.Json;
@@ -37,6 +38,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [HideInInspector][FoldoutGroup("References")] public Healthbar healthbar; // TODO healthbar should be replaced by more generic statusbar
         [HideInInspector][FoldoutGroup("References")] public Statusbar statusbar;
         [HideInInspector][FoldoutGroup("References")] protected GameObject selectedIndicator;
+
+        [SoundGroup] [FoldoutGroup("Sounds")] public string onBuiltSound;
+        [SoundGroup] [FoldoutGroup("Sounds")] public string onDieSound;
+        [SoundGroup] [FoldoutGroup("Sounds")] public string onArrowHitSound;
+        [SoundGroup] [FoldoutGroup("Sounds")] public string onGunHitSound;
+        [SoundGroup] [FoldoutGroup("Sounds")] public string onArrowHitWhenDeadSound;
+        [SoundGroup] [FoldoutGroup("Sounds")] public string onGunHitWhenDeadSound;
 
         [JsonProperty][FoldoutGroup("Object")] [Tooltip("Required for save / load functionality. The enum is there only to reserve 'unique IDs' for prefabs. ")]
         public PrefabIds prefabId;
@@ -236,6 +244,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         public virtual Bounds GetBoundsBox()
         {
+            //TODO cache
             return default(Bounds);
         }
 
@@ -355,7 +364,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         /// <param name="damage">ammount of damage</param>
         /// <param name="dealer">who applied the damage. Can be null</param>
-        public virtual void ReceiveDamage(int damage, Entity dealer)
+        public virtual ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation)
         {
             if (isAlive)
             {
@@ -378,6 +387,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                     OnDie(dealer);
                 }
             }
+
+            return new ReceiveDamageResult() { canPlayAdditionalHitEffect = PlayAdditionalEffectWhenThisEntityIsHit() };
         }
 
         /// <summary>
@@ -879,6 +890,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                     buyButton.GetComponent<Button>().onClick.AddListener(() =>
                     {
                         ch.BuyAndApplyUpgrade(upgrade);
+
+                        MasterAudio.PlaySoundAndForget(Gamesystem.Instance.buyUpgradeSoundEffect);
+
                         //Gamesystem.Instance.ContextMenuManager.CloseOpenObjectContextMenu();
                         FillContextMenuInfoPanel(infoPanel);
                     });
@@ -911,6 +925,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                     button.GetComponent<Button>().onClick.AddListener(() =>
                     {
                         action.Action(this);
+
+                        MasterAudio.PlaySoundAndForget(Gamesystem.Instance.contextMenuActionSoundEffect);
 
                         if (action.closeInfoWindowAfterClick)
                         {
@@ -1085,6 +1101,55 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             }
         }
 
+        public virtual void PlaySound(string sType, float volumePercentage = 1f, float? pitch = null, float delaySoundTime = 0f, string variationName = null, double? timeToSchedulePlay = null)
+        {
+            PlaySound(sType, transform, volumePercentage, pitch, delaySoundTime, variationName);
+        }
+
+        public virtual void PlaySound(string sType, Transform t, float volumePercentage = 1f, float? pitch = null, float delaySoundTime = 0f, string variationName = null, double? timeToSchedulePlay = null)
+        {
+            if (sType != null)
+            {
+                MasterAudio.PlaySound3DAtTransformAndForget(sType, t, volumePercentage, pitch, delaySoundTime, variationName);
+            }
+        }
+
+        public virtual void PlaySound(string sType, Vector3 sourcePosition, float volumePercentage = 1f, float? pitch = null, float delaySoundTime = 0f, string variationName = null, double? timeToSchedulePlay = null)
+        {
+            if (sType != null)
+            {
+                MasterAudio.PlaySound3DAtVector3AndForget(sType, sourcePosition, volumePercentage, pitch, delaySoundTime, variationName);
+            }
+        }
+
+        public virtual void PlayOnSelectedSound()
+        {
+
+        }
+
+        public virtual bool PlayOnBuiltSound()
+        {
+            if (!string.IsNullOrEmpty(onBuiltSound))
+            {
+                PlaySound(onBuiltSound);
+                return true;
+            }
+
+            return false;
+        }
+
+        public virtual void PlayOnProjectileHitSound(GameResource ammoType)
+        {
+            if (ammoType == GameResource.Arrow)
+            {
+                PlaySound(onArrowHitSound);
+            }
+            else if (ammoType == GameResource.StoneBullet || ammoType == GameResource.AdvancedBullet)
+            {
+                PlaySound(onGunHitSound);
+            }
+        }
+
         /// <summary>
         /// called when player opened or closed context menu on this entity.
         /// Used to start some visual calculations or helpers.
@@ -1245,7 +1310,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         /// <param name="collidedWith">with what this entity collider</param>
         /// <param name="velocity">velocity of collision</param>
-        public virtual void ApplyCollisionDamage(Entity collidedWith, float velocity)
+        /// <param name="hitPosition">position of contact</param>
+        public virtual void ApplyCollisionDamage(Entity collidedWith, float velocity, Vector3 hitPosition)
         {
 
         }
@@ -1256,6 +1322,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public virtual int GetCollisionDamage(float velocity)
         {
             return (int) velocity;
+        }
+
+        public virtual string GetVelocityDamageSound()
+        {
+            return null;
         }
 
         /// <summary>
@@ -1297,6 +1368,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public virtual void ReceiveCarryingEntity(Entity e)
         {
 
+        }
+
+        public virtual bool PlayAdditionalEffectWhenThisEntityIsHit()
+        {
+            return true;
         }
 
         /// <summary>

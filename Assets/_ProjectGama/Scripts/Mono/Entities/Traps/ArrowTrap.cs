@@ -11,6 +11,7 @@ using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
+using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using PathologicalGames;
 using Sirenix.OdinInspector;
@@ -24,6 +25,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     {
         [FoldoutGroup("References")][PropertyTooltip("Projectile fired by this trap.")]
         public GameObject arrow;
+
+        [SoundGroup] [FoldoutGroup("Sounds")] [PropertyTooltip("TODO")]
+        public string shotSound;
 
         [JsonProperty][FoldoutGroup("Trap")][PropertyTooltip("Max rate of fire of this trap (doesn't include reload duration).")]
         public float fireInterval = 1f;
@@ -118,6 +122,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     ammo--;
                 }
             }
+
+            PlaySound(shotSound);
 
             nextFireTime = Time.time + fireInterval;
         }

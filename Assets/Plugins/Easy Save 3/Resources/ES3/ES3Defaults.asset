@@ -35,6 +35,8 @@ MonoBehaviour:
     - Destructible2D
     - AstarPathfindingProject
     - Sirenix.OdinInspector.CompatibilityLayer
+    - CFXRRuntime
+    - CFXRDemo
     - spine-unity-editor
     - AstarPathfindingProjectEditor
     - Sirenix.OdinInspector.CompatibilityLayer.Editor
@@ -42,6 +44,8 @@ MonoBehaviour:
     - PsdPlugin
     - PackageToolsEditor
     - Heureka_GlobalAssemblyDefinition
+    - CFXREditor
+    - CFXRDemoEditor
     - Sirenix.OdinInspector.Modules.UnityMathematics
     showAdvancedSettings: 0
   addMgrToSceneAutomatically: 0

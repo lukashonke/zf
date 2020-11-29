@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using DarkTonic.MasterAudio;
+using Newtonsoft.Json;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -12,6 +13,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     {
         [FoldoutGroup("References")][HideInInspector]
         public StatusbarData reloadBar;
+
+        [SoundGroup] [FoldoutGroup("Sounds")] [PropertyTooltip("TODO")]
+        public string reloadStartSound;
+
+        [SoundGroup] [FoldoutGroup("Sounds")] [PropertyTooltip("TODO")]
+        public string reloadEndSound;
 
         public override void Update()
         {
@@ -37,6 +44,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             reloadBar.show = true;
             reloadBar.maxValue = (int) (workerReloadTrapSpeedMul * 1000);
             reloadBar.value = 0;
+
+            PlaySound(reloadStartSound);
+        }
+
+        public override void Reload(bool sendMsg)
+        {
+            base.Reload(sendMsg);
+
+            MasterAudio.StopAllSoundsOfTransform(transform);
+            PlaySound(reloadEndSound);
         }
 
         public override void Start()

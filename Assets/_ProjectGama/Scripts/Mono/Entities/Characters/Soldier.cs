@@ -17,6 +17,7 @@ using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Util;
+using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using PathologicalGames;
 using Sirenix.OdinInspector;
@@ -31,7 +32,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     [JsonObject(MemberSerialization.OptIn)]
     public class Soldier : Player, ICanAutoFire
     {
-        [HideInInspector][FoldoutGroup("References")][PropertyTooltip("Child object where projectiles are spawned.")]
+        [FoldoutGroup("References")][PropertyTooltip("Child object where projectiles are spawned.")]
         public GameObject muzzle;
         [FoldoutGroup("References")][PropertyTooltip("VFX effect when soldier shoots.")]
         public ParticleSystem shootEffect;
@@ -39,6 +40,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public GameObject projectile;
         [FoldoutGroup("References")][PropertyTooltip("Weapon soldier holds if separated from soldiers animations.")]
         public GameObject weapon;
+
+        [SoundGroup][FoldoutGroup("Sounds")][PropertyTooltip("TODO")] public string shotSound;
+        [SoundGroup][FoldoutGroup("Sounds")] public string reloadSound;
+        [SoundGroup][FoldoutGroup("Sounds")] public string reloadFinishSound;
 
         [HideInInspector][FoldoutGroup("References")][PropertyTooltip("Shows progress of aiming.")]
         public StatusbarData aimBar;

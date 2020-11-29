@@ -8,6 +8,8 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers.Knight;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
+using Assets._ProjectGama.Scripts.Util;
+using PathologicalGames;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -118,6 +120,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
             isHitting = true;
 
+            character.PlaySound(character.meleeStartSoundEffect);
+
             var origPosition = new Vector3(weapon.transform.localPosition.x, weapon.transform.localPosition.y,
                 weapon.transform.localPosition.z);
             while (meleeAttackTime < meleeAttackEnd)
@@ -152,11 +156,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                         meleeHitEntities.Add(entity);
 
                         int damage = soldier.meleeDamage + Random.Range(-soldier.meleeDamageRandomAdd, soldier.meleeDamageRandomAdd);
-                        soldier.CalculateCritical(null, ref damage, AttackType.Melee, entity);
+                        var isCritical = soldier.CalculateCritical(null, ref damage, AttackType.Melee, entity);
 
-                        entity.ReceiveDamage(damage, soldier);
+                        entity.ReceiveDamage(damage, soldier, isCritical, collision.ClosestPoint(notifyParentAboutCollisions.gameObject.transform.position));
+
+                        entity.PlaySound(soldier.GetMeleeHitEntitySound(entity, isCritical));
 
                         soldier.OnAttack(entity, damage);
+
+                        var spawned = PoolManager.Pools[Pools.Effects].Spawn(Gamesystem.Instance.hitEffect, collision.ClosestPoint(soldier.GetPosition()), Utils.RandomRotation());
+                        PoolManager.Pools[Pools.Effects].Despawn(spawned, 1f);
                     }
                 }
             }

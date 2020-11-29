@@ -35,7 +35,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.WoodenWall,
-                        label = "Wooden wall",
+                        label = "Wooden Wall",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 2)},
                         sellItems = new ItemCost[] { new ItemCost(GameResource.Wood, 1) },
                         action = BuildAction.Buy,
@@ -53,7 +53,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.WoodenWall,
-                        label = "Wooden wall room",
+                        label = "Wooden Wall room",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 2)},
                         action = BuildAction.Buy,
                         tool = BuildTool.RectWalls,
@@ -67,8 +67,44 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.WoodenWall,
+                        label = "Wooden Fence",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 2)},
+                        sellItems = new ItemCost[] { new ItemCost(GameResource.Wood, 1) },
+                        action = BuildAction.Buy,
+                        tool = BuildTool.Line,
+                        entity = new TiledBuildEntity
+                        {
+                            prefab = Gamesystem.Instance.thinWoodenWall,
+                            snapToTileCenter = true
+                        },
+                        description = "Basic wall to guard against zombies.",
+                        additionalDescription = new List<string>() { "can be breached by zombies" },
+                        //iconPath = ""
+                        //materialPath = ""
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.WoodenWall,
+                        label = "Wooden Fence room",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 2)},
+                        sellItems = new ItemCost[] { new ItemCost(GameResource.Wood, 1) },
+                        action = BuildAction.Buy,
+                        tool = BuildTool.RectWalls,
+                        entity = new TiledBuildEntity
+                        {
+                            prefab = Gamesystem.Instance.thinWoodenWall,
+                            snapToTileCenter = true
+                        },
+                        description = "Basic wall to guard against zombies.",
+                        additionalDescription = new List<string>() { "can be breached by zombies" },
+                        //iconPath = ""
+                        //materialPath = ""
+                    },
+                    new BuildMenuItem
+                    {
                         id = PrefabIds.WoodenDoor,
-                        label = "Wooden door",
+                        label = "Wooden Gate",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 2)},
                         action = BuildAction.Buy,
                         entity = new TiledBuildEntity
@@ -163,19 +199,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        label = "Sand Path",
-                        action = BuildAction.Buy,
-                        tool = BuildTool.Rect,
-                        entity = new TileBuildEntity()
-                        {
-                            placeholder = Gamesystem.Instance.roomPlaceholder,
-                            tile = Gamesystem.Instance.sandPathFloorTile,
-                            tileType = TileType.CustomFloor
-                        },
-                        description = "Decorative flooring.",
-                    },
-                    new BuildMenuItem
-                    {
                         label = "Stone Path",
                         action = BuildAction.Buy,
                         tool = BuildTool.Rect,
@@ -225,8 +248,10 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.Instance.cctv,
+                            snapToTileCenter = true
                         },
                         buildOnGround = true,
+                        
                         description = "Enables vision over area. Runs on batteries so electricity is not needed.",
                     },
                     new BuildMenuItem

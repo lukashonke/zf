@@ -9,6 +9,7 @@ using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Mono.Storages;
 using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
+using DarkTonic.MasterAudio;
 using Michsky.UI.ModernUIPack;
 using Sirenix.OdinInspector;
 using TMPro;
@@ -152,6 +153,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 iconGo.GetComponent<UnityEngine.UI.Button>().onClick.AddListener(() =>
                 {
+                    MasterAudio.PlaySoundAndForget(Gamesystem.Instance.categoryCollapseSoundEffect);
+
                     OnZombieStorageItemCollapse(go);
                 });
 
@@ -182,6 +185,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                         {
                             transform.gameObject.GetComponent<Button>().onClick.AddListener(() =>
                             {
+                                MasterAudio.PlaySoundAndForget(Gamesystem.Instance.onSellZombieSoundEffect);
+
                                 SellZombie(kp.Key, zombieCorpseDamage, 1);
                             });
                         }
@@ -190,6 +195,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                         {
                             transform.gameObject.GetComponent<Button>().onClick.AddListener(() =>
                             {
+                                MasterAudio.PlaySoundAndForget(Gamesystem.Instance.onSellZombieSoundEffect);
+
                                 SellZombie(kp.Key, zombieCorpseDamage, 10);
                             });
                         }
@@ -225,6 +232,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                             selector.selectorEvent.AddListener(pick =>
                             {
+                                MasterAudio.PlaySoundAndForget(Gamesystem.Instance.uiClickSoundEffect);
+
                                 OnHorizontalSelectorEvent(kp.Key, zombieCorpseDamage, pick);
                             });
 
@@ -645,6 +654,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             Enum.TryParse(resource, out GameResource val);
 
             BuyResourceForMoney(resourceMetadata[val].tradeSettings.boughtAmountFirstButton, val);
+
+            MasterAudio.PlaySoundAndForget(Gamesystem.Instance.onBuyResourceSoundEffect);
         }
 
         public void Buy100ResourceForMoney(string resource)
@@ -652,6 +663,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             Enum.TryParse(resource, out GameResource val);
 
             BuyResourceForMoney(resourceMetadata[val].tradeSettings.boughtAmountSecondButton, val);
+
+            MasterAudio.PlaySoundAndForget(Gamesystem.Instance.onBuyResourceSoundEffect);
         }
 
         public void OnPistolAmmoAutobuy(bool b) => OnAutobuy(b, GameResource.StoneBullet);
@@ -661,6 +674,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         private void OnAutobuy(bool b, GameResource resource)
         {
             resourceMetadata[resource].resourceAutobuy = b;
+
+            MasterAudio.PlaySoundAndForget(Gamesystem.Instance.uiClickSoundEffect);
         }
 
         private void BuyResourceForMoney(int ammount, GameResource resource)

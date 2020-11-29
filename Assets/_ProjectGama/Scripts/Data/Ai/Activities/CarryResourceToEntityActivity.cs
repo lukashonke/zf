@@ -107,6 +107,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                     worker.Drop(entity, targetEntity.GetPosition(), null, true);
                     targetEntity.ReceiveCarryingEntity(entity);
                 }
+
+                worker.PlayDropSound();
             }
 
             return SUCCESS;

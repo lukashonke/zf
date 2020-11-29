@@ -269,6 +269,12 @@ MonoBehaviour:
   fowEvents: {fileID: 0}
   healthbar: {fileID: 0}
   statusbar: {fileID: 0}
+  onBuiltSound: 
+  onDieSound: 
+  onArrowHitSound: ArrowFleshHit
+  onGunHitSound: BulletFleshHit
+  onArrowHitWhenDeadSound: ArrowFleshHitDead
+  onGunHitWhenDeadSound: BulletFleshHitDead
   prefabId: 6
   entityId: 0
   isBuildingPlaceholder: 0
@@ -283,8 +289,22 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
+  receiveDamageEffect: {fileID: 0}
+  onDieEffect: {fileID: 0}
+  receiveCriticalDamageEffect: {fileID: 0}
   renderer: {fileID: 0}
   bloodPrefabs: []
+  onSpotEnemySound: 
+  onVelocityDamageSound: 
+  meleeStartSoundEffect: 
+  meleeHitFleshSoundEffect: 
+  meleeHitArmorSoundEffect: 
+  meleeHitWoodSoundEffect: 
+  meleeHitStoneSoundEffect: 
+  footstepsWood: WoodFootstep
+  footstepsStone: StoneFootstep
+  footstepsGrass: GrassFootstep
+  footstepsMud: MudFootsteps
   level: 1
   attackTarget: {fileID: 0}
   attackTargetId: 0
@@ -325,6 +345,8 @@ MonoBehaviour:
   attachedToTrap: {fileID: 0}
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1
+  onSelectedSound: 
+  onOrderSound: GenericOrder
   mentalStatus: 0
   panicChancePerSingleZombie: 0
   fastRetreatChance: 0
@@ -343,6 +365,10 @@ MonoBehaviour:
   shootEffect: {fileID: 3712731638608501159}
   projectile: {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
   weapon: {fileID: 0}
+  meleeHitZombieSoundEffect: 
+  shotSound: 
+  reloadSound: 
+  reloadFinishSound: 
   aggressionReduceInterval: 3
   aiUpdateInterval: 0.5
   visibilityRange: 12

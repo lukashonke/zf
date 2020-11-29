@@ -5,6 +5,7 @@ using System.Linq;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
+using DarkTonic.MasterAudio;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -98,12 +99,16 @@ namespace Assets._ProjectGama.Scripts.Mono
                                 {
                                     //Toggle the selection
                                     UpdateSelection(s, !s.IsSelectedByPlayer);
+
+                                    s.PlayOnSelectedSound();
                                 }
                                 else
                                 {
                                     //If the copyKey was not held, we clear our current selection and select only this unit
                                     ClearSelected();
                                     UpdateSelection(s, true);
+
+                                    s.PlayOnSelectedSound();
                                 }
 
                                 break;
@@ -152,6 +157,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                 rt.sizeDelta = canvas.transform.InverseTransformVector(b.size);
 
                 var selected = new List<Character>();
+
+                Character toPlaySound = null;
+                var selectingCount = 0;
      
                 //Looping through all the selectables in our world (automatically added/removed through the Selectable OnEnable/OnDisable)
                 foreach (Character selectable in GetSelectables())
@@ -162,7 +170,17 @@ namespace Assets._ProjectGama.Scripts.Mono
                     var isSelected = (b.Contains(screenPos));
                     UpdateSelection(selectable, isSelected);
 
-                    if(isSelected) selected.Add(selectable);
+                    if (isSelected)
+                    {
+                        toPlaySound = selectable;
+                        selectingCount++;
+                        selected.Add(selectable);
+                    }
+                }
+
+                if (toPlaySound != null && selectingCount == 1)
+                {
+                    toPlaySound.PlayOnSelectedSound();
                 }
 
                 //TODO jen kdyz se zmeni vyber ?
@@ -253,6 +271,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 var button = actionUiItem.GetComponent<Button>();
                 button.onClick.AddListener(() =>
                 {
+                    MasterAudio.PlaySoundAndForget(Gamesystem.Instance.genericOrderSoundEffect);
+
                     action.onClick(this.GetSelected(), action.value);
                     redrawSelected = true;
                 });

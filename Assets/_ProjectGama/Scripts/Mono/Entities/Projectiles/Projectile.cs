@@ -22,6 +22,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
     {
         public TrailRenderer trailRenderer;
 
+        public GameObject spawnObjectOnHit;
+        public float spawnedObjectLifetime;
+
+        public GameResource projectileType;
+
         /// <summary>
         /// owner who shit this projectiel
         /// </summary>
@@ -229,7 +234,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             triggerCollider.enabled = true;
         }
 
-        public void OnCollisionOrTriggerEnter(GameObject colliding, bool isFromTriggerMethod, bool isCollidingViaTriggerCollider)
+        public void OnCollisionOrTriggerEnter(GameObject colliding, bool isFromTriggerMethod, bool isCollidingViaTriggerCollider, Vector3 collisionPosition)
         {
             if (entitiesDealtDamageTo >= pierceMaxCount) return;
 
@@ -250,6 +255,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
                 {
                     if (!isCollidingViaTriggerCollider)
                     {
+                        if (spawnObjectOnHit != null)
+                        {
+                            var spawned = PoolManager.Pools[Pools.Effects].Spawn(spawnObjectOnHit, this.gameObject.transform.position, this.gameObject.transform.rotation);
+                            PoolManager.Pools[Pools.Effects].Despawn(spawned, spawnedObjectLifetime);
+                        }
+
+                        hitEntity.PlayOnProjectileHitSound(this.projectileType);
+
                         // ignore trees
                         this.DeleteMe();
                     }
@@ -269,6 +282,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
                     {
                         if(!isCollidingViaTriggerCollider)
                         {
+                            if (spawnObjectOnHit != null)
+                            {
+                                var spawned = PoolManager.Pools[Pools.Effects].Spawn(spawnObjectOnHit, this.gameObject.transform.position, this.gameObject.transform.rotation);
+                                PoolManager.Pools[Pools.Effects].Despawn(spawned, spawnedObjectLifetime);
+                            }
+
+                            hitEntity.PlayOnProjectileHitSound(this.projectileType);
+
                             this.DeleteMe();   
                         }
                     }
@@ -276,6 +297,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
                     {
                         if (!isCollidingViaTriggerCollider)
                         {
+                            if (spawnObjectOnHit != null)
+                            {
+                                var spawned = PoolManager.Pools[Pools.Effects].Spawn(spawnObjectOnHit, this.gameObject.transform.position, this.gameObject.transform.rotation);
+                                PoolManager.Pools[Pools.Effects].Despawn(spawned, spawnedObjectLifetime);
+                            }
+
+                            hitEntity.PlayOnProjectileHitSound(this.projectileType);
+
                             this.RemovePhysics();
                         }
                     }
@@ -301,19 +330,36 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
                 entitiesDealtDamageTo ++;
 
                 var ownerCharacter = this.owner as Character;
+                bool isCritical = false;
 
                 if (ownerCharacter != null)
                 {
-                    ownerCharacter.CalculateCritical(this, ref damage, AttackType.Ranged, hitEntity);
+                    isCritical = ownerCharacter.CalculateCritical(this, ref damage, AttackType.Ranged, hitEntity);
                 }
 
                 var finalDamage = damage + Random.Range(-damageRandomAdd, damageRandomAdd);
-                hitEntity.ReceiveDamage(finalDamage, this);
+                var result = hitEntity.ReceiveDamage(finalDamage, this, isCritical, collisionPosition);
 
                 if (ownerCharacter != null)
                 {
                     ownerCharacter.OnAttack(hitEntity, finalDamage);
                 }
+
+                if (result.canPlayAdditionalHitEffect)
+                {
+                    if (spawnObjectOnHit != null)
+                    {
+                        var position = this.gameObject.transform.position;
+                        if (owner != null)
+                        {
+                            position = hitEntity.GetBoundsPosition(owner.GetPosition());
+                        }
+                        var spawned = PoolManager.Pools[Pools.Effects].Spawn(spawnObjectOnHit, position, this.gameObject.transform.rotation);
+                        PoolManager.Pools[Pools.Effects].Despawn(spawned, spawnedObjectLifetime);
+                    }
+                }
+
+                hitEntity.PlayOnProjectileHitSound(this.projectileType);
 
                 bool projectileStop = true;
 
@@ -346,14 +392,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         {
             base.OnCollisionEnter2D(collision);
 
-            OnCollisionOrTriggerEnter(collision.gameObject, false, false); // TODO check if collders have to be trigger
+            OnCollisionOrTriggerEnter(collision.gameObject, false, false, collision.otherCollider.ClosestPoint(owner?.GetPosition() ?? gameObject.transform.position));
         }
 
         public override void OnTriggerEnter2D(Collider2D collider)
         {
             base.OnTriggerEnter2D(collider);
 
-            OnCollisionOrTriggerEnter(collider.gameObject, true, collider.isTrigger);
+            OnCollisionOrTriggerEnter(collider.gameObject, true, collider.isTrigger, collider.ClosestPoint(owner?.GetPosition() ?? gameObject.transform.position));
         }
 
         public override void OnCollisionExit2D(Collision2D collision)

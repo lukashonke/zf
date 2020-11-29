@@ -28,13 +28,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 207373514838079304}
-  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: -0.492, y: 0.42, z: 0}
-  m_LocalScale: {x: 1.0482677, y: 0.70417356, z: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.59, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 132071381038193966}
   m_RootOrder: 3
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3203050805584372301
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -75,8 +75,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -1822428086603964771, guid: 8cdd847ab4f914d4cb3d23e9eb98958d,
-    type: 3}
+  m_Sprite: {fileID: 21300000, guid: c7e66a8a812fdf4448921863a0d93958, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -103,8 +102,8 @@ BoxCollider2D:
   m_Offset: {x: 0, y: -0.7011905}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 1}
-    oldSize: {x: 0.18095239, y: 1.402381}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.0361446, y: 0.27309236}
     newSize: {x: 0.18095239, y: 1.402381}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -250,8 +249,9 @@ SpriteRenderer:
   m_SortingLayerID: 41196777
   m_SortingLayer: -3
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: fa35a77503f6a45eea6c469775ee446e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.78039217}
+  m_Sprite: {fileID: 1415754202311050417, guid: 8cdd847ab4f914d4cb3d23e9eb98958d,
+    type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.3137255}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -278,7 +278,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 1.024, y: 1.024}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -426,6 +426,12 @@ MonoBehaviour:
   fowEvents: {fileID: 0}
   healthbar: {fileID: 0}
   statusbar: {fileID: 0}
+  onBuiltSound: 
+  onDieSound: 
+  onArrowHitSound: 
+  onGunHitSound: 
+  onArrowHitWhenDeadSound: 
+  onGunHitWhenDeadSound: 
   prefabId: 28
   entityId: 0
   isBuildingPlaceholder: 0
@@ -440,8 +446,21 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
+  receiveDamageEffect: {fileID: 0}
+  onDieEffect: {fileID: 0}
+  receiveCriticalDamageEffect: {fileID: 0}
   renderer: {fileID: 0}
   bloodPrefabs: []
+  onSpotEnemySound: 
+  onVelocityDamageSound: 
+  meleeStartSoundEffect: 
+  meleeHitFleshSoundEffect: 
+  meleeHitArmorSoundEffect: 
+  meleeHitWoodSoundEffect: 
+  meleeHitStoneSoundEffect: 
+  footstepsWood: 
+  footstepsStone: 
+  footstepsGrass: 
   level: 1
   attackTarget: {fileID: 0}
   attackTargetId: 0
@@ -491,7 +510,10 @@ MonoBehaviour:
   isReloading: 0
   canBeActivatedByFriendly: 0
   triggerThickness: 0.5
+  reloadStartSound: 
+  reloadEndSound: 
   handle: {fileID: 0}
+  shotSound: 
   fired: 0
   shootDuration: 0.5
   shootSpeed: 20

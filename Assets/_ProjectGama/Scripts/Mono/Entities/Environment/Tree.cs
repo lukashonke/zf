@@ -1,7 +1,9 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Extensions;
+using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -11,6 +13,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
     public class Tree : NaturalObject
     {
         protected SpriteRenderer sr;
+
+        [SoundGroup][FoldoutGroup("Sounds")] [PropertyTooltip("TODO")] public string treeMeleeHitEffect;
 
         /// <summary>
         /// how much noise emited when someone cuts this tree to harvest it

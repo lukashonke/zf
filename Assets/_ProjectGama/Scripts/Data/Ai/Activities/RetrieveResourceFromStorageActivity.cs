@@ -121,6 +121,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                                     preferredToRetrieve.Remove(kp.Key);
                                 }
 
+                                worker.PlayPickupSound(retrieved.First().GetResourceType());
+
                                 return 500;
                             }
                         }
@@ -144,6 +146,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                                 {
                                     worker.Carry(resource);
                                 }
+
+                                worker.PlayPickupSound(retrieved.First().GetResourceType());
 
                                 //TODO pickup animation
                                 return 500;

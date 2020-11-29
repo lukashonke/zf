@@ -2,9 +2,11 @@
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Util;
+using PathologicalGames;
 using UnityEngine;
 using Tree = Assets._ProjectGama.Scripts.Mono.Entities.Environment.Tree;
 
@@ -25,6 +27,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         {
             base.BeginMeleeAttack(target);
 
+            this.character.PlaySound(this.character.meleeStartSoundEffect);
+
             meleeAttackTarget = target;
         }
 
@@ -43,16 +47,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
                     if (dist <= character.meleeDistance)
                     {
-                        character.CalculateCritical(null, ref damage, AttackType.Melee, targetEntity);
+                        var isCritical = character.CalculateCritical(null, ref damage, AttackType.Melee, targetEntity);
 
-                        targetEntity.ReceiveDamage(damage, character);
+                        targetEntity.ReceiveDamage(damage, character, isCritical, targetEntity.GetPosition());
+
+                        var spawned = PoolManager.Pools[Pools.Effects].Spawn(Gamesystem.Instance.hitEffect, targetEntity.physicsCollider.ClosestPoint(character.GetPosition()), Utils.RandomRotation());
+                        PoolManager.Pools[Pools.Effects].Despawn(spawned, 1f);
 
                         if (character is Worker worker && worker.harvestTarget == targetEntity)
                         {
                             if (targetEntity is Tree tree)
                             {
+                                targetEntity.PlaySound(tree.treeMeleeHitEffect);
                                 character.EmitSound(tree.harvestSoundEmited);
                             }
+                        }
+                        else
+                        {
+                            targetEntity.PlaySound(character.GetMeleeHitEntitySound(targetEntity, isCritical));
                         }
                     }
 

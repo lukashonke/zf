@@ -22,6 +22,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
+using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using Pathfinding;
 using Sirenix.OdinInspector;
@@ -96,6 +97,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     public class Worker : Player
     {
         [HideInInspector][FoldoutGroup("References")]public StatusbarData workBar;
+
+        [SoundGroup] [FoldoutGroup("Sounds")] public string onCarrySound;
+        [SoundGroup] [FoldoutGroup("Sounds")] public string onDropSound;
+        [SoundGroup] [FoldoutGroup("Sounds")] public string onCraftStartSound;
+        [SoundGroup] [FoldoutGroup("Sounds")] public string onCraftFinishSound;
 
         [JsonProperty][FoldoutGroup("AI")][PropertyTooltip("How often are AI modules updated. Lower value means more responsive AI.")]
         public float aiUpdateInterval = 0.5f;
@@ -854,6 +860,33 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override bool ShowInfoOnMouseHover()
         {
             return true;
+        }
+
+        public void PlayCraftStartSound(GameResource resource)
+        {
+            //TODO zohlednit resource
+            PlaySound(onCraftStartSound);
+        }
+
+        public void PlayCraftFinishedSound(GameResource resource)
+        {
+            //TODO zohlednit resource
+            PlaySound(onCraftFinishSound);
+        }
+
+        public void PlayPickupSound(GameResource resource)
+        {
+            PlaySound(onCarrySound);
+        }
+
+        public void PlayZombiePickupSound()
+        {
+            PlaySound(onCarrySound);
+        }
+
+        public void PlayDropSound()
+        {
+            PlaySound(onDropSound);
         }
 
         protected override IEnumerator OnHoverSelectedTick()

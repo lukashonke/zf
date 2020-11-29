@@ -73,7 +73,7 @@ MonoBehaviour:
       ammount: 1
     craftDuration: 10
   - resource: 4
-    initialAmount: 0
+    initialAmount: 1000
     visibleInResourcesOverview: 1
     slotTaken: 1
     boughtAmountFirstButton: 1

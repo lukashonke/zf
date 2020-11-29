@@ -3,6 +3,7 @@ using System.Collections;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
+using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -11,6 +12,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 {
     public class WallSpikesTrap : StationaryTrap
     {
+        [SoundGroup] [FoldoutGroup("Sounds")] [PropertyTooltip("TODO")] public string spikedSound;
+        [SoundGroup] [FoldoutGroup("Sounds")] [PropertyTooltip("TODO")] public string dealDamageSound;
+        [SoundGroup] [FoldoutGroup("Sounds")] [PropertyTooltip("TODO")] public string onVelocityDamageSound;
+
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Minimum damage this trap deals to entities that touched this trap.")]
         public int minDamageDealt = 1;
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("How often can this trap give damage. This number is shared for all entities that touch this trap.")]
@@ -63,7 +68,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     if (nextDealDamage < Time.time)
                     {
                         nextDealDamage = Time.time + damageDealInterval;
-                        entity.ReceiveDamage(minDamageDealt, this);
+                        entity.ReceiveDamage(minDamageDealt, this, false, entity.GetPosition());
+
+                        PlaySound(dealDamageSound);
                     }
 
                     spikeRootChance = baseChanceToHoldEnemy - (holdingEnemies * holdChanceDecreasePerEnemy);
@@ -85,7 +92,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     holdingEnemies++;
                     entity.SetRooted(true, this);
                     entity.SetBleeding(true);
-                    entity.Message("Spiked!");                 
+                    entity.Message("Spiked!");
+
+                    PlaySound(spikedSound);
                 }
             }
         }
@@ -116,6 +125,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             Debug.Log("effectivity: " + effectivity);
 
             return (int) (damage * effectivity);
+        }
+
+        public override string GetVelocityDamageSound()
+        {
+            return onVelocityDamageSound;
         }
 
         public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)

@@ -45,6 +45,8 @@
         RotateChainTrap = 29,
 
         WorkshopBench = 30,
-        ArrowResource = 31
+        ArrowResource = 31,
+
+        ThinWall = 32
     }
 }

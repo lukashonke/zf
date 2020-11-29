@@ -84,6 +84,12 @@ MonoBehaviour:
   fowEvents: {fileID: 0}
   healthbar: {fileID: 0}
   statusbar: {fileID: 0}
+  onBuiltSound: 
+  onDieSound: 
+  onArrowHitSound: ArrowWoodHit
+  onGunHitSound: BulletWoodHit
+  onArrowHitWhenDeadSound: 
+  onGunHitWhenDeadSound: 
   prefabId: 1
   entityId: 0
   isBuildingPlaceholder: 0
@@ -138,7 +144,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1303845237
   m_SortingLayer: -4
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: a79bbb6ffd8859348b54a5368a75edbe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -167,7 +173,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.12, y: 1.12}
+    oldSize: {x: 1.124498, y: 1.124498}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -205,7 +211,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 1
-  uniqueID: 1299582166894315258
+  uniqueID: 3700088504898220257
   points: []
   convex: 1
   minBoundsHeight: 1
@@ -236,16 +242,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   shadowLayer: 0
   maskLayer: 0
-  shadowType: 1
+  shadowType: 2
   maskType: 1
   shadowDistance: 0.33
   mainShape:
-    shadowType: 1
+    shadowType: 2
     maskType: 1
     transform: {fileID: 5456922204216517019}
     height: 0.33
   shapes:
-  - shadowType: 1
+  - shadowType: 2
     maskType: 1
     transform: {fileID: 5456922204216517019}
     height: 0.33

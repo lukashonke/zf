@@ -12,6 +12,7 @@ using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
+using DarkTonic.MasterAudio;
 using FoW;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -79,6 +80,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         // prefabs
         [FoldoutGroup("Prefabs Structures")]public GameObject woodenWallPrefab;
+        [FoldoutGroup("Prefabs Structures")]public GameObject thinWoodenWall;
         [FoldoutGroup("Prefabs Structures")]public GameObject woodenDoor;
         [FoldoutGroup("Prefabs Structures")]public GameObject treePrefab;
         [FoldoutGroup("Prefabs Structures")]public GameObject lampPrefab;
@@ -136,6 +138,30 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required] [FoldoutGroup("Prefabs Misc")]public GameObject trapTriggerChild;
         [Required] [FoldoutGroup("Prefabs Misc")]public GameObject trapTriggerCollider;
         [Required] [FoldoutGroup("Prefabs Misc")]public GameObject trapTriggersParent;
+
+        [Required] [FoldoutGroup("Prefabs Effects")] public GameObject projectileHitEffect;
+        [Required] [FoldoutGroup("Prefabs Effects")] public GameObject hitEffect;
+
+        [Required] [SoundGroup] [FoldoutGroup("Prefabs Sounds")] public string moveToSoundEffect;
+        [Required] [SoundGroup] [FoldoutGroup("Prefabs Sounds")] public string genericOrderSoundEffect;
+        [Required] [SoundGroup] [FoldoutGroup("Prefabs Sounds")] public string uiClickSoundEffect;
+        [Required] [SoundGroup] [FoldoutGroup("Prefabs Sounds")] public string openTabSoundEffect;
+        [Required] [SoundGroup] [FoldoutGroup("Prefabs Sounds")] public string closeTabSoundEffect;
+        [Required] [SoundGroup] [FoldoutGroup("Prefabs Sounds")] public string deleteSoundEffect;
+        [SoundGroup] [FoldoutGroup("Prefabs Sounds")] public string deleteLivingSoundEffect;
+        [Required] [SoundGroup] [FoldoutGroup("Prefabs Sounds")] public string cannotBuildHereSoundEffect;
+        [Required] [SoundGroup] [FoldoutGroup("Prefabs Sounds")] public string drawRoomSoundEffect;
+        [SoundGroup] [FoldoutGroup("Prefabs Sounds")] public string removeRoomSoundEffect;
+        [Required] [SoundGroup] [FoldoutGroup("Prefabs Sounds")] public string buildSoundEffect;
+        [Required] [SoundGroup] [FoldoutGroup("Prefabs Sounds")] public string drawTileSoundEffect;
+        [SoundGroup] [FoldoutGroup("Prefabs Sounds")] public string removeTileSoundEffect;
+        [Required] [SoundGroup] [FoldoutGroup("Prefabs Sounds")] public string contextMenuOpenSoundEffect;
+        [Required] [SoundGroup] [FoldoutGroup("Prefabs Sounds")] public string buyUpgradeSoundEffect;
+        [Required] [SoundGroup] [FoldoutGroup("Prefabs Sounds")] public string contextMenuActionSoundEffect;
+        [Required] [SoundGroup] [FoldoutGroup("Prefabs Sounds")] public string categoryCollapseSoundEffect;
+        [Required] [SoundGroup] [FoldoutGroup("Prefabs Sounds")] public string selectBuildItemSoundEffect;
+        [Required] [SoundGroup] [FoldoutGroup("Prefabs Sounds")] public string onSellZombieSoundEffect;
+        [Required] [SoundGroup] [FoldoutGroup("Prefabs Sounds")] public string onBuyResourceSoundEffect;
 
         [Required] [FoldoutGroup("Prefabs Tiles")]public Tile grassTile;
         [Required] [FoldoutGroup("Prefabs Tiles")]public Tile defaultRoomFloorTile;
@@ -224,7 +250,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 zombieBaitPrefab, possessedPrefab, woodenDoor, treePrefab, lampPrefab, rotateChainTrap,
                 shootingTargetPrefab, ammoBox, infectedPrefab, infectedRunnerPrefab, infectedArmoredPrefab, storageBox, largeStorageBox, largeWoodStorageBox, largeCorpseStorageBox,
                 woodResource, cctv, blockedPathPrefab, spreadArrowTrap, mudTrap, wallSpikesTrap, pushTrap,
-                workshopBench, arrowResource
+                workshopBench, arrowResource, thinWoodenWall
             };
 
             prefabsById = new Dictionary<int, GameObject>();

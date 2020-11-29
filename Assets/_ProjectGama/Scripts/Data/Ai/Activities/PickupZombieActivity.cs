@@ -194,6 +194,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 else
                 {
                     worker.Carry(nextZombieToPickup);
+                    worker.PlayZombiePickupSound();
                     targetDeadZombies.Remove(nextZombieToPickup);
                     nextZombieToPickup = null;
                     return 100;

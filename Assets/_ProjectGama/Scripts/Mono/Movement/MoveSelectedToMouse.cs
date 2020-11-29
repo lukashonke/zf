@@ -3,6 +3,7 @@ using System.Linq;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
+using DarkTonic.MasterAudio;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Movement
@@ -162,6 +163,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
 
         private void SetMoveTargets(List<Character> selected, Vector3 destination)
         {
+            bool canPlayMoveSound = true;
+
+            Player playSoundFrom = null;
+
             foreach (Character character in selected.ToArray())
             {
                 if (character is Player player)
@@ -169,9 +174,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
                     if (player.OnGoToOrder(destination)) // kontextovy prikaz - napr klik na skladku = vyloz zombika, pokud mas
                     {
                         selected.Remove(character);
+
+                        playSoundFrom = player;
                         continue;
                     }
                 }
+            }
+
+            if (playSoundFrom != null)
+            {
+                playSoundFrom.PlayOrderSound();
+                canPlayMoveSound = false;
             }
 
             Vector2 separation = new Vector2(.6f, .6f);
@@ -189,13 +202,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
                 var point = AstarPath.active.GetNearest(target);
                 target = point.position;
 
-
-
                 /*if (!PathUtilities.IsPathPossible(AstarPath.active.GetNearest(entity.GetPosition()).node, AstarPath.active.GetNearest(target).node))
                 {
                 }*/
 
                 entity.SetMoveTarget(() => target, true, forceThisPathUntilComplete: true);
+            }
+
+            if (canPlayMoveSound)
+            {
+                MasterAudio.PlaySoundAndForget(Gamesystem.Instance.moveToSoundEffect);
             }
         }
     }

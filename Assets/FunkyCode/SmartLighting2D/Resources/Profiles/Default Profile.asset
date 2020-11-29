@@ -16,9 +16,9 @@ MonoBehaviour:
     list:
     - name: Main
       sortingLayer:
-        name: Terrain
-        Order: -1
-      darknessColor: {r: 0.754717, g: 0.754717, b: 0.754717, a: 0.9}
+        name: Default
+        Order: 1
+      darknessColor: {r: 0.764151, g: 0.764151, b: 0.764151, a: 0.9}
       lightingResolution: 0.5
       dayLayers:
         list:

@@ -6,6 +6,7 @@ using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Activities;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -20,6 +21,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     {
         [HideInInspector][FoldoutGroup("References")]public StatusbarData stressBar;
         [HideInInspector][FoldoutGroup("References")]public StatusbarData meleeBar;
+
+        [SoundGroup][FoldoutGroup("Sounds")] public string onSelectedSound;
+        [SoundGroup][FoldoutGroup("Sounds")] public string onOrderSound;
 
         [JsonProperty][FoldoutGroup("AI")][Tooltip("Chance to panic per single zombie seen")] 
         public SoldierMentalStatus mentalStatus;
@@ -385,6 +389,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public virtual void PayDailyWage()
         {
             Gamestatus.Instance.Pay(dailyWage, true);
+        }
+
+        public override void PlayOnSelectedSound()
+        {
+            PlaySound(onSelectedSound);
+        }
+
+        public virtual void PlayOrderSound()
+        {
+            PlaySound(onOrderSound);
         }
 
         public override bool CanRegisterDeadBodyForBlockedPath()

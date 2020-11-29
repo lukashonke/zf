@@ -14,6 +14,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Util;
+using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using Pathfinding;
 using Sirenix.OdinInspector;
@@ -28,6 +29,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     {
         [FoldoutGroup("References")][HideInInspector]
         public StatusbarData zombieRageBar;
+
+        [SoundGroup][FoldoutGroup("Sounds")] public string onZombieRandomSound;
 
         [JsonProperty][FoldoutGroup("AI")][BoxGroup("Combat/Melee")][PropertyTooltip("How often can melee attack.")]
         public float meleeAttackInterval = 1f;
@@ -115,6 +118,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Climb Walls")][PropertyTooltip("How many zombies must be around this zombie in order to be able to climb a wall. The idea is the zombies help themselves to climb a wall, like in World War Z.")]
         public int minZombiesAroundToClimb = 10;
 
+        [FoldoutGroup("Sounds")] [PropertyTooltip("TODO")] public float randomSoundMinInterval = 5f;
+        [FoldoutGroup("Sounds")] [PropertyTooltip("TODO")] public float randomSoundMaxInterval = 15f;
+
         public Zombie()
         {
             this.team = Team.Zombies;
@@ -197,6 +203,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Ai.Modules.Add(new RandomWanderModule(aiUpdateInterval));
 
             Ai.Modules.Add(new FollowNoiseModule(aiUpdateInterval));
+
+            Ai.Modules.Add(new RandomSoundModule(aiUpdateInterval, randomSoundMinInterval, randomSoundMaxInterval));
 
             Ai.Modules.Add(new RandomRageMovementWhenDamagedModule(aiUpdateInterval));
 
@@ -665,6 +673,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return true;
         }
 
+        public override void PlayRandomSound()
+        {
+            if (attackTarget != null)
+            {
+                //TODO different intensity
+            }
+
+            PlaySound(onZombieRandomSound);
+        }
+
         /// <summary>
         /// set how much percent is built until zombie goes rampage. 0 is none, 1 is 100%.
         /// 1 means zombie goes rampage.
@@ -689,15 +707,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public override void ReceiveDamage(int damage, Entity dealer)
+        public override ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation)
         {
-            base.ReceiveDamage(damage, dealer);
+            var result = base.ReceiveDamage(damage, dealer, isCritical, damageLocation);
 
             if (attackTarget == null)
             {
                 damagedByUnknownTarget = true;
                 damagedByUnknownTargetPos = dealer?.GetPosition();
             }
+
+            return result;
         }
     }
 }

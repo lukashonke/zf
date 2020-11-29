@@ -3,6 +3,7 @@ using System.Linq;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Util;
+using DarkTonic.MasterAudio;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -86,6 +87,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                         // draw first entity info
                         entity.FillContextMenuInfoPanel(infoTabGo);
+
+                        MasterAudio.PlaySoundAndForget(Gamesystem.Instance.contextMenuOpenSoundEffect);
 
                         this.entityInfoOpen = entity;
 

@@ -10,6 +10,7 @@ using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps.PushTrapUtils;
 using Assets._ProjectGama.Scripts.Util;
+using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -21,6 +22,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     {
         [FoldoutGroup("References")][PropertyTooltip("Handle which physically pushes enemies away.")]
         public PushTrapHandle handle;
+
+        [SoundGroup] [FoldoutGroup("Sounds")] [PropertyTooltip("TODO")] public string shotSound;
 
         [JsonProperty][FoldoutGroup("Trap")][PropertyTooltip("If true, this trap was activated and to use it again, it needs to be reloaded.")]
         public bool fired = false;
@@ -158,6 +161,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public void Fire(Vector3 target)
         {
+            PlaySound(shotSound);
+
             isShootingForward = true;
 
             minReloadTime = Time.time + 1f;

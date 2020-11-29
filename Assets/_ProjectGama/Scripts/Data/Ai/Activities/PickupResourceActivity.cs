@@ -144,6 +144,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 else
                 {
                     worker.Carry(nextResourceToPickup);
+                    worker.PlayPickupSound(nextResourceToPickup.GetResourceType());
                     nextResourceToPickup = null;
                     resourcesToPickup.Remove(nextResourceToPickup);
                     return 100;

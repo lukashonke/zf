@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
@@ -82,6 +83,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 RefreshTrapTriggers();
 
                 Gamesystem.Instance.FogOfWar.SetFog(GetPosition(), 0);
+
+                UpdateNeighbours();
             }
         }
 
@@ -96,6 +99,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
             //Gamesystem.Instance.FogOfWar.SetFog(GetPosition(), 0);
             //this works but might not be needed
+        }
+
+        protected void UpdateNeighbours()
+        {
+            var tilemap = Gamesystem.Instance.StructuresTilemap;
+            var tilePosition = tilemap.WorldToCell(GetPosition());
+
+            (GetNeighbourWall(new Vector3Int(tilePosition.x - 1, tilePosition.y, tilePosition.z)) as DynamicSpriteWall)?.UpdateCurrentSprite();
+            (GetNeighbourWall(new Vector3Int(tilePosition.x + 1, tilePosition.y, tilePosition.z)) as DynamicSpriteWall)?.UpdateCurrentSprite();
+            (GetNeighbourWall(new Vector3Int(tilePosition.x, tilePosition.y + 1, tilePosition.z)) as DynamicSpriteWall)?.UpdateCurrentSprite();
+            (GetNeighbourWall(new Vector3Int(tilePosition.x, tilePosition.y - 1, tilePosition.z)) as DynamicSpriteWall)?.UpdateCurrentSprite();
         }
 
         private void RefreshTrapTriggers()
@@ -190,11 +204,31 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 }
             }
 
+            UpdateNeighbours();
+
             //AstarPath.active.UpdateGraphs(bounds, 0.25f);
 
             UpdatePathfindingGraph(bounds, true);
 
             RefreshTrapTriggers();
+        }
+
+        protected Structure GetNeighbourWall(Vector3Int pos)
+        {
+            GridInformation gridInformation = Gamesystem.Instance.GridInformation;
+
+            var structure = TilemapUtils.GetStructureAtTile(gridInformation, pos);
+            if (structure != null && (structure is Wall || structure is Door))
+            {
+                return structure;
+            }
+
+            return null;
+        }
+
+        protected bool IsNeighbourWallAt(Vector3Int pos)
+        {
+            return GetNeighbourWall(pos) != null;
         }
 
         /// <summary>
@@ -420,6 +454,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
 
             return null;
+        }
+
+        public virtual StructureMaterial GetMaterial()
+        {
+            return StructureMaterial.Wood;
         }
 
         /// <summary>

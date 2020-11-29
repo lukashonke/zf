@@ -58,7 +58,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6622077363759127569}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.5, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 7498987506936392274}
@@ -105,7 +105,7 @@ SpriteRenderer:
   m_SortingLayerID: 1303845237
   m_SortingLayer: -4
   m_SortingOrder: 1
-  m_Sprite: {fileID: 21300000, guid: 255d3b88820d8a142b52d9dbe491406e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d88115b685c6db540b648b0fcb4f282b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -132,8 +132,8 @@ BoxCollider2D:
   m_Offset: {x: 1, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.25, y: 0.5}
-    oldSize: {x: 2, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 2.008032, y: 1.004016}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -154,17 +154,87 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec06128ad2c53324fbaf4461dc83dc7e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: rotationTarget
+      Entry: 7
+      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: idleRotationTarget
+      Entry: 7
+      Data: System.Nullable`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.IdleRotationTarget,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: resources
+      Entry: 7
+      Data: 0|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.GameResource,
+        Assembly-CSharp],[System.Int32, mscorlib]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 1|System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Common.GameResource,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+  parentEntity: {fileID: 0}
+  rb: {fileID: 0}
+  triggerCollider: {fileID: 0}
+  physicsCollider: {fileID: 0}
+  fowEvents: {fileID: 0}
+  healthbar: {fileID: 0}
+  statusbar: {fileID: 0}
+  onBuiltSound: 
+  onDieSound: 
+  onArrowHitSound: 
+  onGunHitSound: 
+  onArrowHitWhenDeadSound: 
+  onGunHitWhenDeadSound: 
   prefabId: 18
+  entityId: 0
+  isBuildingPlaceholder: 0
+  isRegistered: 0
   team: 0
+  physicalSize: 1
   hp: 10
   maxHp: 10
-  corpseHp: 50
   isAlive: 0
-  size: 1
-  isPlaceholder: 0
-  isRegistered: 0
+  attackers: []
+  attackersCount: 0
   carriedBy: {fileID: 0}
   carriedById: 0
+  currentlyVisibleDueToFow: 0
   tile: {fileID: 0}
   capacity: 20000
 --- !u!1001 &6857061090053334731
@@ -282,25 +352,24 @@ PrefabInstance:
     - target: {fileID: 4104388152006044101, guid: b56441932ab7f314cb254d41aaf929a5,
         type: 3}
       propertyPath: m_fontSize
-      value: 2.5
+      value: 36
       objectReference: {fileID: 0}
     - target: {fileID: 4104388152006044101, guid: b56441932ab7f314cb254d41aaf929a5,
         type: 3}
       propertyPath: m_fontSizeBase
-      value: 2.5
+      value: 36
       objectReference: {fileID: 0}
     - target: {fileID: 4104388152006044101, guid: b56441932ab7f314cb254d41aaf929a5,
         type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: edeeb60f6f06843bc9fde047ef1eeaf4,
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee,
         type: 2}
     - target: {fileID: 4104388152006044101, guid: b56441932ab7f314cb254d41aaf929a5,
         type: 3}
       propertyPath: m_sharedMaterial
       value: 
-      objectReference: {fileID: -956002204491142425, guid: edeeb60f6f06843bc9fde047ef1eeaf4,
-        type: 2}
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     - target: {fileID: 4104388152006044101, guid: b56441932ab7f314cb254d41aaf929a5,
         type: 3}
       propertyPath: m_text
@@ -320,8 +389,7 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
-      objectReference: {fileID: -956002204491142425, guid: edeeb60f6f06843bc9fde047ef1eeaf4,
-        type: 2}
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b56441932ab7f314cb254d41aaf929a5, type: 3}
 --- !u!224 &7498987506936392274 stripped

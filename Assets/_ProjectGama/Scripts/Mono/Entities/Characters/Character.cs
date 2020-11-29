@@ -15,6 +15,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Movement.ZP;
 using Assets._ProjectGama.Scripts.Util;
 using Assets._ProjectGama.Scripts.Util.Animation;
+using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using Pathfinding;
 using Pathfinding.RVO;
@@ -22,6 +23,7 @@ using PathologicalGames;
 using Sirenix.OdinInspector;
 using Spine.Unity;
 using UnityEngine;
+using Vectrosity;
 using Random = UnityEngine.Random;
 using Tree = Assets._ProjectGama.Scripts.Mono.Entities.Environment.Tree;
 
@@ -38,6 +40,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("References")][Tooltip("AI of this entity.")] 
         public BaseAi Ai;
 
+        [FoldoutGroup("References")]
+        [PropertyTooltip("VFX effect when character receives damage.")]
+        public ParticleSystem receiveDamageEffect;
+
+        [FoldoutGroup("References")]
+        [PropertyTooltip("VFX effect when character dies.")]
+        public ParticleSystem onDieEffect;
+
+        [FoldoutGroup("References")]
+        [PropertyTooltip("VFX effect when character receives damage with critical attack")]
+        public ParticleSystem receiveCriticalDamageEffect;
+
         [HideInInspector]public GamaAnimator animator;
         [HideInInspector]protected ZombiePath2 zombiePath2;
         [HideInInspector]protected Seeker seeker;
@@ -45,6 +59,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [HideInInspector]public new SpriteRenderer renderer;
         [HideInInspector][PropertyTooltip("Objects spawned when this entity receives damage")] 
         public GameObject[] bloodPrefabs;
+
+        [SoundGroup][FoldoutGroup("Sounds")] public string onSpotEnemySound;
+        [SoundGroup] [FoldoutGroup("Sounds")] public string onVelocityDamageSound;
+        [SoundGroup][FoldoutGroup("Sounds")] public string meleeStartSoundEffect;
+        [SoundGroup] [FoldoutGroup("Sounds")] public string meleeHitFleshSoundEffect;
+        [SoundGroup] [FoldoutGroup("Sounds")] public string meleeHitArmorSoundEffect;
+        [SoundGroup] [FoldoutGroup("Sounds")] public string meleeHitWoodSoundEffect;
+        [SoundGroup] [FoldoutGroup("Sounds")] public string meleeHitStoneSoundEffect;
+
+        [SoundGroup] [FoldoutGroup("Sounds")] public string footstepsWood;
+        [SoundGroup] [FoldoutGroup("Sounds")] public string footstepsStone;
+        [SoundGroup] [FoldoutGroup("Sounds")] public string footstepsGrass;
+        [SoundGroup] [FoldoutGroup("Sounds")] public string footstepsMud;
 
         #endregion
 
@@ -414,6 +441,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 }
             }
 
+            //TODO footsteps
+
             if (animator != null)
             {
                 if (isCurrentlyMeleeAttacking)
@@ -430,11 +459,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             {
                                 animator.SetFloat("MovementSpeed", 0);
                                 animator.SetSpeed(0);
+
+                                HandleFootesteps(false);
                             }
                             else
                             {
                                 animator.SetFloat("MovementSpeed", GetMoveSpeed());
                                 animator.SetSpeed(Mathf.Max(0.6f, zombiePath2.velocity.magnitude));
+
+                                HandleFootesteps(true);
                             }
                         }
                     }
@@ -442,6 +475,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         animator.SetFloat("MovementSpeed", 0);
                         animator.SetSpeed(1);
+
+                        HandleFootesteps(false);
                     }
                 }
             }
@@ -454,6 +489,62 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     kp.Key.positionCount = val.Length;
                     kp.Key.SetPositions(val);
                 }
+            }
+        }
+
+        private bool isPlayingFootsteps = false;
+        private float nextStepTime = 0;
+        private float stepTimeInterval = 0.4f;
+
+        private void PlayFootstep()
+        {
+            var tilemap = Gamesystem.Instance.CustomFloorsTilemap;
+            var tilePos = tilemap.WorldToCell(GetPosition());
+
+            var structure = TilemapUtils.GetStructureAtTile(Gamesystem.Instance.GridInformation, tilePos);
+
+            if (structure != null && structure.GetMaterial() == StructureMaterial.Mud)
+            {
+                MasterAudio.PlaySound3DAtTransformAndForget(footstepsMud, this.transform);
+                return;
+            }
+
+            var customFloor = tilemap.GetTile(tilePos);
+
+            if (customFloor == null)
+            {
+                MasterAudio.PlaySound3DAtTransformAndForget(footstepsGrass, this.transform);
+            }
+            else
+            {
+                if (customFloor == Gamesystem.Instance.woodenFloorTile)
+                {
+                    MasterAudio.PlaySound3DAtTransformAndForget(footstepsGrass, this.transform);
+                }
+                else
+                {
+                    MasterAudio.PlaySound3DAtTransformAndForget(footstepsStone, this.transform);
+                }
+            }
+        }
+
+        private void HandleFootesteps(bool isMoving)
+        {
+            if (isMoving)
+            {
+                isPlayingFootsteps = true;
+
+                if (nextStepTime < Time.time)
+                {
+                    nextStepTime = Time.time + stepTimeInterval;
+                    PlayFootstep();
+                }
+            }
+            else if (isPlayingFootsteps)
+            {
+                isPlayingFootsteps = false;
+
+                MasterAudio.FadeOutSoundGroupOfTransform(this.transform, footstepsStone, 0.25f);
             }
         }
 
@@ -609,6 +700,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.OnDie(killer);
 
+            if (onDieEffect != null)
+            {
+                onDieEffect.Play(true);
+            }
+
+            PlaySound(onDieSound);
+
             if (renderer != null)
             {
                 renderer.material = Gamesystem.Instance.deadMaterial;
@@ -641,25 +739,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             RegisterDeadBodyForBlockedPath();
         }
 
-        public override void ReceiveDamage(int damage, Entity dealer)
+        public override ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation)
         {
-            base.ReceiveDamage(damage, dealer);
+            var result = base.ReceiveDamage(damage, dealer, isCritical, damageLocation);
 
             if (!isAlive)
             {
+                CreateDamageEffects(GetPosition(), dealer?.GetPosition(), damageLocation, isCritical);
+
                 DisableMovement();
             }
             else
             {
+                CreateDamageEffects(GetPosition(), dealer?.GetPosition(), damageLocation, isCritical);
+
+                if (renderer != null)
+                {
+                    StartCoroutine(EffectUtils.Flicker(renderer, renderer.material.color, Color.red, 0.04f, 0.1f));
+                }
+
                 if (dealer != null)
                 {
-                    CreateBloodObject(GetPosition());
-
-                    if (renderer != null)
-                    {
-                        StartCoroutine(EffectUtils.Flicker(renderer, renderer.material.color, Color.red, 0.04f, 0.1f));
-                    }
-
                     if (Ai != null)
                     {
                         if (dealer.GetRepresentingEntity().CanGenerateAggressionInOthers())
@@ -669,14 +769,48 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     }
                 }
             }
+
+            return result;
         }
 
         /// <summary>
         /// spawns blood or blood effects around the entity
         /// </summary>
         /// <param name="position">where to spawn it</param>
-        public void CreateBloodObject(Vector3 position)
+        public virtual void CreateDamageEffects(Vector3 position, Vector3? dealerPosition, Vector3 hitLocation, bool isCritical)
         {
+            Debug.DrawLine(hitLocation, hitLocation + new Vector3(0, 3, 0), Color.yellow, 2f);
+
+            if (receiveDamageEffect != null)
+            {
+                if (dealerPosition.HasValue)
+                {
+                    Quaternion newRotation = Quaternion.LookRotation(Utils.GetDirectionVector(dealerPosition.Value, position), Vector3.forward);
+                    newRotation.x = 0;
+                    newRotation.y = 0;
+
+                    if (isCritical)
+                    {
+                        receiveCriticalDamageEffect.transform.localRotation = newRotation;
+                        receiveCriticalDamageEffect.transform.position= hitLocation;
+                    }
+                    else
+                    {
+                        receiveDamageEffect.transform.localRotation = newRotation;
+                        receiveDamageEffect.transform.position = hitLocation;
+                    }
+                }
+
+                if (isCritical)
+                {
+                    receiveCriticalDamageEffect.Play(true);
+                }
+                else
+                {
+                    receiveDamageEffect.Play(true);
+                }
+            }
+
             if (bloodPrefabs == null || bloodPrefabs.Length == 0) return;
 
             var bloodPrefab = bloodPrefabs[Random.Range(0, bloodPrefabs.Length - 1)];
@@ -750,6 +884,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 zombiePath2.maxSpeed = maxSpeed;
             }
+
+            stepTimeInterval = 0.4f * maxSpeed;
         }
 
         /// <summary>
@@ -811,9 +947,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             PathClaim(p);
         }
 
-        public override void ApplyCollisionDamage(Entity collidedWith, float velocity)
+        public override void ApplyCollisionDamage(Entity collidedWith, float velocity, Vector3 hitPosition)
         {
-            base.ApplyCollisionDamage(collidedWith, velocity);
+            base.ApplyCollisionDamage(collidedWith, velocity, hitPosition);
 
             if (velocity > 2)
             {
@@ -825,7 +961,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                     if (damage > 0)
                     {
-                        ReceiveDamage(damage, collidedWith);
+                        ReceiveDamage(damage, collidedWith, false, hitPosition);
+
+                        PlaySound(collidedWith.GetVelocityDamageSound() ?? onVelocityDamageSound);
                     }
                 }
             }
@@ -842,7 +980,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 var velocity = collision.relativeVelocity.magnitude;
 
-                ApplyCollisionDamage(collidedWith, velocity);
+                ApplyCollisionDamage(collidedWith, velocity, collision.GetContact(0).point);
             }
         }
 
@@ -1020,7 +1158,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         Label = "Kill",
                         Action = (e) =>
                         {
-                            this.ReceiveDamage(this.hp * 100, null);
+                            this.ReceiveDamage(this.hp * 100, null, true, GetPosition());
                         },
                         Icon = Gamesystem.Instance.killIcon,
                         closeInfoWindowAfterClick = true,
@@ -1490,14 +1628,50 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
+        public virtual string GetMeleeHitEntitySound(Entity e, bool isCritical)
+        {
+            if (e is Soldier soldier)
+            {
+                if (soldier.currentWeapon == SoldierWeapon.Sword)
+                {
+                    return meleeHitArmorSoundEffect;
+                }
+                else
+                {
+                    return meleeHitFleshSoundEffect;
+                }
+            }
+            else if (e is Structure || e is Trap || e is ZombieBait)
+            {
+                //TODO include Stone too
+                return meleeHitWoodSoundEffect;
+            }
+            else if (e is Character)
+            {
+                return meleeHitFleshSoundEffect;
+            }
+
+            return meleeHitFleshSoundEffect;
+        }
+
         private IEnumerator BleedCoroutine()
         {
             while(isAlive && isBleeding)
             {
-                ReceiveDamage(bleedDamage, null);
+                ReceiveDamage(bleedDamage, null, false, GetPosition());
                 Message("Bleeding!");
                 yield return new WaitForSeconds(bleedInterval);
             }
+        }
+
+        public override bool PlayAdditionalEffectWhenThisEntityIsHit()
+        {
+            return false;
+        }
+
+        public virtual void PlayRandomSound()
+        {
+            
         }
     }
 

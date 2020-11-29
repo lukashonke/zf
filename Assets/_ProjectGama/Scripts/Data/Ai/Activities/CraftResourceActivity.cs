@@ -110,6 +110,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                         worker.Carry(item);
                     }
 
+                    worker.PlayCraftFinishedSound(resourceToCraft);
+
                     worker.statusbar.Recalculate(worker.workBar);
 
                     return SUCCESS;
@@ -141,6 +143,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 worker.workBar.value = 0;
 
                 worker.statusbar.Recalculate(worker.workBar);
+
+                worker.PlayCraftStartSound(resourceToCraft);
 
                 return 200;
             }

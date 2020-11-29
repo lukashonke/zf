@@ -337,6 +337,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                 soldier.magazineAmmo--;
                 soldier.EmitSound(soldier.shootEmitNoiseIntensity);
 
+                soldier.PlaySound(soldier.shotSound);
+
                 soldier.animator?.SetTrigger("Shoot");
             }
         }
@@ -347,6 +349,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         public void StartReloading()
         {
             var soldier = (Soldier) character;
+
+            soldier.PlaySound(soldier.reloadSound);
 
             soldier.isReloading = true;
 
@@ -398,6 +402,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             }
             
             soldier.magazineAmmo = roundsBought;
+            soldier.PlaySound(soldier.reloadFinishSound);
             soldier.isReloading = false;
         }
 

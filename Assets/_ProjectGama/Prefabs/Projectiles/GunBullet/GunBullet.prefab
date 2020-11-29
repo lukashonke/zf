@@ -209,6 +209,10 @@ MonoBehaviour:
   fowEvents: {fileID: 0}
   healthbar: {fileID: 0}
   statusbar: {fileID: 0}
+  onBuiltSound: 
+  onDieSound: 
+  onArrowHitSound: 
+  onGunHitSound: 
   prefabId: 0
   entityId: 0
   isBuildingPlaceholder: 0
@@ -224,6 +228,10 @@ MonoBehaviour:
   carriedById: 0
   currentlyVisibleDueToFow: 0
   trailRenderer: {fileID: 0}
+  spawnObjectOnHit: {fileID: 4474788649252394028, guid: f74b3947f27a45d42a685e20bd171a33,
+    type: 3}
+  spawnedObjectLifetime: 1
+  projectileType: 4
   owner: {fileID: 0}
   originalTarget: {fileID: 0}
   isMiss: 0

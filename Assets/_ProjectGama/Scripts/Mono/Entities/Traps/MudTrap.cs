@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Newtonsoft.Json;
@@ -146,6 +147,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
 
             AstarPath.active.UpdateGraphs(update, Single.MinValue);
+        }
+
+        public override StructureMaterial GetMaterial()
+        {
+            return StructureMaterial.Mud;
         }
     }
 }

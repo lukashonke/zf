@@ -49,6 +49,7 @@ SpriteRenderer:
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -71,7 +72,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 41196777
-  m_SortingLayer: -2
+  m_SortingLayer: -3
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 9ce2fccf081c3e244a8a4af051c82d93, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -123,6 +124,10 @@ EdgeCollider2D:
   m_Points:
   - {x: -0.44294357, y: 0.44014835}
   - {x: 0.41441536, y: -0.3993938}
+  m_AdjacentStartPoint: {x: 0, y: 0}
+  m_AdjacentEndPoint: {x: 0, y: 0}
+  m_UseAdjacentStartPoint: 0
+  m_UseAdjacentEndPoint: 0
 --- !u!114 &8064605235688982099
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -135,25 +140,76 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03728f8b807d67c4495ca003c53d2233, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: rotationTarget
+      Entry: 7
+      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: idleRotationTarget
+      Entry: 7
+      Data: System.Nullable`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.IdleRotationTarget,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+  parentEntity: {fileID: 0}
+  rb: {fileID: 0}
+  triggerCollider: {fileID: 0}
+  physicsCollider: {fileID: 0}
+  fowEvents: {fileID: 0}
+  healthbar: {fileID: 0}
+  statusbar: {fileID: 0}
+  onBuiltSound: 
+  onDieSound: 
+  onArrowHitSound: 
+  onGunHitSound: 
   prefabId: 0
+  entityId: 0
+  isBuildingPlaceholder: 0
+  isRegistered: 0
   team: 0
+  physicalSize: 1
   hp: 0
   maxHp: 0
-  corpseHp: 50
   isAlive: 0
-  isPlaceholder: 0
-  isRegistered: 0
+  attackers: []
+  attackersCount: 0
   carriedBy: {fileID: 0}
   carriedById: 0
+  currentlyVisibleDueToFow: 0
+  trailRenderer: {fileID: 0}
+  spawnObjectOnHit: {fileID: 0}
+  spawnedObjectLifetime: 0
+  projectileType: 3
   owner: {fileID: 0}
-  dealtDamage: 0
+  originalTarget: {fileID: 0}
+  isMiss: 0
+  critRate: 0
+  entitiesDealtDamageTo: 0
   speed: 15
   range: 0
   projectileLifetime: 10
   damage: 10
   damageRandomAdd: 2
-  arrowPierceChance: 0
-  arrowPierceMaxCount: 1
-  arrowPierceChanceDecreaseWhenPenetrated: 0
+  pierceChance: 0
+  pierceMaxCount: 1
+  pierceChanceDecreaseWhenPenetrated: 0
+  piercedCount: 0
   destroyOnContact: 0
   ignores: []
