@@ -25,13 +25,21 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
     /// </summary>
     public class WorkshopWorkerOrchestrator
     {
-        public WorkshopRoom GetWorkshopToWorkAt()
+        public WorkshopBench GetWorkshopBenchToWorkAt()
         {
             foreach (WorkshopRoom room in GameobjectHolder.Instance.rooms.OfType<WorkshopRoom>())
             {
-                if (room.assignedWorker == null)
+                if (!room.CanFunction())
                 {
-                    return room;
+                    continue;
+                }
+
+                foreach (WorkshopBench bench in room.workshopBenches)
+                {
+                    if (bench.assignedWorker == null && bench.CanFunction())
+                    {
+                        return bench;
+                    }
                 }
             }
 
@@ -40,8 +48,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
 
         public IEnumerator WorkerWorkshopCoroutine(Worker worker)
         {
-            var bench = worker.workshop.workshopBench;
-            var craftedResource = worker.workshop.craftedResource;
+            var bench = worker.workshopBench;
+            var craftedResource = worker.workshopBench.craftedResource;
             var craftedResourceMetadata = Gamestatus.Instance.resourceMetadata[craftedResource];
 
             var requiredResources = craftedResourceMetadata.tradeSettings.costToCraft;
@@ -110,7 +118,12 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
 
                     if (boxesWithAmounts.Count == 0)
                     {
-                        Func<Vector3> posFunc = () => RoomUtils.GetRandomPositionInRoom(worker.workshop);
+                        Func<Vector3> posFunc = () =>
+                        {
+                            var accessPos = worker.workshopBench.GetAccessPointWorldPos();
+                            return accessPos != null ? accessPos.Value : worker.workshopBench.GetPosition();
+                        };
+
                         worker.SetMoveTarget(posFunc, false, Random.Range(0, 1f));
 
                         worker.Message("damnit we have no " + resourcesToFetch.First(), 1f, Random.Range(0, 1));
@@ -135,7 +148,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             }
             else
             {
-                worker.Message($"crafting {worker.workshop.craftedResource}!", 1f, Random.Range(0, 1));
+                worker.Message($"crafting {worker.workshopBench.craftedResource}!", 1f, Random.Range(0, 1));
 
                 worker.SetMainWorkActivity(new CraftResourceActivity(worker, craftedResource, bench));
 

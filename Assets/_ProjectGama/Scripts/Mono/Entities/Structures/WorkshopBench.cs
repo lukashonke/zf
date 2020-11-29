@@ -4,18 +4,25 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Item;
 using Newtonsoft.Json;
+using UnityEngine.TestTools;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 {
     [JsonObject(MemberSerialization.OptIn)]
     public class WorkshopBench : Structure
     {
+        public GameResource craftedResource = GameResource.Arrow;
+
         /// <summary>
         /// resources currently in this workshop
         /// </summary>
         public Dictionary<GameResource, int> resources = new Dictionary<GameResource, int>();
+
+        public Worker assignedWorker = null;
+        public long assignedWorkerId = 0;
 
         public int GetResourcesAmount(GameResource resource)
         {
@@ -37,6 +44,31 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 AddResource(res.GetResourceType(), 1);
                 e.DeleteMe();
             }
+        }
+
+        public override void SaveReferences()
+        {
+            base.SaveReferences();
+
+            if (assignedWorker != null)
+            {
+                assignedWorkerId = assignedWorker.GetEntityId();
+            }
+        }
+
+        public override void RestoreReferences()
+        {
+            base.RestoreReferences();
+
+            if (assignedWorkerId > 0)
+            {
+                assignedWorker = (Worker)Gamesystem.Instance.GetEntityById(assignedWorkerId);
+            }
+        }
+
+        public bool CanFunction()
+        {
+            return true;
         }
     }
 }

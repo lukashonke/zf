@@ -150,7 +150,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Worker")][PropertyTooltip("Targeted resource to be harvested by this worker.")]
         public Entity harvestTarget; // TODO add restore/save
 
-        public WorkshopRoom workshop; // TODO save / restore
+        public WorkshopBench workshopBench; // TODO save / restore
 
         public Worker()
         {
@@ -398,15 +398,25 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 return;
             }
 
+            ClearWorkFocus();
+
             this.focus = focus;
+        }
+
+        public virtual void ClearWorkFocus()
+        {
+            if (workshopBench != null)
+            {
+                workshopBench.assignedWorker = null;
+                workshopBench = null;
+            }
         }
 
         private static void OnDoNothing(List<Character> obj, int val)
         {
             foreach (Worker worker in obj.Where(o => o is Worker))
             {
-                worker.focus = WorkerFocus.None;
-                worker.StopWorkActivities();
+                worker.SetWorkFocus(WorkerFocus.None);
 
                 Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "I'll relax", 1f);
             }
@@ -978,14 +988,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 }
                 case WorkerFocus.WorkshopWorker:
                 {
-                    if (workshop != null)
+                    if (workshopBench != null)
                     {
                         RemoveLines();
                         AddLine(() =>
                         {
-                            if(workshop == null) return new Vector3[0];
+                            if(workshopBench == null) return new Vector3[0];
 
-                            return new Vector3[] {this.GetPosition(), workshop.transform.position};
+                            return new Vector3[] {this.GetPosition(), workshopBench.transform.position};
                         }, LineStyle.Basic);
                     }
 

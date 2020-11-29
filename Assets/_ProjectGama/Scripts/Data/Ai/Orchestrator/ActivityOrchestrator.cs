@@ -146,7 +146,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                     }
                     case WorkerFocus.WorkshopWorker:
                     {
-                        if (worker.workshop == null)
+                        if (worker.workshopBench == null)
                         {
                             // no workshop yet, but carrying something - bring it back before becoming a workshop worker
                             if (worker.carrying.Count > 0)
@@ -156,11 +156,13 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                             }
 
                             // kdyz nema workshop room prirazenu, prirad mu ji
-                            worker.workshop = workshopOrchestrator.GetWorkshopToWorkAt();
+                            worker.workshopBench = workshopOrchestrator.GetWorkshopBenchToWorkAt();
                         }
                         
-                        if (worker.workshop != null && worker.workshop.CanFunction())
+                        if (worker.workshopBench != null && worker.workshopBench.CanFunction())
                         {
+                            worker.workshopBench.assignedWorker = worker;
+
                             EnqueueCoroutine(worker, worker, workshopOrchestrator.WorkerWorkshopCoroutine(worker));
                         }
 
