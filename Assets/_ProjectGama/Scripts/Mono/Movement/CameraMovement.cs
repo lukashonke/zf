@@ -12,12 +12,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
         public float edgeScrollSpeed = 10f;
         public int followSpeed = 2;
 
-        public float minZoom = 2;
-        public float maxZoom = 50;
+        public float minZoom = 4;
+        public float maxZoom = 25;
 
-        public GameObject objectToFollow;
+        public float initialZoom = 8;
+        public float initialCameraZ = -20;
+        public float cameraZPerZoomUnit = 0.25f;
+
+		public GameObject objectToFollow;
 
         private bool freeView;
+
+        public void Awake()
+        {
+            Camera.main.orthographicSize = initialZoom;
+			Camera.main.gameObject.transform.position = new Vector3(Camera.main.gameObject.transform.position.x, Camera.main.gameObject.transform.position.y, initialCameraZ);
+		}
 
         public void Update()
         {
@@ -50,13 +60,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
 		        if (Input.GetAxis("Mouse ScrollWheel") > 0)
 		        {
                     if (Camera.main.orthographicSize >= minZoom)
+                    {
                         Camera.main.orthographicSize -= 1;
+                        Camera.main.gameObject.transform.position = new Vector3(Camera.main.gameObject.transform.position.x, Camera.main.gameObject.transform.position.y, Camera.main.gameObject.transform.position.z + cameraZPerZoomUnit);
+					}
 		        }
 				if (Input.GetAxis("Mouse ScrollWheel") < 0)
 				{
-                    if(Camera.main.orthographicSize <= maxZoom)
+                    if (Camera.main.orthographicSize <= maxZoom)
+                    {
                         Camera.main.orthographicSize += 1;
-					
+                        Camera.main.gameObject.transform.position = new Vector3(Camera.main.gameObject.transform.position.x, Camera.main.gameObject.transform.position.y, Camera.main.gameObject.transform.position.z - cameraZPerZoomUnit);
+					}
 				}
 
 				if (objectToFollow != null && !freeView)
