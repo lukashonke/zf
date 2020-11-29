@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4550012975730239606}
-  m_Layer: 8
+  m_Layer: 18
   m_Name: StorageBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}

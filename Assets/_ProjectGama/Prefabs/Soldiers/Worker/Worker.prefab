@@ -600,7 +600,7 @@ MonoBehaviour:
   carrying: []
   cart: {fileID: 4455152176475213054}
   harvestTarget: {fileID: 0}
-  workshop: {fileID: 0}
+  workshopBench: {fileID: 0}
 --- !u!114 &-2783398491626598872
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -635,7 +635,7 @@ MonoBehaviour:
   useRaycasting: 1
   mask:
     serializedVersion: 2
-    m_Bits: 98560
+    m_Bits: 360704
   thickRaycast: 1
   thickRaycastRadius: 0.5
   use2DPhysics: 1

@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9221683222377897317}
-  m_Layer: 8
+  m_Layer: 18
   m_Name: WorkshopBench
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -214,6 +214,12 @@ MonoBehaviour:
   fowEvents: {fileID: 0}
   healthbar: {fileID: 0}
   statusbar: {fileID: 0}
+  onBuiltSound: 
+  onDieSound: 
+  onArrowHitSound: 
+  onGunHitSound: 
+  onArrowHitWhenDeadSound: 
+  onGunHitWhenDeadSound: 
   prefabId: 30
   entityId: 0
   isBuildingPlaceholder: 0
@@ -229,3 +235,6 @@ MonoBehaviour:
   carriedById: 0
   currentlyVisibleDueToFow: 0
   tile: {fileID: 0}
+  craftedResource: 3
+  assignedWorker: {fileID: 0}
+  assignedWorkerId: 0
