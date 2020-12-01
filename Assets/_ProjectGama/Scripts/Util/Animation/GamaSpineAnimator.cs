@@ -22,6 +22,17 @@ namespace Assets._ProjectGama.Scripts.Util.Animation
             this.animation = animation;
         }
 
+	public void RunCustomAnimation(string name)
+        {
+            try
+            {
+                animation.state.SetAnimation(0, name, false);
+            }
+            catch (Exception e)
+            {
+            }
+        }
+
         public override void SetTrigger(string name)
         {
             //TODO improve code behind this

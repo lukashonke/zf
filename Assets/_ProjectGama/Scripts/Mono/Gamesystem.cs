@@ -11,6 +11,7 @@ using Assets._ProjectGama.Scripts.Mono.Movement.ZP;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Scriptable;
+using Assets._ProjectGama.Scripts.Util.Animation;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using FoW;
@@ -598,6 +599,17 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
 
             gameactionDropdown.value = 0;
+        }
+
+        public void Animate(string name)
+        {
+            foreach (Character character in GameobjectSelector.GetSelected())
+            {
+                if (character.animator is GamaSpineAnimator anim)
+                {
+                    anim.RunCustomAnimation(name);
+                }
+            }
         }
 
         public void OnWaveChange(string s)
