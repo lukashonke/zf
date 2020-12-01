@@ -27,7 +27,7 @@ namespace Assets._ProjectGama.Scripts.Util.Animation
             //TODO improve code behind this
             if (name == "MeleeAttack")
             {
-                animation.state.SetAnimation(0, "stab1", false);
+                animation.state.SetAnimation(0, "attack1", false);
             }
         }
 
