@@ -1,0 +1,97 @@
+
+skeleton.png
+size: 711,114
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+soldier_01_body
+  rotate: true
+  xy: 463, 4
+  size: 108, 106
+  orig: 108, 106
+  offset: 0, 0
+  index: -1
+soldier_01_head
+  rotate: false
+  xy: 571, 6
+  size: 82, 106
+  orig: 82, 108
+  offset: 0, 1
+  index: -1
+soldier_01_left_arm
+  rotate: true
+  xy: 2, 5
+  size: 65, 81
+  orig: 66, 82
+  offset: 1, 0
+  index: -1
+soldier_01_left_foot
+  rotate: true
+  xy: 379, 74
+  size: 38, 53
+  orig: 40, 54
+  offset: 1, 0
+  index: -1
+soldier_01_left_foot_mirr
+  rotate: true
+  xy: 324, 74
+  size: 38, 53
+  orig: 40, 54
+  offset: 1, 0
+  index: -1
+soldier_01_left_forearm
+  rotate: false
+  xy: 332, 2
+  size: 73, 70
+  orig: 74, 72
+  offset: 1, 2
+  index: -1
+soldier_01_right_arm
+  rotate: true
+  xy: 261, 9
+  size: 61, 69
+  orig: 62, 70
+  offset: 0, 1
+  index: -1
+soldier_01_right_foot
+  rotate: false
+  xy: 407, 11
+  size: 54, 61
+  orig: 54, 62
+  offset: 0, 0
+  index: -1
+soldier_01_right_foot_mirr
+  rotate: false
+  xy: 655, 52
+  size: 54, 60
+  orig: 54, 62
+  offset: 0, 0
+  index: -1
+soldier_01_right_forearm
+  rotate: true
+  xy: 655, 4
+  size: 46, 54
+  orig: 46, 54
+  offset: 0, 0
+  index: -1
+soldier_01_right_leg
+  rotate: true
+  xy: 85, 11
+  size: 59, 86
+  orig: 60, 86
+  offset: 0, 0
+  index: -1
+soldier_01_right_leg_mirr
+  rotate: true
+  xy: 173, 12
+  size: 58, 86
+  orig: 60, 86
+  offset: 2, 0
+  index: -1
+soldier_01_spear
+  rotate: true
+  xy: 2, 72
+  size: 40, 320
+  orig: 40, 320
+  offset: 0, 0
+  index: -1
