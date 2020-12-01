@@ -27,7 +27,7 @@ namespace Assets._ProjectGama.Scripts.Util.Animation
             //TODO improve code behind this
             if (name == "MeleeAttack")
             {
-                animation.state.SetAnimation(0, "Stab", false);
+                animation.state.SetAnimation(0, "stab1", false);
             }
         }
 
@@ -51,7 +51,7 @@ namespace Assets._ProjectGama.Scripts.Util.Animation
                 {
                     if (!isMoving)
                     {
-                        animation.AnimationState.SetAnimation(0, "walk", true);
+                        animation.AnimationState.SetAnimation(0, "walk1", true);
                         isMoving = true;
                     }
                 }
@@ -59,7 +59,7 @@ namespace Assets._ProjectGama.Scripts.Util.Animation
                 {
                     if (isMoving)
                     {
-                        animation.state.SetAnimation(0, "idle", true);
+                        animation.state.SetAnimation(0, "idle1", true);
                         isMoving = false;
                     }
                 }
