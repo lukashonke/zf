@@ -1,0 +1,53 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono;
+using Assets._ProjectGama.Scripts.Mono.Entities;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
+using Assets._ProjectGama.Scripts.Mono.Rooms;
+using Newtonsoft.Json;
+using Sirenix.OdinInspector;
+using UnityEngine;
+
+namespace Assets._ProjectGama.Scripts.Scriptable
+{
+    [CreateAssetMenu(fileName = "Visual Settings", menuName = "Gama/Configuration/Visual Settings")]
+    public class VisualSettings : SerializedScriptableObject
+    {
+        public Dictionary<ShadowType, Vector3> shadowPosition = new Dictionary<ShadowType, Vector3>();
+
+        public Dictionary<ShadowType, Color> shadowColor = new Dictionary<ShadowType, Color>();
+
+        [Button("Recalculate shadows")]
+        public void UpdateShadows()
+        {
+            var obj = UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects();
+            foreach (GameObject o in obj)
+            {
+                foreach (var shadow in o.GetComponentsInChildren<DropShadow>())
+                {
+                    shadow.RecalculateShadow();
+                }
+            }
+        }
+    }
+
+    public enum ShadowType
+    {
+        Wall,
+        Structure,
+        Entity,
+        
+        Preset1,
+        Preset2,
+        Preset3,
+        Preset4,
+        Preset5,
+
+        Tree,
+    }
+}

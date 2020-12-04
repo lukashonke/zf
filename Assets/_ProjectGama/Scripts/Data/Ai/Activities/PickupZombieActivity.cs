@@ -187,14 +187,13 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             }
             else
             {
-                if (Utils.Dist2(workerPosition, nextZombieToPickup.GetPosition()) > .5f)
+                var dist = Utils.Dist2(workerPosition, nextZombieToPickup.GetPosition());
+                if (dist > worker.drawNearDistance * worker.drawNearDistance)
                 {
                     character.SetMoveTarget(() => nextZombieToPickup != null ? nextZombieToPickup.GetPosition() : worker.GetPosition(), false, 1f);
                 }
-                else
+                else if(nextZombieToPickup.carriedBy != null)
                 {
-                    worker.Carry(nextZombieToPickup);
-                    worker.PlayZombiePickupSound();
                     targetDeadZombies.Remove(nextZombieToPickup);
                     nextZombieToPickup = null;
                     return 100;
@@ -228,6 +227,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             if (closestPathIndex > -1)
             {
                 this.nextZombieToPickup = (Zombie) potentialTargets[closestPathIndex].s;
+                worker.SetMainDrawNearTarget(nextZombieToPickup);
             }
 
             if (nextZombieToPickup == null)

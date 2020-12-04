@@ -27,6 +27,7 @@ using Newtonsoft.Json;
 using Pathfinding;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.PlayerLoop;
 using Tree = Assets._ProjectGama.Scripts.Mono.Entities.Environment.Tree;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
@@ -191,6 +192,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             //Ai.Modules.Add(new WanderModule(aiUpdateInterval));
             Ai.Modules.Add(new FleeFromAttackTargetModule( aiUpdateInterval));
 
+            Ai.Modules.Add(new PickupDeadZombiesModule(aiUpdateInterval));
+
             if (combat.HasMeleeAttack())
             {
                 Ai.Modules.Add(new SoldierMeleeAttackModule( aiUpdateInterval,  meleeAttackInterval));
@@ -268,6 +271,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     }
                 }
 
+                if (target == mainDrawNearTarget)
+                {
+                    mainDrawNearTarget = null;
+                }
+
                 target.SetCarriedBy(this);
                 target.OnCarried();
                 carrying.Add(target);
@@ -325,7 +333,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     entity.AddPhysics();
                 }
-                entity.OnDropped();
+                entity.OnDropped(room);
             }
 
             carrying.Remove(entity);
@@ -356,9 +364,219 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
+        private bool CanPickupDeadZombies()
+        {
+            return this.focus == WorkerFocus.TransportResources && (this.carrierPolicy == CarrierPolicy.CarryZombies ||
+                                                                    this.carrierPolicy == CarrierPolicy.CarryAll) && this.carrying.Count < this.maximumCarry;
+        }
+
+        public override void OnTriggerEnter2D(Collider2D collider)
+        {
+            base.OnTriggerEnter2D(collider);
+
+            if (CanPickupDeadZombies())
+            {
+                var entity = collider.GetEntity();
+                if (entity != null && entity is Zombie zombie && !zombie.isAlive && zombie.carriedBy == null)
+                {
+                    Carry(mainDrawNearTarget);
+                    PlayZombiePickupSound();
+                }
+            }
+        }
+
+        public override void OnCollisionEnter2D(Collision2D collision)
+        {
+            base.OnCollisionEnter2D(collision);
+
+            if (CanPickupDeadZombies())
+            {
+                var entity = collision.gameObject.GetEntity();
+                if (entity != null && entity is Zombie zombie && !zombie.isAlive && zombie.carriedBy == null)
+                {
+                    Carry(mainDrawNearTarget);
+                    PlayZombiePickupSound();
+                }
+            }
+        }
+
+        private List<Entity> drawNearby = new List<Entity>();
+        public Entity mainDrawNearTarget = null;
+
+        public float drawNearDistance = 5f;
+        public float drawNearDistance2 = 6f;
+        public float drawNearForce = 5;
+        public bool isDrawingNear;
+        public float pickupDistance = .5f;
+
+        public int drawNearRaycastCount = 32;
+        public int drawMearAnglePerCast = 1;
+
+        private float nextDrawNearRaycastTime = 0;
+        private float drawNearRaycastInterval = 0.2f;
+
+        private float nextDrawNearCalculationTime = 0;
+        private float drawNearCalculationInterval = 0.1f;
+
+        public void SetMainDrawNearTarget(Entity e)
+        {
+            mainDrawNearTarget = e;
+            drawNearby.Add(e);
+        }
+
+        public void SetIsDrawingNear(bool b)
+        {
+            if (!isDrawingNear && b)
+            {
+                isDrawingNear = b;
+                DisableMovement();
+            }
+            else if (!b && isDrawingNear)
+            {
+                isDrawingNear = b;
+                EnableMovement();
+            }
+        }
+
         public override void FixedUpdate()
         {
             base.FixedUpdate();
+
+            if (Time.time > nextDrawNearCalculationTime)
+            {
+                nextDrawNearCalculationTime = Time.time + drawNearCalculationInterval;
+
+                if (drawNearby.Count > 0)
+                {
+                    var from = GetPosition();
+
+                    if (Time.time > nextDrawNearRaycastTime)
+                    {
+                        nextDrawNearRaycastTime = Time.time + drawNearRaycastInterval;
+
+                        int canDraw = maximumCarry - this.carrying.Count;
+
+                        if (canDraw > 0)
+                        {
+                            for (int i = 0; i < drawNearRaycastCount; i++)
+                            {
+                                if (canDraw <= 0) break;
+
+                                var all = Physics2D.RaycastAll(from, GetForwardVector((i - drawNearRaycastCount / 2) * drawMearAnglePerCast), drawNearDistance2);
+
+                                foreach (RaycastHit2D hit2D in all)
+                                {
+                                    if (canDraw <= 0) break;
+
+                                    var entity = hit2D.collider.gameObject.GetEntity();
+                                    if (entity != null && entity is Zombie zombie && !zombie.isAlive && !zombie.isInZombieStorage)
+                                    {
+                                        if (mainDrawNearTarget != zombie && zombie.markedCarriedById == null)
+                                        {
+                                            canDraw--;
+                                            zombie.markedCarriedById = GetEntityId();
+                                            zombie.drawnById = GetEntityId();
+
+                                            drawNearby.Add(zombie);
+
+                                            zombie.UnregisterDeadBodyForBlockedPath();
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    bool deleteAny = false;
+                    bool drawingAny = false;
+
+                    foreach (Entity entity in drawNearby)
+                    {
+                        var dist = Utils.Dist2(from, entity.GetBoundsPosition(from));
+
+                        if (dist < drawNearDistance2 * drawNearDistance2
+                            && entity.markedCarriedById == GetEntityId()
+                            && !entity.isAlive
+                            && entity.carriedBy == null
+                            && (entity is Zombie zombie && !zombie.isInZombieStorage))
+                        {
+                            if (!drawingAny)
+                            {
+                                drawingAny = true;
+                                SetIsDrawingNear(true);
+                                SetRotationTarget(entity.GetPosition());
+                            }
+
+                            entity.drawnById = GetEntityId();
+
+                            MoveTowardsOrPickup(dist, from, entity);
+                        }
+                        else
+                        {
+                            if (mainDrawNearTarget != entity)
+                            {
+                                entity.markedCarriedById = null;
+                                entity.drawnById = null;
+                                deleteAny = true;
+
+                                if (entity is Character character && character.carriedBy == null)
+                                {
+                                    character.RegisterDeadBodyForBlockedPath();
+                                }
+                            }
+                        }
+                    }
+
+                    if (deleteAny)
+                    {
+                        foreach (var e in drawNearby.Where(z => z.markedCarriedById != GetEntityId()))
+                        {
+                            e.drawnById = null;
+                        }
+
+                        drawNearby = drawNearby.Where(z => z.markedCarriedById == GetEntityId()).ToList();
+                    }
+
+                    SetIsDrawingNear(drawingAny);
+                }
+            }
+        }
+
+        private void MoveTowardsOrPickup(float dist, Vector3 sourcePosition, Entity e)
+        {
+            if (dist < pickupDistance*pickupDistance)
+            {
+                Carry(e);
+                PlayZombiePickupSound();
+            }
+            else
+            {
+                Vector3 direction = (e.GetPosition() - sourcePosition).normalized;
+                e.rb.AddForce(direction * -1 * drawNearForce);
+            }
+        }
+
+        public override void OnDie(Entity killer)
+        {
+            base.OnDie(killer);
+
+            if (drawNearby.Count > 0)
+            {
+                foreach (Entity entity in drawNearby)
+                {
+                    entity.markedCarriedById = null;
+                    entity.drawnById = null;
+
+                    //TODO respawn him
+
+                    if (entity is Character character)
+                    {
+                        character.RegisterDeadBodyForBlockedPath();
+                    }
+                }
+            }
+
+            drawNearby.Clear();
         }
 
         // Update is called once per frame

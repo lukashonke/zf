@@ -313,18 +313,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.OnDay();
 
-            if (GetComponent<LightCollider2D>() != null)
-                GetComponent<LightCollider2D>().enabled = false;
-            SetFlashlightEnabled(false);
+            /*if (GetComponent<LightCollider2D>() != null)
+                GetComponent<LightCollider2D>().enabled = false;*/
+            //SetFlashlightEnabled(false);
         }
 
         public override void OnNight()
         {
             base.OnNight();
 
-            if (GetComponent<LightCollider2D>() != null)
-                GetComponent<LightCollider2D>().enabled = true;
-            SetFlashlightEnabled(true);
+            /*if (GetComponent<LightCollider2D>() != null)
+                GetComponent<LightCollider2D>().enabled = true;*/
+            //SetFlashlightEnabled(true);
         }
 
         public override void SaveReferences()

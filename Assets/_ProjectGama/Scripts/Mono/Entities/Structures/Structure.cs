@@ -191,9 +191,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 }
             }
 
-            foreach (Vector3Int tilePos in this.tilesPositions)
+            if (tilesPositions != null)
             {
-                Gamesystem.Instance.GridInformation.ErasePositionProperty(tilePos, "Structure");
+                foreach (Vector3Int tilePos in this.tilesPositions)
+                {
+                    Gamesystem.Instance.GridInformation.ErasePositionProperty(tilePos, "Structure");
+                }
             }
 
             if (childObjects != null)
@@ -402,22 +405,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             base.OnDay();
 
-            if(GetComponent<LightCollider2D>() != null)
+            /*if(GetComponent<LightCollider2D>() != null)
                 GetComponent<LightCollider2D>().enabled = false;
 
             if(GetComponent<DayLightCollider2D>())
-                GetComponent<DayLightCollider2D>().enabled = true;
+                GetComponent<DayLightCollider2D>().enabled = true;*/
         }
 
         public override void OnNight()
         {
             base.OnNight();
 
-            if (GetComponent<LightCollider2D>() != null)
+            /*if (GetComponent<LightCollider2D>() != null)
                 GetComponent<LightCollider2D>().enabled = true;
 
             if (GetComponent<DayLightCollider2D>())
-                GetComponent<DayLightCollider2D>().enabled = false;
+                GetComponent<DayLightCollider2D>().enabled = false;*/
         }
 
         public virtual string GetPermanentTextInfo()

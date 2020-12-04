@@ -18,7 +18,7 @@ MonoBehaviour:
       sortingLayer:
         name: Default
         Order: 1
-      darknessColor: {r: 0.764151, g: 0.764151, b: 0.764151, a: 0.9}
+      darknessColor: {r: 0.4339623, g: 0.4339623, b: 0.4339623, a: 0.85}
       lightingResolution: 0.5
       dayLayers:
         list:
@@ -49,7 +49,7 @@ MonoBehaviour:
     lightFilterMode: 1
     updateMethod: 0
   dayLightingSettings:
-    enable: 1
+    enable: 0
     alpha: 0.376
     direction: 91
     height: 0.81

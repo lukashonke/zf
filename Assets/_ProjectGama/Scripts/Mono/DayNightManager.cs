@@ -123,7 +123,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             if (isNight)
             {
-                Lighting2D.DarknessColor = new Color(0, 0, 0, 0.9f);
+                //Lighting2D.DarknessColor = new Color(0, 0, 0, 0.9f);
 
                 foreach (Zombie zombie in Gamesystem.Instance.GameobjectHolder.zombies)
                     zombie.OnNight();
@@ -144,7 +144,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
             else
             {
-                Lighting2D.DarknessColor = new Color(1, 1, 1, 0.7f);
+                //Lighting2D.DarknessColor = new Color(1, 1, 1, 0.7f);
 
                 foreach (Zombie zombie in Gamesystem.Instance.GameobjectHolder.zombies)
                     zombie.OnDay();

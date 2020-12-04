@@ -51,7 +51,6 @@ namespace Assets._ProjectGama.Scripts.Util
         /// <returns></returns>
         public static Collider2D[] GetObjectsAtSquare(Vector3 pos, float sizeX, float sizeY)
         {
-            Debug.DrawLine(new Vector2(pos.x, pos.y), new Vector2(pos.x + sizeX, pos.y + sizeY), Color.red, 2f);
             return Physics2D.OverlapAreaAll(new Vector2(pos.x, pos.y), new Vector2(pos.x + sizeX, pos.y + sizeY));
         }
 

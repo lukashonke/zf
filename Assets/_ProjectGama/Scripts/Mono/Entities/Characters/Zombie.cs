@@ -12,6 +12,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
+using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
@@ -75,8 +76,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][PropertyTooltip("If critical hit, damage is multiplied by this value.")]
         public float criticalDamageMultiplier = 10;
 
-        [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("Which entity marked this dead zombie as target for carrying. Used as 'reservation' for pick up and carry.")]
-        public long? markedCarriedById = null;
         [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("If true, this dead zombie was moved to zombie storage by workers.")]
         public bool isInZombieStorage = false;
         [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("How much money is received if player sells this zombie dead body.")]
@@ -285,6 +284,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             //Gamesystem.Instance.GameobjectSelector.zombies.Remove(this);
         }
 
+        public override void OnDie(Entity killer)
+        {
+            base.OnDie(killer);
+
+            this.gameObject.layer = 15; // corpse pile
+        }
+
         public override void SetWandering(bool val)
         {
             base.SetWandering(val);
@@ -343,16 +349,26 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.OnDay();
 
-            if(GetComponent<LightCollider2D>() != null) 
-                GetComponent<LightCollider2D>().enabled = false;
+            /*if(GetComponent<LightCollider2D>() != null) 
+                GetComponent<LightCollider2D>().enabled = false;*/
         }
 
         public override void OnNight()
         {
             base.OnNight();
 
-            if (GetComponent<LightCollider2D>() != null)
-                GetComponent<LightCollider2D>().enabled = true;
+            /*if (GetComponent<LightCollider2D>() != null)
+                GetComponent<LightCollider2D>().enabled = true;*/
+        }
+
+        public override void OnDropped(Room room)
+        {
+            base.OnDropped(room);
+
+            if (room != null && room is ZombieStorageRoom)
+            {
+                isInZombieStorage = true;
+            }
         }
 
         public virtual void DeleteZombieAsSold()

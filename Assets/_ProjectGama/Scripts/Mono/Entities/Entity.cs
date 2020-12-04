@@ -9,6 +9,7 @@ using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
+using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using FoW;
@@ -88,6 +89,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public Entity carriedBy = null;
         [JsonProperty][HideInInspector] 
         public long carriedById;
+
+        [JsonProperty] [FoldoutGroup("Main")] [PropertyTooltip("Which entity marked this entity as target for carrying. Used as 'reservation' for pick up and carry.")]
+        public long? markedCarriedById = null;
+
+        [JsonProperty] [FoldoutGroup("Main")] [PropertyTooltip("TODO")]
+        public long? drawnById = null;
 
         [FoldoutGroup("Main")][Tooltip("Is this entity visible in fog of war?")]
         public bool currentlyVisibleDueToFow;
@@ -696,11 +703,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         public virtual void OnDay()
         {
-            if (GetComponent<LightCollider2D>() != null)
+            /*if (GetComponent<LightCollider2D>() != null)
                 GetComponent<LightCollider2D>().enabled = false;
 
             if (GetComponent<DayLightCollider2D>())
-                GetComponent<DayLightCollider2D>().enabled = true;
+                GetComponent<DayLightCollider2D>().enabled = true;*/
         }
 
         /// <summary>
@@ -708,11 +715,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         public virtual void OnNight()
         {
-            if(GetComponent<LightCollider2D>() != null)
+            /*if(GetComponent<LightCollider2D>() != null)
                 GetComponent<LightCollider2D>().enabled = true;
 
             if(GetComponent<DayLightCollider2D>())
-                GetComponent<DayLightCollider2D>().enabled = false;
+                GetComponent<DayLightCollider2D>().enabled = false;*/
         }
 
         /// <summary>
@@ -735,7 +742,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// <summary>
         /// called when this entity is dropped on the ground (stops being carried)
         /// </summary>
-        public virtual void OnDropped()
+        /// <param name="room"></param>
+        public virtual void OnDropped(Room room)
         {
 
         }

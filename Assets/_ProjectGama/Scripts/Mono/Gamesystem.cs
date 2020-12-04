@@ -47,6 +47,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public CombatSettings combatSettings;
         [Required]
         public TradeSettings tradeSettings;
+        [Required]
+        public VisualSettings visualSettings;
 
         [Required] [FoldoutGroup("Icons")]public Sprite genericIcon;
 
@@ -208,7 +210,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         [HideInInspector]public ZombieTraversalProvider ZombieTraversalProvider;
         [HideInInspector]public SoldierTraversalProvider SoldierTraversalProvider;
 
-        private Dictionary<Vector3Int, BlockedPath> blockedPaths = new Dictionary<Vector3Int, BlockedPath>();
+        private Dictionary<Vector3Int, BlockedPath> blockedPathsByPosition = new Dictionary<Vector3Int, BlockedPath>();
+        private Dictionary<Entity, BlockedPath> blockedPathsByEntity = new Dictionary<Entity, BlockedPath>();
 
         private GameObject[] allPrefabs;
         private bool initialEntitiesRegistered = false;
@@ -484,7 +487,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (entity != null && entity is Character character)
                 {
-                    if (!character.isAlive && (!onlyUncarriedBodies || character.carriedBy == null) && (blockedPath == null || character.blockedPathLinkedWithEntityId == 0 || character.blockedPathLinkedWithEntityId == blockedPath.GetEntityId()))
+                    if (!character.isAlive && (!onlyUncarriedBodies || (character.carriedBy == null && character.drawnById == null)) && (blockedPath == null || character.blockedPathLinkedWithEntityId == 0 || character.blockedPathLinkedWithEntityId == blockedPath.GetEntityId()))
                     {
                         dead.Add(character);
                     }
@@ -515,8 +518,15 @@ namespace Assets._ProjectGama.Scripts.Mono
                 if (existingPathblock == null)
                 {
                     var go = CreateObject(blockedPathPrefab, new Vector3(tilePos.x + .5f, tilePos.y + .5f), Quaternion.identity, true);
-                    ((BlockedPath)go.GetEntity()).SetCorpses(deadBodies);
-                    blockedPaths.Add(cellPos, (BlockedPath) go.GetEntity());
+                    var blockedPath = ((BlockedPath) go.GetEntity());
+                    blockedPath.SetCorpses(deadBodies);
+                    blockedPathsByPosition.Add(cellPos, (BlockedPath) go.GetEntity()); // TODO vyjimka pada tady, uz existuje
+
+                    //TODO solve somehow
+                    /*foreach (var body in deadBodies)
+                    {
+                        blockedPathsByEntity.Add(body, blockedPath);
+                    }*/
                 }
                 else
                 {
@@ -527,15 +537,17 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 if (existingPathblock != null)
                 {
+                    
+
                     existingPathblock.DeleteMe();
-                    blockedPaths.Remove(cellPos);
+                    blockedPathsByPosition.Remove(cellPos);
                 }
             }
         }
 
         public void RemoveAllBlockedPaths()
         {
-            foreach (var pair in blockedPaths)
+            foreach (var pair in blockedPathsByPosition)
             {
                 if(pair.Value != null)
                 {
@@ -543,7 +555,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
             }
 
-            blockedPaths.Clear();
+            blockedPathsByPosition.Clear();
         }
 
         private BlockedPath GetPathBlockFromObjects(Collider2D[] objects)

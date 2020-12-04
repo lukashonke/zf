@@ -1,5 +1,7 @@
 ﻿using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using UnityEngine;
@@ -11,6 +13,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     public class DynamicSpriteWall : Wall
     {
         public Dictionary<StructureSpriteType, Sprite> sprite = new Dictionary<StructureSpriteType, Sprite>();
+
+        public Dictionary<StructureSpriteType, Sprite> shadowSprite = new Dictionary<StructureSpriteType, Sprite>();
 
         public Vector3 originalPosition; 
 
@@ -28,18 +32,32 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             var renderer = GetComponent<SpriteRenderer>();
             var collider = GetComponent<BoxCollider2D>();
 
-            renderer.sprite = GetCurrentSprite(out var rotation, out var move);
+            var shadow = gameObject.transform.parent.Find("Shadow");
+            var shadowRenderer = shadow.GetComponent<SpriteRenderer>();
+
+            var spriteType = GetCurrentSprite(out var rotation, out var move);
+
+            renderer.sprite = sprite[spriteType];
+            shadowRenderer.sprite = shadowSprite[spriteType];
 
             if (rotation != null)
             {
                 this.transform.rotation = Quaternion.Euler(0, 0, rotation.Value);
+                shadow.transform.rotation = this.transform.rotation;
             }
 
             this.transform.position = originalPosition + move;
+            shadow.transform.position = this.transform.position + Gamesystem.Instance.visualSettings.shadowPosition[ShadowType.Wall];
 
             Vector2 size = renderer.sprite.bounds.size;
             collider.size = size;
             collider.offset = renderer.sprite.bounds.center;
+
+            var lightCollider = GetComponent<LightCollider2D>();
+            if (lightCollider != null)
+            {
+                lightCollider.Initialize();
+            }
         }
 
         public override Bounds GetBoundsBox()
@@ -49,7 +67,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return new Bounds(renderer.sprite.bounds.center, renderer.sprite.bounds.size + new Vector3(.125f, .125f, 0));
         }
 
-        public Sprite GetCurrentSprite(out float? rotation, out Vector3 move)
+        public StructureSpriteType GetCurrentSprite(out float? rotation, out Vector3 move)
         {
             var tilemap = Gamesystem.Instance.StructuresTilemap;
             var tilePosition = tilemap.WorldToCell(GetPosition());
@@ -68,7 +86,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 rotation = 0;
                 move = Vector3.zero;
-                return sprite[StructureSpriteType.FourSection];
+                return StructureSpriteType.FourSection;
             }
 
             if (horizontal) // 2-3 sides
@@ -77,19 +95,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 {
                     rotation = 0;
                     move = new Vector3(0, .125f, 0);
-                    return sprite[StructureSpriteType.ThreeSection];
+                    return StructureSpriteType.ThreeSection;
                 }
                 else if (hasDown)
                 {
                     rotation = 180;
                     move = new Vector3(0, -.125f, 0);
-                    return sprite[StructureSpriteType.ThreeSection];
+                    return StructureSpriteType.ThreeSection;
                 }
                 else
                 {
                     rotation = 0;
                     move = Vector3.zero;
-                    return sprite[StructureSpriteType.Line];
+                    return StructureSpriteType.Line;
                 }
             }
 
@@ -100,19 +118,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     rotation = 270;
                     move = new Vector3(0.125f, 0, 0);
 
-                    return sprite[StructureSpriteType.ThreeSection];
+                    return StructureSpriteType.ThreeSection;
                 }
                 else if (hasLeft)
                 {
                     rotation = 90;
                     move = new Vector3(-0.125f, 0, 0);
-                    return sprite[StructureSpriteType.ThreeSection];
+                    return StructureSpriteType.ThreeSection;
                 }
                 else
                 {
                     rotation = 90;
                     move = Vector3.zero;
-                    return sprite[StructureSpriteType.Line];
+                    return StructureSpriteType.Line;
                 }
             }
 
@@ -120,42 +138,42 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 rotation = null;
                 move = Vector3.zero;
-                return sprite[StructureSpriteType.Line];
+                return StructureSpriteType.Line;
             }
 
             if (hasLeft && hasDown)
             {
                 rotation = 90;
                 move = new Vector3(-0.125f, -0.125f, 0);
-                return sprite[StructureSpriteType.Turn];
+                return StructureSpriteType.Turn;
             }
 
             if (hasLeft && hasUp)
             {
                 rotation = 0;
                 move = new Vector3(-0.125f, 0.125f, 0);
-                return sprite[StructureSpriteType.Turn];
+                return StructureSpriteType.Turn;
             }
 
             if (hasRight && hasDown)
             {
                 rotation = 180;
                 move = new Vector3(0.125f, -0.125f, 0);
-                return sprite[StructureSpriteType.Turn];
+                return StructureSpriteType.Turn;
             }
 
             if (hasRight && hasUp)
             {
                 rotation = 270;
                 move = new Vector3(0.125f, 0.125f, 0);
-                return sprite[StructureSpriteType.Turn];
+                return StructureSpriteType.Turn;
             }
 
             if (hasLeft)
             {
                 rotation = 0;
                 move = Vector3.zero;
-                return sprite[StructureSpriteType.Line];
+                return StructureSpriteType.Line;
             }
 
             if (hasRight)
@@ -163,27 +181,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 rotation = 0;
                 move = Vector3.zero;
 
-                return sprite[StructureSpriteType.Line];
+                return StructureSpriteType.Line;
             }
 
             if (hasUp)
             {
                 rotation = 90;
                 move = Vector3.zero;
-                return sprite[StructureSpriteType.Line];
+                return StructureSpriteType.Line;
             }
 
             if (hasDown)
             {
                 rotation = 90;
                 move = Vector3.zero;
-                return sprite[StructureSpriteType.Line];
+                return StructureSpriteType.Line;
             }
             
             rotation = null;
             move = Vector3.zero;
 
-            return sprite[StructureSpriteType.Line];
+            return StructureSpriteType.Line;
         }
     }
 }

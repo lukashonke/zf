@@ -13,6 +13,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Movement.ZP;
+using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
 using Assets._ProjectGama.Scripts.Util.Animation;
 using DarkTonic.MasterAudio;
@@ -700,6 +701,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.OnDie(killer);
 
+            Ai.OnDie(killer);
+
             if (onDieEffect != null)
             {
                 onDieEffect.Play(true);
@@ -1319,9 +1322,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             UnregisterDeadBodyForBlockedPath();
         }
 
-        public override void OnDropped()
+        public override void OnDropped(Room room)
         {
-            base.OnDropped();
+            base.OnDropped(room);
 
             RegisterDeadBodyForBlockedPath();
         }

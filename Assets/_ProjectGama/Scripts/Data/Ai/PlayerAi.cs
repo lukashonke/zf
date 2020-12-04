@@ -5,6 +5,7 @@ using System.Linq;
 using Assets._ProjectGama.Scripts.Data.Ai.Activities;
 using Assets._ProjectGama.Scripts.Data.Ai.Orchestrator;
 using Assets._ProjectGama.Scripts.Mono;
+using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using UnityEngine;
 
@@ -53,6 +54,22 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
             {
                 p.StartCoroutine(RunActivityUpdate(p));
             }
+        }
+
+        public override void OnDie(Entity killer)
+        {
+            base.OnDie(killer);
+
+            Player player = (Player) owner;
+
+            foreach (var activity in player.activities)
+            {
+                activity.OnRelease(player);
+
+                orchestrator.OnActivityRelease();
+            }
+
+            player.activities.Clear();
         }
 
         /// <summary>

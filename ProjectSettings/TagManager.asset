@@ -41,7 +41,22 @@ TagManager:
   - name: Terrain
     uniqueID: 1303845237
     locked: 0
-  - name: Entites
+  - name: StructuresShadow
+    uniqueID: 540008877
+    locked: 0
+  - name: Structures
+    uniqueID: 96351001
+    locked: 0
+  - name: OnStructuresShadow
+    uniqueID: 2955310111
+    locked: 0
+  - name: OnStructures
+    uniqueID: 760021439
+    locked: 0
+  - name: EntityShadow
+    uniqueID: 2476394083
+    locked: 0
+  - name: Entity
     uniqueID: 41196777
     locked: 0
   - name: Tree

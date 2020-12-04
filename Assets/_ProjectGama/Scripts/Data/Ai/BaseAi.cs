@@ -167,6 +167,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
             }
         }
 
+        public virtual void OnDie(Entity killer)
+        {
+
+        }
+
         /// <summary>
         /// add entity target as zombie rampage target
         /// </summary>
