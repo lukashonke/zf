@@ -110,7 +110,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 100
+  m_Mass: 5
   m_LinearDrag: 5
   m_AngularDrag: 5
   m_GravityScale: 1
@@ -140,6 +140,24 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: markedCarriedById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: drawnById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: rotationTarget
       Entry: 7
       Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
@@ -238,15 +256,6 @@ MonoBehaviour:
       Data: 
     - Name: zombieRageBar
       Entry: 6
-      Data: 
-    - Name: markedCarriedById
-      Entry: 7
-      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
-    - Name: 
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
       Data: 
     - Name: randomPathAim
       Entry: 7

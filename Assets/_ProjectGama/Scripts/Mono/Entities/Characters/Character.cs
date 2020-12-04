@@ -782,7 +782,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// <param name="position">where to spawn it</param>
         public virtual void CreateDamageEffects(Vector3 position, Vector3? dealerPosition, Vector3 hitLocation, bool isCritical)
         {
-            Debug.DrawLine(hitLocation, hitLocation + new Vector3(0, 3, 0), Color.yellow, 2f);
+            //Debug.DrawLine(hitLocation, hitLocation + new Vector3(0, 3, 0), Color.yellow, 2f);
 
             if (receiveDamageEffect != null)
             {
@@ -1352,7 +1352,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             gridNode.AddDeadBody(GetSavedEntityId());*/
 
             //Gamesystem.Instance.RegisterDeadBody(gridNode, node.position, prevCount, gridNode.deadBodyCount, true);
-            Gamesystem.Instance.RecalculateBlockedPathAtPosition(GetPosition());
+            Gamesystem.Instance.RecalculateBlockedPathAtPosition(transform.position, this);
         }
 
         /// <summary>
@@ -1370,7 +1370,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             gridNode.RemoveDeadBody(GetSavedEntityId());*/
 
             //Gamesystem.Instance.RegisterDeadBody(gridNode, node.position, prevCount, gridNode.deadBodyCount, false);
-            Gamesystem.Instance.RecalculateBlockedPathAtPosition(GetPosition());
+            Gamesystem.Instance.RecalculateBlockedPathAtPosition(transform.position, this);
         }
 
         public override Seeker GetSeeker()
@@ -1675,6 +1675,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public virtual void PlayRandomSound()
         {
             
+        }
+
+        private BlockedPath blockedPath;
+
+        public virtual void SetPathBlock(BlockedPath pathBlock)
+        {
+            blockedPath = pathBlock;
+        }
+
+        public BlockedPath GetPathBlock()
+        {
+            return blockedPath;
         }
     }
 
