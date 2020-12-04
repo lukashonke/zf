@@ -487,7 +487,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (entity != null && entity is Character character)
                 {
-                    if (!character.isAlive && (!onlyUncarriedBodies || (character.carriedBy == null && character.drawnById == null)) && (blockedPath == null || character.blockedPathLinkedWithEntityId == 0 || character.blockedPathLinkedWithEntityId == blockedPath.GetEntityId()))
+                    if (!character.isAlive && (character.carriedBy == null && character.drawnById == null) && (blockedPath == null || character.blockedPathLinkedWithEntityId == 0 || character.blockedPathLinkedWithEntityId == blockedPath.GetEntityId()))
                     {
                         var charCellPos = StructuresTilemap.WorldToCell(character.GetPosition());
 
@@ -502,56 +502,33 @@ namespace Assets._ProjectGama.Scripts.Mono
             return dead;
         }
 
-        private void RecalculatePathBlock(BlockedPath pathBlock)
+        private void RecalculatePathBlock(BlockedPath existingPathblock, Character character)
         {
-            var cellPos = StructuresTilemap.WorldToCell(pathBlock.transform.position);
+            if (existingPathblock == null)
+            {
+                return;
+            }
+
+            var cellPos = StructuresTilemap.WorldToCell(existingPathblock.transform.position);
             var tileCenterPos = StructuresTilemap.CellToWorld(cellPos);
 
             Collider2D[] objectsAtTile = Utils.GetObjectsAtSquare(tileCenterPos, 1f, 1f);
 
-            var existingPathblock = GetPathBlockFromObjects(objectsAtTile);
             var deadBodies = CountDeadBodies(cellPos, objectsAtTile, true, existingPathblock);
-
-            foreach (Character deadBody in deadBodies)
-            {
-                if (deadBody.blockedPathLinkedWithEntityId > 0 && existingPathblock == null)
-                {
-
-                }
-            }
-
-
-            //TODO novej princip - vem PathBlock by ID of charactera a ten refreshni
 
             if (deadBodies.Any())
             {
-                if (existingPathblock == null)
+                if (deadBodies.Contains(character))
                 {
-                    var go = CreateObject(blockedPathPrefab, new Vector3(tileCenterPos.x + .5f, tileCenterPos.y + .5f), Quaternion.identity, true);
-                    var blockedPath = ((BlockedPath)go.GetEntity());
-                    blockedPath.SetCorpses(deadBodies);
-                    blockedPathsByPosition.Add(cellPos, (BlockedPath)go.GetEntity()); // TODO vyjimka pada tady, uz existuje
 
-                    existingPathblock = blockedPath;
+                }
 
-                    //TODO solve somehow
-                    /*foreach (var body in deadBodies)
-                    {
-                        blockedPathsByEntity.Add(body, blockedPath);
-                    }*/
-                }
-                else
-                {
-                    existingPathblock.SetCorpses(deadBodies);
-                }
+                existingPathblock.SetCorpses(deadBodies);
             }
             else
             {
-                if (existingPathblock != null)
-                {
-                    existingPathblock.DeleteMe();
-                    blockedPathsByPosition.Remove(cellPos);
-                }
+                existingPathblock.DeleteMe();
+                blockedPathsByPosition.Remove(cellPos);
             }
         }
 
@@ -561,66 +538,73 @@ namespace Assets._ProjectGama.Scripts.Mono
         /// BlockedPath also applies penalty to Pathfinding nodes visible only to smart entities (workers, soldiers), so they can avoid positions with BlockedPath. 
         /// </summary>
         /// <param name="position"></param>
-        public void RecalculateBlockedPathAtPosition(Vector3 position, Character character)
+        public void RecalculateBlockedPathAtPosition(Vector3 position, Character character, bool isRemoved)
         {
-            if (character.blockedPathLinkedWithEntityId > 0)
+            if (isRemoved)
             {
-                RecalculatePathBlock(GetEntityById(character.blockedPathLinkedWithEntityId) as BlockedPath);
-            }
-
-            var cellPos = StructuresTilemap.WorldToCell(position);
-            var tileCenterPos = StructuresTilemap.CellToWorld(cellPos);
-
-            Collider2D[] objectsAtTile = Utils.GetObjectsAtSquare(tileCenterPos, 1f, 1f);
-
-            var existingPathblock = GetPathBlockFromObjects(objectsAtTile);
-            var deadBodies = CountDeadBodies(cellPos, objectsAtTile, true, existingPathblock);
-
-            foreach (Character deadBody in deadBodies)
-            {
-                if (deadBody.blockedPathLinkedWithEntityId > 0 && existingPathblock == null)
+                if (character.blockedPathLinkedWithEntityId > 0)
                 {
-
+                    RecalculatePathBlock(GetEntityById(character.blockedPathLinkedWithEntityId) as BlockedPath, character);
+                    character.blockedPathLinkedWithEntityId = 0;
                 }
-            }
 
-
-            //TODO novej princip - vem PathBlock by ID of charactera a ten refreshni
-
-            if (deadBodies.Any())
-            {
-                if (existingPathblock == null)
-                {
-                    var go = CreateObject(blockedPathPrefab, new Vector3(tileCenterPos.x + .5f, tileCenterPos.y + .5f), Quaternion.identity, true);
-                    var blockedPath = ((BlockedPath) go.GetEntity());
-                    blockedPath.SetCorpses(deadBodies);
-                    blockedPathsByPosition.Add(cellPos, (BlockedPath) go.GetEntity()); // TODO vyjimka pada tady, uz existuje
-
-                    existingPathblock = blockedPath;
-
-                    //TODO solve somehow
-                    /*foreach (var body in deadBodies)
-                    {
-                        blockedPathsByEntity.Add(body, blockedPath);
-                    }*/
-                }
-                else
-                {
-                    existingPathblock.SetCorpses(deadBodies);
-                }
+                return;
             }
             else
             {
-                if (existingPathblock != null)
-                {
-                    existingPathblock.DeleteMe();
-                    blockedPathsByPosition.Remove(cellPos);
-                }
-            }
+                var cellPos = StructuresTilemap.WorldToCell(position);
+                var tileCenterPos = StructuresTilemap.CellToWorld(cellPos);
 
-            if(existingPathblock != null)
-                Debug.DrawLine(position, existingPathblock.transform.position, Color.green, 60f);
-            else Debug.DrawLine(position, position + new Vector3(0, 5, 0), Color.red, 60f);
+                Collider2D[] objectsAtTile = Utils.GetObjectsAtSquare(tileCenterPos, 1f, 1f);
+
+                if (character.blockedPathLinkedWithEntityId > 0)
+                {
+
+                }
+                
+                var existingPathblock = GetPathBlockFromObjects(objectsAtTile);
+                var deadBodies = CountDeadBodies(cellPos, objectsAtTile, true, existingPathblock);
+
+                if (deadBodies.Contains(character))
+                {
+
+                }
+
+                if (deadBodies.Any())
+                {
+                    if (existingPathblock == null)
+                    {
+                        var go = CreateObject(blockedPathPrefab, new Vector3(tileCenterPos.x + .5f, tileCenterPos.y + .5f), Quaternion.identity, true);
+                        var blockedPath = ((BlockedPath) go.GetEntity());
+
+                        blockedPath.SetCorpses(deadBodies);
+                        blockedPathsByPosition.Add(cellPos, (BlockedPath) go.GetEntity()); // TODO vyjimka pada tady, uz existuje
+
+                        existingPathblock = blockedPath;
+
+                        //TODO solve somehow
+                        /*foreach (var body in deadBodies)
+                        {
+                            blockedPathsByEntity.Add(body, blockedPath);
+                        }*/
+                    }
+                    else
+                    {
+                        existingPathblock.SetCorpses(deadBodies);
+                    }
+                }
+                else
+                {
+                    if (existingPathblock != null)
+                    {
+                        existingPathblock.DeleteMe();
+                        blockedPathsByPosition.Remove(cellPos);
+                    }
+                }
+                if(existingPathblock != null)
+                    Debug.DrawLine(position, existingPathblock.transform.position, Color.green, 60f);
+                else Debug.DrawLine(position, position + new Vector3(0, 5, 0), Color.red, 60f);
+            }
         }
 
         public void RemoveAllBlockedPaths()

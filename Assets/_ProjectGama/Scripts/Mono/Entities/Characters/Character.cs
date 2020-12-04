@@ -1352,7 +1352,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             gridNode.AddDeadBody(GetSavedEntityId());*/
 
             //Gamesystem.Instance.RegisterDeadBody(gridNode, node.position, prevCount, gridNode.deadBodyCount, true);
-            Gamesystem.Instance.RecalculateBlockedPathAtPosition(transform.position, this);
+            Gamesystem.Instance.RecalculateBlockedPathAtPosition(GetPosition(), this, false);
         }
 
         /// <summary>
@@ -1370,7 +1370,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             gridNode.RemoveDeadBody(GetSavedEntityId());*/
 
             //Gamesystem.Instance.RegisterDeadBody(gridNode, node.position, prevCount, gridNode.deadBodyCount, false);
-            Gamesystem.Instance.RecalculateBlockedPathAtPosition(transform.position, this);
+            Gamesystem.Instance.RecalculateBlockedPathAtPosition(GetPosition(), this, true);
         }
 
         public override Seeker GetSeeker()

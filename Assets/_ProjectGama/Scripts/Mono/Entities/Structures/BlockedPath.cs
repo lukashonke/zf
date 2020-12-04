@@ -36,6 +36,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             base.Start();
         }
 
+        public List<Character> corpses = new List<Character>();
+
         /// <summary>
         /// set list of corpses associated with this BlockedPath entity
         /// </summary>
