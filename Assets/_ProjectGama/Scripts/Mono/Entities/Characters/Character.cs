@@ -163,7 +163,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public Dictionary<Type, Upgrade> upgrades = new Dictionary<Type, Upgrade>();
 
         [JsonProperty][FoldoutGroup("Movement")][PropertyTooltip("BlockedPath is a special object spawned in positions with multiple dead bodies. This is the entityId of the BlockedPath object which contains this dead body. Can be 0.")] 
-        public long blockedPathLinkedWithEntityId;
+        public long linkedPathBlockId;
 
         [JsonProperty][FoldoutGroup("Movement")][PropertyTooltip("If true, entity cannot rotate on its own")] 
         public bool stopAutoRotation;
@@ -1352,7 +1352,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             gridNode.AddDeadBody(GetSavedEntityId());*/
 
             //Gamesystem.Instance.RegisterDeadBody(gridNode, node.position, prevCount, gridNode.deadBodyCount, true);
-            Gamesystem.Instance.RecalculateBlockedPathAtPosition(GetPosition(), this, false);
+            Gamesystem.Instance.RecalculateBlockedPathAtPosition(GetPosition(), this, true);
         }
 
         /// <summary>
@@ -1370,7 +1370,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             gridNode.RemoveDeadBody(GetSavedEntityId());*/
 
             //Gamesystem.Instance.RegisterDeadBody(gridNode, node.position, prevCount, gridNode.deadBodyCount, false);
-            Gamesystem.Instance.RecalculateBlockedPathAtPosition(GetPosition(), this, true);
+            Gamesystem.Instance.RecalculateBlockedPathAtPosition(GetPosition(), this, false);
         }
 
         public override Seeker GetSeeker()
@@ -1677,16 +1677,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             
         }
 
-        private BlockedPath blockedPath;
-
-        public virtual void SetPathBlock(BlockedPath pathBlock)
+        public override void DeleteMe()
         {
-            blockedPath = pathBlock;
-        }
+            base.DeleteMe();
 
-        public BlockedPath GetPathBlock()
-        {
-            return blockedPath;
+            if (linkedPathBlockId > 0)
+            {
+                Gamesystem.Instance.RecalculateBlockedPathAtPosition(this.GetPosition(), this, false);
+            }
         }
     }
 

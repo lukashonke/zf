@@ -1,10 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
 using Sirenix.OdinInspector;
+using Sirenix.Utilities;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
@@ -31,25 +34,95 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         [FoldoutGroup("Blocked Path")]
         public List<Entity> affectedList;
 
+        public override void Awake()
+        {
+            base.Awake();
+
+            cellPos = Gamesystem.Instance.StructuresTilemap.WorldToCell(this.transform.position);
+            tileCenterPos = Gamesystem.Instance.StructuresTilemap.CellToWorld(cellPos);
+
+            Gamesystem.Instance.CreatePathBlock(this);
+        }
+
         public override void Start()
         {
             base.Start();
         }
 
-        public List<Character> corpses = new List<Character>();
+        public HashSet<Character> corpses = new HashSet<Character>();
+
+        public Vector3Int cellPos;
+        public Vector3 tileCenterPos;
+
+        public void RegisterCharacterInPathblock(Character character, out bool canBeDeleted)
+        {
+            corpses.Add(character);
+
+            character.linkedPathBlockId = this.GetEntityId();
+
+            UpdateBlockedPath(out canBeDeleted);
+
+            if (canBeDeleted)
+            {
+
+            }
+        }
+
+        public void UnregisterCharacterInPathblock(Character character, out bool canBeDeleted)
+        {
+            corpses.Remove(character);
+
+            character.linkedPathBlockId = 0;
+
+            UpdateBlockedPath(out canBeDeleted);
+        }
+
+        public void UpdateBlockedPath(out bool canBeDeleted)
+        {
+            Collider2D[] objectsAtTile = Utils.GetObjectsAtSquare(tileCenterPos, 1f, 1f);
+
+            var newDeadBodies = CountDeadBodies(objectsAtTile);
+
+            if (newDeadBodies.Any())
+            {
+                bool removeAny = false;
+                foreach (Character corpse in corpses)
+                {
+                    if (!newDeadBodies.Contains(corpse))
+                    {
+                        corpse.linkedPathBlockId = 0;
+                        removeAny = true;
+                    }
+                }
+
+                if (removeAny) corpses = corpses.Where(c => c.linkedPathBlockId == GetEntityId()).ToHashSet();
+
+                foreach (var newDeadBody in newDeadBodies)
+                {
+                    if (!corpses.Contains(newDeadBody))
+                    {
+                        newDeadBody.linkedPathBlockId = GetEntityId();
+                        corpses.Add(newDeadBody);
+                    }
+                }
+
+                corpsesCount = corpses.Count;
+
+                canBeDeleted = corpsesCount == 0;
+            }
+            else
+            {
+                canBeDeleted = true;
+            }
+
+            UpdateVisual();
+        }
 
         /// <summary>
         /// set list of corpses associated with this BlockedPath entity
         /// </summary>
-        public void SetCorpses(List<Character> corpses)
+        public void UpdateVisual()
         {
-            corpsesCount = corpses.Count;
-
-            foreach (var character in corpses)
-            {
-                character.blockedPathLinkedWithEntityId = this.GetEntityId();
-            }
-
             var sr = this.GetComponent<SpriteRenderer>();
             UpdatePathfindingGraph(GetPathfindingBounds(), false);
 
@@ -69,6 +142,50 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     sr.color = new Color(1, 0, 0, corpsesCount / (float)corpsesCountBeforeUnwalkable);
                 }
             }
+        }
+
+        public override void DeleteMe()
+        {
+            foreach (Character character in corpses)
+            {
+                if (character != null)
+                {
+                    character.linkedPathBlockId = 0;
+                }
+            }
+
+            Gamesystem.Instance.RemovePathBlock(this);
+
+            base.DeleteMe();
+        }
+
+        /// <summary>
+        /// counts dead bodies from a list of colliders
+        /// </summary>
+        /// <param name="objects">list of objects to count dead bodies from</param>
+        /// <returns></returns>
+        private HashSet<Character> CountDeadBodies(Collider2D[] objects)
+        {
+            HashSet<Character> dead = new HashSet<Character>();
+            foreach (var o in objects)
+            {
+                var entity = o.gameObject.GetEntity();
+
+                if (entity != null && entity is Character character)
+                {
+                    if (!character.isAlive && (character.carriedBy == null && character.drawnById == null)/* && (character.linkedPathBlockId == 0 || character.linkedPathBlockId == GetEntityId())*/)
+                    {
+                        var charCellPos = Gamesystem.Instance.StructuresTilemap.WorldToCell(character.GetPosition());
+
+                        if (charCellPos == cellPos)
+                        {
+                            dead.Add(character);
+                        }
+                    }
+                }
+            }
+
+            return dead;
         }
 
         public override List<Entity> GetAffectedList()
