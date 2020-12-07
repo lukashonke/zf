@@ -16,6 +16,7 @@ using Assets._ProjectGama.Scripts.Data.Upgrades.Workers;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat;
+using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
 using Assets._ProjectGama.Scripts.Mono.Entities.Item;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
@@ -54,7 +55,25 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// <summary>
         /// works in a workshop
         /// </summary>
-        WorkshopWorker
+        WorkshopWorker,
+
+        /// <summary>
+        /// mines a rock
+        /// </summary>
+        Miner
+    }
+
+    public enum MinerPolicy
+    {
+        MineAll,
+        MineStone,
+        MineSulfur
+    }
+
+    public enum WorkshopWorkerPolicy
+    {
+        CraftArrow,
+        CraftStoneAmmo
     }
 
     public enum WoodcuttingPolicy // TODO UI switch for this
@@ -137,6 +156,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public WoodcuttingPolicy woodcuttingPolicy = WoodcuttingPolicy.CarryToClosestStorageBox;
         [JsonProperty][FoldoutGroup("Worker")][PropertyTooltip("Policy for resource / zombie carriers.")]
         public CarrierPolicy carrierPolicy = CarrierPolicy.CarryAll;
+        [JsonProperty] [FoldoutGroup("Worker")] [PropertyTooltip("Policy for workshop workers.")]
+        public WorkshopWorkerPolicy workshopWorkerPolicy = WorkshopWorkerPolicy.CraftArrow;
+        [JsonProperty] [FoldoutGroup("Worker")] [PropertyTooltip("Policy for miners.")]
+        public MinerPolicy minerPolicy = MinerPolicy.MineAll;
 
         [JsonProperty][FoldoutGroup("Worker")][PropertyTooltip("Additional data used for AI Activity Orchestrator.")]
         public OrchestratorData orchestratorData = new OrchestratorData();
@@ -791,6 +814,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return true;
         }
 
+        private bool ForceMineRock(Rock rock)
+        {
+            UnpauseActivities();
+
+            SetMainWorkActivity(new MineRockActivity(this, rock));
+
+            if (focus == WorkerFocus.None)
+            {
+                focus = WorkerFocus.Miner;
+
+                Message("I will be mining.", 1f, .5f);
+            }
+
+            return true;
+        }
+
         private bool ForceCarryFromStorageBox(StorageBox box)
         {
             UnpauseActivities();
@@ -872,6 +911,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     if (ForceChopDownTree(tree))
                     {
                         Message("I'll chop it down.");
+                        return true;
+                    }
+                }
+                else if (collider.GetEntity() is Rock rock)
+                {
+                    if (ForceMineRock(rock))
+                    {
+                        Message("I'll mine it.");
                         return true;
                     }
                 }
@@ -966,7 +1013,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         case WorkerFocus.TransportResources:
                             return "Policy";
                         case WorkerFocus.Woodcutter:
-                            break;
+                            return "Policy";
+                        case WorkerFocus.Miner:
+                            return "Policy";
+                        case WorkerFocus.WorkshopWorker:
+                            return "Policy";
                     }
                     return null;
                 }
@@ -999,6 +1050,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             name = "Woodcutter",
                             value = WorkerFocus.Woodcutter,
                             selected = this.focus == WorkerFocus.Woodcutter
+                        },
+                        new DropdownItem
+                        {
+                            name = "Miner",
+                            value = WorkerFocus.Miner,
+                            selected = this.focus == WorkerFocus.Miner
                         },
                         new DropdownItem
                         {
@@ -1046,6 +1103,44 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             };
                         case WorkerFocus.Woodcutter:
                             break;
+                        case WorkerFocus.WorkshopWorker:
+                            return new[]
+                            {
+                                new DropdownItem
+                                {
+                                    name = "Craft arrows",
+                                    value = WorkshopWorkerPolicy.CraftArrow,
+                                    selected = this.workshopWorkerPolicy == WorkshopWorkerPolicy.CraftArrow
+                                },
+                                new DropdownItem
+                                {
+                                    name = "Craft stone ammo",
+                                    value = WorkshopWorkerPolicy.CraftStoneAmmo,
+                                    selected = this.workshopWorkerPolicy == WorkshopWorkerPolicy.CraftStoneAmmo
+                                },
+                            };
+                        case WorkerFocus.Miner:
+                            return new[]
+                            {
+                                new DropdownItem
+                                {
+                                    name = "Mine all",
+                                    value = MinerPolicy.MineAll,
+                                    selected = this.minerPolicy == MinerPolicy.MineAll
+                                },
+                                new DropdownItem
+                                {
+                                    name = "Mine stone",
+                                    value = MinerPolicy.MineStone,
+                                    selected = this.minerPolicy == MinerPolicy.MineStone
+                                },
+                                new DropdownItem
+                                {
+                                    name = "Mine sulfur",
+                                    value = MinerPolicy.MineSulfur,
+                                    selected = this.minerPolicy == MinerPolicy.MineSulfur
+                                },
+                            };
                     }
 
                     return null;
@@ -1077,6 +1172,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         case WorkerFocus.Woodcutter:
                             break;
                         case WorkerFocus.WorkshopWorker:
+                            workshopWorkerPolicy = (WorkshopWorkerPolicy)item.value;
+                            break;
+                        case WorkerFocus.Miner:
+                            minerPolicy = (MinerPolicy)item.value;
                             break;
                     }
                     break;
@@ -1115,6 +1214,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public void PlayDropSound()
         {
             PlaySound(onDropSound);
+        }
+
+        public GameResource GetWorkshopCraftedResource()
+        {
+            switch (workshopWorkerPolicy)
+            {
+                case WorkshopWorkerPolicy.CraftArrow:
+                    return GameResource.Arrow;
+                case WorkshopWorkerPolicy.CraftStoneAmmo:
+                    return GameResource.StoneBullet;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
         }
 
         protected override IEnumerator OnHoverSelectedTick()

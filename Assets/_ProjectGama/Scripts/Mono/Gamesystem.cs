@@ -7,6 +7,7 @@ using Assets._ProjectGama.Scripts.Data.Ai.Orchestrator;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Item;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Movement.ZP;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
@@ -66,6 +67,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required] [FoldoutGroup("Icons")]public Sprite resourceMoneyIcon;
         [Required] [FoldoutGroup("Icons")]public Sprite resourceWoodIcon;
         [Required] [FoldoutGroup("Icons")]public Sprite resourceStoneIcon;
+        [Required] [FoldoutGroup("Icons")] public Sprite resourceSulfurIcon;
         [Required] [FoldoutGroup("Icons")]public Sprite resourceArrowsIcon;
         [Required] [FoldoutGroup("Icons")]public Sprite resourceAmmoIcon;
         [Required] [FoldoutGroup("Icons")]public Sprite resourceShotgunAmmoIcon;
@@ -87,6 +89,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("Prefabs Structures")]public GameObject thinWoodenWall;
         [FoldoutGroup("Prefabs Structures")]public GameObject woodenDoor;
         [FoldoutGroup("Prefabs Structures")]public GameObject treePrefab;
+        [FoldoutGroup("Prefabs Structures")] public GameObject stoneRockPrefab;
+        [FoldoutGroup("Prefabs Structures")] public GameObject sulfurRockPrefab;
         [FoldoutGroup("Prefabs Structures")]public GameObject lampPrefab;
         [FoldoutGroup("Prefabs Structures")]public GameObject ammoBox;
         [FoldoutGroup("Prefabs Structures")]public GameObject storageBox;
@@ -126,7 +130,10 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required] [FoldoutGroup("Prefabs Characters")]public GameObject shootingTargetPrefab;
 
         [Required] [FoldoutGroup("Prefabs ResourceObjects")]public GameObject woodResource;
+        [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject stoneResource;
+        [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject sulfurResource;
         [Required] [FoldoutGroup("Prefabs ResourceObjects")]public GameObject arrowResource;
+        [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject stoneBulletResource;
 
         [Required] [FoldoutGroup("Prefabs Rooms")]public GameObject baracksRoomPrefab;
         [Required] [FoldoutGroup("Prefabs Rooms")]public GameObject zombieStorageRoomPrefab;
@@ -254,7 +261,10 @@ namespace Assets._ProjectGama.Scripts.Mono
                 zombieBaitPrefab, possessedPrefab, woodenDoor, treePrefab, lampPrefab, rotateChainTrap,
                 shootingTargetPrefab, ammoBox, infectedPrefab, infectedRunnerPrefab, infectedArmoredPrefab, storageBox, largeStorageBox, largeWoodStorageBox, largeCorpseStorageBox,
                 woodResource, cctv, blockedPathPrefab, spreadArrowTrap, mudTrap, wallSpikesTrap, pushTrap,
-                workshopBench, arrowResource, thinWoodenWall
+                workshopBench, arrowResource, thinWoodenWall,
+                stoneRockPrefab, sulfurRockPrefab,
+
+                stoneResource, stoneBulletResource, sulfurResource
             };
 
             prefabsById = new Dictionary<int, GameObject>();
@@ -537,7 +547,18 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 if (character.linkedPathBlockId > 0)
                 {
-                    throw new Exception("registering character with path block but he has that already");
+                    if (existingPathBlockAtPosition != null && existingPathBlockAtPosition.GetEntityId() != character.linkedPathBlockId)
+                    {
+                        var differentPathBlockLinkedOnCharacter = GetEntityById(character.linkedPathBlockId) as BlockedPath;
+                        if (differentPathBlockLinkedOnCharacter != null)
+                        {
+                            differentPathBlockLinkedOnCharacter.UnregisterCharacterInPathblock(character, out var differentPathBlockCanBeDeleted);
+                            if (differentPathBlockCanBeDeleted)
+                            {
+                                differentPathBlockLinkedOnCharacter.DeleteMe();
+                            }
+                        }
+                    }
                 }
 
                 if (existingPathBlockAtPosition == null)

@@ -34,6 +34,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
         private HashSet<Entity> queuedJobsForEntities = new HashSet<Entity>();
 
         private WoodcutterOrchestrator woodcutterOrchestrator;
+        private MinerOrchestrator minerOrchestrator;
         private CarrierOrchestrator carrierOrchestrator;
         private WorkshopWorkerOrchestrator workshopOrchestrator;
 
@@ -41,6 +42,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
         public ActivityOrchestrator()
         {
             this.woodcutterOrchestrator = new WoodcutterOrchestrator();
+            this.minerOrchestrator = new MinerOrchestrator();
             this.carrierOrchestrator = new CarrierOrchestrator();
             this.workshopOrchestrator = new WorkshopWorkerOrchestrator();
         }
@@ -90,6 +92,19 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                         else
                         {
                             EnqueueCoroutine(worker, worker, woodcutterOrchestrator.FindClosestBoxToCarryResourcesTo(worker));
+                            continue;
+                        }
+                    }
+                    case WorkerFocus.Miner:
+                    {
+                        if (worker.carrying.Count == 0)
+                        {
+                            EnqueueCoroutine(worker, worker, minerOrchestrator.FindRock(worker));
+                            continue;
+                        }
+                        else
+                        {
+                            EnqueueCoroutine(worker, worker, minerOrchestrator.FindClosestBoxToCarryResourcesTo(worker));
                             continue;
                         }
                     }
@@ -162,6 +177,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                         if (worker.workshopBench != null && worker.workshopBench.CanFunction())
                         {
                             worker.workshopBench.assignedWorker = worker;
+                            worker.workshopBench.SetCurrentlyCraftedResource(worker.GetWorkshopCraftedResource());
 
                             EnqueueCoroutine(worker, worker, workshopOrchestrator.WorkerWorkshopCoroutine(worker));
                         }

@@ -69,6 +69,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [HideInInspector][Tooltip("If melee attack status bar is shown.")] 
         public bool meleeBarShown = false;
 
+        [JsonProperty] [Tooltip("TODO")]
+        public float delayToResurrectZombie = 5f;
+
         public override void Awake()
         {
             base.Awake();
@@ -294,6 +297,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
+        public override void OnDie(Entity killer)
+        {
+            base.OnDie(killer);
+
+            Invoke("ResurrectSoldierAsZombie", delayToResurrectZombie);
+        }
+
+        public void ResurrectSoldierAsZombie()
+        {
+            if (!isAlive && carriedBy == null)
+            {
+                Gamesystem.CreateObject(Gamesystem.Instance.infectedPrefab, GetPosition(), transform.rotation, true);
+
+                DeleteMe();
+            }
+        }
+
         public override bool IsClaimingPath()
         {
             return true;
@@ -404,6 +424,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override bool CanRegisterDeadBodyForBlockedPath()
         {
             return true;
+        }
+
+        public override bool CanWork()
+        {
+            return attackTarget == null && mentalStatus == SoldierMentalStatus.None && !isRooted;
         }
     }
 }

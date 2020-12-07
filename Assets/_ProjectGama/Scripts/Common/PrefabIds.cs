@@ -47,6 +47,12 @@
         WorkshopBench = 30,
         ArrowResource = 31,
 
-        ThinWall = 32
+        ThinWall = 32,
+
+        StoneRock = 33,
+        SulfurRock = 34,
+
+        SulfurResource = 35,
+        StoneBulletResource = 36
     }
 }

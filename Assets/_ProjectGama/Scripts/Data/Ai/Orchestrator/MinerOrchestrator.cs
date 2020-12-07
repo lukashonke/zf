@@ -1,0 +1,95 @@
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using Assets._ProjectGama.Scripts.Data.Ai.Activities;
+using Assets._ProjectGama.Scripts.Mono;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Util;
+using Pathfinding;
+using UnityEngine;
+using Tree = Assets._ProjectGama.Scripts.Mono.Entities.Environment.Tree;
+
+namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
+{
+    /// <summary>
+    /// methods for worker of role Woodcutter
+    /// </summary>
+    public class MinerOrchestrator
+    {
+        public IEnumerator FindRock(Worker worker)
+        {
+            if (Gamesystem.Instance.GameobjectHolder.genericObjects.TryGetValue(typeof(Rock), out var rocks))
+            {
+                var position = worker.GetPosition();
+
+                var potentialTargets = rocks.Where(t => t.IsKnownToPlayer()).Select(ab => new {s = ab, pos = ab.GetPosition()}).ToList();
+
+                var mp = MultiTargetPath.Construct(position, potentialTargets.Select(pt => pt.pos).ToArray(), null,
+                    null);
+                mp.pathsForAll = true;
+
+                Utils.CopySeekerSettingsToPath(worker, mp);
+
+                AstarPath.StartPath(mp);
+                yield return mp.WaitForPath();
+
+                var closestPathIndex = mp.chosenTarget;
+
+                if (closestPathIndex > -1)
+                {
+                    var rock = (Rock) potentialTargets[closestPathIndex].s;
+
+                    worker.SetMainWorkActivity(new MineRockActivity(worker, rock));
+                }
+            }
+        }
+
+        public IEnumerator FindClosestBoxToCarryResourcesTo(Worker worker)
+        {
+            List<StorageBox> allBoxes = new List<StorageBox>();
+
+            if (Gamesystem.Instance.GameobjectHolder.structures.TryGetValue(typeof(StorageBox), out var smallBoxes))
+            {
+                allBoxes.AddRange(smallBoxes.Cast<StorageBox>());
+            }
+
+            if (Gamesystem.Instance.GameobjectHolder.structures.TryGetValue(typeof(LargeStorageBox),
+                out var largeBoxes))
+            {
+                allBoxes.AddRange(largeBoxes.Cast<StorageBox>());
+            }
+
+            var position = worker.GetPosition();
+
+            var freeBoxes = allBoxes.OfType<StorageBox>().Where(b => b.IsFree() && b.isAlive).ToList();
+
+            var potentialTargets = freeBoxes.Select(ab => new {s = ab, pos = ab.GetPosition()}).ToList();
+
+            var mp = MultiTargetPath.Construct(position, potentialTargets.Select(pt => pt.pos).ToArray(), null, null);
+            mp.pathsForAll = true;
+
+            Utils.CopySeekerSettingsToPath(worker, mp);
+
+            //mp.pathsForAll = true;
+            AstarPath.StartPath(mp);
+            yield return worker.StartCoroutine(mp.WaitForPath());
+
+            var closestPathIndex = mp.chosenTarget;
+
+            if (closestPathIndex > -1)
+            {
+                var dropBox = (StorageBox) potentialTargets[closestPathIndex].s;
+                worker.SetMainWorkActivity(new CarryResourceToStorageActivity(dropBox));
+            }
+            else
+            {
+                Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(),
+                    "Cannot find any free storage box!", 1f);
+                worker.orchestratorData.nextOrchestrationTime = Time.time + 1f;
+            }
+        }
+    }
+}

@@ -534,12 +534,33 @@ namespace Assets._ProjectGama.Scripts.Util
                     return Gamesystem.Instance.resourceWoodIcon;
                 case GameResource.Stone:
                     return Gamesystem.Instance.resourceStoneIcon;
+                case GameResource.Sulfur:
+                    return Gamesystem.Instance.resourceSulfurIcon;
                 case GameResource.Arrow:
                     return Gamesystem.Instance.resourceArrowsIcon;
                 case GameResource.StoneBullet:
                     return Gamesystem.Instance.resourceAmmoIcon;
                 case GameResource.AdvancedBullet:
                     return Gamesystem.Instance.resourceAmmoIcon;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(resource), resource, null);
+            }
+        }
+
+        public static GameObject GetResourceGameobject(this GameResource resource)
+        {
+            switch (resource)
+            {
+                case GameResource.Wood:
+                    return Gamesystem.Instance.woodResource;
+                case GameResource.Stone:
+                    return Gamesystem.Instance.stoneResource;
+                case GameResource.Sulfur:
+                    return Gamesystem.Instance.sulfurResource;
+                case GameResource.Arrow:
+                    return Gamesystem.Instance.arrowResource;
+                case GameResource.StoneBullet:
+                    return Gamesystem.Instance.stoneResource;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(resource), resource, null);
             }
@@ -558,6 +579,8 @@ namespace Assets._ProjectGama.Scripts.Util
                     return "Wood";
                 case GameResource.Stone:
                     return "Stone";
+                case GameResource.Sulfur:
+                    return "Sulfur";
                 case GameResource.Arrow:
                     return "Arrows";
                 case GameResource.StoneBullet:

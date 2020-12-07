@@ -106,7 +106,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
         public override bool CanUpdate(Character character)
         {
-            return character.attackTarget == null;
+            return character.CanWork();
         }
 
         private void FindTrap(Worker worker)
