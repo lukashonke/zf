@@ -18,10 +18,13 @@ using UnityEngine.Tilemaps;
 [JsonObject(MemberSerialization.OptIn)]
 public class RotateChainTrap : ReloadingTrap, ICanFire
 {
-    [FoldoutGroup("References")] [PropertyTooltip("Chain to slash enemies into pieces.")]
+    [FoldoutGroup("References")]
+    [PropertyTooltip("Chain to slash enemies into pieces.")]
     public ChainOfRotateTrap chain;
 
-    [JsonProperty] [FoldoutGroup("Trap")][PropertyTooltip("If true, this trap was activated and to use it again, it needs to be reloaded.")]
+    [JsonProperty]
+    [FoldoutGroup("Trap")]
+    [PropertyTooltip("If true, this trap was activated and to use it again, it needs to be reloaded.")]
     public bool fired = false;
 
 
@@ -36,7 +39,7 @@ public class RotateChainTrap : ReloadingTrap, ICanFire
 
     }
 
-    public void Awake()
+    public override void Awake()
     {
         base.Awake();
         this.Initialize();
@@ -48,7 +51,7 @@ public class RotateChainTrap : ReloadingTrap, ICanFire
     {
         var tilemaps = new Tilemap[]
         {
-            Gamesystem.Instance.StructuresTilemap, 
+            Gamesystem.Instance.StructuresTilemap,
             Gamesystem.Instance.TerrainTilemap,
             //Gamesystem.Instance.TrapsTilemap
         };
@@ -84,20 +87,62 @@ public class RotateChainTrap : ReloadingTrap, ICanFire
         return finalResult;
     }
 
-    public void Update()
+    public override void Update()
     {
         base.Update();
 
-        if(IsTriggered && isAlive)
+        if (IsTriggered && isAlive)
         {
-            if(CanFire(Vector3.zero))
+            if (CanFire(Vector3.zero))
             {
-                Fire(Vector3.zero);
+                StartCoroutine(RotateChainTrapHit());
             }
         }
     }
 
-    public void FixedUpdate()
+    private bool isRunning = false;
+    private float runningTime;
+    private float runningDuration = 5f;
+
+    public AnimationCurve curve;
+
+    private IEnumerator RotateChainTrapHit()
+    {
+        isRunning = true;
+        runningTime = 0;
+
+        var hinge = GetComponent<HingeJoint2D>();
+        var motor = hinge.motor;
+        motor.motorSpeed = 1000;
+        hinge.useMotor = true;
+        float currentSpeed = 0f;
+
+        while(runningTime < runningDuration)
+        {
+            currentSpeed = curve.Evaluate(runningTime);
+            runningTime += 0.2f;
+            yield return new WaitForSeconds(0.2f);
+        }
+
+        hinge.useMotor = false;
+
+
+        //float speed;
+        //while (runningTime < runningDuration)
+        //{
+        //    speed = curve.Evaluate(runningTime);
+
+        //    runningTime += 0.2f;
+        //    //runningTime += Time.deltaTime;
+
+        //    yield return new WaitForSeconds(0.2f);
+        //    //yield return 0;
+        //}
+
+        isRunning = false;
+    }
+
+    public override void FixedUpdate()
     {
         base.FixedUpdate();
 
@@ -129,7 +174,7 @@ public class RotateChainTrap : ReloadingTrap, ICanFire
 
     public bool CanFire(Vector3 target)
     {
-        return isAlive && !fired;
+        return !isRunning && isAlive && !fired;
     }
 
     public bool CanFire(GameObject target)
@@ -168,6 +213,13 @@ public class RotateChainTrap : ReloadingTrap, ICanFire
         sb.AppendLine($"HP: {hp} / {maxHp}");
         sb.AppendLine($"Reloaded: {(fired ? "yes" : "no")}");
         return sb.ToString();
+    }
+
+    public override void OnTriggerEnter2D(Collider2D collider)
+    {
+        base.OnTriggerEnter2D(collider);
+
+        Debug.Log("past sepnula");
     }
 
     public void OnHandleTriggerCollision(Collider2D collider)
