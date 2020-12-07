@@ -66,6 +66,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
         }
 
+        public void SetCurrentlyCraftedResource(GameResource resource)
+        {
+            //TODO update sprite
+            craftedResource = resource;
+        }
+
         public bool CanFunction()
         {
             return true;

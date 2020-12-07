@@ -219,23 +219,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
             List<Resource> retValue = new List<Resource>();
 
-            switch (resource)
+            for (int i = 0; i < ammount; i++)
             {
-                case GameResource.Wood:
-                {
-                    for (int i = 0; i < ammount; i++)
-                    {
-                        var r = Instantiate(Gamesystem.Instance.woodResource, GetPosition(), Quaternion.identity);
+                var r = Instantiate(resource.GetResourceGameobject(), GetPosition(), Quaternion.identity);
 
-                        retValue.Add(r.GetEntity() as Resource);
-                    }
-
-                    break;
-                }
-                default:
-                {
-                    throw new NotImplementedException();
-                }
+                retValue.Add(r.GetEntity() as Resource);
             }
 
             RecalcTakenCapacity();

@@ -121,7 +121,16 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                                     preferredToRetrieve.Remove(kp.Key);
                                 }
 
-                                worker.PlayPickupSound(retrieved.First().GetResourceType());
+                                try
+                                {
+                                    worker.PlayPickupSound(retrieved.First().GetResourceType());
+                                }
+                                catch (Exception e)
+                                {
+                                    Console.WriteLine(e);
+                                    throw;
+                                }
+                                
 
                                 return 500;
                             }

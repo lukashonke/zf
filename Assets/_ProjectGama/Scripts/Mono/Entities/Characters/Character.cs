@@ -1686,6 +1686,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 Gamesystem.Instance.RecalculateBlockedPathAtPosition(this.GetPosition(), this, false);
             }
         }
+
+        public virtual bool CanWork()
+        {
+            return attackTarget == null && !isRooted;
+        }
     }
 
     public enum LineStyle

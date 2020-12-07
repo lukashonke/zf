@@ -50,7 +50,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
         public override bool CanUpdate(Character character)
         {
-            return character.attackTarget == null;
+            return character.CanWork();
         }
 
         public override bool CanTerminate(Character character)
@@ -77,7 +77,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             {
                 var targetPos = targetTree.GetPosition();
 
-                if (Utils.Dist2(workerPosition, targetTree.GetBoundsPosition(targetPos)) > 1f)
+                if (Utils.Dist2(workerPosition, targetTree.GetBoundsPosition(workerPosition)) > 1f)
                 {
                     character.SetMoveTarget(() => targetTree != null ? targetTree.GetBoundsPosition(worker.GetPosition()) : worker.GetPosition(), false, 1f);
                 }

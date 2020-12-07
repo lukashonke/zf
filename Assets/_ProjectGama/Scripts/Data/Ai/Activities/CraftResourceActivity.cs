@@ -61,7 +61,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
         public override bool CanUpdate(Character character)
         {
-            return character.attackTarget == null;
+            return character.CanWork();
         }
 
         public override bool CanTerminate(Character character)
@@ -106,7 +106,19 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
                     for (int i = 0; i < craftedResourceSettings.craftAmmount; i++)
                     {
-                        var item = Object.Instantiate(Gamesystem.Instance.arrowResource, bench.GetPosition(), Utils.RandomRotation()).GetEntity();
+                        Entity item;
+                        switch (resourceToCraft)
+                        {
+                            case GameResource.Arrow:
+                                item = Object.Instantiate(Gamesystem.Instance.arrowResource, bench.GetPosition(), Utils.RandomRotation()).GetEntity();
+                                break;
+                            case GameResource.StoneBullet:
+                                item = Object.Instantiate(Gamesystem.Instance.stoneBulletResource, bench.GetPosition(), Utils.RandomRotation()).GetEntity();
+                                break;
+                            default:
+                                throw new ArgumentOutOfRangeException();
+                        }
+
                         worker.Carry(item);
                     }
 

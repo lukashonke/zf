@@ -1391,6 +1391,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         }
 
+        public virtual bool IsKnownToPlayer()
+        {
+            return Gamesystem.Instance.FogOfWar.GetFogValue(GetPosition()) < 255;
+        }
+
         /// <summary>
         /// called when this entity is despawned and moved back to PoolManager
         /// </summary>

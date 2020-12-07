@@ -47,7 +47,7 @@ MonoBehaviour:
     costToCraft: []
     craftDuration: 0
   - resource: 2
-    initialAmount: 0
+    initialAmount: 10
     visibleInResourcesOverview: 1
     slotTaken: 100
     boughtAmountFirstButton: 10
@@ -85,6 +85,8 @@ MonoBehaviour:
     costToCraft:
     - resource: 2
       ammount: 1
+    - resource: 6
+      ammount: 1
     craftDuration: 10
   - resource: 5
     initialAmount: 0
@@ -98,3 +100,15 @@ MonoBehaviour:
     craftAmmount: 1
     costToCraft: []
     craftDuration: 10
+  - resource: 6
+    initialAmount: 10
+    visibleInResourcesOverview: 1
+    slotTaken: 100
+    boughtAmountFirstButton: 10
+    boughtAmountSecondButton: 100
+    canBeBoughtForMoney: 0
+    priceFor1WhenBoughtForMoney: 1
+    canBeCrafted: 0
+    craftAmmount: 1
+    costToCraft: []
+    craftDuration: 0

@@ -96,6 +96,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                 }
             }
 
+            //TODO kdyz jsou v benchi jiny suroviny, tak se musej odnest do hlavního skladiste
+
             if (resourcesToFetch.Any())
             {
                 // kdyz nema material, jde do storage pro material

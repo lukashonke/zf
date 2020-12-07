@@ -27,6 +27,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
 
         [JsonProperty] public int spriteIndex = 0;
 
+        [JsonProperty] public float sizeVariationMax = 0.1f;
+
+        [JsonProperty] public int droppedWood = 5;
+
+        public override void OnEnable()
+        {
+            base.OnEnable();
+
+            var random = UnityEngine.Random.Range(-sizeVariationMax, sizeVariationMax);
+            this.transform.localScale = new Vector3(1 + random, 1 + random, 1);
+        }
+
         public override void Awake()
         {
             base.Awake();
@@ -52,7 +64,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         public override List<Entity> DropOnKill()
         {
             List<Entity> res = new List<Entity>();
-            const int droppedWood = 5;
             for (int i = 0; i < droppedWood; i++)
             {
                 res.Add(Instantiate(Gamesystem.Instance.woodResource, this.GetPosition(), Quaternion.identity)

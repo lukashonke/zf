@@ -11,6 +11,8 @@
         // ammo
         Arrow,
         StoneBullet,
-        AdvancedBullet
+        AdvancedBullet,
+
+        Sulfur
     }
 }
