@@ -509,7 +509,7 @@ MonoBehaviour:
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
-  blockedPathLinkedWithEntityId: 0
+  linkedPathBlockId: 0
   stopAutoRotation: 0
   isRooted: 0
   rootedBy: {fileID: 0}
