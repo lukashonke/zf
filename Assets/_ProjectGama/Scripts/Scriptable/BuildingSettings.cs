@@ -251,7 +251,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
-                        
+
                         description = "Enables vision over area. Runs on batteries so electricity is not needed.",
                     },
                     new BuildMenuItem
@@ -456,7 +456,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         description = "Basic soldier wielding a 9mm handgun.",
-                        additionalDescription = new List<string>() { "wage is paid every day", "consumes pistol ammo per shooting", "wields a knife" }, 
+                        additionalDescription = new List<string>() { "wage is paid every day", "consumes pistol ammo per shooting", "wields a knife" },
                     },
                     new BuildMenuItem
                     {
@@ -472,7 +472,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         description = "TODO",
-                        additionalDescription = new List<string>() { "wage is paid every day", "wields a spear" }, 
+                        additionalDescription = new List<string>() { "wage is paid every day", "wields a spear" },
                     },
                     new BuildMenuItem
                     {
@@ -488,7 +488,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         description = "TODO",
-                        additionalDescription = new List<string>() { "wage is paid every day", "wields a sword" }, 
+                        additionalDescription = new List<string>() { "wage is paid every day", "wields a sword" },
                     },
                     new BuildMenuItem
                     {
@@ -504,7 +504,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         description = "Basic soldier wielding a blunderbuss.",
-                        additionalDescription = new List<string>() { "wage is paid every day", "consumes pistol ammo per shooting", "wields a knife" }, 
+                        additionalDescription = new List<string>() { "wage is paid every day", "consumes pistol ammo per shooting", "wields a knife" },
                     },
                     new BuildMenuItem
                     {
@@ -520,7 +520,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         description = "Basic soldier wielding a crossbow. Excellent at taking down single zombies silently.",
-                        additionalDescription = new List<string>() { "wage is paid every day", "consumes arrow per shooting", "wields a knife" }, 
+                        additionalDescription = new List<string>() { "wage is paid every day", "consumes arrow per shooting", "wields a knife" },
                     },
                     new BuildMenuItem
                     {
@@ -536,7 +536,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         description = "Basic soldier wielding a bow. Excellent at taking down single zombies silently.",
-                        additionalDescription = new List<string>() { "wage is paid every day", "consumes arrow per shooting", "wields a knife" }, 
+                        additionalDescription = new List<string>() { "wage is paid every day", "consumes arrow per shooting", "wields a knife" },
                     },
                     new BuildMenuItem
                     {
@@ -552,7 +552,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         description = "Basic soldier wielding a machine gun. Excellent at taking down groups of zombies from close distance.",
-                        additionalDescription = new List<string>() { "wage is paid every day", "consumes pistol ammo per shooting", "wields a knife" }, 
+                        additionalDescription = new List<string>() { "wage is paid every day", "consumes pistol ammo per shooting", "wields a knife" },
                     },
                     new BuildMenuItem
                     {
@@ -568,7 +568,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         description = "Basic soldier wielding a rifle. Excellent at taking down groups of zombies from medium to long distance.",
-                        additionalDescription = new List<string>() { "wage is paid every day", "consumes rifle ammo per shooting", "wields a knife" }, 
+                        additionalDescription = new List<string>() { "wage is paid every day", "consumes rifle ammo per shooting", "wields a knife" },
                     },
                     new BuildMenuItem
                     {
@@ -583,7 +583,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         description = "Basic worker that will do all that chores around the base, such as transporting resources, dead bodies, mining or crafting in workshop.",
-                        additionalDescription = new List<string>() { "can have different roles", "wields a knife" }, 
+                        additionalDescription = new List<string>() { "can have different roles", "wields a knife" },
                     },
                     new BuildMenuItem
                     {
@@ -598,7 +598,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         description = "Test this like shit",
-                        additionalDescription = new List<string>() { "wage is paid every day", "consumes pistol ammo per shooting", "wields a knife" }, 
+                        additionalDescription = new List<string>() { "wage is paid every day", "consumes pistol ammo per shooting", "wields a knife" },
                     },
                 }},
                 new BuildMenuCategory { label = "Admin", items = new List<BuildMenuItem>()

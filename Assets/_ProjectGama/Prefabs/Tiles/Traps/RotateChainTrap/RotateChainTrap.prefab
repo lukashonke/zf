@@ -13,8 +13,9 @@ GameObject:
   - component: {fileID: 1571513002595506518}
   - component: {fileID: 7511042734894833157}
   - component: {fileID: 3256759412834524170}
+  - component: {fileID: 2938039641442259883}
   m_Layer: 17
-  m_Name: Chain
+  m_Name: BaseChain
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -28,7 +29,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2379371343726807966}
   m_LocalRotation: {x: -0, y: -0, z: 1, w: -0.00002042181}
-  m_LocalPosition: {x: -0.010000229, y: 0.09899998, z: 0}
+  m_LocalPosition: {x: -0.017, y: 0.094, z: 0}
   m_LocalScale: {x: 0.6125892, y: 0.31213364, z: 1}
   m_Children: []
   m_Father: {fileID: 2463665281477452280}
@@ -103,7 +104,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 1}
-    oldSize: {x: 0.18095239, y: 1.402381}
+    oldSize: {x: 0.152, y: 1.178}
     newSize: {x: 0.18095239, y: 1.402381}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -151,6 +152,24 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 0
+--- !u!114 &2938039641442259883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2379371343726807966}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aa061b1bf3862f44be10245aaec39e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  handleDefaultPos: {x: 0, y: 0, z: 0}
+  handleDefaultRot: 0
+  parent: {fileID: 0}
+  rb: {fileID: 0}
+  handleJoint: {fileID: 0}
+  collider: {fileID: 0}
 --- !u!1 &4418666611467088374
 GameObject:
   m_ObjectHideFlags: 0
@@ -165,6 +184,7 @@ GameObject:
   - component: {fileID: 9136240962529030251}
   - component: {fileID: 4166378923374270250}
   - component: {fileID: 454491661133073839}
+  - component: {fileID: 6619880599960228233}
   m_Layer: 17
   m_Name: Chain (2)
   m_TagString: Untagged
@@ -180,7 +200,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4418666611467088374}
   m_LocalRotation: {x: -0, y: -0, z: 1, w: -0.00002042181}
-  m_LocalPosition: {x: -0.01, y: 1, z: 0}
+  m_LocalPosition: {x: -0.03, y: 0.846, z: 0}
   m_LocalScale: {x: 0.5567467, y: 0.3337558, z: 1}
   m_Children: []
   m_Father: {fileID: 2463665281477452280}
@@ -255,7 +275,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 1}
-    oldSize: {x: 0.18095239, y: 1.402381}
+    oldSize: {x: 0.152, y: 1.178}
     newSize: {x: 0.18095239, y: 1.402381}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -318,7 +338,7 @@ HingeJoint2D:
   m_BreakTorque: Infinity
   m_AutoConfigureConnectedAnchor: 1
   m_Anchor: {x: 0, y: 0}
-  m_ConnectedAnchor: {x: -0.000034177232, y: -1.393234}
+  m_ConnectedAnchor: {x: 0.0035644497, y: -1.1595306}
   m_UseMotor: 0
   m_Motor:
     m_MotorSpeed: 0
@@ -327,6 +347,24 @@ HingeJoint2D:
   m_AngleLimits:
     m_LowerAngle: 0
     m_UpperAngle: 45
+--- !u!114 &6619880599960228233
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4418666611467088374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aa061b1bf3862f44be10245aaec39e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  handleDefaultPos: {x: 0, y: 0, z: 0}
+  handleDefaultRot: 0
+  parent: {fileID: 0}
+  rb: {fileID: 0}
+  handleJoint: {fileID: 0}
+  collider: {fileID: 0}
 --- !u!1 &6482010053053118006
 GameObject:
   m_ObjectHideFlags: 0
@@ -492,113 +530,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
+    SerializedFormat: 0
+    SerializedBytes: 0301110000006d00610072006b0065006400430061007200720069006500640042007900490064002f000000000135000000530079007300740065006d002e004e0075006c006c00610062006c006500600031005b005b00530079007300740065006d002e0049006e007400360034002c0020006d00730063006f0072006c00690062005d005d002c0020006d00730063006f0072006c00690062002e0503010900000064007200610077006e00420079004900640030000000002e0503010e00000072006f0074006100740069006f006e005400610072006700650074002f01000000014a000000530079007300740065006d002e004e0075006c006c00610062006c006500600031005b005b0055006e0069007400790045006e00670069006e0065002e0056006500630074006f00720033002c00200055006e0069007400790045006e00670069006e0065002e0043006f00720065004d006f00640075006c0065005d005d002c0020006d00730063006f0072006c00690062002e05030112000000690064006c00650052006f0074006100740069006f006e005400610072006700650074002f020000000177000000530079007300740065006d002e004e0075006c006c00610062006c006500600031005b005b004100730073006500740073002e005f00500072006f006a00650063007400470061006d0061002e0053006300720069007000740073002e004d006f006e006f002e0045006e007400690074006900650073002e0043006800610072006100630074006500720073002e00490064006c00650052006f0074006100740069006f006e005400610072006700650074002c00200041007300730065006d0062006c0079002d004300530068006100720070005d005d002c0020006d00730063006f0072006c00690062002e052d0102000000410069002d010800000061006e0069006d00610074006f007200010110000000410067006700720065007300730069006f006e0050006f0069006e00740073002f03000000018f000000530079007300740065006d002e0043006f006c006c0065006300740069006f006e0073002e00470065006e0065007200690063002e00440069006300740069006f006e00610072007900600032005b005b004100730073006500740073002e005f00500072006f006a00650063007400470061006d0061002e0053006300720069007000740073002e004d006f006e006f002e0045006e007400690074006900650073002e0045006e0074006900740079002c00200041007300730065006d0062006c0079002d004300530068006100720070005d002c005b00530079007300740065006d002e0049006e007400330032002c0020006d00730063006f0072006c00690062005d005d002c0020006d00730063006f0072006c00690062000000000001010800000063006f006d00700061007200650072002f040000000182000000530079007300740065006d002e0043006f006c006c0065006300740069006f006e0073002e00470065006e0065007200690063002e004f0062006a0065006300740045007100750061006c0069007400790043006f006d0070006100720065007200600031005b005b004100730073006500740073002e005f00500072006f006a00650063007400470061006d0061002e0053006300720069007000740073002e004d006f006e006f002e0045006e007400690074006900650073002e0045006e0074006900740079002c00200041007300730065006d0062006c0079002d004300530068006100720070005d005d002c0020006d00730063006f0072006c006900620001000000050600000000000000000705010114000000410067006700720065007300730069006f006e0050006f0069006e007400730053006100760065002f050000000164000000530079007300740065006d002e0043006f006c006c0065006300740069006f006e0073002e00470065006e0065007200690063002e00440069006300740069006f006e00610072007900600032005b005b00530079007300740065006d002e0049006e007400360034002c0020006d00730063006f0072006c00690062005d002c005b00530079007300740065006d002e0049006e007400330032002c0020006d00730063006f0072006c00690062005d005d002c0020006d00730063006f0072006c00690062000200000001010800000063006f006d00700061007200650072002f060000000158000000530079007300740065006d002e0043006f006c006c0065006300740069006f006e0073002e00470065006e0065007200690063002e00470065006e00650072006900630045007100750061006c0069007400790043006f006d0070006100720065007200600031005b005b00530079007300740065006d002e0049006e007400360034002c0020006d00730063006f0072006c00690062005d005d002c0020006d00730063006f0072006c00690062000300000005060000000000000000070503010e0000006c006100730074004800650061007200640053006f0075006e00640030010000002e050101180000006d006f00760065006d0065006e007400530070006500650064004d0075006c007400690070006c0069006500720073002f070000000165000000530079007300740065006d002e0043006f006c006c0065006300740069006f006e0073002e00470065006e0065007200690063002e00440069006300740069006f006e00610072007900600032005b005b00530079007300740065006d002e0049006e007400360034002c0020006d00730063006f0072006c00690062005d002c005b00530079007300740065006d002e00530069006e0067006c0065002c0020006d00730063006f0072006c00690062005d005d002c0020006d00730063006f0072006c00690062000400000009010800000063006f006d00700061007200650072000300000006000000000000000007052d010600000063006f006d006200610074002d0108000000750070006700720061006400650073002d0109000000720065006c006f00610064004200610072002d010600000063006800610069006e007300
     ReferencedUnityObjects: []
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
-    SerializationNodes:
-    - Name: rotationTarget
-      Entry: 7
-      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
-    - Name: 
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: idleRotationTarget
-      Entry: 7
-      Data: System.Nullable`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.IdleRotationTarget,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: Ai
-      Entry: 6
-      Data: 
-    - Name: animator
-      Entry: 6
-      Data: 
-    - Name: AggressionPoints
-      Entry: 7
-      Data: 0|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
-        Assembly-CSharp],[System.Int32, mscorlib]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 1|System.Collections.Generic.ObjectEqualityComparer`1[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: AggressionPointsSave
-      Entry: 7
-      Data: 2|System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Int32,
-        mscorlib]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 3|System.Collections.Generic.GenericEqualityComparer`1[[System.Int64,
-        mscorlib]], mscorlib
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: lastHeardSound
-      Entry: 7
-      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
-    - Name: 
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: movementSpeedMultipliers
-      Entry: 7
-      Data: 4|System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Single,
-        mscorlib]], mscorlib
-    - Name: comparer
-      Entry: 9
-      Data: 3
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: combat
-      Entry: 6
-      Data: 
-    - Name: upgrades
-      Entry: 6
-      Data: 
-    - Name: reloadBar
-      Entry: 6
-      Data: 
+    SerializationNodes: []
   parentEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
@@ -606,6 +545,12 @@ MonoBehaviour:
   fowEvents: {fileID: 0}
   healthbar: {fileID: 0}
   statusbar: {fileID: 0}
+  onBuiltSound: 
+  onDieSound: 
+  onArrowHitSound: 
+  onGunHitSound: 
+  onArrowHitWhenDeadSound: 
+  onGunHitWhenDeadSound: 
   prefabId: 29
   entityId: 0
   isBuildingPlaceholder: 0
@@ -620,8 +565,22 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
+  receiveDamageEffect: {fileID: 0}
+  onDieEffect: {fileID: 0}
+  receiveCriticalDamageEffect: {fileID: 0}
   renderer: {fileID: 0}
   bloodPrefabs: []
+  onSpotEnemySound: 
+  onVelocityDamageSound: 
+  meleeStartSoundEffect: 
+  meleeHitFleshSoundEffect: 
+  meleeHitArmorSoundEffect: 
+  meleeHitWoodSoundEffect: 
+  meleeHitStoneSoundEffect: 
+  footstepsWood: 
+  footstepsStone: 
+  footstepsGrass: 
+  footstepsMud: 
   level: 1
   attackTarget: {fileID: 0}
   attackTargetId: 0
@@ -651,7 +610,7 @@ MonoBehaviour:
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
-  blockedPathLinkedWithEntityId: 0
+  linkedPathBlockId: 0
   stopAutoRotation: 0
   isRooted: 0
   rootedBy: {fileID: 0}
@@ -669,52 +628,17 @@ MonoBehaviour:
   triggeredBy: []
   maxTriggerDistanceFromTrap: 10
   isReloading: 0
-  canBeActivatedByFriendly: 1
+  canBeActivatedByFriendly: 0
   triggerThickness: 0.5
-  chain: {fileID: 0}
+  reloadStartSound: 
+  reloadEndSound: 
+  trapBase: {fileID: 0}
+  damage: 5
+  motorSpeed: 1000
+  motorSpeedLimit: 10000
+  rotateDuration: 10
+  damageDealInterval: 2
   fired: 0
-  curve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 8.103504
-      outSlope: 8.103504
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.40563124
-      value: 3.2870345
-      inSlope: 0.43957973
-      outSlope: 0.43957973
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.082931206
-    - serializedVersion: 3
-      time: 3.7185915
-      value: 1.2090468
-      inSlope: -0.78537977
-      outSlope: -0.78537977
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 5
-      value: 0
-      inSlope: -0.94352955
-      outSlope: -0.94352955
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!1 &8232489225405128535
 GameObject:
   m_ObjectHideFlags: 0
@@ -729,6 +653,7 @@ GameObject:
   - component: {fileID: 186566597135462892}
   - component: {fileID: 9008094906863855496}
   - component: {fileID: 6319576602912440760}
+  - component: {fileID: 8593516775098686795}
   m_Layer: 17
   m_Name: Chain (1)
   m_TagString: Untagged
@@ -744,7 +669,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8232489225405128535}
   m_LocalRotation: {x: -0, y: -0, z: 1, w: -0.00002042181}
-  m_LocalPosition: {x: -0.01, y: 0.535, z: 0}
+  m_LocalPosition: {x: -0.028, y: 0.459, z: 0}
   m_LocalScale: {x: 0.5567467, y: 0.3337558, z: 1}
   m_Children: []
   m_Father: {fileID: 2463665281477452280}
@@ -819,7 +744,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 1}
-    oldSize: {x: 0.18095239, y: 1.402381}
+    oldSize: {x: 0.152, y: 1.178}
     newSize: {x: 0.18095239, y: 1.402381}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -882,7 +807,7 @@ HingeJoint2D:
   m_BreakTorque: Infinity
   m_AutoConfigureConnectedAnchor: 1
   m_Anchor: {x: 0, y: 0}
-  m_ConnectedAnchor: {x: -0.000029124532, y: -1.396838}
+  m_ConnectedAnchor: {x: 0.017931664, y: -1.1693723}
   m_UseMotor: 0
   m_Motor:
     m_MotorSpeed: 0
@@ -891,6 +816,24 @@ HingeJoint2D:
   m_AngleLimits:
     m_LowerAngle: 0
     m_UpperAngle: 45
+--- !u!114 &8593516775098686795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8232489225405128535}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aa061b1bf3862f44be10245aaec39e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  handleDefaultPos: {x: 0, y: 0, z: 0}
+  handleDefaultRot: 0
+  parent: {fileID: 0}
+  rb: {fileID: 0}
+  handleJoint: {fileID: 0}
+  collider: {fileID: 0}
 --- !u!1 &8276725884860409656
 GameObject:
   m_ObjectHideFlags: 0
@@ -903,6 +846,7 @@ GameObject:
   - component: {fileID: 9073648634947186873}
   - component: {fileID: 7923665099513518430}
   - component: {fileID: 3952086840392263956}
+  - component: {fileID: 4667196586336923606}
   m_Layer: 0
   m_Name: TrapBase
   m_TagString: Untagged
@@ -1011,15 +955,27 @@ HingeJoint2D:
   m_BreakTorque: Infinity
   m_AutoConfigureConnectedAnchor: 1
   m_Anchor: {x: 0, y: 0}
-  m_ConnectedAnchor: {x: -0.006006124, y: 0.3724739}
+  m_ConnectedAnchor: {x: -0.017433316, y: 0.35645607}
   m_UseMotor: 0
   m_Motor:
-    m_MotorSpeed: 100
-    m_MaximumMotorForce: 10000
+    m_MotorSpeed: 0
+    m_MaximumMotorForce: 0
   m_UseLimits: 0
   m_AngleLimits:
     m_LowerAngle: 0
     m_UpperAngle: 359
+--- !u!114 &4667196586336923606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8276725884860409656}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e4c2ef56702a9f4b9537a3dbb8e8879, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &3649536213394735103
 PrefabInstance:
   m_ObjectHideFlags: 0
