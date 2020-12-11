@@ -76,6 +76,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         #endregion
 
+        [HideInInspector] [FoldoutGroup("References")] public StatusbarData meleeAttackBar;
+
         [JsonProperty][FoldoutGroup("Main")][PropertyTooltip("-Currently not used-")] 
         public int level = 1;
 
@@ -149,9 +151,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public int meleeDamageRandomAdd = 1;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][PropertyTooltip("How long does a melee attack take.")] 
         public float meleeAttackDuration = .5f;
+        [JsonProperty] [FoldoutGroup("Combat")] [BoxGroup("Combat/Melee")] [PropertyTooltip("How long does a melee attack take.")]
+        public float meleeAttackHitDuration = .4f;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][ReadOnly][PropertyTooltip("If true, this entity cannot attack.")]
         public bool attackingDisabled = false;
 
+        [JsonProperty] [FoldoutGroup("Combat")] [PropertyTooltip("How long does a melee attack take.")]
+        public float projectileDamageReduction = 0f;
         [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("Chance that a dead body of this entity will stop a projectile if it passes thru")][PropertySpace(10, 0)]
         public int projectileCollideWithDeadBodyAndStopChance = 20;
         [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("Chance that projectile passing thru this dead body will change projectile damage")] 
@@ -191,6 +197,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public float nextCollisionDamageTime;
         [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("How often can collision damage be received.")]
         public float collisionDamageInterval = 1f;
+
+        [PropertyTooltip("True to disable animations when they are not yet finished.")]
+        public bool enableAnimator = true;
+
+        public bool meleeAttackSchedulesEnd = false;
 
         #region privates
 
@@ -236,7 +247,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             var unityAnimator = GetComponent<Animator>();
             if (unityAnimator != null)
             {
-                animator = new GamaUnityAnimator(unityAnimator);
+                animator = new GamaUnityAnimator(unityAnimator, enableAnimator);
             }
             else
             {
@@ -244,7 +255,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                 if (skeletonAnimator != null)
                 {
-                    animator = new GamaSpineAnimator(skeletonAnimator);
+                    animator = new GamaSpineAnimator(skeletonAnimator, enableAnimator);
                 }
             }
 
@@ -701,7 +712,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.OnDie(killer);
 
-            Ai.OnDie(killer);
+            Ai?.OnDie(killer);
 
             if (onDieEffect != null)
             {
@@ -843,7 +854,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     SetIsCurrentlyMeleeAttacking();
                     Invoke("ResetMeleeAttack", meleeAttackDuration);
                 }
+
+                if (meleeAttackSchedulesEnd)
+                {
+                    Invoke("MeleeAttackHit", meleeAttackHitDuration);
+                }
             }
+        }
+
+        public void MeleeAttackHit()
+        {
+            combat.MeleeAttackAnimationHit();
         }
 
         public void SetIsCurrentlyMeleeAttacking()
@@ -1097,6 +1118,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (target != null)
             {
                 this.attackTargetDistance = Utils.Dist1(target.GetPosition(), GetPosition());
+
+                if (wandering)
+                {
+                    SetWandering(false);
+                }
             }
 
             if (target == this.attackTarget)
@@ -1571,6 +1597,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return true;
         }
 
+        public virtual Vector3 Velocity()
+        {
+            return zombiePath2?.velocity ?? Vector3.zero;
+        }
+
         /// <summary>
         /// called when this entity hears a sound
         /// </summary>
@@ -1670,6 +1701,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override bool PlayAdditionalEffectWhenThisEntityIsHit()
         {
             return false;
+        }
+
+        public override float GetProjectileDamageReduction()
+        {
+            return projectileDamageReduction;
         }
 
         public virtual void PlayRandomSound()

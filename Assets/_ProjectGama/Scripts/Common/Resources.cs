@@ -13,6 +13,9 @@
         StoneBullet,
         AdvancedBullet,
 
-        Sulfur
+        Sulfur,
+
+        Food,
+        DemonEssence
     }
 }

@@ -10,7 +10,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         Reloadbar,
         Stress,
         ZombieRage, // TODO implement
-        MeleeReload,
+        MeleeBar,
         Work
     }
 
@@ -73,7 +73,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 case StatusbarTypes.ZombieRage:
                     go = this.gameObject.GetChildrenWithName("ZombieRageBar")[0].gameObject;
                     break;
-                case StatusbarTypes.MeleeReload:
+                case StatusbarTypes.MeleeBar:
                     go = this.gameObject.GetChildrenWithName("MeleeBar")[0].gameObject;
                     break;
                 case StatusbarTypes.Work:

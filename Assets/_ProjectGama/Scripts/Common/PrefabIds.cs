@@ -53,6 +53,13 @@
         SulfurRock = 34,
 
         SulfurResource = 35,
-        StoneBulletResource = 36
+        StoneBulletResource = 36,
+
+        StoneWall = 37,
+        Werewolf = 38,
+        Skeleton = 39,
+
+        FoodResource,
+        DemonEssenceResource
     }
 }

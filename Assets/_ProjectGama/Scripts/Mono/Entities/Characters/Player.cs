@@ -84,7 +84,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (statusbar != null)
             {
                 stressBar = statusbar.LoadBar(StatusbarTypes.Stress, false);
-                meleeBar = statusbar.LoadBar(StatusbarTypes.MeleeReload, false);
+                meleeBar = statusbar.LoadBar(StatusbarTypes.MeleeBar, false);
             }
         }
 
@@ -243,7 +243,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             if (status == SoldierMentalStatus.Panic)
             {
-                currentMovementSpeedAdd = 0.6f;
+                currentMovementSpeedAdd = 0.3f;
                 RecalculateMovementSpeed();
 
                 if (stressBar != null)
@@ -256,7 +256,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
             else if (status == SoldierMentalStatus.FastRetreat)
             {
-                currentMovementSpeedAdd = 0.5f;
+                currentMovementSpeedAdd = 0.2f;
                 RecalculateMovementSpeed();
 
                 if (stressBar != null)
@@ -266,6 +266,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     stressBar.show = false;
                     statusbar.Recalculate(stressBar);
                 }
+            }
+            else if (status == SoldierMentalStatus.Retreat)
+            {
+                currentMovementSpeedAdd = -0.3f;
+                RecalculateMovementSpeed();
             }
             else
             {
@@ -308,7 +313,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             if (!isAlive && carriedBy == null)
             {
-                Gamesystem.CreateObject(Gamesystem.Instance.infectedPrefab, GetPosition(), transform.rotation, true);
+                Gamesystem.CreateObject(Gamesystem.Instance.zombiePrefab, GetPosition(), transform.rotation, true);
 
                 DeleteMe();
             }

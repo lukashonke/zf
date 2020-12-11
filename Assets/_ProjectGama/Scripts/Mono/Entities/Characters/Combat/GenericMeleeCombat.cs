@@ -19,6 +19,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
     {
         private GameObject meleeAttackTarget;
 
+        private bool meleeAttacking = false;
+
+        private float nextUpdateStatusbar;
+        private float updateStatusbarInterval = 0.1f;
+
         public GenericMeleeCombat(Character character) : base(character)
         {
         }
@@ -30,11 +35,48 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             this.character.PlaySound(this.character.meleeStartSoundEffect);
 
             meleeAttackTarget = target;
+
+            meleeAttacking = true;
+
+            if (character.meleeAttackBar != null)
+            {
+                character.meleeAttackBar.show = true;
+                character.meleeAttackBar.value = 0;
+                character.meleeAttackBar.maxValue = (int)(character.meleeAttackHitDuration * 1000);
+                character.statusbar.Recalculate(character.meleeAttackBar);
+            }
+        }
+
+        public override void Update()
+        {
+            base.Update();
+
+            if (meleeAttacking)
+            {
+                if (character.meleeAttackBar != null && character.meleeAttackBar.shown)
+                {
+                    character.meleeAttackBar.value += (int)(Time.deltaTime * 1000);
+
+                    if (nextUpdateStatusbar < Time.time)
+                    {
+                        character.statusbar.Recalculate(character.meleeAttackBar);
+                        this.nextUpdateStatusbar = Time.time + updateStatusbarInterval;
+                    }
+                }
+            }
         }
 
         public override void MeleeAttackAnimationHit()
         {
             base.MeleeAttackAnimationHit();
+
+            meleeAttacking = false;
+
+            if (character.meleeAttackBar != null)
+            {
+                character.meleeAttackBar.show = false;
+                character.statusbar.Recalculate(character.meleeAttackBar);
+            }
 
             if (character.isCurrentlyMeleeAttacking && meleeAttackTarget != null && character.isAlive)
             {

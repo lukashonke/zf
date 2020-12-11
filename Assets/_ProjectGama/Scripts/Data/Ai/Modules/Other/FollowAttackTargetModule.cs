@@ -1,5 +1,6 @@
 ﻿using System;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -10,8 +11,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
     /// </summary>
     public class FollowAttackTargetModule : AiModule
     {
-        public FollowAttackTargetModule(float updateInterval) : base(updateInterval)
+        private readonly bool predictTargetMovement;
+
+        public FollowAttackTargetModule(float updateInterval, bool predictTargetMovement) : base(updateInterval)
         {
+            this.predictTargetMovement = predictTargetMovement;
         }
 
         public override void OnStart(Character character)
@@ -23,7 +27,22 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
             var target = character.attackTarget;
             if (target != null)
             {
-                Func<Vector3> pos = () => target.GetBoundsPosition(character.GetPosition(), true);
+                Func<Vector3> pos;
+                if (target is Player player)
+                {
+                    if (predictTargetMovement)
+                    {
+                        pos = () => player.GetPosition() + (player.Velocity());
+                    }
+                    else
+                    {
+                        pos = () => player.GetPosition();
+                    }
+                }
+                else
+                {
+                    pos = () => target.GetBoundsPosition(character.GetPosition(), true);
+                }
 
                 //Debug.DrawLine(character.GetPosition(), pos, Color.magenta, 1f);
                 //Debug.DrawLine(character.GetPosition(), target.GetPosition(), Color.red, 1f);
@@ -34,6 +53,10 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
             {
                 if (!character.wandering && !character.followingNoise && !character.isRandomRageMoving)
                 {
+                    if (character is Zombie zombie && zombie.scriptedWaveGroup != null)
+                    {
+                        return;
+                    }
                     character.SetMoveTarget(null);
                 }
             }

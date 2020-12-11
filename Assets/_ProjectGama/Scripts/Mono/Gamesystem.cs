@@ -23,7 +23,6 @@ using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
 using UnityEngine.UI;
-using LevelSettings = Assets._ProjectGama.Scripts.Scriptable.LevelSettings;
 using Object = UnityEngine.Object;
 
 namespace Assets._ProjectGama.Scripts.Mono
@@ -37,8 +36,6 @@ namespace Assets._ProjectGama.Scripts.Mono
     public class Gamesystem : MonoBehaviour
     {
         public static Gamesystem Instance;
-
-        public IScenario currentScenario;
 
         [Required]
         public Scenarios.LevelSettings currentLevelSettings;
@@ -66,11 +63,15 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         [Required] [FoldoutGroup("Icons")]public Sprite resourceMoneyIcon;
         [Required] [FoldoutGroup("Icons")]public Sprite resourceWoodIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite resourceFoodIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite resourceDemonEssenceIcon;
         [Required] [FoldoutGroup("Icons")]public Sprite resourceStoneIcon;
-        [Required] [FoldoutGroup("Icons")] public Sprite resourceSulfurIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite resourceSulfurIcon;
         [Required] [FoldoutGroup("Icons")]public Sprite resourceArrowsIcon;
         [Required] [FoldoutGroup("Icons")]public Sprite resourceAmmoIcon;
         [Required] [FoldoutGroup("Icons")]public Sprite resourceShotgunAmmoIcon;
+
+        [Required] [FoldoutGroup("Icons")] public Sprite zombieDeadBodyIcon;
 
         [Required] [FoldoutGroup("Icons")]public Sprite orderAiFireIcon;
         [Required] [FoldoutGroup("Icons")]public Sprite orderAutoFireIcon;
@@ -87,6 +88,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         // prefabs
         [FoldoutGroup("Prefabs Structures")]public GameObject woodenWallPrefab;
         [FoldoutGroup("Prefabs Structures")]public GameObject thinWoodenWall;
+        [FoldoutGroup("Prefabs Structures")] public GameObject stoneWallPrefab;
         [FoldoutGroup("Prefabs Structures")]public GameObject woodenDoor;
         [FoldoutGroup("Prefabs Structures")]public GameObject treePrefab;
         [FoldoutGroup("Prefabs Structures")] public GameObject stoneRockPrefab;
@@ -122,14 +124,15 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         [Required] [FoldoutGroup("Prefabs Characters")]public GameObject soldierSpineTestPrefab;
 
+        [Required] [FoldoutGroup("Prefabs Characters")]public GameObject zombieEnhancedPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")]public GameObject zombiePrefab;
-        [Required] [FoldoutGroup("Prefabs Characters")]public GameObject infectedPrefab;
-        [Required] [FoldoutGroup("Prefabs Characters")]public GameObject infectedRunnerPrefab;
-        [Required] [FoldoutGroup("Prefabs Characters")]public GameObject infectedArmoredPrefab;
-        [Required] [FoldoutGroup("Prefabs Characters")]public GameObject possessedPrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject werewolfPrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject skeletonPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")]public GameObject shootingTargetPrefab;
 
         [Required] [FoldoutGroup("Prefabs ResourceObjects")]public GameObject woodResource;
+        [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject foodResource;
+        [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject demonEssenceResource;
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject stoneResource;
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject sulfurResource;
         [Required] [FoldoutGroup("Prefabs ResourceObjects")]public GameObject arrowResource;
@@ -258,11 +261,14 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 woodenWallPrefab, arrowTrapPrefab, zombieSpawnerPrefab, 
                 zombiePrefab, soldierPrefab, workerPrefab, 
-                zombieBaitPrefab, possessedPrefab, woodenDoor, treePrefab, lampPrefab, rotateChainTrap,
-                shootingTargetPrefab, ammoBox, infectedPrefab, infectedRunnerPrefab, infectedArmoredPrefab, storageBox, largeStorageBox, largeWoodStorageBox, largeCorpseStorageBox,
+                zombieBaitPrefab, woodenDoor, treePrefab, lampPrefab, rotateChainTrap,
+                shootingTargetPrefab, ammoBox, storageBox, largeStorageBox, largeWoodStorageBox, largeCorpseStorageBox,
                 woodResource, cctv, blockedPathPrefab, spreadArrowTrap, mudTrap, wallSpikesTrap, pushTrap,
                 workshopBench, arrowResource, thinWoodenWall,
                 stoneRockPrefab, sulfurRockPrefab,
+                stoneWallPrefab,
+
+                werewolfPrefab, skeletonPrefab, foodResource, demonEssenceResource,
 
                 stoneResource, stoneBulletResource, sulfurResource
             };
@@ -684,11 +690,6 @@ namespace Assets._ProjectGama.Scripts.Mono
                     anim.RunCustomAnimation(name);
                 }
             }
-        }
-
-        public void OnWaveChange(string s)
-        {
-            currentScenario.OnCommand(s);
         }
 
         private System.Action callOnSceneLoaded;

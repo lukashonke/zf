@@ -68,11 +68,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                 GameObject o;
                 if (Utils.ChanceCheck(zombieChance, 100))
                 {
-                    o = Gamesystem.CreateObject(Gamesystem.Instance.zombiePrefab, Utils.GenerateRandomPositionAround(GetPosition(), 0.4f, 0.05f), this.transform.rotation, true);
+                    o = Gamesystem.CreateObject(Gamesystem.Instance.zombieEnhancedPrefab, Utils.GenerateRandomPositionAround(GetPosition(), 0.4f, 0.05f), this.transform.rotation, true);
                 }
                 else //if(Utils.ChanceCheck(pos))
                 {
-                    o = Gamesystem.CreateObject(Gamesystem.Instance.possessedPrefab, Utils.GenerateRandomPositionAround(GetPosition(), 0.4f, 0.05f), this.transform.rotation, true);
+                    o = Gamesystem.CreateObject(Gamesystem.Instance.zombiePrefab, Utils.GenerateRandomPositionAround(GetPosition(), 0.4f, 0.05f), this.transform.rotation, true);
                 }
 
                 if (o != null)

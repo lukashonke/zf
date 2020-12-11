@@ -19,7 +19,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public double secondsPerSecond = 60;
 
-        private double totalGameSeconds = 21600;//64801;
+        private double startAtSeconds = 21600; // 6:00 in the morning 
+        private double totalGameSeconds;
 
         private int lastSecond;
         private int lastMinute;
@@ -27,94 +28,14 @@ namespace Assets._ProjectGama.Scripts.Mono
         private int daylightStartMinutes = 60 * 6;
         private int daylightEndMinutes = 60 * 18;
 
-        private float nextUpdateSkipToNightButtonTime = 0f;
-        private float updateSkipToNightButtonInterval = 2f;
-
         public void Start()
         {
-            totalGameSeconds = 21600;
+            totalGameSeconds = startAtSeconds;
         }
 
         public void Update()
         {
             UpdateTime();
-        }
-
-        public void SkipToNight()
-        {
-            if (!CanSkipToNight()) return;
-
-            DateTime now = new DateTime();
-            now = now.AddSeconds(totalGameSeconds);
-
-            if (now.Hour < 18)
-            {
-                now = now.AddHours(-now.Hour).AddMinutes(-now.Minute).AddHours(18);
-
-                double result = now.Subtract(DateTime.MinValue).TotalSeconds;
-
-
-                totalGameSeconds = result;
-            }
-        }
-
-        public void SkipToDay()
-        {
-            DateTime now = new DateTime();
-            now = now.AddSeconds(totalGameSeconds);
-
-            if (now.Hour < 8)
-            {
-                now = now.AddHours(-now.Hour).AddMinutes(-now.Minute).AddHours(8);
-            }
-            else if (now.Hour <= 23)
-            {
-                now = now.AddDays(1).AddHours(-now.Hour).AddMinutes(-now.Minute).AddHours(8);
-            }
-
-            double result = now.Subtract(DateTime.MinValue).TotalSeconds;
-
-            totalGameSeconds = result;
-        }
-
-        public bool CanSkipToDay()
-        {
-            if (!isNight)
-            {
-                return false;
-            }
-
-            if (!Gamesystem.Instance.currentScenario.CanSkipToDay())
-            {
-                return false;
-            }
-
-            if (Gamesystem.Instance.GameobjectHolder.zombies.Any(z => z.isAlive))
-            {
-                return false;
-            }
-
-            return true;
-        }
-
-        public bool CanSkipToNight()
-        {
-            if (isNight)
-            {
-                return false;
-            }
-
-            /*if (!Gamesystem.Instance.currentLevel.IsFinished())
-            {
-                return false;
-            }*/
-
-            if (Gamesystem.Instance.GameobjectHolder.zombies.Any(z => z.isAlive))
-            {
-                return false;
-            }
-
-            return true;
         }
 
         public void ToggleNight(bool setNight)
@@ -140,7 +61,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 foreach (Entity entity in Gamesystem.Instance.GameobjectHolder.genericObjects.SelectMany(s => s.Value))
                     entity.OnNight();
 
-                Gamesystem.Instance.currentScenario.OnNight();
+                Gamesystem.Instance.currentLevelSettings.OnNight();
             }
             else
             {
@@ -188,11 +109,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     UpdateDaylight();
                     this.lastMinute = minutes;
-                }
 
-                if (nextUpdateSkipToNightButtonTime < Time.time)
-                {
-                    nextUpdateSkipToNightButtonTime = Time.time + updateSkipToNightButtonInterval;
+                    Gamesystem.Instance.currentLevelSettings.OnTimeTick((int) ((totalGameSeconds - startAtSeconds) / secondsPerSecond));
                 }
             }
         }
@@ -203,9 +121,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             float diff = 360 * (dayMinutes / (float)(daylightStartMinutes + daylightEndMinutes));
 
-            int diffInt = (int) diff;
-
-            Lighting2D.DayLightingSettings.direction = diffInt;
+            //int diffInt = (int) diff;
+            //Lighting2D.DayLightingSettings.direction = diffInt;
 
             if (dayMinutes <= daylightStartMinutes || dayMinutes >= daylightEndMinutes)
             {

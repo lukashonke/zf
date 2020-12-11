@@ -7,6 +7,8 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Rooms;
+using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Scriptable;
 using FoW;
 using Pathfinding;
@@ -536,6 +538,10 @@ namespace Assets._ProjectGama.Scripts.Util
                     return Gamesystem.Instance.resourceStoneIcon;
                 case GameResource.Sulfur:
                     return Gamesystem.Instance.resourceSulfurIcon;
+                case GameResource.Food:
+                    return Gamesystem.Instance.resourceFoodIcon;
+                case GameResource.DemonEssence:
+                    return Gamesystem.Instance.resourceDemonEssenceIcon;
                 case GameResource.Arrow:
                     return Gamesystem.Instance.resourceArrowsIcon;
                 case GameResource.StoneBullet:
@@ -545,6 +551,30 @@ namespace Assets._ProjectGama.Scripts.Util
                 default:
                     throw new ArgumentOutOfRangeException(nameof(resource), resource, null);
             }
+        }
+
+        public static Sprite GetZombieClassIcon(this ZombieClass zombieClass)
+        {
+            return Gamesystem.Instance.zombieDeadBodyIcon;
+            /*switch (zombieClass)
+            {
+                case GameResource.Money:
+                    return Gamesystem.Instance.resourceMoneyIcon;
+                case GameResource.Wood:
+                    return Gamesystem.Instance.resourceWoodIcon;
+                case GameResource.Stone:
+                    return Gamesystem.Instance.resourceStoneIcon;
+                case GameResource.Sulfur:
+                    return Gamesystem.Instance.resourceSulfurIcon;
+                case GameResource.Arrow:
+                    return Gamesystem.Instance.resourceArrowsIcon;
+                case GameResource.StoneBullet:
+                    return Gamesystem.Instance.resourceAmmoIcon;
+                case GameResource.AdvancedBullet:
+                    return Gamesystem.Instance.resourceAmmoIcon;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(resource), resource, null);
+            }*/
         }
 
         public static GameObject GetResourceGameobject(this GameResource resource)
@@ -557,6 +587,10 @@ namespace Assets._ProjectGama.Scripts.Util
                     return Gamesystem.Instance.stoneResource;
                 case GameResource.Sulfur:
                     return Gamesystem.Instance.sulfurResource;
+                case GameResource.Food:
+                    return Gamesystem.Instance.foodResource;
+                case GameResource.DemonEssence:
+                    return Gamesystem.Instance.demonEssenceResource;
                 case GameResource.Arrow:
                     return Gamesystem.Instance.arrowResource;
                 case GameResource.StoneBullet:
@@ -581,6 +615,10 @@ namespace Assets._ProjectGama.Scripts.Util
                     return "Stone";
                 case GameResource.Sulfur:
                     return "Sulfur";
+                case GameResource.Food:
+                    return "Food";
+                case GameResource.DemonEssence:
+                    return "Demon Essence";
                 case GameResource.Arrow:
                     return "Arrows";
                 case GameResource.StoneBullet:
@@ -631,6 +669,18 @@ namespace Assets._ProjectGama.Scripts.Util
             }
 
             return true;
+        }
+
+        public static Vector3 GetAttackPlayerDestination(Vector3 fromPosition)
+        {
+            return GetAttackPlayerEntity(fromPosition).GetPosition();
+        }
+
+        public static Entity GetAttackPlayerEntity(Vector3 fromPosition)
+        {
+            var targets = Gamesystem.Instance.GameobjectHolder.rooms.Where(r => r is StorageRoom || r is ZombieStorageRoom).SelectMany(r => r.GetStructuresInRoom()).Where(s => s.isAlive).ToList();
+
+            return targets[Random.Range(0, targets.Count)];
         }
     }
 }

@@ -17,7 +17,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
     /// <summary>
     /// methods for worker of role Woodcutter
     /// </summary>
-    public class MinerOrchestrator
+    public class MinerOrchestrator : WorkerOrchestrator
     {
         public IEnumerator FindRock(Worker worker)
         {

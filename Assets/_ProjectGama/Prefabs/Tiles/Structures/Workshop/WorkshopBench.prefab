@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 8839609140217896801}
   - component: {fileID: 4746868283238592472}
   - component: {fileID: 5280614763451374036}
-  m_Layer: 8
+  m_Layer: 18
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -102,7 +102,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 96351001
-  m_SortingLayer: -4
+  m_SortingLayer: -7
   m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: a124bba7b6e83124e867c18759d0b8b7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

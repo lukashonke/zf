@@ -17,13 +17,15 @@ namespace Assets._ProjectGama.Scripts.Util.Animation
     {
         private readonly SkeletonAnimation animation;
 
-        public GamaSpineAnimator(SkeletonAnimation animation)
+        public GamaSpineAnimator(SkeletonAnimation animation, bool enable=true)
         {
+            this.enabled = enable;
             this.animation = animation;
         }
 
-	public void RunCustomAnimation(string name)
+	    public void RunCustomAnimation(string name)
         {
+            if (!enabled) return;
             try
             {
                 animation.state.SetAnimation(0, name, false);
@@ -35,6 +37,8 @@ namespace Assets._ProjectGama.Scripts.Util.Animation
 
         public override void SetTrigger(string name)
         {
+            if (!enabled) return;
+
             //TODO improve code behind this
             if (name == "MeleeAttack")
             {
@@ -48,6 +52,8 @@ namespace Assets._ProjectGama.Scripts.Util.Animation
 
         public override void SetSpeed(float speed)
         {
+            if (!enabled) return;
+
             animation.timeScale = speed;
         }
 
@@ -55,6 +61,8 @@ namespace Assets._ProjectGama.Scripts.Util.Animation
 
         public override void SetFloat(string name, float val)
         {
+            if (!enabled) return;
+
             //TODO improve code behind this
             if (name == "MovementSpeed")
             {

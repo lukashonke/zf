@@ -12,6 +12,8 @@ namespace Assets._ProjectGama.Scripts.Util.Animation
     /// </summary>
     public abstract class GamaAnimator
     {
+        public bool enabled;
+
         public abstract void SetTrigger(string name);
         public abstract void ResetTrigger(string name);
 

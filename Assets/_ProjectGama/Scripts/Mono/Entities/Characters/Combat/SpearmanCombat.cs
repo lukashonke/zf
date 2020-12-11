@@ -23,6 +23,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
         private HashSet<Entity> meleeHitEntities;
 
+        private int maxHits = 1;
+
         public SpearmanCombat(Soldier soldier) : base(soldier)
         {
 
@@ -123,19 +125,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                     var entity = collision.gameObject.GetEntity();
                     if (entity != null && entity.isAlive && !entity.IsFriendly(soldier) && !meleeHitEntities.Contains(entity))
                     {
-                        meleeHitEntities.Add(entity);
+                        if (meleeHitEntities.Count < maxHits)
+                        {
+                            meleeHitEntities.Add(entity);
 
-                        int damage = soldier.meleeDamage + Random.Range(-soldier.meleeDamageRandomAdd, soldier.meleeDamageRandomAdd);
-                        var isCritical = soldier.CalculateCritical(null, ref damage, AttackType.Melee, entity);
+                            int damage = soldier.meleeDamage + Random.Range(-soldier.meleeDamageRandomAdd, soldier.meleeDamageRandomAdd);
+                            var isCritical = soldier.CalculateCritical(null, ref damage, AttackType.Melee, entity);
 
-                        entity.ReceiveDamage(damage, soldier, isCritical, collision.ClosestPoint(notifyParentAboutCollisions.gameObject.transform.position));
+                            entity.ReceiveDamage(damage, soldier, isCritical, collision.ClosestPoint(notifyParentAboutCollisions.gameObject.transform.position));
 
-                        entity.PlaySound(soldier.GetMeleeHitEntitySound(entity, isCritical));
+                            entity.PlaySound(soldier.GetMeleeHitEntitySound(entity, isCritical));
 
-                        soldier.OnAttack(entity, damage);
+                            soldier.OnAttack(entity, damage);
 
-                        var spawned = PoolManager.Pools[Pools.Effects].Spawn(Gamesystem.Instance.hitEffect, collision.ClosestPoint(soldier.GetPosition()), Utils.RandomRotation());
-                        PoolManager.Pools[Pools.Effects].Despawn(spawned, 1f);
+                            var spawned = PoolManager.Pools[Pools.Effects].Spawn(Gamesystem.Instance.hitEffect, collision.ClosestPoint(soldier.GetPosition()), Utils.RandomRotation());
+                            PoolManager.Pools[Pools.Effects].Despawn(spawned, 1f);
+                        }
                     }
                 }
             }

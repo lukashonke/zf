@@ -268,7 +268,7 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   stoneMeleeHitEffect: 
   harvestSoundEmited: 90
-  droppedResource: 20
+  droppedResource: 50
   resource: 6
   sprites: []
   spriteIndex: 0

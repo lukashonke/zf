@@ -23,7 +23,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
     /// <summary>
     /// methods for worker of role Workshop worker
     /// </summary>
-    public class WorkshopWorkerOrchestrator
+    public class WorkshopWorkerOrchestrator : WorkerOrchestrator
     {
         public WorkshopBench GetWorkshopBenchToWorkAt()
         {

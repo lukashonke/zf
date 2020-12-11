@@ -137,7 +137,7 @@ SpriteRenderer:
   m_SortingLayerID: 41196777
   m_SortingLayer: -3
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 9c061183fd336c548ae679424aa6d236, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a392653421fedc44285cea979ec5f1d6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -190,6 +190,24 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: markedCarriedById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: drawnById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: rotationTarget
       Entry: 7
       Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
@@ -213,6 +231,9 @@ MonoBehaviour:
       Entry: 6
       Data: 
     - Name: animator
+      Entry: 6
+      Data: 
+    - Name: meleeAttackBar
       Entry: 6
       Data: 
     - Name: AggressionPoints
@@ -330,8 +351,8 @@ MonoBehaviour:
   isRegistered: 0
   team: 0
   physicalSize: 1
-  hp: 30
-  maxHp: 30
+  hp: 100
+  maxHp: 100
   isAlive: 0
   attackers: []
   attackersCount: 0
@@ -376,14 +397,16 @@ MonoBehaviour:
   primaryAttackDistance: 10
   meleeDistance: 1.7
   isCurrentlyMeleeAttacking: 0
-  meleeDamage: 10
+  meleeDamage: 25
   meleeDamageRandomAdd: 1
   meleeAttackDuration: 1.25
+  meleeAttackHitDuration: 0.4
   attackingDisabled: 0
+  projectileDamageReduction: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
-  blockedPathLinkedWithEntityId: 0
+  linkedPathBlockId: 0
   stopAutoRotation: 0
   isRooted: 0
   rootedBy: {fileID: 0}
@@ -394,6 +417,8 @@ MonoBehaviour:
   attachedToTrap: {fileID: 0}
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1
+  enableAnimator: 1
+  meleeAttackSchedulesEnd: 0
   onSelectedSound: 
   onOrderSound: GenericOrder
   mentalStatus: 0
@@ -405,11 +430,12 @@ MonoBehaviour:
   fastRetreatDuration: 3
   interractionDistance: 0.5
   meleeAttackInterval: 2
-  dailyWage: 2000
+  dailyWage: 100
   activityUpdateInterval: 0.5
   isPausingActivities: 0
   nextMeleeAttackTime: 0
   meleeBarShown: 0
+  delayToResurrectZombie: 5
   muzzle: {fileID: 3712731638593126599}
   shootEffect: {fileID: 3712731638608501159}
   projectile: {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
@@ -423,8 +449,8 @@ MonoBehaviour:
   instantRotateTowardsTargetBeforeFiring: 0
   maxAttackers: 10
   meleeCriticalHitChance: 900
-  meleeCriticalDamageMultiplier: 10
-  rangedCriticalDamageMultiplier: 10
+  meleeCriticalDamageMultiplier: 5
+  rangedCriticalDamageMultiplier: 5
   aimingMovementSpeedPenalty: 0.8
   soldierGuardingFocus: 0
   hasGuardTarget: 0
@@ -436,7 +462,7 @@ MonoBehaviour:
   magazineAmmo: 1
   ammoType: 4
   isReloading: 0
-  shootDamage: 10
+  shootDamage: 25
   maxShootDistance: 10
   maxAngleToShoot: 8
   isHoldingFire: 0
@@ -729,7 +755,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.72, y: 0.8433333}
+    oldSize: {x: 0.8064516, y: 0.89032257}
     newSize: {x: 0.29, y: 0.28}
     adaptiveTilingThreshold: 0.5
     drawMode: 0

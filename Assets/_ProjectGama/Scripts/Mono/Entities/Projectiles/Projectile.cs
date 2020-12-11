@@ -338,6 +338,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
                 }
 
                 var finalDamage = damage + Random.Range(-damageRandomAdd, damageRandomAdd);
+
+                finalDamage -= (int) (finalDamage * hitEntity.GetProjectileDamageReduction());
+
                 var result = hitEntity.ReceiveDamage(finalDamage, this, isCritical, collisionPosition);
 
                 if (ownerCharacter != null)

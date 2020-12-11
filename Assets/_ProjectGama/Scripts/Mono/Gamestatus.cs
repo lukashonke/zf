@@ -63,7 +63,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 });
             }
 
-            AddResource(10000, GameResource.Money, false);
+            //AddResource(10000, GameResource.Money, false);
 
             resourceMetadata[GameResource.Wood].tradeSettings.priceFor1WhenBoughtForMoney = 5;
             resourceMetadata[GameResource.Stone].tradeSettings.priceFor1WhenBoughtForMoney = 10;
@@ -94,17 +94,21 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
             }
 
-            zombieCorpseMetadata[(ZombieClass.Infected, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 10;
-            zombieCorpseMetadata[(ZombieClass.Infected, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 8;
-            zombieCorpseMetadata[(ZombieClass.Infected, ZombieCorpseDamage.MajorDamage)].corpseSellPrice = 5;
+            zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 10;
+            zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 9;
+            zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.MajorDamage)].corpseSellPrice = 5;
 
-            zombieCorpseMetadata[(ZombieClass.Possessed, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 20;
-            zombieCorpseMetadata[(ZombieClass.Possessed, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 16;
-            zombieCorpseMetadata[(ZombieClass.Possessed, ZombieCorpseDamage.MajorDamage)].corpseSellPrice = 10;
+            zombieCorpseMetadata[(ZombieClass.ZombieEnhanced, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 20;
+            zombieCorpseMetadata[(ZombieClass.ZombieEnhanced, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 18;
+            zombieCorpseMetadata[(ZombieClass.ZombieEnhanced, ZombieCorpseDamage.MajorDamage)].corpseSellPrice = 10;
 
-            zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 100;
-            zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 90;
-            zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.MajorDamage)].corpseSellPrice = 50;
+            zombieCorpseMetadata[(ZombieClass.Werewolf, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 1000;
+            zombieCorpseMetadata[(ZombieClass.Werewolf, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 900;
+            zombieCorpseMetadata[(ZombieClass.Werewolf, ZombieCorpseDamage.MajorDamage)].corpseSellPrice = 500;
+
+            zombieCorpseMetadata[(ZombieClass.Skeleton, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 500;
+            zombieCorpseMetadata[(ZombieClass.Skeleton, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 450;
+            zombieCorpseMetadata[(ZombieClass.Skeleton, ZombieCorpseDamage.MajorDamage)].corpseSellPrice = 250;
         }
 
         public void Start()
@@ -368,7 +372,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         /// <returns>true if successful, false if not enought resource and !force</returns>
         public bool Pay(int priceToPay, bool force=false, GameResource resourceToPayWith=GameResource.Money)
         {
-            if (force || HasResource(priceToPay))
+            if (force || HasResource(priceToPay, resourceToPayWith))
             {
                 RemoveFromStorageBoxes(priceToPay, resourceToPayWith);
 

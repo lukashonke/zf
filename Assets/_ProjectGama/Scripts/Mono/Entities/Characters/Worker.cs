@@ -22,11 +22,13 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
+using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using Pathfinding;
 using Sirenix.OdinInspector;
+using TMPro;
 using UnityEngine;
 using UnityEngine.PlayerLoop;
 using Tree = Assets._ProjectGama.Scripts.Mono.Entities.Environment.Tree;
@@ -176,6 +178,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public WorkshopBench workshopBench; // TODO save / restore
 
+        public GameObject carryingInfoTemplate;
+        public List<CarryingInfo> carryingInfo = new List<CarryingInfo>();
+
         public Worker()
         {
             this.team = Team.Player;
@@ -184,6 +189,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override void Awake()
         {
             base.Awake();
+
+            carryingInfoTemplate.SetActive(false);
+            UpdateCarryingInfo();
 
             if (combat == null)
             {
@@ -279,6 +287,108 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
+        public class CarryingInfo
+        {
+            public GameResource? resource;
+            public ZombieClass? zombieClass;
+
+            public int ammount;
+            public GameObject go;
+
+            public bool toKeep = false;
+
+            public void Refresh()
+            {
+
+            }
+        }
+
+        public void UpdateCarryingInfo()
+        {
+            //TODO lower number of updates
+
+            foreach (var grouping in carrying.OfType<Resource>().GroupBy(r => r.GetResourceType()))
+            {
+                var count = grouping.Count();
+                var currentInfo = carryingInfo.FirstOrDefault(c => c.resource == grouping.Key);
+
+                if (currentInfo == null)
+                {
+                    var newInfo = new CarryingInfo()
+                    {
+                        ammount = count,
+                        resource = grouping.Key,
+                        go = Instantiate(carryingInfoTemplate, carryingInfoTemplate.transform.localPosition,
+                            carryingInfoTemplate.transform.localRotation),
+                        toKeep = true
+                    };
+
+                    newInfo.go.SetActive(true);
+
+                    newInfo.go.GetComponentInChildren<TextMeshPro>().text = count + "x";
+                    newInfo.go.GetComponentInChildren<SpriteRenderer>().sprite = grouping.Key.GetResourceIcon();
+                    newInfo.go.GetComponentInChildren<KeepPosition>().target = this.transform;
+
+                    carryingInfo.Add(newInfo);
+                }
+                else if (currentInfo.resource == grouping.Key)
+                {
+                    if (currentInfo.ammount != count)
+                    {
+                        currentInfo.go.GetComponentInChildren<TextMeshPro>().text = count + "x";
+                    }
+
+                    currentInfo.toKeep = true;
+                }
+            }
+
+            foreach (var grouping in carrying.OfType<Zombie>().GroupBy(z => z.zombieClass))
+            {
+                var count = grouping.Count();
+                var currentInfo = carryingInfo.FirstOrDefault(c => c.zombieClass == grouping.Key);
+
+                if (currentInfo == null)
+                {
+                    var newInfo = new CarryingInfo()
+                    {
+                        ammount = count,
+                        zombieClass = grouping.Key,
+                        go = Instantiate(carryingInfoTemplate, carryingInfoTemplate.transform.localPosition,
+                            carryingInfoTemplate.transform.localRotation),
+                        toKeep = true
+                    };
+
+                    newInfo.go.SetActive(true);
+
+                    newInfo.go.GetComponentInChildren<TextMeshPro>().text = count + "x";
+                    newInfo.go.GetComponentInChildren<SpriteRenderer>().sprite = grouping.Key.GetZombieClassIcon();
+                    newInfo.go.GetComponentInChildren<KeepPosition>().target = this.transform;
+
+                    carryingInfo.Add(newInfo);
+                }
+                else if (currentInfo.zombieClass == grouping.Key)
+                {
+                    if (currentInfo.ammount != count)
+                    {
+                        currentInfo.go.GetComponentInChildren<TextMeshPro>().text = count + "x";
+                    }
+
+                    currentInfo.toKeep = true;
+                }
+            }
+
+            foreach (CarryingInfo info in carryingInfo.Where(t => !t.toKeep))
+            {
+                Destroy(info.go);
+            }
+
+            carryingInfo = carryingInfo.Where(tk => tk.toKeep).ToList();
+            foreach (CarryingInfo info in carryingInfo)
+            {
+                info.toKeep = false;
+            }
+        }
+
         /// <summary>
         /// this worker will carry the targeted entity
         /// </summary>
@@ -303,6 +413,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 target.OnCarried();
                 carrying.Add(target);
             }
+
+            UpdateCarryingInfo();
 
             RecalculateMovementSpeed();
         }
@@ -368,6 +480,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     cart.SetActive(false);
                 }
             }
+
+            UpdateCarryingInfo();
 
             RecalculateMovementSpeed();
         }
@@ -745,6 +859,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
             else
             {
+                //TODO kdyz uz neco nese, odnes to 
+
                 SetMainWorkActivity(new PickupZombieActivity(this, new List<Zombie>() { zombie }, false));
 
                 // if worker has no work focus yet, set his focus to transporting resources

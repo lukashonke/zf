@@ -123,7 +123,7 @@ SpriteRenderer:
   m_SortingLayerID: 41196777
   m_SortingLayer: -3
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: e3900257151cd2b4c88644f18eae2eaf, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7e43d8d99d971a44abe09b41d2110948, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -176,6 +176,24 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: markedCarriedById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: drawnById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: rotationTarget
       Entry: 7
       Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
@@ -199,6 +217,9 @@ MonoBehaviour:
       Entry: 6
       Data: 
     - Name: animator
+      Entry: 6
+      Data: 
+    - Name: meleeAttackBar
       Entry: 6
       Data: 
     - Name: AggressionPoints
@@ -316,8 +337,8 @@ MonoBehaviour:
   isRegistered: 0
   team: 0
   physicalSize: 1
-  hp: 30
-  maxHp: 30
+  hp: 100
+  maxHp: 100
   isAlive: 0
   attackers: []
   attackersCount: 0
@@ -351,7 +372,7 @@ MonoBehaviour:
   isRandomRageMoving: 0
   enemiesSeenCount: 0
   aiMovementBlockedUntil: 0
-  moveSpeed: 1
+  moveSpeed: 1.1
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
   rotationSpeed: 10
@@ -362,14 +383,16 @@ MonoBehaviour:
   primaryAttackDistance: 12
   meleeDistance: 0.75
   isCurrentlyMeleeAttacking: 0
-  meleeDamage: 10
+  meleeDamage: 25
   meleeDamageRandomAdd: 1
   meleeAttackDuration: 0.5
+  meleeAttackHitDuration: 0.4
   attackingDisabled: 0
+  projectileDamageReduction: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
-  blockedPathLinkedWithEntityId: 0
+  linkedPathBlockId: 0
   stopAutoRotation: 0
   isRooted: 0
   rootedBy: {fileID: 0}
@@ -380,6 +403,8 @@ MonoBehaviour:
   attachedToTrap: {fileID: 0}
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1
+  enableAnimator: 0
+  meleeAttackSchedulesEnd: 0
   onSelectedSound: 
   onOrderSound: GenericOrder
   mentalStatus: 0
@@ -391,11 +416,12 @@ MonoBehaviour:
   fastRetreatDuration: 3
   interractionDistance: 0.5
   meleeAttackInterval: 5
-  dailyWage: 3000
+  dailyWage: 150
   activityUpdateInterval: 0.5
   isPausingActivities: 0
   nextMeleeAttackTime: 0
   meleeBarShown: 0
+  delayToResurrectZombie: 5
   muzzle: {fileID: 3712731638593126599}
   shootEffect: {fileID: 0}
   projectile: {fileID: 8996022978090475691, guid: 69837c5aac7b04a4f8c535056d1824ec,
@@ -410,20 +436,20 @@ MonoBehaviour:
   instantRotateTowardsTargetBeforeFiring: 0
   maxAttackers: 10
   meleeCriticalHitChance: 750
-  meleeCriticalDamageMultiplier: 10
-  rangedCriticalDamageMultiplier: 10
+  meleeCriticalDamageMultiplier: 5
+  rangedCriticalDamageMultiplier: 5
   aimingMovementSpeedPenalty: 0.8
   soldierGuardingFocus: 0
   hasGuardTarget: 0
   guardTarget: {x: 0, y: 0, z: 0}
   hasRangedAttack: 1
   fullAutoShootInterval: 0.2
-  reloadDuration: 2
+  reloadDuration: 3
   magazineCapacity: 1
   magazineAmmo: 1
   ammoType: 3
   isReloading: 0
-  shootDamage: 10
+  shootDamage: 25
   maxShootDistance: 12
   maxAngleToShoot: 8
   isHoldingFire: 0
@@ -482,18 +508,18 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0.1
-      value: 0.1
-      inSlope: 0.13636364
-      outSlope: 0.13636364
+      value: 0.3
+      inSlope: 0.090909086
+      outSlope: 0.090909086
       tangentMode: 34
       weightedMode: 0
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 1.2
-      value: 0.25
-      inSlope: 0.13636364
-      outSlope: 0.13636364
+      value: 0.4
+      inSlope: 0.090909086
+      outSlope: 0.090909086
       tangentMode: 34
       weightedMode: 0
       inWeight: 0.33333334
@@ -716,7 +742,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.69, y: 1.0452071}
+    oldSize: {x: 0.7709677, y: 0.9806452}
     newSize: {x: 0.29, y: 0.28}
     adaptiveTilingThreshold: 0.5
     drawMode: 0

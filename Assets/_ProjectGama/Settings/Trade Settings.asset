@@ -23,7 +23,7 @@ MonoBehaviour:
     SerializationNodes: []
   resources:
   - resource: 0
-    initialAmount: 10000
+    initialAmount: 0
     visibleInResourcesOverview: 1
     slotTaken: 100
     boughtAmountFirstButton: 10
@@ -35,7 +35,7 @@ MonoBehaviour:
     costToCraft: []
     craftDuration: 0
   - resource: 1
-    initialAmount: 10
+    initialAmount: 0
     visibleInResourcesOverview: 1
     slotTaken: 100
     boughtAmountFirstButton: 10
@@ -47,7 +47,7 @@ MonoBehaviour:
     costToCraft: []
     craftDuration: 0
   - resource: 2
-    initialAmount: 10
+    initialAmount: 0
     visibleInResourcesOverview: 1
     slotTaken: 100
     boughtAmountFirstButton: 10
@@ -59,7 +59,7 @@ MonoBehaviour:
     costToCraft: []
     craftDuration: 0
   - resource: 3
-    initialAmount: 100
+    initialAmount: 0
     visibleInResourcesOverview: 1
     slotTaken: 1
     boughtAmountFirstButton: 1
@@ -73,7 +73,7 @@ MonoBehaviour:
       ammount: 1
     craftDuration: 10
   - resource: 4
-    initialAmount: 1000
+    initialAmount: 0
     visibleInResourcesOverview: 1
     slotTaken: 1
     boughtAmountFirstButton: 1
@@ -101,7 +101,31 @@ MonoBehaviour:
     costToCraft: []
     craftDuration: 10
   - resource: 6
-    initialAmount: 10
+    initialAmount: 0
+    visibleInResourcesOverview: 1
+    slotTaken: 100
+    boughtAmountFirstButton: 10
+    boughtAmountSecondButton: 100
+    canBeBoughtForMoney: 0
+    priceFor1WhenBoughtForMoney: 1
+    canBeCrafted: 0
+    craftAmmount: 1
+    costToCraft: []
+    craftDuration: 0
+  - resource: 7
+    initialAmount: 50
+    visibleInResourcesOverview: 1
+    slotTaken: 100
+    boughtAmountFirstButton: 10
+    boughtAmountSecondButton: 100
+    canBeBoughtForMoney: 0
+    priceFor1WhenBoughtForMoney: 1
+    canBeCrafted: 0
+    craftAmmount: 1
+    costToCraft: []
+    craftDuration: 0
+  - resource: 8
+    initialAmount: 0
     visibleInResourcesOverview: 1
     slotTaken: 100
     boughtAmountFirstButton: 10

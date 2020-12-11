@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 4211566127390255730}
   - component: {fileID: 89692885495257803}
   - component: {fileID: 1434589628902826795}
-  m_Layer: 8
+  m_Layer: 18
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -104,7 +104,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 96351001
-  m_SortingLayer: -4
+  m_SortingLayer: -7
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: ba676e28c730d344da625e760f2f9a64, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -267,7 +267,7 @@ GameObject:
   - component: {fileID: 4773733238874260157}
   - component: {fileID: 8969286797918689378}
   - component: {fileID: 7880753463638171997}
-  m_Layer: 0
+  m_Layer: 18
   m_Name: Shadow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -326,7 +326,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 540008877
-  m_SortingLayer: -5
+  m_SortingLayer: -8
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 73bb10ec164d8864db97cb6743220959, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.4117647}
@@ -494,6 +494,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: PermanentInfo
+      objectReference: {fileID: 0}
+    - target: {fileID: 8078047581201364861, guid: b56441932ab7f314cb254d41aaf929a5,
+        type: 3}
+      propertyPath: m_Layer
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 8904057772297267087, guid: b56441932ab7f314cb254d41aaf929a5,
         type: 3}

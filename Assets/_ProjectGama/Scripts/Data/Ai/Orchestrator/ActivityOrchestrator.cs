@@ -91,8 +91,16 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                         }
                         else
                         {
-                            EnqueueCoroutine(worker, worker, woodcutterOrchestrator.FindClosestBoxToCarryResourcesTo(worker));
-                            continue;
+                            if (worker.carrying.Any(e => e is Zombie))
+                            {
+                                carrierOrchestrator.CarryResourcesToStorage(worker);
+                                continue;
+                            }
+                            else
+                            {
+                                EnqueueCoroutine(worker, worker, woodcutterOrchestrator.FindClosestBoxToCarryResourcesTo(worker));
+                                continue;
+                            }
                         }
                     }
                     case WorkerFocus.Miner:
@@ -104,8 +112,16 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                         }
                         else
                         {
-                            EnqueueCoroutine(worker, worker, minerOrchestrator.FindClosestBoxToCarryResourcesTo(worker));
-                            continue;
+                            if (worker.carrying.Any(e => e is Zombie))
+                            {
+                                carrierOrchestrator.CarryResourcesToStorage(worker);
+                                continue;
+                            }
+                            else
+                            {
+                                EnqueueCoroutine(worker, worker, minerOrchestrator.FindClosestBoxToCarryResourcesTo(worker));
+                                continue;
+                            }
                         }
                     }
                     case WorkerFocus.TransportResources:

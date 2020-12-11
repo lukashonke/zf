@@ -1383,6 +1383,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             return true;
         }
 
+        public virtual float GetProjectileDamageReduction()
+        {
+            return 0f;
+        }
+
         /// <summary>
         /// called when this entity is restored from PoolManager
         /// </summary>

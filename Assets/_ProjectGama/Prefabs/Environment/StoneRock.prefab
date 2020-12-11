@@ -169,7 +169,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1733145279
   m_SortingLayer: -2
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_Sprite: {fileID: 21300000, guid: 2da22b4d137acaf44949e8d312b20e00, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -268,7 +268,7 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   stoneMeleeHitEffect: 
   harvestSoundEmited: 90
-  droppedResource: 20
+  droppedResource: 50
   resource: 2
   sprites: []
   spriteIndex: 0

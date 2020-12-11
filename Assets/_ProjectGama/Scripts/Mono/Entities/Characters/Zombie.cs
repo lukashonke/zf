@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -42,6 +43,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("AI")][PropertyTooltip("All historically hated entities are continously 'forgotten' by decreasing their hatred value. This interval specifies how often is hatred reduced. Lower value means if forgets hated objects more quickly.")]
         public float aggressionReduceInterval = 3f;
 
+        [JsonProperty] [FoldoutGroup("AI")] [PropertyTooltip("TODO")]
+        public AttackWaveGroup scriptedWaveGroup = null;
+
+        public int attackWaveGroupBehaviourIndex = 0;
+
         [FoldoutGroup("Combat")][BoxGroup("Combat/Rampage")][PropertyTooltip("List of entities that were selected as zombie rampage targets.")]
         public List<Entity> rampageAttackTargets;
         [JsonProperty][HideInInspector]
@@ -83,6 +89,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("When zombie is idle and roams around randomly, this is the position his random movement 'sort of' aim to. In time, he will there.")]
         public Vector3? randomPathAim;
+
+        [JsonProperty] [FoldoutGroup("Combat")] [PropertyTooltip("TODO")]
+        public bool predictTargetMovement;
 
         [JsonProperty][FoldoutGroup("Combat")][PropertyTooltip("If true, this zombie is a 'leader' and if all nearby zombies will have the same attack target as this zombie.")]
         public bool isZombieLeader;
@@ -145,6 +154,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 zombieRageBar = statusbar.LoadBar(StatusbarTypes.ZombieRage, false);
                 zombieRageBar.maxValue = 100;
+
+                meleeAttackBar = statusbar.LoadBar(StatusbarTypes.MeleeBar, false);
             }
         }
 
@@ -185,17 +196,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Ai.Modules.Add(new AttackClosestModule(aiUpdateInterval, false, 
                 () => this.isRampaging // check if reachable only if rampaging to destroy nearby reachable wall
                 ));
-            Ai.Modules.Add(new FollowAttackTargetModule(aiUpdateInterval));
+            Ai.Modules.Add(new FollowAttackTargetModule(aiUpdateInterval, predictTargetMovement));
 
             if (combat.HasMeleeAttack())
             {
-                Ai.Modules.Add(new MeleeAttackModule(aiUpdateInterval, meleeAttackInterval));
+                Ai.Modules.Add(new MeleeAttackModule(0.2f, meleeAttackInterval));
             }
 
             if (canRampage)
             {
                 Ai.Modules.Add(new ZombieRampageModule(rampageUpdateInterval));
             }
+
+            Ai.Modules.Add(new ScriptedAiModule(aiUpdateInterval));
 
             Ai.Modules.Add(new LeadZombieModule(aiUpdateInterval));
 
@@ -208,7 +221,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Ai.Modules.Add(new RandomRageMovementWhenDamagedModule(aiUpdateInterval));
 
             Ai.Modules.Add(new DestroyNearbyTouchingStructures(aiUpdateInterval));
-            //Ai.Modules.Add(new ModifyGraphNodesModule(ref aiUpdateInterval));
         }
 
         public override void FixedUpdate()

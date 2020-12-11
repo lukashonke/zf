@@ -10,6 +10,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
     [JsonObject(MemberSerialization.OptIn)]
     public class NaturalObject : Entity
     {
+        public override void Update()
+        {
+            
+        }
+
+        public override void FixedUpdate()
+        {
+            
+        }
+
         public override void RegisterObject(GameObject prefab)
         {
             GameobjectHolder.Instance.AddGenericObject(this);

@@ -1,0 +1,211 @@
+﻿using System;
+using System.CodeDom;
+using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono;
+using Assets._ProjectGama.Scripts.Mono.Entities;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Scenarios;
+using Assets._ProjectGama.Scripts.Util;
+using Pathfinding;
+using UnityEngine;
+using Random = UnityEngine.Random;
+
+namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
+{
+    /// <summary>
+    /// used by zombie leaders. This zombie can order other zombies to attack something.
+    /// </summary>
+    public class ScriptedAiModule : AiModule
+    {
+        public ScriptedAiModule(float updateInterval) : base(updateInterval)
+        {
+        }
+
+        public override void OnStart(Character character)
+        {
+        }
+
+        public override void OnUpdate(Character character)
+        {
+            var zombie = (Zombie) character;
+
+            if (zombie.scriptedWaveGroup == null || zombie.attackTarget != null || zombie.HasMoveTarget())
+            {
+                return;
+            }
+
+            if (zombie.scriptedWaveGroup.behaviourType == BehaviourType.Complex)
+            {
+                OnUpdateComplex(zombie);
+            }
+            else
+            {
+                OnUpdateSimpleStep(zombie, zombie.scriptedWaveGroup.behaviour);
+            }
+        }
+
+        private void OnUpdateComplex(Zombie zombie)
+        {
+            if (zombie.attackWaveGroupBehaviourIndex > zombie.scriptedWaveGroup.behaviourSteps.Count - 1)
+            {
+                zombie.attackWaveGroupBehaviourIndex = 0;
+            }
+
+            var step = zombie.scriptedWaveGroup.behaviourSteps[zombie.attackWaveGroupBehaviourIndex];
+
+            if (OnUpdateSimpleStep(zombie, step, true))
+            {
+                zombie.attackWaveGroupBehaviourIndex++;
+            }
+        }
+
+        private bool OnUpdateSimpleStep(Zombie zombie, AttackWaveGroupBehaviourStep step, bool returnTrueOnlyIfStepCompleted=false)
+        {
+            const int aggressionToAdd = 25;
+            const int attackOnlyAggression = int.MaxValue;
+
+            switch (step.behaviour)
+            {
+                case AttackWaveGroupBehaviour.Guard:
+
+                    var target = step.guardTarget;
+                    if (target != null)
+                    {
+                        Func<Path> pathFunc = () =>
+                        {
+                            if (target == null)
+                            {
+                                return null;
+                            }
+
+                            var range = Random.Range(1000, (int)(step.maxGuardDistance * 1000));
+                            RandomPath rp = RandomPath.Construct(target.position, range);
+
+                            rp.spread = 1000;
+
+                            rp.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
+                            return rp;
+                        };
+
+                        zombie.SetPath(pathFunc);
+
+                        if (returnTrueOnlyIfStepCompleted)
+                        {
+                            return Utils.Dist2(zombie.GetPosition(), step.guardTarget.position) < step.maxGuardDistance * step.maxGuardDistance / 2;
+                        }
+                        else
+                        {
+                            return true;
+                        }
+                    }
+
+                    break;
+                case AttackWaveGroupBehaviour.MoveToPlayer:
+                    zombie.SetMoveTarget(() => Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition()));
+
+                    if (returnTrueOnlyIfStepCompleted)
+                    {
+                        return Utils.Dist2(zombie.GetPosition(), Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition())) < 10;
+                    }
+                    else
+                    {
+                        return true;
+                    }
+
+                case AttackWaveGroupBehaviour.WanderToPlayer:
+                    zombie.SetWandering(true);
+                    zombie.SetMoveTarget(() => Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition()));
+
+                    if (returnTrueOnlyIfStepCompleted)
+                    {
+                        return Utils.Dist2(zombie.GetPosition(), Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition())) < 10;
+                    }
+                    else
+                    {
+                        return true;
+                    }
+
+                case AttackWaveGroupBehaviour.AttackPlayer:
+                    var entity = Utils.GetAttackPlayerEntity((Vector3)zombie?.GetPosition());
+
+                    if (entity != null)
+                    {
+                        if (step.attackOnlyPlayer)
+                        {
+                            zombie.AddAggression(entity, attackOnlyAggression, attackOnlyAggression, attackOnlyAggression);
+                        }
+                        else
+                        {
+                            zombie.AddAggression(entity, aggressionToAdd, aggressionToAdd, aggressionToAdd);
+                        }
+                    }
+
+                    if (returnTrueOnlyIfStepCompleted)
+                    {
+                        return entity == null || entity.isAlive;
+                    }
+                    else
+                    {
+                        return true;
+                    }
+
+                case AttackWaveGroupBehaviour.AttackTarget:
+                    if (step.targetToAttack != null)
+                    {
+                        if (step.attackOnlyTarget)
+                        {
+                            zombie.AddAggression(step.targetToAttack, attackOnlyAggression, attackOnlyAggression, attackOnlyAggression);
+                        }
+                        else
+                        {
+                            zombie.AddAggression(step.targetToAttack, aggressionToAdd, aggressionToAdd, aggressionToAdd);
+                        }
+                    }
+
+                    if (returnTrueOnlyIfStepCompleted)
+                    {
+                        return step.targetToAttack == null || step.targetToAttack.isAlive;
+                    }
+                    else
+                    {
+                        return true;
+                    }
+
+                    break;
+                case AttackWaveGroupBehaviour.MoveToPoint:
+                    zombie.SetMoveTarget(() => step.moveToPoint?.position ?? zombie.GetPosition());
+
+                    if (returnTrueOnlyIfStepCompleted)
+                    {
+                        return Utils.Dist2(zombie.GetPosition(), step.moveToPoint?.position ?? zombie.GetPosition()) < 10;
+                    }
+                    else
+                    {
+                        return true;
+                    }
+
+                case AttackWaveGroupBehaviour.WanderToPoint:
+                {
+                    zombie.SetWandering(true);
+                    zombie.SetMoveTarget(() => step.wanderToPoint?.position ?? zombie.GetPosition());
+
+                    if (returnTrueOnlyIfStepCompleted)
+                    {
+                        return Utils.Dist2(zombie.GetPosition(), step.wanderToPoint?.position ?? zombie.GetPosition()) < 10;
+                    }
+                    else
+                    {
+                        return true;
+                    }
+                    break;
+                }
+                case AttackWaveGroupBehaviour.RandomWander:
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
+
+            return false;
+        }
+    }
+}

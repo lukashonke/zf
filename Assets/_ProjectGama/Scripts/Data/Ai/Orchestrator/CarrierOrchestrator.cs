@@ -13,7 +13,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
     /// <summary>
     /// methods for worker of role Carrier
     /// </summary>
-    public class CarrierOrchestrator
+    public class CarrierOrchestrator : WorkerOrchestrator
     {
         public void CarryResourcesToStorage(Worker worker)
         {

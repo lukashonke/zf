@@ -12,28 +12,38 @@ namespace Assets._ProjectGama.Scripts.Util.Animation
     {
         private readonly Animator animator;
 
-        public GamaUnityAnimator(Animator animator)
+        public GamaUnityAnimator(Animator animator, bool enabled=true)
         {
+            this.enabled = enabled;
             this.animator = animator;
+
+            if (!enabled)
+            {
+                animator.enabled = false;
+            }
         }
 
         public override void SetTrigger(string name)
         {
+            if (!enabled) return;
             animator.SetTrigger(name);
         }
 
         public override void ResetTrigger(string name)
         {
+            if (!enabled) return;
             animator.ResetTrigger(name);
         }
 
         public override void SetSpeed(float speed)
         {
+            if (!enabled) return;
             animator.speed = speed;
         }
 
         public override void SetFloat(string name, float val)
         {
+            if (!enabled) return;
             animator.SetFloat(name, val);
         }
 
