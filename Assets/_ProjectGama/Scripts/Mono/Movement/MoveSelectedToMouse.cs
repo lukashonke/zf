@@ -29,7 +29,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
         // Update is called once per frame
         void Update()
         {
-            var tilemap = Gamesystem.Instance.StructuresTilemap;
+            /*var tilemap = Gamesystem.Instance.StructuresTilemap;
             var mousePos = tilemap.WorldToCell(Utils.GetMousePosition());
 
             if (s != null)
@@ -42,7 +42,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
             if (s != null)
             {
                 s.GetComponent<SpriteRenderer>().enabled = false;
-            }
+            }*/
 
             if (Input.GetMouseButtonDown(0) ||Input.GetKeyDown(KeyCode.Escape))
             {
