@@ -14,6 +14,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public class Bed : Structure
     {
+        public Bed()
+        {
+            width = 2;
+        }
+
         public override void SaveReferences()
         {
             base.SaveReferences();

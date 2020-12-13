@@ -203,5 +203,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
             return StructureSpriteType.Line;
         }
+
+        public override void DeleteMe()
+        {
+            base.DeleteMe();
+
+            if (this.transform.parent != null)
+            {
+                Destroy(this.transform.parent.gameObject);
+            }
+        }
     }
 }
