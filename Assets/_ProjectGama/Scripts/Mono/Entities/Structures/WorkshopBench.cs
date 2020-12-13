@@ -24,6 +24,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public Worker assignedWorker = null;
         public long assignedWorkerId = 0;
 
+        public WorkshopBench()
+        {
+            width = 2;
+        }
+
         public int GetResourcesAmount(GameResource resource)
         {
             if (!resources.ContainsKey(resource)) return 0;

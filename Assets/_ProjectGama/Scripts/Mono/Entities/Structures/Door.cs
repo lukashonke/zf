@@ -55,9 +55,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             base.Start();
 
             openDirection = GetForwardVector(-90);
-            this.basePosition = transform.position;
+            this.basePosition = transform.localPosition;
 
             UpdatePathfinding();
+        }
+
+        public override Vector3 GetPosition()
+        {
+            return this.transform.parent.position;
         }
 
         public override void OnTriggerEnter2D(Collider2D collider)
@@ -102,6 +107,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             base.OnCollisionStay2D(collision);
 
             //isMoving = true;
+        }
+
+        public override void DeleteMe()
+        {
+            base.DeleteMe();
+
+            if (this.transform.parent != null)
+            {
+                Destroy(this.transform.parent.gameObject);
+            }
         }
 
         public override void Update()
@@ -229,7 +244,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         private void UpdatePosition()
         {
-            this.transform.position = basePosition + (openDirection * (openStatus));
+            bool doorEnabled = !(openStatus > 0);
+
+            physicsCollider.enabled = doorEnabled;
+
+            this.transform.localRotation = Quaternion.Euler(0, 0, Mathf.Lerp(90, 0, openStatus));
+            //this.transform.position = basePosition + (openDirection * (openStatus));
         }
 
         public override string GetEntityUiTitle()
