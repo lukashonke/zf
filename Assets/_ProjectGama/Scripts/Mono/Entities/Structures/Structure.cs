@@ -58,8 +58,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 var tilemap = Gamesystem.Instance.StructuresTilemap;
                 startPosition = tilemap.WorldToCell(GetPosition());
 
-                Debug.DrawLine(startPosition, startPosition + new Vector3Int(0, 1, 0), Color.blue, 5f);
-
                 //TODO bug claims one tile to the right apparently
 
                 this.tilesPositions = GetTiles().ToArray();
@@ -160,6 +158,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
             else
             {
+                Debug.DrawRay(GetPosition(), GetForwardVector(), Color.yellow, 60f);
+
+                var heading = GetForwardVector();
+
                 //TODO nerespektuje direction
 
                 List<Vector3Int> tiles = new List<Vector3Int>();
@@ -167,12 +169,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 {
                     for (int y = 0; y < height; y++)
                     {
-                        tiles.Add(new Vector3Int(startPosition.x + x, startPosition.y + y, startPosition.z));
+                        var addWidth = new Vector3(heading.x, heading.y) * x;
+
+                        //tiles.Add(new Vector3Int(startPosition.x + x, startPosition.y + y, startPosition.z));
+                        tiles.Add(new Vector3Int( (startPosition.x + (int)addWidth.x), (startPosition.y + (int)addWidth.y), startPosition.z));
                     }
                 }
 
                 return tiles;
             }
+        }
+
+        public override Vector3 GetForwardVector()
+        {
+            float angleRad = (transform.rotation.eulerAngles.z) * Mathf.Deg2Rad;
+            return new Vector3(Mathf.Cos(angleRad), Mathf.Sin(angleRad), 0);
         }
 
         public override void OnDie(Entity killer)

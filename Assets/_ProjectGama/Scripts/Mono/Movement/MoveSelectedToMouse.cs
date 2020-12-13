@@ -2,6 +2,7 @@
 using System.Linq;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using UnityEngine;
@@ -23,9 +24,26 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
         private Vector3 dragStart;
         private List<GameObject> placeholders;
 
+        private Structure s;
+
         // Update is called once per frame
         void Update()
         {
+            var tilemap = Gamesystem.Instance.StructuresTilemap;
+            var mousePos = tilemap.WorldToCell(Utils.GetMousePosition());
+
+            if (s != null)
+            {
+                s.GetComponent<SpriteRenderer>().enabled = true;
+            }
+
+            s = TilemapUtils.GetStructureAtTile(Gamesystem.Instance.GridInformation, mousePos);
+
+            if (s != null)
+            {
+                s.GetComponent<SpriteRenderer>().enabled = false;
+            }
+
             if (Input.GetMouseButtonDown(0) ||Input.GetKeyDown(KeyCode.Escape))
             {
                 if (isDragging)

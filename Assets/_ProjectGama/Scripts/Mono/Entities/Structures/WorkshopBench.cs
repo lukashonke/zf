@@ -7,6 +7,7 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Item;
 using Newtonsoft.Json;
+using UnityEngine;
 using UnityEngine.TestTools;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
@@ -80,6 +81,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public bool CanFunction()
         {
             return true;
+        }
+
+        public override Vector3 GetPosition()
+        {
+            if (this.transform.parent == null)
+                return base.GetPosition();
+            else
+            {
+                return this.transform.parent.position;
+            }
         }
     }
 }
