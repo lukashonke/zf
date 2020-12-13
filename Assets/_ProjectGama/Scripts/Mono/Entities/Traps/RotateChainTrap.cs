@@ -18,9 +18,6 @@ using UnityEngine.Tilemaps;
 public class RotateChainTrap : ReloadingTrap, ICanFire
 {
     [FoldoutGroup("References")]
-    public ChainTrapBase trapBase;
-
-    [FoldoutGroup("References")]
     public IEnumerable<Chain> chains;
 
     [JsonProperty][FoldoutGroup("Trap")]
@@ -58,7 +55,6 @@ public class RotateChainTrap : ReloadingTrap, ICanFire
         base.Awake();
         this.Initialize();
         this.fired = false;
-        this.trapBase = GetComponentInChildren<ChainTrapBase>();
         this.chains = GetComponentsInChildren<Chain>();
     }
 
@@ -123,7 +119,7 @@ public class RotateChainTrap : ReloadingTrap, ICanFire
         runningTime = 0;
         minReloadTime = Time.time + 1f;
        
-        var hinge = trapBase.GetComponent<HingeJoint2D>();      
+        var hinge = this.GetComponent<HingeJoint2D>();      
         var motor = hinge.motor;
         
         motor.motorSpeed = this.motorSpeed; // set speed to motor
