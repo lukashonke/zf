@@ -55,7 +55,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             base.Start();
 
             openDirection = GetForwardVector(-90);
-            this.basePosition = transform.position;
+            this.basePosition = transform.localPosition;
 
             UpdatePathfinding();
         }
@@ -229,7 +229,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         private void UpdatePosition()
         {
-            this.transform.position = basePosition + (openDirection * (openStatus));
+            physicsCollider.enabled = !(openStatus > 0);
+
+            this.transform.localRotation = Quaternion.Euler(0, 0, Mathf.Lerp(90, 0, openStatus));
+            //this.transform.position = basePosition + (openDirection * (openStatus));
         }
 
         public override string GetEntityUiTitle()
