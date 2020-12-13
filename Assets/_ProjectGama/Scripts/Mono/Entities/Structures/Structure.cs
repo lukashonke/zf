@@ -75,6 +75,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
                 foreach (Vector3Int tilePos in tilesPositions)
                 {
+                    Debug.DrawLine(GetPosition(), tilePos, Color.yellow, 60f);
                     gridInformation.SetPositionProperty(tilePos, "Structure", (Object) this.gameObject);
                 }
 
@@ -159,6 +160,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
             else
             {
+                //TODO nerespektuje direction
+
                 List<Vector3Int> tiles = new List<Vector3Int>();
                 for (int x = 0; x < width; x++)
                 {
