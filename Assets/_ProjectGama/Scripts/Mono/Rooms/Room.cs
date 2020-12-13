@@ -132,7 +132,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             foreach (Vector3Int tile in tiles)
             {
                 Gamesystem.Instance.GridInformation.SetPositionProperty(tile, "Room", (Object) this);
-                Gamesystem.Instance.CustomFloorsTilemap.SetTile(tile, Gamesystem.Instance.defaultRoomFloorTile);
+                Gamesystem.Instance.CustomFloorsTilemap.SetTile(tile, GetDefaultRoomFloorTile());
             }
         }
 
@@ -234,6 +234,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
         protected virtual bool CanFunctionInternal()
         {
             return true;
+        }
+
+        public virtual Tile GetDefaultRoomFloorTile()
+        {
+            return Gamesystem.Instance.defaultRoomFloorTile;
         }
     }
 }

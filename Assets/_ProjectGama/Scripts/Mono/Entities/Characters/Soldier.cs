@@ -218,7 +218,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             Ai.Modules.Add(new GuardPositionModule(aiUpdateInterval));
-            Ai.Modules.Add(new BarracksModule(aiUpdateInterval));
+            //Ai.Modules.Add(new BarracksModule(aiUpdateInterval));
         }
 
         public override void FixedUpdate()

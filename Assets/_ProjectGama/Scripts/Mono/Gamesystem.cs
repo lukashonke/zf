@@ -48,6 +48,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public TradeSettings tradeSettings;
         [Required]
         public VisualSettings visualSettings;
+        [Required]
+        public References references; // TODO move all prefab and other references here
 
         [Required] [FoldoutGroup("Icons")]public Sprite genericIcon;
 
@@ -91,6 +93,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("Prefabs Structures")] public GameObject stoneWallPrefab;
         [FoldoutGroup("Prefabs Structures")]public GameObject woodenDoor;
         [FoldoutGroup("Prefabs Structures")]public GameObject treePrefab;
+        [FoldoutGroup("Prefabs Structures")]public GameObject fruitBushPrefab;
         [FoldoutGroup("Prefabs Structures")] public GameObject stoneRockPrefab;
         [FoldoutGroup("Prefabs Structures")] public GameObject sulfurRockPrefab;
         [FoldoutGroup("Prefabs Structures")]public GameObject lampPrefab;
@@ -101,6 +104,9 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("Prefabs Structures")]public GameObject largeCorpseStorageBox;
         [FoldoutGroup("Prefabs Structures")]public GameObject cctv;
         [FoldoutGroup("Prefabs Structures")]public GameObject workshopBench;
+        [FoldoutGroup("Prefabs Structures")]public GameObject bed;
+        [FoldoutGroup("Prefabs Structures")]public GameObject soldierSpawner;
+        [FoldoutGroup("Prefabs Structures")]public GameObject cropField;
 
 
         [Required] [FoldoutGroup("Prefabs Traps")]public GameObject arrowTrapPrefab;
@@ -142,6 +148,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required] [FoldoutGroup("Prefabs Rooms")]public GameObject zombieStorageRoomPrefab;
         [Required] [FoldoutGroup("Prefabs Rooms")]public GameObject resourceStorageRoomPrefab;
         [Required] [FoldoutGroup("Prefabs Rooms")]public GameObject workshopRoomPrefab;
+        [Required] [FoldoutGroup("Prefabs Rooms")]public GameObject farmRoomPrefab;
 
 
         [Required] [FoldoutGroup("Prefabs Misc")]public GameObject blockedPathPrefab;
@@ -267,6 +274,10 @@ namespace Assets._ProjectGama.Scripts.Mono
                 workshopBench, arrowResource, thinWoodenWall,
                 stoneRockPrefab, sulfurRockPrefab,
                 stoneWallPrefab,
+
+                bed, soldierSpawner,
+                fruitBushPrefab,
+                cropField,
 
                 werewolfPrefab, skeletonPrefab, foodResource, demonEssenceResource,
 

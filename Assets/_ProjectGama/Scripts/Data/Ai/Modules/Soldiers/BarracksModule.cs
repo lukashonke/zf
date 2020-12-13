@@ -12,6 +12,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
     /// if barracks exists and nothing better to do, go there
     /// TODO remove from game, this is a test functionality
     /// </summary>
+    [Obsolete("this was just a test")]
     public class BarracksModule : AiModule
     {
         public BarracksModule(float updateInterval) : base(updateInterval)

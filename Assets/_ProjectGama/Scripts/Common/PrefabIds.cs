@@ -59,7 +59,12 @@
         Werewolf = 38,
         Skeleton = 39,
 
-        FoodResource,
-        DemonEssenceResource
+        FoodResource = 40,
+        DemonEssenceResource = 41,
+
+        Bed = 42,
+        SoldierSpawner = 43,
+        FruitBush = 44,
+        CropField = 45
     }
 }

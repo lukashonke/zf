@@ -22,6 +22,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
 
         public Dictionary<ShadowType, Color> shadowColor = new Dictionary<ShadowType, Color>();
 
+        public Dictionary<int, Sprite> cropFieldSpritesByGrowStage = new Dictionary<int, Sprite>();
+
         [Button("Recalculate shadows")]
         public void UpdateShadows()
         {
@@ -49,5 +51,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         Preset5,
 
         Tree,
+        Bush
     }
 }

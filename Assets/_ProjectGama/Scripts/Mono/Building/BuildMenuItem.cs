@@ -90,6 +90,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         public List<RoomType> requiredRooms;
 
         /// <summary>
+        /// entity will be spawned at soldier spawner
+        /// </summary>
+        public bool spawnAtSoldierSpawner;
+
+        /// <summary>
         /// can only be built on top of structures of the following types
         /// </summary>
         public List<Type> requiredStructures;

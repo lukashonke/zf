@@ -6,6 +6,7 @@
         Barracks,
         ZombieStorage,
         Storage,
-        Workshop
+        Workshop,
+        Farm
     }
 }

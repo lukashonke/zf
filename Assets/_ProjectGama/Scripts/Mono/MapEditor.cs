@@ -7,6 +7,7 @@ using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
@@ -867,11 +868,31 @@ namespace Assets._ProjectGama.Scripts.Mono
                                 if (CanBuildAtPosition(targetPos, true))
                                 {
                                     Buy(activeBuildingItem);
-                                    var go = SpawnObject(targetPos, spawnTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity, spawnTile.onSpawnAction);
+
+                                    var spawnAtPos = targetPos;
+                                    Vector3? moveToPosition = null;
+
+                                    if (activeBuildingItem.spawnAtSoldierSpawner && GameobjectHolder.Instance.structures.ContainsKey(typeof(SoldierSpawner)))
+                                    {
+                                        var spawners = GameobjectHolder.Instance.structures[typeof(SoldierSpawner)];
+
+                                        if (spawners.Any())
+                                        {
+                                            moveToPosition = targetPos;
+                                            spawnAtPos = spawners.First().GetPosition();
+                                        }
+                                    }
+
+                                    var go = SpawnObject(spawnAtPos, spawnTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity, spawnTile.onSpawnAction);
 
                                     if (!go?.GetEntity()?.PlayOnBuiltSound() ?? false)
                                     {
                                         MasterAudio.PlaySoundAndForget(Gamesystem.Instance.buildSoundEffect);
+                                    }
+
+                                    if (moveToPosition.HasValue)
+                                    {
+                                        go?.GetCharacter()?.SetMoveTarget(() => targetPos, true);
                                     }
                                 }
                                 else
@@ -1018,6 +1039,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                 case RoomType.Workshop:
                 {
                     roomGo = Instantiate(Gamesystem.Instance.workshopRoomPrefab, roomPrefabPos, Quaternion.identity);
+                    break;
+                }
+                case RoomType.Farm:
+                {
+                    roomGo = Instantiate(Gamesystem.Instance.farmRoomPrefab, roomPrefabPos, Quaternion.identity);
                     break;
                 }
             }
@@ -1294,7 +1320,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             foreach (Vector3Int tile in tiles)
             {
                 Gamesystem.Instance.GridInformation.SetPositionProperty(tile, "Room", (Object) room);
-                Gamesystem.Instance.CustomFloorsTilemap.SetTile(tile, Gamesystem.Instance.defaultRoomFloorTile);
+                Gamesystem.Instance.CustomFloorsTilemap.SetTile(tile, room.GetDefaultRoomFloorTile());
             }
 
             Gamesystem.Instance.GameobjectHolder.rooms.Add(room);
@@ -1477,6 +1503,21 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             if (activeBuildingItem != null)
             {
+                if (activeBuildingItem.spawnAtSoldierSpawner)
+                {
+                    if (GameobjectHolder.Instance.structures.ContainsKey(typeof(SoldierSpawner)))
+                    {
+                        var spawners = GameobjectHolder.Instance.structures[typeof(SoldierSpawner)];
+
+                        if (!spawners.Any())
+                        {
+                            if(sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("You have no Barracks.", false);
+                            return false;
+                        }
+                    }
+                }
+
+
                 if (activeBuildingItem.requiredRooms != null)
                 {
                     var room = RoomUtils.GetRoomAtPosition(pos);
@@ -1486,6 +1527,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                         return false;
                     }
                 }
+
+                
 
                 if (activeBuildingItem.buildOnGround) // check if there is no structure
                 {
