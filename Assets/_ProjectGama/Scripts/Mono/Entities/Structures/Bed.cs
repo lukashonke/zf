@@ -15,9 +15,31 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public class Bed : Structure
     {
+        public Player assignedPlayer;
+        public long assignedPlayerId;
+
         public Bed()
         {
             width = 2;
+        }
+
+        public override void Start()
+        {
+            base.Start();
+
+            Gamestatus.Instance.OnBedsChange();
+        }
+
+        public override void DeleteMe()
+        {
+            base.DeleteMe();
+
+            Invoke("InvokeBedChange", .5f);
+        }
+
+        private void InvokeBedChange()
+        {
+            Gamestatus.Instance.OnBedsChange();
         }
 
         public override Vector3 GetPosition()

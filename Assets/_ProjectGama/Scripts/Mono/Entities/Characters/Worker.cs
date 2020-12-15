@@ -231,6 +231,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             Ai.Modules.Add(new HarvestResourceModule(aiUpdateInterval));
+            Ai.Modules.Add(new PlayerRequirementModule(5f));
+            Ai.Modules.Add(new HealthRegenerationModule(regenerateHpInterval));
             //Ai.Modules.Add(new FindWorkModule( aiUpdateInterval));
         }
 
@@ -834,7 +836,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             sb.AppendLine($"HP: {hp} / {maxHp}");
             sb.AppendLine($"Cost: {dailyWage}g / day");
             sb.AppendLine($"Focus: {focus.ToString()}");
-            sb.AppendLine($"Can carry {maximumCarry} dead zombies");
+
+            if (isUnhappy)
+            {
+                sb.AppendLine($"Unhappy");
+            }
 
             return sb.ToString();
         }

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Mono.Storages;
@@ -21,9 +22,12 @@ namespace Assets._ProjectGama.Scripts.Mono
     /// <summary>
     /// handles UI information and game resource management (wood, money, etc)
     /// </summary>
-    public class Gamestatus : MonoBehaviour
+    public class  Gamestatus : MonoBehaviour
     {
         public static Gamestatus Instance;
+
+        public int playerPopulation;
+        public int bedCount;
 
         public Dictionary<GameResource, ResourceMetadata> resourceMetadata = new Dictionary<GameResource, ResourceMetadata>();
         public Dictionary<(ZombieClass, ZombieCorpseDamage), ZombieCorpseMetadata> zombieCorpseMetadata = new Dictionary<(ZombieClass, ZombieCorpseDamage), ZombieCorpseMetadata>();
@@ -40,6 +44,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public TextMeshProUGUI moneyText;
         public TextMeshProUGUI balanceText;
+        public TextMeshProUGUI populationText;
         public TextMeshProUGUI zombieStatusText;
 
         public List<Incomes> incomes = new List<Incomes>();
@@ -557,6 +562,17 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             moneyText.text = $"{Utils.FormatMoney(resources[GameResource.Money])}g";
 
+            if (playerPopulation > bedCount)
+            {
+                populationText.color = Color.red;
+                populationText.text = $"{playerPopulation}/{bedCount}";
+            }
+            else
+            {
+                populationText.color = Color.white;
+                populationText.text = $"{playerPopulation}/{bedCount}";
+            }
+
             foreach (var kp in resources)
             {
                 TradeItem tradeSettings = Gamesystem.Instance.tradeSettings.resources.FirstOrDefault(t => t.resource == kp.Key);
@@ -766,6 +782,34 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
 
             // TODO skryvat i horizontal picker kdyz neni autobuy oznacen
+        }
+
+        public Bed FindFreeBed()
+        {
+            if (GameobjectHolder.Instance.structures.ContainsKey(typeof(Bed)))
+            {
+                return (Bed) GameobjectHolder.Instance.structures[typeof(Bed)].FirstOrDefault(b => b != null && b is Bed bed && bed.isAlive && bed.assignedPlayer == null);
+            }
+
+            return null;
+        }
+
+        public void OnPlayersChange()
+        {
+            playerPopulation = GameobjectHolder.Instance.players.Count(p => p != null && p.isAlive);
+        }
+
+        public void OnBedsChange()
+        {
+            if (GameobjectHolder.Instance.structures.ContainsKey(typeof(Bed)))
+            {
+                bedCount = GameobjectHolder.Instance.structures[typeof(Bed)].Count(b => b != null && b.isAlive);
+            }
+
+            foreach (Player player in GameobjectHolder.Instance.players.Where(p => p.assignedBed == null))
+            {
+                player.TryToFindBed();
+            }
         }
     }
 }

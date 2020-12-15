@@ -218,6 +218,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             Ai.Modules.Add(new GuardPositionModule(aiUpdateInterval));
+
+            Ai.Modules.Add(new PlayerRequirementModule(5f));
+            Ai.Modules.Add(new HealthRegenerationModule(regenerateHpInterval));
             //Ai.Modules.Add(new BarracksModule(aiUpdateInterval));
         }
 
@@ -241,11 +244,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 case SoldierMentalStatus.None:
                 case SoldierMentalStatus.Retreat:
-                    SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementSpeedAdd) * GetCarryMovementBonus() * (isAiming ? aimingMovementSpeedPenalty : 1f));
+                    SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementSpeedAdd) * GetCarryMovementBonus() * (isAiming ? aimingMovementSpeedPenalty : 1f) * happinessMovementMul);
                     break;
                 case SoldierMentalStatus.FastRetreat:
                 case SoldierMentalStatus.Panic:
-                    SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementSpeedAdd) * GetCarryMovementBonus());
+                    SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementSpeedAdd) * GetCarryMovementBonus() * happinessMovementMul);
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();
@@ -538,6 +541,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             sb.AppendLine($"Magazine: {magazineAmmo} / {magazineCapacity}");
             sb.AppendLine($"Cost: {dailyWage}g. / day");
             sb.AppendLine($"Focus: {soldierGuardingFocus.ToString()}");
+
+            if (isUnhappy)
+            {
+                sb.AppendLine($"Unhappy");
+            }
+
             if(isReloading) sb.AppendLine($"reloading");
 
             return sb.ToString();
