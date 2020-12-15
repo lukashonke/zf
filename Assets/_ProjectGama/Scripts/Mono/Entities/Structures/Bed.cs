@@ -34,6 +34,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             base.DeleteMe();
 
+            if (assignedPlayer != null)
+            {
+                assignedPlayer.UnassignBed();
+            }
+
             Invoke("InvokeBedChange", .5f);
         }
 

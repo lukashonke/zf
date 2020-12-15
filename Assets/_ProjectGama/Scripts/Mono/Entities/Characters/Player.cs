@@ -97,6 +97,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Gamestatus.Instance.OnPlayersChange();
 
             TryToFindBed();
+
+            if (assignedBed == null)
+            {
+                nextApplyNoBedPenalty = Time.time + noBedApplyPenaltyDelay;
+            }
         }
 
         public override void Update()
@@ -509,6 +514,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 assignedBed.assignedPlayer = null;
                 assignedBed = null;
+                nextApplyNoBedPenalty = Time.time + noBedApplyPenaltyDelay;
             }
         }
 
@@ -532,12 +538,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     }
                 }
 
+                bool applyNoBedPenalty = false;
+
                 if (assignedBed == null)
                 {
                     TryToFindBed();
+
+                    applyNoBedPenalty = assignedBed == null && Time.time > nextApplyNoBedPenalty;
                 }
 
-                if (daysNotFed > 0 || daysNotPaid > 0 || assignedBed == null)
+                if (daysNotFed > 0 || daysNotPaid > 0 || applyNoBedPenalty)
                 {
                     SetUnhappy(true);
                 }
@@ -563,6 +573,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public int daysNotPaid = 0;
         public int daysNotFed = 0;
+
+        public float noBedApplyPenaltyDelay = 20f;
+        private float nextApplyNoBedPenalty = 0;
 
         public override float GetHappinessMovementMul()
         {
