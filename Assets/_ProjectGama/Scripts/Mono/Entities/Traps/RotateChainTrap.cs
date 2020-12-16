@@ -168,15 +168,9 @@ public class RotateChainTrap : ReloadingTrap, ICanFire
 
     public bool CanFire(Vector3 target)
     {
-        return !isRunning /*&& isAlive*/ && !fired;
+        return !isRunning && isAlive && !fired;
     }
 
-    public void Fire(Vector3 target)
-    {
-        minReloadTime = Time.time + 1f;
-        var heading = GetForwardVector(0);
-        fired = true;
-    }
 
     public override string GetEntityUiTitle()
     {
@@ -221,5 +215,10 @@ public class RotateChainTrap : ReloadingTrap, ICanFire
                 entity.ReceiveDamage(this.damage, this, false, entity.GetPosition());
             }       
         }
+    }
+
+    public void Fire(Vector3 target)
+    {
+        throw new NotImplementedException();
     }
 }

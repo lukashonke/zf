@@ -337,8 +337,8 @@ MonoBehaviour:
   isRegistered: 0
   team: 0
   physicalSize: 1
-  hp: 0
-  maxHp: 0
+  hp: 10
+  maxHp: 10
   isAlive: 0
   attackers: []
   attackersCount: 0
