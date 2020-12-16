@@ -73,7 +73,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 foreach (Player player in Gamesystem.Instance.GameobjectHolder.players)
                 {
                     player.OnDay();
-                    player.PayDailyWage();
+                    player.PayDailyWage(true);
+                    player.Feed(true);
                 }
 
                 Gamesystem.Instance.Status.OnDay();

@@ -7,6 +7,7 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Item;
 using Newtonsoft.Json;
+using UnityEngine;
 using UnityEngine.TestTools;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
@@ -14,9 +15,46 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public class Bed : Structure
     {
+        public Player assignedPlayer;
+        public long assignedPlayerId;
+
         public Bed()
         {
             width = 2;
+        }
+
+        public override void Start()
+        {
+            base.Start();
+
+            Gamestatus.Instance.OnBedsChange();
+        }
+
+        public override void DeleteMe()
+        {
+            base.DeleteMe();
+
+            if (assignedPlayer != null)
+            {
+                assignedPlayer.UnassignBed();
+            }
+
+            Invoke("InvokeBedChange", .5f);
+        }
+
+        private void InvokeBedChange()
+        {
+            Gamestatus.Instance.OnBedsChange();
+        }
+
+        public override Vector3 GetPosition()
+        {
+            if (this.transform.parent == null)
+                return base.GetPosition();
+            else
+            {
+                return this.transform.parent.position;
+            }
         }
 
         public override void SaveReferences()

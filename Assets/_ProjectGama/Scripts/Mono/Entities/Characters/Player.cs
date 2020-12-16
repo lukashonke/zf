@@ -9,6 +9,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using Sirenix.OdinInspector;
+using UnityEditorInternal;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
@@ -55,6 +56,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Main")][Tooltip("Daily cost of this soldier, in money.")] 
         public int dailyWage = 1000;
 
+        [JsonProperty] [FoldoutGroup("Main")] [Tooltip("Daily ammount of food eaten.")]
+        public int foodConsumed = 1;
+
         [JsonProperty][FoldoutGroup("AI")][Tooltip("How often is Update() method called in activites.")] 
         public float activityUpdateInterval = .5f;
 
@@ -72,6 +76,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty] [Tooltip("TODO")]
         public float delayToResurrectZombie = 5f;
 
+        public Bed assignedBed;
+        public long assignedBedId;
+
         public override void Awake()
         {
             base.Awake();
@@ -85,6 +92,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 stressBar = statusbar.LoadBar(StatusbarTypes.Stress, false);
                 meleeBar = statusbar.LoadBar(StatusbarTypes.MeleeBar, false);
+            }
+
+            Gamestatus.Instance.OnPlayersChange();
+
+            TryToFindBed();
+
+            if (assignedBed == null)
+            {
+                nextApplyNoBedPenalty = Time.time + noBedApplyPenaltyDelay;
             }
         }
 
@@ -307,6 +323,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             base.OnDie(killer);
 
             Invoke("ResurrectSoldierAsZombie", delayToResurrectZombie);
+
+            UnassignBed();
+
+            Gamestatus.Instance.OnPlayersChange();
+        }
+
+        public override void DeleteMe()
+        {
+            base.DeleteMe();
+
+            Gamestatus.Instance.OnPlayersChange();
         }
 
         public void ResurrectSoldierAsZombie()
@@ -402,7 +429,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             this.isPausingActivities = val;
 
             if (val)
-            {
+            {   
                 SetMoveTarget(null, true);
             }
         }
@@ -411,9 +438,44 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// pay resources required for this soldier every day
         /// TODO what to do if cant pay?
         /// </summary>
-        public virtual void PayDailyWage()
+        public virtual bool PayDailyWage(bool updateDaysNotPaid)
         {
-            Gamestatus.Instance.Pay(dailyWage, true);
+            if (!Gamestatus.Instance.Pay(dailyWage, false))
+            {
+                if (updateDaysNotPaid)
+                {
+                    daysNotPaid++;
+                }
+                return false;
+            }
+            else
+            {
+                if (updateDaysNotPaid)
+                {
+                    daysNotPaid = 0;
+                }
+                return true;
+            }
+        }
+
+        public virtual bool Feed(bool updateDaysNotFed)
+        {
+            if (!Gamestatus.Instance.Pay(foodConsumed, false, GameResource.Food))
+            {
+                if (updateDaysNotFed)
+                {
+                    daysNotFed++;
+                }
+                return false;
+            }
+            else
+            {
+                if (updateDaysNotFed)
+                { 
+                    daysNotFed = 0;
+                }
+                return true;
+            }
         }
 
         public override void PlayOnSelectedSound()
@@ -434,6 +496,135 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override bool CanWork()
         {
             return attackTarget == null && mentalStatus == SoldierMentalStatus.None && !isRooted;
+        }
+
+        public void TryToFindBed()
+        {
+            var bed = Gamestatus.Instance.FindFreeBed();
+            if (bed != null)
+            {
+                bed.assignedPlayer = this;
+                assignedBed = bed;
+            }
+        }
+
+        public void UnassignBed()
+        {
+            if (assignedBed != null)
+            {
+                assignedBed.assignedPlayer = null;
+                assignedBed = null;
+                nextApplyNoBedPenalty = Time.time + noBedApplyPenaltyDelay;
+            }
+        }
+
+        public virtual void CheckHasRequirements()
+        {
+            if (daysNotFed > 0 || daysNotPaid > 0 || assignedBed == null)
+            {
+                if (daysNotFed > 0)
+                {
+                    if(Feed(false))
+                    {
+                        daysNotFed = 0;
+                    }
+                }
+
+                if (daysNotPaid > 0)
+                {
+                    if (PayDailyWage(false))
+                    {
+                        daysNotPaid = 0;
+                    }
+                }
+
+                bool applyNoBedPenalty = false;
+
+                if (assignedBed == null)
+                {
+                    TryToFindBed();
+
+                    applyNoBedPenalty = assignedBed == null && Time.time > nextApplyNoBedPenalty;
+                }
+
+                if (daysNotFed > 0 || daysNotPaid > 0 || applyNoBedPenalty)
+                {
+                    SetUnhappy(true);
+                }
+                else
+                {
+                    SetUnhappy(false);
+                }
+            }
+            else 
+            {
+                SetUnhappy(false);
+            }
+        }
+
+        public bool isUnhappy;
+        public int regenerateHpAmount = 1;
+        public float regenerateHpInterval = 1f;
+
+        public float happinessMovementMul = 1f;
+
+        public float regenerateHpDelaySinceSeenZombie = 5f;
+        private float nextRegenerateHp = 0;
+
+        public int daysNotPaid = 0;
+        public int daysNotFed = 0;
+
+        public float noBedApplyPenaltyDelay = 20f;
+        private float nextApplyNoBedPenalty = 0;
+
+        public override float GetHappinessMovementMul()
+        {
+            return happinessMovementMul;
+        }
+
+        public virtual void SetUnhappy(bool b)
+        {
+            isUnhappy = b;
+
+            if (isUnhappy)
+            {
+                happinessMovementMul = 0.75f;
+                RecalculateMovementSpeed();
+            }
+            else
+            {
+                happinessMovementMul = 1f;
+                RecalculateMovementSpeed();
+            }
+        }
+
+        public bool CanRegenerateHp()
+        {
+            if (attackTarget != null)
+            {
+                nextRegenerateHp = Time.time + regenerateHpDelaySinceSeenZombie;
+                return false;
+            }
+
+            //TODO make better
+            return !isUnhappy && attackTarget == null && nextRegenerateHp < Time.time;
+        }
+
+        public void RegenerateHp()
+        {
+            if (hp < maxHp)
+            {
+                hp += regenerateHpAmount;
+                if (hp > maxHp)
+                {
+                    hp = maxHp;
+                }
+
+                if (healthbar != null)
+                {
+                    healthbar.SetHp(hp);
+                }
+            }
         }
     }
 }

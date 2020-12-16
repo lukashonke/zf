@@ -413,7 +413,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// <summary>
         /// returns vector pointing in the direction of this entity's rotation
         /// </summary>
-        public Vector3 GetForwardVector()
+        public virtual Vector3 GetForwardVector()
         {
             return Utils.GetHeading(this.transform);
         }

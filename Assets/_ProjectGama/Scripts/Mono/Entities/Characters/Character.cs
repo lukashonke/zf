@@ -1068,7 +1068,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// </summary>
         public virtual void RecalculateMovementSpeed()
         {
-            SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementSpeedAdd) * GetCarryMovementBonus());
+            SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementSpeedAdd) * GetCarryMovementBonus() * GetHappinessMovementMul());
+        }
+
+        public virtual float GetHappinessMovementMul()
+        {
+            return 1f;
         }
 
         enum AnimationEvents
