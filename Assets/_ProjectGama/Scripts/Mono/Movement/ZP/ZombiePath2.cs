@@ -1,4 +1,5 @@
-﻿using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+﻿using System;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
 using Pathfinding;
 using Pathfinding.RVO;
@@ -91,9 +92,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                     }
                 }
 
-                //Debug.Log(reachedEndOfPath);
-                //Debug.DrawLine(pos, path.vectorPath[currentWaypoint], Color.blue);
-
                 if (!reachedEndOfPath)
                 {
                     Vector3 direction = (path.vectorPath[currentWaypoint] - ToWorld(pos)).normalized;
@@ -116,8 +114,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                         moveDelta = desiredVelocity * delta;
                     }
 
-                    
-
                     ClampToNavmesh(desiredPosition);
 
                     if (enableRotation)
@@ -129,13 +125,65 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                 }
                 else
                 {
+                    if (distanceToWaypoint > 2f) // almost there, but then suddenly not - cancel path
+                    {
+                        path.Release(this);
+                        path = null;
+                        return;
+                    }
+
+                    var diff = distanceToWaypoint / endReachedDistance;
+                    var slowdown = CalculateSlowdown(diff);
+
                     if (!prevTargetReached)
                     {
                         OnTargetReached();
                     }
+
+                    if (slowdown > 0.01f)
+                    {
+                        Vector3 direction = (path.vectorPath[currentWaypoint] - ToWorld(pos)).normalized;
+                        var desiredSpeed = maxSpeed * slowdown;
+                        Vector3 desiredVelocity = direction * desiredSpeed;
+
+                        var desiredPosition = position + desiredVelocity;
+
+                        Vector3 moveDelta;
+                        if (rvoController != null && rvoController.enabled)
+                        {
+                            rvoController.SetTarget(desiredPosition, desiredSpeed, desiredSpeed * 1.2f);
+                            moveDelta = rvoController.CalculateMovementDelta(position, delta);
+                        }
+                        else
+                        {
+                            moveDelta = desiredVelocity * delta;
+                        }
+
+                        ClampToNavmesh(desiredPosition);
+
+                        if (enableRotation)
+                        {
+                            character.SetRotationTarget(desiredPosition);
+                        }
+
+                        rb.MovePosition(pos + ToPlane(moveDelta));
+                    }
+                    else
+                    {
+                        path.Release(this);
+                        path = null;
+                    }
                 }
             }
+
             UpdateVelocity();
+        }
+
+        private float CalculateSlowdown(float diff)
+        {
+            var x = Mathf.Clamp01(diff);
+
+            return (float) (Math.Abs(x - 1) < 0.0001f ? 1 : 1 - Math.Pow(2, -10 * x));
         }
 
         protected void UpdateVelocity () 
