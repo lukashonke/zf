@@ -18,9 +18,6 @@ using UnityEngine.Tilemaps;
 public class RotateChainTrap : ReloadingTrap, ICanFire
 {
     [FoldoutGroup("References")]
-    public ChainTrapBase trapBase;
-
-    [FoldoutGroup("References")]
     public IEnumerable<Chain> chains;
 
     [JsonProperty][FoldoutGroup("Trap")]
@@ -58,7 +55,6 @@ public class RotateChainTrap : ReloadingTrap, ICanFire
         base.Awake();
         this.Initialize();
         this.fired = false;
-        this.trapBase = GetComponentInChildren<ChainTrapBase>();
         this.chains = GetComponentsInChildren<Chain>();
     }
 
@@ -123,11 +119,12 @@ public class RotateChainTrap : ReloadingTrap, ICanFire
         runningTime = 0;
         minReloadTime = Time.time + 1f;
        
-        var hinge = trapBase.GetComponent<HingeJoint2D>();      
+        var hinge = this.GetComponent<HingeJoint2D>();      
         var motor = hinge.motor;
         
         motor.motorSpeed = this.motorSpeed; // set speed to motor
         motor.maxMotorTorque = this.motorSpeedLimit; // set speed limit
+        hinge.useLimits = false;
         hinge.motor = motor; // assign motor back to hinge joint
         hinge.useMotor = true; // turn motor on 
 
@@ -172,15 +169,10 @@ public class RotateChainTrap : ReloadingTrap, ICanFire
 
     public bool CanFire(Vector3 target)
     {
-        return !isRunning /*&& isAlive*/ && !fired;
+        // TODO VZ Neumím té pasti nastavit aby byla Alive, zatím to tedy netestuji. 
+        return !isRunning && /*isAlive &&*/ !fired;
     }
 
-    public void Fire(Vector3 target)
-    {
-        minReloadTime = Time.time + 1f;
-        var heading = GetForwardVector(0);
-        fired = true;
-    }
 
     public override string GetEntityUiTitle()
     {
@@ -196,7 +188,7 @@ public class RotateChainTrap : ReloadingTrap, ICanFire
     {
         StringBuilder sb = new StringBuilder();
         sb.AppendLine($"HP: {hp} / {maxHp}");
-        sb.AppendLine($"Reloaded: {(fired ? "yes" : "no")}");
+        sb.AppendLine($"Reloaded: {(fired ? "no" : "yes")}");
         return sb.ToString();
     }
 
@@ -225,5 +217,10 @@ public class RotateChainTrap : ReloadingTrap, ICanFire
                 entity.ReceiveDamage(this.damage, this, false, entity.GetPosition());
             }       
         }
+    }
+
+    public void Fire(Vector3 target)
+    {
+        throw new NotImplementedException();
     }
 }
