@@ -105,6 +105,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [FoldoutGroup("Main")][Tooltip("Points towards which this entity is rotated ONLY if it has nothing to do.")]
         public IdleRotationTarget? idleRotationTarget;
 
+        public bool builtByWorker;
+
+        public float buildDuration = 4f;
+
         /// <summary>
         /// saved material of this entity
         /// </summary>
@@ -1135,8 +1139,28 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         }
 
-        public virtual bool PlayOnBuiltSound()
+        public virtual bool PlayBuiltSoundRightAfterPurchasing()
         {
+            return !builtByWorker;
+        }
+
+        public virtual bool PlayOnBuiltByWorkerSound()
+        {
+            if (!builtByWorker) return false;
+
+            if (!string.IsNullOrEmpty(onBuiltSound))
+            {
+                PlaySound(onBuiltSound);
+                return true;
+            }
+
+            return false;
+        }
+
+        public virtual bool PlayOnPlacedByPlayerSound()
+        {
+            if (builtByWorker) return false;
+
             if (!string.IsNullOrEmpty(onBuiltSound))
             {
                 PlaySound(onBuiltSound);

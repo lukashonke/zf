@@ -133,6 +133,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
                         {
                             var result = activity.Update(p);
 
+                            Debug.Log("Activity result: " + result + " at " + Time.time);
+
                             if (result == Activity.SUCCESS)
                             {
                                 // activity ran - no more activity to run

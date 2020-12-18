@@ -54,6 +54,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             SaveReferences(selector.traps);
             SaveReferences(selector.genericObjects.SelectMany(s => s.Value));
             SaveReferences(selector.rooms);
+            SaveReferences(selector.constructionEntities);
 
             //TODO SAVE resourceEntities collection
             //SaveTilemap(Gamesystem.Instance.TerrainTilemap, "terrain", settings);
@@ -116,6 +117,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             RestoreReferences(selector.traps);
             RestoreReferences(selector.genericObjects);
             RestoreReferences(selector.rooms);
+            RestoreReferences(selector.constructionEntities);
 
             // TODO are gridnodes refreshed?
             AstarPath.active.Scan();
@@ -354,6 +356,10 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     room.SaveReferences();
                 }
+                else if (obj is ConstructionEntity eEntity)
+                {
+                    eEntity.SaveReferences();
+                }
             }
         }
 
@@ -368,6 +374,10 @@ namespace Assets._ProjectGama.Scripts.Mono
                 else if (obj is Room room)
                 {
                     room.RestoreReferences();
+                }
+                else if (obj is ConstructionEntity eEntity)
+                {
+                    eEntity.RestoreReferences();
                 }
             }
         }

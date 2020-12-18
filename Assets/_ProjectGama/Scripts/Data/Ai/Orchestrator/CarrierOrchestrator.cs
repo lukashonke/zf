@@ -20,6 +20,32 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             worker.SetMainWorkActivity(new CarryResourceToStorageActivity());
         }
 
+        public IEnumerator FindConstructionEntity(Worker worker)
+        {
+            var toConstruct = GameobjectHolder.Instance.constructionEntities;
+            var toConstructArray = toConstruct.Where(tc => tc.initialized && tc.markedToBeConstructedBy == null && !tc.isAborted && !tc.isFinished).Select(tc => new Utils.ObjectWithPositions()
+            {
+                gameObject = tc.gameObject,
+                positions = tc.GetPositionsFromWhichThisEntityCanBeBuiltByWorker()
+            }).ToArray();
+
+            if (!toConstructArray.Any())
+            {
+                worker.orchestratorData.nextConstructionEntityFindTime = Time.time + 1f; 
+                yield break;
+            }
+
+            yield return Utils.FindGameObjectWithShortestPath(worker, worker.GetPosition(), toConstructArray, (targets) =>
+            {
+                if (targets != null)
+                {
+                    var target = targets.OrderBy(t => Utils.Dist2(t.transform.position, worker.GetPosition())).First();
+
+                    worker.SetMainWorkActivity(new BuildActivity(worker, target.GetComponent<ConstructionEntity>()));
+                }
+            });
+        }
+
         public IEnumerator FindResourcesToCarry(Worker worker)
         {
             var storageBoxesToMove = new List<StorageBox>();
@@ -30,8 +56,6 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             }
 
             storageBoxesToMove = storageBoxesToMove.Where(b => b.GetTakenCapacity() > 0).ToList();
-
-            //storageBoxesToMove.OrderBy(b => Utils.Dist(worker.GetPosition(), b.GetPosition())).ToList();
 
             yield return Utils.FindTargetWithShortestPath(worker, worker.GetPosition(), storageBoxesToMove.Select(dz => dz.GetPosition()).ToArray(), (index) =>
             {

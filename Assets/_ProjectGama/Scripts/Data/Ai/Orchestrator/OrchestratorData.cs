@@ -13,5 +13,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
         public float nextZombieFindTime;
 
         public float nextResourceToCarryFindTime;
+
+        public float nextConstructionEntityFindTime;
     }
 }

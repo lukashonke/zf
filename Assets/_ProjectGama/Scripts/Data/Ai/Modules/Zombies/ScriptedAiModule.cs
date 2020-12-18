@@ -1,5 +1,6 @@
 ﻿using System;
 using System.CodeDom;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
@@ -29,7 +30,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         {
             var zombie = (Zombie) character;
 
-            if (zombie.scriptedWaveGroup == null || zombie.attackTarget != null || zombie.HasMoveTarget())
+            //TODO hasMoveTarget = cesta se nerefreshuje
+            if (zombie.scriptedWaveGroup == null || zombie.attackTarget != null || (zombie.HasMoveTarget() && !zombie.HasPathOfType(MovementPathType.ScriptedAiPath)))
             {
                 return;
             }
@@ -101,7 +103,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
 
                     break;
                 case AttackWaveGroupBehaviour.MoveToPlayer:
-                    zombie.SetMoveTarget(() => Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition()));
+                    zombie.SetMoveTarget(() => Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition()), pathType: MovementPathType.ScriptedAiPath);
 
                     if (returnTrueOnlyIfStepCompleted)
                     {
@@ -114,7 +116,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
 
                 case AttackWaveGroupBehaviour.WanderToPlayer:
                     zombie.SetWandering(true);
-                    zombie.SetMoveTarget(() => Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition()));
+                    zombie.SetMoveTarget(() => Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition()), pathType: MovementPathType.ScriptedAiPath);
 
                     if (returnTrueOnlyIfStepCompleted)
                     {
@@ -173,7 +175,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
 
                     break;
                 case AttackWaveGroupBehaviour.MoveToPoint:
-                    zombie.SetMoveTarget(() => step.moveToPoint?.position ?? zombie.GetPosition());
+                    zombie.SetMoveTarget(() => step.moveToPoint?.position ?? zombie.GetPosition(), pathType: MovementPathType.ScriptedAiPath);
 
                     if (returnTrueOnlyIfStepCompleted)
                     {
@@ -187,7 +189,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                 case AttackWaveGroupBehaviour.WanderToPoint:
                 {
                     zombie.SetWandering(true);
-                    zombie.SetMoveTarget(() => step.wanderToPoint?.position ?? zombie.GetPosition());
+                    zombie.SetMoveTarget(() => step.wanderToPoint?.position ?? zombie.GetPosition(), pathType: MovementPathType.ScriptedAiPath);
 
                     if (returnTrueOnlyIfStepCompleted)
                     {

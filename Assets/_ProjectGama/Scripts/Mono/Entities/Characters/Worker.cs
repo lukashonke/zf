@@ -62,7 +62,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// <summary>
         /// mines a rock
         /// </summary>
-        Miner
+        Miner,
+
+        /// <summary>
+        /// gathers or creates food
+        /// </summary>
+        FoodGatherer
     }
 
     public enum MinerPolicy
@@ -76,6 +81,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     {
         CraftArrow,
         CraftStoneAmmo
+    }
+
+    public enum FoodGathererPolicy
+    {
+        All,
+        Farm,
+        FindFood
     }
 
     public enum WoodcuttingPolicy // TODO UI switch for this
@@ -109,7 +121,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// <summary>
         /// worker carries all - dead zombies and resources
         /// </summary>
-        CarryAll
+        CarryAll,
+
+        Build
     }
 
     /// <summary>
@@ -870,7 +884,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 SetMainWorkActivity(new PickupZombieActivity(this, new List<Zombie>() { zombie }, false));
 
                 // if worker has no work focus yet, set his focus to transporting resources
-                if (focus == WorkerFocus.None)
+                if (focus != WorkerFocus.TransportResources)
                 {
                     Message("I will be transporting resources", 1f, .5f);
 
@@ -886,6 +900,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             UnpauseActivities();
 
+            if (focus != WorkerFocus.ReloadTraps)
+            {
+                Message("I will be reloading traps", 1f, .5f);
+                focus = WorkerFocus.ReloadTraps;
+            }
+
             if (GetActivity(typeof(ReloadTrapActivity)) is ReloadTrapActivity activity)
             {
                 return activity.AddTrap(trap, this);
@@ -894,12 +914,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 SetMainWorkActivity(new ReloadTrapActivity(trap));
 
-                if (focus == WorkerFocus.None)
-                {
-                    Message("I will be reloading traps", 1f, .5f);
-
-                    focus = WorkerFocus.ReloadTraps;
-                }
 
                 return true;
             }
@@ -926,7 +940,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             SetMainWorkActivity(new ChopDownTreeActivity(this, tree));
 
-            if (focus == WorkerFocus.None)
+            if (focus != WorkerFocus.Woodcutter)
             {
                 focus = WorkerFocus.Woodcutter;
 
@@ -942,7 +956,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             SetMainWorkActivity(new MineRockActivity(this, rock));
 
-            if (focus == WorkerFocus.None)
+            if (focus != WorkerFocus.Miner)
             {
                 focus = WorkerFocus.Miner;
 

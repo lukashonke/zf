@@ -195,6 +195,8 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
+  builtByWorker: 1
+  buildDuration: 2
   tile: {fileID: 0}
   growStage: 0
   maxGrowStage: 3

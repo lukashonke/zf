@@ -63,6 +63,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
         {
             var workers = GameobjectHolder.Instance.players.OfType<Worker>().ToList(); //TODO optimize
 
+            //Debug.Log("Running orchestrators at " + Time.time);
+
             foreach (Worker worker in workers)
             {
                 if (queuedJobsForEntities.Contains(worker)) continue; // already queued a job for this worker
@@ -137,6 +139,13 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                             {
                                 case CarrierPolicy.CarryAll:
                                 {
+                                    if (worker.orchestratorData.nextConstructionEntityFindTime < Time.time)
+                                    {
+                                        EnqueueCoroutine(worker, worker, carrierOrchestrator.FindConstructionEntity(worker));
+                                    }
+
+                                    //TODO properly prioritize
+
                                     if (worker.orchestratorData.nextZombieFindTime < Time.time)
                                     {
                                         EnqueueCoroutine(worker, worker, carrierOrchestrator.FindDeadZombiesToCarry(worker, 20f));
@@ -162,6 +171,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                                     if (worker.orchestratorData.nextResourceToCarryFindTime < Time.time)
                                     {
                                         EnqueueCoroutine(worker, worker, carrierOrchestrator.FindResourcesToCarry(worker));
+                                    }
+                                    break;
+                                }
+                                case CarrierPolicy.Build:
+                                {
+                                    if (worker.orchestratorData.nextConstructionEntityFindTime < Time.time)
+                                    {
+                                        EnqueueCoroutine(worker, worker, carrierOrchestrator.FindConstructionEntity(worker));
                                     }
                                     break;
                                 }

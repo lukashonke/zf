@@ -29,6 +29,14 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             var hbs = this.gameObject.GetChildrenWithName("Healthbar");
 
+            if (hbs.Length == 0)
+            {
+                if (this.gameObject.transform.parent != null)
+                {
+                    hbs = this.gameObject.transform.parent.gameObject.GetChildrenWithName("Healthbar");
+                }
+            }
+
             if (hbs.Length > 0)
             {
                 healthbarSprite = hbs[0].gameObject;

@@ -785,7 +785,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                         lastGo = SpawnObject(TilemapUtils.TileCenter(vector3Int, tilemap), buildingTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity, null);
                                     }
 
-                                    if (!lastGo?.GetEntity()?.PlayOnBuiltSound() ?? false)
+                                    if (!lastGo?.GetEntity()?.PlayOnPlacedByPlayerSound() ?? false)
                                     {
                                         MasterAudio.PlaySoundAndForget(Gamesystem.Instance.buildSoundEffect);
                                     }
@@ -885,7 +885,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                                     var go = SpawnObject(spawnAtPos, spawnTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity, spawnTile.onSpawnAction);
 
-                                    if (!go?.GetEntity()?.PlayOnBuiltSound() ?? false)
+                                    if (!go?.GetEntity()?.PlayOnPlacedByPlayerSound() ?? false)
                                     {
                                         MasterAudio.PlaySoundAndForget(Gamesystem.Instance.buildSoundEffect);
                                     }
@@ -1064,7 +1064,18 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private GameObject SpawnObject(Vector3 pos, GameObject prefab, Quaternion rotation, Action<GameObject> spawnTileOnSpawnAction)
         {
-            var go = Gamesystem.CreateObject(prefab, pos, rotation, true);
+            var prefabEntity = prefab.GetEntity();
+
+            GameObject go;
+            if (prefabEntity.builtByWorker)
+            {
+                go = Utils.CreateConstructionItem(prefab, rotation, pos);
+            }
+            else
+            {
+                go = Gamesystem.CreateObject(prefab, pos, rotation, true);
+            }
+
             if (spawnTileOnSpawnAction != null && go != null)
             {
                 spawnTileOnSpawnAction(go);
@@ -1200,6 +1211,12 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, tilePos);
                 if (structure != null)
+                {
+                    return false;
+                }
+
+                var constructionEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, tilePos);
+                if (constructionEntity != null)
                 {
                     return false;
                 }
@@ -1493,13 +1510,13 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             if (this.activeBuildingItem != null && this.activeBuildingItem.canBuildNearZombies) return true;
 
-            if (Gamesystem.Instance.FogOfWar.GetFogValue(pos) == 255) // TODO nechat takto? 
+            /*if (Gamesystem.Instance.FogOfWar.GetFogValue(pos) == 255) // TODO nechat takto? 
             {
                 if (activeBuildingItem == null || activeBuildingItem.requiredStructures == null)
                 {
                     return false;
                 }
-            }
+            }*/
 
             if (activeBuildingItem != null)
             {
@@ -1528,14 +1545,18 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
 
-                
-
                 if (activeBuildingItem.buildOnGround) // check if there is no structure
                 {
                     var tilePos = Gamesystem.Instance.StructuresTilemap.WorldToCell(pos);
 
                     var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, tilePos);
                     if (structure != null)
+                    {
+                        return false;
+                    }
+
+                    var constructionEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, tilePos);
+                    if (constructionEntity != null)
                     {
                         return false;
                     }
@@ -1549,6 +1570,12 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                     var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, tilePos);
                     if (structure != null)
+                    {
+                        return false;
+                    }
+
+                    var constructionEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, tilePos);
+                    if (constructionEntity != null)
                     {
                         return false;
                     }
@@ -1927,6 +1954,12 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, vector);
             if (structure != null)
+            {
+                return false;
+            }
+
+            var constructionEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, vector);
+            if (constructionEntity != null)
             {
                 return false;
             }

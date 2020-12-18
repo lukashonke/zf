@@ -254,6 +254,8 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
+  builtByWorker: 1
+  buildDuration: 3
   tile: {fileID: 0}
   capacity: 10000
 --- !u!1 &2222576652859453822

@@ -160,11 +160,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 Debug.DrawRay(GetPosition(), GetForwardVector(), Color.yellow, 60f);
 
-                var heading = GetForwardVector();
+                //var heading = GetForwardVector();
 
-                //TODO nerespektuje direction
-
-                List<Vector3Int> tiles = new List<Vector3Int>();
+                /*List<Vector3Int> tiles = new List<Vector3Int>();
                 for (int x = 0; x < width; x++)
                 {
                     for (int y = 0; y < height; y++)
@@ -174,9 +172,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                         //tiles.Add(new Vector3Int(startPosition.x + x, startPosition.y + y, startPosition.z));
                         tiles.Add(new Vector3Int( (startPosition.x + (int)addWidth.x), (startPosition.y + (int)addWidth.y), startPosition.z));
                     }
-                }
+                }*/
 
-                return tiles;
+                var newTiles = TilemapUtils.GetTilePositionsFromBounds(triggerCollider.bounds, Gamesystem.Instance.StructuresTilemap);
+
+                return newTiles;
             }
         }
 

@@ -224,6 +224,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         private bool resetPath;
         protected Path currentPath;
 
+        private MovementPathType pathToFindType;
+        private MovementPathType currentPathType;
+
         private List<GraphNode> claimedPathfindingNodes = new List<GraphNode>();
 
         private Dictionary<LineRenderer, Func<Vector3[]>> lineRenderers;
@@ -419,6 +422,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         followingNoise = false;
                         moveTargetNode = null;
                         whenPathNotAccessible = null;
+                        currentPathType = MovementPathType.Unknown;
                     }
                     else if (pathToFind != null) // we have a new path to find
                     {
@@ -431,6 +435,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             zombiePath2.SetPath(currentPath);
                         }
                         pathToFind = null;
+                        currentPathType = pathToFindType;
                     }
                 }
 
@@ -573,9 +578,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// </summary>
         /// <param name="pathFunc">function that returns the path to be set</param>
         /// <param name="forceChangePathNow">force path change ASAP - usually in the next game frame</param>
-        public void SetPath(Func<Path> pathFunc, bool forceChangePathNow=false)
+        public void SetPath(Func<Path> pathFunc, bool forceChangePathNow=false, MovementPathType pathType=MovementPathType.Unknown)
         {
             pathToFind = pathFunc;
+            pathToFindType = pathType;
             resetPath = pathFunc == null;
             forceFindPathNow = forceChangePathNow;
         }
@@ -592,7 +598,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// <param name="forceThisPathUntilComplete">If true, no other path will be possible to set until entity moves to the target. It can be overriden only with 'forceChangePathNow' parameter</param>
         /// <param name="idleRotationTarget">Target to rotate towards immediatelly after path is completed</param>
         /// <returns>false if path could not be set, otherwise true</returns>
-        public bool SetMoveTarget(Func<Vector3> target, bool forceChangePathNow=false, float? pathStartTime=null, System.Action pathNotAccessibleAction=null, bool resetWhenNotAccessible=false, bool onlyWhenPathPossible=false, bool forceThisPathUntilComplete=false, Func<IdleRotationTarget> idleRotationTarget=null)
+        public bool SetMoveTarget(Func<Vector3> target, bool forceChangePathNow=false, float? pathStartTime=null, System.Action pathNotAccessibleAction=null, bool resetWhenNotAccessible=false, bool onlyWhenPathPossible=false, bool forceThisPathUntilComplete=false, Func<IdleRotationTarget> idleRotationTarget=null, MovementPathType pathType=MovementPathType.Unknown)
         {
             if (isRooted) return false;
 
@@ -630,6 +636,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     this.idleRotationTarget = null;
                 }
 
+                pathToFindType = pathType;
                 pathToFind = () =>
                 {
                     var targetPos = target();
@@ -682,6 +689,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
             else
             {
+                pathToFindType = pathType;
                 pathToFind = null;
                 resetPath = true;
 
@@ -1113,6 +1121,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return pathToFind != null || currentPath != null;
         }
 
+        public bool HasPathOfType(MovementPathType pathType)
+        {
+            return pathToFindType == pathType || currentPathType == pathType;
+        }
+
         /// <summary>
         /// set main attack target of this entity. Entity will attempt to attack it if possible.
         /// </summary>
@@ -1167,6 +1180,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             forceThisPathUntilComplete = false;
             currentPath = null;
+            currentPathType = MovementPathType.Unknown;
             //TODO reset other parameters? like MoveTarget
         }
 

@@ -107,7 +107,6 @@ GameObject:
   - component: {fileID: 1417383812118846741}
   - component: {fileID: 7150204458762649546}
   - component: {fileID: 8128730092689508564}
-  - component: {fileID: 118942798471554633}
   - component: {fileID: 6575938211022855329}
   m_Layer: 0
   m_Name: FruitBush
@@ -197,23 +196,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 0.62
---- !u!58 &118942798471554633
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8424574509163431537}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  serializedVersion: 2
-  m_Radius: 0.15
+  m_Radius: 0.41
 --- !u!114 &6575938211022855329
 MonoBehaviour:
   m_ObjectHideFlags: 0

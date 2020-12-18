@@ -26,6 +26,58 @@ namespace Assets._ProjectGama.Scripts.Util
             return new Vector3Int((int)Math.Round(v.x), (int)Math.Round(v.y), (int)Math.Round(v.z));
         }
 
+        public static Vector3Int[] GetTilePositionsFromBounds(Bounds b, Tilemap tilemap)
+        {
+            return GetTilePositionsInRect(tilemap, b.min + new Vector3(0.01f, 0.01f), b.max - new Vector3(0.01f, 0.01f), false);
+        }
+
+        public static List<Vector3Int> GetSurroundingTilesWithoutStructures(Vector3Int tilePosition, bool eightDirections, int distance)
+        {
+            Vector3Int[] positions;
+
+            if (eightDirections)
+            {
+                positions = new Vector3Int[]
+                {
+                    new Vector3Int(tilePosition.x + 1, tilePosition.y, tilePosition.z),
+                    new Vector3Int(tilePosition.x - 1, tilePosition.y, tilePosition.z),
+                    new Vector3Int(tilePosition.x, tilePosition.y + 1, tilePosition.z),
+                    new Vector3Int(tilePosition.x, tilePosition.y - 1, tilePosition.z),
+
+                    new Vector3Int(tilePosition.x - 1, tilePosition.y - 1, tilePosition.z),
+                    new Vector3Int(tilePosition.x - 1, tilePosition.y + 1, tilePosition.z),
+                    new Vector3Int(tilePosition.x + 1 , tilePosition.y + 1, tilePosition.z),
+                    new Vector3Int(tilePosition.x + 1 , tilePosition.y - 1, tilePosition.z)
+                };
+            }
+            else
+            {
+                positions = new Vector3Int[]
+                {
+                    new Vector3Int(tilePosition.x + 1, tilePosition.y, tilePosition.z),
+                    new Vector3Int(tilePosition.x - 1, tilePosition.y, tilePosition.z),
+                    new Vector3Int(tilePosition.x, tilePosition.y + 1, tilePosition.z),
+                    new Vector3Int(tilePosition.x, tilePosition.y - 1, tilePosition.z)
+                };
+            }
+
+            var result = new List<Vector3Int>();
+            var gridInformation = Gamesystem.Instance.GridInformation;
+
+            //TODO what if someone places there something when worker is already heading there
+
+            foreach (Vector3Int position in positions)
+            {
+                if (GetStructureGameobjectAtTile(gridInformation, position) == null &&
+                    GetConstructionEntityAtTile(gridInformation, position) == null)
+                {
+                    result.Add(position);
+                }
+            }
+
+            return result;
+        }
+
         /// <summary>
         /// from a fixed position, in a fixed direction, find first Tile in a Tilemap.
         /// Example usage: find first structure (in Structures tilemap) from some position in some direction
@@ -142,7 +194,7 @@ namespace Assets._ProjectGama.Scripts.Util
         /// <returns></returns>
         public static Vector3Int[] GetTilePositionsInLine(Tilemap tilemap, Vector3 from, Vector3 to)
         {
-            var fromInt = tilemap.WorldToCell(from);
+            var fromInt = tilemap.WorldToCell(@from);
             var toInt = tilemap.WorldToCell(to);
 
             return GetTilePositionsInLine(fromInt, toInt);
@@ -310,7 +362,7 @@ namespace Assets._ProjectGama.Scripts.Util
         // same as GetTilePositionsInRect but uses world position
         public static Vector3Int[] GetTilePositionsInRect(Tilemap tilemap, Vector3 from, Vector3 to, bool borderOnly)
         {
-            var fromInt = tilemap.WorldToCell(from);
+            var fromInt = tilemap.WorldToCell(@from);
             var toInt = tilemap.WorldToCell(to);
 
             return GetTilePositionsInRect(fromInt, toInt, borderOnly);
@@ -342,6 +394,16 @@ namespace Assets._ProjectGama.Scripts.Util
         public static Structure GetStructureAtTile(GridInformation gridInformation, Vector3Int posInt)
         {
             return (gridInformation.GetPositionProperty(posInt, "Structure", (Object) null) as GameObject)?.GetEntity() as Structure;
+        }
+
+        public static ConstructionEntity GetConstructionEntityAtTile(GridInformation gridInformation, Vector3Int posInt)
+        {
+            return (gridInformation.GetPositionProperty(posInt, "ConstructionEntity", (Object)null) as GameObject)?.GetComponent<ConstructionEntity>();
+        }
+
+        public static GameObject GetConstructionGameobjectAtTile(GridInformation gridInformation, Vector3Int posInt)
+        {
+            return gridInformation.GetPositionProperty(posInt, "ConstructionEntity", (Object)null) as GameObject;
         }
 
         private static void DebugHighlightTiles(Vector3 pos, Tilemap tilemap, bool onlyIfExists)

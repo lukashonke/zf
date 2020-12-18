@@ -44,7 +44,7 @@ GameObject:
   - component: {fileID: 4746868283238592472}
   - component: {fileID: 2904028312101157499}
   m_Layer: 18
-  m_Name: AmmoCrateSprite
+  m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -253,6 +253,8 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
+  builtByWorker: 1
+  buildDuration: 3
   tile: {fileID: 0}
   capacity: 20000
   resourceEntities: []

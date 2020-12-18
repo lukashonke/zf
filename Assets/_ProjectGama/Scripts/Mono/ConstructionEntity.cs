@@ -1,0 +1,253 @@
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Util;
+using Newtonsoft.Json;
+using UnityEngine;
+using UnityEngine.Tilemaps;
+using Object = UnityEngine.Object;
+
+namespace Assets._ProjectGama.Scripts.Mono
+{
+    [JsonObject(MemberSerialization.OptIn)]
+    public class ConstructionEntity : MonoBehaviour
+    {
+        public GameObject prefab;
+        public Healthbar healthbar;
+        private float healthbarPreviousVisibleThreshold;
+
+        public bool isAborted = false;
+        public bool isFinished = false;
+
+        public bool initialized = false;
+
+        public Worker markedToBeConstructedBy;
+        [JsonProperty] public long markedToBeConstructedById;
+
+        public float buildingFor = 0;
+        public float buildDuration = 3f;
+
+        public int maxDistanceToBuildFromTiles = 1;
+
+        public Collider2D triggerCollider;
+
+        private Vector3Int[] tilePositions;
+
+        public void Awake()
+        {
+            
+        }
+
+
+
+        public void Start()
+        {
+            triggerCollider = this.gameObject.GetComponentInChildren<Collider2D>();
+            healthbar = this.gameObject.GetComponentInChildren<Healthbar>();
+
+            if (healthbar != null)
+            {
+                healthbar.SetMaxHp((int)(buildDuration * 1000));
+                healthbar.SetHp(1);
+
+                healthbarPreviousVisibleThreshold = healthbar.displayThresholdPercent;
+                healthbar.displayThresholdPercent = 0.99f;
+            }
+
+            initialized = false;
+
+            StartCoroutine(Initialize());
+        }
+
+        private IEnumerator Initialize()
+        {
+            yield return new WaitForFixedUpdate();
+
+            tilePositions = GetTiles();
+
+            GridInformation gridInformation = Gamesystem.Instance.GridInformation;
+
+            foreach (Vector3Int tilePos in tilePositions)
+            {
+                gridInformation.SetPositionProperty(tilePos, "ConstructionEntity", (Object)this.gameObject);
+            }
+
+            initialized = true;
+        }
+
+        /// <summary>
+        /// return list of tilePositions this structure is positioned on
+        /// </summary>
+        private Vector3Int[] GetTiles()
+        {
+            var newTiles = TilemapUtils.GetTilePositionsFromBounds(triggerCollider.bounds, Gamesystem.Instance.StructuresTilemap);
+
+            return newTiles;
+        }
+
+        public void Update()
+        {
+            foreach (Collider2D child in GetComponentsInChildren<Collider2D>())
+            {
+                
+            }
+        }
+
+        public List<Vector3> GetPositionsFromWhichThisEntityCanBeBuiltByWorker()
+        {
+            return GetTilesFromWhichThisEntityCanBeBuiltByWorker().Select(v => TilemapUtils.TileCenter(v, Gamesystem.Instance.StructuresTilemap)).ToList();
+        }
+
+        public List<Vector3Int> GetTilesFromWhichThisEntityCanBeBuiltByWorker(int distance=1)
+        {
+            if (tilePositions.Count() > 1)
+            {
+                List<Vector3Int> result = new List<Vector3Int>();
+
+                foreach (Vector3Int position in tilePositions)
+                {
+                    result.AddRange(TilemapUtils.GetSurroundingTilesWithoutStructures(position, true, distance));
+                }
+
+                var retValue = result.Distinct().ToList();
+
+                if (!retValue.Any())
+                {
+                    if (distance < maxDistanceToBuildFromTiles)
+                    {
+                        distance++;
+                        return GetTilesFromWhichThisEntityCanBeBuiltByWorker(distance);
+                    }
+                }
+
+                return retValue;
+            }
+            else
+            {
+                var tiles = TilemapUtils.GetSurroundingTilesWithoutStructures(tilePositions[0], true, distance);
+
+                if (!tiles.Any() && distance < maxDistanceToBuildFromTiles)
+                {
+                    distance++;
+                    return GetTilesFromWhichThisEntityCanBeBuiltByWorker(distance);
+                }
+                else
+                {
+                    return tiles;
+                }
+
+            }
+        }
+
+        public void AddBuildProgress(float duration, out bool buildFinished)
+        {
+            //TODO if distance is higher, reduce build speed
+
+            buildingFor += duration;
+
+            if (healthbar != null)
+            {
+                healthbar.SetHp(Math.Max((int) (buildingFor * 1000), 1));
+            }
+
+            if (buildingFor > buildDuration)
+            {
+                if (healthbar != null)
+                {
+                    healthbar.displayThresholdPercent = healthbarPreviousVisibleThreshold;
+                }
+
+                Finish();
+                buildFinished = true;
+            }
+
+            buildFinished = false;
+
+            //TODO handle when path not exists
+        }
+
+        public void Finish()
+        {
+            if (tilePositions != null)
+            {
+                foreach (Vector3Int tilePos in tilePositions)
+                {
+                    Gamesystem.Instance.GridInformation.ErasePositionProperty(tilePos, "ConstructionEntity");
+                }
+
+                tilePositions = null;
+            }
+
+            var go = Gamesystem.CreateObject(prefab, this.transform.position, this.transform.rotation, true);
+            var entity = go.GetEntity();
+
+            if (entity != null)
+            {
+                entity.PlayOnBuiltByWorkerSound();
+            }
+
+            isFinished = true;
+            markedToBeConstructedBy = null;
+            Destroy(this.gameObject);
+        }
+
+        public void Abort()
+        {
+            if (tilePositions != null)
+            {
+                foreach (Vector3Int tilePos in tilePositions)
+                {
+                    Gamesystem.Instance.GridInformation.ErasePositionProperty(tilePos, "ConstructionEntity");
+                }
+
+                tilePositions = null;
+            }
+
+            isAborted = true;
+            markedToBeConstructedBy = null;
+            Destroy(this);
+        }
+
+        public void OnDisable()
+        {
+            if (tilePositions != null)
+            {
+                foreach (Vector3Int tilePos in tilePositions)
+                {
+                    Gamesystem.Instance.GridInformation.ErasePositionProperty(tilePos, "ConstructionEntity");
+                }
+            }
+
+            isAborted = true;
+            markedToBeConstructedBy = null;
+        }
+
+        public Vector3 GetBoundsPosition(Vector2 from)
+        {
+            if (triggerCollider == null) return transform.position;
+
+            return triggerCollider.ClosestPoint(from);
+        }
+
+        public void SaveReferences()
+        {
+            if (markedToBeConstructedBy != null)
+            {
+                markedToBeConstructedById = markedToBeConstructedBy.GetEntityId();
+            }
+        }
+
+        public void RestoreReferences()
+        {
+            if (markedToBeConstructedById > 0)
+            {
+                markedToBeConstructedBy = (Worker) Gamesystem.Instance.GetEntityById(markedToBeConstructedById);
+            }
+        }
+    }
+}

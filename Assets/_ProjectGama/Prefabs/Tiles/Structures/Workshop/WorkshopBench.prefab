@@ -252,6 +252,8 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
+  builtByWorker: 1
+  buildDuration: 3
   tile: {fileID: 0}
   craftedResource: 3
   assignedWorker: {fileID: 0}

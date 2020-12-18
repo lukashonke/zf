@@ -230,7 +230,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4.38, y: 2.04}
+    oldSize: {x: 1.7590362, y: 0.8192771}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -324,7 +324,11 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
+  builtByWorker: 1
+  buildDuration: 3
   tile: {fileID: 0}
+  assignedPlayer: {fileID: 0}
+  assignedPlayerId: 0
 --- !u!1001 &6857061090053334731
 PrefabInstance:
   m_ObjectHideFlags: 0

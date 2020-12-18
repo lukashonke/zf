@@ -442,6 +442,8 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
+  builtByWorker: 1
+  buildDuration: 3
   tile: {fileID: 11400000, guid: e20c6ffb3a2505b4495b8d6d3e34ca02, type: 2}
   originalPosition: {x: 0, y: 0, z: 0}
 --- !u!61 &5951466577213967966
@@ -511,13 +513,13 @@ MonoBehaviour:
     maskType: 1
     shadowDistance: 0
     shadowTranslucency: 0
-    transform: {fileID: 0}
+    transform: {fileID: 5226784082527332321}
   shapes:
   - shadowType: 2
     maskType: 1
     shadowDistance: 0
     shadowTranslucency: 0
-    transform: {fileID: 0}
+    transform: {fileID: 5226784082527332321}
   bumpMapMode:
     type: 0
     textureType: 0

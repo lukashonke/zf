@@ -426,6 +426,12 @@ namespace Assets._ProjectGama.Scripts.Util
         /// <returns></returns>
         public static IEnumerator FindTargetWithShortestPath(Entity owner, Vector3 from, Vector3[] targets, Action<int> result)
         {
+            if (!targets.Any())
+            {
+                result(-1);
+                yield break;
+            }
+
             var mp = MultiTargetPath.Construct(from, targets, null, null);
             mp.pathsForAll = true;
 
@@ -440,6 +446,12 @@ namespace Assets._ProjectGama.Scripts.Util
         public static IEnumerator FindEntityWithShortestPath(Entity owner, Vector3 from, Entity[] entities, Action<Entity> result)
         {
             var targets = entities.Where(e => e != null).Select(e => new {entity = e, pos = e.GetPosition()}).ToArray();
+
+            if (!targets.Any())
+            {
+                result(null);
+                yield break;
+            }
 
             var mp = MultiTargetPath.Construct(from, targets.Select(t => t.pos).ToArray(), null, null);
             mp.pathsForAll = true;
@@ -459,6 +471,100 @@ namespace Assets._ProjectGama.Scripts.Util
                 else result(null);
             }
             else result(null);
+        }
+
+        public static IEnumerator FindGameObjectWithShortestPath(Entity owner, Vector3 from, GameObject[] entities, Action<GameObject> result)
+        {
+            var targets = entities.Where(e => e != null).Select(e => new { entity = e, pos = e.transform.position }).ToArray();
+
+            if (!targets.Any())
+            {
+                result(null);
+                yield break;
+            }
+
+            var mp = MultiTargetPath.Construct(from, targets.Select(t => t.pos).ToArray(), null, null);
+            mp.pathsForAll = true;
+
+            CopySeekerSettingsToPath(owner, mp);
+
+            AstarPath.StartPath(mp);
+            yield return owner.StartCoroutine(mp.WaitForPath());
+
+            if (mp.chosenTarget > -1)
+            {
+                var target = targets[mp.chosenTarget].entity;
+                if (target != null)
+                {
+                    result(target);
+                }
+                else result(null);
+            }
+            else result(null);
+        }
+
+        public static IEnumerator FindGameObjectWithShortestPath(Entity owner, Vector3 from, ObjectWithPositions[] entities, Action<List<GameObject>> result)
+        {
+            var lookupMap = new Dictionary<Vector3Int, List<GameObject>>();
+
+            foreach (ObjectWithPositions entity in entities)
+            {
+                foreach (Vector3 position in entity.positions)
+                {
+                    var positionInt = ConvertVector3ToIntVariant(position);
+
+                    if (lookupMap.ContainsKey(positionInt))
+                    {
+                        lookupMap[positionInt].Add(entity.gameObject);
+                    }
+                    else
+                    {
+                        lookupMap.Add(positionInt, new List<GameObject>() { entity.gameObject} );
+                    }
+                }
+            }
+
+            var targets = entities.Where(e => e.gameObject != null).SelectMany(e => e.positions).ToArray();
+
+            if (!targets.Any())
+            {
+                result(null);
+                yield break;
+            }
+
+            var mp = MultiTargetPath.Construct(from, targets, null, null);
+            mp.pathsForAll = true;
+
+            CopySeekerSettingsToPath(owner, mp);
+
+            AstarPath.StartPath(mp);
+            yield return owner.StartCoroutine(mp.WaitForPath());
+
+            if (mp.chosenTarget > -1)
+            {
+                var target = targets[mp.chosenTarget];
+
+                var targetInt = ConvertVector3ToIntVariant(target);
+
+                result(lookupMap[targetInt]);
+            }
+            else result(null);
+        }
+
+        public static Vector3Int ConvertVector3ToIntVariant(Vector3 v, int multiplyBy=100)
+        {
+            return new Vector3Int((int) Math.Round(v.x * multiplyBy), (int)Math.Round(v.y * multiplyBy), (int)(v.z * multiplyBy));
+        }
+
+        public static Vector3 ConvertVector3IntToWorldVariant(Vector3Int v, int multiplyBy = 100)
+        {
+            return new Vector3((v.x / (float)multiplyBy), (v.y * (float)multiplyBy), (v.z * (float)multiplyBy));
+        }
+
+        public struct ObjectWithPositions
+        {
+            public GameObject gameObject;
+            public List<Vector3> positions;
         }
 
         /// <summary>
@@ -497,6 +603,57 @@ namespace Assets._ProjectGama.Scripts.Util
 
             var sr = newPlaceholder.GetComponentInChildren<SpriteRenderer>();
             if (sr != null) sr.color = new Color(sr.color.r, sr.color.g, sr.color.b, .5f);
+
+            return newPlaceholder;
+        }
+
+        public static GameObject CreateConstructionItem(GameObject prefab, Quaternion placeholderRotation, Vector3 pos)
+        {
+            var entity = prefab.GetComponentInChildren<Entity>();
+
+            if (entity != null) entity.isBuildingPlaceholder = true;
+            var newPlaceholder = Gamesystem.CreateObject(prefab, false);
+            if (entity != null) entity.isBuildingPlaceholder = false;
+
+            placeholderRotation.x = 0;
+            placeholderRotation.y = 0;
+
+            newPlaceholder.transform.rotation = placeholderRotation;
+            newPlaceholder.transform.position = pos;
+
+            var e = newPlaceholder.GetComponentInChildren<Entity>();
+            if (e != null)
+            {
+                //TODO draw line 
+                //TODO create rectangle + autoinsert floor inside? ala staveni mistností
+                Object.Destroy(e);
+            }
+
+            var construction = newPlaceholder.AddComponent<ConstructionEntity>();
+            construction.prefab = prefab;
+
+            if(entity != null) construction.buildDuration = entity.buildDuration;
+
+            var a = newPlaceholder.GetComponentInChildren<Animator>();
+            if (a != null) Object.Destroy(a);
+
+            var c = newPlaceholder.GetComponentsInChildren<Collider2D>();
+            if (c != null)
+            {
+                foreach (var collider2D in c)
+                {
+                    collider2D.isTrigger = true;
+                }
+                //Object.Destroy(c);
+            }
+
+            var fow = newPlaceholder.GetComponentInChildren<FogOfWarUnit>();
+            if (fow != null) Object.Destroy(fow);
+
+            var sr = newPlaceholder.GetComponentInChildren<SpriteRenderer>();
+            if (sr != null) sr.color = new Color(sr.color.r, sr.color.g, sr.color.b, .25f);
+
+            GameobjectHolder.Instance.constructionEntities.Add(construction);
 
             return newPlaceholder;
         }
