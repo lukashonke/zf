@@ -1352,6 +1352,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             PlaySound(onDropSound);
         }
 
+        public override void RegisterObject(GameObject prefab)
+        {
+            Gamesystem.Instance.GameobjectHolder.workers.Add(this);
+        }
+
+        public override void UnregisterObject()
+        {
+            Gamesystem.Instance.GameobjectHolder.workers.Remove(this);
+        }
+
         public GameResource GetWorkshopCraftedResource()
         {
             switch (workshopWorkerPolicy)

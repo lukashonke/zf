@@ -23,6 +23,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
 using UnityEngine.UI;
+using Vectrosity;
 using Object = UnityEngine.Object;
 
 namespace Assets._ProjectGama.Scripts.Mono
@@ -159,6 +160,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required] [FoldoutGroup("Prefabs Misc")]public GameObject trapTriggerChild;
         [Required] [FoldoutGroup("Prefabs Misc")]public GameObject trapTriggerCollider;
         [Required] [FoldoutGroup("Prefabs Misc")]public GameObject trapTriggersParent;
+        [Required] [FoldoutGroup("Prefabs Misc")]public GameObject debugTextInfo;
+
 
         [Required] [FoldoutGroup("Prefabs Effects")] public GameObject projectileHitEffect;
         [Required] [FoldoutGroup("Prefabs Effects")] public GameObject hitEffect;
@@ -311,7 +314,10 @@ namespace Assets._ProjectGama.Scripts.Mono
             // when started from editor, there might be some objects that weren't registered before
             if (!initialEntitiesRegistered)
             {
-                foreach (var entity in GameobjectHolder.players)
+                foreach (var entity in GameobjectHolder.soldiers)
+                    RegisterObject(entity.gameObject, null);
+
+                foreach (var entity in GameobjectHolder.workers)
                     RegisterObject(entity.gameObject, null);
 
                 foreach (var entity in GameobjectHolder.zombies)
@@ -333,6 +339,10 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 currentLevelSettings?.ApplyOnStart();
                 Invoke("ApplyLevelSettingsPostStart", 1f);
+
+                //TODO zprovoznit
+                //VectorLine.canvas.sortingOrder = 1000;
+                //VectorLine.SetCanvasCamera(Camera.main);
             }
         }
 

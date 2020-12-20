@@ -626,6 +626,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return maxAttackers;
         }
 
+        public override void RegisterObject(GameObject prefab)
+        {
+            Gamesystem.Instance.GameobjectHolder.soldiers.Add(this);
+        }
+
+        public override void UnregisterObject()
+        {
+            Gamesystem.Instance.GameobjectHolder.soldiers.Remove(this);
+        }
+
         private static readonly List<Upgrade> genericUpgrades = new List<Upgrade>()
         {
             new BodyArmorUpgrade(), new CombatTrainingUpgrade(), new ExpertCombatTrainingUpgrade(), new ExpertMindTrainingUpgrade(), new ExpertMeleeTrainingUpgrade(), new FullBodyArmorUpgrade(), new LongerKnivesUpgrade(), new MeleeTrainingUpgrade(), new MindTrainingUpgrade(), new SharperKnivesUpgrade()

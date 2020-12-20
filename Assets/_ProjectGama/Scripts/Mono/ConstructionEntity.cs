@@ -165,8 +165,10 @@ namespace Assets._ProjectGama.Scripts.Mono
                 Finish();
                 buildFinished = true;
             }
-
-            buildFinished = false;
+            else
+            {
+                buildFinished = false;
+            }
 
             //TODO handle when path not exists
         }

@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Item;
@@ -75,17 +76,15 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             var worker = (Worker) character;
             var workerPosition = character.GetPosition();
 
-            //Debug.Log("Build activity update start at " + Time.time);
-
             if (findingNextBuildTarget)
             {
-                //Debug.Log("Next target at " + Time.time);
+                character.DebugState("BA", "findingNextBuildTarget -> wait 50", 1f, DebugConstants.progress);
                 return 50;
             }
 
             if (!queue.Any())
             {
-                //Debug.Log("Terminate at " + Time.time);
+                character.DebugState("BA", "!queue.Any() -> terminate", 1f, DebugConstants.warning);
                 return TERMINATE;
             }
 
@@ -99,6 +98,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 //Debug.Log("NextBuildTarget null at " + Time.time);
 
                 findingNextBuildTarget = true;
+
+                character.DebugState("BA", "nextBuildTarget == null", 1f, DebugConstants.info);
 
                 queue = queue.Where(t => !t.isAborted && !t.isFinished).ToList();
 
@@ -121,6 +122,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                     {
                         if (index > -1)
                         {
+                            character.DebugState("BA", "targetFound", 1f, DebugConstants.info);
+
                             findingNextBuildTarget = false;
                             nextBuildTarget = onlyItem;
 
@@ -128,6 +131,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                         }
                         else
                         {
+                            character.DebugState("BA", "targetFound not found -> terminate", 1f, DebugConstants.info);
                             Terminate();
                         }
                     }));
@@ -144,24 +148,30 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                     {
                         if (boxes != null)
                         {
+                            character.DebugState("BA", "targetFound", 1f, DebugConstants.info);
                             findingNextBuildTarget = false;
                             nextBuildTarget = boxes[0].GetComponent<ConstructionEntity>();
                         }
                         else
                         {
+                            character.DebugState("BA", "targetFound not found -> terminate", 1f, DebugConstants.info);
                             Terminate();
                         }
                     }));
                 }
 
+                character.DebugState("BA", "wait 50", 1f, DebugConstants.info);
+
                 return 50;
             }
             else
             {
-                //Debug.Log("NextBuildTarget NOT NULL at " + Time.time);
+                character.DebugState("BA", "target not null", 1f, DebugConstants.info);
 
                 if (nextBuildTarget.isAborted || nextBuildTarget.isFinished)
                 {
+                    character.DebugState("BA", "target aborted or finished -> 0", 1f, DebugConstants.info);
+
                     queue.Remove(nextBuildTarget);
                     nextBuildTarget = null;
                     return 0;
@@ -169,6 +179,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
                 if (!IsTileFree(targetTile))
                 {
+                    character.DebugState("BA", "build tile unreachable -> 0", 1f, DebugConstants.info);
+
                     nextBuildTarget = null;
                     return 0;
                 }
@@ -181,6 +193,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
                     if (buildFinished)
                     {
+                        character.DebugState("BA", "build finished -> 0", 1f, DebugConstants.info);
+
                         queue.Remove(nextBuildTarget);
                         nextBuildTarget = null;
                         return 0;
@@ -189,6 +203,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
                 var pathSet = character.SetMoveTarget(() => targetPos, false, null, () =>
                 {
+                    character.DebugState("BA", "path not possible", 1f, DebugConstants.warning);
+
                     //TODO najdi nejblizsi tile ze kteryho to postav
                     Debug.LogWarning("pathNotAccessible");
                     queue.Remove(nextBuildTarget);
@@ -197,6 +213,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
                 if (!pathSet)
                 {
+                    character.DebugState("BA", "path not set", 1f, DebugConstants.warning);
+
                     //TODO najdi nejblizsi tile ze kteryho to postav
                     Debug.LogWarning("pathNotAccessible");
                     queue.Remove(nextBuildTarget);
@@ -205,6 +223,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 }
                 else
                 {
+                    character.DebugState("BA", "wait 100", 1f, DebugConstants.info);
+
                     return 100;
                 }
             }

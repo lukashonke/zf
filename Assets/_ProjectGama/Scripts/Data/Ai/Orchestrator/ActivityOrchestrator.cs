@@ -20,8 +20,6 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
     /// </summary>
     public class ActivityOrchestrator : MonoBehaviour
     {
-        public float updateInterval = 0.1f;
-
         public int maxConcurrentJobs = 10;
         public int activeCoroutines = 0;
 
@@ -51,7 +49,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
         {
             if (nextUpdate < Time.time)
             {
-                nextUpdate = Time.time + updateInterval;
+                nextUpdate = Time.time + Constants.aiOrchestratorWaitInOneSecond;
 
                 RunWorkers();
 
@@ -61,15 +59,15 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
 
         private void RunWorkers()
         {
-            var workers = GameobjectHolder.Instance.players.OfType<Worker>().ToList(); //TODO optimize
-
-            //Debug.Log("Running orchestrators at " + Time.time);
+            var workers = GameobjectHolder.Instance.workers;
 
             foreach (Worker worker in workers)
             {
                 if (queuedJobsForEntities.Contains(worker)) continue; // already queued a job for this worker
                 if (worker.HasWorkActivity()) continue; // worker already has an in progress work activity
                 if (worker.orchestratorData.nextOrchestrationTime > Time.time) continue; // cant orchestrate work for the worker yet
+
+                worker.DebugState("AO", "Start orchestration");
 
                 switch (worker.focus)
                 {
@@ -139,7 +137,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                             {
                                 case CarrierPolicy.CarryAll:
                                 {
-                                    if (worker.orchestratorData.nextConstructionEntityFindTime < Time.time)
+                                    //if (worker.orchestratorData.nextConstructionEntityFindTime < Time.time)
+                                    if(AnythingToBuild())
                                     {
                                         EnqueueCoroutine(worker, worker, carrierOrchestrator.FindConstructionEntity(worker));
                                     }
@@ -219,6 +218,12 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                     }
                 }
             }
+        }
+
+        private bool AnythingToBuild()
+        {
+            return GameobjectHolder.Instance.constructionEntities.Any(c =>
+                c.markedToBeConstructedBy == null && !c.isAborted && !c.isFinished && c.initialized);
         }
 
         /// <summary>

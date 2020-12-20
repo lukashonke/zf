@@ -18,7 +18,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     /// represents an entity that can is controlled by player - worker or soldier
     /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
-    public class Player : Character
+    public abstract class Player : Character
     {
         [HideInInspector][FoldoutGroup("References")]public StatusbarData stressBar;
         [HideInInspector][FoldoutGroup("References")]public StatusbarData meleeBar;
@@ -349,16 +349,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override bool IsClaimingPath()
         {
             return true;
-        }
-
-        public override void RegisterObject(GameObject prefab)
-        {
-            Gamesystem.Instance.GameobjectHolder.players.Add(this);
-        }
-
-        public override void UnregisterObject()
-        {
-            Gamesystem.Instance.GameobjectHolder.players.Remove(this);
         }
 
         public override void OnDay()

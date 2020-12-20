@@ -1,4 +1,5 @@
-﻿using System;
+﻿//#define GAMA_DEBUG_STATE
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,6 +24,7 @@ using Pathfinding.RVO;
 using PathologicalGames;
 using Sirenix.OdinInspector;
 using Spine.Unity;
+using TMPro;
 using UnityEngine;
 using Vectrosity;
 using Random = UnityEngine.Random;
@@ -274,6 +276,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 upgrades = new Dictionary<Type, Upgrade>();
             }
+
+#if GAMA_DEBUG_STATE
+            if (Constants.ShowDebugState)
+            {
+                debugText = new DebugText();
+                debugText.Initialize(this.gameObject);
+            }
+#endif
         }
 
         public override void Start()
@@ -381,6 +391,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public override void Update()
         {
+#if GAMA_DEBUG_STATE
+            if (Constants.ShowDebugState)
+            {
+                debugText.Update(this.gameObject);
+            }
+#endif
+
             if (!isAlive)
             {
                 return;
@@ -1740,12 +1757,30 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 Gamesystem.Instance.RecalculateBlockedPathAtPosition(this.GetPosition(), this, false);
             }
+
+#if GAMA_DEBUG_STATE
+            debugText.Delete();
+#endif
         }
 
         public virtual bool CanWork()
         {
             return attackTarget == null && !isRooted;
         }
+
+#if GAMA_DEBUG_STATE
+
+        public DebugText debugText;
+
+        public void DebugState(string source, string state, float minDuration=1f, Color? color=null, float since=0)
+        {
+            this.debugText.DebugState(source, state, minDuration, color, since);
+        }
+#else
+        public void DebugState(string source, string state, float minDuration=1f, Color? color=null, float since=0)
+        {
+        }
+#endif
     }
 
     public enum LineStyle

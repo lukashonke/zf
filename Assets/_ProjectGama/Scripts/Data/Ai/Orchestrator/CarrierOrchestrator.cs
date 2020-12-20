@@ -22,6 +22,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
 
         public IEnumerator FindConstructionEntity(Worker worker)
         {
+            worker.DebugState("CO", "FindConstructionEntity start");
+
             var toConstruct = GameobjectHolder.Instance.constructionEntities;
             var toConstructArray = toConstruct.Where(tc => tc.initialized && tc.markedToBeConstructedBy == null && !tc.isAborted && !tc.isFinished).Select(tc => new Utils.ObjectWithPositions()
             {
@@ -40,6 +42,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                 if (targets != null)
                 {
                     var target = targets.OrderBy(t => Utils.Dist2(t.transform.position, worker.GetPosition())).First();
+
+                    worker.DebugState("CO", "FoundGOToBuild");
 
                     worker.SetMainWorkActivity(new BuildActivity(worker, target.GetComponent<ConstructionEntity>()));
                 }

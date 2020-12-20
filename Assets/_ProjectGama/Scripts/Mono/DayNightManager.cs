@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
@@ -31,6 +32,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public void Start()
         {
             totalGameSeconds = startAtSeconds;
+
+            Time.timeScale = Constants.timeScaleStart;
         }
 
         public void Update()

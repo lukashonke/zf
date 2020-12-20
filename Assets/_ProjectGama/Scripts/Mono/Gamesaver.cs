@@ -49,7 +49,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             // save references - all object references are stored as ID (long) references
             SaveReferences(selector.structures.SelectMany(s => s.Value));
-            SaveReferences(selector.players);
+            SaveReferences(selector.soldiers);
+            SaveReferences(selector.workers);
             SaveReferences(selector.zombies);
             SaveReferences(selector.traps);
             SaveReferences(selector.genericObjects.SelectMany(s => s.Value));
@@ -61,8 +62,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             //SaveTilemap(Gamesystem.Instance.GroundTilemap, "ground", settings);
 
             SaveObjects(settings, "structures", selector.structures.SelectMany(s => s.Value).ToList());
-            SaveObjects(settings, "soldiers", selector.players.Where(p => p is Soldier).ToList());
-            SaveObjects(settings, "workers", selector.players.Where(p => p is Worker).ToList());
+            SaveObjects(settings, "soldiers", selector.soldiers.Where(p => p is Soldier).ToList());
+            SaveObjects(settings, "workers", selector.workers.Where(p => p is Worker).ToList());
             SaveObjects(settings, "zombies", selector.zombies.ToList());
             SaveObjects(settings, "traps", selector.traps.ToList());
             SaveObjects(settings, "other", selector.genericObjects.SelectMany(s => s.Value).ToList());
@@ -112,7 +113,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
 
             RestoreReferences(selector.structures);
-            RestoreReferences(selector.players);
+            RestoreReferences(selector.soldiers);
+            RestoreReferences(selector.workers);
             RestoreReferences(selector.zombies);
             RestoreReferences(selector.traps);
             RestoreReferences(selector.genericObjects);
@@ -303,11 +305,17 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
             selector.structures.Clear();
 
-            foreach (var player in selector.players.ToArray())
+            foreach (var player in selector.soldiers.ToArray())
             {
                 player.DeleteMe();
             }
-            selector.players.Clear();
+            selector.soldiers.Clear();
+
+            foreach (var player in selector.workers.ToArray())
+            {
+                player.DeleteMe();
+            }
+            selector.workers.Clear();
 
             foreach (var obj in selector.zombies.ToArray())
             {

@@ -601,6 +601,12 @@ namespace Assets._ProjectGama.Scripts.Util
             var fow = newPlaceholder.GetComponentInChildren<FogOfWarUnit>();
             if (fow != null) Object.Destroy(fow);
 
+            var lc = newPlaceholder.GetComponentInChildren<LightCollider2D>();
+            if (lc != null) Object.Destroy(lc);
+
+            var dlc = newPlaceholder.GetComponentInChildren<DayLightCollider2D>();
+            if (dlc != null) Object.Destroy(dlc);
+
             var sr = newPlaceholder.GetComponentInChildren<SpriteRenderer>();
             if (sr != null) sr.color = new Color(sr.color.r, sr.color.g, sr.color.b, .5f);
 
@@ -636,6 +642,12 @@ namespace Assets._ProjectGama.Scripts.Util
 
             var a = newPlaceholder.GetComponentInChildren<Animator>();
             if (a != null) Object.Destroy(a);
+
+            var lc = newPlaceholder.GetComponentInChildren<LightCollider2D>();
+            if (lc != null) Object.Destroy(lc);
+
+            var dlc = newPlaceholder.GetComponentInChildren<DayLightCollider2D>();
+            if (dlc != null) Object.Destroy(dlc);
 
             var c = newPlaceholder.GetComponentsInChildren<Collider2D>();
             if (c != null)

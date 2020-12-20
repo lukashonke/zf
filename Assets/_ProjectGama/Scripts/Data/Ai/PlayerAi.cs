@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data.Ai.Activities;
 using Assets._ProjectGama.Scripts.Data.Ai.Orchestrator;
 using Assets._ProjectGama.Scripts.Mono;
@@ -27,6 +28,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
         /// How often is Activity's Update() method can be called
         /// </summary>
         private readonly float defaultActivityUpdateInterval;
+        private float nextActivityUpdateInterval;
 
         public PlayerAi(Character owner, float aggressionReduceInterval, float defaultActivityUpdateInterval) : base(owner, aggressionReduceInterval)
         {
@@ -83,8 +85,12 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
 
                 p.activities.Add(a);
 
+                ForceUpdateActivitiesNow();
+
                 if (!activityCoroutineRunning)
                 {
+                    p.DebugState("PAI", "started coroutines");
+
                     p.StartCoroutine(RunActivityUpdate(p));
                 }
             }
@@ -101,16 +107,28 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
         {
             activityCoroutineRunning = true;
 
-            yield return new WaitForSeconds(defaultActivityUpdateInterval);
+            p.DebugState("PAI", "RunActivityUpdate start");
+
+            //TODO !! pridat moznost zrychlit
+
+            while (Time.time < nextActivityUpdateInterval)
+            {
+                yield return new WaitForSeconds(Constants.aiEntityWaitInOneSecond);
+            }
+
+            p.DebugState("PAI", "RunActivityUpdate after wait - " + p.activities.Count + " act.");
+
+            nextActivityUpdateInterval = Time.time + defaultActivityUpdateInterval;
 
             while (p.activities.Any())
             {
                 float nextUpdateInterval = defaultActivityUpdateInterval;
                 bool runWait = true;
 
+                p.DebugState("PAI", "Activity Update");
+
                 // TODO order by priority + support for always running activities by Priority?
                 //TODO ted funguje dobre jen kdyz ma jen jednu aktivity
-                //TODO pridat continous activity FIND work kdyz ma spravnej focus 
 
                 if (!p.isPausingActivities)
                 {
@@ -181,11 +199,23 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
 
                 if (runWait)
                 {
-                    yield return new WaitForSeconds(nextUpdateInterval);
+                    nextActivityUpdateInterval = Time.time + nextUpdateInterval;
+
+                    while (Time.time < nextActivityUpdateInterval)
+                    {
+                        yield return new WaitForSeconds(Constants.aiEntityWaitInOneSecond);
+                    }
+
+                    p.DebugState("PAI", "RunActivityUpdate after wait - " + p.activities.Count + " act.");
                 }
             }
 
             activityCoroutineRunning = false;
+        }
+
+        public void ForceUpdateActivitiesNow()
+        {
+            nextActivityUpdateInterval = 0;
         }
     }
 }

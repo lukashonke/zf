@@ -419,5 +419,10 @@ namespace Assets._ProjectGama.Scripts.Util
 
             Gamesystem.Instance.GamespaceCanvas.AddMessage(pos, $"{tilePos.x},{tilePos.y}", 10f, false);
         }
+
+        public static void DebugTile(Vector3Int tile)
+        {
+
+        }
     }
 }

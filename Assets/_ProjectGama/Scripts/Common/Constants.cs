@@ -8,6 +8,16 @@ namespace Assets._ProjectGama.Scripts.Common
 {
     public static class Constants
     {
+        public const float timeScaleStart = 1f;
+
         public const bool InstantBuild = false;
+
+        public const bool ShowDebugState = true;
+
+        public const int aiOrchestratorFps = 30;
+        public const float aiOrchestratorWaitInOneSecond = 1000f / (float) aiOrchestratorFps / 1000f;
+
+        public const int aiEntityFps = 30;
+        public const float aiEntityWaitInOneSecond = 1000f / (float) aiEntityFps / 1000f;
     }
 }

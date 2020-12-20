@@ -21,7 +21,9 @@ namespace Assets._ProjectGama.Scripts.Mono
         // key = prefab instance, value = prefab
         public Dictionary<long, Entity> references = new Dictionary<long, Entity>();
 
-        public List<Player> players = new List<Player>();
+        public List<Player> soldiers = new List<Player>();
+        public List<Player> workers = new List<Player>();
+        public IEnumerable<Player> players => soldiers.Union(workers);
         public List<Zombie> zombies = new List<Zombie>();
         public List<Trap> traps = new List<Trap>();
         public Dictionary<Type, List<Structure>> structures = new Dictionary<Type, List<Structure>>();

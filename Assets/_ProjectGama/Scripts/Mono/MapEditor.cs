@@ -159,6 +159,18 @@ namespace Assets._ProjectGama.Scripts.Mono
                 PreselectDestroyTool();
             }
 
+            if (Input.GetKeyDown(KeyCode.KeypadMinus))
+            {
+                SlowDownTime();
+                return;
+            }
+
+            if (Input.GetKeyDown(KeyCode.KeypadPlus))
+            {
+                SpeedupTimeMore();
+                return;
+            }
+
             if (isChangingTrigger)
             {
                 // RIGHT CLICK - CLOSE MENU
@@ -945,9 +957,14 @@ namespace Assets._ProjectGama.Scripts.Mono
             Time.timeScale += .5f;
         }
 
+        public void SlowDownTime()
+        {
+            Time.timeScale /= 2;
+        }
+
         public void SpeedupTimeMore()
         {
-            Time.timeScale += 1f;
+            Time.timeScale *= 2;
         }
 
         public void SelectZombieChange(bool val)
@@ -1067,7 +1084,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             var prefabEntity = prefab.GetEntity();
 
             GameObject go;
-            if (prefabEntity.builtByWorker)
+            if (prefabEntity.builtByWorker && !Constants.InstantBuild)
             {
                 go = Utils.CreateConstructionItem(prefab, rotation, pos);
             }
