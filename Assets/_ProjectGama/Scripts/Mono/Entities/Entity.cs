@@ -1146,8 +1146,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         public virtual bool PlayOnBuiltByWorkerSound()
         {
-            if (!builtByWorker) return false;
-
             if (!string.IsNullOrEmpty(onBuiltSound))
             {
                 PlaySound(onBuiltSound);
