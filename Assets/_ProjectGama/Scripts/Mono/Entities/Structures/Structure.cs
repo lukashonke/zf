@@ -191,6 +191,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public override void OnDie(Entity killer)
         {
             base.OnDie(killer);
+
+            PlaySound(onDieSound);
         }
 
         public override void DeleteMe()

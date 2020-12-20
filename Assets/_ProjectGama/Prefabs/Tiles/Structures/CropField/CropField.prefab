@@ -175,7 +175,7 @@ MonoBehaviour:
   fowEvents: {fileID: 0}
   healthbar: {fileID: 0}
   statusbar: {fileID: 0}
-  onBuiltSound: 
+  onBuiltSound: BuildWood
   onDieSound: 
   onArrowHitSound: 
   onGunHitSound: 
