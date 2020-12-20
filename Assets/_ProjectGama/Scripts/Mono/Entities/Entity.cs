@@ -16,9 +16,11 @@ using FoW;
 using Michsky.UI.ModernUIPack;
 using Newtonsoft.Json;
 using Pathfinding;
+using Shapes;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.Tilemaps;
 using UnityEngine.UI;
 
@@ -219,6 +221,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public virtual void Update()
         {
             //Debug.DrawLine(this.transform.position, this.transform.position + GetForwardVector(), Color.red, 1f);
+        }
+
+        public virtual void OnPostRender()
+        {
+
         }
 
         /// <summary>
@@ -649,7 +656,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         public virtual void OnEnable()
         {
-
+            Camera.onPostRender += DrawShapes;
         }
  
         /// <summary>
@@ -658,6 +665,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// When scripts are reloaded after compilation has finished, OnDisable will be called, followed by an OnEnable after the script has been loaded.
         /// </summary>
         public virtual void OnDisable()
+        {
+            Camera.onPostRender -= DrawShapes;
+        }
+
+        public virtual void DrawShapes(Camera camera)
         {
 
         }

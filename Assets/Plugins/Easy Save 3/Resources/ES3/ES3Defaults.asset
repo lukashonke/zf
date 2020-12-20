@@ -37,6 +37,7 @@ MonoBehaviour:
     - Sirenix.OdinInspector.CompatibilityLayer
     - CFXRRuntime
     - CFXRDemo
+    - ShapesRuntime
     - spine-unity-editor
     - AstarPathfindingProjectEditor
     - Sirenix.OdinInspector.CompatibilityLayer.Editor
@@ -47,6 +48,7 @@ MonoBehaviour:
     - CFXREditor
     - CFXRDemoEditor
     - Sirenix.OdinInspector.Modules.UnityMathematics
+    - ShapesEditor
     showAdvancedSettings: 0
   addMgrToSceneAutomatically: 0
   autoUpdateReferences: 1

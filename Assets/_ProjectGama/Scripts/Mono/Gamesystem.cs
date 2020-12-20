@@ -17,13 +17,13 @@ using Assets._ProjectGama.Scripts.Util.Animation;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using FoW;
+using Shapes;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
 using UnityEngine.UI;
-using Vectrosity;
 using Object = UnityEngine.Object;
 
 namespace Assets._ProjectGama.Scripts.Mono
@@ -311,6 +311,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void Start()
         {
+            Draw.LineGeometry = LineGeometry.Flat2D;
+
             // when started from editor, there might be some objects that weren't registered before
             if (!initialEntitiesRegistered)
             {

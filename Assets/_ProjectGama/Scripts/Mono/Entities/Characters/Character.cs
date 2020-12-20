@@ -26,7 +26,6 @@ using Sirenix.OdinInspector;
 using Spine.Unity;
 using TMPro;
 using UnityEngine;
-using Vectrosity;
 using Random = UnityEngine.Random;
 using Tree = Assets._ProjectGama.Scripts.Mono.Entities.Environment.Tree;
 

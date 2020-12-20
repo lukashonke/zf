@@ -6,11 +6,11 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
+using Shapes;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using Vectrosity;
 using Object = UnityEngine.Object;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
@@ -521,35 +521,29 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return posFound;
         }
 
+        private bool drawingDebugInfo = false;
+
+        public override void DrawShapes(Camera camera)
+        {
+            base.DrawShapes(camera);
+
+            if (drawingDebugInfo)
+            {
+                foreach (Vector3Int tile in GetTiles())
+                {
+                    var tilemap = Gamesystem.Instance.StructuresTilemap;
+
+                    var min = tilemap.CellToWorld(tile);
+
+                    Shapes.Draw.Rectangle(new Rect(min, new Vector2(1, 1)), new Color(0, 0, 1, 0.5f));
+                }
+            }
+        }
+
         [Button("Debug Tiles")]
         public void DebugTile()
         {
-            List<VectorLine> lines = new List<VectorLine>();
-
-            foreach (Vector3Int tile in GetTiles())
-            {
-                var rectLine = new VectorLine("Rectangle", new List<Vector2>(8), 0.1f);
-                //rectLine.capLength = 8.0f;
-
-                var tilemap = Gamesystem.Instance.StructuresTilemap;
-
-                var min = tilemap.CellToWorld(tile);
-                //var max = min + tilemap.layoutGrid.cellSize;
-
-                rectLine.MakeRect (new Rect(new Vector2(min.x, min.y), new Vector2(1, 1)));
-                rectLine.Draw();
-
-                lines.Add(rectLine);
-            }
-
-            StartCoroutine(HideDebug(lines, 4f));
-        }
-
-        private IEnumerator HideDebug(List<VectorLine> lines, float delay)
-        {
-            yield return new WaitForSeconds(delay);
-
-            VectorLine.Destroy(lines);
+            drawingDebugInfo = !drawingDebugInfo;
         }
     }
 }
