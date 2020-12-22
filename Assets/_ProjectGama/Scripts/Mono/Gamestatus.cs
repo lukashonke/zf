@@ -641,6 +641,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             UpdateZombieStorageCount();
         }
 
+        private readonly WaitForSeconds updateStatusTextWait = new WaitForSeconds(1f);
+
         public IEnumerator UpdateStatusTexts()
         {
             UpdateCurrentResources(true);
@@ -658,7 +660,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     autosellStartTime = Time.time + 5f;
                 }
 
-                yield return new WaitForSeconds(1f);
+                yield return updateStatusTextWait;
             }
         }
 

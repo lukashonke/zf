@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
@@ -101,9 +102,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
         /// </summary>
         private IEnumerator UpdateModuleCoroutine(AiModule module, float interval)
         {
+            var waiter = new WaitForSeconds(interval);
+
             while (owner.isAlive)
             {
-                yield return new WaitForSeconds(interval);
+                yield return waiter;
 
                 if (owner.isAlive)
                 {
@@ -120,9 +123,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
         /// </summary>
         private IEnumerator UpdateModuleCoroutine(List<AiModule> modules, float interval)
         {
+            var waiter = new WaitForSeconds(interval);
+
             while (owner.isAlive)
             {
-                yield return new WaitForSeconds(interval);
+                yield return waiter;
 
                 foreach (AiModule module in modules)
                 {
@@ -261,11 +266,12 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
         /// </summary>
         private IEnumerator ReduceAggressionsCoroutine()
         {
+            var waiter = new WaitForSeconds(aggressionReduceInterval);
             while (owner.isAlive)
             {
                 ReduceAggressions();
 
-                yield return new WaitForSeconds(aggressionReduceInterval);
+                yield return waiter;
             }
         }
 

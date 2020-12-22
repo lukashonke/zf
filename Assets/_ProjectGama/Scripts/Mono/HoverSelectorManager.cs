@@ -24,6 +24,9 @@ namespace Assets._ProjectGama.Scripts.Mono
         public TextMeshProUGUI unitInfoPanelTitle;
         public TextMeshProUGUI unitInfoPanelText;
 
+        private readonly WaitForSeconds hoverSelectorWait = new WaitForSeconds(.10f);
+        private readonly WaitForSeconds objectSelectorWait = new WaitForSeconds(.5f);
+
         public void Start()
         {
             StartCoroutine(HoverSelector());
@@ -76,7 +79,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
 
-                yield return new WaitForSeconds(.10f);
+                yield return hoverSelectorWait;
             }
         }
 
@@ -92,7 +95,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             { 
                 if (!unitInfoPanelShown)
                 {
-                    yield return new WaitForSeconds(0.5f);
+                    yield return objectSelectorWait;
                 }
                 else
                 {

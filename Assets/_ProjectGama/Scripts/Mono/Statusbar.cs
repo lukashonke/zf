@@ -122,6 +122,14 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
+        public void DeleteMe()
+        {
+            foreach (var kp in statusBars)
+            {
+                Destroy(kp.Value.mainObject);
+            }
+        }
+
         public void Recalculate(StatusbarData data)
         {
             if (!data.show && data.shown)

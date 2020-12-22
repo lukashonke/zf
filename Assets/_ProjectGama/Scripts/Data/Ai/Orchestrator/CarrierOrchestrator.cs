@@ -1,11 +1,14 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data.Ai.Activities;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
+using Pathfinding;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
@@ -20,34 +23,219 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             worker.SetMainWorkActivity(new CarryResourceToStorageActivity());
         }
 
-        public IEnumerator FindConstructionEntity(Worker worker)
+        public IEnumerator FindConstructionEntity(Worker worker, Guid jobId)
         {
+            //Debug.Log("FindConstructionEntity - " + jobId);
+
             worker.DebugState("CO", "FindConstructionEntity start");
 
-            var toConstruct = GameobjectHolder.Instance.constructionEntities;
-            var toConstructArray = toConstruct.Where(tc => tc.initialized && tc.markedToBeConstructedBy == null && !tc.isAborted && !tc.isFinished).Select(tc => new Utils.ObjectWithPositions()
+            IEnumerable<ConstructionEntity> toConstructEnumerable = GameobjectHolder.Instance.constructionEntities.Where(tc => tc.initialized && tc.markedToBeConstructedBy == null && !tc.isAborted && !tc.isFinished);
+            var toConstruct = toConstructEnumerable.ToArray();
+            if (!toConstruct.Any())
             {
-                gameObject = tc.gameObject,
-                positions = tc.GetPositionsFromWhichThisEntityCanBeBuiltByWorker()
-            }).ToArray();
-
-            if (!toConstructArray.Any())
-            {
-                worker.orchestratorData.nextConstructionEntityFindTime = Time.time + 1f; 
+                //Debug.Log("FindConstructionEntity BREAK " + jobId);
+                worker.orchestratorData.nextConstructionEntityFindTime = Time.time + 1f;
                 yield break;
             }
 
-            yield return Utils.FindGameObjectWithShortestPath(worker, worker.GetPosition(), toConstructArray, (targets) =>
+            Func<GameObject, bool> canStillBuildFunc = t =>
+            {
+                if (t == null) return false;
+
+                var cEntity = t.GetComponent<ConstructionEntity>();
+                if (cEntity == null || (cEntity.markedToBeConstructedBy != null && cEntity.markedToBeConstructedBy != worker) || cEntity.isAborted || cEntity.isFinished)
+                    return false;
+
+                return true;
+            };
+
+            Func<GameObject, float> distanceFunc = t =>
+            {
+                if (!canStillBuildFunc(t)) return float.MaxValue;
+
+                return Utils.Dist2(t.transform.position, worker.GetPosition());
+            };
+
+            var toConstructArrayBestDirections = toConstruct.Select(tc => new Utils.ObjectWithPositions()
+            {
+                gameObject = tc.gameObject,
+                positions = tc.GetPositionsFromWhichThisEntityCanBeBuiltByWorker(BuildDirectionType.UpDownLeftRight, 1)
+            }).ToArray();
+
+            Vector3 bestTileFromClose = default;
+            GameObject bestConstructionEntityFromClose = null;
+            bool closeFound = false;
+
+            yield return Utils.FindGameObjectWithShortestPath(worker, worker.GetPosition(), toConstructArrayBestDirections, (targets, position) =>
+            {
+                if (targets != null && worker != null)
+                {
+                    var target = targets.OrderBy(t => distanceFunc(t)).First();
+
+                    if (canStillBuildFunc(target))
+                    {
+                        ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(worker.GetPosition(), target.transform.position, new Color(153 / 255f, 255 / 255f, 153 / 255f, 0.5f)), .5f, worker.gameObject, false);
+
+                        bestConstructionEntityFromClose = target;
+                        bestTileFromClose = position.Value;
+                        closeFound = true;
+                    }
+                }
+            });
+
+            var toConstructArrayDiagonalDirections = toConstructEnumerable.Select(tc => new Utils.ObjectWithPositions()
+            {
+                gameObject = tc.gameObject,
+                positions = tc.GetPositionsFromWhichThisEntityCanBeBuiltByWorker(BuildDirectionType.Diagonal4Directions, 1)
+            }).ToArray();
+
+            Vector3 bestTileFromDiagonal = default;
+            GameObject bestConstructionEntityFromDiagonal = null;
+            bool diagonalFound = false;
+
+            yield return Utils.FindGameObjectWithShortestPath(worker, worker.GetPosition(), toConstructArrayDiagonalDirections, (targets, position) =>
+            {
+                if (targets != null && worker != null)
+                {
+                    var target = targets.OrderBy(t => distanceFunc(t)).First();
+
+                    if (canStillBuildFunc(target))
+                    {
+                        ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(worker.GetPosition(), target.transform.position, new Color(1, 1, 153 / 255f, 0.5f)), .5f, worker.gameObject, false);
+
+                        bestConstructionEntityFromDiagonal = target;
+                        bestTileFromDiagonal = position.Value;
+                        diagonalFound = true;
+                    }
+                }
+            });
+
+            var toConstructArrayFromFar = toConstructEnumerable.Select(tc => new Utils.ObjectWithPositions()
+            {
+                gameObject = tc.gameObject,
+                positions = tc.GetPositionsFromWhichThisEntityCanBeBuiltByWorker(BuildDirectionType.All8Directions, 2)
+            }).ToArray();
+
+            Vector3 bestTileFromLongDistance = default;
+            GameObject bestConstructionEntityFromLongDistance = null;
+            bool longDistanceFound = false;
+
+            yield return Utils.FindGameObjectWithShortestPath(worker, worker.GetPosition(), toConstructArrayFromFar, (targets, position) =>
             {
                 if (targets != null)
                 {
-                    var target = targets.OrderBy(t => Utils.Dist2(t.transform.position, worker.GetPosition())).First();
+                    var target = targets.OrderBy(t => distanceFunc(t)).First();
 
-                    worker.DebugState("CO", "FoundGOToBuild");
+                    if (canStillBuildFunc(target))
+                    {
+                        ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(worker.GetPosition(), target.transform.position, new Color(1, 153 / 255f, 153 / 255f, 0.5f)), .5f, worker.gameObject, false);
 
-                    worker.SetMainWorkActivity(new BuildActivity(worker, target.GetComponent<ConstructionEntity>()));
+                        bestConstructionEntityFromLongDistance = target;
+                        bestTileFromLongDistance = position.Value;
+                        longDistanceFound = true;
+                    }
                 }
             });
+
+            ABPath pathToFromClose = null;
+            ABPath pathToFromDiagonal = null;
+            ABPath pathToFromLongDistance = null;
+
+            if (closeFound)
+            {
+                yield return Utils.FindPath(worker, worker.GetPosition(), bestTileFromClose, path =>
+                {
+                    if (canStillBuildFunc(bestConstructionEntityFromClose))
+                    {
+                        pathToFromClose = path;
+                    }
+                });
+            }
+
+            if (diagonalFound)
+            {
+                yield return Utils.FindPath(worker, worker.GetPosition(), bestTileFromDiagonal, path =>
+                {
+                    if (canStillBuildFunc(bestConstructionEntityFromDiagonal))
+                    {
+                        pathToFromDiagonal = path;
+                    }
+                });
+            }
+
+            if (longDistanceFound)
+            {
+                yield return Utils.FindPath(worker, worker.GetPosition(), bestTileFromLongDistance, path =>
+                {
+                    if (canStillBuildFunc(bestConstructionEntityFromLongDistance))
+                    { 
+                        pathToFromLongDistance = path;
+                    }
+                });
+            }
+
+            Vector3 selectedTileToBuild = default;
+            GameObject selectedConstructionEntityToBuild = null;
+            float currentPathLength = -1;
+
+            if (pathToFromClose != null && bestConstructionEntityFromClose != null)
+            {
+                float lengthToClose = pathToFromClose.GetTotalLength();
+                //Debug.Log("close: " + lengthToClose);
+
+                currentPathLength = lengthToClose;
+
+                selectedTileToBuild = bestTileFromClose;
+                selectedConstructionEntityToBuild = bestConstructionEntityFromClose;
+            }
+
+            if (pathToFromDiagonal != null && bestConstructionEntityFromDiagonal != null)
+            {
+                float lengthToDiagonal = pathToFromDiagonal.GetTotalLength();
+                //Debug.Log("diag: " + lengthToDiagonal);
+
+                if (currentPathLength < 0 || lengthToDiagonal + Constants.buildDiagonalPenalty < currentPathLength)
+                {
+                    currentPathLength = lengthToDiagonal;
+                    selectedTileToBuild = bestTileFromDiagonal;
+                    selectedConstructionEntityToBuild = bestConstructionEntityFromDiagonal;
+                }
+            }
+
+            if (pathToFromLongDistance != null && bestConstructionEntityFromLongDistance != null)
+            {
+                float lengthToLongDistance = pathToFromLongDistance.GetTotalLength();
+                //Debug.Log("longdist: " + lengthToLongDistance);
+
+                if (currentPathLength < 0 || lengthToLongDistance + Constants.buildDistance2Penalty < currentPathLength)
+                {
+                    currentPathLength = lengthToLongDistance;
+                    selectedTileToBuild = bestTileFromLongDistance;
+                    selectedConstructionEntityToBuild = bestConstructionEntityFromLongDistance;
+                }
+            }
+
+            //TODO DOLADIT STAVENI
+
+            if (selectedConstructionEntityToBuild != null)
+            {
+                //Debug.Log("FindConstructionEntity set " + jobId);
+
+                var positionInt = Gamesystem.Instance.StructuresTilemap.WorldToCell(selectedTileToBuild);
+
+                ShapesDrawer.Draw(() => Shapes.Draw.Line(worker.GetPosition(), selectedTileToBuild, new Color(0, 0, 1, 1f)), 1f, worker.gameObject, false);
+
+                worker.DebugState("CO", "FoundGOToBuild");
+
+                worker.SetMainWorkActivity(new BuildActivity(worker, selectedConstructionEntityToBuild.GetComponent<ConstructionEntity>(), positionInt, jobId));
+            }
+            else
+            {
+                //Debug.Log("FindConstructionEntity else " + jobId);
+
+                worker.orchestratorData.nextConstructionEntityFindTime = Time.time + 1f;
+                yield break;
+            }
         }
 
         public IEnumerator FindResourcesToCarry(Worker worker)

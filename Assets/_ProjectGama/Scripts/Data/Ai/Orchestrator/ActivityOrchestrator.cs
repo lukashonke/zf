@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
@@ -20,13 +21,15 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
     /// </summary>
     public class ActivityOrchestrator : MonoBehaviour
     {
-        public int maxConcurrentJobs = 10;
-        public int activeCoroutines = 0;
+        public int totalMaxConcurrentJobs = 10;
+        public int totalActiveCoroutines = 0;
 
         private float nextUpdate;
 
         // queue of coroutines to be run
-        private Queue<QueueJob> jobQueue = new Queue<QueueJob>();
+        //private Queue<QueueJob> jobQueue = new Queue<QueueJob>();
+        private Dictionary<AiJobId, Queue<QueueJob>> jobQueue = new Dictionary<AiJobId, Queue<QueueJob>>();
+        private Dictionary<AiJobId, int> activeJobCounts = new Dictionary<AiJobId, int>();
 
         // which entities already have a queued job (used so we dont queue more than job for them)
         private HashSet<Entity> queuedJobsForEntities = new HashSet<Entity>();
@@ -43,6 +46,12 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             this.minerOrchestrator = new MinerOrchestrator();
             this.carrierOrchestrator = new CarrierOrchestrator();
             this.workshopOrchestrator = new WorkshopWorkerOrchestrator();
+
+            foreach (AiJobId jobId in Enum.GetValues(typeof(AiJobId)))
+            {
+                jobQueue.Add(jobId, new Queue<QueueJob>());
+                activeJobCounts.Add(jobId, 0);
+            }
         }
 
         public void Update()
@@ -67,6 +76,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                 if (worker.HasWorkActivity()) continue; // worker already has an in progress work activity
                 if (worker.orchestratorData.nextOrchestrationTime > Time.time) continue; // cant orchestrate work for the worker yet
 
+                //Debug.Log("worker finding activity");
+
                 worker.DebugState("AO", "Start orchestration");
 
                 switch (worker.focus)
@@ -86,7 +97,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                     {
                         if (worker.carrying.Count == 0)
                         {
-                            EnqueueCoroutine(worker, worker, woodcutterOrchestrator.FindAndChopTree(worker));
+                            EnqueueCoroutine(worker, worker, woodcutterOrchestrator.FindAndChopTree(worker), AiJobId.FindAndChopTree);
                             continue;
                         }
                         else
@@ -98,7 +109,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                             }
                             else
                             {
-                                EnqueueCoroutine(worker, worker, woodcutterOrchestrator.FindClosestBoxToCarryResourcesTo(worker));
+                                EnqueueCoroutine(worker, worker, woodcutterOrchestrator.FindClosestBoxToCarryResourcesTo(worker), AiJobId.FindClosestBoxToCarryResourcesTo);
                                 continue;
                             }
                         }
@@ -107,7 +118,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                     {
                         if (worker.carrying.Count == 0)
                         {
-                            EnqueueCoroutine(worker, worker, minerOrchestrator.FindRock(worker));
+                            EnqueueCoroutine(worker, worker, minerOrchestrator.FindRock(worker), AiJobId.FindRock);
                             continue;
                         }
                         else
@@ -119,7 +130,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                             }
                             else
                             {
-                                EnqueueCoroutine(worker, worker, minerOrchestrator.FindClosestBoxToCarryResourcesTo(worker));
+                                EnqueueCoroutine(worker, worker, minerOrchestrator.FindClosestBoxToCarryResourcesTo(worker), AiJobId.FindClosestBoxToCarryResourcesTo);
                                 continue;
                             }
                         }
@@ -140,18 +151,17 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                                     //if (worker.orchestratorData.nextConstructionEntityFindTime < Time.time)
                                     if(AnythingToBuild())
                                     {
-                                        EnqueueCoroutine(worker, worker, carrierOrchestrator.FindConstructionEntity(worker));
+                                        var guid = Guid.NewGuid();
+                                        EnqueueCoroutine(worker, worker, carrierOrchestrator.FindConstructionEntity(worker, guid), AiJobId.FindConstructionEntity, guid);
                                     }
-
                                     //TODO properly prioritize
-
-                                    if (worker.orchestratorData.nextZombieFindTime < Time.time)
+                                    else if (worker.orchestratorData.nextZombieFindTime < Time.time)
                                     {
-                                        EnqueueCoroutine(worker, worker, carrierOrchestrator.FindDeadZombiesToCarry(worker, 20f));
+                                        EnqueueCoroutine(worker, worker, carrierOrchestrator.FindDeadZombiesToCarry(worker, 20f), AiJobId.FindDeadZombiesToCarry);
                                     }
                                     else if (worker.orchestratorData.nextResourceToCarryFindTime < Time.time)
                                     {
-                                        EnqueueCoroutine(worker, worker, carrierOrchestrator.FindResourcesToCarry(worker));
+                                        EnqueueCoroutine(worker, worker, carrierOrchestrator.FindResourcesToCarry(worker), AiJobId.FindResourcesToCarry);
                                     }
 
                                     break;
@@ -160,7 +170,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                                 {
                                     if (worker.orchestratorData.nextZombieFindTime < Time.time)
                                     {
-                                        EnqueueCoroutine(worker, worker, carrierOrchestrator.FindDeadZombiesToCarry(worker, 20f));
+                                        EnqueueCoroutine(worker, worker, carrierOrchestrator.FindDeadZombiesToCarry(worker, 20f), AiJobId.FindDeadZombiesToCarry);
                                     }
 
                                     break;
@@ -169,7 +179,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                                 {
                                     if (worker.orchestratorData.nextResourceToCarryFindTime < Time.time)
                                     {
-                                        EnqueueCoroutine(worker, worker, carrierOrchestrator.FindResourcesToCarry(worker));
+                                        EnqueueCoroutine(worker, worker, carrierOrchestrator.FindResourcesToCarry(worker), AiJobId.FindResourcesToCarry);
                                     }
                                     break;
                                 }
@@ -177,7 +187,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                                 {
                                     if (worker.orchestratorData.nextConstructionEntityFindTime < Time.time)
                                     {
-                                        EnqueueCoroutine(worker, worker, carrierOrchestrator.FindConstructionEntity(worker));
+                                        var guid = Guid.NewGuid();
+                                        EnqueueCoroutine(worker, worker, carrierOrchestrator.FindConstructionEntity(worker, guid), AiJobId.FindConstructionEntity, guid);
                                     }
                                     break;
                                 }
@@ -211,7 +222,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                             worker.workshopBench.assignedWorker = worker;
                             worker.workshopBench.SetCurrentlyCraftedResource(worker.GetWorkshopCraftedResource());
 
-                            EnqueueCoroutine(worker, worker, workshopOrchestrator.WorkerWorkshopCoroutine(worker));
+                            EnqueueCoroutine(worker, worker, workshopOrchestrator.WorkerWorkshopCoroutine(worker), AiJobId.WorkerWorkshopCoroutine);
                         }
 
                         continue;
@@ -231,16 +242,41 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
         /// only 'maxConcurrentJobs' number of coroutines can be run simultaneously. 
         /// this ensures it. Too many coroutines at the same time can bring performance issues.
         /// </summary>
-        public void EnqueueCoroutine(Entity entity, MonoBehaviour owner, IEnumerator coroutine)
+        public void EnqueueCoroutine(Entity entity, MonoBehaviour owner, IEnumerator coroutine, AiJobId jobId=AiJobId.Unknown, Guid guid=default)
         {
-            jobQueue.Enqueue(new QueueJob()
+            var job = new QueueJob()
             {
                 Coroutine = coroutine,
                 CoroutineOwner = owner,
-                Entity = entity
-            });
+                Entity = entity,
+                JobId = jobId,
+                Guid = guid == default ? Guid.NewGuid() : guid
+            };
+
+            jobQueue[jobId].Enqueue(job);
+
+            //Debug.Log("enqueued job " + job.Guid.ToString() + " - " + job.JobId);
 
             queuedJobsForEntities.Add(entity);
+        }
+
+        private int GetMaximumSimulatenousJobs(AiJobId job)
+        {
+            switch (job)
+            {
+                case AiJobId.Unknown:
+                    return int.MaxValue;
+                case AiJobId.FindConstructionEntity:
+                    return 1;
+                default:
+                    //TODO possible configuration per job type here
+                    return int.MaxValue;
+            }
+        }
+
+        private bool CanJobRun(AiJobId job)
+        {
+            return activeJobCounts[job] < GetMaximumSimulatenousJobs(job);
         }
 
         /// <summary>
@@ -249,17 +285,26 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
         /// </summary>
         private void RunJobs()
         {
-            if (activeCoroutines < maxConcurrentJobs)
+            if (totalActiveCoroutines < totalMaxConcurrentJobs)
             {
-                if (jobQueue.Any())
+                foreach (AiJobId jobId in Enum.GetValues(typeof(AiJobId)))
                 {
-                    var job = jobQueue.Dequeue();
-
-                    activeCoroutines++;
-
-                    if (job.CoroutineOwner != null)
+                    if (jobQueue[jobId].Any())
                     {
-                        job.CoroutineOwner.StartCoroutine(Wrap(job));
+                        if (CanJobRun(jobId))
+                        {
+                            var job = jobQueue[jobId].Dequeue();
+
+                            //Debug.Log("running job " + job.Guid.ToString() + " " + job.JobId);
+
+                            totalActiveCoroutines++;
+                            activeJobCounts[jobId]++;
+
+                            if (job.CoroutineOwner != null)
+                            {
+                                job.CoroutineOwner.StartCoroutine(Wrap(job));
+                            }
+                        }
                     }
                 }
             }
@@ -285,7 +330,10 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             }
             finally
             {
-                activeCoroutines--;
+                //Debug.Log("finished job " + job.Guid.ToString() + " - " + job.JobId);
+
+                totalActiveCoroutines--;
+                activeJobCounts[job.JobId]--;
 
                 queuedJobsForEntities.Remove(job.Entity);
             }
@@ -299,6 +347,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             public Entity Entity { get; set; }
             public MonoBehaviour CoroutineOwner { get; set; }
             public IEnumerator Coroutine { get; set; }
+            public AiJobId JobId { get; set; }
+            public Guid Guid { get; set; }
         }
     }
 }

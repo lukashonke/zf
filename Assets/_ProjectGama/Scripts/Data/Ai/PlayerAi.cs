@@ -30,6 +30,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
         private readonly float defaultActivityUpdateInterval;
         private float nextActivityUpdateInterval;
 
+        private readonly WaitForSeconds nextUActivityUpdateWaiter = new WaitForSeconds(Constants.aiEntityWaitInOneSecond);
+        private readonly WaitForSeconds nextEntityUpdateWaiter = new WaitForSeconds(Constants.aiEntityWaitInOneSecond);
+
         public PlayerAi(Character owner, float aggressionReduceInterval, float defaultActivityUpdateInterval) : base(owner, aggressionReduceInterval)
         {
             this.defaultActivityUpdateInterval = defaultActivityUpdateInterval;
@@ -113,7 +116,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
 
             while (Time.time < nextActivityUpdateInterval)
             {
-                yield return new WaitForSeconds(Constants.aiEntityWaitInOneSecond);
+                yield return nextUActivityUpdateWaiter;
             }
 
             p.DebugState("PAI", "RunActivityUpdate after wait - " + p.activities.Count + " act.");
@@ -151,7 +154,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
                         {
                             var result = activity.Update(p);
 
-                            Debug.Log("Activity result: " + result + " at " + Time.time);
+                            //Debug.Log("Activity result: " + result + " at " + Time.time);
 
                             if (result == Activity.SUCCESS)
                             {
@@ -203,7 +206,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
 
                     while (Time.time < nextActivityUpdateInterval)
                     {
-                        yield return new WaitForSeconds(Constants.aiEntityWaitInOneSecond);
+                        yield return nextEntityUpdateWaiter;
                     }
 
                     p.DebugState("PAI", "RunActivityUpdate after wait - " + p.activities.Count + " act.");

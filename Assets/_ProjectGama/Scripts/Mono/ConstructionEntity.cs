@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
@@ -36,14 +37,14 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public Collider2D triggerCollider;
 
+        public bool canWalkOnThisEntity;
+
         private Vector3Int[] tilePositions;
 
         public void Awake()
         {
             
         }
-
-
 
         public void Start()
         {
@@ -98,12 +99,12 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        public List<Vector3> GetPositionsFromWhichThisEntityCanBeBuiltByWorker()
+        public List<Vector3> GetPositionsFromWhichThisEntityCanBeBuiltByWorker(BuildDirectionType directionType, int distance)
         {
-            return GetTilesFromWhichThisEntityCanBeBuiltByWorker().Select(v => TilemapUtils.TileCenter(v, Gamesystem.Instance.StructuresTilemap)).ToList();
+            return GetTilesFromWhichThisEntityCanBeBuiltByWorker(directionType, distance).Select(v => TilemapUtils.TileCenter(v, Gamesystem.Instance.StructuresTilemap)).ToList();
         }
 
-        public List<Vector3Int> GetTilesFromWhichThisEntityCanBeBuiltByWorker(int distance=1)
+        public List<Vector3Int> GetTilesFromWhichThisEntityCanBeBuiltByWorker(BuildDirectionType directionType, int distance=1)
         {
             if (tilePositions.Count() > 1)
             {
@@ -111,7 +112,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 foreach (Vector3Int position in tilePositions)
                 {
-                    result.AddRange(TilemapUtils.GetSurroundingTilesWithoutStructures(position, true, distance));
+                    result.AddRange(TilemapUtils.GetSurroundingWalkableTiles(position, directionType, distance));
                 }
 
                 var retValue = result.Distinct().ToList();
@@ -121,7 +122,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     if (distance < maxDistanceToBuildFromTiles)
                     {
                         distance++;
-                        return GetTilesFromWhichThisEntityCanBeBuiltByWorker(distance);
+                        return GetTilesFromWhichThisEntityCanBeBuiltByWorker(directionType, distance);
                     }
                 }
 
@@ -129,12 +130,12 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
             else
             {
-                var tiles = TilemapUtils.GetSurroundingTilesWithoutStructures(tilePositions[0], true, distance);
+                var tiles = TilemapUtils.GetSurroundingWalkableTiles(tilePositions[0], directionType, distance);
 
                 if (!tiles.Any() && distance < maxDistanceToBuildFromTiles)
                 {
                     distance++;
-                    return GetTilesFromWhichThisEntityCanBeBuiltByWorker(distance);
+                    return GetTilesFromWhichThisEntityCanBeBuiltByWorker(directionType, distance);
                 }
                 else
                 {
@@ -144,11 +145,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        public void AddBuildProgress(float duration, out bool buildFinished)
+        public void AddBuildProgress(float duration, float distancePenalty, out bool buildFinished)
         {
-            //TODO if distance is higher, reduce build speed
-
-            buildingFor += duration;
+            buildingFor += duration / distancePenalty;
 
             if (healthbar != null)
             {
@@ -195,6 +194,12 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             isFinished = true;
             markedToBeConstructedBy = null;
+
+            if (healthbar != null)
+            {
+                healthbar.DeleteMe();
+            }
+
             Destroy(this.gameObject);
         }
 
@@ -212,7 +217,13 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             isAborted = true;
             markedToBeConstructedBy = null;
-            Destroy(this);
+
+            if (healthbar != null)
+            {
+                healthbar.DeleteMe();
+            }
+
+            Destroy(this.gameObject);
         }
 
         public void OnDisable()
@@ -250,6 +261,11 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 markedToBeConstructedBy = (Worker) Gamesystem.Instance.GetEntityById(markedToBeConstructedById);
             }
+        }
+
+        public bool CanWalkOnThisEntity()
+        {
+            return canWalkOnThisEntity;
         }
     }
 }

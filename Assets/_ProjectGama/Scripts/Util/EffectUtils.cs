@@ -24,12 +24,14 @@ namespace Assets._ProjectGama.Scripts.Util
 
             float flickerStop = Time.time + flickerDuration;
 
+            var flickerSpeedWait = new WaitForSeconds(flickerSpeed);
+
             while (Time.time < flickerStop)
             {
                 SetColor(renderer, flickerColor);
-                yield return new WaitForSeconds(flickerSpeed);
+                yield return flickerSpeedWait;
                 SetColor(renderer, initialColor);
-                yield return new WaitForSeconds(flickerSpeed);
+                yield return flickerSpeedWait;
             }
 
             SetColor(renderer, initialColor);

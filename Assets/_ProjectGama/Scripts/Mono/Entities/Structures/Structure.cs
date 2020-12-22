@@ -531,11 +531,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 foreach (Vector3Int tile in GetTiles())
                 {
-                    var tilemap = Gamesystem.Instance.StructuresTilemap;
-
-                    var min = tilemap.CellToWorld(tile);
-
-                    Shapes.Draw.Rectangle(new Rect(min, new Vector2(1, 1)), new Color(0, 0, 1, 0.5f));
+                    TilemapUtils.DebugTile(tile, new Color(0, 0, 1, 0.5f));
                 }
             }
         }

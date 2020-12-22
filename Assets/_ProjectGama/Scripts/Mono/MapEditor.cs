@@ -344,7 +344,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                             var xpos = tilemap.CellToWorld(tilePos);
                             if (CanBuildAtPosition(xpos, true))
                             {
-                                RemoveTile(tilePos);
+                                RemoveTile(tilePos, false);
 
                                 MasterAudio.PlaySound3DAtVector3AndForget(Gamesystem.Instance.deleteSoundEffect, mousePositionWorld);
 
@@ -392,7 +392,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                                 if (CanBuildAtPosition(xpos, true))
                                 {
-                                    RemoveTile(tile);
+                                    RemoveTile(tile, false);
                                     var bounds = new Bounds(xpos, new Vector3(1, 1));
 
                                     boundsList.Add(bounds);
@@ -730,7 +730,36 @@ namespace Assets._ProjectGama.Scripts.Mono
                                 isDeleteDragging = false;
                             }
                         }
-                        else if (Input.GetMouseButtonUp(0))
+                        else if (Input.GetMouseButtonDown(1))
+                        {
+                            if (activeBuildingItem.tool == BuildTool.Single)
+                            {
+                                // single delete
+                                var xpos = tilemap.CellToWorld(tilePos);
+                                if (CanBuildAtPosition(xpos, true))
+                                {
+                                    RemoveTile(tilePos, true);
+
+                                    MasterAudio.PlaySound3DAtVector3AndForget(Gamesystem.Instance.deleteSoundEffect, mousePositionWorld);
+
+                                    var bounds = new Bounds(xpos, new Vector3(1, 1));
+                                    StartCoroutine(UpdatePathfinding(bounds));
+                                }
+                                else
+                                {
+                                    Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Cannot build here", false);
+
+                                    MasterAudio.PlaySoundAndForget(Gamesystem.Instance.cannotBuildHereSoundEffect);
+                                }
+                            }
+                            else if (activeBuildingItem.tool == BuildTool.Line || activeBuildingItem.tool == BuildTool.RectWalls)
+                            {
+                                mouseClickFrom = mousePositionWorld;
+                                isDragging = true;
+                                isDeleteDragging = true;
+                            }
+                        }
+                        else if (Input.GetMouseButtonUp(0) || Input.GetMouseButtonUp(1))
                         {
                             if (isDragging)
                             {
@@ -748,70 +777,119 @@ namespace Assets._ProjectGama.Scripts.Mono
                                     tiles = TilemapUtils.GetTilePositionsInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, false);
                                 }
 
-                                Dictionary<GameResource, ItemCost> costs = new Dictionary<GameResource, ItemCost>();
                                 List<Vector3Int> toBuildOn = new List<Vector3Int>();
 
-                                // filter only empty tiles
-                                foreach (Vector3Int tile in tiles)
+                                if (isDeleteDragging)
                                 {
-                                    var worldPos = TilemapUtils.TileCenter(tile, Gamesystem.Instance.StructuresTilemap);
+                                    List<Bounds> boundsList = new List<Bounds>();
 
-                                    if (CanBuildOn(activeBuildingItem, worldPos) && CanBuildAtPosition(worldPos))
+                                    // filter only empty tiles
+                                    foreach (Vector3Int tile in tiles)
                                     {
-                                        foreach (ItemCost cost in activeBuildingItem.priceItems)
+                                        var xpos = tilemap.CellToWorld(tile);
+
+                                        if (CanBuildAtPosition(xpos, true))
                                         {
-                                            if (!costs.ContainsKey(cost.resource))
-                                            {
-                                                costs.Add(cost.resource, new ItemCost(cost.resource, cost.ammount));
-                                            }
-                                            else
-                                            {
-                                                costs[cost.resource].ammount += cost.ammount;
-                                            }
+                                            RemoveTile(tile, true);
+                                            var bounds = new Bounds(xpos, new Vector3(1, 1));
+
+                                            boundsList.Add(bounds);
                                         }
-
-                                        toBuildOn.Add(tile);
                                     }
-                                }
 
-                                bool canBuyAll = true;
-                                foreach (KeyValuePair<GameResource, ItemCost> kp in costs)
-                                {
-                                    if (!CanBuy(kp.Value.ammount, kp.Value.resource))
+                                    if (tiles.Any())
                                     {
-                                        canBuyAll = false;
-                                        break;
-                                    }
-                                }
-
-                                if (canBuyAll)
-                                {
-                                    foreach (var kp in costs)
-                                    {
-                                        Buy(kp.Value.ammount, kp.Value.resource);
+                                        MasterAudio.PlaySound3DAtVector3AndForget(Gamesystem.Instance.deleteSoundEffect, mousePositionWorld);
                                     }
 
-                                    GameObject lastGo = null;
-                                    foreach (Vector3Int vector3Int in toBuildOn)
+                                    var hoverSelected = Gamesystem.Instance.HoverSelectorManager.currentlyHoverSelectedEntity;
+
+                                    if (hoverSelected != null)
                                     {
-                                        lastGo = SpawnObject(TilemapUtils.TileCenter(vector3Int, tilemap), buildingTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity, null);
+                                        if (hoverSelected is PlayerObject)
+                                        {
+                                            hoverSelected.OnPlayerDestroy();
+                                            hoverSelected.DeleteMe();
+                                            Gamesystem.Instance.HoverSelectorManager.currentlyHoverSelectedEntity = null;
+                                        }
                                     }
 
-                                    if (!lastGo?.GetEntity()?.PlayOnPlacedByPlayerSound() ?? false)
+                                    if (tiles.Length > 0 && boundsList.Count == 0)
                                     {
-                                        MasterAudio.PlaySoundAndForget(Gamesystem.Instance.buildSoundEffect);
+                                        Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Cannot build here", false);
+
+                                        MasterAudio.PlaySoundAndForget(Gamesystem.Instance.cannotBuildHereSoundEffect);
                                     }
+
+                                    StartCoroutine(UpdatePathfinding(boundsList));
                                 }
                                 else
                                 {
-                                    Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enought resources", false);
+                                    Dictionary<GameResource, ItemCost> costs = new Dictionary<GameResource, ItemCost>();
 
-                                    MasterAudio.PlaySoundAndForget(Gamesystem.Instance.cannotBuildHereSoundEffect);
+                                    // filter only empty tiles
+                                    foreach (Vector3Int tile in tiles)
+                                    {
+                                        var worldPos = TilemapUtils.TileCenter(tile, Gamesystem.Instance.StructuresTilemap);
+
+                                        if (CanBuildOn(activeBuildingItem, worldPos) && CanBuildAtPosition(worldPos))
+                                        {
+                                            foreach (ItemCost cost in activeBuildingItem.priceItems)
+                                            {
+                                                if (!costs.ContainsKey(cost.resource))
+                                                {
+                                                    costs.Add(cost.resource, new ItemCost(cost.resource, cost.ammount));
+                                                }
+                                                else
+                                                {
+                                                    costs[cost.resource].ammount += cost.ammount;
+                                                }
+                                            }
+
+                                            toBuildOn.Add(tile);
+                                        }
+                                    }
+
+                                    bool canBuyAll = true;
+                                    foreach (KeyValuePair<GameResource, ItemCost> kp in costs)
+                                    {
+                                        if (!CanBuy(kp.Value.ammount, kp.Value.resource))
+                                        {
+                                            canBuyAll = false;
+                                            break;
+                                        }
+                                    }
+
+                                    if (canBuyAll)
+                                    {
+                                        foreach (var kp in costs)
+                                        {
+                                            Buy(kp.Value.ammount, kp.Value.resource);
+                                        }
+
+                                        GameObject lastGo = null;
+                                        foreach (Vector3Int vector3Int in toBuildOn)
+                                        {
+                                            lastGo = SpawnObject(TilemapUtils.TileCenter(vector3Int, tilemap), buildingTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity, null);
+                                        }
+
+                                        if (!lastGo?.GetEntity()?.PlayOnPlacedByPlayerSound() ?? false)
+                                        {
+                                            MasterAudio.PlaySoundAndForget(Gamesystem.Instance.buildSoundEffect);
+                                        }
+                                    }
+                                    else
+                                    {
+                                        Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enought resources", false);
+
+                                        MasterAudio.PlaySoundAndForget(Gamesystem.Instance.cannotBuildHereSoundEffect);
+                                    }
                                 }
 
                                 DeletePlaceholders();
 
                                 isDragging = false;
+                                isDeleteDragging = false;
                             }
                         }
                         else
@@ -1101,13 +1179,24 @@ namespace Assets._ProjectGama.Scripts.Mono
             return go;
         }
 
-        private void RemoveTile(Vector3Int posInt)
+        private void RemoveTile(Vector3Int posInt, bool onlyConstructionEntities)
         {
-            var structure = TilemapUtils.GetStructureAtTile(Gamesystem.Instance.GridInformation, posInt);
-            if (structure != null)
+            if (onlyConstructionEntities)
             {
-                structure.OnPlayerDestroy();
-                structure.DeleteMe();
+                var structure = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, posInt);
+                if (structure != null)
+                {
+                    structure.Abort();
+                }
+            }
+            else
+            {
+                var structure = TilemapUtils.GetStructureAtTile(Gamesystem.Instance.GridInformation, posInt);
+                if (structure != null)
+                {
+                    structure.OnPlayerDestroy();
+                    structure.DeleteMe();
+                }
             }
         }
 

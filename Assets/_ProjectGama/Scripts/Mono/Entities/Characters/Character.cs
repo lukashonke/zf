@@ -459,7 +459,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     nextPathAccessibleCheck = Time.time + pathAccessibleCheckInterval;
 
-                    if (!Utils.PathExists(GetPosition(), moveTargetNode))
+                    Debug.DrawLine(GetPosition(), (Vector3)moveTargetNode.position, Color.cyan, .5f);
+
+                    if (!Utils.PathExists(GetPosition(), moveTargetNode) || !Utils.CanStepOn((Vector3) moveTargetNode.position))
                     {
                         if (whenPathNotAccessible != null)
                         {
@@ -637,7 +639,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 if (onlyWhenPathPossible)
                 {
-                    if (!Utils.PathExists(GetPosition(), target()))
+                    var targetPos = target();
+                    if (!Utils.PathExists(GetPosition(), targetPos) || !Utils.CanStepOn(targetPos))
                     {
                         return false;
                     }
@@ -1765,6 +1768,29 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public virtual bool CanWork()
         {
             return attackTarget == null && !isRooted;
+        }
+
+        public virtual void CheckIsNotStuck()
+        {
+            var cellPos = Gamesystem.Instance.StructuresTilemap.WorldToCell(this.GetPosition());
+
+            if (!Utils.CanStepOn(cellPos))
+            {
+                MoveToNextSafeTile();
+            }
+        }
+
+        private NNConstraint cachedNNConstraint = NNConstraint.Default;
+
+        public virtual void MoveToNextSafeTile()
+        {
+            cachedNNConstraint.tags = seeker.traversableTags;
+            cachedNNConstraint.graphMask = seeker.graphMask;
+            cachedNNConstraint.distanceXZ = true;
+
+            var point = AstarPath.active.GetNearest(GetPosition(), cachedNNConstraint);
+
+            this.rb.MovePosition(point.position);
         }
 
 #if GAMA_DEBUG_STATE

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
@@ -31,34 +32,63 @@ namespace Assets._ProjectGama.Scripts.Util
             return GetTilePositionsInRect(tilemap, b.min + new Vector3(0.01f, 0.01f), b.max - new Vector3(0.01f, 0.01f), false);
         }
 
-        public static List<Vector3Int> GetSurroundingTilesWithoutStructures(Vector3Int tilePosition, bool eightDirections, int distance)
+        public static List<Vector3Int> GetSurroundingWalkableTiles(Vector3Int tilePosition, BuildDirectionType directionType, int distance)
         {
             Vector3Int[] positions;
 
-            if (eightDirections)
+            if (distance == 1)
             {
-                positions = new Vector3Int[]
+                if (directionType == BuildDirectionType.All8Directions)
                 {
-                    new Vector3Int(tilePosition.x + 1, tilePosition.y, tilePosition.z),
-                    new Vector3Int(tilePosition.x - 1, tilePosition.y, tilePosition.z),
-                    new Vector3Int(tilePosition.x, tilePosition.y + 1, tilePosition.z),
-                    new Vector3Int(tilePosition.x, tilePosition.y - 1, tilePosition.z),
+                    positions = new Vector3Int[]
+                    {
+                        new Vector3Int(tilePosition.x + 1, tilePosition.y, tilePosition.z),
+                        new Vector3Int(tilePosition.x - 1, tilePosition.y, tilePosition.z),
+                        new Vector3Int(tilePosition.x, tilePosition.y + 1, tilePosition.z),
+                        new Vector3Int(tilePosition.x, tilePosition.y - 1, tilePosition.z),
 
-                    new Vector3Int(tilePosition.x - 1, tilePosition.y - 1, tilePosition.z),
-                    new Vector3Int(tilePosition.x - 1, tilePosition.y + 1, tilePosition.z),
-                    new Vector3Int(tilePosition.x + 1 , tilePosition.y + 1, tilePosition.z),
-                    new Vector3Int(tilePosition.x + 1 , tilePosition.y - 1, tilePosition.z)
-                };
+                        new Vector3Int(tilePosition.x - 1, tilePosition.y - 1, tilePosition.z),
+                        new Vector3Int(tilePosition.x - 1, tilePosition.y + 1, tilePosition.z),
+                        new Vector3Int(tilePosition.x + 1 , tilePosition.y + 1, tilePosition.z),
+                        new Vector3Int(tilePosition.x + 1 , tilePosition.y - 1, tilePosition.z)
+                    };
+                }
+                else if (directionType == BuildDirectionType.UpDownLeftRight)
+                {
+                    positions = new Vector3Int[]
+                    {
+                        new Vector3Int(tilePosition.x + 1, tilePosition.y, tilePosition.z),
+                        new Vector3Int(tilePosition.x - 1, tilePosition.y, tilePosition.z),
+                        new Vector3Int(tilePosition.x, tilePosition.y + 1, tilePosition.z),
+                        new Vector3Int(tilePosition.x, tilePosition.y - 1, tilePosition.z)
+                    };
+                }
+                else if (directionType == BuildDirectionType.Diagonal4Directions)
+                {
+                    positions = new Vector3Int[]
+                    {
+                        new Vector3Int(tilePosition.x - 1, tilePosition.y - 1, tilePosition.z),
+                        new Vector3Int(tilePosition.x - 1, tilePosition.y + 1, tilePosition.z),
+                        new Vector3Int(tilePosition.x + 1 , tilePosition.y + 1, tilePosition.z),
+                        new Vector3Int(tilePosition.x + 1 , tilePosition.y - 1, tilePosition.z)
+                    };
+                }
+                else throw new InvalidOperationException("unsupported direction type");
+            }
+            else if (distance > 1)
+            {
+                // if distance more than 1, dont care about direction
+                var minx = tilePosition.x - distance;
+                var maxx = tilePosition.x + distance;
+
+                var miny = tilePosition.y - distance;
+                var maxy = tilePosition.y + distance;
+
+                positions = GetTilePositionsInRect(new Vector3Int(minx, miny, 0), new Vector3Int(maxx, maxy, 0), true);
             }
             else
             {
-                positions = new Vector3Int[]
-                {
-                    new Vector3Int(tilePosition.x + 1, tilePosition.y, tilePosition.z),
-                    new Vector3Int(tilePosition.x - 1, tilePosition.y, tilePosition.z),
-                    new Vector3Int(tilePosition.x, tilePosition.y + 1, tilePosition.z),
-                    new Vector3Int(tilePosition.x, tilePosition.y - 1, tilePosition.z)
-                };
+                throw new InvalidOperationException("wrong distance");
             }
 
             var result = new List<Vector3Int>();
@@ -66,10 +96,29 @@ namespace Assets._ProjectGama.Scripts.Util
 
             //TODO what if someone places there something when worker is already heading there
 
+            //Shapes.Draw.Rectangle();
+
             foreach (Vector3Int position in positions)
             {
-                if (GetStructureGameobjectAtTile(gridInformation, position) == null &&
-                    GetConstructionEntityAtTile(gridInformation, position) == null)
+                // debug
+                /*if (distance > 1)
+                {
+                    ShapesDrawer.Draw(() => TilemapUtils.DebugTile(position, new Color(0, 1, 0, 0.15f)), .1f, true);
+                }
+                else if (directionType == BuildDirectionType.All8Directions)
+                {
+                    ShapesDrawer.Draw(() => TilemapUtils.DebugTile(position, new Color(0, 1, 0, 0.5f)), .1f, true);
+                }
+                else if (directionType == BuildDirectionType.Diagonal4Directions)
+                {
+                    ShapesDrawer.Draw(() => TilemapUtils.DebugTile(position, new Color(0, 1, 0, 0.25f)), .5f, true);
+                }
+                else if (directionType == BuildDirectionType.UpDownLeftRight)
+                {
+                    ShapesDrawer.Draw(() => TilemapUtils.DebugTile(position, new Color(0, 1, 0, 0.4f)), .1f, true);
+                }*/
+
+                if (Utils.CanStepOn(position))
                 {
                     result.Add(position);
                 }
@@ -420,9 +469,13 @@ namespace Assets._ProjectGama.Scripts.Util
             Gamesystem.Instance.GamespaceCanvas.AddMessage(pos, $"{tilePos.x},{tilePos.y}", 10f, false);
         }
 
-        public static void DebugTile(Vector3Int tile)
+        public static void DebugTile(Vector3Int tile, Color color)
         {
+            var tilemap = Gamesystem.Instance.StructuresTilemap;
 
+            var min = tilemap.CellToWorld(tile);
+
+            Shapes.Draw.Rectangle(new Rect(min, new Vector2(1, 1)), color);
         }
     }
 }

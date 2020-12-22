@@ -190,6 +190,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Worker")][PropertyTooltip("Targeted resource to be harvested by this worker.")]
         public Entity harvestTarget; // TODO add restore/save
 
+        [FoldoutGroup("Worker")] [PropertyTooltip("Maximum distance in which worker can build.")]
+        public float maxBuildDistance = 2f;
+
         public WorkshopBench workshopBench; // TODO save / restore
 
         public GameObject carryingInfoTemplate;

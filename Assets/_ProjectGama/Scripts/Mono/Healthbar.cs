@@ -75,6 +75,14 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
+        public void DeleteMe()
+        {
+            if (this.healthbarSprite != null)
+            {
+                Destroy(this.healthbarSprite);
+            }
+        }
+
         public void SetMaxHp(int hp)
         {
             this.maxHealth = hp;

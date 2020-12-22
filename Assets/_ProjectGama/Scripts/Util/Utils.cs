@@ -314,6 +314,30 @@ namespace Assets._ProjectGama.Scripts.Util
             return PathUtilities.IsPathPossible(node1, node2);
         }
 
+        public static bool CanStepOn(Vector3 a)
+        {
+            var tilePos = Gamesystem.Instance.StructuresTilemap.WorldToCell(a);
+
+            return CanStepOn(tilePos);
+        }
+
+        public static bool CanStepOn(Vector3Int tilePos)
+        {
+            var cEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, tilePos);
+            if (cEntity != null && !cEntity.CanWalkOnThisEntity())
+            {
+                return false;
+            }
+
+            var structure = TilemapUtils.GetStructureAtTile(Gamesystem.Instance.GridInformation, tilePos);
+            if (structure != null && !structure.CanWalkOnThisEntity())
+            {
+                return false;
+            }
+
+            return true;
+        }
+
         /// <summary>
         /// returns Pathfidning node that is nearest the given world position
         /// </summary>
@@ -415,6 +439,18 @@ namespace Assets._ProjectGama.Scripts.Util
             }
         }
 
+        public static IEnumerator FindPath(Entity owner, Vector3 from, Vector3 to, Action<ABPath> result)
+        {
+            var path = ABPath.Construct(from, to, null);
+
+            CopySeekerSettingsToPath(owner, path);
+
+            AstarPath.StartPath(path);
+            yield return owner.StartCoroutine(path.WaitForPath());
+
+            result(path);
+        }
+
         /// <summary>
         /// A coroutine.
         /// From a list of possible positions, find position that has the shortest path to the 'from' position. 
@@ -503,7 +539,7 @@ namespace Assets._ProjectGama.Scripts.Util
             else result(null);
         }
 
-        public static IEnumerator FindGameObjectWithShortestPath(Entity owner, Vector3 from, ObjectWithPositions[] entities, Action<List<GameObject>> result)
+        public static IEnumerator FindGameObjectWithShortestPath(Entity owner, Vector3 from, ObjectWithPositions[] entities, Action<List<GameObject>, Vector3?> result)
         {
             var lookupMap = new Dictionary<Vector3Int, List<GameObject>>();
 
@@ -528,11 +564,11 @@ namespace Assets._ProjectGama.Scripts.Util
 
             if (!targets.Any())
             {
-                result(null);
+                result(null, null);
                 yield break;
             }
 
-            var mp = MultiTargetPath.Construct(from, targets, null, null);
+            var mp = MultiTargetPath.Construct(from, targets.ToArray(), null, null);
             mp.pathsForAll = true;
 
             CopySeekerSettingsToPath(owner, mp);
@@ -546,9 +582,9 @@ namespace Assets._ProjectGama.Scripts.Util
 
                 var targetInt = ConvertVector3ToIntVariant(target);
 
-                result(lookupMap[targetInt]);
+                result(lookupMap[targetInt], target);
             }
-            else result(null);
+            else result(null, null);
         }
 
         public static Vector3Int ConvertVector3ToIntVariant(Vector3 v, int multiplyBy=100)
@@ -638,7 +674,12 @@ namespace Assets._ProjectGama.Scripts.Util
             var construction = newPlaceholder.AddComponent<ConstructionEntity>();
             construction.prefab = prefab;
 
-            if(entity != null) construction.buildDuration = entity.buildDuration;
+
+            if (entity != null)
+            {
+                construction.buildDuration = entity.buildDuration;
+                construction.canWalkOnThisEntity = entity.CanWalkOnThisEntity();
+            }
 
             var a = newPlaceholder.GetComponentInChildren<Animator>();
             if (a != null) Object.Destroy(a);

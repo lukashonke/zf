@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
@@ -17,33 +18,48 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
     /// </summary>
     public class BuildActivity : Activity
     {
-        private List<ConstructionEntity> queue;
+        private readonly Guid guid;
 
-        public BuildActivity(Character character, ConstructionEntity entity)
+        private List<ConstructionEntity> queue;
+        private Vector3Int? lastPredefinedTileToBuildFrom; // optimization - we found the best tile to build from when we added target to build - so store it here
+
+        public ConstructionEntity nextBuildTarget = null;
+        public Vector3Int targetTile;
+
+        private bool findingNextBuildTarget = false;
+
+        public BuildActivity(Character character, ConstructionEntity entity, Vector3Int? tileToBuildFrom, Guid guid)
         {
+            this.guid = guid;
             queue = new List<ConstructionEntity>();
 
-            AddConstructionItem(character, entity);
+            AddConstructionItem(character, entity, tileToBuildFrom);
         }
 
         /// <summary>
         /// sets the tree to be chop down
         /// </summary>
-        public bool AddConstructionItem(Character character, ConstructionEntity entity)
+        public bool AddConstructionItem(Character character, ConstructionEntity entity, Vector3Int? tileToBuildFrom)
         {
             if (entity.isAborted || entity.isFinished)
             {
                 return false;
             }
 
+            //TODO nekdy se sekne, proc?
+
             entity.markedToBeConstructedBy = (Worker) character;
             queue.Add(entity);
+
+            lastPredefinedTileToBuildFrom = tileToBuildFrom;
 
             return true;
         }
 
         public override bool OnStart(Character character)
         {
+            //Debug.Log("FindConstructionEntity - onStart() " + guid + " result " + queue.Any());
+
             return queue.Any();
         }
 
@@ -66,13 +82,10 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             return false;
         }
 
-        public ConstructionEntity nextBuildTarget = null;
-        public Vector3Int targetTile;
-
-        private bool findingNextBuildTarget = false;
-
         public override int Update(Character character)
         {
+            //Debug.Log("FindConstructionEntity - update() " + guid);
+
             var worker = (Worker) character;
             var workerPosition = character.GetPosition();
 
@@ -116,35 +129,58 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 if (queue.Count == 1)
                 {
                     var onlyItem = queue.First();
-                    var positions = onlyItem.GetPositionsFromWhichThisEntityCanBeBuiltByWorker().ToArray();
+                    bool findBuildFromPosition = true;
 
-                    worker.StartCoroutine(Utils.FindTargetWithShortestPath(worker, worker.GetPosition(), positions, (index) =>
+                    if (lastPredefinedTileToBuildFrom.HasValue)
                     {
-                        if (index > -1)
-                        {
-                            character.DebugState("BA", "targetFound", 1f, DebugConstants.info);
+                        var targetTilePos = TilemapUtils.TileCenter(lastPredefinedTileToBuildFrom.Value, Gamesystem.Instance.StructuresTilemap);
 
-                            findingNextBuildTarget = false;
+                        if (Utils.PathExists(worker.GetPosition(), targetTilePos) && Utils.CanStepOn(targetTilePos))
+                        {
+                            targetTile = lastPredefinedTileToBuildFrom.Value;
+
                             nextBuildTarget = onlyItem;
 
-                            targetTile = Gamesystem.Instance.StructuresTilemap.WorldToCell(positions[index]);
+                            findingNextBuildTarget = false;
+
+                            findBuildFromPosition = false;
                         }
-                        else
+
+                        lastPredefinedTileToBuildFrom = null;
+                    }
+
+                    if (findBuildFromPosition)
+                    {
+                        var positions = onlyItem.GetPositionsFromWhichThisEntityCanBeBuiltByWorker(BuildDirectionType.All8Directions, 1).ToArray();
+
+                        worker.StartCoroutine(Utils.FindTargetWithShortestPath(worker, worker.GetPosition(), positions, (index) =>
                         {
-                            character.DebugState("BA", "targetFound not found -> terminate", 1f, DebugConstants.info);
-                            Terminate();
-                        }
-                    }));
+                            if (index > -1)
+                            {
+                                character.DebugState("BA", "targetFound", 1f, DebugConstants.info);
+
+                                findingNextBuildTarget = false;
+                                nextBuildTarget = onlyItem;
+
+                                targetTile = Gamesystem.Instance.StructuresTilemap.WorldToCell(positions[index]);
+                            }
+                            else
+                            {
+                                character.DebugState("BA", "targetFound not found -> terminate", 1f, DebugConstants.info);
+                                Terminate();
+                            }
+                        }));
+                    }
                 }
                 else
                 {
                     var targets = queue.Select(t => new Utils.ObjectWithPositions()
                     {
                         gameObject = t.gameObject,
-                        positions = t.GetPositionsFromWhichThisEntityCanBeBuiltByWorker()
+                        positions = t.GetPositionsFromWhichThisEntityCanBeBuiltByWorker(BuildDirectionType.All8Directions, 1)
                     }).ToArray();
 
-                    worker.StartCoroutine(Utils.FindGameObjectWithShortestPath(worker, worker.GetPosition(), targets, (boxes) =>
+                    worker.StartCoroutine(Utils.FindGameObjectWithShortestPath(worker, worker.GetPosition(), targets, (boxes, position) =>
                     {
                         if (boxes != null)
                         {
@@ -187,14 +223,21 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
                 var targetPos = TilemapUtils.TileCenter(targetTile, Gamesystem.Instance.StructuresTilemap);
 
-                if (Utils.Dist2(workerPosition, nextBuildTarget.GetBoundsPosition(workerPosition)) < 1f)
+                var dist = Utils.Dist1(workerPosition, nextBuildTarget.GetBoundsPosition(workerPosition));
+
+                Debug.Log(dist);
+
+                if (dist < worker.maxBuildDistance)
                 {
-                    nextBuildTarget.AddBuildProgress(0.1f, out var buildFinished);
+                    float distancePenalty = dist <= 1 ? 1 : 2;
+
+                    nextBuildTarget.AddBuildProgress(0.1f, distancePenalty, out var buildFinished);
 
                     if (buildFinished)
                     {
                         character.DebugState("BA", "build finished -> 0", 1f, DebugConstants.info);
 
+                        nextBuildTarget.markedToBeConstructedBy = null;
                         queue.Remove(nextBuildTarget);
                         nextBuildTarget = null;
                         return 0;
@@ -207,6 +250,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
                     //TODO najdi nejblizsi tile ze kteryho to postav
                     Debug.LogWarning("pathNotAccessible");
+                    nextBuildTarget.markedToBeConstructedBy = null;
                     queue.Remove(nextBuildTarget);
                     nextBuildTarget = null;
                 }, false, true);
@@ -217,6 +261,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
                     //TODO najdi nejblizsi tile ze kteryho to postav
                     Debug.LogWarning("pathNotAccessible");
+                    nextBuildTarget.markedToBeConstructedBy = null;
                     queue.Remove(nextBuildTarget);
                     nextBuildTarget = null;
                     return 0;
@@ -234,13 +279,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
         private bool IsTileFree(Vector3Int tile)
         {
-            if (TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, tile) == null &&
-                TilemapUtils.GetConstructionGameobjectAtTile(Gamesystem.Instance.GridInformation, tile) == null)
-            {
-                return true;
-            }
-
-            return false;
+            return Utils.CanStepOn(tile);
         }
 
         public override void SaveReferences(Character owner)

@@ -958,6 +958,7 @@ MonoBehaviour:
   carrying: []
   cart: {fileID: 4455152176475213054}
   harvestTarget: {fileID: 0}
+  maxBuildDistance: 3
   workshopBench: {fileID: 0}
   carryingInfoTemplate: {fileID: 3938628922495055817}
   mainDrawNearTarget: {fileID: 0}

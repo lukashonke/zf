@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -228,6 +229,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         [FoldoutGroup("UI")]public Dropdown gameactionDropdown;
 
+        [FoldoutGroup("Settings")] public int numberOfBackgroundEntityChecksPerFrame = 1;
+
         [HideInInspector]public ZombieTraversalProvider ZombieTraversalProvider;
         [HideInInspector]public SoldierTraversalProvider SoldierTraversalProvider;
 
@@ -345,6 +348,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 //TODO zprovoznit
                 //VectorLine.canvas.sortingOrder = 1000;
                 //VectorLine.SetCanvasCamera(Camera.main);
+
+                StartCoroutine(RunChecks());
             }
         }
 
@@ -730,6 +735,45 @@ namespace Assets._ProjectGama.Scripts.Mono
                 this.callOnSceneLoaded();
                 this.callOnSceneLoaded = null;
             }
+        }
+
+        private IEnumerator RunChecks()
+        {
+            /*var fixedUpdate = new WaitForFixedUpdate();
+            int count = 0;
+            while (true)
+            {
+                foreach (Player player in GameobjectHolder.Instance.players)
+                {
+                    player.CheckIsNotStuck();
+                    count++;
+
+                    if (count >= numberOfBackgroundEntityChecksPerFrame)
+                    {
+                        count = 0;
+                        yield return fixedUpdate;
+                    }
+                }
+
+                foreach (Zombie zombie in GameobjectHolder.Instance.zombies)
+                {
+                    zombie.CheckIsNotStuck();
+                    count++;
+
+                    if (count >= numberOfBackgroundEntityChecksPerFrame)
+                    {
+                        count = 0;
+                        yield return fixedUpdate;
+                    }
+                }
+            }*/
+
+            yield break;
+        }
+
+        private void DoCharacterCheck(Character entity)
+        {
+            entity.CheckIsNotStuck();
         }
     }
 }

@@ -525,6 +525,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         public virtual void DeleteMe()
         {
+            if (healthbar != null)
+            {
+                healthbar.DeleteMe();
+            }
+
+            if (statusbar != null)
+            {
+                statusbar.DeleteMe();
+            }
+
             GameObject.Destroy(this.gameObject);
         }
 
@@ -1433,6 +1443,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public virtual bool IsKnownToPlayer()
         {
             return Gamesystem.Instance.FogOfWar.GetFogValue(GetPosition()) < 255;
+        }
+
+        public virtual bool CanWalkOnThisEntity()
+        {
+            return true;
         }
 
         /// <summary>

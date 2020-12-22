@@ -33,7 +33,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         public Dictionary<Vector3Int, int> customFloors = new Dictionary<Vector3Int, int>();
 
         public List<ConstructionEntity> constructionEntities = new List<ConstructionEntity>();
-
+        
         public void Awake()
         {
             Instance = this;
