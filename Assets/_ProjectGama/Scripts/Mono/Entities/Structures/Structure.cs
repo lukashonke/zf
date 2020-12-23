@@ -131,24 +131,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
         }
 
-        public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
-        {
-            var update = new GraphUpdateObject(GetPathfindingBounds());
-
-            if (!destroying)
-            {
-                update.modifyTag = true;
-                update.setTag = 2;
-            }
-            else
-            {
-                update.modifyTag = true;
-                update.setTag = 0;
-            }
-
-            AstarPath.active.UpdateGraphs(update, Single.MinValue);
-        }
-
         /// <summary>
         /// return list of tiles this structure is positioned on
         /// </summary>

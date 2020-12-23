@@ -363,6 +363,9 @@ MonoBehaviour:
     - Name: animator
       Entry: 6
       Data: 
+    - Name: meleeAttackBar
+      Entry: 6
+      Data: 
     - Name: AggressionPoints
       Entry: 7
       Data: 0|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
@@ -464,6 +467,8 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
+  builtByWorker: 1
+  buildDuration: 3
   receiveDamageEffect: {fileID: 0}
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 0}
@@ -505,7 +510,9 @@ MonoBehaviour:
   meleeDamage: 10
   meleeDamageRandomAdd: 1
   meleeAttackDuration: 0.5
+  meleeAttackHitDuration: 0.4
   attackingDisabled: 0
+  projectileDamageReduction: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
@@ -520,6 +527,8 @@ MonoBehaviour:
   attachedToTrap: {fileID: 0}
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1
+  enableAnimator: 1
+  meleeAttackSchedulesEnd: 0
   trapTrigger: {fileID: 0}
   triggerTiles: []
   reloadTrapSpeed: 2
