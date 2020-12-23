@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
@@ -71,6 +72,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
             }
 
             return res;
+        }
+
+        public override HarvestType GetHarvestType()
+        {
+            return HarvestType.Destroy;
+        }
+
+        public override bool CanBeHarvested()
+        {
+            return true;
         }
     }
 }

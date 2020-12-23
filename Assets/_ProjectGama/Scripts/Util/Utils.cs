@@ -755,6 +755,8 @@ namespace Assets._ProjectGama.Scripts.Util
                     return Gamesystem.Instance.resourceFoodIcon;
                 case GameResource.DemonEssence:
                     return Gamesystem.Instance.resourceDemonEssenceIcon;
+                case GameResource.Wheat:
+                    return Gamesystem.Instance.resourceWheatIcon;
                 case GameResource.Arrow:
                     return Gamesystem.Instance.resourceArrowsIcon;
                 case GameResource.StoneBullet:
@@ -804,6 +806,8 @@ namespace Assets._ProjectGama.Scripts.Util
                     return Gamesystem.Instance.foodResource;
                 case GameResource.DemonEssence:
                     return Gamesystem.Instance.demonEssenceResource;
+                case GameResource.Wheat:
+                    return Gamesystem.Instance.wheatResource;
                 case GameResource.Arrow:
                     return Gamesystem.Instance.arrowResource;
                 case GameResource.StoneBullet:
@@ -832,6 +836,8 @@ namespace Assets._ProjectGama.Scripts.Util
                     return "Food";
                 case GameResource.DemonEssence:
                     return "Demon Essence";
+                case GameResource.Wheat:
+                    return "Wheat";
                 case GameResource.Arrow:
                     return "Arrows";
                 case GameResource.StoneBullet:

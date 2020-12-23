@@ -69,6 +69,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required] [FoldoutGroup("Icons")]public Sprite resourceWoodIcon;
         [Required] [FoldoutGroup("Icons")]public Sprite resourceFoodIcon;
         [Required] [FoldoutGroup("Icons")]public Sprite resourceDemonEssenceIcon;
+        [Required] [FoldoutGroup("Icons")] public Sprite resourceWheatIcon;
         [Required] [FoldoutGroup("Icons")]public Sprite resourceStoneIcon;
         [Required] [FoldoutGroup("Icons")]public Sprite resourceSulfurIcon;
         [Required] [FoldoutGroup("Icons")]public Sprite resourceArrowsIcon;
@@ -107,6 +108,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("Prefabs Structures")]public GameObject cctv;
         [FoldoutGroup("Prefabs Structures")]public GameObject workshopBench;
         [FoldoutGroup("Prefabs Structures")]public GameObject bed;
+        [FoldoutGroup("Prefabs Structures")] public GameObject oven;
         [FoldoutGroup("Prefabs Structures")]public GameObject soldierSpawner;
         [FoldoutGroup("Prefabs Structures")]public GameObject cropField;
 
@@ -139,6 +141,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required] [FoldoutGroup("Prefabs Characters")]public GameObject shootingTargetPrefab;
 
         [Required] [FoldoutGroup("Prefabs ResourceObjects")]public GameObject woodResource;
+        [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject wheatResource;
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject foodResource;
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject demonEssenceResource;
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject stoneResource;
@@ -281,13 +284,13 @@ namespace Assets._ProjectGama.Scripts.Mono
                 stoneRockPrefab, sulfurRockPrefab,
                 stoneWallPrefab,
 
-                bed, soldierSpawner,
+                bed, soldierSpawner, oven,
                 fruitBushPrefab,
                 cropField,
 
                 werewolfPrefab, skeletonPrefab, foodResource, demonEssenceResource,
 
-                stoneResource, stoneBulletResource, sulfurResource
+                stoneResource, stoneBulletResource, sulfurResource, wheatResource
             };
 
             prefabsById = new Dictionary<int, GameObject>();
@@ -316,7 +319,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             Draw.LineGeometry = LineGeometry.Flat2D;
 
-            // when started from editor, there might be some objects that weren't registered before
+            // wheyn started from editor, there might be some objects that weren't registered before
             if (!initialEntitiesRegistered)
             {
                 foreach (var entity in GameobjectHolder.soldiers)

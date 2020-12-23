@@ -16,6 +16,7 @@
         Sulfur,
 
         Food,
-        DemonEssence
+        DemonEssence,
+        Wheat
     }
 }

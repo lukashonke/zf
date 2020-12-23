@@ -304,6 +304,22 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.Oven,
+                        label = "Oven",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 20)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.oven,
+                            snapToTileCenter = true
+                        },
+                        requiredRooms = new List<RoomType> {RoomType.Farm },
+                        buildOnGround = true,
+                        description = "Required to bake bread from whey.",
+                        additionalDescription = new List<string>() { "must be built in Farm room" },
+                    },
+                    new BuildMenuItem
+                    {
                         id = PrefabIds.SoldierSpawner,
                         label = "Soldier Portal",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 30)},

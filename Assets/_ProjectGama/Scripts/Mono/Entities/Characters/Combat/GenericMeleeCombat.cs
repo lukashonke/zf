@@ -98,6 +98,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
                         if (character is Worker worker && worker.harvestTarget == targetEntity)
                         {
+                            worker.OnHarvestHit(targetEntity);
+
                             if (targetEntity is Tree tree)
                             {
                                 targetEntity.PlaySound(tree.treeMeleeHitEffect);

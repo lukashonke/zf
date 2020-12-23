@@ -53,6 +53,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 storedZombieGos[(zombie.zombieClass, ZombieCorpseDamage.Undamaged)].Add(zombie);
 
                 Gamesystem.Instance.Status.AddZombieCorpse(zombie.zombieClass, ZombieCorpseDamage.Undamaged, 1);
+                zombie.DeleteMe();
             }
 
             RecalcTakenCapacity();

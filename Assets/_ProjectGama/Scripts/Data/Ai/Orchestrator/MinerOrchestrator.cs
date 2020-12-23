@@ -42,7 +42,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                 {
                     var rock = (Rock) potentialTargets[closestPathIndex].s;
 
-                    worker.SetMainWorkActivity(new MineRockActivity(worker, rock));
+                    worker.SetMainWorkActivity(new HarvestActivity(worker, rock));
                 }
             }
         }

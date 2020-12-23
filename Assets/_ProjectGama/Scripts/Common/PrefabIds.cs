@@ -65,6 +65,10 @@
         Bed = 42,
         SoldierSpawner = 43,
         FruitBush = 44,
-        CropField = 45
+        CropField = 45,
+
+        Oven = 46,
+
+        WheatResource = 47
     }
 }

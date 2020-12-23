@@ -1,0 +1,154 @@
+﻿using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Mono.Entities;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
+using Assets._ProjectGama.Scripts.Mono.Entities.Item;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Util;
+using UnityEngine;
+using Tree = Assets._ProjectGama.Scripts.Mono.Entities.Environment.Tree;
+
+namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
+{
+    /// <summary>
+    /// Go and chop down a single tree. 
+    /// Activity ends when the tree is destroyed. 
+    /// </summary>
+    public class HarvestActivity : Activity
+    {
+        private Entity target;
+
+        private float nextHarvestAttack = 0f;
+
+        private float harvestProgress = 0;
+
+        public HarvestActivity(Character character, Entity target)
+        {
+            SetEntityToHarvest(character, target);
+        }
+
+        /// <summary>
+        /// sets the tree to be chop down
+        /// </summary>
+        public bool SetEntityToHarvest(Character character, Entity target)
+        {
+            if (character is Worker worker)
+            {
+                if (target is CropField field)
+                {
+                    field.assignedWorker = worker;
+                    //TODO pridat oznacovani i ke stromům
+                }
+                else
+                {
+                    // kdyz netezi obili, nesmi nic nest, aby mohl harvestovat, u obili je vyjimka
+                    if (!IsCarryingAnyResource(worker))
+                    {
+                        return false;
+                    }
+                }
+
+                this.target = target;
+                return true;
+            }
+
+            return false;
+        }
+
+        private bool IsCarryingAnyResource(Worker worker)
+        {
+            return worker.carrying.Any(e => e is Resource);
+        }
+
+        public override bool OnStart(Character character)
+        {
+            return true;
+        }
+
+        public override void OnRelease(Character character)
+        {
+            target = null;
+        }
+
+        public override bool CanUpdate(Character character)
+        {
+            var retValue = character.CanWork() && !character.isCurrentlyMeleeAttacking;
+
+            if (!retValue) // reset progress if this activity cannot be updated
+            {
+                harvestProgress = 0;
+            }
+
+            return retValue;
+        }
+
+        public override bool CanTerminate(Character character)
+        {
+            return !((Worker)character).CanStillCarry();
+        }
+
+        public override int Update(Character character)
+        {
+            var worker = (Worker) character;
+            var workerPosition = character.GetPosition();
+
+            if (target == null || !target.isAlive || !target.CanBeHarvested())
+            {
+                harvestProgress = 0;
+                return TERMINATE;
+            }
+            else
+            {
+                if (Utils.Dist2(workerPosition, target.GetBoundsPosition(workerPosition)) > worker.harvestDistance * worker.harvestDistance)
+                {
+                    harvestProgress = 0;
+                    character.SetMoveTarget(() => target != null ? target.GetBoundsPosition(worker.GetPosition()) : worker.GetPosition(), false, 1f);
+                }
+                else
+                {
+                    worker.SetHarvestTarget(target);
+
+                    if (target.GetHarvestType() == HarvestType.Destroy || target.GetHarvestType() == HarvestType.HitToGainResource)
+                    {
+                        if (nextHarvestAttack < Time.time)
+                        {
+                            nextHarvestAttack = Time.time + worker.harvestHitInterval;
+
+                            worker.BeginMeleeAttack(worker.harvestTarget.gameObject);
+                        }
+                    }
+                    else if (target.GetHarvestType() == HarvestType.Pickup)
+                    {
+                        harvestProgress += .1f;
+
+                        if (target.GetHarvestDuration() < harvestProgress)
+                        {
+                            worker.OnHarvestPickup(target);
+                            return 0;
+                        }
+                    }
+
+                    return 100;
+                }
+            }
+
+            return SUCCESS;
+        }
+
+        public override void SaveReferences(Character owner)
+        {
+            //TODO
+        }
+
+        public override void RestoreReferences(Character owner)
+        {
+            //TODO
+        }
+
+        public override ActivityType GetActivityType()
+        {
+            return ActivityType.Work;
+        }
+    }
+}

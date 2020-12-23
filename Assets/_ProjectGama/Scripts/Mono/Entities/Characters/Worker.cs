@@ -168,6 +168,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Worker")][PropertyTooltip("How often is it hitting harvested resource (eg. hitting tree with axe).")]
         public float harvestHitInterval = 1f;
 
+        [JsonProperty] [FoldoutGroup("Worker")] [PropertyTooltip("How far can be to harvest resource.")]
+        public float harvestDistance = 0.5f;
+
         [JsonProperty][FoldoutGroup("Worker")][PropertyTooltip("Policy for woodcutters.")]
         public WoodcuttingPolicy woodcuttingPolicy = WoodcuttingPolicy.CarryToClosestStorageBox;
         [JsonProperty][FoldoutGroup("Worker")][PropertyTooltip("Policy for resource / zombie carriers.")]
@@ -193,7 +196,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Worker")] [PropertyTooltip("Maximum distance in which worker can build.")]
         public float maxBuildDistance = 2f;
 
+        public Oven assignedOven;
+        public long assignedOvenId; // TODO use
+
         public WorkshopBench workshopBench; // TODO save / restore
+        public long workshopBenchId; // TODO use
 
         public GameObject carryingInfoTemplate;
         public List<CarryingInfo> carryingInfo = new List<CarryingInfo>();
@@ -247,7 +254,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 Ai.Modules.Add(new SoldierMeleeAttackModule( aiUpdateInterval,  meleeAttackInterval));
             }
 
-            Ai.Modules.Add(new HarvestResourceModule(aiUpdateInterval));
             Ai.Modules.Add(new PlayerRequirementModule(5f));
             Ai.Modules.Add(new HealthRegenerationModule(regenerateHpInterval));
             //Ai.Modules.Add(new FindWorkModule( aiUpdateInterval));
@@ -454,6 +460,30 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             return count;
+        }
+
+        public virtual bool CarryingAnythingExceptResourceOfType(params GameResource[] resourceToExclude)
+        {
+            foreach (Entity entity in carrying)
+            {
+                if (entity is Resource res)
+                {
+                    if (!resourceToExclude.Contains(res.GetResourceType()))
+                    {
+                        return true;
+                    }
+                }
+                else
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        public bool CanStillCarry()
+        {
+            return this.carrying.Count < maximumCarry;
         }
 
         public override float GetCarryMovementBonus()
@@ -758,6 +788,36 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             //Gamesystem.Instance.GameobjectSelector.selectables.Remove(this);
         }
 
+        public virtual void OnHarvestHit(Entity harvestTarget)
+        {
+            var drop = harvestTarget.OnHarvestBeingHit(this);
+            if (drop != null)
+            {
+                foreach (var entity in drop)
+                {
+                    if (this.carrying.Count < maximumCarry)
+                    {
+                        Carry(entity);
+                    }
+                }
+            }
+        }
+
+        public virtual void OnHarvestPickup(Entity harvestTarget)
+        {
+            var drop = this.harvestTarget.OnHarvestedPickup(this);
+            if (drop != null)
+            {
+                foreach (var entity in drop)
+                {
+                    if (this.carrying.Count < maximumCarry)
+                    {
+                        Carry(entity);
+                    }
+                }
+            }
+        }
+
         /// <summary>
         /// sets new worker focus and stops all previous work activities
         /// </summary>
@@ -941,7 +1001,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             UnpauseActivities();
 
-            SetMainWorkActivity(new ChopDownTreeActivity(this, tree));
+            SetMainWorkActivity(new HarvestActivity(this, tree));
 
             if (focus != WorkerFocus.Woodcutter)
             {
@@ -957,13 +1017,29 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             UnpauseActivities();
 
-            SetMainWorkActivity(new MineRockActivity(this, rock));
+            SetMainWorkActivity(new HarvestActivity(this, rock));
 
             if (focus != WorkerFocus.Miner)
             {
                 focus = WorkerFocus.Miner;
 
                 Message("I will be mining.", 1f, .5f);
+            }
+
+            return true;
+        }
+
+        private bool ForceFruitBush(FruitBush bush)
+        {
+            UnpauseActivities();
+
+            SetMainWorkActivity(new HarvestActivity(this, bush));
+
+            if (focus != WorkerFocus.FoodGatherer)
+            {
+                focus = WorkerFocus.FoodGatherer;
+
+                Message("I will be gathering food.", 1f, .5f);
             }
 
             return true;
@@ -1056,6 +1132,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 else if (collider.GetEntity() is Rock rock)
                 {
                     if (ForceMineRock(rock))
+                    {
+                        Message("I'll mine it.");
+                        return true;
+                    }
+                }
+                else if (collider.GetEntity() is FruitBush bush)
+                {
+                    if (ForceFruitBush(bush))
                     {
                         Message("I'll mine it.");
                         return true;
@@ -1157,6 +1241,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             return "Policy";
                         case WorkerFocus.WorkshopWorker:
                             return "Policy";
+                        case WorkerFocus.FoodGatherer:
+                            break;
                     }
                     return null;
                 }
@@ -1208,6 +1294,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             value = WorkerFocus.WorkshopWorker,
                             selected = this.focus == WorkerFocus.WorkshopWorker
                         },
+                        new DropdownItem
+                        {
+                            name = "Food Gatherer",
+                            value = WorkerFocus.FoodGatherer,
+                            selected = this.focus == WorkerFocus.FoodGatherer
+                        },
                     };
                 }
                 case 2:
@@ -1241,6 +1333,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                                 },
                             };
                         case WorkerFocus.Woodcutter:
+                        case WorkerFocus.FoodGatherer:
                             break;
                         case WorkerFocus.WorkshopWorker:
                             return new[]
@@ -1315,6 +1408,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             break;
                         case WorkerFocus.Miner:
                             minerPolicy = (MinerPolicy)item.value;
+                            break;
+                        case WorkerFocus.FoodGatherer:
                             break;
                     }
                     break;

@@ -2,6 +2,7 @@
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
@@ -75,6 +76,29 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
             }
 
             return res;
+        }
+
+        public override List<Entity> OnHarvestBeingHit(Worker worker)
+        {
+            List<Entity> res = new List<Entity>();
+            const int droppedStone = 1;
+            for (int i = 0; i < droppedStone; i++)
+            {
+                res.Add(Instantiate(resource.GetResourceGameobject(), this.GetPosition(), Quaternion.identity)
+                    ?.gameObject?.GetEntity());
+            }
+
+            return res;
+        }
+
+        public override HarvestType GetHarvestType()
+        {
+            return HarvestType.HitToGainResource;
+        }
+
+        public override bool CanBeHarvested()
+        {
+            return true;
         }
     }
 }

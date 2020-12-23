@@ -1451,6 +1451,31 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             return true;
         }
 
+        public virtual HarvestType GetHarvestType()
+        {
+            return HarvestType.Unknown;
+        }
+
+        public virtual bool CanBeHarvested()
+        {
+            return false;
+        }
+
+        public virtual List<Entity> OnHarvestBeingHit(Worker worker)
+        {
+            return null;
+        }
+
+        public virtual List<Entity> OnHarvestedPickup(Worker worker)
+        {
+            return null;
+        }
+
+        public virtual float GetHarvestDuration()
+        {
+            return 0;
+        }
+
         /// <summary>
         /// called when this entity is despawned and moved back to PoolManager
         /// </summary>

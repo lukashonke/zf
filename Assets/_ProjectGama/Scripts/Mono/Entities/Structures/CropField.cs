@@ -1,9 +1,11 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Item;
 using Newtonsoft.Json;
@@ -17,13 +19,78 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     {
         [JsonProperty] public int growStage = 0;
 
+        public int wheyAmount = 5;
+
         public int maxGrowStage = 3;
+
+        public float durationSeed = 3f;
+        public float durationGrowToStage2 = 10f;
+        public float durationGrowToStage3 = 10f;
+        public float durationHarvest = 3f;
+
+        public Worker assignedWorker;
+        public double assignedWorkerId;
 
         public override void Awake()
         {
             base.Awake();
 
             UpdateSprite();
+        }
+
+        public void Seed()
+        {
+            growStage = 1;
+            UpdateSprite();
+
+            StartCoroutine(GrowCoroutine());
+        }
+
+        public virtual List<Entity> Harvest()
+        {
+            if (growStage != maxGrowStage) return null;
+
+            growStage = 0;
+            UpdateSprite();
+
+            List<Entity> res = new List<Entity>();
+            for (int i = 0; i < wheyAmount; i++)
+            {
+                res.Add(Instantiate(Gamesystem.Instance.wheatResource, this.GetPosition(), Quaternion.identity)
+                    ?.gameObject?.GetEntity());
+            }
+
+            return res;
+        }
+
+        private IEnumerator GrowCoroutine()
+        {
+            switch (growStage)
+            {
+                case 0:
+                case 3:
+                    yield break;
+                case 1:
+                    yield return new WaitForSeconds(durationGrowToStage2);
+                    break;
+                case 2:
+                    yield return new WaitForSeconds(durationGrowToStage3);
+                    break;
+            }
+
+            if (isAlive)
+            {
+                if (growStage == 1 || growStage == 2)
+                {
+                    growStage++;
+                    UpdateSprite();
+                }
+
+                if (growStage < maxGrowStage)
+                {
+                    StartCoroutine(GrowCoroutine());
+                }
+            }
         }
 
         public void UpdateSprite()
@@ -40,6 +107,36 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public override void RestoreReferences()
         {
             base.RestoreReferences();
+        }
+
+        public override bool CanBeHarvested()
+        {
+            return growStage == maxGrowStage && isAlive;
+        }
+
+        public bool CanBeSeeded()
+        {
+            return growStage == 0 && isAlive;
+        }
+
+        public override HarvestType GetHarvestType()
+        {
+            return HarvestType.Pickup;
+        }
+
+        public override float GetHarvestDuration()
+        {
+            return durationHarvest;
+        }
+
+        public float GetSeedDuration()
+        {
+            return durationSeed;
+        }
+
+        public override List<Entity> OnHarvestedPickup(Worker worker)
+        {
+            return Harvest();
         }
     }
 }
