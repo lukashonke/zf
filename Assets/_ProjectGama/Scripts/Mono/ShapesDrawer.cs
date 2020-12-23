@@ -53,7 +53,13 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     if (request.go != null && request.until > Time.time)
                     {
-                        request.action();
+                        try
+                        {
+                            request.action();
+                        }
+                        catch (Exception) // ignore
+                        {
+                        }
                     }
                     else
                     {

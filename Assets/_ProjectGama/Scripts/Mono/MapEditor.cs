@@ -703,7 +703,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                     {
                                         Buy(activeBuildingItem);
 
-                                        SpawnObject(TilemapUtils.TileCenter(tilePos, tilemap), buildingTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity, null);
+                                        SpawnObject(TilemapUtils.TileCenter(tilePos, tilemap), buildingTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity, null, activeBuildingItem);
 
                                         var xpos = tilemap.CellToWorld(tilePos);
                                         var bounds = new Bounds(xpos, new Vector3(1, 1));
@@ -870,7 +870,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                         GameObject lastGo = null;
                                         foreach (Vector3Int vector3Int in toBuildOn)
                                         {
-                                            lastGo = SpawnObject(TilemapUtils.TileCenter(vector3Int, tilemap), buildingTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity, null);
+                                            lastGo = SpawnObject(TilemapUtils.TileCenter(vector3Int, tilemap), buildingTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity, null, activeBuildingItem);
                                         }
 
                                         if (!lastGo?.GetEntity()?.PlayOnPlacedByPlayerSound() ?? false)
@@ -973,7 +973,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                         }
                                     }
 
-                                    var go = SpawnObject(spawnAtPos, spawnTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity, spawnTile.onSpawnAction);
+                                    var go = SpawnObject(spawnAtPos, spawnTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity, spawnTile.onSpawnAction, activeBuildingItem);
 
                                     if (!go?.GetEntity()?.PlayOnPlacedByPlayerSound() ?? false)
                                     {
@@ -1157,14 +1157,14 @@ namespace Assets._ProjectGama.Scripts.Mono
             return roomGo;
         }
 
-        private GameObject SpawnObject(Vector3 pos, GameObject prefab, Quaternion rotation, Action<GameObject> spawnTileOnSpawnAction)
+        private GameObject SpawnObject(Vector3 pos, GameObject prefab, Quaternion rotation, Action<GameObject> spawnTileOnSpawnAction, BuildMenuItem buildMenuItem)
         {
             var prefabEntity = prefab.GetEntity();
 
             GameObject go;
             if (prefabEntity.builtByWorker && !Constants.InstantBuild)
             {
-                go = Utils.CreateConstructionItem(prefab, rotation, pos);
+                go = Utils.CreateConstructionItem(prefab, rotation, pos, buildMenuItem.priceItems);
             }
             else
             {

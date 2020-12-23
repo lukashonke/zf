@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
+using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
@@ -650,7 +651,7 @@ namespace Assets._ProjectGama.Scripts.Util
             return newPlaceholder;
         }
 
-        public static GameObject CreateConstructionItem(GameObject prefab, Quaternion placeholderRotation, Vector3 pos)
+        public static GameObject CreateConstructionItem(GameObject prefab, Quaternion placeholderRotation, Vector3 pos, ItemCost[] priceItems)
         {
             var entity = prefab.GetComponentInChildren<Entity>();
 
@@ -674,6 +675,7 @@ namespace Assets._ProjectGama.Scripts.Util
 
             var construction = newPlaceholder.AddComponent<ConstructionEntity>();
             construction.prefab = prefab;
+            construction.priceItems = priceItems;
 
 
             if (entity != null)
