@@ -737,14 +737,36 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
+        private void CheckCollection(Character[] chars, ref int index, int count)
+        {
+            if (index < chars.Length)
+            {
+                int counter = 0;
+                for (int i = index; i < chars.Length; i++)
+                {
+                    index++;
+                    counter++;
+
+                    chars[i].CheckIsNotStuck();
+
+                    if (counter >= count)
+                    {
+                        return;
+                    }
+                }
+            }
+        }
+
         private IEnumerator RunChecks()
         {
-            /*var fixedUpdate = new WaitForFixedUpdate();
+            var fixedUpdate = new WaitForFixedUpdate();
+
             int count = 0;
             while (true)
             {
-                foreach (Player player in GameobjectHolder.Instance.players)
+                foreach (Player player in GameobjectHolder.Instance.players.ToArray())
                 {
+                    if (player == null || !player.isAlive) continue;
                     player.CheckIsNotStuck();
                     count++;
 
@@ -755,8 +777,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
 
-                foreach (Zombie zombie in GameobjectHolder.Instance.zombies)
+                foreach (Zombie zombie in GameobjectHolder.Instance.zombies.ToArray())
                 {
+                    if (zombie == null || !zombie.isAlive) continue;
                     zombie.CheckIsNotStuck();
                     count++;
 
@@ -766,9 +789,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         yield return fixedUpdate;
                     }
                 }
-            }*/
-
-            yield break;
+            }
         }
 
         private void DoCharacterCheck(Character entity)

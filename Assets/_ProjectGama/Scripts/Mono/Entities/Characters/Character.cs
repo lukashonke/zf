@@ -1784,13 +1784,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public virtual void MoveToNextSafeTile()
         {
-            cachedNNConstraint.tags = seeker.traversableTags;
-            cachedNNConstraint.graphMask = seeker.graphMask;
-            cachedNNConstraint.distanceXZ = true;
+            cachedNNConstraint.tags = seeker.traversableTags & ~(Utils.wallLayerTag); ;
 
             var point = AstarPath.active.GetNearest(GetPosition(), cachedNNConstraint);
+            var nodePos = (Vector3) point.node.position;
 
-            this.rb.MovePosition(point.position);
+            if (this.rb != null)
+            {
+                this.rb.position = nodePos;
+            }
+            else
+            {
+                this.transform.position = nodePos;
+            }
         }
 
 #if GAMA_DEBUG_STATE

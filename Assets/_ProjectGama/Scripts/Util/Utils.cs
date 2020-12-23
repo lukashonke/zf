@@ -30,6 +30,7 @@ namespace Assets._ProjectGama.Scripts.Util
         // '1 << 2 | 1 << 3' means 'select layers 2 or 3'
 
         public const int wallLayerTag = 1 << 2;
+        public const int doorLayerTag = 1 << 1;
         public const int groundLayerTags = 1 << 0 | 1 << 1;
 
         public const int UNWALKABLE_LAYER = 8;
