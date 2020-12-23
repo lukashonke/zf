@@ -187,9 +187,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public List<Entity> carrying = new List<Entity>();
         [JsonProperty][HideInInspector] private List<long> carryingIds;
 
-        [FoldoutGroup("Worker")][PropertyTooltip("Reference to worker's cart to store items in.")]
-        public GameObject cart;
-
         [FoldoutGroup("Worker")][PropertyTooltip("Targeted resource to be harvested by this worker.")]
         public Entity harvestTarget; // TODO add restore/save
 
@@ -421,14 +418,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             if (target != null)
             {
-                if (this.cart != null)
-                {
-                    if (!cart.activeSelf)
-                    {
-                        cart.SetActive(true);
-                    }
-                }
-
                 if (target == mainDrawNearTarget)
                 {
                     mainDrawNearTarget = null;
@@ -521,14 +510,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             carrying.Remove(entity);
-
-            if (carrying.Count == 0 && this.cart != null)
-            {
-                if (cart.activeSelf)
-                {
-                    cart.SetActive(false);
-                }
-            }
 
             UpdateCarryingInfo();
 
@@ -920,16 +901,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             return sb.ToString();
-        }
-
-        public override Vector3 GetCarryObjectsHoldingPoint()
-        {
-            if (this.cart.IsActive())
-            {
-                return this.cart.transform.position;
-            }
-
-            return base.GetCarryObjectsHoldingPoint();
         }
 
         private bool ForceBringDeadZombie(Zombie zombie)
