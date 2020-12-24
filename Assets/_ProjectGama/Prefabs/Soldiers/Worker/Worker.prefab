@@ -803,6 +803,9 @@ MonoBehaviour:
     - Name: nextConstructionEntityFindTime
       Entry: 4
       Data: 0
+    - Name: nextFarmWorkTime
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -948,18 +951,21 @@ MonoBehaviour:
   workDistance: 0.75
   reloadTrapSpeedMul: 1
   focus: 2
-  maximumCarry: 25
+  maximumCarry: 30
   carrySlowDown: 0.85
   harvestHitInterval: 1
+  harvestDistance: 0.5
   woodcuttingPolicy: 0
   carrierPolicy: 2
   workshopWorkerPolicy: 0
   minerPolicy: 0
   carrying: []
-  cart: {fileID: 4455152176475213054}
   harvestTarget: {fileID: 0}
   maxBuildDistance: 3
+  assignedOven: {fileID: 0}
+  assignedOvenId: 0
   workshopBench: {fileID: 0}
+  workshopBenchId: 0
   carryingInfoTemplate: {fileID: 3938628922495055817}
   mainDrawNearTarget: {fileID: 0}
   drawNearDistance: 1.5

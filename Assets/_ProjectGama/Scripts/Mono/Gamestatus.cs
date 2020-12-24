@@ -52,7 +52,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         private GameObject openedZombieStorageItem;
 
         private float autosellStartTime;
-        private float autosellStartTimeSinceChange = 15f;
+        private float autosellStartTimeSinceChange = 10f;
 
         void OnEnable()
         {
@@ -102,10 +102,6 @@ namespace Assets._ProjectGama.Scripts.Mono
             zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 10;
             zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 9;
             zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.MajorDamage)].corpseSellPrice = 5;
-
-            zombieCorpseMetadata[(ZombieClass.ZombieEnhanced, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 20;
-            zombieCorpseMetadata[(ZombieClass.ZombieEnhanced, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 18;
-            zombieCorpseMetadata[(ZombieClass.ZombieEnhanced, ZombieCorpseDamage.MajorDamage)].corpseSellPrice = 10;
 
             zombieCorpseMetadata[(ZombieClass.Werewolf, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 1000;
             zombieCorpseMetadata[(ZombieClass.Werewolf, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 900;

@@ -55,7 +55,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
         {
             if (character is Worker worker)
             {
-                if (worker.carrying.Count >= worker.maximumCarry)
+                if (!worker.CanStillCarry())
                 {
                     return false;
                 }
@@ -79,7 +79,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
         {
             if (character is Worker worker)
             {
-                if (worker.carrying.Count >= worker.maximumCarry)
+                if (!worker.CanStillCarry())
                 {
                     return true;
                 }

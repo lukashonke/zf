@@ -67,7 +67,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
             if (character is Worker worker)
             {
-                if (worker.carrying.Count < worker.maximumCarry)
+                if (worker.CanStillCarry())
                 {
                     if (overrideExistingOrders)
                     {
@@ -92,7 +92,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
         {
             if (character is Worker worker)
             {
-                if (worker.carrying.Count >= worker.maximumCarry)
+                if (!worker.CanStillCarry())
                 {
                     return false;
                 }
@@ -124,7 +124,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
             if (character is Worker worker)
             {
-                if (worker.carrying.Count >= worker.maximumCarry)
+                if (!worker.CanStillCarry())
                 {
                     return true;
                 }
@@ -166,7 +166,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 else
                 {
                     // check if can carry more
-                    if (searchForAdditionalCorpsesNearby && !noMoreAdditionalCorpsesNearby && worker.carrying.Count < worker.maximumCarry)
+                    if (searchForAdditionalCorpsesNearby && !noMoreAdditionalCorpsesNearby && worker.CanStillCarry())
                     {
                         if (!StartFindingAdditionalZombiesToCarry(worker, workerPosition, true, 10))
                         {

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.CodeDom;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -298,7 +299,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     foreach (var entity in drop)
                     {
-                        if (this.carrying.Count < maximumCarry)
+                        if (CanStillCarry())
                         {
                             Carry(entity);
                         }
@@ -472,7 +473,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public bool CanStillCarry()
         {
-            return this.carrying.Count < maximumCarry;
+            return GetTotalCarried() < maximumCarry;
+        }
+
+        public int GetTotalCarried()
+        {
+            int size = 0;
+            foreach (Entity entity in this.carrying)
+            {
+                size += GetCarryEntityCapacityMultiplier(entity.GetType());
+            }
+            return size;
         }
 
         public override float GetCarryMovementBonus()
@@ -534,7 +545,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         private bool CanPickupDeadZombies()
         {
             return this.focus == WorkerFocus.TransportResources && (this.carrierPolicy == CarrierPolicy.CarryZombies ||
-                                                                    this.carrierPolicy == CarrierPolicy.CarryAll) && this.carrying.Count < this.maximumCarry;
+                                                                    this.carrierPolicy == CarrierPolicy.CarryAll) && this.CanStillCarry();
         }
 
         public override void OnTriggerEnter2D(Collider2D collider)
@@ -621,7 +632,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         nextDrawNearRaycastTime = Time.time + drawNearRaycastInterval;
 
-                        int canDraw = maximumCarry - this.carrying.Count;
+                        int canDraw = (maximumCarry - GetTotalCarried()) / GetCarryEntityCapacityMultiplier(typeof(Zombie));
 
                         if (canDraw > 0)
                         {
@@ -776,7 +787,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 foreach (var entity in drop)
                 {
-                    if (this.carrying.Count < maximumCarry)
+                    if (CanStillCarry())
                     {
                         Carry(entity);
                     }
@@ -791,7 +802,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 foreach (var entity in drop)
                 {
-                    if (this.carrying.Count < maximumCarry)
+                    if (CanStillCarry())
                     {
                         Carry(entity);
                     }
@@ -1429,6 +1440,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override void UnregisterObject()
         {
             Gamesystem.Instance.GameobjectHolder.workers.Remove(this);
+        }
+
+        public int GetCarryEntityCapacityMultiplier(Type t)
+        {
+            if (t.IsSubclassOf(typeof(Resource)))
+            {
+                return 3;
+            }
+
+            return 1;
         }
 
         public GameResource GetWorkshopCraftedResource()
