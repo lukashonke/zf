@@ -50,6 +50,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("AI")][Tooltip("Max distance in which this worker can still closely interract with something.")] 
         public float interractionDistance = 0.5f;
 
+        [JsonProperty] [FoldoutGroup("AI")] [Tooltip("The soldier is ordered to retreat if zombie gets too close.")]
+        public bool isAllowingRetreat = true;
+
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("How often can melee attack.")] 
         public float meleeAttackInterval = 5f;
 

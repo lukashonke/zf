@@ -199,11 +199,11 @@ MonoBehaviour:
   buildDuration: 2
   tile: {fileID: 0}
   growStage: 0
-  wheyAmount: 5
+  wheyAmount: 1
   maxGrowStage: 3
   durationSeed: 3
-  durationGrowToStage2: 10
-  durationGrowToStage3: 10
+  durationGrowToStage2: 60
+  durationGrowToStage3: 60
   durationHarvest: 3
   assignedWorker: {fileID: 0}
   assignedWorkerId: 0

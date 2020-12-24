@@ -16,7 +16,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
     [JsonObject(MemberSerialization.OptIn)]
     public class FruitBush : NaturalObject
     {
-        [SoundGroup][FoldoutGroup("Sounds")] [PropertyTooltip("TODO")] public string bushMeleeHitEffect;
+        [SoundGroup][FoldoutGroup("Sounds")] [Tooltip("TODO")] public string bushMeleeHitEffect;
 
         /// <summary>
         /// how much noise emited when someone cuts this tree to harvest it

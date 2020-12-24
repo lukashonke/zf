@@ -428,13 +428,14 @@ MonoBehaviour:
   onSelectedSound: 
   onOrderSound: GenericOrder
   mentalStatus: 0
-  panicChancePerSingleZombie: 10
+  panicChancePerSingleZombie: 0
   fastRetreatChance: 100
   retreatDistance: 3
   fastRetreatDistance: 1.5
   panicDuration: 10
   fastRetreatDuration: 3
   interractionDistance: 0.5
+  isAllowingRetreat: 1
   meleeAttackInterval: 5
   dailyWage: 100
   foodConsumed: 1

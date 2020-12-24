@@ -219,7 +219,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         public float maxGuardDistance;
 
         [ShowIf("behaviour", AttackWaveGroupBehaviour.AttackPlayer)]
-        [PropertyTooltip("Will only attack player and nothing else.")]
+        [Tooltip("Will only attack player and nothing else.")]
         public bool attackOnlyPlayer;
 
         [ShowIf("behaviour", AttackWaveGroupBehaviour.AttackTarget)]
@@ -227,7 +227,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         public Entity targetToAttack;
 
         [ShowIf("behaviour", AttackWaveGroupBehaviour.AttackTarget)]
-        [PropertyTooltip("Will only attack target and nothing else.")]
+        [Tooltip("Will only attack target and nothing else.")]
         public bool attackOnlyTarget;
     }
 

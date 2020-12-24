@@ -946,7 +946,7 @@ MonoBehaviour:
   aiUpdateInterval: 0.5
   visibilityRange: 15
   aggressionReduceInterval: 3
-  criticalHitChance: 100
+  criticalHitChance: 200
   criticalDamageMultiplier: 5
   workDistance: 0.75
   reloadTrapSpeedMul: 1

@@ -508,13 +508,14 @@ MonoBehaviour:
   onSelectedSound: 
   onOrderSound: GenericOrder
   mentalStatus: 0
-  panicChancePerSingleZombie: 10
+  panicChancePerSingleZombie: 0
   fastRetreatChance: 100
   retreatDistance: 3
   fastRetreatDistance: 1.5
   panicDuration: 10
   fastRetreatDuration: 3
   interractionDistance: 0.5
+  isAllowingRetreat: 1
   meleeAttackInterval: 5
   dailyWage: 200
   foodConsumed: 1
@@ -563,6 +564,9 @@ MonoBehaviour:
   maxShootDistance: 10
   maxAngleToShoot: 8
   isHoldingFire: 0
+  projectilePierceCount: 2
+  projectilePierceChance: 750
+  pierceChanceDecreaseWhenPenetrated: 0
   currentWeapon: 4
   shootEmitNoiseIntensity: 150
   aimingDurationCurve:

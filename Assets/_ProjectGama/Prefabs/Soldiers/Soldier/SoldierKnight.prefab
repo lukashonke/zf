@@ -430,13 +430,14 @@ MonoBehaviour:
   onSelectedSound: 
   onOrderSound: GenericOrder
   mentalStatus: 0
-  panicChancePerSingleZombie: 10
+  panicChancePerSingleZombie: 0
   fastRetreatChance: 0
   retreatDistance: 0
   fastRetreatDistance: 0
   panicDuration: 10
   fastRetreatDuration: 3
   interractionDistance: 0.5
+  isAllowingRetreat: 0
   meleeAttackInterval: 3
   dailyWage: 200
   foodConsumed: 1
@@ -467,7 +468,7 @@ MonoBehaviour:
   visibilityRange: 12
   instantRotateTowardsTargetBeforeFiring: 0
   maxAttackers: 10
-  meleeCriticalHitChance: 250
+  meleeCriticalHitChance: 200
   meleeCriticalDamageMultiplier: 5
   rangedCriticalDamageMultiplier: 5
   aimingMovementSpeedPenalty: 0.8

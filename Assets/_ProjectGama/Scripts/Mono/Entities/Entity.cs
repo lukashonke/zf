@@ -92,10 +92,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [JsonProperty][HideInInspector] 
         public long carriedById;
 
-        [JsonProperty] [FoldoutGroup("Main")] [PropertyTooltip("Which entity marked this entity as target for carrying. Used as 'reservation' for pick up and carry.")]
+        [JsonProperty] [FoldoutGroup("Main")] [Tooltip("Which entity marked this entity as target for carrying. Used as 'reservation' for pick up and carry.")]
         public long? markedCarriedById = null;
 
-        [JsonProperty] [FoldoutGroup("Main")] [PropertyTooltip("TODO")]
+        [JsonProperty] [FoldoutGroup("Main")] [Tooltip("TODO")]
         public long? drawnById = null;
 
         [FoldoutGroup("Main")][Tooltip("Is this entity visible in fog of war?")]

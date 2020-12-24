@@ -237,6 +237,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                 projectile.owner = soldier;
                 projectile.damage = soldier.shootDamage;
 
+                projectile.pierceChance = soldier.projectilePierceChance;
+                projectile.pierceMaxCount = soldier.projectilePierceCount;
+                projectile.pierceChanceDecreaseWhenPenetrated = soldier.pierceChanceDecreaseWhenPenetrated;
+
                 Physics2D.IgnoreCollision(bulletCollider, soldier.GetComponent<Collider2D>());
                 if (soldier.parentEntity != null)
                 {

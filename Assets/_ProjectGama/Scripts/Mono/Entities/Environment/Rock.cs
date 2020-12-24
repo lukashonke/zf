@@ -17,7 +17,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
     {
         protected SpriteRenderer sr;
 
-        [SoundGroup][FoldoutGroup("Sounds")] [PropertyTooltip("TODO")] public string stoneMeleeHitEffect;
+        [SoundGroup][FoldoutGroup("Sounds")] [Tooltip("TODO")] public string stoneMeleeHitEffect;
 
         /// <summary>
         /// how much noise emited when someone cuts this tree to harvest it

@@ -425,13 +425,14 @@ MonoBehaviour:
   onSelectedSound: 
   onOrderSound: GenericOrder
   mentalStatus: 0
-  panicChancePerSingleZombie: 5
+  panicChancePerSingleZombie: 0
   fastRetreatChance: 0
   retreatDistance: 1.25
   fastRetreatDistance: 0
   panicDuration: 10
   fastRetreatDuration: 3
   interractionDistance: 0.5
+  isAllowingRetreat: 0
   meleeAttackInterval: 2
   dailyWage: 100
   foodConsumed: 1
@@ -462,7 +463,7 @@ MonoBehaviour:
   visibilityRange: 12
   instantRotateTowardsTargetBeforeFiring: 0
   maxAttackers: 10
-  meleeCriticalHitChance: 900
+  meleeCriticalHitChance: 1000
   meleeCriticalDamageMultiplier: 5
   rangedCriticalDamageMultiplier: 5
   aimingMovementSpeedPenalty: 0.8
@@ -1099,31 +1100,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_SortingLayer
       value: -3
-      objectReference: {fileID: 0}
-    - target: {fileID: 5858432644834721831, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
-        type: 3}
-      propertyPath: m_Points.Array.data[0].x
-      value: -0.004150176
-      objectReference: {fileID: 0}
-    - target: {fileID: 5858432644834721831, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
-        type: 3}
-      propertyPath: m_Points.Array.data[0].y
-      value: 0.3604027
-      objectReference: {fileID: 0}
-    - target: {fileID: 5858432644834721831, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
-        type: 3}
-      propertyPath: m_Points.Array.data[1].x
-      value: 0.00016455678
-      objectReference: {fileID: 0}
-    - target: {fileID: 5858432644834721831, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
-        type: 3}
-      propertyPath: m_Points.Array.data[1].y
-      value: 0.5904444
-      objectReference: {fileID: 0}
-    - target: {fileID: 5858432644834721831, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
-        type: 3}
-      propertyPath: m_IsTrigger
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a24a4a06597d76f4d8ed282d7fe00b2e, type: 3}

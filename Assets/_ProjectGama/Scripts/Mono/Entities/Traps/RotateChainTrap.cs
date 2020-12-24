@@ -35,7 +35,7 @@ public class RotateChainTrap : ReloadingTrap, ICanFire
     [JsonProperty][FoldoutGroup("Trap")]
     public float damageDealInterval = 2f;
 
-    [JsonProperty][FoldoutGroup("Trap")][PropertyTooltip("If true, this trap was activated and to use it again, it needs to be reloaded.")]
+    [JsonProperty][FoldoutGroup("Trap")][Tooltip("If true, this trap was activated and to use it again, it needs to be reloaded.")]
     public bool fired = false;
 
 
