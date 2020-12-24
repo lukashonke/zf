@@ -468,6 +468,9 @@ MonoBehaviour:
   maxShootDistance: 12
   maxAngleToShoot: 8
   isHoldingFire: 0
+  projectilePierceCount: 1
+  projectilePierceChance: 0
+  pierceChanceDecreaseWhenPenetrated: 0
   currentWeapon: 5
   shootEmitNoiseIntensity: 0
   aimingDurationCurve:
@@ -499,18 +502,18 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0.1
-      value: 0.07
-      inSlope: 0.07272728
-      outSlope: 0.07272728
+      value: 0
+      inSlope: 0
+      outSlope: 0
       tangentMode: 34
       weightedMode: 0
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 1.2
-      value: 0.15
-      inSlope: 0.07272728
-      outSlope: 0.07272728
+      value: 0
+      inSlope: 0
+      outSlope: 0
       tangentMode: 34
       weightedMode: 0
       inWeight: 0.33333334

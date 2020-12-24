@@ -598,18 +598,18 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0.102264404
-      value: 0.08085449
-      inSlope: 0.19946374
-      outSlope: 0.19946374
+      value: 0
+      inSlope: 0
+      outSlope: 0
       tangentMode: 34
       weightedMode: 0
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 1.0004001
-      value: 0.26
-      inSlope: 0.19946374
-      outSlope: 0.19946374
+      value: 0
+      inSlope: 0
+      outSlope: 0
       tangentMode: 34
       weightedMode: 0
       inWeight: 0.33333334
