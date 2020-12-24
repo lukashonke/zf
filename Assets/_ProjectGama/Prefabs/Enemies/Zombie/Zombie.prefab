@@ -413,6 +413,7 @@ MonoBehaviour:
   footstepsGrass: GrassFootstep
   footstepsMud: MudFootsteps
   level: 1
+  onDieIntervalTillDisappears: 300
   attackTarget: {fileID: 0}
   attackTargetId: 0
   attackTargetDistance: 0

@@ -210,14 +210,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Ai.Modules = new List<AiModule>();
             Ai.Modules.Add(new HateSeenEnemyModule(aiUpdateInterval, visibilityRange));
             //Ai.Modules.Add(new AttackMostHatedModule(aiUpdateInterval));
-            Ai.Modules.Add(new AttackClosestModule(aiUpdateInterval, true, () => true));
 
             if (combat.HasAutoShootAttack())
             {
-                Ai.Modules.Add(new AutoFireAttackModule(aiUpdateInterval));
+                //Ai.Modules.Add(new AutoFireAttackModule(aiUpdateInterval));
+                Ai.Modules.Add(new SmartAutoFireAttackModule(.2f, false));
+            }
+            else
+            {
+                Ai.Modules.Add(new AttackClosestModule(aiUpdateInterval, true, () => true));
+                Ai.Modules.Add(new KeepRotationAtAttackTargetModule(aiUpdateInterval));
             }
 
-            Ai.Modules.Add(new KeepRotationAtAttackTargetModule(aiUpdateInterval));
             Ai.Modules.Add(new ReloadWhenIdleModule(aiUpdateInterval));
             Ai.Modules.Add(new FleeFromAttackTargetModule(aiUpdateInterval));
 
@@ -387,8 +391,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     new CharacterAction
                     {
-                        defaultLabel = "Stop",
-                        onClick = OnDoNothing,
+                        defaultLabel = "Stop [S]",
+                        onClick = OnStop,
                         icon = Gamesystem.Instance.orderStopIcon
                     },
                     new CharacterAction
@@ -457,13 +461,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return actions.ToList();
         }
 
-        private static void OnDoNothing(List<Character> obj, int val)
+        private static void OnStop(List<Character> obj, int val)
         {
             foreach (Soldier soldier in obj.Where(o => o is Soldier))
             {
-                soldier.soldierGuardingFocus = SoldierFocus.None;
-
-                Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "I love that", 1f);
+                soldier.StopMovement();
             }
         }
 

@@ -82,6 +82,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Main")][Tooltip("-Currently not used-")] 
         public int level = 1;
 
+        [JsonProperty] [FoldoutGroup("Health")] [Tooltip("If this character dies, how long until it disappears.")]
+        public float onDieIntervalTillDisappears = 300f;
+
         [FoldoutGroup("AI")][Tooltip("How much are other entities hated by this entity (measured in number of hate)")] 
         public Dictionary<Entity, int> AggressionPoints = new Dictionary<Entity, int>();
         [JsonProperty][HideInInspector] 
@@ -202,6 +205,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [Tooltip("True to disable animations when they are not yet finished.")]
         public bool enableAnimator = true;
 
+
+
         public bool meleeAttackSchedulesEnd = false;
 
         #region privates
@@ -231,6 +236,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         private List<GraphNode> claimedPathfindingNodes = new List<GraphNode>();
 
         private Dictionary<LineRenderer, Func<Vector3[]>> lineRenderers;
+
+        private float deadBodyNotPickedUpTime = 0;
 
         #endregion
 
@@ -712,6 +719,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 pathToFind = null;
                 resetPath = true;
 
+                forceFindPathNow = forceChangePathNow;
+
                 if (idleRotationTarget != null)
                 {
                     this.idleRotationTarget = idleRotationTarget();
@@ -740,6 +749,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             base.OnDie(killer);
 
             Ai?.OnDie(killer);
+
+            if (attackersCount > 0)
+            {
+                foreach (Entity attacker in attackers.ToArray())
+                {
+                    if (attacker is Character character)
+                    {
+                        character.OnAttackTargetDied(this);
+                    }
+                }
+            }
 
             if (onDieEffect != null)
             {
@@ -778,6 +798,39 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             RegisterDeadBodyForBlockedPath();
+
+            StartCoroutine(DeadBodyDisappearCoroutine());
+        }
+
+        public virtual void OnAttackTargetDied(Entity attackTarget)
+        {
+            Ai?.OnAttackTargetDied(attackTarget);
+        }
+
+        private IEnumerator DeadBodyDisappearCoroutine()
+        {
+            while (true)
+            {
+                yield return new WaitForSeconds(5f);
+
+                if (isAlive) break;
+
+                if (carriedBy != null || (drawnById.HasValue && drawnById.Value > 0))
+                {
+                    // reset
+                    deadBodyNotPickedUpTime = 0;
+                }
+                else
+                {
+                    deadBodyNotPickedUpTime += 5f;
+                }
+
+                if (deadBodyNotPickedUpTime >= onDieIntervalTillDisappears)
+                {
+                    DeleteMe();
+                    break;
+                }
+            }
         }
 
         public override ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation)
@@ -902,6 +955,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public void ResetMeleeAttack()
         {
             isCurrentlyMeleeAttacking = false;
+        }
+
+        public void StopMovement()
+        {
+            SetMoveTarget(null, true);
         }
 
         /// <summary>

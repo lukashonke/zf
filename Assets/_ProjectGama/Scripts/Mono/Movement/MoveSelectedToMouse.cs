@@ -44,6 +44,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
                 s.GetComponent<SpriteRenderer>().enabled = false;
             }*/
 
+            if (Input.GetKeyDown(KeyCode.S))
+            {
+                if (Gamesystem.Instance.GameobjectSelector.GetSelected().Count > 0)
+                {
+                    foreach (Character character in Gamesystem.Instance.GameobjectSelector.GetSelected())
+                    {
+                        character.StopMovement();
+                    }
+                }
+            }
+
             if (Input.GetMouseButtonDown(0) ||Input.GetKeyDown(KeyCode.Escape))
             {
                 if (isDragging)
@@ -208,6 +219,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
             Vector2 separation = new Vector2(.6f, .6f);
 
             int rows = Mathf.CeilToInt(Mathf.Sqrt(selected.Count));
+
+            //TODO seradit podle vzdalenosti
 
             for (int i = 0; i < selected.Count; i++)
             {
