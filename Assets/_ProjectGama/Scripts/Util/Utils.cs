@@ -323,12 +323,15 @@ namespace Assets._ProjectGama.Scripts.Util
             return CanStepOn(tilePos);
         }
 
-        public static bool CanStepOn(Vector3Int tilePos)
+        public static bool CanStepOn(Vector3Int tilePos, bool ignoreConstructionEntities=false)
         {
-            var cEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, tilePos);
-            if (cEntity != null && !cEntity.CanWalkOnThisEntity())
+            if (!ignoreConstructionEntities)
             {
-                return false;
+                var cEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, tilePos);
+                if (cEntity != null && !cEntity.CanWalkOnThisEntity())
+                {
+                    return false;
+                }
             }
 
             var structure = TilemapUtils.GetStructureAtTile(Gamesystem.Instance.GridInformation, tilePos);

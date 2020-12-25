@@ -1867,7 +1867,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             var cellPos = Gamesystem.Instance.StructuresTilemap.WorldToCell(this.GetPosition());
 
-            if (!Utils.CanStepOn(cellPos))
+            if (!Utils.CanStepOn(cellPos, true))
             {
                 MoveToNextSafeTile();
             }
