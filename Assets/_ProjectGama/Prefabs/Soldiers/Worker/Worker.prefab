@@ -868,6 +868,7 @@ MonoBehaviour:
   footstepsGrass: GrassFootstep
   footstepsMud: MudFootsteps
   level: 1
+  onDieIntervalTillDisappears: 300
   attackTarget: {fileID: 0}
   attackTargetId: 0
   attackTargetDistance: 0
@@ -881,7 +882,7 @@ MonoBehaviour:
   moveSpeed: 1
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
-  rotationSpeed: 10
+  rotationSpeed: 800
   currentMovementSpeedMultiplier: 1
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
@@ -921,6 +922,7 @@ MonoBehaviour:
   panicDuration: 10
   fastRetreatDuration: 3
   interractionDistance: 0.5
+  isAllowingRetreat: 1
   meleeAttackInterval: 5
   dailyWage: 50
   foodConsumed: 1

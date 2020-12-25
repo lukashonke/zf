@@ -22,6 +22,7 @@ using Newtonsoft.Json;
 using PathologicalGames;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Object = System.Object;
 using Random = UnityEngine.Random;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
@@ -71,7 +72,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public float rangedCriticalDamageMultiplier = 10;
 
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("Movement speed is decreased by this value when soldier is aiming at attack target.")]
-        public float aimingMovementSpeedPenalty = 0.8f;
+        public float aimingMovementSpeedPenalty = 1f;
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("Soldier's order to guard or patrol.")]
         public SoldierFocus soldierGuardingFocus;
 
@@ -161,6 +162,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("If true, soldier is currently aiming.")]
         public bool isAiming;
+
+        private bool fixedAttackTargetByPlayer = false;
 
         public Soldier()
         {
@@ -600,7 +603,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 if (coll != null && coll.gameObject != null)
                 {
                     var entity = coll.gameObject.GetEntity();
-                    if (entity != null)
+                    if (entity != null && entity.isAlive)
                     {
                         if (!this.IsFriendly(entity))
                         {
@@ -626,8 +629,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         private void OverriddeAttackTarget(Entity target)
         {
+            SetAttackTarget(target, true);
+
+            fixedAttackTargetByPlayer = true;
+
+            UpdateOrderVisualization();
+
             // hate new target so much to attack it
-            var mostHated = Ai.GetMostHatedEntity();
+            /*var mostHated = Ai.GetMostHatedEntity();
             int aggroToAdd = 0;
 
             if (mostHated.Key != null)
@@ -637,7 +646,60 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             aggroToAdd = Math.Max(1500, aggroToAdd);
 
-            Ai.AddAggression(target, aggroToAdd, aggroToAdd);
+            Ai.AddAggression(target, aggroToAdd, aggroToAdd);*/
+        }
+
+        public GameObject attackTargetVisualiser;
+
+        public override void OnPlayerMovementTargetChange()
+        {
+            base.OnPlayerMovementTargetChange();
+
+            // move order resets previous attack order
+            fixedAttackTargetByPlayer = false;
+
+            UpdateOrderVisualization();
+        }
+
+        protected override void VisualiseOrderTick()
+        {
+            base.VisualiseOrderTick();
+
+            if (fixedAttackTargetByPlayer && attackTarget != null && attackTarget.isAlive && IsSelectedByPlayer)
+            {
+                if (attackTargetVisualiser == null)
+                {
+                    attackTargetVisualiser = Instantiate(Gamesystem.Instance.markKillIndicator, attackTarget.GetPosition(), Quaternion.identity);
+                }
+                else
+                {
+                    attackTargetVisualiser.transform.position = attackTarget.GetPosition();
+                }
+            }
+            else if (attackTargetVisualiser != null)
+            {
+                Destroy(attackTargetVisualiser);
+            }
+        }
+
+        public override void DeleteOrderVisualisers()
+        {
+            base.DeleteOrderVisualisers();
+
+            if (attackTargetVisualiser != null)
+            {
+                Destroy(attackTargetVisualiser);
+            }
+        }
+
+        public override bool CanChangeAttackTarget()
+        {
+            return !fixedAttackTargetByPlayer;
+        }
+
+        public override bool HasOrdersToVisualize()
+        {
+            return fixedAttackTargetByPlayer || HasPathOfType(MovementPathType.PlayerOrder);
         }
 
         public override bool ShowInfoOnMouseHover()

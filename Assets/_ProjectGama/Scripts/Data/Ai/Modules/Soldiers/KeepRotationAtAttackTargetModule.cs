@@ -19,7 +19,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
         public override void OnUpdate(Character character)
         {
             var player = (Player) character;
-            if (character.attackTarget != null && player.mentalStatus != SoldierMentalStatus.Panic && player.mentalStatus != SoldierMentalStatus.FastRetreat)
+            if (character.attackTarget != null && player.mentalStatus != SoldierMentalStatus.Panic && player.mentalStatus != SoldierMentalStatus.FastRetreat && !player.HasPathOfType(MovementPathType.PlayerOrder))
             {
                 character.SetMovementAutorotation(false);
                 character.SetRotationTarget(character.attackTarget.GetPosition());

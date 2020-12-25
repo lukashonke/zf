@@ -77,7 +77,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
 
         private bool CalcDoFastRetreat(Player player, BaseAi characterAi)
         {
-            if (!player.isAllowingRetreat) return false;
+            if (!player.CanAutomaticallyRetreat()) return false;
 
             if (nextFastRetreatCalc < Time.time)
             {
@@ -156,7 +156,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
                 {
                     var dist = Utils.Dist1(character.GetPosition(), character.attackTarget.GetPosition());
 
-                    if (player.isAllowingRetreat)
+                    if (player.CanAutomaticallyRetreat())
                     {
                         if (dist > GetRetreatDistance(player))
                         {
@@ -192,7 +192,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
                     }
                     else  // not close enought, but retreat slowly
                     {
-                        if (player.isAllowingRetreat && player.mentalStatus != SoldierMentalStatus.FastRetreat && player.mentalStatus != SoldierMentalStatus.Retreat)
+                        if (player.CanAutomaticallyRetreat() && player.mentalStatus != SoldierMentalStatus.FastRetreat && player.mentalStatus != SoldierMentalStatus.Retreat)
                         {
                             SetMentalStatus(player, SoldierMentalStatus.Retreat);
                         }

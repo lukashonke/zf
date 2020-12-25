@@ -43,7 +43,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 else
                 {
                     // kdyz netezi obili, nesmi nic nest, aby mohl harvestovat, u obili je vyjimka
-                    if (!IsCarryingAnyResource(worker))
+                    if (IsCarryingAnyResource(worker))
                     {
                         return false;
                     }

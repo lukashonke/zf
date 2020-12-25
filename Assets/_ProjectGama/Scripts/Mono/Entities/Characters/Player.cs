@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
@@ -81,6 +82,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public Bed assignedBed;
         public long assignedBedId;
+
+        public bool isUnhappy;
+        public int regenerateHpAmount = 1;
+        public float regenerateHpInterval = 1f;
+
+        public float happinessMovementMul = 1f;
+
+        public float regenerateHpDelaySinceSeenZombie = 5f;
+        private float nextRegenerateHp = 0;
+
+        public int daysNotPaid = 0;
+        public int daysNotFed = 0;
+
+        public float noBedApplyPenaltyDelay = 20f;
+        private float nextApplyNoBedPenalty = 0;
+
+        private bool visualiseOrderCoroutineRunning = false;
+        protected bool visualiseOrder;
 
         public override void Awake()
         {
@@ -262,7 +281,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             if (status == SoldierMentalStatus.Panic)
             {
-                currentMovementSpeedAdd = 0.3f;
+                currentMovementSpeedAdd = 0.25f;
                 RecalculateMovementSpeed();
 
                 if (stressBar != null)
@@ -275,7 +294,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
             else if (status == SoldierMentalStatus.FastRetreat)
             {
-                currentMovementSpeedAdd = 0.2f;
+                currentMovementSpeedAdd = 0;
                 RecalculateMovementSpeed();
 
                 if (stressBar != null)
@@ -288,7 +307,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
             else if (status == SoldierMentalStatus.Retreat)
             {
-                currentMovementSpeedAdd = -0.3f;
+                currentMovementSpeedAdd = -0.25f;
                 RecalculateMovementSpeed();
             }
             else
@@ -555,21 +574,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public bool isUnhappy;
-        public int regenerateHpAmount = 1;
-        public float regenerateHpInterval = 1f;
-
-        public float happinessMovementMul = 1f;
-
-        public float regenerateHpDelaySinceSeenZombie = 5f;
-        private float nextRegenerateHp = 0;
-
-        public int daysNotPaid = 0;
-        public int daysNotFed = 0;
-
-        public float noBedApplyPenaltyDelay = 20f;
-        private float nextApplyNoBedPenalty = 0;
-
         public override float GetHappinessMovementMul()
         {
             return happinessMovementMul;
@@ -581,12 +585,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (isUnhappy)
             {
-                happinessMovementMul = 0.75f;
+                //happinessMovementMul = 0.75f;
                 RecalculateMovementSpeed();
             }
             else
             {
-                happinessMovementMul = 1f;
+                //happinessMovementMul = 1f;
                 RecalculateMovementSpeed();
             }
         }
@@ -617,6 +621,78 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     healthbar.SetHp(hp);
                 }
+            }
+        }
+
+        public virtual bool CanAutomaticallyRetreat()
+        {
+            return isAllowingRetreat && !HasPathOfType(MovementPathType.PlayerOrder);
+        }
+
+        private IEnumerator VisualiseOrderCoroutine()
+        {
+            visualiseOrderCoroutineRunning = true;
+
+            while (visualiseOrder)
+            {
+                VisualiseOrderTick();
+
+                yield return null;
+            }
+
+            DeleteOrderVisualisers();
+
+            visualiseOrderCoroutineRunning = false;
+        }
+
+        public virtual void DeleteOrderVisualisers()
+        {
+            if (movementPathVisualiser != null)
+            {
+                Destroy(movementPathVisualiser);
+            }
+        }
+
+        public GameObject movementPathVisualiser;
+
+        protected virtual void VisualiseOrderTick()
+        {
+            if (HasPathOfType(MovementPathType.PlayerOrder) && moveTargetPosition.HasValue && IsSelectedByPlayer)
+            {
+                if (movementPathVisualiser == null)
+                {
+                    movementPathVisualiser = Instantiate(Gamesystem.Instance.moveToIndicator, moveTargetPosition.Value, Quaternion.identity);
+                }
+                else
+                {
+                    movementPathVisualiser.transform.position = moveTargetPosition.Value;
+                }
+            }
+            else if (movementPathVisualiser != null)
+            {
+                Destroy(movementPathVisualiser);
+            }
+        }
+
+        public virtual bool HasOrdersToVisualize()
+        {
+            return HasPathOfType(MovementPathType.PlayerOrder);
+        }
+
+        public virtual void UpdateOrderVisualization()
+        {
+            if (HasOrdersToVisualize())
+            {
+                visualiseOrder = true;
+            }
+            else
+            {
+                visualiseOrder = false;
+            }
+
+            if (visualiseOrder && !visualiseOrderCoroutineRunning)
+            {
+                StartCoroutine(VisualiseOrderCoroutine());
             }
         }
     }

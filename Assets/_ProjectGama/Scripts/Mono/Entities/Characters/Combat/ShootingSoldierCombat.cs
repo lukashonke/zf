@@ -30,7 +30,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
         private float angleToAttackTarget;
         private float nextAngleToAttackTargetTime;
-        private float angleToAttackTimeInterval = .25f;
+        private float angleToAttackTimeInterval = .05f;
 
         public ShootingSoldierCombat(Character character) : base(character)
         {
@@ -89,7 +89,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                             if (soldier.aimBar.show)
                             {
                                 soldier.aimBar.value = (int)(aimingTime * 1000); // to ms
-
+                                soldier.statusbar.Recalculate(soldier.aimBar);
+                            }
+                        }
+                        else
+                        {
+                            aimingTime = 0;
+                            if (soldier.aimBar.show)
+                            {
+                                soldier.aimBar.value = (int)(aimingTime * 1000); // to ms
                                 soldier.statusbar.Recalculate(soldier.aimBar);
                             }
                         }
@@ -192,8 +200,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             }
 
             //TODO nový panic rezim - bude random strilet
+            var retValue = soldier.magazineAmmo > 0 && !soldier.isReloading &&
+                           soldier.mentalStatus != SoldierMentalStatus.Panic &&
+                           soldier.mentalStatus != SoldierMentalStatus.FastRetreat &&
+                           angleToAttackTarget < soldier.maxAngleToShoot;
 
-            return soldier.magazineAmmo > 0 && !soldier.isReloading && soldier.mentalStatus != SoldierMentalStatus.Panic && soldier.mentalStatus != SoldierMentalStatus.FastRetreat && angleToAttackTarget < soldier.maxAngleToShoot;
+            Debug.Log("canshoot: " + retValue + " angle (" + angleToAttackTarget + ")");
+            return retValue;
         }
 
         /// <summary>
@@ -347,14 +360,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             }
         }
 
+        private float nextReloadTime = 0f;
+
         /// <summary>
         /// starts Coroutine to reload gun
         /// </summary>
         public void StartReloading()
         {
-            var soldier = (Soldier) character;
+            if (Time.time < nextReloadTime)
+            {
+                return;
+            }
 
-            soldier.PlaySound(soldier.reloadSound);
+            var soldier = (Soldier) character;
 
             soldier.isReloading = true;
 
@@ -362,13 +380,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
             if (boughtRounds > 0)
             {
+                Gamesystem.Instance.NotificationSystem.RemoveNotification(NotificationConstants.OutOfArrows);
+
+                soldier.PlaySound(soldier.reloadSound);
                 Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "reloading!", 1f);
                 soldier.StartCoroutine(ReloadCoroutine(soldier, boughtRounds));
             }
             else
             {
+                Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, NotificationConstants.OutOfArrows, "Out of arrows!", "One or more soldiers cannot shoot.", float.MaxValue, Gamesystem.Instance.resourceArrowsIcon);
+
                 //TODO add some delay before StartReloading is called again
                 soldier.isReloading = false;
+
+                nextReloadTime = Time.time + .5f;
             }
         }
 

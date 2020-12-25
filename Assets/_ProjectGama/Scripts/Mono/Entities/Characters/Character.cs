@@ -205,9 +205,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [Tooltip("True to disable animations when they are not yet finished.")]
         public bool enableAnimator = true;
 
-
-
-        public bool meleeAttackSchedulesEnd = false;
+        [HideInInspector] public bool meleeAttackSchedulesEnd = false;
 
         #region privates
 
@@ -215,6 +213,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         private System.Action whenPathNotAccessible = null;
         private GraphNode moveTargetNode = null;
+        protected Vector3? moveTargetPosition = null;
         private bool resetWhenPathNotAccessible = false;
         private bool forceThisPathUntilComplete = false;
 
@@ -369,7 +368,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                     //rotationTargetDifference = Utils.RotationAngleDiff(this.transform.rotation, newRotation);
 
-                    var nextRotation = Quaternion.RotateTowards(this.transform.rotation, newRotation, rotationSpeed);
+                    var nextRotation = Quaternion.RotateTowards(this.rb.transform.rotation, newRotation, rotationSpeed * Time.deltaTime);
 
                     SetRotation(nextRotation);
 
@@ -388,7 +387,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         idleRotationTarget = null;
                     }*/
 
-                    var nextRotation = Quaternion.RotateTowards(this.transform.rotation, newRotation, rotationSpeed);
+                    var nextRotation = Quaternion.RotateTowards(this.rb.transform.rotation, newRotation, rotationSpeed * Time.deltaTime);
 
                     SetRotation(nextRotation);
                 }
@@ -444,7 +443,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         wandering = false;
                         followingNoise = false;
                         moveTargetNode = null;
+                        moveTargetPosition = null;
                         whenPathNotAccessible = null;
+                        pathToFindType = MovementPathType.Unknown;
                         currentPathType = MovementPathType.Unknown;
                     }
                     else if (pathToFind != null) // we have a new path to find
@@ -459,6 +460,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         }
                         pathToFind = null;
                         currentPathType = pathToFindType;
+                        pathToFindType = MovementPathType.Unknown;
                     }
                 }
 
@@ -689,6 +691,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         p.traversalProvider = GridShapeTraversalProvider.SquareShape(3);
                     }*/
 
+                    moveTargetPosition = targetPos;
                     moveTargetNode = AstarPath.active.GetNearest(targetPos).node;
                     resetWhenPathNotAccessible = resetWhenNotAccessible;
 
@@ -712,6 +715,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     findFirstPathAt = Time.time + pathStartTime.Value;
                 }
+
+                if (pathType == MovementPathType.PlayerOrder)
+                {
+                    OnPlayerMovementTargetChange();
+                }
             }
             else
             {
@@ -729,9 +737,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     this.idleRotationTarget = null;
                 }
+
+                if (pathType == MovementPathType.PlayerOrder)
+                {
+                    OnPlayerMovementTargetChange();
+                }
             }
 
             return true;
+        }
+
+        public virtual void OnPlayerMovementTargetChange()
+        {
+
         }
 
         public override void OnKill(Entity target)
@@ -909,7 +927,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             var bloodPrefab = bloodPrefabs[Random.Range(0, bloodPrefabs.Length - 1)];
 
-            var blood = PoolManager.Pools[Pools.Effects].Spawn(bloodPrefab, position, Quaternion.Euler(270, 0, 0));
+            var blood = PoolManager.Pools[Pools.Effects].Spawn(bloodPrefab, position, Quaternion.Euler(0, 0, Random.Range(0, 359)));
 
             PoolManager.Pools[Pools.Effects].Despawn(blood.transform, Random.Range(30f, 60f));
         }
@@ -1206,8 +1224,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// <summary>
         /// set main attack target of this entity. Entity will attempt to attack it if possible.
         /// </summary>
-        public void SetAttackTarget(Entity target)
+        public void SetAttackTarget(Entity target, bool force=false)
         {
+            if (!CanChangeAttackTarget() && !force)
+            {
+                return;
+            }
+
             target = target?.GetAttackThisEntity();
 
             if (target != null)
@@ -1258,6 +1281,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             forceThisPathUntilComplete = false;
             currentPath = null;
             currentPathType = MovementPathType.Unknown;
+
+            if (this is Player player)
+            {
+                player.UpdateOrderVisualization();
+            }
             //TODO reset other parameters? like MoveTarget
         }
 
@@ -1809,9 +1837,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             
         }
 
+        public virtual bool CanChangeAttackTarget()
+        {
+            return true;
+        }
+
         public override void DeleteMe()
         {
             base.DeleteMe();
+
+            DespawnAttachedPooledObjects();
 
             if (linkedPathBlockId > 0)
             {

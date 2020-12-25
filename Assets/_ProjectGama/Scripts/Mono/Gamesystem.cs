@@ -136,6 +136,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         [Required] [FoldoutGroup("Prefabs Characters")]public GameObject zombieEnhancedPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")]public GameObject zombiePrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject zombieFatPrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject zombieSkinnyPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject werewolfPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject skeletonPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")]public GameObject shootingTargetPrefab;
@@ -165,6 +167,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required] [FoldoutGroup("Prefabs Misc")]public GameObject trapTriggerCollider;
         [Required] [FoldoutGroup("Prefabs Misc")]public GameObject trapTriggersParent;
         [Required] [FoldoutGroup("Prefabs Misc")]public GameObject debugTextInfo;
+        [Required] [FoldoutGroup("Prefabs Misc")] public GameObject markKillIndicator;
+        [Required] [FoldoutGroup("Prefabs Misc")] public GameObject moveToIndicator;
 
 
         [Required] [FoldoutGroup("Prefabs Effects")] public GameObject projectileHitEffect;
@@ -219,6 +223,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("References")]public HoverSelectorManager HoverSelectorManager;
         [FoldoutGroup("References")]public GameobjectHolder GameobjectHolder;
         [FoldoutGroup("References")] public LightingManager2D LightingManager;
+        [FoldoutGroup("References")] public NotificationSystem NotificationSystem;
         //[FoldoutGroup("References")]public MMFeedback MMFeedback;
 
         [FoldoutGroup("References")]public Grid Grid;
@@ -269,6 +274,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             TerrainTilemap = GameObject.Find("Terrain").GetComponent<Tilemap>();
             CustomFloorsTilemap = GameObject.Find("CustomFloors").GetComponent<Tilemap>();
             GridInformation = GameObject.Find("Grid").GetComponent<GridInformation>();
+            NotificationSystem = GameObject.Find("NotificationSystem").GetComponent<NotificationSystem>();
 
             SceneManager.sceneLoaded += SceneManagerOnsceneLoaded;
 

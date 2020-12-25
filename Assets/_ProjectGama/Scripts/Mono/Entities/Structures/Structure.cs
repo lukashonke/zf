@@ -184,6 +184,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
             base.DeleteMe();
 
+            DespawnAttachedPooledObjects();
+
             if (tile != null && CanRegisterObject())
             {
                 foreach (Vector3Int tilePos in this.tilesPositions)

@@ -462,6 +462,7 @@ MonoBehaviour:
   footstepsGrass: GrassFootstep
   footstepsMud: MudFootsteps
   level: 1
+  onDieIntervalTillDisappears: 300
   attackTarget: {fileID: 0}
   attackTargetId: 0
   attackTargetDistance: 0
@@ -549,7 +550,7 @@ MonoBehaviour:
   meleeCriticalHitChance: 750
   meleeCriticalDamageMultiplier: 5
   rangedCriticalDamageMultiplier: 5
-  aimingMovementSpeedPenalty: 0.8
+  aimingMovementSpeedPenalty: 1
   soldierGuardingFocus: 0
   hasGuardTarget: 0
   guardTarget: {x: 0, y: 0, z: 0}

@@ -52,7 +52,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
                 this.spriteIndex = random;
             }
 
-            triggerCollider = GetComponents<Collider2D>().SingleOrDefault(t => !t.isTrigger);
+            triggerCollider = GetComponents<CircleCollider2D>().OrderBy(c => c.radius).First(t => t.isTrigger);
         }
 
         public override void OnDie(Entity killer)

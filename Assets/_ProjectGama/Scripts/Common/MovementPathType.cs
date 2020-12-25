@@ -9,6 +9,7 @@ namespace Assets._ProjectGama.Scripts.Common
     public enum MovementPathType
     {
         Unknown = 0,
-        ScriptedAiPath = 1
+        ScriptedAiPath = 1,
+        PlayerOrder = 2
     }
 }

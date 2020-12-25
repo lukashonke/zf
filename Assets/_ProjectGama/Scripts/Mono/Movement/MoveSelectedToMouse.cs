@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
@@ -170,24 +171,46 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
 
             var step = dist / (selected.Count-1);
 
+            List<Vector3> targets = null;
+
+            if (setMoveTarget)
+            {
+                targets = new List<Vector3>();
+            }
+
             for (int i = 0; i < selected.Count; i++)
             {
-                var entity = selected[i];
-
                 var pos = dragStart + directionNormalized * step * i;
+
                 if (setMoveTarget)
                 {
-                    entity.SetMoveTarget(() => pos, true, null, null, false, false, true, () => new IdleRotationTarget()
-                    {
-                        target = pos + rotateTargetVector3,
-                        resetOnceRotated = true
-                    });
+                    targets.Add(pos);
                 }
                 else
                 {
                     placeholders[i].transform.position = pos;
                 }
             }
+
+            if (setMoveTarget)
+            {
+                for (int i = 0; i < selected.Count; i++)
+                {
+                    var entity = selected[i];
+
+                    var entityPos = entity.GetPosition();
+
+                    var closestTarget = targets.OrderBy(t => Utils.Dist2(entityPos, t)).First();
+                    targets.Remove(closestTarget);
+
+                    entity.SetMoveTarget(() => closestTarget, true, null, null, false, false, true, () => new IdleRotationTarget()
+                    {
+                        target = closestTarget + rotateTargetVector3,
+                        resetOnceRotated = true
+                    }, MovementPathType.PlayerOrder);
+                }
+            }
+            
         }
 
         private void SetMoveTargets(List<Character> selected, Vector3 destination)
@@ -221,23 +244,37 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
             int rows = Mathf.CeilToInt(Mathf.Sqrt(selected.Count));
 
             //TODO seradit podle vzdalenosti
+            //TODO prikaz zabit nefunguje moc spolehlive + prikaz na pohyb ho musi zrusit
+
+            List<Vector3> targets = new List<Vector3>();
+
+            for (int i = 0; i < selected.Count; i++)
+            {
+                var row = i % rows;
+                var column = i / rows;
+
+                var target = destination + new Vector3(separation.x * column, -separation.y * row, 0);
+
+                var point = AstarPath.active.GetNearest(target);
+                target = point.position;
+
+                targets.Add(target);
+
+                /*if (!PathUtilities.IsPathPossible(AstarPath.active.GetNearest(entity.GetPosition()).node, AstarPath.active.GetNearest(target).node))
+                {
+                }*/
+            }
 
             for (int i = 0; i < selected.Count; i++)
             {
                 var entity = selected[i];
 
-                var row = i % rows;
-                var column = i / rows;
+                var entityPos = entity.GetPosition();
 
-                var target = destination + new Vector3(separation.x * column, -separation.y * row, 0);
-                var point = AstarPath.active.GetNearest(target);
-                target = point.position;
+                var closestTarget = targets.OrderBy(t => Utils.Dist2(entityPos, t)).First();
+                targets.Remove(closestTarget);
 
-                /*if (!PathUtilities.IsPathPossible(AstarPath.active.GetNearest(entity.GetPosition()).node, AstarPath.active.GetNearest(target).node))
-                {
-                }*/
-
-                entity.SetMoveTarget(() => target, true, forceThisPathUntilComplete: true);
+                entity.SetMoveTarget(() => closestTarget, true, forceThisPathUntilComplete: true, pathType: MovementPathType.PlayerOrder);
             }
 
             if (canPlayMoveSound)

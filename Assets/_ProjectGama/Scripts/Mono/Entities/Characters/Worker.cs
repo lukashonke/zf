@@ -1048,6 +1048,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return false;
         }
 
+        public override void OnPlayerMovementTargetChange()
+        {
+            base.OnPlayerMovementTargetChange();
+
+            UpdateOrderVisualization();
+        }
+
         public override bool OnGoToOrder(Vector3 goToPosition)
         {
             var roomAtPos = RoomUtils.GetRoomAtPosition(goToPosition);

@@ -5,6 +5,7 @@ using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
+using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
@@ -1474,6 +1475,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public virtual float GetHarvestDuration()
         {
             return 0;
+        }
+
+        public virtual void DespawnAttachedPooledObjects()
+        {
+            foreach (Transform child in this.transform)
+            {
+                if (child.gameObject.GetEntity() is Projectile proj)
+                {
+                    proj.DeleteMe();
+                }
+            }
         }
 
         /// <summary>

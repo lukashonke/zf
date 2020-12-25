@@ -44,37 +44,44 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
         private void Recalculate(Character character)
         {
-            var hatedSortedByDistance = character.AggressionPoints
-                .Select(v => new { entity = v.Key, dist2 = Utils.Dist2(character.GetPosition(), v.Key.GetBoundsPosition(character.GetPosition())) })
-                .OrderBy(v => v.dist2).ToList();
-
             bool foundAttackTarget = false;
             bool anyHatedIsDead = false;
 
-            foreach (var hatedWithDistance in hatedSortedByDistance)
+            if (character.CanChangeAttackTarget())
             {
-                if (!hatedWithDistance.entity.isAlive)
+                var hatedSortedByDistance = character.AggressionPoints
+                    .Select(v => new { entity = v.Key, dist2 = Utils.Dist2(character.GetPosition(), v.Key.GetBoundsPosition(character.GetPosition())) })
+                    .OrderBy(v => v.dist2).ToList();
+
+                foreach (var hatedWithDistance in hatedSortedByDistance)
                 {
-                    anyHatedIsDead = true;
-                    continue;
+                    if (!hatedWithDistance.entity.isAlive)
+                    {
+                        anyHatedIsDead = true;
+                        continue;
+                    }
+
+                    if (!Utils.CanSee(character.GetPosition(), hatedWithDistance.entity.GetPosition()))
+                    {
+                        continue;
+                    }
+
+                    if (onlyWithinAttackDistance && hatedWithDistance.dist2 > character.primaryAttackDistance * character.primaryAttackDistance)
+                    {
+                        continue;
+                    }
+
+                    character.SetAttackTarget(hatedWithDistance.entity);
+                    foundAttackTarget = true;
+
+                    ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(character.GetPosition(), hatedWithDistance.entity.GetPosition(), new Color(1, 0, 0, 0.2f)), .2f, character.gameObject, false);
+
+                    break;
                 }
-
-                if (!Utils.CanSee(character.GetPosition(), hatedWithDistance.entity.GetPosition()))
-                {
-                    continue;
-                }
-
-                if (onlyWithinAttackDistance && hatedWithDistance.dist2 > character.primaryAttackDistance * character.primaryAttackDistance)
-                {
-                    continue;
-                }
-
-                character.SetAttackTarget(hatedWithDistance.entity);
-                foundAttackTarget = true;
-
-                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(character.GetPosition(), hatedWithDistance.entity.GetPosition(), new Color(1, 0, 0, 0.2f)), .2f, character.gameObject, false);
-
-                break;
+            }
+            else
+            {
+                foundAttackTarget = character.attackTarget != null;
             }
 
             if (character is ICanAutoFire characterWithAutoFire)
@@ -103,11 +110,13 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
                 if (character is Player player)
                 {
-                    if (player.mentalStatus == SoldierMentalStatus.Panic || player.mentalStatus == SoldierMentalStatus.FastRetreat)
+                    if (player.mentalStatus == SoldierMentalStatus.Panic || player.mentalStatus == SoldierMentalStatus.FastRetreat || player.HasPathOfType(MovementPathType.PlayerOrder))
                     {
                         canAutoRotate = false;
                     }
                 }
+
+                //TODO porad rotuje na attack target i kdyz mu dam prikaz
 
                 if (canAutoRotate)
                 {

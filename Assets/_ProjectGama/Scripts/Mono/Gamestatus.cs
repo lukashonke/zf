@@ -494,14 +494,17 @@ namespace Assets._ProjectGama.Scripts.Mono
                     roundsBought = resources[buyWith] / pricePerRound;
                 }
 
-                price = roundsBought * pricePerRound;
-                this.resources[buyWith] -= price;
+                if (roundsBought > 0)
+                {
+                    price = roundsBought * pricePerRound;
+                    this.resources[buyWith] -= price;
 
-                RemoveFromStorageBoxes(price, buyWith);
+                    RemoveFromStorageBoxes(price, buyWith);
 
-                Gamesystem.Instance.GamespaceCanvas.AddResourceInfoMessage(buyWith, -price);
+                    Gamesystem.Instance.GamespaceCanvas.AddResourceInfoMessage(buyWith, -price);
 
-                return toBuy;
+                    return toBuy;
+                }
             }
 
             price = 0;
