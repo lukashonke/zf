@@ -646,10 +646,12 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.Instance.zombiePrefab,
                             onSpawnAction = go =>
                             {
+                                List<GameObject> zombies = new List<GameObject>() { Gamesystem.Instance.zombiePrefab, Gamesystem.Instance.zombieFatPrefab, Gamesystem.Instance.zombieSkinnyPrefab };
+
                                 for (int i = 0; i < 10; i++)
                                 {
                                     var pos = Utils.GenerateRandomPositionAround(go.transform.position, 1f, 0.1f);
-                                    Gamesystem.CreateObject(Gamesystem.Instance.zombiePrefab, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
+                                    Gamesystem.CreateObject(zombies[Random.Range(0, zombies.Count)], pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
                                 }
                             }
                         },

@@ -510,7 +510,7 @@ MonoBehaviour:
   moveSpeed: 1
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
-  rotationSpeed: 10
+  rotationSpeed: 800
   currentMovementSpeedMultiplier: 1
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4518254980117775293}
   - component: {fileID: 5858432644834721831}
   - component: {fileID: 3103467106285938786}
+  - component: {fileID: 581168305393019795}
   m_Layer: 0
   m_Name: Spear
   m_TagString: Untagged
@@ -100,7 +101,7 @@ EdgeCollider2D:
   m_Offset: {x: 0, y: 0}
   m_EdgeRadius: 0
   m_Points:
-  - {x: -0.005597616, y: -0.06809491}
+  - {x: -0.006137361, y: -0.41382977}
   - {x: 0.00016455678, y: 0.5904444}
   m_AdjacentStartPoint: {x: 0, y: 0}
   m_AdjacentEndPoint: {x: 0, y: 0}
@@ -127,3 +128,16 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 0
+--- !u!114 &581168305393019795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3483443768723025771}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20b4a72095f8f104abae24bab8f221d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  toNotify: {fileID: 0}
