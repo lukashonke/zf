@@ -217,10 +217,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         private bool resetWhenPathNotAccessible = false;
         private bool forceThisPathUntilComplete = false;
 
-        protected bool onHoverSelected;
-        protected bool onEntityInfoOpened;
-        protected bool hoverSelectedCalculactorActive;
-
         private float nextPathSeekTime = 0f;
         private float findFirstPathAt = 0f;
 
@@ -233,8 +229,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         private MovementPathType currentPathType;
 
         private List<GraphNode> claimedPathfindingNodes = new List<GraphNode>();
-
-        private Dictionary<LineRenderer, Func<Vector3[]>> lineRenderers;
 
         private float deadBodyNotPickedUpTime = 0;
 
@@ -522,16 +516,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                         HandleFootesteps(false);
                     }
-                }
-            }
-
-            if (lineRenderers != null)
-            {
-                foreach (var kp in lineRenderers)
-                {
-                    var val = kp.Value();
-                    kp.Key.positionCount = val.Length;
-                    kp.Key.SetPositions(val);
                 }
             }
         }
@@ -1528,77 +1512,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return this.seeker;
         }
 
-        /// <summary>
-        /// creates a visual line renderer for this character.
-        /// Lines can be used to visualize movement, work, guard targets of entity.
-        /// </summary>
-        /// <param name="pointsFunc">function to return points that will create this line (can be more than 2)</param>
-        /// <param name="style">visual style of the line</param>
-        /// <returns></returns>
-        //TODO add func to create vector and then update position in Update()
-        public virtual LineRenderer AddLine(Func<Vector3[]> pointsFunc, LineStyle style)
-        {
-            if(lineRenderers == null) lineRenderers = new Dictionary<LineRenderer, Func<Vector3[]>>();
-
-            var go = Instantiate(Gamesystem.Instance.lineDefault, this.gameObject.transform);
-
-            var points = pointsFunc();
-
-            var line = go.GetComponent<LineRenderer>();
-            line.positionCount = points.Length;
-            line.SetPositions(points);
-            lineRenderers.Add(line, pointsFunc);
-
-            switch (style)
-            {
-                case LineStyle.Basic:
-                {
-                    /*line.materials = new[] {Gamesystem.Instance.lineMaterial};
-                    line.numCornerVertices = 8;
-                    line.textureMode = LineTextureMode.Tile;
-                    line.startWidth = 0.5f;
-                    line.endWidth = 0.5f;
-                    line.startColor = new Color(0, 14, 36, 200);
-                    line.endColor = new Color(0, 14, 36, 200);
-                    line.shadowCastingMode = ShadowCastingMode.Off;
-                    line.allowOcclusionWhenDynamic = false;
-                    line.lightProbeUsage = LightProbeUsage.Off;
-                    line.reflectionProbeUsage = ReflectionProbeUsage.Off;
-                    line.shadowBias = 0;*/
-                    break;
-                }
-            }
-
-            return line;
-        }
-
-        /// <summary>
-        /// removes a line renderer from rendering
-        /// </summary>
-        public virtual void RemoveLine(LineRenderer line)
-        {
-            lineRenderers.Remove(line);
-            Destroy(line.gameObject);
-
-            if (lineRenderers.Count == 0) lineRenderers = null;
-        }
-
-        /// <summary>
-        /// remove all created line renderers
-        /// </summary>
-        public virtual void RemoveLines()
-        {
-            if (lineRenderers == null) return;
-
-            foreach (var kp in lineRenderers)
-            {
-                Destroy(kp.Key.gameObject);
-            }
-
-            lineRenderers.Clear();
-            lineRenderers = null;
-        }
-
         public override void OnFogOfWarEnter()
         {
             base.OnFogOfWarEnter();
@@ -1637,63 +1550,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public virtual bool ShowInfoOnMouseHover()
         {
             return false;
-        }
-
-        public override void OnMouseHovered(bool selected)
-        {
-            base.OnMouseHovered(selected);
-
-            this.onHoverSelected = selected;
-
-            if (!hoverSelectedCalculactorActive)
-            {
-                StartCoroutine(OnMouseHoverSelectedEnumerator());
-            }
-        }
-
-        public override void OnEntityContextMenuOpen(bool opened)
-        {
-            base.OnEntityContextMenuOpen(opened);
-
-            this.onEntityInfoOpened = opened;
-
-            if (!hoverSelectedCalculactorActive)
-            {
-                StartCoroutine(OnMouseHoverSelectedEnumerator());
-            }
-        }
-
-        public override void OnSelectedByPlayer(bool selected)
-        {
-            base.OnSelectedByPlayer(selected);
-
-            if (!hoverSelectedCalculactorActive)
-            {
-                StartCoroutine(OnMouseHoverSelectedEnumerator());
-            }
-        }
-
-        /// <summary>
-        /// starts a coroutine that effeciently refreshes informations shown due to entity being mouse hovered by player
-        /// </summary>
-        protected IEnumerator OnMouseHoverSelectedEnumerator()
-        {
-            hoverSelectedCalculactorActive = true;
-            while (onHoverSelected || onEntityInfoOpened || IsSelectedByPlayer)
-            {
-                yield return OnHoverSelectedTick();
-
-                yield return new WaitForSeconds(.3f);
-            }
-
-            hoverSelectedCalculactorActive = false;
-
-            RemoveLines();
-        }
-
-        protected virtual IEnumerator OnHoverSelectedTick()
-        {
-            return null;
         }
 
         /// <summary>

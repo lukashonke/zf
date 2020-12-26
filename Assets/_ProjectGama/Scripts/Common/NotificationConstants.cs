@@ -8,7 +8,12 @@ namespace Assets._ProjectGama.Scripts.Common
 {
     public static class NotificationConstants
     {
-        public static int OutOfArrows;
-        public static int OutOfStoneBullets;
+        public static int OutOfArrows = 10;
+        public static int OutOfStoneBullets = 11;
+
+
+        public static int VisualiseZombieBait = 12;
+        public static int VisualiseZombieBaitPath = 13;
+
     }
 }

@@ -4,14 +4,15 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Shapes;
+using Sirenix.Utilities;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono
 {
     public class ShapesDrawer : MonoBehaviour
     {
-        public static List<DrawRequest> cameraRequests = new List<DrawRequest>();
-        public static List<DrawRequest> gizmosRequests = new List<DrawRequest>();
+        public static HashSet<DrawRequest> cameraRequests = new HashSet<DrawRequest>();
+        public static HashSet<DrawRequest> gizmosRequests = new HashSet<DrawRequest>();
 
         public void OnEnable()
         {
@@ -23,7 +24,19 @@ namespace Assets._ProjectGama.Scripts.Mono
             Camera.onPostRender -= DrawShapes;
         }
 
-        public static void Draw(Action action, float duration, GameObject go, bool gizmos=true)
+        public static void Remove(string id, bool gizmos=true)
+        {
+            if (gizmos)
+            {
+                gizmosRequests.RemoveWhere(g => g.id == id);
+            }
+            else
+            {
+                cameraRequests.RemoveWhere(g => g.id == id);
+            }
+        }
+
+        public static void Draw(Action action, float duration, GameObject go, bool gizmos=true, string id=null)
         {
             var req = new DrawRequest()
             {
@@ -31,20 +44,31 @@ namespace Assets._ProjectGama.Scripts.Mono
                 go = go,
                 duration = duration,
                 gizmos = gizmos,
-                until = Time.time + duration
+                until = Time.time + duration,
+                id = id ?? Guid.NewGuid().ToString()
             };
 
             if (gizmos)
             {
+                if (gizmosRequests.Contains(req))
+                {
+                    gizmosRequests.Remove(req);
+                }
+
                 gizmosRequests.Add(req);
             }
             else
             {
+                if (cameraRequests.Contains(req))
+                {
+                    cameraRequests.Remove(req);
+                }
+
                 cameraRequests.Add(req);
             }
         }
 
-        private List<DrawRequest> Draw(List<DrawRequest> drawnRequests)
+        private HashSet<DrawRequest> Draw(HashSet<DrawRequest> drawnRequests)
         {
             if (drawnRequests.Count > 0)
             {
@@ -69,7 +93,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (deleteAny)
                 {
-                    drawnRequests = drawnRequests.Where(r => r.until > Time.time && r.go != null).ToList();
+                    drawnRequests = drawnRequests.Where(r => r.until > Time.time && r.go != null).ToHashSet();
                 }
             }
 
@@ -89,11 +113,28 @@ namespace Assets._ProjectGama.Scripts.Mono
 
     public struct DrawRequest
     {
+        public string id;
+
         public Action action;
         public float duration;
         public bool gizmos;
         public GameObject go;
 
         public float until;
+
+        public bool Equals(DrawRequest other)
+        {
+            return id == other.id;
+        }
+
+        public override bool Equals(object obj)
+        {
+            return obj is DrawRequest other && Equals(other);
+        }
+
+        public override int GetHashCode()
+        {
+            return (id != null ? id.GetHashCode() : 0);
+        }
     }
 }

@@ -1,11 +1,15 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
+using Pathfinding;
+using Shapes;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -127,6 +131,68 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override string GetUiBriefDescription()
         {
             return "Special object which attracts zombies to attack it.";
+        }
+
+        private float nextUpdateTime = 0;
+        private bool lookingForPath = false;
+
+        public override void UpdateWhilePlayerSelected()
+        {
+            if (nextUpdateTime < Time.time && !lookingForPath)
+            {
+                /*var prefab = Gamesystem.Instance.zombiePrefab;
+
+                var entity = prefab.GetComponentInChildren<Entity>();
+
+                if (entity != null) entity.isBuildingPlaceholder = true;
+                var newPlaceholder = Gamesystem.CreateObject(prefab, false);
+                if (entity != null) entity.isBuildingPlaceholder = false;
+
+                var seeker = newPlaceholder.GetComponent<Seeker>();*/
+
+                var seeker = this.GetComponent<Seeker>();
+
+                nextUpdateTime = Time.time + .5f;
+                var mousePosition = Utils.GetMousePosition();
+
+                lookingForPath = true;
+
+                StartCoroutine(Utils.FindEnemyInfoPath(this, seeker, GetPosition(), mousePosition, path =>
+                {
+                    this.GetComponent<RaycastModifier>().Apply(path);
+
+                    lookingForPath = false;
+                    PolylinePath polylinePath = new PolylinePath();
+                    polylinePath.AddPoints(path.vectorPath);
+                    ShapesDrawer.Draw(() => Shapes.Draw.Polyline(polylinePath, Color.gray), 1f, this.gameObject, false, NotificationConstants.VisualiseZombieBaitPath.ToString());
+
+                }));
+
+                //Destroy(newPlaceholder);
+            }
+        }
+
+        protected override YieldInstruction GetHoverSelectorLoopWaiter()
+        {
+            return null;
+        }
+
+        protected override IEnumerator OnHoverSelectedTick()
+        {
+            //if (IsSelectedByPlayer || onEntityInfoOpened)
+            {
+                var pos = GetPosition();
+
+                ShapesDrawer.Draw(() => Shapes.Draw.RingDashed(pos, Quaternion.Euler(0, 0, Time.time % 360), range, Color.gray),  0.1f, this.gameObject, false, NotificationConstants.VisualiseZombieBait.ToString());
+            }
+
+            return null;
+        }
+
+        protected override void OnHoverSelectedStop()
+        {
+            ShapesDrawer.Remove(NotificationConstants.VisualiseZombieBait.ToString(), false);
+            ShapesDrawer.Remove(NotificationConstants.VisualiseZombieBaitPath.ToString(), false);
         }
     }
 }

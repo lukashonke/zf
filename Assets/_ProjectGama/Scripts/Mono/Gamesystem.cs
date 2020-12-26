@@ -326,6 +326,39 @@ namespace Assets._ProjectGama.Scripts.Mono
         public void Start()
         {
             Draw.LineGeometry = LineGeometry.Flat2D;
+            Draw.Color = new Color(0.53f, 0.36f, 0.38f, 0.5f);
+            Draw.LineDashStyle = new DashStyle(4, 2);
+            Draw.LineEndCaps = LineEndCap.Round;
+            //PolygonTriangulation = PolygonTriangulation.EarClipping;
+            //PolygonShapeFill = ShapeFill.
+            Draw.PolylineGeometry = PolylineGeometry.Flat2D;
+            Draw.PolylineJoins = PolylineJoins.Round;
+
+            // disc
+            Draw.DiscGeometry = DiscGeometry.Flat2D;
+            Draw.RingThickness = 0.1f;
+            Draw.RingThicknessSpace = ThicknessSpace.Meters;
+            Draw.DiscRadiusSpace = ThicknessSpace.Meters;
+            Draw.RingDashStyle = new DashStyle(4, 2);
+
+            // regular polygon
+            //RegularPolygonRadius = 1f;
+            //RegularPolygonSideCount = 6;
+            Draw.RegularPolygonGeometry = RegularPolygonGeometry.Flat2D;
+            //RegularPolygonThickness = 0.05f;
+            //RegularPolygonThicknessSpace = ThicknessSpace.Meters;
+            //RegularPolygonRadiusSpace = ThicknessSpace.Meters;
+            //RegularPolygonShapeFill = new ShapeFill();
+
+            //SphereRadius = 1f;
+            //SphereRadiusSpace = ThicknessSpace.Meters;
+            //CuboidSizeSpace = ThicknessSpace.Meters;
+            //TorusThicknessSpace = ThicknessSpace.Meters;
+            //TorusRadiusSpace = ThicknessSpace.Meters;
+            //ConeSizeSpace = ThicknessSpace.Meters;
+            //Font = ShapesAssets.Instance.defaultFont;
+            //FontSize = 1f;
+            //TextAlign = TextAlign.Center;
 
             // wheyn started from editor, there might be some objects that weren't registered before
             if (!initialEntitiesRegistered)

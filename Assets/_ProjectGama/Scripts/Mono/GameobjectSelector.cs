@@ -86,6 +86,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                 return;
             }
 
+            if (singleSelectedEntity != null)
+            {
+                singleSelectedEntity.UpdateWhilePlayerSelected();
+            }
+
             if (Input.GetKeyDown(KeyCode.Escape))
             {
                 ClearSelected();

@@ -450,6 +450,22 @@ namespace Assets._ProjectGama.Scripts.Util
             }
         }
 
+        public static IEnumerator FindEnemyInfoPath(Entity owner, Seeker seeker, Vector3 from, Vector3 to, Action<ABPath> result)
+        {
+            var path = ABPath.Construct(from, to, null);
+
+            path.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
+            path.nnConstraint.graphMask = seeker.graphMask;
+            path.tagPenalties = seeker.tagPenalties;
+            path.enabledTags = seeker.traversableTags;
+
+            AstarPath.StartPath(path);
+
+            yield return owner.StartCoroutine(path.WaitForPath());
+
+            result(path);
+        }
+
         public static IEnumerator FindPath(Entity owner, Vector3 from, Vector3 to, Action<ABPath> result)
         {
             var path = ABPath.Construct(from, to, null);
@@ -457,6 +473,7 @@ namespace Assets._ProjectGama.Scripts.Util
             CopySeekerSettingsToPath(owner, path);
 
             AstarPath.StartPath(path);
+
             yield return owner.StartCoroutine(path.WaitForPath());
 
             result(path);
