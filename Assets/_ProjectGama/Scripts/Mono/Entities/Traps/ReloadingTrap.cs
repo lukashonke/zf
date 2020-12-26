@@ -41,9 +41,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             base.StartReloading(workerReloadTrapSpeedMul);
 
-            reloadBar.show = true;
-            reloadBar.maxValue = (int) (workerReloadTrapSpeedMul * 1000);
-            reloadBar.value = 0;
+            if(reloadBar != null)
+            {
+                reloadBar.show = true;
+                reloadBar.maxValue = (int) (workerReloadTrapSpeedMul * 1000);
+                reloadBar.value = 0;
+            }
 
             PlaySound(reloadStartSound);
         }

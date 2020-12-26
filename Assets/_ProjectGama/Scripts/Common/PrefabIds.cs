@@ -69,6 +69,7 @@
 
         Oven = 46,
 
-        WheatResource = 47
+        WheatResource = 47,
+        GunTrap = 48
     }
 }

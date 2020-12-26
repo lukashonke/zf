@@ -21,37 +21,9 @@ using Random = UnityEngine.Random;
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 {
     [JsonObject(MemberSerialization.OptIn)]
-    public class ArrowTrap : ReloadingTrap, ICanFire
+    public class ArrowTrap : ShootingTrap, ICanFire
     {
-        [FoldoutGroup("References")][Tooltip("Projectile fired by this trap.")]
-        public GameObject arrow;
-
-        [SoundGroup] [FoldoutGroup("Sounds")] [Tooltip("TODO")]
-        public string shotSound;
-
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Max rate of fire of this trap (doesn't include reload duration).")]
-        public float fireInterval = 1f;
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Random degree number that is added or subtracted from the aiming direction. Higher value means higher random spread of fired projectiles.")]
-        public float fireSpreadDegrees = 1;
-
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Max number of projectiles loaded into this trap.")]
-        public int maxAmmo = 1;
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Current number of projectiles loaded into this trap.")]
-        public int ammo;
-
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Per shot, how many projectiles are fired.")]
-        public int arrowsShot = 1;
-
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Chance that a projectile fired by this trap will pierce its target and continue.")]
-        public int arrowPierceChance = 0;
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Max number of enemies that can be hit by this projectile.")]
-        public int arrowPierceMaxCount = 0;
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("When an enemy is pierced by this projectile, how much is the chance of piercing decreased if it hits another enemy.")]
-        public int arrowPierceChanceDecreaseWhenPenetrated = 0;
-
-        [FoldoutGroup("Trap")][ReadOnly][Tooltip("Next time when this trap will be able to shoot.")]
-        public float nextFireTime;
-
+        
         public ArrowTrap()
         {
             
@@ -60,103 +32,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override void Awake()
         {
             base.Awake();
-
-            Initialize();
-            Reload(false);
         }
-
-        private void Initialize()
-        {
-            Ai = new BaseAi(this, 0f);
-            Ai.Modules = new List<AiModule>();
-            //Ai.Modules.Add(new FireInIntervalModule(updateInterval));
-            //Ai.Modules.Add(new TriggerResetModule(updateInterval));
-        }
-
-        public override void Reload(bool sendMsg)
-        {
-            base.Reload(sendMsg);
-
-            var boughtRounds = Gamesystem.Instance.Status.GetOrBuyAmmo(GameResource.Arrow, maxAmmo, out int price);
-
-            if (boughtRounds > 0)
-            {
-                ammo = boughtRounds;
-
-                if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "Reloaded", 1f);
-            }
-            else
-            {
-                if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "No ammo!", 1f);                
-            }
-        }
+       
 
         public override void Update()
         {
             base.Update();
 
-            if (IsTriggered && isAlive)
-            {
-                if (CanFire(Vector3.zero))
-                {
-                    Fire(Vector3.zero);
-                }
-            }
-        }
-
-        public override bool CanReload()
-        {
-            return ammo == 0;
-        }
-
-        /// <summary>
-        /// fire this trap on the specified target
-        /// </summary>
-        public void Fire(Vector3 target)
-        {
-            for (int i = 0; i < arrowsShot; i++)
-            {
-                if (ammo > 0)
-                {
-                    FireOneArrow(target);
-                    ammo--;
-                }
-            }
-
-            PlaySound(shotSound);
-
-            nextFireTime = Time.time + fireInterval;
-        }
-
-        private void FireOneArrow(Vector3 target)
-        {
-            var arrowInstance = PoolManager.Pools[Pools.Projectiles].Spawn(arrow, this.GetPosition(), this.transform.rotation, null).gameObject;
-
-            var heading = GetForwardVector(Random.Range(-fireSpreadDegrees, fireSpreadDegrees));
-
-            var rb = arrowInstance.GetComponent<Rigidbody2D>();
-            var arrowCollider = arrowInstance.GetComponent<Collider2D>();
-            var projectile = arrowInstance.GetComponent<Projectile>();
-
-            projectile.team = this.team;
-            projectile.owner = this;
-
-            projectile.pierceChance = this.arrowPierceChance;
-            projectile.pierceMaxCount = this.arrowPierceMaxCount;
-            projectile.pierceChanceDecreaseWhenPenetrated = this.arrowPierceChanceDecreaseWhenPenetrated;
-
-            Physics2D.IgnoreCollision(arrowCollider, this.GetComponent<Collider2D>());
-            if (parentEntity != null)
-            {
-                Physics2D.IgnoreCollision(arrowCollider, this.parentEntity.GetComponent<Collider2D>());
-            }
-
-            rb.velocity = heading * projectile.speed;
-        }
-
-        public bool CanFire(Vector3 target)
-        {
-            return isAlive && ammo > 0 && Time.time > nextFireTime;
+            
         }
 
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
@@ -176,44 +59,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return availableUpgrades;
         }
 
-        public override IEnumerable<ContextAction> GetContextMenuActions()
-        {
-            return base.GetContextMenuActions().Union(
-                new List<ContextAction>()
-                {
-                    new ContextAction
-                    {
-                        Label = "Rotate left",
-                        Action = (e) =>
-                        {
-                            transform.Rotate(0, 0, 90);
-                            Refresh();
-                        },
-                        Icon = Gamesystem.Instance.rotateLeftIcon
-                    },
-                    new ContextAction
-                    {
-                        Label = "Rotate right",
-                        Action = (e) =>
-                        {
-                            transform.Rotate(0, 0, 90);
-                            Refresh();
-                        },
-                        Icon = Gamesystem.Instance.rotateRightIcon
-                    },
-                    new ContextAction
-                    {
-                        Label = "Change trigger",
-                        Action = (e) =>
-                        {
-                            Gamesystem.Instance.MapEditor.StartSettingTrigger(this);
-                        },
-                        closeInfoWindowAfterClick = true,
-                        Icon = Gamesystem.Instance.changeTriggerIcon
-                    }
-                });
-        }
-
+        
         public override string GetEntityUiTitle()
         {
             return $"Crossbow Trap";
@@ -232,11 +78,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             sb.AppendLine($"Ammo: {ammo} / {maxAmmo}");
 
             return sb.ToString();
-        }
-
-        public override Entity GetAttackThisEntity()
-        {
-            return this.parentEntity?.GetEntity() ?? this;
         }
     }
 }

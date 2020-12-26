@@ -21,7 +21,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTraps
         {
             var trap = (ArrowTrap) ch;
 
-            trap.arrowsShot = 2;
+            trap.projectilesShot = 2;
         }
 
         public override void Revert(Character ch)

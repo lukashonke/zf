@@ -23,9 +23,9 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTraps
         {
             var trap = (ArrowTrap) ch;
 
-            trap.arrowPierceChance = 500;
-            trap.arrowPierceMaxCount = 2;
-            trap.arrowPierceChanceDecreaseWhenPenetrated = 0;
+            trap.projectilePierceChance = 500;
+            trap.projectilePierceMaxCount = 2;
+            trap.projectilePierceChanceDecreaseWhenPenetrated = 0;
         }
 
         public override void Revert(Character ch)
