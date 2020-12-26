@@ -16,8 +16,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 {
     /// <summary>
     /// Represents a shot projectile
-    /// TODO optimize so this does not inherit from Entity?
-    /// TODO use objectpooling 
+    /// TODO optimize so this does not inherit from Entity - should not be difficult
     /// </summary>
     public class Projectile : Entity
     {

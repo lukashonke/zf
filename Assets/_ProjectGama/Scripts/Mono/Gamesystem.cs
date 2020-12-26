@@ -722,7 +722,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void Animate(string name)
         {
-            foreach (Character character in GameobjectSelector.GetSelected())
+            foreach (Character character in GameobjectSelector.GetSelectedCharacters())
             {
                 if (character.animator is GamaSpineAnimator anim)
                 {

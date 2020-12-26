@@ -1,5 +1,6 @@
 ﻿using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using UnityEngine;
 
@@ -13,6 +14,11 @@ namespace Assets._ProjectGama.Scripts.Extensions
         public static Entity GetEntity(this GameObject obj)
         {
             return obj.GetComponentInChildren<Entity>();
+        }
+
+        public static Projectile GetProjectile(this GameObject obj)
+        {
+            return obj.GetComponentInChildren<Projectile>();
         }
 
         /// <summary>

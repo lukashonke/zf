@@ -24,5 +24,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Item
         {
             GameobjectHolder.Instance.RemoveGenericObject(this);
         }
+
+        public override bool CanBeSelectedByPlayer()
+        {
+            return false;
+        }
     }
 }

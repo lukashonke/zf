@@ -47,9 +47,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
 
             if (Input.GetKeyDown(KeyCode.S))
             {
-                if (Gamesystem.Instance.GameobjectSelector.GetSelected().Count > 0)
+                if (Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters().Count > 0)
                 {
-                    foreach (Character character in Gamesystem.Instance.GameobjectSelector.GetSelected())
+                    foreach (Character character in Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters())
                     {
                         character.StopMovement();
                     }
@@ -76,7 +76,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
             }
             else
             {
-                if (Input.GetMouseButtonDown(1) && Gamesystem.Instance.GameobjectSelector.GetSelected().Count > 0)
+                if (Input.GetMouseButtonDown(1) && Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters().Count > 0)
                 {
                     if (!Gamesystem.Instance.MapEditor.IsEnabled() && !Gamesystem.Instance.MouseOverUi())
                     {
@@ -87,12 +87,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
                 {
                     if (isDragging) // create formation
                     {
-                        SetDragDropPositions(Gamesystem.Instance.GameobjectSelector.GetSelected(), true);
+                        SetDragDropPositions(Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters(), true);
                         isDragging = false;
                     }
                     else // single click order
                     {
-                        var selected = Gamesystem.Instance.GameobjectSelector.GetSelected();
+                        var selected = Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters();
 
                         bool controllingZombies = Gamesystem.Instance.GameobjectSelector.isSelectingZombies;
 
@@ -126,7 +126,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
                 {
                     if (isDragging)
                     {
-                        SetDragDropPositions(Gamesystem.Instance.GameobjectSelector.GetSelected(), false);
+                        SetDragDropPositions(Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters(), false);
                     }
                     else
                     {

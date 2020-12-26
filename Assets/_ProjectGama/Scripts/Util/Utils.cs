@@ -100,6 +100,12 @@ namespace Assets._ProjectGama.Scripts.Util
             return new Vector3(v.x, v.y);
         }
 
+        public static Vector3 ScreenToWorldPos(Vector3 pos)
+        {
+            var v = Camera.main.ScreenToWorldPoint(pos);
+            return new Vector3(v.x, v.y);
+        }
+
         public static Quaternion RandomRotation()
         {
             return Quaternion.Euler(0, 0, Random.Range(0, 360));

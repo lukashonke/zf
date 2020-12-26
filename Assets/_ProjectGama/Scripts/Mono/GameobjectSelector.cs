@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Data;
+using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
@@ -18,7 +19,12 @@ namespace Assets._ProjectGama.Scripts.Mono
     /// </summary>
     public class GameobjectSelector : MonoBehaviour
     {
-        public static GameobjectSelector Instance;
+        /// <summary>
+        /// player can drag-n-drop to select - he will select players (workers and soldiers)
+        /// he can also single-click to select them
+        /// or he can single-click to select any structure or trap or other object. Only one can be selected at time and not via drag-n-drop. such entity is assigned to this object.
+        /// </summary>
+        public Entity singleSelectedEntity;
 
         public GameObject ordersPanel;
         public GameObject orderItem;
@@ -42,8 +48,6 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void Awake()
         {
-            Instance = this;
-
             if (canvas == null)
                 canvas = FindObjectOfType<Canvas>();
      
@@ -64,6 +68,12 @@ namespace Assets._ProjectGama.Scripts.Mono
             ordersPanel.SetActive(false);
         }
 
+        private bool IsDragNDropSelecting()
+        {
+            var dist = Utils.Dist1(Utils.ScreenToWorldPos(startScreenPos), Utils.GetMousePosition());
+            return dist > 0.2f;
+        }
+
         public void Update()
         {
             if (Gamesystem.Instance.MouseOverUi() && !redrawSelected)
@@ -81,64 +91,105 @@ namespace Assets._ProjectGama.Scripts.Mono
                 ClearSelected();
             }
 
-            if (Input.GetMouseButtonDown(0))
-            {
-                var colliders = Physics2D.OverlapCircleAll(Camera.main.ScreenToWorldPoint(Input.mousePosition), 0.1f, ~(1 << Utils.TRIGGER_TRAP_LAYER));
-                if(colliders.Length > 0)
-                {
-                    var hitInfo = colliders.First();
-                    //We check if we clicked on an object with a Selectable component
-                    Character s = hitInfo.GetComponentInParent<Character>();
-                    if (s != null)
-                    {
-                        foreach (Character ch in GetSelectables())
-                        {
-                            if (s == ch)
-                            {
-                                //While holding the copyKey, we can add and remove objects from our selection
-                                if (Input.GetKey(copyKey))
-                                {
-                                    //Toggle the selection
-                                    UpdateSelection(s, !s.IsSelectedByPlayer);
-
-                                    s.PlayOnSelectedSound();
-                                }
-                                else
-                                {
-                                    //If the copyKey was not held, we clear our current selection and select only this unit
-                                    ClearSelected();
-                                    UpdateSelection(s, true);
-
-                                    s.PlayOnSelectedSound();
-                                }
-
-                                break;
-                            }
-                        }
-
-                        OnSelectionChange(GetSelected());
-     
-                        //If we clicked on a Selectable, we don't want to enable our SelectionBox
-                        return;
-                    }
-                }
-     
-                if (selectionBox == null)
-                    return;
-
-                //Storing these variables for the selectionBox
-                startScreenPos = Input.mousePosition;
-                isSelecting = true;
-            }
-     
-            //If we never set the selectionBox variable in the inspector, we are simply not able to drag the selectionBox to easily select multiple objects. 'Regular' selection should still work
-            if (selectionBox == null)
-                return;
-     
-            //We finished our selection box when the key is released
             if (Input.GetMouseButtonUp(0))
             {
                 isSelecting = false;
+
+                if (!IsDragNDropSelecting())
+                {
+                    var colliders = Physics2D.OverlapCircleAll(Camera.main.ScreenToWorldPoint(Input.mousePosition), 0.1f, ~(1 << Utils.TRIGGER_TRAP_LAYER));
+                    if (colliders.Length > 0)
+                    {
+                        var hitInfo = colliders.First();
+                        //We check if we clicked on an object with a Selectable component
+                        Entity entity = hitInfo.GetComponentInParent<Entity>();
+                        if (entity != null)
+                        {
+                            bool foundSelectable = false;
+                            if (entity is Character character)
+                            {
+                                foreach (Character ch in GetSelectableCharacters())
+                                {
+                                    if (entity == ch)
+                                    {
+                                        foundSelectable = true;
+                                        //While holding the copyKey, we can add and remove objects from our selection
+                                        if (Input.GetKey(copyKey))
+                                        {
+                                            //Toggle the selection
+                                            UpdateSelection(character, !entity.IsSelectedByPlayer);
+
+                                            entity.PlayOnSelectedSound();
+                                        }
+                                        else
+                                        {
+                                            //If the copyKey was not held, we clear our current selection and select only this unit
+                                            ClearSelected();
+                                            UpdateSelection(character, true);
+
+                                            entity.PlayOnSelectedSound();
+                                        }
+
+                                        break;
+                                    }
+                                }
+                            }
+
+                            if (!foundSelectable)
+                            {
+                                if (GetSelectedCharacters().Any())
+                                {
+                                    ClearSelected();
+                                }
+
+                                if (entity.CanBeSelectedByPlayer())
+                                {
+                                    if (singleSelectedEntity != null)
+                                    {
+                                        UpdateSelection(singleSelectedEntity, false);
+                                        singleSelectedEntity = null;
+                                    }
+
+                                    singleSelectedEntity = entity;
+                                    UpdateSelection(singleSelectedEntity, true);
+
+                                    singleSelectedEntity.PlayOnSelectedSound();
+                                }
+                            }
+                            else
+                            {
+                                if (singleSelectedEntity != null)
+                                {
+                                    UpdateSelection(singleSelectedEntity, false);
+                                    singleSelectedEntity = null;
+                                }
+                            }
+
+                            OnSelectionChange(GetSelectedCharacters());
+
+                            //If we clicked on a Selectable, we don't want to enable our SelectionBox
+                            return;
+                        }
+                    }
+                    else
+                    {
+                        ClearSelected();
+
+                        if (singleSelectedEntity != null)
+                        {
+                            UpdateSelection(singleSelectedEntity, false);
+                            singleSelectedEntity = null;
+                        }
+
+                        OnSelectionChange(GetSelectedCharacters());
+                    }
+                }
+            }
+            else if (Input.GetMouseButtonDown(0)) // prepsat na ButtomUp - ButtomDown bude jen na drag n drop
+            {
+                //Storing these variables for the selectionBox
+                startScreenPos = Input.mousePosition;
+                isSelecting = true;
             }
      
             selectionBox.gameObject.SetActive(isSelecting);
@@ -157,35 +208,47 @@ namespace Assets._ProjectGama.Scripts.Mono
                 rt.position = b.center;
                 rt.sizeDelta = canvas.transform.InverseTransformVector(b.size);
 
-                var selected = new List<Character>();
-
-                Character toPlaySound = null;
-                var selectingCount = 0;
-     
-                //Looping through all the selectables in our world (automatically added/removed through the Selectable OnEnable/OnDisable)
-                foreach (Character selectable in GetSelectables())
+                if (IsDragNDropSelecting())
                 {
-                    //If the screenPosition of the worldobject is within our selection bounds, we can add it to our selection
-                    Vector3 screenPos = Camera.main.WorldToScreenPoint(selectable.transform.position);
-                    screenPos.z = 0;
-                    var isSelected = (b.Contains(screenPos));
-                    UpdateSelection(selectable, isSelected);
+                    var selected = new List<Character>();
 
-                    if (isSelected)
+                    Character toPlaySound = null;
+                    var selectingCount = 0;
+
+                    //Looping through all the selectables in our world (automatically added/removed through the Selectable OnEnable/OnDisable)
+                    foreach (Character selectable in GetSelectableCharacters())
                     {
-                        toPlaySound = selectable;
-                        selectingCount++;
-                        selected.Add(selectable);
+                        //If the screenPosition of the worldobject is within our selection bounds, we can add it to our selection
+                        Vector3 screenPos = Camera.main.WorldToScreenPoint(selectable.transform.position);
+                        screenPos.z = 0;
+                        var isSelected = (b.Contains(screenPos));
+                        UpdateSelection(selectable, isSelected);
+
+                        if (isSelected)
+                        {
+                            toPlaySound = selectable;
+                            selectingCount++;
+                            selected.Add(selectable);
+                        }
                     }
-                }
 
-                if (toPlaySound != null && selectingCount == 1)
-                {
-                    toPlaySound.PlayOnSelectedSound();
-                }
+                    if (selectingCount > 0)
+                    {
+                        if (singleSelectedEntity != null)
+                        {
+                            UpdateSelection(singleSelectedEntity, false);
+                            singleSelectedEntity = null;
+                        }
+                    }
 
-                //TODO jen kdyz se zmeni vyber ?
-                OnSelectionChange(selected);
+                    if (toPlaySound != null && selectingCount == 1)
+                    {
+                        toPlaySound.PlayOnSelectedSound();
+                    }
+
+                    //TODO jen kdyz se zmeni vyber ?
+                    OnSelectionChange(selected);
+                }
             }
             else
             {
@@ -200,7 +263,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (redrawSelected)
                 {
-                    OnSelectionChange(GetSelected());
+                    OnSelectionChange(GetSelectedCharacters());
                     redrawSelected = false;
                 }
             }
@@ -211,7 +274,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         /// </summary>
         /// <param name="s"></param>
         /// <param name="value"></param>
-        public void UpdateSelection(Character s, bool value)
+        public void UpdateSelection(Entity s, bool value)
         {
             if (!s.CanBeSelectedByPlayer()) return;
 
@@ -224,7 +287,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         /// <summary>
         /// returns entities that can be selected
         /// </summary>
-        public IEnumerable GetSelectables()
+        public IEnumerable GetSelectableCharacters()
         {
             if (isSelectingZombies)
             {
@@ -239,7 +302,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         /// <summary>
         /// Returns all Selectable objects with isSelected set to true
         /// </summary>
-        public List<Character> GetSelected()
+        public List<Character> GetSelectedCharacters()
         {
             if (isSelectingZombies)
             {
@@ -250,6 +313,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                 return new List<Character>(GameobjectHolder.Instance.players.Where(x => x.IsSelectedByPlayer));
             }
         }
+
+        public Entity GetSingleSelectedEntity()
+        {
+            return singleSelectedEntity;
+        }
      
         /// <summary>
         /// Clears the full selection
@@ -257,6 +325,12 @@ namespace Assets._ProjectGama.Scripts.Mono
         public void ClearSelected()
         {
             GameobjectHolder.Instance.players.ForEach(x => x.IsSelectedByPlayer = false);
+
+            if (singleSelectedEntity != null)
+            {
+                singleSelectedEntity.IsSelectedByPlayer = false;
+                singleSelectedEntity = null;
+            }
         }
 
         private void BuildActionPanel(Type t, List<CharacterAction> actions)
@@ -274,7 +348,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     MasterAudio.PlaySoundAndForget(Gamesystem.Instance.genericOrderSoundEffect);
 
-                    action.onClick(this.GetSelected(), action.value);
+                    action.onClick(this.GetSelectedCharacters(), action.value);
                     redrawSelected = true;
                 });
 

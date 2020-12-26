@@ -1481,7 +1481,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         {
             foreach (Transform child in this.transform)
             {
-                if (child.gameObject.GetEntity() is Projectile proj)
+                if (child.gameObject.GetProjectile() is Projectile proj)
                 {
                     proj.DeleteMe();
                 }

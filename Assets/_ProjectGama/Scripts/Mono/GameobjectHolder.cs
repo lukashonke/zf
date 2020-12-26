@@ -18,7 +18,6 @@ namespace Assets._ProjectGama.Scripts.Mono
     {
         public static GameobjectHolder Instance;
 
-        // key = prefab instance, value = prefab
         public Dictionary<long, Entity> references = new Dictionary<long, Entity>();
 
         public List<Player> soldiers = new List<Player>();

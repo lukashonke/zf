@@ -74,8 +74,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (selectedEntitiesViaRightClick.Any())
                 {
-                    var selectedCount = Gamesystem.Instance.GameobjectSelector.GetSelected().Count;
-                    if (selectedCount == 0 || (selectedCount == 1 && Gamesystem.Instance.GameobjectSelector.GetSelected()[0] == selectedEntitiesViaRightClick[0]))
+                    var selectedCount = Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters().Count;
+                    if (selectedCount == 0 || (selectedCount == 1 && Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters()[0] == selectedEntitiesViaRightClick[0]))
                     {
                         menuPosition = pos;
 
