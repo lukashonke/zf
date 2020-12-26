@@ -30,7 +30,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6482010053053118006}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.84, y: 1.47, z: 0}
+  m_LocalPosition: {x: -5.8249, y: 1.4003, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 272017876275468804}
@@ -80,7 +80,7 @@ SpriteRenderer:
   m_SortingLayerID: 41196777
   m_SortingLayer: -3
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 671d09cbacff35240afbf06d0027f9bb, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b95f4fa2ce1f25945845e499350c6b1b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.78039217}
   m_FlipX: 0
   m_FlipY: 0
@@ -104,18 +104,18 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: -0.0025744438, y: -0.003544569}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 0.8433735, y: 0.8674699}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.8300915, y: 0.8577471}
   m_EdgeRadius: 0
 --- !u!50 &9177327007943868469
 Rigidbody2D:
@@ -148,12 +148,12 @@ HingeJoint2D:
   m_Enabled: 1
   serializedVersion: 4
   m_EnableCollision: 0
-  m_ConnectedRigidBody: {fileID: 3256759412834524170}
+  m_ConnectedRigidBody: {fileID: 6984038438656585480}
   m_BreakForce: Infinity
   m_BreakTorque: Infinity
-  m_AutoConfigureConnectedAnchor: 1
+  m_AutoConfigureConnectedAnchor: 0
   m_Anchor: {x: 0, y: 0}
-  m_ConnectedAnchor: {x: -0.027745107, y: 0.3011552}
+  m_ConnectedAnchor: {x: 0.13672501, y: 0.011138946}
   m_UseMotor: 1
   m_Motor:
     m_MotorSpeed: 1000
@@ -187,14 +187,137 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   serializationData:
-    SerializedFormat: 0
-    SerializedBytes: 0301110000006d00610072006b0065006400430061007200720069006500640042007900490064002f000000000135000000530079007300740065006d002e004e0075006c006c00610062006c006500600031005b005b00530079007300740065006d002e0049006e007400360034002c0020006d00730063006f0072006c00690062005d005d002c0020006d00730063006f0072006c00690062002e0503010900000064007200610077006e00420079004900640030000000002e0503010e00000072006f0074006100740069006f006e005400610072006700650074002f01000000014a000000530079007300740065006d002e004e0075006c006c00610062006c006500600031005b005b0055006e0069007400790045006e00670069006e0065002e0056006500630074006f00720033002c00200055006e0069007400790045006e00670069006e0065002e0043006f00720065004d006f00640075006c0065005d005d002c0020006d00730063006f0072006c00690062002e05030112000000690064006c00650052006f0074006100740069006f006e005400610072006700650074002f020000000177000000530079007300740065006d002e004e0075006c006c00610062006c006500600031005b005b004100730073006500740073002e005f00500072006f006a00650063007400470061006d0061002e0053006300720069007000740073002e004d006f006e006f002e0045006e007400690074006900650073002e0043006800610072006100630074006500720073002e00490064006c00650052006f0074006100740069006f006e005400610072006700650074002c00200041007300730065006d0062006c0079002d004300530068006100720070005d005d002c0020006d00730063006f0072006c00690062002e052d0102000000410069002d010800000061006e0069006d00610074006f0072002d010e0000006d0065006c0065006500410074007400610063006b00420061007200010110000000410067006700720065007300730069006f006e0050006f0069006e00740073002f03000000018f000000530079007300740065006d002e0043006f006c006c0065006300740069006f006e0073002e00470065006e0065007200690063002e00440069006300740069006f006e00610072007900600032005b005b004100730073006500740073002e005f00500072006f006a00650063007400470061006d0061002e0053006300720069007000740073002e004d006f006e006f002e0045006e007400690074006900650073002e0045006e0074006900740079002c00200041007300730065006d0062006c0079002d004300530068006100720070005d002c005b00530079007300740065006d002e0049006e007400330032002c0020006d00730063006f0072006c00690062005d005d002c0020006d00730063006f0072006c00690062000000000001010800000063006f006d00700061007200650072002f040000000182000000530079007300740065006d002e0043006f006c006c0065006300740069006f006e0073002e00470065006e0065007200690063002e004f0062006a0065006300740045007100750061006c0069007400790043006f006d0070006100720065007200600031005b005b004100730073006500740073002e005f00500072006f006a00650063007400470061006d0061002e0053006300720069007000740073002e004d006f006e006f002e0045006e007400690074006900650073002e0045006e0074006900740079002c00200041007300730065006d0062006c0079002d004300530068006100720070005d005d002c0020006d00730063006f0072006c006900620001000000050600000000000000000705010114000000410067006700720065007300730069006f006e0050006f0069006e007400730053006100760065002f050000000164000000530079007300740065006d002e0043006f006c006c0065006300740069006f006e0073002e00470065006e0065007200690063002e00440069006300740069006f006e00610072007900600032005b005b00530079007300740065006d002e0049006e007400360034002c0020006d00730063006f0072006c00690062005d002c005b00530079007300740065006d002e0049006e007400330032002c0020006d00730063006f0072006c00690062005d005d002c0020006d00730063006f0072006c00690062000200000001010800000063006f006d00700061007200650072002f060000000158000000530079007300740065006d002e0043006f006c006c0065006300740069006f006e0073002e00470065006e0065007200690063002e00470065006e00650072006900630045007100750061006c0069007400790043006f006d0070006100720065007200600031005b005b00530079007300740065006d002e0049006e007400360034002c0020006d00730063006f0072006c00690062005d005d002c0020006d00730063006f0072006c00690062000300000005060000000000000000070503010e0000006c006100730074004800650061007200640053006f0075006e00640030010000002e050101180000006d006f00760065006d0065006e007400530070006500650064004d0075006c007400690070006c0069006500720073002f070000000165000000530079007300740065006d002e0043006f006c006c0065006300740069006f006e0073002e00470065006e0065007200690063002e00440069006300740069006f006e00610072007900600032005b005b00530079007300740065006d002e0049006e007400360034002c0020006d00730063006f0072006c00690062005d002c005b00530079007300740065006d002e00530069006e0067006c0065002c0020006d00730063006f0072006c00690062005d005d002c0020006d00730063006f0072006c00690062000400000009010800000063006f006d00700061007200650072000300000006000000000000000007052d010600000063006f006d006200610074002d0108000000750070006700720061006400650073002d0109000000720065006c006f00610064004200610072002d010600000063006800610069006e007300
+    SerializedFormat: 2
+    SerializedBytes: 
     ReferencedUnityObjects: []
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
-    SerializationNodes: []
+    SerializationNodes:
+    - Name: markedCarriedById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: drawnById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: rotationTarget
+      Entry: 7
+      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: idleRotationTarget
+      Entry: 7
+      Data: System.Nullable`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.IdleRotationTarget,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: Ai
+      Entry: 6
+      Data: 
+    - Name: animator
+      Entry: 6
+      Data: 
+    - Name: meleeAttackBar
+      Entry: 6
+      Data: 
+    - Name: AggressionPoints
+      Entry: 7
+      Data: 0|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
+        Assembly-CSharp],[System.Int32, mscorlib]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 1|System.Collections.Generic.ObjectEqualityComparer`1[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: AggressionPointsSave
+      Entry: 7
+      Data: 2|System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Int32,
+        mscorlib]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 3|System.Collections.Generic.GenericEqualityComparer`1[[System.Int64,
+        mscorlib]], mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: lastHeardSound
+      Entry: 7
+      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: movementSpeedMultipliers
+      Entry: 7
+      Data: 4|System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Single,
+        mscorlib]], mscorlib
+    - Name: comparer
+      Entry: 9
+      Data: 3
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: combat
+      Entry: 6
+      Data: 
+    - Name: upgrades
+      Entry: 6
+      Data: 
+    - Name: reloadBar
+      Entry: 6
+      Data: 
+    - Name: chains
+      Entry: 6
+      Data: 
   parentEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
@@ -222,6 +345,8 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
+  builtByWorker: 0
+  buildDuration: 4
   receiveDamageEffect: {fileID: 0}
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 0}
@@ -306,20 +431,80 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 2463665281477452280}
     m_Modifications:
+    - target: {fileID: 489419117176465430, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_ConnectedAnchor.x
+      value: -0.10205587
+      objectReference: {fileID: 0}
+    - target: {fileID: 489419117176465430, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_ConnectedAnchor.y
+      value: 0.018288951
+      objectReference: {fileID: 0}
+    - target: {fileID: 627925088120480720, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_ConnectedAnchor.y
+      value: 0.008159054
+      objectReference: {fileID: 0}
     - target: {fileID: 1969425970971564511, guid: c0819fe8bcd0d04479cea4e404f202a7,
         type: 3}
       propertyPath: m_Name
       value: Chain
       objectReference: {fileID: 0}
+    - target: {fileID: 2143060942730596019, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_ConnectedAnchor.x
+      value: -0.10347235
+      objectReference: {fileID: 0}
+    - target: {fileID: 2143060942730596019, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_ConnectedAnchor.y
+      value: 0.020719966
+      objectReference: {fileID: 0}
+    - target: {fileID: 2224861434639593825, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_ConnectedAnchor.x
+      value: -0.106173955
+      objectReference: {fileID: 0}
+    - target: {fileID: 2224861434639593825, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_ConnectedAnchor.y
+      value: 0.019883519
+      objectReference: {fileID: 0}
+    - target: {fileID: 3614518125205506593, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_ConnectedAnchor.x
+      value: -0.10238103
+      objectReference: {fileID: 0}
+    - target: {fileID: 3614518125205506593, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_ConnectedAnchor.y
+      value: -0.015875436
+      objectReference: {fileID: 0}
+    - target: {fileID: 4116850010352386597, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_ConnectedAnchor.y
+      value: -0.013478268
+      objectReference: {fileID: 0}
+    - target: {fileID: 6936148135504539689, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_ConnectedAnchor.x
+      value: -0.092198655
+      objectReference: {fileID: 0}
+    - target: {fileID: 6936148135504539689, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_ConnectedAnchor.y
+      value: 0.015658835
+      objectReference: {fileID: 0}
     - target: {fileID: 7757630191067148084, guid: c0819fe8bcd0d04479cea4e404f202a7,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.37340832
+      value: 0.417
       objectReference: {fileID: 0}
     - target: {fileID: 7757630191067148084, guid: c0819fe8bcd0d04479cea4e404f202a7,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.07125306
+      value: 0.032
       objectReference: {fileID: 0}
     - target: {fileID: 7757630191067148084, guid: c0819fe8bcd0d04479cea4e404f202a7,
         type: 3}
@@ -366,6 +551,71 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7857261428907285661, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_ConnectedAnchor.x
+      value: -0.10203557
+      objectReference: {fileID: 0}
+    - target: {fileID: 7857261428907285661, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_ConnectedAnchor.y
+      value: 0.020684645
+      objectReference: {fileID: 0}
+    - target: {fileID: 8297255416693382746, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_ConnectedAnchor.y
+      value: -0.018272988
+      objectReference: {fileID: 0}
+    - target: {fileID: 8521354778179807716, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_ConnectedAnchor.x
+      value: -0.1020764
+      objectReference: {fileID: 0}
+    - target: {fileID: 8521354778179807716, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_ConnectedAnchor.y
+      value: 0.015893266
+      objectReference: {fileID: 0}
+    - target: {fileID: 8529778292079701604, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_ConnectedAnchor.x
+      value: -0.102560155
+      objectReference: {fileID: 0}
+    - target: {fileID: 8627157820727413948, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_ConnectedAnchor.x
+      value: -0.102380954
+      objectReference: {fileID: 0}
+    - target: {fileID: 8627157820727413948, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_ConnectedAnchor.y
+      value: -0.011080716
+      objectReference: {fileID: 0}
+    - target: {fileID: 8722448720195017745, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.4348
+      objectReference: {fileID: 0}
+    - target: {fileID: 8722448720195017745, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.059
+      objectReference: {fileID: 0}
+    - target: {fileID: 8722448720195017745, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.6906
+      objectReference: {fileID: 0}
+    - target: {fileID: 9171312355729252585, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_ConnectedAnchor.x
+      value: -0.10220092
+      objectReference: {fileID: 0}
+    - target: {fileID: 9171312355729252585, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_ConnectedAnchor.y
+      value: -0.0134780845
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c0819fe8bcd0d04479cea4e404f202a7, type: 3}
 --- !u!4 &5351642876158656744 stripped
@@ -374,9 +624,9 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 2444462124861812700}
   m_PrefabAsset: {fileID: 0}
---- !u!50 &3256759412834524170 stripped
+--- !u!50 &6984038438656585480 stripped
 Rigidbody2D:
-  m_CorrespondingSourceObject: {fileID: 927227191167661014, guid: c0819fe8bcd0d04479cea4e404f202a7,
+  m_CorrespondingSourceObject: {fileID: 4683797132363448532, guid: c0819fe8bcd0d04479cea4e404f202a7,
     type: 3}
   m_PrefabInstance: {fileID: 2444462124861812700}
   m_PrefabAsset: {fileID: 0}
