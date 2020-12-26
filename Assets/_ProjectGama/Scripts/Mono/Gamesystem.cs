@@ -106,6 +106,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("Prefabs Structures")]public GameObject largeWoodStorageBox;
         [FoldoutGroup("Prefabs Structures")]public GameObject largeCorpseStorageBox;
         [FoldoutGroup("Prefabs Structures")]public GameObject cctv;
+        [FoldoutGroup("Prefabs Structures")] public GameObject cctvSmall;
         [FoldoutGroup("Prefabs Structures")]public GameObject workshopBench;
         [FoldoutGroup("Prefabs Structures")]public GameObject bed;
         [FoldoutGroup("Prefabs Structures")] public GameObject oven;
@@ -291,7 +292,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 stoneRockPrefab, sulfurRockPrefab,
                 stoneWallPrefab,
 
-                bed, soldierSpawner, oven,
+                bed, soldierSpawner, oven, cctvSmall,
                 fruitBushPrefab,
                 cropField,
                 gunTrap,

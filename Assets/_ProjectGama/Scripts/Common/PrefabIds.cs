@@ -70,6 +70,7 @@
         Oven = 46,
 
         WheatResource = 47,
-        GunTrap = 48
+        GunTrap = 48,
+        CctvSmall = 49
     }
 }

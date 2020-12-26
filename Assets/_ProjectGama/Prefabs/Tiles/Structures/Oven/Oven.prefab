@@ -43,7 +43,6 @@ GameObject:
   - component: {fileID: 4211566127390255730}
   - component: {fileID: 89692885495257803}
   - component: {fileID: 5191257427085350976}
-  - component: {fileID: 3812615174558057002}
   m_Layer: 18
   m_Name: Sprite
   m_TagString: Untagged
@@ -108,7 +107,7 @@ SpriteRenderer:
   m_SortingLayer: -3
   m_SortingOrder: 10000
   m_Sprite: {fileID: 21300000, guid: 43d18d9337bcd3a4f90f2f6270599411, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.9415983, g: 0.9528302, b: 0.48989856, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -202,6 +201,32 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: resources
+      Entry: 7
+      Data: 0|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.GameResource,
+        Assembly-CSharp],[System.Int32, mscorlib]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 1|System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Common.GameResource,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
   parentEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
@@ -232,18 +257,9 @@ MonoBehaviour:
   builtByWorker: 0
   buildDuration: 4
   tile: {fileID: 0}
---- !u!114 &3812615174558057002
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1961525441505700098}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ee158225ee1e59f4791627785501d950, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  craftedResource: 7
+  assignedWorker: {fileID: 0}
+  assignedWorkerId: 0
 --- !u!1 &2222576652859453822
 GameObject:
   m_ObjectHideFlags: 0

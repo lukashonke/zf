@@ -288,6 +288,20 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.Cctv,
+                        label = "Small Eye of Vision",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 20)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.cctvSmall,
+                            snapToTileCenter = false
+                        },
+                        buildOnGround = true,
+                        description = "Enables vision over area.",
+                    },
+                    new BuildMenuItem
+                    {
                         id = PrefabIds.Bed,
                         label = "Bed",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 20)},
@@ -447,6 +461,23 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new ArrowTrap().GetUiBriefDescription(),
                         additionalDescription = new List<string>() { "every shot consumes arrows" },
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.GunTrap,
+                        label = "Gun trap",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50), new ItemCost(GameResource.Stone, 50)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.Instance.gunTrap,
+                            snapToTileCenter = true
+                        },
+                        icon = Gamesystem.Instance.genericIcon,
+                        material = Gamesystem.Instance.trapBlueUiMaterial,
+                        requiredStructures = new List<Type>() { typeof(Wall) },
+                        description = new GunTrap().GetUiBriefDescription(),
+                        additionalDescription = new List<string>() { "every shot consumes stone ammo" },
                     },
                     new BuildMenuItem
                     {
