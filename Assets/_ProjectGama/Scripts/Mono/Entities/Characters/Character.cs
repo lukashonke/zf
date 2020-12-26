@@ -916,6 +916,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             PoolManager.Pools[Pools.Effects].Despawn(blood.transform, Random.Range(30f, 60f));
         }
 
+        public virtual bool CanBeginMeleeAttack(GameObject target)
+        {
+            return combat.CanBeginMeleeAttack(target);
+        }
+
         /// <summary>
         /// begins physical melee attack (starts animation, etc)
         /// </summary>

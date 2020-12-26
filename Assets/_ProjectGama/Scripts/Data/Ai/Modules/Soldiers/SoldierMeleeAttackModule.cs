@@ -39,7 +39,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
             {
                 var dist = Utils.Dist1(player.attackTarget.GetBoundsPosition(player.GetPosition()), player.GetPosition());
 
-                if (dist <= player.meleeDistance)
+                if (dist <= player.meleeDistance && player.CanBeginMeleeAttack(player.attackTarget.gameObject))
                 {
                     if (player.nextMeleeAttackTime < Time.time)
                     {

@@ -81,12 +81,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             character.StartCoroutine(SpearAttackCoroutine());
         }
 
+        public override bool CanBeginMeleeAttack(GameObject target)
+        {
+            return CanAttack((Soldier) character, target);
+        }
+
         private IEnumerator SpearAttackCoroutine()
         {
             var soldier = (Soldier) character;
             var weapon = soldier.weapon;
 
             soldier.SetIsCurrentlyMeleeAttacking();
+            soldier.stopAutoRotation = true;
 
             meleeAttackTime = 0;
             meleeAttackEnd = soldier.meleeAttackDuration;
@@ -109,12 +115,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                 yield return new WaitForFixedUpdate();
             }
 
+            soldier.stopAutoRotation = false;
+
             weapon.transform.localPosition = origPosition;
 
             soldier.ResetMeleeAttack();
         }
 
-        public override void OnNotifiedTriggerEnter2D(NotifyParentAboutCollisions notifyParentAboutCollisions, Collider2D collision)
+        public override void OnNotifiedTriggerStay2D(NotifyParentAboutCollisions notifyParentAboutCollisions, Collider2D collision)
         {
             var soldier = (Soldier) character;
 
@@ -144,6 +152,25 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                     }
                 }
             }
+        }
+
+        private float angleToAttackTarget;
+        private float nextAngleToAttackTargetTime;
+        private float angleToAttackTimeInterval = .05f;
+
+        public bool CanAttack(Soldier soldier, GameObject target)
+        {
+            if (nextAngleToAttackTargetTime < Time.time && soldier.attackTarget != null)
+            {
+                nextAngleToAttackTargetTime = Time.time + angleToAttackTimeInterval;
+                angleToAttackTarget = Math.Abs(Utils.AngleToTarget(soldier.transform.rotation, soldier.GetPosition(), soldier.attackTarget.GetPosition()));
+            }
+
+            //TODO nový panic rezim - bude random strilet
+            var retValue = angleToAttackTarget < 5f;
+
+            Debug.Log("canattack: " + retValue + " angle (" + angleToAttackTarget + ")");
+            return retValue;
         }
 
         public override bool HasMeleeAttack()

@@ -230,7 +230,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (combat.HasMeleeAttack())
             {
-                Ai.Modules.Add(new SoldierMeleeAttackModule(.25f, meleeAttackInterval));
+                Ai.Modules.Add(new SoldierMeleeAttackModule(.05f, meleeAttackInterval));
             }
 
             Ai.Modules.Add(new GuardPositionModule(aiUpdateInterval));

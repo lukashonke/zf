@@ -205,7 +205,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                            soldier.mentalStatus != SoldierMentalStatus.FastRetreat &&
                            angleToAttackTarget < soldier.maxAngleToShoot;
 
-            Debug.Log("canshoot: " + retValue + " angle (" + angleToAttackTarget + ")");
             return retValue;
         }
 

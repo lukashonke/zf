@@ -38,6 +38,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
         }
 
+        public virtual bool CanBeginMeleeAttack(GameObject target)
+        {
+            return true;
+        }
+
         public virtual void MeleeAttackAnimationHit()
         {
 
