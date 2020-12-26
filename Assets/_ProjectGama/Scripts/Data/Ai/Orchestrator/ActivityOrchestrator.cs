@@ -38,6 +38,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
         private MinerOrchestrator minerOrchestrator;
         private CarrierOrchestrator carrierOrchestrator;
         private WorkshopWorkerOrchestrator workshopOrchestrator;
+        private FoodGathererOrchestrator foodGathererOrchestrator;
 
 
         public ActivityOrchestrator()
@@ -46,6 +47,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             this.minerOrchestrator = new MinerOrchestrator();
             this.carrierOrchestrator = new CarrierOrchestrator();
             this.workshopOrchestrator = new WorkshopWorkerOrchestrator();
+            this.foodGathererOrchestrator = new FoodGathererOrchestrator();
 
             foreach (AiJobId jobId in Enum.GetValues(typeof(AiJobId)))
             {
@@ -131,6 +133,31 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                             else
                             {
                                 EnqueueCoroutine(worker, worker, minerOrchestrator.FindClosestBoxToCarryResourcesTo(worker), AiJobId.FindClosestBoxToCarryResourcesTo);
+                                continue;
+                            }
+                        }
+                    }
+                    case WorkerFocus.FoodGatherer:
+                    {
+                        if (worker.GetCarryingResourceAmount(GameResource.Food) > 0)
+                        {
+                            carrierOrchestrator.CarryResourcesToStorage(worker);
+                            continue;
+                        }
+                        else
+                        {
+                            if (foodGathererOrchestrator.HasFarm(worker))
+                            {
+                                if (worker.orchestratorData.nextFarmWorkTime < Time.time)
+                                {
+                                    EnqueueCoroutine(worker, worker, foodGathererOrchestrator.WorkOnFarm(worker), AiJobId.WorkOnFarm);
+                                    continue;
+                                }
+                                continue;
+                            }
+                            else
+                            {
+                                EnqueueCoroutine(worker, worker, foodGathererOrchestrator.FindFood(worker), AiJobId.FindFood);
                                 continue;
                             }
                         }

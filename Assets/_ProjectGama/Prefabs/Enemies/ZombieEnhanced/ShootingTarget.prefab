@@ -315,6 +315,8 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
+  builtByWorker: 0
+  buildDuration: 4
   receiveDamageEffect: {fileID: 8277492051551087822}
   onDieEffect: {fileID: 5267273719304130785}
   receiveCriticalDamageEffect: {fileID: 1934169506257394260}
@@ -332,6 +334,7 @@ MonoBehaviour:
   footstepsGrass: GrassFootstep
   footstepsMud: MudFootsteps
   level: 1
+  onDieIntervalTillDisappears: 300
   attackTarget: {fileID: 0}
   attackTargetId: 0
   attackTargetDistance: 0
@@ -345,7 +348,7 @@ MonoBehaviour:
   moveSpeed: 1
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
-  rotationSpeed: 10
+  rotationSpeed: 800
   currentMovementSpeedMultiplier: 1
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
@@ -463,7 +466,7 @@ Animator:
   m_GameObject: {fileID: 7315946960774672195}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: a38f47b2b857c7c46bbc5cef40a63e58, type: 2}
+  m_Controller: {fileID: 0}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

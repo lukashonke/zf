@@ -69,6 +69,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required] [FoldoutGroup("Icons")]public Sprite resourceWoodIcon;
         [Required] [FoldoutGroup("Icons")]public Sprite resourceFoodIcon;
         [Required] [FoldoutGroup("Icons")]public Sprite resourceDemonEssenceIcon;
+        [Required] [FoldoutGroup("Icons")] public Sprite resourceWheatIcon;
         [Required] [FoldoutGroup("Icons")]public Sprite resourceStoneIcon;
         [Required] [FoldoutGroup("Icons")]public Sprite resourceSulfurIcon;
         [Required] [FoldoutGroup("Icons")]public Sprite resourceArrowsIcon;
@@ -107,6 +108,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("Prefabs Structures")]public GameObject cctv;
         [FoldoutGroup("Prefabs Structures")]public GameObject workshopBench;
         [FoldoutGroup("Prefabs Structures")]public GameObject bed;
+        [FoldoutGroup("Prefabs Structures")] public GameObject oven;
         [FoldoutGroup("Prefabs Structures")]public GameObject soldierSpawner;
         [FoldoutGroup("Prefabs Structures")]public GameObject cropField;
 
@@ -134,11 +136,14 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         [Required] [FoldoutGroup("Prefabs Characters")]public GameObject zombieEnhancedPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")]public GameObject zombiePrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject zombieFatPrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject zombieSkinnyPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject werewolfPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject skeletonPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")]public GameObject shootingTargetPrefab;
 
         [Required] [FoldoutGroup("Prefabs ResourceObjects")]public GameObject woodResource;
+        [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject wheatResource;
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject foodResource;
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject demonEssenceResource;
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject stoneResource;
@@ -162,6 +167,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required] [FoldoutGroup("Prefabs Misc")]public GameObject trapTriggerCollider;
         [Required] [FoldoutGroup("Prefabs Misc")]public GameObject trapTriggersParent;
         [Required] [FoldoutGroup("Prefabs Misc")]public GameObject debugTextInfo;
+        [Required] [FoldoutGroup("Prefabs Misc")] public GameObject markKillIndicator;
+        [Required] [FoldoutGroup("Prefabs Misc")] public GameObject moveToIndicator;
 
 
         [Required] [FoldoutGroup("Prefabs Effects")] public GameObject projectileHitEffect;
@@ -216,6 +223,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("References")]public HoverSelectorManager HoverSelectorManager;
         [FoldoutGroup("References")]public GameobjectHolder GameobjectHolder;
         [FoldoutGroup("References")] public LightingManager2D LightingManager;
+        [FoldoutGroup("References")] public NotificationSystem NotificationSystem;
         //[FoldoutGroup("References")]public MMFeedback MMFeedback;
 
         [FoldoutGroup("References")]public Grid Grid;
@@ -266,6 +274,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             TerrainTilemap = GameObject.Find("Terrain").GetComponent<Tilemap>();
             CustomFloorsTilemap = GameObject.Find("CustomFloors").GetComponent<Tilemap>();
             GridInformation = GameObject.Find("Grid").GetComponent<GridInformation>();
+            NotificationSystem = GameObject.Find("NotificationSystem").GetComponent<NotificationSystem>();
 
             SceneManager.sceneLoaded += SceneManagerOnsceneLoaded;
 
@@ -281,13 +290,13 @@ namespace Assets._ProjectGama.Scripts.Mono
                 stoneRockPrefab, sulfurRockPrefab,
                 stoneWallPrefab,
 
-                bed, soldierSpawner,
+                bed, soldierSpawner, oven,
                 fruitBushPrefab,
                 cropField,
 
                 werewolfPrefab, skeletonPrefab, foodResource, demonEssenceResource,
 
-                stoneResource, stoneBulletResource, sulfurResource
+                stoneResource, stoneBulletResource, sulfurResource, wheatResource
             };
 
             prefabsById = new Dictionary<int, GameObject>();
@@ -316,7 +325,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             Draw.LineGeometry = LineGeometry.Flat2D;
 
-            // when started from editor, there might be some objects that weren't registered before
+            // wheyn started from editor, there might be some objects that weren't registered before
             if (!initialEntitiesRegistered)
             {
                 foreach (var entity in GameobjectHolder.soldiers)
@@ -737,14 +746,36 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
+        private void CheckCollection(Character[] chars, ref int index, int count)
+        {
+            if (index < chars.Length)
+            {
+                int counter = 0;
+                for (int i = index; i < chars.Length; i++)
+                {
+                    index++;
+                    counter++;
+
+                    chars[i].CheckIsNotStuck();
+
+                    if (counter >= count)
+                    {
+                        return;
+                    }
+                }
+            }
+        }
+
         private IEnumerator RunChecks()
         {
-            /*var fixedUpdate = new WaitForFixedUpdate();
+            var fixedUpdate = new WaitForFixedUpdate();
+
             int count = 0;
             while (true)
             {
-                foreach (Player player in GameobjectHolder.Instance.players)
+                foreach (Player player in GameobjectHolder.Instance.players.ToArray())
                 {
+                    if (player == null || !player.isAlive) continue;
                     player.CheckIsNotStuck();
                     count++;
 
@@ -755,8 +786,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
 
-                foreach (Zombie zombie in GameobjectHolder.Instance.zombies)
+                foreach (Zombie zombie in GameobjectHolder.Instance.zombies.ToArray())
                 {
+                    if (zombie == null || !zombie.isAlive) continue;
                     zombie.CheckIsNotStuck();
                     count++;
 
@@ -766,9 +798,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         yield return fixedUpdate;
                     }
                 }
-            }*/
-
-            yield break;
+            }
         }
 
         private void DoCharacterCheck(Character entity)

@@ -5,6 +5,7 @@ using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
+using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
@@ -92,10 +93,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [JsonProperty][HideInInspector] 
         public long carriedById;
 
-        [JsonProperty] [FoldoutGroup("Main")] [PropertyTooltip("Which entity marked this entity as target for carrying. Used as 'reservation' for pick up and carry.")]
+        [JsonProperty] [FoldoutGroup("Main")] [Tooltip("Which entity marked this entity as target for carrying. Used as 'reservation' for pick up and carry.")]
         public long? markedCarriedById = null;
 
-        [JsonProperty] [FoldoutGroup("Main")] [PropertyTooltip("TODO")]
+        [JsonProperty] [FoldoutGroup("Main")] [Tooltip("TODO")]
         public long? drawnById = null;
 
         [FoldoutGroup("Main")][Tooltip("Is this entity visible in fog of war?")]
@@ -464,6 +465,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public virtual Bounds GetPathfindingBounds()
         {
             var xpos = this.GetPosition();
+
             var bounds = new Bounds(xpos, new Vector3(this.transform.localScale.x, this.transform.localScale.y));
 
             return bounds;
@@ -1448,6 +1450,42 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public virtual bool CanWalkOnThisEntity()
         {
             return true;
+        }
+
+        public virtual HarvestType GetHarvestType()
+        {
+            return HarvestType.Unknown;
+        }
+
+        public virtual bool CanBeHarvested()
+        {
+            return false;
+        }
+
+        public virtual List<Entity> OnHarvestBeingHit(Worker worker)
+        {
+            return null;
+        }
+
+        public virtual List<Entity> OnHarvestedPickup(Worker worker)
+        {
+            return null;
+        }
+
+        public virtual float GetHarvestDuration()
+        {
+            return 0;
+        }
+
+        public virtual void DespawnAttachedPooledObjects()
+        {
+            foreach (Transform child in this.transform)
+            {
+                if (child.gameObject.GetEntity() is Projectile proj)
+                {
+                    proj.DeleteMe();
+                }
+            }
         }
 
         /// <summary>

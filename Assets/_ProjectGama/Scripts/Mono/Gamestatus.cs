@@ -52,7 +52,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         private GameObject openedZombieStorageItem;
 
         private float autosellStartTime;
-        private float autosellStartTimeSinceChange = 15f;
+        private float autosellStartTimeSinceChange = 10f;
 
         void OnEnable()
         {
@@ -102,10 +102,6 @@ namespace Assets._ProjectGama.Scripts.Mono
             zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 10;
             zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 9;
             zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.MajorDamage)].corpseSellPrice = 5;
-
-            zombieCorpseMetadata[(ZombieClass.ZombieEnhanced, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 20;
-            zombieCorpseMetadata[(ZombieClass.ZombieEnhanced, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 18;
-            zombieCorpseMetadata[(ZombieClass.ZombieEnhanced, ZombieCorpseDamage.MajorDamage)].corpseSellPrice = 10;
 
             zombieCorpseMetadata[(ZombieClass.Werewolf, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 1000;
             zombieCorpseMetadata[(ZombieClass.Werewolf, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 900;
@@ -498,14 +494,17 @@ namespace Assets._ProjectGama.Scripts.Mono
                     roundsBought = resources[buyWith] / pricePerRound;
                 }
 
-                price = roundsBought * pricePerRound;
-                this.resources[buyWith] -= price;
+                if (roundsBought > 0)
+                {
+                    price = roundsBought * pricePerRound;
+                    this.resources[buyWith] -= price;
 
-                RemoveFromStorageBoxes(price, buyWith);
+                    RemoveFromStorageBoxes(price, buyWith);
 
-                Gamesystem.Instance.GamespaceCanvas.AddResourceInfoMessage(buyWith, -price);
+                    Gamesystem.Instance.GamespaceCanvas.AddResourceInfoMessage(buyWith, -price);
 
-                return toBuy;
+                    return toBuy;
+                }
             }
 
             price = 0;
@@ -675,18 +674,28 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             Enum.TryParse(resource, out GameResource val);
 
-            BuyResourceForMoney(resourceMetadata[val].tradeSettings.boughtAmountFirstButton, val);
-
-            MasterAudio.PlaySoundAndForget(Gamesystem.Instance.onBuyResourceSoundEffect);
+            if(BuyResourceForMoney(resourceMetadata[val].tradeSettings.boughtAmountFirstButton, val))
+            {
+                MasterAudio.PlaySoundAndForget(Gamesystem.Instance.onBuyResourceSoundEffect);
+            }
+            else
+            {
+                MasterAudio.PlaySoundAndForget(Gamesystem.Instance.cannotBuildHereSoundEffect);
+            }
         }
 
         public void Buy100ResourceForMoney(string resource)
         {
             Enum.TryParse(resource, out GameResource val);
 
-            BuyResourceForMoney(resourceMetadata[val].tradeSettings.boughtAmountSecondButton, val);
-
-            MasterAudio.PlaySoundAndForget(Gamesystem.Instance.onBuyResourceSoundEffect);
+            if (BuyResourceForMoney(resourceMetadata[val].tradeSettings.boughtAmountSecondButton, val))
+            {
+                MasterAudio.PlaySoundAndForget(Gamesystem.Instance.onBuyResourceSoundEffect);
+            }
+            else
+            {
+                MasterAudio.PlaySoundAndForget(Gamesystem.Instance.cannotBuildHereSoundEffect);
+            }
         }
 
         public void OnPistolAmmoAutobuy(bool b) => OnAutobuy(b, GameResource.StoneBullet);
@@ -700,35 +709,37 @@ namespace Assets._ProjectGama.Scripts.Mono
             MasterAudio.PlaySoundAndForget(Gamesystem.Instance.uiClickSoundEffect);
         }
 
-        private void BuyResourceForMoney(int ammount, GameResource resource)
+        private bool BuyResourceForMoney(int amount, GameResource resource)
         {
             if (!GameobjectHolder.Instance.storages.Any(r => r.ResourcesStoredCountToGlobalResources()))
             {
                 Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("You have no storage room", false);
-                return;
+                return false;
             }
 
-            // first add to storage boxes if capacity allows
-            var notAdded = AddResourceToStorage(ammount, resource);
-            ammount -= notAdded;
-
-            if (ammount == 0)
+            var price = amount * GetBuyForMoneyRatio(resource.ToString());
+            if (HasResource(price, GameResource.Money))
             {
-                Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enought money", false);
+                // first add to storage boxes if capacity allows
+                var notAdded = AddResourceToStorage(amount, resource);
+
+                if (notAdded > 0)
+                {
+                    Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enough storage capacity.", false);
+                    return false;
+                }
+
+                Pay(price, false, GameResource.Money);
+
+                AddResource(amount, resource, true);
+
+                return true;
             }
             else
             {
-                var price = ammount * GetBuyForMoneyRatio(resource.ToString());
-                if (HasResource(price, GameResource.Money))
-                {
-                    Pay(price, false, GameResource.Money);
+                Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enough money.", false);
 
-                    AddResource(ammount, resource, true);
-                }
-                else
-                {
-                    Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enought storage capacity.", false);
-                }
+                return false;
             }
         }
 

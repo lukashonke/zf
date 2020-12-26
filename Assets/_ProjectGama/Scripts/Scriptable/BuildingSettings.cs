@@ -304,6 +304,22 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.Oven,
+                        label = "Oven",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 20)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.oven,
+                            snapToTileCenter = true
+                        },
+                        requiredRooms = new List<RoomType> {RoomType.Farm },
+                        buildOnGround = true,
+                        description = "Required to bake bread from whey.",
+                        additionalDescription = new List<string>() { "must be built in Farm room" },
+                    },
+                    new BuildMenuItem
+                    {
                         id = PrefabIds.SoldierSpawner,
                         label = "Soldier Portal",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 30)},
@@ -630,10 +646,12 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.Instance.zombiePrefab,
                             onSpawnAction = go =>
                             {
+                                List<GameObject> zombies = new List<GameObject>() { Gamesystem.Instance.zombiePrefab, Gamesystem.Instance.zombieFatPrefab, Gamesystem.Instance.zombieSkinnyPrefab };
+
                                 for (int i = 0; i < 10; i++)
                                 {
                                     var pos = Utils.GenerateRandomPositionAround(go.transform.position, 1f, 0.1f);
-                                    Gamesystem.CreateObject(Gamesystem.Instance.zombiePrefab, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
+                                    Gamesystem.CreateObject(zombies[Random.Range(0, zombies.Count)], pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
                                 }
                             }
                         },

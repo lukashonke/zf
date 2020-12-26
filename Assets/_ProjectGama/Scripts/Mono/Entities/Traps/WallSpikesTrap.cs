@@ -12,9 +12,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 {
     public class WallSpikesTrap : StationaryTrap
     {
-        [SoundGroup] [FoldoutGroup("Sounds")] [PropertyTooltip("TODO")] public string spikedSound;
-        [SoundGroup] [FoldoutGroup("Sounds")] [PropertyTooltip("TODO")] public string dealDamageSound;
-        [SoundGroup] [FoldoutGroup("Sounds")] [PropertyTooltip("TODO")] public string onVelocityDamageSound;
+        [SoundGroup] [FoldoutGroup("Sounds")] [Tooltip("TODO")] public string spikedSound;
+        [SoundGroup] [FoldoutGroup("Sounds")] [Tooltip("TODO")] public string dealDamageSound;
+        [SoundGroup] [FoldoutGroup("Sounds")] [Tooltip("TODO")] public string onVelocityDamageSound;
 
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Minimum damage this trap deals to entities that touched this trap.")]
         public int minDamageDealt = 1;

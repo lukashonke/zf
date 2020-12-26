@@ -52,6 +52,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules
 
         }
 
+        public virtual void OnAttackTargetDied(Character character, Entity attackTarget)
+        {
+
+        }
+
         /// <summary>
         /// called when character kills an entity
         /// </summary>

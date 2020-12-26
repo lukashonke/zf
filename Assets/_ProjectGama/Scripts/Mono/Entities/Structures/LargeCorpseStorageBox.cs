@@ -19,10 +19,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         [JsonProperty][FoldoutGroup("Storage")]
         public Dictionary<(ZombieClass, ZombieCorpseDamage), int> storedZombies = new Dictionary<(ZombieClass, ZombieCorpseDamage), int>();
 
-        [FoldoutGroup("Storage")]
-        public Dictionary<(ZombieClass, ZombieCorpseDamage), List<Zombie>> storedZombieGos = new Dictionary<(ZombieClass, ZombieCorpseDamage), List<Zombie>>();
-        //TODO save / restore
-
         public LargeCorpseStorageBox()
         {
             width = 2;
@@ -32,7 +28,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 foreach (ZombieCorpseDamage zombieCorpseDamage in Enum.GetValues(typeof(ZombieCorpseDamage)))
                 {
                     storedZombies.Add((zombieType, zombieCorpseDamage), 0);
-                    storedZombieGos.Add((zombieType, zombieCorpseDamage), new List<Zombie>());
                 }
             }
         }
@@ -50,9 +45,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 storedZombies[(zombie.zombieClass, ZombieCorpseDamage.Undamaged)]++;
 
-                storedZombieGos[(zombie.zombieClass, ZombieCorpseDamage.Undamaged)].Add(zombie);
-
                 Gamesystem.Instance.Status.AddZombieCorpse(zombie.zombieClass, ZombieCorpseDamage.Undamaged, 1);
+                zombie.DeleteMe();
             }
 
             RecalcTakenCapacity();
@@ -69,14 +63,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 storedZombies[(zombieClass, corpse)] -= count;
 
-                var list = storedZombieGos[(zombieClass, corpse)];
-
-                foreach (var zombie in list.Take(count))
-                {
-                    list.Remove(zombie);
-                    zombie.DeleteZombieAsSold();
-                }
-
                 RecalcTakenCapacity();
                 UpdatePermanentTextInfo();
                 return count;
@@ -85,14 +71,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 var toRemove = countStored;
                 storedZombies[(zombieClass, corpse)] = 0;
-
-                var list = storedZombieGos[(zombieClass, corpse)];
-
-                foreach (var zombie in list.Take(toRemove).ToList())
-                {
-                    list.Remove(zombie);
-                    zombie.DeleteZombieAsSold();
-                }
 
                 RecalcTakenCapacity();
                 UpdatePermanentTextInfo();

@@ -115,6 +115,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                             case GameResource.StoneBullet:
                                 item = Object.Instantiate(Gamesystem.Instance.stoneBulletResource, bench.GetPosition(), Utils.RandomRotation()).GetEntity();
                                 break;
+                            case GameResource.Food:
+                                item = Object.Instantiate(Gamesystem.Instance.foodResource, bench.GetPosition(), Utils.RandomRotation()).GetEntity();
+                                break;
                             default:
                                 throw new ArgumentOutOfRangeException();
                         }

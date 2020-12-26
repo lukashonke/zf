@@ -12,7 +12,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 {
     public class MudTrap : StationaryTrap
     {
-        [JsonProperty][FoldoutGroup("Trap")][PropertyTooltip("How much are entities slowed down when walking over this trap. 0.25 represents slow down by 25%.")]
+        [JsonProperty][FoldoutGroup("Trap")][Tooltip("How much are entities slowed down when walking over this trap. 0.25 represents slow down by 25%.")]
         public float slowDownMul = 0.25f;
 
         [FoldoutGroup("Trap")][Tooltip("List of entities affected by this trap.")]

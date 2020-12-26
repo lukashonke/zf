@@ -24,6 +24,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
 
         public Dictionary<int, Sprite> cropFieldSpritesByGrowStage = new Dictionary<int, Sprite>();
 
+        public Dictionary<FruitBushType, Sprite> fruitBushSprite = new Dictionary<FruitBushType, Sprite>();
+
         [Button("Recalculate shadows")]
         public void UpdateShadows()
         {
@@ -36,6 +38,12 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 }
             }
         }
+    }
+
+    public enum FruitBushType
+    {
+        Default,
+        Harvested
     }
 
     public enum ShadowType

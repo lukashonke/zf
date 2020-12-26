@@ -14,6 +14,8 @@ namespace Assets._ProjectGama.Scripts.Common
         FindAndChopTree,
         FindClosestBoxToCarryResourcesTo,
         FindRock,
+        FindFood,
+        WorkOnFarm,
         FindDeadZombiesToCarry,
         FindResourcesToCarry,
         WorkerWorkshopCoroutine

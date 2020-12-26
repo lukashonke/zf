@@ -14,10 +14,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [FoldoutGroup("References")][HideInInspector]
         public StatusbarData reloadBar;
 
-        [SoundGroup] [FoldoutGroup("Sounds")] [PropertyTooltip("TODO")]
+        [SoundGroup] [FoldoutGroup("Sounds")] [Tooltip("TODO")]
         public string reloadStartSound;
 
-        [SoundGroup] [FoldoutGroup("Sounds")] [PropertyTooltip("TODO")]
+        [SoundGroup] [FoldoutGroup("Sounds")] [Tooltip("TODO")]
         public string reloadEndSound;
 
         public override void Update()

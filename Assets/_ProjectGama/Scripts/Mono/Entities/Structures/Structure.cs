@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
@@ -131,24 +132,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
         }
 
-        public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
-        {
-            var update = new GraphUpdateObject(GetPathfindingBounds());
-
-            if (!destroying)
-            {
-                update.modifyTag = true;
-                update.setTag = 2;
-            }
-            else
-            {
-                update.modifyTag = true;
-                update.setTag = 0;
-            }
-
-            AstarPath.active.UpdateGraphs(update, Single.MinValue);
-        }
-
         /// <summary>
         /// return list of tiles this structure is positioned on
         /// </summary>
@@ -200,6 +183,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             var bounds = GetPathfindingBounds();
 
             base.DeleteMe();
+
+            DespawnAttachedPooledObjects();
 
             if (tile != null && CanRegisterObject())
             {
@@ -540,6 +525,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public void DebugTile()
         {
             drawingDebugInfo = !drawingDebugInfo;
+        }
+
+        public Room GetRoom()
+        {
+            var tilePosition = Gamesystem.Instance.StructuresTilemap.WorldToCell(GetPosition());
+
+            return Gamesystem.Instance.GridInformation.GetPositionProperty(tilePosition, "Room", (Object)null) as Room;
         }
     }
 }

@@ -108,7 +108,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.5, y: 0.5}
   m_EdgeRadius: 0
 --- !u!114 &3542728721519333878
 MonoBehaviour:
@@ -199,4 +199,11 @@ MonoBehaviour:
   buildDuration: 2
   tile: {fileID: 0}
   growStage: 0
+  wheyAmount: 1
   maxGrowStage: 3
+  durationSeed: 3
+  durationGrowToStage2: 60
+  durationGrowToStage3: 60
+  durationHarvest: 3
+  assignedWorker: {fileID: 0}
+  assignedWorkerId: 0

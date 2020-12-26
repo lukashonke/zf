@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
+using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
@@ -30,6 +31,7 @@ namespace Assets._ProjectGama.Scripts.Util
         // '1 << 2 | 1 << 3' means 'select layers 2 or 3'
 
         public const int wallLayerTag = 1 << 2;
+        public const int doorLayerTag = 1 << 1;
         public const int groundLayerTags = 1 << 0 | 1 << 1;
 
         public const int UNWALKABLE_LAYER = 8;
@@ -321,12 +323,15 @@ namespace Assets._ProjectGama.Scripts.Util
             return CanStepOn(tilePos);
         }
 
-        public static bool CanStepOn(Vector3Int tilePos)
+        public static bool CanStepOn(Vector3Int tilePos, bool ignoreConstructionEntities=false)
         {
-            var cEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, tilePos);
-            if (cEntity != null && !cEntity.CanWalkOnThisEntity())
+            if (!ignoreConstructionEntities)
             {
-                return false;
+                var cEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, tilePos);
+                if (cEntity != null && !cEntity.CanWalkOnThisEntity())
+                {
+                    return false;
+                }
             }
 
             var structure = TilemapUtils.GetStructureAtTile(Gamesystem.Instance.GridInformation, tilePos);
@@ -649,7 +654,7 @@ namespace Assets._ProjectGama.Scripts.Util
             return newPlaceholder;
         }
 
-        public static GameObject CreateConstructionItem(GameObject prefab, Quaternion placeholderRotation, Vector3 pos)
+        public static GameObject CreateConstructionItem(GameObject prefab, Quaternion placeholderRotation, Vector3 pos, ItemCost[] priceItems)
         {
             var entity = prefab.GetComponentInChildren<Entity>();
 
@@ -673,6 +678,7 @@ namespace Assets._ProjectGama.Scripts.Util
 
             var construction = newPlaceholder.AddComponent<ConstructionEntity>();
             construction.prefab = prefab;
+            construction.priceItems = priceItems;
 
 
             if (entity != null)
@@ -752,6 +758,8 @@ namespace Assets._ProjectGama.Scripts.Util
                     return Gamesystem.Instance.resourceFoodIcon;
                 case GameResource.DemonEssence:
                     return Gamesystem.Instance.resourceDemonEssenceIcon;
+                case GameResource.Wheat:
+                    return Gamesystem.Instance.resourceWheatIcon;
                 case GameResource.Arrow:
                     return Gamesystem.Instance.resourceArrowsIcon;
                 case GameResource.StoneBullet:
@@ -801,6 +809,8 @@ namespace Assets._ProjectGama.Scripts.Util
                     return Gamesystem.Instance.foodResource;
                 case GameResource.DemonEssence:
                     return Gamesystem.Instance.demonEssenceResource;
+                case GameResource.Wheat:
+                    return Gamesystem.Instance.wheatResource;
                 case GameResource.Arrow:
                     return Gamesystem.Instance.arrowResource;
                 case GameResource.StoneBullet:
@@ -829,6 +839,8 @@ namespace Assets._ProjectGama.Scripts.Util
                     return "Food";
                 case GameResource.DemonEssence:
                     return "Demon Essence";
+                case GameResource.Wheat:
+                    return "Wheat";
                 case GameResource.Arrow:
                     return "Arrows";
                 case GameResource.StoneBullet:

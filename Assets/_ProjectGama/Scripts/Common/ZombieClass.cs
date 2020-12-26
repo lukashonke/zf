@@ -3,7 +3,6 @@
     public enum ZombieClass
     {
         Zombie,
-        ZombieEnhanced,
         Werewolf,
         Skeleton
     }

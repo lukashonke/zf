@@ -123,8 +123,8 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
-  builtByWorker: 0
-  buildDuration: 4
+  builtByWorker: 1
+  buildDuration: 3
   tile: {fileID: 11400000, guid: e20c6ffb3a2505b4495b8d6d3e34ca02, type: 2}
 --- !u!212 &6713588047526161907
 SpriteRenderer:
@@ -232,13 +232,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 1
-  uniqueID: 5388062638691806872
+  uniqueID: 8644736125587545815
   points: []
   convex: 1
   minBoundsHeight: 1
   penaltyDelta: 0
   modifyWalkability: 0
-  setWalkability: 0
+  setWalkability: 1
   applyOnStart: 1
   applyOnScan: 1
   updatePhysics: 0

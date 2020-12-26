@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
@@ -40,6 +41,9 @@ namespace Assets._ProjectGama.Scripts.Mono
         public bool canWalkOnThisEntity;
 
         private Vector3Int[] tilePositions;
+        public ItemCost[] priceItems;
+
+        //TODO refund cost when aborted
 
         public void Awake()
         {
@@ -223,7 +227,17 @@ namespace Assets._ProjectGama.Scripts.Mono
                 healthbar.DeleteMe();
             }
 
+            foreach (ItemCost cost in priceItems)
+            {
+                Gamesystem.Instance.Status.AddResource(cost.ammount, cost.resource, true, true);
+            }
+
             Destroy(this.gameObject);
+        }
+
+        public void Refund()
+        {
+
         }
 
         public void OnDisable()

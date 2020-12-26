@@ -74,7 +74,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 96351001
-  m_SortingLayer: -4
+  m_SortingLayer: -7
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 9210568527506fd4fbd63dbf4d210883, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -198,6 +198,9 @@ MonoBehaviour:
     - Name: animator
       Entry: 6
       Data: 
+    - Name: meleeAttackBar
+      Entry: 6
+      Data: 
     - Name: AggressionPoints
       Entry: 7
       Data: 0|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
@@ -313,6 +316,8 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
+  builtByWorker: 1
+  buildDuration: 3
   receiveDamageEffect: {fileID: 0}
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 0}
@@ -354,11 +359,13 @@ MonoBehaviour:
   meleeDamage: 1
   meleeDamageRandomAdd: 1
   meleeAttackDuration: 0.5
+  meleeAttackHitDuration: 0.4
   attackingDisabled: 0
+  projectileDamageReduction: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
-  blockedPathLinkedWithEntityId: 0
+  linkedPathBlockId: 0
   stopAutoRotation: 0
   isRooted: 0
   rootedBy: {fileID: 0}
@@ -369,6 +376,8 @@ MonoBehaviour:
   attachedToTrap: {fileID: 0}
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1
+  enableAnimator: 1
+  meleeAttackSchedulesEnd: 0
   baitSendInterval: 5
   baitSendIntervalRandom: 1
   aggroGenerated: 10
@@ -460,7 +469,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 540008877
-  m_SortingLayer: -5
+  m_SortingLayer: -8
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 0f76dfdaf2a55fd4c8c1fec1a2f69b5f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.4117647}

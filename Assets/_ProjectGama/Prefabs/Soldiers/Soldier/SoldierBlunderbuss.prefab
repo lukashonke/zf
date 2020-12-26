@@ -462,6 +462,7 @@ MonoBehaviour:
   footstepsGrass: GrassFootstep
   footstepsMud: MudFootsteps
   level: 1
+  onDieIntervalTillDisappears: 300
   attackTarget: {fileID: 0}
   attackTargetId: 0
   attackTargetDistance: 0
@@ -508,13 +509,14 @@ MonoBehaviour:
   onSelectedSound: 
   onOrderSound: GenericOrder
   mentalStatus: 0
-  panicChancePerSingleZombie: 10
+  panicChancePerSingleZombie: 0
   fastRetreatChance: 100
   retreatDistance: 3
   fastRetreatDistance: 1.5
   panicDuration: 10
   fastRetreatDuration: 3
   interractionDistance: 0.5
+  isAllowingRetreat: 1
   meleeAttackInterval: 5
   dailyWage: 200
   foodConsumed: 1
@@ -548,7 +550,7 @@ MonoBehaviour:
   meleeCriticalHitChance: 750
   meleeCriticalDamageMultiplier: 5
   rangedCriticalDamageMultiplier: 5
-  aimingMovementSpeedPenalty: 0.8
+  aimingMovementSpeedPenalty: 1
   soldierGuardingFocus: 0
   hasGuardTarget: 0
   guardTarget: {x: 0, y: 0, z: 0}
@@ -563,6 +565,9 @@ MonoBehaviour:
   maxShootDistance: 10
   maxAngleToShoot: 8
   isHoldingFire: 0
+  projectilePierceCount: 2
+  projectilePierceChance: 750
+  pierceChanceDecreaseWhenPenetrated: 0
   currentWeapon: 4
   shootEmitNoiseIntensity: 150
   aimingDurationCurve:
@@ -594,18 +599,18 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0.102264404
-      value: 0.08085449
-      inSlope: 0.19946374
-      outSlope: 0.19946374
+      value: 0
+      inSlope: 0
+      outSlope: 0
       tangentMode: 34
       weightedMode: 0
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 1.0004001
-      value: 0.26
-      inSlope: 0.19946374
-      outSlope: 0.19946374
+      value: 0
+      inSlope: 0
+      outSlope: 0
       tangentMode: 34
       weightedMode: 0
       inWeight: 0.33333334

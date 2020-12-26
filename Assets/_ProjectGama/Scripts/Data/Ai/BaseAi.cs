@@ -177,6 +177,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
 
         }
 
+        public virtual void OnAttackTargetDied(Entity attackTarget)
+        {
+            foreach (AiModule module in Modules)
+            {
+                module.OnAttackTargetDied(owner, attackTarget);
+            }
+        }
+
         /// <summary>
         /// add entity target as zombie rampage target
         /// </summary>

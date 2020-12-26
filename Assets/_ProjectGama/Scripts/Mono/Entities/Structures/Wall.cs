@@ -1,4 +1,7 @@
-﻿using Newtonsoft.Json;
+﻿using System;
+using Newtonsoft.Json;
+using Pathfinding;
+using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 {
@@ -8,6 +11,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public override bool CanWalkOnThisEntity()
         {
             return false;
+        }
+
+        public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
+        {
+            var update = new GraphUpdateObject(GetPathfindingBounds());
+
+            if (!destroying)
+            {
+                update.modifyTag = true;
+                update.setTag = 2;
+            }
+            else
+            {
+                update.modifyTag = true;
+                update.setTag = 0;
+            }
+
+            AstarPath.active.UpdateGraphs(update, Single.MinValue);
         }
     }
 }

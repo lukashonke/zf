@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
@@ -104,6 +105,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         /// (eg. bullet is destroyed immediatelly, arrow stays there for some time)
         /// </summary>
         public bool destroyOnContact = false;
+
+        public float lifetimeUntilDespawned = 5f;
 
         /// <summary>
         /// list of entities that are ignored in collision.
@@ -212,6 +215,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         {
             if (!despawned)
             {
+                this.transform.parent = null;
                 PoolManager.Pools[Pools.Projectiles].Despawn(this.transform);
             }
         }
@@ -306,6 +310,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
                             hitEntity.PlayOnProjectileHitSound(this.projectileType);
 
                             this.RemovePhysics();
+                            StartCoroutine(DespawnAfterSomeTime(lifetimeUntilDespawned));
                         }
                     }
 
@@ -386,8 +391,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
                     else
                     {
                         this.RemovePhysics();
+                        StartCoroutine(DespawnAfterSomeTime(lifetimeUntilDespawned));
                     }
                 }
+            }
+        }
+
+        private IEnumerator DespawnAfterSomeTime(float time)
+        {
+            yield return new WaitForSeconds(time);
+
+            if (gameObject.activeInHierarchy)
+            {
+                // object was activated while waiting here
+                yield break;
+            }
+            else
+            {
+                DeleteMe();
             }
         }
 

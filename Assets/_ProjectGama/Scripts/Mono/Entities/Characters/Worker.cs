@@ -1,4 +1,5 @@
 ﻿using System;
+using System.CodeDom;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -139,61 +140,65 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [SoundGroup] [FoldoutGroup("Sounds")] public string onCraftStartSound;
         [SoundGroup] [FoldoutGroup("Sounds")] public string onCraftFinishSound;
 
-        [JsonProperty][FoldoutGroup("AI")][PropertyTooltip("How often are AI modules updated. Lower value means more responsive AI.")]
+        [JsonProperty][FoldoutGroup("AI")][Tooltip("How often are AI modules updated. Lower value means more responsive AI.")]
         public float aiUpdateInterval = 0.5f;
 
-        [JsonProperty][FoldoutGroup("AI")][PropertyTooltip("Max distance in which other entities can be seen.")]
+        [JsonProperty][FoldoutGroup("AI")][Tooltip("Max distance in which other entities can be seen.")]
         public float visibilityRange = 15f;
-        [JsonProperty][FoldoutGroup("AI")][PropertyTooltip("All historically hated entities are continously 'forgotten' by decreasing their hatred value. This interval specifies how often is hatred reduced. Lower value means if forgets hated objects more quickly.")]
+        [JsonProperty][FoldoutGroup("AI")][Tooltip("All historically hated entities are continously 'forgotten' by decreasing their hatred value. This interval specifies how often is hatred reduced. Lower value means if forgets hated objects more quickly.")]
         public float aggressionReduceInterval = 2f;
 
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][PropertyTooltip("Critical hit chance when attacking. Max is 1000.")]
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("Critical hit chance when attacking. Max is 1000.")]
         public int criticalHitChance = 500;
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][PropertyTooltip("If critical hit, damage is multiplied by this value.")]
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("If critical hit, damage is multiplied by this value.")]
         public float criticalDamageMultiplier = 10;
 
-        [JsonProperty][FoldoutGroup("Worker")][PropertyTooltip("Max distance in which this worker can still closely work. Eg. reload a trap.")] 
+        [JsonProperty][FoldoutGroup("Worker")][Tooltip("Max distance in which this worker can still closely work. Eg. reload a trap.")] 
         public float workDistance = 0.75f;
-        [JsonProperty][FoldoutGroup("Worker")][PropertyTooltip("Duration it takes to reload a trap is multiplied by this number. 1 means no change.")]
+        [JsonProperty][FoldoutGroup("Worker")][Tooltip("Duration it takes to reload a trap is multiplied by this number. 1 means no change.")]
         public float reloadTrapSpeedMul = 1f;
 
-        [JsonProperty][FoldoutGroup("Worker")][PropertyTooltip("Current focus (role) of the worker. Defines what kind of automatic work this worker is doing. Eg. woodcutting, transporting resources, reloading traps, etc.")]
+        [JsonProperty][FoldoutGroup("Worker")][Tooltip("Current focus (role) of the worker. Defines what kind of automatic work this worker is doing. Eg. woodcutting, transporting resources, reloading traps, etc.")]
         public WorkerFocus focus = WorkerFocus.None;
-        [JsonProperty][FoldoutGroup("Worker")][PropertyTooltip("Max number of items that can be carried by this worker.")]
+        [JsonProperty][FoldoutGroup("Worker")][Tooltip("Max number of items that can be carried by this worker.")]
         public int maximumCarry = 3;
 
-        [JsonProperty][FoldoutGroup("Worker")][PropertyTooltip("How much is worker slowed down if it carries anything.")]
+        [JsonProperty][FoldoutGroup("Worker")][Tooltip("How much is worker slowed down if it carries anything.")]
         public float carrySlowDown = 0.85f;
 
-        [JsonProperty][FoldoutGroup("Worker")][PropertyTooltip("How often is it hitting harvested resource (eg. hitting tree with axe).")]
+        [JsonProperty][FoldoutGroup("Worker")][Tooltip("How often is it hitting harvested resource (eg. hitting tree with axe).")]
         public float harvestHitInterval = 1f;
 
-        [JsonProperty][FoldoutGroup("Worker")][PropertyTooltip("Policy for woodcutters.")]
+        [JsonProperty] [FoldoutGroup("Worker")] [Tooltip("How far can be to harvest resource.")]
+        public float harvestDistance = 0.5f;
+
+        [JsonProperty][FoldoutGroup("Worker")][Tooltip("Policy for woodcutters.")]
         public WoodcuttingPolicy woodcuttingPolicy = WoodcuttingPolicy.CarryToClosestStorageBox;
-        [JsonProperty][FoldoutGroup("Worker")][PropertyTooltip("Policy for resource / zombie carriers.")]
+        [JsonProperty][FoldoutGroup("Worker")][Tooltip("Policy for resource / zombie carriers.")]
         public CarrierPolicy carrierPolicy = CarrierPolicy.CarryAll;
-        [JsonProperty] [FoldoutGroup("Worker")] [PropertyTooltip("Policy for workshop workers.")]
+        [JsonProperty] [FoldoutGroup("Worker")] [Tooltip("Policy for workshop workers.")]
         public WorkshopWorkerPolicy workshopWorkerPolicy = WorkshopWorkerPolicy.CraftArrow;
-        [JsonProperty] [FoldoutGroup("Worker")] [PropertyTooltip("Policy for miners.")]
+        [JsonProperty] [FoldoutGroup("Worker")] [Tooltip("Policy for miners.")]
         public MinerPolicy minerPolicy = MinerPolicy.MineAll;
 
-        [JsonProperty][FoldoutGroup("Worker")][PropertyTooltip("Additional data used for AI Activity Orchestrator.")]
+        [JsonProperty][FoldoutGroup("Worker")][Tooltip("Additional data used for AI Activity Orchestrator.")]
         public OrchestratorData orchestratorData = new OrchestratorData();
 
-        [FoldoutGroup("Worker")][PropertyTooltip("List of entities this worker is carrying.")]
+        [FoldoutGroup("Worker")][Tooltip("List of entities this worker is carrying.")]
         public List<Entity> carrying = new List<Entity>();
         [JsonProperty][HideInInspector] private List<long> carryingIds;
 
-        [FoldoutGroup("Worker")][PropertyTooltip("Reference to worker's cart to store items in.")]
-        public GameObject cart;
-
-        [FoldoutGroup("Worker")][PropertyTooltip("Targeted resource to be harvested by this worker.")]
+        [FoldoutGroup("Worker")][Tooltip("Targeted resource to be harvested by this worker.")]
         public Entity harvestTarget; // TODO add restore/save
 
-        [FoldoutGroup("Worker")] [PropertyTooltip("Maximum distance in which worker can build.")]
+        [FoldoutGroup("Worker")] [Tooltip("Maximum distance in which worker can build.")]
         public float maxBuildDistance = 2f;
 
+        public Oven assignedOven;
+        public long assignedOvenId; // TODO use
+
         public WorkshopBench workshopBench; // TODO save / restore
+        public long workshopBenchId; // TODO use
 
         public GameObject carryingInfoTemplate;
         public List<CarryingInfo> carryingInfo = new List<CarryingInfo>();
@@ -247,7 +252,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 Ai.Modules.Add(new SoldierMeleeAttackModule( aiUpdateInterval,  meleeAttackInterval));
             }
 
-            Ai.Modules.Add(new HarvestResourceModule(aiUpdateInterval));
             Ai.Modules.Add(new PlayerRequirementModule(5f));
             Ai.Modules.Add(new HealthRegenerationModule(regenerateHpInterval));
             //Ai.Modules.Add(new FindWorkModule( aiUpdateInterval));
@@ -295,7 +299,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     foreach (var entity in drop)
                     {
-                        if (this.carrying.Count < maximumCarry)
+                        if (CanStillCarry())
                         {
                             Carry(entity);
                         }
@@ -415,14 +419,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             if (target != null)
             {
-                if (this.cart != null)
-                {
-                    if (!cart.activeSelf)
-                    {
-                        cart.SetActive(true);
-                    }
-                }
-
                 if (target == mainDrawNearTarget)
                 {
                     mainDrawNearTarget = null;
@@ -454,6 +450,40 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             return count;
+        }
+
+        public virtual bool CarryingAnythingExceptResourceOfType(params GameResource[] resourceToExclude)
+        {
+            foreach (Entity entity in carrying)
+            {
+                if (entity is Resource res)
+                {
+                    if (!resourceToExclude.Contains(res.GetResourceType()))
+                    {
+                        return true;
+                    }
+                }
+                else
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        public bool CanStillCarry()
+        {
+            return GetTotalCarried() < maximumCarry;
+        }
+
+        public int GetTotalCarried()
+        {
+            int size = 0;
+            foreach (Entity entity in this.carrying)
+            {
+                size += GetCarryEntityCapacityMultiplier(entity.GetType());
+            }
+            return size;
         }
 
         public override float GetCarryMovementBonus()
@@ -492,14 +522,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             carrying.Remove(entity);
 
-            if (carrying.Count == 0 && this.cart != null)
-            {
-                if (cart.activeSelf)
-                {
-                    cart.SetActive(false);
-                }
-            }
-
             UpdateCarryingInfo();
 
             RecalculateMovementSpeed();
@@ -523,7 +545,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         private bool CanPickupDeadZombies()
         {
             return this.focus == WorkerFocus.TransportResources && (this.carrierPolicy == CarrierPolicy.CarryZombies ||
-                                                                    this.carrierPolicy == CarrierPolicy.CarryAll) && this.carrying.Count < this.maximumCarry;
+                                                                    this.carrierPolicy == CarrierPolicy.CarryAll) && this.CanStillCarry();
         }
 
         public override void OnTriggerEnter2D(Collider2D collider)
@@ -610,7 +632,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         nextDrawNearRaycastTime = Time.time + drawNearRaycastInterval;
 
-                        int canDraw = maximumCarry - this.carrying.Count;
+                        int canDraw = (maximumCarry - GetTotalCarried()) / GetCarryEntityCapacityMultiplier(typeof(Zombie));
 
                         if (canDraw > 0)
                         {
@@ -758,6 +780,36 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             //Gamesystem.Instance.GameobjectSelector.selectables.Remove(this);
         }
 
+        public virtual void OnHarvestHit(Entity harvestTarget)
+        {
+            var drop = harvestTarget.OnHarvestBeingHit(this);
+            if (drop != null)
+            {
+                foreach (var entity in drop)
+                {
+                    if (CanStillCarry())
+                    {
+                        Carry(entity);
+                    }
+                }
+            }
+        }
+
+        public virtual void OnHarvestPickup(Entity harvestTarget)
+        {
+            var drop = this.harvestTarget.OnHarvestedPickup(this);
+            if (drop != null)
+            {
+                foreach (var entity in drop)
+                {
+                    if (CanStillCarry())
+                    {
+                        Carry(entity);
+                    }
+                }
+            }
+        }
+
         /// <summary>
         /// sets new worker focus and stops all previous work activities
         /// </summary>
@@ -862,16 +914,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return sb.ToString();
         }
 
-        public override Vector3 GetCarryObjectsHoldingPoint()
-        {
-            if (this.cart.IsActive())
-            {
-                return this.cart.transform.position;
-            }
-
-            return base.GetCarryObjectsHoldingPoint();
-        }
-
         private bool ForceBringDeadZombie(Zombie zombie)
         {
             UnpauseActivities();
@@ -941,7 +983,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             UnpauseActivities();
 
-            SetMainWorkActivity(new ChopDownTreeActivity(this, tree));
+            SetMainWorkActivity(new HarvestActivity(this, tree));
 
             if (focus != WorkerFocus.Woodcutter)
             {
@@ -957,13 +999,29 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             UnpauseActivities();
 
-            SetMainWorkActivity(new MineRockActivity(this, rock));
+            SetMainWorkActivity(new HarvestActivity(this, rock));
 
             if (focus != WorkerFocus.Miner)
             {
                 focus = WorkerFocus.Miner;
 
                 Message("I will be mining.", 1f, .5f);
+            }
+
+            return true;
+        }
+
+        private bool ForceFruitBush(FruitBush bush)
+        {
+            UnpauseActivities();
+
+            SetMainWorkActivity(new HarvestActivity(this, bush));
+
+            if (focus != WorkerFocus.FoodGatherer)
+            {
+                focus = WorkerFocus.FoodGatherer;
+
+                Message("I will be gathering food.", 1f, .5f);
             }
 
             return true;
@@ -988,6 +1046,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             return false;
+        }
+
+        public override void OnPlayerMovementTargetChange()
+        {
+            base.OnPlayerMovementTargetChange();
+
+            UpdateOrderVisualization();
         }
 
         public override bool OnGoToOrder(Vector3 goToPosition)
@@ -1056,6 +1121,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 else if (collider.GetEntity() is Rock rock)
                 {
                     if (ForceMineRock(rock))
+                    {
+                        Message("I'll mine it.");
+                        return true;
+                    }
+                }
+                else if (collider.GetEntity() is FruitBush bush)
+                {
+                    if (ForceFruitBush(bush))
                     {
                         Message("I'll mine it.");
                         return true;
@@ -1157,6 +1230,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             return "Policy";
                         case WorkerFocus.WorkshopWorker:
                             return "Policy";
+                        case WorkerFocus.FoodGatherer:
+                            break;
                     }
                     return null;
                 }
@@ -1208,6 +1283,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             value = WorkerFocus.WorkshopWorker,
                             selected = this.focus == WorkerFocus.WorkshopWorker
                         },
+                        new DropdownItem
+                        {
+                            name = "Food Gatherer",
+                            value = WorkerFocus.FoodGatherer,
+                            selected = this.focus == WorkerFocus.FoodGatherer
+                        },
                     };
                 }
                 case 2:
@@ -1241,6 +1322,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                                 },
                             };
                         case WorkerFocus.Woodcutter:
+                        case WorkerFocus.FoodGatherer:
                             break;
                         case WorkerFocus.WorkshopWorker:
                             return new[]
@@ -1316,6 +1398,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         case WorkerFocus.Miner:
                             minerPolicy = (MinerPolicy)item.value;
                             break;
+                        case WorkerFocus.FoodGatherer:
+                            break;
                     }
                     break;
                 }
@@ -1363,6 +1447,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override void UnregisterObject()
         {
             Gamesystem.Instance.GameobjectHolder.workers.Remove(this);
+        }
+
+        public int GetCarryEntityCapacityMultiplier(Type t)
+        {
+            if (t.IsSubclassOf(typeof(Resource)))
+            {
+                return 3;
+            }
+
+            return 1;
         }
 
         public GameResource GetWorkshopCraftedResource()

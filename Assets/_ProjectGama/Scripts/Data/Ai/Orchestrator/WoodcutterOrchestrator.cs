@@ -40,7 +40,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                 {
                     var tree = (Tree) potentialTargets[closestPathIndex].s;
 
-                    worker.SetMainWorkActivity(new ChopDownTreeActivity(worker, tree));
+                    worker.SetMainWorkActivity(new HarvestActivity(worker, tree));
                 }
             }
         }

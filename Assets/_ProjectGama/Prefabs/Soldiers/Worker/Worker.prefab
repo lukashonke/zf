@@ -803,6 +803,9 @@ MonoBehaviour:
     - Name: nextConstructionEntityFindTime
       Entry: 4
       Data: 0
+    - Name: nextFarmWorkTime
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -865,6 +868,7 @@ MonoBehaviour:
   footstepsGrass: GrassFootstep
   footstepsMud: MudFootsteps
   level: 1
+  onDieIntervalTillDisappears: 300
   attackTarget: {fileID: 0}
   attackTargetId: 0
   attackTargetDistance: 0
@@ -878,7 +882,7 @@ MonoBehaviour:
   moveSpeed: 1
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
-  rotationSpeed: 10
+  rotationSpeed: 800
   currentMovementSpeedMultiplier: 1
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
@@ -918,6 +922,7 @@ MonoBehaviour:
   panicDuration: 10
   fastRetreatDuration: 3
   interractionDistance: 0.5
+  isAllowingRetreat: 1
   meleeAttackInterval: 5
   dailyWage: 50
   foodConsumed: 1
@@ -943,23 +948,26 @@ MonoBehaviour:
   aiUpdateInterval: 0.5
   visibilityRange: 15
   aggressionReduceInterval: 3
-  criticalHitChance: 100
+  criticalHitChance: 200
   criticalDamageMultiplier: 5
   workDistance: 0.75
   reloadTrapSpeedMul: 1
   focus: 2
-  maximumCarry: 25
+  maximumCarry: 30
   carrySlowDown: 0.85
   harvestHitInterval: 1
+  harvestDistance: 0.5
   woodcuttingPolicy: 0
   carrierPolicy: 2
   workshopWorkerPolicy: 0
   minerPolicy: 0
   carrying: []
-  cart: {fileID: 4455152176475213054}
   harvestTarget: {fileID: 0}
   maxBuildDistance: 3
+  assignedOven: {fileID: 0}
+  assignedOvenId: 0
   workshopBench: {fileID: 0}
+  workshopBenchId: 0
   carryingInfoTemplate: {fileID: 3938628922495055817}
   mainDrawNearTarget: {fileID: 0}
   drawNearDistance: 1.5
@@ -1003,7 +1011,7 @@ MonoBehaviour:
   useRaycasting: 1
   mask:
     serializedVersion: 2
-    m_Bits: 360704
+    m_Bits: 98560
   thickRaycast: 1
   thickRaycastRadius: 0.5
   use2DPhysics: 1

@@ -365,6 +365,7 @@ MonoBehaviour:
   footstepsGrass: GrassFootstep
   footstepsMud: MudFootsteps
   level: 1
+  onDieIntervalTillDisappears: 300
   attackTarget: {fileID: 0}
   attackTargetId: 0
   attackTargetDistance: 0
@@ -378,7 +379,7 @@ MonoBehaviour:
   moveSpeed: 1
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
-  rotationSpeed: 10
+  rotationSpeed: 800
   currentMovementSpeedMultiplier: 1
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
@@ -411,13 +412,14 @@ MonoBehaviour:
   onSelectedSound: 
   onOrderSound: GenericOrder
   mentalStatus: 0
-  panicChancePerSingleZombie: 10
+  panicChancePerSingleZombie: 0
   fastRetreatChance: 100
   retreatDistance: 3
   fastRetreatDistance: 1.5
   panicDuration: 10
   fastRetreatDuration: 3
   interractionDistance: 0.5
+  isAllowingRetreat: 1
   meleeAttackInterval: 5
   dailyWage: 300
   foodConsumed: 1
@@ -451,7 +453,7 @@ MonoBehaviour:
   meleeCriticalHitChance: 750
   meleeCriticalDamageMultiplier: 5
   rangedCriticalDamageMultiplier: 5
-  aimingMovementSpeedPenalty: 0.8
+  aimingMovementSpeedPenalty: 1
   soldierGuardingFocus: 0
   hasGuardTarget: 0
   guardTarget: {x: 0, y: 0, z: 0}
@@ -466,6 +468,9 @@ MonoBehaviour:
   maxShootDistance: 10
   maxAngleToShoot: 4
   isHoldingFire: 0
+  projectilePierceCount: 1
+  projectilePierceChance: 0
+  pierceChanceDecreaseWhenPenetrated: 0
   currentWeapon: 0
   shootEmitNoiseIntensity: 150
   aimingDurationCurve:

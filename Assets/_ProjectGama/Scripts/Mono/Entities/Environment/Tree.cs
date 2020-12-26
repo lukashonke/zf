@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
@@ -14,7 +15,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
     {
         protected SpriteRenderer sr;
 
-        [SoundGroup][FoldoutGroup("Sounds")] [PropertyTooltip("TODO")] public string treeMeleeHitEffect;
+        [SoundGroup][FoldoutGroup("Sounds")] [Tooltip("TODO")] public string treeMeleeHitEffect;
 
         /// <summary>
         /// how much noise emited when someone cuts this tree to harvest it
@@ -51,7 +52,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
                 this.spriteIndex = random;
             }
 
-            triggerCollider = GetComponents<Collider2D>().SingleOrDefault(t => !t.isTrigger);
+            triggerCollider = GetComponents<CircleCollider2D>().OrderBy(c => c.radius).First(t => t.isTrigger);
         }
 
         public override void OnDie(Entity killer)
@@ -71,6 +72,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
             }
 
             return res;
+        }
+
+        public override HarvestType GetHarvestType()
+        {
+            return HarvestType.Destroy;
+        }
+
+        public override bool CanBeHarvested()
+        {
+            return true;
         }
     }
 }
