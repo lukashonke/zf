@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
@@ -259,7 +260,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
             if (Utils.Dist1(worker.GetPosition(), currentLoadingTrap.GetBoundsPosition(worker.GetPosition())) < worker.workDistance)
             {
-                if (currentLoadingTrap.CanReload())
+                if (currentLoadingTrap.CanReload() && currentLoadingTrap.HasResourcesToReload(true))
                 {
                     worker.StartCoroutine(Reload(worker, currentLoadingTrap));
                 }

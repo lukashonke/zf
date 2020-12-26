@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
@@ -122,22 +123,38 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
             if (targetStorageBox == null)
             {
+                int roomNotificationId = ("worker_nofreestorageroom").GetHashCode();
+
                 if (room == null)
                 {
+                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, roomNotificationId, "No storage room!", "One or more workers cannot work.", 10f, Gamesystem.Instance.genericIcon);
                     Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "We do not have a storage room.", 1f);
                     return TERMINATE;
                 }
+                else
+                {
+                    Gamesystem.Instance.NotificationSystem.RemoveNotification(roomNotificationId);
+                }
+
+                int boxNotificationId;
+                string boxNotificationMessage;
 
                 switch (carryingType)
                 {
                     case CarryingType.Zombie:
                     {
+                        boxNotificationId = ("worker_nofreezombiecorpsebox").GetHashCode();
+                        boxNotificationMessage = "No free corpse capacity!";
+
                         var storageRoom = (ZombieStorageRoom) room;
                         targetStorageBox = storageRoom.GetBoxForDrop(BoxType.Corpse);
                         break;
                     }
                     case CarryingType.Resource:
                     {
+                        boxNotificationId = ("worker_nofreestoragebox").GetHashCode();
+                        boxNotificationMessage = "No free storage capacity!";
+
                         var storageRoom = (StorageRoom) room;
                         targetStorageBox = storageRoom.GetBoxForDrop(BoxType.Generic);
                         break;
@@ -147,8 +164,13 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 
                 if (targetStorageBox == null)
                 {
+                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, boxNotificationId, boxNotificationMessage, "One or more workers cannot work.", 10f, Gamesystem.Instance.genericIcon);
                     Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "We do not have any free storage box.", 1f);
                     return TERMINATE;
+                }
+                else
+                {
+                    Gamesystem.Instance.NotificationSystem.RemoveNotification(boxNotificationId);
                 }
             }
 

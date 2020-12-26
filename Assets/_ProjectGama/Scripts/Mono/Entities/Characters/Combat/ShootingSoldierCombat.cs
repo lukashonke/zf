@@ -377,9 +377,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
             var boughtRounds = Gamesystem.Instance.Status.GetOrBuyAmmo(soldier.ammoType, soldier.magazineCapacity, out int price);
 
+            int notificationId = ("soldier_outof" + soldier.ammoType).GetHashCode();
+
             if (boughtRounds > 0)
             {
-                Gamesystem.Instance.NotificationSystem.RemoveNotification(NotificationConstants.OutOfArrows);
+                Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
 
                 soldier.PlaySound(soldier.reloadSound);
                 Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "reloading!", 1f);
@@ -387,9 +389,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             }
             else
             {
-                Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, NotificationConstants.OutOfArrows, "Out of arrows!", "One or more soldiers cannot shoot.", float.MaxValue, Gamesystem.Instance.resourceArrowsIcon);
 
-                //TODO add some delay before StartReloading is called again
+                Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Out of {soldier.ammoType.GetResourceUiName()}!", "One or more soldiers cannot shoot.", float.MaxValue, soldier.ammoType.GetResourceIcon());
+
                 soldier.isReloading = false;
 
                 nextReloadTime = Time.time + .5f;

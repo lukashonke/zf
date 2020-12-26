@@ -34,7 +34,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             base.Awake();
         }
        
-
         public override void Update()
         {
             base.Update();
@@ -59,7 +58,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return availableUpgrades;
         }
 
-        
+        public override GameResource GetProjectileResource()
+        {
+            return GameResource.StoneBullet;
+        }
+
         public override string GetEntityUiTitle()
         {
             return $"Gun Trap";

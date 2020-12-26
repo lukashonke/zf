@@ -11,6 +11,7 @@ using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
+using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using PathologicalGames;
@@ -79,7 +80,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             base.Reload(sendMsg);
 
-            var boughtRounds = Gamesystem.Instance.Status.GetOrBuyAmmo(GameResource.Arrow, maxAmmo, out int price);
+            var boughtRounds = Gamesystem.Instance.Status.GetOrBuyAmmo(GetProjectileResource(), maxAmmo, out int price);
 
             if (boughtRounds > 0)
             {
@@ -92,6 +93,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "No ammo!", 1f);                
             }
         }
+
+        public abstract GameResource GetProjectileResource();
 
         public override void Update()
         {
@@ -109,6 +112,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override bool CanReload()
         {
             return ammo == 0;
+        }
+
+        public override bool HasResourcesToReload(bool createNotification)
+        {
+            bool canReload = Gamesystem.Instance.Status.HasOrCanBuy(GetProjectileResource(), maxAmmo);
+
+            int id = ("trap_outof" + GetProjectileResource()).GetHashCode();
+            if (!canReload)
+            {
+                Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, id, $"Out of {GetProjectileResource().GetResourceUiName()}!", "One or more traps cannot operate.", 10f, GetProjectileResource().GetResourceIcon());
+            }
+            else
+            {
+                Gamesystem.Instance.NotificationSystem.RemoveNotification(id);
+            }
+
+            return canReload;
         }
 
         /// <summary>

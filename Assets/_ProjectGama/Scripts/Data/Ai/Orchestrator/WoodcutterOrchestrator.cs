@@ -87,13 +87,17 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
 
                     var closestPathIndex = mp.chosenTarget;
 
+                    int boxNotificationId = ("worker_nofreestoragebox").GetHashCode();
+
                     if (closestPathIndex > -1)
                     {
+                        Gamesystem.Instance.NotificationSystem.RemoveNotification(boxNotificationId);
                         var dropBox = (StorageBox) potentialTargets[closestPathIndex].s;
                         worker.SetMainWorkActivity(new CarryResourceToStorageActivity(dropBox));
                     }
                     else
                     {
+                        Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, boxNotificationId, "No free storage capacity!", "One or more workers cannot work.", 10f, Gamesystem.Instance.genericIcon);
                         Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "Cannot find any free storage box!", 1f);
                         worker.orchestratorData.nextOrchestrationTime = Time.time + 1f;
                     }

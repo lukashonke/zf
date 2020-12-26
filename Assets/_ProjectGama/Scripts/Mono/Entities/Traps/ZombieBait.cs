@@ -165,7 +165,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     PolylinePath polylinePath = new PolylinePath();
                     polylinePath.AddPoints(path.vectorPath);
                     ShapesDrawer.Draw(() => Shapes.Draw.Polyline(polylinePath, Color.gray), 1f, this.gameObject, false, NotificationConstants.VisualiseZombieBaitPath.ToString());
-
                 }));
 
                 //Destroy(newPlaceholder);

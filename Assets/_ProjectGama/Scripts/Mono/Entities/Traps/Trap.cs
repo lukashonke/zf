@@ -142,6 +142,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return false;
         }
 
+        public virtual bool HasResourcesToReload(bool createNotification)
+        {
+            return true;
+        }
+
         /// <summary>
         /// start reloading of this trap
         /// </summary>

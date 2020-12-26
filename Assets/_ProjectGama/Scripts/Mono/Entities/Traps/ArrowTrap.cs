@@ -23,7 +23,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public class ArrowTrap : ShootingTrap, ICanFire
     {
-        
         public ArrowTrap()
         {
             
@@ -33,7 +32,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             base.Awake();
         }
-       
 
         public override void Update()
         {
@@ -59,7 +57,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return availableUpgrades;
         }
 
-        
+        public override GameResource GetProjectileResource()
+        {
+            return GameResource.Arrow;
+        }
+
         public override string GetEntityUiTitle()
         {
             return $"Crossbow Trap";

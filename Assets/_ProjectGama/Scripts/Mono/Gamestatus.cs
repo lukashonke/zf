@@ -450,6 +450,43 @@ namespace Assets._ProjectGama.Scripts.Mono
             UpdateCurrentResources(false);
         }
 
+        public bool HasOrCanBuy(GameResource ammoType, int maxRounds)
+        {
+            if (Gamesystem.Instance.MapEditor.noCostMode) return true;
+
+            var stocked = resources[ammoType];
+
+            if (stocked >= maxRounds)
+            {
+                return true;
+            }
+            else if (resourceMetadata[ammoType].resourceAutobuy && resourceMetadata[ammoType].tradeSettings.canBeBoughtForMoney && resourceMetadata[ammoType].tradeSettings.visibleInResourcesOverview)
+            {
+                var toBuy = maxRounds - stocked;
+                var pricePerRound = resourceMetadata[ammoType].tradeSettings.priceFor1WhenBoughtForMoney;
+                int price = toBuy * pricePerRound;
+                int roundsBought;
+
+                GameResource buyWith = GameResource.Money;
+
+                if (resources[buyWith] >= price)
+                {
+                    roundsBought = toBuy;
+                }
+                else
+                {
+                    roundsBought = resources[buyWith] / pricePerRound;
+                }
+
+                if (roundsBought > 0)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         /// <summary>
         /// either takes ammo from storage (if there is any ammo), or buys it for money
         /// </summary>

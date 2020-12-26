@@ -128,7 +128,16 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
 
                         worker.SetMoveTarget(posFunc, false, Random.Range(0, 1f));
 
-                        worker.Message("damnit we have no " + resourcesToFetch.First(), 1f, Random.Range(0, 1));
+                        var resource = resourcesToFetch.First();
+
+                        foreach (var res in resourcesToFetch)
+                        {
+                            int id = ("outof" + res.Key).GetHashCode();
+
+                            Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, id, "Out of " + resourcesToFetch.First().Key.GetResourceUiName() + "!", "One or more workshops cannot operate.", 5f, kp.Key.GetResourceIcon());
+                        }
+
+                        worker.Message("damnit we have no " + resource, 1f, Random.Range(0, 1));
 
                         worker.orchestratorData.nextOrchestrationTime = Time.time + 2f;
 
