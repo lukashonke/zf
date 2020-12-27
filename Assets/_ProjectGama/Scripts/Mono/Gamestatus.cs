@@ -265,6 +265,22 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
+        public void OnBuildStorage(StorageBox box)
+        {
+            var count = GameobjectHolder.Instance.storages.Count(s =>
+                s.prefabId == PrefabIds.StorageBox || s.prefabId == PrefabIds.LargeStorageBox);
+
+            if (count == 1) // on build first storage - transfer there initial resources for this level
+            {
+                foreach (var resourceSettings in Gamesystem.Instance.tradeSettings.resources)
+                {
+                    AddResourceToStorage(resourceSettings.initialAmount, resourceSettings.resource);
+
+                    resources[resourceSettings.resource] = resourceSettings.initialAmount;
+                }
+            }
+        }
+
         /// <summary>
         /// updates UI labels about zombie corpses stored in storage
         /// </summary>

@@ -1,4 +1,9 @@
-﻿using Newtonsoft.Json;
+﻿using System.Linq;
+using System.Text;
+using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Newtonsoft.Json;
+using UnityEngine.UIElements;
 
 namespace Assets._ProjectGama.Scripts.Mono.Rooms
 {
@@ -8,6 +13,41 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
         public override RoomType GetRoomType()
         {
             return RoomType.Barracks;
+        }
+
+        public override void CheckAndUpdateRequirementsNotifications()
+        {
+            base.CheckAndUpdateRequirementsNotifications();
+
+            var structures = this.GetStructuresInRoom();
+
+            bool hasBed = structures.Any(s => s.prefabId == PrefabIds.Bed);
+            bool hasSoldierSpawner = structures.Any(s => s.prefabId == PrefabIds.SoldierSpawner);
+
+            if (!hasBed || !hasSoldierSpawner)
+            {
+                string message = null;
+                if (!hasBed && !hasSoldierSpawner)
+                {
+                    message = "Build Bed(s) and Soldier Portal";
+                }
+                else if (!hasBed)
+                {
+                    message = "Build Bed(s)";
+                }
+                else if (!hasSoldierSpawner)
+                {
+                    message = "Build Soldier Portal";
+                }
+
+                SetWarning(message);
+
+                if(message != null) Invoke("DoRequirementsCheck", 1f);
+            }
+            else
+            {
+                SetWarning(null);
+            }
         }
     }
 }

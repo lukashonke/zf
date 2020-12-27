@@ -4,6 +4,7 @@ using System.Net.Configuration;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Object = UnityEngine.Object;
@@ -33,6 +34,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
         private float nextCanFunctionCheck = 0;
         private float nextCanFunctionInterval = 2f;
 
+        public TextMeshPro warningText;
+
         public Room()
         {
 
@@ -47,6 +50,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             }
 
             //TODO unregister room on load
+        }
+
+        void Start()
+        {
+            foreach (Transform child in this.gameObject.transform)
+            {
+                if (child.gameObject.name == "RoomWarning")
+                {
+                    warningText = child.gameObject.GetComponent<TextMeshPro>();
+                }
+            }
         }
 
         public void Reinitialize()
@@ -70,6 +84,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             RegisterTiles(this.tiles);
 
             UpdateRoomCenter();
+
+            GetStructuresInRoom(true);
+        }
+
+        public void DoRequirementsCheck()
+        {
+            GetStructuresInRoom(true);
         }
 
         /// <summary>
@@ -101,6 +122,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
         {
             if(tiles.Any())
                 this.gameObject.transform.position = RoomUtils.GetRoomCenter(this);
+        }
+
+        public void SetWarning(string text)
+        {
+            if (warningText != null)
+            {
+                if (text == null)
+                {
+                    warningText.gameObject.SetActive(false);
+                }
+                else
+                {
+                    warningText.gameObject.SetActive(true);
+                    warningText.text = text;
+                }
+            }
         }
 
         public virtual RoomType GetRoomType()
@@ -174,13 +211,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             return this.structures;
         }
 
+        public virtual void CheckAndUpdateRequirementsNotifications()
+        {
+
+        }
+
         /// <summary>
         /// called right after structures in this room are initalized.
         /// Can use this method to store some references to structures in the room to have them accessible quickly
         /// </summary>
         public virtual void OnFoundStructuresInRoom(List<Structure> structures)
         {
-
+            CheckAndUpdateRequirementsNotifications();
         }
 
         private List<Structure> FindStructuresInRoom()

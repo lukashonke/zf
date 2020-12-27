@@ -45,5 +45,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
 
             return storageBoxes.Any();
         }
+
+        public override void CheckAndUpdateRequirementsNotifications()
+        {
+            base.CheckAndUpdateRequirementsNotifications();
+
+            var structures = this.GetStructuresInRoom();
+
+            if (!structures.OfType<StorageBox>().Any(b => b.GetStorageBoxType() == BoxType.Generic))
+            {
+                SetWarning("Build Storage Box");
+                Invoke("DoRequirementsCheck", 1f);
+            }
+            else
+            {
+                SetWarning(null);
+            }
+        }
     }
 }

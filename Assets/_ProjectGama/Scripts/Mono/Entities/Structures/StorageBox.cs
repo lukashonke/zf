@@ -281,6 +281,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             base.RegisterObject(prefab);
             GameobjectHolder.Instance.storages.Add(this);
+
+            Gamesystem.Instance.Status.OnBuildStorage(this);
         }
 
         public override void UnregisterObject()

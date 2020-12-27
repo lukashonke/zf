@@ -941,14 +941,25 @@ namespace Assets._ProjectGama.Scripts.Util
 
         public static Vector3 GetAttackPlayerDestination(Vector3 fromPosition)
         {
-            return GetAttackPlayerEntity(fromPosition).GetPosition();
+            var obj = GetAttackPlayerEntity(fromPosition);
+            if (obj != null)
+            {
+                return obj.GetPosition();
+            }
+
+            return fromPosition;
         }
 
         public static Entity GetAttackPlayerEntity(Vector3 fromPosition)
         {
             var targets = Gamesystem.Instance.GameobjectHolder.rooms.Where(r => r is StorageRoom || r is ZombieStorageRoom).SelectMany(r => r.GetStructuresInRoom()).Where(s => s.isAlive).ToList();
 
-            return targets[Random.Range(0, targets.Count)];
+            if (targets.Any())
+            {
+                return targets[Random.Range(0, targets.Count)];
+            }
+
+            return null;
         }
     }
 }

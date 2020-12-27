@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Newtonsoft.Json;
 using UnityEngine.Tilemaps;
@@ -28,6 +29,41 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
         public override Tile GetDefaultRoomFloorTile()
         {
             return Gamesystem.Instance.grassTile;
+        }
+
+        public override void CheckAndUpdateRequirementsNotifications()
+        {
+            base.CheckAndUpdateRequirementsNotifications();
+
+            var structures = this.GetStructuresInRoom();
+
+            bool hasCropField = structures.Any(s => s.prefabId == PrefabIds.CropField);
+            bool hasOven = structures.Any(s => s.prefabId == PrefabIds.Oven);
+
+            if (!hasCropField || !hasOven)
+            {
+                string message = null;
+                if (!hasCropField && !hasOven)
+                {
+                    message = "Build Oven and Crop Fields";
+                }
+                else if (!hasCropField)
+                {
+                    message = "Build Crop Fields";
+                }
+                else if (!hasOven)
+                {
+                    message = "Build Oven";
+                }
+
+                SetWarning(message);
+
+                if (message != null) Invoke("DoRequirementsCheck", 1f);
+            }
+            else
+            {
+                SetWarning(null);
+            }
         }
     }
 }
