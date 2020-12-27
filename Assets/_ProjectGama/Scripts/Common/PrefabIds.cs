@@ -72,6 +72,17 @@
         WheatResource = 47,
         GunTrap = 48,
         CctvSmall = 49,
-        BlowupManTrap = 50
+
+        CorpseStorageBox = 50,
+        StoneBricks = 51,
+        StonePath = 52,
+
+        Spearman = 53,
+        Bowman = 54,
+        Crossbowman = 55,
+        Blunderbussman = 56,
+        Knight = 57,
+        Machinegunman = 58,
+        BlowupManTrap = 59
     }
 }

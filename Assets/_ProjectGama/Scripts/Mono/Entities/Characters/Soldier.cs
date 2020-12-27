@@ -581,9 +581,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             StringBuilder sb = new StringBuilder();
 
             sb.AppendLine($"HP: {hp} / {maxHp}");
-            sb.AppendLine($"Magazine: {magazineAmmo} / {magazineCapacity}");
+            //sb.AppendLine($"Magazine: {magazineAmmo} / {magazineCapacity}");
             sb.AppendLine($"Cost: {dailyWage}g. / day");
-            sb.AppendLine($"Focus: {soldierGuardingFocus.ToString()}");
+            //sb.AppendLine($"Focus: {soldierGuardingFocus.ToString()}");
 
             if (isUnhappy)
             {

@@ -429,7 +429,7 @@ MonoBehaviour:
   onGunHitSound: BulletFleshHit
   onArrowHitWhenDeadSound: ArrowFleshHitDead
   onGunHitWhenDeadSound: BulletFleshHitDead
-  prefabId: 6
+  prefabId: 53
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
@@ -793,7 +793,7 @@ MonoBehaviour:
   useRaycasting: 1
   mask:
     serializedVersion: 2
-    m_Bits: 360704
+    m_Bits: 361216
   thickRaycast: 1
   thickRaycastRadius: 0.5
   use2DPhysics: 1

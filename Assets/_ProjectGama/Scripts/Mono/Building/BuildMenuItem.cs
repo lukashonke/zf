@@ -79,6 +79,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         /// </summary>
         public List<string> additionalDescription;
 
+        public int freeUnits;
+
         /// <summary>
         /// func to retrieve additional UI description dynamically
         /// </summary>

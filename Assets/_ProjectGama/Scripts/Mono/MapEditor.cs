@@ -1555,11 +1555,16 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 text.buttonText = $"{item.label}";
 
-                if (item.icon != null)
-                {
-                    var sprite = item.icon;
+                var icon = item.icon;
 
-                    itemGo.GetChildrenWithName("Icon").First().GetComponent<Image>().overrideSprite = sprite;
+                if (icon == null)
+                {
+                    icon = Gamesystem.Instance.visualSettings.GetPrefabIcon(item.id);
+                }
+
+                if (icon != null)
+                {
+                    itemGo.GetChildrenWithName("Icon").First().GetComponent<Image>().overrideSprite = icon;
                 }
 
                 if (item.material != null)
@@ -1728,9 +1733,32 @@ namespace Assets._ProjectGama.Scripts.Mono
             return Gamesystem.Instance.Status.HasResource(price, resource);
         }
 
+        private bool IsFree(BuildMenuItem item)
+        {
+            if (item.freeUnits > 0)
+            {
+                if (item.id == PrefabIds.StorageBox || item.id == PrefabIds.CorpseStorageBox || item.id == PrefabIds.LargeCorpseStorageBox || item.id == PrefabIds.LargeStorageBox)
+                {
+                    int count = GameobjectHolder.Instance.storages.Count(s => s.prefabId == item.id);
+
+                    count += GameobjectHolder.Instance.constructionEntities.Count(ce => ce.prefab.GetEntity().prefabId == item.id);
+
+                    return count < item.freeUnits;
+                }
+                else
+                {
+                    throw new NotSupportedException("free units only implemented for storage");
+                }
+            }
+
+            return false;
+        }
+
         private bool CanBuy(BuildMenuItem item)
         {
             if (noCostMode) return true;
+
+            if (IsFree(item)) return true;
 
             foreach (ItemCost cost in item.priceItems)
             {
@@ -1746,6 +1774,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         private void Buy(BuildMenuItem item)
         {
             if (noCostMode) return;
+
+            if (IsFree(item)) return;
 
             foreach (ItemCost cost in item.priceItems)
             {

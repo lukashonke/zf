@@ -794,6 +794,29 @@ namespace Assets._ProjectGama.Scripts.Util
             }
         }
 
+        public static string GetWorkerFocusName(this WorkerFocus focus)
+        {
+            switch (focus)
+            {
+                case WorkerFocus.None:
+                    return "None";
+                case WorkerFocus.ReloadTraps:
+                    return "Operate Traps";
+                case WorkerFocus.TransportAndBuild:
+                    return "Build & Carry";
+                case WorkerFocus.Woodcutter:
+                    return "Gather Wood";
+                case WorkerFocus.WorkshopWorker:
+                    return "Craft Ammo";
+                case WorkerFocus.Miner:
+                    return "Mine";
+                case WorkerFocus.FoodGatherer:
+                    return "Gather Food";
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(focus), focus, null);
+            }
+        }
+
         public static Sprite GetZombieClassIcon(this ZombieClass zombieClass)
         {
             return Gamesystem.Instance.zombieDeadBodyIcon;
@@ -918,14 +941,25 @@ namespace Assets._ProjectGama.Scripts.Util
 
         public static Vector3 GetAttackPlayerDestination(Vector3 fromPosition)
         {
-            return GetAttackPlayerEntity(fromPosition).GetPosition();
+            var obj = GetAttackPlayerEntity(fromPosition);
+            if (obj != null)
+            {
+                return obj.GetPosition();
+            }
+
+            return fromPosition;
         }
 
         public static Entity GetAttackPlayerEntity(Vector3 fromPosition)
         {
             var targets = Gamesystem.Instance.GameobjectHolder.rooms.Where(r => r is StorageRoom || r is ZombieStorageRoom).SelectMany(r => r.GetStructuresInRoom()).Where(s => s.isAlive).ToList();
 
-            return targets[Random.Range(0, targets.Count)];
+            if (targets.Any())
+            {
+                return targets[Random.Range(0, targets.Count)];
+            }
+
+            return null;
         }
     }
 }
