@@ -12,8 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: terrain1_14
   m_EditorClassIdentifier: 
-  m_Sprite: {fileID: 4260028058957686595, guid: 34b837acc72d6af4c9b9831ff8df4fd0,
-    type: 3}
+  m_Sprite: {fileID: 21300000, guid: 9a4f61d0d490ca14690f966fc116ffda, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1
