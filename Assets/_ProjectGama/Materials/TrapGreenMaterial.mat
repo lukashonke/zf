@@ -187,7 +187,7 @@ Material:
     - _FadeBurnColor: {r: 1, g: 1, b: 0, a: 1}
     - _GlowColor: {r: 1, g: 1, b: 1, a: 1}
     - _GradBotLeftCol: {r: 0.09411765, g: 0.09411765, b: 0.09411765, a: 1}
-    - _GradBotRightCol: {r: 0.2669684, g: 0.3490566, b: 0.23544855, a: 1}
+    - _GradBotRightCol: {r: 0.4056604, g: 0.3888532, b: 0.112896055, a: 1}
     - _GradTopLeftCol: {r: 0.09411765, g: 0.09411765, b: 0.09411765, a: 1}
     - _GradTopRightCol: {r: 0.09411765, g: 0.09411765, b: 0.09411765, a: 1}
     - _GreyscaleTintColor: {r: 1, g: 1, b: 1, a: 1}

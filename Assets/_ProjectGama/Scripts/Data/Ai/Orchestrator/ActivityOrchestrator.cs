@@ -36,7 +36,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
 
         private WoodcutterOrchestrator woodcutterOrchestrator;
         private MinerOrchestrator minerOrchestrator;
-        private CarrierOrchestrator carrierOrchestrator;
+        private TransportAndBuildOrchestrator transportAndBuildOrchestrator;
         private WorkshopWorkerOrchestrator workshopOrchestrator;
         private FoodGathererOrchestrator foodGathererOrchestrator;
 
@@ -45,7 +45,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
         {
             this.woodcutterOrchestrator = new WoodcutterOrchestrator();
             this.minerOrchestrator = new MinerOrchestrator();
-            this.carrierOrchestrator = new CarrierOrchestrator();
+            this.transportAndBuildOrchestrator = new TransportAndBuildOrchestrator();
             this.workshopOrchestrator = new WorkshopWorkerOrchestrator();
             this.foodGathererOrchestrator = new FoodGathererOrchestrator();
 
@@ -88,7 +88,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                     {
                         if (worker.carrying.Count > 0)
                         {
-                            carrierOrchestrator.CarryResourcesToStorage(worker);
+                            transportAndBuildOrchestrator.CarryResourcesToStorage(worker);
                             continue;
                         }
 
@@ -106,7 +106,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                         {
                             if (worker.carrying.Any(e => e is Zombie))
                             {
-                                carrierOrchestrator.CarryResourcesToStorage(worker);
+                                transportAndBuildOrchestrator.CarryResourcesToStorage(worker);
                                 continue;
                             }
                             else
@@ -127,7 +127,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                         {
                             if (worker.carrying.Any(e => e is Zombie))
                             {
-                                carrierOrchestrator.CarryResourcesToStorage(worker);
+                                transportAndBuildOrchestrator.CarryResourcesToStorage(worker);
                                 continue;
                             }
                             else
@@ -141,7 +141,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                     {
                         if (worker.GetCarryingResourceAmount(GameResource.Food) > 0)
                         {
-                            carrierOrchestrator.CarryResourcesToStorage(worker);
+                            transportAndBuildOrchestrator.CarryResourcesToStorage(worker);
                             continue;
                         }
                         else
@@ -162,11 +162,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                             }
                         }
                     }
-                    case WorkerFocus.TransportResources:
+                    case WorkerFocus.TransportAndBuild:
                     {
                         if (worker.carrying.Count > 0)
                         {
-                            carrierOrchestrator.CarryResourcesToStorage(worker);
+                            transportAndBuildOrchestrator.CarryResourcesToStorage(worker);
                             continue;
                         }
                         else
@@ -179,16 +179,16 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                                     if(AnythingToBuild())
                                     {
                                         var guid = Guid.NewGuid();
-                                        EnqueueCoroutine(worker, worker, carrierOrchestrator.FindConstructionEntity(worker, guid), AiJobId.FindConstructionEntity, guid);
+                                        EnqueueCoroutine(worker, worker, transportAndBuildOrchestrator.FindConstructionEntity(worker, guid), AiJobId.FindConstructionEntity, guid);
                                     }
                                     //TODO properly prioritize
                                     else if (worker.orchestratorData.nextZombieFindTime < Time.time)
                                     {
-                                        EnqueueCoroutine(worker, worker, carrierOrchestrator.FindDeadZombiesToCarry(worker, 20f), AiJobId.FindDeadZombiesToCarry);
+                                        EnqueueCoroutine(worker, worker, transportAndBuildOrchestrator.FindDeadZombiesToCarry(worker, 20f), AiJobId.FindDeadZombiesToCarry);
                                     }
                                     else if (worker.orchestratorData.nextResourceToCarryFindTime < Time.time)
                                     {
-                                        EnqueueCoroutine(worker, worker, carrierOrchestrator.FindResourcesToCarry(worker), AiJobId.FindResourcesToCarry);
+                                        EnqueueCoroutine(worker, worker, transportAndBuildOrchestrator.FindResourcesToCarry(worker), AiJobId.FindResourcesToCarry);
                                     }
 
                                     break;
@@ -197,7 +197,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                                 {
                                     if (worker.orchestratorData.nextZombieFindTime < Time.time)
                                     {
-                                        EnqueueCoroutine(worker, worker, carrierOrchestrator.FindDeadZombiesToCarry(worker, 20f), AiJobId.FindDeadZombiesToCarry);
+                                        EnqueueCoroutine(worker, worker, transportAndBuildOrchestrator.FindDeadZombiesToCarry(worker, 20f), AiJobId.FindDeadZombiesToCarry);
                                     }
 
                                     break;
@@ -206,7 +206,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                                 {
                                     if (worker.orchestratorData.nextResourceToCarryFindTime < Time.time)
                                     {
-                                        EnqueueCoroutine(worker, worker, carrierOrchestrator.FindResourcesToCarry(worker), AiJobId.FindResourcesToCarry);
+                                        EnqueueCoroutine(worker, worker, transportAndBuildOrchestrator.FindResourcesToCarry(worker), AiJobId.FindResourcesToCarry);
                                     }
                                     break;
                                 }
@@ -215,7 +215,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                                     if (worker.orchestratorData.nextConstructionEntityFindTime < Time.time)
                                     {
                                         var guid = Guid.NewGuid();
-                                        EnqueueCoroutine(worker, worker, carrierOrchestrator.FindConstructionEntity(worker, guid), AiJobId.FindConstructionEntity, guid);
+                                        EnqueueCoroutine(worker, worker, transportAndBuildOrchestrator.FindConstructionEntity(worker, guid), AiJobId.FindConstructionEntity, guid);
                                     }
                                     break;
                                 }
@@ -236,7 +236,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                             // no workshop yet, but carrying something - bring it back before becoming a workshop worker
                             if (worker.carrying.Count > 0)
                             {
-                                carrierOrchestrator.CarryResourcesToStorage(worker);
+                                transportAndBuildOrchestrator.CarryResourcesToStorage(worker);
                                 continue;
                             }
 

@@ -794,6 +794,29 @@ namespace Assets._ProjectGama.Scripts.Util
             }
         }
 
+        public static string GetWorkerFocusName(this WorkerFocus focus)
+        {
+            switch (focus)
+            {
+                case WorkerFocus.None:
+                    return "None";
+                case WorkerFocus.ReloadTraps:
+                    return "Operate Traps";
+                case WorkerFocus.TransportAndBuild:
+                    return "Build & Carry";
+                case WorkerFocus.Woodcutter:
+                    return "Gather Wood";
+                case WorkerFocus.WorkshopWorker:
+                    return "Craft Ammo";
+                case WorkerFocus.Miner:
+                    return "Mine";
+                case WorkerFocus.FoodGatherer:
+                    return "Gather Food";
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(focus), focus, null);
+            }
+        }
+
         public static Sprite GetZombieClassIcon(this ZombieClass zombieClass)
         {
             return Gamesystem.Instance.zombieDeadBodyIcon;

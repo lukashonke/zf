@@ -332,7 +332,7 @@ MonoBehaviour:
   onGunHitSound: BulletFleshHit
   onArrowHitWhenDeadSound: ArrowFleshHitDead
   onGunHitWhenDeadSound: BulletFleshHitDead
-  prefabId: 6
+  prefabId: 58
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
@@ -438,6 +438,7 @@ MonoBehaviour:
   daysNotPaid: 0
   daysNotFed: 0
   noBedApplyPenaltyDelay: 20
+  movementPathVisualiser: {fileID: 0}
   muzzle: {fileID: 3712731638593126599}
   shootEffect: {fileID: 3712731638608501159}
   projectile: {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
@@ -605,6 +606,7 @@ MonoBehaviour:
   canFullAutoFire: 1
   canBurstFire: 1
   isAiming: 0
+  attackTargetVisualiser: {fileID: 0}
 --- !u!114 &7742578782498104350
 MonoBehaviour:
   m_ObjectHideFlags: 0

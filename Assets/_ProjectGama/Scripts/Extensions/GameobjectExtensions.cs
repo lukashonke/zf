@@ -1,4 +1,5 @@
-﻿using Assets._ProjectGama.Scripts.Mono.Entities;
+﻿using Assets._ProjectGama.Scripts.Mono;
+using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
@@ -36,6 +37,12 @@ namespace Assets._ProjectGama.Scripts.Extensions
         {
             if (coll == null || coll.gameObject == null) return null;
             return coll.gameObject.GetEntity();
+        }
+
+        public static ConstructionEntity GetConstructionEntity(this Collider2D coll)
+        {
+            if (coll == null || coll.gameObject == null) return null;
+            return coll.gameObject.GetComponentInChildren<ConstructionEntity>();
         }
 
         /// <summary>

@@ -69,7 +69,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required] [FoldoutGroup("Icons")]public Sprite resourceWoodIcon;
         [Required] [FoldoutGroup("Icons")]public Sprite resourceFoodIcon;
         [Required] [FoldoutGroup("Icons")]public Sprite resourceDemonEssenceIcon;
-        [Required] [FoldoutGroup("Icons")] public Sprite resourceWheatIcon;
+        [Required] [FoldoutGroup("Icons")]public Sprite resourceWheatIcon;
         [Required] [FoldoutGroup("Icons")]public Sprite resourceStoneIcon;
         [Required] [FoldoutGroup("Icons")]public Sprite resourceSulfurIcon;
         [Required] [FoldoutGroup("Icons")]public Sprite resourceArrowsIcon;
@@ -93,23 +93,24 @@ namespace Assets._ProjectGama.Scripts.Mono
         // prefabs
         [FoldoutGroup("Prefabs Structures")]public GameObject woodenWallPrefab;
         [FoldoutGroup("Prefabs Structures")]public GameObject thinWoodenWall;
-        [FoldoutGroup("Prefabs Structures")] public GameObject stoneWallPrefab;
+        [FoldoutGroup("Prefabs Structures")]public GameObject stoneWallPrefab;
         [FoldoutGroup("Prefabs Structures")]public GameObject woodenDoor;
         [FoldoutGroup("Prefabs Structures")]public GameObject treePrefab;
         [FoldoutGroup("Prefabs Structures")]public GameObject fruitBushPrefab;
-        [FoldoutGroup("Prefabs Structures")] public GameObject stoneRockPrefab;
-        [FoldoutGroup("Prefabs Structures")] public GameObject sulfurRockPrefab;
+        [FoldoutGroup("Prefabs Structures")]public GameObject stoneRockPrefab;
+        [FoldoutGroup("Prefabs Structures")]public GameObject sulfurRockPrefab;
         [FoldoutGroup("Prefabs Structures")]public GameObject lampPrefab;
         [FoldoutGroup("Prefabs Structures")]public GameObject ammoBox;
         [FoldoutGroup("Prefabs Structures")]public GameObject storageBox;
         [FoldoutGroup("Prefabs Structures")]public GameObject largeStorageBox;
         [FoldoutGroup("Prefabs Structures")]public GameObject largeWoodStorageBox;
         [FoldoutGroup("Prefabs Structures")]public GameObject largeCorpseStorageBox;
+        [FoldoutGroup("Prefabs Structures")]public GameObject corpseStorageBox;
         [FoldoutGroup("Prefabs Structures")]public GameObject cctv;
-        [FoldoutGroup("Prefabs Structures")] public GameObject cctvSmall;
+        [FoldoutGroup("Prefabs Structures")]public GameObject cctvSmall;
         [FoldoutGroup("Prefabs Structures")]public GameObject workshopBench;
         [FoldoutGroup("Prefabs Structures")]public GameObject bed;
-        [FoldoutGroup("Prefabs Structures")] public GameObject oven;
+        [FoldoutGroup("Prefabs Structures")]public GameObject oven;
         [FoldoutGroup("Prefabs Structures")]public GameObject soldierSpawner;
         [FoldoutGroup("Prefabs Structures")]public GameObject cropField;
 
@@ -122,7 +123,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required] [FoldoutGroup("Prefabs Traps")]public GameObject zombieSpawnerPrefab;
         [Required] [FoldoutGroup("Prefabs Traps")]public GameObject zombieBaitPrefab;
         [Required] [FoldoutGroup("Prefabs Traps")]public GameObject rotateChainTrap;
-        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject gunTrap;
+        [Required] [FoldoutGroup("Prefabs Traps")]public GameObject gunTrap;
 
         [Required] [FoldoutGroup("Prefabs Characters")]public GameObject soldierPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")]public GameObject soldierSpearmanPrefab;
@@ -291,6 +292,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 workshopBench, arrowResource, thinWoodenWall,
                 stoneRockPrefab, sulfurRockPrefab,
                 stoneWallPrefab,
+                corpseStorageBox,
 
                 bed, soldierSpawner, oven, cctvSmall,
                 fruitBushPrefab,

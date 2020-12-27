@@ -434,7 +434,7 @@ MonoBehaviour:
   onGunHitSound: BulletFleshHit
   onArrowHitWhenDeadSound: ArrowFleshHitDead
   onGunHitWhenDeadSound: BulletFleshHitDead
-  prefabId: 6
+  prefabId: 57
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

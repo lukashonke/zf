@@ -34,7 +34,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 {
                     new BuildMenuItem
                     {
-                        id = PrefabIds.WoodenWall,
+                        id = PrefabIds.ThinWall,
                         label = "Wooden Fence",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 5)},
                         sellItems = new ItemCost[] { new ItemCost(GameResource.Wood, 3) },
@@ -157,8 +157,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             roomType = RoomType.Barracks,
                             placeholder = Gamesystem.Instance.roomPlaceholder,
-                            //deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder
-                        }
+                            deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder
+                        },
+                        description = "Defined space where soldiers will be bought and rest.",
                     },
                     new BuildMenuItem
                     {
@@ -199,7 +200,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             placeholder = Gamesystem.Instance.roomPlaceholder,
                             deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder
                         },
-                        description = "Simple items can be crafted here.",
+                        description = "Simple items like ammo can be crafted here.",
                     },
                     new BuildMenuItem
                     {
@@ -212,7 +213,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             placeholder = Gamesystem.Instance.roomPlaceholder,
                             deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder
                         },
-                        description = "You can grow food here.",
+                        description = "Food can be grown here.",
                     },
                 }},
                 new BuildMenuCategory { label = "Decorations", items = new List<BuildMenuItem>()
@@ -232,6 +233,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.StonePath,
                         label = "Stone Path",
                         action = BuildAction.Buy,
                         tool = BuildTool.Rect,
@@ -245,6 +247,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.StoneBricks,
                         label = "Stone Bricks",
                         action = BuildAction.Buy,
                         tool = BuildTool.Rect,
@@ -378,7 +381,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredRooms = new List<RoomType> {RoomType.Storage },
                         buildOnGround = true,
                         description = "Small Box for storing resources.",
-                        additionalDescription = new List<string>() { "must be built in Storage room" },
+                        additionalDescription = new List<string>() { "must be built in Storage room", "first one is free" },
+                        freeUnits = 1,
                     },
                     new BuildMenuItem
                     {
@@ -398,8 +402,25 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.LargeCorpseStorageBox,
+                        id = PrefabIds.CorpseStorageBox,
                         label = "Corpse Storage Box",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 5), new ItemCost(GameResource.Stone, 5)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.corpseStorageBox,
+                            snapToTileCenter = true
+                        },
+                        requiredRooms = new List<RoomType> {RoomType.ZombieStorage },
+                        buildOnGround = true,
+                        description = "Small Box for storing dead zombies.",
+                        additionalDescription = new List<string>() { "must be built in zombie morgue", "first one is free" },
+                        freeUnits = 1,
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.LargeCorpseStorageBox,
+                        label = "Large Corpse Storage Box",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 10), new ItemCost(GameResource.Stone, 10)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
@@ -456,7 +477,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.Instance.arrowTrapPrefab,
                             snapToTileCenter = true
                         },
-                        icon = Gamesystem.Instance.genericIcon,
                         material = Gamesystem.Instance.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new ArrowTrap().GetUiBriefDescription(),
@@ -473,7 +493,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.Instance.gunTrap,
                             snapToTileCenter = true
                         },
-                        icon = Gamesystem.Instance.genericIcon,
                         material = Gamesystem.Instance.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new GunTrap().GetUiBriefDescription(),
@@ -557,7 +576,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 {
                     new BuildMenuItem
                     {
-                        id = PrefabIds.Soldier,
+                        id = PrefabIds.Spearman,
                         label = "Spearman",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 400)},
                         priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.Instance.soldierSpearmanPrefab.GetPlayer().dailyWage), new ItemCost(GameResource.Food, 1)},
@@ -575,7 +594,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.Soldier,
+                        id = PrefabIds.Bowman,
                         label = "Bowman",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 400)},
                         priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.Instance.soldierBowPrefab.GetPlayer().dailyWage), new ItemCost(GameResource.Food, 1)},
@@ -593,7 +612,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.Soldier,
+                        id = PrefabIds.Knight,
                         label = "Knight",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500)},
                         priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.Instance.soldierKnightPrefab.GetPlayer().dailyWage), new ItemCost(GameResource.Food, 1)},
@@ -611,7 +630,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.Soldier,
+                        id = PrefabIds.Blunderbussman,
                         label = "Blunderbussman",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 600)},
                         priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.Instance.soldierBlunderbussPrefab.GetPlayer().dailyWage), new ItemCost(GameResource.Food, 1)},
@@ -629,7 +648,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.Soldier,
+                        id = PrefabIds.Crossbowman,
                         label = "Crossbowman",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500)},
                         priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.Instance.soldierCrossbowPrefab.GetPlayer().dailyWage), new ItemCost(GameResource.Food, 1)},
@@ -765,7 +784,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.Infected,
+                        id = PrefabIds.Skeleton,
                         label = "Skeleton",
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
@@ -778,7 +797,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.Infected,
+                        id = PrefabIds.Werewolf,
                         label = "Werewolf",
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],

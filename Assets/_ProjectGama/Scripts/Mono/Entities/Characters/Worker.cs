@@ -48,7 +48,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// <summary>
         /// workers role is to transport resources and dead zombies
         /// </summary>
-        TransportResources,
+        TransportAndBuild,
 
         /// <summary>
         /// workers role is to cut wood
@@ -544,7 +544,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         private bool CanPickupDeadZombies()
         {
-            return this.focus == WorkerFocus.TransportResources && (this.carrierPolicy == CarrierPolicy.CarryZombies ||
+            return this.focus == WorkerFocus.TransportAndBuild && (this.carrierPolicy == CarrierPolicy.CarryZombies ||
                                                                     this.carrierPolicy == CarrierPolicy.CarryAll) && this.CanStillCarry();
         }
 
@@ -904,7 +904,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             sb.AppendLine($"HP: {hp} / {maxHp}");
             sb.AppendLine($"Cost: {dailyWage}g / day");
-            sb.AppendLine($"Focus: {focus.ToString()}");
+            sb.AppendLine($"Focus: {focus.GetWorkerFocusName()}");
 
             if (isUnhappy)
             {
@@ -929,11 +929,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 SetMainWorkActivity(new PickupZombieActivity(this, new List<Zombie>() { zombie }, false));
 
                 // if worker has no work focus yet, set his focus to transporting resources
-                if (focus != WorkerFocus.TransportResources)
+                if (focus != WorkerFocus.TransportAndBuild)
                 {
                     Message("I will be transporting resources", 1f, .5f);
 
-                    focus = WorkerFocus.TransportResources;
+                    focus = WorkerFocus.TransportAndBuild;
                     carrierPolicy = CarrierPolicy.CarryAll;
                 }
 
@@ -1022,6 +1022,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 focus = WorkerFocus.FoodGatherer;
 
                 Message("I will be gathering food.", 1f, .5f);
+            }
+
+            return true;
+        }
+
+        private bool ForceBuildConstructionEntity(ConstructionEntity constructionEntity)
+        {
+            UnpauseActivities();
+
+            SetMainWorkActivity(new BuildActivity(this, constructionEntity, null, Guid.NewGuid()));
+
+            if (focus != WorkerFocus.TransportAndBuild)
+            {
+                focus = WorkerFocus.TransportAndBuild;
+
+                //Message("I will be gathering food.", 1f, .5f);
             }
 
             return true;
@@ -1158,6 +1174,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         return true;
                     }
                 }
+                else if (collider.GetConstructionEntity() is ConstructionEntity entity)
+                {
+                    if (ForceBuildConstructionEntity(entity))
+                    {
+                        Message("I'll build it.");
+                        return true;
+                    }
+                }
             }
 
             if (HasWorkActivity())
@@ -1212,7 +1236,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 case 1:
                 {
-                    return "Role";
+                    return "Focus";
                 }
                 case 2:
                 {
@@ -1222,7 +1246,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             break;
                         case WorkerFocus.ReloadTraps:
                             break;
-                        case WorkerFocus.TransportResources:
+                        case WorkerFocus.TransportAndBuild:
                             return "Policy";
                         case WorkerFocus.Woodcutter:
                             return "Policy";
@@ -1249,43 +1273,43 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         new DropdownItem
                         {
-                            name = "None",
+                            name = WorkerFocus.None.GetWorkerFocusName(),
                             value = WorkerFocus.None,
                             selected = this.focus == WorkerFocus.None
                         }, 
                         new DropdownItem
                         {
-                            name = "Transporter",
-                            value = WorkerFocus.TransportResources,
-                            selected = this.focus == WorkerFocus.TransportResources
+                            name = WorkerFocus.TransportAndBuild.GetWorkerFocusName(),
+                            value = WorkerFocus.TransportAndBuild,
+                            selected = this.focus == WorkerFocus.TransportAndBuild
                         }, 
                         new DropdownItem
                         {
-                            name = "Woodcutter",
+                            name = WorkerFocus.Woodcutter.GetWorkerFocusName(),
                             value = WorkerFocus.Woodcutter,
                             selected = this.focus == WorkerFocus.Woodcutter
                         },
                         new DropdownItem
                         {
-                            name = "Miner",
+                            name = WorkerFocus.Miner.GetWorkerFocusName(),
                             value = WorkerFocus.Miner,
                             selected = this.focus == WorkerFocus.Miner
                         },
                         new DropdownItem
                         {
-                            name = "Trap reloader",
+                            name = WorkerFocus.ReloadTraps.GetWorkerFocusName(),
                             value = WorkerFocus.ReloadTraps,
                             selected = this.focus == WorkerFocus.ReloadTraps
                         },
                         new DropdownItem
                         {
-                            name = "Workshop worker",
+                            name = WorkerFocus.WorkshopWorker.GetWorkerFocusName(),
                             value = WorkerFocus.WorkshopWorker,
                             selected = this.focus == WorkerFocus.WorkshopWorker
                         },
                         new DropdownItem
                         {
-                            name = "Food Gatherer",
+                            name = WorkerFocus.FoodGatherer.GetWorkerFocusName(),
                             value = WorkerFocus.FoodGatherer,
                             selected = this.focus == WorkerFocus.FoodGatherer
                         },
@@ -1299,7 +1323,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             break;
                         case WorkerFocus.ReloadTraps:
                             break;
-                        case WorkerFocus.TransportResources:
+                        case WorkerFocus.TransportAndBuild:
                             return new[]
                             {
                                 new DropdownItem
@@ -1329,13 +1353,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             {
                                 new DropdownItem
                                 {
-                                    name = "Craft arrows",
+                                    name = "Craft Arrows",
                                     value = WorkshopWorkerPolicy.CraftArrow,
                                     selected = this.workshopWorkerPolicy == WorkshopWorkerPolicy.CraftArrow
                                 },
                                 new DropdownItem
                                 {
-                                    name = "Craft stone ammo",
+                                    name = "Craft Stone ammo",
                                     value = WorkshopWorkerPolicy.CraftStoneAmmo,
                                     selected = this.workshopWorkerPolicy == WorkshopWorkerPolicy.CraftStoneAmmo
                                 },
@@ -1387,7 +1411,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             break;
                         case WorkerFocus.ReloadTraps:
                             break;
-                        case WorkerFocus.TransportResources:
+                        case WorkerFocus.TransportAndBuild:
                             carrierPolicy = (CarrierPolicy) item.value;
                             break;
                         case WorkerFocus.Woodcutter:
@@ -1552,7 +1576,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                     break;
                 }
-                case WorkerFocus.TransportResources:
+                case WorkerFocus.TransportAndBuild:
                 {
                     //TODO ukazat sipkou kam ponese
 

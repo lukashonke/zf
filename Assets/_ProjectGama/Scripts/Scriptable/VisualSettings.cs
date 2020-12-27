@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
@@ -26,6 +27,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
 
         public Dictionary<FruitBushType, Sprite> fruitBushSprite = new Dictionary<FruitBushType, Sprite>();
 
+        public Dictionary<PrefabIds, Sprite> prefabIcons = new Dictionary<PrefabIds, Sprite>();
+
         [Button("Recalculate shadows")]
         public void UpdateShadows()
         {
@@ -37,6 +40,16 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     shadow.RecalculateShadow();
                 }
             }
+        }
+
+        public Sprite GetPrefabIcon(PrefabIds id)
+        {
+            if (prefabIcons.ContainsKey(id))
+            {
+                return prefabIcons[id];
+            }
+
+            return null;
         }
     }
 

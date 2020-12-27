@@ -42,7 +42,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
             foreach (var order in workerOrders)
             {
-                if (order.worker != null && order.worker.GetEntity() is Worker worker && (worker.focus == WorkerFocus.None || worker.focus == WorkerFocus.TransportResources))
+                if (order.worker != null && order.worker.GetEntity() is Worker worker && (worker.focus == WorkerFocus.None || worker.focus == WorkerFocus.TransportAndBuild))
                 {
                     worker.SetWorkFocus(order.focus);
 
