@@ -59,22 +59,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             while (isAlive)
             {
                 var node = Utils.GetNodeAtPos(GetPosition());
-                //var baitPos = GetPosition();
-
                 var aggroIfPathExists = aggroGenerated;
                 var aggroIfPathNotExists = (int) (aggroGenerated * 0.9f);
 
-                /*var zombiesWithDistance = Gamesystem.Instance.GameobjectSelector.zombies.Select(z => new
+                var nearby = Utils.GetObjectsAtPosition(GetPosition(), range);
+                foreach (Collider2D collider in nearby)
                 {
-                    Zombie = z,
-                    Dist = Utils.Dist(z.GetPosition(), baitPos)
-                });*/
-
-                //int order = 0;
-
-                foreach (Zombie zombie in Gamesystem.Instance.GameobjectHolder.zombies)
-                {
-                    if (zombie.isAlive && Utils.Dist2(zombie.GetPosition(), GetPosition()) < range*range)
+                    var zombie = collider.gameObject.GetZombie();
+                    if (zombie != null && zombie.isAlive)
                     {
                         if (Utils.PathExists(zombie.GetPosition(), node))
                         {

@@ -71,6 +71,7 @@
 
         WheatResource = 47,
         GunTrap = 48,
-        CctvSmall = 49
+        CctvSmall = 49,
+        BlowupManTrap = 50
     }
 }

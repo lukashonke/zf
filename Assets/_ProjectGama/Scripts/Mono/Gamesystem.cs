@@ -123,6 +123,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required] [FoldoutGroup("Prefabs Traps")]public GameObject zombieBaitPrefab;
         [Required] [FoldoutGroup("Prefabs Traps")]public GameObject rotateChainTrap;
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject gunTrap;
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject blowupManTrap;
 
         [Required] [FoldoutGroup("Prefabs Characters")]public GameObject soldierPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")]public GameObject soldierSpearmanPrefab;
@@ -296,6 +297,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 fruitBushPrefab,
                 cropField,
                 gunTrap,
+                blowupManTrap,
 
                 werewolfPrefab, skeletonPrefab, foodResource, demonEssenceResource,
 
