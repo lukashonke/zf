@@ -936,14 +936,18 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private void UpdatePopulationInfo()
         {
-            int notificationId = "player-population-nobeds".GetHashCode();
-            if (playerPopulation > bedCount)
+            // show notification about missing beds only if player has Barracks
+            if (GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == RoomType.Barracks))
             {
-                Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Not enough beds for your units!", "Some soldiers or workers will not regenerate HP.", float.MaxValue, Gamesystem.Instance.genericIcon);
-            }
-            else
-            {
-                Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
+                int notificationId = "player-population-nobeds".GetHashCode();
+                if (playerPopulation > bedCount)
+                {
+                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Not enough beds for your units!", "Some soldiers or workers will not regenerate HP.", float.MaxValue, Gamesystem.Instance.genericIcon);
+                }
+                else
+                {
+                    Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
+                }
             }
         }
 

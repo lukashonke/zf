@@ -692,17 +692,23 @@ namespace Assets._ProjectGama.Scripts.Util
             newPlaceholder.transform.position = pos;
 
             var e = newPlaceholder.GetComponentInChildren<Entity>();
+
+            ConstructionEntity construction;
             if (e != null)
             {
+                construction = e.gameObject.AddComponent<ConstructionEntity>();
+
                 //TODO draw line 
                 //TODO create rectangle + autoinsert floor inside? ala staveni mistností
                 Object.Destroy(e);
             }
+            else
+            {
+                construction = newPlaceholder.AddComponent<ConstructionEntity>();
+            }
 
-            var construction = newPlaceholder.AddComponent<ConstructionEntity>();
             construction.prefab = prefab;
             construction.priceItems = priceItems;
-
 
             if (entity != null)
             {

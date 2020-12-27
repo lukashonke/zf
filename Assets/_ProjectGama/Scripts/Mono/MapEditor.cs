@@ -699,9 +699,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                         {
                             if (activeBuildingItem.tool == BuildTool.Single)
                             {
-                                if (CanBuy(activeBuildingItem))
+                                if (CanBuildAtPosition(mousePositionWorld, true))
                                 {
-                                    if (CanBuildAtPosition(mousePositionWorld, true))
+                                    if (CanBuy(activeBuildingItem))
                                     {
                                         Buy(activeBuildingItem);
 
@@ -713,14 +713,16 @@ namespace Assets._ProjectGama.Scripts.Mono
                                     }
                                     else
                                     {
-                                        Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Cannot build here", false);
+                                        
+
+                                        Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enough resources", false);
 
                                         MasterAudio.PlaySoundAndForget(Gamesystem.Instance.cannotBuildHereSoundEffect);
                                     }
                                 }
                                 else
                                 {
-                                    Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enought resources", false);
+                                    Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Cannot build here", false);
 
                                     MasterAudio.PlaySoundAndForget(Gamesystem.Instance.cannotBuildHereSoundEffect);
                                 }
@@ -882,7 +884,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                     }
                                     else
                                     {
-                                        Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enought resources", false);
+                                        Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enough resources", false);
 
                                         MasterAudio.PlaySoundAndForget(Gamesystem.Instance.cannotBuildHereSoundEffect);
                                     }
@@ -955,9 +957,9 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                         if (Input.GetMouseButtonDown(0))
                         {
-                            if (CanBuy(activeBuildingItem))
+                            if (CanBuildAtPosition(targetPos, true))
                             {
-                                if (CanBuildAtPosition(targetPos, true))
+                                if (CanBuy(activeBuildingItem))
                                 {
                                     Buy(activeBuildingItem);
 
@@ -989,15 +991,14 @@ namespace Assets._ProjectGama.Scripts.Mono
                                 }
                                 else
                                 {
-                                    Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Cannot build here", false);
+                                    Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enough resources", false);
 
                                     MasterAudio.PlaySoundAndForget(Gamesystem.Instance.cannotBuildHereSoundEffect);
                                 }
                             }
                             else
                             {
-                                Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enought resources", false);
-
+                                Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Cannot build here", false);
                                 MasterAudio.PlaySoundAndForget(Gamesystem.Instance.cannotBuildHereSoundEffect);
                             }
                         }

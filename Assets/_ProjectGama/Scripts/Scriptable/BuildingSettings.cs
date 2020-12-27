@@ -341,7 +341,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.SoldierSpawner,
                         label = "Soldier Portal",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 30)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 20)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {

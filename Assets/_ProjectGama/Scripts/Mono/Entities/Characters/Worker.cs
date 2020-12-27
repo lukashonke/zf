@@ -1452,7 +1452,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             PlaySound(onCarrySound);
         }
-
+        
         public void PlayZombiePickupSound()
         {
             PlaySound(onCarrySound);
