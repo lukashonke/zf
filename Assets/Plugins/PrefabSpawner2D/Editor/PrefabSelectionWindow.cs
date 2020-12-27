@@ -28,11 +28,13 @@ public class PrefabSelectionWindow
         {
             float[] randomEuler = { 0.0f, 0.0f, 0.0f };
 
+            float[] randomRotationSpeps = { 0, 90, 180, 270 };
+
             for (int i = 0; i < 3; ++i)
             {
                 if (randomRotationXYZ[i])
                 {
-                    randomEuler[i] = Random.Range(0, 361);
+                    randomEuler[i] = randomRotationSpeps[Random.Range(0, randomRotationSpeps.Length)];
                 }
             }
 
