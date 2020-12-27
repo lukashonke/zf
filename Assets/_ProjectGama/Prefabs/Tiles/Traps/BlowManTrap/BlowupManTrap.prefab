@@ -302,7 +302,7 @@ MonoBehaviour:
   onGunHitSound: 
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
-  prefabId: 0
+  prefabId: 59
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
