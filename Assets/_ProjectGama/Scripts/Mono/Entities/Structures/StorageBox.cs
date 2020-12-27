@@ -256,7 +256,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             StringBuilder sb = new StringBuilder();
 
-            sb.AppendLine($"Capacity: {GetTakenCapacity()} / {capacity}");
+            int capacityPercent = (int) Math.Round(GetTakenCapacity() / (float)capacity * 100);
+
+            sb.AppendLine($"Capacity: {capacityPercent}%");
 
             foreach (var kp in resources)
             {

@@ -25,7 +25,7 @@ MonoBehaviour:
   - resource: 0
     initialAmount: 0
     visibleInResourcesOverview: 1
-    slotTaken: 100
+    slotTaken: 1
     boughtAmountFirstButton: 10
     boughtAmountSecondButton: 100
     canBeBoughtForMoney: 0
@@ -115,7 +115,7 @@ MonoBehaviour:
   - resource: 7
     initialAmount: 50
     visibleInResourcesOverview: 1
-    slotTaken: 100
+    slotTaken: 10
     boughtAmountFirstButton: 10
     boughtAmountSecondButton: 100
     canBeBoughtForMoney: 0

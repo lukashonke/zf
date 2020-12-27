@@ -123,6 +123,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
 
             noCostMode = GameObject.Find("NoCostModeToggle").GetComponent<Toggle>().isOn;
+
+            StartCoroutine(CanBuildCheckCoroutine());
         }
 
         public void Update()
@@ -1327,6 +1329,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                     return false;
                 }
 
+                if (!Utils.IsAreaWalkable(pos))
+                {
+                    return false;
+                }
+
                 if (Gamesystem.Instance.TerrainTilemap.GetTile(tilePos) != null)
                 {
                     return false;
@@ -1530,11 +1537,14 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
             }
 
+
             menu.buildPanel.SetActive(true);
 
             MasterAudio.PlaySoundAndForget(Gamesystem.Instance.openTabSoundEffect);
 
             openedMenuCategory = menu;
+
+            CheckWhatCanBuy();
         }
 
         private void BuildMenu(BuildMenuCategory menu)
@@ -1550,6 +1560,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 var itemGo = GameObject.Instantiate(itemTemplate, panelTransform);
 
                 itemGo.SetActive(true);
+
+                item.SetGameObject(itemGo);
 
                 var text = itemGo.GetComponent<ButtonManagerBasic>();
 
@@ -1617,6 +1629,66 @@ namespace Assets._ProjectGama.Scripts.Mono
             this.placeholderRotation = Quaternion.identity;
         }
 
+        private IEnumerator CanBuildCheckCoroutine()
+        {
+            var waiter = new WaitForSeconds(.5f);
+            while (true)
+            {
+                if (openedMenuCategory != null)
+                {
+                    CheckWhatCanBuy();
+                }
+                    
+                yield return waiter;
+            }
+        }
+
+        private void CheckWhatCanBuy()
+        {
+            foreach (var menuItem in openedMenuCategory.items)
+            {
+                if (noCostMode)
+                {
+                    menuItem.SetBuildDisabled(false);
+                    continue;
+                }
+
+                bool disableBuild = false;
+                var roomReq = menuItem.requiredRooms?.Any() ?? false;
+                if (roomReq)
+                {
+                    foreach (RoomType room in menuItem.requiredRooms)
+                    {
+                        if (!GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == room))
+                        {
+                            disableBuild = true;
+                            break;
+                        }
+                    }
+                }
+
+                if (!CanBuy(menuItem))
+                {
+                    disableBuild = true;
+                }
+
+                if (menuItem.limitUnits > 0)
+                {
+                    if (menuItem.entity is RoomDefineEntity room)
+                    {
+                        var existing = GameobjectHolder.Instance.rooms.Count(r => r.GetRoomType() == room.roomType);
+
+                        if (existing >= menuItem.limitUnits)
+                        {
+                            disableBuild = true;
+                        }
+                    }
+                }
+
+                menuItem.SetBuildDisabled(disableBuild);
+            }
+        }
+
         private bool CanBuildAtPosition(Vector3 pos, bool sendMsg=false)
         {
             if (this.activeBuildingItem != null && this.activeBuildingItem.canBuildNearZombies) return true;
@@ -1666,6 +1738,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                         return false;
                     }
 
+                    if (!Utils.IsAreaWalkable(pos))
+                    {
+                        return false;
+                    }
+
                     var constructionEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, tilePos);
                     if (constructionEntity != null)
                     {
@@ -1681,6 +1758,11 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                     var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, tilePos);
                     if (structure != null)
+                    {
+                        return false;
+                    }
+
+                    if (!Utils.IsAreaWalkable(pos))
                     {
                         return false;
                     }
@@ -2090,6 +2172,11 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, vector);
             if (structure != null)
+            {
+                return false;
+            }
+
+            if (!Utils.IsAreaWalkable(Gamesystem.Instance.StructuresTilemap.CellToWorld(vector)))
             {
                 return false;
             }

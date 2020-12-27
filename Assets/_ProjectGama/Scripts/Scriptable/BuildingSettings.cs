@@ -174,6 +174,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         description = "Defined space for storing resources into storage boxes.",
                         additionalDescription = new List<string>() { "only 1 can be defined" },
+                        limitUnits = 1
                     },
                     new BuildMenuItem
                     {
@@ -188,6 +189,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         description = "Defined space for storing dead enemies into storage boxes.",
                         additionalDescription = new List<string>() { "only 1 can be defined" },
+                        limitUnits = 1
                     },
                     new BuildMenuItem
                     {
@@ -291,7 +293,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.Cctv,
+                        id = PrefabIds.CctvSmall,
                         label = "Small Eye of Vision",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 20)},
                         action = BuildAction.Buy,

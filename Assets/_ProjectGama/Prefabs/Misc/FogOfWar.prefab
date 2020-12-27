@@ -51,14 +51,14 @@ MonoBehaviour:
   physics: 1
   pointFiltering: 0
   blurAmount: 1
-  blurIterations: 2
-  blurType: 1
+  blurIterations: 1
+  blurType: 0
   updateUnits: 1
   updateAutomatically: 1
   outputToTexture: 1
   partialFogAmount: 0.5
-  fadeInDuration: 0.5
-  fadeOutDuration: 0.5
+  fadeInDuration: 1
+  fadeOutDuration: 2
   renderType: 1
   multithreaded: 0
   threads: 2

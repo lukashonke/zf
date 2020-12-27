@@ -941,6 +941,7 @@ MonoBehaviour:
   daysNotPaid: 0
   daysNotFed: 0
   noBedApplyPenaltyDelay: 20
+  movementPathVisualiser: {fileID: 0}
   onCarrySound: 
   onDropSound: 
   onCraftStartSound: WorkerCraftStart
@@ -1036,7 +1037,7 @@ MonoBehaviour:
   absoluteOffset: 0
   offset: {x: 0, y: 3}
   boxSize: {x: 5, y: 5}
-  circleRadius: 8
+  circleRadius: 6
   innerRadius: 1
   angle: 180
   texture: {fileID: 0}

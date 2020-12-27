@@ -543,7 +543,7 @@ MonoBehaviour:
   onZombieRandomSound: 
   meleeAttackInterval: 1
   aiUpdateInterval: 0.5
-  visibilityRange: 12
+  visibilityRange: 5
   aggressionReduceInterval: 3
   scriptedWaveGroup:
     spawnPosition: {fileID: 0}
@@ -733,7 +733,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   team: 0
-  minFogStrength: 1
+  minFogStrength: 0.5
   onFogEnter:
     m_PersistentCalls:
       m_Calls:

@@ -961,5 +961,19 @@ namespace Assets._ProjectGama.Scripts.Util
 
             return null;
         }
+
+        private static NNConstraint walkableConstraint = new NNConstraint
+        {
+            constrainWalkability = true,
+            walkable = true
+        };
+
+        public static bool IsAreaWalkable(Vector3 pos)
+        {
+            var nearest = AstarPath.active.GetNearest(pos);
+            if (!nearest.node.Walkable)
+                return false;
+            return true;
+        }
     }
 }

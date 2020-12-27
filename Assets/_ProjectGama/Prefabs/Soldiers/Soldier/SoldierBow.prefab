@@ -449,6 +449,7 @@ MonoBehaviour:
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 8612772123816884213}
   renderer: {fileID: 0}
+  shadowRenderer: {fileID: 0}
   bloodPrefabs: []
   onSpotEnemySound: 
   onVelocityDamageSound: 
@@ -481,7 +482,7 @@ MonoBehaviour:
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
-  primaryAttackDistance: 12
+  primaryAttackDistance: 7
   meleeDistance: 0.75
   isCurrentlyMeleeAttacking: 0
   meleeDamage: 25
@@ -546,7 +547,7 @@ MonoBehaviour:
   reloadFinishSound: 
   aggressionReduceInterval: 3
   aiUpdateInterval: 0.5
-  visibilityRange: 12
+  visibilityRange: 7
   instantRotateTowardsTargetBeforeFiring: 0
   maxAttackers: 10
   meleeCriticalHitChance: 750
@@ -558,13 +559,13 @@ MonoBehaviour:
   guardTarget: {x: 0, y: 0, z: 0}
   hasRangedAttack: 1
   fullAutoShootInterval: 0.2
-  reloadDuration: 3
+  reloadDuration: 2
   magazineCapacity: 1
   magazineAmmo: 1
   ammoType: 3
   isReloading: 0
   shootDamage: 25
-  maxShootDistance: 12
+  maxShootDistance: 7
   maxAngleToShoot: 8
   isHoldingFire: 0
   projectilePierceCount: 1
@@ -828,9 +829,9 @@ MonoBehaviour:
   brightness: 1
   shapeType: 0
   absoluteOffset: 0
-  offset: {x: 0, y: 3}
+  offset: {x: 0, y: 0}
   boxSize: {x: 5, y: 5}
-  circleRadius: 8
+  circleRadius: 6
   innerRadius: 1
   angle: 180
   texture: {fileID: 0}

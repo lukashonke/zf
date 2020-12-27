@@ -257,7 +257,7 @@ MonoBehaviour:
   builtByWorker: 1
   buildDuration: 3
   tile: {fileID: 0}
-  capacity: 10000
+  capacity: 20000
 --- !u!1 &2222576652859453822
 GameObject:
   m_ObjectHideFlags: 0

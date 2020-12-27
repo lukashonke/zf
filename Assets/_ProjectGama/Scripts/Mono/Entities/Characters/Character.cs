@@ -23,6 +23,7 @@ using Pathfinding;
 using Pathfinding.RVO;
 using PathologicalGames;
 using Sirenix.OdinInspector;
+using Sirenix.OdinInspector.Editor;
 using Spine.Unity;
 using TMPro;
 using UnityEngine;
@@ -59,6 +60,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [HideInInspector]protected Seeker seeker;
         [HideInInspector]protected RVOController rvoController;
         [HideInInspector]public new SpriteRenderer renderer;
+        [HideInInspector] public SpriteRenderer shadowRenderer;
         [HideInInspector][Tooltip("Objects spawned when this entity receives damage")] 
         public GameObject[] bloodPrefabs;
 
@@ -247,6 +249,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             rvoController = GetComponent<RVOController>();
             renderer = GetComponent<SpriteRenderer>();
 
+            var shadowGo = transform.Find("Shadow");
+            if (shadowGo != null)
+            {
+                shadowRenderer = shadowGo.gameObject.GetComponent<SpriteRenderer>();
+            }
+
             // setup animator - two possibiliites (unity native spritesheet animation or Spine animation)
             var unityAnimator = GetComponent<Animator>();
             if (unityAnimator != null)
@@ -305,6 +313,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 // entity accepts fog of war events - so make him invisible until fow makes him visible
                 renderer.enabled = false;
+                if (shadowRenderer != null)
+                {
+                    shadowRenderer.enabled = false;
+                }
                 currentlyVisibleDueToFow = false;
             }
 
@@ -1524,6 +1536,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             //TODO vola se vzdy kdyz vstoupi dovnitr
 
             renderer.enabled = true;
+            if (shadowRenderer != null)
+            {
+                shadowRenderer.enabled = true;
+            }
 
             if (statusbar != null)
             {
@@ -1540,6 +1556,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             base.OnFogOfWarExit();
 
             renderer.enabled = false;
+            if (shadowRenderer != null)
+            {
+                shadowRenderer.enabled = false;
+            }
 
             if (statusbar != null)
             {

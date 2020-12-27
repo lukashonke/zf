@@ -15,6 +15,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public class CorpseStorageBox : StorageBox
     {
+        public int zombieTakeCapacity = 100;
+
         [JsonProperty]
         [FoldoutGroup("Storage")]
         public Dictionary<(ZombieClass, ZombieCorpseDamage), int> storedZombies = new Dictionary<(ZombieClass, ZombieCorpseDamage), int>();
@@ -85,7 +87,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         public override int GetTakenCapacity()
         {
-            return storedZombies.Select(s => s.Value * 100).Sum();
+            return storedZombies.Select(s => s.Value * zombieTakeCapacity).Sum();
         }
 
         public override bool ResourcesStoredCountToGlobalResources()
