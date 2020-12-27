@@ -420,7 +420,7 @@ MonoBehaviour:
   reloadStartSound: 
   reloadEndSound: 
   damage: 5
-  motorSpeed: 100
+  motorSpeed: 1000
   motorSpeedLimit: 10000
   rotateDuration: 15
   damageDealInterval: 2
@@ -446,6 +446,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_AngleLimits.m_UpperAngle
       value: 45
+      objectReference: {fileID: 0}
+    - target: {fileID: 627925088120480720, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_ConnectedAnchor.x
+      value: 0.16114667
+      objectReference: {fileID: 0}
+    - target: {fileID: 627925088120480720, guid: c0819fe8bcd0d04479cea4e404f202a7,
+        type: 3}
+      propertyPath: m_ConnectedAnchor.y
+      value: 0.0014886513
       objectReference: {fileID: 0}
     - target: {fileID: 1778343497873895661, guid: c0819fe8bcd0d04479cea4e404f202a7,
         type: 3}
