@@ -1113,7 +1113,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 Debug.Log(tile);
             }
 
-            foreach (BuildMenuItem item in buildMenus.First(m => m.label == "Rooms").items)
+            foreach (BuildMenuItem item in Gamesystem.Instance.buildingSettings.Items.First(m => m.label == "Rooms").items)
             {
                 if (item.entity is RoomDefineEntity roomBuildSettings && roomBuildSettings.roomType == roomType && item.limitUnits > 0)
                 {
