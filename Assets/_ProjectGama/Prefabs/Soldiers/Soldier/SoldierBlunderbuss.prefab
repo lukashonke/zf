@@ -793,7 +793,7 @@ MonoBehaviour:
   useRaycasting: 1
   mask:
     serializedVersion: 2
-    m_Bits: 361216
+    m_Bits: 99072
   thickRaycast: 1
   thickRaycastRadius: 0.5
   use2DPhysics: 1

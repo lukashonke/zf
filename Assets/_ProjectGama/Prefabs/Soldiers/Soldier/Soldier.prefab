@@ -369,6 +369,7 @@ MonoBehaviour:
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 7680474967044716264}
   renderer: {fileID: 0}
+  shadowRenderer: {fileID: 0}
   bloodPrefabs: []
   onSpotEnemySound: 
   onVelocityDamageSound: 
@@ -712,7 +713,7 @@ MonoBehaviour:
   useRaycasting: 1
   mask:
     serializedVersion: 2
-    m_Bits: 361216
+    m_Bits: 99072
   thickRaycast: 1
   thickRaycastRadius: 0.5
   use2DPhysics: 1

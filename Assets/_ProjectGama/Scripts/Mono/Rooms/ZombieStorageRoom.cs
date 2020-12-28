@@ -30,20 +30,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             return box;
         }
 
-        public override void CheckAndUpdateRequirementsNotifications()
+        public override bool CheckAndUpdateRequirementsNotifications()
         {
-            base.CheckAndUpdateRequirementsNotifications();
+            var baseCheck = base.CheckAndUpdateRequirementsNotifications();
+            if (!baseCheck) return false;
 
             var structures = this.GetStructuresInRoom();
 
             if (!structures.OfType<StorageBox>().Any(b => b.GetStorageBoxType() == BoxType.Corpse))
             {
                 SetWarning("Build Corpse Storage Box");
-                Invoke("DoRequirementsCheck", 1f);
+                return false;
             }
             else
             {
                 SetWarning(null);
+                return true;
             }
         }
     }

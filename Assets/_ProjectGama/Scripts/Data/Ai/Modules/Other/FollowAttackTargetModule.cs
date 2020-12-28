@@ -1,6 +1,7 @@
 ﻿using System;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
+using Assets._ProjectGama.Scripts.Util;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -47,7 +48,13 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                 //Debug.DrawLine(character.GetPosition(), pos, Color.magenta, 1f);
                 //Debug.DrawLine(character.GetPosition(), target.GetPosition(), Color.red, 1f);
 
-                character.SetMoveTarget(pos, false, Random.Range(0, 1f));
+                bool updatePathSmoothing = false;
+                if (character is Zombie zombie)
+                {
+                    updatePathSmoothing = Utils.Dist2(character.GetPosition(), target.GetPosition()) < zombie.visibilityRange * zombie.visibilityRange;
+                }
+
+                character.SetMoveTarget(pos, false, Random.Range(0, 1f), updatePathSmoothing: true);
             }
             else // reset - nothing to hate
             {

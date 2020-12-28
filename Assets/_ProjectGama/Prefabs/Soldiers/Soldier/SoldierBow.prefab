@@ -774,7 +774,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxSpeed: 1
   endReachedDistance: 0.04
-  pickNextWaypointDist: 0.36
+  pickNextWaypointDist: 0.04
   enableRotation: 1
   canMove: 1
   constrainInsideGraph: 0
@@ -794,7 +794,7 @@ MonoBehaviour:
   useRaycasting: 1
   mask:
     serializedVersion: 2
-    m_Bits: 361216
+    m_Bits: 99072
   thickRaycast: 1
   thickRaycastRadius: 0.5
   use2DPhysics: 1

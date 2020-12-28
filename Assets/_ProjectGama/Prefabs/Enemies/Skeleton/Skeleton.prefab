@@ -23,6 +23,7 @@ GameObject:
   - component: {fileID: -1290059459987421290}
   - component: {fileID: 5480140752840275794}
   - component: {fileID: -8117906394554136952}
+  - component: {fileID: 8485908982481132557}
   m_Layer: 10
   m_Name: Skeleton
   m_TagString: Untagged
@@ -341,6 +342,7 @@ MonoBehaviour:
   onDieEffect: {fileID: 7317003695852775577}
   receiveCriticalDamageEffect: {fileID: 7515063037958490647}
   renderer: {fileID: 0}
+  shadowRenderer: {fileID: 0}
   bloodPrefabs: []
   onSpotEnemySound: 
   onVelocityDamageSound: 
@@ -1015,6 +1017,29 @@ MonoBehaviour:
     fillPass:
       shader: {fileID: 0}
       serializedProperties: []
+--- !u!114 &8485908982481132557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7315946960774672195}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b090bec917bbe4c3bbc612ef13f7c4a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 1
+  useRaycasting: 1
+  mask:
+    serializedVersion: 2
+    m_Bits: 33536
+  thickRaycast: 1
+  thickRaycastRadius: 0.5
+  use2DPhysics: 1
+  raycastOffset: {x: 0, y: 0, z: 0}
+  useGraphRaycasting: 0
+  quality: 0
 --- !u!1 &7333113687144174720
 GameObject:
   m_ObjectHideFlags: 0

@@ -15,9 +15,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             return RoomType.Barracks;
         }
 
-        public override void CheckAndUpdateRequirementsNotifications()
+        public override bool CheckAndUpdateRequirementsNotifications()
         {
-            base.CheckAndUpdateRequirementsNotifications();
+            var baseCheck = base.CheckAndUpdateRequirementsNotifications();
+            if (!baseCheck) return false;
 
             var structures = this.GetStructuresInRoom();
 
@@ -41,12 +42,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
                 }
 
                 SetWarning(message);
-
-                if(message != null) Invoke("DoRequirementsCheck", 1f);
+                return false;
             }
             else
             {
                 SetWarning(null);
+                return true;
             }
         }
     }

@@ -58,6 +58,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [HideInInspector]public GamaAnimator animator;
         [HideInInspector]protected ZombiePath2 zombiePath2;
         [HideInInspector]protected Seeker seeker;
+        [HideInInspector] protected SimpleSmoothModifier simpleSmoothModifier;
+        [HideInInspector] protected RaycastModifier raycastModifier;
         [HideInInspector]protected RVOController rvoController;
         [HideInInspector]public new SpriteRenderer renderer;
         [HideInInspector] public SpriteRenderer shadowRenderer;
@@ -248,6 +250,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             seeker = GetComponent<Seeker>();
             rvoController = GetComponent<RVOController>();
             renderer = GetComponent<SpriteRenderer>();
+
+            simpleSmoothModifier = GetComponent<SimpleSmoothModifier>();
+            raycastModifier = GetComponent<RaycastModifier>();
+
+            canChangePathSmoothing = raycastModifier != null && simpleSmoothModifier != null;
 
             var shadowGo = transform.Find("Shadow");
             if (shadowGo != null)
@@ -621,7 +628,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// <param name="forceThisPathUntilComplete">If true, no other path will be possible to set until entity moves to the target. It can be overriden only with 'forceChangePathNow' parameter</param>
         /// <param name="idleRotationTarget">Target to rotate towards immediatelly after path is completed</param>
         /// <returns>false if path could not be set, otherwise true</returns>
-        public bool SetMoveTarget(Func<Vector3> target, bool forceChangePathNow=false, float? pathStartTime=null, System.Action pathNotAccessibleAction=null, bool resetWhenNotAccessible=false, bool onlyWhenPathPossible=false, bool forceThisPathUntilComplete=false, Func<IdleRotationTarget> idleRotationTarget=null, MovementPathType pathType=MovementPathType.Unknown)
+        public bool SetMoveTarget(Func<Vector3> target, bool forceChangePathNow=false, float? pathStartTime=null, System.Action pathNotAccessibleAction=null, bool resetWhenNotAccessible=false, bool onlyWhenPathPossible=false, bool forceThisPathUntilComplete=false, Func<IdleRotationTarget> idleRotationTarget=null, MovementPathType pathType=MovementPathType.Unknown, bool updatePathSmoothing=false)
         {
             if (isRooted) return false;
 
@@ -664,6 +671,25 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 pathToFind = () =>
                 {
                     var targetPos = target();
+
+                    if (canChangePathSmoothing && !updatePathSmoothing)
+                    {
+                        ResetPathSmoothing();
+                    }
+                    else if(canChangePathSmoothing)
+                    {
+                        var distance = Utils.Dist1(GetPosition(), targetPos);
+                        if (Utils.IsPathClear(this, targetPos, distance))
+                        {
+                            Debug.Log("path clear"); // prej tam nic neni
+                            SetPathSmoothingType(PathSmoothingType.Raycast);
+                        }
+                        else
+                        {
+                            Debug.Log("path NOT clear");
+                            SetPathSmoothingType(PathSmoothingType.Default);
+                        }
+                    }
 
                     var p = ABPath.Construct(GetPosition(), targetPos, null);
 
@@ -1770,6 +1796,44 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             else
             {
                 this.transform.position = nodePos;
+            }
+        }
+
+        private PathSmoothingType currentPathSmoothing = PathSmoothingType.Default;
+        private bool canChangePathSmoothing = false;
+
+        public void SetPathSmoothingType(PathSmoothingType type)
+        {
+            if (canChangePathSmoothing)
+            {
+                currentPathSmoothing = type;
+                switch (type)
+                {
+                    case PathSmoothingType.Default:
+                        simpleSmoothModifier.enabled = true;
+                        raycastModifier.enabled = false;
+                        break;
+                    case PathSmoothingType.Raycast:
+                        simpleSmoothModifier.enabled = false;
+                        raycastModifier.enabled = true;
+                        break;
+                    default:
+                        throw new ArgumentOutOfRangeException(nameof(type), type, null);
+                }
+            }
+        }
+
+        public virtual PathSmoothingType GetDefaultPathSmoothing()
+        {
+            return PathSmoothingType.Default;
+        }
+
+        public void ResetPathSmoothing()
+        {
+            Debug.Log("reseting");
+            if (currentPathSmoothing != GetDefaultPathSmoothing())
+            {
+                SetPathSmoothingType(GetDefaultPathSmoothing());
             }
         }
 

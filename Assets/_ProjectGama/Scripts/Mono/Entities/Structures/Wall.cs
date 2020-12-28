@@ -30,5 +30,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
             AstarPath.active.UpdateGraphs(update, Single.MinValue);
         }
+
+        public override bool AllowRoomOnTiles()
+        {
+            return false;
+        }
     }
 }

@@ -216,12 +216,15 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 var go = Gamesystem.Instance.MapEditor.CreateNewRoom(roomType, new Vector3Int[0]);
 
-                ES3.Save($"{id}-pos", go.gameObject.transform.position, settings);
+                if (go != null)
+                {
+                    ES3.Save($"{id}-pos", go.gameObject.transform.position, settings);
 
-                var json = ES3.Load<string>($"{id}-data", settings);
-                JsonConvert.PopulateObject(json, go.GetComponent<Room>(), jsonSettings);
+                    var json = ES3.Load<string>($"{id}-data", settings);
+                    JsonConvert.PopulateObject(json, go.GetComponent<Room>(), jsonSettings);
 
-                go.GetComponent<Room>().Reinitialize();
+                    go.GetComponent<Room>().Reinitialize();
+                }
             }
         }
 

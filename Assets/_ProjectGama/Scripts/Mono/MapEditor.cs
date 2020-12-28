@@ -506,7 +506,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                                 if (isDeleteDragging)
                                 {
-                                    UnsetRoomAtTiles(activeBuildingItem, tiles);
+                                    UnsetRoomAtTiles(tiles);
 
                                     MasterAudio.PlaySound3DAtVector3AndForget(Gamesystem.Instance.removeRoomSoundEffect, mousePositionWorld);
                                 }
@@ -1087,7 +1087,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public bool CanBuildRoomAt(RoomDefineEntity room, Vector3Int tile)
         {
-            var r = GetRoomAtTile(tile);
+            var r = RoomUtils.GetRoomAtTile(tile);
 
             if (r == null) return true;
 
@@ -1101,7 +1101,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public bool GetIfNoRoomAt(Vector3Int tile)
         {
-            return GetRoomAtTile(tile) == null;
+            return RoomUtils.GetRoomAtTile(tile) == null;
         }
 
         public GameObject CreateNewRoom(RoomType roomType, Vector3Int[] tiles)
@@ -1111,6 +1111,18 @@ namespace Assets._ProjectGama.Scripts.Mono
             foreach (var tile in tiles)
             {
                 Debug.Log(tile);
+            }
+
+            foreach (BuildMenuItem item in buildMenus.First(m => m.label == "Rooms").items)
+            {
+                if (item.entity is RoomDefineEntity roomBuildSettings && roomBuildSettings.roomType == roomType && item.limitUnits > 0)
+                {
+                    var roomsCount = GameobjectHolder.Instance.rooms.Count(r => r.GetRoomType() == roomType);
+                    if (roomsCount >= item.limitUnits)
+                    {
+                        return null;
+                    }
+                }
             }
 
             Vector3 roomPrefabPos = new Vector3();
@@ -1376,9 +1388,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        private void UnsetRoomAtTiles(BuildMenuItem buildMenuItem, Vector3Int[] tiles)
+        public void UnsetRoomAtTiles(Vector3Int[] tiles)
         {
-            var existingRooms = tiles.Select(t => GetRoomAtTile(t)).Where(r => r != null).Distinct().ToList();
+            var existingRooms = tiles.Select(t => RoomUtils.GetRoomAtTile(t)).Where(r => r != null).Distinct().ToList();
 
             foreach (Room existingRoom in existingRooms)
             {
@@ -1409,13 +1421,35 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        public void SetRoomAtTiles(RoomType roomType, Vector3Int[] tiles)
+        public void SetRoomAtTiles(RoomType roomType, Vector3Int[] tiles, bool sendMessage)
         {
             // zjistit jestli vytvarim novou room nebo jestli extenduju jednu ze stavajicich
 
+            var gi = Gamesystem.Instance.GridInformation;
+            foreach (Vector3Int tile in tiles)
+            {
+                if (TilemapUtils.IsWallOnTile(gi, tile))
+                {
+                    if (sendMessage)
+                    {
+                        Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Cannot place room on walls", false);
+                    }
+                    return;
+                }
+
+                if (!Utils.IsAreaWalkable(Gamesystem.Instance.StructuresTilemap.CellToWorld(tile)))
+                {
+                    if (sendMessage)
+                    {
+                        Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Cannot place room here.", false);
+                    }
+                    return;
+                }
+            }
+
             var borderTiles = TilemapUtils.GetRectangleNextToBorderTilePositions(tiles);
 
-            var possibleExistingRooms = tiles.Union(borderTiles).Select(t => GetRoomAtTile(t)).Where(r => r != null).Distinct().ToList();
+            var possibleExistingRooms = tiles.Union(borderTiles).Select(t => RoomUtils.GetRoomAtTile(t)).Where(r => r != null).Distinct().ToList();
 
             // mistnosti ktere se spoji do novhn
             var existingRoomsExtendingNewRoom = possibleExistingRooms.Where(r => r.GetRoomType() == roomType);
@@ -1438,12 +1472,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             // zjistit jestli vytvarim novou room nebo jestli extenduju jednu ze stavajicich
 
-            SetRoomAtTiles(buildingRoom.roomType, tiles);
-        }
-
-        public Room GetRoomAtTile(Vector3Int tile)
-        {
-            return Gamesystem.Instance.GridInformation.GetPositionProperty(tile, "Room", (Object) null) as Room;
+            SetRoomAtTiles(buildingRoom.roomType, tiles, true);
         }
 
         public void ClaimRoomTiles(Room room, Vector3Int[] tiles)
@@ -1677,12 +1706,16 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     if (menuItem.entity is RoomDefineEntity room)
                     {
-                        var existing = GameobjectHolder.Instance.rooms.Count(r => r.GetRoomType() == room.roomType);
+                        /*var existing = GameobjectHolder.Instance.rooms.Count(r => r.GetRoomType() == room.roomType);
 
                         if (existing >= menuItem.limitUnits)
                         {
                             disableBuild = true;
-                        }
+                        }*/
+                    }
+                    else
+                    {
+                        throw new NotImplementedException("limit not supporting for this build type atm");
                     }
                 }
 

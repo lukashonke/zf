@@ -169,7 +169,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             //TODO nový panic rezim - bude random strilet
             var retValue = angleToAttackTarget < 5f;
 
-            Debug.Log("canattack: " + retValue + " angle (" + angleToAttackTarget + ")");
             return retValue;
         }
 

@@ -234,6 +234,32 @@ namespace Assets._ProjectGama.Scripts.Util
         }
 
         /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <param name="target"></param>
+        /// <param name="distance">must be normal (Utils.Dist1), not powered by 2</param>
+        /// <returns></returns>
+        public static bool IsPathClear(Entity entity, Vector3 target, float distance) // TODO nastavuje se nejak divne
+        {
+            var charPos = entity.GetPosition();
+            var targetPos = target;
+            const int mask = 1 << Utils.UNWALKABLE_LAYER | 1 << Utils.DOOR_LAYER; // unwalkable or door only
+
+            var hit = Physics2D.CircleCast(charPos, .5f, targetPos - charPos, distance, mask);
+
+            if (hit)
+            {
+                Debug.DrawLine(charPos, targetPos, Color.red, .5f);
+            }
+            else
+            {
+                Debug.DrawLine(charPos, targetPos, Color.green, .5f);
+            }
+            return !hit;
+        }
+
+        /// <summary>
         /// returns true if two points in game can see one another. There must be no walls or door between them.
         /// This method allows specifying array of gameobjects that are ignored from the visibility check. 
         /// </summary>
