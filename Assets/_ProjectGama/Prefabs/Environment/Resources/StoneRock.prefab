@@ -272,6 +272,7 @@ MonoBehaviour:
   harvestSoundEmited: 90
   droppedWhenKilled: 2
   droppedPerHit: 1
+  droppedEveryHpLoss: 50
   resource: 2
   sprites: []
   spriteIndex: 0
