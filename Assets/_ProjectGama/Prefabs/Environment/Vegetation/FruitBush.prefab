@@ -287,7 +287,7 @@ MonoBehaviour:
   bushMeleeHitEffect: 
   harvestSoundEmited: 90
   sizeVariationMax: 0.1
-  droppedFood: 5
+  droppedFood: 10
   isHarvested: 0
-  regrowDelay: 20
+  regrowDelay: 900
   harvestDuration: 5

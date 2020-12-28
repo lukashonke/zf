@@ -25,7 +25,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         [JsonProperty][Tooltip("How much sound is emited when worker hits this tree.")]
         public int harvestSoundEmited = 90;
 
-        [JsonProperty] public int droppedResource = 5;
+        [JsonProperty] public int droppedWhenKilled = 5;
+        [JsonProperty] public int droppedPerHit = 1;
         [JsonProperty] public GameResource resource;
 
         [Tooltip("List of sprites that can be given to this entity.")]
@@ -68,8 +69,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         public override List<Entity> DropOnKill()
         {
             List<Entity> res = new List<Entity>();
-            const int droppedStone = 5;
-            for (int i = 0; i < droppedStone; i++)
+            for (int i = 0; i < droppedWhenKilled; i++)
             {
                 res.Add(Instantiate(resource.GetResourceGameobject(), this.GetPosition(), Quaternion.identity)
                     ?.gameObject?.GetEntity());
@@ -81,8 +81,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         public override List<Entity> OnHarvestBeingHit(Worker worker)
         {
             List<Entity> res = new List<Entity>();
-            const int droppedStone = 1;
-            for (int i = 0; i < droppedStone; i++)
+            for (int i = 0; i < droppedPerHit; i++)
             {
                 res.Add(Instantiate(resource.GetResourceGameobject(), this.GetPosition(), Quaternion.identity)
                     ?.gameObject?.GetEntity());

@@ -855,6 +855,7 @@ MonoBehaviour:
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 4386114499554300079}
   renderer: {fileID: 0}
+  shadowRenderer: {fileID: 0}
   bloodPrefabs: []
   onSpotEnemySound: 
   onVelocityDamageSound: 
@@ -891,7 +892,7 @@ MonoBehaviour:
   meleeDistance: 0.75
   isCurrentlyMeleeAttacking: 0
   meleeDamage: 25
-  meleeDamageRandomAdd: 1
+  meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackHitDuration: 0.4
   attackingDisabled: 0

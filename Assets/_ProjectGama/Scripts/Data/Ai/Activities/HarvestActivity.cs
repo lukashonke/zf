@@ -69,6 +69,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
         public override void OnRelease(Character character)
         {
             target = null;
+
+            var worker = (Worker)character;
+
+            if (worker.workBar.show)
+            {
+                worker.workBar.show = false;
+                worker.statusbar.Recalculate(worker.workBar);
+            }
         }
 
         public override bool CanUpdate(Character character)
@@ -95,13 +103,23 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
             if (target == null || !target.isAlive || !target.CanBeHarvested())
             {
+                worker.workBar.show = false;
+                worker.workBar.value = 0;
+                worker.statusbar.Recalculate(worker.workBar);
+
                 harvestProgress = 0;
+
                 return TERMINATE;
             }
             else
             {
                 if (Utils.Dist2(workerPosition, target.GetBoundsPosition(workerPosition)) > worker.harvestDistance * worker.harvestDistance)
                 {
+                    worker.workBar.show = false;
+                    worker.workBar.value = 0;
+                    worker.workBar.maxValue = (int) (target.GetHarvestDuration() * 1000);
+                    worker.statusbar.Recalculate(worker.workBar);
+
                     harvestProgress = 0;
                     character.SetMoveTarget(() => target != null ? target.GetBoundsPosition(worker.GetPosition()) : worker.GetPosition(), false, 1f);
                 }
@@ -120,10 +138,23 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                     }
                     else if (target.GetHarvestType() == HarvestType.Pickup)
                     {
+                        if (!worker.workBar.shown)
+                        {
+                            worker.workBar.show = true;
+                            worker.workBar.maxValue = (int)(target.GetHarvestDuration() * 1000);
+                        }
+
                         harvestProgress += .1f;
+
+                        worker.workBar.value = (int)(harvestProgress * 1000);
+                        worker.statusbar.Recalculate(worker.workBar);
 
                         if (target.GetHarvestDuration() < harvestProgress)
                         {
+                            worker.workBar.show = false;
+                            worker.workBar.value = 0;
+                            worker.statusbar.Recalculate(worker.workBar);
+
                             worker.OnHarvestPickup(target);
                             return 0;
                         }

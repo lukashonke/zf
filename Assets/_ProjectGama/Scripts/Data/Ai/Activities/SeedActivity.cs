@@ -45,6 +45,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
         public override void OnRelease(Character character)
         {
             target = null;
+
+            var worker = (Worker) character;
+
+            if (worker.workBar.show)
+            {
+                worker.workBar.show = false;
+                worker.statusbar.Recalculate(worker.workBar);
+            }
         }
 
         public override bool CanUpdate(Character character)
@@ -71,6 +79,10 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
             if (target == null || !target.isAlive || !target.CanBeSeeded())
             {
+                worker.workBar.show = false;
+                worker.workBar.value = 0;
+                worker.statusbar.Recalculate(worker.workBar);
+
                 seedProgress = 0;
                 return TERMINATE;
             }
@@ -78,6 +90,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             {
                 if (Utils.Dist2(workerPosition, target.GetBoundsPosition(workerPosition)) > worker.harvestDistance * worker.harvestDistance)
                 {
+                    worker.workBar.show = false;
+                    worker.workBar.value = 0;
+                    worker.workBar.maxValue = (int)(target.GetSeedDuration() * 1000);
+                    worker.statusbar.Recalculate(worker.workBar);
+
                     seedProgress = 0;
                     character.SetMoveTarget(() => target != null ? target.GetBoundsPosition(worker.GetPosition()) : worker.GetPosition(), false, 1f);
                 }
@@ -87,8 +104,21 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
                     seedProgress += .1f;
 
+                    if (!worker.workBar.shown)
+                    {
+                        worker.workBar.show = true;
+                        worker.workBar.maxValue = (int)(target.GetSeedDuration() * 1000);
+                    }
+
+                    worker.workBar.value = (int)(seedProgress * 1000);
+                    worker.statusbar.Recalculate(worker.workBar);
+
                     if (target.GetSeedDuration() < seedProgress)
                     {
+                        worker.workBar.show = false;
+                        worker.workBar.value = 0;
+                        worker.statusbar.Recalculate(worker.workBar);
+
                         target.Seed();
                         return 0;
                     }
