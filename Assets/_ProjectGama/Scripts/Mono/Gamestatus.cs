@@ -712,74 +712,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     autosellStartTime = Time.time + 5f;
                 }
 
-                UpdateNotifications();
-
                 yield return updateStatusTextWait;
-            }
-        }
-
-        private void UpdateNotifications()
-        {
-            int notificationId;
-
-            notificationId = "no-resourcestorage".GetHashCode();
-            if (!GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == RoomType.Storage))
-            {
-                Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Storage.", "Storage allows you to gather and use various resources.", float.MaxValue, Gamesystem.Instance.genericIcon);
-            }
-            else
-            {
-                Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
-
-                notificationId = "no-zombiestorage".GetHashCode();
-                if (!GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == RoomType.ZombieStorage))
-                {
-                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Morgue.", "Morgue allows you to store and sell enemy corpses.", float.MaxValue, Gamesystem.Instance.genericIcon);
-                }
-                else
-                {
-                    Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
-
-                    notificationId = "no-barracks".GetHashCode();
-                    if (!GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == RoomType.Barracks))
-                    {
-                        Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Barracks.", "Barracks allows you to buy units and regenerate their HP.", float.MaxValue, Gamesystem.Instance.genericIcon);
-                    }
-                    else
-                    {
-                        Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
-                    }
-
-                    notificationId = "no-workshop".GetHashCode();
-                    if (!GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == RoomType.Workshop))
-                    {
-                        Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Workshop.", "Workshop allows you to craft ammunition for soldiers and traps.", float.MaxValue, Gamesystem.Instance.genericIcon);
-                    }
-                    else
-                    {
-                        Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
-                    }
-                }
-
-                notificationId = "not-enough-food".GetHashCode();
-                if (!HasResource(1, GameResource.Food) && GameobjectHolder.Instance.players.Any())
-                {
-                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Not enough food for your units!", "Your workers and soldiers won't regenerate HP.", float.MaxValue, Utils.GetResourceIcon(GameResource.Food));
-                }
-                else
-                {
-                    Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
-                }
-
-                notificationId = "not-enough-money".GetHashCode();
-                if (!HasResource(1, GameResource.Money) && GameobjectHolder.Instance.players.Any())
-                {
-                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Not enough money!", "Your workers and soldiers will be unpaid and will not regenerate HP.", float.MaxValue, Utils.GetResourceIcon(GameResource.Money));
-                }
-                else
-                {
-                    Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
-                }
             }
         }
 
@@ -936,14 +869,18 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private void UpdatePopulationInfo()
         {
-            int notificationId = "player-population-nobeds".GetHashCode();
-            if (playerPopulation > bedCount)
+            // show notification about missing beds only if player has Barracks
+            if (GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == RoomType.Barracks))
             {
-                Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Not enough beds for your units!", "Some soldiers or workers will not regenerate HP.", float.MaxValue, Gamesystem.Instance.genericIcon);
-            }
-            else
-            {
-                Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
+                int notificationId = "player-population-nobeds".GetHashCode();
+                if (playerPopulation > bedCount)
+                {
+                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Not enough beds for your units!", "Some soldiers or workers will not regenerate HP.", float.MaxValue, Gamesystem.Instance.genericIcon);
+                }
+                else
+                {
+                    Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
+                }
             }
         }
 

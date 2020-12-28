@@ -234,6 +234,32 @@ namespace Assets._ProjectGama.Scripts.Util
         }
 
         /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <param name="target"></param>
+        /// <param name="distance">must be normal (Utils.Dist1), not powered by 2</param>
+        /// <returns></returns>
+        public static bool IsPathClear(Entity entity, Vector3 target, float distance) // TODO nastavuje se nejak divne
+        {
+            var charPos = entity.GetPosition();
+            var targetPos = target;
+            const int mask = 1 << Utils.UNWALKABLE_LAYER | 1 << Utils.DOOR_LAYER; // unwalkable or door only
+
+            var hit = Physics2D.CircleCast(charPos, .5f, targetPos - charPos, distance, mask);
+
+            if (hit)
+            {
+                Debug.DrawLine(charPos, targetPos, Color.red, .5f);
+            }
+            else
+            {
+                Debug.DrawLine(charPos, targetPos, Color.green, .5f);
+            }
+            return !hit;
+        }
+
+        /// <summary>
         /// returns true if two points in game can see one another. There must be no walls or door between them.
         /// This method allows specifying array of gameobjects that are ignored from the visibility check. 
         /// </summary>
@@ -692,17 +718,23 @@ namespace Assets._ProjectGama.Scripts.Util
             newPlaceholder.transform.position = pos;
 
             var e = newPlaceholder.GetComponentInChildren<Entity>();
+
+            ConstructionEntity construction;
             if (e != null)
             {
+                construction = e.gameObject.AddComponent<ConstructionEntity>();
+
                 //TODO draw line 
                 //TODO create rectangle + autoinsert floor inside? ala staveni mistností
                 Object.Destroy(e);
             }
+            else
+            {
+                construction = newPlaceholder.AddComponent<ConstructionEntity>();
+            }
 
-            var construction = newPlaceholder.AddComponent<ConstructionEntity>();
             construction.prefab = prefab;
             construction.priceItems = priceItems;
-
 
             if (entity != null)
             {
@@ -960,6 +992,20 @@ namespace Assets._ProjectGama.Scripts.Util
             }
 
             return null;
+        }
+
+        private static NNConstraint walkableConstraint = new NNConstraint
+        {
+            constrainWalkability = true,
+            walkable = true
+        };
+
+        public static bool IsAreaWalkable(Vector3 pos)
+        {
+            var nearest = AstarPath.active.GetNearest(pos);
+            if (!nearest.node.Walkable)
+                return false;
+            return true;
         }
     }
 }

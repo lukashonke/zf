@@ -22,6 +22,7 @@ GameObject:
   - component: {fileID: 5047943362086125473}
   - component: {fileID: -3502905391938382793}
   - component: {fileID: 7901612770353137541}
+  - component: {fileID: -6315565156160249562}
   m_Layer: 10
   m_Name: InvicibleZombie
   m_TagString: Untagged
@@ -322,6 +323,7 @@ MonoBehaviour:
   onDieEffect: {fileID: 14412871960248657}
   receiveCriticalDamageEffect: {fileID: 3031172810863952928}
   renderer: {fileID: 0}
+  shadowRenderer: {fileID: 0}
   bloodPrefabs: []
   onSpotEnemySound: 
   onVelocityDamageSound: 
@@ -682,6 +684,29 @@ MonoBehaviour:
     sprite: {fileID: 0}
   applyToChildren: 0
   usingEvents: 0
+--- !u!114 &-6315565156160249562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7315946960774672195}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b090bec917bbe4c3bbc612ef13f7c4a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 1
+  useRaycasting: 1
+  mask:
+    serializedVersion: 2
+    m_Bits: 33536
+  thickRaycast: 1
+  thickRaycastRadius: 0.5
+  use2DPhysics: 1
+  raycastOffset: {x: 0, y: 0, z: 0}
+  useGraphRaycasting: 0
+  quality: 0
 --- !u!1001 &750662511821836388
 PrefabInstance:
   m_ObjectHideFlags: 0

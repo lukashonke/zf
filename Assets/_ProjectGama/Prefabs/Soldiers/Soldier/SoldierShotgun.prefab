@@ -352,6 +352,7 @@ MonoBehaviour:
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 5468458114965927474}
   renderer: {fileID: 0}
+  shadowRenderer: {fileID: 0}
   bloodPrefabs: []
   onSpotEnemySound: 
   onVelocityDamageSound: 
@@ -384,7 +385,7 @@ MonoBehaviour:
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
-  primaryAttackDistance: 10
+  primaryAttackDistance: 7
   meleeDistance: 0.75
   isCurrentlyMeleeAttacking: 0
   meleeDamage: 25
@@ -448,7 +449,7 @@ MonoBehaviour:
   reloadFinishSound: 
   aggressionReduceInterval: 3
   aiUpdateInterval: 0.5
-  visibilityRange: 15
+  visibilityRange: 7
   instantRotateTowardsTargetBeforeFiring: 0
   maxAttackers: 10
   meleeCriticalHitChance: 750
@@ -621,7 +622,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxSpeed: 1
   endReachedDistance: 0.04
-  pickNextWaypointDist: 0.36
+  pickNextWaypointDist: 0.04
   enableRotation: 1
   canMove: 1
   constrainInsideGraph: 0
@@ -641,7 +642,7 @@ MonoBehaviour:
   useRaycasting: 1
   mask:
     serializedVersion: 2
-    m_Bits: 361216
+    m_Bits: 99072
   thickRaycast: 1
   thickRaycastRadius: 0.5
   use2DPhysics: 1
@@ -676,9 +677,9 @@ MonoBehaviour:
   brightness: 1
   shapeType: 0
   absoluteOffset: 0
-  offset: {x: 0, y: 3}
+  offset: {x: 0, y: 0}
   boxSize: {x: 5, y: 5}
-  circleRadius: 8
+  circleRadius: 6
   innerRadius: 1
   angle: 180
   texture: {fileID: 0}

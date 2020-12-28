@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Assets._ProjectGama.Scripts.Mono.Building
 {
@@ -82,6 +83,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         public int freeUnits;
 
         /// <summary>
+        /// 0 = no limit
+        /// </summary>
+        public int limitUnits;
+
+        /// <summary>
         /// func to retrieve additional UI description dynamically
         /// </summary>
         [HideInInspector]public Func<List<string>> additionalDescriptionFunc;
@@ -113,6 +119,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
 
         public BuildMenuItem()
         {
+            buildDisabled = true;
+
             if (priceItems == null)
             {
                 priceItems = new ItemCost[0];
@@ -126,6 +134,51 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
             if (sellItems == null)
             {
                 sellItems = new ItemCost[0];
+            }
+        }
+
+        private GameObject go;
+        private bool buildDisabled = false;
+        private Material previousBgMaterial;
+        private Material previousIconMaterial;
+
+        public void SetGameObject(GameObject go)
+        {
+            this.go = go;
+        }
+
+        public void SetBuildDisabled(bool b)
+        {
+            if (b != buildDisabled)
+            {
+                this.buildDisabled = b;
+
+                var child = this.go.transform.Find("Icon").GetComponent<Image>();
+
+                if (!buildDisabled)
+                {
+                    this.go.GetComponent<Button>().enabled = true;
+
+                    if (previousBgMaterial != null)
+                    {
+                        this.go.GetComponent<Image>().material = previousBgMaterial;
+                    }
+
+                    if (previousIconMaterial != null)
+                    {
+                        child.material = previousIconMaterial;
+                    }
+                }
+                else
+                {
+                    previousIconMaterial = child.material;
+                    previousBgMaterial = this.go.GetComponent<Image>().material;
+
+                    this.go.GetComponent<Button>().enabled = false;
+
+                    child.material = Gamesystem.Instance.unbuildableMenuItemMaterial;
+                    this.go.GetComponent<Image>().material = Gamesystem.Instance.unbuildableMenuItemBgMaterial;
+                }
             }
         }
     }

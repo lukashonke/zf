@@ -109,6 +109,7 @@ GameObject:
   - component: {fileID: 3200625171251758095}
   - component: {fileID: 118942798471554633}
   - component: {fileID: 3694441202611192637}
+  - component: {fileID: 2946032660910208582}
   m_Layer: 14
   m_Name: Tree
   m_TagString: Untagged
@@ -355,3 +356,42 @@ MonoBehaviour:
     fillPass:
       shader: {fileID: 0}
       serializedProperties: []
+--- !u!114 &2946032660910208582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8424574509163431537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5783dbbad6a59184fa58aa75d79bcc02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shadowType: 2
+  shadowLayer: 0
+  shadowEffectLayer: 0
+  shadowDistance: 0
+  shadowTranslucency: 0
+  maskType: 1
+  maskLayer: 0
+  maskEffect: 0
+  mainShape:
+    shadowType: 1
+    maskType: 1
+    shadowDistance: 0
+    shadowTranslucency: 0
+    transform: {fileID: 1417383812118846741}
+  shapes:
+  - shadowType: 1
+    maskType: 1
+    shadowDistance: 0
+    shadowTranslucency: 0
+    transform: {fileID: 1417383812118846741}
+  bumpMapMode:
+    type: 0
+    textureType: 0
+    texture: {fileID: 0}
+    sprite: {fileID: 0}
+  applyToChildren: 0
+  usingEvents: 0

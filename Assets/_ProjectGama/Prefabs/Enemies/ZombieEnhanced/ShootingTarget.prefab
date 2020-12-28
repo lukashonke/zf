@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: 5153963985612059641}
   - component: {fileID: -5201941410474436133}
   - component: {fileID: 3045322812578575524}
+  - component: {fileID: -6505396288517158347}
   m_Layer: 10
   m_Name: ShootingTarget
   m_TagString: Untagged
@@ -321,6 +322,7 @@ MonoBehaviour:
   onDieEffect: {fileID: 5267273719304130785}
   receiveCriticalDamageEffect: {fileID: 1934169506257394260}
   renderer: {fileID: 0}
+  shadowRenderer: {fileID: 0}
   bloodPrefabs: []
   onSpotEnemySound: 
   onVelocityDamageSound: 
@@ -659,6 +661,29 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.45614815, y: 0.35160685}
   m_EdgeRadius: 0
+--- !u!114 &-6505396288517158347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7315946960774672195}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b090bec917bbe4c3bbc612ef13f7c4a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 1
+  useRaycasting: 1
+  mask:
+    serializedVersion: 2
+    m_Bits: 33536
+  thickRaycast: 1
+  thickRaycastRadius: 0.5
+  use2DPhysics: 1
+  raycastOffset: {x: 0, y: 0, z: 0}
+  useGraphRaycasting: 0
+  quality: 0
 --- !u!1001 &2731162774383691191
 PrefabInstance:
   m_ObjectHideFlags: 0

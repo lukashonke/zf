@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
@@ -25,7 +26,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         [JsonProperty][Tooltip("How much sound is emited when worker hits this tree.")]
         public int harvestSoundEmited = 90;
 
-        [JsonProperty] public int droppedResource = 5;
+        public int droppedWhenKilled = 5;
+        public int droppedPerHit = 1;
+        public int droppedEveryHpLoss = 50;
+
+        private int resourcesToDrop;
+        private int nextResourceDrop;
+
         [JsonProperty] public GameResource resource;
 
         [Tooltip("List of sprites that can be given to this entity.")]
@@ -58,6 +65,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
             triggerCollider = GetComponents<Collider2D>().SingleOrDefault(t => !t.isTrigger);
         }
 
+        public override void Start()
+        {
+            base.Start();
+
+            resourcesToDrop = (int)Math.Floor(maxHp / (float)droppedEveryHpLoss);
+            nextResourceDrop = Math.Max(0, hp - droppedEveryHpLoss);
+        }
+
         public override void OnDie(Entity killer)
         {
             base.OnDie(killer);
@@ -67,28 +82,38 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
 
         public override List<Entity> DropOnKill()
         {
-            List<Entity> res = new List<Entity>();
-            const int droppedStone = 5;
-            for (int i = 0; i < droppedStone; i++)
+            if (droppedWhenKilled > 0)
             {
-                res.Add(Instantiate(resource.GetResourceGameobject(), this.GetPosition(), Quaternion.identity)
-                    ?.gameObject?.GetEntity());
+                List<Entity> res = new List<Entity>();
+                for (int i = 0; i < droppedWhenKilled; i++)
+                {
+                    res.Add(Instantiate(resource.GetResourceGameobject(), this.GetPosition(), Quaternion.identity)
+                        ?.gameObject?.GetEntity());
+                }
+
+                return res;
             }
 
-            return res;
+            return null;
         }
 
         public override List<Entity> OnHarvestBeingHit(Worker worker)
         {
-            List<Entity> res = new List<Entity>();
-            const int droppedStone = 1;
-            for (int i = 0; i < droppedStone; i++)
+            if (hp <= nextResourceDrop)
             {
-                res.Add(Instantiate(resource.GetResourceGameobject(), this.GetPosition(), Quaternion.identity)
-                    ?.gameObject?.GetEntity());
+                List<Entity> res = new List<Entity>();
+                nextResourceDrop = Math.Max(0, hp - droppedEveryHpLoss);
+
+                for (int i = 0; i < droppedPerHit; i++)
+                {
+                    res.Add(Instantiate(resource.GetResourceGameobject(), this.GetPosition(), Quaternion.identity)
+                        ?.gameObject?.GetEntity());
+                }
+                return res;
             }
 
-            return res;
+            return null;
+
         }
 
         public override HarvestType GetHarvestType()

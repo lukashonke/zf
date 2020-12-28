@@ -4,6 +4,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
+using Sirenix.OdinInspector.Editor.Validation;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Rooms
@@ -37,29 +38,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             return box;
         }
 
-        protected override bool CanFunctionInternal()
+        public override bool CheckAndUpdateRequirementsNotifications()
         {
-            var structures = this.GetStructuresInRoom(true);
-
-            storageBoxes = structures.OfType<StorageBox>().ToList();
-
-            return storageBoxes.Any();
-        }
-
-        public override void CheckAndUpdateRequirementsNotifications()
-        {
-            base.CheckAndUpdateRequirementsNotifications();
+            var baseCheck = base.CheckAndUpdateRequirementsNotifications();
+            if (!baseCheck) return false;
 
             var structures = this.GetStructuresInRoom();
 
             if (!structures.OfType<StorageBox>().Any(b => b.GetStorageBoxType() == BoxType.Generic))
             {
                 SetWarning("Build Storage Box");
-                Invoke("DoRequirementsCheck", 1f);
+                return false;
             }
             else
             {
                 SetWarning(null);
+                return true;
             }
         }
     }

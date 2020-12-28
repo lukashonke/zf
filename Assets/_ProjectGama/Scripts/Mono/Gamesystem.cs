@@ -213,6 +213,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required] [FoldoutGroup("Materials")]public Material lineMaterial;
         [Required] [FoldoutGroup("Materials")]public Material trapGreenUiMaterial;
         [Required] [FoldoutGroup("Materials")]public Material trapBlueUiMaterial;
+        [Required] [FoldoutGroup("Materials")] public Material unbuildableMenuItemMaterial;
+        [Required] [FoldoutGroup("Materials")] public Material unbuildableMenuItemBgMaterial;
 
         // other
         [FoldoutGroup("References")]public GamespaceCanvas GamespaceCanvas;

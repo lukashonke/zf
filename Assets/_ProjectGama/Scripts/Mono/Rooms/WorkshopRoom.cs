@@ -24,20 +24,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             return workshopBenches.Count > 0;
         }
 
-        public override void CheckAndUpdateRequirementsNotifications()
+        public override bool CheckAndUpdateRequirementsNotifications()
         {
-            base.CheckAndUpdateRequirementsNotifications();
+            var baseCheck = base.CheckAndUpdateRequirementsNotifications();
+            if (!baseCheck) return false;
 
             var structures = this.GetStructuresInRoom();
 
             if (!structures.OfType<WorkshopBench>().Any())
             {
                 SetWarning("Build Workshop Bench");
-                Invoke("DoRequirementsCheck", 1f);
+                return false;
             }
             else
             {
                 SetWarning(null);
+                return true;
             }
         }
     }

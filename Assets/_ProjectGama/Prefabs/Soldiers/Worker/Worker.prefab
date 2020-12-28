@@ -855,6 +855,7 @@ MonoBehaviour:
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 4386114499554300079}
   renderer: {fileID: 0}
+  shadowRenderer: {fileID: 0}
   bloodPrefabs: []
   onSpotEnemySound: 
   onVelocityDamageSound: 
@@ -891,7 +892,7 @@ MonoBehaviour:
   meleeDistance: 0.75
   isCurrentlyMeleeAttacking: 0
   meleeDamage: 25
-  meleeDamageRandomAdd: 1
+  meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackHitDuration: 0.4
   attackingDisabled: 0
@@ -941,6 +942,7 @@ MonoBehaviour:
   daysNotPaid: 0
   daysNotFed: 0
   noBedApplyPenaltyDelay: 20
+  movementPathVisualiser: {fileID: 0}
   onCarrySound: 
   onDropSound: 
   onCraftStartSound: WorkerCraftStart
@@ -1036,7 +1038,7 @@ MonoBehaviour:
   absoluteOffset: 0
   offset: {x: 0, y: 3}
   boxSize: {x: 5, y: 5}
-  circleRadius: 8
+  circleRadius: 6
   innerRadius: 1
   angle: 180
   texture: {fileID: 0}

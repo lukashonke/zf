@@ -78,6 +78,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 {
                     Debug.DrawLine(GetPosition(), tilePos, Color.yellow, 60f);
                     gridInformation.SetPositionProperty(tilePos, "Structure", (Object) this.gameObject);
+
+                    if (!AllowRoomOnTiles())
+                    {
+                        var room = RoomUtils.GetRoomAtTile(tilePos);
+                        if (room != null)
+                        {
+                            Gamesystem.Instance.MapEditor.UnsetRoomAtTiles(new Vector3Int[] { tilePos });
+                        }
+                    }
                 }
 
                 UpdatePathfindingGraph(GetPathfindingBounds(), false);
@@ -519,6 +528,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     TilemapUtils.DebugTile(tile, new Color(0, 0, 1, 0.5f));
                 }
             }
+        }
+
+        public virtual bool AllowRoomOnTiles()
+        {
+            return true;
         }
 
         [Button("Debug Tiles")]

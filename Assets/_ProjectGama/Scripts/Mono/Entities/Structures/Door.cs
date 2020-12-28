@@ -272,6 +272,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return sb.ToString();
         }
 
+        public override bool AllowRoomOnTiles()
+        {
+            return false;
+        }
+
         public override IEnumerable<ContextAction> GetContextMenuActions()
         {
             return base.GetContextMenuActions().Union(

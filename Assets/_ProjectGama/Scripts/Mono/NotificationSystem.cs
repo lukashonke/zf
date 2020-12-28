@@ -5,22 +5,31 @@ using System.Linq;
 using System.Runtime.Remoting.Contexts;
 using System.Text;
 using System.Threading.Tasks;
+using Assets._ProjectGama.Scripts.Data;
 using Microsoft.Unity.VisualStudio.Editor;
+using Newtonsoft.Json;
 using Sirenix.Utilities;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
+using Object = UnityEngine.Object;
 
 namespace Assets._ProjectGama.Scripts.Mono
 {
     public class NotificationSystem : MonoBehaviour
     {
-        public GameObject notificationTemplate;
+        public GameObject notificationWarningTemplate;
+        public GameObject notificationTipTemplate;
+
+        [JsonProperty] // TODO save this
+        public HashSet<int> shownNotificationIds = new HashSet<int>();
 
         public HashSet<Message> messages = new HashSet<Message>();
 
         public void Start()
         {
-            notificationTemplate.SetActive(false);
+            notificationWarningTemplate.SetActive(false);
+            notificationTipTemplate.SetActive(false);
 
             StartCoroutine(UpdateCoroutine());
         }
@@ -49,7 +58,23 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
                 if (!message.created)
                 {
-                    var go = Instantiate(notificationTemplate, notificationTemplate.transform.parent);
+                    GameObject go;
+
+                    switch (message.type)
+                    {
+                        case MessageType.Warning:
+                            go = Instantiate(notificationWarningTemplate, notificationWarningTemplate.transform.parent);
+                            break;
+                        case MessageType.Info:
+                            go = Instantiate(notificationTipTemplate, notificationTipTemplate.transform.parent);
+                            go.GetComponentInChildren<Button>().onClick.AddListener(() =>
+                            {
+                                message.until = 0;
+                            });
+                            break;
+                        default:
+                            throw new ArgumentOutOfRangeException();
+                    }
 
                     go.SetActive(true);
 
@@ -111,8 +136,15 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        public void AddNotification(MessageType type, int id, string title, string content, float lifetime, Sprite image)
+        public void AddNotification(MessageType type, int id, string title, string content, float lifetime, Sprite image, bool canRepeatNotification=false)
         {
+            if (shownNotificationIds.Contains(id) && !canRepeatNotification)
+            {
+                return;
+            }
+
+            shownNotificationIds.Add(id);
+
             var msg = new Message()
             {
                 type = type,

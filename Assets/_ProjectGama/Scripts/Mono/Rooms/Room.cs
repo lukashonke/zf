@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using System.Net.Configuration;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
@@ -20,7 +21,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
     {
         [JsonProperty][Tooltip("Tiles where this room is.")]
         public List<Vector3Int> tiles = new List<Vector3Int>();
-        
+
+        public int[][] tileMatrix;
+
         protected long entityId = 0;
 
         private bool isRegistered = false;
@@ -34,6 +37,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
         private float nextCanFunctionCheck = 0;
         private float nextCanFunctionInterval = 2f;
 
+        public int minimumWidthTiles = 3;
+        public int minimumHeightTiles = 3;
+
         public TextMeshPro warningText;
 
         public Room()
@@ -43,6 +49,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
 
         void Awake()
         {
+            foreach (Transform child in this.gameObject.transform)
+            {
+                if (child.gameObject.name == "RoomWarning")
+                {
+                    warningText = child.gameObject.GetComponent<TextMeshPro>();
+                }
+            }
+
             if (!isRegistered)
             {
                 RegisterRoom();
@@ -54,13 +68,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
 
         void Start()
         {
-            foreach (Transform child in this.gameObject.transform)
-            {
-                if (child.gameObject.name == "RoomWarning")
-                {
-                    warningText = child.gameObject.GetComponent<TextMeshPro>();
-                }
-            }
         }
 
         public void Reinitialize()
@@ -83,9 +90,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
 
             RegisterTiles(this.tiles);
 
+            UpdateTileMatrix();
+
             UpdateRoomCenter();
 
             GetStructuresInRoom(true);
+
+            StartCoroutine(CheckRequirementsCoroutine());
         }
 
         public void DoRequirementsCheck()
@@ -103,6 +114,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             RegisterTiles(addedTiles);
 
             this.tiles = this.tiles.Union(tiles).Distinct().ToList();
+
+            UpdateTileMatrix();
+
+            GetStructuresInRoom(true);
+
+            StartCoroutine(CheckRequirementsCoroutine());
         }
 
         /// <summary>
@@ -116,6 +133,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             UnregisterTiles(removedTiles);
 
             this.tiles = this.tiles.Except(tiles).Distinct().ToList();
+
+            UpdateTileMatrix();
+
+            GetStructuresInRoom(true);
+
+            StartCoroutine(CheckRequirementsCoroutine());
         }
 
         public void UpdateRoomCenter()
@@ -211,9 +234,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             return this.structures;
         }
 
-        public virtual void CheckAndUpdateRequirementsNotifications()
+        public virtual bool CheckAndUpdateRequirementsNotifications()
         {
+            if (!CheckMinRoomSize())
+            {
+                SetWarning($"Minimum size is {minimumWidthTiles}x{minimumHeightTiles}.");
+                return false;
+            }
 
+            return true;
         }
 
         /// <summary>
@@ -222,7 +251,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
         /// </summary>
         public virtual void OnFoundStructuresInRoom(List<Structure> structures)
         {
-            CheckAndUpdateRequirementsNotifications();
+            
         }
 
         private List<Structure> FindStructuresInRoom()
@@ -256,26 +285,94 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
 
         }
 
-        public virtual bool CanFunction(bool forceRefresh=false)
-        {
-            //TODO !! pridat nejaky obarveni mistnosti ze je nefunkcni - ze chybi nabytek a tak
+        protected bool keepCheckingRequirements = true;
+        static WaitForSeconds waiter = new WaitForSeconds(1f);
+        private bool coroutineRunning = false;
 
-            if (Time.time > nextCanFunctionCheck)
+        private IEnumerator CheckRequirementsCoroutine()
+        {
+            if (coroutineRunning) yield break;
+
+            coroutineRunning = true;
+            while (keepCheckingRequirements)
             {
-                nextCanFunctionCheck = Time.timeScale + nextCanFunctionInterval;
-                canFunction = CanFunctionInternal();
+                if(CheckAndUpdateRequirementsNotifications())
+                {
+                    break;
+                }
+
+                yield return waiter;
             }
 
-            return canFunction;
+            coroutineRunning = false;
+        }
+
+        private void UpdateTileMatrix()
+        {
+            this.tileMatrix = CreateTileMatrix();
+        }
+
+        private int[][] CreateTileMatrix()
+        {
+            if (!tiles.Any())
+            {
+                return new int[0][];
+            }
+
+            int minX = tiles.Min(t => t.x);
+            int maxX = tiles.Max(t => t.x);
+            int minY = tiles.Min(t => t.y);
+            int maxY = tiles.Max(t => t.y);
+
+            int offsetX = minX;
+            int offsetY = minY;
+
+            int rows = maxX - minX + 1;
+            int columns = maxY - minY + 1;
+
+            int[][] tileMatrix = new int[rows][];
+            for (int i = 0; i < rows; i++)
+            {
+                tileMatrix[i] = new int[columns];
+            }
+
+            foreach (var tile in this.tiles)
+            {
+                tileMatrix[tile.x - offsetX][tile.y - offsetY] = 1;
+            }
+
+            return tileMatrix;
+        }
+
+        public virtual bool CheckMinRoomSize()
+        {
+            if (tiles.Any())
+            {
+                var matrix = CreateTileMatrix(); // we need to create a new one
+
+                var rectangleSize = RoomUtils.MaxRectangle(matrix.Length, matrix[0].Length, matrix);
+
+                //TODO bug- lze obelhat - jako rectangle se bere uz 2xN
+
+                return rectangleSize >= minimumWidthTiles * minimumHeightTiles;
+            }
+
+            return false;
         }
 
         /// <summary>
         /// returns true if all required structures are in this room.
         /// Value is cached for some time so it can contain less effective code
         /// </summary>
-        protected virtual bool CanFunctionInternal()
+        public virtual bool CanFunction(bool forceRefresh=false)
         {
-            return true;
+            if (Time.time > nextCanFunctionCheck)
+            {
+                nextCanFunctionCheck = Time.timeScale + nextCanFunctionInterval;
+                canFunction = CheckAndUpdateRequirementsNotifications() && CheckMinRoomSize();
+            }
+
+            return canFunction;
         }
 
         public virtual Tile GetDefaultRoomFloorTile()

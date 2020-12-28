@@ -5589,7 +5589,7 @@
         </member>
         <member name="P:Newtonsoft.Json.JsonTextReader.ArrayPool">
             <summary>
-            Gets or sets the reader's character buffer pool.
+            Gets or sets the reader's entity buffer pool.
             </summary>
         </member>
         <member name="M:Newtonsoft.Json.JsonTextReader.Read">
@@ -5796,7 +5796,7 @@
         </member>
         <member name="P:Newtonsoft.Json.JsonTextWriter.ArrayPool">
             <summary>
-            Gets or sets the writer's character array pool.
+            Gets or sets the writer's entity array pool.
             </summary>
         </member>
         <member name="P:Newtonsoft.Json.JsonTextWriter.Indentation">
@@ -5806,12 +5806,12 @@
         </member>
         <member name="P:Newtonsoft.Json.JsonTextWriter.QuoteChar">
             <summary>
-            Gets or sets which character to use to quote attribute values.
+            Gets or sets which entity to use to quote attribute values.
             </summary>
         </member>
         <member name="P:Newtonsoft.Json.JsonTextWriter.IndentChar">
             <summary>
-            Gets or sets which character to use for indenting when <see cref="T:Newtonsoft.Json.Formatting"/> is set to <c>Formatting.Indented</c>.
+            Gets or sets which entity to use for indenting when <see cref="T:Newtonsoft.Json.Formatting"/> is set to <c>Formatting.Indented</c>.
             </summary>
         </member>
         <member name="P:Newtonsoft.Json.JsonTextWriter.QuoteName">
@@ -6295,7 +6295,7 @@
         </member>
         <member name="P:Newtonsoft.Json.JsonReader.QuoteChar">
             <summary>
-            Gets the quotation mark character used to enclose the value of a string.
+            Gets the quotation mark entity used to enclose the value of a string.
             </summary>
         </member>
         <member name="P:Newtonsoft.Json.JsonReader.DateTimeZoneHandling">
@@ -6666,7 +6666,7 @@
             Converts the <see cref="T:System.String"/> to its JSON string representation.
             </summary>
             <param name="value">The value to convert.</param>
-            <param name="delimiter">The string delimiter character.</param>
+            <param name="delimiter">The string delimiter entity.</param>
             <returns>A JSON string representation of the <see cref="T:System.String"/>.</returns>
         </member>
         <member name="M:Newtonsoft.Json.JsonConvert.ToString(System.String,System.Char,Newtonsoft.Json.StringEscapeHandling)">
@@ -6674,7 +6674,7 @@
             Converts the <see cref="T:System.String"/> to its JSON string representation.
             </summary>
             <param name="value">The value to convert.</param>
-            <param name="delimiter">The string delimiter character.</param>
+            <param name="delimiter">The string delimiter entity.</param>
             <param name="stringEscapeHandling">The string escape handling.</param>
             <returns>A JSON string representation of the <see cref="T:System.String"/>.</returns>
         </member>
