@@ -258,8 +258,8 @@ MonoBehaviour:
   isRegistered: 0
   team: 0
   physicalSize: 1
-  hp: 500
-  maxHp: 500
+  hp: 1800
+  maxHp: 1800
   isAlive: 0
   attackers: []
   attackersCount: 0
@@ -270,9 +270,9 @@ MonoBehaviour:
   buildDuration: 4
   stoneMeleeHitEffect: 
   harvestSoundEmited: 90
-  droppedWhenKilled: 2
+  droppedWhenKilled: 0
   droppedPerHit: 1
-  droppedEveryHpLoss: 50
+  droppedEveryHpLoss: 60
   resource: 2
   sprites: []
   spriteIndex: 0

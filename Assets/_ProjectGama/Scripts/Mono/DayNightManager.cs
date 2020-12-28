@@ -18,7 +18,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         public TextMeshProUGUI timeLabel;
         public bool isNight = false;
 
-        public double secondsPerSecond = 60;
+        private double secondsPerSecond = 144;
 
         private double startAtSeconds = 21600; // 6:00 in the morning 
         private double totalGameSeconds;

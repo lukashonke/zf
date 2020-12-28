@@ -274,8 +274,8 @@ MonoBehaviour:
   isRegistered: 0
   team: 0
   physicalSize: 1
-  hp: 100
-  maxHp: 100
+  hp: 250
+  maxHp: 250
   isAlive: 0
   attackers: []
   attackersCount: 0
@@ -287,7 +287,7 @@ MonoBehaviour:
   bushMeleeHitEffect: 
   harvestSoundEmited: 90
   sizeVariationMax: 0.1
-  droppedFood: 10
+  droppedFood: 5
   isHarvested: 0
   regrowDelay: 900
-  harvestDuration: 5
+  harvestDuration: 7

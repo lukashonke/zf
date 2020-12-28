@@ -258,17 +258,21 @@ MonoBehaviour:
   isRegistered: 0
   team: 0
   physicalSize: 1
-  hp: 500
-  maxHp: 500
+  hp: 1800
+  maxHp: 1800
   isAlive: 0
   attackers: []
   attackersCount: 0
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
+  builtByWorker: 0
+  buildDuration: 4
   stoneMeleeHitEffect: 
   harvestSoundEmited: 90
-  droppedResource: 50
+  droppedWhenKilled: 0
+  droppedPerHit: 1
+  droppedEveryHpLoss: 60
   resource: 6
   sprites: []
   spriteIndex: 0
@@ -290,7 +294,7 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2.14, y: 2.16}
+    oldSize: {x: 0.85943776, y: 0.8674699}
     newSize: {x: 0.68, y: 0.68}
     adaptiveTilingThreshold: 0.5
     drawMode: 0

@@ -891,7 +891,7 @@ MonoBehaviour:
   primaryAttackDistance: 10
   meleeDistance: 0.75
   isCurrentlyMeleeAttacking: 0
-  meleeDamage: 25
+  meleeDamage: 30
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackHitDuration: 0.4

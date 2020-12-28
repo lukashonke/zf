@@ -201,9 +201,9 @@ MonoBehaviour:
   growStage: 0
   wheyAmount: 1
   maxGrowStage: 3
-  durationSeed: 3
-  durationGrowToStage2: 60
-  durationGrowToStage3: 60
-  durationHarvest: 3
+  durationSeed: 6
+  durationGrowToStage2: 130
+  durationGrowToStage3: 130
+  durationHarvest: 6
   assignedWorker: {fileID: 0}
   assignedWorkerId: 0
