@@ -569,7 +569,21 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
-                        description = new ZombieBait().GetUiBriefDescription(),
+                        description = new RotateChainTrap().GetUiBriefDescription(),
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.BlowupManTrap,
+                        label = "Kaboom trap",
+                        priceItems = new ItemCost[] {new ItemCost(GameResource.Money, 999)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.Instance.blowupManTrap,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = new BlowupManTrap().GetUiBriefDescription(),
                     }
                 }},
                 new BuildMenuCategory { label = "Soldiers", items = new List<BuildMenuItem>()

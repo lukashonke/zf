@@ -1,15 +1,20 @@
 ﻿using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Util;
+using CartoonFX;
 using Newtonsoft.Json;
 using Sirenix.OdinInspector;
 using System.Collections;
 using System.Collections.Generic;
+using System.Text;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
-public class BlowupManTrap : Character
+public class BlowupManTrap : Trap, ICanFire
 {
     [JsonProperty]
     [FoldoutGroup("Trap")]
@@ -33,6 +38,26 @@ public class BlowupManTrap : Character
     [Tooltip("If false, this trap is disabled and not generating hate.")]
     public bool generateHate = true;
 
+    [JsonProperty]
+    [FoldoutGroup("Trap")]
+    public float timeToKaboom = 10f;
+
+    [JsonProperty]
+    [FoldoutGroup("Trap")]
+    public float kabooomRange = 2;
+
+    [JsonProperty]
+    [FoldoutGroup("Trap")]
+    public int kaboomDamage = 100;
+
+    [JsonProperty]
+    [FoldoutGroup("Trap")]
+    public float lowestHealtToKaboom = 50;
+
+    private bool isRunning = false;
+    private float runningTime = 0f;
+
+
     // Start is called before the first frame update
     private void Start()
     {
@@ -44,6 +69,20 @@ public class BlowupManTrap : Character
     private void Update()
     {
         base.Update();
+
+        if (IsTriggered)
+        {
+            if (this.CanFire(Vector3.zero))
+            {
+                Debug.Log("i am triggered");
+                StartCoroutine(this.Kaboom());
+            }
+        }
+    }
+
+    public override void Awake()
+    {
+        base.Awake();
     }
 
     public override void RegisterObject(GameObject prefab)
@@ -56,14 +95,83 @@ public class BlowupManTrap : Character
         GameobjectHolder.Instance.RemoveGenericObject(this);
     }
 
-    public override string GetEntityUiTitle()
+    public override List<Vector3Int> GetDefaultTriggerTiles()
     {
-        return $"Blow-up Man Trap";
+        var tilemaps = new Tilemap[]
+        {
+            Gamesystem.Instance.StructuresTilemap,
+            Gamesystem.Instance.TerrainTilemap
+        };
+
+        const int defaultColliderRange = 1;
+
+        var tilePos = Gamesystem.Instance.StructuresTilemap.WorldToCell(GetPosition());
+
+        var toCheck = TilemapUtils.GetTilePositionsInRect(tilePos + new Vector3Int(-defaultColliderRange, -defaultColliderRange, 0),
+            tilePos + new Vector3Int(defaultColliderRange, defaultColliderRange, 0), false);
+
+        List<Vector3Int> finalResult = new List<Vector3Int>();
+
+        foreach (var pos in toCheck)
+        {
+            bool add = true;
+            foreach (var tilemap in tilemaps)
+            {
+                var tile = tilemap.GetTile(pos);
+                if (tile != null)
+                {
+                    add = false;
+                    break;
+                }
+            }
+
+            if (add)
+            {
+                finalResult.Add(pos);
+            }
+        }
+
+        return finalResult;
     }
 
-    public override string GetUiBriefDescription()
+    private IEnumerator Kaboom()
     {
-        return "Kaboooooom trap!.";
+        // init vars
+        this.isRunning = true;
+
+        while (runningTime < this.timeToKaboom && this.hp > this.lowestHealtToKaboom)
+        {
+            runningTime += 0.2f;
+            yield return new WaitForSeconds(0.2f);
+        }
+
+        // KABOOOOOM
+        var effect = this.GetComponentInChildren<ParticleSystem>();
+        effect.Play(true);
+
+        var spriteRenderer = this.GetComponent<SpriteRenderer>(); 
+        spriteRenderer.enabled = false; // hide image
+        
+        // deal some damage
+        var nearby = Utils.GetObjectsAtPosition(GetPosition(), this.kabooomRange);
+        
+        foreach(Collider2D collider in nearby) 
+        {
+            var zombie = collider.gameObject.GetZombie();
+            if(zombie != null && zombie.isAlive)
+            {
+                zombie.ReceiveDamage(this.kaboomDamage, this, false, zombie.GetPosition());
+            }
+        }
+
+        // waaaaaaaait for it..........
+        while(effect.isPlaying)
+        {
+            yield return new WaitForSeconds(0.2f);
+        }
+
+        // and delete object
+        this.DeleteMe();
     }
 
     private IEnumerator SignalAggression()
@@ -97,5 +205,30 @@ public class BlowupManTrap : Character
         }
     }
 
+    public override string GetEntityUiTitle()
+    {
+        return $"Blow-up Man Trap";
+    }
 
+    public override string GetUiBriefDescription()
+    {
+        return "Kaboooooom trap!.";
+    }
+
+    public override string GetUiStatsDescription()
+    {
+        StringBuilder sb = new StringBuilder();
+        sb.AppendLine($"HP: {hp} / {maxHp}");
+        return sb.ToString();
+    }
+
+    public void Fire(Vector3 target)
+    {
+        throw new System.NotImplementedException();
+    }
+
+    public bool CanFire(Vector3 target)
+    {
+        return !isRunning;
+    }
 }
