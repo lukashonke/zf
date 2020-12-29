@@ -438,7 +438,7 @@ MonoBehaviour:
   meleeDistance: 0.5
   isCurrentlyMeleeAttacking: 0
   meleeDamage: 50
-  meleeDamageRandomAdd: 2
+  meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackHitDuration: 0.4
   attackingDisabled: 0

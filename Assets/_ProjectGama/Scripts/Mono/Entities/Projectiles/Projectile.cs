@@ -77,7 +77,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         /// <summary>
         /// random value that is added or subtracted from the damage
         /// </summary>
-        public int damageRandomAdd = 2;
+        public int damageRandomAdd = 0;
 
         /// <summary>
         /// chance that this projectile will pierce its target and continue (able to hit more than 1 target)

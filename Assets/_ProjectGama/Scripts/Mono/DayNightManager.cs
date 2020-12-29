@@ -18,7 +18,9 @@ namespace Assets._ProjectGama.Scripts.Mono
         public TextMeshProUGUI timeLabel;
         public bool isNight = false;
 
-        private double secondsPerSecond = 144;
+        public const int daySeconds = 3600 * 24;
+
+        public const double secondsPerSecond = 144;
 
         private double startAtSeconds = 21600; // 6:00 in the morning 
         private double totalGameSeconds;
@@ -39,6 +41,11 @@ namespace Assets._ProjectGama.Scripts.Mono
         public void Update()
         {
             UpdateTime();
+        }
+
+        public double GetTimeInGameSeconds()
+        {
+            return totalGameSeconds;
         }
 
         public void ToggleNight(bool setNight)
@@ -76,8 +83,6 @@ namespace Assets._ProjectGama.Scripts.Mono
                 foreach (Player player in Gamesystem.Instance.GameobjectHolder.players)
                 {
                     player.OnDay();
-                    player.PayDailyWage(true);
-                    player.Feed(true);
                 }
 
                 Gamesystem.Instance.Status.OnDay();

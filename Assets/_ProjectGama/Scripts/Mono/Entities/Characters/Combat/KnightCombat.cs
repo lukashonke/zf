@@ -80,6 +80,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         public int firstTorque = -10;
         public float continousTorque = 2;
 
+        public int maxHitsPerSwing = 4;
+        private int currentHitsPerSwing;
+
         private bool isHitting;
 
         private IEnumerator SwordAttackCoroutine()
@@ -99,6 +102,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
             soldier.SetIsCurrentlyMeleeAttacking();
             isHitting = false;
+
+            currentHitsPerSwing = 0;
 
             meleeAttackTime = 0;
             meleeAttackEnd = soldier.meleeAttackDuration;
@@ -146,13 +151,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         {
             var soldier = (Soldier) character;
 
-            if (isHitting && soldier.isCurrentlyMeleeAttacking)
+            if (isHitting && soldier.isCurrentlyMeleeAttacking && currentHitsPerSwing < maxHitsPerSwing)
             {
                 if (notifyParentAboutCollisions.gameObject.name == "Sword")
                 {
                     var entity = collision.gameObject.GetEntity();
                     if (entity != null && entity.isAlive && !entity.IsFriendly(soldier) && !meleeHitEntities.Contains(entity))
                     {
+                        currentHitsPerSwing++;
                         meleeHitEntities.Add(entity);
 
                         int damage = soldier.meleeDamage + Random.Range(-soldier.meleeDamageRandomAdd, soldier.meleeDamageRandomAdd);

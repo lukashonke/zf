@@ -17,8 +17,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
     [JsonObject(MemberSerialization.OptIn)]
     public class StorageRoom : Room
     {
-        public List<StorageBox> storageBoxes;
-
         public override RoomType GetRoomType()
         {
             return RoomType.Storage;
@@ -36,6 +34,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             var box = structures.OfType<StorageBox>().Where(b => b.GetStorageBoxType() == typ).FirstOrDefault(s => s.IsFree());
 
             return box;
+        }
+
+        public IEnumerable<StorageBox> GetStorageBoxes()
+        {
+            return GetStructuresInRoom().OfType<StorageBox>().Where(b => b.isAlive);
         }
 
         public override bool CheckAndUpdateRequirementsNotifications()

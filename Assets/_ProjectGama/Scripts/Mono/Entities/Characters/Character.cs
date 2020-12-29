@@ -156,7 +156,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][HorizontalGroup("Combat/Melee/MeleeDamage")][Tooltip("Damage dealt to target in successful melee attack.")] 
         public int meleeDamage = 10;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][HorizontalGroup("Combat/Melee/MeleeDamage")][Tooltip("Random value added to the melee damage. Computed as random of interval <-value, +value>.")] 
-        public int meleeDamageRandomAdd = 1;
+        public int meleeDamageRandomAdd = 0;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("How long does a melee attack take.")] 
         public float meleeAttackDuration = .5f;
         [JsonProperty] [FoldoutGroup("Combat")] [BoxGroup("Combat/Melee")] [Tooltip("How long does a melee attack take.")]

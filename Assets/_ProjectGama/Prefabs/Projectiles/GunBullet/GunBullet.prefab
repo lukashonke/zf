@@ -183,6 +183,24 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: markedCarriedById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: drawnById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: rotationTarget
       Entry: 7
       Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
@@ -213,6 +231,8 @@ MonoBehaviour:
   onDieSound: 
   onArrowHitSound: 
   onGunHitSound: 
+  onArrowHitWhenDeadSound: 
+  onGunHitWhenDeadSound: 
   prefabId: 0
   entityId: 0
   isBuildingPlaceholder: 0
@@ -227,6 +247,8 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
+  builtByWorker: 0
+  buildDuration: 4
   trailRenderer: {fileID: 0}
   spawnObjectOnHit: {fileID: 4474788649252394028, guid: f74b3947f27a45d42a685e20bd171a33,
     type: 3}
@@ -241,12 +263,13 @@ MonoBehaviour:
   range: 0
   projectileLifetime: 1
   damage: 10
-  damageRandomAdd: 2
+  damageRandomAdd: 0
   pierceChance: 0
   pierceMaxCount: 1
   pierceChanceDecreaseWhenPenetrated: 0
   piercedCount: 0
   destroyOnContact: 1
+  lifetimeUntilDespawned: 5
   ignores: []
 --- !u!61 &-521866968115288612
 BoxCollider2D:

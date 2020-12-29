@@ -95,7 +95,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public int daysNotPaid = 0;
         public int daysNotFed = 0;
 
+        public int timeWillBePaidAndFed = 0;
+        public int payAndFeedIntervalGameSeconds = 86400;
+
         public float noBedApplyPenaltyDelay = 20f;
+
         private float nextApplyNoBedPenalty = 0;
 
         private bool visualiseOrderCoroutineRunning = false;
@@ -104,6 +108,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override void Awake()
         {
             base.Awake();
+
+            timeWillBePaidAndFed = (int) (Gamesystem.Instance.DayNightManager.GetTimeInGameSeconds() + payAndFeedIntervalGameSeconds);
         }
 
         public override void Start()
@@ -448,7 +454,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         /// <summary>
         /// pay resources required for this soldier every day
-        /// TODO what to do if cant pay?
         /// </summary>
         public virtual bool PayDailyWage(bool updateDaysNotPaid)
         {
@@ -532,6 +537,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public virtual void CheckHasRequirements()
         {
+            if (Gamesystem.Instance.DayNightManager.GetTimeInGameSeconds() >= timeWillBePaidAndFed)
+            {
+                timeWillBePaidAndFed = (int) (Gamesystem.Instance.DayNightManager.GetTimeInGameSeconds() + payAndFeedIntervalGameSeconds);
+
+                PayDailyWage(true);
+                Feed(true);
+                return;
+            }
+
             if (daysNotFed > 0 || daysNotPaid > 0 || assignedBed == null)
             {
                 if (daysNotFed > 0)

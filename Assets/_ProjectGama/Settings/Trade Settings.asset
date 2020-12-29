@@ -23,7 +23,7 @@ MonoBehaviour:
     SerializationNodes: []
   resources:
   - resource: 0
-    initialAmount: 10
+    initialAmount: 500
     visibleInResourcesOverview: 1
     slotTaken: 1
     boughtAmountFirstButton: 10
@@ -67,10 +67,10 @@ MonoBehaviour:
     canBeBoughtForMoney: 1
     priceFor1WhenBoughtForMoney: 10
     canBeCrafted: 1
-    craftAmmount: 2
+    craftAmmount: 10
     costToCraft:
     - resource: 1
-      ammount: 1
+      ammount: 5
     craftDuration: 8
   - resource: 4
     initialAmount: 0
