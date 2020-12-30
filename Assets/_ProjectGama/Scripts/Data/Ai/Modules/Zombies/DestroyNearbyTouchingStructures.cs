@@ -57,12 +57,13 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
 
         public override void OnUpdate(Character character)
         {
-            if (!character.followingNoise && character.attackTarget == null)
+            var zombie = (Zombie) character;
+
+            /*if (!character.followingNoise && character.attackTarget == null && (zombie.scriptedWaveGroup == null))
             {
                 return;
-            }
+            }*/
 
-            var zombie = (Zombie) character;
 
             if (Time.time > nextCheckNearby)
             {

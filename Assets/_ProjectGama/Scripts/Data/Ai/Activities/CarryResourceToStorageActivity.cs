@@ -188,6 +188,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             {
                 Func<Vector3> posFunc = () =>
                 {
+                    if (targetStorageBox == null) return worker.GetPosition();
                     return targetStorageBox.GetPosition();
                 };
 

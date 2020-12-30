@@ -28,7 +28,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
             var hated = character.Ai.GetMostHatedEntity().Key;
             if (hated != null)
             {
-                Func<Vector3> pos = () => hated.GetBoundsPosition(character.GetPosition(), true);
+                Func<Vector3> pos = () => hated != null ? hated.GetBoundsPosition(character.GetPosition(), true) : character.GetPosition();
                 character.SetMoveTarget(pos, false, Random.Range(0, 1f));
 
                 if (setAsAttackTarget)
