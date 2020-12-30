@@ -880,7 +880,7 @@ MonoBehaviour:
   isRandomRageMoving: 0
   enemiesSeenCount: 0
   aiMovementBlockedUntil: 0
-  moveSpeed: 1
+  moveSpeed: 1.1
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
   rotationSpeed: 800
@@ -958,7 +958,7 @@ MonoBehaviour:
   reloadTrapSpeedMul: 1
   focus: 2
   maximumCarry: 30
-  carrySlowDown: 0.85
+  carrySlowDown: 1
   harvestHitInterval: 1
   harvestDistance: 0.5
   woodcuttingPolicy: 0

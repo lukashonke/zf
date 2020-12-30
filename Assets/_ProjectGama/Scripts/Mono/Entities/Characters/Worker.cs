@@ -163,8 +163,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Worker")][Tooltip("Max number of items that can be carried by this worker.")]
         public int maximumCarry = 3;
 
-        [JsonProperty][FoldoutGroup("Worker")][Tooltip("How much is worker slowed down if it carries anything.")]
-        public float carrySlowDown = 0.85f;
+        [JsonProperty][FoldoutGroup("Worker")][Tooltip("How much is worker slowed down if it carries anything. 1 = by 0%, 0.3 = by 70%")]
+        public float carrySlowDown = 1f;
 
         [JsonProperty][FoldoutGroup("Worker")][Tooltip("How often is it hitting harvested resource (eg. hitting tree with axe).")]
         public float harvestHitInterval = 1f;
