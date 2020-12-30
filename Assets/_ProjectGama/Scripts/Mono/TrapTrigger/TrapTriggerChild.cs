@@ -24,6 +24,11 @@ namespace Assets._ProjectGama.Scripts.Mono.TrapTrigger
         {
         }
 
+        public void RefreshParent()
+        {
+            triggerable.RefreshTrigger();
+        }
+
         void OnCollisionEnter2D(Collision2D collision)
         {
             triggerable.OnCollisionEnter2D(collision);

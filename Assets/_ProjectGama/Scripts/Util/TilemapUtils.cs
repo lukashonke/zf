@@ -137,7 +137,7 @@ namespace Assets._ProjectGama.Scripts.Util
         /// <param name="tilesContained">returns all tile positions which do not have any tile in the specified tilemap</param>
         /// <param name="limit">limit how far (how many tiles) to look</param>
         /// <returns></returns>
-        public static Vector3Int? FirstTileInDirection(Vector3 fromPos, Vector3Int direction, Tilemap tilemap, out List<Vector3Int> tilesContained, int limit=100)
+        public static Vector3Int? FirstTileInDirection(Vector3 fromPos, Vector3Int direction, Tilemap tilemap, out List<Vector3Int> tilesContained, int limit=100, Func<Vector3Int, bool> checkTilePossibleFunc = null)
         {
             var tilePos = tilemap.WorldToCell(fromPos);
 
@@ -158,8 +158,15 @@ namespace Assets._ProjectGama.Scripts.Util
 
                 DebugHighlightTiles(fromPos, tilemap, false);
 
-                tile = tilemap.GetTile(tilePos);
-                if (tile != null) return tilePos;
+                if (checkTilePossibleFunc != null)
+                {
+                    if (!checkTilePossibleFunc(tilePos)) return tilePos;
+                }
+                else
+                {
+                    tile = tilemap.GetTile(tilePos);
+                    if (tile != null) return tilePos;
+                }
             }
 
             return null;

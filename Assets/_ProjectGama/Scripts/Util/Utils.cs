@@ -8,6 +8,7 @@ using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Scriptable;
@@ -677,6 +678,22 @@ namespace Assets._ProjectGama.Scripts.Util
             var e = newPlaceholder.GetComponentInChildren<Entity>();
             if (e != null)
             {
+                var tilesFunc = e.GetPlaceholderVisualiseTilesArea();
+                PlaceholderUpdater placeholderUpdater = null;
+
+                if (tilesFunc != null)
+                {
+                    if(placeholderUpdater == null) placeholderUpdater = newPlaceholder.AddComponent<PlaceholderUpdater>();
+                    placeholderUpdater.visualiseTilesFunc = tilesFunc;
+                }
+
+                Func<Vector3, Vector3, List<Action>> shapesFunc = e.GetPlaceholderVisualiseShapesDraws();
+                if (shapesFunc != null)
+                {
+                    if (placeholderUpdater == null) placeholderUpdater = newPlaceholder.AddComponent<PlaceholderUpdater>();
+                    placeholderUpdater.visualiseShapesFunc = shapesFunc;
+                }
+
                 //TODO draw line 
                 //TODO create rectangle + autoinsert floor inside? ala staveni mistností
                 Object.Destroy(e);
@@ -697,8 +714,27 @@ namespace Assets._ProjectGama.Scripts.Util
             var dlc = newPlaceholder.GetComponentInChildren<DayLightCollider2D>();
             if (dlc != null) Object.Destroy(dlc);
 
-            var sr = newPlaceholder.GetComponentInChildren<SpriteRenderer>();
-            if (sr != null) sr.color = new Color(sr.color.r, sr.color.g, sr.color.b, .5f);
+            var shadow = newPlaceholder.transform.Find("Shadow");
+            if (shadow != null)
+            {
+                Object.Destroy(shadow.gameObject);
+            }
+
+            var srs = newPlaceholder.GetComponentsInChildren<SpriteRenderer>();
+            if (srs != null)
+            {
+                foreach (SpriteRenderer sr in srs)
+                {
+                    if (sr.gameObject.name.Contains("Trigger"))
+                    {
+                        sr.enabled = false;
+                    }
+                    else
+                    {
+                        sr.color = new Color(sr.color.r, sr.color.g, sr.color.b, .5f);
+                    }
+                }
+            }
 
             return newPlaceholder;
         }
@@ -1019,6 +1055,49 @@ namespace Assets._ProjectGama.Scripts.Util
             var nearest = AstarPath.active.GetNearest(pos);
             if (!nearest.node.Walkable)
                 return false;
+            return true;
+        }
+
+        /// <summary>
+        /// </summary>
+        /// <param name="triggerPosition"></param>
+        /// <param name="sourcePosition"></param>
+        /// <param name="maxDistance">-1 means dont check distance</param>
+        /// <returns></returns>
+        public static bool CanBuildTrapTrigger(Vector3Int triggerPosition, Vector3Int sourcePosition, int maxDistance)
+        {
+            if (maxDistance > -1 && Math.Abs(triggerPosition.x - sourcePosition.x) > maxDistance)
+            {
+                return false;
+            }
+
+            if (maxDistance > -1 && Math.Abs(triggerPosition.y - sourcePosition.y) > maxDistance)
+            {
+                return false;
+            }
+
+            var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, triggerPosition);
+            if (structure != null)
+            {
+                return false;
+            }
+
+            if (!Utils.IsAreaWalkable(Gamesystem.Instance.StructuresTilemap.CellToWorld(triggerPosition)))
+            {
+                return false;
+            }
+
+            var constructionEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, triggerPosition);
+            if (constructionEntity != null)
+            {
+                return false;
+            }
+
+            if (Gamesystem.Instance.TerrainTilemap.GetTile(triggerPosition) != null)
+            {
+                return false;
+            }
+
             return true;
         }
     }

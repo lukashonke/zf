@@ -464,7 +464,7 @@ MonoBehaviour:
   onGunHitSound: BulletFleshHit
   onArrowHitWhenDeadSound: ArrowFleshHitDead
   onGunHitWhenDeadSound: BulletFleshHitDead
-  prefabId: 14
+  prefabId: 61
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
@@ -561,6 +561,7 @@ MonoBehaviour:
       targetToAttack: {fileID: 0}
       attackOnlyTarget: 0
     behaviourSteps: []
+  maxWanderDistance: 5
   attackWaveGroupBehaviourIndex: 0
   rampageAttackTargets: []
   rampageAttackTargetsSave: 

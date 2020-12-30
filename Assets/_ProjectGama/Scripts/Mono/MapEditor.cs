@@ -209,7 +209,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     {
                         var tiles = TilemapUtils.GetTilePositionsInRect(tilemap, mouseClickFrom, mousePositionWorld, false);
 
-                        tiles = tiles.Where(t => CanBuildTrapTrigger(t, Gamesystem.Instance.StructuresTilemap.WorldToCell(changingTriggerTrap.GetPosition()), changingTriggerTrap.maxTriggerDistanceFromTrap)).ToArray();
+                        tiles = tiles.Where(t => Utils.CanBuildTrapTrigger(t, Gamesystem.Instance.StructuresTilemap.WorldToCell(changingTriggerTrap.GetPosition()), changingTriggerTrap.maxTriggerDistanceFromTrap)).ToArray();
 
                         changingTriggerTrap.OnTrapTriggerUpdate(tiles, true);
                     }
@@ -240,7 +240,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                     tiles = TilemapUtils.GetTilePositionsInRect(tilemap, mouseClickFrom, mousePositionWorld, false);
 
-                    tiles = tiles.Where(t => CanBuildTrapTrigger(t, Gamesystem.Instance.StructuresTilemap.WorldToCell(changingTriggerTrap.GetPosition()), changingTriggerTrap.maxTriggerDistanceFromTrap)).ToArray();
+                    tiles = tiles.Where(t => Utils.CanBuildTrapTrigger(t, Gamesystem.Instance.StructuresTilemap.WorldToCell(changingTriggerTrap.GetPosition()), changingTriggerTrap.maxTriggerDistanceFromTrap)).ToArray();
 
                     var selectedPlaceholder = isDeleteDragging ? Gamesystem.Instance.roomDeletePlaceholder : Gamesystem.Instance.roomPlaceholder;
                     CreateAndUpdatePlaceholders(selectedPlaceholder, tiles, Gamesystem.Instance.StructuresTilemap);
@@ -1057,6 +1057,11 @@ namespace Assets._ProjectGama.Scripts.Mono
         public void NoCostModeCHange(bool val)
         {
             noCostMode = val;
+        }
+
+        public void InstantBuildModeChange(bool val)
+        {
+            Constants.InstantBuild = val;
         }
 
         public bool IsEnabled()
@@ -2192,42 +2197,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             zombieStorageOpened = false;
         }
 
-        public bool CanBuildTrapTrigger(Vector3Int vector, Vector3Int sourcePosition, int maxDistance)
-        {
-            if (Math.Abs(vector.x - sourcePosition.x) > maxDistance)
-            {
-                return false;
-            }
-
-            if (Math.Abs(vector.y - sourcePosition.y) > maxDistance)
-            {
-                return false;
-            }
-
-            var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, vector);
-            if (structure != null)
-            {
-                return false;
-            }
-
-            if (!Utils.IsAreaWalkable(Gamesystem.Instance.StructuresTilemap.CellToWorld(vector)))
-            {
-                return false;
-            }
-
-            var constructionEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, vector);
-            if (constructionEntity != null)
-            {
-                return false;
-            }
-
-            if (Gamesystem.Instance.TerrainTilemap.GetTile(vector) != null)
-            {
-                return false;
-            }
-
-            return true;
-        }
+        
 
         public void ConfirmTrapTrigger()
         {

@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
@@ -23,6 +24,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public class ZombieBait : Character
     {
+        public List<PrefabIds> attractedMonsters = new List<PrefabIds>();
+
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("How often this bait sends pulses to enemies around to attract them to attack this bait.")]
         public float baitSendInterval = 5f;
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Random number added or substracted to the send interval.")]
@@ -66,7 +69,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 foreach (Collider2D collider in nearby)
                 {
                     var zombie = collider.gameObject.GetZombie();
-                    if (zombie != null && zombie.isAlive)
+                    if (zombie != null && zombie.isAlive && (attractedMonsters == null || attractedMonsters.Contains(zombie.prefabId)))
                     {
                         if (Utils.PathExists(zombie.GetPosition(), node))
                         {
@@ -117,12 +120,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public override string GetEntityUiTitle()
         {
+            switch (prefabId)
+            {
+                case PrefabIds.SkeletonBait:
+                    return $"Skeleton Bait";
+                case PrefabIds.WerewolfBait:
+                    return $"Werewolf Bait";
+                case PrefabIds.Zombiebait:
+                    return $"Zombie Bait";
+
+            }
             return $"Zombie Bait";
         }
 
         public override string GetUiBriefDescription()
         {
-            return "Special object which attracts zombies to attack it.";
+            return "Special object which attracts monsters to attack it.";
         }
 
         private float nextUpdateTime = 0;
@@ -166,6 +179,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         protected override YieldInstruction GetHoverSelectorLoopWaiter()
         {
             return null;
+        }
+
+        public override Func<Vector3, Vector3, List<Action>> GetPlaceholderVisualiseShapesDraws()
+        {
+            return (placeholderPos, placeholderHeading) =>
+            {
+                Action action = () => Shapes.Draw.RingDashed(placeholderPos, Quaternion.Euler(0, 0, Time.time % 360), range, Color.gray);
+                return new List<Action>() { action };
+            };
         }
 
         protected override IEnumerator OnHoverSelectedTick()

@@ -10,7 +10,7 @@ namespace Assets._ProjectGama.Scripts.Common
     {
         public const float timeScaleStart = 1f;
 
-        public const bool InstantBuild = false;
+        public static bool InstantBuild = false;
 
         public const bool ShowDebugState = true;
 

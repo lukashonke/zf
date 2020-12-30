@@ -130,13 +130,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 if (po.gameObject != null)
                 {
-                    //TODO refresh trigger on this position
-
-                    /*var trigger = po.gameObject.GetComponent<TriggerParent>();
+                    var trigger = po.gameObject.GetComponent<TrapTrigger.TrapTriggerChild>();
                     if (trigger != null)
                     {
-                        trigger.RefreshScale();
-                    }*/
+                        trigger.RefreshParent();
+                        //trigger.RefreshScale();
+                    }
                 }
             }
         }

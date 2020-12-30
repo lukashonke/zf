@@ -12,6 +12,8 @@ namespace Assets._ProjectGama.Scripts.Interfaces
 
         Transform GetTransform();
 
+        void RefreshTrigger();
+
         void OnCollisionEnter2D(Collision2D collision);
         void OnCollisionExit2D(Collision2D collision);
         void OnCollisionStay2D(Collision2D collision);

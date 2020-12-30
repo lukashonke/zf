@@ -83,6 +83,13 @@
         Blunderbussman = 56,
         Knight = 57,
         Machinegunman = 58,
-        BlowupManTrap = 59
+        BlowupManTrap = 59,
+
+        ZombieEnhanced = 60,
+        ZombieFat = 61,
+        ZombieSkinny = 62,
+
+        WerewolfBait = 63,
+        SkeletonBait = 64
     }
 }

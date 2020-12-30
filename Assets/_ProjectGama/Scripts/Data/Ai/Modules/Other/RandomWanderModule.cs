@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Security.AccessControl;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Pathfinding;
@@ -12,6 +13,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
     /// </summary>
     public class RandomWanderModule : AiModule
     {
+        private readonly bool keepPositionAroundSpawn;
+        private readonly float maxWanderDistance;
+
         /// <summary>
         /// min duration to wait after random path ended, before selecting a new random path
         /// </summary>
@@ -27,8 +31,12 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
         /// </summary>
         private float nextWanderTime = 0;
 
-        public RandomWanderModule(float updateInterval) : base(updateInterval)
+        private Vector3? basePosition;
+
+        public RandomWanderModule(float updateInterval, bool keepPositionAroundSpawn, float maxWanderDistance) : base(updateInterval)
         {
+            this.keepPositionAroundSpawn = keepPositionAroundSpawn;
+            this.maxWanderDistance = maxWanderDistance;
         }
 
         public override void OnStart(Character character)
@@ -55,9 +63,46 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                 {
                     nextWanderTime = Time.time + Random.Range(minPauseDuration, maxPauseDuration);
 
-                    TrySetRandomWanderTarget(character);
+                    if (keepPositionAroundSpawn)
+                    {
+                        TrySetWanderAroundSpawn(character);
+                    }
+                    else
+                    {
+                        TrySetRandomWanderTarget(character);
+                    }
                 }
             }
+        }
+
+        private bool TrySetWanderAroundSpawn(Character character)
+        {
+            if (basePosition == null)
+            {
+                basePosition = character.GetPosition();
+            }
+
+            Func<Path> pathFunc = () =>
+            {
+                if (basePosition == null)
+                {
+                    return null;
+                }
+
+                var range = Random.Range(1000, (int)(maxWanderDistance * 1000));
+                RandomPath rp = RandomPath.Construct(basePosition.Value, range);
+
+                rp.spread = 1000;
+
+                character.SetWandering(true);
+                rp.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
+                return rp;
+            };
+
+            
+            character.SetPath(pathFunc);
+
+            return true;
         }
 
         private bool TrySetRandomWanderTarget(Character character)

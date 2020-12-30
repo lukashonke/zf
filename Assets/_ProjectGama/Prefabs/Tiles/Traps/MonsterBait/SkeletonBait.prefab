@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 117920973474150408}
   - component: {fileID: 1126565987860292041}
   m_Layer: 11
-  m_Name: ZombieBait
+  m_Name: SkeletonBait
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -304,7 +304,7 @@ MonoBehaviour:
   onGunHitSound: 
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
-  prefabId: 8
+  prefabId: 64
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
@@ -324,6 +324,7 @@ MonoBehaviour:
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 0}
   renderer: {fileID: 0}
+  shadowRenderer: {fileID: 0}
   bloodPrefabs: []
   onSpotEnemySound: 
   onVelocityDamageSound: 
@@ -381,6 +382,7 @@ MonoBehaviour:
   collisionDamageInterval: 1
   enableAnimator: 1
   meleeAttackSchedulesEnd: 0
+  attractedMonsters: 27000000
   baitSendInterval: 5
   baitSendIntervalRandom: 1
   aggroGenerated: 10

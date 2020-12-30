@@ -1,4 +1,5 @@
-﻿using Assets._ProjectGama.Scripts.Extensions;
+﻿using System;
+using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
@@ -13,6 +14,7 @@ using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using Random = UnityEngine.Random;
 
 public class BlowupManTrap : Trap, ICanFire
 {
@@ -95,43 +97,31 @@ public class BlowupManTrap : Trap, ICanFire
         GameobjectHolder.Instance.RemoveGenericObject(this);
     }
 
-    public override List<Vector3Int> GetDefaultTriggerTiles()
+    public override Func<Vector3, Vector3, List<Vector3Int>> GetDefaultTriggerTilesFunc()
     {
-        var tilemaps = new Tilemap[]
-        {
-            Gamesystem.Instance.StructuresTilemap,
-            Gamesystem.Instance.TerrainTilemap
-        };
-
         const int defaultColliderRange = 1;
 
-        var tilePos = Gamesystem.Instance.StructuresTilemap.WorldToCell(GetPosition());
-
-        var toCheck = TilemapUtils.GetTilePositionsInRect(tilePos + new Vector3Int(-defaultColliderRange, -defaultColliderRange, 0),
-            tilePos + new Vector3Int(defaultColliderRange, defaultColliderRange, 0), false);
-
-        List<Vector3Int> finalResult = new List<Vector3Int>();
-
-        foreach (var pos in toCheck)
+        return (trapPosition, heading) =>
         {
-            bool add = true;
-            foreach (var tilemap in tilemaps)
+            var tilemap = Gamesystem.Instance.StructuresTilemap;
+
+            var trapPos = tilemap.WorldToCell(trapPosition);
+
+            var toCheck = TilemapUtils.GetTilePositionsInRect(trapPos + new Vector3Int(-defaultColliderRange, -defaultColliderRange, 0),
+                trapPos + new Vector3Int(defaultColliderRange, defaultColliderRange, 0), false);
+
+            List<Vector3Int> finalResult = new List<Vector3Int>();
+
+            foreach (var pos in toCheck)
             {
-                var tile = tilemap.GetTile(pos);
-                if (tile != null)
+                if (Utils.CanBuildTrapTrigger(pos, trapPos, -1))
                 {
-                    add = false;
-                    break;
+                    finalResult.Add(pos);
                 }
             }
 
-            if (add)
-            {
-                finalResult.Add(pos);
-            }
-        }
-
-        return finalResult;
+            return finalResult;
+        };
     }
 
     private IEnumerator Kaboom()

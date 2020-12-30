@@ -220,6 +220,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                         },
                         closeInfoWindowAfterClick = true,
                         Icon = Gamesystem.Instance.changeTriggerIcon
+                    },
+                    new ContextAction
+                    {
+                        Label = "Reset trigger",
+                        Action = (e) =>
+                        {
+                            InitDefaultTrapTiles();
+                        },
+                        closeInfoWindowAfterClick = true,
+                        Icon = Gamesystem.Instance.changeTriggerIcon
                     }
                 });
         }

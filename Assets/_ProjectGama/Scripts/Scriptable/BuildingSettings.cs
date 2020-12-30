@@ -470,6 +470,48 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 {
                     new BuildMenuItem
                     {
+                        id = PrefabIds.Zombiebait,
+                        label = "Zombie bait",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 30)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.Instance.zombieBaitPrefab,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = new ZombieBait().GetUiBriefDescription(),
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.WerewolfBait,
+                        label = "Werewolf bait",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 30)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.Instance.werewolfBaitPrefab,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = new ZombieBait().GetUiBriefDescription(),
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.SkeletonBait,
+                        label = "Skeleton bait",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 30)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.Instance.skeletonBaitPrefab,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = new ZombieBait().GetUiBriefDescription(),
+                    },
+                    new BuildMenuItem
+                    {
                         id = PrefabIds.ArrowTrap,
                         label = "Crossbow trap",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50)},
@@ -544,20 +586,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         buildOnWallSide = true,
                         description = new WallSpikesTrap().GetUiBriefDescription(),
                         additionalDescription = new List<string>() { "TODO" },
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.Zombiebait,
-                        label = "Enemy bait",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 30)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity
-                        {
-                            prefab = Gamesystem.Instance.zombieBaitPrefab,
-                            snapToTileCenter = true
-                        },
-                        buildOnGround = true,
-                        description = new ZombieBait().GetUiBriefDescription(),
                     },
                     new BuildMenuItem
                     {
@@ -725,7 +753,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.Infected,
+                        id = PrefabIds.Zombie,
                         label = "Zombie Enhanced HORDE",
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
@@ -746,7 +774,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.Infected,
+                        id = PrefabIds.Zombie,
                         label = "Zombie",
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
@@ -759,7 +787,33 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.Infected,
+                        id = PrefabIds.ZombieFat,
+                        label = "Zombie Fat",
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.zombieFatPrefab,
+                        },
+                        canBuildNearZombies = true
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.ZombieSkinny,
+                        label = "Zombie Skinny",
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.Instance.zombieSkinnyPrefab,
+                        },
+                        canBuildNearZombies = true
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Zombie,
                         label = "Zombie Leader",
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
@@ -774,7 +828,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.Zombie,
+                        id = PrefabIds.ZombieEnhanced,
                         label = "Zombie Enhanced",
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
@@ -785,7 +839,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.Zombie,
+                        id = PrefabIds.ZombieEnhanced,
                         label = "Zombie Enhanced Leader",
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()

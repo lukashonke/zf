@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
@@ -102,35 +103,39 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             if(this.triggerTiles.Any())
                 trapTrigger.RemoveTiles(this.triggerTiles.ToArray());
-            trapTrigger.AddTiles(GetDefaultTriggerTiles().ToArray());
+            trapTrigger.SetTiles(GetDefaultTriggerTiles().ToArray());
 
             ShowTrigger(false);
+        }
+
+        public override Func<Vector3, Vector3, List<Vector3Int>> GetPlaceholderVisualiseTilesArea()
+        {
+            return GetDefaultTriggerTilesFunc();
+        }
+
+        public virtual Func<Vector3, Vector3, List<Vector3Int>> GetDefaultTriggerTilesFunc()
+        {
+            int maxTriggerDistanceFromTrap = this.maxTriggerDistanceFromTrap;
+
+            return (trapPosition, heading) =>
+            {
+                TilemapUtils.FirstTileInDirection(trapPosition, TilemapUtils.Cast(heading), Gamesystem.Instance.StructuresTilemap,
+                    out List<Vector3Int> tiles, maxTriggerDistanceFromTrap,
+                    tile =>
+                    {
+                        return Utils.CanBuildTrapTrigger(tile, Gamesystem.Instance.StructuresTilemap.WorldToCell(trapPosition), maxTriggerDistanceFromTrap);
+                    });
+
+                return tiles;
+            };
         }
 
         /// <summary>
         /// get list of tiles, if something steps on them, this trap will be triggered
         /// </summary>
-        public virtual List<Vector3Int> GetDefaultTriggerTiles()
+        public List<Vector3Int> GetDefaultTriggerTiles()
         {
-            var heading = Utils.GetHeading(GetTransform());
-
-            var tilemaps = new Tilemap[]
-            {
-                Gamesystem.Instance.StructuresTilemap, 
-                Gamesystem.Instance.TerrainTilemap,
-                //Gamesystem.Instance.TrapsTilemap
-            };
-
-            List<List<Vector3Int>> tilesOfTilemaps = new List<List<Vector3Int>>();
-
-            foreach (var tilemap in tilemaps)
-            {
-                TilemapUtils.FirstTileInDirection(GetPosition(), TilemapUtils.Cast(heading), tilemap, out List<Vector3Int> tiles);
-
-                tilesOfTilemaps.Add(tiles);
-            }
-
-            return tilesOfTilemaps.OrderBy(t => t.Count).First();
+            return GetDefaultTriggerTilesFunc()(GetPosition(), Utils.GetHeading(GetTransform()));
         }
 
         /// <summary>
@@ -191,6 +196,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public bool IsPlaceholder()
         {
             return isBuildingPlaceholder;
+        }
+
+        public void RefreshTrigger()
+        {
+            Invoke("InitDefaultTrapTiles", .25f);
         }
 
         public override void OnCollisionEnter2D(Collision2D collision)

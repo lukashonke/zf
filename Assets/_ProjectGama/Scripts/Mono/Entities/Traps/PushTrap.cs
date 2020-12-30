@@ -140,18 +140,26 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        public override List<Vector3Int> GetDefaultTriggerTiles()
+        public override Func<Vector3, Vector3, List<Vector3Int>> GetDefaultTriggerTilesFunc()
         {
-            var tilemap = Gamesystem.Instance.StructuresTilemap;
+            return (trapPosition, heading) =>
+            {
+                var tilemap = Gamesystem.Instance.StructuresTilemap;
 
-            var heading = Utils.GetHeading(GetTransform());
+                var tileHeading = TilemapUtils.Cast(heading);
+                var trapPos = tilemap.WorldToCell(trapPosition);
 
-            var tileHeading = TilemapUtils.Cast(heading);
-            var tilePos = tilemap.WorldToCell(GetPosition());
+                var firstTile = trapPos + tileHeading;
 
-            var firstTile = tilePos + tileHeading;
-
-            return new List<Vector3Int>() {firstTile};
+                if (Utils.CanBuildTrapTrigger(firstTile, trapPos, -1))
+                {
+                    return new List<Vector3Int>() { firstTile };
+                }
+                else
+                {
+                    return new List<Vector3Int>();
+                }
+            };
         }
 
         public override bool CanReload()

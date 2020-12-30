@@ -53,6 +53,13 @@ namespace Assets._ProjectGama.Scripts.Mono.TrapTrigger
             Redraw();
         }
 
+        public void SetTiles(Vector3Int[] tiles)
+        {
+            this.tiles = tiles.Distinct().ToList();
+
+            Redraw();
+        }
+
         /// <summary>
         /// remove tiles that trigger the trap
         /// </summary>

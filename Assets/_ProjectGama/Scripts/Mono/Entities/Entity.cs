@@ -1629,6 +1629,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             lineRenderers = null;
         }
 
+        public virtual Func<Vector3, Vector3, List<Vector3Int>> GetPlaceholderVisualiseTilesArea()
+        {
+            return null;
+        }
+
+        public virtual Func<Vector3, Vector3, List<Action>> GetPlaceholderVisualiseShapesDraws()
+        {
+            return null;
+        }
+
         /// <summary>
         /// called when this entity is despawned and moved back to PoolManager
         /// </summary>

@@ -46,6 +46,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
         public AttackWaveGroup scriptedWaveGroup = null;
 
+        [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
+        public float maxWanderDistance = 5f;
+
         public int attackWaveGroupBehaviourIndex = 0;
 
         [FoldoutGroup("Combat")][BoxGroup("Combat/Rampage")][Tooltip("List of entities that were selected as zombie rampage targets.")]
@@ -212,7 +215,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             Ai.Modules.Add(new LeadZombieModule(aiUpdateInterval));
 
-            Ai.Modules.Add(new RandomWanderModule(aiUpdateInterval));
+            Ai.Modules.Add(new RandomWanderModule(aiUpdateInterval, true, maxWanderDistance));
 
             Ai.Modules.Add(new FollowNoiseModule(aiUpdateInterval));
 

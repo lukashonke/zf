@@ -122,6 +122,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required] [FoldoutGroup("Prefabs Traps")]public GameObject pushTrap;
         [Required] [FoldoutGroup("Prefabs Traps")]public GameObject zombieSpawnerPrefab;
         [Required] [FoldoutGroup("Prefabs Traps")]public GameObject zombieBaitPrefab;
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject werewolfBaitPrefab;
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject skeletonBaitPrefab;
         [Required] [FoldoutGroup("Prefabs Traps")]public GameObject rotateChainTrap;
         [Required] [FoldoutGroup("Prefabs Traps")]public GameObject gunTrap;
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject blowupManTrap;
@@ -296,6 +298,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 stoneRockPrefab, sulfurRockPrefab,
                 stoneWallPrefab,
                 corpseStorageBox,
+                werewolfBaitPrefab,
+                skeletonBaitPrefab,
 
                 bed, soldierSpawner, oven, cctvSmall,
                 fruitBushPrefab,
