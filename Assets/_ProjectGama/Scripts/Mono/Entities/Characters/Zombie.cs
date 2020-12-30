@@ -300,7 +300,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.OnDie(killer);
 
-            this.gameObject.layer = 15; // corpse pile
+            this.gameObject.layer = 20; // dead body layer
         }
 
         public override void SetWandering(bool val)

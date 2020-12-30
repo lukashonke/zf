@@ -98,7 +98,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public int timeWillBePaidAndFed = 0;
         public int payAndFeedIntervalGameSeconds = 86400;
 
-        public float noBedApplyPenaltyDelay = 20f;
+        public float noBedApplyPenaltyDelaySeconds = 600f;
 
         private float nextApplyNoBedPenalty = 0;
 
@@ -128,7 +128,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (assignedBed == null)
             {
-                nextApplyNoBedPenalty = Time.time + noBedApplyPenaltyDelay;
+                nextApplyNoBedPenalty = Time.time + noBedApplyPenaltyDelaySeconds;
             }
         }
 
@@ -531,7 +531,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 assignedBed.assignedPlayer = null;
                 assignedBed = null;
-                nextApplyNoBedPenalty = Time.time + noBedApplyPenaltyDelay;
+                nextApplyNoBedPenalty = Time.time + noBedApplyPenaltyDelaySeconds;
             }
         }
 

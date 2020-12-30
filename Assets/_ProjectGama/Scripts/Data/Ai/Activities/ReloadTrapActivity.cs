@@ -224,7 +224,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 {
                     var closestTrap = closest.First();
 
-                    worker.SetMoveTarget(() => closestTrap.pos.Value, false, null, () => PathNotAccessibleAction(character), true, false, false, () => new IdleRotationTarget()
+                    worker.SetMoveTarget(() => (closestTrap != null && closestTrap.pos != null) ? closestTrap.pos.Value : worker.GetPosition(), false, null, () => PathNotAccessibleAction(character), true, false, false, () => new IdleRotationTarget()
                     {
                         target = closestTrap.trap?.GetPosition(),
                         resetOnceRotated = false

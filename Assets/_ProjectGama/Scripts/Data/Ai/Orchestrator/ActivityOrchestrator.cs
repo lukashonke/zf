@@ -34,11 +34,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
         // which entities already have a queued job (used so we dont queue more than job for them)
         private HashSet<Entity> queuedJobsForEntities = new HashSet<Entity>();
 
-        private WoodcutterOrchestrator woodcutterOrchestrator;
-        private MinerOrchestrator minerOrchestrator;
-        private TransportAndBuildOrchestrator transportAndBuildOrchestrator;
-        private WorkshopWorkerOrchestrator workshopOrchestrator;
-        private FoodGathererOrchestrator foodGathererOrchestrator;
+        public WoodcutterOrchestrator woodcutterOrchestrator;
+        public MinerOrchestrator minerOrchestrator;
+        public TransportAndBuildOrchestrator transportAndBuildOrchestrator;
+        public WorkshopWorkerOrchestrator workshopOrchestrator;
+        public FoodGathererOrchestrator foodGathererOrchestrator;
 
 
         public ActivityOrchestrator()
@@ -146,7 +146,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                         }
                         else
                         {
-                            if (foodGathererOrchestrator.HasFarm(worker))
+                            if (foodGathererOrchestrator.HasOrFindFarm(worker))
                             {
                                 if (worker.orchestratorData.nextFarmWorkTime < Time.time)
                                 {

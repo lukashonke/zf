@@ -1770,7 +1770,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return attackTarget == null && !isRooted;
         }
 
-        public virtual void CheckIsNotStuck()
+        public virtual void DoAnyBackgroundCheck()
         {
             var cellPos = Gamesystem.Instance.StructuresTilemap.WorldToCell(this.GetPosition());
 

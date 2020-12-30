@@ -174,12 +174,12 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 }
             }
 
-            if (carryingType == CarryingType.Zombie && !(targetStorageBox is LargeCorpseStorageBox))
+            if (carryingType == CarryingType.Zombie && !(targetStorageBox is CorpseStorageBox))
             {
                 return TERMINATE;
             }
 
-            if (carryingType == CarryingType.Resource && (targetStorageBox is LargeCorpseStorageBox))
+            if (carryingType == CarryingType.Resource && (targetStorageBox is CorpseStorageBox))
             {
                 return TERMINATE;
             }

@@ -55,7 +55,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             base.Start();
 
             openDirection = GetForwardVector(-90);
-            this.basePosition = transform.localPosition;
+            this.basePosition = transform.parent.localPosition;
 
             UpdatePathfinding();
         }

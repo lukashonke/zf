@@ -841,8 +841,8 @@ MonoBehaviour:
   isRegistered: 0
   team: 0
   physicalSize: 1
-  hp: 30
-  maxHp: 30
+  hp: 100
+  maxHp: 100
   isAlive: 0
   attackers: []
   attackersCount: 0
@@ -941,7 +941,9 @@ MonoBehaviour:
   regenerateHpDelaySinceSeenZombie: 5
   daysNotPaid: 0
   daysNotFed: 0
-  noBedApplyPenaltyDelay: 20
+  timeWillBePaidAndFed: 0
+  payAndFeedIntervalGameSeconds: 86400
+  noBedApplyPenaltyDelaySeconds: 600
   movementPathVisualiser: {fileID: 0}
   onCarrySound: 
   onDropSound: 

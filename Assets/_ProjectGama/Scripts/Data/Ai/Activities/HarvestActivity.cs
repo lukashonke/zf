@@ -68,9 +68,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
         public override void OnRelease(Character character)
         {
-            target = null;
-
             var worker = (Worker)character;
+
+            if (target is CropField field && field.assignedWorker == worker)
+            {
+                field.assignedWorker = null;
+            }
+
+            target = null;
 
             if (worker.workBar.show)
             {

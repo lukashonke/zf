@@ -44,9 +44,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
         public override void OnRelease(Character character)
         {
-            target = null;
-
             var worker = (Worker) character;
+
+            if (this.target != null && this.target.assignedWorker == worker)
+            {
+                this.target.assignedWorker = null;
+            }
+
+            target = null;
 
             if (worker.workBar.show)
             {

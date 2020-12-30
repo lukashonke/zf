@@ -32,7 +32,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
                 var room = RoomUtils.GetNearestRoom(RoomType.Barracks, soldier.GetPosition());
                 if (room != null)
                 {
-                    Func<Vector3> posFunc = () => RoomUtils.GetRandomPositionInRoom(room);
+                    Func<Vector3> posFunc = () => room != null ? RoomUtils.GetRandomPositionInRoom(room) : soldier.GetPosition();
 
                     character.SetMoveTarget(posFunc, false, Random.Range(0, 1f));
                 }

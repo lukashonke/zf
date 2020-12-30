@@ -20,6 +20,7 @@ namespace Assets._ProjectGama.Scripts.Mono
     public class ConstructionEntity : MonoBehaviour
     {
         public GameObject prefab;
+        public bool prefabEntityHasParent;
         public Healthbar healthbar;
         private float healthbarPreviousVisibleThreshold;
 
@@ -188,7 +189,16 @@ namespace Assets._ProjectGama.Scripts.Mono
                 tilePositions = null;
             }
 
-            var go = Gamesystem.CreateObject(prefab, this.transform.position, this.transform.rotation, true);
+            GameObject go;
+            if (prefabEntityHasParent)
+            {
+                go = Gamesystem.CreateObject(prefab, this.transform.parent.position, this.transform.parent.rotation, true);
+            }
+            else
+            {
+                go = Gamesystem.CreateObject(prefab, this.transform.position, this.transform.rotation, true);
+            }
+
             var entity = go.GetEntity();
 
             if (entity != null)
@@ -204,7 +214,14 @@ namespace Assets._ProjectGama.Scripts.Mono
                 healthbar.DeleteMe();
             }
 
-            Destroy(this.gameObject);
+            if (prefabEntityHasParent)
+            {
+                Destroy(this.transform.parent.gameObject);
+            }
+            else
+            {
+                Destroy(this.gameObject);
+            }
         }
 
         public void Abort()

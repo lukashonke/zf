@@ -141,7 +141,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             }
         }
 
-        public Oven GetFreeOven()
+        public Oven GetFreeOven(Oven preferenceOven=null)
         {
             foreach (FarmRoom room in GameobjectHolder.Instance.rooms.OfType<FarmRoom>())
             {
@@ -152,7 +152,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
 
                 foreach (Oven oven in room.ovens)
                 {
-                    if (oven.assignedWorker == null)
+                    if ((preferenceOven == null || oven == preferenceOven) && oven.assignedWorker == null)
                     {
                         return oven;
                     }
@@ -162,7 +162,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             return null;
         }
 
-        public bool HasFarm(Worker worker)
+        public bool HasOrFindFarm(Worker worker, Oven preferenceOven=null)
         {
             if (worker.assignedOven == null)
             {

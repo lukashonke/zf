@@ -318,7 +318,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         requiredRooms = new List<RoomType> {RoomType.Barracks },
                         buildOnGround = true,
-                        description = "Required by soldiers.",
+                        description = "Required by soldiers. Just knowing that they have a bed makes them able to regenerate health.",
                         additionalDescription = new List<string>() { "must be built in Barracks room" },
                     },
                     new BuildMenuItem

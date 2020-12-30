@@ -798,7 +798,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     index++;
                     counter++;
 
-                    chars[i].CheckIsNotStuck();
+                    chars[i].DoAnyBackgroundCheck();
 
                     if (counter >= count)
                     {
@@ -818,7 +818,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 foreach (Player player in GameobjectHolder.Instance.players.ToArray())
                 {
                     if (player == null || !player.isAlive) continue;
-                    player.CheckIsNotStuck();
+                    player.DoAnyBackgroundCheck();
                     count++;
 
                     if (count >= numberOfBackgroundEntityChecksPerFrame)
@@ -831,7 +831,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 foreach (Zombie zombie in GameobjectHolder.Instance.zombies.ToArray())
                 {
                     if (zombie == null || !zombie.isAlive) continue;
-                    zombie.CheckIsNotStuck();
+                    zombie.DoAnyBackgroundCheck();
                     count++;
 
                     if (count >= numberOfBackgroundEntityChecksPerFrame)
@@ -845,7 +845,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private void DoCharacterCheck(Character entity)
         {
-            entity.CheckIsNotStuck();
+            entity.DoAnyBackgroundCheck();
         }
     }
 }

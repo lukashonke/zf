@@ -724,6 +724,8 @@ namespace Assets._ProjectGama.Scripts.Util
             {
                 construction = e.gameObject.AddComponent<ConstructionEntity>();
 
+                construction.prefabEntityHasParent = e.gameObject.transform.parent != null;
+
                 //TODO draw line 
                 //TODO create rectangle + autoinsert floor inside? ala staveni mistností
                 Object.Destroy(e);
@@ -740,6 +742,12 @@ namespace Assets._ProjectGama.Scripts.Util
             {
                 construction.buildDuration = entity.buildDuration;
                 construction.canWalkOnThisEntity = entity.CanWalkOnThisEntity();
+            }
+
+            var shadow = newPlaceholder.transform.Find("Shadow");
+            if (shadow != null)
+            {
+                Object.Destroy(shadow.gameObject);
             }
 
             var a = newPlaceholder.GetComponentInChildren<Animator>();
@@ -764,8 +772,14 @@ namespace Assets._ProjectGama.Scripts.Util
             var fow = newPlaceholder.GetComponentInChildren<FogOfWarUnit>();
             if (fow != null) Object.Destroy(fow);
 
-            var sr = newPlaceholder.GetComponentInChildren<SpriteRenderer>();
-            if (sr != null) sr.color = new Color(sr.color.r, sr.color.g, sr.color.b, .25f);
+            var srs = newPlaceholder.GetComponentsInChildren<SpriteRenderer>();
+            if (srs != null)
+            {
+                foreach (SpriteRenderer sr in srs)
+                {
+                    sr.color = new Color(sr.color.r, sr.color.g, sr.color.b, .25f);
+                }
+            }
 
             GameobjectHolder.Instance.constructionEntities.Add(construction);
 

@@ -568,7 +568,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public override string GetEntityUiTitle()
         {
-            return $"Soldier (Lv{level})";
+            switch (currentWeapon)
+            {
+                case SoldierWeapon.Crossbow:
+                    return "Crossbowman";
+                case SoldierWeapon.Blunderbuss:
+                    return "Blunderbussman";
+                case SoldierWeapon.Bow:
+                    return "Archer";
+                case SoldierWeapon.Spear:
+                    return "Spearman";
+                case SoldierWeapon.Sword:
+                    return "Knight";
+                default:
+                    return "Soldier";
+            }
         }
 
         public override string GetUiBriefDescription()
@@ -581,13 +595,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             StringBuilder sb = new StringBuilder();
 
             sb.AppendLine($"HP: {hp} / {maxHp}");
-            //sb.AppendLine($"Magazine: {magazineAmmo} / {magazineCapacity}");
             sb.AppendLine($"Cost: {dailyWage}g. / day");
-            //sb.AppendLine($"Focus: {soldierGuardingFocus.ToString()}");
 
             if (isUnhappy)
             {
-                sb.AppendLine($"Unhappy");
+                sb.AppendLine($"Unhappy - no HP regeneration");
+            }
+            else
+            {
+                if (assignedBed == null)
+                {
+                    sb.AppendLine($"Has no bed - will be unhappy soon");
+                }
             }
 
             if(isReloading) sb.AppendLine($"reloading");

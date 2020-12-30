@@ -25,7 +25,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
     /// </summary>
     public class WorkshopWorkerOrchestrator : WorkerOrchestrator
     {
-        public WorkshopBench GetWorkshopBenchToWorkAt()
+        public WorkshopBench GetWorkshopBenchToWorkAt(WorkshopBench preference=null)
         {
             foreach (WorkshopRoom room in GameobjectHolder.Instance.rooms.OfType<WorkshopRoom>())
             {
@@ -36,7 +36,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
 
                 foreach (WorkshopBench bench in room.workshopBenches)
                 {
-                    if (bench.assignedWorker == null && bench.CanFunction())
+                    if ((preference == null || preference == bench) && bench.assignedWorker == null && bench.CanFunction())
                     {
                         return bench;
                     }
@@ -122,6 +122,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                     {
                         Func<Vector3> posFunc = () =>
                         {
+                            if (worker == null || worker.workshopBench == null) return worker.GetPosition();
+
                             var accessPos = worker.workshopBench.GetAccessPointWorldPos();
                             return accessPos != null ? accessPos.Value : worker.workshopBench.GetPosition();
                         };

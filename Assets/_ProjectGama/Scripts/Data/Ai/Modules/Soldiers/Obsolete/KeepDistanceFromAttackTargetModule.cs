@@ -35,7 +35,12 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers.Obsolete
 
         private Vector3 Target(Character character, Entity toEvade)
         {
-            return character.GetPosition() + (character.GetPosition() - toEvade.GetPosition()).normalized * lookAheadDistance;
+            if (toEvade != null)
+            {
+                return character.GetPosition() + (character.GetPosition() - toEvade.GetPosition()).normalized * lookAheadDistance;
+            }
+            
+            return character.GetPosition();
         }
     }
 }

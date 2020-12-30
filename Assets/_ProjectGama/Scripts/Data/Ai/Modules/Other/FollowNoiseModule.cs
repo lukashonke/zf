@@ -32,7 +32,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
             else if (!character.followingNoise && character.lastHeardSound.HasValue)
             {
                 character.SetFollowingNoise(true);
-                character.SetMoveTarget(() => character.lastHeardSound.Value);
+                character.SetMoveTarget(() => character.lastHeardSound != null ? character.lastHeardSound.Value : character.GetPosition());
             }
         }
     }
