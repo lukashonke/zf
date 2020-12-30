@@ -96,6 +96,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
             meleeAttackTime = 0;
             meleeAttackEnd = soldier.meleeAttackDuration;
+            var fixedRotationEnd = soldier.meleeAttackFixedRotationDuration;
             meleeHitEntities = new HashSet<Entity>();
 
             character.PlaySound(character.meleeStartSoundEffect);
@@ -111,6 +112,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                 meleeAttackTime += Time.fixedDeltaTime;
 
                 weapon.transform.localPosition = origPosition + (weaponHeading * value);
+
+                if (fixedRotationEnd < meleeAttackTime)
+                {
+                    soldier.stopAutoRotation = false;
+                }
 
                 yield return new WaitForFixedUpdate();
             }

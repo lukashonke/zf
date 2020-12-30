@@ -474,7 +474,7 @@ MonoBehaviour:
   isRandomRageMoving: 0
   enemiesSeenCount: 0
   aiMovementBlockedUntil: 0
-  moveSpeed: 1.1
+  moveSpeed: 1.2
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
   rotationSpeed: 800
@@ -535,7 +535,9 @@ MonoBehaviour:
   regenerateHpDelaySinceSeenZombie: 5
   daysNotPaid: 0
   daysNotFed: 0
-  noBedApplyPenaltyDelay: 20
+  timeWillBePaidAndFed: 0
+  payAndFeedIntervalGameSeconds: 86400
+  noBedApplyPenaltyDelaySeconds: 600
   movementPathVisualiser: {fileID: 0}
   muzzle: {fileID: 3712731638593126599}
   shootEffect: {fileID: 0}

@@ -36,6 +36,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules
 
         }
 
+        public void RunUpdateNow(Character character)
+        {
+            OnUpdate(character);
+        }
+
         /// <summary>
         /// called from player's Start()
         /// </summary>

@@ -45,10 +45,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.Instance.thinWoodenWall,
                             snapToTileCenter = true
                         },
-                        description = "Basic wall to guard against zombies.",
+                        description = "Basic wall to guard against zombies. Low strength.",
                         additionalDescription = new List<string>() { "can be breached by zombies" },
-                        //iconPath = ""
-                        //materialPath = ""
                     },
                     new BuildMenuItem
                     {
@@ -63,10 +61,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.Instance.woodenWallPrefab,
                             snapToTileCenter = true
                         },
-                        description = "Basic wall to guard against zombies.",
+                        description = "Basic wall to guard against zombies. Medium strength.",
                         additionalDescription = new List<string>() { "can be breached by zombies" },
-                        //iconPath = ""
-                        //materialPath = ""
                     },
                     new BuildMenuItem
                     {
@@ -81,7 +77,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.Instance.stoneWallPrefab,
                             snapToTileCenter = true
                         },
-                        description = "Basic wall to guard against zombies.",
+                        description = "Basic wall to guard against zombies. High strength.",
                         additionalDescription = new List<string>() { "can be breached by zombies" },
                         //iconPath = ""
                         //materialPath = ""
@@ -280,8 +276,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.Cctv,
-                        label = "Eye of Vision",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 30)},
+                        label = "Vision Eye",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 300)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -294,8 +290,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.CctvSmall,
-                        label = "Small Eye of Vision",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 20)},
+                        label = "Small Vision Eye",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {

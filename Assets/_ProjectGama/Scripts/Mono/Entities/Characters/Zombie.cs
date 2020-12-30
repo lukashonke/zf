@@ -665,7 +665,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public override string GetEntityUiTitle()
         {
-            return $"Zombie (Lv{level})";
+            switch (prefabId)
+            {
+                case PrefabIds.Zombie:
+                case PrefabIds.ZombieFat:
+                case PrefabIds.ZombieSkinny:
+                    return "Zombie";
+                case PrefabIds.Werewolf:
+                    return "Werewolf";
+                case PrefabIds.Skeleton:
+                    return "Skeleton";
+            }
+            return $"Unknown";
         }
 
         public override string GetUiBriefDescription()

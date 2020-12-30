@@ -200,6 +200,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public void RefreshTrigger()
         {
+            //TODO pada
             Invoke("InitDefaultTrapTiles", .25f);
         }
 

@@ -240,6 +240,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             //Ai.Modules.Add(new BarracksModule(aiUpdateInterval));
         }
 
+        protected override void RefreshRotationToAttackTarget()
+        {
+            base.RefreshRotationToAttackTarget();
+
+            foreach (AiModule module in Ai.Modules)
+            {
+                switch (module)
+                {
+                    case SmartAutoFireAttackModule _:
+                    case AttackClosestModule _:
+                    case KeepRotationAtAttackTargetModule _:
+                        module.RunUpdateNow(this);
+                        break;
+                }
+            }
+        }
+
         public override void FixedUpdate()
         {
             base.FixedUpdate();

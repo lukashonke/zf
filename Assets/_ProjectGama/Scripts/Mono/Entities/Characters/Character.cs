@@ -159,6 +159,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public int meleeDamageRandomAdd = 0;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("How long does a melee attack take.")] 
         public float meleeAttackDuration = .5f;
+        [JsonProperty] [FoldoutGroup("Combat")] [BoxGroup("Combat/Melee")] [Tooltip("How long has fixed rotation after melee attacking")]
+        public float meleeAttackFixedRotationDuration = 1f;
         [JsonProperty] [FoldoutGroup("Combat")] [BoxGroup("Combat/Melee")] [Tooltip("How long does a melee attack take.")]
         public float meleeAttackHitDuration = .4f;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][ReadOnly][Tooltip("If true, this entity cannot attack.")]
@@ -1005,6 +1007,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public void StopMovement()
         {
             SetMoveTarget(null, true);
+
+            RefreshRotationToAttackTarget();
+        }
+
+        protected virtual void RefreshRotationToAttackTarget()
+        {
+            
         }
 
         /// <summary>
