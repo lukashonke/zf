@@ -1522,6 +1522,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             }
         }
 
+        public virtual void SetDrawnBy(long? entityId)
+        {
+            this.drawnById = entityId;
+
+            if (this.drawnById.HasValue)
+            {
+            }
+            else
+            {
+            }
+        }
+
         /// <summary>
         /// starts a coroutine that effeciently refreshes informations shown due to entity being mouse hovered by player
         /// </summary>
@@ -1637,6 +1649,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public virtual Func<Vector3, Vector3, List<Action>> GetPlaceholderVisualiseShapesDraws()
         {
             return null;
+        }
+
+        public virtual void OnPlayerDoubleClick()
+        {
+
         }
 
         /// <summary>

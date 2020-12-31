@@ -2,10 +2,12 @@
 using System.CodeDom;
 using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
+using UnityEngine.UIElements;
 
 namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 {
@@ -24,15 +26,18 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
         /// </summary>
         public Func<bool> checkIfReachableFunc;
 
+        private readonly bool rotateToAttackTarget;
+
         /// <summary>
         /// only attack enemies that dont have too many attackers already
         /// </summary>
         public bool onlyThoseWithLessThanMaxAttackers = true;
 
-        public AttackClosestModule(float updateInterval, bool distanceCheck, Func<bool> checkIfReachableFunc) : base(updateInterval)
+        public AttackClosestModule(float updateInterval, bool distanceCheck, Func<bool> checkIfReachableFunc, bool rotateToAttackTarget) : base(updateInterval)
         {
             this.distanceCheck = distanceCheck;
             this.checkIfReachableFunc = checkIfReachableFunc;
+            this.rotateToAttackTarget = rotateToAttackTarget;
         }
 
         public override void OnStart(Character character)
@@ -41,6 +46,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
         public override void OnUpdate(Character character)
         {
+            if (character.AggressionPoints.Count == 0)
+            {
+                return;
+            }
+
             foreach (Entity e in character.AggressionPoints.Select(v => v.Key).Where(e => !e.isAlive).ToArray())
             {
                 character.Ai.ResetAggression(e);
@@ -60,6 +70,12 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                 if (!attacking)
                 {
                     character.SetAttackTarget(null);
+
+                    if (rotateToAttackTarget)
+                    {
+                        character.SetMovementAutorotation(true);
+                        character.SetRotationTarget(null);
+                    }
                 }
             }
         }
@@ -82,6 +98,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                     continue;
                 }
 
+                if (!hated.isAlive)
+                {
+                    continue;
+                }
+
                 if (onlyThoseWithLessThanMaxAttackers && (hated.GetMaxAttackers() != -1 && hated.attackersCount >= hated.GetMaxAttackers()))
                 {
                     if (character.attackTarget != hated)
@@ -92,7 +113,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
                 if (distanceCheck)
                 {
-                    if (Utils.Dist1(character.GetPosition(), hated.GetPosition()) < character.primaryAttackDistance && Utils.CanSee(character.GetPosition(), hated.GetPosition()))
+                    if (Utils.Dist1(character.GetPosition(), hated.GetPosition()) < character.primaryAttackDistance && Utils.CanSee(character.GetPosition(), hated.GetPosition(), !character.canSeeThroughDoor))
                     {
                         if (character.attackTarget == null)
                         {
@@ -102,16 +123,47 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
                         character.SetAttackTarget(hated);
                         attacking = true;
+
+                        SetRotateTarget(character, hated);
                     }
                 }
                 else
                 {
                     character.SetAttackTarget(hated);
                     attacking = true;
+
+                    SetRotateTarget(character, hated);
                 }
             }
 
             return attacking;
+        }
+
+        private void SetRotateTarget(Character character, Entity target)
+        {
+            if (!rotateToAttackTarget) return;
+
+            bool canSetRotate = false;
+
+            if (character is Player player)
+            {
+                if (player.mentalStatus != SoldierMentalStatus.Panic &&
+                    player.mentalStatus != SoldierMentalStatus.FastRetreat &&
+                    !player.HasPathOfType(MovementPathType.PlayerOrder))
+                {
+                    canSetRotate = true;
+                }
+            }
+            else
+            {
+                canSetRotate = true;
+            }
+
+            if (canSetRotate)
+            {
+                character.SetMovementAutorotation(false);
+                character.SetRotationTarget(character.attackTarget.GetPosition());
+            }
         }
     }
 }

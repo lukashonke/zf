@@ -45,6 +45,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Per shot, how many projectiles are fired.")]
         public int projectilesShot = 1;
 
+        [JsonProperty] [FoldoutGroup("Trap")] [Tooltip("TODO")]
+        public int projectileDamage = 30;
+
+        [JsonProperty] [FoldoutGroup("Trap")] [Tooltip("TODO")]
+        public int projectileCriticalRate = 300;
+
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Chance that a projectile fired by this trap will pierce its target and continue.")]
         public int projectilePierceChance = 0;
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Max number of enemies that can be hit by this projectile.")]
@@ -167,6 +173,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             projectile.team = this.team;
             projectile.owner = this;
+
+            projectile.damage = projectileDamage;
+            projectile.critRate = projectileCriticalRate;
 
             projectile.pierceChance = this.projectilePierceChance;
             projectile.pierceMaxCount = this.projectilePierceMaxCount;

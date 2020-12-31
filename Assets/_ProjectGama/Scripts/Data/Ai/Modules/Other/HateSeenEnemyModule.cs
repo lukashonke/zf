@@ -80,7 +80,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                     continue;
                 }
 
-                if (!Utils.CanSee(targetEntity.GetPosition(), character.GetPosition()))
+                if (!Utils.CanSee(targetEntity.GetPosition(), character.GetPosition(), !character.canSeeThroughDoor))
                 {
                     continue;
                 }

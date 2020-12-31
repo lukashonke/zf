@@ -75,7 +75,7 @@ Material:
     - _BlurHD: 0
     - _BlurIntensity: 10
     - _ChromAberrAlpha: 0.4
-    - _ChromAberrAmount: 1
+    - _ChromAberrAmount: 0.977
     - _ClipUvDown: 0
     - _ClipUvLeft: 0
     - _ClipUvRight: 0
@@ -189,7 +189,7 @@ Material:
     - _ZoomUvAmount: 0.5
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorChangeNewCol: {r: 0.8113208, g: 0.8113208, b: 0.8113208, a: 1}
+    - _ColorChangeNewCol: {r: 0.5029815, g: 0.8396226, b: 0.5156739, a: 1}
     - _ColorChangeTarget: {r: 0.2784314, g: 0.43137258, b: 0.1764706, a: 1}
     - _ColorSwapBlue: {r: 1, g: 1, b: 1, a: 1}
     - _ColorSwapGreen: {r: 1, g: 1, b: 1, a: 1}

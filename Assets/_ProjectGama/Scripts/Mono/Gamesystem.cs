@@ -140,6 +140,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         [Required] [FoldoutGroup("Prefabs Characters")]public GameObject soldierSpineTestPrefab;
 
+        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject zombieWeakPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")]public GameObject zombieEnhancedPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")]public GameObject zombiePrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject zombieFatPrefab;
@@ -300,6 +301,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 corpseStorageBox,
                 werewolfBaitPrefab,
                 skeletonBaitPrefab,
+                zombieWeakPrefab,
 
                 bed, soldierSpawner, oven, cctvSmall,
                 fruitBushPrefab,

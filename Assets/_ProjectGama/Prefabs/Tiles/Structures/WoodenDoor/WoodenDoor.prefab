@@ -374,7 +374,7 @@ MonoBehaviour:
   opened: 0
   targetOpened: 1
   forceOpened: 0
-  openSpeed: 1
+  openSpeed: 2
 --- !u!114 &2223672310996742605
 MonoBehaviour:
   m_ObjectHideFlags: 0

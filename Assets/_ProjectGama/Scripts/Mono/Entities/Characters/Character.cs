@@ -106,6 +106,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("AI")][Tooltip("How loud (in Db) was the last heard heard. See SoundConstants for value reference.")] 
         public int lastHeardSoundIntensity;
 
+        [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
+        public bool canSeeThroughDoor = false;
+
         /// <summary>
         /// jake zvuky je schopen jeste slyset
         /// </summary>
@@ -165,6 +168,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public float meleeAttackHitDuration = .4f;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][ReadOnly][Tooltip("If true, this entity cannot attack.")]
         public bool attackingDisabled = false;
+
+        [JsonProperty] [FoldoutGroup("Combat")] [Tooltip("TODO - 1 = no boost, 1.1 = 10% boost")]
+        public float attackSpeedBoost = 1f;
 
         [JsonProperty] [FoldoutGroup("Combat")] [Tooltip("How long does a melee attack take.")]
         public float projectileDamageReduction = 0f;
@@ -683,12 +689,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         var distance = Utils.Dist1(GetPosition(), targetPos);
                         if (Utils.IsPathClear(this, targetPos, distance))
                         {
-                            Debug.Log("path clear"); // prej tam nic neni
                             SetPathSmoothingType(PathSmoothingType.Raycast);
                         }
                         else
                         {
-                            Debug.Log("path NOT clear");
                             SetPathSmoothingType(PathSmoothingType.Default);
                         }
                     }
@@ -822,6 +826,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             triggerCollider.isTrigger = true;
+            physicsCollider.isTrigger = true;
 
             SetAttackTarget(null);
 
@@ -1129,9 +1134,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         PlaySound(collidedWith.GetVelocityDamageSound() ?? onVelocityDamageSound);
                     }
                 }
+
+                Debug.Log("velocity collision " + velocity);
             }
 
-            Debug.Log("velocity collision " + velocity);
         }
 
         public override void OnCollisionEnter2D(Collision2D collision)

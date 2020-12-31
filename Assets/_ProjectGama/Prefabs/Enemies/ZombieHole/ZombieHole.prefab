@@ -173,7 +173,7 @@ MonoBehaviour:
   buildDuration: 4
   randomPathAim:
   - {fileID: 0}
-  enabled: 1
+  enabled: 0
   zombieSpawnInterval: 10
   zombieSpawnIntervalRandomAdd: 5
   zombieChance: 20

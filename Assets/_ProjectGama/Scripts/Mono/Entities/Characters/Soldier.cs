@@ -221,8 +221,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
             else
             {
-                Ai.Modules.Add(new AttackClosestModule(aiUpdateInterval, true, () => true));
-                Ai.Modules.Add(new KeepRotationAtAttackTargetModule(aiUpdateInterval));
+                Ai.Modules.Add(new AttackClosestModule(0.1f, true, () => true, true));
             }
 
             Ai.Modules.Add(new ReloadWhenIdleModule(aiUpdateInterval));

@@ -49,6 +49,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
         public float maxWanderDistance = 5f;
 
+        [JsonProperty]
+        [FoldoutGroup("AI")]
+        [Tooltip("TODO")]
+        public bool slowlyWanderCloserToPlayer = true;
+
+        [JsonProperty]
+        [FoldoutGroup("AI")]
+        [Tooltip("TODO")]
+        public float wanderCloserToPlayerDistancePerSecond = 0.016f;
+
         public int attackWaveGroupBehaviourIndex = 0;
 
         [FoldoutGroup("Combat")][BoxGroup("Combat/Rampage")][Tooltip("List of entities that were selected as zombie rampage targets.")]
@@ -198,7 +208,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             //Ai.Modules.Add(new FollowMostHatedModule(ref aiUpdateInterval));
             Ai.Modules.Add(new AttackClosestModule(aiUpdateInterval, false, 
                 () => this.isRampaging // check if reachable only if rampaging to destroy nearby reachable wall
-                ));
+, false));
             Ai.Modules.Add(new FollowAttackTargetModule(aiUpdateInterval, predictTargetMovement));
 
             if (combat.HasMeleeAttack())
@@ -215,7 +225,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             Ai.Modules.Add(new LeadZombieModule(aiUpdateInterval));
 
-            Ai.Modules.Add(new RandomWanderModule(aiUpdateInterval, true, maxWanderDistance));
+            Ai.Modules.Add(new RandomWanderModule(aiUpdateInterval, true, maxWanderDistance, slowlyWanderCloserToPlayer, wanderCloserToPlayerDistancePerSecond));
 
             Ai.Modules.Add(new FollowNoiseModule(aiUpdateInterval));
 
@@ -757,6 +767,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 damagedByUnknownTarget = true;
                 damagedByUnknownTargetPos = dealer?.GetPosition();
+            }
+
+            if (isCritical)
+            {
+                Message("Critical!");
             }
 
             return result;

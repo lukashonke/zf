@@ -46,6 +46,9 @@ namespace Assets._ProjectGama.Scripts.Mono
         private float nextSelectedUpdate;
         private float selectedUpdateInterval = .5f;
 
+        private float lastClickTime = 0f;
+        private float doubleClickDuration = 0.4f;
+
         public void Awake()
         {
             if (canvas == null)
@@ -74,6 +77,11 @@ namespace Assets._ProjectGama.Scripts.Mono
             return dist > 0.2f;
         }
 
+        private bool IsDoubleClick()
+        {
+            return Time.time - lastClickTime < doubleClickDuration;
+        }
+
         public void Update()
         {
             if (Gamesystem.Instance.MouseOverUi() && !redrawSelected)
@@ -96,8 +104,13 @@ namespace Assets._ProjectGama.Scripts.Mono
                 ClearSelected();
             }
 
+            bool doubleClick = false;
+
             if (Input.GetMouseButtonUp(0))
             {
+                doubleClick = IsDoubleClick();
+
+                lastClickTime = Time.time;
                 isSelecting = false;
 
                 if (!IsDragNDropSelecting())
@@ -110,6 +123,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                         Entity entity = hitInfo.GetComponentInParent<Entity>();
                         if (entity != null)
                         {
+                            if (doubleClick)
+                            {
+                                entity.OnPlayerDoubleClick();
+                            }
+
                             bool foundSelectable = false;
                             if (entity is Character character)
                             {

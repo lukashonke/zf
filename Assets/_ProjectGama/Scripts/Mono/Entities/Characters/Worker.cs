@@ -653,7 +653,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                                         {
                                             canDraw--;
                                             zombie.markedCarriedById = GetEntityId();
-                                            zombie.drawnById = GetEntityId();
+                                            zombie.SetDrawnBy(GetEntityId());
 
                                             drawNearby.Add(zombie);
 
@@ -685,7 +685,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                                 SetRotationTarget(entity.GetPosition());
                             }
 
-                            entity.drawnById = GetEntityId();
+                            entity.SetDrawnBy(GetEntityId());
 
                             MoveTowardsOrPickup(dist, from, entity);
                         }
@@ -694,7 +694,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             if (mainDrawNearTarget != entity)
                             {
                                 entity.markedCarriedById = null;
-                                entity.drawnById = null;
+                                entity.SetDrawnBy(null);
                                 deleteAny = true;
 
                                 if (entity is Character character && character.carriedBy == null)
@@ -709,7 +709,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         foreach (var e in drawNearby.Where(z => z.markedCarriedById != GetEntityId()))
                         {
-                            e.drawnById = null;
+                            e.SetDrawnBy(null);
                         }
 
                         drawNearby = drawNearby.Where(z => z.markedCarriedById == GetEntityId()).ToList();
@@ -743,7 +743,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 foreach (Entity entity in drawNearby)
                 {
                     entity.markedCarriedById = null;
-                    entity.drawnById = null;
+                    entity.SetDrawnBy(null);
 
                     //TODO respawn him
 
@@ -966,7 +966,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     carrierPolicy = CarrierPolicy.CarryAll;
                 }
 
-                SetMainWorkActivity(new PickupZombieActivity(this, new List<Zombie>() { zombie }, false));
+                SetMainWorkActivity(new PickupZombieActivity(this, new List<Zombie>() { zombie }, true));
 
                 return true;
             }

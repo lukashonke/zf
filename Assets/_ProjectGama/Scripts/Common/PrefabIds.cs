@@ -90,6 +90,8 @@
         ZombieSkinny = 62,
 
         WerewolfBait = 63,
-        SkeletonBait = 64
+        SkeletonBait = 64,
+
+        ZombieWeak = 65
     }
 }

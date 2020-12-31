@@ -128,7 +128,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 if (room == null)
                 {
                     Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, roomNotificationId, "No storage room!", "One or more workers cannot work.", 10f, Gamesystem.Instance.genericIcon);
-                    Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "We do not have a storage room.", 1f);
+                    //Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "We do not have a storage room.", 1f);
                     return TERMINATE;
                 }
                 else

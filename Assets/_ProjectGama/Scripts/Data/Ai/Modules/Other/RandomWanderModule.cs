@@ -2,6 +2,7 @@
 using System.Security.AccessControl;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Util;
 using Pathfinding;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -15,6 +16,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
     {
         private readonly bool keepPositionAroundSpawn;
         private readonly float maxWanderDistance;
+        private readonly bool slowlyMovePositionTowardsPlayer;
+        private readonly float movePositionTowardsPlayerDistancePerSecond;
 
         /// <summary>
         /// min duration to wait after random path ended, before selecting a new random path
@@ -33,10 +36,15 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
         private Vector3? basePosition;
 
-        public RandomWanderModule(float updateInterval, bool keepPositionAroundSpawn, float maxWanderDistance) : base(updateInterval)
+        private float nextMoveWanderTime = 0;
+        private const float moveWanderInterval = 0.9f;
+
+        public RandomWanderModule(float updateInterval, bool keepPositionAroundSpawn, float maxWanderDistance, bool slowlyMovePositionTowardsPlayer, float movePositionTowardsPlayerDistancePerSecond) : base(updateInterval)
         {
             this.keepPositionAroundSpawn = keepPositionAroundSpawn;
             this.maxWanderDistance = maxWanderDistance;
+            this.slowlyMovePositionTowardsPlayer = slowlyMovePositionTowardsPlayer;
+            this.movePositionTowardsPlayerDistancePerSecond = movePositionTowardsPlayerDistancePerSecond;
         }
 
         public override void OnStart(Character character)
@@ -80,6 +88,18 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
             if (basePosition == null)
             {
                 basePosition = character.GetPosition();
+            }
+
+            if (slowlyMovePositionTowardsPlayer && Time.time > nextMoveWanderTime)
+            {
+                var prev = basePosition;
+
+                var fromPosition = character.GetPosition();
+                var playerDestination = Utils.GetAttackPlayerDestination(fromPosition);
+
+                basePosition += (playerDestination - fromPosition).normalized * movePositionTowardsPlayerDistancePerSecond;
+                Debug.DrawLine(prev.Value, basePosition.Value, Color.blue, 1f);
+                nextMoveWanderTime = Time.time + moveWanderInterval;
             }
 
             Func<Path> pathFunc = () =>

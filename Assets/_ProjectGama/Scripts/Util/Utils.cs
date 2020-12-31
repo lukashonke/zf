@@ -224,11 +224,33 @@ namespace Assets._ProjectGama.Scripts.Util
         /// <summary>
         /// returns true if two points in game can see one another. There must be no walls or door between them
         /// </summary>
-        public static bool CanSee(Vector3 source, Vector3 target)
+        public static bool CanSee(Vector3 source, Vector3 target, bool visionAlsoBlockedByDoor=true)
         {
-            // find if there is any object between two positions on layer DOOR and OBSTACLES
-            if (Physics2D.Linecast(source, target, 1 << UNWALKABLE_LAYER | 1 << DOOR_LAYER))
-                return false;
+            if (visionAlsoBlockedByDoor)
+            {
+                Physics2D.queriesHitTriggers = false;
+
+                var hit = Physics2D.Linecast(source, target, 1 << UNWALKABLE_LAYER | 1 << DOOR_LAYER);
+
+                Physics2D.queriesHitTriggers = true;
+
+                // find if there is any object between two positions on layer DOOR and OBSTACLES
+                if (hit)
+                    return false;
+            }
+            else
+            {
+                Physics2D.queriesHitTriggers = false;
+
+                var hit = Physics2D.Linecast(source, target, 1 << UNWALKABLE_LAYER);
+
+                Physics2D.queriesHitTriggers = true;
+
+                // find if there is any object between two positions on layer DOOR and OBSTACLES
+                if (hit)
+                    return false;
+
+            }
 
             // no wall or door between both positions
             return true;

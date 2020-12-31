@@ -385,6 +385,7 @@ MonoBehaviour:
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 0}
   renderer: {fileID: 0}
+  shadowRenderer: {fileID: 0}
   bloodPrefabs: []
   onSpotEnemySound: 
   onVelocityDamageSound: 
@@ -423,6 +424,7 @@ MonoBehaviour:
   meleeDamage: 1
   meleeDamageRandomAdd: 1
   meleeAttackDuration: 0.5
+  meleeAttackFixedRotationDuration: 1
   meleeAttackHitDuration: 0.4
   attackingDisabled: 0
   projectileDamageReduction: 0
@@ -462,6 +464,8 @@ MonoBehaviour:
   maxAmmo: 1
   ammo: 0
   projectilesShot: 1
+  projectileDamage: 30
+  projectileCriticalRate: 300
   projectilePierceChance: 0
   projectilePierceMaxCount: 1
   projectilePierceChanceDecreaseWhenPenetrated: 0

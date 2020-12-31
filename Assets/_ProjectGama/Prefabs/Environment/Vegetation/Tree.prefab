@@ -270,8 +270,8 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
   buildDuration: 4
-  treeMeleeHitEffect: 
-  harvestSoundEmited: 110
+  treeMeleeHitEffect: '[None]'
+  harvestSoundEmited: 0
   sprites: []
   spriteIndex: 0
   sizeVariationMax: 0.1

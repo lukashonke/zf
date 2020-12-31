@@ -195,6 +195,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [FoldoutGroup("QUICK WAVE")]
         [BoxGroup("QUICK WAVE/Quick Wave groups")]
         [ResponsiveButtonGroup("QUICK WAVE/Quick Wave groups/Quick Wave Group Buttons")]
+        public void AddWeakZombie() => AddQuickWaveGroupEnemies(Gamesystem.Instance.zombieWeakPrefab, waveGroupMinCount, waveGroupMaxCount, waveGroupRadius, waveGroupSpecialType);
+
+        [FoldoutGroup("QUICK WAVE")]
+        [BoxGroup("QUICK WAVE/Quick Wave groups")]
+        [ResponsiveButtonGroup("QUICK WAVE/Quick Wave groups/Quick Wave Group Buttons")]
         public void AddZombie() => AddQuickWaveGroupEnemies(Gamesystem.Instance.zombiePrefab, waveGroupMinCount, waveGroupMaxCount, waveGroupRadius, waveGroupSpecialType);
 
         [FoldoutGroup("QUICK WAVE")]
@@ -549,6 +554,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
     public enum AttackWaveGroupBehaviour
     {
+        None,
         MoveToPlayer,
         WanderToPlayer,
         AttackPlayer,

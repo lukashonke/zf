@@ -109,7 +109,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
                 var value = Gamesystem.Instance.combatSettings.spearmanAnimation.Evaluate(meleeAttackTime);
 
-                meleeAttackTime += Time.fixedDeltaTime;
+                meleeAttackTime += Time.fixedDeltaTime * soldier.attackSpeedBoost;
 
                 weapon.transform.localPosition = origPosition + (weaponHeading * value);
 
@@ -166,14 +166,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
         public bool CanAttack(Soldier soldier, GameObject target)
         {
-            if (nextAngleToAttackTargetTime < Time.time && soldier.attackTarget != null)
+            //if (nextAngleToAttackTargetTime < Time.time && soldier.attackTarget != null)
             {
                 nextAngleToAttackTargetTime = Time.time + angleToAttackTimeInterval;
                 angleToAttackTarget = Math.Abs(Utils.AngleToTarget(soldier.transform.rotation, soldier.GetPosition(), soldier.attackTarget.GetPosition()));
             }
 
             //TODO nový panic rezim - bude random strilet
-            var retValue = angleToAttackTarget < 5f;
+            var retValue = angleToAttackTarget < 6f;
+
+            Debug.Log("can attack? " + retValue + "(" + angleToAttackTarget + ")");
 
             return retValue;
         }

@@ -20,7 +20,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         private Structure nearestTouchingStructure;
 
         private float touchingTime = 0;
-        private float touchingToAttackTimeThreshold = 10f;
+        private float touchingToAttackTimeThreshold = 5f;
 
         public DestroyNearbyTouchingStructures(float updateInterval) : base(updateInterval)
         {

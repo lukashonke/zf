@@ -371,6 +371,7 @@ MonoBehaviour:
   attackTargetId: 0
   attackTargetDistance: 0
   lastHeardSoundIntensity: 0
+  canSeeThroughDoor: 0
   hearSoundMinIntensity: 50
   followingNoise: 0
   wandering: 0
@@ -380,7 +381,7 @@ MonoBehaviour:
   moveSpeed: 1
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
-  rotationSpeed: 800
+  rotationSpeed: 1500
   currentMovementSpeedMultiplier: 1
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
@@ -391,8 +392,10 @@ MonoBehaviour:
   meleeDamage: 25
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
+  meleeAttackFixedRotationDuration: 1
   meleeAttackHitDuration: 0.4
   attackingDisabled: 0
+  attackSpeedBoost: 1
   projectileDamageReduction: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
@@ -438,7 +441,9 @@ MonoBehaviour:
   regenerateHpDelaySinceSeenZombie: 5
   daysNotPaid: 0
   daysNotFed: 0
-  noBedApplyPenaltyDelay: 20
+  timeWillBePaidAndFed: 0
+  payAndFeedIntervalGameSeconds: 86400
+  noBedApplyPenaltyDelaySeconds: 600
   movementPathVisualiser: {fileID: 0}
   muzzle: {fileID: 3712731638593126599}
   shootEffect: {fileID: 3712731638608501159}
@@ -633,7 +638,7 @@ MonoBehaviour:
       m_Bits: 4294967295
     useGraphRaycasting: 0
   traversableTags: -5
-  tagPenalties: 00000000000000000000000040420f00a0860100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  tagPenalties: 00000000000000000000000040420f0088130000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1
 --- !u!95 &7742578782498104343

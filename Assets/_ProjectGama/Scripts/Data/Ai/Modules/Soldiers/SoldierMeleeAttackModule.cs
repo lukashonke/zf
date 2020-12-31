@@ -37,24 +37,33 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
 
             if (player.attackTarget != null)
             {
-                var dist = Utils.Dist1(player.attackTarget.GetBoundsPosition(player.GetPosition()), player.GetPosition());
-
-                if (dist <= player.meleeDistance && player.CanBeginMeleeAttack(player.attackTarget.gameObject))
+                if (Utils.CanSee(player.GetPosition(), player.attackTarget.GetPosition()))
                 {
-                    if (player.nextMeleeAttackTime < Time.time)
+                    Debug.Log("CAN see");
+
+                    var dist = Utils.Dist1(player.attackTarget.GetBoundsPosition(player.GetPosition()), player.GetPosition());
+
+                    if (dist <= player.meleeDistance && player.CanBeginMeleeAttack(player.attackTarget.gameObject))
                     {
-                        player.nextMeleeAttackTime = Time.time + meleeAttackInterval;
-
-                        if (player.meleeBar != null)
+                        if (player.nextMeleeAttackTime < Time.time)
                         {
-                            player.meleeBarShown = true;
+                            player.nextMeleeAttackTime = Time.time + meleeAttackInterval;
+
+                            if (player.meleeBar != null)
+                            {
+                                player.meleeBarShown = true;
+                            }
+
+                            //character.SetMovementAutorotation(false);
+                            //character.SetRotationTarget(characterAi.AttackTarget.GetPosition());
+
+                            player.BeginMeleeAttack(player.attackTarget.gameObject);
                         }
-
-                        //character.SetMovementAutorotation(false);
-                        //character.SetRotationTarget(characterAi.AttackTarget.GetPosition());
-
-                        player.BeginMeleeAttack(player.attackTarget.gameObject);
                     }
+                }
+                else
+                {
+                    Debug.Log("cannot see");
                 }
             }
         }

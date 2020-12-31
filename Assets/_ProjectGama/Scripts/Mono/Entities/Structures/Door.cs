@@ -37,6 +37,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         private Vector3 basePosition;
 
         private int friendlyInside = 0;
+        private int enemiesInside = 0;
+
+        private bool lastOpenWasPlayersOrder = false;
+        private float nextTimeDoorCanChange = 0;
+        private float doorTimeUntilChangeAfterPlayersOrder = 1f;
 
         public Door()
         {
@@ -70,11 +75,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             base.OnTriggerEnter2D(collider);
 
             var entity = collider.gameObject?.GetEntity();
-            if (entity != null && IsFriendly(entity))
+            if (entity != null)
             {
-                friendlyInside++;
+                if (IsFriendly(entity))
+                {
+                    friendlyInside++;
+                }
+                else
+                {
+                    enemiesInside++;
+                }
+                
 
-                if (friendlyInside == 1) // TODO rework this code
+                if (friendlyInside > 0 && enemiesInside == 0)
                 {
                     Open();
                 }
@@ -88,12 +101,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             var entity = collider.gameObject?.GetEntity();
             if (entity != null && IsFriendly(entity))
             {
-                friendlyInside--;
-
-                if (friendlyInside <= 0)
+                if (IsFriendly(entity))
                 {
-                    friendlyInside = 0;
+                    friendlyInside--;
                 }
+                else
+                {
+                    enemiesInside--;
+                }
+
+                if (friendlyInside <= 0) friendlyInside = 0;
+                if (enemiesInside <= 0) enemiesInside = 0;
             }
         }
 
@@ -119,11 +137,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
         }
 
+        public override void OnPlayerDoubleClick()
+        {
+            base.OnPlayerDoubleClick();
+
+            Open();
+            lastOpenWasPlayersOrder = true;
+        }
+
         public override void Update()
         {
             base.Update();
 
-            if (isMoving)
+            if (isMoving && Time.time > nextTimeDoorCanChange)
             {
                 if (targetOpened && openStatus < openTarget)
                 {
@@ -147,8 +173,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
                     if (opened)
                     {
+                        if (lastOpenWasPlayersOrder)
+                        {
+                            nextTimeDoorCanChange = Time.time + doorTimeUntilChangeAfterPlayersOrder;
+                        }
+
                         StartCoroutine(CanCheckClose());
                     }
+
+                    lastOpenWasPlayersOrder = false;
                 }
             }
         }
@@ -158,24 +191,33 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             if (forceOpened)
                 yield break;
 
-            bool someoneInside = false;
+            bool friendlyInside;
+            bool enemyInside;
 
             while (opened)
             {
-                someoneInside = false;
-                var friendlies = Physics2D.OverlapBoxAll(this.basePosition, this.transform.localScale, 0);
+                friendlyInside = false;
+                enemyInside = false;
+                var objectsInDoorArea = Physics2D.OverlapBoxAll(this.basePosition, this.transform.localScale, 0);
 
-                foreach (Collider2D coll in friendlies)
+                foreach (Collider2D coll in objectsInDoorArea)
                 {
                     var entity = coll.gameObject?.GetEntity();
-                    if (entity != null && IsFriendly(entity) && entity is Player)
+                    if (entity != null)
                     {
-                        someoneInside = true;
-                        break;
+                        if (IsFriendly(entity) && entity is Player)
+                        {
+                            friendlyInside = true;
+                        }
+                        else if (entity is Zombie zombie && !IsFriendly(zombie))
+                        {
+                            enemyInside = true;
+                            break; // single enemy inside is enough to close the door
+                        }
                     }
                 }
 
-                if (someoneInside)
+                if (friendlyInside && !enemyInside)
                 {
                     yield return new WaitForSeconds(0.2f);
                 }
@@ -288,6 +330,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     Action = (e) =>
                     {
                         Open();
+                        lastOpenWasPlayersOrder = true;
                     },
                     Icon = Gamesystem.Instance.openIcon
                 },
@@ -297,6 +340,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     Action = (e) =>
                     {
                         Close();
+                        lastOpenWasPlayersOrder = true;
                     },
                     Icon = Gamesystem.Instance.closeIcon
                 },

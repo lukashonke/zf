@@ -61,7 +61,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                         continue;
                     }
 
-                    if (!Utils.CanSee(character.GetPosition(), hatedWithDistance.entity.GetPosition()))
+                    if (!Utils.CanSee(character.GetPosition(), hatedWithDistance.entity.GetPosition(), !character.canSeeThroughDoor))
                     {
                         continue;
                     }

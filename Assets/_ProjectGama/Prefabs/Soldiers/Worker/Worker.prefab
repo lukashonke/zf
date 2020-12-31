@@ -874,6 +874,7 @@ MonoBehaviour:
   attackTargetId: 0
   attackTargetDistance: 0
   lastHeardSoundIntensity: 0
+  canSeeThroughDoor: 0
   hearSoundMinIntensity: 50
   followingNoise: 0
   wandering: 0
@@ -888,14 +889,16 @@ MonoBehaviour:
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
-  primaryAttackDistance: 10
+  primaryAttackDistance: 3
   meleeDistance: 0.75
   isCurrentlyMeleeAttacking: 0
   meleeDamage: 30
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
+  meleeAttackFixedRotationDuration: 1
   meleeAttackHitDuration: 0.4
   attackingDisabled: 0
+  attackSpeedBoost: 1
   projectileDamageReduction: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
@@ -950,7 +953,7 @@ MonoBehaviour:
   onCraftStartSound: WorkerCraftStart
   onCraftFinishSound: 
   aiUpdateInterval: 0.5
-  visibilityRange: 15
+  visibilityRange: 7
   aggressionReduceInterval: 3
   criticalHitChance: 200
   criticalDamageMultiplier: 5
@@ -974,9 +977,9 @@ MonoBehaviour:
   workshopBenchId: 0
   carryingInfoTemplate: {fileID: 3938628922495055817}
   mainDrawNearTarget: {fileID: 0}
-  drawNearDistance: 1.5
-  drawNearDistance2: 2
-  drawNearForce: 125
+  drawNearDistance: 4.5
+  drawNearDistance2: 5
+  drawNearForce: 250
   isDrawingNear: 0
   pickupDistance: 0.5
   drawNearRaycastCount: 46

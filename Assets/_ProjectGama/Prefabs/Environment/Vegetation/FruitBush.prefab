@@ -285,7 +285,7 @@ MonoBehaviour:
   builtByWorker: 0
   buildDuration: 4
   bushMeleeHitEffect: 
-  harvestSoundEmited: 90
+  harvestSoundEmited: 0
   sizeVariationMax: 0.1
   droppedFood: 5
   isHarvested: 0
