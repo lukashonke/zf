@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7242877280314035687}
   - component: {fileID: 7242877280314035686}
-  m_Layer: 9
+  m_Layer: 21
   m_Name: mountain_build_piece_05 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92,7 +92,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7242877280604970455}
   - component: {fileID: 7242877280604970454}
-  m_Layer: 9
+  m_Layer: 21
   m_Name: mountain_build_piece_02 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -175,7 +175,7 @@ GameObject:
   - component: {fileID: 7242877280829763647}
   - component: {fileID: 7242877280829763644}
   - component: {fileID: 7242877280829763646}
-  m_Layer: 9
+  m_Layer: 21
   m_Name: Rock_3x3_15
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -290,7 +290,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7242877280865326643}
   - component: {fileID: 7242877280865326642}
-  m_Layer: 9
+  m_Layer: 21
   m_Name: mountain_build_piece_04 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -372,7 +372,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7242877281255467596}
   - component: {fileID: 7242877281255467599}
-  m_Layer: 9
+  m_Layer: 21
   m_Name: mountain_build_piece_02 (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -454,7 +454,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7242877281301661472}
   - component: {fileID: 7242877281301661475}
-  m_Layer: 9
+  m_Layer: 21
   m_Name: mountain_build_base_05 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -536,7 +536,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7242877281996854622}
   - component: {fileID: 7242877281996854593}
-  m_Layer: 9
+  m_Layer: 21
   m_Name: mountain_build_piece_02 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -618,7 +618,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7242877282086969403}
   - component: {fileID: 7242877282086969402}
-  m_Layer: 9
+  m_Layer: 21
   m_Name: mountain_build_piece_03 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

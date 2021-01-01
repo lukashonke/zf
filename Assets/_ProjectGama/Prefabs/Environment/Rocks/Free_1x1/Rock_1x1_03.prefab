@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 389211585177311860}
   - component: {fileID: 389211585177311863}
   - component: {fileID: 389211585177311861}
-  m_Layer: 9
+  m_Layer: 21
   m_Name: Rock_1x1_03
   m_TagString: Untagged
   m_Icon: {fileID: 0}

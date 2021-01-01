@@ -406,6 +406,8 @@ MonoBehaviour:
       attackOnlyTarget: 0
     behaviourSteps: []
   maxWanderDistance: 5
+  slowlyWanderCloserToPlayer: 1
+  wanderCloserToPlayerDistancePerSecond: 0.016
   attackWaveGroupBehaviourIndex: 0
   rampageAttackTargets: []
   rampageAttackTargetsSave: 
