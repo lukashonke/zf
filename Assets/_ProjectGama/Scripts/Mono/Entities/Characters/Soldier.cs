@@ -94,6 +94,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public int magazineAmmo = 10;
         [JsonProperty][FoldoutGroup("Combat")] [BoxGroup("Combat/Ranged")][Tooltip("Ammo type consumed by this soldier when shooting.")]
         public GameResource ammoType = GameResource.StoneBullet;
+
+        public bool usesAmmo = true;
         
         [FoldoutGroup("Combat")][HideInInspector][Tooltip("If true, the soldier is currently reloading and cannot fire.")]
         public bool isReloading = false;
@@ -596,6 +598,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     return "Spearman";
                 case SoldierWeapon.Sword:
                     return "Knight";
+                case SoldierWeapon.MageHero:
+                    return "Hero";
                 default:
                     return "Soldier";
             }

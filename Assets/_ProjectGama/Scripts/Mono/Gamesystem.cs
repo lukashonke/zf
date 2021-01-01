@@ -136,6 +136,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required] [FoldoutGroup("Prefabs Characters")]public GameObject soldierRiflePrefab;
         [Required] [FoldoutGroup("Prefabs Characters")]public GameObject soldierCrossbowPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")]public GameObject soldierBowPrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")]public GameObject soldierMagePrefab;
         [Required] [FoldoutGroup("Prefabs Characters")]public GameObject workerPrefab;
 
         [Required] [FoldoutGroup("Prefabs Characters")]public GameObject soldierSpineTestPrefab;
@@ -308,6 +309,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 cropField,
                 gunTrap,
                 blowupManTrap,
+
+                soldierMagePrefab,
 
                 werewolfPrefab, skeletonPrefab, foodResource, demonEssenceResource,
 

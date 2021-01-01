@@ -200,7 +200,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             }
 
             //TODO nový panic rezim - bude random strilet
-            var retValue = soldier.magazineAmmo > 0 && !soldier.isReloading &&
+            var retValue = (soldier.magazineAmmo > 0 && !soldier.isReloading) &&
                            soldier.mentalStatus != SoldierMentalStatus.Panic &&
                            soldier.mentalStatus != SoldierMentalStatus.FastRetreat &&
                            angleToAttackTarget < soldier.maxAngleToShoot;
@@ -375,7 +375,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
             soldier.isReloading = true;
 
-            var boughtRounds = Gamesystem.Instance.Status.GetOrBuyAmmo(soldier.ammoType, soldier.magazineCapacity, out int price);
+            int boughtRounds;
+            if (soldier.usesAmmo)
+            {
+                boughtRounds = Gamesystem.Instance.Status.GetOrBuyAmmo(soldier.ammoType, soldier.magazineCapacity, out int price);
+            }
+            else
+            {
+                boughtRounds = soldier.magazineCapacity;
+            }
 
             int notificationId = ("soldier_outof" + soldier.ammoType).GetHashCode();
 
