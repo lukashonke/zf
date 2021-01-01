@@ -54,7 +54,7 @@ GameObject:
   - component: {fileID: 6012403455395438956}
   - component: {fileID: -2819235399826509050}
   m_Layer: 11
-  m_Name: SoldierMage
+  m_Name: SoldierHeroMage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -464,8 +464,7 @@ MonoBehaviour:
   movementPathVisualiser: {fileID: 0}
   muzzle: {fileID: 3712731638593126599}
   shootEffect: {fileID: 3712731638608501159}
-  projectile: {fileID: 8996022978090475691, guid: c4c1afef41c70834f9dfa2552c612d9d,
-    type: 3}
+  projectile: {fileID: 1088801249395644, guid: 99a68dc385c2b87478fc5267dee6a47b, type: 3}
   weapon: {fileID: 0}
   shotSound: '[None]'
   reloadSound: '[None]'
