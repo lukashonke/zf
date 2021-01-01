@@ -23,7 +23,7 @@ MonoBehaviour:
     - {fileID: 4280654991731866680, guid: 1a29959830c0bdd4491339daab768489, type: 3}
     - {fileID: 4280654991731866680, guid: 99089e46c2a3bd44cbfd174aa4a3dffb, type: 3}
     - {fileID: 11400000, guid: 44083d9fb3e49754bb320ea3f27c0079, type: 2}
-    - {fileID: 11400000, guid: e6b4aed365bc2ca4bb6ccef4f447f868, type: 2}
+    - {fileID: 11400000, guid: cd282f0a3573e9148b1c8a59989b944b, type: 2}
     - {fileID: 11400000, guid: 42b1f14ece9afba4bb0ed1cbd478857d, type: 2}
     - {fileID: 2101307183541214743, guid: b8add7250685c2d4fa05f6488b60c3b0, type: 3}
     - {fileID: 2306889248763664602, guid: 2c23f571d08cd054e9fd8d7c191540ab, type: 3}
@@ -55,7 +55,7 @@ MonoBehaviour:
     - {fileID: 7742578782498104342, guid: 5c6e5c62b1af76441b2bb5b3d2ead041, type: 3}
     - {fileID: 7742578782498104342, guid: f76e5a61a553ee44198e84d153655ad5, type: 3}
     - {fileID: 5436768287058948171, guid: c69b7a4516cdc8a47a680e57c64c5bbd, type: 3}
-    - {fileID: 7315946960774672195, guid: 958da33045f95544d87cacd22bfd67e4, type: 3}
+    - {fileID: 7315946960774672195, guid: 3d64177c212136f4eaa5046a20862aa5, type: 3}
     - {fileID: 7315946960774672195, guid: 03a2115033847fa4ca59717a3592c7c1, type: 3}
     - {fileID: 7315946960774672195, guid: e8d67b15bf76774499ccf3339283ae18, type: 3}
     - {fileID: 7315946960774672195, guid: 1e2d86d23c0bf6645963db4ec42558ed, type: 3}
@@ -190,7 +190,7 @@ MonoBehaviour:
       Data: 
     - Name: description
       Entry: 1
-      Data: Basic wall to guard against zombies.
+      Data: Basic wall to guard against zombies. Low strength.
     - Name: descriptionFunc
       Entry: 6
       Data: 
@@ -334,7 +334,7 @@ MonoBehaviour:
       Data: 
     - Name: description
       Entry: 1
-      Data: Basic wall to guard against zombies.
+      Data: Basic wall to guard against zombies. Medium strength.
     - Name: descriptionFunc
       Entry: 6
       Data: 
@@ -478,7 +478,7 @@ MonoBehaviour:
       Data: 
     - Name: description
       Entry: 1
-      Data: Basic wall to guard against zombies.
+      Data: Basic wall to guard against zombies. High strength.
     - Name: descriptionFunc
       Entry: 6
       Data: 
@@ -1915,7 +1915,7 @@ MonoBehaviour:
       Data: 23
     - Name: label
       Entry: 1
-      Data: Eye of Vision
+      Data: Vision Eye
     - Name: entity
       Entry: 7
       Data: 94|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
@@ -1945,7 +1945,7 @@ MonoBehaviour:
       Data: 0
     - Name: ammount
       Entry: 3
-      Data: 30
+      Data: 300
     - Name: 
       Entry: 8
       Data: 
@@ -2038,7 +2038,7 @@ MonoBehaviour:
       Data: 49
     - Name: label
       Entry: 1
-      Data: Small Eye of Vision
+      Data: Small Vision Eye
     - Name: entity
       Entry: 7
       Data: 100|Assets._ProjectGama.Scripts.Mono.Building.SpawnBuildEntity, Assembly-CSharp
@@ -2068,7 +2068,7 @@ MonoBehaviour:
       Data: 0
     - Name: ammount
       Entry: 3
-      Data: 20
+      Data: 200
     - Name: 
       Entry: 8
       Data: 
@@ -3769,7 +3769,7 @@ MonoBehaviour:
       Data: 
     - Name: description
       Entry: 1
-      Data: Special object which attracts zombies to attack it.
+      Data: Special object which attracts monsters to attack it.
     - Name: descriptionFunc
       Entry: 6
       Data: 
@@ -3892,7 +3892,7 @@ MonoBehaviour:
       Data: 
     - Name: description
       Entry: 1
-      Data: Special object which attracts zombies to attack it.
+      Data: Special object which attracts monsters to attack it.
     - Name: descriptionFunc
       Entry: 6
       Data: 
@@ -4015,7 +4015,7 @@ MonoBehaviour:
       Data: 
     - Name: description
       Entry: 1
-      Data: Special object which attracts zombies to attack it.
+      Data: Special object which attracts monsters to attack it.
     - Name: descriptionFunc
       Entry: 6
       Data: 
