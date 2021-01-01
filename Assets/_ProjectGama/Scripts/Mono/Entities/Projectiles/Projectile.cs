@@ -22,6 +22,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
     {
         public TrailRenderer trailRenderer;
 
+        public GameObject spawnObjectOnFire;
+        public float spawnObjectOnFireLifetime;
+
         public GameObject spawnObjectOnHit;
         public float spawnedObjectLifetime;
 
@@ -113,6 +116,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         /// </summary>
         public List<Entity> ignores = null;
 
+        private ParticleSystem[] particleSystems;
+
         private bool despawned = false;
 
 
@@ -183,6 +188,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             base.Awake();
 
             trailRenderer = GetComponent<TrailRenderer>();
+
+            particleSystems = GetComponentsInChildren<ParticleSystem>();
         }
 
         public override void OnKill(Entity target)
@@ -201,6 +208,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 
             AddPhysics();
             PoolManager.Pools[Pools.Projectiles].Despawn(this.transform, GetProjectileLifetimeFromRange(range));
+
+            if (spawnObjectOnFire != null)
+            {
+                var spawned = PoolManager.Pools[Pools.Effects].Spawn(spawnObjectOnFire, this.gameObject.transform.position, this.gameObject.transform.rotation);
+                PoolManager.Pools[Pools.Effects].Despawn(spawned, spawnObjectOnFireLifetime);
+            }
+
+            if (particleSystems.Length > 0)
+            {
+                foreach (ParticleSystem ps in particleSystems)
+                {
+                    ps.Play();
+                }
+            }
         }
 
         public override void OnDespawned()
@@ -208,6 +229,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             despawned = true;
 
             RestorePrefabParameters();
+
+            if (particleSystems.Length > 0)
+            {
+                foreach (ParticleSystem ps in particleSystems)
+                {
+                    ps.Stop(false, ParticleSystemStopBehavior.StopEmitting);
+                }
+            }
         }
 
         public override void DeleteMe()

@@ -1751,5 +1751,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 }
             }
         }
+
+        public Trap currentOperatingTrap;
+
+        public void SetOperatingTrap(Trap loadingTrap)
+        {
+            if (loadingTrap == this.currentOperatingTrap) return;
+
+            if (currentOperatingTrap != null)
+            {
+                currentOperatingTrap.SetBeingOperatedBy(null);
+            }
+
+            this.currentOperatingTrap = loadingTrap;
+
+            if (currentOperatingTrap != null)
+            {
+                currentOperatingTrap.SetBeingOperatedBy(this);
+            }
+        }
     }
 }

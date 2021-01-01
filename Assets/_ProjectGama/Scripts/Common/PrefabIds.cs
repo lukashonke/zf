@@ -92,6 +92,7 @@
         WerewolfBait = 63,
         SkeletonBait = 64,
 
-        ZombieWeak = 65
+        ZombieWeak = 65,
+        MageHero = 66
     }
 }

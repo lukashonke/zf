@@ -515,6 +515,16 @@ namespace Assets._ProjectGama.Scripts.Util
             result(path);
         }
 
+        public static void FindPathAsync(Entity owner, Vector3 from, Vector3 to, Action<Path> result)
+        {
+            var path = ABPath.Construct(from, to, null);
+
+            CopySeekerSettingsToPath(owner, path);
+
+            AstarPath.StartPath(path);
+            path.callback = path1 => result(path1);
+        }
+
         public static IEnumerator FindPath(Entity owner, Vector3 from, Vector3 to, Action<ABPath> result)
         {
             var path = ABPath.Construct(from, to, null);

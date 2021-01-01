@@ -540,7 +540,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             for (int i = 0; i < count; i++)
             {
                 var pos = Utils.GenerateRandomPositionAround(targetPosition, 1f, 0.1f);
-                var go = Gamesystem.CreateObject(Gamesystem.Instance.zombiePrefab, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
+                var go = Gamesystem.CreateObject(prefab, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
 
                 if (specialType == SpecialType.Leader)
                 {

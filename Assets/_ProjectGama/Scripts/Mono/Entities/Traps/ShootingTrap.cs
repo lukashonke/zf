@@ -6,6 +6,8 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
+using Assets._ProjectGama.Scripts.Data.Ai.Modules.Other;
+using Assets._ProjectGama.Scripts.Data.Ai.Modules.Traps.Obsolete;
 using Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTraps;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
@@ -31,6 +33,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         [SoundGroup] [FoldoutGroup("Sounds")] [Tooltip("TODO")]
         public string shotSound;
+
+        public bool canAutoAimIfWorkerIsNearby = false;
 
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Max rate of fire of this trap (doesn't include reload duration).")]
         public float fireInterval = 1f;
@@ -58,8 +62,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("When an enemy is pierced by this projectile, how much is the chance of piercing decreased if it hits another enemy.")]
         public int projectilePierceChanceDecreaseWhenPenetrated = 0;
 
+        public float maxAngleToAutoFire = 3f;
+
         [FoldoutGroup("Trap")][ReadOnly][Tooltip("Next time when this trap will be able to shoot.")]
         public float nextFireTime;
+
+        private Quaternion originalRotation;
 
         public ShootingTrap()
         {
@@ -72,6 +80,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             Initialize();
             Reload(false);
+
+            this.originalRotation = transform.rotation;
         }
 
         private void Initialize()
@@ -80,6 +90,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             Ai.Modules = new List<AiModule>();
             //Ai.Modules.Add(new FireInIntervalModule(updateInterval));
             //Ai.Modules.Add(new TriggerResetModule(updateInterval));
+
+            Ai.Modules.Add(new AttackNonHatedClosest(0.2f, maxTriggerDistanceFromTrap, true, () => CanAutoAim()));
         }
 
         public override void Reload(bool sendMsg)
@@ -100,19 +112,55 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
+        public override void FixedUpdate()
+        {
+            base.FixedUpdate();
+
+            if (attackTarget == null || !CanAutoAim())
+            {
+                Quaternion nextRotation;
+                if (rb != null)
+                {
+                    nextRotation = Quaternion.RotateTowards(this.rb.transform.rotation, originalRotation, rotationSpeed * Time.deltaTime);
+                    SetRotation(nextRotation);
+                }
+                else
+                {
+                    nextRotation = Quaternion.RotateTowards(this.transform.rotation, originalRotation, rotationSpeed * Time.deltaTime);
+                    SetTransformRotation(nextRotation);
+                }
+            }
+        }
+
         public abstract GameResource GetProjectileResource();
 
         public override void Update()
         {
             base.Update();
 
-            if (IsTriggered && isAlive)
+            if (CanAutoAim())
             {
+                if (attackTarget != null)
+                {
+                    if (CanFire(Vector3.zero))
+                    {
+                        Fire(Vector3.zero);
+                    }
+                }
+            }
+            else if (IsTriggered && isAlive)
+            {
+                SetRotationTarget(null);
                 if (CanFire(Vector3.zero))
                 {
                     Fire(Vector3.zero);
                 }
             }
+        }
+
+        public bool CanAutoAim()
+        {
+            return canAutoAimIfWorkerIsNearby && operatedBy != null;
         }
 
         public override bool CanReload()
@@ -192,6 +240,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public bool CanFire(Vector3 target)
         {
+            if (attackTarget != null)
+            {
+                var angleToAttackTarget = Math.Abs(Utils.AngleToTarget(this.transform.rotation, GetPosition(), attackTarget.GetPosition()));
+
+                if (angleToAttackTarget > maxAngleToAutoFire)
+                {
+                    return false;
+                }
+            }
+
+
             return isAlive && ammo > 0 && Time.time > nextFireTime;
         }
 

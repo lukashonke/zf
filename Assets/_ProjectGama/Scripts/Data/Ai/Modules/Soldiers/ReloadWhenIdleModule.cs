@@ -17,10 +17,10 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
 
         public override void OnUpdate(Character character)
         {
-            if (character.Ai.GetMostHatedEntity().Key == null)
+            var soldier = character as Soldier;
+            if (soldier != null)
             {
-                var soldier = character as Soldier;
-                if (soldier != null)
+                if (character.Ai.GetMostHatedEntity().Key == null)
                 {
                     if (!soldier.isReloading && soldier.magazineAmmo < soldier.magazineCapacity)
                     {

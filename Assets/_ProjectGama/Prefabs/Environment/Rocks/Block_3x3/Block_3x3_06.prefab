@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7776266190132978982}
   - component: {fileID: 7776266190132978985}
-  m_Layer: 9
+  m_Layer: 21
   m_Name: mountain_build_piece_02 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92,7 +92,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7776266190139453125}
   - component: {fileID: 7776266190139453124}
-  m_Layer: 9
+  m_Layer: 21
   m_Name: mountain_build_piece_05 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -174,7 +174,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7776266190501557921}
   - component: {fileID: 7776266190501557920}
-  m_Layer: 9
+  m_Layer: 21
   m_Name: mountain_build_piece_03 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -257,7 +257,7 @@ GameObject:
   - component: {fileID: 7776266190586016072}
   - component: {fileID: 7776266190586016073}
   - component: {fileID: 7776266190586016075}
-  m_Layer: 9
+  m_Layer: 21
   m_Name: Block_3x3_06
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -370,7 +370,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7776266191020410540}
   - component: {fileID: 7776266191020410543}
-  m_Layer: 9
+  m_Layer: 21
   m_Name: mountain_build_piece_04 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -452,7 +452,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7776266191092240391}
   - component: {fileID: 7776266191092240390}
-  m_Layer: 9
+  m_Layer: 21
   m_Name: mountain_build_piece_02 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

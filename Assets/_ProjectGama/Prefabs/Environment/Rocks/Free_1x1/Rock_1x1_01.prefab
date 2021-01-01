@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6351710030652449484}
   - component: {fileID: 6351710030652449485}
   - component: {fileID: 6351710030652449475}
-  m_Layer: 9
+  m_Layer: 21
   m_Name: Rock_1x1_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -120,7 +120,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6351710030769386639}
   - component: {fileID: 6351710030769386638}
-  m_Layer: 9
+  m_Layer: 21
   m_Name: mountain_build_piece_04 (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

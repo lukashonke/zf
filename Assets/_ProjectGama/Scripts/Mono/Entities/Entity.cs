@@ -464,6 +464,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             this.rb.transform.rotation = newRot;
         }
 
+        public void SetTransformRotation(Quaternion newRot)
+        {
+            //TODO what if this entity does not have RB
+
+            this.transform.rotation = newRot;
+        }
+
         /// <summary>
         /// Returns true if this entity is friendly with the 'target' entity and should not attack it
         /// </summary>

@@ -387,13 +387,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     newRotation.x = 0;
                     newRotation.y = 0;
 
-                    //rotationTargetDifference = Utils.RotationAngleDiff(this.transform.rotation, newRotation);
-
-                    var nextRotation = Quaternion.RotateTowards(this.rb.transform.rotation, newRotation, rotationSpeed * Time.deltaTime);
-
-                    SetRotation(nextRotation);
-
-                    //TODO zrusit kdyz se uz otoci
+                    Quaternion nextRotation;
+                    if (rb != null)
+                    {
+                        nextRotation = Quaternion.RotateTowards(this.rb.transform.rotation, newRotation, rotationSpeed * Time.deltaTime);
+                        SetRotation(nextRotation);
+                    }
+                    else
+                    {
+                        nextRotation = Quaternion.RotateTowards(this.transform.rotation, newRotation, rotationSpeed * Time.deltaTime);
+                        SetTransformRotation(nextRotation);
+                    }
                 }
                 else if (idleRotationTarget != null && idleRotationTarget.Value.target != null && currentPath == null && !isRooted)
                 {
@@ -408,9 +412,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         idleRotationTarget = null;
                     }*/
 
-                    var nextRotation = Quaternion.RotateTowards(this.rb.transform.rotation, newRotation, rotationSpeed * Time.deltaTime);
+                    Quaternion nextRotation;
+                    if (rb != null)
+                    {
+                        nextRotation = Quaternion.RotateTowards(this.rb.transform.rotation, newRotation, rotationSpeed * Time.deltaTime);
+                        SetRotation(nextRotation);
+                    }
+                    else
+                    {
+                        nextRotation = Quaternion.RotateTowards(this.transform.rotation, newRotation, rotationSpeed * Time.deltaTime);
+                        SetTransformRotation(nextRotation);
+                    }
 
-                    SetRotation(nextRotation);
                 }
             }
         }

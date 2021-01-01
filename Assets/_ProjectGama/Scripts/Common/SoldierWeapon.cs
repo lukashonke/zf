@@ -12,6 +12,8 @@
         Spear,
         Sword,
 
+        MageHero,
+
         Test
         
     }

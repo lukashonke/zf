@@ -177,7 +177,7 @@ MonoBehaviour:
   zombieSpawnInterval: 10
   zombieSpawnIntervalRandomAdd: 5
   zombieChance: 20
-  numberToSpawn: 1
+  numberToSpawn: 0
 --- !u!58 &-6858769490603808020
 CircleCollider2D:
   m_ObjectHideFlags: 0

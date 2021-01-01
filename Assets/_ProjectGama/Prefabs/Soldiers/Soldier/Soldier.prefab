@@ -48,8 +48,8 @@ GameObject:
   - component: {fileID: 1814384862}
   - component: {fileID: 1435209577}
   - component: {fileID: 4993296788680839910}
-  - component: {fileID: 437457824081706992}
   - component: {fileID: 376360248444996035}
+  - component: {fileID: 437457824081706992}
   - component: {fileID: 4760270669870375528}
   - component: {fileID: 6012403455395438956}
   - component: {fileID: -2819235399826509050}
@@ -412,6 +412,7 @@ MonoBehaviour:
   meleeAttackFixedRotationDuration: 1
   meleeAttackHitDuration: 0.4
   attackingDisabled: 0
+  attackSpeedBoost: 1
   projectileDamageReduction: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
@@ -724,6 +725,18 @@ MonoBehaviour:
   raycastOffset: {x: 0, y: 0, z: 0}
   useGraphRaycasting: 0
   quality: 1
+--- !u!114 &376360248444996035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7742578782498104342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &437457824081706992
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -755,18 +768,6 @@ MonoBehaviour:
   multithreading: 1
   cellBased: 0
   snapToPixelCenter: 0
---- !u!114 &376360248444996035
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7742578782498104342}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!61 &4760270669870375528
 BoxCollider2D:
   m_ObjectHideFlags: 0

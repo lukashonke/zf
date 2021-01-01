@@ -404,6 +404,7 @@ MonoBehaviour:
   attackTargetId: 0
   attackTargetDistance: 0
   lastHeardSoundIntensity: 0
+  canSeeThroughDoor: 0
   hearSoundMinIntensity: 50
   followingNoise: 0
   wandering: 0
@@ -413,7 +414,7 @@ MonoBehaviour:
   moveSpeed: 0
   minSeekPathPeriod: 0.3
   maxSeekPathPeriod: 1.5
-  rotationSpeed: 10
+  rotationSpeed: 200
   currentMovementSpeedMultiplier: 1
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
@@ -427,6 +428,7 @@ MonoBehaviour:
   meleeAttackFixedRotationDuration: 1
   meleeAttackHitDuration: 0.4
   attackingDisabled: 0
+  attackSpeedBoost: 1
   projectileDamageReduction: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
@@ -453,12 +455,14 @@ MonoBehaviour:
   isReloading: 0
   canBeActivatedByFriendly: 0
   triggerThickness: 0.5
+  operatedBy: {fileID: 0}
   reloadStartSound: TrapArrowReload
   reloadEndSound: 
   projectile: {fileID: 8996022978090475691, guid: f3376b9c7dae5ff4c8890e10856d02e6,
     type: 3}
   shootingEffect: {fileID: 0}
   shotSound: TrapArrowShot
+  canAutoAimIfWorkerIsNearby: 1
   fireInterval: 1
   fireSpreadDegrees: 1
   maxAmmo: 1
@@ -469,6 +473,7 @@ MonoBehaviour:
   projectilePierceChance: 0
   projectilePierceMaxCount: 1
   projectilePierceChanceDecreaseWhenPenetrated: 0
+  maxAngleToAutoFire: 3
   nextFireTime: 0
 --- !u!114 &4609867099861056740
 MonoBehaviour:

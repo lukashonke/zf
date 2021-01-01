@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6975895311819803893}
   - component: {fileID: 6975895311819803892}
-  m_Layer: 9
+  m_Layer: 21
   m_Name: mountain_build_base_04 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92,7 +92,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6975895312769982997}
   - component: {fileID: 6975895312769982996}
-  m_Layer: 9
+  m_Layer: 21
   m_Name: mountain_build_base_04 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -175,7 +175,7 @@ GameObject:
   - component: {fileID: 6975895313201713222}
   - component: {fileID: 6975895313201713223}
   - component: {fileID: 6975895313201713221}
-  m_Layer: 9
+  m_Layer: 21
   m_Name: Rock_mini_05
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -286,7 +286,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6975895313727059404}
   - component: {fileID: 6975895313727059395}
-  m_Layer: 9
+  m_Layer: 21
   m_Name: mountain_build_base_04 (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
