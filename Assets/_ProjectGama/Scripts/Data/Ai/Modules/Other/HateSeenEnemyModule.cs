@@ -82,6 +82,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
                 if (!Utils.CanSee(targetEntity.GetPosition(), character.GetPosition(), !character.canSeeThroughDoor))
                 {
+                    //TODO past zde nevidi pres zed asi
                     continue;
                 }
 

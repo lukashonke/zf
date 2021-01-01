@@ -87,6 +87,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
         public override void OnRelease(Character character)
         {
+            ((Worker) character).SetOperatingTrap(null);
+
             if (assignedTraps != null)
             {
                 foreach (Trap trap in assignedTraps)
@@ -188,8 +190,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             var worker = (Worker) character;
             if (!HasAnyTrap(worker))
             {
+                worker.SetOperatingTrap(null);
                 FindTrap(worker);
                 return SUCCESS;
+            }
+
+            if (worker.currentOperatingTrap != null && !worker.currentOperatingTrap.isAlive)
+            {
+                worker.SetOperatingTrap(null);
             }
 
             if (currentLoadingTrap != null && !currentLoadingTrap.isAlive)
@@ -237,6 +245,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
             if (currentLoadingTrap == null)
             {
+                worker.SetOperatingTrap(null);
+
                 currentLoadingTrap = this.assignedTraps.Where(t => t.isAlive && t.CanReload()).Where(t => !roundLoadedTraps.Contains(t)).OrderBy(t => Utils.Dist2(t.GetPosition(), worker.GetPosition()))
                     .FirstOrDefault();
 
@@ -264,9 +274,16 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 {
                     worker.StartCoroutine(Reload(worker, currentLoadingTrap));
                 }
+
+                if (assignedTraps.Count == 1)
+                {
+                    worker.SetOperatingTrap(currentLoadingTrap);
+                }
             }
             else // go closer
             {
+                worker.SetOperatingTrap(null);
+
                 if (!character.HasMoveTarget())
                 {
                     var pos = currentLoadingTrap.GetWorkerAccessPointWorldPos();

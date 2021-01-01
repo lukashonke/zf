@@ -409,6 +409,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return posFound;
         }
 
+        public Worker operatedBy;
+
+        public void SetBeingOperatedBy(Worker worker)
+        {
+            this.operatedBy = worker;
+        }
+
         /// <summary>
         /// return position near this trap.
         /// This position is the 'access' point to working with this trap - if someone wants to do something with this trap - eg. reload it, this is the position he must go to.
