@@ -1,7 +1,9 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Configuration;
+using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
@@ -39,6 +41,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
 
         public int minimumWidthTiles = 3;
         public int minimumHeightTiles = 3;
+
+        public bool mustBeSurroundedByWalls = true;
 
         public TextMeshPro warningText;
 
@@ -242,6 +246,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
                 return false;
             }
 
+            if (mustBeSurroundedByWalls && !CheckSurroundedByWalls())
+            {
+                SetWarning($"Not within walls.");
+                return false;
+            }
+
             return true;
         }
 
@@ -360,6 +370,74 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             return false;
         }
 
+        public virtual bool CheckSurroundedByWalls()
+        {
+            if (tiles.Any())
+            {
+                int[][] matrix = CreateTileMatrix();
+
+                int minX = tiles.Min(t => t.x);
+                int minY = tiles.Min(t => t.y);
+
+                int offsetX = minX;
+                int offsetY = minY;
+
+                foreach (var tile in tiles)
+                {
+                    var left = new Vector3Int(tile.x - 1, tile.y, 0);
+                    var leftUp = new Vector3Int(tile.x - 1, tile.y + 1, 0);
+                    var leftDown = new Vector3Int(tile.x - 1, tile.y - 1, 0);
+                    var right = new Vector3Int(tile.x + 1, tile.y, 0);
+                    var rightUp = new Vector3Int(tile.x + 1, tile.y + 1, 0);
+                    var rightDown = new Vector3Int(tile.x + 1, tile.y - 1, 0);
+
+                    var up = new Vector3Int(tile.x, tile.y + 1, 0);
+                    var down = new Vector3Int(tile.x, tile.y - 1, 0);
+
+                    if (!IsTileOrWall(left, matrix, offsetX, offsetY)) return false;
+                    if (!IsTileOrWall(leftUp, matrix, offsetX, offsetY)) return false;
+                    if (!IsTileOrWall(leftDown, matrix, offsetX, offsetY)) return false;
+                    if (!IsTileOrWall(right, matrix, offsetX, offsetY)) return false;
+                    if (!IsTileOrWall(rightUp, matrix, offsetX, offsetY)) return false;
+                    if (!IsTileOrWall(rightDown, matrix, offsetX, offsetY)) return false;
+                    if (!IsTileOrWall(up, matrix, offsetX, offsetY)) return false;
+                    if (!IsTileOrWall(down, matrix, offsetX, offsetY)) return false;
+                }
+            }
+
+            return true;
+        }
+
+        private bool IsTileOrWall(Vector3Int tile, int[][] matrix, int offsetX, int offsetY)
+        {
+            var x = tile.x - offsetX;
+            var y = tile.y - offsetY;
+
+            if (x >= 0 && y >= 0)
+            {
+                if (tileMatrix.Length > x)
+                {
+                    if (tileMatrix[x].Length > y)
+                    {
+                        if (tileMatrix[x][y] == 1)
+                        {
+                            return true;
+                        }
+                    }
+                }
+            }
+            
+            var go = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, tile);
+
+            if (go == null) return false;
+
+            var structure = go.GetStructure();
+
+            if (structure == null || !structure.isAlive) return false;
+
+            return structure is Wall || structure is Door;
+        }
+
         /// <summary>
         /// returns true if all required structures are in this room.
         /// Value is cached for some time so it can contain less effective code
@@ -369,7 +447,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             if (Time.time > nextCanFunctionCheck)
             {
                 nextCanFunctionCheck = Time.timeScale + nextCanFunctionInterval;
-                canFunction = CheckAndUpdateRequirementsNotifications() && CheckMinRoomSize();
+                canFunction = CheckAndUpdateRequirementsNotifications() && CheckMinRoomSize() && (!mustBeSurroundedByWalls || CheckSurroundedByWalls());
             }
 
             return canFunction;

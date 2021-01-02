@@ -156,6 +156,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder
                         },
                         description = "Defined space where soldiers will be bought and rest.",
+                        additionalDescription = new List<string>() { "must be enclosed by walls" },
                     },
                     new BuildMenuItem
                     {
@@ -199,6 +200,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder
                         },
                         description = "Simple items like ammo can be crafted here.",
+                        additionalDescription = new List<string>() { "must be enclosed by walls" },
                     },
                     new BuildMenuItem
                     {
@@ -212,6 +214,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder
                         },
                         description = "Food can be grown here.",
+                        additionalDescription = new List<string>() { "must be enclosed by walls" },
                     },
                 }},
                 new BuildMenuCategory { label = "Decorations", items = new List<BuildMenuItem>()

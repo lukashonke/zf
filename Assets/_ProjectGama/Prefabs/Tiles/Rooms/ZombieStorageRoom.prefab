@@ -215,6 +215,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   tiles: []
+  minimumWidthTiles: 3
+  minimumHeightTiles: 3
+  mustBeSurroundedByWalls: 0
   warningText: {fileID: 0}
 --- !u!1001 &4670295638859873702
 PrefabInstance:

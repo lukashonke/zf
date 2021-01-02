@@ -68,5 +68,10 @@ namespace Assets._ProjectGama.Scripts.Extensions
         {
             return obj.GetComponentInChildren<Structure>();
         }
+
+        public static Wall GetWall(this GameObject obj)
+        {
+            return obj.GetComponentInChildren<Wall>();
+        }
     }
 }
