@@ -15,7 +15,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
     /// <summary>
     /// if sees an enemy, add him to the Hated list
     /// </summary>
-    public class AttackNonHatedClosest : AiModule
+    public class TrapTargetAttackClosest : AiModule
     {
         /// <summary>
         /// how far this entity can see enemies to hate them
@@ -25,11 +25,16 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
         private readonly bool setRotationTarget;
         private readonly Func<bool> canRun;
 
-        public AttackNonHatedClosest(float updateInterval, float visibilityRange, bool setRotationTarget, Func<bool> canRun) : base(updateInterval)
+        private readonly Quaternion? baseRotation;
+        private readonly float maxAngleToBaseRotation;
+
+        public TrapTargetAttackClosest(float updateInterval, float visibilityRange, bool setRotationTarget, Func<bool> canRun, Quaternion? baseRotation, float maxAngleToBaseRotation) : base(updateInterval)
         {
             this.visibilityRange = visibilityRange;
             this.setRotationTarget = setRotationTarget;
             this.canRun = canRun;
+            this.baseRotation = baseRotation;
+            this.maxAngleToBaseRotation = maxAngleToBaseRotation;
         }
 
         public override void OnStart(Character character)
@@ -77,6 +82,18 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                 if (!CanSeeWithoutSurroundingWalls(character, targetEntity.GetPosition()))
                 {
                     continue;
+                }
+
+                if (baseRotation != null)
+                {
+                    var angle = Utils.AngleToTarget(baseRotation.Value, character.GetPosition(),
+                        targetEntity.GetPosition());
+                    Debug.Log(angle);
+
+                    if (Math.Abs(angle) > maxAngleToBaseRotation)
+                    {
+                        continue;
+                    }
                 }
 
                 targets.Add(targetEntity);

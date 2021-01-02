@@ -15,7 +15,6 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Random = UnityEngine.Random;
-using EZCameraShake;
 
 public class BlowupManTrap : Trap, ICanFire
 {
@@ -140,7 +139,7 @@ public class BlowupManTrap : Trap, ICanFire
         effect.Play(true);
 
         // Camera shake
-        CameraShaker.Instance.ShakeOnce(4f, 4f, .1f, 1f);
+        //CameraShaker.Instance.ShakeOnce(4f, 4f, .1f, 1f);
 
         var spriteRenderer = this.GetComponent<SpriteRenderer>(); 
         spriteRenderer.enabled = false; // hide image

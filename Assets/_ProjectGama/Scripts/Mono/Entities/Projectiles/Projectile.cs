@@ -28,6 +28,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         public GameObject spawnObjectOnHit;
         public float spawnedObjectLifetime;
 
+        public bool forceAlwaysSpawnObjectOnHit;
+
         public GameResource projectileType;
 
         /// <summary>
@@ -381,7 +383,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
                     ownerCharacter.OnAttack(hitEntity, finalDamage);
                 }
 
-                if (result.canPlayAdditionalHitEffect)
+                if (result.canPlayAdditionalHitEffect || forceAlwaysSpawnObjectOnHit)
                 {
                     if (spawnObjectOnHit != null)
                     {

@@ -78,20 +78,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             base.Awake();
 
+            this.originalRotation = transform.rotation;
+
             Initialize();
             Reload(false);
-
-            this.originalRotation = transform.rotation;
         }
 
         private void Initialize()
         {
             Ai = new BaseAi(this, 0f);
             Ai.Modules = new List<AiModule>();
+
             //Ai.Modules.Add(new FireInIntervalModule(updateInterval));
             //Ai.Modules.Add(new TriggerResetModule(updateInterval));
 
-            Ai.Modules.Add(new AttackNonHatedClosest(0.2f, maxTriggerDistanceFromTrap, true, () => CanAutoAim()));
+            //TODO cant have more angle than 30 deg cuz arrow gets stuck in surrounding walls
+            Ai.Modules.Add(new TrapTargetAttackClosest(0.2f, maxTriggerDistanceFromTrap, true, () => CanAutoAim(), originalRotation, 30f));
         }
 
         public override void Reload(bool sendMsg)
