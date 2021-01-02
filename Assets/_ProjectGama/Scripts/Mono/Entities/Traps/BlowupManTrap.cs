@@ -12,6 +12,7 @@ using Sirenix.OdinInspector;
 using System.Collections;
 using System.Collections.Generic;
 using System.Text;
+using EZCameraShake;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Random = UnityEngine.Random;
@@ -139,7 +140,7 @@ public class BlowupManTrap : Trap, ICanFire
         effect.Play(true);
 
         // Camera shake
-        //CameraShaker.Instance.ShakeOnce(4f, 4f, .1f, 1f);
+        CameraShaker.Instance.ShakeOnce(4f, 4f, .1f, 1f);
 
         var spriteRenderer = this.GetComponent<SpriteRenderer>(); 
         spriteRenderer.enabled = false; // hide image
