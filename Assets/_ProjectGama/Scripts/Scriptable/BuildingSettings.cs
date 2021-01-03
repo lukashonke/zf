@@ -126,7 +126,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.WoodenDoor,
                         label = "Wooden Gate",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 5)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 10)},
                         action = BuildAction.Buy,
                         entity = new TiledBuildEntity
                         {

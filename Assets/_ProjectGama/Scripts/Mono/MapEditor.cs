@@ -1559,8 +1559,13 @@ namespace Assets._ProjectGama.Scripts.Mono
                 openObjectsMenu = true;
             }
 
-            SetRoomAtTiles(buildingRoom.roomType, tiles, true, buildingRoom.encloseWith);
+            bool success = SetRoomAtTiles(buildingRoom.roomType, tiles, true, buildingRoom.encloseWith);
 
+            if (!success)
+            {
+                AbortRoomWizard();
+                return;
+            }
 
             if (openObjectsMenu)
             {
@@ -1613,9 +1618,11 @@ namespace Assets._ProjectGama.Scripts.Mono
             ToggleRoomWizardUI(false);
 
             roomBuildWizard = null;
+
+            ResumeTime();
         }
 
-        public void SetRoomAtTiles(RoomType roomType, Vector3Int[] roomTiles, bool sendMessage, BuildMenuItem surroundWalls)
+        public bool SetRoomAtTiles(RoomType roomType, Vector3Int[] roomTiles, bool sendMessage, BuildMenuItem surroundWalls)
         {
             // zjistit jestli vytvarim novou room nebo jestli extenduju jednu ze stavajicich
 
@@ -1638,7 +1645,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                     {
                         Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Cannot place room on walls", false);
                     }
-                    return;
+
+                    return false;
                 }
 
                 if (!Utils.IsAreaWalkable(Gamesystem.Instance.StructuresTilemap.CellToWorld(tile)))
@@ -1647,7 +1655,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     {
                         Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Cannot place room here.", false);
                     }
-                    return;
+                    return false;
                 }
             }
 
@@ -1725,7 +1733,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enough resources", false);
 
                     MasterAudio.PlaySoundAndForget(Gamesystem.Instance.cannotBuildHereSoundEffect);
-                    return;
+                    return false;
                 }
             }
 
@@ -1764,6 +1772,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
             }
+
+            return true;
         }
 
         public void ClaimRoomTiles(Room room, Vector3Int[] tiles)
@@ -2062,12 +2072,12 @@ namespace Assets._ProjectGama.Scripts.Mono
                         disableBuild = true;
                     }
 
-                    if (menuItem.entity is TiledBuildEntity tiledItem && !tiledItem.prefab.GetEntity().builtByWorker)
+                    if (menuItem.entity is TiledBuildEntity tiledItem && tiledItem.prefab != null && tiledItem.prefab.GetEntity() != null && !tiledItem.prefab.GetEntity().builtByWorker)
                     {
                         disableBuild = true;
                     }
 
-                    if (menuItem.entity is SpawnBuildEntity spawnItem && !spawnItem.prefab.GetEntity().builtByWorker)
+                    if (menuItem.entity is SpawnBuildEntity spawnItem && spawnItem.prefab != null && spawnItem.prefab.GetEntity() != null && !spawnItem.prefab.GetEntity().builtByWorker)
                     {
                         disableBuild = true;
                     }
