@@ -946,150 +946,319 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         private bool ForceBringDeadZombie(Zombie zombie)
         {
-            UnpauseActivities();
-
-            if (GetActivity(typeof(PickupZombieActivity)) is PickupZombieActivity activity)
+            Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
             {
-                return activity.AddZombieToCarry(this, zombie, false);
-            }
-            else
-            {
-                //TODO kdyz uz neco nese, odnes to 
+                UnpauseActivities();
 
-                // if worker has no work focus yet, set his focus to transporting resources
-                if (focus != WorkerFocus.TransportAndBuild)
+                if (GetActivity(typeof(PickupZombieActivity)) is PickupZombieActivity activity)
                 {
-                    Message("I will be transporting resources", 1f, .5f);
-
-                    SetWorkFocus(WorkerFocus.TransportAndBuild);
-
-                    carrierPolicy = CarrierPolicy.CarryAll;
+                    return activity.AddZombieToCarry(this, zombie, false);
                 }
+                else
+                {
+                    //TODO kdyz uz neco nese, odnes to 
 
-                SetMainWorkActivity(new PickupZombieActivity(this, new List<Zombie>() { zombie }, true));
+                    // if worker has no work focus yet, set his focus to transporting resources
+                    if (focus != WorkerFocus.TransportAndBuild)
+                    {
+                        Message("I will be transporting resources", 1f, .5f);
 
-                return true;
-            }
+                        SetWorkFocus(WorkerFocus.TransportAndBuild);
+
+                        carrierPolicy = CarrierPolicy.CarryAll;
+                    }
+
+                    SetMainWorkActivity(new PickupZombieActivity(this, new List<Zombie>() { zombie }, true));
+
+                    return true;
+                }
+            });
+
+            return true;
         }
 
         public bool ForceReloadTrap(Trap trap)
         {
-            UnpauseActivities();
+            Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
+            {
+                UnpauseActivities();
 
-            if (focus != WorkerFocus.ReloadTraps)
-            {
-                Message("I will be reloading traps", 1f, .5f);
-                SetWorkFocus(WorkerFocus.ReloadTraps);
-            }
+                if (focus != WorkerFocus.ReloadTraps)
+                {
+                    Message("I will be reloading traps", 1f, .5f);
+                    SetWorkFocus(WorkerFocus.ReloadTraps);
+                }
 
-            if (GetActivity(typeof(ReloadTrapActivity)) is ReloadTrapActivity activity)
-            {
-                return activity.AddTrap(trap, this);
-            }
-            else
-            {
-                SetMainWorkActivity(new ReloadTrapActivity(trap));
-                return true;
-            }
+                if (GetActivity(typeof(ReloadTrapActivity)) is ReloadTrapActivity activity)
+                {
+                    return activity.AddTrap(trap, this);
+                }
+                else
+                {
+                    SetMainWorkActivity(new ReloadTrapActivity(trap));
+                    return true;
+                }
+            });
+
+            return true;
         }
 
         private bool ForceCarryResource(Resource resource)
         {
-            UnpauseActivities();
+            Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
+            {
+                UnpauseActivities();
 
-            if (GetActivity(typeof(PickupResourceActivity)) is PickupResourceActivity activity)
-            {
-                return activity.AddResourceToPickup(this, resource);
-            }
-            else
-            {
-                SetMainWorkActivity(new PickupResourceActivity(this, new List<Resource>() { resource }));
-                return true;
-            }
+                if (GetActivity(typeof(PickupResourceActivity)) is PickupResourceActivity activity)
+                {
+                    return activity.AddResourceToPickup(this, resource);
+                }
+                else
+                {
+                    SetMainWorkActivity(new PickupResourceActivity(this, new List<Resource>() { resource }));
+                    return true;
+                }
+            });
+
+            return true;
         }
 
         private bool ForceChopDownTree(Tree tree)
         {
-            UnpauseActivities();
-
-            if (focus != WorkerFocus.Woodcutter)
+            Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
             {
-                SetWorkFocus(WorkerFocus.Woodcutter);
-                Message("I will be cutting trees", 1f, .5f);
-            }
+                UnpauseActivities();
 
-            SetMainWorkActivity(new HarvestActivity(this, tree));
+                if (focus != WorkerFocus.Woodcutter)
+                {
+                    SetWorkFocus(WorkerFocus.Woodcutter);
+                    Message("I will be cutting trees", 1f, .5f);
+                }
+
+                SetMainWorkActivity(new HarvestActivity(this, tree));
+
+                return true;
+            });
 
             return true;
         }
 
         private bool ForceMineRock(Rock rock)
         {
-            UnpauseActivities();
-
-            if (focus != WorkerFocus.Miner)
+            Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
             {
-                SetWorkFocus(WorkerFocus.Miner);
+                UnpauseActivities();
 
-                Message("I will be mining.", 1f, .5f);
-            }
+                if (focus != WorkerFocus.Miner)
+                {
+                    SetWorkFocus(WorkerFocus.Miner);
 
-            SetMainWorkActivity(new HarvestActivity(this, rock));
+                    Message("I will be mining.", 1f, .5f);
+                }
+
+                SetMainWorkActivity(new HarvestActivity(this, rock));
+
+                return true;
+            });
 
             return true;
         }
 
         private bool ForceFruitBush(FruitBush bush)
         {
-            UnpauseActivities();
-
-            if (focus != WorkerFocus.FoodGatherer)
+            Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
             {
-                SetWorkFocus(WorkerFocus.FoodGatherer);
+                UnpauseActivities();
 
-                Message("I will be gathering food.", 1f, .5f);
-            }
+                if (focus != WorkerFocus.FoodGatherer)
+                {
+                    SetWorkFocus(WorkerFocus.FoodGatherer);
 
-            SetMainWorkActivity(new HarvestActivity(this, bush));
+                    Message("I will be gathering food.", 1f, .5f);
+                }
+
+                SetMainWorkActivity(new HarvestActivity(this, bush));
+
+                return true;
+            });
 
             return true;
         }
 
         private bool ForceBuildConstructionEntity(ConstructionEntity constructionEntity)
         {
-            UnpauseActivities();
-
-            if (focus != WorkerFocus.TransportAndBuild)
+            Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
             {
-                SetWorkFocus(WorkerFocus.TransportAndBuild);
+                UnpauseActivities();
 
-                //Message("I will be gathering food.", 1f, .5f);
-            }
+                if (focus != WorkerFocus.TransportAndBuild)
+                {
+                    SetWorkFocus(WorkerFocus.TransportAndBuild);
 
-            SetMainWorkActivity(new BuildActivity(this, constructionEntity, null, Guid.NewGuid()));
+                    //Message("I will be gathering food.", 1f, .5f);
+                }
+
+                SetMainWorkActivity(new BuildActivity(this, constructionEntity, null, Guid.NewGuid()));
+
+                return true;
+            });
 
             return true;
         }
 
         private bool ForceCarryFromStorageBox(StorageBox box)
         {
-            UnpauseActivities();
+            Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
+            {
+                UnpauseActivities();
 
-            SetMainWorkActivity(new RetrieveResourceFromStorageActivity(this, box));
+                SetMainWorkActivity(new RetrieveResourceFromStorageActivity(this, box));
+                return true;
+            });
+
             return true;
         }
 
         private bool ForceCarryToStorageBox(StorageBox box)
         {
-            UnpauseActivities();
-
-            if (this.carrying.Any())
+            Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
             {
-                SetMainWorkActivity(new CarryResourceToStorageActivity(box));
-                return true;
-            }
+                UnpauseActivities();
 
-            return false;
+                if (this.carrying.Any())
+                {
+                    SetMainWorkActivity(new CarryResourceToStorageActivity(box));
+                    return true;
+                }
+
+                return false;
+            });
+
+            return true;
+        }
+
+        private bool ForceWorkInFarmCropField(CropField cropField)
+        {
+            /*if (assignedOven == null)
+            {
+                var foundOven = Gamesystem.Instance.ActivityOrchestrator.foodGathererOrchestrator.GetFreeOven();
+                if (foundOven == null)
+                {
+                    Message("There are no free Ovens.");
+                    return true;
+                }
+            }*/
+
+            Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
+            {
+                UnpauseActivities();
+                if (assignedOven == null)
+                {
+                    var foundOven = Gamesystem.Instance.ActivityOrchestrator.foodGathererOrchestrator.GetFreeOven();
+                    if (foundOven == null)
+                    {
+                        Message("There are no free Ovens.");
+                        return false;
+                    }
+
+                    SetWorkFocus(WorkerFocus.FoodGatherer);
+
+                    assignedOven = foundOven;
+                    foundOven.assignedWorker = this;
+                }
+                return true;
+            });
+
+            return true;
+        }
+
+        private bool ForceWorkInFarmOven(Oven preferredOven)
+        {
+            Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
+            {
+                UnpauseActivities();
+                if (preferredOven != null && assignedOven == preferredOven)
+                {
+                    // uz tu pracuje
+                    return true;
+                }
+
+                if (assignedOven != null)
+                {
+                    assignedOven.assignedWorker = null;
+                    assignedOven = null;
+                }
+
+                var foundOven = Gamesystem.Instance.ActivityOrchestrator.foodGathererOrchestrator.GetFreeOven(preferredOven);
+                if (foundOven == null)
+                {
+                    foundOven = Gamesystem.Instance.ActivityOrchestrator.foodGathererOrchestrator.GetFreeOven();
+
+                    if (foundOven == null)
+                    {
+                        Message("There are no free Ovens.");
+                        return false;
+                    }
+                }
+
+                SetWorkFocus(WorkerFocus.FoodGatherer);
+
+                assignedOven = foundOven;
+                foundOven.assignedWorker = this;
+
+                return true;
+            });
+
+            return true;
+        }
+
+        private bool ForceWorkInWorkshopBench(WorkshopBench preferedWorkshopBench)
+        {
+            Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
+            {
+                UnpauseActivities();
+                if (preferedWorkshopBench != null && workshopBench == preferedWorkshopBench)
+                {
+                    // uz tu pracuje
+                    return true;
+                }
+
+                if (workshopBench != null)
+                {
+                    workshopBench.assignedWorker = null;
+                    workshopBench = null;
+                }
+
+                var freeBench = Gamesystem.Instance.ActivityOrchestrator.workshopOrchestrator.GetWorkshopBenchToWorkAt(preferedWorkshopBench);
+                if (freeBench != null)
+                {
+                    SetWorkFocus(WorkerFocus.WorkshopWorker);
+
+                    this.workshopBench = freeBench;
+                    this.workshopBench.assignedWorker = this;
+                }
+                else
+                {
+                    freeBench = Gamesystem.Instance.ActivityOrchestrator.workshopOrchestrator.GetWorkshopBenchToWorkAt();
+
+                    if (freeBench != null)
+                    {
+                        SetWorkFocus(WorkerFocus.WorkshopWorker);
+
+                        this.workshopBench = freeBench;
+                        this.workshopBench.assignedWorker = this;
+                    }
+                    else
+                    {
+                        Message("There are no free Workshop benches.");
+                        return false;
+                    }
+                }
+
+                return true;
+            });
+
+            return true;
         }
 
         public override void OnPlayerMovementTargetChange()
@@ -1242,105 +1411,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             return false;
-        }
-
-        private bool ForceWorkInFarmCropField(CropField cropField)
-        {
-            UnpauseActivities();
-            if (assignedOven == null)
-            {
-                var foundOven = Gamesystem.Instance.ActivityOrchestrator.foodGathererOrchestrator.GetFreeOven();
-                if (foundOven == null)
-                {
-                    Message("There are no free Ovens.");
-                    return false;
-                }
-
-                SetWorkFocus(WorkerFocus.FoodGatherer);
-
-                assignedOven = foundOven;
-                foundOven.assignedWorker = this;
-            }
-            return true;
-        }
-
-        private bool ForceWorkInFarmOven(Oven preferredOven)
-        {
-            UnpauseActivities();
-            if (preferredOven != null && assignedOven == preferredOven)
-            {
-                // uz tu pracuje
-                return true;
-            }
-
-            if (assignedOven != null)
-            {
-                assignedOven.assignedWorker = null;
-                assignedOven = null;
-            }
-
-            var foundOven = Gamesystem.Instance.ActivityOrchestrator.foodGathererOrchestrator.GetFreeOven(preferredOven);
-            if (foundOven == null)
-            {
-                foundOven = Gamesystem.Instance.ActivityOrchestrator.foodGathererOrchestrator.GetFreeOven();
-
-                if (foundOven == null)
-                {
-                    Message("There are no free Ovens.");
-                    return false;
-                }
-            }
-
-            SetWorkFocus(WorkerFocus.FoodGatherer);
-
-            assignedOven = foundOven;
-            foundOven.assignedWorker = this;
-
-            return true;
-        }
-
-        private bool ForceWorkInWorkshopBench(WorkshopBench preferedWorkshopBench)
-        {
-            UnpauseActivities();
-            if (preferedWorkshopBench != null && workshopBench == preferedWorkshopBench)
-            {
-                // uz tu pracuje
-                return true;
-            }
-
-            if (workshopBench != null)
-            {
-                workshopBench.assignedWorker = null;
-                workshopBench = null;
-            }
-            
-            var freeBench = Gamesystem.Instance.ActivityOrchestrator.workshopOrchestrator.GetWorkshopBenchToWorkAt(preferedWorkshopBench);
-            if (freeBench != null)
-            {
-                SetWorkFocus(WorkerFocus.WorkshopWorker);
-
-                this.workshopBench = freeBench;
-                this.workshopBench.assignedWorker = this;
-            }
-            else
-            {
-                freeBench = Gamesystem.Instance.ActivityOrchestrator.workshopOrchestrator.GetWorkshopBenchToWorkAt();
-
-                if (freeBench != null)
-                {
-                    SetWorkFocus(WorkerFocus.WorkshopWorker);
-
-                    this.workshopBench = freeBench;
-                    this.workshopBench.assignedWorker = this;
-                }
-                else
-                {
-                    Message("There are no free Workshop benches.");
-                    return false;
-                }
-            }
-
-            return true;
         }
 
         private void UnpauseActivities()
