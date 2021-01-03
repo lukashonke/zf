@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
@@ -48,14 +49,18 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void Awake()
         {
-            
+            triggerCollider = this.gameObject.GetComponentInChildren<Collider2D>();
+            healthbar = this.gameObject.GetComponentInChildren<Healthbar>();
+
+            initialized = false;
+
+            StartCoroutine(Initialize());
+
+            RegisterObject();
         }
 
         public void Start()
         {
-            triggerCollider = this.gameObject.GetComponentInChildren<Collider2D>();
-            healthbar = this.gameObject.GetComponentInChildren<Healthbar>();
-
             if (healthbar != null)
             {
                 healthbar.SetMaxHp((int)(buildDuration * 1000));
@@ -64,16 +69,19 @@ namespace Assets._ProjectGama.Scripts.Mono
                 healthbarPreviousVisibleThreshold = healthbar.displayThresholdPercent;
                 healthbar.displayThresholdPercent = 0.99f;
             }
-
-            initialized = false;
-
-            StartCoroutine(Initialize());
         }
 
         private IEnumerator Initialize()
         {
-            yield return new WaitForFixedUpdate();
+            yield return null;
 
+            InitializeInternal();
+
+            initialized = true;
+        }
+
+        private void InitializeInternal()
+        {
             tilePositions = GetTiles();
 
             GridInformation gridInformation = Gamesystem.Instance.GridInformation;
@@ -82,8 +90,6 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 gridInformation.SetPositionProperty(tilePos, "ConstructionEntity", (Object)this.gameObject);
             }
-
-            initialized = true;
         }
 
         /// <summary>
@@ -224,7 +230,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        public void Abort()
+        public void Abort(bool refund=true)
         {
             if (tilePositions != null)
             {
@@ -244,9 +250,14 @@ namespace Assets._ProjectGama.Scripts.Mono
                 healthbar.DeleteMe();
             }
 
-            foreach (ItemCost cost in priceItems)
+            UnregisterObject();
+
+            if (refund)
             {
-                Gamesystem.Instance.Status.AddResource(cost.ammount, cost.resource, true, true);
+                foreach (ItemCost cost in priceItems)
+                {
+                    Gamesystem.Instance.Status.AddResource(cost.ammount, cost.resource, true, true);
+                }
             }
 
             Destroy(this.gameObject);
@@ -259,6 +270,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void OnDisable()
         {
+            UnregisterObject();
+
             if (tilePositions != null)
             {
                 foreach (Vector3Int tilePos in tilePositions)
@@ -292,6 +305,16 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 markedToBeConstructedBy = (Worker) Gamesystem.Instance.GetEntityById(markedToBeConstructedById);
             }
+        }
+
+        public void RegisterObject()
+        {
+            GameobjectHolder.Instance.constructionEntities.Add(this);
+        }
+
+        public void UnregisterObject()
+        {
+            GameobjectHolder.Instance.constructionEntities.Remove(this);
         }
 
         public bool CanWalkOnThisEntity()

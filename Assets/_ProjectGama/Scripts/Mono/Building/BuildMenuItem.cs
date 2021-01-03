@@ -119,7 +119,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
 
         public BuildMenuItem()
         {
-            buildDisabled = true;
+            buildDisabled = false;
+            isHighlighted = false;
 
             if (priceItems == null)
             {
@@ -137,8 +138,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
             }
         }
 
+        public void Init()
+        {
+            var child = this.go.transform.Find("Icon").GetComponent<Image>();
+
+            previousIconMaterial = child.material;
+            previousBgMaterial = this.go.GetComponent<Image>().material;
+        }
+
         private GameObject go;
         private bool buildDisabled = false;
+        private bool isHighlighted = false;
         private Material previousBgMaterial;
         private Material previousIconMaterial;
 
@@ -147,9 +157,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
             this.go = go;
         }
 
+        public void SetHighlighted(bool b)
+        {
+            if (b != isHighlighted)
+            {
+                this.isHighlighted = b;
+
+                this.go.transform.Find("Highlight").gameObject.GetComponent<Image>().enabled = isHighlighted;
+            }
+        }
+
         public void SetBuildDisabled(bool b)
         {
-            if (b != buildDisabled)
+            //if (b != buildDisabled)
             {
                 this.buildDisabled = b;
 
@@ -171,8 +191,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
                 }
                 else
                 {
-                    previousIconMaterial = child.material;
-                    previousBgMaterial = this.go.GetComponent<Image>().material;
+                    //previousIconMaterial = child.material;
+                    //previousBgMaterial = this.go.GetComponent<Image>().material;
 
                     this.go.GetComponent<Button>().enabled = false;
 

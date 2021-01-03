@@ -30,12 +30,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             return box;
         }
 
-        public override bool CheckAndUpdateRequirementsNotifications()
+        public override bool CheckAndUpdateRequirementsNotifications(bool inBuildingWizard)
         {
-            var baseCheck = base.CheckAndUpdateRequirementsNotifications();
+            var baseCheck = base.CheckAndUpdateRequirementsNotifications(inBuildingWizard);
             if (!baseCheck) return false;
 
-            var structures = this.GetStructuresInRoom();
+            var structures = inBuildingWizard ? GetConstructionStructuresInRoom(true) : this.GetStructuresInRoom(true);
 
             if (!structures.OfType<StorageBox>().Any(b => b.GetStorageBoxType() == BoxType.Corpse))
             {
@@ -47,6 +47,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
                 SetWarning(null);
                 return true;
             }
+        }
+
+        public override string GetRoomName()
+        {
+            return "Morgue";
         }
     }
 }

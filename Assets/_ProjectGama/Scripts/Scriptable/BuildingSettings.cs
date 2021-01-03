@@ -28,60 +28,65 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Button("Initialize building settings from code")][GUIColor(0, 1, 0)]
         public void InitDefault()
         {
+            var woodenFence = new BuildMenuItem
+            {
+                id = PrefabIds.ThinWall,
+                label = "Wooden Fence",
+                priceItems = new ItemCost[] {new ItemCost(GameResource.Wood, 5)},
+                sellItems = new ItemCost[] {new ItemCost(GameResource.Wood, 3)},
+                action = BuildAction.Buy,
+                tool = BuildTool.Line,
+                entity = new TiledBuildEntity
+                {
+                    prefab = Gamesystem.Instance.thinWoodenWall,
+                    snapToTileCenter = true
+                },
+                description = "Basic wall to guard against zombies. Low strength.",
+                additionalDescription = new List<string>() {"can be breached by zombies"},
+                buildOnGround = true
+            };
+            var woodenWall = new BuildMenuItem
+            {
+                id = PrefabIds.WoodenWall,
+                label = "Wooden Wall",
+                priceItems = new ItemCost[] {new ItemCost(GameResource.Wood, 10)},
+                sellItems = new ItemCost[] {new ItemCost(GameResource.Wood, 5)},
+                action = BuildAction.Buy,
+                tool = BuildTool.Line,
+                entity = new TiledBuildEntity
+                {
+                    prefab = Gamesystem.Instance.woodenWallPrefab,
+                    snapToTileCenter = true
+                },
+                description = "Basic wall to guard against zombies. Medium strength.",
+                additionalDescription = new List<string>() {"can be breached by zombies"},
+                buildOnGround = true
+            };
+            var stoneWall = new BuildMenuItem
+            {
+                id = PrefabIds.StoneWall,
+                label = "Stone Wall",
+                priceItems = new ItemCost[] {new ItemCost(GameResource.Stone, 10)},
+                sellItems = new ItemCost[] {new ItemCost(GameResource.Stone, 5)},
+                action = BuildAction.Buy,
+                tool = BuildTool.Line,
+                entity = new TiledBuildEntity
+                {
+                    prefab = Gamesystem.Instance.stoneWallPrefab,
+                    snapToTileCenter = true
+                },
+                description = "Basic wall to guard against zombies. High strength.",
+                additionalDescription = new List<string>() {"can be breached by zombies"},
+                buildOnGround = true
+                //iconPath = ""
+                //materialPath = ""
+            };
+
             Items = new BuildMenuCategory[]
             {
                 new BuildMenuCategory { label = "Structures", items = new List<BuildMenuItem>()
                 {
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.ThinWall,
-                        label = "Wooden Fence",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 5)},
-                        sellItems = new ItemCost[] { new ItemCost(GameResource.Wood, 3) },
-                        action = BuildAction.Buy,
-                        tool = BuildTool.Line,
-                        entity = new TiledBuildEntity
-                        {
-                            prefab = Gamesystem.Instance.thinWoodenWall,
-                            snapToTileCenter = true
-                        },
-                        description = "Basic wall to guard against zombies. Low strength.",
-                        additionalDescription = new List<string>() { "can be breached by zombies" },
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.WoodenWall,
-                        label = "Wooden Wall",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 10)},
-                        sellItems = new ItemCost[] { new ItemCost(GameResource.Wood, 5) },
-                        action = BuildAction.Buy,
-                        tool = BuildTool.Line,
-                        entity = new TiledBuildEntity
-                        {
-                            prefab = Gamesystem.Instance.woodenWallPrefab,
-                            snapToTileCenter = true
-                        },
-                        description = "Basic wall to guard against zombies. Medium strength.",
-                        additionalDescription = new List<string>() { "can be breached by zombies" },
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.StoneWall,
-                        label = "Stone Wall",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 10)},
-                        sellItems = new ItemCost[] { new ItemCost(GameResource.Stone, 5) },
-                        action = BuildAction.Buy,
-                        tool = BuildTool.Line,
-                        entity = new TiledBuildEntity
-                        {
-                            prefab = Gamesystem.Instance.stoneWallPrefab,
-                            snapToTileCenter = true
-                        },
-                        description = "Basic wall to guard against zombies. High strength.",
-                        additionalDescription = new List<string>() { "can be breached by zombies" },
-                        //iconPath = ""
-                        //materialPath = ""
-                    },
+                    woodenFence, woodenWall, stoneWall,
                     /*new BuildMenuItem
                     {
                         id = PrefabIds.WoodenWall,
@@ -130,6 +135,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         description = "Basic wall to guard against zombies.",
                         additionalDescription = new List<string>() { "can be breached by zombies" },
+                        buildOnGround = true
                     },
                     new BuildMenuItem
                     {
@@ -153,7 +159,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             roomType = RoomType.Barracks,
                             placeholder = Gamesystem.Instance.roomPlaceholder,
-                            deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder
+                            deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder,
+                            encloseWith = woodenWall
                         },
                         description = "Defined space where soldiers will be bought and rest.",
                         additionalDescription = new List<string>() { "must be enclosed by walls" },
@@ -197,7 +204,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             roomType = RoomType.Workshop,
                             placeholder = Gamesystem.Instance.roomPlaceholder,
-                            deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder
+                            deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder,
+                            encloseWith = woodenWall
                         },
                         description = "Simple items like ammo can be crafted here.",
                         additionalDescription = new List<string>() { "must be enclosed by walls" },
@@ -211,7 +219,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             roomType = RoomType.Farm,
                             placeholder = Gamesystem.Instance.roomPlaceholder,
-                            deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder
+                            deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder,
+                            encloseWith = woodenWall
                         },
                         description = "Food can be grown here.",
                         additionalDescription = new List<string>() { "must be enclosed by walls" },
@@ -929,7 +938,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     }
                 }}
             };
-
         }
 
     }

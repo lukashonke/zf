@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using UnityEngine;
@@ -11,6 +12,60 @@ namespace Assets._ProjectGama.Scripts.Util
 {
     public static class RoomUtils
     {
+        private static List<PrefabIds> storageAllowedStructures = new List<PrefabIds>() {PrefabIds.StorageBox, PrefabIds.LargeStorageBox};
+        private static List<PrefabIds> morgueAllowedStructures = new List<PrefabIds>() {PrefabIds.CorpseStorageBox, PrefabIds.LargeCorpseStorageBox};
+        private static List<PrefabIds> workshopAllowedStructures = new List<PrefabIds>() {PrefabIds.WorkshopBench, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall};
+        private static List<PrefabIds> farmAllowedStructures = new List<PrefabIds>() {PrefabIds.Oven, PrefabIds.CropField, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall};
+        private static List<PrefabIds> barracksAllowedStructures = new List<PrefabIds>() {PrefabIds.Bed, PrefabIds.SoldierSpawner, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall};
+
+        private static List<PrefabIds> storageMinimumRequiredStructures = new List<PrefabIds>() {PrefabIds.StorageBox};
+        private static List<PrefabIds> morgueRequiredStructures = new List<PrefabIds>() {PrefabIds.CorpseStorageBox};
+        private static List<PrefabIds> workshopRequiredStructures = new List<PrefabIds>() {PrefabIds.WorkshopBench};
+        private static List<PrefabIds> farmRequiredStructures = new List<PrefabIds>() {PrefabIds.Oven, PrefabIds.CropField};
+        private static List<PrefabIds> barracksRequiredStructures = new List<PrefabIds>() {PrefabIds.Bed, PrefabIds.SoldierSpawner};
+
+        public static List<PrefabIds> GetMinimumRequiredStructuresForRoom(RoomType roomType)
+        {
+            switch (roomType)
+            {
+                case RoomType.Unknown:
+                    return null;
+                case RoomType.Barracks:
+                    return barracksRequiredStructures;
+                case RoomType.ZombieStorage:
+                    return morgueRequiredStructures;
+                case RoomType.Storage:
+                    return storageMinimumRequiredStructures;
+                case RoomType.Workshop:
+                    return workshopRequiredStructures;
+                case RoomType.Farm:
+                    return farmRequiredStructures;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(roomType), roomType, null);
+            }
+        }
+
+        public static List<PrefabIds> GetAllowedStructuresForRoom(RoomType roomType)
+        {
+            switch (roomType)
+            {
+                case RoomType.Unknown:
+                    return null;
+                case RoomType.Barracks:
+                    return barracksAllowedStructures;
+                case RoomType.ZombieStorage:
+                    return morgueAllowedStructures;
+                case RoomType.Storage:
+                    return storageAllowedStructures;
+                case RoomType.Workshop:
+                    return workshopAllowedStructures;
+                case RoomType.Farm:
+                    return farmAllowedStructures;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(roomType), roomType, null);
+            }
+        }
+
         public static Room GetRoomAtPosition(Vector3 pos)
         {
             var posInt = Gamesystem.Instance.GroundTilemap.WorldToCell(pos);

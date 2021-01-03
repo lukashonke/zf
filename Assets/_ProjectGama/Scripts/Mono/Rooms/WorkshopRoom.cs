@@ -17,19 +17,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             return RoomType.Workshop;
         }
 
-        public override bool CanFunction(bool forceRefresh = false)
+        public override bool CheckAndUpdateRequirementsNotifications(bool inBuildingWizard)
         {
-            var structures = GetStructuresInRoom(true);
-            workshopBenches = structures.OfType<WorkshopBench>().ToList();
-            return workshopBenches.Count > 0;
-        }
-
-        public override bool CheckAndUpdateRequirementsNotifications()
-        {
-            var baseCheck = base.CheckAndUpdateRequirementsNotifications();
+            var baseCheck = base.CheckAndUpdateRequirementsNotifications(inBuildingWizard);
             if (!baseCheck) return false;
 
-            var structures = this.GetStructuresInRoom();
+            var structures = inBuildingWizard ? GetConstructionStructuresInRoom(true) : this.GetStructuresInRoom(true);
 
             if (!structures.OfType<WorkshopBench>().Any())
             {
@@ -41,6 +34,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
                 SetWarning(null);
                 return true;
             }
+        }
+
+        public override string GetRoomName()
+        {
+            return "Workshop";
         }
     }
 }

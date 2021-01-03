@@ -172,6 +172,8 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
+  builtByWorker: 1
+  buildDuration: 2
 --- !u!61 &3308109908021278136
 BoxCollider2D:
   m_ObjectHideFlags: 0

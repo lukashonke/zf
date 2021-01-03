@@ -12,15 +12,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
     {
         public List<Oven> ovens;
 
-        public override bool CanFunction(bool forceRefresh = false)
-        {
-            //TODO pridat ze musi mit i pole
-
-            var structures = GetStructuresInRoom(true);
-            ovens = structures.OfType<Oven>().ToList();
-            return ovens.Count > 0;
-        }
-
         public override RoomType GetRoomType()
         {
             return RoomType.Farm;
@@ -31,12 +22,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             return Gamesystem.Instance.grassTile;
         }
 
-        public override bool CheckAndUpdateRequirementsNotifications()
+        public override bool CheckAndUpdateRequirementsNotifications(bool inBuildingWizard)
         {
-            var baseCheck = base.CheckAndUpdateRequirementsNotifications();
+            var baseCheck = base.CheckAndUpdateRequirementsNotifications(inBuildingWizard);
             if (!baseCheck) return false;
 
-            var structures = this.GetStructuresInRoom();
+            var structures = inBuildingWizard ? GetConstructionStructuresInRoom(true) : this.GetStructuresInRoom(true);
 
             bool hasCropField = structures.Any(s => s.prefabId == PrefabIds.CropField);
             bool hasOven = structures.Any(s => s.prefabId == PrefabIds.Oven);
@@ -66,6 +57,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
                 SetWarning(null);
                 return true;
             }
+        }
+
+        public override string GetRoomName()
+        {
+            return "Farm";
         }
     }
 }

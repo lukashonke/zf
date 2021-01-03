@@ -473,6 +473,17 @@ namespace Assets._ProjectGama.Scripts.Util
             return false;
         }
 
+        public static bool IsWallOrDoorOnTile(GridInformation gridInformation, Vector3Int posInt)
+        {
+            var entity = GetStructureAtTile(gridInformation, posInt);
+            if (entity != null && (entity is Wall || entity is Door)) return true;
+
+            var cEntity = GetConstructionEntityAtTile(gridInformation, posInt);
+            if (cEntity != null && (cEntity.prefab.GetEntity() is Wall || cEntity.prefab.GetEntity() is Door)) return true;
+
+            return false;
+        }
+
         private static void DebugHighlightTiles(Vector3 pos, Tilemap tilemap, bool onlyIfExists)
         {
             if (!debug) return;

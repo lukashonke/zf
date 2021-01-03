@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Configuration;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
@@ -33,7 +34,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
         private float nextFindStructuresInRoom = 0f;
         private float findStructuresInRoomRecalcInterval = 1f;
 
+        private float nextFindConstructionEntitiesInRoom = 0f;
+        private float findConstructionEntitiesInRoomRecalcInterval = 1f;
+
+        private float nextFindConstructionStructuresInRoom = 0f;
+        private float findConstructionStructuresInRoomRecalcInterval = 1f;
+
         private List<Structure> structures = null;
+        private List<ConstructionEntity> constructionEntities = null;
+        private List<Structure> constructionStructures = null;
+
 
         private bool canFunction = false;
         private float nextCanFunctionCheck = 0;
@@ -238,7 +248,33 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             return this.structures;
         }
 
-        public virtual bool CheckAndUpdateRequirementsNotifications()
+        public List<ConstructionEntity> GetConstructionEntitiesInRoom(bool forceFindNew=false)
+        {
+            if (constructionEntities == null || Time.time > nextFindConstructionEntitiesInRoom || forceFindNew)
+            {
+                nextFindConstructionEntitiesInRoom = Time.time + findConstructionEntitiesInRoomRecalcInterval;
+                this.constructionEntities = FindConstructionEntitiesInRoom();
+
+                OnFoundStructuresInRoom(structures);
+            }
+
+            return this.constructionEntities;
+        }
+
+        public List<Structure> GetConstructionStructuresInRoom(bool forceFindNew=false)
+        {
+            if (constructionStructures == null || Time.time > nextFindConstructionStructuresInRoom || forceFindNew)
+            {
+                nextFindConstructionStructuresInRoom = Time.time + findConstructionStructuresInRoomRecalcInterval;
+                this.constructionStructures = FindConstructionStructuresInRoom();
+
+                OnFoundStructuresInRoom(structures);
+            }
+
+            return this.constructionStructures;
+        }
+
+        public virtual bool CheckAndUpdateRequirementsNotifications(bool inBuildingWizard)
         {
             if (!CheckMinRoomSize())
             {
@@ -246,13 +282,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
                 return false;
             }
 
-            if (mustBeSurroundedByWalls && !CheckSurroundedByWalls())
+            if (mustBeSurroundedByWalls && !CheckSurroundedByWalls(inBuildingWizard))
             {
                 SetWarning($"Not within walls.");
                 return false;
             }
 
             return true;
+        }
+
+        public virtual List<PrefabIds> GetRequiredStructures()
+        {
+            return RoomUtils.GetMinimumRequiredStructuresForRoom(GetRoomType());
+        }
+
+        public virtual List<PrefabIds> GetAllowedStructures()
+        {
+            return RoomUtils.GetAllowedStructuresForRoom(GetRoomType());
         }
 
         /// <summary>
@@ -262,6 +308,52 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
         public virtual void OnFoundStructuresInRoom(List<Structure> structures)
         {
             
+        }
+
+        private List<ConstructionEntity> FindConstructionEntitiesInRoom()
+        {
+            GridInformation gridInformation = Gamesystem.Instance.GridInformation;
+
+            var foundConstructionEntities = new List<ConstructionEntity>();
+
+            foreach (Vector3Int tile in tiles)
+            {
+                var s = TilemapUtils.GetConstructionEntityAtTile(gridInformation, tile);
+                if (s != null)
+                {
+                    if (!foundConstructionEntities.Contains(s))
+                    {
+                        foundConstructionEntities.Add(s);
+                    }
+                }
+            }
+
+            return foundConstructionEntities;
+        }
+
+        private List<Structure> FindConstructionStructuresInRoom()
+        {
+            GridInformation gridInformation = Gamesystem.Instance.GridInformation;
+
+            var foundConstructionEntities = new List<Structure>();
+
+            foreach (Vector3Int tile in tiles)
+            {
+                var s = TilemapUtils.GetConstructionEntityAtTile(gridInformation, tile);
+                if (s != null)
+                {
+                    var structure = s.prefab.GetStructure();
+                    if (structure != null)
+                    {
+                        if (!foundConstructionEntities.Contains(structure))
+                        {
+                            foundConstructionEntities.Add(structure);
+                        }
+                    }
+                }
+            }
+
+            return foundConstructionEntities;
         }
 
         private List<Structure> FindStructuresInRoom()
@@ -296,8 +388,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
         }
 
         protected bool keepCheckingRequirements = true;
-        static WaitForSeconds waiter = new WaitForSeconds(1f);
+        static WaitForSecondsRealtime waiter = new WaitForSecondsRealtime(1f);
+        static WaitForSecondsRealtime waiterLong = new WaitForSecondsRealtime(5f);
         private bool coroutineRunning = false;
+
+        private bool beingBuiltInWizard;
+
+        public void SetIsBeingBuiltInWizard(bool b)
+        {
+            beingBuiltInWizard = b;
+        }
 
         private IEnumerator CheckRequirementsCoroutine()
         {
@@ -306,9 +406,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             coroutineRunning = true;
             while (keepCheckingRequirements)
             {
-                if(CheckAndUpdateRequirementsNotifications())
+                if(CheckAndUpdateRequirementsNotifications(beingBuiltInWizard))
                 {
-                    break;
+                    yield return beingBuiltInWizard ? waiter : waiterLong;
                 }
 
                 yield return waiter;
@@ -370,7 +470,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             return false;
         }
 
-        public virtual bool CheckSurroundedByWalls()
+        public virtual bool CheckSurroundedByWalls(bool isBuildingWizard)
         {
             if (tiles.Any())
             {
@@ -394,21 +494,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
                     var up = new Vector3Int(tile.x, tile.y + 1, 0);
                     var down = new Vector3Int(tile.x, tile.y - 1, 0);
 
-                    if (!IsTileOrWall(left, matrix, offsetX, offsetY)) return false;
-                    if (!IsTileOrWall(leftUp, matrix, offsetX, offsetY)) return false;
-                    if (!IsTileOrWall(leftDown, matrix, offsetX, offsetY)) return false;
-                    if (!IsTileOrWall(right, matrix, offsetX, offsetY)) return false;
-                    if (!IsTileOrWall(rightUp, matrix, offsetX, offsetY)) return false;
-                    if (!IsTileOrWall(rightDown, matrix, offsetX, offsetY)) return false;
-                    if (!IsTileOrWall(up, matrix, offsetX, offsetY)) return false;
-                    if (!IsTileOrWall(down, matrix, offsetX, offsetY)) return false;
+                    if (!IsTileOrWall(left, matrix, offsetX, offsetY, isBuildingWizard)) return false;
+                    if (!IsTileOrWall(leftUp, matrix, offsetX, offsetY, isBuildingWizard)) return false;
+                    if (!IsTileOrWall(leftDown, matrix, offsetX, offsetY, isBuildingWizard)) return false;
+                    if (!IsTileOrWall(right, matrix, offsetX, offsetY, isBuildingWizard)) return false;
+                    if (!IsTileOrWall(rightUp, matrix, offsetX, offsetY, isBuildingWizard)) return false;
+                    if (!IsTileOrWall(rightDown, matrix, offsetX, offsetY, isBuildingWizard)) return false;
+                    if (!IsTileOrWall(up, matrix, offsetX, offsetY, isBuildingWizard)) return false;
+                    if (!IsTileOrWall(down, matrix, offsetX, offsetY, isBuildingWizard)) return false;
                 }
             }
 
             return true;
         }
 
-        private bool IsTileOrWall(Vector3Int tile, int[][] matrix, int offsetX, int offsetY)
+        private bool IsTileOrWall(Vector3Int tile, int[][] matrix, int offsetX, int offsetY, bool isBuildingWizard)
         {
             var x = tile.x - offsetX;
             var y = tile.y - offsetY;
@@ -429,25 +529,44 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             
             var go = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, tile);
 
-            if (go == null) return false;
+            if (go != null)
+            {
+                var structure = go.GetStructure();
 
-            var structure = go.GetStructure();
+                if (structure != null && structure.isAlive && ((structure is Wall w && w.CanSurroundRooms()) || structure is Door))
+                {
+                    return true;
+                }
+            }
 
-            if (structure == null || !structure.isAlive) return false;
+            if (isBuildingWizard)
+            {
+                var cEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, tile);
 
-            return structure is Wall || structure is Door;
+                if (cEntity != null)
+                {
+                    var structure = cEntity.prefab.GetStructure();
+
+                    if (structure != null && ((structure is Wall w && w.CanSurroundRooms()) || structure is Door))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
         }
 
         /// <summary>
         /// returns true if all required structures are in this room.
         /// Value is cached for some time so it can contain less effective code
         /// </summary>
-        public virtual bool CanFunction(bool forceRefresh=false)
+        public virtual bool CanFunction(bool forceRefresh=false, bool inBuildingWizard=false)
         {
-            if (Time.time > nextCanFunctionCheck)
+            if (forceRefresh || Time.time > nextCanFunctionCheck)
             {
                 nextCanFunctionCheck = Time.timeScale + nextCanFunctionInterval;
-                canFunction = CheckAndUpdateRequirementsNotifications() && CheckMinRoomSize() && (!mustBeSurroundedByWalls || CheckSurroundedByWalls());
+                canFunction = CheckAndUpdateRequirementsNotifications(inBuildingWizard);
             }
 
             return canFunction;
@@ -456,6 +575,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
         public virtual Tile GetDefaultRoomFloorTile()
         {
             return Gamesystem.Instance.defaultRoomFloorTile;
+        }
+
+        public virtual string GetRoomName()
+        {
+            return "Room";
         }
     }
 }

@@ -8,6 +8,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public class Wall : Structure
     {
+        public bool canSurroundRooms = true;
+
         public override bool CanWalkOnThisEntity()
         {
             return false;
@@ -34,6 +36,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public override bool AllowRoomOnTiles()
         {
             return false;
+        }
+
+        public bool CanSurroundRooms()
+        {
+            return canSurroundRooms;
         }
     }
 }

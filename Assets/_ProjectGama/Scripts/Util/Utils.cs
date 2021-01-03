@@ -849,8 +849,6 @@ namespace Assets._ProjectGama.Scripts.Util
                 }
             }
 
-            GameobjectHolder.Instance.constructionEntities.Add(construction);
-
             return newPlaceholder;
         }
 

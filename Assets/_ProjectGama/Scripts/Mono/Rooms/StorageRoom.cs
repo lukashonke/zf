@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
@@ -40,12 +41,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             return GetStructuresInRoom().OfType<StorageBox>().Where(b => b.isAlive);
         }
 
-        public override bool CheckAndUpdateRequirementsNotifications()
+        public override bool CheckAndUpdateRequirementsNotifications(bool inBuildingWizard)
         {
-            var baseCheck = base.CheckAndUpdateRequirementsNotifications();
+            var baseCheck = base.CheckAndUpdateRequirementsNotifications(inBuildingWizard);
             if (!baseCheck) return false;
 
-            var structures = this.GetStructuresInRoom();
+            var structures = inBuildingWizard ? GetConstructionStructuresInRoom(true) : this.GetStructuresInRoom(true);
 
             if (!structures.OfType<StorageBox>().Any(b => b.GetStorageBoxType() == BoxType.Generic))
             {
@@ -57,6 +58,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
                 SetWarning(null);
                 return true;
             }
+        }
+
+        public override string GetRoomName()
+        {
+            return "Storage";
         }
     }
 }

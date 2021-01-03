@@ -79,9 +79,11 @@ namespace Assets._ProjectGama.Scripts.Mono
         private bool resourcesOpened = false;
         private bool zombieStorageOpened = false;
 
+        private RoomBuildWizard roomBuildWizard = null;
+
         void Awake()
         {
-
+            Gamesystem.Instance.buildingSettings.InitDefault();
         }
 
         private void Start()
@@ -100,6 +102,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             this.entityClickInfo.SetActive(false);
             this.entityClickUpgradeTemplate.SetActive(false);
             this.entityClickActionTemplate.SetActive(false);
+
+            this.buildWizard.SetActive(false);
 
             this.finishTrapTriggerButton.SetActive(false);
 
@@ -141,11 +145,11 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 if (Time.timeScale == 0)
                 {
-                    Time.timeScale = 1;
+                    ResumeTime();
                 }
                 else
                 {
-                    Time.timeScale = 0;
+                    StopTime();
                 }
 
                 return;
@@ -243,7 +247,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     tiles = tiles.Where(t => Utils.CanBuildTrapTrigger(t, Gamesystem.Instance.StructuresTilemap.WorldToCell(changingTriggerTrap.GetPosition()), changingTriggerTrap.maxTriggerDistanceFromTrap)).ToArray();
 
                     var selectedPlaceholder = isDeleteDragging ? Gamesystem.Instance.roomDeletePlaceholder : Gamesystem.Instance.roomPlaceholder;
-                    CreateAndUpdatePlaceholders(selectedPlaceholder, tiles, Gamesystem.Instance.StructuresTilemap);
+                    CreateAndUpdatePlaceholders(selectedPlaceholder, tiles, Gamesystem.Instance.StructuresTilemap, true);
                 }
                 else
                 {
@@ -269,7 +273,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     nextPlaceholdersBuildabilityUpdate = Time.time + placeholdersBuildabilityUpdateInterval;
 
-                    if (CanBuildAtPosition(mousePositionWorld))
+                    if (CanBuildAtPosition(mousePositionWorld, false))
                     {
                         SetPlaceholderPossibleToBuild(this.placeholder, true);
                     }
@@ -285,7 +289,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                     foreach (var kp in this.placeholders)
                     {
-                        if (CanBuildAtPosition(kp.Key))
+                        if (CanBuildAtPosition(kp.Key, false))
                         {
                             SetPlaceholderPossibleToBuild(kp.Value, true);
                         }
@@ -344,7 +348,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         if (activeBuildingItem.tool == BuildTool.Single)
                         {
                             var xpos = tilemap.CellToWorld(tilePos);
-                            if (CanBuildAtPosition(xpos, true))
+                            if (CanBuildAtPosition(xpos, true, true))
                             {
                                 RemoveTile(tilePos, false);
 
@@ -392,7 +396,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                             {
                                 var xpos = tilemap.CellToWorld(tile);
 
-                                if (CanBuildAtPosition(xpos, true))
+                                if (CanBuildAtPosition(xpos, true, true))
                                 {
                                     RemoveTile(tile, false);
                                     var bounds = new Bounds(xpos, new Vector3(1, 1));
@@ -570,7 +574,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                     }
 
                                     var selectedPlaceholder = isDeleteDragging ? room.deletePlaceholder : room.placeholder;
-                                    CreateAndUpdatePlaceholders(selectedPlaceholder, tiles, Gamesystem.Instance.StructuresTilemap);
+                                    CreateAndUpdatePlaceholders(selectedPlaceholder, tiles, Gamesystem.Instance.StructuresTilemap, true, room.encloseWith);
                                 }
                                 else
                                 {
@@ -679,7 +683,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                     }
 
                                     var selectedPlaceholder = simpleTile.placeholder;
-                                    CreateAndUpdatePlaceholders(selectedPlaceholder, tiles, Gamesystem.Instance.StructuresTilemap);
+                                    CreateAndUpdatePlaceholders(selectedPlaceholder, tiles, Gamesystem.Instance.StructuresTilemap, true);
                                 }
                                 else
                                 {
@@ -699,7 +703,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         {
                             if (activeBuildingItem.tool == BuildTool.Single)
                             {
-                                if (CanBuildAtPosition(mousePositionWorld, true))
+                                if (CanBuildAtPosition(mousePositionWorld, false, true))
                                 {
                                     if (CanBuy(activeBuildingItem))
                                     {
@@ -740,7 +744,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                             {
                                 // single delete
                                 var xpos = tilemap.CellToWorld(tilePos);
-                                if (CanBuildAtPosition(xpos, true))
+                                if (CanBuildAtPosition(xpos, true, true))
                                 {
                                     RemoveTile(tilePos, true);
 
@@ -792,7 +796,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                     {
                                         var xpos = tilemap.CellToWorld(tile);
 
-                                        if (CanBuildAtPosition(xpos, true))
+                                        if (CanBuildAtPosition(xpos, true, true))
                                         {
                                             RemoveTile(tile, true);
                                             var bounds = new Bounds(xpos, new Vector3(1, 1));
@@ -836,7 +840,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                     {
                                         var worldPos = TilemapUtils.TileCenter(tile, Gamesystem.Instance.StructuresTilemap);
 
-                                        if (CanBuildOn(activeBuildingItem, worldPos) && CanBuildAtPosition(worldPos))
+                                        if (CanBuildOn(activeBuildingItem, worldPos) && CanBuildAtPosition(worldPos, false))
                                         {
                                             foreach (ItemCost cost in activeBuildingItem.priceItems)
                                             {
@@ -921,7 +925,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                         tiles = TilemapUtils.GetTilePositionsInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, false);
                                     }
 
-                                    CreateAndUpdatePlaceholders(buildingTile.prefab, tiles, Gamesystem.Instance.StructuresTilemap);
+                                    CreateAndUpdatePlaceholders(buildingTile.prefab, tiles, Gamesystem.Instance.StructuresTilemap, true);
                                 }
                                 else
                                 {
@@ -957,7 +961,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                         if (Input.GetMouseButtonDown(0))
                         {
-                            if (CanBuildAtPosition(targetPos, true))
+                            if (CanBuildAtPosition(targetPos, false, true))
                             {
                                 if (CanBuy(activeBuildingItem))
                                 {
@@ -1002,6 +1006,23 @@ namespace Assets._ProjectGama.Scripts.Mono
                                 MasterAudio.PlaySoundAndForget(Gamesystem.Instance.cannotBuildHereSoundEffect);
                             }
                         }
+                        else if (Input.GetMouseButtonUp(1))
+                        {
+                            var overlap = Utils.GetObjectsAtPosition(Utils.GetMousePosition());
+
+                            foreach (Collider2D collider2D1 in overlap)
+                            {
+                                var cEntity = collider2D1.gameObject.GetConstructionEntity();
+                                if (cEntity != null)
+                                {
+                                    cEntity.Abort(true);
+                                    if (roomBuildWizard != null)
+                                    {
+                                        roomBuildWizard?.RemoveConstructionEntity(cEntity);
+                                    }
+                                }
+                            }
+                        }
                         else
                         {
                             if (this.placeholder == null)
@@ -1025,26 +1046,31 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void StopTime()
         {
+            if (roomBuildWizard != null) return;
             Time.timeScale = 0;
         }
 
         public void ResumeTime()
         {
+            if (roomBuildWizard != null) return;
             Time.timeScale = 1;
         }
 
         public void SpeedupTime()
         {
+            if (roomBuildWizard != null) return;
             Time.timeScale += .5f;
         }
 
         public void SlowDownTime()
         {
+            if (roomBuildWizard != null) return;
             Time.timeScale /= 2;
         }
 
         public void SpeedupTimeMore()
         {
+            if (roomBuildWizard != null) return;
             Time.timeScale *= 2;
         }
 
@@ -1185,10 +1211,17 @@ namespace Assets._ProjectGama.Scripts.Mono
             if (prefabEntity.builtByWorker && !Constants.InstantBuild)
             {
                 go = Utils.CreateConstructionItem(prefab, rotation, pos, buildMenuItem.priceItems);
+
+                roomBuildWizard?.AddConstructionEntity(go.GetConstructionEntity(), buildMenuItem);
             }
             else
             {
                 go = Gamesystem.CreateObject(prefab, pos, rotation, true);
+
+                /*if (roomBuildWizard != null)
+                {
+                    throw new NotImplementedException("no support for this yet - only cEntities can go to room");
+                }*/
             }
 
             if (spawnTileOnSpawnAction != null && go != null)
@@ -1207,6 +1240,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 if (structure != null)
                 {
                     structure.Abort();
+
+                    roomBuildWizard?.RemoveConstructionEntity(structure);
                 }
             }
             else
@@ -1249,27 +1284,106 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        private void CreateAndUpdatePlaceholders(GameObject prefab, Vector3Int[] tiles, Tilemap tilemap)
+        private Vector3Int? previousMouseTilePosition; // TODO implement this - set prefabs only if position is changed
+
+        //TODO optimize ! call this only when mouse position changed
+        private void CreateAndUpdatePlaceholders(GameObject prefab, Vector3Int[] tiles, Tilemap tilemap, bool onlyIfTilesChanged, BuildMenuItem borderPrefab=null)
         {
+            if (onlyIfTilesChanged)
+            {
+                if (previousMouseTilePosition == null)
+                {
+                    previousMouseTilePosition = tilemap.WorldToCell(Utils.GetMousePosition());
+                }
+                else
+                {
+                    var mousePositionTile = tilemap.WorldToCell(Utils.GetMousePosition());
+                    if (mousePositionTile == previousMouseTilePosition)
+                    {
+                        return;
+                    }
+
+                    previousMouseTilePosition = mousePositionTile;
+                }
+            }
+
             if (tiles.Length == 0)
             {
                 DeletePlaceholders();
                 return;
             }
 
+            var gridInformation = Gamesystem.Instance.GridInformation;
+
             if (this.placeholders == null)
             {
                 this.placeholders = new Dictionary<Vector3, GameObject>();
             }
 
-            var tilesV3 = tiles.Select(t => TilemapUtils.TileCenter(t, tilemap)).ToList();
+            GameObject borderPrefabGo = null;
+            if (borderPrefab != null)
+            {
+                if (borderPrefab.entity is TiledBuildEntity tile)
+                {
+                    borderPrefabGo = tile.prefab;
+                }
+                else
+                {
+                    throw new NotImplementedException("unsupported tile entity for surrounded by room");
+                }
+            }
+
+            List<Vector3Int> borderTiles = null;
+            if (borderPrefab != null)
+            {
+                borderTiles = TilemapUtils.GetRectangleBorderTilePositions(tiles).Where(t => !TilemapUtils.IsWallOrDoorOnTile(gridInformation, t)).ToList();
+                tiles = tiles.Except(borderTiles).ToArray();
+            }
+
+            var tilesV3 = tiles.Select(t => TilemapUtils.TileCenter(t, tilemap)).Where(t => CanBuildAtPosition(t, false)).ToList();
+            var borderTilesV3 = borderTiles != null ? borderTiles.Select(t => TilemapUtils.TileCenter(t, tilemap)).Where(t => CanBuildOn(borderPrefab, t) && CanBuildAtPosition(t, false)).ToList() : null;
 
             foreach (var kp in this.placeholders.ToList())
             {
-                if (!tilesV3.Contains(kp.Key))
+                bool delete = false;
+                if (tilesV3.Contains(kp.Key))
+                {
+                    if (kp.Value.name != prefab.name)
+                    {
+                        delete = true;
+                    }
+                }
+                else if (borderTilesV3 != null && borderTilesV3.Contains(kp.Key))
+                {
+                    if (kp.Value.name != borderPrefabGo.name)
+                    {
+                        delete = true;
+                    }
+                }
+                else
+                {
+                    delete = true;
+                }
+
+                //if (!tilesV3.Contains(kp.Key) && (borderTilesV3 == null || !borderTilesV3.Contains(kp.Key)))
+                if(delete)
                 {
                     Destroy(kp.Value);
                     this.placeholders.Remove(kp.Key);
+                }
+            }
+
+            if (borderTilesV3 != null)
+            {
+                foreach (var vector3Int in borderTilesV3)
+                {
+                    if (!this.placeholders.ContainsKey(vector3Int))
+                    {
+                        var newPlaceholder = CreatePlaceholder(borderPrefabGo);
+                        this.placeholders.Add(vector3Int, newPlaceholder);
+
+                        newPlaceholder.transform.position = vector3Int;
+                    }
                 }
             }
 
@@ -1395,12 +1509,18 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void UnsetRoomAtTiles(Vector3Int[] tiles)
         {
+            if (roomBuildWizard != null)
+            {
+                tiles = tiles.Where(t => roomBuildWizard.RemoveRoomTile(t)).ToArray();
+            }
+
             var existingRooms = tiles.Select(t => RoomUtils.GetRoomAtTile(t)).Where(r => r != null).Distinct().ToList();
 
             foreach (Room existingRoom in existingRooms)
             {
                 existingRoom.Reduce(tiles.ToList());
             }
+
 
             foreach (Room existingRoom in existingRooms)
             {
@@ -1426,14 +1546,93 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        public void SetRoomAtTiles(RoomType roomType, Vector3Int[] tiles, bool sendMessage)
+        public void SetRoomAtTiles(BuildMenuItem buildMenuItem, Vector3Int[] tiles)
+        {
+            var buildingRoom = ((RoomDefineEntity) buildMenuItem.entity);
+
+            // zjistit jestli vytvarim novou room nebo jestli extenduju jednu ze stavajicich
+
+            bool openObjectsMenu = false;
+            if (roomBuildWizard == null)
+            {
+                StartRoomWizard(buildMenuItem);
+                openObjectsMenu = true;
+            }
+
+            SetRoomAtTiles(buildingRoom.roomType, tiles, true, buildingRoom.encloseWith);
+
+
+            if (openObjectsMenu)
+            {
+                OpenMenu("Objects");
+            }
+        }
+
+        private void StartRoomWizard(BuildMenuItem roomMenuItem)
+        {
+            roomBuildWizard = new RoomBuildWizard(buildWizard);
+
+            roomBuildWizard.originalMenuItem = roomMenuItem;
+
+            Time.timeScale = 0;
+
+            ToggleRoomWizardUI(true);
+        }
+
+        private void ToggleRoomWizardUI(bool b)
+        {
+            buildWizard.SetActive(b);
+            // TODO hide UI
+        }
+
+        public GameObject buildWizard = null;
+
+        public void FinishRoomWizard()
+        {
+            if (roomBuildWizard == null) return;
+
+            if (roomBuildWizard.Confirm())
+            {
+                ToggleRoomWizardUI(false);
+
+                roomBuildWizard = null;
+                ResumeTime();
+            }
+            else
+            {
+                Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Room cannot be built.", false);
+            }
+        }
+
+        public void AbortRoomWizard()
+        {
+            if (roomBuildWizard == null) return;
+
+            roomBuildWizard.Abort();
+
+            ToggleRoomWizardUI(false);
+
+            roomBuildWizard = null;
+        }
+
+        public void SetRoomAtTiles(RoomType roomType, Vector3Int[] roomTiles, bool sendMessage, BuildMenuItem surroundWalls)
         {
             // zjistit jestli vytvarim novou room nebo jestli extenduju jednu ze stavajicich
 
-            var gi = Gamesystem.Instance.GridInformation;
-            foreach (Vector3Int tile in tiles)
+            bool canRoomBeOnWalls = false;
+            List<Vector3Int> wallTiles = null;
+
+            if (surroundWalls != null)
             {
-                if (TilemapUtils.IsWallOnTile(gi, tile))
+                wallTiles = TilemapUtils.GetRectangleBorderTilePositions(roomTiles);
+                roomTiles = roomTiles.Except(wallTiles).ToArray();
+                canRoomBeOnWalls = true;
+            }
+
+            var gi = Gamesystem.Instance.GridInformation;
+            foreach (Vector3Int tile in roomTiles)
+            {
+                if (!canRoomBeOnWalls && TilemapUtils.IsWallOnTile(gi, tile))
                 {
                     if (sendMessage)
                     {
@@ -1452,9 +1651,87 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
             }
 
-            var borderTiles = TilemapUtils.GetRectangleNextToBorderTilePositions(tiles);
+            if (wallTiles != null)
+            {
+                Dictionary<GameResource, ItemCost> costs = new Dictionary<GameResource, ItemCost>();
+                List<Vector3Int> toBuildOn = new List<Vector3Int>();
+                var tilemap = Gamesystem.Instance.StructuresTilemap;
 
-            var possibleExistingRooms = tiles.Union(borderTiles).Select(t => RoomUtils.GetRoomAtTile(t)).Where(r => r != null).Distinct().ToList();
+                foreach (Vector3Int tile in wallTiles)
+                {
+                    var worldPos = TilemapUtils.TileCenter(tile, Gamesystem.Instance.StructuresTilemap);
+
+                    if (CanBuildOn(surroundWalls, worldPos) && CanBuildAtPosition(worldPos, false) && !TilemapUtils.IsWallOrDoorOnTile(Gamesystem.Instance.GridInformation, tile))
+                    {
+                        foreach (ItemCost cost in surroundWalls.priceItems)
+                        {
+                            if (!costs.ContainsKey(cost.resource))
+                            {
+                                costs.Add(cost.resource, new ItemCost(cost.resource, cost.ammount));
+                            }
+                            else
+                            {
+                                costs[cost.resource].ammount += cost.ammount;
+                            }
+                        }
+
+                        toBuildOn.Add(tile);
+                    }
+                }
+
+                bool canBuyAll = true;
+                foreach (KeyValuePair<GameResource, ItemCost> kp in costs)
+                {
+                    if (!CanBuy(kp.Value.ammount, kp.Value.resource))
+                    {
+                        canBuyAll = false;
+                        break;
+                    }
+                }
+
+                if (canBuyAll)
+                {
+                    //if (roomBuildWizard == null)
+                    {
+                        foreach (var kp in costs)
+                        {
+                            Buy(kp.Value.ammount, kp.Value.resource);
+                        }
+                    }
+
+                    GameObject surroundPrefab = null;
+                    if (surroundWalls.entity is TiledBuildEntity tile)
+                    {
+                        surroundPrefab = tile.prefab;
+                    }
+                    else
+                    {
+                        throw new NotImplementedException("only tiledbuildentity implemented for surrounded with");
+                    }
+
+                    GameObject lastGo = null;
+                    foreach (Vector3Int vector3Int in toBuildOn)
+                    {
+                        lastGo = SpawnObject(TilemapUtils.TileCenter(vector3Int, tilemap), surroundPrefab, placeholder?.transform.rotation ?? Quaternion.identity, null, surroundWalls);
+                    }
+
+                    if (!lastGo?.GetEntity()?.PlayOnPlacedByPlayerSound() ?? false)
+                    {
+                        MasterAudio.PlaySoundAndForget(Gamesystem.Instance.buildSoundEffect);
+                    }
+                }
+                else
+                {
+                    Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enough resources", false);
+
+                    MasterAudio.PlaySoundAndForget(Gamesystem.Instance.cannotBuildHereSoundEffect);
+                    return;
+                }
+            }
+
+            var borderTiles = TilemapUtils.GetRectangleNextToBorderTilePositions(roomTiles);
+
+            var possibleExistingRooms = roomTiles.Union(borderTiles).Select(t => RoomUtils.GetRoomAtTile(t)).Where(r => r != null).Distinct().ToList();
 
             // mistnosti ktere se spoji do novhn
             var existingRoomsExtendingNewRoom = possibleExistingRooms.Where(r => r.GetRoomType() == roomType);
@@ -1463,21 +1740,30 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             if (!existingRoomsExtendingNewRoom.Any())
             {
-                CreateNewRoom(roomType, tiles);
+                var room = CreateNewRoom(roomType, roomTiles);
+
+                if (roomBuildWizard != null && room != null)
+                {
+                    roomBuildWizard.SetRoom(room.GetRoom());
+
+                    foreach (Vector3Int tile in roomTiles)
+                    {
+                        roomBuildWizard.AddRoomTile(tile);
+                    }
+                }
             }
             else
             {
-                MergeRoomsOfSameType(existingRoomsExtendingNewRoom.ToList(), tiles.ToList());
+                MergeRoomsOfSameType(existingRoomsExtendingNewRoom.ToList(), roomTiles.ToList());
+
+                if (roomBuildWizard != null)
+                {
+                    foreach (Vector3Int tile in roomTiles)
+                    {
+                        roomBuildWizard.AddRoomTile(tile);
+                    }
+                }
             }
-        }
-
-        public void SetRoomAtTiles(BuildMenuItem buildMenuItem, Vector3Int[] tiles)
-        {
-            var buildingRoom = ((RoomDefineEntity) buildMenuItem.entity);
-
-            // zjistit jestli vytvarim novou room nebo jestli extenduju jednu ze stavajicich
-
-            SetRoomAtTiles(buildingRoom.roomType, tiles, true);
         }
 
         public void ClaimRoomTiles(Room room, Vector3Int[] tiles)
@@ -1580,6 +1866,52 @@ namespace Assets._ProjectGama.Scripts.Mono
             openedMenuCategory = menu;
 
             CheckWhatCanBuy();
+
+            UpdateRoomRequirements();
+
+            if (roomBuildWizard != null)
+            {
+                HighlightRequiredItems();
+            }
+        }
+
+        private void UpdateRoomRequirements()
+        {
+            foreach (var data in openedMenuCategory.items)
+            {
+                if (!data.priceItems.Any() && data.entity is RoomDefineEntity room)
+                {
+                    var requiredStructures = RoomUtils.GetMinimumRequiredStructuresForRoom(room.roomType);
+
+                    Dictionary<GameResource, ItemCost> costs = new Dictionary<GameResource, ItemCost>();
+
+                    foreach (var menu in buildMenus)
+                    {
+                        foreach (BuildMenuItem menuItem in menu.items)
+                        {
+                            if (requiredStructures.Contains(menuItem.id) && !IsFree(menuItem))
+                            {
+                                foreach (ItemCost itemCost in menuItem.priceItems)
+                                {
+                                    if (!costs.ContainsKey(itemCost.resource))
+                                    {
+                                        costs.Add(itemCost.resource, new ItemCost(itemCost.resource, itemCost.ammount));
+                                    }
+                                    else
+                                    {
+                                        costs[itemCost.resource].ammount += itemCost.ammount;
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    if (costs.Any())
+                    {
+                        data.priceItems = costs.Values.ToArray();
+                    }
+                }
+            }
         }
 
         private void BuildMenu(BuildMenuCategory menu)
@@ -1640,6 +1972,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 entry.eventID = EventTriggerType.PointerExit;
                 entry.callback.AddListener( (eventData) => { OnBuildItemHoverExit(itemGo, item); } );
                 trigger.triggers.Add(entry);
+
+                item.Init();
             }
 
             menu.buildPanel = panel;
@@ -1666,15 +2000,35 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private IEnumerator CanBuildCheckCoroutine()
         {
-            var waiter = new WaitForSeconds(.5f);
+            var waiter = new WaitForSecondsRealtime(.5f);
             while (true)
             {
                 if (openedMenuCategory != null)
                 {
                     CheckWhatCanBuy();
+
+                    if (roomBuildWizard != null)
+                    {
+                        HighlightRequiredItems();
+                    }
                 }
                     
                 yield return waiter;
+            }
+        }
+
+        private void HighlightRequiredItems()
+        {
+            foreach (var menuItem in openedMenuCategory.items)
+            {
+                if (roomBuildWizard.buildingRoom != null && roomBuildWizard.buildingRoom.GetAllowedStructures().Contains(menuItem.id))
+                {
+                    menuItem.SetHighlighted(true);
+                }
+                else
+                {
+                    menuItem.SetHighlighted(false);
+                }
             }
         }
 
@@ -1682,12 +2036,6 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             foreach (var menuItem in openedMenuCategory.items)
             {
-                if (noCostMode)
-                {
-                    menuItem.SetBuildDisabled(false);
-                    continue;
-                }
-
                 bool disableBuild = false;
                 var roomReq = menuItem.requiredRooms?.Any() ?? false;
                 if (roomReq)
@@ -1702,14 +2050,32 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
 
-                if (!CanBuy(menuItem))
+                if (!CanBuy(menuItem) && !noCostMode)
                 {
                     disableBuild = true;
                 }
 
+                if (roomBuildWizard != null && roomBuildWizard.buildingRoom != null)
+                {
+                    if (menuItem.entity is RoomDefineEntity roomItem && roomItem.roomType != roomBuildWizard.buildingRoom.GetRoomType())
+                    {
+                        disableBuild = true;
+                    }
+
+                    if (menuItem.entity is TiledBuildEntity tiledItem && !tiledItem.prefab.GetEntity().builtByWorker)
+                    {
+                        disableBuild = true;
+                    }
+
+                    if (menuItem.entity is SpawnBuildEntity spawnItem && !spawnItem.prefab.GetEntity().builtByWorker)
+                    {
+                        disableBuild = true;
+                    }
+                }
+
                 if (menuItem.limitUnits > 0)
                 {
-                    if (menuItem.entity is RoomDefineEntity room)
+                    if (menuItem.entity is RoomDefineEntity)
                     {
                         /*var existing = GameobjectHolder.Instance.rooms.Count(r => r.GetRoomType() == room.roomType);
 
@@ -1728,7 +2094,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        private bool CanBuildAtPosition(Vector3 pos, bool sendMsg=false)
+        private bool CanBuildAtPosition(Vector3 pos, bool isDeleting, bool sendMsg=false)
         {
             if (this.activeBuildingItem != null && this.activeBuildingItem.canBuildNearZombies) return true;
 
@@ -1740,7 +2106,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
             }*/
 
-            if (activeBuildingItem != null)
+            if (activeBuildingItem != null && !isDeleting)
             {
                 if (activeBuildingItem.spawnAtSoldierSpawner)
                 {
@@ -1833,7 +2199,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
             }
 
-            var colliders = Utils.GetObjectsAtPosition(pos, buildNoZombiesAreaRadius);
+            /*var colliders = Utils.GetObjectsAtPosition(pos, buildNoZombiesAreaRadius);
             foreach (var collider1 in colliders)
             {
                 var entity = collider1.GetEntity();
@@ -1842,19 +2208,19 @@ namespace Assets._ProjectGama.Scripts.Mono
                     if(sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Enemies are nearby.", false);
                     return false;
                 }
-            }
+            }*/
 
             return true;
         }
 
-        private bool CanBuy(int price, GameResource resource)
+        public bool CanBuy(int price, GameResource resource)
         {
             if (noCostMode) return true;
 
             return Gamesystem.Instance.Status.HasResource(price, resource);
         }
 
-        private bool IsFree(BuildMenuItem item)
+        public bool IsFree(BuildMenuItem item)
         {
             if (item.freeUnits > 0)
             {
@@ -1904,7 +2270,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        private void Buy(int price, GameResource resource)
+        public void Buy(int price, GameResource resource)
         {
             if (noCostMode) return;
 
@@ -2035,6 +2401,15 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 buildTooltip.GetChildByNameRecursively("ItemCostLabel").SetActive(true);
                 buildTooltip.GetChildByNameRecursively("ItemCostLabel").SetActive(true);
+
+                if (data.entity is RoomDefineEntity)
+                {
+                    buildTooltip.GetChildByNameRecursively("ItemCostLabel").GetComponent<TextMeshProUGUI>().text = "Minimum Build costs:";
+                }
+                else
+                {
+                    buildTooltip.GetChildByNameRecursively("ItemCostLabel").GetComponent<TextMeshProUGUI>().text = "Build costs:";
+                }
 
                 foreach (ItemCost cost in data.priceItems)
                 {

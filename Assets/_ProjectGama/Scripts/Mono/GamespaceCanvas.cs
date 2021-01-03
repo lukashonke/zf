@@ -40,18 +40,18 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void Update()
         {
-            if (resourceInfoQueue.Count > 0 && activeMessagesCount <= resourceInfoMaxObjects && nextShowResourceInfoTime < Time.time)
+            if (resourceInfoQueue.Count > 0 && activeMessagesCount <= resourceInfoMaxObjects && nextShowResourceInfoTime < Time.unscaledTime)
             {
                 var item = resourceInfoQueue.Dequeue();
 
-                nextShowResourceInfoTime = Time.time + resourceInfoInterval;
+                nextShowResourceInfoTime = Time.unscaledTime + resourceInfoInterval;
 
                 SpawnSpentInfo(item);
             }
 
             foreach (var kp in activeResourceInfoMessages)
             {
-                var delta = kp.deleteTime - Time.time;
+                var delta = kp.deleteTime - Time.unscaledTime;
 
                 if (delta < 0)
                 {
@@ -64,7 +64,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     kp.image.color = new Color(kp.image.color.r, kp.image.color.g, kp.image.color.b, delta);
                     kp.text.color = new Color(kp.text.color.r, kp.text.color.g, kp.text.color.b, delta);
-                    (kp.go.transform as RectTransform).localPosition += new Vector3(0, -Time.deltaTime * 80 * delta, 0);
+                    (kp.go.transform as RectTransform).localPosition += new Vector3(0, -Time.unscaledDeltaTime * 80 * delta, 0);
                 }
             }
         }
@@ -90,7 +90,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     toRemove.Add(message);
                 }
-                else if (message.Start > Time.time)
+                else if (message.Start > Time.unscaledTime)
                 {
                     continue;
                 }
@@ -100,7 +100,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                     var maxMove = message.FloatUp ? 100f : 0f;
 
-                    var lived = (Time.time - message.Created) / message.Lifetime;
+                    var lived = (Time.unscaledTime - message.Created) / message.Lifetime;
 
                     position += Vector3.up * lived * maxMove;
 
@@ -137,9 +137,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                 Lifetime = lifetime,
                 Location = position,
                 Message = msg,
-                Created = Time.time + startTime,
+                Created = Time.unscaledTime + startTime,
                 FloatUp = floatUp,
-                Start = Time.time + startTime
+                Start = Time.unscaledTime + startTime
             });
         }
 
@@ -174,7 +174,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             var go = Instantiate(resourceInfoGo, resourceInfoGo.transform.parent);
             var image = go.GetChildrenComponent<Image>()[0];
 
-            msg.deleteTime = Time.time + resourceInfoLifetime;
+            msg.deleteTime = Time.unscaledTime + resourceInfoLifetime;
             var text = go.GetChildrenComponent<TextMeshProUGUI>()[0];
 
             if (msg.message != null)
@@ -219,7 +219,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private bool IsExpired(GamespaceCanvasMessage msg)
         {
-            return msg.Created + msg.Lifetime < Time.time;
+            return msg.Created + msg.Lifetime < Time.unscaledTime;
         }
     }
 }

@@ -15,12 +15,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             return RoomType.Barracks;
         }
 
-        public override bool CheckAndUpdateRequirementsNotifications()
+        public override bool CheckAndUpdateRequirementsNotifications(bool inBuildingWizard)
         {
-            var baseCheck = base.CheckAndUpdateRequirementsNotifications();
+            var baseCheck = base.CheckAndUpdateRequirementsNotifications(inBuildingWizard);
             if (!baseCheck) return false;
 
-            var structures = this.GetStructuresInRoom();
+            var structures = inBuildingWizard ? GetConstructionStructuresInRoom(true) : this.GetStructuresInRoom(true);
 
             bool hasBed = structures.Any(s => s.prefabId == PrefabIds.Bed);
             bool hasSoldierSpawner = structures.Any(s => s.prefabId == PrefabIds.SoldierSpawner);
@@ -49,6 +49,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
                 SetWarning(null);
                 return true;
             }
+        }
+
+        public override string GetRoomName()
+        {
+            return "Barracks";
         }
     }
 }

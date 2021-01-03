@@ -50,6 +50,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         /// object shown when 'drawing' and 'deleting' existing room (some red semi transparent box)
         /// </summary>
         public GameObject deletePlaceholder;
+
+        public BuildMenuItem encloseWith;
     }
 
     /// <summary>

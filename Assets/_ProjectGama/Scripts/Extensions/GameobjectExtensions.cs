@@ -3,6 +3,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Mono.Rooms;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Extensions
@@ -15,6 +16,11 @@ namespace Assets._ProjectGama.Scripts.Extensions
         public static Entity GetEntity(this GameObject obj)
         {
             return obj.GetComponentInChildren<Entity>();
+        }
+
+        public static Room GetRoom(this GameObject obj)
+        {
+            return obj.GetComponentInChildren<Room>();
         }
 
         public static Projectile GetProjectile(this GameObject obj)
@@ -37,6 +43,11 @@ namespace Assets._ProjectGama.Scripts.Extensions
         {
             if (coll == null || coll.gameObject == null) return null;
             return coll.gameObject.GetEntity();
+        }
+
+        public static ConstructionEntity GetConstructionEntity(this GameObject obj)
+        {
+            return obj.GetComponentInChildren<ConstructionEntity>();
         }
 
         public static ConstructionEntity GetConstructionEntity(this Collider2D coll)
