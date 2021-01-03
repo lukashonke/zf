@@ -168,7 +168,7 @@ namespace Assets._ProjectGama.Scripts.Common
 
         public bool CanConfirm()
         {
-            return CanBuy() && buildingRoom != null && buildingRoom.CanFunction(true, true);
+            return CanBuy() && (buildingRoom == null || buildingRoom.CanFunction(true, true));
         }
 
         public bool Confirm()
