@@ -952,7 +952,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                 if (GetActivity(typeof(PickupZombieActivity)) is PickupZombieActivity activity)
                 {
-                    activity.AddZombieToCarry(this, zombie, false);
+                    return activity.AddZombieToCarry(this, zombie, false);
                 }
                 else
                 {
@@ -969,6 +969,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     }
 
                     SetMainWorkActivity(new PickupZombieActivity(this, new List<Zombie>() { zombie }, true));
+
+                    return true;
                 }
             });
 
@@ -989,11 +991,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                 if (GetActivity(typeof(ReloadTrapActivity)) is ReloadTrapActivity activity)
                 {
-                    activity.AddTrap(trap, this);
+                    return activity.AddTrap(trap, this);
                 }
                 else
                 {
                     SetMainWorkActivity(new ReloadTrapActivity(trap));
+                    return true;
                 }
             });
 
@@ -1008,11 +1011,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                 if (GetActivity(typeof(PickupResourceActivity)) is PickupResourceActivity activity)
                 {
-                    activity.AddResourceToPickup(this, resource);
+                    return activity.AddResourceToPickup(this, resource);
                 }
                 else
                 {
                     SetMainWorkActivity(new PickupResourceActivity(this, new List<Resource>() { resource }));
+                    return true;
                 }
             });
 
@@ -1032,6 +1036,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 }
 
                 SetMainWorkActivity(new HarvestActivity(this, tree));
+
+                return true;
             });
 
             return true;
@@ -1051,6 +1057,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 }
 
                 SetMainWorkActivity(new HarvestActivity(this, rock));
+
+                return true;
             });
 
             return true;
@@ -1070,6 +1078,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 }
 
                 SetMainWorkActivity(new HarvestActivity(this, bush));
+
+                return true;
             });
 
             return true;
@@ -1089,6 +1099,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 }
 
                 SetMainWorkActivity(new BuildActivity(this, constructionEntity, null, Guid.NewGuid()));
+
+                return true;
             });
 
             return true;
@@ -1101,18 +1113,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 UnpauseActivities();
 
                 SetMainWorkActivity(new RetrieveResourceFromStorageActivity(this, box));
+                return true;
             });
-            
+
             return true;
         }
 
         private bool ForceCarryToStorageBox(StorageBox box)
         {
-            if (!this.carrying.Any())
-            {
-                return true;
-            }
-
             Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
             {
                 UnpauseActivities();
@@ -1120,7 +1128,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 if (this.carrying.Any())
                 {
                     SetMainWorkActivity(new CarryResourceToStorageActivity(box));
+                    return true;
                 }
+
+                return false;
             });
 
             return true;
@@ -1128,6 +1139,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         private bool ForceWorkInFarmCropField(CropField cropField)
         {
+            /*if (assignedOven == null)
+            {
+                var foundOven = Gamesystem.Instance.ActivityOrchestrator.foodGathererOrchestrator.GetFreeOven();
+                if (foundOven == null)
+                {
+                    Message("There are no free Ovens.");
+                    return true;
+                }
+            }*/
+
             Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
             {
                 UnpauseActivities();
@@ -1137,7 +1158,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     if (foundOven == null)
                     {
                         Message("There are no free Ovens.");
-                        return;
+                        return false;
                     }
 
                     SetWorkFocus(WorkerFocus.FoodGatherer);
@@ -1145,6 +1166,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     assignedOven = foundOven;
                     foundOven.assignedWorker = this;
                 }
+                return true;
             });
 
             return true;
@@ -1152,16 +1174,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         private bool ForceWorkInFarmOven(Oven preferredOven)
         {
-            UnpauseActivities();
-            if (preferredOven != null && assignedOven == preferredOven)
-            {
-                // uz tu pracuje
-                return true;
-            }
-
             Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
             {
                 UnpauseActivities();
+                if (preferredOven != null && assignedOven == preferredOven)
+                {
+                    // uz tu pracuje
+                    return true;
+                }
 
                 if (assignedOven != null)
                 {
@@ -1177,7 +1197,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     if (foundOven == null)
                     {
                         Message("There are no free Ovens.");
-                        return;
+                        return false;
                     }
                 }
 
@@ -1185,6 +1205,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                 assignedOven = foundOven;
                 foundOven.assignedWorker = this;
+
+                return true;
             });
 
             return true;
@@ -1192,23 +1214,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         private bool ForceWorkInWorkshopBench(WorkshopBench preferedWorkshopBench)
         {
-            UnpauseActivities();
-            if (preferedWorkshopBench != null && workshopBench == preferedWorkshopBench)
-            {
-                // uz tu pracuje
-                return true;
-            }
-
             Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
             {
                 UnpauseActivities();
+                if (preferedWorkshopBench != null && workshopBench == preferedWorkshopBench)
+                {
+                    // uz tu pracuje
+                    return true;
+                }
 
                 if (workshopBench != null)
                 {
                     workshopBench.assignedWorker = null;
                     workshopBench = null;
                 }
-            
+
                 var freeBench = Gamesystem.Instance.ActivityOrchestrator.workshopOrchestrator.GetWorkshopBenchToWorkAt(preferedWorkshopBench);
                 if (freeBench != null)
                 {
@@ -1231,9 +1251,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     else
                     {
                         Message("There are no free Workshop benches.");
-                        return;
+                        return false;
                     }
                 }
+
+                return true;
             });
 
             return true;
