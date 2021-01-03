@@ -71,13 +71,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
         class WorkerManualOrder
         {
             public Worker worker;
-            public Action order;
+            public Func<bool> order;
         }
 
         private Dictionary<Worker, WorkerManualOrder> manualOrder = new Dictionary<Worker, WorkerManualOrder>();
 
-        public void AddWorkerManualOrder(Worker worker, Action order)
+        public void AddWorkerManualOrder(Worker worker, Func<bool> order)
         {
+            // replace previous order if there is one
             if (manualOrder.ContainsKey(worker))
             {
                 manualOrder.Remove(worker);
@@ -101,19 +102,20 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                 if (manualOrder.ContainsKey(worker))
                 {
                     var order = manualOrder[worker];
+                    manualOrder.Remove(worker);
 
                     try
                     {
-                        order.order();
+                        if (order.order())
+                        {
+                            continue;
+                        }
                     }
                     catch (Exception e)
                     {
                         // TODO worker might be dead, null reference?
                         Debug.LogError(e.Message);
                     }
-
-                    manualOrder.Remove(worker);
-                    continue;
                 }
 
                 if (worker.HasWorkActivity()) continue; // worker already has an in progress work activity
