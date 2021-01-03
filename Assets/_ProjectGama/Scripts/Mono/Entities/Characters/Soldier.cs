@@ -599,7 +599,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 case SoldierWeapon.Sword:
                     return "Knight";
                 case SoldierWeapon.MageHero:
-                    return "Hero";
+                    return "Hero - Mage";
                 default:
                     return "Soldier";
             }
