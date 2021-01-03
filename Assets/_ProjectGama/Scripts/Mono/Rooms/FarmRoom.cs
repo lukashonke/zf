@@ -22,6 +22,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             return Gamesystem.Instance.grassTile;
         }
 
+        public override void OnFoundStructuresInRoom(List<Structure> structures)
+        {
+            base.OnFoundStructuresInRoom(structures);
+
+            ovens = structures.OfType<Oven>().ToList();
+        }
+
         public override bool CheckAndUpdateRequirementsNotifications(bool inBuildingWizard)
         {
             var baseCheck = base.CheckAndUpdateRequirementsNotifications(inBuildingWizard);

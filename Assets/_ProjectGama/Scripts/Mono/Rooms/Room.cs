@@ -254,8 +254,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             {
                 nextFindConstructionEntitiesInRoom = Time.time + findConstructionEntitiesInRoomRecalcInterval;
                 this.constructionEntities = FindConstructionEntitiesInRoom();
-
-                OnFoundStructuresInRoom(structures);
             }
 
             return this.constructionEntities;
@@ -267,8 +265,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             {
                 nextFindConstructionStructuresInRoom = Time.time + findConstructionStructuresInRoomRecalcInterval;
                 this.constructionStructures = FindConstructionStructuresInRoom();
-
-                OnFoundStructuresInRoom(structures);
             }
 
             return this.constructionStructures;

@@ -977,13 +977,14 @@ MonoBehaviour:
   workshopBenchId: 0
   carryingInfoTemplate: {fileID: 3938628922495055817}
   mainDrawNearTarget: {fileID: 0}
-  drawNearDistance: 4.5
-  drawNearDistance2: 5
+  drawNearDistance: 4
+  drawNearDistance2: 4.5
   drawNearForce: 250
   isDrawingNear: 0
   pickupDistance: 0.5
   drawNearRaycastCount: 46
   drawMearAnglePerCast: 1
+  currentOperatingTrap: {fileID: 0}
 --- !u!114 &-2783398491626598872
 MonoBehaviour:
   m_ObjectHideFlags: 0
