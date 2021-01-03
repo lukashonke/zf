@@ -464,7 +464,7 @@ MonoBehaviour:
   movementPathVisualiser: {fileID: 0}
   muzzle: {fileID: 3712731638593126599}
   shootEffect: {fileID: 3712731638608501159}
-  projectile: {fileID: 1088801249395644, guid: 99a68dc385c2b87478fc5267dee6a47b, type: 3}
+  projectile: {fileID: 1979048356021752, guid: 7d01148e60a80ec4099274b5980d9b44, type: 3}
   weapon: {fileID: 0}
   shotSound: '[None]'
   reloadSound: '[None]'
