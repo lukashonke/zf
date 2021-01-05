@@ -733,7 +733,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public override bool CanChangeAttackTarget()
         {
-            return !fixedAttackTargetByPlayer;
+            if (fixedAttackTargetByPlayer)
+            {
+                if (attackTarget != null && attackTarget.isAlive)
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
 
         public override bool HasOrdersToVisualize()

@@ -20,7 +20,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         private Structure nearestTouchingStructure;
 
         private float touchingTime = 0;
-        private float touchingToAttackTimeThreshold = 5f;
+        private float touchingToAttackTimeThreshold = 10f;
+
+        private const float lastDamageTimeMinAgeToRandomAttack = 10f;
+
+        private const int aggroGenerated = 20;
 
         public DestroyNearbyTouchingStructures(float updateInterval) : base(updateInterval)
         {
@@ -75,7 +79,6 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                     nearestTouchingStructure = nearestStructure;
                     touchingTime = 0;
                 }
-
             }
 
             if (nearestTouchingStructure != null)
@@ -83,14 +86,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                 Debug.DrawLine(zombie.GetPosition(), nearestTouchingStructure.GetPosition(), Color.blue, 0.5f);
                 touchingTime += updateInterval;
 
-                if (touchingTime >= touchingToAttackTimeThreshold)
+                if (touchingTime >= touchingToAttackTimeThreshold && (Time.time - zombie.lastDamagedTime) > lastDamageTimeMinAgeToRandomAttack)
                 {
                     var nearest = GetNearestTouchingStructure(zombie);
 
                     // check one more time if still touching the same structure
                     if (nearest == nearestTouchingStructure)
                     {
-                        zombie.AddAggression(nearestTouchingStructure, 500, 500, 500);
+                        zombie.AddAggression(nearestTouchingStructure, aggroGenerated, aggroGenerated, aggroGenerated);
                         touchingTime = 0;
                         nearestTouchingStructure = null;
                     }

@@ -1140,6 +1140,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                     var damage = collidedWith.GetCollisionDamage(velocity);
 
+                    Debug.Log("collision damage " + damage);
+
                     if (damage > 0)
                     {
                         ReceiveDamage(damage, collidedWith, false, hitPosition);

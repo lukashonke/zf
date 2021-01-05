@@ -343,6 +343,7 @@ MonoBehaviour:
   attackTargetId: 0
   attackTargetDistance: 0
   lastHeardSoundIntensity: 0
+  canSeeThroughDoor: 0
   hearSoundMinIntensity: 50
   followingNoise: 0
   wandering: 0
@@ -363,8 +364,10 @@ MonoBehaviour:
   meleeDamage: 1
   meleeDamageRandomAdd: 1
   meleeAttackDuration: 0.5
+  meleeAttackFixedRotationDuration: 1
   meleeAttackHitDuration: 0.4
   attackingDisabled: 0
+  attackSpeedBoost: 1
   projectileDamageReduction: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
@@ -382,7 +385,7 @@ MonoBehaviour:
   collisionDamageInterval: 1
   enableAnimator: 1
   meleeAttackSchedulesEnd: 0
-  attractedMonsters: 040000003d0000003e0000003c000000
+  attractedMonsters: 040000003d0000003e0000003c00000041000000
   baitSendInterval: 5
   baitSendIntervalRandom: 1
   aggroGenerated: 10

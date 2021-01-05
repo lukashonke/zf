@@ -342,6 +342,7 @@ MonoBehaviour:
   attackTargetId: 0
   attackTargetDistance: 0
   lastHeardSoundIntensity: 0
+  canSeeThroughDoor: 0
   hearSoundMinIntensity: 50
   followingNoise: 0
   wandering: 0
@@ -362,8 +363,10 @@ MonoBehaviour:
   meleeDamage: 10
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
+  meleeAttackFixedRotationDuration: 1
   meleeAttackHitDuration: 0.4
   attackingDisabled: 0
+  attackSpeedBoost: 1
   projectileDamageReduction: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
@@ -400,6 +403,9 @@ MonoBehaviour:
       targetToAttack: {fileID: 0}
       attackOnlyTarget: 0
     behaviourSteps: []
+  maxWanderDistance: 5
+  slowlyWanderCloserToPlayer: 1
+  wanderCloserToPlayerDistancePerSecond: 0.016
   attackWaveGroupBehaviourIndex: 0
   rampageAttackTargets: []
   rampageAttackTargetsSave: 
@@ -423,6 +429,8 @@ MonoBehaviour:
   zombieClass: 0
   zombieSubClass: 6
   damagedByUnknownTarget: 0
+  lastDamagedbyUnknownTargetTime: 0
+  lastDamagedTime: 0
   isClimbingWall: 0
   isOnWall: 0
   canClimbDown: 0
@@ -586,7 +594,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   team: 0
-  minFogStrength: 1
+  minFogStrength: 0.5
   onFogEnter:
     m_PersistentCalls:
       m_Calls:

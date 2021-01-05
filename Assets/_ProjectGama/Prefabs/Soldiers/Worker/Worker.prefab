@@ -984,6 +984,7 @@ MonoBehaviour:
   pickupDistance: 0.5
   drawNearRaycastCount: 46
   drawMearAnglePerCast: 1
+  currentOperatingTrap: {fileID: 0}
 --- !u!114 &-2783398491626598872
 MonoBehaviour:
   m_ObjectHideFlags: 0

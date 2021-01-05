@@ -546,7 +546,7 @@ MonoBehaviour:
   enableAnimator: 0
   meleeAttackSchedulesEnd: 1
   onZombieRandomSound: 
-  meleeAttackInterval: 1
+  meleeAttackInterval: 1.5
   aiUpdateInterval: 0.5
   visibilityRange: 5
   aggressionReduceInterval: 3
@@ -590,6 +590,8 @@ MonoBehaviour:
   zombieClass: 0
   zombieSubClass: 0
   damagedByUnknownTarget: 0
+  lastDamagedbyUnknownTargetTime: 0
+  lastDamagedTime: 0
   isClimbingWall: 0
   isOnWall: 0
   canClimbDown: 0

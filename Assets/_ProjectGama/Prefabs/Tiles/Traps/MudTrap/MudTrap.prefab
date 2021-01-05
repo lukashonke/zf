@@ -198,5 +198,5 @@ MonoBehaviour:
   builtByWorker: 1
   buildDuration: 3
   tile: {fileID: 0}
-  slowDownMul: 0.3
+  slowDownMul: 0.25
   affectedList: []

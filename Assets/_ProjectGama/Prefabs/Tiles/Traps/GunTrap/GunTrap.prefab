@@ -426,7 +426,7 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
-  builtByWorker: 0
+  builtByWorker: 1
   buildDuration: 4
   receiveDamageEffect: {fileID: 0}
   onDieEffect: {fileID: 0}
@@ -514,10 +514,10 @@ MonoBehaviour:
   maxAmmo: 1
   ammo: 0
   projectilesShot: 1
-  projectileDamage: 30
+  projectileDamage: 60
   projectileCriticalRate: 300
-  projectilePierceChance: 0
-  projectilePierceMaxCount: 1
+  projectilePierceChance: 750
+  projectilePierceMaxCount: 2
   projectilePierceChanceDecreaseWhenPenetrated: 0
   maxAngleToAutoFire: 3
   nextFireTime: 0

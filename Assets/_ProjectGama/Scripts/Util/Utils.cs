@@ -849,6 +849,12 @@ namespace Assets._ProjectGama.Scripts.Util
                 }
             }
 
+            newPlaceholder.gameObject.layer = 22;
+            foreach (Transform child in newPlaceholder.transform)
+            {
+                child.gameObject.layer = 22;
+            }
+
             return newPlaceholder;
         }
 

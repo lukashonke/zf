@@ -567,6 +567,7 @@ MonoBehaviour:
   magazineCapacity: 1
   magazineAmmo: 1
   ammoType: 4
+  usesAmmo: 1
   isReloading: 0
   shootDamage: 60
   maxShootDistance: 7

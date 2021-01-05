@@ -24,5 +24,7 @@ namespace Assets._ProjectGama.Scripts.Common
 
         public const int buildDiagonalPenalty = 2;
         public const int buildDistance2Penalty = 4;
+
+        public const float collisionDamageMultiplier = 2f;
     }
 }

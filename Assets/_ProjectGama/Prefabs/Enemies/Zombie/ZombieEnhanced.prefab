@@ -431,6 +431,8 @@ MonoBehaviour:
   zombieClass: 0
   zombieSubClass: 6
   damagedByUnknownTarget: 0
+  lastDamagedbyUnknownTargetTime: 0
+  lastDamagedTime: 0
   isClimbingWall: 0
   isOnWall: 0
   canClimbDown: 0
@@ -594,7 +596,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   team: 0
-  minFogStrength: 1
+  minFogStrength: 0.5
   onFogEnter:
     m_PersistentCalls:
       m_Calls:

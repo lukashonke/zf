@@ -127,10 +127,10 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0.14441633}
+  m_Offset: {x: 0, y: 0.010954946}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -141,7 +141,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1, y: 0.28883266}
+  m_Size: {x: 0.94779116, y: 0.30303437}
   m_EdgeRadius: 0
 --- !u!114 &6453434535354300095
 MonoBehaviour:
@@ -234,7 +234,7 @@ MonoBehaviour:
   spikedSound: 
   dealDamageSound: 
   onVelocityDamageSound: 
-  minDamageDealt: 1
+  minDamageDealt: 10
   damageDealInterval: 2
   holdEnemyInterval: 2
   baseChanceToHoldEnemy: 5
@@ -245,7 +245,7 @@ MonoBehaviour:
   holdChanceDecreasePerEnemyFastVelocity: 16
   holdChanceMaxVelocityToBoostChance: 7
   minVelocityToBeSpiked: 2
-  velocityToDamageMultiplier: 2
+  velocityToDamageMultiplier: 3
 --- !u!68 &7881332326978694369
 EdgeCollider2D:
   m_ObjectHideFlags: 0
@@ -262,8 +262,8 @@ EdgeCollider2D:
   m_Offset: {x: 0, y: -0.15}
   m_EdgeRadius: 0
   m_Points:
-  - {x: -0.5, y: 0.22738095}
-  - {x: 0.5, y: 0.22738095}
+  - {x: -0.49374008, y: 0.059928134}
+  - {x: 0.49843407, y: 0.055233195}
   m_AdjacentStartPoint: {x: 0, y: 0}
   m_AdjacentEndPoint: {x: 0, y: 0}
   m_UseAdjacentStartPoint: 0

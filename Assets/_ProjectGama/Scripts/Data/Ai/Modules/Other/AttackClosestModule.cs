@@ -46,6 +46,17 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
         public override void OnUpdate(Character character)
         {
+            if (character.attackTarget != null && !character.attackTarget.isAlive)
+            {
+                character.SetAttackTarget(null, true);
+
+                if (rotateToAttackTarget)
+                {
+                    character.SetMovementAutorotation(true);
+                    character.SetRotationTarget(null);
+                }
+            }
+
             if (character.AggressionPoints.Count == 0)
             {
                 return;

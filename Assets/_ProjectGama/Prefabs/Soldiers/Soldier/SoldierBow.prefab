@@ -522,7 +522,7 @@ MonoBehaviour:
   interractionDistance: 0.5
   isAllowingRetreat: 0
   meleeAttackInterval: 5
-  dailyWage: 150
+  dailyWage: 100
   foodConsumed: 1
   activityUpdateInterval: 0.5
   isPausingActivities: 0
@@ -568,6 +568,7 @@ MonoBehaviour:
   magazineCapacity: 1
   magazineAmmo: 1
   ammoType: 3
+  usesAmmo: 1
   isReloading: 0
   shootDamage: 30
   maxShootDistance: 7

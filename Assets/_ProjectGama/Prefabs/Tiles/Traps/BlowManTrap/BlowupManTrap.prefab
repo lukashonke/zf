@@ -392,6 +392,7 @@ MonoBehaviour:
   isReloading: 0
   canBeActivatedByFriendly: 1
   triggerThickness: 0.5
+  operatedBy: {fileID: 0}
   aggroGenerated: 10
   baitSendInterval: 5
   baitSendIntervalRandom: 1
@@ -399,10 +400,8 @@ MonoBehaviour:
   generateHate: 1
   timeToKaboom: 10
   kabooomRange: 2
-  kaboomDamage: 100
+  kaboomDamage: 200
   lowestHealtToKaboom: 50
-  cameraShake: {fileID: 2194852805418833656, guid: 3a5a61e7d8b67de46b6799dfecfcec61,
-    type: 3}
 --- !u!1001 &3204946779246325305
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -118,6 +118,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [FoldoutGroup("Combat")][Tooltip("If true, this zombie was recently damaged but the zombie has no attack target.")]
         public bool damagedByUnknownTarget = false;
+
+        public float lastDamagedbyUnknownTargetTime;
+
+        public float lastDamagedTime;
+
         [FoldoutGroup("Combat")][Tooltip("Position of the attacker who damaged this zombie while it had no attack target.")]
         public Vector3? damagedByUnknownTargetPos = null;
 
@@ -766,8 +771,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (attackTarget == null)
             {
                 damagedByUnknownTarget = true;
+                lastDamagedbyUnknownTargetTime = Time.time;
                 damagedByUnknownTargetPos = dealer?.GetPosition();
             }
+
+            lastDamagedTime = Time.time;
 
             if (isCritical)
             {
