@@ -620,7 +620,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.FixedUpdate();
 
-            if (this.focus == WorkerFocus.ReloadTraps && Time.time > nextDrawNearCalculationTime)
+            if (this.focus == WorkerFocus.TransportAndBuild && Time.time > nextDrawNearCalculationTime)
             {
                 nextDrawNearCalculationTime = Time.time + drawNearCalculationInterval;
 
