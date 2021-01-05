@@ -68,6 +68,29 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             }
         }
 
+        class WorkerManualOrder
+        {
+            public Worker worker;
+            public Func<bool> order;
+        }
+
+        private Dictionary<Worker, WorkerManualOrder> manualOrder = new Dictionary<Worker, WorkerManualOrder>();
+
+        public void AddWorkerManualOrder(Worker worker, Func<bool> order)
+        {
+            // replace previous order if there is one
+            if (manualOrder.ContainsKey(worker))
+            {
+                manualOrder.Remove(worker);
+            }
+
+            manualOrder.Add(worker, new WorkerManualOrder()
+            {
+                worker = worker,
+                order = order
+            });
+        }
+
         private void RunWorkers()
         {
             var workers = GameobjectHolder.Instance.workers;
@@ -75,6 +98,26 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             foreach (Worker worker in workers)
             {
                 if (queuedJobsForEntities.Contains(worker)) continue; // already queued a job for this worker
+
+                if (manualOrder.ContainsKey(worker))
+                {
+                    var order = manualOrder[worker];
+                    manualOrder.Remove(worker);
+
+                    try
+                    {
+                        if (order.order())
+                        {
+                            continue;
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        // TODO worker might be dead, null reference?
+                        Debug.LogError(e.Message);
+                    }
+                }
+
                 if (worker.HasWorkActivity()) continue; // worker already has an in progress work activity
                 if (worker.orchestratorData.nextOrchestrationTime > Time.time) continue; // cant orchestrate work for the worker yet
 

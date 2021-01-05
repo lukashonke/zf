@@ -977,8 +977,8 @@ MonoBehaviour:
   workshopBenchId: 0
   carryingInfoTemplate: {fileID: 3938628922495055817}
   mainDrawNearTarget: {fileID: 0}
-  drawNearDistance: 4.5
-  drawNearDistance2: 5
+  drawNearDistance: 4
+  drawNearDistance2: 4.5
   drawNearForce: 250
   isDrawingNear: 0
   pickupDistance: 0.5

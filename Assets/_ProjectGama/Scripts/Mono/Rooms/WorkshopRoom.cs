@@ -17,6 +17,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             return RoomType.Workshop;
         }
 
+        public override void OnFoundStructuresInRoom(List<Structure> structures)
+        {
+            base.OnFoundStructuresInRoom(structures);
+
+            workshopBenches = structures.OfType<WorkshopBench>().ToList();
+        }
+
         public override bool CheckAndUpdateRequirementsNotifications(bool inBuildingWizard)
         {
             var baseCheck = base.CheckAndUpdateRequirementsNotifications(inBuildingWizard);
