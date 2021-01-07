@@ -26,7 +26,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
         private bool startHasRun = false;
         private bool waitingForPathCalculation = false;
         private bool reachedEndOfPath;
-        private PathInterpolator interpolator = new PathInterpolator();
+        public PathInterpolator interpolator = new PathInterpolator();
 
         private Vector3 prevPosition1;
         private Vector3 prevPosition2;

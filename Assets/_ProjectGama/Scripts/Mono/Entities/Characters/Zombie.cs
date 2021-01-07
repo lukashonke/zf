@@ -239,6 +239,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Ai.Modules.Add(new RandomRageMovementWhenDamagedModule(aiUpdateInterval));
 
             Ai.Modules.Add(new DestroyNearbyTouchingStructures(aiUpdateInterval));
+
+            Ai.Modules.Add(new DestroyStructuresOnPath(1f));
         }
 
         public override void FixedUpdate()
@@ -317,15 +319,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override void OnDie(Entity killer)
         {
             base.OnDie(killer);
-
-            this.gameObject.layer = 20; // dead body layer
-
-            foreach (Collider2D child in GetComponentsInChildren<Collider2D>())
-            {
-                // set layer of all child objects w colliders so these dont block over walls and other stuff
-                child.gameObject.layer = 20;
-                child.isTrigger = true;
-            }
         }
 
         public override void SetWandering(bool val)

@@ -543,6 +543,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             if (!entity.isAlive) return false;
 
+            if (this.trapTrigger.trapTriggerCollider == null) return false;
+
             bool isInside = false;
 
             if (this.trapTrigger.trapTriggerCollider.OverlapPoint(entity.GetPosition()))

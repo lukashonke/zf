@@ -76,7 +76,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
                 foreach (Vector3Int tilePos in tilesPositions)
                 {
-                    Debug.DrawLine(GetPosition(), tilePos, Color.yellow, 60f);
+                    //Debug.DrawLine(GetPosition(), tilePos, Color.yellow, 60f);
                     gridInformation.SetPositionProperty(tilePos, "Structure", (Object) this.gameObject);
 
                     if (!AllowRoomOnTiles())

@@ -11,7 +11,7 @@ using Random = UnityEngine.Random;
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
 {
     [JsonObject(MemberSerialization.OptIn)]
-    public class Tree : NaturalObject
+    public class Tree : HarvestableObject
     {
         protected SpriteRenderer sr;
 
@@ -27,10 +27,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         public Sprite[] sprites;
 
         [JsonProperty] public int spriteIndex = 0;
-
         [JsonProperty] public float sizeVariationMax = 0.1f;
-
-        [JsonProperty] public int droppedWood = 5;
 
         public override void OnEnable()
         {
@@ -55,33 +52,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
             triggerCollider = GetComponents<CircleCollider2D>().OrderBy(c => c.radius).First(t => t.isTrigger);
         }
 
-        public override void OnDie(Entity killer)
-        {
-            base.OnDie(killer);
-
-            Destroy(this.gameObject);
-        }
-
-        public override List<Entity> DropOnKill()
-        {
-            List<Entity> res = new List<Entity>();
-            for (int i = 0; i < droppedWood; i++)
-            {
-                res.Add(Instantiate(Gamesystem.Instance.woodResource, this.GetPosition(), Quaternion.identity)
-                    ?.gameObject?.GetEntity());
-            }
-
-            return res;
-        }
-
         public override HarvestType GetHarvestType()
         {
-            return HarvestType.Destroy;
-        }
-
-        public override bool CanBeHarvested()
-        {
-            return true;
+            return HarvestType.HitToGainResource;
         }
     }
 }

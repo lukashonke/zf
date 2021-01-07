@@ -4,10 +4,12 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
@@ -271,14 +273,14 @@ namespace Assets._ProjectGama.Scripts.Util
 
             var hit = Physics2D.CircleCast(charPos, .5f, targetPos - charPos, distance, mask);
 
-            if (hit)
+            /*if (hit)
             {
                 Debug.DrawLine(charPos, targetPos, Color.red, .5f);
             }
             else
             {
                 Debug.DrawLine(charPos, targetPos, Color.green, .5f);
-            }
+            }*/
             return !hit;
         }
 
@@ -1113,7 +1115,7 @@ namespace Assets._ProjectGama.Scripts.Util
             }
 
             var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, triggerPosition);
-            if (structure != null)
+            if (structure != null && !Utils.CanBeTriggerOn(structure))
             {
                 return false;
             }
@@ -1135,6 +1137,21 @@ namespace Assets._ProjectGama.Scripts.Util
             }
 
             return true;
+        }
+
+        public static bool CanBeAttackedByZombie(Structure s)
+        {
+            return s is Wall || s is Door;
+        }
+
+        public static bool CanBeTriggerOn(GameObject s)
+        {
+            var structure = s.GetStructure();
+            if(s == null) return true;
+
+            if (structure is StationaryTrap) return true;
+
+            return false;
         }
     }
 }

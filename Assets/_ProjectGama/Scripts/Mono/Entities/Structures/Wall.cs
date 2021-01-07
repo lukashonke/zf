@@ -10,6 +10,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     {
         public bool canSurroundRooms = true;
 
+        public int pathfindingTag = 2;
+
         public override bool CanWalkOnThisEntity()
         {
             return false;
@@ -22,7 +24,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             if (!destroying)
             {
                 update.modifyTag = true;
-                update.setTag = 2;
+                update.setTag = pathfindingTag;
             }
             else
             {

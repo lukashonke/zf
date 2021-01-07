@@ -25,6 +25,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             bool hasBed = structures.Any(s => s.prefabId == PrefabIds.Bed);
             bool hasSoldierSpawner = structures.Any(s => s.prefabId == PrefabIds.SoldierSpawner);
 
+            hasBed = true; // TODO remove beds from barracks
+
             if (!hasBed || !hasSoldierSpawner)
             {
                 string message = null;

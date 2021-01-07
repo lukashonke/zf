@@ -44,7 +44,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
             foreach (Collider2D collider in nearby)
             {
                 var structure = collider.gameObject.GetStructure();
-                if (structure != null && !structure.IsFriendly(zombie) && zombie.attackTarget != structure)
+                if (structure != null && !structure.IsFriendly(zombie) && zombie.attackTarget != structure && Utils.CanBeAttackedByZombie(structure))
                 {
                     var dist = Utils.Dist2(structure.GetPosition(), zombie.GetPosition());
 

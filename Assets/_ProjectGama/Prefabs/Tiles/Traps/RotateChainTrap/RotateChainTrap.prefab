@@ -15,7 +15,8 @@ GameObject:
   - component: {fileID: 3037073684266712055}
   - component: {fileID: 2025508267279614002}
   - component: {fileID: 5012759372185273294}
-  m_Layer: 8
+  - component: {fileID: -5441457599052487426}
+  m_Layer: 18
   m_Name: RotateChainTrap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +102,7 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: -0.0025744438, y: -0.003544569}
@@ -424,12 +425,43 @@ MonoBehaviour:
   operatedBy: {fileID: 0}
   reloadStartSound: 
   reloadEndSound: 
-  damage: 10
+  damage: 15
   motorSpeed: 1000
   motorSpeedLimit: 10000
   rotateDuration: 15
-  damageDealInterval: 2
+  damageDealInterval: 0.1
   fired: 0
+--- !u!114 &-5441457599052487426
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6482010053053118006}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b130f358dcb26548b2ff0923d496dc6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  team: 0
+  brightness: 1
+  shapeType: 1
+  absoluteOffset: 0
+  offset: {x: 0, y: 3}
+  boxSize: {x: 5, y: 5}
+  circleRadius: 3
+  innerRadius: 1
+  angle: 180
+  texture: {fileID: 0}
+  rotateToForward: 1
+  lineOfSightMask:
+    serializedVersion: 2
+    m_Bits: 768
+  lineOfSightRaycastCount: 100
+  lineOfSightPenetration: 1
+  multithreading: 1
+  cellBased: 0
+  snapToPixelCenter: 0
 --- !u!1001 &2444462124861812700
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -460,7 +492,7 @@ PrefabInstance:
     - target: {fileID: 627925088120480720, guid: c0819fe8bcd0d04479cea4e404f202a7,
         type: 3}
       propertyPath: m_ConnectedAnchor.y
-      value: 0.0014879369
+      value: 0.0014872226
       objectReference: {fileID: 0}
     - target: {fileID: 1199378627644523794, guid: c0819fe8bcd0d04479cea4e404f202a7,
         type: 3}
@@ -470,7 +502,7 @@ PrefabInstance:
     - target: {fileID: 1199378627644523794, guid: c0819fe8bcd0d04479cea4e404f202a7,
         type: 3}
       propertyPath: m_ConnectedAnchor.y
-      value: 0.005976357
+      value: 0.0059788576
       objectReference: {fileID: 0}
     - target: {fileID: 1370078660206763617, guid: c0819fe8bcd0d04479cea4e404f202a7,
         type: 3}
@@ -480,7 +512,7 @@ PrefabInstance:
     - target: {fileID: 1370078660206763617, guid: c0819fe8bcd0d04479cea4e404f202a7,
         type: 3}
       propertyPath: m_ConnectedAnchor.y
-      value: -0.0078060874
+      value: -0.007805373
       objectReference: {fileID: 0}
     - target: {fileID: 1778343497873895661, guid: c0819fe8bcd0d04479cea4e404f202a7,
         type: 3}
@@ -585,7 +617,7 @@ PrefabInstance:
     - target: {fileID: 7324443137598413370, guid: c0819fe8bcd0d04479cea4e404f202a7,
         type: 3}
       propertyPath: m_ConnectedAnchor.y
-      value: 0.004778339
+      value: 0.004776196
       objectReference: {fileID: 0}
     - target: {fileID: 7757630191067148084, guid: c0819fe8bcd0d04479cea4e404f202a7,
         type: 3}

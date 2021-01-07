@@ -26,8 +26,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                     {
                         return (path.GetTagPenalty((int)node.Tag) 
                             + node.Penalty 
-                            + ((uint)((GridNode) node).claimedCount * PathfindingConstants.PenaltyPerClaimedNode) 
-                            - PathfindingConstants.PenaltyReducePerClaimed
+                            /*+ ((uint)((GridNode) node).claimedCount * PathfindingConstants.PenaltyPerClaimedNode) 
+                            - PathfindingConstants.PenaltyReducePerClaimed*/
                             + GetDeadBodyPenalty(((GridNode) node).corpseCount)
                             );
                     }

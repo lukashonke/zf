@@ -28,6 +28,23 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Button("Initialize building settings from code")][GUIColor(0, 1, 0)]
         public void InitDefault()
         {
+            var woodenBarricade = new BuildMenuItem
+            {
+                id = PrefabIds.WoodenBarricade,
+                label = "Wooden Barricade",
+                priceItems = new ItemCost[] { new ItemCost(GameResource.Wood, 5) },
+                sellItems = new ItemCost[] { new ItemCost(GameResource.Wood, 3) },
+                action = BuildAction.Buy,
+                tool = BuildTool.Line,
+                entity = new TiledBuildEntity
+                {
+                    prefab = Gamesystem.Instance.woodenBarricade,
+                    snapToTileCenter = true
+                },
+                description = "Basic wall to guard against zombies. Low strength.",
+                additionalDescription = new List<string>() { "can be breached by zombies" },
+                buildOnGround = true
+            };
             var woodenFence = new BuildMenuItem
             {
                 id = PrefabIds.ThinWall,
@@ -86,7 +103,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
             {
                 new BuildMenuCategory { label = "Structures", items = new List<BuildMenuItem>()
                 {
-                    woodenFence, woodenWall, stoneWall,
+                    woodenBarricade, woodenFence, woodenWall, stoneWall,
                     /*new BuildMenuItem
                     {
                         id = PrefabIds.WoodenWall,

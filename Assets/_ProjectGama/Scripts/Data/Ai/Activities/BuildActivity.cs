@@ -248,21 +248,30 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 {
                     character.DebugState("BA", "path not possible", 1f, DebugConstants.warning);
 
-                    //TODO najdi nejblizsi tile ze kteryho to postav
                     Debug.LogWarning("pathNotAccessible");
-                    nextBuildTarget.markedToBeConstructedBy = null;
-                    queue.Remove(nextBuildTarget);
+
+                    if (nextBuildTarget != null)
+                    {
+                        nextBuildTarget.markedToBeConstructedBy = null;
+                        queue.Remove(nextBuildTarget);
+                    }
+
+                    //TODO najdi nejblizsi tile ze kteryho to postav
+                    
                     nextBuildTarget = null;
                 }, false, true);
 
                 if (!pathSet)
                 {
                     character.DebugState("BA", "path not set", 1f, DebugConstants.warning);
-
-                    //TODO najdi nejblizsi tile ze kteryho to postav
                     Debug.LogWarning("pathNotAccessible");
-                    nextBuildTarget.markedToBeConstructedBy = null;
-                    queue.Remove(nextBuildTarget);
+
+                    if (nextBuildTarget != null)
+                    {
+                        //TODO najdi nejblizsi tile ze kteryho to postav
+                        nextBuildTarget.markedToBeConstructedBy = null;
+                        queue.Remove(nextBuildTarget);
+                    }
                     nextBuildTarget = null;
                     return 0;
                 }

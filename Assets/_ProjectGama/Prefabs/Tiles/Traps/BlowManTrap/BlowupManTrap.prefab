@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8697645302084538026}
   - component: {fileID: 3492944966504918980}
   - component: {fileID: 5933404690559885983}
+  - component: {fileID: 8986987417114124777}
   m_Layer: 0
   m_Name: BlowupManTrap
   m_TagString: Untagged
@@ -402,6 +403,37 @@ MonoBehaviour:
   kabooomRange: 2
   kaboomDamage: 200
   lowestHealtToKaboom: 50
+--- !u!114 &8986987417114124777
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7101245214731153500}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b130f358dcb26548b2ff0923d496dc6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  team: 0
+  brightness: 1
+  shapeType: 0
+  absoluteOffset: 0
+  offset: {x: 0, y: 3}
+  boxSize: {x: 5, y: 5}
+  circleRadius: 3
+  innerRadius: 1
+  angle: 180
+  texture: {fileID: 0}
+  rotateToForward: 1
+  lineOfSightMask:
+    serializedVersion: 2
+    m_Bits: 768
+  lineOfSightRaycastCount: 100
+  lineOfSightPenetration: 1
+  multithreading: 1
+  cellBased: 0
+  snapToPixelCenter: 0
 --- !u!1001 &3204946779246325305
 PrefabInstance:
   m_ObjectHideFlags: 0

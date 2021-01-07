@@ -470,6 +470,7 @@ MonoBehaviour:
   magazineCapacity: 50
   magazineAmmo: 50
   ammoType: 4
+  usesAmmo: 1
   isReloading: 0
   shootDamage: 25
   maxShootDistance: 10
@@ -637,7 +638,7 @@ MonoBehaviour:
       serializedVersion: 2
       m_Bits: 4294967295
     useGraphRaycasting: 0
-  traversableTags: -5
+  traversableTags: -69
   tagPenalties: 00000000000000000000000040420f0088130000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1
@@ -783,7 +784,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 768
   lineOfSightRaycastCount: 100
-  lineOfSightPenetration: 0
+  lineOfSightPenetration: 1
   multithreading: 1
   cellBased: 0
   snapToPixelCenter: 0

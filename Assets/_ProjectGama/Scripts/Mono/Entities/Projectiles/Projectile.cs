@@ -255,6 +255,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             rb.velocity = new Vector2();
             rb.isKinematic = true;
             triggerCollider.enabled = false;
+            trailRenderer.enabled = false;
 
             if (trailRenderer != null)
             {
@@ -266,6 +267,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         {
             rb.isKinematic = false;
             triggerCollider.enabled = true;
+            trailRenderer.enabled = true;
         }
 
         public void OnCollisionOrTriggerEnter(GameObject colliding, bool isFromTriggerMethod, bool isCollidingViaTriggerCollider, Vector3 collisionPosition)

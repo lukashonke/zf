@@ -96,23 +96,102 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af1299cf87349254c969c3b41476291c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: markedCarriedById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: drawnById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: rotationTarget
+      Entry: 7
+      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: idleRotationTarget
+      Entry: 7
+      Data: System.Nullable`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.IdleRotationTarget,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: corpses
+      Entry: 7
+      Data: 0|System.Collections.Generic.HashSet`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.Character,
+        Assembly-CSharp]], System.Core
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+  parentEntity: {fileID: 0}
+  rb: {fileID: 0}
+  triggerCollider: {fileID: 0}
+  physicsCollider: {fileID: 0}
+  fowEvents: {fileID: 0}
+  healthbar: {fileID: 0}
+  statusbar: {fileID: 0}
+  onBuiltSound: 
+  onDieSound: 
+  onArrowHitSound: 
+  onGunHitSound: 
+  onArrowHitWhenDeadSound: 
+  onGunHitWhenDeadSound: 
   prefabId: 24
-  fowVisible: 0
+  entityId: 0
+  isBuildingPlaceholder: 0
+  isRegistered: 0
   team: 0
+  physicalSize: 1
   hp: 10
   maxHp: 10
-  corpseHp: 50
   isAlive: 0
-  size: 1
-  isPlaceholder: 0
-  isRegistered: 0
+  attackers: []
+  attackersCount: 0
   carriedBy: {fileID: 0}
   carriedById: 0
+  currentlyVisibleDueToFow: 0
+  builtByWorker: 0
+  buildDuration: 4
   tile: {fileID: 0}
-  corpsesCountBeforeUnwalkable: 5
+  corpsesCountBeforeUnwalkable: 10
   minCorpsesToShowUp: 2
   corpsesCount: 0
-  slowDownPerCorpse: 0.05
+  slowDownPerCorpse: 0.025
+  affectedList: []
+  cellPos: {x: 0, y: 0, z: 0}
+  tileCenterPos: {x: 0, y: 0, z: 0}
 --- !u!61 &8745483111674829241
 BoxCollider2D:
   m_ObjectHideFlags: 0

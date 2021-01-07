@@ -250,9 +250,12 @@ MonoBehaviour:
   builtByWorker: 0
   buildDuration: 4
   trailRenderer: {fileID: 0}
+  spawnObjectOnFire: {fileID: 0}
+  spawnObjectOnFireLifetime: 0
   spawnObjectOnHit: {fileID: 4474788649252394028, guid: f74b3947f27a45d42a685e20bd171a33,
     type: 3}
   spawnedObjectLifetime: 1
+  forceAlwaysSpawnObjectOnHit: 0
   projectileType: 4
   owner: {fileID: 0}
   originalTarget: {fileID: 0}
