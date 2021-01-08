@@ -138,6 +138,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     }
                 }
             }
+            else
+            {
+                if (handle.collider.enabled)
+                {
+                    handle.SwitchCollider(false);
+                }
+            }
         }
 
         public override Func<Vector3, Vector3, List<Vector3Int>> GetDefaultTriggerTilesFunc()

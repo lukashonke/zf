@@ -1,0 +1,101 @@
+﻿using System.Collections.Generic;
+using System.Linq;
+using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono.Entities;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Util;
+using Pathfinding;
+using UnityEditor;
+using UnityEngine;
+
+namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
+{
+    /// <summary>
+    /// if touching some enemy Structure constantly (eg. leaning on walls), after some time, start destroying it
+    /// </summary>
+    public class DestroyStructuresOnPath : AiModule
+    {
+        private float nextCheckNearby = 0;
+        private float nextCheckNearbyInterval = 2f;
+
+        private const int aggroGenerated = 15;
+
+        private List<Structure> structures = new List<Structure>();
+
+        public DestroyStructuresOnPath(float updateInterval) : base(updateInterval)
+        {
+        }
+
+        public override void OnStart(Character character)
+        {
+        }
+
+
+        private void GetNearestStructures(Zombie zombie)
+        {
+            structures.Clear();
+            var nearby = Utils.GetObjectsAtPosition(zombie.GetPosition(), 2f);
+
+            foreach (Collider2D collider in nearby)
+            {
+                var structure = collider.gameObject.GetStructure();
+                if (structure != null)
+                {
+                    if (!structure.IsFriendly(zombie) && Utils.CanBeAttackedByZombie(structure))
+                    {
+                        structures.Add(structure);
+                    }
+                }
+            }
+        }
+
+        public override void OnUpdate(Character character)
+        {
+            var zombie = (Zombie) character;
+
+            if (zombie.GetCurrentPath() == null)
+            {
+                return;
+            }
+
+            var zombiePos = zombie.GetPosition();
+
+            //var interpolator = zombie.GetCurrentPathInterpolator();
+
+            //interpolator.MoveToClosestPoint(zombie.GetPosition());
+
+            if (Time.time > nextCheckNearby)
+            {
+                nextCheckNearby = Time.time + nextCheckNearbyInterval;
+
+                GetNearestStructures(zombie);
+            }
+
+            if (structures.Any())
+            {
+                Entity attackTarget = null;
+
+                foreach (Structure structure in structures.OrderBy(s => Utils.Dist2(s.GetPosition(), zombiePos)))
+                {
+                    var nearest = (GridNode) AstarPath.active.GetNearest(structure.GetPosition()).node;
+
+                    Debug.DrawLine(zombiePos, (Vector3) nearest.position, Color.gray, .5f);
+
+                    if (nearest.claimed.ContainsKey(zombie.entityId))
+                    {
+                        attackTarget = structure;
+                        break;
+                    }
+                }
+
+                // check one more time if still touching the same structure
+                if (attackTarget != null)
+                {
+                    Debug.DrawLine(zombie.GetPosition(), attackTarget.GetPosition(), Color.blue, 1f);
+                    zombie.AddAggression(attackTarget, aggroGenerated, aggroGenerated, aggroGenerated);
+                }
+            }
+        }
+    }
+}

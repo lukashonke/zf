@@ -130,7 +130,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
                     basePosition = this.pathInterpolator.position;
 
-                    Debug.DrawLine(prev.Value, basePosition.Value, Color.blue, 1f);
+                    //Debug.DrawLine(prev.Value, basePosition.Value, Color.blue, 1f);
                 }
 
                 nextMoveWanderTime = Time.time + moveWanderInterval;

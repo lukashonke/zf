@@ -14,7 +14,7 @@ using Random = UnityEngine.Random;
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
 {
     [JsonObject(MemberSerialization.OptIn)]
-    public class Rock : NaturalObject
+    public class Rock : NaturalObject // TODO change to harvestable object and remove common properties and methods
     {
         protected SpriteRenderer sr;
 
@@ -26,9 +26,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         [JsonProperty][Tooltip("How much sound is emited when worker hits this tree.")]
         public int harvestSoundEmited = 90;
 
-        public int droppedWhenKilled = 5;
+        public int droppedWhenKilled = 1;
         public int droppedPerHit = 1;
-        public int droppedEveryHpLoss = 50;
+        public int droppedEveryHpLoss = 60;
 
         private int resourcesToDrop;
         private int nextResourceDrop;

@@ -21,6 +21,7 @@ using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using Pathfinding;
 using Pathfinding.RVO;
+using Pathfinding.Util;
 using PathologicalGames;
 using Sirenix.OdinInspector;
 using Sirenix.OdinInspector.Editor;
@@ -502,7 +503,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     nextPathAccessibleCheck = Time.time + pathAccessibleCheckInterval;
 
-                    Debug.DrawLine(GetPosition(), (Vector3)moveTargetNode.position, Color.cyan, .5f);
+                    //Debug.DrawLine(GetPosition(), (Vector3)moveTargetNode.position, Color.cyan, .5f);
 
                     if (!Utils.PathExists(GetPosition(), moveTargetNode) || !Utils.CanStepOn((Vector3) moveTargetNode.position))
                     {
@@ -624,6 +625,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return 1f;
         }
 
+        public Path GetCurrentPath()
+        {
+            return currentPath;
+        }
+
+        public PathInterpolator GetCurrentPathInterpolator()
+        {
+            return zombiePath2.interpolator;
+        }
+
         /// <summary>
         /// sets a specific Pathfinding path to this entity to follow it
         /// </summary>
@@ -692,6 +703,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 pathToFind = () =>
                 {
                     var targetPos = target();
+
+                    if (targetPos == Vector3.zero)
+                    {
+
+                    }
 
                     if (canChangePathSmoothing && !updatePathSmoothing)
                     {
@@ -807,6 +823,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.OnDie(killer);
 
+            this.gameObject.layer = 20; // dead body layer
+
+            foreach (Collider2D child in GetComponentsInChildren<Collider2D>())
+            {
+                // set layer of all child objects w colliders so these dont block over walls and other stuff
+                child.gameObject.layer = 20;
+                //child.isTrigger = true;
+            }
+
             Ai?.OnDie(killer);
 
             if (attackersCount > 0)
@@ -838,8 +863,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 rvoController.enabled = false;
             }
 
-            triggerCollider.isTrigger = true;
-            physicsCollider.isTrigger = true;
+            //triggerCollider.isTrigger = true;
+            //physicsCollider.isTrigger = true;
 
             SetAttackTarget(null);
 
@@ -1145,6 +1170,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     nextCollisionDamageTime = Time.time + collisionDamageInterval;
 
                     var damage = collidedWith.GetCollisionDamage(velocity);
+
+                    Debug.Log("collision damage " + damage);
 
                     if (damage > 0)
                     {

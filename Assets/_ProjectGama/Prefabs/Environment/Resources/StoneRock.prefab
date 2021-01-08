@@ -258,8 +258,8 @@ MonoBehaviour:
   isRegistered: 0
   team: 0
   physicalSize: 1
-  hp: 1800
-  maxHp: 1800
+  hp: 6000
+  maxHp: 6000
   isAlive: 0
   attackers: []
   attackersCount: 0

@@ -1416,7 +1416,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         public virtual int GetCollisionDamage(float velocity)
         {
-            return (int) velocity;
+            return (int) (velocity * Constants.collisionDamageMultiplier);
         }
 
         public virtual string GetVelocityDamageSound()

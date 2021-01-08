@@ -115,8 +115,8 @@ MonoBehaviour:
   isRegistered: 0
   team: 0
   physicalSize: 1
-  hp: 600
-  maxHp: 600
+  hp: 1200
+  maxHp: 1200
   isAlive: 0
   attackers: []
   attackersCount: 0
@@ -126,6 +126,8 @@ MonoBehaviour:
   builtByWorker: 1
   buildDuration: 3
   tile: {fileID: 11400000, guid: e20c6ffb3a2505b4495b8d6d3e34ca02, type: 2}
+  canSurroundRooms: 1
+  pathfindingTag: 2
 --- !u!212 &6713588047526161907
 SpriteRenderer:
   m_ObjectHideFlags: 0

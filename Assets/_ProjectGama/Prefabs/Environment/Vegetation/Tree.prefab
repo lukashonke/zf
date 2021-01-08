@@ -260,8 +260,8 @@ MonoBehaviour:
   isRegistered: 0
   team: 0
   physicalSize: 1
-  hp: 240
-  maxHp: 240
+  hp: 3000
+  maxHp: 3000
   isAlive: 0
   attackers: []
   attackersCount: 0
@@ -270,12 +270,15 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
   buildDuration: 4
+  droppedWhenKilled: 1
+  droppedPerHit: 1
+  droppedEveryHpLoss: 30
+  resource: 1
   treeMeleeHitEffect: '[None]'
   harvestSoundEmited: 0
   sprites: []
   spriteIndex: 0
   sizeVariationMax: 0.1
-  droppedWood: 10
 --- !u!58 &118942798471554633
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -377,13 +380,13 @@ MonoBehaviour:
   maskLayer: 0
   maskEffect: 0
   mainShape:
-    shadowType: 1
+    shadowType: 2
     maskType: 1
     shadowDistance: 0
     shadowTranslucency: 0
     transform: {fileID: 1417383812118846741}
   shapes:
-  - shadowType: 1
+  - shadowType: 2
     maskType: 1
     shadowDistance: 0
     shadowTranslucency: 0

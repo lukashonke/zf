@@ -10,6 +10,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Text;
+using Assets._ProjectGama.Scripts.Mono.Entities;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -188,7 +189,11 @@ public class RotateChainTrap : ReloadingTrap, ICanFire
 
     public void OnHandleTriggerCollision(Collider2D collider)
     {
-
+        var entity = collider.gameObject.GetCharacter();
+        if (entity != null)
+        {
+            DealDamage(entity);
+        }
     }
 
     private float nextDealDamage;
@@ -199,11 +204,22 @@ public class RotateChainTrap : ReloadingTrap, ICanFire
 
         if(entity != null)
         {
-            if(nextDealDamage < Time.time)
+            DealDamage(entity);
+        }
+    }
+
+    private void DealDamage(Entity entity)
+    {
+        if (entity == this || entity.IsFriendly(this)) return;
+
+        if (nextDealDamage < Time.time)
+        {
+            nextDealDamage = Time.time + damageDealInterval;
+
+            //if (!entity.isAlive)
             {
-                nextDealDamage = Time.time + damageDealInterval;
                 entity.ReceiveDamage(this.damage, this, false, entity.GetPosition());
-            }       
+            }
         }
     }
 

@@ -99,7 +99,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: -0.7011905}
+  m_Offset: {x: 0.0010914803, y: 0.0033054352}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -110,7 +110,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.18095239, y: 1.402381}
+  m_Size: {x: 0.99432087, y: 0.18719864}
   m_EdgeRadius: 0
 --- !u!114 &5465418520211006163
 MonoBehaviour:
@@ -165,10 +165,10 @@ DistanceJoint2D:
   m_BreakForce: Infinity
   m_BreakTorque: Infinity
   m_AutoConfigureConnectedAnchor: 0
-  m_Anchor: {x: 0, y: -0.7}
+  m_Anchor: {x: 0, y: 0}
   m_ConnectedAnchor: {x: 0, y: 0}
   m_AutoConfigureDistance: 0
-  m_Distance: 1.37
+  m_Distance: 1.5
   m_MaxDistanceOnly: 1
 --- !u!1 &3435115362368413187
 GameObject:
@@ -280,6 +280,7 @@ GameObject:
   - component: {fileID: 4609867099861056740}
   - component: {fileID: -254675638674645140}
   - component: {fileID: 6681634270365891811}
+  - component: {fileID: -1320153864948276955}
   m_Layer: 8
   m_Name: PushTrap
   m_TagString: Untagged
@@ -367,7 +368,7 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
@@ -569,6 +570,7 @@ MonoBehaviour:
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 0}
   renderer: {fileID: 0}
+  shadowRenderer: {fileID: 0}
   bloodPrefabs: []
   onSpotEnemySound: 
   onVelocityDamageSound: 
@@ -587,6 +589,7 @@ MonoBehaviour:
   attackTargetId: 0
   attackTargetDistance: 0
   lastHeardSoundIntensity: 0
+  canSeeThroughDoor: 0
   hearSoundMinIntensity: 50
   followingNoise: 0
   wandering: 0
@@ -607,8 +610,10 @@ MonoBehaviour:
   meleeDamage: 10
   meleeDamageRandomAdd: 1
   meleeAttackDuration: 0.5
+  meleeAttackFixedRotationDuration: 1
   meleeAttackHitDuration: 0.4
   attackingDisabled: 0
+  attackSpeedBoost: 1
   projectileDamageReduction: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
@@ -635,6 +640,7 @@ MonoBehaviour:
   isReloading: 0
   canBeActivatedByFriendly: 0
   triggerThickness: 0.5
+  operatedBy: {fileID: 0}
   reloadStartSound: 
   reloadEndSound: 
   handle: {fileID: 0}
@@ -663,6 +669,37 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &-1320153864948276955
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8795879104090344160}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b130f358dcb26548b2ff0923d496dc6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  team: 0
+  brightness: 1
+  shapeType: 0
+  absoluteOffset: 0
+  offset: {x: 0, y: 3}
+  boxSize: {x: 5, y: 5}
+  circleRadius: 3
+  innerRadius: 1
+  angle: 180
+  texture: {fileID: 0}
+  rotateToForward: 1
+  lineOfSightMask:
+    serializedVersion: 2
+    m_Bits: 768
+  lineOfSightRaycastCount: 100
+  lineOfSightPenetration: 1
+  multithreading: 1
+  cellBased: 0
+  snapToPixelCenter: 0
 --- !u!1001 &1243069793062011689
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -678,7 +715,7 @@ PrefabInstance:
     - target: {fileID: 6031768551048784778, guid: 883d278259581564a839d426a9d7313b,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.551
+      value: -0.38
       objectReference: {fileID: 0}
     - target: {fileID: 6031768551048784778, guid: 883d278259581564a839d426a9d7313b,
         type: 3}

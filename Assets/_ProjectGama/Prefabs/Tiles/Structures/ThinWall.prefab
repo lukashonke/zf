@@ -434,8 +434,8 @@ MonoBehaviour:
   isRegistered: 0
   team: 0
   physicalSize: 1
-  hp: 200
-  maxHp: 200
+  hp: 600
+  maxHp: 600
   isAlive: 0
   attackers: []
   attackersCount: 0
@@ -446,6 +446,7 @@ MonoBehaviour:
   buildDuration: 3
   tile: {fileID: 11400000, guid: e20c6ffb3a2505b4495b8d6d3e34ca02, type: 2}
   canSurroundRooms: 0
+  pathfindingTag: 2
   originalPosition: {x: 0, y: 0, z: 0}
 --- !u!61 &5951466577213967966
 BoxCollider2D:

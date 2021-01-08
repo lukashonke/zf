@@ -93,6 +93,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         // prefabs
         [FoldoutGroup("Prefabs Structures")]public GameObject woodenWallPrefab;
         [FoldoutGroup("Prefabs Structures")]public GameObject thinWoodenWall;
+        [FoldoutGroup("Prefabs Structures")] public GameObject woodenBarricade;
         [FoldoutGroup("Prefabs Structures")]public GameObject stoneWallPrefab;
         [FoldoutGroup("Prefabs Structures")]public GameObject woodenDoor;
         [FoldoutGroup("Prefabs Structures")]public GameObject treePrefab;
@@ -312,6 +313,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 cropField,
                 gunTrap,
                 blowupManTrap,
+                woodenBarricade,
 
                 soldierMagePrefab,
 

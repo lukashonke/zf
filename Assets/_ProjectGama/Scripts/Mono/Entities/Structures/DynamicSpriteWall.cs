@@ -60,12 +60,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
         }
 
-        public override Bounds GetBoundsBox()
+        /*public override Bounds GetBoundsBox()
         {
             var renderer = GetComponent<SpriteRenderer>();
 
             return new Bounds(renderer.sprite.bounds.center, renderer.sprite.bounds.size + new Vector3(.125f, .125f, 0));
-        }
+        }*/
 
         public StructureSpriteType GetCurrentSprite(out float? rotation, out Vector3 move)
         {

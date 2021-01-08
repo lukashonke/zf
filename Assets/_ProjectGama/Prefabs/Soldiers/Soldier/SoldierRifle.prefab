@@ -395,6 +395,7 @@ MonoBehaviour:
   meleeAttackFixedRotationDuration: 1
   meleeAttackHitDuration: 0.4
   attackingDisabled: 0
+  attackSpeedBoost: 1
   projectileDamageReduction: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
@@ -469,6 +470,7 @@ MonoBehaviour:
   magazineCapacity: 30
   magazineAmmo: 30
   ammoType: 5
+  usesAmmo: 1
   isReloading: 0
   shootDamage: 25
   maxShootDistance: 12
@@ -636,7 +638,7 @@ MonoBehaviour:
       serializedVersion: 2
       m_Bits: 4294967295
     useGraphRaycasting: 0
-  traversableTags: -37
+  traversableTags: -101
   tagPenalties: 00000000000000000000000040420f0088130000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1
@@ -782,7 +784,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 768
   lineOfSightRaycastCount: 100
-  lineOfSightPenetration: 0
+  lineOfSightPenetration: 1
   multithreading: 1
   cellBased: 0
   snapToPixelCenter: 0

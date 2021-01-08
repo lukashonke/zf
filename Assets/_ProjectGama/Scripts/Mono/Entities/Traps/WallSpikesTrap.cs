@@ -41,7 +41,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public float minVelocityToBeSpiked = 2;
 
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("When enemy hits this trap with velocity, the received damage = velocity * this value.")]
-        public float velocityToDamageMultiplier = 2f;
+        public float velocityToDamageMultiplier = 3f;
 
         private float nextHoldEnemy;
         private float nextDealDamage;
@@ -121,6 +121,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             float damage = velocityToDamageMultiplier * velocity;
             float effectivity = 1 - holdingEnemies / (float)maxHoldingEnemies;
+
+            Debug.Log("collision wall spike damage");
 
             Debug.Log("effectivity: " + effectivity);
 
