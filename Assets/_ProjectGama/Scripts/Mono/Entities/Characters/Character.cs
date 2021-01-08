@@ -88,7 +88,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public int level = 1;
 
         [JsonProperty] [FoldoutGroup("Health")] [Tooltip("If this character dies, how long until it disappears.")]
-        public float onDieIntervalTillDisappears = 300f;
+        public float onDieIntervalTillDisappears = 60f;
 
         [FoldoutGroup("AI")][Tooltip("How much are other entities hated by this entity (measured in number of hate)")] 
         public Dictionary<Entity, int> AggressionPoints = new Dictionary<Entity, int>();
@@ -912,10 +912,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                 if (deadBodyNotPickedUpTime >= onDieIntervalTillDisappears)
                 {
+                    OnDeadBodyDisappear();
                     DeleteMe();
                     break;
                 }
             }
+        }
+
+        public virtual void OnDeadBodyDisappear()
+        {
+
         }
 
         public override ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation)

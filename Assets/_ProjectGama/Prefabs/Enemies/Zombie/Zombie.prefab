@@ -498,7 +498,7 @@ MonoBehaviour:
   footstepsGrass: GrassFootstep
   footstepsMud: MudFootsteps
   level: 1
-  onDieIntervalTillDisappears: 300
+  onDieIntervalTillDisappears: 60
   attackTarget: {fileID: 0}
   attackTargetId: 0
   attackTargetDistance: 0
@@ -600,6 +600,8 @@ MonoBehaviour:
   minZombiesAroundToClimb: 6
   randomSoundMinInterval: 5
   randomSoundMaxInterval: 15
+  sellOnDieAutomatically: 1
+  sellOnCorpseDisappear: 0
 --- !u!114 &7315946960774672250
 MonoBehaviour:
   m_ObjectHideFlags: 0

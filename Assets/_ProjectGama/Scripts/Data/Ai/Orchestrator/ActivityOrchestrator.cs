@@ -205,6 +205,23 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                             }
                         }
                     }
+                    case WorkerFocus.CarryCorpse:
+                    {
+                        if (worker.carrying.Count > 0)
+                        {
+                            transportAndBuildOrchestrator.CarryResourcesToStorage(worker);
+                            continue;
+                        }
+                        else
+                        {
+                            if (worker.orchestratorData.nextZombieFindTime < Time.time)
+                            {
+                                EnqueueCoroutine(worker, worker, transportAndBuildOrchestrator.FindDeadZombiesToCarry(worker, 20f), AiJobId.FindDeadZombiesToCarry);
+                            }
+                        }
+
+                        break;
+                    }
                     case WorkerFocus.TransportAndBuild:
                     {
                         if (worker.carrying.Count > 0)
@@ -216,7 +233,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                         {
                             switch (worker.carrierPolicy)
                             {
-                                case CarrierPolicy.CarryAll:
+                                case CarrierPolicy.DoAll:
                                 {
                                     //if (worker.orchestratorData.nextConstructionEntityFindTime < Time.time)
                                     if(AnythingToBuild())
@@ -224,23 +241,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                                         var guid = Guid.NewGuid();
                                         EnqueueCoroutine(worker, worker, transportAndBuildOrchestrator.FindConstructionEntity(worker, guid), AiJobId.FindConstructionEntity, guid);
                                     }
-                                    //TODO properly prioritize
-                                    else if (worker.orchestratorData.nextZombieFindTime < Time.time)
-                                    {
-                                        EnqueueCoroutine(worker, worker, transportAndBuildOrchestrator.FindDeadZombiesToCarry(worker, 20f), AiJobId.FindDeadZombiesToCarry);
-                                    }
                                     else if (worker.orchestratorData.nextResourceToCarryFindTime < Time.time)
                                     {
                                         EnqueueCoroutine(worker, worker, transportAndBuildOrchestrator.FindResourcesToCarry(worker), AiJobId.FindResourcesToCarry);
-                                    }
-
-                                    break;
-                                }
-                                case CarrierPolicy.CarryZombies:
-                                {
-                                    if (worker.orchestratorData.nextZombieFindTime < Time.time)
-                                    {
-                                        EnqueueCoroutine(worker, worker, transportAndBuildOrchestrator.FindDeadZombiesToCarry(worker, 20f), AiJobId.FindDeadZombiesToCarry);
                                     }
 
                                     break;

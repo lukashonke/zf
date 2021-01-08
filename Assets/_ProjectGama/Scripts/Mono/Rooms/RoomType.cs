@@ -7,6 +7,7 @@
         ZombieStorage,
         Storage,
         Workshop,
-        Farm
+        Farm,
+        Portal
     }
 }

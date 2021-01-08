@@ -147,6 +147,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Sounds")] [Tooltip("TODO")] public float randomSoundMinInterval = 5f;
         [FoldoutGroup("Sounds")] [Tooltip("TODO")] public float randomSoundMaxInterval = 15f;
 
+        public bool sellOnDieAutomatically = false;
+        public bool sellOnCorpseDisappear = false;
+
         public Zombie()
         {
             this.team = Team.Zombies;
@@ -319,6 +322,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override void OnDie(Entity killer)
         {
             base.OnDie(killer);
+
+            if (sellOnDieAutomatically)
+            {
+                Gamestatus.Instance.SellZombie(zombieClass, ZombieCorpseDamage.Undamaged, 1, false);
+            }
         }
 
         public override void SetWandering(bool val)
@@ -715,6 +723,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             sb.AppendLine($"Kill reward: ${sellValue}");
 
             return sb.ToString();
+        }
+
+        public override void OnDeadBodyDisappear()
+        {
+            base.OnDeadBodyDisappear();
+
+            if (sellOnCorpseDisappear)
+            {
+                Gamestatus.Instance.SellZombie(zombieClass, ZombieCorpseDamage.Undamaged, 1, false);
+            }
         }
 
         /// <summary>

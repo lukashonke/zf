@@ -68,7 +68,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// <summary>
         /// gathers or creates food
         /// </summary>
-        FoodGatherer
+        FoodGatherer,
+
+        CarryCorpse
     }
 
     public enum MinerPolicy
@@ -110,11 +112,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     public enum CarrierPolicy
     {
         /// <summary>
-        /// worker carries dead zombies only
-        /// </summary>
-        CarryZombies,
-
-        /// <summary>
         /// worker carries resources only
         /// </summary>
         CarryResources,
@@ -122,7 +119,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// <summary>
         /// worker carries all - dead zombies and resources
         /// </summary>
-        CarryAll,
+        DoAll,
 
         Build
     }
@@ -175,7 +172,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Worker")][Tooltip("Policy for woodcutters.")]
         public WoodcuttingPolicy woodcuttingPolicy = WoodcuttingPolicy.CarryToClosestStorageBox;
         [JsonProperty][FoldoutGroup("Worker")][Tooltip("Policy for resource / zombie carriers.")]
-        public CarrierPolicy carrierPolicy = CarrierPolicy.CarryAll;
+        public CarrierPolicy carrierPolicy = CarrierPolicy.DoAll;
         [JsonProperty] [FoldoutGroup("Worker")] [Tooltip("Policy for workshop workers.")]
         public WorkshopWorkerPolicy workshopWorkerPolicy = WorkshopWorkerPolicy.CraftArrow;
         [JsonProperty] [FoldoutGroup("Worker")] [Tooltip("Policy for miners.")]
@@ -544,8 +541,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         private bool CanPickupDeadZombies()
         {
-            return this.focus == WorkerFocus.TransportAndBuild && (this.carrierPolicy == CarrierPolicy.CarryZombies ||
-                                                                    this.carrierPolicy == CarrierPolicy.CarryAll) && this.CanStillCarry();
+            return this.focus == WorkerFocus.CarryCorpse && this.CanStillCarry();
         }
 
         public override void OnTriggerEnter2D(Collider2D collider)
@@ -959,13 +955,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     //TODO kdyz uz neco nese, odnes to 
 
                     // if worker has no work focus yet, set his focus to transporting resources
-                    if (focus != WorkerFocus.TransportAndBuild)
+                    if (focus != WorkerFocus.CarryCorpse)
                     {
-                        Message("I will be transporting resources", 1f, .5f);
+                        Message("I will be carrying dead bodies", 1f, .5f);
 
-                        SetWorkFocus(WorkerFocus.TransportAndBuild);
+                        SetWorkFocus(WorkerFocus.CarryCorpse);
 
-                        carrierPolicy = CarrierPolicy.CarryAll;
+                        carrierPolicy = CarrierPolicy.DoAll;
                     }
 
                     SetMainWorkActivity(new PickupZombieActivity(this, new List<Zombie>() { zombie }, true));
@@ -1467,6 +1463,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             break;
                         case WorkerFocus.ReloadTraps:
                             break;
+                        case WorkerFocus.CarryCorpse:
+                            break;
                         case WorkerFocus.TransportAndBuild:
                             return "Policy";
                         case WorkerFocus.Woodcutter:
@@ -1503,6 +1501,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             name = WorkerFocus.TransportAndBuild.GetWorkerFocusName(),
                             value = WorkerFocus.TransportAndBuild,
                             selected = this.focus == WorkerFocus.TransportAndBuild
+                        }, 
+                        new DropdownItem
+                        {
+                            name = WorkerFocus.CarryCorpse.GetWorkerFocusName(),
+                            value = WorkerFocus.CarryCorpse,
+                            selected = this.focus == WorkerFocus.CarryCorpse
                         }, 
                         new DropdownItem
                         {
@@ -1549,15 +1553,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             {
                                 new DropdownItem
                                 {
-                                    name = "Carry all",
-                                    value = CarrierPolicy.CarryAll,
-                                    selected = this.carrierPolicy == CarrierPolicy.CarryAll
+                                    name = "Build & Carry",
+                                    value = CarrierPolicy.DoAll,
+                                    selected = this.carrierPolicy == CarrierPolicy.DoAll
                                 }, 
                                 new DropdownItem
                                 {
-                                    name = "Carry zombies",
-                                    value = CarrierPolicy.CarryZombies,
-                                    selected = this.carrierPolicy == CarrierPolicy.CarryZombies
+                                    name = "Build",
+                                    value = CarrierPolicy.Build,
+                                    selected = this.carrierPolicy == CarrierPolicy.Build
                                 }, 
                                 new DropdownItem
                                 {
@@ -1631,6 +1635,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         case WorkerFocus.None:
                             break;
                         case WorkerFocus.ReloadTraps:
+                            break;
+                        case WorkerFocus.CarryCorpse:
                             break;
                         case WorkerFocus.TransportAndBuild:
                             carrierPolicy = (CarrierPolicy) item.value;
