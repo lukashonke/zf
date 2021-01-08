@@ -336,6 +336,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             base.DeleteMe();
 
+            if (trapTrigger != null)
+            {
+                trapTrigger.DeleteMe();
+            }
+
             /*if (isInTilemap)
             {
                 var tilemap = Gamesystem.Instance.TrapsTilemap;

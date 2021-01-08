@@ -164,6 +164,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required] [FoldoutGroup("Prefabs Rooms")]public GameObject resourceStorageRoomPrefab;
         [Required] [FoldoutGroup("Prefabs Rooms")]public GameObject workshopRoomPrefab;
         [Required] [FoldoutGroup("Prefabs Rooms")]public GameObject farmRoomPrefab;
+        [Required] [FoldoutGroup("Prefabs Rooms")]public GameObject portalRoomPrefab;
 
 
         [Required] [FoldoutGroup("Prefabs Misc")]public GameObject blockedPathPrefab;

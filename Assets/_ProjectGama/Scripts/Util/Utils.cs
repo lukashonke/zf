@@ -914,6 +914,8 @@ namespace Assets._ProjectGama.Scripts.Util
                     return "None";
                 case WorkerFocus.ReloadTraps:
                     return "Operate Traps";
+                case WorkerFocus.CarryCorpse:
+                    return "Carry Corpses";
                 case WorkerFocus.TransportAndBuild:
                     return "Build & Carry";
                 case WorkerFocus.Woodcutter:

@@ -142,6 +142,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Sounds")] [Tooltip("TODO")] public float randomSoundMinInterval = 5f;
         [FoldoutGroup("Sounds")] [Tooltip("TODO")] public float randomSoundMaxInterval = 15f;
 
+        public bool sellOnDieAutomatically = false;
+        public bool sellOnCorpseDisappear = false;
+
         public Zombie()
         {
             this.team = Team.Zombies;
@@ -320,6 +323,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 // set layer of all child objects w colliders so these dont block over walls and other stuff
                 child.gameObject.layer = 20;
                 child.isTrigger = true;
+            }
+
+            if (sellOnDieAutomatically)
+            {
+                Gamestatus.Instance.SellZombie(zombieClass, ZombieCorpseDamage.Undamaged, 1, false);
             }
         }
 
@@ -717,6 +725,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             sb.AppendLine($"Kill reward: ${sellValue}");
 
             return sb.ToString();
+        }
+
+        public override void OnDeadBodyDisappear()
+        {
+            base.OnDeadBodyDisappear();
+
+            if (sellOnCorpseDisappear)
+            {
+                Gamestatus.Instance.SellZombie(zombieClass, ZombieCorpseDamage.Undamaged, 1, false);
+            }
         }
 
         /// <summary>

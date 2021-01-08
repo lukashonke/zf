@@ -152,21 +152,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 {
                     new BuildMenuItem
                     {
-                        label = "Barracks",
-                        action = BuildAction.Buy,
-                        tool = BuildTool.Rect,
-                        entity = new RoomDefineEntity()
-                        {
-                            roomType = RoomType.Barracks,
-                            placeholder = Gamesystem.Instance.roomPlaceholder,
-                            deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder,
-                            encloseWith = woodenWall
-                        },
-                        description = "Defined space where soldiers will be bought and rest.",
-                        additionalDescription = new List<string>() { "must be enclosed by walls" },
-                    },
-                    new BuildMenuItem
-                    {
                         label = "Storage",
                         action = BuildAction.Buy,
                         tool = BuildTool.Rect,
@@ -194,6 +179,36 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         description = "Defined space for storing dead enemies into storage boxes.",
                         additionalDescription = new List<string>() { "only 1 can be defined" },
                         limitUnits = 1
+                    },
+                    new BuildMenuItem
+                    {
+                        label = "Portal",
+                        action = BuildAction.Buy,
+                        tool = BuildTool.Rect,
+                        entity = new RoomDefineEntity()
+                        {
+                            roomType = RoomType.Portal,
+                            placeholder = Gamesystem.Instance.roomPlaceholder,
+                            deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder,
+                            encloseWith = woodenWall
+                        },
+                        description = "Defined space where soldiers will be summoned.",
+                        additionalDescription = new List<string>() { "must be enclosed by walls" },
+                    },
+                    new BuildMenuItem
+                    {
+                        label = "Barracks",
+                        action = BuildAction.Buy,
+                        tool = BuildTool.Rect,
+                        entity = new RoomDefineEntity()
+                        {
+                            roomType = RoomType.Barracks,
+                            placeholder = Gamesystem.Instance.roomPlaceholder,
+                            deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder,
+                            encloseWith = woodenWall
+                        },
+                        description = "Defined space for your soldiers to rest.",
+                        additionalDescription = new List<string>() { "must be enclosed by walls" },
                     },
                     new BuildMenuItem
                     {
@@ -356,7 +371,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.Instance.soldierSpawner,
                             snapToTileCenter = true
                         },
-                        requiredRooms = new List<RoomType> {RoomType.Barracks },
+                        requiredRooms = new List<RoomType> {RoomType.Portal },
                         buildOnGround = true,
                         description = "Required to spawn soldiers.",
                         additionalDescription = new List<string>() { "must be built in Barracks room" },

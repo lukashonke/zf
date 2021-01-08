@@ -192,7 +192,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                             {
                                 MasterAudio.PlaySoundAndForget(Gamesystem.Instance.onSellZombieSoundEffect);
 
-                                SellZombie(kp.Key, zombieCorpseDamage, 1);
+                                SellZombie(kp.Key, zombieCorpseDamage, 1, true);
                             });
                         }
 
@@ -202,7 +202,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                             {
                                 MasterAudio.PlaySoundAndForget(Gamesystem.Instance.onSellZombieSoundEffect);
 
-                                SellZombie(kp.Key, zombieCorpseDamage, 10);
+                                SellZombie(kp.Key, zombieCorpseDamage, 10, true);
                             });
                         }
 
@@ -310,22 +310,28 @@ namespace Assets._ProjectGama.Scripts.Mono
         /// <summary>
         /// takes a zombie corpse and deletes it. Receives money. 
         /// </summary>
-        public void SellZombie(ZombieClass zombieClass, ZombieCorpseDamage corpse, int count)
+        public void SellZombie(ZombieClass zombieClass, ZombieCorpseDamage corpse, int count, bool removeFromStorage)
         {
-            var currentCount = storedZombies[(zombieClass, corpse)];
-
-            if (currentCount >= count)
+            if (removeFromStorage)
             {
-                storedZombies[(zombieClass, corpse)] -= count;
+                var currentCount = storedZombies[(zombieClass, corpse)];
+
+                if (currentCount >= count)
+                {
+                    storedZombies[(zombieClass, corpse)] -= count;
+                }
+
+                //TODO remove from storage
+
+                RemoveFromStorageBoxes(zombieClass, corpse, count);
             }
-
-            //TODO remove from storage
-
-            RemoveFromStorageBoxes(zombieClass, corpse, count);
 
             AddResource(GetZombieCorpseSellValue(zombieClass, corpse) * count, GameResource.Money, true, true);
 
-            UpdateZombieStorageCount();
+            if (removeFromStorage)
+            {
+                UpdateZombieStorageCount();
+            }
         }
 
         public int GetZombieCorpseSellValue(ZombieClass zombieClass, ZombieCorpseDamage corpse)
@@ -605,7 +611,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 int toSell = countStoredZombies <= toKeep ? 0 : countStoredZombies - toKeep;
                 if (toSell > 0)
                 {
-                    SellZombie(zombieClass, zombieCorpseDamageType, toSell);
+                    SellZombie(zombieClass, zombieCorpseDamageType, toSell, true);
                 }
             }
         }

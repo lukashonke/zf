@@ -70,6 +70,16 @@ namespace Assets._ProjectGama.Scripts.Mono.TrapTrigger
             Redraw();
         }
 
+        public void DeleteMe()
+        {
+            foreach (GameObject child in childs)
+            {
+                Destroy(child);
+            }
+
+            Destroy(this);
+        }
+
         /// <summary>
         /// destroy and redraw physical triggers with Colliders
         /// </summary>

@@ -23,22 +23,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             var structures = inBuildingWizard ? GetConstructionStructuresInRoom(true) : this.GetStructuresInRoom(true);
 
             bool hasBed = structures.Any(s => s.prefabId == PrefabIds.Bed);
-            bool hasSoldierSpawner = structures.Any(s => s.prefabId == PrefabIds.SoldierSpawner);
 
-            if (!hasBed || !hasSoldierSpawner)
+            if (!hasBed)
             {
                 string message = null;
-                if (!hasBed && !hasSoldierSpawner)
-                {
-                    message = "Build Bed(s) and Soldier Portal";
-                }
-                else if (!hasBed)
+                if (!hasBed)
                 {
                     message = "Build Bed(s)";
-                }
-                else if (!hasSoldierSpawner)
-                {
-                    message = "Build Soldier Portal";
                 }
 
                 SetWarning(message);

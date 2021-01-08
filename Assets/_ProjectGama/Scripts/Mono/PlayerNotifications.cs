@@ -16,7 +16,7 @@ namespace Assets._ProjectGama.Scripts.Mono
     {
         public bool notifyAboutStorage = true;
         public bool notifyAboutMorgue = true;
-        public bool notifyAboutBarracks = true;
+        public bool notifyAboutPortal = true;
         public bool notifyAboutWorkshop = true;
 
         public bool adviceAboutFood = true;
@@ -107,17 +107,17 @@ namespace Assets._ProjectGama.Scripts.Mono
                         adviceAboutWood = false;
                     }
 
-                    if (notifyAboutBarracks)
+                    if (notifyAboutPortal)
                     {
-                        notificationId = "no-barracks".GetHashCode();
-                        if (!GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == RoomType.Barracks && r.CanFunction()))
+                        notificationId = "no-portal".GetHashCode();
+                        if (!GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == RoomType.Portal && r.CanFunction()))
                         {
-                            Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Barracks.", "Barracks allows you to buy units and regenerate their HP.", float.MaxValue, Gamesystem.Instance.genericIcon);
+                            Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Portal.", "Portal allows you to summon new units.", float.MaxValue, Gamesystem.Instance.genericIcon);
                         }
                         else
                         {
                             Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
-                            notifyAboutBarracks = false;
+                            notifyAboutPortal = false;
                         }
                     }
 

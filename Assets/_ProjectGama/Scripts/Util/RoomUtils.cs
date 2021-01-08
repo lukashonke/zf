@@ -16,13 +16,17 @@ namespace Assets._ProjectGama.Scripts.Util
         private static List<PrefabIds> morgueAllowedStructures = new List<PrefabIds>() {PrefabIds.CorpseStorageBox, PrefabIds.LargeCorpseStorageBox};
         private static List<PrefabIds> workshopAllowedStructures = new List<PrefabIds>() {PrefabIds.WorkshopBench, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall};
         private static List<PrefabIds> farmAllowedStructures = new List<PrefabIds>() {PrefabIds.Oven, PrefabIds.CropField, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall};
-        private static List<PrefabIds> barracksAllowedStructures = new List<PrefabIds>() {PrefabIds.Bed, PrefabIds.SoldierSpawner, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall};
+        private static List<PrefabIds> barracksAllowedStructures = new List<PrefabIds>() {PrefabIds.Bed, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall};
+        private static List<PrefabIds> portalAllowedStructures = new List<PrefabIds>() {PrefabIds.SoldierSpawner, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall};
+
 
         private static List<PrefabIds> storageMinimumRequiredStructures = new List<PrefabIds>() {PrefabIds.StorageBox};
         private static List<PrefabIds> morgueRequiredStructures = new List<PrefabIds>() {PrefabIds.CorpseStorageBox};
         private static List<PrefabIds> workshopRequiredStructures = new List<PrefabIds>() {PrefabIds.WorkshopBench};
         private static List<PrefabIds> farmRequiredStructures = new List<PrefabIds>() {PrefabIds.Oven, PrefabIds.CropField};
-        private static List<PrefabIds> barracksRequiredStructures = new List<PrefabIds>() {PrefabIds.Bed, PrefabIds.SoldierSpawner};
+        private static List<PrefabIds> barracksRequiredStructures = new List<PrefabIds>() {PrefabIds.Bed};
+        private static List<PrefabIds> portalRequiredStructures = new List<PrefabIds>() {PrefabIds.SoldierSpawner};
+
 
         public static List<PrefabIds> GetMinimumRequiredStructuresForRoom(RoomType roomType)
         {
@@ -40,6 +44,8 @@ namespace Assets._ProjectGama.Scripts.Util
                     return workshopRequiredStructures;
                 case RoomType.Farm:
                     return farmRequiredStructures;
+                case RoomType.Portal:
+                    return portalRequiredStructures;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(roomType), roomType, null);
             }
@@ -61,6 +67,8 @@ namespace Assets._ProjectGama.Scripts.Util
                     return workshopAllowedStructures;
                 case RoomType.Farm:
                     return farmAllowedStructures;
+                case RoomType.Portal:
+                    return portalAllowedStructures;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(roomType), roomType, null);
             }
