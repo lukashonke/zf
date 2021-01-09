@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
 using UnityEngine;
@@ -33,6 +35,63 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
 
             AstarPath.active.UpdateGraphs(update, Single.MinValue);
+        }
+
+        public override void Start()
+        {
+            base.Start();
+
+            NotifyNeighbourWalls();
+        }
+
+        public override void DeleteMe()
+        {
+            base.DeleteMe();
+
+            NotifyNeighbourWalls();
+        }
+
+        public List<Wall> neighbourWalls = new List<Wall>();
+
+        public void NotifyNeighbourWalls()
+        {
+            GetNeighbourWalls();
+
+            foreach (Wall wall in neighbourWalls)
+            {
+                wall.OnNeighbourWallChange();
+            }
+        }
+
+        public void OnNeighbourWallChange()
+        {
+            GetNeighbourWalls();
+        }
+
+        public List<Wall> GetNeighbourWalls()
+        {
+            neighbourWalls.Clear();
+
+            var tilePosition = startPosition;
+            var positions = new Vector3Int[]
+            {
+                new Vector3Int(tilePosition.x + 1, tilePosition.y, tilePosition.z), 
+                new Vector3Int(tilePosition.x - 1, tilePosition.y, tilePosition.z), 
+                new Vector3Int(tilePosition.x, tilePosition.y + 1, tilePosition.z), 
+                new Vector3Int(tilePosition.x, tilePosition.y - 1, tilePosition.z)
+            };
+
+            var gi = Gamesystem.Instance.GridInformation;
+
+            foreach (Vector3Int vector3Int in positions)
+            {
+                if (TilemapUtils.GetStructureAtTile(gi, vector3Int) is Wall wall)
+                {
+                    neighbourWalls.Add(wall);
+                }
+            }
+
+            return neighbourWalls;
         }
 
         public override bool AllowRoomOnTiles()

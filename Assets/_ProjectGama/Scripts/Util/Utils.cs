@@ -49,6 +49,11 @@ namespace Assets._ProjectGama.Scripts.Util
             return Physics2D.OverlapCircleAll(pos, radius);
         }
 
+        public static int GetObjectsAtPosition(Vector3 pos, Collider2D[] buffer, float radius=0.2f)
+        {
+            return Physics2D.OverlapCircleNonAlloc(pos, radius, buffer);
+        }
+
         /// <summary>
         /// get a list of all colliders within a squared area.
         /// </summary>

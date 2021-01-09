@@ -431,6 +431,7 @@ MonoBehaviour:
   rotateDuration: 15
   damageDealInterval: 0.1
   fired: 0
+  velocityPushForce: 100
 --- !u!114 &-5441457599052487426
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -502,7 +503,7 @@ PrefabInstance:
     - target: {fileID: 1199378627644523794, guid: c0819fe8bcd0d04479cea4e404f202a7,
         type: 3}
       propertyPath: m_ConnectedAnchor.y
-      value: 0.0059788576
+      value: 0.005976
       objectReference: {fileID: 0}
     - target: {fileID: 1370078660206763617, guid: c0819fe8bcd0d04479cea4e404f202a7,
         type: 3}
@@ -617,7 +618,7 @@ PrefabInstance:
     - target: {fileID: 7324443137598413370, guid: c0819fe8bcd0d04479cea4e404f202a7,
         type: 3}
       propertyPath: m_ConnectedAnchor.y
-      value: 0.004776196
+      value: 0.0047776247
       objectReference: {fileID: 0}
     - target: {fileID: 7757630191067148084, guid: c0819fe8bcd0d04479cea4e404f202a7,
         type: 3}

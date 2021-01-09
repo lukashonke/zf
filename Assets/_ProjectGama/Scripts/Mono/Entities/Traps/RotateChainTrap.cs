@@ -39,6 +39,7 @@ public class RotateChainTrap : ReloadingTrap, ICanFire
     [JsonProperty][FoldoutGroup("Trap")][Tooltip("If true, this trap was activated and to use it again, it needs to be reloaded.")]
     public bool fired = false;
 
+    public float velocityPushForce = 50f;
 
     private float minReloadTime;
 
@@ -187,34 +188,40 @@ public class RotateChainTrap : ReloadingTrap, ICanFire
         Debug.Log("past sepnula");
     }
 
-    public void OnHandleTriggerCollision(Collider2D collider)
+    public void OnHandleTriggerCollision(Collider2D collider, Rigidbody2D chainRb)
     {
         var entity = collider.gameObject.GetCharacter();
         if (entity != null)
         {
-            DealDamage(entity);
+            DealDamage(entity, chainRb, true);
         }
     }
 
     private float nextDealDamage;
 
-    public void OnHandlePhysicsCollision(Collision2D collison)
+    public void OnHandlePhysicsCollision(Collision2D collison, Rigidbody2D chainRb)
     {
         var entity = collison.gameObject.GetCharacter();
 
         if(entity != null)
         {
-            DealDamage(entity);
+            DealDamage(entity, chainRb, false);
         }
     }
 
-    private void DealDamage(Entity entity)
+    private void DealDamage(Entity entity, Rigidbody2D chainRb, bool applyForce)
     {
         if (entity == this || entity.IsFriendly(this)) return;
 
         if (nextDealDamage < Time.time)
         {
             nextDealDamage = Time.time + damageDealInterval;
+
+            if (applyForce)
+            {
+                //moc dobre nefunguje 
+                //entity.ApplyForce(chainRb.velocity * velocityPushForce);
+            }
 
             //if (!entity.isAlive)
             {

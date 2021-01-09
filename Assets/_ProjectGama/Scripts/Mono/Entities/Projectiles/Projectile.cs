@@ -6,6 +6,7 @@ using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Util;
 using PathologicalGames;
 using UnityEngine;
@@ -84,6 +85,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         /// </summary>
         public int damageRandomAdd = 0;
 
+        public float forceApply = 50;
+
         /// <summary>
         /// chance that this projectile will pierce its target and continue (able to hit more than 1 target)
         /// </summary>
@@ -136,6 +139,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         private int originalPierceChanceDecreaseWhenPenetrated;
         private int originalPiercedCount;
         private bool originalDestroyOnContact;
+        private float originalForceApply;
 
         public override void Start()
         {
@@ -162,6 +166,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             this.originalPierceChanceDecreaseWhenPenetrated = pierceChanceDecreaseWhenPenetrated;
             this.originalPiercedCount = piercedCount;
             this.originalDestroyOnContact = destroyOnContact;
+            this.originalForceApply = forceApply;
         }
 
         private void RestorePrefabParameters()
@@ -179,6 +184,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             this.pierceChanceDecreaseWhenPenetrated = originalPierceChanceDecreaseWhenPenetrated;
             this.piercedCount = originalPiercedCount;
             this.destroyOnContact = originalDestroyOnContact;
+            this.forceApply = originalForceApply;
 
             this.owner = null;
             this.originalTarget = null;
@@ -313,11 +319,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 
                 if (hitEntity is Structure && hitEntity.IsFriendly(this))
                 {
-                    this.gameObject.transform.parent = hitEntity.transform;    
                     if (destroyOnContact)
                     {
                         if(!isCollidingViaTriggerCollider)
                         {
+                            this.gameObject.transform.parent = hitEntity.transform;    
                             if (spawnObjectOnHit != null)
                             {
                                 var spawned = PoolManager.Pools[Pools.Effects].Spawn(spawnObjectOnHit, this.gameObject.transform.position, this.gameObject.transform.rotation);
@@ -362,6 +368,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
                     {
                         damage = (int)Math.Round(damage * hitEntity.GetProjectileCollideWithDeadBodyAlterMul());
                     }
+                }
+
+                if (hitEntity is Character ch)
+                {
+                    ch.ApplyForce(this.rb.velocity.normalized * forceApply);
                 }
 
                 entitiesDealtDamageTo ++;

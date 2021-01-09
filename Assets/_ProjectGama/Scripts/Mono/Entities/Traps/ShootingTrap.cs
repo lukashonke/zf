@@ -13,6 +13,7 @@ using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
@@ -93,7 +94,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             //Ai.Modules.Add(new TriggerResetModule(updateInterval));
 
             //TODO cant have more angle than 30 deg cuz arrow gets stuck in surrounding walls
-            Ai.Modules.Add(new TrapTargetAttackClosest(0.2f, maxTriggerDistanceFromTrap, true, () => CanAutoAim(), originalRotation, 30f));
+            Ai.Modules.Add(new TrapTargetAttackClosest(0.2f, maxTriggerDistanceFromTrap, true, () => CanAutoAim(), originalRotation, 80f));
         }
 
         public override void Reload(bool sendMsg)
@@ -196,7 +197,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             {
                 if (ammo > 0)
                 {
-                    FireOneArrow(target);
+                    FireOneProjectile(target);
                     ammo--;
                 }
             }
@@ -211,15 +212,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             nextFireTime = Time.time + fireInterval;
         }
 
-        private void FireOneArrow(Vector3 target)
+        private void FireOneProjectile(Vector3 target)
         {
-            var arrowInstance = PoolManager.Pools[Pools.Projectiles].Spawn(this.projectile, this.GetPosition(), this.transform.rotation, null).gameObject;
+            var projectileInstance = PoolManager.Pools[Pools.Projectiles].Spawn(this.projectile, this.GetPosition(), this.transform.rotation, null).gameObject;
 
             var heading = GetForwardVector(Random.Range(-fireSpreadDegrees, fireSpreadDegrees));
 
-            var rb = arrowInstance.GetComponent<Rigidbody2D>();
-            var arrowCollider = arrowInstance.GetComponent<Collider2D>();
-            var projectile = arrowInstance.GetComponent<Projectile>();
+            var rb = projectileInstance.GetComponent<Rigidbody2D>();
+            var arrowCollider = projectileInstance.GetComponent<Collider2D>();
+            var projectile = projectileInstance.GetComponent<Projectile>();
 
             projectile.team = this.team;
             projectile.owner = this;
@@ -235,9 +236,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             if (parentEntity != null)
             {
                 Physics2D.IgnoreCollision(arrowCollider, this.parentEntity.GetComponent<Collider2D>());
+
+                if (parentEntity.GetEntity() is Wall wall)
+                {
+                    foreach (Wall neighbourWall in wall.neighbourWalls)
+                    {
+                        if (IsNextToTrap(neighbourWall))
+                        {
+                            Physics2D.IgnoreCollision(arrowCollider, neighbourWall.physicsCollider);
+                        }
+                    }
+                }
             }
 
             rb.velocity = heading * projectile.speed;
+        }
+
+        private bool IsNextToTrap(Wall wall)
+        {
+            var angle = Math.Abs(Utils.AngleToTarget(originalRotation, this.GetPosition(), wall.GetPosition()));
+
+            return angle <= 91 && angle >= 89;
         }
 
         public bool CanFire(Vector3 target)

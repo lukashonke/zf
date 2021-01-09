@@ -26,7 +26,7 @@ public class Chain : MonoBehaviour
     }
     public void OnCollisionEnter2D(Collision2D collision)
     {
-        parent?.OnHandlePhysicsCollision(collision);
+        parent?.OnHandlePhysicsCollision(collision, rb);
     }
 
     public void OnCollisionExit2D(Collision2D collision)
@@ -39,7 +39,7 @@ public class Chain : MonoBehaviour
 
     public void OnTriggerEnter2D(Collider2D collision)
     {
-        parent?.OnHandleTriggerCollision(collision);
+        parent?.OnHandleTriggerCollision(collision, rb);
     }
 
     public void OnTriggerExit2D(Collider2D collision)

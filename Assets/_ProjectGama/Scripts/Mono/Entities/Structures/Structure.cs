@@ -31,8 +31,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         //TODO Tile dat pryc u Structures a pouzivat jen GridInformation na ulozeni infa o tom kde je Structure
         [FoldoutGroup("Structure")] public Tile tile;
 
-        protected Vector3Int startPosition;
-        protected Vector3Int[] tilesPositions;
+        public Vector3Int startPosition;
+        public Vector3Int[] tilesPositions;
         protected int width = 1;
         protected int height = 1;
 

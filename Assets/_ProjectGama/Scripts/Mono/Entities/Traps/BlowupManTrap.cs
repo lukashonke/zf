@@ -12,6 +12,7 @@ using Sirenix.OdinInspector;
 using System.Collections;
 using System.Collections.Generic;
 using System.Text;
+using Assets._ProjectGama.Scripts.Common;
 using EZCameraShake;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -60,6 +61,8 @@ public class BlowupManTrap : Trap, ICanFire
     private bool isRunning = false;
     private float runningTime = 0f;
 
+    public bool kaboomOnlyIfLowHp = true;
+
     // Start is called before the first frame update
     private void Start()
     {
@@ -72,12 +75,11 @@ public class BlowupManTrap : Trap, ICanFire
     {
         base.Update();
 
-        if (IsTriggered)
+        if (!kaboomOnlyIfLowHp && IsTriggered)
         {
             if (this.CanFire(Vector3.zero))
             {
-                Debug.Log("i am triggered");
-                StartCoroutine(this.Kaboom());
+                StartCoroutine(this.Kaboom(false));
             }
         }
     }
@@ -124,15 +126,30 @@ public class BlowupManTrap : Trap, ICanFire
         };
     }
 
-    private IEnumerator Kaboom()
+    public override ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation)
+    {
+        var res = base.ReceiveDamage(damage, dealer, isCritical, damageLocation);
+
+        if (kaboomOnlyIfLowHp && this.hp < this.lowestHealtToKaboom && CanFire(dealer.GetPosition()))
+        {
+            StartCoroutine(Kaboom(true));
+        }
+
+        return res;
+    }
+
+    private IEnumerator Kaboom(bool immediatelly)
     {
         // init vars
         this.isRunning = true;
 
-        while (runningTime < this.timeToKaboom && this.hp > this.lowestHealtToKaboom)
+        if (!immediatelly)
         {
-            runningTime += 0.2f;
-            yield return new WaitForSeconds(0.2f);
+            while (runningTime < this.timeToKaboom && this.hp > this.lowestHealtToKaboom)
+            {
+                runningTime += 0.2f;
+                yield return new WaitForSeconds(0.2f);
+            }
         }
 
         // KABOOOOOM

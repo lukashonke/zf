@@ -1689,6 +1689,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return true;
         }
 
+        public override void ApplyForce(Vector3 velocity)
+        {
+            if (this.rb != null)
+            {
+                rb.AddForce(velocity);
+            }
+        }
+
         public virtual Vector3 Velocity()
         {
             return zombiePath2?.velocity ?? Vector3.zero;

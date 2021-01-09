@@ -216,8 +216,11 @@ MonoBehaviour:
   builtByWorker: 0
   buildDuration: 4
   trailRenderer: {fileID: 0}
+  spawnObjectOnFire: {fileID: 0}
+  spawnObjectOnFireLifetime: 0
   spawnObjectOnHit: {fileID: 0}
   spawnedObjectLifetime: 0
+  forceAlwaysSpawnObjectOnHit: 0
   projectileType: 3
   owner: {fileID: 0}
   originalTarget: {fileID: 0}
@@ -229,6 +232,7 @@ MonoBehaviour:
   projectileLifetime: 10
   damage: 10
   damageRandomAdd: 0
+  forceApply: 50
   pierceChance: 0
   pierceMaxCount: 1
   pierceChanceDecreaseWhenPenetrated: 0

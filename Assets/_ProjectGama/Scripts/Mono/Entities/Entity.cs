@@ -1424,6 +1424,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             return null;
         }
 
+        public virtual void ApplyForce(Vector3 velocity)
+        {
+        }
+
         /// <summary>
         /// called when player intentionally destroys this entity.
         /// </summary>

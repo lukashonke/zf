@@ -19349,7 +19349,7 @@ GameObject:
   - component: {fileID: 4316137675858579156}
   - component: {fileID: 6040822055052456789}
   m_Layer: 0
-  m_Name: vfx_ToonProjectile_BallBlue 1
+  m_Name: vfx_ToonProjectile_BallBlue 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19479,6 +19479,7 @@ MonoBehaviour:
   projectileLifetime: 10
   damage: 10
   damageRandomAdd: 0
+  forceApply: 100
   pierceChance: 0
   pierceMaxCount: 1
   pierceChanceDecreaseWhenPenetrated: 0

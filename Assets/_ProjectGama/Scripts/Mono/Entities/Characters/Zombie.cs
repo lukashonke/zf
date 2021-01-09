@@ -137,6 +137,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Climb Walls")][Tooltip("Position where the zombie will be able to climb down from the wall. Selected using pathfinding.")]
         public Vector3? climbDownPlace;
 
+        public float pushBackSurroundingOnAttackForce = 50f;
+
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Climb Walls")][Tooltip("How long does it take this zombie to climb a wall when all condititions are met.")]
         public float climbUpDuration = 2f;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Climb Walls")][Tooltip("How long does it take this zombie to climb down from a wall when all conditions are met.")]
@@ -364,6 +366,29 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override bool IsClaimingPath()
         {
             return true;
+        }
+
+        
+
+        private Collider2D[] buffer = new Collider2D[255];
+        public override void BeginMeleeAttack(GameObject target)
+        {
+            base.BeginMeleeAttack(target);
+
+            if (pushBackSurroundingOnAttackForce > 0)
+            {
+                var aroundCount = Utils.GetObjectsAtPosition(this.GetPosition(), buffer, physicalSize / 2f);
+
+                for (int i = 0; i < aroundCount; i++)
+                {
+                    var collider = buffer[i];
+                    var entity = collider.GetEntity();
+                    if (entity is Character ch && entity != this)
+                    {
+                        ch.ApplyForce(this.GetForwardVector().normalized * -1 * pushBackSurroundingOnAttackForce);
+                    }
+                }
+            }
         }
 
         /// <summary>
