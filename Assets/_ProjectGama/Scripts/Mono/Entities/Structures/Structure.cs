@@ -123,8 +123,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             (GetNeighbourWall(new Vector3Int(tilePosition.x, tilePosition.y - 1, tilePosition.z)) as DynamicSpriteWall)?.UpdateCurrentSprite();
         }
 
+
+
         private void RefreshTrapTriggers()
         {
+            if (AllowTriggerOnTiles()) return;
+
             var objectsAtPos = Utils.GetObjectsAtPosition(GetPosition(), 1f);
             foreach (Collider2D po in objectsAtPos)
             {
@@ -532,6 +536,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public virtual bool AllowRoomOnTiles()
         {
             return true;
+        }
+
+        public virtual bool AllowTriggerOnTiles()
+        {
+            return false;
         }
 
         [Button("Debug Tiles")]

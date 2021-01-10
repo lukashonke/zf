@@ -18,7 +18,6 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
         private readonly bool keepPositionAroundSpawn;
         private readonly float maxWanderDistance;
         private readonly bool slowlyMovePositionTowardsPlayer;
-        private readonly float movePositionTowardsPlayerDistancePerSecond;
 
         /// <summary>
         /// min duration to wait after random path ended, before selecting a new random path
@@ -45,12 +44,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
         private PathInterpolator pathInterpolator;
 
-        public RandomWanderModule(float updateInterval, bool keepPositionAroundSpawn, float maxWanderDistance, bool slowlyMovePositionTowardsPlayer, float movePositionTowardsPlayerDistancePerSecond) : base(updateInterval)
+        public RandomWanderModule(float updateInterval, bool keepPositionAroundSpawn, float maxWanderDistance, bool slowlyMovePositionTowardsPlayer) : base(updateInterval)
         {
             this.keepPositionAroundSpawn = keepPositionAroundSpawn;
             this.maxWanderDistance = maxWanderDistance;
             this.slowlyMovePositionTowardsPlayer = slowlyMovePositionTowardsPlayer;
-            this.movePositionTowardsPlayerDistancePerSecond = movePositionTowardsPlayerDistancePerSecond;
 
             nextRecalculatePathToPlayer = Time.time + UnityEngine.Random.Range(0, recalculatePathToPlayerInterval);
         }
@@ -72,24 +70,25 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
             if (character.attackTarget != null || (character is Zombie zombie && zombie.isRandomRageMoving))
             {
                 character.SetWandering(false);
+                return;
             }
-            else if (!character.wandering)
-            {
-                if (nextWanderTime < Time.time && character.attackTarget == null && !character.HasMoveTarget())
-                {
-                    nextWanderTime = Time.time + Random.Range(minPauseDuration, maxPauseDuration);
 
-                    if (keepPositionAroundSpawn)
-                    {
-                        TrySetWanderAroundSpawn(character);
-                    }
-                    else
-                    {
-                        TrySetRandomWanderTarget(character);
-                    }
+            if (nextWanderTime < Time.time && character.attackTarget == null)
+            {
+                nextWanderTime = Time.time + Random.Range(minPauseDuration, maxPauseDuration);
+
+                if (keepPositionAroundSpawn)
+                {
+                    TrySetWanderAroundSpawn(character);
+                }
+                else
+                {
+                    TrySetRandomWanderTarget(character);
                 }
             }
         }
+
+        private bool hadRandomWanderTarget;
 
         private bool TrySetWanderAroundSpawn(Character character)
         {
@@ -98,12 +97,17 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                 basePosition = character.GetPosition();
             }
 
-            if (slowlyMovePositionTowardsPlayer && Time.time > nextMoveWanderTime)
+            if ((slowlyMovePositionTowardsPlayer || character.randomWanderTarget.HasValue) && Time.time > nextMoveWanderTime)
             {
-                var prev = basePosition;
-
                 var fromPosition = character.GetPosition();
-                var playerDestination = Utils.GetAttackPlayerDestination(fromPosition);
+                var playerDestination = character.randomWanderTarget ?? Utils.GetAttackPlayerDestination(fromPosition);
+
+                if (hadRandomWanderTarget != character.randomWanderTarget.HasValue)
+                {
+                    nextRecalculatePathToPlayer = 0;
+                }
+
+                hadRandomWanderTarget = character.randomWanderTarget.HasValue;
 
                 if (Utils.Dist2(fromPosition, playerDestination) > 1)
                 {
@@ -111,30 +115,53 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                     {
                         nextRecalculatePathToPlayer = Time.time + recalculatePathToPlayerInterval;
 
-                        Utils.FindPathAsync(character, prev.Value, playerDestination, path =>
+                        Utils.FindPathAsync(character, basePosition.Value, playerDestination, path =>
                         {
                             if (path is ABPath abPath)
                             {
-                                PathInterpolator pi = new PathInterpolator();
-                                pi.SetPath(abPath.vectorPath);
+                                if (path.vectorPath.Count > 1)
+                                {
+                                    var position = character.GetPosition();
 
-                                this.pathInterpolator = pi;
+                                    PathInterpolator pi = new PathInterpolator();
+                                    pi.SetPath(abPath.vectorPath);
+
+                                    pi.MoveToLocallyClosestPoint((position + abPath.originalStartPoint) * 0.5f);
+                                    pi.MoveToLocallyClosestPoint(position);
+
+                                    this.pathInterpolator = pi;
+                                }
+                                else
+                                {
+                                    this.pathInterpolator = null;
+                                }
                             }
-                        });
+                        }, true);
                     }
                 }
 
                 if (this.pathInterpolator != null)
                 {
-                    this.pathInterpolator.distance += movePositionTowardsPlayerDistancePerSecond;
+                    this.pathInterpolator.distance += character.GetRandomWanderDistanceDecreasePerSecond();
 
                     basePosition = this.pathInterpolator.position;
-
-                    //Debug.DrawLine(prev.Value, basePosition.Value, Color.blue, 1f);
                 }
 
                 nextMoveWanderTime = Time.time + moveWanderInterval;
             }
+
+            Func<Vector3> pathTarget = () =>
+            {
+                if (basePosition == null)
+                {
+                    return character.GetPosition();
+                }
+
+                return basePosition.Value;
+            };
+
+            //TODO better random movement
+            character.SetMoveTarget(pathTarget);
 
             Func<Path> pathFunc = () =>
             {
@@ -142,6 +169,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                 {
                     return null;
                 }
+
 
                 var range = Random.Range(1000, (int)(maxWanderDistance * 1000));
                 RandomPath rp = RandomPath.Construct(basePosition.Value, range);
@@ -154,7 +182,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
             };
 
             
-            character.SetPath(pathFunc);
+            //character.SetPath(pathFunc);
 
             return true;
         }

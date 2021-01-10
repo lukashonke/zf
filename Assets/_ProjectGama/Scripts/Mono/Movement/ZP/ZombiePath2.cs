@@ -408,7 +408,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
             return position;
         }
 
-        public Vector3 position { get { return tr.position; } }
+        public Vector3 position { get { return rb.position; } }
 
         public Vector3 velocity 
         {

@@ -28,12 +28,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("How often this bait sends pulses to enemies around to attract them to attack this bait.")]
         public float baitSendInterval = 5f;
+
+        public float baitSendIntervalLongRange = 10f;
+
+        public float wanderToTrapDistancePerSecond = 0.064f;
+
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Random number added or substracted to the send interval.")]
         public float baitSendIntervalRandom = 1f;
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("How much aggression is given to the enemies.")]
         public int aggroGenerated = 10;
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("How far enemies are affected by this zombie bait.")]
-        public float range = 15;
+        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Enemies within this range will have aggression towards this bait.")]
+        public float innerRange = 15;
+
+        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Enemies within this range will slowly move towards this bait.")]
+        public float outerRange = 50;
 
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("If false, this trap is disabled and not generating hate.")]
         public bool generateHate = true;
@@ -49,13 +57,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             base.Start();
 
-            StartCoroutine(SignalAggression());
+            StartCoroutine(SignalAggressionInnerRange());
+            StartCoroutine(SignalAggressionOuterRange());
+
         }
+
+        private Collider2D[] buffer = new Collider2D[1024];
 
         /// <summary>
         /// coroutine that periodically gives aggression towards this trap to zombies within some range
         /// </summary>
-        private IEnumerator SignalAggression()
+        private IEnumerator SignalAggressionInnerRange()
         {
             yield return new WaitForSeconds(1f);
 
@@ -65,9 +77,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 var aggroIfPathExists = aggroGenerated;
                 var aggroIfPathNotExists = (int) (aggroGenerated * 0.9f);
 
-                var nearby = Utils.GetObjectsAtPosition(GetPosition(), range);
-                foreach (Collider2D collider in nearby)
+                var nearbyCount = Utils.GetObjectsAtPosition(GetPosition(), buffer, innerRange, 1 << Utils.ENEMIES_LAYER);
+                for (int i = 0; i < nearbyCount; i++)
                 {
+                    var collider = buffer[i];
+
                     var zombie = collider.gameObject.GetZombie();
                     if (zombie != null && zombie.isAlive && (attractedMonsters == null || attractedMonsters.Contains(zombie.prefabId)))
                     {
@@ -79,6 +93,29 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                         {
                             zombie.AddAggression(this, aggroIfPathNotExists, aggroIfPathNotExists, aggroIfPathNotExists);
                         }
+                    }
+                }
+
+                yield return new WaitForSeconds(baitSendInterval + Random.Range(-baitSendIntervalRandom, baitSendIntervalRandom));
+            }
+        }
+
+        private IEnumerator SignalAggressionOuterRange()
+        {
+            yield return new WaitForSeconds(1f);
+
+            while (isAlive)
+            {
+                var nearbyCount = Utils.GetObjectsAtPosition(GetPosition(), buffer, outerRange, 1 << Utils.ENEMIES_LAYER);
+                for (int i = 0; i < nearbyCount; i++)
+                {
+                    var collider = buffer[i];
+
+                    var zombie = collider.gameObject.GetZombie();
+                    if (zombie != null && zombie.isAlive)
+                    {
+                        zombie.randomWanderTarget = this.GetPosition();
+                        zombie.SetRandomWanderDistanceDecreasePerSecond(wanderToTrapDistancePerSecond);
                     }
                 }
 
@@ -185,8 +222,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             return (placeholderPos, placeholderHeading) =>
             {
-                Action action = () => Shapes.Draw.RingDashed(placeholderPos, Quaternion.Euler(0, 0, Time.time % 360), range, Color.gray);
-                return new List<Action>() { action };
+                Action action = () => Shapes.Draw.RingDashed(placeholderPos, Quaternion.Euler(0, 0, Time.time % 360), innerRange, Color.gray);
+
+                Action action2 = () => Shapes.Draw.RingDashed(placeholderPos, Quaternion.Euler(0, 0, Time.time % 360), outerRange, Color.gray);
+
+                return new List<Action>() { action, action2 };
             };
         }
 
@@ -196,7 +236,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             {
                 var pos = GetPosition();
 
-                ShapesDrawer.Draw(() => Shapes.Draw.RingDashed(pos, Quaternion.Euler(0, 0, Time.time % 360), range, Color.gray),  0.1f, this.gameObject, false, NotificationConstants.VisualiseZombieBait.ToString());
+                ShapesDrawer.Draw(() => Shapes.Draw.RingDashed(pos, Quaternion.Euler(0, 0, Time.time % 360), innerRange, Color.gray),  0.1f, this.gameObject, false, NotificationConstants.VisualiseZombieBait.ToString());
+
+                ShapesDrawer.Draw(() => Shapes.Draw.RingDashed(pos, Quaternion.Euler(0, 0, Time.time % 360), outerRange, Color.gray),  0.1f, this.gameObject, false, NotificationConstants.VisualiseZombieBait.ToString());
+
             }
 
             return null;

@@ -40,6 +40,7 @@ namespace Assets._ProjectGama.Scripts.Util
         public const int UNWALKABLE_LAYER = 8;
         public const int DOOR_LAYER = 13;
         public const int TRIGGER_TRAP_LAYER = 12;
+        public const int ENEMIES_LAYER = 10;
 
         /// <summary>
         /// Get a list of all colliders that fall within a circular area.
@@ -52,6 +53,11 @@ namespace Assets._ProjectGama.Scripts.Util
         public static int GetObjectsAtPosition(Vector3 pos, Collider2D[] buffer, float radius=0.2f)
         {
             return Physics2D.OverlapCircleNonAlloc(pos, radius, buffer);
+        }
+
+        public static int GetObjectsAtPosition(Vector3 pos, Collider2D[] buffer, float radius, int layerMask)
+        {
+            return Physics2D.OverlapCircleNonAlloc(pos, radius, buffer, layerMask);
         }
 
         /// <summary>
@@ -481,21 +487,24 @@ namespace Assets._ProjectGama.Scripts.Util
         /// <summary>
         /// copies Seeker objects settings from an entity (path preferences, penalties, etc) to a generic Pathfinding path that is not linked with any Entity yet
         /// </summary>
-        public static void CopySeekerSettingsToPath(Entity owner, Path path)
+        public static void CopySeekerSettingsToPath(Entity owner, Path path, bool applyTraversalProvider=true)
         {
-            if (owner is Zombie && ((Zombie)owner).IsClaimingPath())
+            if (applyTraversalProvider)
             {
-                path.claimedObject = owner.GetEntityId();
-                path.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
-            }
-            else
-            {
-                path.claimedObject = 0;
-            }
+                if (owner is Zombie && ((Zombie)owner).IsClaimingPath())
+                {
+                    path.claimedObject = owner.GetEntityId();
+                    path.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
+                }
+                else
+                {
+                    path.claimedObject = 0;
+                }
 
-            if (owner is Player)
-            {
-                path.traversalProvider = Gamesystem.Instance.SoldierTraversalProvider;
+                if (owner is Player)
+                {
+                    path.traversalProvider = Gamesystem.Instance.SoldierTraversalProvider;
+                }
             }
 
             if (owner.GetSeeker() != null)
@@ -522,11 +531,11 @@ namespace Assets._ProjectGama.Scripts.Util
             result(path);
         }
 
-        public static void FindPathAsync(Entity owner, Vector3 from, Vector3 to, Action<Path> result)
+        public static void FindPathAsync(Entity owner, Vector3 from, Vector3 to, Action<Path> result, bool applyTraversalProvider)
         {
             var path = ABPath.Construct(from, to, null);
 
-            CopySeekerSettingsToPath(owner, path);
+            CopySeekerSettingsToPath(owner, path, applyTraversalProvider);
 
             AstarPath.StartPath(path);
             path.callback = path1 => result(path1);
@@ -1157,6 +1166,8 @@ namespace Assets._ProjectGama.Scripts.Util
             if(s == null) return true;
 
             if (structure is StationaryTrap) return true;
+
+            if (structure.AllowTriggerOnTiles()) return true;
 
             return false;
         }

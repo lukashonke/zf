@@ -110,6 +110,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
         public bool canSeeThroughDoor = false;
 
+        public Vector3? randomWanderTarget = null;
+
         /// <summary>
         /// jake zvuky je schopen jeste slyset
         /// </summary>
@@ -1567,6 +1569,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             RegisterDeadBodyForBlockedPath();
         }
 
+        public virtual float GetRandomWanderDistanceDecreasePerSecond()
+        {
+            return 0;
+        }
+
+        public virtual void SetRandomWanderDistanceDecreasePerSecond(float f)
+        {
+
+        }
+
         /// <summary>
         /// returns true if dead body of this instance can be registered using <see cref="RegisterDeadBodyForBlockedPath"/> method
         /// </summary>
@@ -1899,7 +1911,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public void ResetPathSmoothing()
         {
-            Debug.Log("reseting");
             if (currentPathSmoothing != GetDefaultPathSmoothing())
             {
                 SetPathSmoothingType(GetDefaultPathSmoothing());

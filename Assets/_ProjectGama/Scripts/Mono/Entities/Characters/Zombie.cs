@@ -167,6 +167,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             Initialize();
+
+            currentWanderCloserToPlayerDistancePerSecond = wanderCloserToPlayerDistancePerSecond;
         }
 
         public override void Start()
@@ -235,7 +237,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             Ai.Modules.Add(new LeadZombieModule(aiUpdateInterval));
 
-            Ai.Modules.Add(new RandomWanderModule(aiUpdateInterval, true, maxWanderDistance, slowlyWanderCloserToPlayer, wanderCloserToPlayerDistancePerSecond));
+            Ai.Modules.Add(new RandomWanderModule(aiUpdateInterval, true, maxWanderDistance, slowlyWanderCloserToPlayer));
 
             Ai.Modules.Add(new FollowNoiseModule(aiUpdateInterval));
 
@@ -709,6 +711,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override float GetCriticalDamageMultiplier(AttackType type)
         {
             return criticalDamageMultiplier;
+        }
+
+        public override float GetRandomWanderDistanceDecreasePerSecond()
+        {
+            return currentWanderCloserToPlayerDistancePerSecond;
+        }
+
+        private float currentWanderCloserToPlayerDistancePerSecond;
+        public override void SetRandomWanderDistanceDecreasePerSecond(float f)
+        {
+            currentWanderCloserToPlayerDistancePerSecond = f;
         }
 
         public override string GetEntityUiTitle()

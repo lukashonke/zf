@@ -229,7 +229,7 @@ MonoBehaviour:
   entitiesDealtDamageTo: 0
   speed: 15
   range: 0
-  projectileLifetime: 10
+  projectileLifetime: 0.5
   damage: 10
   damageRandomAdd: 0
   forceApply: 50
