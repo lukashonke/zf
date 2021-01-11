@@ -38,7 +38,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 tool = BuildTool.Line,
                 entity = new TiledBuildEntity
                 {
-                    prefab = Gamesystem.Instance.woodenBarricade,
+                    prefab = Gamesystem.References.woodenBarricade,
                     snapToTileCenter = true
                 },
                 description = "Basic wall to guard against zombies. Low strength.",
@@ -55,7 +55,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 tool = BuildTool.Line,
                 entity = new TiledBuildEntity
                 {
-                    prefab = Gamesystem.Instance.thinWoodenWall,
+                    prefab = Gamesystem.References.thinWoodenWall,
                     snapToTileCenter = true
                 },
                 description = "Basic wall to guard against zombies. Low strength.",
@@ -72,7 +72,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 tool = BuildTool.Line,
                 entity = new TiledBuildEntity
                 {
-                    prefab = Gamesystem.Instance.woodenWallPrefab,
+                    prefab = Gamesystem.References.woodenWallPrefab,
                     snapToTileCenter = true
                 },
                 description = "Basic wall to guard against zombies. Medium strength.",
@@ -89,7 +89,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 tool = BuildTool.Line,
                 entity = new TiledBuildEntity
                 {
-                    prefab = Gamesystem.Instance.stoneWallPrefab,
+                    prefab = Gamesystem.References.stoneWallPrefab,
                     snapToTileCenter = true
                 },
                 description = "Basic wall to guard against zombies. High strength.",
@@ -147,7 +147,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new TiledBuildEntity
                         {
-                            prefab = Gamesystem.Instance.woodenDoor,
+                            prefab = Gamesystem.References.woodenDoor,
                             snapToTileCenter = true
                         },
                         description = "Basic wall to guard against zombies.",
@@ -175,8 +175,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         entity = new RoomDefineEntity()
                         {
                             roomType = RoomType.Storage,
-                            placeholder = Gamesystem.Instance.roomPlaceholder,
-                            deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder
+                            placeholder = Gamesystem.References.roomPlaceholder,
+                            deletePlaceholder = Gamesystem.References.roomDeletePlaceholder
                         },
                         description = "Defined space for storing resources into storage boxes.",
                         additionalDescription = new List<string>() { "only 1 can be defined" },
@@ -190,8 +190,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         entity = new RoomDefineEntity()
                         {
                             roomType = RoomType.ZombieStorage,
-                            placeholder = Gamesystem.Instance.roomPlaceholder,
-                            deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder
+                            placeholder = Gamesystem.References.roomPlaceholder,
+                            deletePlaceholder = Gamesystem.References.roomDeletePlaceholder
                         },
                         description = "Defined space for storing dead enemies into storage boxes.",
                         additionalDescription = new List<string>() { "only 1 can be defined" },
@@ -205,8 +205,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         entity = new RoomDefineEntity()
                         {
                             roomType = RoomType.Portal,
-                            placeholder = Gamesystem.Instance.roomPlaceholder,
-                            deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder,
+                            placeholder = Gamesystem.References.roomPlaceholder,
+                            deletePlaceholder = Gamesystem.References.roomDeletePlaceholder,
                             encloseWith = woodenWall
                         },
                         description = "Defined space where soldiers will be summoned.",
@@ -220,8 +220,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         entity = new RoomDefineEntity()
                         {
                             roomType = RoomType.Barracks,
-                            placeholder = Gamesystem.Instance.roomPlaceholder,
-                            deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder,
+                            placeholder = Gamesystem.References.roomPlaceholder,
+                            deletePlaceholder = Gamesystem.References.roomDeletePlaceholder,
                             encloseWith = woodenWall
                         },
                         description = "Defined space for your soldiers to rest.",
@@ -235,8 +235,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         entity = new RoomDefineEntity()
                         {
                             roomType = RoomType.Workshop,
-                            placeholder = Gamesystem.Instance.roomPlaceholder,
-                            deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder,
+                            placeholder = Gamesystem.References.roomPlaceholder,
+                            deletePlaceholder = Gamesystem.References.roomDeletePlaceholder,
                             encloseWith = woodenWall
                         },
                         description = "Simple items like ammo can be crafted here.",
@@ -250,8 +250,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         entity = new RoomDefineEntity()
                         {
                             roomType = RoomType.Farm,
-                            placeholder = Gamesystem.Instance.roomPlaceholder,
-                            deletePlaceholder = Gamesystem.Instance.roomDeletePlaceholder,
+                            placeholder = Gamesystem.References.roomPlaceholder,
+                            deletePlaceholder = Gamesystem.References.roomDeletePlaceholder,
                             encloseWith = woodenWall
                         },
                         description = "Food can be grown here.",
@@ -267,8 +267,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         tool = BuildTool.Rect,
                         entity = new TileBuildEntity()
                         {
-                            placeholder = Gamesystem.Instance.roomPlaceholder,
-                            tile = Gamesystem.Instance.woodenFloorTile,
+                            placeholder = Gamesystem.References.roomPlaceholder,
+                            tile = Gamesystem.References.woodenFloorTile,
                             tileType = TileType.CustomFloor
                         },
                         description = "Decorative flooring.",
@@ -281,8 +281,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         tool = BuildTool.Rect,
                         entity = new TileBuildEntity()
                         {
-                            placeholder = Gamesystem.Instance.roomPlaceholder,
-                            tile = Gamesystem.Instance.stonePathFloorTile,
+                            placeholder = Gamesystem.References.roomPlaceholder,
+                            tile = Gamesystem.References.stonePathFloorTile,
                             tileType = TileType.CustomFloor
                         },
                         description = "Decorative flooring.",
@@ -295,8 +295,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         tool = BuildTool.Rect,
                         entity = new TileBuildEntity()
                         {
-                            placeholder = Gamesystem.Instance.roomPlaceholder,
-                            tile = Gamesystem.Instance.concreteFloorTile,
+                            placeholder = Gamesystem.References.roomPlaceholder,
+                            tile = Gamesystem.References.concreteFloorTile,
                             tileType = TileType.CustomFloor
                         },
                         description = "Decorative flooring.",
@@ -312,7 +312,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.lampPrefab,
+                            prefab = Gamesystem.References.lampPrefab,
                         },
                         buildOnGround = true,
                         description = "Decorative lamp.",
@@ -325,7 +325,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.cctv,
+                            prefab = Gamesystem.References.cctv,
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
@@ -339,7 +339,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.cctvSmall,
+                            prefab = Gamesystem.References.cctvSmall,
                             snapToTileCenter = false
                         },
                         buildOnGround = true,
@@ -353,7 +353,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.bed,
+                            prefab = Gamesystem.References.bed,
                             snapToTileCenter = true
                         },
                         requiredRooms = new List<RoomType> {RoomType.Barracks },
@@ -369,7 +369,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.oven,
+                            prefab = Gamesystem.References.oven,
                             snapToTileCenter = true
                         },
                         requiredRooms = new List<RoomType> {RoomType.Farm },
@@ -385,7 +385,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.soldierSpawner,
+                            prefab = Gamesystem.References.soldierSpawner,
                             snapToTileCenter = true
                         },
                         requiredRooms = new List<RoomType> {RoomType.Portal },
@@ -401,7 +401,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.cropField,
+                            prefab = Gamesystem.References.cropField,
                             snapToTileCenter = true
                         },
                         requiredRooms = new List<RoomType> {RoomType.Farm },
@@ -417,7 +417,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.storageBox,
+                            prefab = Gamesystem.References.storageBox,
                             snapToTileCenter = true
                         },
                         requiredRooms = new List<RoomType> {RoomType.Storage },
@@ -434,7 +434,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.largeStorageBox,
+                            prefab = Gamesystem.References.largeStorageBox,
                             snapToTileCenter = true
                         },
                         requiredRooms = new List<RoomType> {RoomType.Storage },
@@ -450,7 +450,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.corpseStorageBox,
+                            prefab = Gamesystem.References.corpseStorageBox,
                             snapToTileCenter = true
                         },
                         requiredRooms = new List<RoomType> {RoomType.ZombieStorage },
@@ -467,7 +467,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.largeCorpseStorageBox,
+                            prefab = Gamesystem.References.largeCorpseStorageBox,
                             snapToTileCenter = true
                         },
                         requiredRooms = new List<RoomType> {RoomType.ZombieStorage },
@@ -483,7 +483,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.largeWoodStorageBox,
+                            prefab = Gamesystem.References.largeWoodStorageBox,
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
@@ -497,7 +497,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.workshopBench,
+                            prefab = Gamesystem.References.workshopBench,
                             snapToTileCenter = true
                         },
                         requiredRooms = new List<RoomType> {RoomType.Workshop },
@@ -516,7 +516,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
                         {
-                            prefab = Gamesystem.Instance.zombieBaitPrefab,
+                            prefab = Gamesystem.References.zombieBaitPrefab,
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
@@ -530,7 +530,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
                         {
-                            prefab = Gamesystem.Instance.werewolfBaitPrefab,
+                            prefab = Gamesystem.References.werewolfBaitPrefab,
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
@@ -544,7 +544,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
                         {
-                            prefab = Gamesystem.Instance.skeletonBaitPrefab,
+                            prefab = Gamesystem.References.skeletonBaitPrefab,
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
@@ -558,10 +558,10 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
                         {
-                            prefab = Gamesystem.Instance.arrowTrapPrefab,
+                            prefab = Gamesystem.References.arrowTrapPrefab,
                             snapToTileCenter = true
                         },
-                        material = Gamesystem.Instance.trapBlueUiMaterial,
+                        material = Gamesystem.References.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new ArrowTrap().GetUiBriefDescription(),
                         additionalDescription = new List<string>() { "every shot consumes arrows" },
@@ -574,10 +574,10 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
                         {
-                            prefab = Gamesystem.Instance.gunTrap,
+                            prefab = Gamesystem.References.gunTrap,
                             snapToTileCenter = true
                         },
-                        material = Gamesystem.Instance.trapBlueUiMaterial,
+                        material = Gamesystem.References.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new GunTrap().GetUiBriefDescription(),
                         additionalDescription = new List<string>() { "every shot consumes stone ammo" },
@@ -590,7 +590,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
                         {
-                            prefab = Gamesystem.Instance.pushTrap,
+                            prefab = Gamesystem.References.pushTrap,
                             snapToTileCenter = true
                         },
                         requiredStructures = new List<Type>() { typeof(Wall) },
@@ -605,7 +605,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
                         {
-                            prefab = Gamesystem.Instance.mudTrap,
+                            prefab = Gamesystem.References.mudTrap,
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
@@ -620,7 +620,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
                         {
-                            prefab = Gamesystem.Instance.wallSpikesTrap,
+                            prefab = Gamesystem.References.wallSpikesTrap,
                             snapToTileCenter = true
                         },
                         buildOnWallSide = true,
@@ -635,7 +635,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
                         {
-                            prefab = Gamesystem.Instance.rotateChainTrap,
+                            prefab = Gamesystem.References.rotateChainTrap,
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
@@ -649,7 +649,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
                         {
-                            prefab = Gamesystem.Instance.decoyTrap,
+                            prefab = Gamesystem.References.decoyTrap,
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
@@ -663,7 +663,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
                         {
-                            prefab = Gamesystem.Instance.blowupManTrap,
+                            prefab = Gamesystem.References.blowupManTrap,
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
@@ -677,11 +677,11 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         id = PrefabIds.Spearman,
                         label = "Spearman",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200)},
-                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.Instance.soldierSpearmanPrefab.GetPlayer().dailyWage), new ItemCost(GameResource.Food, 1)},
+                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierSpearmanPrefab.GetPlayer().dailyWage), new ItemCost(GameResource.Food, 1)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.soldierSpearmanPrefab,
+                            prefab = Gamesystem.References.soldierSpearmanPrefab,
                             onSpawnAction = (go) => go.GetComponent<Soldier>().SetWeapon(SoldierWeapon.Spear)
                         },
                         buildOnGround = true,
@@ -695,11 +695,11 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         id = PrefabIds.Bowman,
                         label = "Bowman",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200)},
-                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.Instance.soldierBowPrefab.GetPlayer().dailyWage), new ItemCost(GameResource.Food, 1)},
+                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierBowPrefab.GetPlayer().dailyWage), new ItemCost(GameResource.Food, 1)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.soldierBowPrefab,
+                            prefab = Gamesystem.References.soldierBowPrefab,
                             onSpawnAction = (go) => go.GetComponent<Soldier>().SetWeapon(SoldierWeapon.Bow)
                         },
                         buildOnGround = true,
@@ -713,11 +713,11 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         id = PrefabIds.Knight,
                         label = "Knight",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500)},
-                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.Instance.soldierKnightPrefab.GetPlayer().dailyWage), new ItemCost(GameResource.Food, 1)},
+                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierKnightPrefab.GetPlayer().dailyWage), new ItemCost(GameResource.Food, 1)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.soldierKnightPrefab,
+                            prefab = Gamesystem.References.soldierKnightPrefab,
                             onSpawnAction = (go) => go.GetComponent<Soldier>().SetWeapon(SoldierWeapon.Sword)
                         },
                         buildOnGround = true,
@@ -731,11 +731,11 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         id = PrefabIds.Blunderbussman,
                         label = "Blunderbussman",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500)},
-                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.Instance.soldierBlunderbussPrefab.GetPlayer().dailyWage), new ItemCost(GameResource.Food, 1)},
+                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierBlunderbussPrefab.GetPlayer().dailyWage), new ItemCost(GameResource.Food, 1)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.soldierBlunderbussPrefab,
+                            prefab = Gamesystem.References.soldierBlunderbussPrefab,
                             onSpawnAction = (go) => go.GetComponent<Soldier>().SetWeapon(SoldierWeapon.Blunderbuss)
                         },
                         buildOnGround = true,
@@ -749,11 +749,11 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         id = PrefabIds.Crossbowman,
                         label = "Crossbowman",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500)},
-                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.Instance.soldierCrossbowPrefab.GetPlayer().dailyWage), new ItemCost(GameResource.Food, 1)},
+                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierCrossbowPrefab.GetPlayer().dailyWage), new ItemCost(GameResource.Food, 1)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.soldierCrossbowPrefab,
+                            prefab = Gamesystem.References.soldierCrossbowPrefab,
                             onSpawnAction = (go) => go.GetComponent<Soldier>().SetWeapon(SoldierWeapon.Crossbow)
                         },
                         buildOnGround = true,
@@ -767,11 +767,11 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         id = PrefabIds.Worker,
                         label = "Worker",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 100)},
-                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.Instance.workerPrefab.GetPlayer().dailyWage), new ItemCost(GameResource.Food, 1)},
+                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.workerPrefab.GetPlayer().dailyWage), new ItemCost(GameResource.Food, 1)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.workerPrefab,
+                            prefab = Gamesystem.References.workerPrefab,
                         },
                         buildOnGround = true,
                         //requiredRooms = new List<RoomType> {RoomType.Barracks },
@@ -791,13 +791,13 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.zombieWeakPrefab,
+                            prefab = Gamesystem.References.zombieWeakPrefab,
                             onSpawnAction = go =>
                             {
                                 for (int i = 0; i < 10; i++)
                                 {
                                     var pos = Utils.GenerateRandomPositionAround(go.transform.position, 1f, 0.1f);
-                                    Gamesystem.CreateObject(Gamesystem.Instance.zombieWeakPrefab, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
+                                    Gamesystem.CreateObject(Gamesystem.References.zombieWeakPrefab, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
                                 }
                             }
                         },
@@ -812,10 +812,10 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.zombiePrefab,
+                            prefab = Gamesystem.References.zombiePrefab,
                             onSpawnAction = go =>
                             {
-                                List<GameObject> zombies = new List<GameObject>() { Gamesystem.Instance.zombiePrefab, Gamesystem.Instance.zombieFatPrefab, Gamesystem.Instance.zombieSkinnyPrefab };
+                                List<GameObject> zombies = new List<GameObject>() { Gamesystem.References.zombiePrefab, Gamesystem.References.zombieFatPrefab, Gamesystem.References.zombieSkinnyPrefab };
 
                                 for (int i = 0; i < 10; i++)
                                 {
@@ -835,13 +835,13 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.zombieEnhancedPrefab,
+                            prefab = Gamesystem.References.zombieEnhancedPrefab,
                             onSpawnAction = go =>
                             {
                                 for (int i = 0; i < 10; i++)
                                 {
                                     var pos = Utils.GenerateRandomPositionAround(go.transform.position, 1f, 0.1f);
-                                    Gamesystem.CreateObject(Gamesystem.Instance.zombieEnhancedPrefab, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
+                                    Gamesystem.CreateObject(Gamesystem.References.zombieEnhancedPrefab, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
                                 }
                             }
                         },
@@ -856,7 +856,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.zombiePrefab,
+                            prefab = Gamesystem.References.zombiePrefab,
                         },
                         canBuildNearZombies = true
                     },
@@ -869,7 +869,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.zombieFatPrefab,
+                            prefab = Gamesystem.References.zombieFatPrefab,
                         },
                         canBuildNearZombies = true
                     },
@@ -882,7 +882,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.zombieSkinnyPrefab,
+                            prefab = Gamesystem.References.zombieSkinnyPrefab,
                         },
                         canBuildNearZombies = true
                     },
@@ -893,7 +893,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.zombiePrefab,
+                            prefab = Gamesystem.References.zombiePrefab,
                             onSpawnAction = (go) =>
                             {
                                 go.GetZombie().isZombieLeader = true;
@@ -908,7 +908,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.zombieEnhancedPrefab,
+                            prefab = Gamesystem.References.zombieEnhancedPrefab,
                         },
                         canBuildNearZombies = true
                     },
@@ -919,7 +919,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.zombieEnhancedPrefab,
+                            prefab = Gamesystem.References.zombieEnhancedPrefab,
                             onSpawnAction = (go) =>
                             {
                                 go.GetZombie().isZombieLeader = true;
@@ -936,7 +936,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.skeletonPrefab,
+                            prefab = Gamesystem.References.skeletonPrefab,
                         },
                         canBuildNearZombies = true
                     },
@@ -949,7 +949,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.werewolfPrefab,
+                            prefab = Gamesystem.References.werewolfPrefab,
                         },
                         canBuildNearZombies = true
                     },
@@ -960,7 +960,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.shootingTargetPrefab,
+                            prefab = Gamesystem.References.shootingTargetPrefab,
                         },
                         canBuildNearZombies = true
                     },
@@ -971,7 +971,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.zombieSpawnerPrefab,
+                            prefab = Gamesystem.References.zombieSpawnerPrefab,
                             snapToTileCenter = true
                         },
                         canBuildNearZombies = true
@@ -983,7 +983,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.treePrefab,
+                            prefab = Gamesystem.References.treePrefab,
                         },
                         canBuildNearZombies = true
                     },
@@ -994,7 +994,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.Instance.fruitBushPrefab,
+                            prefab = Gamesystem.References.fruitBushPrefab,
                         },
                         canBuildNearZombies = true
                     },

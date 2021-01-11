@@ -19,7 +19,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
 
         public override Tile GetDefaultRoomFloorTile()
         {
-            return Gamesystem.Instance.grassTile;
+            return Gamesystem.References.grassTile;
         }
 
         public override void OnFoundStructuresInRoom(List<Structure> structures)

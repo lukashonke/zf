@@ -158,7 +158,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 iconGo.GetComponent<UnityEngine.UI.Button>().onClick.AddListener(() =>
                 {
-                    MasterAudio.PlaySoundAndForget(Gamesystem.Instance.categoryCollapseSoundEffect);
+                    MasterAudio.PlaySoundAndForget(Gamesystem.References.categoryCollapseSoundEffect);
 
                     OnZombieStorageItemCollapse(go);
                 });
@@ -190,7 +190,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         {
                             transform.gameObject.GetComponent<Button>().onClick.AddListener(() =>
                             {
-                                MasterAudio.PlaySoundAndForget(Gamesystem.Instance.onSellZombieSoundEffect);
+                                MasterAudio.PlaySoundAndForget(Gamesystem.References.onSellZombieSoundEffect);
 
                                 SellZombie(kp.Key, zombieCorpseDamage, 1, true);
                             });
@@ -200,7 +200,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         {
                             transform.gameObject.GetComponent<Button>().onClick.AddListener(() =>
                             {
-                                MasterAudio.PlaySoundAndForget(Gamesystem.Instance.onSellZombieSoundEffect);
+                                MasterAudio.PlaySoundAndForget(Gamesystem.References.onSellZombieSoundEffect);
 
                                 SellZombie(kp.Key, zombieCorpseDamage, 10, true);
                             });
@@ -237,7 +237,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                             selector.selectorEvent.AddListener(pick =>
                             {
-                                MasterAudio.PlaySoundAndForget(Gamesystem.Instance.uiClickSoundEffect);
+                                MasterAudio.PlaySoundAndForget(Gamesystem.References.uiClickSoundEffect);
 
                                 OnHorizontalSelectorEvent(kp.Key, zombieCorpseDamage, pick);
                             });
@@ -735,11 +735,11 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             if(BuyResourceForMoney(resourceMetadata[val].tradeSettings.boughtAmountFirstButton, val))
             {
-                MasterAudio.PlaySoundAndForget(Gamesystem.Instance.onBuyResourceSoundEffect);
+                MasterAudio.PlaySoundAndForget(Gamesystem.References.onBuyResourceSoundEffect);
             }
             else
             {
-                MasterAudio.PlaySoundAndForget(Gamesystem.Instance.cannotBuildHereSoundEffect);
+                MasterAudio.PlaySoundAndForget(Gamesystem.References.cannotBuildHereSoundEffect);
             }
         }
 
@@ -749,11 +749,11 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             if (BuyResourceForMoney(resourceMetadata[val].tradeSettings.boughtAmountSecondButton, val))
             {
-                MasterAudio.PlaySoundAndForget(Gamesystem.Instance.onBuyResourceSoundEffect);
+                MasterAudio.PlaySoundAndForget(Gamesystem.References.onBuyResourceSoundEffect);
             }
             else
             {
-                MasterAudio.PlaySoundAndForget(Gamesystem.Instance.cannotBuildHereSoundEffect);
+                MasterAudio.PlaySoundAndForget(Gamesystem.References.cannotBuildHereSoundEffect);
             }
         }
 
@@ -765,7 +765,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             resourceMetadata[resource].resourceAutobuy = b;
 
-            MasterAudio.PlaySoundAndForget(Gamesystem.Instance.uiClickSoundEffect);
+            MasterAudio.PlaySoundAndForget(Gamesystem.References.uiClickSoundEffect);
         }
 
         private bool BuyResourceForMoney(int amount, GameResource resource)
@@ -881,7 +881,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 int notificationId = "player-population-nobeds".GetHashCode();
                 if (playerPopulation > bedCount)
                 {
-                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Not enough beds for your units!", "Some soldiers or workers will not regenerate HP.", float.MaxValue, Gamesystem.Instance.genericIcon);
+                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Not enough beds for your units!", "Some soldiers or workers will not regenerate HP.", float.MaxValue, Gamesystem.References.genericIcon);
                 }
                 else
                 {

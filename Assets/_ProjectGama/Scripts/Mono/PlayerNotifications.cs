@@ -51,7 +51,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 notificationId = "unpaid-units".GetHashCode();
                 if (GameobjectHolder.Instance.players.Any(p => p.isAlive && p.daysNotPaid > 0))
                 {
-                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Units were not paid.", "Some of your soldiers or workers were not paid.", float.MaxValue, Gamesystem.Instance.resourceMoneyIcon);
+                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Units were not paid.", "Some of your soldiers or workers were not paid.", float.MaxValue, Gamesystem.References.resourceMoneyIcon);
                 }
                 else
                 {
@@ -61,7 +61,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 notificationId = "unfed-units".GetHashCode();
                 if (GameobjectHolder.Instance.players.Any(p => p.isAlive && p.daysNotFed > 0))
                 {
-                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Units were not fed.", "Some of your soldiers or workers were not fed.", float.MaxValue, Gamesystem.Instance.resourceFoodIcon);
+                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Units were not fed.", "Some of your soldiers or workers were not fed.", float.MaxValue, Gamesystem.References.resourceFoodIcon);
                 }
                 else
                 {
@@ -72,7 +72,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             notificationId = "no-resourcestorage".GetHashCode();
             if (notifyAboutStorage && !GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == RoomType.Storage && r.CanFunction()))
             {
-                Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Storage.", "Storage allows you to gather and use various resources.", float.MaxValue, Gamesystem.Instance.genericIcon);
+                Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Storage.", "Storage allows you to gather and use various resources.", float.MaxValue, Gamesystem.References.genericIcon);
             }
             else
             {
@@ -85,7 +85,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 notificationId = "no-zombiestorage".GetHashCode();
                 if (notifyAboutMorgue && !GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == RoomType.ZombieStorage && r.CanFunction()))
                 {
-                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Morgue.", "Morgue allows you to store and sell enemy corpses.", float.MaxValue, Gamesystem.Instance.genericIcon);
+                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Morgue.", "Morgue allows you to store and sell enemy corpses.", float.MaxValue, Gamesystem.References.genericIcon);
                 }
                 else
                 {
@@ -97,13 +97,13 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                     if (adviceAboutFood)
                     {
-                        Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info, "advice-getfood".GetHashCode(), $"Focus on finding food", "Your units want to eat. No food makes them less effective.", float.MaxValue, Gamesystem.Instance.resourceFoodIcon);
+                        Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info, "advice-getfood".GetHashCode(), $"Focus on finding food", "Your units want to eat. No food makes them less effective.", float.MaxValue, Gamesystem.References.resourceFoodIcon);
                         adviceAboutFood = false;
                     }
 
                     if (adviceAboutWood)
                     {
-                        Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info, "advice-getwood".GetHashCode(), $"Focus on collecting wood", "Wood is used to build basic traps and structures, like walls.", float.MaxValue, Gamesystem.Instance.resourceWoodIcon);
+                        Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info, "advice-getwood".GetHashCode(), $"Focus on collecting wood", "Wood is used to build basic traps and structures, like walls.", float.MaxValue, Gamesystem.References.resourceWoodIcon);
                         adviceAboutWood = false;
                     }
 
@@ -112,7 +112,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         notificationId = "no-portal".GetHashCode();
                         if (!GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == RoomType.Portal && r.CanFunction()))
                         {
-                            Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Portal.", "Portal allows you to summon new units.", float.MaxValue, Gamesystem.Instance.genericIcon);
+                            Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Portal.", "Portal allows you to summon new units.", float.MaxValue, Gamesystem.References.genericIcon);
                         }
                         else
                         {
@@ -126,7 +126,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         notificationId = "no-workshop".GetHashCode();
                         if (!GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == RoomType.Workshop && r.CanFunction()))
                         {
-                            Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Workshop.", "Workshop allows you to craft ammunition for soldiers and traps.", float.MaxValue, Gamesystem.Instance.genericIcon);
+                            Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Workshop.", "Workshop allows you to craft ammunition for soldiers and traps.", float.MaxValue, Gamesystem.References.genericIcon);
                         }
                         else
                         {

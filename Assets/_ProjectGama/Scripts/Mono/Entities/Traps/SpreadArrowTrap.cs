@@ -229,7 +229,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                             Gamesystem.Instance.MapEditor.StartSettingTrigger(this);
                         },
                         closeInfoWindowAfterClick = true,
-                        Icon = Gamesystem.Instance.changeTriggerIcon
+                        Icon = Gamesystem.References.changeTriggerIcon
                     },
                     new ContextAction
                     {
@@ -239,7 +239,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                             InitDefaultTrapTiles();
                         },
                         closeInfoWindowAfterClick = true,
-                        Icon = Gamesystem.Instance.changeTriggerIcon
+                        Icon = Gamesystem.References.changeTriggerIcon
                     }
                 });
         }

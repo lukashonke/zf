@@ -93,7 +93,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
                         targetEntity.ReceiveDamage(damage, character, isCritical, targetEntity.GetPosition());
 
-                        var spawned = PoolManager.Pools[Pools.Effects].Spawn(Gamesystem.Instance.hitEffect, targetEntity.physicsCollider.ClosestPoint(character.GetPosition()), Utils.RandomRotation());
+                        var spawned = PoolManager.Pools[Pools.Effects].Spawn(Gamesystem.References.hitEffect, targetEntity.physicsCollider.ClosestPoint(character.GetPosition()), Utils.RandomRotation());
                         PoolManager.Pools[Pools.Effects].Despawn(spawned, 1f);
 
                         if (character is Worker worker && worker.harvestTarget == targetEntity)

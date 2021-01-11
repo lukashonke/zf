@@ -195,37 +195,37 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [FoldoutGroup("QUICK WAVE")]
         [BoxGroup("QUICK WAVE/Quick Wave groups")]
         [ResponsiveButtonGroup("QUICK WAVE/Quick Wave groups/Quick Wave Group Buttons")]
-        public void AddWeakZombie() => AddQuickWaveGroupEnemies(Gamesystem.Instance.zombieWeakPrefab, waveGroupMinCount, waveGroupMaxCount, waveGroupRadius, waveGroupSpecialType);
+        public void AddWeakZombie() => AddQuickWaveGroupEnemies(Gamesystem.References.zombieWeakPrefab, waveGroupMinCount, waveGroupMaxCount, waveGroupRadius, waveGroupSpecialType);
 
         [FoldoutGroup("QUICK WAVE")]
         [BoxGroup("QUICK WAVE/Quick Wave groups")]
         [ResponsiveButtonGroup("QUICK WAVE/Quick Wave groups/Quick Wave Group Buttons")]
-        public void AddZombie() => AddQuickWaveGroupEnemies(Gamesystem.Instance.zombiePrefab, waveGroupMinCount, waveGroupMaxCount, waveGroupRadius, waveGroupSpecialType);
+        public void AddZombie() => AddQuickWaveGroupEnemies(Gamesystem.References.zombiePrefab, waveGroupMinCount, waveGroupMaxCount, waveGroupRadius, waveGroupSpecialType);
 
         [FoldoutGroup("QUICK WAVE")]
         [BoxGroup("QUICK WAVE/Quick Wave groups")]
         [ResponsiveButtonGroup("QUICK WAVE/Quick Wave groups/Quick Wave Group Buttons")]
-        public void AddFatZombie() => AddQuickWaveGroupEnemies(Gamesystem.Instance.zombieFatPrefab, waveGroupMinCount, waveGroupMaxCount, waveGroupRadius, waveGroupSpecialType);
+        public void AddFatZombie() => AddQuickWaveGroupEnemies(Gamesystem.References.zombieFatPrefab, waveGroupMinCount, waveGroupMaxCount, waveGroupRadius, waveGroupSpecialType);
 
         [FoldoutGroup("QUICK WAVE")]
         [BoxGroup("QUICK WAVE/Quick Wave groups")]
         [ResponsiveButtonGroup("QUICK WAVE/Quick Wave groups/Quick Wave Group Buttons")]
-        public void AddSkinnyZombie() => AddQuickWaveGroupEnemies(Gamesystem.Instance.zombieSkinnyPrefab, waveGroupMinCount, waveGroupMaxCount, waveGroupRadius, waveGroupSpecialType);
+        public void AddSkinnyZombie() => AddQuickWaveGroupEnemies(Gamesystem.References.zombieSkinnyPrefab, waveGroupMinCount, waveGroupMaxCount, waveGroupRadius, waveGroupSpecialType);
 
         [FoldoutGroup("QUICK WAVE")]
         [BoxGroup("QUICK WAVE/Quick Wave groups")]
         [ResponsiveButtonGroup("QUICK WAVE/Quick Wave groups/Quick Wave Group Buttons")]
-        public void AddEnhancedZombie() => AddQuickWaveGroupEnemies(Gamesystem.Instance.zombieEnhancedPrefab, waveGroupMinCount, waveGroupMaxCount, waveGroupRadius, waveGroupSpecialType);
+        public void AddEnhancedZombie() => AddQuickWaveGroupEnemies(Gamesystem.References.zombieEnhancedPrefab, waveGroupMinCount, waveGroupMaxCount, waveGroupRadius, waveGroupSpecialType);
 
         [FoldoutGroup("QUICK WAVE")]
         [BoxGroup("QUICK WAVE/Quick Wave groups")]
         [ResponsiveButtonGroup("QUICK WAVE/Quick Wave groups/Quick Wave Group Buttons")]
-        public void AddWerewolf() => AddQuickWaveGroupEnemies(Gamesystem.Instance.werewolfPrefab, waveGroupMinCount, waveGroupMaxCount, waveGroupRadius, waveGroupSpecialType);
+        public void AddWerewolf() => AddQuickWaveGroupEnemies(Gamesystem.References.werewolfPrefab, waveGroupMinCount, waveGroupMaxCount, waveGroupRadius, waveGroupSpecialType);
 
         [FoldoutGroup("QUICK WAVE")]
         [BoxGroup("QUICK WAVE/Quick Wave groups")]
         [ResponsiveButtonGroup("QUICK WAVE/Quick Wave groups/Quick Wave Group Buttons")]
-        public void AddSkeleton() => AddQuickWaveGroupEnemies(Gamesystem.Instance.skeletonPrefab, waveGroupMinCount, waveGroupMaxCount, waveGroupRadius, waveGroupSpecialType);
+        public void AddSkeleton() => AddQuickWaveGroupEnemies(Gamesystem.References.skeletonPrefab, waveGroupMinCount, waveGroupMaxCount, waveGroupRadius, waveGroupSpecialType);
 
         public void AddQuickWaveGroupEnemies(GameObject prefab, int minCount, int maxCount, float radius, SpecialType sType)
         {

@@ -170,7 +170,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
                         soldier.OnAttack(entity, damage);
 
-                        var spawned = PoolManager.Pools[Pools.Effects].Spawn(Gamesystem.Instance.hitEffect, collision.ClosestPoint(soldier.GetPosition()), Utils.RandomRotation());
+                        var spawned = PoolManager.Pools[Pools.Effects].Spawn(Gamesystem.References.hitEffect, collision.ClosestPoint(soldier.GetPosition()), Utils.RandomRotation());
                         PoolManager.Pools[Pools.Effects].Despawn(spawned, 1f);
                     }
                 }

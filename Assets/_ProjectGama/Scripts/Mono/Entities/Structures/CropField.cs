@@ -56,7 +56,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             List<Entity> res = new List<Entity>();
             for (int i = 0; i < wheyAmount; i++)
             {
-                res.Add(Instantiate(Gamesystem.Instance.wheatResource, this.GetPosition(), Quaternion.identity)
+                res.Add(Instantiate(Gamesystem.References.wheatResource, this.GetPosition(), Quaternion.identity)
                     ?.gameObject?.GetEntity());
             }
 

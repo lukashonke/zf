@@ -110,13 +110,13 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                         switch (resourceToCraft)
                         {
                             case GameResource.Arrow:
-                                item = Object.Instantiate(Gamesystem.Instance.arrowResource, bench.GetPosition(), Utils.RandomRotation()).GetEntity();
+                                item = Object.Instantiate(Gamesystem.References.arrowResource, bench.GetPosition(), Utils.RandomRotation()).GetEntity();
                                 break;
                             case GameResource.StoneBullet:
-                                item = Object.Instantiate(Gamesystem.Instance.stoneBulletResource, bench.GetPosition(), Utils.RandomRotation()).GetEntity();
+                                item = Object.Instantiate(Gamesystem.References.stoneBulletResource, bench.GetPosition(), Utils.RandomRotation()).GetEntity();
                                 break;
                             case GameResource.Food:
-                                item = Object.Instantiate(Gamesystem.Instance.foodResource, bench.GetPosition(), Utils.RandomRotation()).GetEntity();
+                                item = Object.Instantiate(Gamesystem.References.foodResource, bench.GetPosition(), Utils.RandomRotation()).GetEntity();
                                 break;
                             default:
                                 throw new ArgumentOutOfRangeException();

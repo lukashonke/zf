@@ -332,7 +332,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                         Open();
                         lastOpenWasPlayersOrder = true;
                     },
-                    Icon = Gamesystem.Instance.openIcon
+                    Icon = Gamesystem.References.openIcon
                 },
                 new ContextAction
                 {
@@ -342,7 +342,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                         Close();
                         lastOpenWasPlayersOrder = true;
                     },
-                    Icon = Gamesystem.Instance.closeIcon
+                    Icon = Gamesystem.References.closeIcon
                 },
                 new ContextAction
                 {
@@ -352,7 +352,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                         forceOpened = !forceOpened;
                         Open();
                     },
-                    Icon = Gamesystem.Instance.autoOpenIcon
+                    Icon = Gamesystem.References.autoOpenIcon
                 }
             });
         }

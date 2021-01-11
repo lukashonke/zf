@@ -69,7 +69,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
             List<Entity> res = new List<Entity>();
             for (int i = 0; i < droppedFood; i++)
             {
-                res.Add(Instantiate(Gamesystem.Instance.foodResource, this.GetPosition(), Quaternion.identity)
+                res.Add(Instantiate(Gamesystem.References.foodResource, this.GetPosition(), Quaternion.identity)
                     ?.gameObject?.GetEntity());
             }
 

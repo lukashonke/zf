@@ -910,25 +910,25 @@ namespace Assets._ProjectGama.Scripts.Util
             switch (resource)
             {
                 case GameResource.Money:
-                    return Gamesystem.Instance.resourceMoneyIcon;
+                    return Gamesystem.References.resourceMoneyIcon;
                 case GameResource.Wood:
-                    return Gamesystem.Instance.resourceWoodIcon;
+                    return Gamesystem.References.resourceWoodIcon;
                 case GameResource.Stone:
-                    return Gamesystem.Instance.resourceStoneIcon;
+                    return Gamesystem.References.resourceStoneIcon;
                 case GameResource.Sulfur:
-                    return Gamesystem.Instance.resourceSulfurIcon;
+                    return Gamesystem.References.resourceSulfurIcon;
                 case GameResource.Food:
-                    return Gamesystem.Instance.resourceFoodIcon;
+                    return Gamesystem.References.resourceFoodIcon;
                 case GameResource.DemonEssence:
-                    return Gamesystem.Instance.resourceDemonEssenceIcon;
+                    return Gamesystem.References.resourceDemonEssenceIcon;
                 case GameResource.Wheat:
-                    return Gamesystem.Instance.resourceWheatIcon;
+                    return Gamesystem.References.resourceWheatIcon;
                 case GameResource.Arrow:
-                    return Gamesystem.Instance.resourceArrowsIcon;
+                    return Gamesystem.References.resourceArrowsIcon;
                 case GameResource.StoneBullet:
-                    return Gamesystem.Instance.resourceAmmoIcon;
+                    return Gamesystem.References.resourceAmmoIcon;
                 case GameResource.AdvancedBullet:
-                    return Gamesystem.Instance.resourceAmmoIcon;
+                    return Gamesystem.References.resourceAmmoIcon;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(resource), resource, null);
             }
@@ -961,7 +961,7 @@ namespace Assets._ProjectGama.Scripts.Util
 
         public static Sprite GetZombieClassIcon(this ZombieClass zombieClass)
         {
-            return Gamesystem.Instance.zombieDeadBodyIcon;
+            return Gamesystem.References.zombieDeadBodyIcon;
             /*switch (zombieClass)
             {
                 case GameResource.Money:
@@ -988,21 +988,21 @@ namespace Assets._ProjectGama.Scripts.Util
             switch (resource)
             {
                 case GameResource.Wood:
-                    return Gamesystem.Instance.woodResource;
+                    return Gamesystem.References.woodResource;
                 case GameResource.Stone:
-                    return Gamesystem.Instance.stoneResource;
+                    return Gamesystem.References.stoneResource;
                 case GameResource.Sulfur:
-                    return Gamesystem.Instance.sulfurResource;
+                    return Gamesystem.References.sulfurResource;
                 case GameResource.Food:
-                    return Gamesystem.Instance.foodResource;
+                    return Gamesystem.References.foodResource;
                 case GameResource.DemonEssence:
-                    return Gamesystem.Instance.demonEssenceResource;
+                    return Gamesystem.References.demonEssenceResource;
                 case GameResource.Wheat:
-                    return Gamesystem.Instance.wheatResource;
+                    return Gamesystem.References.wheatResource;
                 case GameResource.Arrow:
-                    return Gamesystem.Instance.arrowResource;
+                    return Gamesystem.References.arrowResource;
                 case GameResource.StoneBullet:
-                    return Gamesystem.Instance.stoneResource;
+                    return Gamesystem.References.stoneResource;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(resource), resource, null);
             }

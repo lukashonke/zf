@@ -414,7 +414,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         defaultLabel = "Stop [S]",
                         onClick = OnStop,
-                        icon = Gamesystem.Instance.orderStopIcon
+                        icon = Gamesystem.References.orderStopIcon
                     },
                     new CharacterAction
                     {
@@ -422,11 +422,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         onClick = OnGuard,
                         getLabelFunc = (ch) => (((Soldier) ch).hasGuardTarget ? "Stop guarding" : "Guard here"),
                         getValue = (ch) => (((Soldier) ch).hasGuardTarget ? 1 : 0),
-                        icon = Gamesystem.Instance.orderGuardIcon,
+                        icon = Gamesystem.References.orderGuardIcon,
                         iconFunc = (ch) =>
                             (((Soldier) ch).hasGuardTarget
-                                ? Gamesystem.Instance.orderStopGuardIcon
-                                : Gamesystem.Instance.orderGuardIcon),
+                                ? Gamesystem.References.orderStopGuardIcon
+                                : Gamesystem.References.orderGuardIcon),
                     },
                     new CharacterAction
                     {
@@ -434,11 +434,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         onClick = OnChangeRetreat,
                         getLabelFunc = (ch) => (((Soldier) ch).isAllowingRetreat ? "Do Not Retreat" : "Allow Retreat"),
                         getValue = (ch) => (((Soldier) ch).isAllowingRetreat ? 1 : 0),
-                        icon = Gamesystem.Instance.genericIcon,
+                        icon = Gamesystem.References.genericIcon,
                         iconFunc = (ch) =>
                             (((Soldier) ch).isHoldingFire
-                                ? Gamesystem.Instance.genericIcon // TODO better icon
-                                : Gamesystem.Instance.genericIcon),
+                                ? Gamesystem.References.genericIcon // TODO better icon
+                                : Gamesystem.References.genericIcon),
                     },
                     new CharacterAction
                     {
@@ -446,11 +446,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         onClick = OnHoldFire,
                         getLabelFunc = (ch) => (((Soldier) ch).isHoldingFire ? "Resume fire" : "Hold fire"),
                         getValue = (ch) => (((Soldier) ch).isHoldingFire ? 1 : 0),
-                        icon = Gamesystem.Instance.orderHoldFireIcon,
+                        icon = Gamesystem.References.orderHoldFireIcon,
                         iconFunc = (ch) =>
                             (((Soldier) ch).isHoldingFire
-                                ? Gamesystem.Instance.orderResumeFireIcon
-                                : Gamesystem.Instance.orderHoldFireIcon),
+                                ? Gamesystem.References.orderResumeFireIcon
+                                : Gamesystem.References.orderHoldFireIcon),
                     },
                     /*new CharacterAction
                     {
@@ -708,7 +708,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 if (attackTargetVisualiser == null)
                 {
-                    attackTargetVisualiser = Instantiate(Gamesystem.Instance.markKillIndicator, attackTarget.GetPosition(), Quaternion.identity);
+                    attackTargetVisualiser = Instantiate(Gamesystem.References.markKillIndicator, attackTarget.GetPosition(), Quaternion.identity);
                 }
                 else
                 {

@@ -88,7 +88,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         // draw first entity info
                         entity.FillContextMenuInfoPanel(infoTabGo);
 
-                        MasterAudio.PlaySoundAndForget(Gamesystem.Instance.contextMenuOpenSoundEffect);
+                        MasterAudio.PlaySoundAndForget(Gamesystem.References.contextMenuOpenSoundEffect);
 
                         this.entityInfoOpen = entity;
 

@@ -368,7 +368,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             if (!isAlive && carriedBy == null)
             {
-                Gamesystem.CreateObject(Gamesystem.Instance.zombiePrefab, GetPosition(), transform.rotation, true);
+                Gamesystem.CreateObject(Gamesystem.References.zombiePrefab, GetPosition(), transform.rotation, true);
 
                 DeleteMe();
             }
@@ -675,7 +675,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 if (movementPathVisualiser == null)
                 {
-                    movementPathVisualiser = Instantiate(Gamesystem.Instance.moveToIndicator, moveTargetPosition.Value, Quaternion.identity);
+                    movementPathVisualiser = Instantiate(Gamesystem.References.moveToIndicator, moveTargetPosition.Value, Quaternion.identity);
                 }
                 else
                 {

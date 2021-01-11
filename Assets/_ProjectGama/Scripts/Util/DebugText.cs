@@ -26,7 +26,7 @@ namespace Assets._ProjectGama.Scripts.Util
 
         public void Initialize(GameObject parent)
         {
-            debugTextInfoGo = Object.Instantiate(Gamesystem.Instance.debugTextInfo, parent.transform.position, Quaternion.identity);
+            debugTextInfoGo = Object.Instantiate(Gamesystem.References.debugTextInfo, parent.transform.position, Quaternion.identity);
             debugTextInfo = debugTextInfoGo.GetComponent<TextMeshPro>();
         }
 

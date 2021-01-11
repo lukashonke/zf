@@ -140,7 +140,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                         {
                             this.generateHate = !this.generateHate;
                         },
-                        Icon = Gamesystem.Instance.enableDisableIcon
+                        Icon = Gamesystem.References.enableDisableIcon
                     },
                 });
         }

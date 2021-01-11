@@ -192,7 +192,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (this.placeholder == null)
                 {
-                    this.placeholder = CreatePlaceholder(Gamesystem.Instance.roomPlaceholder);
+                    this.placeholder = CreatePlaceholder(Gamesystem.References.roomPlaceholder);
                 }
 
                 if (Input.GetMouseButtonDown(0))
@@ -246,7 +246,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                     tiles = tiles.Where(t => Utils.CanBuildTrapTrigger(t, Gamesystem.Instance.StructuresTilemap.WorldToCell(changingTriggerTrap.GetPosition()), changingTriggerTrap.maxTriggerDistanceFromTrap)).ToArray();
 
-                    var selectedPlaceholder = isDeleteDragging ? Gamesystem.Instance.roomDeletePlaceholder : Gamesystem.Instance.roomPlaceholder;
+                    var selectedPlaceholder = isDeleteDragging ? Gamesystem.References.roomDeletePlaceholder : Gamesystem.References.roomPlaceholder;
                     CreateAndUpdatePlaceholders(selectedPlaceholder, tiles, Gamesystem.Instance.StructuresTilemap, true);
                 }
                 else
@@ -352,7 +352,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                             {
                                 RemoveTile(tilePos, false);
 
-                                MasterAudio.PlaySound3DAtVector3AndForget(Gamesystem.Instance.deleteSoundEffect, mousePositionWorld);
+                                MasterAudio.PlaySound3DAtVector3AndForget(Gamesystem.References.deleteSoundEffect, mousePositionWorld);
 
                                 var bounds = new Bounds(xpos, new Vector3(1, 1));
                                 StartCoroutine(UpdatePathfinding(bounds));
@@ -361,7 +361,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                             {
                                 Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Cannot build here", false);
 
-                                MasterAudio.PlaySoundAndForget(Gamesystem.Instance.cannotBuildHereSoundEffect);
+                                MasterAudio.PlaySoundAndForget(Gamesystem.References.cannotBuildHereSoundEffect);
                             }
                         }
                         else if (activeBuildingItem.tool == BuildTool.Line || activeBuildingItem.tool == BuildTool.RectWalls || activeBuildingItem.tool == BuildTool.Rect)
@@ -407,7 +407,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                             if (tiles.Any())
                             {
-                                MasterAudio.PlaySound3DAtVector3AndForget(Gamesystem.Instance.deleteSoundEffect, mousePositionWorld);
+                                MasterAudio.PlaySound3DAtVector3AndForget(Gamesystem.References.deleteSoundEffect, mousePositionWorld);
                             }
 
                             var hoverSelected = Gamesystem.Instance.HoverSelectorManager.currentlyHoverSelectedEntity;
@@ -426,7 +426,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                             {
                                 Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Cannot build here", false);
 
-                                MasterAudio.PlaySoundAndForget(Gamesystem.Instance.cannotBuildHereSoundEffect);
+                                MasterAudio.PlaySoundAndForget(Gamesystem.References.cannotBuildHereSoundEffect);
                             }
 
                             StartCoroutine(UpdatePathfinding(boundsList));
@@ -466,7 +466,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                     if (deleted)
                     {
-                        MasterAudio.PlaySound3DAtVector3AndForget(Gamesystem.Instance.deleteLivingSoundEffect, mousePositionWorld);
+                        MasterAudio.PlaySound3DAtVector3AndForget(Gamesystem.References.deleteLivingSoundEffect, mousePositionWorld);
                     }
                 }
                 else
@@ -512,7 +512,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                 {
                                     UnsetRoomAtTiles(tiles);
 
-                                    MasterAudio.PlaySound3DAtVector3AndForget(Gamesystem.Instance.removeRoomSoundEffect, mousePositionWorld);
+                                    MasterAudio.PlaySound3DAtVector3AndForget(Gamesystem.References.removeRoomSoundEffect, mousePositionWorld);
                                 }
                                 else
                                 {
@@ -538,7 +538,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                     {
                                         SetRoomAtTiles(activeBuildingItem, tiles);
 
-                                        MasterAudio.PlaySound3DAtVector3AndForget(Gamesystem.Instance.drawRoomSoundEffect, mousePositionWorld);
+                                        MasterAudio.PlaySound3DAtVector3AndForget(Gamesystem.References.drawRoomSoundEffect, mousePositionWorld);
                                     }
                                 }
 
@@ -636,7 +636,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                         Gamesystem.Instance.GameobjectHolder.customFloors.Remove(tile);
                                     }
 
-                                    MasterAudio.PlaySound3DAtVector3AndForget(Gamesystem.Instance.removeTileSoundEffect, mousePositionWorld);
+                                    MasterAudio.PlaySound3DAtVector3AndForget(Gamesystem.References.removeTileSoundEffect, mousePositionWorld);
                                 }
                                 else
                                 {
@@ -648,7 +648,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                         Gamesystem.Instance.GameobjectHolder.customFloors[tile] = tileId;
                                     }
 
-                                    MasterAudio.PlaySound3DAtVector3AndForget(Gamesystem.Instance.drawTileSoundEffect, mousePositionWorld);
+                                    MasterAudio.PlaySound3DAtVector3AndForget(Gamesystem.References.drawTileSoundEffect, mousePositionWorld);
                                 }
 
                                 DeletePlaceholders();
@@ -721,14 +721,14 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                                         Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enough resources", false);
 
-                                        MasterAudio.PlaySoundAndForget(Gamesystem.Instance.cannotBuildHereSoundEffect);
+                                        MasterAudio.PlaySoundAndForget(Gamesystem.References.cannotBuildHereSoundEffect);
                                     }
                                 }
                                 else
                                 {
                                     Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Cannot build here", false);
 
-                                    MasterAudio.PlaySoundAndForget(Gamesystem.Instance.cannotBuildHereSoundEffect);
+                                    MasterAudio.PlaySoundAndForget(Gamesystem.References.cannotBuildHereSoundEffect);
                                 }
                             }
                             else if (activeBuildingItem.tool == BuildTool.Line || activeBuildingItem.tool == BuildTool.RectWalls)
@@ -748,7 +748,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                 {
                                     RemoveTile(tilePos, true);
 
-                                    MasterAudio.PlaySound3DAtVector3AndForget(Gamesystem.Instance.deleteSoundEffect, mousePositionWorld);
+                                    MasterAudio.PlaySound3DAtVector3AndForget(Gamesystem.References.deleteSoundEffect, mousePositionWorld);
 
                                     var bounds = new Bounds(xpos, new Vector3(1, 1));
                                     StartCoroutine(UpdatePathfinding(bounds));
@@ -757,7 +757,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                 {
                                     Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Cannot build here", false);
 
-                                    MasterAudio.PlaySoundAndForget(Gamesystem.Instance.cannotBuildHereSoundEffect);
+                                    MasterAudio.PlaySoundAndForget(Gamesystem.References.cannotBuildHereSoundEffect);
                                 }
                             }
                             else if (activeBuildingItem.tool == BuildTool.Line || activeBuildingItem.tool == BuildTool.RectWalls)
@@ -807,7 +807,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                                     if (tiles.Any())
                                     {
-                                        MasterAudio.PlaySound3DAtVector3AndForget(Gamesystem.Instance.deleteSoundEffect, mousePositionWorld);
+                                        MasterAudio.PlaySound3DAtVector3AndForget(Gamesystem.References.deleteSoundEffect, mousePositionWorld);
                                     }
 
                                     var hoverSelected = Gamesystem.Instance.HoverSelectorManager.currentlyHoverSelectedEntity;
@@ -826,7 +826,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                     {
                                         Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Cannot build here", false);
 
-                                        MasterAudio.PlaySoundAndForget(Gamesystem.Instance.cannotBuildHereSoundEffect);
+                                        MasterAudio.PlaySoundAndForget(Gamesystem.References.cannotBuildHereSoundEffect);
                                     }
 
                                     StartCoroutine(UpdatePathfinding(boundsList));
@@ -883,14 +883,14 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                                         if (!lastGo?.GetEntity()?.PlayOnPlacedByPlayerSound() ?? false)
                                         {
-                                            MasterAudio.PlaySoundAndForget(Gamesystem.Instance.buildSoundEffect);
+                                            MasterAudio.PlaySoundAndForget(Gamesystem.References.buildSoundEffect);
                                         }
                                     }
                                     else
                                     {
                                         Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enough resources", false);
 
-                                        MasterAudio.PlaySoundAndForget(Gamesystem.Instance.cannotBuildHereSoundEffect);
+                                        MasterAudio.PlaySoundAndForget(Gamesystem.References.cannotBuildHereSoundEffect);
                                     }
                                 }
 
@@ -985,7 +985,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                                     if (!go?.GetEntity()?.PlayOnPlacedByPlayerSound() ?? false)
                                     {
-                                        MasterAudio.PlaySoundAndForget(Gamesystem.Instance.buildSoundEffect);
+                                        MasterAudio.PlaySoundAndForget(Gamesystem.References.buildSoundEffect);
                                     }
 
                                     if (moveToPosition.HasValue)
@@ -997,13 +997,13 @@ namespace Assets._ProjectGama.Scripts.Mono
                                 {
                                     Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enough resources", false);
 
-                                    MasterAudio.PlaySoundAndForget(Gamesystem.Instance.cannotBuildHereSoundEffect);
+                                    MasterAudio.PlaySoundAndForget(Gamesystem.References.cannotBuildHereSoundEffect);
                                 }
                             }
                             else
                             {
                                 Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Cannot build here", false);
-                                MasterAudio.PlaySoundAndForget(Gamesystem.Instance.cannotBuildHereSoundEffect);
+                                MasterAudio.PlaySoundAndForget(Gamesystem.References.cannotBuildHereSoundEffect);
                             }
                         }
                         else if (Input.GetMouseButtonUp(1))
@@ -1164,32 +1164,32 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 case RoomType.Barracks:
                 {
-                    roomGo = Instantiate(Gamesystem.Instance.baracksRoomPrefab, roomPrefabPos, Quaternion.identity);
+                    roomGo = Instantiate(Gamesystem.References.baracksRoomPrefab, roomPrefabPos, Quaternion.identity);
                     break;
                 }
                 case RoomType.ZombieStorage:
                 {
-                    roomGo = Instantiate(Gamesystem.Instance.zombieStorageRoomPrefab, roomPrefabPos, Quaternion.identity);
+                    roomGo = Instantiate(Gamesystem.References.zombieStorageRoomPrefab, roomPrefabPos, Quaternion.identity);
                     break;
                 }
                 case RoomType.Storage:
                 {
-                    roomGo = Instantiate(Gamesystem.Instance.resourceStorageRoomPrefab, roomPrefabPos, Quaternion.identity);
+                    roomGo = Instantiate(Gamesystem.References.resourceStorageRoomPrefab, roomPrefabPos, Quaternion.identity);
                     break;
                 }
                 case RoomType.Workshop:
                 {
-                    roomGo = Instantiate(Gamesystem.Instance.workshopRoomPrefab, roomPrefabPos, Quaternion.identity);
+                    roomGo = Instantiate(Gamesystem.References.workshopRoomPrefab, roomPrefabPos, Quaternion.identity);
                     break;
                 }
                 case RoomType.Farm:
                 {
-                    roomGo = Instantiate(Gamesystem.Instance.farmRoomPrefab, roomPrefabPos, Quaternion.identity);
+                    roomGo = Instantiate(Gamesystem.References.farmRoomPrefab, roomPrefabPos, Quaternion.identity);
                     break;
                 }
                 case RoomType.Portal:
                 {
-                    roomGo = Instantiate(Gamesystem.Instance.portalRoomPrefab, roomPrefabPos, Quaternion.identity);
+                    roomGo = Instantiate(Gamesystem.References.portalRoomPrefab, roomPrefabPos, Quaternion.identity);
                     break;
                 }
             }
@@ -1503,7 +1503,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (!v)
                 {
-                    renderer.material = Gamesystem.Instance.unbuildableMaterial;
+                    renderer.material = Gamesystem.References.unbuildableMaterial;
                 }
                 else
                 {
@@ -1730,14 +1730,14 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                     if (!lastGo?.GetEntity()?.PlayOnPlacedByPlayerSound() ?? false)
                     {
-                        MasterAudio.PlaySoundAndForget(Gamesystem.Instance.buildSoundEffect);
+                        MasterAudio.PlaySoundAndForget(Gamesystem.References.buildSoundEffect);
                     }
                 }
                 else
                 {
                     Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enough resources", false);
 
-                    MasterAudio.PlaySoundAndForget(Gamesystem.Instance.cannotBuildHereSoundEffect);
+                    MasterAudio.PlaySoundAndForget(Gamesystem.References.cannotBuildHereSoundEffect);
                     return false;
                 }
             }
@@ -1862,7 +1862,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 if (menu == openedMenuCategory)
                 {
-                    MasterAudio.PlaySoundAndForget(Gamesystem.Instance.closeTabSoundEffect);
+                    MasterAudio.PlaySoundAndForget(Gamesystem.References.closeTabSoundEffect);
                     CloseActiveMenu(false);
                     //close
                     return;
@@ -1876,7 +1876,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             menu.buildPanel.SetActive(true);
 
-            MasterAudio.PlaySoundAndForget(Gamesystem.Instance.openTabSoundEffect);
+            MasterAudio.PlaySoundAndForget(Gamesystem.References.openTabSoundEffect);
 
             openedMenuCategory = menu;
 
@@ -1971,7 +1971,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 var button = itemGo.GetComponent<Button>();
                 button.onClick.AddListener(() =>
                 {
-                    MasterAudio.PlaySoundAndForget(Gamesystem.Instance.selectBuildItemSoundEffect);
+                    MasterAudio.PlaySoundAndForget(Gamesystem.References.selectBuildItemSoundEffect);
 
                     OnBuildMenuItemSelected(item, menu);
                 });
@@ -2490,7 +2490,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 resourcesOpened = true;
 
-                MasterAudio.PlaySoundAndForget(Gamesystem.Instance.openTabSoundEffect);
+                MasterAudio.PlaySoundAndForget(Gamesystem.References.openTabSoundEffect);
             }
             else
             {
@@ -2498,7 +2498,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 resourcesOpened = false;
 
-                MasterAudio.PlaySoundAndForget(Gamesystem.Instance.closeTabSoundEffect);
+                MasterAudio.PlaySoundAndForget(Gamesystem.References.closeTabSoundEffect);
             }
         }
 
@@ -2511,7 +2511,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 zombieStorageOpened = true;
 
-                MasterAudio.PlaySoundAndForget(Gamesystem.Instance.openTabSoundEffect);
+                MasterAudio.PlaySoundAndForget(Gamesystem.References.openTabSoundEffect);
             }
             else
             {
@@ -2519,7 +2519,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 zombieStorageOpened = false;
 
-                MasterAudio.PlaySoundAndForget(Gamesystem.Instance.closeTabSoundEffect);
+                MasterAudio.PlaySoundAndForget(Gamesystem.References.closeTabSoundEffect);
             }
         }
 

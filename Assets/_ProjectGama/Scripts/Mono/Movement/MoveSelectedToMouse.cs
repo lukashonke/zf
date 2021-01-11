@@ -279,7 +279,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
 
             if (canPlayMoveSound)
             {
-                MasterAudio.PlaySoundAndForget(Gamesystem.Instance.moveToSoundEffect);
+                MasterAudio.PlaySoundAndForget(Gamesystem.References.moveToSoundEffect);
             }
         }
     }

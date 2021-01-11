@@ -895,7 +895,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         defaultLabel = "Stop work",
                         onClick = OnDoNothing,
-                        icon = Gamesystem.Instance.orderStopIcon
+                        icon = Gamesystem.References.orderStopIcon
                     },
                     new CharacterAction
                     {
@@ -903,8 +903,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         onClick = OnWaitHere,
                         getLabelFunc = (ch) => (((Worker)ch).isPausingActivities ? "Continue work" : "Pause work"),
                         getValue = (ch) => (((Worker)ch).isPausingActivities ? 1 : 0),
-                        icon = Gamesystem.Instance.orderPauseWorkIcon,
-                        iconFunc = (ch) => (((Worker)ch).isPausingActivities ? Gamesystem.Instance.orderContinueWorkIcon : Gamesystem.Instance.orderPauseWorkIcon),
+                        icon = Gamesystem.References.orderPauseWorkIcon,
+                        iconFunc = (ch) => (((Worker)ch).isPausingActivities ? Gamesystem.References.orderContinueWorkIcon : Gamesystem.References.orderPauseWorkIcon),
                     },
                 };
             }

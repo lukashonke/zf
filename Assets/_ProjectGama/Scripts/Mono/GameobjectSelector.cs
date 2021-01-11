@@ -369,7 +369,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 var button = actionUiItem.GetComponent<Button>();
                 button.onClick.AddListener(() =>
                 {
-                    MasterAudio.PlaySoundAndForget(Gamesystem.Instance.genericOrderSoundEffect);
+                    MasterAudio.PlaySoundAndForget(Gamesystem.References.genericOrderSoundEffect);
 
                     action.onClick(this.GetSelectedCharacters(), action.value);
                     redrawSelected = true;

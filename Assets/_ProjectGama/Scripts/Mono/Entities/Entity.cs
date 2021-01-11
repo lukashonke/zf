@@ -625,7 +625,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 }
                 else
                 {
-                    renderer.material = Gamesystem.Instance.selectedMaterial;
+                    renderer.material = Gamesystem.References.selectedMaterial;
                 }
             }
             else
@@ -665,7 +665,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             {
                 if (selected)
                 {
-                    renderer.material = Gamesystem.Instance.hoverSelectedMaterial;
+                    renderer.material = Gamesystem.References.hoverSelectedMaterial;
                 }
                 else
                 {
@@ -1003,7 +1003,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                     {
                         ch.BuyAndApplyUpgrade(upgrade);
 
-                        MasterAudio.PlaySoundAndForget(Gamesystem.Instance.buyUpgradeSoundEffect);
+                        MasterAudio.PlaySoundAndForget(Gamesystem.References.buyUpgradeSoundEffect);
 
                         //Gamesystem.Instance.ContextMenuManager.CloseOpenObjectContextMenu();
                         FillContextMenuInfoPanel(infoPanel);
@@ -1038,7 +1038,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                     {
                         action.Action(this);
 
-                        MasterAudio.PlaySoundAndForget(Gamesystem.Instance.contextMenuActionSoundEffect);
+                        MasterAudio.PlaySoundAndForget(Gamesystem.References.contextMenuActionSoundEffect);
 
                         if (action.closeInfoWindowAfterClick)
                         {
@@ -1134,7 +1134,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 int index = 0;
                 foreach (DropdownItem dropdownItem in dropdownItems)
                 {
-                    dropdown1.CreateNewItem(dropdownItem.name, dropdownItem.icon ?? Gamesystem.Instance.genericIcon);
+                    dropdown1.CreateNewItem(dropdownItem.name, dropdownItem.icon ?? Gamesystem.References.genericIcon);
                     if (dropdownItem.selected)
                     {
                         dropdown1.selectedItemIndex = index;
@@ -1649,7 +1649,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         {
             if (lineRenderers == null) lineRenderers = new Dictionary<LineRenderer, Func<Vector3[]>>();
 
-            var go = Instantiate(Gamesystem.Instance.lineDefault, this.gameObject.transform);
+            var go = Instantiate(Gamesystem.References.lineDefault, this.gameObject.transform);
 
             var points = pointsFunc();
 

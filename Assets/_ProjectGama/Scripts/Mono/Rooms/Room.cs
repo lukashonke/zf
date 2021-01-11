@@ -570,7 +570,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
 
         public virtual Tile GetDefaultRoomFloorTile()
         {
-            return Gamesystem.Instance.defaultRoomFloorTile;
+            return Gamesystem.References.defaultRoomFloorTile;
         }
 
         public virtual string GetRoomName()

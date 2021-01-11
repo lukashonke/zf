@@ -137,7 +137,7 @@ namespace Assets._ProjectGama.Scripts.Mono.TrapTrigger
                 var singlePolygon = ColliderUtils.UniteCollisionPolygons(pointsOfPoints);
                 singlePolygon = ColliderUtils.RemoveClosePointsInPolygons(singlePolygon);
 
-                var trapTriggerColliderGo = Instantiate(Gamesystem.Instance.trapTriggerCollider, Gamesystem.Instance.trapTriggersParent.transform);
+                var trapTriggerColliderGo = Instantiate(Gamesystem.References.trapTriggerCollider, Gamesystem.Instance.trapTriggersParent.transform);
                 trapTriggerColliderGo.GetComponent<TrapTriggerChild>().SetTriggerTarget(GetComponentInParent<ITriggerable>());
                 childs.Add(trapTriggerColliderGo);
                 trapTriggerColliderGo.transform.position = Vector3.zero;
@@ -160,7 +160,7 @@ namespace Assets._ProjectGama.Scripts.Mono.TrapTrigger
 
             foreach (var tile in shape.tiles)
             {
-                var newChild = Instantiate(Gamesystem.Instance.trapTriggerChild, Gamesystem.Instance.trapTriggersParent.transform);
+                var newChild = Instantiate(Gamesystem.References.trapTriggerChild, Gamesystem.Instance.trapTriggersParent.transform);
                 childs.Add(newChild);
                 newChild.GetComponent<TrapTriggerChild>().SetTriggerTarget(parentTriggertable);
                 newChild.transform.position = tilemap.CellToWorld(tile) + new Vector3(.5f, .5f);

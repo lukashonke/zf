@@ -218,7 +218,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                             transform.Rotate(0, 0, 90);
                             Refresh();
                         },
-                        Icon = Gamesystem.Instance.rotateLeftIcon
+                        Icon = Gamesystem.References.rotateLeftIcon
                     },
                     new ContextAction
                     {
@@ -228,7 +228,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                             transform.Rotate(0, 0, 90);
                             Refresh();
                         },
-                        Icon = Gamesystem.Instance.rotateRightIcon
+                        Icon = Gamesystem.References.rotateRightIcon
                     }
                 });
         }

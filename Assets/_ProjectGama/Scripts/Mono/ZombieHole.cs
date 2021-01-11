@@ -68,11 +68,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                 GameObject o;
                 if (Utils.ChanceCheck(zombieChance, 100))
                 {
-                    o = Gamesystem.CreateObject(Gamesystem.Instance.zombieEnhancedPrefab, Utils.GenerateRandomPositionAround(GetPosition(), 0.4f, 0.05f), this.transform.rotation, true);
+                    o = Gamesystem.CreateObject(Gamesystem.References.zombieEnhancedPrefab, Utils.GenerateRandomPositionAround(GetPosition(), 0.4f, 0.05f), this.transform.rotation, true);
                 }
                 else //if(Utils.ChanceCheck(pos))
                 {
-                    o = Gamesystem.CreateObject(Gamesystem.Instance.zombiePrefab, Utils.GenerateRandomPositionAround(GetPosition(), 0.4f, 0.05f), this.transform.rotation, true);
+                    o = Gamesystem.CreateObject(Gamesystem.References.zombiePrefab, Utils.GenerateRandomPositionAround(GetPosition(), 0.4f, 0.05f), this.transform.rotation, true);
                 }
 
                 if (o != null)
@@ -98,7 +98,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         {
                             this.enabled = !this.enabled;
                         },
-                        Icon = Gamesystem.Instance.enableDisableIcon
+                        Icon = Gamesystem.References.enableDisableIcon
                     },
                     new ContextAction
                     {
@@ -107,7 +107,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         {
                             Spawn();
                         },
-                        Icon = Gamesystem.Instance.genericIcon
+                        Icon = Gamesystem.References.genericIcon
                     },
                     new ContextAction
                     {
@@ -120,7 +120,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                             Spawn();
                             Spawn();
                         },
-                        Icon = Gamesystem.Instance.genericIcon
+                        Icon = Gamesystem.References.genericIcon
                     },
 
                 });

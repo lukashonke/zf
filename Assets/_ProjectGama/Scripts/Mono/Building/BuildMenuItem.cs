@@ -196,8 +196,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
 
                     this.go.GetComponent<Button>().enabled = false;
 
-                    child.material = Gamesystem.Instance.unbuildableMenuItemMaterial;
-                    this.go.GetComponent<Image>().material = Gamesystem.Instance.unbuildableMenuItemBgMaterial;
+                    child.material = Gamesystem.References.unbuildableMenuItemMaterial;
+                    this.go.GetComponent<Image>().material = Gamesystem.References.unbuildableMenuItemBgMaterial;
                 }
             }
         }

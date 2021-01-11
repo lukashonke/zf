@@ -323,7 +323,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                             transform.Rotate(0, 0, 90);
                             Refresh();
                         },
-                        Icon = Gamesystem.Instance.rotateLeftIcon
+                        Icon = Gamesystem.References.rotateLeftIcon
                     },
                     new ContextAction
                     {
@@ -333,7 +333,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                             transform.Rotate(0, 0, 90);
                             Refresh();
                         },
-                        Icon = Gamesystem.Instance.rotateRightIcon
+                        Icon = Gamesystem.References.rotateRightIcon
                     },
                     new ContextAction
                     {
@@ -343,7 +343,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                             Gamesystem.Instance.MapEditor.StartSettingTrigger(this);
                         },
                         closeInfoWindowAfterClick = true,
-                        Icon = Gamesystem.Instance.changeTriggerIcon
+                        Icon = Gamesystem.References.changeTriggerIcon
                     },
                     new ContextAction
                     {
@@ -353,7 +353,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                             InitDefaultTrapTiles();
                         },
                         closeInfoWindowAfterClick = true,
-                        Icon = Gamesystem.Instance.changeTriggerIcon
+                        Icon = Gamesystem.References.changeTriggerIcon
                     }
                 });
         }

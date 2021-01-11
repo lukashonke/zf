@@ -292,7 +292,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             zombiePath2 = GetComponent<ZombiePath2>();
-            bloodPrefabs = Gamesystem.Instance.bloodPrefabs;
+            bloodPrefabs = Gamesystem.References.bloodPrefabs;
 
             if (seeker != null)
             {
@@ -590,7 +590,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
             else
             {
-                if (customFloor == Gamesystem.Instance.woodenFloorTile)
+                if (customFloor == Gamesystem.References.woodenFloorTile)
                 {
                     MasterAudio.PlaySound3DAtTransformAndForget(footstepsGrass, this.transform);
                 }
@@ -858,7 +858,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (renderer != null)
             {
-                renderer.material = Gamesystem.Instance.deadMaterial;
+                renderer.material = Gamesystem.References.deadMaterial;
                 defaultMaterial = renderer.material;
             }
 
@@ -1405,7 +1405,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         {
                             this.ReceiveDamage(this.hp * 100, null, true, GetPosition());
                         },
-                        Icon = Gamesystem.Instance.killIcon,
+                        Icon = Gamesystem.References.killIcon,
                         closeInfoWindowAfterClick = true,
                     },
                     new ContextAction
@@ -1415,7 +1415,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         {
                             DeleteMe();
                         },
-                        Icon = Gamesystem.Instance.deleteIcon,
+                        Icon = Gamesystem.References.deleteIcon,
                         closeInfoWindowAfterClick = true,
                     },
                 });
