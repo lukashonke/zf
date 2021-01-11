@@ -13,35 +13,14 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using Assets._ProjectGama.Scripts.Common;
+using DarkTonic.MasterAudio;
 using EZCameraShake;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Random = UnityEngine.Random;
 
-public class BlowupManTrap : Trap, ICanFire
+public class BlowupManTrap : DecoyTrap
 {
-    [JsonProperty]
-    [FoldoutGroup("Trap")]
-    [Tooltip("How much aggression is given to the enemies.")]
-    public int aggroGenerated = 10;
-    [JsonProperty]
-    [FoldoutGroup("Trap")]
-    [Tooltip("How often this bait sends pulses to enemies around to attract them to attack this bait.")]
-    public float baitSendInterval = 5f;
-    [JsonProperty]
-    [FoldoutGroup("Trap")]
-    [Tooltip("Random number added or substracted to the send interval.")]
-    public float baitSendIntervalRandom = 1f;
-    [JsonProperty]
-    [FoldoutGroup("Trap")]
-    [Tooltip("How far enemies are affected by this zombie bait.")]
-    public float range = 15;
-
-    [JsonProperty]
-    [FoldoutGroup("Trap")]
-    [Tooltip("If false, this trap is disabled and not generating hate.")]
-    public bool generateHate = true;
-
     [JsonProperty]
     [FoldoutGroup("Trap")]
     public float timeToKaboom = 10f;
@@ -54,6 +33,11 @@ public class BlowupManTrap : Trap, ICanFire
     [FoldoutGroup("Trap")]
     public int kaboomDamage = 100;
 
+    [SoundGroup]
+    [FoldoutGroup("Sounds")]
+    [Tooltip("TODO")]
+    public string kaboomSound;
+
     [JsonProperty]
     [FoldoutGroup("Trap")]
     public float lowestHealtToKaboom = 50;
@@ -63,15 +47,8 @@ public class BlowupManTrap : Trap, ICanFire
 
     public bool kaboomOnlyIfLowHp = true;
 
-    // Start is called before the first frame update
-    private void Start()
-    {
-        base.Start();
-        StartCoroutine(SignalAggression());
-    }
-
     // Update is called once per frame
-    private void Update()
+    public override void Update()
     {
         base.Update();
 
@@ -82,48 +59,6 @@ public class BlowupManTrap : Trap, ICanFire
                 StartCoroutine(this.Kaboom(false));
             }
         }
-    }
-
-    public override void Awake()
-    {
-        base.Awake();
-    }
-
-    public override void RegisterObject(GameObject prefab)
-    {
-        GameobjectHolder.Instance.AddGenericObject(this);
-    }
-
-    public override void UnregisterObject()
-    {
-        GameobjectHolder.Instance.RemoveGenericObject(this);
-    }
-
-    public override Func<Vector3, Vector3, List<Vector3Int>> GetDefaultTriggerTilesFunc()
-    {
-        const int defaultColliderRange = 1;
-
-        return (trapPosition, heading) =>
-        {
-            var tilemap = Gamesystem.Instance.StructuresTilemap;
-
-            var trapPos = tilemap.WorldToCell(trapPosition);
-
-            var toCheck = TilemapUtils.GetTilePositionsInRect(trapPos + new Vector3Int(-defaultColliderRange, -defaultColliderRange, 0),
-                trapPos + new Vector3Int(defaultColliderRange, defaultColliderRange, 0), false);
-
-            List<Vector3Int> finalResult = new List<Vector3Int>();
-
-            foreach (var pos in toCheck)
-            {
-                if (Utils.CanBuildTrapTrigger(pos, trapPos, -1))
-                {
-                    finalResult.Add(pos);
-                }
-            }
-
-            return finalResult;
-        };
     }
 
     public override ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation)
@@ -156,6 +91,8 @@ public class BlowupManTrap : Trap, ICanFire
         var effect = this.GetComponentInChildren<ParticleSystem>();
         effect.Play(true);
 
+        PlaySound(kaboomSound);
+
         // Camera shake
         CameraShaker.Instance.ShakeOnce(4f, 4f, .1f, 1f);
 
@@ -184,37 +121,6 @@ public class BlowupManTrap : Trap, ICanFire
         this.DeleteMe();
     }
 
-    private IEnumerator SignalAggression()
-    {
-        yield return new WaitForSeconds(1f);
-
-        while (isAlive)
-        {
-            var node = Utils.GetNodeAtPos(GetPosition());
-            var aggroIfPathExists = aggroGenerated;
-            var aggroIfPathNotExists = (int)(aggroGenerated * 0.9f);
-
-            var nearby = Utils.GetObjectsAtPosition(GetPosition(), range);
-            foreach (Collider2D collider in nearby)
-            {
-                var zombie = collider.gameObject.GetZombie();
-                if (zombie != null && zombie.isAlive)
-                {
-                    if (Utils.PathExists(zombie.GetPosition(), node))
-                    {
-                        zombie.AddAggression(this, aggroIfPathExists, aggroIfPathExists, aggroIfPathExists);
-                    }
-                    else
-                    {
-                        zombie.AddAggression(this, aggroIfPathNotExists, aggroIfPathNotExists, aggroIfPathNotExists);
-                    }
-                }
-            }
-
-            yield return new WaitForSeconds(baitSendInterval + Random.Range(-baitSendIntervalRandom, baitSendIntervalRandom));
-        }
-    }
-
     public override string GetEntityUiTitle()
     {
         return $"Blow-up Man Trap";
@@ -230,11 +136,6 @@ public class BlowupManTrap : Trap, ICanFire
         StringBuilder sb = new StringBuilder();
         sb.AppendLine($"HP: {hp} / {maxHp}");
         return sb.ToString();
-    }
-
-    public void Fire(Vector3 target)
-    {
-        throw new System.NotImplementedException();
     }
 
     public bool CanFire(Vector3 target)

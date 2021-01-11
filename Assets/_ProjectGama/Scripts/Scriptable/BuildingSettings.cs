@@ -643,6 +643,20 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.DecoyTrap,
+                        label = "Decoy Trap",
+                        priceItems = new ItemCost[] {new ItemCost(GameResource.Wood, 20)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.Instance.decoyTrap,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = new DecoyTrap().GetUiBriefDescription(),
+                    },
+                    new BuildMenuItem
+                    {
                         id = PrefabIds.BlowupManTrap,
                         label = "Kaboom trap",
                         priceItems = new ItemCost[] {new ItemCost(GameResource.Wood, 20), new ItemCost(GameResource.Sulfur, 10)},

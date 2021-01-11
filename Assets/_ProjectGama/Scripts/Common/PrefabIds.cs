@@ -96,6 +96,7 @@
         MageHero = 66,
         WoodenBarricade = 67,
 
-        PathVisualiser = 68
+        PathVisualiser = 68,
+        DecoyTrap = 69
     }
 }

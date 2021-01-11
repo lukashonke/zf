@@ -601,5 +601,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             isTriggerCheckCoroutineActive = false;
         }
+
+        public virtual bool CanBeAttacked()
+        {
+            return false;
+        }
     }
 }

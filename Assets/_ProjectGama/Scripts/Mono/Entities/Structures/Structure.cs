@@ -36,6 +36,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         protected int width = 1;
         protected int height = 1;
 
+        public int regenerateHpAmount = 10;
+        public float regenerateHpIntervalSec = 1f;
+
         /// <summary>
         /// objects built on this structure, eg. traps built upon this structure 
         /// </summary>
@@ -60,8 +63,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 var tilemap = Gamesystem.Instance.StructuresTilemap;
                 startPosition = tilemap.WorldToCell(GetPosition());
-
-                //TODO bug claims one tile to the right apparently
 
                 this.tilesPositions = GetTiles().ToArray();
                 if (tile != null)
@@ -108,8 +109,54 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 DeleteMe();
             }
 
+            if (hp < maxHp && !regeneratingHp)
+            {
+                StartCoroutine(RegenerateHpCoroutine());
+            }
+
             //Gamesystem.Instance.FogOfWar.SetFog(GetPosition(), 0);
             //this works but might not be needed
+        }
+
+        public override ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation)
+        {
+            lastReceivedDamage = Time.time;
+
+            return base.ReceiveDamage(damage, dealer, isCritical, damageLocation);
+        }
+
+        private float lastReceivedDamage;
+        private const float delayToRegenerateHpSinceReceivedDamage = 10f;
+
+        private bool regeneratingHp = false;
+        protected virtual IEnumerator RegenerateHpCoroutine()
+        {
+            regeneratingHp = true;
+
+            var waiter = new WaitForSeconds(regenerateHpIntervalSec);
+
+            yield return waiter;
+
+            while (isAlive && hp < maxHp)
+            {
+                if (lastReceivedDamage + delayToRegenerateHpSinceReceivedDamage < Time.time)
+                {
+                    hp += regenerateHpAmount;
+                    if (hp > maxHp)
+                    {
+                        hp = maxHp;
+                    }
+
+                    if (healthbar != null)
+                    {
+                        healthbar.SetHp(hp);
+                    }
+                }
+
+                yield return waiter;
+            }
+
+            regeneratingHp = false;
         }
 
         protected void UpdateNeighbours()
@@ -122,8 +169,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             (GetNeighbourWall(new Vector3Int(tilePosition.x, tilePosition.y + 1, tilePosition.z)) as DynamicSpriteWall)?.UpdateCurrentSprite();
             (GetNeighbourWall(new Vector3Int(tilePosition.x, tilePosition.y - 1, tilePosition.z)) as DynamicSpriteWall)?.UpdateCurrentSprite();
         }
-
-
 
         private void RefreshTrapTriggers()
         {

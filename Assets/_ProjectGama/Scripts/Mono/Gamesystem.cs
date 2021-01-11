@@ -128,6 +128,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required] [FoldoutGroup("Prefabs Traps")]public GameObject rotateChainTrap;
         [Required] [FoldoutGroup("Prefabs Traps")]public GameObject gunTrap;
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject blowupManTrap;
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject decoyTrap;
 
         [Required] [FoldoutGroup("Prefabs Characters")]public GameObject soldierPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")]public GameObject soldierSpearmanPrefab;
@@ -313,6 +314,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 cropField,
                 gunTrap,
                 blowupManTrap,
+                decoyTrap,
                 woodenBarricade,
 
                 soldierMagePrefab,

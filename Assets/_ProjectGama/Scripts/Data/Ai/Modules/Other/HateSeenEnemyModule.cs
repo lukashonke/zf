@@ -75,7 +75,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                     continue;
                 }
 
-                if ((!canHateStructures && targetEntity is Structure) || (!canHateTraps && targetEntity is Trap))
+                if ((!canHateStructures && targetEntity is Structure) || (targetEntity is Trap trap && !canHateTraps && !trap.CanBeAttacked()))
                 {
                     continue;
                 }
