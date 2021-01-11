@@ -80,7 +80,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         [FoldoutGroup("References")]public GridInformation GridInformation;
 
-        [Required] [FoldoutGroup("Prefabs Misc")] public GameObject trapTriggersParent;
+        [Required] [FoldoutGroup("References")] public GameObject trapTriggersParent;
 
         [FoldoutGroup("UI")]public Dropdown gameactionDropdown;
 
