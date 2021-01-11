@@ -1,10 +1,11 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
-using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Assets._ProjectGama.Scripts.Util
 {
@@ -42,11 +43,30 @@ namespace Assets._ProjectGama.Scripts.Util
             {
                 bool canAdd = true;
 
-                var cond = upgrade.GetConditionUpgrades();
-                if (cond != null)
+                var conditionList = upgrade.GetConditionUpgrades();
+                if (conditionList != null)
                 {
-                    // nema jeden upgrade ktery uz musi mit - pred tim novym upgradem
-                    if (cond.Any(cu => character.upgrades.All(u => u.Key != cu)))
+                    bool anyCanAdd = false;
+
+                    foreach (Type[] cond in conditionList)
+                    {
+                        // nema jeden upgrade ktery uz musi mit - pred tim novym upgradem
+                        if (!cond.Any(cu => character.upgrades.All(u => u.Key != cu)))
+                        {
+                            anyCanAdd = true;
+                        }
+                    }
+
+                    if (!anyCanAdd)
+                    {
+                        canAdd = false;
+                    }
+                }
+
+                var disjunctive = upgrade.GetDisjunctiveUpgrades();
+                if (disjunctive != null)
+                {
+                    if (character.upgrades.Any(u => disjunctive.Contains(u.Key)))
                     {
                         canAdd = false;
                     }

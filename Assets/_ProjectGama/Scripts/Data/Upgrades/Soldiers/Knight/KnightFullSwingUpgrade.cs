@@ -16,7 +16,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers.Knight
             return "KnightFullSwingUpgrade";
         }
 
-        public override string GetDescription()
+        public override string GetShortDescription()
         {
             return "Knight hits in 360 degrees";
         }
@@ -24,11 +24,6 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers.Knight
         public override void Apply(Character ch)
         {
             // logic handled inside KnightCombat
-        }
-
-        public override void Revert(Character ch)
-        {
-            
         }
 
         public override Upgrade Clone()

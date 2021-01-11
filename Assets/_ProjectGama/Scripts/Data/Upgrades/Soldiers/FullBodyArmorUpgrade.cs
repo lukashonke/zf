@@ -12,7 +12,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
             return "FullBodyArmorUpgrade";
         }
 
-        public override string GetDescription()
+        public override string GetShortDescription()
         {
             return "TODO";
         }
@@ -26,11 +26,6 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
             soldier.hp = soldier.maxHp;
         }
 
-        public override void Revert(Character ch)
-        {
-            
-        }
-
         public override Upgrade Clone()
         {
             return new FullBodyArmorUpgrade();
@@ -39,11 +34,6 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
         public override ItemCost[] GetResourceCost()
         {
             return new ItemCost[] { new ItemCost(GameResource.Money, 500), };
-        }
-
-        public override Type[] GetConditionUpgrades()
-        {
-            return new[] {typeof(BodyArmorUpgrade)};
         }
     }
 }

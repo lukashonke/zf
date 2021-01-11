@@ -140,12 +140,28 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                 var hit = hitsResult[i];
                 if (hit.collider != null && (hit.collider.gameObject == character.gameObject || hit.collider.gameObject == character.parentEntity))
                 {
-                    continue;;
+                    continue;
                 }
-                else
+                var hitEntity = hit.collider.GetEntity();
+
+                if (hitEntity is Trap)
                 {
-                    return false;
+                    continue;
                 }
+
+                if (character.parentEntity != null)
+                {
+                    if (character.parentEntity.GetEntity() is Wall wall)
+                    {
+
+                        if (hitEntity != null && wall.neighbourWalls.Contains(hitEntity))
+                        {
+                            continue;
+                        }
+                    }
+                }
+
+                return false;
             }
 
             Physics2D.queriesHitTriggers = true;

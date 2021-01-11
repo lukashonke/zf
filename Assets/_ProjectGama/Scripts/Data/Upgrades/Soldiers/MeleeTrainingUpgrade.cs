@@ -11,7 +11,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
             return "MeleeTrainingUpgrade";
         }
 
-        public override string GetDescription()
+        public override string GetShortDescription()
         {
             return "TODO";
         }
@@ -22,11 +22,6 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
 
             //soldier.meleeCriticalHitChance = 900; // store previous val
             //soldier.meleeAttackInterval = 5f;
-        }
-
-        public override void Revert(Character ch)
-        {
-            
         }
 
         public override Upgrade Clone()

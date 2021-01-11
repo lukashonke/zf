@@ -12,7 +12,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
             return "ExpertMindTrainingUpgrade";
         }
 
-        public override string GetDescription()
+        public override string GetShortDescription()
         {
             return "TODO";
         }
@@ -24,11 +24,6 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
             soldier.panicChancePerSingleZombie = 2; // store previous val
         }
 
-        public override void Revert(Character ch)
-        {
-            
-        }
-
         public override Upgrade Clone()
         {
             return new ExpertMindTrainingUpgrade();
@@ -37,11 +32,6 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
         public override ItemCost[] GetResourceCost()
         {
             return new ItemCost[] { new ItemCost(GameResource.Money, 500), };
-        }
-
-        public override Type[] GetConditionUpgrades()
-        {
-            return new[] {typeof(MindTrainingUpgrade)};
         }
     }
 }

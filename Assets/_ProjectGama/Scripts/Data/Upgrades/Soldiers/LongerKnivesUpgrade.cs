@@ -11,7 +11,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
             return "LongerKnivesUpgrade";
         }
 
-        public override string GetDescription()
+        public override string GetShortDescription()
         {
             return "TODO";
         }
@@ -21,11 +21,6 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
             var soldier = (Soldier) ch;
 
             soldier.meleeDistance = 0.85f; // store previous val
-        }
-
-        public override void Revert(Character ch)
-        {
-            
         }
 
         public override Upgrade Clone()

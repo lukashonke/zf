@@ -12,7 +12,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
             return "ExpertMeleeTrainingUpgrade";
         }
 
-        public override string GetDescription()
+        public override string GetShortDescription()
         {
             return "TODO";
         }
@@ -25,11 +25,6 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
             //soldier.meleeAttackInterval = 4f;
         }
 
-        public override void Revert(Character ch)
-        {
-            
-        }
-
         public override Upgrade Clone()
         {
             return new ExpertMeleeTrainingUpgrade();
@@ -38,11 +33,6 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
         public override ItemCost[] GetResourceCost()
         {
             return new ItemCost[] { new ItemCost(GameResource.Money, 500), };
-        }
-
-        public override Type[] GetConditionUpgrades()
-        {
-            return new[] {typeof(MeleeTrainingUpgrade)};
         }
     }
 }

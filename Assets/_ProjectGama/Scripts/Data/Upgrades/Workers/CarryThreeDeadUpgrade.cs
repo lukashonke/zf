@@ -12,7 +12,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Workers
             return "Add 1 dead zombie carry capacity";
         }
 
-        public override string GetDescription()
+        public override string GetShortDescription()
         {
             return "Can carry 3 dead zombies.";
         }
@@ -24,11 +24,6 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Workers
             trap.maximumCarry = 3; // store previous val
         }
 
-        public override void Revert(Character ch)
-        {
-            
-        }
-
         public override Upgrade Clone()
         {
             return new CarryThreeDeadUpgrade();
@@ -37,11 +32,6 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Workers
         public override ItemCost[] GetResourceCost()
         {
             return new ItemCost[] { new ItemCost(GameResource.Money, 500), };
-        }
-
-        public override Type[] GetConditionUpgrades()
-        {
-            return new[] {typeof(CarryTenDeadUpgrade)};
         }
     }
 }

@@ -232,14 +232,27 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 {
                     var closestTrap = closest.First();
 
-                    worker.SetMoveTarget(() => (closestTrap != null && closestTrap.pos != null) ? closestTrap.pos.Value : worker.GetPosition(), false, null, () => PathNotAccessibleAction(character), true, false, false, () => new IdleRotationTarget()
+                    if (Utils.Dist1(worker.GetPosition(), closestTrap.trap.GetBoundsPosition(worker.GetPosition())) < worker.workDistance)
                     {
-                        target = closestTrap.trap?.GetPosition(),
-                        resetOnceRotated = false
-                    });
+                        if (assignedTraps.Count == 1)
+                        {
+                            worker.SetOperatingTrap(closestTrap.trap);
+                        }
+                    }
+                    else
+                    {
+                        worker.SetMoveTarget(() => (closestTrap != null && closestTrap.pos != null) ? closestTrap.pos.Value : worker.GetPosition(), false, null, () => PathNotAccessibleAction(character), true, false, false, () => new IdleRotationTarget()
+                        {
+                            target = closestTrap.trap?.GetPosition(),
+                            resetOnceRotated = false
+                        });
+
+                        worker.SetOperatingTrap(null);
+
+                        currentLoadingTrap = null;
+                    }
                 }
 
-                currentLoadingTrap = null;
                 return SUCCESS;
             }
 

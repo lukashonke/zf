@@ -186,6 +186,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: onHitAction
+      Entry: 6
+      Data: 
   parentEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
@@ -229,7 +232,7 @@ MonoBehaviour:
   entitiesDealtDamageTo: 0
   speed: 20
   range: 0
-  projectileLifetime: 0.5
+  projectileLifetime: 1
   damage: 10
   damageRandomAdd: 0
   forceApply: 50

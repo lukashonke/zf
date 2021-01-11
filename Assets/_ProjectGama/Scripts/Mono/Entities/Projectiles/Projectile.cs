@@ -115,6 +115,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 
         public float lifetimeUntilDespawned = 5f;
 
+        public Action<Entity, bool> onHitAction = null;
+
         /// <summary>
         /// list of entities that are ignored in collision.
         /// TODO optimize
@@ -189,6 +191,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             this.owner = null;
             this.originalTarget = null;
             this.ignores = null;
+            this.onHitAction = null;
         }
 
         public override void Awake()
@@ -394,6 +397,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
                 finalDamage -= (int) (finalDamage * hitEntity.GetProjectileDamageReduction());
 
                 var result = hitEntity.ReceiveDamage(finalDamage, this, isCritical, collisionPosition);
+
+                onHitAction?.Invoke(hitEntity, isCritical);
 
                 if (ownerCharacter != null)
                 {

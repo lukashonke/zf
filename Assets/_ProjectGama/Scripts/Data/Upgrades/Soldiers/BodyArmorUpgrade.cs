@@ -11,7 +11,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
             return "BodyArmorUpgrade";
         }
 
-        public override string GetDescription()
+        public override string GetShortDescription()
         {
             return "TODO";
         }
@@ -22,11 +22,6 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
 
             soldier.maxHp = 50; // store previous val
             soldier.hp = soldier.maxHp;
-        }
-
-        public override void Revert(Character ch)
-        {
-            
         }
 
         public override Upgrade Clone()

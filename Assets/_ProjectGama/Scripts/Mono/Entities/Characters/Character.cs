@@ -209,6 +209,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("How often is bleed damage received.")]
         public float bleedInterval = 2f;
 
+        public float bleedUntil = 0;
+
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("Trap this character is attached to.")]
         public Entity attachedToTrap;
 
@@ -1765,11 +1767,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             aiMovementBlockedUntil = time;
         }
 
-        public void SetBleeding(bool bleeding)
+        public void SetBleeding(bool bleeding, float until, int bleedDamage, float bleedInterval)
         {
+            if (!isAlive) return;
+
             if(bleeding != isBleeding)
             {
                 this.isBleeding = bleeding;
+                this.bleedUntil = until;
+                this.bleedDamage = bleedDamage;
+                this.bleedInterval = bleedInterval;
                 if (bleeding) StartCoroutine(BleedCoroutine());
             }
         }
@@ -1802,7 +1809,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         private IEnumerator BleedCoroutine()
         {
-            while(isAlive && isBleeding)
+            while(isAlive && isBleeding && Time.time < bleedUntil)
             {
                 ReceiveDamage(bleedDamage, null, false, GetPosition());
                 Message("Bleeding!");
@@ -1828,6 +1835,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public virtual bool CanChangeAttackTarget()
         {
             return true;
+        }
+
+        public override Dictionary<Type, Upgrade> GetUpgrades()
+        {
+            return upgrades;
         }
 
         public override void DeleteMe()

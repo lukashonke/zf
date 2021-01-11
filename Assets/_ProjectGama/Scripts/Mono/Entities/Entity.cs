@@ -918,6 +918,33 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 if(child.gameObject != Gamesystem.Instance.MapEditor.entityClickUpgradeTemplate && child.gameObject.name != "ItemAdminDescription") GameObject.Destroy(child.gameObject);
             }
 
+            var upgrades = GetUpgrades();
+            if (upgrades != null)
+            {
+                foreach (var kp in upgrades)
+                {
+                    var upgrade = kp.Value;
+
+                    var actionRow = Instantiate(Gamesystem.Instance.MapEditor.entityClickUpgradeTemplate, panelGo.transform);
+
+                    var name = actionRow.GetChildrenWithName("Name").First();
+                    var description = actionRow.GetChildrenWithName("Description").First();
+                    actionRow.GetChildByNameRecursively("BuyButton").SetActive(false);
+
+                    var boughtButton = actionRow.GetChildByNameRecursively("BoughtButton");
+                    boughtButton.SetActive(true);
+
+                    actionRow.GetChildByNameRecursively($"CostItem1").SetActive(false);
+                    actionRow.GetChildByNameRecursively($"CostItem2").SetActive(false);
+                    actionRow.GetChildByNameRecursively($"CostItem3").SetActive(false);
+
+                    name.GetComponent<TextMeshProUGUI>().text = upgrade.GetName();
+                    description.GetComponent<TextMeshProUGUI>().text = upgrade.GetShortDescription();
+
+                    actionRow.SetActive(true);
+                }
+            }
+
             if (GetAvailableUpgrades() != null && this is Character ch)
             {
                 foreach (var upgrade in CharUtils.GetAvailableUpgrades(this, GetAvailableUpgrades()))
@@ -927,6 +954,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                     var name = actionRow.GetChildrenWithName("Name").First();
                     var description = actionRow.GetChildrenWithName("Description").First();
                     var buyButton = actionRow.GetChildByNameRecursively("BuyButton");
+                    buyButton.SetActive(true);
+
+                    var boughtButton = actionRow.GetChildByNameRecursively("BoughtButton");
+                    boughtButton.SetActive(false);
 
                     var costs = upgrade.GetResourceCost();
                     int index = 0;
@@ -949,15 +980,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                         if (costs.Length < 2)
                         {
                             actionRow.GetChildByNameRecursively($"CostItem2").SetActive(false);
-                            if (costs.Length < 1)
+                            if (costs.Length < 1) // free!
                             {
-                                actionRow.GetChildByNameRecursively($"CostItem1").SetActive(false);
+                                var costGo = actionRow.GetChildByNameRecursively($"CostItem1");
+
+                                if (costGo != null)
+                                {
+                                    costGo.GetChildrenWithName("Ammount")[0].GetComponent<TextMeshProUGUI>().text = $"Free!";
+                                    costGo.GetChildrenWithName("Icon")[0].GetComponent<Image>().sprite = GameResource.Money.GetResourceIcon();
+                                    costGo.SetActive(true);
+                                }
+
+                                //actionRow.GetChildByNameRecursively($"CostItem1").SetActive(false);
                             }
                         }
                     }
 
                     name.GetComponent<TextMeshProUGUI>().text = upgrade.GetName();
-                    description.GetComponent<TextMeshProUGUI>().text = upgrade.GetDescription();
+                    description.GetComponent<TextMeshProUGUI>().text = upgrade.GetShortDescription();
 
                     buyButton.GetComponent<Button>().onClick.AddListener(() =>
                     {
@@ -1139,6 +1179,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// To get a list of upgrades that can be applied NOW, see <see cref="CharUtils.GetAvailableUpgrades"/>
         /// </summary>
         public virtual List<Upgrade> GetAvailableUpgrades()
+        {
+            return null;
+        }
+
+        public virtual Dictionary<Type, Upgrade> GetUpgrades()
         {
             return null;
         }

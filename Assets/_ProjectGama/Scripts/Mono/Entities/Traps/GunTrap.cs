@@ -7,6 +7,7 @@ using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
 using Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTraps;
+using Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Building;
@@ -43,14 +44,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
-            new AmmoMagazineUpgrade(), 
-            new LargeAmmoMagazineUpgrade(), 
-            new HugeAmmoMagazineUpgrade(), 
-            new HeightStabilisatorUpgrade(), 
-            new FasterFireUpgrade(),
-            new ReloadSpeedUpgrade(),
-            new DualshotUpgrade(),
-            //new PiercingArrowsUpgrade()
+            new GunTrapDualShotUpgrade(),
+            new GunTrapFasterAimUpgrade(),
+            new GunTrapFourProjectilesUpgrade(),
+            new GunTrapManualAimingUpgrade(),
+            new GunTrapPierceUpgrade(),
+            new GunTrapReloadSpeedUpgrade(),
+            new GunTrapSilencerUpgrade(),
+            new GunTrapRangeUpgrade()
         };
 
         public override List<Upgrade> GetAvailableUpgrades()

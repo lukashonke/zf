@@ -12,6 +12,7 @@ using Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTraps;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
@@ -35,6 +36,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [SoundGroup] [FoldoutGroup("Sounds")] [Tooltip("TODO")]
         public string shotSound;
 
+        [SoundGroup] [FoldoutGroup("Sounds")] [Tooltip("TODO")]
+        public string shotSoundSilenced;
+
+        public bool hasSilencedSound = false;
+
         public bool canAutoAimIfWorkerIsNearby = false;
 
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Max rate of fire of this trap (doesn't include reload duration).")]
@@ -53,8 +59,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [JsonProperty] [FoldoutGroup("Trap")] [Tooltip("TODO")]
         public int projectileDamage = 30;
 
+        [JsonProperty] [FoldoutGroup("Trap")] [Tooltip("If null = uses projectile's default")]
+        public int? projectileVelocity = null;
+
+        [JsonProperty] [FoldoutGroup("Trap")] [Tooltip("If null = uses projectile's default")]
+        public int? projectileForceApply = null;
+
         [JsonProperty] [FoldoutGroup("Trap")] [Tooltip("TODO")]
         public int projectileCriticalRate = 300;
+
+        public int projectileApplyBleedChance;
+        public int projectileApplyBleedDamagePerTick;
+        public float projectileBleedIntervalSec;
+        public float projectileBleedDuration;
+
+        public int shootEmitNoiseIntensity = 0;
 
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Chance that a projectile fired by this trap will pierce its target and continue.")]
         public int projectilePierceChance = 0;
@@ -68,8 +87,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [FoldoutGroup("Trap")][ReadOnly][Tooltip("Next time when this trap will be able to shoot.")]
         public float nextFireTime;
 
-        private Quaternion originalRotation;
-
         public ShootingTrap()
         {
             
@@ -78,8 +95,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override void Awake()
         {
             base.Awake();
-
-            this.originalRotation = transform.rotation;
 
             Initialize();
             Reload(false);
@@ -94,7 +109,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             //Ai.Modules.Add(new TriggerResetModule(updateInterval));
 
             //TODO cant have more angle than 30 deg cuz arrow gets stuck in surrounding walls
-            Ai.Modules.Add(new TrapTargetAttackClosest(0.2f, maxTriggerDistanceFromTrap, true, () => CanAutoAim(), originalRotation, 80f));
+            Ai.Modules.Add(new TrapTargetAttackClosest(0.2f, maxTriggerDistanceFromTrap, true, () => CanAutoAim(), originalRotation, 90f));
         }
 
         public override void Reload(bool sendMsg)
@@ -193,30 +208,34 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         /// </summary>
         public void Fire(Vector3 target)
         {
+            var angle = (fireSpreadDegrees - projectilesShot) / 2f;
+
             for (int i = 0; i < projectilesShot; i++)
             {
                 if (ammo > 0)
                 {
-                    FireOneProjectile(target);
+                    FireOneProjectile(target, GetForwardVector(angle));
                     ammo--;
                 }
+
+                angle += fireSpreadDegrees;
             }
 
-            PlaySound(shotSound);
+            PlaySound(hasSilencedSound ? shotSoundSilenced : shotSound);
 
             if(shootingEffect != null)
             {
                 shootingEffect.Play();
             }
 
+            EmitSound(shootEmitNoiseIntensity);
+
             nextFireTime = Time.time + fireInterval;
         }
 
-        private void FireOneProjectile(Vector3 target)
+        private void FireOneProjectile(Vector3 target, Vector3 heading)
         {
             var projectileInstance = PoolManager.Pools[Pools.Projectiles].Spawn(this.projectile, this.GetPosition(), this.transform.rotation, null).gameObject;
-
-            var heading = GetForwardVector(Random.Range(-fireSpreadDegrees, fireSpreadDegrees));
 
             var rb = projectileInstance.GetComponent<Rigidbody2D>();
             var arrowCollider = projectileInstance.GetComponent<Collider2D>();
@@ -231,6 +250,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             projectile.pierceChance = this.projectilePierceChance;
             projectile.pierceMaxCount = this.projectilePierceMaxCount;
             projectile.pierceChanceDecreaseWhenPenetrated = this.projectilePierceChanceDecreaseWhenPenetrated;
+
+            if (Utils.ChanceCheck(projectileApplyBleedChance))
+            {
+                projectile.onHitAction = (targetEntity, isCritical) =>
+                {
+                    if (targetEntity is Character character)
+                    {
+                        character.SetBleeding(true, Time.time + projectileBleedDuration, projectileApplyBleedDamagePerTick, projectileBleedIntervalSec);
+                    }
+                };
+            }
+
+            if (projectileForceApply.HasValue)
+            {
+                projectile.forceApply = projectileForceApply.Value;
+            }
 
             Physics2D.IgnoreCollision(arrowCollider, this.GetComponent<Collider2D>());
             if (parentEntity != null)
@@ -249,7 +284,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 }
             }
 
-            rb.velocity = heading * projectile.speed;
+            rb.velocity = heading * (projectileVelocity ?? projectile.speed);
         }
 
         private bool IsNextToTrap(Wall wall)

@@ -23,6 +23,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("How often can this trap hold (spike) new enemies.  This number is shared for all entities that touch this trap.")]
         public float holdEnemyInterval = 2f;
 
+        public float bleedDuration = 10f;
+
+        public float bleedInterval = 1;
+        public int bleedDamage = 10;
+
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Base chance to hold (spike) an enemy to this trap.")]
         public int baseChanceToHoldEnemy = 25;
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Current number of enemies held (spiked) to this trap.")]
@@ -91,7 +96,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     nextHoldEnemy = Time.time + holdEnemyInterval;
                     holdingEnemies++;
                     entity.SetRooted(true, this);
-                    entity.SetBleeding(true);
+                    entity.SetBleeding(true, bleedDuration, bleedDamage, bleedInterval);
                     entity.Message("Spiked!");
 
                     PlaySound(spikedSound);

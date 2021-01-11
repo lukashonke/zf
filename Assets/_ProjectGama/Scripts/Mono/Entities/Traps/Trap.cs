@@ -59,6 +59,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         private bool forceTriggerShown = false;
 
+        protected Quaternion originalRotation;
+
         public Trap()
         {
             this.team = Team.Player;
@@ -67,6 +69,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override void Awake()
         {
             base.Awake();
+
+            this.originalRotation = transform.rotation;
 
             if (trapTrigger == null)
             {
@@ -369,7 +373,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             const bool onlyFromBehind = false;
 
             var tilePosition = GetTilePosition(Gamesystem.Instance.GroundTilemap);
-            var direction = GetForwardVector();
+            var direction = Utils.GetHeading(originalRotation);
             var directionInt = TilemapUtils.Cast(direction);
 
             Vector3Int? posFound = null;

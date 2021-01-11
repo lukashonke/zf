@@ -11,7 +11,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
             return "CombatTrainingUpgrade";
         }
 
-        public override string GetDescription()
+        public override string GetShortDescription()
         {
             return "TODO";
         }
@@ -23,11 +23,6 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
             //soldier.baseAccuracy += 50;
             soldier.reloadDuration -= 1f;
             //soldier.baseCriticalRate += 50; // TODO
-        }
-
-        public override void Revert(Character ch)
-        {
-            
         }
 
         public override Upgrade Clone()

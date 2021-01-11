@@ -11,7 +11,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
             return "MindTrainingUpgrade";
         }
 
-        public override string GetDescription()
+        public override string GetShortDescription()
         {
             return "TODO";
         }
@@ -21,11 +21,6 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
             var soldier = (Soldier) ch;
 
             soldier.panicChancePerSingleZombie = 5; // store previous val
-        }
-
-        public override void Revert(Character ch)
-        {
-            
         }
 
         public override Upgrade Clone()
