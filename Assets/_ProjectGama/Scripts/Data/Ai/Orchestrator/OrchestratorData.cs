@@ -17,5 +17,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
         public float nextConstructionEntityFindTime;
 
         public float nextFarmWorkTime;
+
+        public float nextMonsterExtractTime;
     }
 }

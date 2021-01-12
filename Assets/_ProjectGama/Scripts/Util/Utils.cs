@@ -923,6 +923,8 @@ namespace Assets._ProjectGama.Scripts.Util
                     return Gamesystem.References.resourceDemonEssenceIcon;
                 case GameResource.Wheat:
                     return Gamesystem.References.resourceWheatIcon;
+                case GameResource.Corpse:
+                    return Gamesystem.References.resourceCorpseIcon;
                 case GameResource.Arrow:
                     return Gamesystem.References.resourceArrowsIcon;
                 case GameResource.StoneBullet:
@@ -944,6 +946,8 @@ namespace Assets._ProjectGama.Scripts.Util
                     return "Operate Traps";
                 case WorkerFocus.CarryCorpse:
                     return "Carry Corpses";
+                case WorkerFocus.MonsterExtractor:
+                    return "Monster Extractor";
                 case WorkerFocus.TransportAndBuild:
                     return "Build & Carry";
                 case WorkerFocus.Woodcutter:
@@ -999,6 +1003,8 @@ namespace Assets._ProjectGama.Scripts.Util
                     return Gamesystem.References.demonEssenceResource;
                 case GameResource.Wheat:
                     return Gamesystem.References.wheatResource;
+                case GameResource.Corpse:
+                    return Gamesystem.References.corpseResource;
                 case GameResource.Arrow:
                     return Gamesystem.References.arrowResource;
                 case GameResource.StoneBullet:
@@ -1029,6 +1035,8 @@ namespace Assets._ProjectGama.Scripts.Util
                     return "Demon Essence";
                 case GameResource.Wheat:
                     return "Wheat";
+                case GameResource.Corpse:
+                    return "Corpse";
                 case GameResource.Arrow:
                     return "Arrows";
                 case GameResource.StoneBullet:

@@ -549,6 +549,7 @@ MonoBehaviour:
   isBleeding: 0
   bleedDamage: 1
   bleedInterval: 2
+  bleedUntil: 0
   attachedToTrap: {fileID: 0}
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1

@@ -37,6 +37,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Icons")] public Sprite resourceFoodIcon;
         [Required] [FoldoutGroup("Icons")] public Sprite resourceDemonEssenceIcon;
         [Required] [FoldoutGroup("Icons")] public Sprite resourceWheatIcon;
+        [Required] [FoldoutGroup("Icons")] public Sprite resourceCorpseIcon;
         [Required] [FoldoutGroup("Icons")] public Sprite resourceStoneIcon;
         [Required] [FoldoutGroup("Icons")] public Sprite resourceSulfurIcon;
         [Required] [FoldoutGroup("Icons")] public Sprite resourceArrowsIcon;
@@ -79,6 +80,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [FoldoutGroup("Prefabs Structures")] public GameObject workshopBench;
         [FoldoutGroup("Prefabs Structures")] public GameObject bed;
         [FoldoutGroup("Prefabs Structures")] public GameObject oven;
+        [FoldoutGroup("Prefabs Structures")] public GameObject monsterExtractor;
         [FoldoutGroup("Prefabs Structures")] public GameObject soldierSpawner;
         [FoldoutGroup("Prefabs Structures")] public GameObject cropField;
 
@@ -127,6 +129,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject sulfurResource;
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject arrowResource;
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject stoneBulletResource;
+        [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject corpseResource;
 
         [Required] [FoldoutGroup("Prefabs Rooms")] public GameObject baracksRoomPrefab;
         [Required] [FoldoutGroup("Prefabs Rooms")] public GameObject zombieStorageRoomPrefab;

@@ -70,7 +70,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// </summary>
         FoodGatherer,
 
-        CarryCorpse
+        CarryCorpse,
+
+        MonsterExtractor
     }
 
     public enum MinerPolicy
@@ -124,6 +126,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         Build
     }
 
+    public enum CarryCorpsePolicy
+    {
+        CarryAll,
+
+        CarryStrongMonsters
+    }
+
     /// <summary>
     /// worker is bought by player and is for doing all non-combat activities in player's base
     /// </summary>
@@ -171,11 +180,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [JsonProperty][FoldoutGroup("Worker")][Tooltip("Policy for woodcutters.")]
         public WoodcuttingPolicy woodcuttingPolicy = WoodcuttingPolicy.CarryToClosestStorageBox;
-        [JsonProperty][FoldoutGroup("Worker")][Tooltip("Policy for resource / zombie carriers.")]
+        [JsonProperty][FoldoutGroup("Worker")][Tooltip("Policy for resource.")]
         public CarrierPolicy carrierPolicy = CarrierPolicy.DoAll;
         [JsonProperty] [FoldoutGroup("Worker")] [Tooltip("Policy for workshop workers.")]
         public WorkshopWorkerPolicy workshopWorkerPolicy = WorkshopWorkerPolicy.CraftArrow;
-        [JsonProperty] [FoldoutGroup("Worker")] [Tooltip("Policy for miners.")]
+        [JsonProperty] [FoldoutGroup("Worker")] [Tooltip("Policy for corpse carriers.")]
+        public CarryCorpsePolicy corpseCarryPolicy = CarryCorpsePolicy.CarryAll;
+
+        [JsonProperty]
+        [FoldoutGroup("Worker")]
+        [Tooltip("Policy for miners.")]
         public MinerPolicy minerPolicy = MinerPolicy.MineAll;
 
         [JsonProperty][FoldoutGroup("Worker")][Tooltip("Additional data used for AI Activity Orchestrator.")]
@@ -193,6 +207,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public Oven assignedOven;
         public long assignedOvenId; // TODO use
+
+        public MonsterExtractor assignedMonsterExtractor;
+        public long assignedMonsterExtractorId; // TODO use
 
         public WorkshopBench workshopBench; // TODO save / restore
         public long workshopBenchId; // TODO use
@@ -616,7 +633,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.FixedUpdate();
 
-            if (this.focus == WorkerFocus.TransportAndBuild && Time.time > nextDrawNearCalculationTime)
+            if (this.focus == WorkerFocus.CarryCorpse && Time.time > nextDrawNearCalculationTime)
             {
                 nextDrawNearCalculationTime = Time.time + drawNearCalculationInterval;
 
@@ -1208,6 +1225,46 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return true;
         }
 
+        private bool ForceWorkInMonsterExtractor(MonsterExtractor prefered)
+        {
+            Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
+            {
+                UnpauseActivities();
+                if (prefered != null && assignedMonsterExtractor == prefered)
+                {
+                    // uz tu pracuje
+                    return true;
+                }
+
+                if (assignedMonsterExtractor != null)
+                {
+                    assignedMonsterExtractor.assignedWorker = null;
+                    assignedMonsterExtractor = null;
+                }
+
+                var foundExtractor = Gamesystem.Instance.ActivityOrchestrator.monsterExtractorOrchestrator.GetFreeMonsterExtractor(prefered);
+                if (foundExtractor == null)
+                {
+                    foundExtractor = Gamesystem.Instance.ActivityOrchestrator.monsterExtractorOrchestrator.GetFreeMonsterExtractor();
+
+                    if (foundExtractor == null)
+                    {
+                        Message("There are no free Extractors.");
+                        return false;
+                    }
+                }
+
+                SetWorkFocus(WorkerFocus.MonsterExtractor);
+
+                assignedMonsterExtractor = foundExtractor;
+                foundExtractor.assignedWorker = this;
+
+                return true;
+            });
+
+            return true;
+        }
+
         private bool ForceWorkInWorkshopBench(WorkshopBench preferedWorkshopBench)
         {
             Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
@@ -1391,6 +1448,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         return true;
                     }
                 }
+                else if (collider.GetEntity() is MonsterExtractor extractor)
+                {
+                    if (ForceWorkInMonsterExtractor(extractor))
+                    {
+                        Message("I'll extract monsters.");
+                        return true;
+                    }
+                }
                 else if (collider.GetEntity() is WorkshopBench workshopBench)
                 {
                     if (ForceWorkInWorkshopBench(workshopBench))
@@ -1464,6 +1529,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         case WorkerFocus.ReloadTraps:
                             break;
                         case WorkerFocus.CarryCorpse:
+                            return "Policy";
+                            break;
+                        case WorkerFocus.MonsterExtractor:
                             break;
                         case WorkerFocus.TransportAndBuild:
                             return "Policy";
@@ -1507,7 +1575,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             name = WorkerFocus.CarryCorpse.GetWorkerFocusName(),
                             value = WorkerFocus.CarryCorpse,
                             selected = this.focus == WorkerFocus.CarryCorpse
-                        }, 
+                        },
+                        new DropdownItem
+                        {
+                            name = WorkerFocus.MonsterExtractor.GetWorkerFocusName(),
+                            value = WorkerFocus.MonsterExtractor,
+                            selected = this.focus == WorkerFocus.MonsterExtractor
+                        },
                         new DropdownItem
                         {
                             name = WorkerFocus.Woodcutter.GetWorkerFocusName(),
@@ -1548,6 +1622,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             break;
                         case WorkerFocus.ReloadTraps:
                             break;
+                        case WorkerFocus.CarryCorpse:
+                            return new[]
+                            {
+                                new DropdownItem
+                                {
+                                    name = "Carry all monsters",
+                                    value = CarryCorpsePolicy.CarryAll,
+                                    selected = this.corpseCarryPolicy == CarryCorpsePolicy.CarryAll
+                                },
+                                new DropdownItem
+                                {
+                                    name = "Skip zombies",
+                                    value = CarryCorpsePolicy.CarryStrongMonsters,
+                                    selected = this.corpseCarryPolicy == CarryCorpsePolicy.CarryStrongMonsters
+                                }
+                            };
                         case WorkerFocus.TransportAndBuild:
                             return new[]
                             {
@@ -1637,6 +1727,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         case WorkerFocus.ReloadTraps:
                             break;
                         case WorkerFocus.CarryCorpse:
+                            corpseCarryPolicy = (CarryCorpsePolicy)item.value;
+                            break;
+                        case WorkerFocus.MonsterExtractor:
                             break;
                         case WorkerFocus.TransportAndBuild:
                             carrierPolicy = (CarrierPolicy) item.value;

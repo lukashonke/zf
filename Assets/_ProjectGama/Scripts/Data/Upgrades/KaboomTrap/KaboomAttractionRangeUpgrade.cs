@@ -1,0 +1,47 @@
+﻿using System;
+using System.Collections.Generic;
+using Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap;
+using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
+
+namespace Assets._ProjectGama.Scripts.Data.Upgrades.KaboomTrap
+{
+    public sealed class KaboomAttractionRangeUpgrade : Upgrade
+    {
+        public KaboomAttractionRangeUpgrade()
+        {
+            SetConditionUpgrades(new List<Type[]> { new Type[] { typeof(KaboomHp2Upgrade), typeof(KaboomHp4Upgrade),  },
+                new Type[] { typeof(KaboomStunUpgrade), typeof(KaboomPiercingUpgrade) } });
+        }
+
+        public override string GetName()
+        {
+            return "TODO";
+        }
+
+        public override string GetShortDescription()
+        {
+            return "TODO";
+        }
+
+        public override string GetLongDescription()
+        {
+            return "TODO";
+        }
+
+        public override void Apply(Character ch)
+        {
+            var trap = (DecoyTrap) ch;
+
+            //TODO
+            //trap.maxHp *= 2; // we already doubled it in previous upgreade
+            //trap.hp = trap.maxHp;
+        }
+
+        public override ItemCost[] GetResourceCost()
+        {
+            return new ItemCost[0];
+        }
+    }
+}

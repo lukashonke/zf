@@ -16,9 +16,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
     [JsonObject(MemberSerialization.OptIn)]
     public class ZombieStorageRoom : Room
     {
+        public List<MonsterExtractor> monsterExtractors;
+        public List<CorpseStorageBox> storages;
+
         public override RoomType GetRoomType()
         {
             return RoomType.ZombieStorage;
+        }
+
+        public override void OnFoundStructuresInRoom(List<Structure> structures)
+        {
+            base.OnFoundStructuresInRoom(structures);
+
+            monsterExtractors = structures.OfType<MonsterExtractor>().ToList();
+            storages = structures.OfType<CorpseStorageBox>().ToList();
         }
 
         public StorageBox GetBoxForDrop(BoxType typ)
@@ -36,6 +47,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             if (!baseCheck) return false;
 
             var structures = inBuildingWizard ? GetConstructionStructuresInRoom(true) : this.GetStructuresInRoom(true);
+
+            //TODO add requirement for corpse extractor?
 
             if (!structures.OfType<StorageBox>().Any(b => b.GetStorageBoxType() == BoxType.Corpse))
             {

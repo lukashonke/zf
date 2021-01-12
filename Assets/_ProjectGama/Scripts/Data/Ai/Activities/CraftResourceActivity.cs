@@ -9,6 +9,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Item;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
 using Pathfinding;
@@ -79,6 +80,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             return false;
         }
 
+        private (ZombieClass zombieClass, ZombieCorpseDamage damage) corpseBeingExtracted;
+
         public override int Update(Character character)
         {
             var worker = (Worker) character;
@@ -99,12 +102,25 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
                     var craftedResourceSettings = Gamestatus.Instance.resourceMetadata[resourceToCraft].tradeSettings;
 
+                    var craftAmount = craftedResourceSettings.craftAmmount;
+                    if (resourceToCraft == GameResource.DemonEssence)
+                    {
+                        var extractor = (MonsterExtractor)bench;
+
+                        extractor.RemoveZombieCorpseFromStorage(corpseBeingExtracted.zombieClass,
+                            corpseBeingExtracted.damage, 1);
+
+                        var metadata = Gamestatus.Instance.zombieCorpseMetadata[(corpseBeingExtracted.zombieClass, corpseBeingExtracted.damage)];
+
+                        craftAmount = metadata.extractEssenceAmount;
+                    }
+
                     foreach (CraftCost cost in craftedResourceSettings.costToCraft)
                     {
                         bench.resources[cost.resource] -= cost.ammount;
                     }
 
-                    for (int i = 0; i < craftedResourceSettings.craftAmmount; i++)
+                    for (int i = 0; i < craftAmount; i++)
                     {
                         Entity item;
                         switch (resourceToCraft)
@@ -117,6 +133,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                                 break;
                             case GameResource.Food:
                                 item = Object.Instantiate(Gamesystem.References.foodResource, bench.GetPosition(), Utils.RandomRotation()).GetEntity();
+                                break;
+                            case GameResource.DemonEssence:
+                                item = Object.Instantiate(Gamesystem.References.demonEssenceResource, bench.GetPosition(), Utils.RandomRotation()).GetEntity();
                                 break;
                             default:
                                 throw new ArgumentOutOfRangeException();
@@ -153,8 +172,26 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             {
                 isCrafting = true;
 
+                if (resourceToCraft == GameResource.DemonEssence)
+                {
+                    var extractor = (MonsterExtractor)bench;
+
+                    if (extractor.GetAnyZombieCorpse(out var removedZombie, false))
+                    {
+                        var metadata = Gamestatus.Instance.zombieCorpseMetadata[(removedZombie.zombieClass, removedZombie.damage)];
+
+                        worker.workBar.maxValue = (int)(metadata.extractEssenceDuration * 1000);
+
+                        corpseBeingExtracted = removedZombie;
+                    }
+                }
+                else
+                {
+                    worker.workBar.maxValue = (int)(Gamestatus.Instance.resourceMetadata[resourceToCraft].tradeSettings.craftDuration * 1000);
+                }
+
                 worker.workBar.show = true;
-                worker.workBar.maxValue = (int) (Gamestatus.Instance.resourceMetadata[resourceToCraft].tradeSettings.craftDuration * 1000);
+                
                 worker.workBar.value = 0;
 
                 worker.statusbar.Recalculate(worker.workBar);

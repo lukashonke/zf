@@ -97,6 +97,10 @@
         WoodenBarricade = 67,
 
         PathVisualiser = 68,
-        DecoyTrap = 69
+        DecoyTrap = 69,
+
+        MonsterExtractor = 70,
+
+        CorpseResource = 71
     }
 }

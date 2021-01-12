@@ -320,7 +320,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.Cctv,
-                        label = "Vision Eye",
+                        label = "Saurron",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 300)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
@@ -334,7 +334,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.CctvSmall,
-                        label = "Small Vision Eye",
+                        label = "Little Saurron",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
@@ -376,6 +376,22 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         buildOnGround = true,
                         description = "Required to bake bread from whey.",
                         additionalDescription = new List<string>() { "must be built in Farm room" },
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.MonsterExtractor,
+                        label = "Monster Extractor",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 20)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.monsterExtractor,
+                            snapToTileCenter = true
+                        },
+                        requiredRooms = new List<RoomType> {RoomType.ZombieStorage },
+                        buildOnGround = true,
+                        description = "Required to extract essence from monsters.",
+                        additionalDescription = new List<string>() { "must be built in Morgue room" },
                     },
                     new BuildMenuItem
                     {
@@ -445,7 +461,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.CorpseStorageBox,
-                        label = "Corpse Storage Box",
+                        label = "Corpse Box",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 5), new ItemCost(GameResource.Stone, 5)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
@@ -462,7 +478,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.LargeCorpseStorageBox,
-                        label = "Large Corpse Storage Box",
+                        label = "Large Corpse Box",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 10), new ItemCost(GameResource.Stone, 10)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()

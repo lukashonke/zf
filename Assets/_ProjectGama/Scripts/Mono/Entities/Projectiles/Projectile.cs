@@ -285,6 +285,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 
         public void OnCollisionOrTriggerEnter(GameObject colliding, bool isFromTriggerMethod, bool isCollidingViaTriggerCollider, Vector3 collisionPosition)
         {
+            //Debug.Log(colliding); // TODO kdyz je zombik u zdi, sepne jen Collider uvnitr a ten nema Entity. Proc?
+
             if (entitiesDealtDamageTo >= pierceMaxCount) return;
 
             if (colliding != null)

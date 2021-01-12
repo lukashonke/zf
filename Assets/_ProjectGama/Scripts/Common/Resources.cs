@@ -17,6 +17,7 @@
 
         Food,
         DemonEssence,
-        Wheat
+        Wheat,
+        Corpse
     }
 }

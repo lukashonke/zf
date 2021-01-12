@@ -39,6 +39,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return BoxType.Corpse;
         }
 
+        public bool HasAnyZombie()
+        {
+            return storedZombies.Any(s => s.Value > 0);
+        }
+
+        public int GetAmount(ZombieClass zombieClass)
+        {
+            int amount = 0;
+
+            foreach (ZombieCorpseDamage zombieCorpseDamage in Enum.GetValues(typeof(ZombieCorpseDamage)))
+            {
+                amount += storedZombies[(zombieClass, zombieCorpseDamage)];
+            }
+
+            return amount;
+        }
+
         public override void DropAndStoreEntity(List<Entity> dropped)
         {
             //TODO add zombie corpse management
@@ -48,6 +65,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 storedZombies[(zombie.zombieClass, ZombieCorpseDamage.Undamaged)]++;
 
                 Gamesystem.Instance.Status.AddZombieCorpse(zombie.zombieClass, ZombieCorpseDamage.Undamaged, 1);
+
                 zombie.DeleteMe();
             }
 

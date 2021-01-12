@@ -10,5 +10,8 @@
         public AutosellPolicy policy;
 
         public int corpseSellPrice;
+
+        public int extractEssenceAmount = 1;
+        public float extractEssenceDuration = 1f;
     }
 }

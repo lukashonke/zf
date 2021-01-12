@@ -143,7 +143,6 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.werewolfBaitPrefab,
                 references.skeletonBaitPrefab,
                 references.zombieWeakPrefab,
-
                 references.bed, references.soldierSpawner, references.oven, references.cctvSmall,
                 references.fruitBushPrefab,
                 references.cropField,
@@ -151,12 +150,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.blowupManTrap,
                 references.decoyTrap,
                 references.woodenBarricade,
-
                 references.soldierMagePrefab,
-
                 references.werewolfPrefab, references.skeletonPrefab, references.foodResource, references.demonEssenceResource,
-
-                references.stoneResource, references.stoneBulletResource, references.sulfurResource, references.wheatResource
+                references.stoneResource, references.stoneBulletResource, references.sulfurResource, references.wheatResource,
+                references.monsterExtractor,
+                references.corpseResource
             };
 
             prefabsById = new Dictionary<int, GameObject>();

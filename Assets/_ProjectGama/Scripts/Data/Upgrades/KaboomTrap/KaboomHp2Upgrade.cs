@@ -1,0 +1,44 @@
+﻿using System;
+using Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap;
+using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
+
+namespace Assets._ProjectGama.Scripts.Data.Upgrades.KaboomTrap
+{
+    public sealed class KaboomHp2Upgrade : Upgrade
+    {
+        public KaboomHp2Upgrade()
+        {
+            SetDisjunctiveUpgrades(new Type[] { typeof(KaboomPiercingUpgrade) });
+        }
+
+        public override string GetName()
+        {
+            return "Health x2";
+        }
+
+        public override string GetShortDescription()
+        {
+            return "HP +100%";
+        }
+
+        public override string GetLongDescription()
+        {
+            return "TODO";
+        }
+
+        public override void Apply(Character ch)
+        {
+            var trap = (DecoyTrap) ch;
+
+            trap.maxHp *= 2;
+            trap.hp = trap.maxHp;
+        }
+
+        public override ItemCost[] GetResourceCost()
+        {
+            return new ItemCost[0];
+        }
+    }
+}

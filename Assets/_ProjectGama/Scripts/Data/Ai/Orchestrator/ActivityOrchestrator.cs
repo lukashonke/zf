@@ -39,6 +39,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
         public TransportAndBuildOrchestrator transportAndBuildOrchestrator;
         public WorkshopWorkerOrchestrator workshopOrchestrator;
         public FoodGathererOrchestrator foodGathererOrchestrator;
+        public CorpseExtractorOrchestrator monsterExtractorOrchestrator;
 
 
         public ActivityOrchestrator()
@@ -48,7 +49,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             this.transportAndBuildOrchestrator = new TransportAndBuildOrchestrator();
             this.workshopOrchestrator = new WorkshopWorkerOrchestrator();
             this.foodGathererOrchestrator = new FoodGathererOrchestrator();
+            this.monsterExtractorOrchestrator = new CorpseExtractorOrchestrator();
 
+            
             foreach (AiJobId jobId in Enum.GetValues(typeof(AiJobId)))
             {
                 jobQueue.Add(jobId, new Queue<QueueJob>());
@@ -217,6 +220,28 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                             if (worker.orchestratorData.nextZombieFindTime < Time.time)
                             {
                                 EnqueueCoroutine(worker, worker, transportAndBuildOrchestrator.FindDeadZombiesToCarry(worker, 20f), AiJobId.FindDeadZombiesToCarry);
+                            }
+                        }
+
+                        break;
+                    }
+                    case WorkerFocus.MonsterExtractor:
+                    {
+                        if (worker.GetCarryingResourceAmount(GameResource.DemonEssence) > 0)
+                        {
+                            transportAndBuildOrchestrator.CarryResourcesToStorage(worker);
+                            continue;
+                        }
+                        else
+                        {
+                            if (monsterExtractorOrchestrator.HasOrFindZombieExtractor(worker))
+                            {
+                                if (worker.orchestratorData.nextMonsterExtractTime < Time.time)
+                                {
+                                    EnqueueCoroutine(worker, worker, monsterExtractorOrchestrator.WorkOnExtractingZombies(worker), AiJobId.ExtractMonsters);
+                                    continue;
+                                }
+                                continue;
                             }
                         }
 

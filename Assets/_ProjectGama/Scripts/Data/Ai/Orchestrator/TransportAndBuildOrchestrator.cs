@@ -7,6 +7,7 @@ using Assets._ProjectGama.Scripts.Data.Ai.Activities;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Util;
 using Pathfinding;
 using UnityEngine;
@@ -263,6 +264,22 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             });
         }
 
+        private bool CanCarry(Zombie zombie, Worker worker)
+        {
+            if (worker.corpseCarryPolicy == CarryCorpsePolicy.CarryAll)
+            {
+                return true;
+            }
+
+            switch (zombie.zombieClass)
+            {
+                case ZombieClass.Zombie:
+                    return false;
+            }
+
+            return true;
+        }
+
         public IEnumerator FindDeadZombiesToCarry(Worker worker, float maxDistance)
         {
             var fromPosition = worker.GetPosition();
@@ -270,7 +287,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             var maxDistSqr = maxDistance * maxDistance;
 
             var deadZombies = Gamesystem.Instance.GameobjectHolder.zombies
-                .Where(z => !z.isAlive && z.IsVisibleInFogOfWar() && z.carriedBy == null && z.markedCarriedById == null && !z.isInZombieStorage);
+                .Where(z => !z.isAlive && z.IsVisibleInFogOfWar() && z.carriedBy == null && z.markedCarriedById == null && !z.isInZombieStorage && CanCarry(z, worker));
 
             var deadZombiesFiltered = deadZombies.Select(dz => new {zomb = dz, dist = Utils.Dist2(fromPosition, dz.GetPosition())}).Where(dz => dz.dist < maxDistSqr).OrderBy(dz => dz.dist).ToArray();
 

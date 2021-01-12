@@ -134,7 +134,9 @@ MonoBehaviour:
     boughtAmountSecondButton: 100
     canBeBoughtForMoney: 0
     priceFor1WhenBoughtForMoney: 1
-    canBeCrafted: 0
+    canBeCrafted: 1
     craftAmmount: 1
-    costToCraft: []
-    craftDuration: 0
+    costToCraft:
+    - resource: 10
+      ammount: 1
+    craftDuration: 4

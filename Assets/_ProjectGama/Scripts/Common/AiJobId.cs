@@ -18,7 +18,8 @@ namespace Assets._ProjectGama.Scripts.Common
         WorkOnFarm,
         FindDeadZombiesToCarry,
         FindResourcesToCarry,
-        WorkerWorkshopCoroutine
+        WorkerWorkshopCoroutine,
+        ExtractMonsters
 
     }
 }

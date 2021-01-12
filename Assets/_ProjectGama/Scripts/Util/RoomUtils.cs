@@ -13,7 +13,7 @@ namespace Assets._ProjectGama.Scripts.Util
     public static class RoomUtils
     {
         private static List<PrefabIds> storageAllowedStructures = new List<PrefabIds>() {PrefabIds.StorageBox, PrefabIds.LargeStorageBox};
-        private static List<PrefabIds> morgueAllowedStructures = new List<PrefabIds>() {PrefabIds.CorpseStorageBox, PrefabIds.LargeCorpseStorageBox};
+        private static List<PrefabIds> morgueAllowedStructures = new List<PrefabIds>() {PrefabIds.CorpseStorageBox, PrefabIds.LargeCorpseStorageBox, PrefabIds.MonsterExtractor};
         private static List<PrefabIds> workshopAllowedStructures = new List<PrefabIds>() {PrefabIds.WorkshopBench, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall};
         private static List<PrefabIds> farmAllowedStructures = new List<PrefabIds>() {PrefabIds.Oven, PrefabIds.CropField, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall};
         private static List<PrefabIds> barracksAllowedStructures = new List<PrefabIds>() {PrefabIds.Bed, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall};
