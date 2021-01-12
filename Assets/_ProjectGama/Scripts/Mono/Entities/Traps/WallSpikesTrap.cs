@@ -2,6 +2,7 @@
 using System.Collections;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
@@ -73,7 +74,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     if (nextDealDamage < Time.time)
                     {
                         nextDealDamage = Time.time + damageDealInterval;
-                        entity.ReceiveDamage(minDamageDealt, this, false, entity.GetPosition());
+
+                        int finalDamage = minDamageDealt;
+
+                        Utils.CalculateFinalDamage(ref finalDamage, false, AttackType.Melee, entity, this);
+
+                        entity.ReceiveDamage(finalDamage, this, false, entity.GetPosition());
 
                         PlaySound(dealDamageSound);
                     }

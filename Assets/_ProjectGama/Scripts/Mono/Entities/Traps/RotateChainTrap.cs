@@ -11,6 +11,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using Assets._ProjectGama.Scripts.Mono.Entities;
+using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -223,9 +224,13 @@ public class RotateChainTrap : ReloadingTrap, ICanFire
                 //entity.ApplyForce(chainRb.velocity * velocityPushForce);
             }
 
-            //if (!entity.isAlive)
+            var finalDamage = this.damage;
+
+            Utils.CalculateFinalDamage(ref finalDamage, false, AttackType.Melee, entity, this);
+
+            //if (!entity.isAlive) // entity doesnt have to be alive, it can hit dead bodies as well
             {
-                entity.ReceiveDamage(this.damage, this, false, entity.GetPosition());
+                entity.ReceiveDamage(finalDamage, this, false, entity.GetPosition());
             }
         }
     }

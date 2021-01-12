@@ -17,12 +17,12 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.KaboomTrap
 
         public override string GetName()
         {
-            return "TODO";
+            return "Incense Sticks";
         }
 
         public override string GetShortDescription()
         {
-            return "TODO";
+            return "attracts enemies even if they can't see this trap";
         }
 
         public override string GetLongDescription()
@@ -33,6 +33,8 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.KaboomTrap
         public override void Apply(Character ch)
         {
             var trap = (DecoyTrap) ch;
+
+            trap.generateHate = true;
 
             //TODO
             //trap.maxHp *= 2; // we already doubled it in previous upgreade

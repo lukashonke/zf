@@ -15,22 +15,24 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.KaboomTrap
 
         public override string GetName()
         {
-            return "TODO";
+            return "Armor Piercing";
         }
 
         public override string GetShortDescription()
         {
-            return "TODO";
+            return "negates 50% of targets armor";
         }
 
         public override string GetLongDescription()
         {
-            return "TODO";
+            return "Improves effectiveness of this trap against armored enemies.";
         }
 
         public override void Apply(Character ch)
         {
             var trap = (DecoyTrap) ch;
+
+            trap.physicalDamageResistanceNegation += 0.5f;
 
             //TODO
             //trap.maxHp *= 2; // we already doubled it in previous upgreade

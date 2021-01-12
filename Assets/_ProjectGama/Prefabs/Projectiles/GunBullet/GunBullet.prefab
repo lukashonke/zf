@@ -220,6 +220,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: onHitAction
+      Entry: 6
+      Data: 
   parentEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
@@ -265,7 +268,7 @@ MonoBehaviour:
   speed: 30
   range: 0
   projectileLifetime: 0.5
-  damage: 10
+  damage: 60
   damageRandomAdd: 0
   forceApply: 100
   pierceChance: 0

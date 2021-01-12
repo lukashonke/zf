@@ -9,6 +9,7 @@ using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
@@ -1205,6 +1206,34 @@ namespace Assets._ProjectGama.Scripts.Util
             }
 
             return true;
+        }
+
+        public static void CalculateFinalDamage(ref int damage, bool isCritical, AttackType attackType, Entity receiver, Entity dealer)
+        {
+            if (attackType == AttackType.Ranged)
+            {
+                damage -= (int)(damage * receiver.GetProjectileDamageResistance());
+            }
+
+            if (attackType == AttackType.Melee || attackType == AttackType.Ranged || attackType == AttackType.PhysicalExplosion)
+            {
+                float physicalDamageResistance = 0f;
+                float attackerPhysicalDamageResistanceNegation = 0f;
+
+                if (receiver is Character receiverCharacter)
+                {
+                    physicalDamageResistance = receiverCharacter.physicalDamageResistance;
+                }
+
+                if (dealer is Character dealerCharacter)
+                {
+                    attackerPhysicalDamageResistanceNegation = Math.Max(0, dealerCharacter.physicalDamageResistanceNegation);
+                }
+
+                physicalDamageResistance = Math.Max(0, physicalDamageResistance - attackerPhysicalDamageResistanceNegation);
+
+                damage -= (int)(damage * physicalDamageResistance);
+            }
         }
     }
 }

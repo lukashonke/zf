@@ -13,8 +13,14 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Data;
+using Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap;
+using Assets._ProjectGama.Scripts.Data.Upgrades.KaboomTrap;
+using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using DarkTonic.MasterAudio;
 using EZCameraShake;
+using PathologicalGames;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Random = UnityEngine.Random;
@@ -42,12 +48,28 @@ public class BlowupManTrap : DecoyTrap
     [FoldoutGroup("Trap")]
     public float lowestHealtToKaboom = 50;
 
+    public int projectilesShotOnExplosion = 0;
+    public int projectilesShotTimes = 0;
+
+    public float stunDuration = 0;
+
     private bool isRunning = false;
     private float runningTime = 0f;
 
     public bool kaboomOnlyIfLowHp = true;
 
-    // Update is called once per frame
+    [FoldoutGroup("References")] [Tooltip("Prefab of projectile for shooting.")]
+    public GameObject projectile;
+
+    private int nextHpToShotOutProjectiles = 0;
+
+    public override void Start()
+    {
+        base.Start();
+
+        nextHpToShotOutProjectiles = maxHp;
+    }
+
     public override void Update()
     {
         base.Update();
@@ -61,9 +83,31 @@ public class BlowupManTrap : DecoyTrap
         }
     }
 
+    private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
+    {
+        new KaboomAttractionRangeUpgrade(),
+        new KaboomHp2Upgrade(),
+        new KaboomHp4Upgrade(),
+        new KaboomPiercingUpgrade(),
+        new KaboomProjectileUpgrade(),
+        new KaboomStunUpgrade()
+    };
+
+    public override List<Upgrade> GetAvailableUpgrades()
+    {
+        return availableUpgrades;
+    }
+
     public override ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation)
     {
         var res = base.ReceiveDamage(damage, dealer, isCritical, damageLocation);
+
+        if (hp < nextHpToShotOutProjectiles)
+        {
+            FireProjectilesAround();
+
+            nextHpToShotOutProjectiles -= maxHp / projectilesShotTimes;
+        }
 
         if (kaboomOnlyIfLowHp && this.hp < this.lowestHealtToKaboom && CanFire(dealer.GetPosition()))
         {
@@ -107,7 +151,16 @@ public class BlowupManTrap : DecoyTrap
             var zombie = collider.gameObject.GetZombie();
             if(zombie != null && zombie.isAlive)
             {
-                zombie.ReceiveDamage(this.kaboomDamage, this, false, zombie.GetPosition());
+                var damage = this.kaboomDamage;
+
+                Utils.CalculateFinalDamage(ref damage, false, AttackType.PhysicalExplosion, zombie, this);
+
+                zombie.ReceiveDamage(damage, this, false, zombie.GetPosition());
+
+                if (stunDuration > 0 && zombie.isAlive) // if still alive
+                {
+                    //TODO apply stun
+                }
             }
         }
 
@@ -119,6 +172,35 @@ public class BlowupManTrap : DecoyTrap
 
         // and delete object
         this.DeleteMe();
+    }
+
+    private void FireProjectilesAround()
+    {
+        var spread = 360f / projectilesShotOnExplosion;
+        var angle = (spread - projectilesShotOnExplosion) / 2f;
+
+        for (int i = 0; i < projectilesShotOnExplosion; i++)
+        {
+            FireOneProjectile(GetForwardVector(angle));
+
+            angle += spread;
+        }
+    }
+
+    private void FireOneProjectile(Vector3 heading)
+    {
+        var projectileInstance = PoolManager.Pools[Pools.Projectiles].Spawn(this.projectile, this.GetPosition(), this.transform.rotation, null).gameObject;
+
+        var rb = projectileInstance.GetComponent<Rigidbody2D>();
+        var arrowCollider = projectileInstance.GetComponent<Collider2D>();
+        var projectile = projectileInstance.GetComponent<Projectile>();
+
+        projectile.team = this.team;
+        projectile.owner = this;
+
+        Physics2D.IgnoreCollision(arrowCollider, this.GetComponent<Collider2D>());
+
+        rb.velocity = heading * projectile.speed;
     }
 
     public override string GetEntityUiTitle()

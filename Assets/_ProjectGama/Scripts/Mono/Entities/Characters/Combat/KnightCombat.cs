@@ -164,6 +164,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                         int damage = soldier.meleeDamage + Random.Range(-soldier.meleeDamageRandomAdd, soldier.meleeDamageRandomAdd);
                         var isCritical = soldier.CalculateCritical(null, ref damage, AttackType.Melee, entity);
 
+                        Utils.CalculateFinalDamage(ref damage, isCritical, AttackType.Melee, entity, character);
+
                         entity.ReceiveDamage(damage, soldier, isCritical, collision.ClosestPoint(notifyParentAboutCollisions.gameObject.transform.position));
 
                         entity.PlaySound(soldier.GetMeleeHitEntitySound(entity, isCritical));

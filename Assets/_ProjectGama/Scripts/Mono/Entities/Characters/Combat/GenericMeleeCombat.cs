@@ -91,6 +91,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                     {
                         var isCritical = character.CalculateCritical(null, ref damage, AttackType.Melee, targetEntity);
 
+                        Utils.CalculateFinalDamage(ref damage, isCritical, AttackType.Melee, targetEntity, character);
+
                         targetEntity.ReceiveDamage(damage, character, isCritical, targetEntity.GetPosition());
 
                         var spawned = PoolManager.Pools[Pools.Effects].Spawn(Gamesystem.References.hitEffect, targetEntity.physicsCollider.ClosestPoint(character.GetPosition()), Utils.RandomRotation());

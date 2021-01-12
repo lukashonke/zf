@@ -376,7 +376,7 @@ MonoBehaviour:
   meleeAttackHitDuration: 0.4
   attackingDisabled: 0
   attackSpeedBoost: 1
-  projectileDamageReduction: 0
+  projectileDamageResistance: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
@@ -389,6 +389,8 @@ MonoBehaviour:
   bleedDamage: 1
   bleedInterval: 2
   bleedUntil: 0
+  physicalDamageResistance: 0
+  physicalDamageResistanceNegation: 0
   attachedToTrap: {fileID: 0}
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1
@@ -405,9 +407,9 @@ MonoBehaviour:
   triggerThickness: 0.5
   operatedBy: {fileID: 0}
   aggroGenerated: 10
-  baitSendInterval: 5
+  baitSendInterval: 3
   baitSendIntervalRandom: 1
-  range: 15
+  range: 10
   maxAttackers: 10
   generateHate: 0
   timeToKaboom: 10
@@ -415,7 +417,11 @@ MonoBehaviour:
   kaboomDamage: 200
   kaboomSound: ExplosionSmall
   lowestHealtToKaboom: 50
+  projectilesShotOnExplosion: 0
+  projectilesShotTimes: 0
+  stunDuration: 0
   kaboomOnlyIfLowHp: 1
+  projectile: {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
 --- !u!114 &8986987417114124777
 MonoBehaviour:
   m_ObjectHideFlags: 0

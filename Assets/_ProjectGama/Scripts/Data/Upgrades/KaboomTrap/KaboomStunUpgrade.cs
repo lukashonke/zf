@@ -15,12 +15,12 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.KaboomTrap
 
         public override string GetName()
         {
-            return "TODO";
+            return "Stun upon Explode";
         }
 
         public override string GetShortDescription()
         {
-            return "TODO";
+            return "all enemies not killed will be stunned";
         }
 
         public override string GetLongDescription()
@@ -30,11 +30,9 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.KaboomTrap
 
         public override void Apply(Character ch)
         {
-            var trap = (DecoyTrap) ch;
+            var trap = (BlowupManTrap) ch;
 
-            //TODO
-            //trap.maxHp *= 2; // we already doubled it in previous upgreade
-            //trap.hp = trap.maxHp;
+            trap.stunDuration = 7f;
         }
 
         public override ItemCost[] GetResourceCost()

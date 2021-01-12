@@ -1529,7 +1529,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             return true;
         }
 
-        public virtual float GetProjectileDamageReduction()
+        public virtual float GetProjectileDamageResistance()
         {
             return 0f;
         }

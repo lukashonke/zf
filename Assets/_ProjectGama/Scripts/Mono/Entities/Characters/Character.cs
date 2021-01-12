@@ -19,6 +19,7 @@ using Assets._ProjectGama.Scripts.Util;
 using Assets._ProjectGama.Scripts.Util.Animation;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Serialization;
 using Pathfinding;
 using Pathfinding.RVO;
 using Pathfinding.Util;
@@ -175,8 +176,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty] [FoldoutGroup("Combat")] [Tooltip("TODO - 1 = no boost, 1.1 = 10% boost")]
         public float attackSpeedBoost = 1f;
 
-        [JsonProperty] [FoldoutGroup("Combat")] [Tooltip("How long does a melee attack take.")]
-        public float projectileDamageReduction = 0f;
+        [JsonProperty] [FoldoutGroup("Combat")] [Tooltip("0 = no resistance, 0.1=10% resistance, -0.1=10% weakness")]
+        public float projectileDamageResistance = 0f;
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("Chance that a dead body of this entity will stop a projectile if it passes thru")][PropertySpace(10, 0)]
         public int projectileCollideWithDeadBodyAndStopChance = 20;
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("Chance that projectile passing thru this dead body will change projectile damage")] 
@@ -210,6 +211,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public float bleedInterval = 2f;
 
         public float bleedUntil = 0;
+
+        [JsonProperty] [FoldoutGroup("Combat")] [Tooltip("0 = no resistance, 0.1 = 10% resistance, -0.1 = 10% weakness.")]
+        public float physicalDamageResistance = 0f;
+
+        [JsonProperty]
+        [FoldoutGroup("Combat")]
+        [Tooltip("0 = no negation, 0.1 = 10% of opponents 'physicalDamageResistance' is negated.")]
+        public float physicalDamageResistanceNegation = 0f;
 
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("Trap this character is attached to.")]
         public Entity attachedToTrap;
@@ -1822,9 +1831,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return false;
         }
 
-        public override float GetProjectileDamageReduction()
+        public override float GetProjectileDamageResistance()
         {
-            return projectileDamageReduction;
+            return projectileDamageResistance;
         }
 
         public virtual void PlayRandomSound()
