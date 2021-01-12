@@ -800,7 +800,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         public virtual void OnCarried()
         {
+            var renderer = GetComponent<SpriteRenderer>();
 
+            if (renderer != null)
+            {
+                renderer.enabled = false;
+            }
         }
 
         /// <summary>
@@ -809,7 +814,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// <param name="room"></param>
         public virtual void OnDropped(Room room)
         {
+            var renderer = GetComponent<SpriteRenderer>();
 
+            if (renderer != null)
+            {
+                renderer.enabled = true;
+            }
         }
 
 

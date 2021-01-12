@@ -108,10 +108,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 {
                     resources.Add(entity.GetResourceType(), 0);
                 }
-                resources[entity.GetResourceType()] += 1;
+                resources[entity.GetResourceType()] += entity.amount;
 
                 //TODO store inside
-                Gamesystem.Instance.Status.AddResource(1, entity.GetResourceType(), false);
+                Gamesystem.Instance.Status.AddResource(entity.amount, entity.GetResourceType(), false);
                 entity.DeleteMe();
             }
 
@@ -219,12 +219,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
             List<Resource> retValue = new List<Resource>();
 
-            for (int i = 0; i < ammount; i++)
-            {
-                var r = Instantiate(resource.GetResourceGameobject(), GetPosition(), Quaternion.identity);
+            var r = Instantiate(resource.GetResourceGameobject(), GetPosition(), Quaternion.identity);
+            var res = r.GetEntity() as Resource;
+            res.amount = ammount;
 
-                retValue.Add(r.GetEntity() as Resource);
-            }
+            retValue.Add(res);
 
             RecalcTakenCapacity();
             UpdatePermanentTextInfo();

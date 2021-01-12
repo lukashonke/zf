@@ -104,6 +104,24 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: markedCarriedById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: drawnById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: rotationTarget
       Entry: 7
       Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
@@ -123,7 +141,7 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-    - Name: markedCarriedById
+    - Name: Resource+markedCarriedById
       Entry: 7
       Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
     - Name: 
@@ -139,6 +157,12 @@ MonoBehaviour:
   fowEvents: {fileID: 0}
   healthbar: {fileID: 0}
   statusbar: {fileID: 0}
+  onBuiltSound: 
+  onDieSound: 
+  onArrowHitSound: 
+  onGunHitSound: 
+  onArrowHitWhenDeadSound: 
+  onGunHitWhenDeadSound: 
   prefabId: 31
   entityId: 0
   isBuildingPlaceholder: 0
@@ -153,3 +177,6 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
+  builtByWorker: 0
+  buildDuration: 4
+  amount: 1

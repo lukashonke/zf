@@ -47,7 +47,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             if (e is Resource res)
             {
-                AddResource(res.GetResourceType(), 1);
+                AddResource(res.GetResourceType(), res.amount);
                 e.DeleteMe();
             }
         }

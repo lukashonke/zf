@@ -13,6 +13,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Item
     {
         [JsonProperty] public long? markedCarriedById = null;
 
+        public int amount = 1;
+
         public abstract GameResource GetResourceType();
 
         public override void RegisterObject(GameObject prefab)

@@ -206,6 +206,7 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
   buildDuration: 4
+  amount: 1
   zombieClass: 0
   zombieSubClass: 0
   corpseDamage: 0

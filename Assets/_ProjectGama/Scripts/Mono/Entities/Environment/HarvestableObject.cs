@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Item;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
@@ -52,11 +53,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
             if (droppedWhenKilled > 0)
             {
                 List<Entity> res = new List<Entity>();
-                for (int i = 0; i < droppedWhenKilled; i++)
-                {
-                    res.Add(Instantiate(resource.GetResourceGameobject(), this.GetPosition(), Quaternion.identity)
-                        ?.gameObject?.GetEntity());
-                }
+
+                var go = Instantiate(resource.GetResourceGameobject(), this.GetPosition(), Quaternion.identity)?.gameObject?.GetEntity() as Resource;
+                go.amount = droppedWhenKilled;
+                res.Add(go);
 
                 return res;
             }
@@ -71,11 +71,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
                 List<Entity> res = new List<Entity>();
                 nextResourceDrop = Math.Max(0, hp - droppedEveryHpLoss);
 
-                for (int i = 0; i < droppedPerHit; i++)
-                {
-                    res.Add(Instantiate(resource.GetResourceGameobject(), this.GetPosition(), Quaternion.identity)
-                        ?.gameObject?.GetEntity());
-                }
+                var go = Instantiate(resource.GetResourceGameobject(), this.GetPosition(), Quaternion.identity)?.gameObject?.GetEntity() as Resource;
+                go.amount = droppedPerHit;
+                res.Add(go);
+
                 return res;
             }
 

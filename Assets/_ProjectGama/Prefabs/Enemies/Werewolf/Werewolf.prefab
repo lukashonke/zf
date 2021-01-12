@@ -514,8 +514,8 @@ MonoBehaviour:
   predictTargetMovement: 1
   isZombieLeader: 0
   zombieLeadRange: 5
-  zombieClass: 0
-  zombieSubClass: 0
+  zombieClass: 1
+  zombieSubClass: 9
   damagedByUnknownTarget: 0
   lastDamagedbyUnknownTargetTime: 0
   lastDamagedTime: 0

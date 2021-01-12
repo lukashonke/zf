@@ -4,6 +4,7 @@ using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Item;
 using Assets._ProjectGama.Scripts.Scriptable;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
@@ -67,12 +68,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
             StartCoroutine(Regrow());
 
             List<Entity> res = new List<Entity>();
-            for (int i = 0; i < droppedFood; i++)
-            {
-                res.Add(Instantiate(Gamesystem.References.foodResource, this.GetPosition(), Quaternion.identity)
-                    ?.gameObject?.GetEntity());
-            }
-
+            var go = Instantiate(Gamesystem.References.foodResource, this.GetPosition(), Quaternion.identity)?.gameObject?.GetEntity() as Resource;
+            go.amount = droppedFood;
+            res.Add(go);
+            
             return res;
         }
 

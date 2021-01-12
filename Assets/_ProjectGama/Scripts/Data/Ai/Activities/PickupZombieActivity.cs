@@ -210,7 +210,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             var position = worker.GetPosition();
 
             var potentialTargets = targetDeadZombies
-                .Where(z => !z.isAlive && z.carriedBy == null && (z.markedCarriedById == null || z.markedCarriedById == worker.GetEntityId()) && !z.isInZombieStorage)
+                .Where(z => !z.isAlive && z.carriedBy == null && (z.markedCarriedById == null || z.markedCarriedById == worker.GetEntityId()) && !z.isInZombieStorage && Utils.CanCarry(z, worker))
                 .Select(ab => new { s = ab, pos = ab.GetPosition()}).ToList();
 
             var mp = MultiTargetPath.Construct(position, potentialTargets.Select(pt => pt.pos).ToArray(), null, null);
@@ -243,7 +243,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             var maxDistSqr = maxDistance * maxDistance;
 
             var deadZombies = Gamesystem.Instance.GameobjectHolder.zombies
-                .Where(z => !z.isAlive && z.IsVisibleInFogOfWar() && z.carriedBy == null && z.markedCarriedById == null && !z.isInZombieStorage);
+                .Where(z => !z.isAlive && z.IsVisibleInFogOfWar() && z.carriedBy == null && z.markedCarriedById == null && !z.isInZombieStorage && Utils.CanCarry(z, worker));
 
             var deadZombiesFiltered = deadZombies.Select(dz => new {zomb = dz, dist = Utils.Dist2(fromPosition, dz.GetPosition())}).Where(dz => dz.dist < maxDistSqr).OrderBy(dz => dz.dist).ToArray();
 
@@ -264,7 +264,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 {
                     var foundZombie = deadZombiesFiltered[index].zomb;
 
-                    if (mark && foundZombie != null && !foundZombie.isAlive && foundZombie.carriedBy == null && foundZombie.markedCarriedById == null && !foundZombie.isInZombieStorage)
+                    if (mark && foundZombie != null && !foundZombie.isAlive && foundZombie.carriedBy == null && foundZombie.markedCarriedById == null && !foundZombie.isInZombieStorage && Utils.CanCarry(foundZombie, worker))
                     {
                         foundZombie.markedCarriedById = worker.GetEntityId();
 

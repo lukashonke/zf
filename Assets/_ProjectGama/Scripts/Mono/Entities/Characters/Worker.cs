@@ -130,7 +130,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     {
         CarryAll,
 
-        CarryStrongMonsters
+        SkipZombies
     }
 
     /// <summary>
@@ -346,7 +346,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             foreach (var grouping in carrying.OfType<Resource>().GroupBy(r => r.GetResourceType()))
             {
-                var count = grouping.Count();
+                var count = grouping.Sum(r => r.amount);
                 var currentInfo = carryingInfo.FirstOrDefault(c => c.resource == grouping.Key);
 
                 if (currentInfo == null)
@@ -458,7 +458,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     if (res.GetResourceType() == resource)
                     {
-                        count++;
+                        count += res.amount;
                     }
                 }
             }
@@ -660,7 +660,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                                     if (canDraw <= 0) break;
 
                                     var entity = hit2D.collider.gameObject.GetEntity();
-                                    if (entity != null && entity is Zombie zombie && !zombie.isAlive && !zombie.isInZombieStorage)
+                                    if (entity != null && entity is Zombie zombie && !zombie.isAlive && !zombie.isInZombieStorage && Utils.CanCarry(zombie, this))
                                     {
                                         if (mainDrawNearTarget != zombie && zombie.markedCarriedById == null)
                                         {
@@ -689,7 +689,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             && entity.markedCarriedById == GetEntityId()
                             && !entity.isAlive
                             && entity.carriedBy == null
-                            && (entity is Zombie zombie && !zombie.isInZombieStorage))
+                            && (entity is Zombie zombie && !zombie.isInZombieStorage && Utils.CanCarry(zombie, this)))
                         {
                             if (!drawingAny)
                             {
@@ -857,6 +857,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 workshopBench.assignedWorker = null;
                 workshopBench = null;
             }
+
+            if (focus != WorkerFocus.MonsterExtractor && assignedMonsterExtractor != null)
+            {
+                assignedMonsterExtractor.assignedWorker = null;
+                assignedMonsterExtractor = null;
+            }
         }
 
         public virtual void ClearWorkFocus()
@@ -871,6 +877,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 assignedOven.assignedWorker = null;
                 assignedOven = null;
+            }
+
+            if (assignedMonsterExtractor != null)
+            {
+                assignedMonsterExtractor.assignedWorker = null;
+                assignedMonsterExtractor = null;
             }
         }
 
@@ -1634,8 +1646,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                                 new DropdownItem
                                 {
                                     name = "Skip zombies",
-                                    value = CarryCorpsePolicy.CarryStrongMonsters,
-                                    selected = this.corpseCarryPolicy == CarryCorpsePolicy.CarryStrongMonsters
+                                    value = CarryCorpsePolicy.SkipZombies,
+                                    selected = this.corpseCarryPolicy == CarryCorpsePolicy.SkipZombies
                                 }
                             };
                         case WorkerFocus.TransportAndBuild:

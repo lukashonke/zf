@@ -1008,7 +1008,7 @@ namespace Assets._ProjectGama.Scripts.Util
                 case GameResource.Arrow:
                     return Gamesystem.References.arrowResource;
                 case GameResource.StoneBullet:
-                    return Gamesystem.References.stoneResource;
+                    return Gamesystem.References.stoneBulletResource;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(resource), resource, null);
             }
@@ -1184,6 +1184,27 @@ namespace Assets._ProjectGama.Scripts.Util
             if (structure.AllowTriggerOnTiles()) return true;
 
             return false;
+        }
+
+        public static bool CanCarry(Zombie zombie, Worker worker)
+        {
+            if (worker.corpseCarryPolicy == CarryCorpsePolicy.CarryAll)
+            {
+                return true;
+            }
+
+            switch (zombie.zombieClass)
+            {
+                case ZombieClass.Zombie:
+                    if (worker.corpseCarryPolicy == CarryCorpsePolicy.SkipZombies)
+                    {
+                        return false;
+                    }
+
+                    break;
+            }
+
+            return true;
         }
     }
 }

@@ -120,29 +120,28 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                         bench.resources[cost.resource] -= cost.ammount;
                     }
 
-                    for (int i = 0; i < craftAmount; i++)
+                    Entity item;
+                    switch (resourceToCraft)
                     {
-                        Entity item;
-                        switch (resourceToCraft)
-                        {
-                            case GameResource.Arrow:
-                                item = Object.Instantiate(Gamesystem.References.arrowResource, bench.GetPosition(), Utils.RandomRotation()).GetEntity();
-                                break;
-                            case GameResource.StoneBullet:
-                                item = Object.Instantiate(Gamesystem.References.stoneBulletResource, bench.GetPosition(), Utils.RandomRotation()).GetEntity();
-                                break;
-                            case GameResource.Food:
-                                item = Object.Instantiate(Gamesystem.References.foodResource, bench.GetPosition(), Utils.RandomRotation()).GetEntity();
-                                break;
-                            case GameResource.DemonEssence:
-                                item = Object.Instantiate(Gamesystem.References.demonEssenceResource, bench.GetPosition(), Utils.RandomRotation()).GetEntity();
-                                break;
-                            default:
-                                throw new ArgumentOutOfRangeException();
-                        }
-
-                        worker.Carry(item);
+                        case GameResource.Arrow:
+                            item = Object.Instantiate(Gamesystem.References.arrowResource, bench.GetPosition(), Utils.RandomRotation()).GetEntity();
+                            break;
+                        case GameResource.StoneBullet:
+                            item = Object.Instantiate(Gamesystem.References.stoneBulletResource, bench.GetPosition(), Utils.RandomRotation()).GetEntity();
+                            break;
+                        case GameResource.Food:
+                            item = Object.Instantiate(Gamesystem.References.foodResource, bench.GetPosition(), Utils.RandomRotation()).GetEntity();
+                            break;
+                        case GameResource.DemonEssence:
+                            item = Object.Instantiate(Gamesystem.References.demonEssenceResource, bench.GetPosition(), Utils.RandomRotation()).GetEntity();
+                            break;
+                        default:
+                            throw new ArgumentOutOfRangeException();
                     }
+
+                    ((Resource) item).amount = craftAmount;
+
+                    worker.Carry(item);
 
                     worker.PlayCraftFinishedSound(resourceToCraft);
 
