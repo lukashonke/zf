@@ -25,6 +25,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             UpdatePathfindingGraph(GetPathfindingBounds(), false);
         }
 
+        public override string GetEntityUiTitle()
+        {
+            return $"Mud Trap";
+        }
+
         public override List<Entity> GetAffectedList()
         {
             return affectedList;
@@ -147,6 +152,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
 
             AstarPath.active.UpdateGraphs(update, Single.MinValue);
+        }
+
+        public override bool AllowTriggerOnTiles()
+        {
+            return true;
         }
 
         public override StructureMaterial GetMaterial()

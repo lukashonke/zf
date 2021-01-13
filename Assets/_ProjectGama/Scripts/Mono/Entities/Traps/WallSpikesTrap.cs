@@ -150,6 +150,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return onVelocityDamageSound;
         }
 
+        public override bool AllowTriggerOnTiles()
+        {
+            return true;
+        }
+
         public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
         {
             /*var update = new GraphUpdateObject(bounds);
