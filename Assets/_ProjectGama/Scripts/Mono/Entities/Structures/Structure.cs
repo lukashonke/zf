@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
@@ -118,11 +119,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             //this works but might not be needed
         }
 
-        public override ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation)
+        public override ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation, AttackType attackType)
         {
             lastReceivedDamage = Time.time;
 
-            return base.ReceiveDamage(damage, dealer, isCritical, damageLocation);
+            return base.ReceiveDamage(damage, dealer, isCritical, damageLocation, attackType);
         }
 
         private float lastReceivedDamage;

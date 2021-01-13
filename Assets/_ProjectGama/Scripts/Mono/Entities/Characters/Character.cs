@@ -131,7 +131,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [FoldoutGroup("AI")][ReadOnly][Tooltip("Time until when this entity cannot move (from its own will).")] 
         public float aiMovementBlockedUntil;
-        
+
+        public float sedatedUntil = 0;
+
         [JsonProperty][FoldoutGroup("Movement")][HorizontalGroup("Movement/Speeds")][Tooltip("How fast is entity moving. Default val is 1.")] 
         public float moveSpeed;
         [JsonProperty][FoldoutGroup("Movement")][HorizontalGroup("Movement/Reseek")][Tooltip("How often to reseek a new path to the desired location. (min value)")] 
@@ -175,6 +177,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [JsonProperty] [FoldoutGroup("Combat")] [Tooltip("TODO - 1 = no boost, 1.1 = 10% boost")]
         public float attackSpeedBoost = 1f;
+
+        [JsonProperty] [FoldoutGroup("Combat")] [Tooltip("TODO - 0 = no reflect, 0.1 = 10% damage reflected")]
+        public float meleeReflectDamageMul = 0f;
 
         [JsonProperty] [FoldoutGroup("Combat")] [Tooltip("0 = no resistance, 0.1=10% resistance, -0.1=10% weakness")]
         public float projectileDamageResistance = 0f;
@@ -937,9 +942,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         }
 
-        public override ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation)
+        public override ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation, AttackType attackType)
         {
-            var result = base.ReceiveDamage(damage, dealer, isCritical, damageLocation);
+            var result = base.ReceiveDamage(damage, dealer, isCritical, damageLocation, attackType);
 
             if (!isAlive)
             {
@@ -949,6 +954,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
             else
             {
+                if (meleeReflectDamageMul > 0 && dealer != null && dealer.isAlive && attackType == AttackType.Melee)
+                {
+                    var dmgToReflect = (int) (damage * meleeReflectDamageMul);
+
+                    Utils.CalculateFinalDamage(ref dmgToReflect, false, AttackType.Melee, dealer, this);
+
+                    // reflect some of the damage
+                    dealer.ReceiveDamage(dmgToReflect, this, false, dealer.GetPosition(), attackType);
+                }
+
                 CreateDamageEffects(GetPosition(), dealer?.GetPosition(), damageLocation, isCritical);
 
                 if (renderer != null)
@@ -1188,7 +1203,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                     if (damage > 0)
                     {
-                        ReceiveDamage(damage, collidedWith, false, hitPosition);
+                        ReceiveDamage(damage, collidedWith, false, hitPosition, AttackType.Melee);
 
                         PlaySound(collidedWith.GetVelocityDamageSound() ?? onVelocityDamageSound);
                     }
@@ -1412,7 +1427,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         Label = "Kill",
                         Action = (e) =>
                         {
-                            this.ReceiveDamage(this.hp * 100, null, true, GetPosition());
+                            this.ReceiveDamage(this.hp * 100, null, true, GetPosition(), AttackType.Magic);
                         },
                         Icon = Gamesystem.References.killIcon,
                         closeInfoWindowAfterClick = true,
@@ -1820,7 +1835,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             while(isAlive && isBleeding && Time.time < bleedUntil)
             {
-                ReceiveDamage(bleedDamage, null, false, GetPosition());
+                ReceiveDamage(bleedDamage, null, false, GetPosition(), AttackType.Bleed);
                 Message("Bleeding!");
                 yield return new WaitForSeconds(bleedInterval);
             }
@@ -1849,6 +1864,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override Dictionary<Type, Upgrade> GetUpgrades()
         {
             return upgrades;
+        }
+
+        public void SedateUntil(float time)
+        {
+            if (time > 0)
+            {
+                Ai.ResetAggression();
+                SetAttackTarget(null, true);
+            }
+
+            sedatedUntil = time;
         }
 
         public override void DeleteMe()

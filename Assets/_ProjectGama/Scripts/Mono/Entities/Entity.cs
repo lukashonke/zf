@@ -399,7 +399,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         /// <param name="damage">ammount of damage</param>
         /// <param name="dealer">who applied the damage. Can be null</param>
-        public virtual ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation)
+        public virtual ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation, AttackType attackType)
         {
             if (isAlive)
             {

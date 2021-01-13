@@ -820,9 +820,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public override ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation)
+        public override ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation, AttackType attackType)
         {
-            var result = base.ReceiveDamage(damage, dealer, isCritical, damageLocation);
+            var result = base.ReceiveDamage(damage, dealer, isCritical, damageLocation, attackType);
 
             if (attackTarget == null)
             {

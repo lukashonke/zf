@@ -33366,7 +33366,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 132.69257, y: -50.41}
+  m_AnchoredPosition: {x: 132.69257, y: -79.3}
   m_SizeDelta: {x: 265.38513, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &7035442424451197803
@@ -38235,7 +38235,7 @@ MonoBehaviour:
   m_Elasticity: 0.1
   m_Inertia: 1
   m_DecelerationRate: 0.135
-  m_ScrollSensitivity: 25
+  m_ScrollSensitivity: 75
   m_Viewport: {fileID: 0}
   m_HorizontalScrollbar: {fileID: 0}
   m_VerticalScrollbar: {fileID: 7035442424347973780}
@@ -47742,8 +47742,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 132.69257, y: -26.56}
-  m_SizeDelta: {x: 265.38513, y: 0}
+  m_AnchoredPosition: {x: 132.69257, y: -41.97}
+  m_SizeDelta: {x: 265.38513, y: 36.6}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7035442424970524422
 CanvasRenderer:
@@ -47773,7 +47773,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: increases magazine size by 5.
+  m_text: increases magazine size by 5.increases magazine size by 5.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4bd810f1cbcb0f446a8f5a31453e243f, type: 2}
   m_sharedMaterial: {fileID: 21539420542967178, guid: 4bd810f1cbcb0f446a8f5a31453e243f,
@@ -47809,7 +47809,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 1
-  m_VerticalAlignment: 1024
+  m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
@@ -47850,7 +47850,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7035442424970524420}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
   m_Name: 
@@ -64352,7 +64352,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 266.32684, y: 68}
+  m_SizeDelta: {x: 266.32684, y: 96.8}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &7035442425566794043
 MonoBehaviour:
@@ -65104,8 +65104,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 132.69257, y: -8.855}
-  m_SizeDelta: {x: 265.38513, y: 0}
+  m_AnchoredPosition: {x: 132.69257, y: -10}
+  m_SizeDelta: {x: 265.38513, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7035442425614874829
 CanvasRenderer:
@@ -65212,7 +65212,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7035442425614874826}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
   m_Name: 

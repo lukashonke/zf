@@ -396,7 +396,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 
                 var finalDamage = damage + Random.Range(-damageRandomAdd, damageRandomAdd);
 
-                var result = hitEntity.ReceiveDamage(finalDamage, this, isCritical, collisionPosition);
+                var result = hitEntity.ReceiveDamage(finalDamage, this, isCritical, collisionPosition, AttackType.Ranged);
 
                 Utils.CalculateFinalDamage(ref damage, isCritical, AttackType.Ranged, hitEntity, ownerCharacter);
 
@@ -527,6 +527,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         Ranged,
         Melee,
         Magic,
-        PhysicalExplosion
+        PhysicalExplosion,
+        Bleed,
+        Reflected
     }
 }

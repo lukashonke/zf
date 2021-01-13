@@ -79,7 +79,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                         Utils.CalculateFinalDamage(ref finalDamage, false, AttackType.Melee, entity, this);
 
-                        entity.ReceiveDamage(finalDamage, this, false, entity.GetPosition());
+                        entity.ReceiveDamage(finalDamage, this, false, entity.GetPosition(), AttackType.Melee);
 
                         PlaySound(dealDamageSound);
                     }
@@ -124,6 +124,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override void OnTriggerExit2D(Collider2D collision)
         {
             base.OnTriggerExit2D(collision);
+        }
+
+        public override string GetEntityUiTitle()
+        {
+            return $"Wall Spikes";
         }
 
         public override int GetCollisionDamage(float velocity)

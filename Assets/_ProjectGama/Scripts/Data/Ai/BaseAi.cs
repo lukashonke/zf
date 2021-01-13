@@ -210,6 +210,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
         public int AddAggression(Entity target, int points, int firstAddPoints, int? maxAggro=null)
         {
             if (target.isBuildingPlaceholder) return 0; // no aggro added
+            if (owner.sedatedUntil > Time.time) return 0;
 
             if (maxAggro.HasValue)
             {
@@ -267,6 +268,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
         public void ResetAggression(Entity entity)
         {
             owner.AggressionPoints.Remove(entity);
+        }
+
+        public void ResetAggression()
+        {
+            owner.AggressionPoints.Clear();
         }
 
         /// <summary>

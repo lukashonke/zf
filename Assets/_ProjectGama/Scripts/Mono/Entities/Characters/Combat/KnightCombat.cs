@@ -166,7 +166,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
                         Utils.CalculateFinalDamage(ref damage, isCritical, AttackType.Melee, entity, character);
 
-                        entity.ReceiveDamage(damage, soldier, isCritical, collision.ClosestPoint(notifyParentAboutCollisions.gameObject.transform.position));
+                        entity.ReceiveDamage(damage, soldier, isCritical, collision.ClosestPoint(notifyParentAboutCollisions.gameObject.transform.position), AttackType.Melee);
 
                         entity.PlaySound(soldier.GetMeleeHitEntitySound(entity, isCritical));
 

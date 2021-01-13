@@ -6,6 +6,7 @@ using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 namespace Assets._ProjectGama.Scripts.Mono
 {
@@ -39,6 +40,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 tooltipNeedsRebuild = false;
                 go.SetActive(true);
+
+                //LayoutRebuilder.ForceRebuildLayoutImmediate(go.GetComponent<RectTransform>());
             }
 
             if (Gamesystem.Instance.MapEditor.entityClickInfo.IsActive())

@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using UnityEngine;
 
 public class Chain : MonoBehaviour

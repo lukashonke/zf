@@ -30,7 +30,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.KaboomTrap
 
         public override void Apply(Character ch)
         {
-            var trap = (DecoyTrap) ch;
+            var trap = (Mono.Entities.Traps.DecoyTrap) ch;
 
             trap.physicalDamageResistanceNegation += 0.5f;
 

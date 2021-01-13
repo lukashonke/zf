@@ -53,7 +53,6 @@ public class BlowupManTrap : DecoyTrap
 
     public float stunDuration = 0;
 
-    private bool isRunning = false;
     private float runningTime = 0f;
 
     public bool kaboomOnlyIfLowHp = true;
@@ -98,9 +97,9 @@ public class BlowupManTrap : DecoyTrap
         return availableUpgrades;
     }
 
-    public override ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation)
+    public override ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation, AttackType attackType)
     {
-        var res = base.ReceiveDamage(damage, dealer, isCritical, damageLocation);
+        var res = base.ReceiveDamage(damage, dealer, isCritical, damageLocation, attackType);
 
         if (hp < nextHpToShotOutProjectiles)
         {
@@ -155,7 +154,7 @@ public class BlowupManTrap : DecoyTrap
 
                 Utils.CalculateFinalDamage(ref damage, false, AttackType.PhysicalExplosion, zombie, this);
 
-                zombie.ReceiveDamage(damage, this, false, zombie.GetPosition());
+                zombie.ReceiveDamage(damage, this, false, zombie.GetPosition(), AttackType.PhysicalExplosion);
 
                 if (stunDuration > 0 && zombie.isAlive) // if still alive
                 {

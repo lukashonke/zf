@@ -1,0 +1,42 @@
+﻿using System;
+using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+
+namespace Assets._ProjectGama.Scripts.Data.Upgrades.DecoyTrap
+{
+    public sealed class DecoyHp2Upgrade : Upgrade
+    {
+        public DecoyHp2Upgrade()
+        {
+            SetDisjunctiveUpgrades(new Type[] { typeof(DecoyHappinessUpgrade) });
+        }
+
+        public override string GetName()
+        {
+            return "Health x2";
+        }
+
+        public override string GetShortDescription()
+        {
+            return "HP +100%";
+        }
+
+        public override string GetLongDescription()
+        {
+            return "TODO";
+        }
+
+        public override void Apply(Character ch)
+        {
+            var trap = (Mono.Entities.Traps.DecoyTrap) ch;
+
+            trap.maxHp *= 2;
+            trap.hp = trap.maxHp;
+        }
+
+        public override ItemCost[] GetResourceCost()
+        {
+            return new ItemCost[0];
+        }
+    }
+}
