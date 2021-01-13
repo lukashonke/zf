@@ -96,6 +96,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject skeletonBaitPrefab;
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject rotateChainTrap;
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject gunTrap;
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject stunTrap;
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject blowupManTrap;
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject decoyTrap;
 

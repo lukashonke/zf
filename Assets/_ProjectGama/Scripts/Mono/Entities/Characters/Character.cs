@@ -1158,6 +1158,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         }
 
         /// <summary>
+        /// Method that will block Character's movement for 'stunDuration'
+        /// </summary>
+        public virtual void ReceiveStun(float stunDuration, Entity dealer = null)
+        {
+            if (isAlive)
+            {
+                this.aiMovementBlockedUntil = Time.time + stunDuration;
+                this.Message("I'a stunned!");
+            }
+        }
+
+        /// <summary>
         /// enables movement script movement
         /// </summary>
         public void EnableMovement()

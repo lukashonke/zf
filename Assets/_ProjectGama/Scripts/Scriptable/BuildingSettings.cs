@@ -600,6 +600,22 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.StunTrap,
+                        label = "Stun trap",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50), new ItemCost(GameResource.Stone, 50), new ItemCost(GameResource.Sulfur, 10)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.stunTrap,
+                            snapToTileCenter = true
+                        },
+                        material = Gamesystem.References.trapBlueUiMaterial,
+                        requiredStructures = new List<Type>() { typeof(Wall) },
+                        description = new StunTrap().GetUiBriefDescription(),
+                        additionalDescription = new List<string>() { "every shot consumes stone ammo" },
+                    },
+                    new BuildMenuItem
+                    {
                         id = PrefabIds.PushTrap,
                         label = "Push trap",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50)},

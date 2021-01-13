@@ -87,6 +87,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [FoldoutGroup("Trap")][ReadOnly][Tooltip("Next time when this trap will be able to shoot.")]
         public float nextFireTime;
 
+        // TODO Tooltips
+        [FoldoutGroup("Trap")] public bool dealStun = false;
+        [FoldoutGroup("Trap")] public float stunDuration = 10f;
+
         public ShootingTrap()
         {
             
@@ -258,6 +262,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     if (targetEntity is Character character)
                     {
                         character.SetBleeding(true, Time.time + projectileBleedDuration, projectileApplyBleedDamagePerTick, projectileBleedIntervalSec);
+                    }
+                };
+            }
+
+            if (this.dealStun)
+            {
+                projectile.onHitAction = (targetEntity, isCritical) =>
+                {
+                    if (targetEntity is Character character)
+                    {
+                        character.ReceiveStun(this.stunDuration);
                     }
                 };
             }

@@ -101,6 +101,7 @@
 
         MonsterExtractor = 70,
 
-        CorpseResource = 71
+        CorpseResource = 71,
+        StunTrap = 72
     }
 }
