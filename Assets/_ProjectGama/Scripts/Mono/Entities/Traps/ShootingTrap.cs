@@ -273,6 +273,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     if (targetEntity is Character character)
                     {
                         character.ReceiveStun(this.stunDuration);
+                        
                     }
                 };
             }

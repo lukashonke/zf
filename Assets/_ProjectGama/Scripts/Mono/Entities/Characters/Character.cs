@@ -262,7 +262,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         private List<GraphNode> claimedPathfindingNodes = new List<GraphNode>();
 
         private float deadBodyNotPickedUpTime = 0;
-
+        private Color defaultSpriteColor;
         #endregion
 
         public Character()
@@ -282,6 +282,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             raycastModifier = GetComponent<RaycastModifier>();
 
             canChangePathSmoothing = raycastModifier != null && simpleSmoothModifier != null;
+
+            if (renderer != null)
+            {
+                this.defaultSpriteColor = renderer.material.color;
+            }
 
             var shadowGo = transform.Find("Shadow");
             if (shadowGo != null)
@@ -987,6 +992,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         }
 
         /// <summary>
+        /// Method that will block Character's movement for 'stunDuration'
+        /// </summary>
+        public virtual void ReceiveStun(float stunDuration, Entity dealer = null)
+        {
+            if (isAlive)
+            {
+                this.aiMovementBlockedUntil = Time.time + stunDuration;
+                this.Message("I'a stunned!");
+
+                if (renderer != null)
+                {
+                    StartCoroutine(EffectUtils.Flicker(renderer, this.defaultSpriteColor, Color.cyan, 1f,
+                        stunDuration));
+                }
+            }
+        }
+
+        /// <summary>
         /// spawns blood or blood effects around the entity
         /// </summary>
         /// <param name="position">where to spawn it</param>
@@ -1154,18 +1177,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 zombiePath2.maxSpeed = 0;
                 zombiePath2.canMove = false;
-            }
-        }
-
-        /// <summary>
-        /// Method that will block Character's movement for 'stunDuration'
-        /// </summary>
-        public virtual void ReceiveStun(float stunDuration, Entity dealer = null)
-        {
-            if (isAlive)
-            {
-                this.aiMovementBlockedUntil = Time.time + stunDuration;
-                this.Message("I'a stunned!");
             }
         }
 
