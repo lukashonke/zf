@@ -9,6 +9,8 @@ using Assets._ProjectGama.Scripts.Data.Upgrades.PushTrap;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps.PushTrapUtils;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
@@ -43,6 +45,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         private bool isRetracting = false;
 
         private float status = 0f;
+
+        public float stunDuration = 0f;
+
+        public int dealDamageOnContact = 0;
+        public bool dealDamageOnTriggerCollider = false;
 
         public PushTrap()
         {
@@ -271,6 +278,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 return;
             }
 
+            if (dealDamageOnTriggerCollider && collider.gameObject.GetCharacter() is Character character && character.isAlive && !character.IsFriendly(this))
+            {
+                DealDamage(character, character.GetPosition());
+            }
+
+            //OnCollision(null, collider);
+
+            
+
             /*var heading = Utils.GetHeading(GetTransform());
 
             var character = collider.gameObject.GetCharacter();
@@ -285,10 +301,32 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public void OnHandlePhysicsCollision(Collision2D collision)
         {
+            OnCollision(collision, collision.collider);
+        }
+
+        public void OnCollision(Collision2D collision, Collider2D collider)
+        {
             var character = collision.collider.gameObject.GetCharacter();
-            if (character != null && character.isAlive && collision.relativeVelocity.sqrMagnitude > 4)
+            if (character != null && character.isAlive && collision.relativeVelocity.sqrMagnitude > 4 && !IsFriendly(character))
             {
                 character.SetMovementBlockedUntil(Time.time + .5f);
+
+                if (stunDuration > 0)
+                {
+                    character.ReceiveStun(stunDuration, this);
+                }
+
+                DealDamage(character, collision.GetContact(0).point);
+            }
+        }
+
+        private void DealDamage(Character character, Vector3 position)
+        {
+            if (dealDamageOnContact > 0)
+            {
+                var damage = dealDamageOnContact;
+                Utils.CalculateFinalDamage(ref damage, false, AttackType.Melee, character, this);
+                character.ReceiveDamage(damage, this, false, position, AttackType.Melee);
             }
         }
     }

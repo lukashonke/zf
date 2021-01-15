@@ -1,4 +1,5 @@
-﻿using Assets._ProjectGama.Scripts.Mono.Building;
+﻿using System;
+using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 
 namespace Assets._ProjectGama.Scripts.Data.Upgrades.PushTrap
@@ -7,7 +8,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.PushTrap
     {
         public PushTrapSpikesUpgrade()
         {
-            //SetDisjunctiveUpgrades(new Type[] { typeof(RotateChainTrapLongerDurationUpgrade) });
+            SetDisjunctiveUpgrades(new Type[] { typeof(PushTrapStunUpgrade) });
         }
 
         public override string GetName()
@@ -17,7 +18,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.PushTrap
 
         public override string GetShortDescription()
         {
-            return "trap deals more damage to hit enemies";
+            return "trap deals small damage to hit enemies";
         }
 
         public override string GetLongDescription()
@@ -27,9 +28,9 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.PushTrap
 
         public override void Apply(Character ch)
         {
-            //var trap = (Mono.Entities.Traps.WallSpikesTrap)ch;
+            var trap = (Mono.Entities.Traps.PushTrap)ch;
 
-            //trap.damage += 15;
+            trap.dealDamageOnContact = 15;
         }
 
         public override ItemCost[] GetResourceCost()

@@ -28,9 +28,13 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.PushTrap
 
         public override void Apply(Character ch)
         {
-            //var trap = (Mono.Entities.Traps.WallSpikesTrap)ch;
+            var trap = (Mono.Entities.Traps.PushTrap)ch;
 
-            //trap.damage += 15;
+            trap.shootSpeed = 5;
+            trap.handle.rb.mass = 1;
+            trap.dealDamageOnContact = 50;
+            trap.handle.collider.isTrigger = true;
+            trap.dealDamageOnTriggerCollider = true;
         }
 
         public override ItemCost[] GetResourceCost()
