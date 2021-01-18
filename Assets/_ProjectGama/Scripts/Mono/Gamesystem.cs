@@ -137,7 +137,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.shootingTargetPrefab, references.ammoBox, references.storageBox, references.largeStorageBox, references.largeWoodStorageBox, references.largeCorpseStorageBox,
                 references.woodResource, references.cctv, references.blockedPathPrefab, references.spreadArrowTrap, references.mudTrap, references.wallSpikesTrap, references.pushTrap,
                 references.workshopBench, references.arrowResource, references.thinWoodenWall,
-                references.stoneRockPrefab, references.sulfurRockPrefab,
+                references.stoneRockPrefab, references.explosiumRockPrefab,
                 references.stoneWallPrefab,
                 references.corpseStorageBox,
                 references.werewolfBaitPrefab,
@@ -152,7 +152,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.woodenBarricade,
                 references.soldierMagePrefab,
                 references.werewolfPrefab, references.skeletonPrefab, references.foodResource, references.demonEssenceResource,
-                references.stoneResource, references.stoneBulletResource, references.sulfurResource, references.wheatResource,
+                references.stoneResource, references.stoneBulletResource, references.explosiumResource, references.wheatResource,
                 references.monsterExtractor,
                 references.corpseResource
             };

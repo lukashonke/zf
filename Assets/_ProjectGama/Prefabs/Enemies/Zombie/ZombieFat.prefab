@@ -430,6 +430,26 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: damageModifiers
+      Entry: 7
+      Data: 7|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Common.DamageModifiers.DamageModifier,
+        Assembly-CSharp]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 8|System.Collections.Generic.ObjectEqualityComparer`1[[System.Type, mscorlib]],
+        mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: zombieRageBar
       Entry: 6
       Data: 
@@ -519,6 +539,8 @@ MonoBehaviour:
   isRandomRageMoving: 0
   enemiesSeenCount: 0
   aiMovementBlockedUntil: 0
+  stunnedUntil: 0
+  sedatedUntil: 0
   moveSpeed: 0.85
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
@@ -537,7 +559,8 @@ MonoBehaviour:
   meleeAttackHitDuration: 0.4
   attackingDisabled: 0
   attackSpeedBoost: 1
-  projectileDamageReduction: 0
+  meleeReflectDamageMul: 0
+  projectileDamageResistance: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
@@ -550,6 +573,8 @@ MonoBehaviour:
   bleedDamage: 1
   bleedInterval: 2
   bleedUntil: 0
+  physicalDamageResistance: 0
+  physicalDamageResistanceNegation: 0
   attachedToTrap: {fileID: 0}
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1
@@ -638,7 +663,7 @@ MonoBehaviour:
       m_Bits: 4294967295
     useGraphRaycasting: 0
   traversableTags: -1
-  tagPenalties: 0000000010270000204e0000204e000000000000000000001027000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  tagPenalties: 0000000050460000204e0000204e000000000000000000005046000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1
 --- !u!95 &8702750734133715455

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4797071690192666}
   - component: {fileID: 198550185665857578}
   - component: {fileID: 199609634621343344}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: Particles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4927,7 +4927,7 @@ GameObject:
   - component: {fileID: 4516800234575900}
   - component: {fileID: 198671129142962264}
   - component: {fileID: 199448208111420622}
-  m_Layer: 2
+  m_Layer: 23
   m_Name: SplashMark
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9762,7 +9762,7 @@ GameObject:
   - component: {fileID: 4283210338481244}
   - component: {fileID: 198400048810259378}
   - component: {fileID: 199103008327710232}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: BlackMatter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14597,7 +14597,7 @@ GameObject:
   - component: {fileID: 4938808138917594}
   - component: {fileID: 198570049635514650}
   - component: {fileID: 199461725024423858}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: ElectricShock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19442,7 +19442,7 @@ GameObject:
   - component: {fileID: 4866396073806948}
   - component: {fileID: 198042134179169160}
   - component: {fileID: 199639946624658332}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: Splash
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24278,7 +24278,7 @@ GameObject:
   - component: {fileID: 4056393799627780}
   - component: {fileID: 198974441277303434}
   - component: {fileID: 199172616288535254}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: Beam
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29122,7 +29122,7 @@ GameObject:
   - component: {fileID: 4634550967061660}
   - component: {fileID: 198103840934070998}
   - component: {fileID: 199538570991430354}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: Electric
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33966,7 +33966,7 @@ GameObject:
   - component: {fileID: 4370418407970862}
   - component: {fileID: 198932091253530610}
   - component: {fileID: 199781713920000228}
-  m_Layer: 2
+  m_Layer: 23
   m_Name: Splash
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -38801,7 +38801,7 @@ GameObject:
   - component: {fileID: 4752046114855720}
   - component: {fileID: 198108887175937874}
   - component: {fileID: 199046488993267402}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: Beam
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43642,7 +43642,7 @@ GameObject:
   - component: {fileID: 4260919547800710}
   - component: {fileID: 198558029180320286}
   - component: {fileID: 199517774513206846}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: Electricity
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48555,7 +48555,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4649924881849672}
   - component: {fileID: 114346428012517784}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: vfx_ToonHit_Plasma03Purple 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48626,7 +48626,7 @@ GameObject:
   - component: {fileID: 4499695022777278}
   - component: {fileID: 198614261989910888}
   - component: {fileID: 199462672655507126}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: Particles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -53461,7 +53461,7 @@ GameObject:
   - component: {fileID: 4068232817270348}
   - component: {fileID: 198394673053449674}
   - component: {fileID: 199274799293074944}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: Beam
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -58305,7 +58305,7 @@ GameObject:
   - component: {fileID: 4416221529093336}
   - component: {fileID: 198055574921684668}
   - component: {fileID: 199482573624600216}
-  m_Layer: 2
+  m_Layer: 23
   m_Name: ParticlesGravity
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -63243,7 +63243,7 @@ GameObject:
   - component: {fileID: 4176654082312542}
   - component: {fileID: 198991471455739520}
   - component: {fileID: 199283280638108738}
-  m_Layer: 2
+  m_Layer: 23
   m_Name: SplashMark
   m_TagString: Untagged
   m_Icon: {fileID: 0}

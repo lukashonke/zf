@@ -2153,7 +2153,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     var tilePos = Gamesystem.Instance.StructuresTilemap.WorldToCell(pos);
 
                     var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, tilePos);
-                    if (structure != null)
+                    if (structure != null && structure.GetStructure() is Structure structureEntity && !structureEntity.AllowTriggerOnTiles())
                     {
                         return false;
                     }
@@ -2164,7 +2164,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
 
                     var constructionEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, tilePos);
-                    if (constructionEntity != null)
+                    if (constructionEntity != null && constructionEntity.prefab.GetStructure() is Structure constructionStructureEntity && !constructionStructureEntity.AllowTriggerOnTiles())
                     {
                         return false;
                     }

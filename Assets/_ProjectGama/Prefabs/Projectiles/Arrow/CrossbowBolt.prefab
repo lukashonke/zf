@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7967586250280897880}
   - component: {fileID: 2976943596024399160}
   - component: {fileID: 8064605235688982099}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: CrossbowBolt
   m_TagString: Untagged
   m_Icon: {fileID: 0}

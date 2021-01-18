@@ -437,6 +437,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: damageModifiers
+      Entry: 6
+      Data: 
     - Name: reloadBar
       Entry: 6
       Data: 
@@ -517,11 +520,12 @@ MonoBehaviour:
   isRandomRageMoving: 0
   enemiesSeenCount: 0
   aiMovementBlockedUntil: 0
+  stunnedUntil: 0
   sedatedUntil: 0
   moveSpeed: 0
   minSeekPathPeriod: 0.3
   maxSeekPathPeriod: 1.5
-  rotationSpeed: 10
+  rotationSpeed: 200
   currentMovementSpeedMultiplier: 1
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
@@ -575,12 +579,12 @@ MonoBehaviour:
   shotSoundSilenced: 
   hasSilencedSound: 0
   canAutoAimIfWorkerIsNearby: 0
-  fireInterval: 1
-  fireSpreadDegrees: 1
+  fireInterval: 2
+  fireSpreadDegrees: 10
   maxAmmo: 1
   ammo: 0
   projectilesShot: 1
-  projectileDamage: 30
+  projectileDamage: 0
   projectileCriticalRate: 300
   projectileApplyBleedChance: 0
   projectileApplyBleedDamagePerTick: 0
@@ -592,8 +596,11 @@ MonoBehaviour:
   projectilePierceChanceDecreaseWhenPenetrated: 0
   maxAngleToAutoFire: 3
   nextFireTime: 0
-  dealStun: 1
+  stunChance: 100
   stunDuration: 10
+  applyDamageWeaknessStrength: 0
+  applyDamageWeaknessChance: 0
+  applyDamageWeaknessDuration: 0
 --- !u!1001 &1243069793062011689
 PrefabInstance:
   m_ObjectHideFlags: 0

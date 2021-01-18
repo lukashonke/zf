@@ -1460,8 +1460,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         /// <param name="collidedWith">with what this entity collider</param>
         /// <param name="velocity">velocity of collision</param>
-        /// <param name="hitPosition">position of contact</param>
-        public virtual void ApplyCollisionDamage(Entity collidedWith, float velocity, Vector3 hitPosition)
+        /// <param name="collision">position of contact</param>
+        public virtual void ApplyCollisionDamage(Entity collidedWith, float velocity, Collision2D collision)
         {
 
         }

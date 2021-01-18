@@ -30,7 +30,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.PushTrap
         {
             var trap = (Mono.Entities.Traps.PushTrap)ch;
 
-            trap.shootSpeed *= 3;
+            trap.shootSpeed *= 2;
 
             trap.handle.rb.mass *= 3f;
         }

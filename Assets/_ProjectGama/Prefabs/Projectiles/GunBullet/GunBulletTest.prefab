@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6241535812150740004}
   - component: {fileID: 2317221209090558669}
   - component: {fileID: 7426941679119100926}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: GunBulletTest
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -122,6 +122,24 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: markedCarriedById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: drawnById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: rotationTarget
       Entry: 7
       Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
@@ -141,6 +159,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: onHitAction
+      Entry: 6
+      Data: 
   parentEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
@@ -152,6 +173,8 @@ MonoBehaviour:
   onDieSound: 
   onArrowHitSound: 
   onGunHitSound: 
+  onArrowHitWhenDeadSound: 
+  onGunHitWhenDeadSound: 
   prefabId: 0
   entityId: 0
   isBuildingPlaceholder: 0
@@ -166,9 +189,14 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
+  builtByWorker: 0
+  buildDuration: 4
   trailRenderer: {fileID: 0}
+  spawnObjectOnFire: {fileID: 0}
+  spawnObjectOnFireLifetime: 0
   spawnObjectOnHit: {fileID: 0}
   spawnedObjectLifetime: 0
+  forceAlwaysSpawnObjectOnHit: 0
   projectileType: 4
   owner: {fileID: 0}
   originalTarget: {fileID: 0}
@@ -180,11 +208,13 @@ MonoBehaviour:
   projectileLifetime: 1
   damage: 10
   damageRandomAdd: 2
+  forceApply: 50
   pierceChance: 0
   pierceMaxCount: 1
   pierceChanceDecreaseWhenPenetrated: 0
   piercedCount: 0
   destroyOnContact: 1
+  lifetimeUntilDespawned: 5
   ignores: []
 --- !u!50 &7426941679119100926
 Rigidbody2D:

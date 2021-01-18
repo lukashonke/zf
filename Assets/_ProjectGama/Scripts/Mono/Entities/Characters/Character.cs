@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
+using Assets._ProjectGama.Scripts.Common.DamageModifiers;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Extensions;
@@ -132,6 +133,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("AI")][ReadOnly][Tooltip("Time until when this entity cannot move (from its own will).")] 
         public float aiMovementBlockedUntil;
 
+        [FoldoutGroup("AI")] [ReadOnly] [Tooltip("TODO")]
+        public float stunnedUntil;
+
         public float sedatedUntil = 0;
 
         [JsonProperty][FoldoutGroup("Movement")][HorizontalGroup("Movement/Speeds")][Tooltip("How fast is entity moving. Default val is 1.")] 
@@ -235,6 +239,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [Tooltip("True to disable animations when they are not yet finished.")]
         public bool enableAnimator = true;
+
+        public Dictionary<Type, DamageModifier> damageModifiers = new Dictionary<Type, DamageModifier>();
 
         [HideInInspector] public bool meleeAttackSchedulesEnd = false;
 
@@ -998,7 +1004,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             if (isAlive)
             {
-                this.aiMovementBlockedUntil = Time.time + stunDuration;
+                this.stunnedUntil = Time.time + stunDuration;
                 this.Message("I'a stunned!");
 
                 if (renderer != null)
@@ -1210,9 +1216,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             PathClaim(p);
         }
 
-        public override void ApplyCollisionDamage(Entity collidedWith, float velocity, Vector3 hitPosition)
+        public override void ApplyCollisionDamage(Entity collidedWith, float velocity, Collision2D collision)
         {
-            base.ApplyCollisionDamage(collidedWith, velocity, hitPosition);
+            base.ApplyCollisionDamage(collidedWith, velocity, collision);
 
             if (velocity > 2)
             {
@@ -1220,13 +1226,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     nextCollisionDamageTime = Time.time + collisionDamageInterval;
 
+                    var angle = Utils.GetCollisionAngle(collision);
+
                     var damage = collidedWith.GetCollisionDamage(velocity);
 
-                    Debug.Log("collision damage " + damage);
+                    Debug.Log("collision damage " + damage + ", angle " + angle);
 
-                    if (damage > 0)
+                    if (damage > 0 && Math.Abs(angle) > 95)
                     {
-                        ReceiveDamage(damage, collidedWith, false, hitPosition, AttackType.Melee);
+                        var hitPoint = collision.GetContact(0).point;
+
+                        ReceiveDamage(damage, collidedWith, false, hitPoint, AttackType.Melee);
 
                         PlaySound(collidedWith.GetVelocityDamageSound() ?? onVelocityDamageSound);
                     }
@@ -1246,7 +1256,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 var velocity = collision.relativeVelocity.magnitude;
 
-                ApplyCollisionDamage(collidedWith, velocity, collision.GetContact(0).point);
+                ApplyCollisionDamage(collidedWith, velocity, collision);
             }
         }
 
@@ -1310,11 +1320,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// </summary>
         public virtual void RecalculateMovementSpeed()
         {
-            SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementSpeedAdd) * GetCarryMovementBonus() * GetHappinessMovementMul());
+            SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementSpeedAdd) * GetCarryMovementBonus() * GetHappinessMovementMul() * GetStunMovementMul());
         }
 
         public virtual float GetHappinessMovementMul()
         {
+            return 1f;
+        }
+
+        public virtual float GetStunMovementMul()
+        {
+            if (stunnedUntil > Time.time)
+            {
+                return 0.1f;
+            }
+
             return 1f;
         }
 
@@ -1900,6 +1920,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             sedatedUntil = time;
         }
 
+        public virtual void AddDamageModifier(DamageModifier modifier)
+        {
+            var type = modifier.GetType();
+
+            if (damageModifiers.ContainsKey(type))
+            {
+                if (!damageModifiers[type].IsValid())
+                {
+                    damageModifiers.Remove(type);
+                }
+                else return;
+            }
+
+            damageModifiers.Add(type, modifier);
+        }
+
         public override void DeleteMe()
         {
             base.DeleteMe();
@@ -1921,6 +1957,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return attackTarget == null && !isRooted;
         }
 
+        private float nextModifierCheck = 0;
+
         public virtual void DoAnyBackgroundCheck()
         {
             var cellPos = Gamesystem.Instance.StructuresTilemap.WorldToCell(this.GetPosition());
@@ -1928,6 +1966,28 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (!Utils.CanStepOn(cellPos, true))
             {
                 MoveToNextSafeTile();
+            }
+
+            if (Time.time > nextModifierCheck)
+            {
+                nextModifierCheck = Time.time + 1f;
+                ModifierCheck();
+            }
+        }
+
+        protected virtual void ModifierCheck()
+        {
+            if (damageModifiers.Count > 0)
+            {
+                foreach (var kp in damageModifiers)
+                {
+                    if (!kp.Value.IsValid())
+                    {
+                        damageModifiers.Remove(kp.Key);
+                        ModifierCheck();
+                        break;
+                    }
+                }
             }
         }
 

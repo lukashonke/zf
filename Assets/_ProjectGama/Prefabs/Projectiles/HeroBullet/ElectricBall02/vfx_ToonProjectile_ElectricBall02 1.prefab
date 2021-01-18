@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4660342357387000}
   - component: {fileID: 198385902711443036}
   - component: {fileID: 199533032120560312}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: Particles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4847,7 +4847,7 @@ GameObject:
   - component: {fileID: -5081776726159254774}
   - component: {fileID: 1037744723662895462}
   - component: {fileID: 9209689563533433532}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: vfx_ToonProjectile_ElectricBall02 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4926,6 +4926,9 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 8
+      Data: 
+    - Name: onHitAction
+      Entry: 6
       Data: 
   parentEntity: {fileID: 0}
   rb: {fileID: 0}
@@ -5037,7 +5040,7 @@ GameObject:
   - component: {fileID: 4900283603008728}
   - component: {fileID: 198964979367654432}
   - component: {fileID: 199071529323923004}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: BeamCenter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9890,7 +9893,7 @@ GameObject:
   - component: {fileID: 4359908156173956}
   - component: {fileID: 198368627682199156}
   - component: {fileID: 199083029286533194}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: ElectricityPositive
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14703,7 +14706,7 @@ GameObject:
   - component: {fileID: 4621517127286292}
   - component: {fileID: 198584644250770650}
   - component: {fileID: 199436058317377176}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: ElectricityNegative
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19516,7 +19519,7 @@ GameObject:
   - component: {fileID: 4152262611550044}
   - component: {fileID: 198389488822564258}
   - component: {fileID: 199918804636905858}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: ParticlesFixed
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24351,7 +24354,7 @@ GameObject:
   - component: {fileID: 4846800277275626}
   - component: {fileID: 198452418464954096}
   - component: {fileID: 199372396255016930}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: Beam
   m_TagString: Untagged
   m_Icon: {fileID: 0}

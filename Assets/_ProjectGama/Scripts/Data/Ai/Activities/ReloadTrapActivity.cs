@@ -57,13 +57,30 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
         /// <summary>
         /// adds trap to the list of reloaded traps
         /// </summary>
-        public bool AddTrap(Trap t, Character character)
+        public bool AddOrRemoveTrap(Trap t, Character character, bool makeOnlyTrap)
         {
             if (t != null && t.isAlive)
             {
-                if (!assignedTraps.Contains(t))
+                if (makeOnlyTrap)
                 {
+                    foreach (Trap trap in assignedTraps)
+                    {
+                        trap.assignedWorkers.Remove(character);
+                    }
+                    assignedTraps.Clear();
                     assignedTraps.Add(t);
+                }
+                else
+                {
+                    if (!assignedTraps.Contains(t))
+                    {
+                        assignedTraps.Add(t);
+                    }
+                    else
+                    {
+                        t.assignedWorkers.Remove(character);
+                        assignedTraps.Remove(t);
+                    }
                 }
 
                 return true;

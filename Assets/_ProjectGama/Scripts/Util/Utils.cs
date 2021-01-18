@@ -916,8 +916,8 @@ namespace Assets._ProjectGama.Scripts.Util
                     return Gamesystem.References.resourceWoodIcon;
                 case GameResource.Stone:
                     return Gamesystem.References.resourceStoneIcon;
-                case GameResource.Sulfur:
-                    return Gamesystem.References.resourceSulfurIcon;
+                case GameResource.Explosium:
+                    return Gamesystem.References.resourceExplosiumIcon;
                 case GameResource.Food:
                     return Gamesystem.References.resourceFoodIcon;
                 case GameResource.DemonEssence:
@@ -975,8 +975,8 @@ namespace Assets._ProjectGama.Scripts.Util
                     return Gamesystem.Instance.resourceWoodIcon;
                 case GameResource.Stone:
                     return Gamesystem.Instance.resourceStoneIcon;
-                case GameResource.Sulfur:
-                    return Gamesystem.Instance.resourceSulfurIcon;
+                case GameResource.Explosium:
+                    return Gamesystem.Instance.resourceExplosiumIcon;
                 case GameResource.Arrow:
                     return Gamesystem.Instance.resourceArrowsIcon;
                 case GameResource.StoneBullet:
@@ -996,8 +996,8 @@ namespace Assets._ProjectGama.Scripts.Util
                     return Gamesystem.References.woodResource;
                 case GameResource.Stone:
                     return Gamesystem.References.stoneResource;
-                case GameResource.Sulfur:
-                    return Gamesystem.References.sulfurResource;
+                case GameResource.Explosium:
+                    return Gamesystem.References.explosiumResource;
                 case GameResource.Food:
                     return Gamesystem.References.foodResource;
                 case GameResource.DemonEssence:
@@ -1028,8 +1028,8 @@ namespace Assets._ProjectGama.Scripts.Util
                     return "Wood";
                 case GameResource.Stone:
                     return "Stone";
-                case GameResource.Sulfur:
-                    return "Sulfur";
+                case GameResource.Explosium:
+                    return "Explosium";
                 case GameResource.Food:
                     return "Food";
                 case GameResource.DemonEssence:
@@ -1215,25 +1215,43 @@ namespace Assets._ProjectGama.Scripts.Util
                 damage -= (int)(damage * receiver.GetProjectileDamageResistance());
             }
 
+            if (receiver is Character receiverCharacter)
+            {
+                foreach (var damageModifier in receiverCharacter.damageModifiers)
+                {
+                    if (damageModifier.Value.IsValid())
+                    {
+                        damageModifier.Value.ApplyReceivedDamage(ref damage, isCritical, attackType, receiver, dealer);
+                    }
+                }
+            }
+
             if (attackType == AttackType.Melee || attackType == AttackType.Ranged || attackType == AttackType.PhysicalExplosion)
             {
                 float physicalDamageResistance = 0f;
                 float attackerPhysicalDamageResistanceNegation = 0f;
 
-                if (receiver is Character receiverCharacter)
+                if (receiver is Character)
                 {
-                    physicalDamageResistance = receiverCharacter.physicalDamageResistance;
+                    physicalDamageResistance = ((Character)receiver).physicalDamageResistance;
                 }
 
-                if (dealer is Character dealerCharacter)
+                if (dealer is Character)
                 {
-                    attackerPhysicalDamageResistanceNegation = Math.Max(0, dealerCharacter.physicalDamageResistanceNegation);
+                    attackerPhysicalDamageResistanceNegation = Math.Max(0, ((Character)dealer).physicalDamageResistanceNegation);
                 }
 
                 physicalDamageResistance = Math.Max(0, physicalDamageResistance - attackerPhysicalDamageResistanceNegation);
 
                 damage -= (int)(damage * physicalDamageResistance);
             }
+        }
+
+        public static float GetCollisionAngle(Collision2D collision)
+        {
+            Vector3 normal = collision.GetContact(0).normal;
+
+            return Vector3.Angle(collision.relativeVelocity, -normal);
         }
     }
 }

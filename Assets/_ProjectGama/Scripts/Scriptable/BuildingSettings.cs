@@ -586,7 +586,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.GunTrap,
                         label = "Gun trap",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50), new ItemCost(GameResource.Stone, 50), new ItemCost(GameResource.Sulfur, 10)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50), new ItemCost(GameResource.Stone, 50), new ItemCost(GameResource.Explosium, 10)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
                         {
@@ -602,7 +602,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.StunTrap,
                         label = "Stun trap",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50), new ItemCost(GameResource.Stone, 50), new ItemCost(GameResource.Sulfur, 10)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50), new ItemCost(GameResource.Stone, 50)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
                         {
@@ -691,7 +691,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.BlowupManTrap,
                         label = "Kaboom trap",
-                        priceItems = new ItemCost[] {new ItemCost(GameResource.Wood, 20), new ItemCost(GameResource.Sulfur, 10)},
+                        priceItems = new ItemCost[] {new ItemCost(GameResource.Wood, 20), new ItemCost(GameResource.Explosium, 10)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
                         {

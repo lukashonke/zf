@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4988662269933774}
   - component: {fileID: 198127119290288690}
   - component: {fileID: 199502461587845788}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: Electricity
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4925,7 +4925,7 @@ GameObject:
   - component: {fileID: 4415703921342120}
   - component: {fileID: 198021545586453324}
   - component: {fileID: 199075361410559194}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: Beam
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9768,7 +9768,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4857141232703356}
   - component: {fileID: 114232537192881862}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: vfx_ToonMuzzle_Plasma03Purple 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9831,7 +9831,7 @@ GameObject:
   - component: {fileID: 4215366310038732}
   - component: {fileID: 198507626184648846}
   - component: {fileID: 199856430312499580}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: Electric
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14675,7 +14675,7 @@ GameObject:
   - component: {fileID: 4381816656931726}
   - component: {fileID: 198871461758271466}
   - component: {fileID: 199021055794914932}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: Beam
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19513,7 +19513,7 @@ GameObject:
   - component: {fileID: 4895111109900538}
   - component: {fileID: 198209579271511718}
   - component: {fileID: 199780090614206542}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: Particles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24348,7 +24348,7 @@ GameObject:
   - component: {fileID: 4166994823114890}
   - component: {fileID: 198385640760372728}
   - component: {fileID: 199001971436695706}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: Beam
   m_TagString: Untagged
   m_Icon: {fileID: 0}

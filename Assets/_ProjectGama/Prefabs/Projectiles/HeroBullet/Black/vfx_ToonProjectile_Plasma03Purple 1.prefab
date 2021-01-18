@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4399156495475558}
   - component: {fileID: 198557213132292482}
   - component: {fileID: 199649195667119742}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: Electric
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4856,7 +4856,7 @@ GameObject:
   - component: {fileID: -5295247246973807944}
   - component: {fileID: -6950558429434965877}
   - component: {fileID: -4891068216369491441}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: vfx_ToonProjectile_Plasma03Purple 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4987,6 +4987,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: onHitAction
+      Entry: 6
+      Data: 
   parentEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
@@ -5076,7 +5079,7 @@ GameObject:
   - component: {fileID: 4207634862979372}
   - component: {fileID: 198132369907369298}
   - component: {fileID: 199295134316697338}
-  m_Layer: 2
+  m_Layer: 23
   m_Name: BlackMatter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9913,7 +9916,7 @@ GameObject:
   - component: {fileID: 4381156075278902}
   - component: {fileID: 198800469402745564}
   - component: {fileID: 199958531967684584}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: BeamAB
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14747,7 +14750,7 @@ GameObject:
   - component: {fileID: 4288580179964446}
   - component: {fileID: 198336281286778416}
   - component: {fileID: 199750560377870594}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: Beam
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19590,7 +19593,7 @@ GameObject:
   - component: {fileID: 4861234069407828}
   - component: {fileID: 198674750145437712}
   - component: {fileID: 199471940289968528}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: Electricity
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24503,7 +24506,7 @@ GameObject:
   - component: {fileID: 4271887865192860}
   - component: {fileID: 198641695608362532}
   - component: {fileID: 199503181914016158}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: Particles
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -4,11 +4,11 @@ using Newtonsoft.Json;
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Item
 {
     [JsonObject(MemberSerialization.OptIn)]
-    public class SulfurResource : Resource
+    public class ExplosiumResource : Resource
     {
         public override GameResource GetResourceType()
         {
-            return GameResource.Sulfur;
+            return GameResource.Explosium;
         }
     }
 }

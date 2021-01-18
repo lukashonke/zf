@@ -254,6 +254,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         {
             if (!despawned)
             {
+                RemovePhysics();
                 this.transform.parent = null;
                 PoolManager.Pools[Pools.Projectiles].Despawn(this.transform);
             }

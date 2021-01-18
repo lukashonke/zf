@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4010459230853678}
   - component: {fileID: 198507984676347690}
   - component: {fileID: 199395221757666648}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: Particles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4846,7 +4846,7 @@ GameObject:
   - component: {fileID: 4466894535852488}
   - component: {fileID: 198555119496536370}
   - component: {fileID: 199927836816113002}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: MainBeam
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9681,7 +9681,7 @@ GameObject:
   - component: {fileID: 4911438588995052}
   - component: {fileID: 198898376617136220}
   - component: {fileID: 199501170617631510}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: GlowBeam
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14516,7 +14516,7 @@ GameObject:
   - component: {fileID: 4878555811426460}
   - component: {fileID: 198775416250811694}
   - component: {fileID: 199094677430578412}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: Smoke
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19353,7 +19353,7 @@ GameObject:
   - component: {fileID: -1587532912247826283}
   - component: {fileID: 2105894840581199719}
   - component: {fileID: -5106343808865818726}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: vfx_ToonProjectile_TriangleBlue 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19463,6 +19463,9 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 8
+      Data: 
+    - Name: onHitAction
+      Entry: 6
       Data: 
   parentEntity: {fileID: 0}
   rb: {fileID: 0}

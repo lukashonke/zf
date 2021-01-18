@@ -39,7 +39,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Icons")] public Sprite resourceWheatIcon;
         [Required] [FoldoutGroup("Icons")] public Sprite resourceCorpseIcon;
         [Required] [FoldoutGroup("Icons")] public Sprite resourceStoneIcon;
-        [Required] [FoldoutGroup("Icons")] public Sprite resourceSulfurIcon;
+        [Required] [FoldoutGroup("Icons")] public Sprite resourceExplosiumIcon;
         [Required] [FoldoutGroup("Icons")] public Sprite resourceArrowsIcon;
         [Required] [FoldoutGroup("Icons")] public Sprite resourceAmmoIcon;
         [Required] [FoldoutGroup("Icons")] public Sprite resourceShotgunAmmoIcon;
@@ -67,7 +67,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [FoldoutGroup("Prefabs Structures")] public GameObject treePrefab;
         [FoldoutGroup("Prefabs Structures")] public GameObject fruitBushPrefab;
         [FoldoutGroup("Prefabs Structures")] public GameObject stoneRockPrefab;
-        [FoldoutGroup("Prefabs Structures")] public GameObject sulfurRockPrefab;
+        [FoldoutGroup("Prefabs Structures")] public GameObject explosiumRockPrefab;
         [FoldoutGroup("Prefabs Structures")] public GameObject lampPrefab;
         [FoldoutGroup("Prefabs Structures")] public GameObject ammoBox;
         [FoldoutGroup("Prefabs Structures")] public GameObject storageBox;
@@ -127,7 +127,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject foodResource;
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject demonEssenceResource;
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject stoneResource;
-        [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject sulfurResource;
+        [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject explosiumResource;
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject arrowResource;
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject stoneBulletResource;
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject corpseResource;

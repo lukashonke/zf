@@ -13,7 +13,7 @@
         StoneBullet,
         AdvancedBullet,
 
-        Sulfur,
+        Explosium,
 
         Food,
         DemonEssence,

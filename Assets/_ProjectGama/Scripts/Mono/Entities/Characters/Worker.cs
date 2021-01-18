@@ -79,7 +79,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     {
         MineAll,
         MineStone,
-        MineSulfur
+        MineExplosium
     }
 
     public enum WorkshopWorkerPolicy
@@ -1004,6 +1004,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public bool ForceReloadTrap(Trap trap)
         {
+            bool ctrl = false;
+            if (Input.GetKey(KeyCode.LeftControl))
+            {
+                ctrl = true;
+            }
+
             Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
             {
                 UnpauseActivities();
@@ -1016,7 +1022,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                 if (GetActivity(typeof(ReloadTrapActivity)) is ReloadTrapActivity activity)
                 {
-                    return activity.AddTrap(trap, this);
+                    return activity.AddOrRemoveTrap(trap, this, !ctrl);
                 }
                 else
                 {
@@ -1709,8 +1715,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                                 new DropdownItem
                                 {
                                     name = "Mine sulfur",
-                                    value = MinerPolicy.MineSulfur,
-                                    selected = this.minerPolicy == MinerPolicy.MineSulfur
+                                    value = MinerPolicy.MineExplosium,
+                                    selected = this.minerPolicy == MinerPolicy.MineExplosium
                                 },
                             };
                     }

@@ -50,9 +50,9 @@
         ThinWall = 32,
 
         StoneRock = 33,
-        SulfurRock = 34,
+        ExplosiumRock = 34,
 
-        SulfurResource = 35,
+        ExplosiumResource = 35,
         StoneBulletResource = 36,
 
         StoneWall = 37,

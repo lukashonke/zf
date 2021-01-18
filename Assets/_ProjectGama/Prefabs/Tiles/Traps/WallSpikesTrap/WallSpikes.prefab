@@ -127,7 +127,7 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0.010954946}
@@ -231,12 +231,19 @@ MonoBehaviour:
   builtByWorker: 1
   buildDuration: 3
   tile: {fileID: 0}
+  startPosition: {x: 0, y: 0, z: 0}
+  tilesPositions: []
+  regenerateHpAmount: 10
+  regenerateHpIntervalSec: 1
   spikedSound: 
   dealDamageSound: 
   onVelocityDamageSound: 
   minDamageDealt: 10
   damageDealInterval: 2
   holdEnemyInterval: 2
+  bleedDuration: 10
+  bleedInterval: 1
+  bleedDamage: 10
   baseChanceToHoldEnemy: 5
   holdingEnemies: 0
   maxHoldingEnemies: 5
@@ -262,8 +269,8 @@ EdgeCollider2D:
   m_Offset: {x: 0, y: -0.15}
   m_EdgeRadius: 0
   m_Points:
-  - {x: -0.49374008, y: 0.059928134}
-  - {x: 0.49843407, y: 0.055233195}
+  - {x: -0.47937298, y: 0.03899689}
+  - {x: 0.4759817, y: 0.041416362}
   m_AdjacentStartPoint: {x: 0, y: 0}
   m_AdjacentEndPoint: {x: 0, y: 0}
   m_UseAdjacentStartPoint: 0

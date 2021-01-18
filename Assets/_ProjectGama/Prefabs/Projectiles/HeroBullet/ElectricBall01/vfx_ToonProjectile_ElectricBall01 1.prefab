@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4514852211434194}
   - component: {fileID: 198947357617431016}
   - component: {fileID: 199205153263785220}
-  m_Layer: 2
+  m_Layer: 23
   m_Name: BeamWorld
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4846,7 +4846,7 @@ GameObject:
   - component: {fileID: 4521777298549724}
   - component: {fileID: 198654711133692090}
   - component: {fileID: 199252131803532282}
-  m_Layer: 2
+  m_Layer: 23
   m_Name: Sparks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9660,7 +9660,7 @@ GameObject:
   - component: {fileID: -3483507320944966637}
   - component: {fileID: -8380778891320646450}
   - component: {fileID: 5673163486529672217}
-  m_Layer: 2
+  m_Layer: 23
   m_Name: vfx_ToonProjectile_ElectricBall01 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9743,6 +9743,9 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 8
+      Data: 
+    - Name: onHitAction
+      Entry: 6
       Data: 
   parentEntity: {fileID: 0}
   rb: {fileID: 0}
@@ -9854,7 +9857,7 @@ GameObject:
   - component: {fileID: 4257402836282914}
   - component: {fileID: 198690548873910256}
   - component: {fileID: 199347039995208356}
-  m_Layer: 2
+  m_Layer: 23
   m_Name: Electricity
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14667,7 +14670,7 @@ GameObject:
   - component: {fileID: 4068476009768570}
   - component: {fileID: 198578912879234670}
   - component: {fileID: 199035739202184468}
-  m_Layer: 2
+  m_Layer: 23
   m_Name: ElectricBall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19502,7 +19505,7 @@ GameObject:
   - component: {fileID: 4977178664345522}
   - component: {fileID: 198282510954494770}
   - component: {fileID: 199729866908332628}
-  m_Layer: 2
+  m_Layer: 23
   m_Name: Beam
   m_TagString: Untagged
   m_Icon: {fileID: 0}

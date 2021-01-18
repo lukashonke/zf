@@ -278,11 +278,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 case SoldierMentalStatus.None:
                 case SoldierMentalStatus.Retreat:
-                    SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementSpeedAdd) * GetCarryMovementBonus() * (isAiming ? aimingMovementSpeedPenalty : 1f) * happinessMovementMul);
+                    SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementSpeedAdd) * GetCarryMovementBonus() * (isAiming ? aimingMovementSpeedPenalty : 1f) * happinessMovementMul * GetStunMovementMul());
                     break;
                 case SoldierMentalStatus.FastRetreat:
                 case SoldierMentalStatus.Panic:
-                    SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementSpeedAdd) * GetCarryMovementBonus() * happinessMovementMul);
+                    SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementSpeedAdd) * GetCarryMovementBonus() * happinessMovementMul * GetStunMovementMul());
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();

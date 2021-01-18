@@ -39,7 +39,7 @@ MonoBehaviour:
   resourceWheatIcon: {fileID: 21300000, guid: bb2878004fbc0be4f8a81bdd8372ae87, type: 3}
   resourceCorpseIcon: {fileID: 21300000, guid: 41298dacdcb159741ad4ec028c92dcec, type: 3}
   resourceStoneIcon: {fileID: 21300000, guid: 465169b8500786940bf5f50b102f8f72, type: 3}
-  resourceSulfurIcon: {fileID: 21300000, guid: bae425b7955dddc4e980be0d27725e01, type: 3}
+  resourceExplosiumIcon: {fileID: 0}
   resourceArrowsIcon: {fileID: 21300000, guid: 065f43df29dd2234fb5248677dccc962, type: 3}
   resourceAmmoIcon: {fileID: 21300000, guid: de3132fca25699e44b49b4ed14814b36, type: 3}
   resourceShotgunAmmoIcon: {fileID: 21300000, guid: 529769bfbb2b98942942817e49271cb6,
@@ -75,7 +75,7 @@ MonoBehaviour:
     type: 3}
   stoneRockPrefab: {fileID: 8424574509163431537, guid: e8df9407e0bb8884db6be7f4af8a8586,
     type: 3}
-  sulfurRockPrefab: {fileID: 8424574509163431537, guid: a51d245b805fbf5458395e5a013fb5e3,
+  explosiumRockPrefab: {fileID: 8424574509163431537, guid: a51d245b805fbf5458395e5a013fb5e3,
     type: 3}
   lampPrefab: {fileID: 2101307183541214743, guid: b8add7250685c2d4fa05f6488b60c3b0,
     type: 3}
@@ -177,7 +177,7 @@ MonoBehaviour:
     type: 3}
   stoneResource: {fileID: 7884421441954127986, guid: 88e8c76bee0ef0b4996aafd21405cedb,
     type: 3}
-  sulfurResource: {fileID: 7884421441954127986, guid: 3b289cc67c9730d46b88136af344dc57,
+  explosiumResource: {fileID: 7884421441954127986, guid: 3b289cc67c9730d46b88136af344dc57,
     type: 3}
   arrowResource: {fileID: 8996022978090475691, guid: 14d2b19d3478c1342b049523b30f080d,
     type: 3}

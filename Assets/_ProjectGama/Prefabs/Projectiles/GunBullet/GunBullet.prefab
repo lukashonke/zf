@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: -3046438791881442026}
   - component: {fileID: -2612583140139389143}
   - component: {fileID: -521866968115288612}
-  m_Layer: 0
+  m_Layer: 23
   m_Name: GunBullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}

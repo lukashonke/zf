@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Common.DamageModifiers;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
@@ -88,8 +89,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public float nextFireTime;
 
         // TODO Tooltips
-        [FoldoutGroup("Trap")] public bool dealStun = false;
+        [FoldoutGroup("Trap")] [Tooltip("Chance to apply stun")] public int stunChance = 0;
         [FoldoutGroup("Trap")] public float stunDuration = 10f;
+
+        [FoldoutGroup("Trap")] [Tooltip("0.1f = 10% weakness to damage")] public float applyDamageWeaknessStrength = 0;
+        [FoldoutGroup("Trap")] [Tooltip("Chance to apply damage weakness")] public int applyDamageWeaknessChance = 0;
+        [FoldoutGroup("Trap")] [Tooltip("In seconds")] public float applyDamageWeaknessDuration = 0;
 
         public ShootingTrap()
         {
@@ -212,7 +217,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         /// </summary>
         public void Fire(Vector3 target)
         {
-            var angle = (fireSpreadDegrees - projectilesShot) / 2f;
+            var angle = -((fireSpreadDegrees * projectilesShot) / 2f - (fireSpreadDegrees / 2f));
 
             for (int i = 0; i < projectilesShot; i++)
             {
@@ -266,14 +271,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 };
             }
 
-            if (this.dealStun)
+            if (Utils.ChanceCheck(stunChance))
             {
                 projectile.onHitAction = (targetEntity, isCritical) =>
                 {
                     if (targetEntity is Character character)
                     {
                         character.ReceiveStun(this.stunDuration);
-                        
+
+                        if (Utils.ChanceCheck(applyDamageWeaknessChance))
+                        {
+                            character.AddDamageModifier(new DamageResistance(Time.time + applyDamageWeaknessDuration, -applyDamageWeaknessStrength));
+                        }
                     }
                 };
             }

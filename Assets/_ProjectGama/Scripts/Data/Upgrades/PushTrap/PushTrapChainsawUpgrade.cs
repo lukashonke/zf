@@ -32,7 +32,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.PushTrap
 
             trap.shootSpeed = 5;
             trap.handle.rb.mass = 1;
-            trap.dealDamageOnContact = 50;
+            trap.dealDamageOnContact = 30;
             trap.handle.collider.isTrigger = true;
             trap.dealDamageOnTriggerCollider = true;
         }

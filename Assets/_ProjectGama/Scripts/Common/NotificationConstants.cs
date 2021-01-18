@@ -14,6 +14,8 @@ namespace Assets._ProjectGama.Scripts.Common
         public static int VisualiseZombieBait = 12;
         public static int VisualiseZombieBaitPath = 13;
 
+        public static int VisualiseGlobalZombieBaitPath = 14;
+
         public static int OutOfWoodWorkshop = 30;
 
     }
