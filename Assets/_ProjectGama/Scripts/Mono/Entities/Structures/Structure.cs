@@ -564,7 +564,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return posFound;
         }
 
-        private bool drawingDebugInfo = false;
+        protected bool drawingDebugInfo = false;
 
         public override void DrawShapes(Camera camera)
         {

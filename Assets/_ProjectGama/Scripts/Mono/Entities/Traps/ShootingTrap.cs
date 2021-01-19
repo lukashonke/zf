@@ -19,6 +19,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
+using Pathfinding;
 using PathologicalGames;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -74,6 +75,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public float projectileBleedIntervalSec;
         public float projectileBleedDuration;
 
+        public float chanceProjectileCollideWithDeadBodyMul = 1;
+
         public int shootEmitNoiseIntensity = 0;
 
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Chance that a projectile fired by this trap will pierce its target and continue.")]
@@ -118,7 +121,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             //Ai.Modules.Add(new TriggerResetModule(updateInterval));
 
             //TODO cant have more angle than 30 deg cuz arrow gets stuck in surrounding walls
-            Ai.Modules.Add(new TrapTargetAttackClosest(0.2f, maxTriggerDistanceFromTrap, true, () => CanAutoAim(), originalRotation, 90f));
+            Ai.Modules.Add(new TrapTargetAttackClosest(0.2f, maxTriggerDistanceFromTrap, true, () => CanAutoAim(), originalRotation, 60f, CanAutoAttack));
+        }
+
+        protected virtual bool CanAutoAttack(Entity target)
+        {
+            return true;
         }
 
         public override void Reload(bool sendMsg)

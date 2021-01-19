@@ -1,4 +1,5 @@
 ﻿using System;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Pathfinding;
@@ -40,6 +41,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         public override void OnUpdate(Character character)
         {
             var zombie = (Zombie)character;
+
+            if (zombie.rootedBy || zombie.isStunned || zombie.HasPathOfType(MovementPathType.ScriptedAiPath)) return;
 
             if (zombie.damagedByUnknownTarget && Time.time > nextRandomRageMovementTime)
             {

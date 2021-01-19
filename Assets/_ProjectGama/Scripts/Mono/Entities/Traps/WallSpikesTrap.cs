@@ -43,6 +43,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public int holdChanceDecreasePerEnemyFastVelocity = 15;
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Maximum collision velocity when hold chance and damage is still increased. If velocity is higher than this, it is capped at 10.")]
         public int holdChanceMaxVelocityToBoostChance = 10;
+
+        public float holdDurationSeconds = 10f;
+
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Minimal collision velocity with entity and this object to calculate chance to be spiked (held) to this trap")]
         public float minVelocityToBeSpiked = 2;
 
@@ -101,7 +104,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 {
                     nextHoldEnemy = Time.time + holdEnemyInterval;
                     holdingEnemies++;
-                    entity.SetRooted(true, this);
+                    entity.SetRooted(true, this, Time.time + holdDurationSeconds);
                     entity.SetBleeding(true, bleedDuration, bleedDamage, bleedInterval);
                     entity.Message("Spiked!");
 

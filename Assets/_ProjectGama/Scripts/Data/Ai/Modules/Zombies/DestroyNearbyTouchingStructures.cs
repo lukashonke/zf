@@ -20,7 +20,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         private Structure nearestTouchingStructure;
 
         private float touchingTime = 0;
-        private float touchingToAttackTimeThreshold = 10f;
+        private float touchingToAttackTimeThreshold = 30f;
 
         private const float lastDamageTimeMinAgeToRandomAttack = 10f;
 
@@ -63,6 +63,18 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         {
             var zombie = (Zombie) character;
 
+            if (zombie.isStunned || zombie.isRooted)
+            {
+                touchingTime = 0;
+                return;
+            }
+
+            if ((Time.time - zombie.lastDamagedTime) < lastDamageTimeMinAgeToRandomAttack)
+            {
+                touchingTime = 0;
+                return;
+            }
+
             /*if (!character.followingNoise && character.attackTarget == null && (zombie.scriptedWaveGroup == null))
             {
                 return;
@@ -86,7 +98,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                 Debug.DrawLine(zombie.GetPosition(), nearestTouchingStructure.GetPosition(), Color.blue, 0.5f);
                 touchingTime += updateInterval;
 
-                if (touchingTime >= touchingToAttackTimeThreshold && (Time.time - zombie.lastDamagedTime) > lastDamageTimeMinAgeToRandomAttack)
+                if (touchingTime >= touchingToAttackTimeThreshold)
                 {
                     var nearest = GetNearestTouchingStructure(zombie);
 

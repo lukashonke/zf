@@ -172,7 +172,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: de2cc4c3131760c49b50c949b28d26d9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -521,6 +521,7 @@ MonoBehaviour:
   enemiesSeenCount: 0
   aiMovementBlockedUntil: 0
   stunnedUntil: 0
+  isStunned: 0
   sedatedUntil: 0
   moveSpeed: 0
   minSeekPathPeriod: 0.3
@@ -556,7 +557,6 @@ MonoBehaviour:
   bleedUntil: 0
   physicalDamageResistance: 0
   physicalDamageResistanceNegation: 0
-  attachedToTrap: {fileID: 0}
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1
   enableAnimator: 1
@@ -568,7 +568,7 @@ MonoBehaviour:
   triggeredBy: []
   maxTriggerDistanceFromTrap: 10
   isReloading: 0
-  canBeActivatedByFriendly: 1
+  canBeActivatedByFriendly: 0
   triggerThickness: 0.5
   operatedBy: {fileID: 0}
   reloadStartSound: 
@@ -590,6 +590,7 @@ MonoBehaviour:
   projectileApplyBleedDamagePerTick: 0
   projectileBleedIntervalSec: 0
   projectileBleedDuration: 0
+  chanceProjectileCollideWithDeadBodyMul: 1
   shootEmitNoiseIntensity: 0
   projectilePierceChance: 0
   projectilePierceMaxCount: 1

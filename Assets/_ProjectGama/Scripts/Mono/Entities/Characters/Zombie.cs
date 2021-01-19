@@ -300,10 +300,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.SetCarriedBy(entity);
 
-            if(this.attachedToTrap is WallSpikesTrap wallSpikesTrap)
+            if (isRooted || rootedBy != null)
             {
-                wallSpikesTrap.RemoveSpikedEnemy(this);
-            }          
+                this.SetRooted(false, null, 0);
+            }
         }
 
         public override void DeleteMe()
@@ -759,6 +759,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             sb.AppendLine($"HP: {hp} / {maxHp}");
             sb.AppendLine($"Kill reward: ${sellValue}");
+
+            if (isRooted) sb.AppendLine($"Rooted");
+            if (isStunned) sb.AppendLine($"Stunned");
 
             return sb.ToString();
         }

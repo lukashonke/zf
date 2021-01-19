@@ -135,6 +135,10 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             UpdateBuildItemHovers();
 
+            var mousePos = Utils.GetMousePosition();
+            var point = AstarPath.active.GetNearest(mousePos);
+            Debug.Log(point.node.Tag);
+
             /*var mousePos = Utils.GetMousePosition();
             Debug.Log(Gamesystem.Instance.FogOfWar.GetFogValue(mousePos));
             Gamesystem.Instance.FogOfWar.DrawNearestFog(mousePos);*/

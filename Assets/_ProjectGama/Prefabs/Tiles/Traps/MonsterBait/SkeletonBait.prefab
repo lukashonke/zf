@@ -381,6 +381,7 @@ MonoBehaviour:
   enemiesSeenCount: 0
   aiMovementBlockedUntil: 0
   stunnedUntil: 0
+  isStunned: 0
   sedatedUntil: 0
   moveSpeed: 0
   minSeekPathPeriod: 0.3
@@ -416,7 +417,6 @@ MonoBehaviour:
   bleedUntil: 0
   physicalDamageResistance: 0
   physicalDamageResistanceNegation: 0
-  attachedToTrap: {fileID: 0}
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1
   enableAnimator: 1
@@ -471,7 +471,7 @@ MonoBehaviour:
       m_Bits: 4294967295
     useGraphRaycasting: 0
   traversableTags: -1
-  tagPenalties: 0000000050460000204e0000204e000000000000000000005046000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  tagPenalties: 00000000d8590000a8610000a86100000000000000000000d859000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1
 --- !u!114 &1126565987860292041
@@ -490,13 +490,13 @@ MonoBehaviour:
   useRaycasting: 1
   mask:
     serializedVersion: 2
-    m_Bits: 360704
+    m_Bits: 33536
   thickRaycast: 1
   thickRaycastRadius: 0.5
   use2DPhysics: 1
   raycastOffset: {x: 0, y: 0, z: 0}
   useGraphRaycasting: 0
-  quality: 1
+  quality: 0
 --- !u!114 &7043351279694525367
 MonoBehaviour:
   m_ObjectHideFlags: 0

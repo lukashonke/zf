@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Security.AccessControl;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
@@ -67,7 +68,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
         public override void OnUpdate(Character character)
         {
-            if (character.attackTarget != null || (character is Zombie zombie && zombie.isRandomRageMoving))
+            if (character.attackTarget != null || (character is Zombie zombie && (zombie.isRandomRageMoving || zombie.HasPathOfType(MovementPathType.ScriptedAiPath))))
             {
                 character.SetWandering(false);
                 return;

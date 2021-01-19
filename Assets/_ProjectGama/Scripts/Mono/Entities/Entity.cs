@@ -560,7 +560,25 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 statusbar.DeleteMe();
             }
 
+            if (!(this is Character))
+            {
+                foreach (Projectile projectile in this.GetComponentsInChildren<Projectile>())
+                {
+
+                }
+
+                foreach (Transform child in this.transform)
+                {
+                    if (child.gameObject.GetProjectile() is Projectile proj)
+                    {
+
+                    }
+                }
+            }
+
             GameObject.Destroy(this.gameObject);
+
+            
         }
 
         /// <summary>
@@ -1450,7 +1468,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// <summary>
         /// Sets this entity as rooted in place. Such entity cannot move, it can attack though.
         /// </summary>
-        public virtual void SetRooted(bool rooted, Entity affector)
+        public virtual void SetRooted(bool rooted, Entity affector, float until)
         {
             
         }
@@ -1579,6 +1597,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         public virtual void DespawnAttachedPooledObjects()
         {
+            foreach (Projectile projectile in this.GetComponentsInChildren<Projectile>())
+            {
+                projectile.DeleteMe();
+            }
+
             foreach (Transform child in this.transform)
             {
                 if (child.gameObject.GetProjectile() is Projectile proj)

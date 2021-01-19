@@ -406,6 +406,26 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: damageModifiers
+      Entry: 7
+      Data: 7|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Common.DamageModifiers.DamageModifier,
+        Assembly-CSharp]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 8|System.Collections.Generic.ObjectEqualityComparer`1[[System.Type, mscorlib]],
+        mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: reloadBar
       Entry: 6
       Data: 
@@ -486,6 +506,9 @@ MonoBehaviour:
   isRandomRageMoving: 0
   enemiesSeenCount: 0
   aiMovementBlockedUntil: 0
+  stunnedUntil: 0
+  isStunned: 0
+  sedatedUntil: 0
   moveSpeed: 0
   minSeekPathPeriod: 0.3
   maxSeekPathPeriod: 1.5
@@ -504,7 +527,8 @@ MonoBehaviour:
   meleeAttackHitDuration: 0.4
   attackingDisabled: 0
   attackSpeedBoost: 1
-  projectileDamageReduction: 0
+  meleeReflectDamageMul: 0
+  projectileDamageResistance: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
@@ -517,7 +541,8 @@ MonoBehaviour:
   bleedDamage: 1
   bleedInterval: 2
   bleedUntil: 0
-  attachedToTrap: {fileID: 0}
+  physicalDamageResistance: 0
+  physicalDamageResistanceNegation: 0
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1
   enableAnimator: 1
@@ -529,7 +554,7 @@ MonoBehaviour:
   triggeredBy: []
   maxTriggerDistanceFromTrap: 10
   isReloading: 0
-  canBeActivatedByFriendly: 1
+  canBeActivatedByFriendly: 0
   triggerThickness: 0.5
   operatedBy: {fileID: 0}
   reloadStartSound: 
@@ -551,12 +576,18 @@ MonoBehaviour:
   projectileApplyBleedDamagePerTick: 0
   projectileBleedIntervalSec: 0
   projectileBleedDuration: 0
+  chanceProjectileCollideWithDeadBodyMul: 1
   shootEmitNoiseIntensity: 150
   projectilePierceChance: 1000
   projectilePierceMaxCount: 2
   projectilePierceChanceDecreaseWhenPenetrated: 0
   maxAngleToAutoFire: 3
   nextFireTime: 0
+  stunChance: 0
+  stunDuration: 10
+  applyDamageWeaknessStrength: 0
+  applyDamageWeaknessChance: 0
+  applyDamageWeaknessDuration: 0
 --- !u!114 &8836939977304326257
 MonoBehaviour:
   m_ObjectHideFlags: 0

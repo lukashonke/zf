@@ -241,7 +241,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override void OnTriggerEnter2D(Collider2D collider)
         {
             base.OnTriggerEnter2D(collider);
-            Debug.Log("past sepnula");
         }
 
         public void OnHandleTriggerCollision(Collider2D collider, Rigidbody2D chainRb)

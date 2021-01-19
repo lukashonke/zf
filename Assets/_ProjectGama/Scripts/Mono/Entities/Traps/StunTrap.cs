@@ -11,6 +11,7 @@ using Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
@@ -38,6 +39,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override void Update()
         {
             base.Update();
+        }
+
+        protected override bool CanAutoAttack(Entity target)
+        {
+            return target is Character character && !character.isStunned;
         }
 
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()

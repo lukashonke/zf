@@ -280,7 +280,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             //TODO proc se to zaseklo?
 
-            if (collider.gameObject != null && collider.gameObject.GetEntity() is Character character && (canBeActivatedByFriendly || character.team != this.team))
+            if (collider.gameObject != null && collider.gameObject.GetEntity() is Character character && (canBeActivatedByFriendly || !character.IsFriendly(this)))
             {
                 if (character.isAlive)
                 {

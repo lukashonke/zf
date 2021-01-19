@@ -27,14 +27,16 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
         private readonly Quaternion? baseRotation;
         private readonly float maxAngleToBaseRotation;
+        private readonly Func<Entity, bool> canAutoAttackFunc;
 
-        public TrapTargetAttackClosest(float updateInterval, float visibilityRange, bool setRotationTarget, Func<bool> canRun, Quaternion? baseRotation, float maxAngleToBaseRotation) : base(updateInterval)
+        public TrapTargetAttackClosest(float updateInterval, float visibilityRange, bool setRotationTarget, Func<bool> canRun, Quaternion? baseRotation, float maxAngleToBaseRotation, Func<Entity, bool> canAutoAttackFunc) : base(updateInterval)
         {
             this.visibilityRange = visibilityRange;
             this.setRotationTarget = setRotationTarget;
             this.canRun = canRun;
             this.baseRotation = baseRotation;
             this.maxAngleToBaseRotation = maxAngleToBaseRotation;
+            this.canAutoAttackFunc = canAutoAttackFunc;
         }
 
         public override void OnStart(Character character)
@@ -79,6 +81,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                     continue;
                 }
 
+                if (canAutoAttackFunc != null && !canAutoAttackFunc(targetEntity))
+                {
+                    continue;
+                }
+
                 if (!CanSeeWithoutSurroundingWalls(character, targetEntity.GetPosition()))
                 {
                     continue;
@@ -88,7 +95,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                 {
                     var angle = Utils.AngleToTarget(baseRotation.Value, character.GetPosition(),
                         targetEntity.GetPosition());
-                    Debug.Log(angle);
+                    //Debug.Log(angle);
 
                     if (Math.Abs(angle) > maxAngleToBaseRotation)
                     {

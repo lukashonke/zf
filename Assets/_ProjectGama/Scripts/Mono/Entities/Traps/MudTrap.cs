@@ -136,8 +136,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
+        /*public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
         {
+            //TODO problem - blockedpath zrusi tagy kdyz zmizi
             var update = new GraphUpdateObject(bounds);
 
             if (!destroying)
@@ -152,7 +153,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
 
             AstarPath.active.UpdateGraphs(update, Single.MinValue);
-        }
+        }*/
 
         public override bool AllowTriggerOnTiles()
         {

@@ -199,9 +199,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                 lookingForPath = true;
 
-                StartCoroutine(Utils.FindEnemyInfoPath(this, seeker, GetPosition(), mousePosition, path =>
+                StartCoroutine(Utils.FindEnemyInfoPath(this, seeker, mousePosition, GetPosition(), path =>
                 {
-                    this.GetComponent<RaycastModifier>().Apply(path);
+                    var rc = this.GetComponent<RaycastModifier>();
+                    if(rc != null) rc.Apply(path);
 
                     lookingForPath = false;
                     PolylinePath polylinePath = new PolylinePath();

@@ -19,7 +19,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
 
         public override string GetShortDescription()
         {
-            return "increases aiming speed of this trap";
+            return "increases aiming speed and accuracy";
         }
 
         public override string GetLongDescription()
@@ -31,7 +31,8 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
         {
             var trap = (ShootingTrap) ch;
 
-            trap.rotationSpeed += (trap.rotationSpeed / 2);
+            trap.rotationSpeed *= 2;
+            trap.chanceProjectileCollideWithDeadBodyMul = 0.5f;
         }
 
         public override ItemCost[] GetResourceCost()

@@ -119,7 +119,20 @@ namespace Assets._ProjectGama.Scripts.Mono
                     UpdateDaylight();
                     this.lastMinute = minutes;
 
-                    Gamesystem.Instance.currentLevelSettings.OnTimeTick((int) ((totalGameSeconds - startAtSeconds) / secondsPerSecond));
+                    var secondsSinceStart = (int) ((totalGameSeconds - startAtSeconds) / secondsPerSecond);
+
+                    Gamesystem.Instance.currentLevelSettings.OnTimeTick(secondsSinceStart);
+
+                    if (GameobjectHolder.Instance.genericObjects.ContainsKey(typeof(ZombieHole)))
+                    {
+                        foreach (var zombieHole in GameobjectHolder.Instance.genericObjects[typeof(ZombieHole)])
+                        {
+                            if (zombieHole is ZombieHole hole)
+                            {
+                                hole.OnTimeTick(secondsSinceStart);
+                            }
+                        }
+                    }
                 }
             }
         }

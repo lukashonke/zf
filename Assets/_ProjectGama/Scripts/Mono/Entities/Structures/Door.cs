@@ -36,6 +36,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         private bool isMoving = false;
         private Vector3 basePosition;
 
+        private Collider2D doorAreaCollider;
+
         private int friendlyInside = 0;
         private int enemiesInside = 0;
 
@@ -52,6 +54,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             base.Awake();
 
+            basePosition = transform.parent.localPosition;
+            doorAreaCollider = transform.parent.gameObject.GetComponent<Collider2D>();
+
             //UpdatePathfinding();
         }
 
@@ -60,13 +65,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             base.Start();
 
             openDirection = GetForwardVector(-90);
-            this.basePosition = transform.parent.localPosition;
 
             UpdatePathfinding();
         }
 
         public override Vector3 GetPosition()
         {
+            if (this.transform.parent == null) return this.transform.position;
             return this.transform.parent.position;
         }
 
@@ -229,6 +234,47 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
         }
 
+        GraphUpdateObject update;
+        public override void DrawShapes(Camera camera)
+        {
+            base.DrawShapes(camera);
+
+            if (drawingDebugInfo)
+            {
+                if (update != null)
+                {
+                    if (update.changedNodes != null)
+                    {
+                        foreach (var node in update.changedNodes)
+                        {
+
+                        }
+                    }
+
+                    return;
+                }
+
+                update = new GraphUpdateObject(GetPathfindingBounds());
+
+                update.trackChangedNodes = true;
+
+                if (opened)
+                {
+                    update.modifyTag = true;
+                    update.setTag = 0;
+                }
+                else
+                {
+                    update.modifyTag = true;
+                    update.setTag = 1;
+                }
+
+                AstarPath.active.UpdateGraphs(update, Single.MinValue);
+
+                AstarPath.active.FlushGraphUpdates();
+            }
+        }
+
         private void UpdatePathfinding()
         {
             var update = new GraphUpdateObject(GetPathfindingBounds());
@@ -260,10 +306,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         public override Bounds GetPathfindingBounds()
         {
-            var xpos = this.basePosition;
+            return doorAreaCollider.bounds;
+            /*var xpos = this.basePosition;
             var bounds = new Bounds(xpos, new Vector3(this.transform.localScale.x, this.transform.localScale.y));
 
-            return bounds;
+            return bounds;*/
         }
 
         public void Open()

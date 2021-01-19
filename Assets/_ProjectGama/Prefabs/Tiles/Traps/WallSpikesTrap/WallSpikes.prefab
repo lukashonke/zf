@@ -244,7 +244,7 @@ MonoBehaviour:
   bleedDuration: 10
   bleedInterval: 1
   bleedDamage: 10
-  baseChanceToHoldEnemy: 5
+  baseChanceToHoldEnemy: 0
   holdingEnemies: 0
   maxHoldingEnemies: 5
   holdChanceDecreasePerEnemy: 16
@@ -286,7 +286,7 @@ GameObject:
   - component: {fileID: 6218404110916826205}
   - component: {fileID: 8033284692729033154}
   - component: {fileID: 805450229655097103}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Shadow
   m_TagString: Untagged
   m_Icon: {fileID: 0}

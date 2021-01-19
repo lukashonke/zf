@@ -107,6 +107,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         /// </summary>
         public int piercedCount = 0;
 
+        public float chanceProjectileCollideWithDeadBodyMul = 1;
+
         /// <summary>
         /// upon contact, this projectile is destroy
         /// (eg. bullet is destroyed immediatelly, arrow stays there for some time)
@@ -127,7 +129,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 
         private bool despawned = false;
 
-
         private bool originalIsMiss;
         private int originalEntitiesDealtDamageTo;
         private int originalCritRate;
@@ -142,6 +143,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         private int originalPiercedCount;
         private bool originalDestroyOnContact;
         private float originalForceApply;
+        private float originalChanceProjectileCollideWithDeadBodyMul;
 
         public override void Start()
         {
@@ -169,6 +171,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             this.originalPiercedCount = piercedCount;
             this.originalDestroyOnContact = destroyOnContact;
             this.originalForceApply = forceApply;
+            this.originalChanceProjectileCollideWithDeadBodyMul = chanceProjectileCollideWithDeadBodyMul;
         }
 
         private void RestorePrefabParameters()
@@ -187,6 +190,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             this.piercedCount = originalPiercedCount;
             this.destroyOnContact = originalDestroyOnContact;
             this.forceApply = originalForceApply;
+            this.chanceProjectileCollideWithDeadBodyMul = originalChanceProjectileCollideWithDeadBodyMul;
 
             this.owner = null;
             this.originalTarget = null;
@@ -252,10 +256,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 
         public override void DeleteMe()
         {
+            this.transform.parent = null;
+            RemovePhysics();
+
             if (!despawned)
             {
-                RemovePhysics();
-                this.transform.parent = null;
+                
                 PoolManager.Pools[Pools.Projectiles].Despawn(this.transform);
             }
         }
@@ -367,14 +373,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 
                 if (!hitEntity.isAlive)
                 {
-                    if (!Utils.ChanceCheck(hitEntity.GetProjectileCollideWithDeadAndCancelBodyChance()))
+                    if (!Utils.ChanceCheck((int) (hitEntity.GetProjectileCollideWithDeadAndCancelBodyChance() * chanceProjectileCollideWithDeadBodyMul)))
                     {
                         if(ignores == null) ignores = new List<Entity>();
                         ignores.Add(hitEntity);
                         return;
                     }
 
-                    if (Utils.ChanceCheck(hitEntity.GetProjectileColliderWithDeadBodyAndAlterDamageChance()))
+                    if (Utils.ChanceCheck((int) (hitEntity.GetProjectileColliderWithDeadBodyAndAlterDamageChance() * chanceProjectileCollideWithDeadBodyMul)))
                     {
                         damage = (int)Math.Round(damage * hitEntity.GetProjectileCollideWithDeadBodyAlterMul());
                     }

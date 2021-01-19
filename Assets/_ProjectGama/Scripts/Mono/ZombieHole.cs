@@ -5,7 +5,11 @@ using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Util;
+using Newtonsoft.Json;
+using Sirenix.OdinInspector;
+using Sirenix.Utilities;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -30,6 +34,19 @@ namespace Assets._ProjectGama.Scripts.Mono
         public override void Start()
         {
             base.Start();
+
+            var settings = GetComponentsInChildren<SpawnerSettings>();
+            if (settings != null)
+            {
+                spawnerAttackWavesToSpawn = new List<AttackWave>();
+
+                foreach (SpawnerSettings setting in settings)
+                {
+                    spawnerAttackWavesToSpawn.AddRange(setting.attackWaves);
+                }
+
+                spawnerAttackWavesToSpawn = spawnerAttackWavesToSpawn.OrderBy(t => t.timeSecondsSinceStart).ToList();
+            }
 
             if (CanRegisterObject())
             {
@@ -83,6 +100,42 @@ namespace Assets._ProjectGama.Scripts.Mono
                         zombie.randomPathAim = this.randomPathAim[Random.Range(0, this.randomPathAim.Length)].transform.position;
                     }
                 }
+            }
+        }
+
+        private List<AttackWave> spawnerAttackWavesToSpawn;
+        public void OnTimeTick(int secondsSinceStart)
+        {
+            if(spawnerAttackWavesToSpawn == null) return;
+            
+            foreach (var attackWave in spawnerAttackWavesToSpawn)
+            {
+                if (attackWave.timeSecondsSinceStart <= secondsSinceStart)
+                {
+                    attackWave.Spawn();
+
+                    if (attackWave.waveType == WaveType.Once)
+                    {
+                        spawnerAttackWavesToSpawn.Remove(attackWave);
+                    }
+                    else if (attackWave.waveType == WaveType.Repeated)
+                    {
+                        attackWave.repeatedCount++;
+
+                        if (attackWave.repeatCount <= attackWave.repeatedCount)
+                        {
+                            spawnerAttackWavesToSpawn.Remove(attackWave);
+                        }
+                        else
+                        {
+                            attackWave.timeSecondsSinceStart += Random.Range(attackWave.repeatIntervalSecondsMin, attackWave.repeatIntervalSecondsMax);
+                        }
+                        // TODO schedule
+                    }
+                    break;
+                }
+
+                break;
             }
         }
 

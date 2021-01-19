@@ -136,6 +136,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("AI")] [ReadOnly] [Tooltip("TODO")]
         public float stunnedUntil;
 
+        public bool isStunned;
+
         public float sedatedUntil = 0;
 
         [JsonProperty][FoldoutGroup("Movement")][HorizontalGroup("Movement/Speeds")][Tooltip("How fast is entity moving. Default val is 1.")] 
@@ -205,6 +207,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [JsonProperty][FoldoutGroup("Movement")][Tooltip("If true, this entity is rooted and cannot move or rotate.")]
         public bool isRooted = false;
+
+        private float isRootedUntil = 0;
+
         [FoldoutGroup("Movement")][StoreEntityReferenceUsing(nameof(rootedById))][Tooltip("Entity that has rooted this entity.")]
         public Entity rootedBy = null;
         [JsonProperty][HideInInspector] 
@@ -228,9 +233,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Combat")]
         [Tooltip("0 = no negation, 0.1 = 10% of opponents 'physicalDamageResistance' is negated.")]
         public float physicalDamageResistanceNegation = 0f;
-
-        [JsonProperty][FoldoutGroup("Combat")][Tooltip("Trap this character is attached to.")]
-        public Entity attachedToTrap;
 
         [FoldoutGroup("Combat")][ReadOnly][Tooltip("Time when next collision damage can occur.")]
         public float nextCollisionDamageTime;
@@ -1004,6 +1006,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             if (isAlive)
             {
+                this.isStunned = true;
                 this.stunnedUntil = Time.time + stunDuration;
                 this.Message("I'a stunned!");
 
@@ -1332,7 +1335,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             if (stunnedUntil > Time.time)
             {
-                return 0.1f;
+                return 0.25f;
             }
 
             return 1f;
@@ -1806,22 +1809,29 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// </summary>
         /// <param name="rooted">rooted or not rooted</param>
         /// <param name="affector">who rooted this entity</param>
-        public override void SetRooted(bool rooted, Entity affector)
+        public override void SetRooted(bool rooted, Entity affector, float until)
         {
             isRooted = rooted;
 
             if (rooted)
             {
+                isRootedUntil = until;
+
                 if (this.rb != null)
                 {
                     this.rb.velocity = Vector2.zero;
                 }
 
                 DisableMovement();
-                attachedToTrap = affector;
+                rootedBy = affector;
             }
             else
             {
+                if (this.rootedBy is WallSpikesTrap wallSpikesTrap)
+                {
+                    wallSpikesTrap.RemoveSpikedEnemy(this);
+                }
+
                 EnableMovement();
             }
         }
@@ -1972,6 +1982,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 nextModifierCheck = Time.time + 1f;
                 ModifierCheck();
+            }
+
+            if (isRooted && isRootedUntil < Time.time)
+            {
+                SetRooted(false, null, 0);
+            }
+
+            if (isStunned && stunnedUntil < Time.time)
+            {
+                isStunned = false;
+                RecalculateMovementSpeed();
             }
         }
 

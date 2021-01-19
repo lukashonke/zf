@@ -1002,15 +1002,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return true;
         }
 
-        public bool ForceReloadTrap(Trap trap)
+        public bool ForceReloadTrap(Trap trap, bool makeOnlyTrap, bool forceNow=false)
         {
-            bool ctrl = false;
-            if (Input.GetKey(KeyCode.LeftControl))
-            {
-                ctrl = true;
-            }
-
-            Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
+            Func<bool> order = () =>
             {
                 UnpauseActivities();
 
@@ -1022,14 +1016,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                 if (GetActivity(typeof(ReloadTrapActivity)) is ReloadTrapActivity activity)
                 {
-                    return activity.AddOrRemoveTrap(trap, this, !ctrl);
+                    return activity.AddOrRemoveTrap(trap, this, makeOnlyTrap);
                 }
                 else
                 {
                     SetMainWorkActivity(new ReloadTrapActivity(trap));
                     return true;
                 }
-            });
+            };
+
+            if (forceNow)
+            {
+                return order();
+            }
+
+            Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, order);
 
             return true;
         }
@@ -1379,7 +1380,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     if (!trap.assignedWorkers.Any() || trap.assignedWorkers.Contains(this))
                     {
-                        if (ForceReloadTrap(trap))
+                        bool ctrl = Input.GetKey(KeyCode.LeftControl);
+
+                        if (ForceReloadTrap(trap, !ctrl))
                         {
                             Message("I'll reload it");
                             return true;
