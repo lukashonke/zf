@@ -245,7 +245,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             Ai.Modules.Add(new RandomRageMovementWhenDamagedModule(aiUpdateInterval));
 
-            Ai.Modules.Add(new DestroyNearbyTouchingStructures(aiUpdateInterval));
+            //TODO too op - starts destroying some wall randomly
+            //Ai.Modules.Add(new DestroyNearbyTouchingStructures(aiUpdateInterval));
 
             Ai.Modules.Add(new DestroyStructuresOnPath(1f));
         }

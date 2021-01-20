@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -43,7 +44,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public bool hasSilencedSound = false;
 
-        public bool canAutoAimIfWorkerIsNearby = false;
+        public bool canAutoAim = false;
 
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Max rate of fire of this trap (doesn't include reload duration).")]
         public float fireInterval = 1f;
@@ -69,6 +70,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         [JsonProperty] [FoldoutGroup("Trap")] [Tooltip("TODO")]
         public int projectileCriticalRate = 300;
+
+        public float autoshootAngle = 60f;
 
         public int projectileApplyBleedChance;
         public int projectileApplyBleedDamagePerTick;
@@ -121,7 +124,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             //Ai.Modules.Add(new TriggerResetModule(updateInterval));
 
             //TODO cant have more angle than 30 deg cuz arrow gets stuck in surrounding walls
-            Ai.Modules.Add(new TrapTargetAttackClosest(0.2f, maxTriggerDistanceFromTrap, true, () => CanAutoAim(), originalRotation, 60f, CanAutoAttack));
+            Ai.Modules.Add(new TrapTargetAttackClosest(0.2f, maxTriggerDistanceFromTrap, true, () => CanAutoAim(), originalRotation, CanAutoAttack));
         }
 
         protected virtual bool CanAutoAttack(Entity target)
@@ -195,7 +198,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public bool CanAutoAim()
         {
-            return canAutoAimIfWorkerIsNearby && operatedBy != null;
+            return canAutoAim; // && operatedBy != null;
         }
 
         public override bool CanReload()
@@ -403,6 +406,37 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override Entity GetAttackThisEntity()
         {
             return this.parentEntity?.GetEntity() ?? this;
+        }
+
+        protected override YieldInstruction GetHoverSelectorLoopWaiter()
+        {
+            return null;
+        }
+
+        protected override IEnumerator OnHoverSelectedTick()
+        {
+            //if (IsSelectedByPlayer || onEntityInfoOpened)
+            {
+                if (canAutoAim)
+                {
+                    var pos = this.gameObject.transform.position;
+
+                    var headingLeft = pos + GetForwardVector(-45) * maxTriggerDistanceFromTrap;
+
+                    var headingRight = pos + GetForwardVector(45) * maxTriggerDistanceFromTrap;
+
+                    ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(pos, headingLeft, Color.gray), 0.1f, this.gameObject, false, NotificationConstants.VisualiseTrapAim.ToString());
+                    ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(pos, headingRight, Color.gray), 0.1f, this.gameObject, false, NotificationConstants.VisualiseTrapAim2.ToString());
+                }
+            }
+
+            return null;
+        }
+
+        protected override void OnHoverSelectedStop()
+        {
+            ShapesDrawer.Remove(NotificationConstants.VisualiseTrapAim.ToString(), false);
+            ShapesDrawer.Remove(NotificationConstants.VisualiseTrapAim2.ToString(), false);
         }
     }
 }

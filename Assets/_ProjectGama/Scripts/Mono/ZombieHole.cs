@@ -132,10 +132,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         }
                         // TODO schedule
                     }
-                    break;
                 }
-
-                break;
             }
         }
 

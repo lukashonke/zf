@@ -549,7 +549,7 @@ MonoBehaviour:
   meleeAttackSchedulesEnd: 0
   trapTrigger: {fileID: 0}
   triggerTiles: []
-  reloadTrapSpeed: 2
+  reloadTrapSpeed: 3
   assignedWorkers: []
   triggeredBy: []
   maxTriggerDistanceFromTrap: 10
@@ -564,14 +564,15 @@ MonoBehaviour:
   shotSound: PistolShot
   shotSoundSilenced: SilencedPistolShot
   hasSilencedSound: 0
-  canAutoAimIfWorkerIsNearby: 0
+  canAutoAim: 0
   fireInterval: 1
-  fireSpreadDegrees: 1
+  fireSpreadDegrees: 5
   maxAmmo: 1
   ammo: 0
   projectilesShot: 1
   projectileDamage: 60
   projectileCriticalRate: 300
+  autoshootAngle: 45
   projectileApplyBleedChance: 0
   projectileApplyBleedDamagePerTick: 0
   projectileBleedIntervalSec: 0

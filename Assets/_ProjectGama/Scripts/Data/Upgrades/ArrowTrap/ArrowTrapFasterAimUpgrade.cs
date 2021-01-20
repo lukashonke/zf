@@ -19,7 +19,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
 
         public override string GetShortDescription()
         {
-            return "increases aiming speed and accuracy";
+            return "increases aiming speed, angle and accuracy";
         }
 
         public override string GetLongDescription()
@@ -32,6 +32,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
             var trap = (ShootingTrap) ch;
 
             trap.rotationSpeed *= 2;
+            trap.autoshootAngle = 70;
             trap.chanceProjectileCollideWithDeadBodyMul = 0.5f;
         }
 

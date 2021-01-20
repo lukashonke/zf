@@ -19,7 +19,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap
 
         public override string GetShortDescription()
         {
-            return "worker can aim this trap at enemies";
+            return "trap rotates 45 degrees to aim at enemies";
         }
 
         public override string GetLongDescription()
@@ -31,7 +31,8 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap
         {
             var trap = (ShootingTrap) ch;
 
-            trap.canAutoAimIfWorkerIsNearby = true;
+            trap.canAutoAim = true;
+            trap.maxAngleToAutoFire = 45f;
         }
 
         public override ItemCost[] GetResourceCost()

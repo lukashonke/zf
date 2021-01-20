@@ -37,14 +37,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        public override void StartReloading(float workerReloadTrapSpeedMul)
+        public override void StartReloading(float reloadDuration)
         {
-            base.StartReloading(workerReloadTrapSpeedMul);
+            base.StartReloading(reloadDuration);
 
             if(reloadBar != null)
             {
                 reloadBar.show = true;
-                reloadBar.maxValue = (int) (workerReloadTrapSpeedMul * 1000);
+                reloadBar.maxValue = (int) (reloadDuration * 1000);
                 reloadBar.value = 0;
             }
 

@@ -586,6 +586,7 @@ MonoBehaviour:
   projectilesShot: 1
   projectileDamage: 0
   projectileCriticalRate: 300
+  autoshootAngle: 45
   projectileApplyBleedChance: 0
   projectileApplyBleedDamagePerTick: 0
   projectileBleedIntervalSec: 0

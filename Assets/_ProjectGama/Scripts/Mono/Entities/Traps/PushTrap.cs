@@ -74,9 +74,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             //Ai.Modules.Add(new TriggerResetModule(updateInterval));
         }
 
-        public override void StartReloading(float workerReloadTrapSpeedMul)
+        public override void StartReloading(float reloadDuration)
         {
-            base.StartReloading(workerReloadTrapSpeedMul);
+            base.StartReloading(reloadDuration);
 
             isRetracting = true;
         }

@@ -201,9 +201,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             Ai.Modules = new List<AiModule>();
         }
 
-        public override void StartReloading(float workerReloadTrapSpeedMul)
+        public override void StartReloading(float reloadDuration)
         {
-            base.StartReloading(workerReloadTrapSpeedMul);
+            base.StartReloading(reloadDuration);
             this.isRecracting = true;
         }
 

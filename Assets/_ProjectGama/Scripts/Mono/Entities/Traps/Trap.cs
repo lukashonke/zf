@@ -159,8 +159,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         /// <summary>
         /// start reloading of this trap
         /// </summary>
-        /// <param name="workerReloadTrapSpeedMul">trap reload duration will be multiplied by this value</param>
-        public virtual void StartReloading(float workerReloadTrapSpeedMul)
+        /// <param name="reloadDuration">trap reload duration will be multiplied by this value</param>
+        public virtual void StartReloading(float reloadDuration)
         {
             isReloading = true;
         }
