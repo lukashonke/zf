@@ -98,6 +98,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     Invoke("InitDefaultTrapTiles", .5f);
                 }
             }
+
+            RunDelayedStart();
         }
 
         /// <summary>
@@ -291,20 +293,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return false;
         }
 
-        public override void FixedUpdate()
+        protected override void DelayedStart()
         {
-            base.FixedUpdate();
-        }
-
-        // Update is called once per frame
-        public override void Update()
-        {
-            base.Update();
-
-            if (!parentInitialized) // TODO !! do not call this in Update
-            {
-                InitializeParentEntity();
-            }
+            InitializeParentEntity();
         }
 
         private void InitializeParentEntity()

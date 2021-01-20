@@ -8,6 +8,7 @@ using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 {
@@ -54,6 +55,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         private float nextHoldEnemy;
         private float nextDealDamage;
+
+        public override void Start()
+        {
+            base.Start();
+
+            RunDelayedStart();
+        }
+
+        protected override void DelayedStart()
+        {
+            InitializeParentEntity();
+        }
 
         public override void OnTriggerEnter2D(Collider2D collider)
         {
@@ -146,6 +159,55 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             Debug.Log("effectivity: " + effectivity);
 
             return (int) (damage * effectivity);
+        }
+
+        protected bool parentInitialized = false;
+
+        private void InitializeParentEntity()
+        {
+            if (this.parentEntity == null)
+            {
+                var heading = -Utils.GetHeading(transform.parent);
+                var headingInt = TilemapUtils.Cast(heading);
+
+                GridInformation gridInformation = Gamesystem.Instance.GridInformation;
+                var tilemap = Gamesystem.Instance.StructuresTilemap;
+                var posInt = GetTilePosition(tilemap) + headingInt;
+
+                TilemapUtils.DebugTile(posInt, Color.blue);
+
+                Debug.DrawLine(GetPosition(), tilemap.LocalToWorld(posInt), Color.red, 10f);
+
+                var objectAtTile = TilemapUtils.GetStructureGameobjectAtTile(gridInformation, posInt);
+                if (objectAtTile != null)
+                {
+                    this.parentEntity = objectAtTile;
+
+                    var objectAtTileStructure = objectAtTile.GetStructure();
+                    if (objectAtTileStructure != null)
+                    {
+                        objectAtTileStructure.AddChildObject(this);
+                    }
+                }
+
+                /*GridInformation gridInformation = Gamesystem.Instance.GridInformation;
+                var tilemap = Gamesystem.Instance.StructuresTilemap;
+                var posInt = GetTilePosition(tilemap);
+
+                var objectAtTile = TilemapUtils.GetStructureGameobjectAtTile(gridInformation, posInt);
+                if (objectAtTile != null)
+                {
+                    this.parentEntity = objectAtTile;
+
+                    var objectAtTileStructure = objectAtTile.GetStructure();
+                    if (objectAtTileStructure != null)
+                    {
+                        objectAtTileStructure.AddChildObject(this);
+                    }
+                }*/
+            }
+
+            parentInitialized = true;
         }
 
         public override string GetVelocityDamageSound()

@@ -1623,6 +1623,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             }
         }
 
+        protected void RunDelayedStart()
+        {
+            StartCoroutine(DelayedStartCoroutine());
+        }
+
+        protected IEnumerator DelayedStartCoroutine()
+        {
+            yield return null;
+            DelayedStart();
+        }
+
+        protected virtual void DelayedStart()
+        {
+            
+        }
+
         /// <summary>
         /// starts a coroutine that effeciently refreshes informations shown due to entity being mouse hovered by player
         /// </summary>
