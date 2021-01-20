@@ -311,6 +311,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             {
                 character.SetMovementBlockedUntil(Time.time + .5f);
 
+                character.TemporarilyChangeRigidBodyType(true);
+
                 if (stunDuration > 0)
                 {
                     character.ReceiveStun(stunDuration, this);

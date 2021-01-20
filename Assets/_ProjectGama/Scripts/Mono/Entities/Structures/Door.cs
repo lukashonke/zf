@@ -79,7 +79,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             base.OnTriggerEnter2D(collider);
 
-            var entity = collider.gameObject?.GetEntity();
+            var entity = collider.gameObject?.GetCharacter();
             if (entity != null)
             {
                 if (IsFriendly(entity))
@@ -90,7 +90,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 {
                     enemiesInside++;
                 }
-                
 
                 if (friendlyInside > 0 && enemiesInside == 0)
                 {

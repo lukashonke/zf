@@ -394,7 +394,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             AggressionPoints.Clear();
             AggressionPoints.AddRange(AggressionPointsSave.Select(kp => new KeyValuePair<Entity, int>(Gamesystem.Instance.GetEntityById(kp.Key), kp.Value)).ToList());
-
+            
             if (!isAlive)
             {
                 RegisterDeadBodyForBlockedPath();

@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Data;
+using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
@@ -120,7 +121,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     {
                         var hitInfo = colliders.First();
                         //We check if we clicked on an object with a Selectable component
-                        Entity entity = hitInfo.GetComponentInParent<Entity>();
+                        Entity entity = hitInfo.GetEntity();
                         if (entity != null)
                         {
                             if (doubleClick)

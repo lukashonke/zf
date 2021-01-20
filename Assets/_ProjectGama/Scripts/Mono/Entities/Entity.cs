@@ -1761,6 +1761,42 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         }
 
+        public void TemporarilyChangeRigidBodyType(bool continous)
+        {
+            if (rb != null)
+            {
+                if (continous && rb.collisionDetectionMode == CollisionDetectionMode2D.Continuous)
+                {
+                    return;
+                }
+
+                if (!continous && rb.collisionDetectionMode == CollisionDetectionMode2D.Discrete)
+                {
+                    return;
+                }
+
+                if (temporarilyChangingRigidBodyType) return;
+
+                temporarilyChangingRigidBodyType = true;
+
+                rb.collisionDetectionMode = continous ? CollisionDetectionMode2D.Continuous : CollisionDetectionMode2D.Discrete;
+
+                StartCoroutine(ScheduleRigidBodyChange(!continous));
+            }
+        }
+
+        private static WaitForSeconds twoSecondWaiter = new WaitForSeconds(2f);
+        private bool temporarilyChangingRigidBodyType = false;
+
+        private IEnumerator ScheduleRigidBodyChange(bool continous)
+        {
+            yield return twoSecondWaiter;
+
+            rb.collisionDetectionMode = continous ? CollisionDetectionMode2D.Continuous : CollisionDetectionMode2D.Discrete;
+
+            temporarilyChangingRigidBodyType = false;
+        }
+
         /// <summary>
         /// called when this entity is despawned and moved back to PoolManager
         /// </summary>
