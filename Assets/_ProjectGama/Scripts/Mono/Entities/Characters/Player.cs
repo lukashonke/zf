@@ -10,7 +10,6 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using Sirenix.OdinInspector;
-using UnityEditorInternal;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters

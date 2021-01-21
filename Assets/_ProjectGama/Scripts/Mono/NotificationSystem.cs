@@ -6,7 +6,6 @@ using System.Runtime.Remoting.Contexts;
 using System.Text;
 using System.Threading.Tasks;
 using Assets._ProjectGama.Scripts.Data;
-using Microsoft.Unity.VisualStudio.Editor;
 using Newtonsoft.Json;
 using Sirenix.Utilities;
 using TMPro;
