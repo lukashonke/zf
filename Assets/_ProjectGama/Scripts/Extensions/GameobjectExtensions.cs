@@ -18,6 +18,14 @@ namespace Assets._ProjectGama.Scripts.Extensions
             return obj.GetComponentInChildren<Entity>();
         }
 
+        public static Entity GetEntityIncludeParent(this GameObject obj)
+        {
+            var ret = obj.GetComponentInChildren<Entity>();
+            if (ret == null && obj.transform.parent != null)
+                ret = obj.transform.parent.gameObject.GetComponent<Entity>();
+            return ret;
+        }
+
         public static Room GetRoom(this GameObject obj)
         {
             return obj.GetComponentInChildren<Room>();
@@ -62,6 +70,14 @@ namespace Assets._ProjectGama.Scripts.Extensions
         public static Character GetCharacter(this GameObject obj)
         {
             return obj.GetComponentInChildren<Character>();
+        }
+
+        public static Character GetCharacterIncludeParent(this GameObject obj)
+        {
+            var ret = obj.GetComponentInChildren<Character>();
+            if (ret == null && obj.transform.parent != null)
+                ret = obj.transform.parent.gameObject.GetComponent<Character>();
+            return ret;
         }
 
         /// <summary>

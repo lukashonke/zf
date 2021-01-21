@@ -1,4 +1,5 @@
-﻿using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+﻿using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 
 namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 {
@@ -25,7 +26,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
         public override void OnUpdate(Character character)
         {
-            if (character.attackTarget != null)
+            if (character.attackTarget != null || (character is Zombie zombie && (zombie.isRandomRageMoving || zombie.HasPathOfType(MovementPathType.ScriptedAiPath))))
             {
                 character.SetFollowingNoise(false);
             }

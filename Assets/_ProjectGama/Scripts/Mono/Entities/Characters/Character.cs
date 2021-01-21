@@ -1229,7 +1229,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (velocity > 2)
             {
-                if (nextCollisionDamageTime < Time.time)
+                if (nextCollisionDamageTime < Time.time || !collidedWith.CollisionDamageHasReuse())
                 {
                     nextCollisionDamageTime = Time.time + collisionDamageInterval;
 
@@ -1238,6 +1238,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     var damage = collidedWith.GetCollisionDamage(velocity);
 
                     Debug.Log("collision damage " + damage + ", angle " + angle);
+
+                    Message("Collision damage!" + damage + " " + collidedWith.name);
 
                     if (damage > 0 && Math.Abs(angle) > 95)
                     {
@@ -1259,6 +1261,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             base.OnCollisionEnter2D(collision);
 
             var collidedWith = collision.collider.gameObject.GetEntity();
+
+            if (collidedWith == null && collision.collider.gameObject.transform.parent != null)
+            {
+                collidedWith = collision.collider.gameObject.transform.parent.gameObject.GetEntity();
+            }
+
             if (collidedWith is Structure)
             {
                 var velocity = collision.relativeVelocity.magnitude;
@@ -1708,6 +1716,34 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             //Gamesystem.Instance.RegisterDeadBody(gridNode, node.position, prevCount, gridNode.deadBodyCount, true);
             Gamesystem.Instance.RecalculateBlockedPathAtPosition(GetPosition(), this, true);
+
+            StartCoroutine(RecalculatePathBlock());
+        }
+
+        private Vector3Int? previousTilePosition;
+
+        private IEnumerator RecalculatePathBlock()
+        {
+            var waiter = new WaitForSeconds(1f);
+            while (!isAlive && linkedPathBlockId > 0)
+            {
+                if (!previousTilePosition.HasValue)
+                {
+                    previousTilePosition = Gamesystem.Instance.StructuresTilemap.WorldToCell(GetPosition());
+                    yield return waiter;
+                }
+
+                var cellPosition = Gamesystem.Instance.StructuresTilemap.WorldToCell(GetPosition());
+
+                if (cellPosition != previousTilePosition.Value && linkedPathBlockId > 0)
+                {
+                    previousTilePosition = cellPosition;
+                    Gamesystem.Instance.RecalculateBlockedPathAtPosition(GetPosition(), this, false);
+                    Gamesystem.Instance.RecalculateBlockedPathAtPosition(GetPosition(), this, true);
+                }
+
+                yield return waiter;
+            }
         }
 
         /// <summary>

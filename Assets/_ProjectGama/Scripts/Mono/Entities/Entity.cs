@@ -1492,6 +1492,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             return (int) (velocity * Constants.collisionDamageMultiplier);
         }
 
+        public virtual bool CollisionDamageHasReuse()
+        {
+            return true;
+        }
+
         public virtual string GetVelocityDamageSound()
         {
             return null;

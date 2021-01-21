@@ -21,7 +21,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
 
             Physics2D.IgnoreCollision(GetComponent<Collider2D>(), toNotify.triggerCollider);
-            Physics2D.IgnoreCollision(GetComponent<Collider2D>(), toNotify.physicsCollider);
+
+            if(toNotify.physicsCollider != toNotify.triggerCollider)
+                Physics2D.IgnoreCollision(GetComponent<Collider2D>(), toNotify.physicsCollider);
         }
 
         void OnCollisionEnter2D(Collision2D collision)

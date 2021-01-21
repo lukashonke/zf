@@ -68,6 +68,58 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             InitializeParentEntity();
         }
 
+        public override void OnNotifiedCollisionEnter2D(NotifyParentAboutCollisions notifier, Collision2D collision)
+        {
+            base.OnCollisionEnter2D(collision);
+
+            var entity = collision.collider.gameObject.GetCharacterIncludeParent();
+            if (entity != null)
+            {
+                if (holdingEnemies >= maxHoldingEnemies)
+                {
+                    // too many enemies spiked on the trap. The trap is no more doing anything.
+                    return;
+                }
+
+                var angle = Utils.GetCollisionAngle(collision);
+
+                if (angle < 95)
+                {
+                    //TODO stop?
+                }
+
+                var collisionVelocity = (int) collision.relativeVelocity.magnitude;
+                bool isHighVelocity = collisionVelocity >= minVelocityToBeSpiked;
+
+                int spikeRootChance;
+                if (!isHighVelocity)
+                {
+                    spikeRootChance = baseChanceToHoldEnemy - (holdingEnemies * holdChanceDecreasePerEnemy);
+
+                    if (!CanSpikeAtLowVelocity(entity)) spikeRootChance = 0;
+                }
+                else
+                {
+                    spikeRootChance = baseChanceToHoldEnemy + (holdChanceIncreasePerVelocityPoint * Math.Min(holdChanceMaxVelocityToBoostChance, collisionVelocity)) - (holdingEnemies * holdChanceDecreasePerEnemyFastVelocity);
+                }
+
+                Debug.Log("X velocity on impact " + entity.rb.velocity + ", chance " + spikeRootChance);
+
+                spikeRootChance = Mathf.Clamp(spikeRootChance, 0, 100);
+
+                if (nextHoldEnemy < Time.time && Utils.ChanceCheck(spikeRootChance))
+                {
+                    nextHoldEnemy = Time.time + holdEnemyInterval;
+                    holdingEnemies++;
+                    entity.SetRooted(true, this, Time.time + holdDurationSeconds);
+                    entity.SetBleeding(true, bleedDuration, bleedDamage, bleedInterval);
+                    entity.Message("Spiked!");
+
+                    PlaySound(spikedSound);
+                }
+            }
+        }
+
         public override void OnTriggerEnter2D(Collider2D collider)
         {
             base.OnTriggerEnter2D(collider);
@@ -113,7 +165,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                 spikeRootChance = Mathf.Clamp(spikeRootChance, 0, 100);
 
-                if (nextHoldEnemy < Time.time && Utils.ChanceCheck(spikeRootChance))
+                /*if (nextHoldEnemy < Time.time && Utils.ChanceCheck(spikeRootChance))
                 {
                     nextHoldEnemy = Time.time + holdEnemyInterval;
                     holdingEnemies++;
@@ -122,7 +174,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     entity.Message("Spiked!");
 
                     PlaySound(spikedSound);
-                }
+                }*/
             }
         }
     
@@ -145,6 +197,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override string GetEntityUiTitle()
         {
             return $"Wall Spikes";
+        }
+
+        public override bool CollisionDamageHasReuse()
+        {
+            return false;
         }
 
         public override int GetCollisionDamage(float velocity)
@@ -175,8 +232,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 var posInt = GetTilePosition(tilemap) + headingInt;
 
                 TilemapUtils.DebugTile(posInt, Color.blue);
-
-                Debug.DrawLine(GetPosition(), tilemap.LocalToWorld(posInt), Color.red, 10f);
 
                 var objectAtTile = TilemapUtils.GetStructureGameobjectAtTile(gridInformation, posInt);
                 if (objectAtTile != null)
