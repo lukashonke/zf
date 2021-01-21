@@ -264,7 +264,7 @@ namespace Pathfinding {
         public float GetTotalCost()
         {
             if (vectorPath == null) return 0;
-            float tot = 0;
+            float tot = GetTotalLength() * Int3.Precision;
             for (int i = 0; i < path.Count - 1; i++) tot += GetTraversalCost(path[i]);
 			return tot;
         }
