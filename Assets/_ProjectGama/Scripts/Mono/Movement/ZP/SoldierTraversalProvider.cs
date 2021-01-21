@@ -1,4 +1,5 @@
-﻿using Pathfinding;
+﻿using Assets._ProjectGama.Scripts.Common;
+using Pathfinding;
 
 namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
 {
@@ -49,7 +50,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
 
         private static uint GetDeadBodyPenalty(uint count)
         {
-            return count * GridNode.penaltyPerDeadBody;
+            return count * PathfindingConstants.penaltyPerDeadBody;
 
             // 1x250 (1-1)
             // 1x250 + 2x250 = 750 (2-3)

@@ -261,6 +261,14 @@ namespace Pathfinding {
 			return tot;
 		}
 
+        public float GetTotalCost()
+        {
+            if (vectorPath == null) return 0;
+            float tot = 0;
+            for (int i = 0; i < path.Count - 1; i++) tot += GetTraversalCost(path[i]);
+			return tot;
+        }
+
 		/// <summary>
 		/// Waits until this path has been calculated and returned.
 		/// Allows for very easy scripting.

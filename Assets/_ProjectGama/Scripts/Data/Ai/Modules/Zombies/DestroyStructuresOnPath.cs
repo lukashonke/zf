@@ -76,6 +76,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
             {
                 Entity attackTarget = null;
 
+                structures.RemoveAll(s => s == null || !s.isAlive);
+
                 foreach (Structure structure in structures.OrderBy(s => Utils.Dist2(s.GetPosition(), zombiePos)))
                 {
                     var nearest = (GridNode) AstarPath.active.GetNearest(structure.GetPosition()).node;

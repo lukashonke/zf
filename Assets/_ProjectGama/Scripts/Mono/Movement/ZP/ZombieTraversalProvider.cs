@@ -15,10 +15,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
             return node.Walkable && (path.enabledTags >> (int)node.Tag & 0x1) != 0;
         }
 
+        public static long idToBreak = -1;
+
         public uint GetTraversalCost (Path path, GraphNode node)
         {
             if (path.claimedObject > 0)
             {
+                if (idToBreak == path.claimedObject)
+                {
+
+                }
+
                 var claimed = ((GridNode) node).HasClaimed(path.claimedObject);
                 if (claimed)
                 {
@@ -57,7 +64,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
 
         private static uint GetDeadBodyPenalty(uint count)
         {
-            return count * GridNode.penaltyPerDeadBody;
+            return 0;
+            return count * PathfindingConstants.penaltyPerDeadBody;
 
             // 1x250 (1-1)
             // 1x250 + 2x250 = 750 (2-3)

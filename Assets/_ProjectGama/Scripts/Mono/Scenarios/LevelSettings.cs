@@ -24,6 +24,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [JsonProperty] [TabGroup("Start stuff")] [Title("Predefined rooms when this mission starts.")]
         public List<PrebuiltRoom> rooms = new List<PrebuiltRoom>();
 
+        [JsonProperty] [TabGroup("Start stuff")] [Title("Predefined upgrades")]
+        public List<PrebuiltUpgrades> prebuiltTrapUpgrades = new List<PrebuiltUpgrades>();
+
         [JsonProperty] [TabGroup("Start stuff")] [Title("Predefined orders to spawned workers.")]
         public List<InitialWorkerOrder> workerOrders = new List<InitialWorkerOrder>();
 
@@ -331,6 +334,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                                 worker.ForceReloadTrap(trap, false, true);
                             }
                         }
+                    }
+                }
+            }
+
+            foreach (PrebuiltUpgrades prebuiltTrapUpgrade in prebuiltTrapUpgrades)
+            {
+                var allUpgrades = prebuiltTrapUpgrade.trap.GetAvailableUpgrades();
+
+                foreach (string s in prebuiltTrapUpgrade.upgrades)
+                {
+                    var buyUpgrade = allUpgrades.FirstOrDefault(u => u.GetName() == s);
+
+                    if (buyUpgrade != null)
+                    {
+                        prebuiltTrapUpgrade.trap.BuyAndApplyUpgrade(buyUpgrade, payCost: false);
                     }
                 }
             }

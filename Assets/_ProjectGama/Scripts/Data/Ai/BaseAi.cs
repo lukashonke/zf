@@ -41,6 +41,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
         /// </summary>
         public int aggressionReduceAmmountWhenNoMovementPathPossible;
 
+        protected bool isAiStopped = false;
+
         protected bool moduleCoroutinesStarted = false;
 
         public BaseAi(Character owner, float aggressionReduceInterval, int aggressionReduceAmmount = 1, int aggressionReduceAmmountWhenNoMovementPathPossible = 2)
@@ -69,14 +71,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
             {
                 module.OnStart(owner);
             }
+
+            owner.StartCoroutine(StartCoroutinesCoroutine());
         }
 
-
-        /// <summary>
-        /// called from player's Update()
-        /// </summary>
-        public void OnUpdate()
+        private IEnumerator StartCoroutinesCoroutine()
         {
+            yield return null; // wait one frame
+
             if (!moduleCoroutinesStarted) //TODO start coroutines in a better place, not here
             {
                 moduleCoroutinesStarted = true;
@@ -95,6 +97,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// called from player's Update()
+        /// </summary>
+        public void OnUpdate()
+        {
+            
         }
 
         /// <summary>
@@ -174,7 +184,6 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
 
         public virtual void OnDie(Entity killer)
         {
-
         }
 
         public virtual void OnAttackTargetDied(Entity attackTarget)

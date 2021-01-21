@@ -7,6 +7,7 @@ using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat;
+using Assets._ProjectGama.Scripts.Mono.Movement.ZP;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
@@ -199,6 +200,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                 lookingForPath = true;
 
+                ZombieTraversalProvider.idToBreak = GetEntityId();
+
                 StartCoroutine(Utils.FindEnemyInfoPath(this, seeker, mousePosition, GetPosition(), path =>
                 {
                     var rc = this.GetComponent<RaycastModifier>();
@@ -207,7 +210,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     lookingForPath = false;
                     PolylinePath polylinePath = new PolylinePath();
                     polylinePath.AddPoints(path.vectorPath);
+
                     ShapesDrawer.Draw(() => Shapes.Draw.Polyline(polylinePath, Color.gray), 1f, this.gameObject, false, NotificationConstants.VisualiseZombieBaitPath.ToString());
+                    ShapesDrawer.Draw(() => Shapes.Draw.Text(this.gameObject.transform.position + Vector3.up, "L: " + path.GetTotalLength() + " C: " + path.GetTotalCost(), 2f, Draw.Font, Color.white), 1f, this.gameObject, false, NotificationConstants.VisualiseZombiebaitPathLength.ToString());
                 }));
 
                 //Destroy(newPlaceholder);
@@ -237,12 +242,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 var pos = GetPosition();
 
                 ShapesDrawer.Draw(() => Shapes.Draw.RingDashed(pos, Quaternion.Euler(0, 0, Time.time % 360), innerRange, Color.gray),  0.1f, this.gameObject, false, NotificationConstants.VisualiseZombieBait.ToString());
-
                 ShapesDrawer.Draw(() => Shapes.Draw.RingDashed(pos, Quaternion.Euler(0, 0, Time.time % 360), outerRange, Color.gray),  0.1f, this.gameObject, false, NotificationConstants.VisualiseZombieBait.ToString());
-
             }
 
             return null;
+        }
+
+        public override bool IsClaimingPath()
+        {
+            return true;
         }
 
         protected override void OnHoverSelectedStop()

@@ -371,8 +371,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return true;
         }
 
-        
-
         private Collider2D[] buffer = new Collider2D[255];
         public override void BeginMeleeAttack(GameObject target)
         {
@@ -386,7 +384,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     var collider = buffer[i];
                     var entity = collider.GetEntity();
-                    if (entity is Character ch && entity != this)
+                    if (entity is Character ch && entity != this && ch.IsFriendly(this))
                     {
                         ch.ApplyForce(this.GetForwardVector().normalized * -1 * pushBackSurroundingOnAttackForce);
                     }

@@ -118,6 +118,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
                         Utils.FindPathAsync(character, basePosition.Value, playerDestination, path =>
                         {
+                            character.PathFindFinishedCallback(path);
+
                             if (path is ABPath abPath)
                             {
                                 if (path.vectorPath.Count > 1)

@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Common.DamageModifiers;
@@ -496,8 +497,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     forceFindPathNow = false;
 
-                    PathUnclaim();
-
                     if (resetPath) // we want to reset the path
                     {
                         if (zombiePath2 != null)
@@ -513,6 +512,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         whenPathNotAccessible = null;
                         pathToFindType = MovementPathType.Unknown;
                         currentPathType = MovementPathType.Unknown;
+
+                        PathUnclaim();
                     }
                     else if (pathToFind != null) // we have a new path to find
                     {
@@ -892,6 +893,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (rvoController != null)
             {
                 rvoController.enabled = false;
+                Destroy(rvoController);
             }
 
             //triggerCollider.isTrigger = true;
@@ -911,6 +913,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (zombiePath2 != null)
             {
                 zombiePath2.canMove = false;
+                Destroy(zombiePath2);
             }
 
             RegisterDeadBodyForBlockedPath();
@@ -1214,8 +1217,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// <summary>
         /// called when a pathfinding path was finished calculating
         /// </summary>
-        private void PathFindFinishedCallback(Path p)
+        public void PathFindFinishedCallback(Path p)
         {
+            PathUnclaim();
             PathClaim(p);
         }
 
@@ -1551,19 +1555,45 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// </summary>
         public void PathClaim(Path p)
         {
-            foreach (var node in p.path)
+            var position = GetPosition();
+
+            // first is the furthest - need to reverse the for loop
+
+            for (var index = p.path.Count - 1; index >= 0; index--)
             {
-                ((GridNode)node).AddClaimed(this.GetEntityId(), PathfindingConstants.PenaltyPerClaimedNode);
+                var node = p.path[index];
+
+                if (this is ZombieBait)
+                {
+                    Debug.Log(Utils.Dist2(GetPosition(), (Vector3)node.position));
+                }
+
+                if (Utils.Dist2(position, (Vector3) node.position) > PathfindingConstants.maxDistanceToClaimNode2)
+                {
+                    // other nodes are too far to be claimed
+                    return;
+                }
+
+                ((GridNode) node).AddClaimed(this.GetEntityId(), PathfindingConstants.PenaltyPerClaimedNode);
                 claimedPathfindingNodes.Add(node);
             }
+
+            if(this is ZombieBait) Debug.Log("=====");
         }
 
         public void PathUnclaim()
         {
-            foreach (var node in claimedPathfindingNodes)
+            if (this is ZombieBait zb)
             {
-                ((GridNode)node).RemoveClaimed(this.GetEntityId(), PathfindingConstants.PenaltyPerClaimedNode);
+
             }
+
+            for (var index = 0; index < claimedPathfindingNodes.Count; index++)
+            {
+                var node = claimedPathfindingNodes[index];
+                ((GridNode) node).RemoveClaimed(this.GetEntityId(), PathfindingConstants.PenaltyPerClaimedNode);
+            }
+
             claimedPathfindingNodes.Clear();
         }
 
@@ -1580,19 +1610,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// Upgrades are applied by cloning their 'template' instances and calling their Apply method.
         /// Returns false if player has not enought resources to purchase the upgrade.
         /// </summary>
-        public virtual bool BuyAndApplyUpgrade(Upgrade upgrade)
+        public virtual bool BuyAndApplyUpgrade(Upgrade upgrade, bool payCost=true)
         {
-            foreach (ItemCost cost in upgrade.GetResourceCost())
+            if (payCost)
             {
-                if (!Gamesystem.Instance.Status.HasResource(cost.ammount, cost.resource))
+                foreach (ItemCost cost in upgrade.GetResourceCost())
                 {
-                    return false;
-                }                
-            }
+                    if (!Gamesystem.Instance.Status.HasResource(cost.ammount, cost.resource))
+                    {
+                        return false;
+                    }
+                }
 
-            foreach (ItemCost cost in upgrade.GetResourceCost())
-            {
-                Gamesystem.Instance.Status.Pay(cost.ammount, false, cost.resource);
+                foreach (ItemCost cost in upgrade.GetResourceCost())
+                {
+                    Gamesystem.Instance.Status.Pay(cost.ammount, false, cost.resource);
+                }
             }
 
             upgrades.Add(upgrade.GetType(), upgrade.Clone());

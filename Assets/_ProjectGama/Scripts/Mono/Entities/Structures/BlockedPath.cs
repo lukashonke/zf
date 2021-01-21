@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
@@ -21,8 +22,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public class BlockedPath : Structure
     {
-        [JsonProperty][FoldoutGroup("Blocked Path")]
-        public int corpsesCountBeforeUnwalkable = 7;
         [JsonProperty][FoldoutGroup("Blocked Path")]
         public int minCorpsesToShowUp = 2;
 
@@ -106,14 +105,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     }
                 }
 
-                corpsesCount = corpses.Count;
 
                 canBeDeleted = corpsesCount == 0;
             }
             else
             {
+                corpses.Clear();
                 canBeDeleted = true;
             }
+
+            corpsesCount = corpses.Count;
 
             UpdateVisual();
         }
@@ -133,13 +134,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             else
             {
                 sr.enabled = true;
-                if (corpsesCount < corpsesCountBeforeUnwalkable)
+                if (corpsesCount < PathfindingConstants.corpsesCountBeforeUnwalkable)
                 {
-                    sr.color = new Color(1, 1, 1, corpsesCount / (float)corpsesCountBeforeUnwalkable);
+                    sr.color = new Color(1, 1, 1, corpsesCount / (float)PathfindingConstants.corpsesCountBeforeUnwalkable);
                 }
                 else
                 {
-                    sr.color = new Color(1, 0, 0, corpsesCount / (float)corpsesCountBeforeUnwalkable);
+                    sr.color = new Color(1, 0, 0, corpsesCount / (float)PathfindingConstants.corpsesCountBeforeUnwalkable);
                 }
             }
         }
@@ -300,7 +301,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             var update = new GraphUpdateObject(bounds);
 
-            if (corpsesCount >= corpsesCountBeforeUnwalkable && !destroying)
+            if (corpsesCount >= PathfindingConstants.corpsesCountBeforeUnwalkable && !destroying)
             {
                 update.modifyTag = true;
                 update.setTag = 3;
@@ -312,7 +313,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
 
             update.setCorpseCount = true;
-            update.corpseCount = (uint) corpsesCount;
+            update.corpseCount = destroying ? 0 : (uint) corpsesCount;
 
             AstarPath.active.UpdateGraphs(update, Single.MinValue);
         }

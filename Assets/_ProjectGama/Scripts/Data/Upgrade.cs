@@ -8,6 +8,7 @@ namespace Assets._ProjectGama.Scripts.Data
     /// <summary>
     /// represents an Upgrade that can be added to Soldier, Worker, Trap,...
     /// </summary>
+    [Serializable]
     public abstract class Upgrade
     {
         protected List<Type[]> conditionUpgrades = null;
