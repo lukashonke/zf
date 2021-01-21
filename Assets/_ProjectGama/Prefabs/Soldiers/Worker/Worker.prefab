@@ -562,7 +562,7 @@ MonoBehaviour:
       m_Bits: 4294967295
     useGraphRaycasting: 0
   traversableTags: -101
-  tagPenalties: 00000000000000000000000040420f00a0860100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  tagPenalties: 000000000000000000000000204e0000a00f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1
 --- !u!95 &5436768287058948170
@@ -774,6 +774,26 @@ MonoBehaviour:
     - Name: upgrades
       Entry: 6
       Data: 
+    - Name: damageModifiers
+      Entry: 7
+      Data: 5|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Common.DamageModifiers.DamageModifier,
+        Assembly-CSharp]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 6|System.Collections.Generic.ObjectEqualityComparer`1[[System.Type, mscorlib]],
+        mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: stressBar
       Entry: 6
       Data: 
@@ -782,7 +802,7 @@ MonoBehaviour:
       Data: 
     - Name: activities
       Entry: 7
-      Data: 5|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Ai.Activities.Activity,
+      Data: 7|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Ai.Activities.Activity,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
@@ -798,7 +818,7 @@ MonoBehaviour:
       Data: 
     - Name: orchestratorData
       Entry: 7
-      Data: 6|Assets._ProjectGama.Scripts.Data.Ai.Orchestrator.OrchestratorData,
+      Data: 8|Assets._ProjectGama.Scripts.Data.Ai.Orchestrator.OrchestratorData,
         Assembly-CSharp
     - Name: nextOrchestrationTime
       Entry: 4
@@ -823,7 +843,7 @@ MonoBehaviour:
       Data: 
     - Name: carryingInfo
       Entry: 7
-      Data: 7|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.Worker+CarryingInfo,
+      Data: 9|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.Worker+CarryingInfo,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
@@ -893,6 +913,8 @@ MonoBehaviour:
   isRandomRageMoving: 0
   enemiesSeenCount: 0
   aiMovementBlockedUntil: 0
+  stunnedUntil: 0
+  isStunned: 0
   sedatedUntil: 0
   moveSpeed: 1.1
   minSeekPathPeriod: 0.5
@@ -928,7 +950,6 @@ MonoBehaviour:
   bleedUntil: 0
   physicalDamageResistance: 0
   physicalDamageResistanceNegation: 0
-  attachedToTrap: {fileID: 0}
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1
   enableAnimator: 1
