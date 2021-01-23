@@ -757,6 +757,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             StringBuilder sb = new StringBuilder();
 
             sb.AppendLine($"HP: {hp} / {maxHp}");
+            if (armor > 0) sb.AppendLine($"Armor: {armor} / {maxArmor}");
             sb.AppendLine($"Kill reward: ${sellValue}");
 
             if (isRooted) sb.AppendLine($"Rooted");

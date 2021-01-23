@@ -359,6 +359,8 @@ MonoBehaviour:
   physicalSize: 1
   hp: 150
   maxHp: 150
+  armor: 500
+  maxArmor: 500
   isAlive: 0
   attackers: []
   attackersCount: 0
@@ -557,6 +559,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 100
   curHealth: 100
+  maxArmor: 0
+  curArmor: 0
   displayThresholdPercent: 0.5
   forceDraw: 0
 --- !u!114 &-4260504730755098326

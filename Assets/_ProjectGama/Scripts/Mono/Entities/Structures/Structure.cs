@@ -151,6 +151,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     if (healthbar != null)
                     {
                         healthbar.SetHp(hp);
+                        healthbar.SetArmor(armor);
                     }
                 }
 

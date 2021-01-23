@@ -633,6 +633,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 if (healthbar != null)
                 {
                     healthbar.SetHp(hp);
+                    healthbar.SetArmor(armor);
                 }
             }
         }

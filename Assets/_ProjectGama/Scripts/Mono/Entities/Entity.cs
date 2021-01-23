@@ -73,8 +73,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         [JsonProperty][FoldoutGroup("Health")][HorizontalGroup("Health/Hp")][MinValue(0)][MaxValue("maxHp")][Tooltip("How much health points does the entity currently have")]
         public int hp;
+
+        //TODO add armor
+
         [JsonProperty][FoldoutGroup("Health")][HorizontalGroup("Health/Hp")][MinValue(0)][MaxValue(1000000)][Tooltip("Max number of health points")]
         public int maxHp;
+
+        [JsonProperty] [FoldoutGroup("Health")] [HorizontalGroup("Health/Armor")] [Tooltip("How much armor points does the entity currently have")]
+        public int armor;
+        [JsonProperty] [FoldoutGroup("Health")] [HorizontalGroup("Health/Armor")] [Tooltip("How much armor points does the entity currently have")]
+        public int maxArmor;
+
         [JsonProperty] [FoldoutGroup("Health")] [ReadOnly] [Tooltip("Specifies if entity is alive or dead.")]
         public bool isAlive;
 
@@ -191,7 +200,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             if (healthbar != null)
             {
                 healthbar.SetMaxHp(maxHp);
+                healthbar.SetMaxArmor(maxArmor);
                 healthbar.SetHp(hp);
+                healthbar.SetArmor(armor);
             }
 
             statusbar = this.gameObject.GetComponent<Statusbar>();
@@ -403,10 +414,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         {
             if (isAlive)
             {
-                hp -= damage;
+                int toDamage = damage;
+
+                if (armor > 0)
+                {
+                    if (armor >= damage)
+                    {
+                        armor -= damage;
+                        toDamage = 0;
+                    }
+                    else
+                    {
+                        armor = 0;
+                        toDamage = damage - armor;
+                    }
+                }
+
+                hp -= toDamage;
 
                 if (healthbar != null)
                 {
+                    healthbar.SetArmor(armor);
                     healthbar.SetHp(hp);
                 }
 

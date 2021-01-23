@@ -1484,7 +1484,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         Label = "Kill",
                         Action = (e) =>
                         {
-                            this.ReceiveDamage(this.hp * 100, null, true, GetPosition(), AttackType.Magic);
+                            this.ReceiveDamage((this.hp + this.armor) * 100, null, true, GetPosition(), AttackType.Magic);
                         },
                         Icon = Gamesystem.References.killIcon,
                         closeInfoWindowAfterClick = true,

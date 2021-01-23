@@ -12,7 +12,11 @@ namespace Assets._ProjectGama.Scripts.Mono
         public int maxHealth;
         public int curHealth;
 
+        public int maxArmor;
+        public int curArmor;
+
         private GameObject healthbarSprite;
+        private SpriteRenderer healthbarSpriteRenderer;
         private GameObject healthGo;
 
         private bool healthbarSpriteVisible;
@@ -50,6 +54,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
 
                 healthbarSprite.SetActive(false);
+                healthbarSpriteRenderer = healthbarSprite.GetComponent<SpriteRenderer>();
                 healthbarSpriteVisible = false;
 
                 healthbarSprite.transform.parent = this.gameObject.transform.parent;
@@ -61,11 +66,6 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
    
-        void Update ()
-        {
-            //SetHp(curHealth); // TODO delete this
-        }
-
         void LateUpdate()
         {
             if (healthbarSpriteVisible)
@@ -96,11 +96,32 @@ namespace Assets._ProjectGama.Scripts.Mono
             Recalculate();
         }
 
+        public void SetArmor(int armor)
+        {
+            this.curArmor = armor;
+            //LimitCurrentHealth();
+            Recalculate();
+        }
+
+        public void SetMaxArmor(int armor)
+        {
+            maxArmor = armor;
+            Recalculate();
+        }
+
         void Recalculate()
         {
             if (healthbarSprite == null) return;
 
-            if (!forceDraw && (curHealth == maxHealth || curHealth <= 0))
+            bool displayingArmor = curArmor > 0;
+
+            int value = displayingArmor ? curArmor : curHealth;
+            int maxValue = displayingArmor ? maxArmor : maxHealth;
+
+            if(displayingArmor) healthbarSpriteRenderer.color = Color.yellow;
+            else healthbarSpriteRenderer.color = Color.red;
+
+            if (!forceDraw && (value == maxValue || value <= 0))
             {
                 // full hp or no hp = invisible healthbar
                 if (healthbarSpriteVisible)
@@ -111,7 +132,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 return;
             }
 
-            var hpPercent = curHealth / (float)maxHealth;
+            var hpPercent = value / (float)maxValue;
 
             if (hpPercent <= displayThresholdPercent || forceDraw)
             {
@@ -121,7 +142,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     healthbarSprite.SetActive(true);
                 }
 
-                var scale = (curHealth / (float) maxHealth) * 1f;
+                var scale = (value / (float)maxValue) * 1f;
 
                 healthGo.transform.localScale = new Vector3(scale, 1, 1);
             }
