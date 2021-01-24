@@ -59,7 +59,7 @@ MonoBehaviour:
   partialFogAmount: 0.4
   fadeInDuration: 1
   fadeOutDuration: 2
-  renderType: 1
-  multithreaded: 0
-  threads: 2
-  maxMillisecondsPerFrame: 5
+  renderType: 0
+  multithreaded: 1
+  threads: 4
+  maxMillisecondsPerFrame: 3

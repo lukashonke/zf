@@ -26,6 +26,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         {
         }
 
+        private Collider2D[] buffer = new Collider2D[4096];
+
         public override void OnUpdate(Character character)
         {
             var zombie = (Zombie) character;
@@ -44,13 +46,15 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
             {
                 character.AddAggression(selectedTarget, aggressionToAdd, aggressionToAdd, aggressionToAdd);
 
-                var collliders = Physics2D.OverlapCircleAll(character.GetPosition(), zombie.zombieLeadRange);
+                var collidersCount = Physics2D.OverlapCircleNonAlloc(character.GetPosition(), zombie.zombieLeadRange, buffer, Utils.seeLayerMask);
 
-                foreach (Collider2D colllider in collliders)
+                for (int i = 0; i < collidersCount; i++)
                 {
-                    if (colllider.gameObject == null) continue;
+                    var collider = buffer[i];
 
-                    Entity targetEntity = colllider.gameObject.GetEntity();
+                    if (collider.gameObject == null) continue;
+
+                    Entity targetEntity = collider.gameObject.GetEntity();
 
                     if (targetEntity == null || targetEntity == character || !targetEntity.isAlive || !targetEntity.IsFriendly(character) || !(targetEntity is Zombie))
                     {
@@ -62,7 +66,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                         continue;
                     }
 
-                    var targetZombie = (Zombie) targetEntity;
+                    var targetZombie = (Zombie)targetEntity;
 
                     if (targetZombie.AddAggression(selectedTarget, aggressionToAdd, aggressionToAdd, aggressionToAdd) == 1)
                     {

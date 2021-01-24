@@ -83,6 +83,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
+        private Collider2D[] hoverSelectorBuffer = new Collider2D[2048];
+
         //TODO merge coroutines !
 
         /// <summary>
@@ -104,12 +106,12 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (!Gamesystem.Instance.MouseOverUi())
                 {
-                    var hitInfo = Utils.GetObjectsAtPosition(Camera.main.ScreenToWorldPoint(Input.mousePosition), .2f);
-                    if (hitInfo.Any())
+                    var hitInfoCount = Utils.GetObjectsAtPosition(Camera.main.ScreenToWorldPoint(Input.mousePosition), hoverSelectorBuffer, .2f);
+                    if (hitInfoCount > 0)
                     {
-                        for (int i = 0; i < hitInfo.Length; i++)
+                        for (int i = 0; i < hitInfoCount; i++)
                         {
-                            var entity = hitInfo[i].gameObject.GetEntity();
+                            var entity = hoverSelectorBuffer[i].gameObject.GetEntity();
 
                             if (entity != null && entity.GetEntityUiTitle() != null)
                             {

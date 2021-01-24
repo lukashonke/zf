@@ -596,34 +596,39 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         private float nextStepTime = 0;
         private float stepTimeInterval = 0.4f;
 
+        private const bool playFootsteps = true;
+
         private void PlayFootstep()
         {
-            var tilemap = Gamesystem.Instance.CustomFloorsTilemap;
-            var tilePos = tilemap.WorldToCell(GetPosition());
-
-            var structure = TilemapUtils.GetStructureAtTile(Gamesystem.Instance.GridInformation, tilePos);
-
-            if (structure != null && structure.GetMaterial() == StructureMaterial.Mud)
+            if (this is Player && playFootsteps)
             {
-                MasterAudio.PlaySound3DAtTransformAndForget(footstepsMud, this.transform);
-                return;
-            }
+                var tilemap = Gamesystem.Instance.CustomFloorsTilemap;
+                var tilePos = tilemap.WorldToCell(GetPosition());
 
-            var customFloor = tilemap.GetTile(tilePos);
+                var structure = TilemapUtils.GetStructureAtTile(Gamesystem.Instance.GridInformation, tilePos);
 
-            if (customFloor == null)
-            {
-                MasterAudio.PlaySound3DAtTransformAndForget(footstepsGrass, this.transform);
-            }
-            else
-            {
-                if (customFloor == Gamesystem.References.woodenFloorTile)
+                if (structure != null && structure.GetMaterial() == StructureMaterial.Mud)
+                {
+                    MasterAudio.PlaySound3DAtTransformAndForget(footstepsMud, this.transform);
+                    return;
+                }
+
+                var customFloor = tilemap.GetTile(tilePos);
+
+                if (customFloor == null)
                 {
                     MasterAudio.PlaySound3DAtTransformAndForget(footstepsGrass, this.transform);
                 }
                 else
                 {
-                    MasterAudio.PlaySound3DAtTransformAndForget(footstepsStone, this.transform);
+                    if (customFloor == Gamesystem.References.woodenFloorTile)
+                    {
+                        MasterAudio.PlaySound3DAtTransformAndForget(footstepsGrass, this.transform);
+                    }
+                    else
+                    {
+                        MasterAudio.PlaySound3DAtTransformAndForget(footstepsStone, this.transform);
+                    }
                 }
             }
         }

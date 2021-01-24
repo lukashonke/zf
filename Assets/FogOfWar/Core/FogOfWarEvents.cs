@@ -21,18 +21,26 @@ namespace FoW
             _transform = transform;
         }
 
+        private float nextUpdate = 0;
+        private const float updateInterval = 0.1f;
+
         void Update()
         {
-            bool isinfog = FogOfWarTeam.GetTeam(team).GetFogValue(_transform.position) < (byte)(minFogStrength * 255);
-            if (_isInFog == isinfog)
-                return;
+            if (Time.time > nextUpdate)
+            {
+                nextUpdate = Time.time + updateInterval;
 
-            _isInFog = !_isInFog;
+                bool isinfog = FogOfWarTeam.GetTeam(team).GetFogValue(_transform.position) < (byte)(minFogStrength * 255);
+                if (_isInFog == isinfog)
+                    return;
 
-            if (_isInFog)
-                onFogEnter.Invoke();
-            else
-                onFogExit.Invoke();
+                _isInFog = !_isInFog;
+
+                if (_isInFog)
+                    onFogEnter.Invoke();
+                else
+                    onFogExit.Invoke();
+            }
         }
     }
 }

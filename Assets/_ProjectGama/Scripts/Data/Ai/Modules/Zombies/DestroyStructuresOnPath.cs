@@ -31,14 +31,16 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         {
         }
 
+        Collider2D[] buffer = new Collider2D[2048];
 
         private void GetNearestStructures(Zombie zombie)
         {
             structures.Clear();
-            var nearby = Utils.GetObjectsAtPosition(zombie.GetPosition(), 2f);
+            var nearbyCount = Utils.GetObjectsAtPosition(zombie.GetPosition(), buffer, 2f);
 
-            foreach (Collider2D collider in nearby)
+            for (int i = 0; i < nearbyCount; i++)
             {
+                var collider = buffer[i];
                 var structure = collider.gameObject.GetStructure();
                 if (structure != null)
                 {

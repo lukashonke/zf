@@ -34,15 +34,18 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         {
         }
 
+        Collider2D[] buffer = new Collider2D[2048];
+
         private Structure GetNearestTouchingStructure(Zombie zombie)
         {
             float nearestStructureDist = float.MaxValue;
             Structure nearestStructure = null;
 
-            var nearby = Utils.GetObjectsAtPosition(zombie.GetPosition(), zombie.physicalSize - 0.33f);
+            var nearbyCount = Utils.GetObjectsAtPosition(zombie.GetPosition(), buffer, zombie.physicalSize - 0.33f);
 
-            foreach (Collider2D collider in nearby)
+            for (int i = 0; i < nearbyCount; i++)
             {
+                var collider = buffer[i];
                 var structure = collider.gameObject.GetStructure();
                 if (structure != null && !structure.IsFriendly(zombie) && zombie.attackTarget != structure && Utils.CanBeAttackedByZombie(structure))
                 {

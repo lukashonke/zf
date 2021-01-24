@@ -216,7 +216,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             Ai = new ZombieAi(this, aggressionReduceInterval);
             Ai.Modules = new List<AiModule>();
-            Ai.Modules.Add(new HateSeenEnemyModule(aiUpdateInterval, visibilityRange));
+            Ai.Modules.Add(new HateSeenEnemyModule(1f, visibilityRange));
             //Ai.Modules.Add(new FollowMostHatedModule(ref aiUpdateInterval));
             Ai.Modules.Add(new AttackClosestModule(aiUpdateInterval, false, 
                 () => this.isRampaging // check if reachable only if rampaging to destroy nearby reachable wall
@@ -500,24 +500,29 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
+        private Collider2D[] wallToClimbBuffer= new Collider2D[2048];
+
         /// <summary>
         /// returns wall that can be climbed by this zombie.
         /// Returns null if it cant climb
         /// </summary>
         private Wall GetWallToClimb()
         {
-            var positions = Utils.GetObjectsAtPosition(GetPosition(), .5f);
+            var positionsCount = Utils.GetObjectsAtPosition(GetPosition(), wallToClimbBuffer, .5f);
 
             int count = 0;
             Wall structureToClimb = null;
-            foreach (Collider2D position in positions)
+
+            for (int i = 0; i < positionsCount; i++)
             {
+                Collider2D position = buffer[i];
+
                 var entity = position.GetEntity();
                 if (entity != null && entity != this)
                 {
                     if (entity is Wall)
                     {
-                        structureToClimb = (Wall) entity;
+                        structureToClimb = (Wall)entity;
                     }
                     else if (entity is Zombie zombie && !zombie.isOnWall)
                     {

@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3492944966504918980}
   - component: {fileID: 5933404690559885983}
   - component: {fileID: 8986987417114124777}
-  m_Layer: 0
+  m_Layer: 16
   m_Name: BlowupManTrap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -340,6 +340,8 @@ MonoBehaviour:
   physicalSize: 1
   hp: 1000
   maxHp: 1000
+  armor: 0
+  maxArmor: 0
   isAlive: 0
   attackers: []
   attackersCount: 0
@@ -379,6 +381,7 @@ MonoBehaviour:
   enemiesSeenCount: 0
   aiMovementBlockedUntil: 0
   stunnedUntil: 0
+  isStunned: 0
   sedatedUntil: 0
   moveSpeed: 0
   minSeekPathPeriod: 0.3
@@ -414,7 +417,6 @@ MonoBehaviour:
   bleedUntil: 0
   physicalDamageResistance: 0
   physicalDamageResistanceNegation: 0
-  attachedToTrap: {fileID: 0}
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1
   enableAnimator: 1
@@ -497,10 +499,20 @@ PrefabInstance:
       propertyPath: playOnAwake
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3765637053816580911, guid: cc2a88730ec3324429808b201ab4454a,
+        type: 3}
+      propertyPath: m_Layer
+      value: 16
+      objectReference: {fileID: 0}
     - target: {fileID: 3765637054241222513, guid: cc2a88730ec3324429808b201ab4454a,
         type: 3}
       propertyPath: m_Name
       value: Kaboom
+      objectReference: {fileID: 0}
+    - target: {fileID: 3765637054241222513, guid: cc2a88730ec3324429808b201ab4454a,
+        type: 3}
+      propertyPath: m_Layer
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 3765637054241222526, guid: cc2a88730ec3324429808b201ab4454a,
         type: 3}
@@ -562,10 +574,25 @@ PrefabInstance:
       propertyPath: playOnAwake
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3765637054497524293, guid: cc2a88730ec3324429808b201ab4454a,
+        type: 3}
+      propertyPath: m_Layer
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 3794514849090334331, guid: cc2a88730ec3324429808b201ab4454a,
+        type: 3}
+      propertyPath: m_Layer
+      value: 16
+      objectReference: {fileID: 0}
     - target: {fileID: 4123583018317381202, guid: cc2a88730ec3324429808b201ab4454a,
         type: 3}
       propertyPath: playOnAwake
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6780613730975782638, guid: cc2a88730ec3324429808b201ab4454a,
+        type: 3}
+      propertyPath: m_Layer
+      value: 16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cc2a88730ec3324429808b201ab4454a, type: 3}
@@ -582,10 +609,20 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 2771623448849806982}
     m_Modifications:
+    - target: {fileID: 4063050941581173370, guid: 927050fa67523434f9e01a19c955479f,
+        type: 3}
+      propertyPath: m_Layer
+      value: 16
+      objectReference: {fileID: 0}
     - target: {fileID: 6539718249971372652, guid: 927050fa67523434f9e01a19c955479f,
         type: 3}
       propertyPath: m_Name
       value: TrapTrigger
+      objectReference: {fileID: 0}
+    - target: {fileID: 6539718249971372652, guid: 927050fa67523434f9e01a19c955479f,
+        type: 3}
+      propertyPath: m_Layer
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 8343188524784259745, guid: 927050fa67523434f9e01a19c955479f,
         type: 3}
