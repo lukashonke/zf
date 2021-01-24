@@ -1,4 +1,4 @@
-﻿namespace Assets._ProjectGama.Scripts.Mono.Scenarios
+﻿namespace Assets._ProjectGama.Scripts.Common
 {
     public enum ZombieClass
     {

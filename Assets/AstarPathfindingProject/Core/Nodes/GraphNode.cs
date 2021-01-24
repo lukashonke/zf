@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using UnityEngine;
 using System.Collections.Generic;
 using Pathfinding.Serialization;
@@ -220,6 +221,8 @@ namespace Pathfinding {
 		}
 
         public uint corpseCount;
+
+        public ConcurrentDictionary<int, uint> repulsorEntityClasses;
 
 		/// <summary>
 		/// Penalty cost for walking on this node.

@@ -27,6 +27,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     {
         public List<PrefabIds> attractedMonsters = new List<PrefabIds>();
 
+        public ZombieClass zombieClass = ZombieClass.Zombie;
+
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("How often this bait sends pulses to enemies around to attract them to attack this bait.")]
         public float baitSendInterval = 5f;
 

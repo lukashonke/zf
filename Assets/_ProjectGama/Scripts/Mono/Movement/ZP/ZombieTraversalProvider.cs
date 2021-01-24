@@ -21,11 +21,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
         {
             if (path.claimedObject > 0)
             {
-                if (idToBreak == path.claimedObject)
-                {
-
-                }
-
                 var claimed = ((GridNode) node).HasClaimed(path.claimedObject);
                 if (claimed)
                 {
@@ -36,6 +31,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                             /*+ ((uint)((GridNode) node).claimedCount * PathfindingConstants.PenaltyPerClaimedNode) 
                             - PathfindingConstants.PenaltyReducePerClaimed*/
                             + GetDeadBodyPenalty(((GridNode) node).corpseCount)
+                            + GetRepulsorPenalty(((GridNode)node), path.entityClass)
                             );
                     }
                 }
@@ -47,6 +43,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                                + node.Penalty 
                                + ((uint)((GridNode) node).claimedCount * PathfindingConstants.PenaltyPerClaimedNode)
                                + GetDeadBodyPenalty(((GridNode) node).corpseCount)
+                               + GetRepulsorPenalty(((GridNode)node), path.entityClass)
                             ;
                     }        
                 }
@@ -58,13 +55,25 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                        + node.Penalty 
                        + ((uint)((GridNode) node).claimedCount * PathfindingConstants.PenaltyPerClaimedNode)
                        + GetDeadBodyPenalty(((GridNode) node).corpseCount)
+                       + GetRepulsorPenalty(((GridNode)node), path.entityClass)
                     ;
             }
         }
 
+        private static uint GetRepulsorPenalty(GridNode node, int entityClass)
+        {
+            if (entityClass == -1 || node.repulsorEntityClasses == null) return 0;
+
+            if (node.repulsorEntityClasses.ContainsKey(entityClass))
+            {
+                return node.repulsorEntityClasses[entityClass];
+            }
+
+            return 0;
+        }
+
         private static uint GetDeadBodyPenalty(uint count)
         {
-            return 0;
             return count * PathfindingConstants.penaltyPerDeadBody;
 
             // 1x250 (1-1)

@@ -342,6 +342,8 @@ MonoBehaviour:
   physicalSize: 1
   hp: 205
   maxHp: 205
+  armor: 0
+  maxArmor: 0
   isAlive: 0
   attackers: []
   attackersCount: 0
@@ -444,6 +446,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 0
   curHealth: 0
+  maxArmor: 0
+  curArmor: 0
   displayThresholdPercent: 0.99
   forceDraw: 0
 --- !u!114 &117920973474150408
@@ -490,7 +494,7 @@ MonoBehaviour:
   useRaycasting: 1
   mask:
     serializedVersion: 2
-    m_Bits: 33536
+    m_Bits: 16810752
   thickRaycast: 1
   thickRaycastRadius: 0.5
   use2DPhysics: 1

@@ -103,6 +103,12 @@ MonoBehaviour:
     type: 3}
   cropField: {fileID: 2306889248763664602, guid: 09f8e57fc910c634f9b4ea14c2137468,
     type: 3}
+  zombieRepulsor: {fileID: 1302649538763812383, guid: 3e8d115e96736694b88c8b7b9aed872c,
+    type: 3}
+  werewolfRepulsor: {fileID: 1302649538763812383, guid: 07b6633d32b90294c9f92bf071e90b8b,
+    type: 3}
+  skeletonRepulsor: {fileID: 1302649538763812383, guid: b95d41a4f7f41b64ab1190fc2173b1f9,
+    type: 3}
   arrowTrapPrefab: {fileID: 8795879104090344160, guid: a182350df14b52c42b6dc35affdbe19a,
     type: 3}
   spreadArrowTrap: {fileID: 8795879104090344160, guid: 9ee7fe8fd3f711945ba7ea689c8f4fd5,

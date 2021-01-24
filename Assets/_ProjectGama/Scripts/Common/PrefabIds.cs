@@ -102,6 +102,10 @@
         MonsterExtractor = 70,
 
         CorpseResource = 71,
-        StunTrap = 72
+        StunTrap = 72,
+
+        ZombieRepulsor = 73,
+        WerewolfRepulsor = 74,
+        SkeletonRepulsor = 75
     }
 }

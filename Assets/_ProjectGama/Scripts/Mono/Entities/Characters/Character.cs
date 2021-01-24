@@ -759,14 +759,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                     var p = ABPath.Construct(GetPosition(), targetPos, null);
 
-                    if (this is Zombie && IsClaimingPath())
+                    if (this is Zombie z && IsClaimingPath())
                     {
                         p.claimedObject = this.GetEntityId();
+                        p.entityClass = (int) z.zombieClass;
                         p.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
                     }
                     else
                     {
                         p.claimedObject = 0;
+                        p.entityClass = -1;
                     }
 
                     if (this is Player)

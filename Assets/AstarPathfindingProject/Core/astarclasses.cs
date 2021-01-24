@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using UnityEngine;
 using System.Collections.Generic;
 
@@ -538,6 +539,11 @@ namespace Pathfinding {
         public bool setCorpseCount;
         public uint corpseCount;
 
+        public bool setRepulsor;
+        public List<int> repulsorEntityClasses;
+        public bool repulsorAdd;
+        public uint repulsorStrength;
+
 		/// <summary>If true, all nodes' walkable variable will be set to <see cref="setWalkability"/></summary>
 		public bool modifyWalkability;
 
@@ -650,6 +656,32 @@ namespace Pathfinding {
                 if (setCorpseCount)
                 {
                     node.corpseCount = corpseCount;
+                }
+
+                if (setRepulsor)
+                {
+                    if (repulsorAdd)
+                    {
+						if(node.repulsorEntityClasses == null) node.repulsorEntityClasses = new ConcurrentDictionary<int, uint>();
+
+                        foreach (int repulsorZombieClass in repulsorEntityClasses)
+                        {
+                            if (!node.repulsorEntityClasses.ContainsKey(repulsorZombieClass))
+                            {
+                                node.repulsorEntityClasses.TryAdd(repulsorZombieClass, (uint) repulsorStrength);
+                            }
+                        }
+                    }
+                    else
+                    {
+                        if (repulsorEntityClasses != null)
+                        {
+                            foreach (int repulsorZombieClass in repulsorEntityClasses)
+                            {
+                                node.repulsorEntityClasses.TryRemove(repulsorZombieClass, out _);
+                            }
+						}
+					}
                 }
 
 				//Update tags

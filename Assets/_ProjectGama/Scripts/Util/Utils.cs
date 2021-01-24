@@ -40,6 +40,7 @@ namespace Assets._ProjectGama.Scripts.Util
 
         public const int UNWALKABLE_LAYER = 8;
         public const int DOOR_LAYER = 13;
+        public const int REPULSOR_LAYER = 24;
         public const int TRIGGER_TRAP_LAYER = 12;
         public const int ENEMIES_LAYER = 10;
 
@@ -287,7 +288,7 @@ namespace Assets._ProjectGama.Scripts.Util
         {
             var charPos = entity.GetPosition();
             var targetPos = target;
-            const int mask = 1 << Utils.UNWALKABLE_LAYER | 1 << Utils.DOOR_LAYER; // unwalkable or door only
+            const int mask = 1 << Utils.UNWALKABLE_LAYER | 1 << Utils.DOOR_LAYER | 1 << Utils.REPULSOR_LAYER; // unwalkable or door only
 
             var hit = Physics2D.CircleCast(charPos, .5f, targetPos - charPos, distance, mask);
 
@@ -501,11 +502,13 @@ namespace Assets._ProjectGama.Scripts.Util
                 if (owner is Zombie && ((Zombie)owner).IsClaimingPath())
                 {
                     path.claimedObject = owner.GetEntityId();
+                    path.entityClass = (int) ((Zombie) owner).zombieClass;
                     path.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
                 }
                 else
                 {
                     path.claimedObject = 0;
+                    path.entityClass = -1;
                 }
 
                 if (owner is Player)
@@ -527,6 +530,16 @@ namespace Assets._ProjectGama.Scripts.Util
             var path = ABPath.Construct(from, to, null);
 
             path.claimedObject = owner.GetEntityId();
+
+            if (owner is Zombie zombie)
+            {
+                path.entityClass = (int) zombie.zombieClass;
+            }
+            else if (owner is ZombieBait bait)
+            {
+                path.entityClass = (int)bait.zombieClass;
+            }
+
             path.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
             path.nnConstraint.graphMask = seeker.graphMask;
             path.tagPenalties = seeker.tagPenalties;

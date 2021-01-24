@@ -568,6 +568,48 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.ZombieRepulsor,
+                        label = "Zombie Repulsor",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.zombieRepulsor,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = "Zombies will do their best to not step on this object",
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.WerewolfRepulsor,
+                        label = "Werewolf Repulsor",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.werewolfRepulsor,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = "Werewolves will do their best to not step on this object",
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.SkeletonRepulsor,
+                        label = "Skeleton Repulsor",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.skeletonRepulsor,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = "Skeletons will do their best to not step on this object",
+                    },
+                    new BuildMenuItem
+                    {
                         id = PrefabIds.ArrowTrap,
                         label = "Crossbow trap",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50)},
