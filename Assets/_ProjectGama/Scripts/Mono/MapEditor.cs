@@ -1135,11 +1135,6 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             GameObject roomGo = null;
 
-            foreach (var tile in tiles)
-            {
-                Debug.Log(tile);
-            }
-
             foreach (BuildMenuItem item in Gamesystem.Instance.buildingSettings.Items.First(m => m.label == "Rooms").items)
             {
                 if (item.entity is RoomDefineEntity roomBuildSettings && roomBuildSettings.roomType == roomType && item.limitUnits > 0)
@@ -1625,6 +1620,11 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public bool SetRoomAtTiles(RoomType roomType, Vector3Int[] roomTiles, bool sendMessage, BuildMenuItem surroundWalls)
         {
+            foreach (var tile in roomTiles)
+            {
+                Debug.Log(tile);
+            }
+
             // zjistit jestli vytvarim novou room nebo jestli extenduju jednu ze stavajicich
 
             bool canRoomBeOnWalls = false;

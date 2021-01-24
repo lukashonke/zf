@@ -161,8 +161,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     spikeRootChance = baseChanceToHoldEnemy + (holdChanceIncreasePerVelocityPoint * Math.Min(holdChanceMaxVelocityToBoostChance, collisionVelocity)) - (holdingEnemies * holdChanceDecreasePerEnemyFastVelocity);
                 }
 
-                Debug.Log("velocity on impact " + entity.rb.velocity + ", chance " + spikeRootChance);
-
                 spikeRootChance = Mathf.Clamp(spikeRootChance, 0, 100);
 
                 /*if (nextHoldEnemy < Time.time && Utils.ChanceCheck(spikeRootChance))

@@ -54,7 +54,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
 
                 healthbarSprite.SetActive(false);
-                healthbarSpriteRenderer = healthbarSprite.GetComponent<SpriteRenderer>();
+                healthbarSpriteRenderer = healthGo.GetComponent<SpriteRenderer>();
                 healthbarSpriteVisible = false;
 
                 healthbarSprite.transform.parent = this.gameObject.transform.parent;
@@ -113,6 +113,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             if (healthbarSprite == null) return;
 
+            const bool alwaysDisplayArmor = true;
+
             bool displayingArmor = curArmor > 0;
 
             int value = displayingArmor ? curArmor : curHealth;
@@ -121,20 +123,28 @@ namespace Assets._ProjectGama.Scripts.Mono
             if(displayingArmor) healthbarSpriteRenderer.color = Color.yellow;
             else healthbarSpriteRenderer.color = Color.red;
 
-            if (!forceDraw && (value == maxValue || value <= 0))
+            bool makeInvisible = false;
+            bool makeVisible = false;
+
+            if (!forceDraw && (value == maxValue || value <= 0) && (!displayingArmor || !alwaysDisplayArmor))
             {
-                // full hp or no hp = invisible healthbar
-                if (healthbarSpriteVisible)
-                {
-                    healthbarSprite.SetActive(false);
-                    healthbarSpriteVisible = false;
-                }
-                return;
+                makeInvisible = true;
             }
+            else
+            {
+                var valuePercent = value / (float)maxValue;
 
-            var hpPercent = value / (float)maxValue;
-
-            if (hpPercent <= displayThresholdPercent || forceDraw)
+                if (valuePercent <= displayThresholdPercent || forceDraw || (displayingArmor && alwaysDisplayArmor))
+                {
+                    makeVisible = true;
+                }
+                else
+                {
+                    makeInvisible = true;
+                }
+            }
+            
+            if (makeVisible)
             {
                 if (!healthbarSpriteVisible)
                 {
@@ -145,8 +155,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                 var scale = (value / (float)maxValue) * 1f;
 
                 healthGo.transform.localScale = new Vector3(scale, 1, 1);
+
+                return;
             }
-            else
+
+            if(makeInvisible)
             {
                 healthbarSprite.SetActive(false);
                 healthbarSpriteVisible = false;
