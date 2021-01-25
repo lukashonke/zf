@@ -793,7 +793,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         p.traversalProvider = Gamesystem.Instance.playerTraversalProvider;
                         if (this is Worker worker)
                         {
-                            p.avoidDangerousAreas = worker.IsAvoidingDangerousAreas() && pathType != MovementPathType.PlayerOrder;
+                            p.avoidDangerousAreas = worker.IsAvoidingDangerousAreas() && pathType != MovementPathType.PlayerOrder && !worker.IsInDangerousNode() && !worker.isCurrentlyGettingAwayFromDangerousArea;
                         }
                     }
 

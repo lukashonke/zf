@@ -22,11 +22,41 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Worker
         {
         }
 
+        private static NNConstraint dangerousNodeConstraing = new NNConstraint()
+        {
+            constrainDanger = true,
+            constrainDangerValue = false,
+            constrainTags = true,
+            tags = 1 << 0
+        };
+
         public override void OnUpdate(Character character)
         {
             var worker = (Mono.Entities.Characters.Worker) character;
 
-            if (!worker.IsAvoidingDangerousAreas()) return;
+            if (!worker.IsAvoidingDangerousAreas())
+            {
+                worker.isCurrentlyGettingAwayFromDangerousArea = false;
+                return;
+            }
+
+            if (worker.IsInDangerousNode() && worker.mentalStatus != SoldierMentalStatus.Panic)
+            {
+                var nearestSafeNode = AstarPath.active.GetNearest(worker.GetPosition(), dangerousNodeConstraing);
+                if (nearestSafeNode.node is GridNode node)
+                {
+                    worker.isCurrentlyGettingAwayFromDangerousArea = true;
+                    worker.SetMoveTarget(() => (Vector3) node.position, true);
+                }
+                else
+                {
+                    worker.isCurrentlyGettingAwayFromDangerousArea = false;
+                }
+            }
+            else
+            {
+                worker.isCurrentlyGettingAwayFromDangerousArea = false;
+            }
 
             worker.CheckPathSafe();
         }

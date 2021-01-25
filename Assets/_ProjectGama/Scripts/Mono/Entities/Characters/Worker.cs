@@ -157,6 +157,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
         public bool avoidDangerousAreas = false;
 
+        public bool isCurrentlyGettingAwayFromDangerousArea = false;
+
         [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
         public int avoidDangerousAreasLookAhead = 4;
 
@@ -468,7 +470,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             bool forceThisPathUntilComplete = false, Func<IdleRotationTarget> idleRotationTarget = null,
             MovementPathType pathType = MovementPathType.Unknown, bool updatePathSmoothing = false)
         {
-            if (IsAvoidingDangerousAreas() && target != null && pathType != MovementPathType.PlayerOrder) // manual order does no checks
+            if (IsAvoidingDangerousAreas() && target != null && pathType != MovementPathType.PlayerOrder && !IsInDangerousNode() && !isCurrentlyGettingAwayFromDangerousArea) // manual order does no checks
             {
                 var targetPos = target();
 
@@ -487,7 +489,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.PathFindFinishedCallback(p);
 
-            if (IsAvoidingDangerousAreas() && !CheckPathSafe())
+            if (IsAvoidingDangerousAreas() && !IsInDangerousNode() && !CheckPathSafe() && !isCurrentlyGettingAwayFromDangerousArea)
             {
                 AbortPathAsUnsafe();
             }
@@ -546,6 +548,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public bool IsAvoidingDangerousAreas()
         {
             return (avoidDangerousAreas && GetCurrentPathType() != MovementPathType.PlayerOrder) && CanWork();
+        }
+
+        public bool IsInDangerousNode()
+        {
+            var node = AstarPath.active.GetNearest(GetPosition());
+            if (node.node is GridNode n)
+            {
+                if (n.isDangerous)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         public virtual int GetCarryingResourceAmount(GameResource resource)
