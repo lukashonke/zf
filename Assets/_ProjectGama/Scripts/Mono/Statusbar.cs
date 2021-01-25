@@ -132,6 +132,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void Recalculate(StatusbarData data)
         {
+            if (data.mainObject == null) return;
+
             if (!data.show && data.shown)
             {
                 data.mainObject.SetActive(false);

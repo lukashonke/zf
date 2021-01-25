@@ -20,6 +20,7 @@ using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
 using Assets._ProjectGama.Scripts.Util.Animation;
 using DarkTonic.MasterAudio;
+using EPOOutline;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
 using Pathfinding;
@@ -27,6 +28,7 @@ using Pathfinding.RVO;
 using Pathfinding.Util;
 using PathologicalGames;
 using Sirenix.OdinInspector;
+using Sirenix.Utilities;
 using Spine.Unity;
 using TMPro;
 using UnityEngine;
@@ -406,7 +408,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             base.FixedUpdate();
 
             if (!isAlive)
+            {
                 return;
+            }
 
             combat.FixedUpdate();
 
@@ -920,6 +924,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 zombiePath2.canMove = false;
                 Destroy(zombiePath2);
+            }
+
+            if (seeker != null)
+            {
+                GetComponents<MonoModifier>().ForEach(m => Destroy(m));
+                Destroy(seeker);
+            }
+
+            if (statusbar != null)
+            {
+                statusbar.DeleteMe();
+                Destroy(statusbar);
+            }
+
+            var outline = GetComponent<Outlinable>();
+            if (outline != null)
+            {
+                Destroy(outline);
             }
 
             RegisterDeadBodyForBlockedPath();

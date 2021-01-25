@@ -869,7 +869,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             if (GameobjectHolder.Instance.structures.ContainsKey(typeof(Bed)))
             {
-                return (Bed) GameobjectHolder.Instance.structures[typeof(Bed)].FirstOrDefault(b => b != null && b is Bed bed && bed.isAlive && bed.assignedPlayer == null);
+                return (Bed) GameobjectHolder.Instance.structures[typeof(Bed)].FirstOrDefault(b => b != null && b is Bed bed && bed.isAlive && bed.assignedPlayers.Count < bed.maxPlayers);
             }
 
             return null;
@@ -903,7 +903,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             if (GameobjectHolder.Instance.structures.ContainsKey(typeof(Bed)))
             {
-                bedCount = GameobjectHolder.Instance.structures[typeof(Bed)].Count(b => b != null && b.isAlive);
+                bedCount = GameobjectHolder.Instance.structures[typeof(Bed)].Where(b => b != null && b.isAlive).Sum(b => ((Bed)b).maxPlayers);
             }
 
             foreach (Player player in GameobjectHolder.Instance.players.Where(p => p.assignedBed == null))

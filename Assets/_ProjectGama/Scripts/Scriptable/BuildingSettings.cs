@@ -358,7 +358,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         requiredRooms = new List<RoomType> {RoomType.Barracks },
                         buildOnGround = true,
-                        description = "Required by soldiers. Just knowing that they have a bed makes them able to regenerate health.",
+                        description = "Required by soldiers. Just knowing that they have a bed makes them able to regenerate health. One bed is good for " + ((Bed)Gamesystem.References.bed.GetEntity()).maxPlayers + " units.",
                         additionalDescription = new List<string>() { "must be built in Barracks room" },
                     },
                     new BuildMenuItem

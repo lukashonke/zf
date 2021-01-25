@@ -33,16 +33,28 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                 {
                     if (predictTargetMovement)
                     {
-                        pos = () => player.GetPosition() + (player.Velocity());
+                        pos = () =>
+                        {
+                            if (player == null) return character.GetPosition();
+                            return player.GetPosition() + (player.Velocity());
+                        };
                     }
                     else
                     {
-                        pos = () => player.GetPosition();
+                        pos = () =>
+                        {
+                            if (player == null) return character.GetPosition();
+                            return player.GetPosition();
+                        };
                     }
                 }
                 else
                 {
-                    pos = () => target.GetBoundsPosition(character.GetPosition(), true);
+                    pos = () =>
+                    {
+                        if (target == null) return character.GetPosition();
+                        return target.GetBoundsPosition(character.GetPosition(), true);
+                    };
                 }
 
                 //Debug.DrawLine(character.GetPosition(), pos, Color.magenta, 1f);

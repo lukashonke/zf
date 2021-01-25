@@ -15,6 +15,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public class Bed : Structure
     {
+        public List<Player> assignedPlayers = new List<Player>();
+
+        public List<long> assignedPlayerIds = new List<long>(); // TODO save
+
+        public int maxPlayers = 5;
+
         public Player assignedPlayer;
         public long assignedPlayerId;
 
@@ -34,7 +40,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             base.DeleteMe();
 
-            if (assignedPlayer != null)
+            foreach (var assignedPlayer in assignedPlayers)
             {
                 assignedPlayer.UnassignBed();
             }

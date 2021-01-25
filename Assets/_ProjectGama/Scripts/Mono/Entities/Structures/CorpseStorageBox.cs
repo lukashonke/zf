@@ -24,6 +24,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public CorpseStorageBox()
         {
             width = 1;
+        }
+
+        public override void Awake()
+        {
+            base.Awake();
+
+            storedZombies.Clear();
 
             foreach (ZombieClass zombieType in Enum.GetValues(typeof(ZombieClass)))
             {
