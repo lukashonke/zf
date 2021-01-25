@@ -69,6 +69,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("References")]public GameobjectHolder GameobjectHolder;
         [FoldoutGroup("References")] public LightingManager2D LightingManager;
         [FoldoutGroup("References")] public NotificationSystem NotificationSystem;
+        [FoldoutGroup("References")] public TileNotifier TileNotifier;
         //[FoldoutGroup("References")]public MMFeedback MMFeedback;
 
         [FoldoutGroup("References")]public Grid Grid;
@@ -87,7 +88,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("Settings")] public int numberOfBackgroundEntityChecksPerFrame = 1;
 
         [HideInInspector]public ZombieTraversalProvider ZombieTraversalProvider;
-        [HideInInspector]public SoldierTraversalProvider SoldierTraversalProvider;
+        [HideInInspector]public PlayerTraversalProvider playerTraversalProvider;
 
         private Dictionary<Vector3Int, BlockedPath> blockedPathsByPosition = new Dictionary<Vector3Int, BlockedPath>();
 
@@ -100,7 +101,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             References = references;
 
             ZombieTraversalProvider = new ZombieTraversalProvider();
-            SoldierTraversalProvider = new SoldierTraversalProvider();
+            playerTraversalProvider = new PlayerTraversalProvider();
 
             GamespaceCanvas = GameObject.Find("GamespaceCanvas").GetComponent<GamespaceCanvas>();
             ContextMenuManager = GameObject.Find("ContextMenuManager").GetComponent<ContextMenuManager>();
@@ -114,6 +115,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             HoverSelectorManager = GameObject.Find("HoverSelectorManager").GetComponent<HoverSelectorManager>();
             GameobjectHolder = GameObject.Find("GameobjectHolder").GetComponent<GameobjectHolder>();
             LightingManager = GameObject.Find("Lighting Manager 2D").GetComponent<LightingManager2D>();
+            TileNotifier = GameObject.Find("TileNotifier").GetComponent<TileNotifier>();
 
             trapTriggersParent = GameObject.Find("TrapTriggers");
 

@@ -8,11 +8,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
     /// applies penalties on certain nodes, etc.
     /// Makes it possible for soldiers to modify their rules for finding paths
     /// </summary>
-    public class SoldierTraversalProvider : ITraversalProvider 
+    public class PlayerTraversalProvider : ITraversalProvider 
     {
         public bool CanTraverse (Path path, GraphNode node)
         {
-            return node.Walkable && (path.enabledTags >> (int)node.Tag & 0x1) != 0;
+            if (path.avoidDangerousAreas)
+            {
+                return node.Walkable && (path.enabledTags >> (int)node.Tag & 0x1) != 0 && !((GridNode) node).isDangerous;
+            }
+            else
+            {
+                return node.Walkable && (path.enabledTags >> (int)node.Tag & 0x1) != 0;
+            }
         }
 
         public uint GetTraversalCost (Path path, GraphNode node)

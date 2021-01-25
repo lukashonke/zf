@@ -1,10 +1,19 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap;
+using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Util;
 using FoW;
 using Newtonsoft.Json;
 using Pathfinding;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
 {
@@ -13,33 +22,199 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
     {
         public int visibilityRangeTiles = 10;
 
-        public List<GridNode> nodes = new List<GridNode>();
-        public List<Vector3Int> tiles = new List<Vector3Int>();
+        public List<Vector3Int> circleTiles = new List<Vector3Int>();
+        private List<Vector3Int> circleTilesBuffer = new List<Vector3Int>();
+
+        public List<GridNode> circleNodes = new List<GridNode>();
+        private List<GridNode> circleNodesBuffer = new List<GridNode>();
+
+        public HashSet<Entity> spotted = new HashSet<Entity>();
+
+        private bool anySpotted = false;
 
         public override void Start()
         {
             base.Start();
 
+            StartCoroutine(InitializeVisibleTiles());
 
+            StartCoroutine(UpdateVisibleZombies());
         }
 
-        //TODO finish
+        public void NotifyZombieOnTile(Zombie zombie, Vector3Int tile)
+        {
+        }
 
-        private Collider2D[] buffer = new Collider2D[2048];
+        public bool IsTileSafe(Vector3Int tile)
+        {
+            if (anySpotted)
+            {
+                return false;
+            }
+
+            return true;
+
+            /*var pos = Gamesystem.Instance.StructuresTilemap.CellToWorld(tile);
+            foreach (Entity entity in spotted)
+            {
+                if (Utils.CanSee(entity.GetPosition(), pos))
+                {
+                    Debug.DrawLine(entity.GetPosition(), pos, Color.red, 5f);
+
+                    return false;
+                }
+            }
+
+            return true;*/
+        }
+
+        public override void DeleteMe()
+        {
+            base.DeleteMe();
+
+            foreach (var tile in circleTiles)
+            {
+                Gamesystem.Instance.TileNotifier.UnregisterTile(tile, this);
+            }
+        }
+
+        private const int updatesPerFrame = 10;
+        private static WaitForSecondsRealtime waiter = new WaitForSecondsRealtime(.5f);
 
         private IEnumerator InitializeVisibleTiles()
         {
-            FogOfWarUnit unit = GetComponent<FogOfWarUnit>();
+            circleTilesBuffer.Clear();
+            circleNodesBuffer.Clear();
 
-            int visible = Utils.GetObjectsAtPosition(GetPosition(), buffer, visibilityRangeTiles);
+            var pos = GetPosition();
+            var tilemap = Gamesystem.Instance.StructuresTilemap;
+            var posInt = tilemap.WorldToCell(pos);
 
-            yield return null;
+            var bottomLeft = posInt - new Vector3Int(visibilityRangeTiles, visibilityRangeTiles, 0);
+            var topRight = posInt + new Vector3Int(visibilityRangeTiles, visibilityRangeTiles, 0);
 
-            for (int i = 0; i < visible; i++)
+            var squareTiles = TilemapUtils.GetTilePositionsInRect(bottomLeft, topRight, false);
+
+            circleTiles = new List<Vector3Int>();
+
+            var range2 = visibilityRangeTiles * visibilityRangeTiles;
+            int updates = 0;
+
+            foreach (Vector3Int tile in squareTiles)
             {
-                var collider = buffer[i];
+                var center = TilemapUtils.TileCenter(tile, tilemap);
+                if (Utils.Dist2(pos, center) <= range2)
+                {
+                    if (Utils.CanSee(pos, center))
+                    {
+                        Gamesystem.Instance.TileNotifier.RegisterTile(tile, this);
 
+                        circleTilesBuffer.Add(tile);
 
+                        var n = AstarPath.active.GetNearest(center);
+                        if (n.node is GridNode gNode)
+                        {
+                            circleNodesBuffer.Add(gNode);
+                        }
+                    }
+                    else
+                    {
+                        Gamesystem.Instance.TileNotifier.UnregisterTile(tile, this);
+                    }
+                }
+
+                updates++;
+
+                if (updates >= updatesPerFrame)
+                {
+                    updates = 0;
+                    yield return null;
+                }
+            }
+
+            circleTiles.Clear();
+            circleNodes.Clear();
+            circleTiles.AddRange(circleTilesBuffer);
+            circleNodes.AddRange(circleNodesBuffer);
+
+            yield return waiter;
+        }
+
+        private IEnumerator UpdateVisibleZombies()
+        {
+            var waiter = new WaitForSeconds(1f);
+            while (true)
+            {
+                SpotEnemies();
+
+                yield return waiter;
+            }
+        }
+
+        private Collider2D[] buffer = new Collider2D[2048];
+
+        private void SpotEnemies()
+        {
+            //spotted.Clear();
+
+            anySpotted = false;
+
+            var collidersCount = Physics2D.OverlapCircleNonAlloc(GetPosition(), visibilityRangeTiles, buffer, Utils.seeLayerMask);
+
+            for (int i = 0; i < collidersCount; i++)
+            {
+                Collider2D colllider = buffer[i];
+
+                if (colllider.gameObject == null)
+                {
+                    continue;
+                }
+
+                Entity targetEntity = colllider.gameObject.GetEntity();
+
+                if (targetEntity == null || targetEntity == this || !targetEntity.isAlive || !targetEntity.IsVisibleInFogOfWar())
+                {
+                    continue;
+                }
+
+                if (!(targetEntity is Zombie))
+                {
+                    continue;
+                }
+
+                if (!Utils.CanSee(targetEntity.GetPosition(), GetPosition()))
+                {
+                    continue;
+                }
+
+                //var tilePosition = Gamesystem.Instance.StructuresTilemap.WorldToCell(targetEntity.GetPosition());
+
+                anySpotted = true;
+                //spotted.Add(targetEntity);
+                break; // TODO can break imediatelly, right?
+            }
+
+            UpdateSpottedEnemies();
+
+            //anySpotted = spotted.Any();
+        }
+
+        private void UpdateSpottedEnemies()
+        {
+            var sr = GetComponent<SpriteRenderer>();
+
+            if (anySpotted)
+            {
+                sr.color = Color.blue;
+            }
+            else
+            {
+                sr.color = Color.white;
+            }
+
+            foreach (GridNode node in circleNodes)
+            {
+                node.SetIsDangerous(anySpotted);
             }
         }
     }

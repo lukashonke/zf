@@ -154,6 +154,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("AI")][Tooltip("All historically hated entities are continously 'forgotten' by decreasing their hatred value. This interval specifies how often is hatred reduced. Lower value means if forgets hated objects more quickly.")]
         public float aggressionReduceInterval = 2f;
 
+        [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
+        public bool avoidDangerousAreas = false;
+
+        [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
+        public int avoidDangerousAreasLookAhead = 4;
+
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("Critical hit chance when attacking. Max is 1000.")]
         public int criticalHitChance = 500;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("If critical hit, damage is multiplied by this value.")]
@@ -268,6 +274,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             Ai.Modules.Add(new PlayerRequirementModule(5f));
             Ai.Modules.Add(new HealthRegenerationModule(regenerateHpInterval));
+
+            Ai.Modules.Add(new CheckPathSafeModule(.5f));
             //Ai.Modules.Add(new FindWorkModule( aiUpdateInterval));
         }
 
@@ -446,6 +454,98 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             UpdateCarryingInfo();
 
             RecalculateMovementSpeed();
+        }
+
+        public void AbortPathAsUnsafe()
+        {
+            StopMovement();
+
+            Message("It's dangerous!");
+        }
+
+        public override bool SetMoveTarget(Func<Vector3> target, bool forceChangePathNow = false, float? pathStartTime = null,
+            Action pathNotAccessibleAction = null, bool resetWhenNotAccessible = false, bool onlyWhenPathPossible = false,
+            bool forceThisPathUntilComplete = false, Func<IdleRotationTarget> idleRotationTarget = null,
+            MovementPathType pathType = MovementPathType.Unknown, bool updatePathSmoothing = false)
+        {
+            if (IsAvoidingDangerousAreas() && target != null && pathType != MovementPathType.PlayerOrder) // manual order does no checks
+            {
+                var targetPos = target();
+
+                var targetPosInt = Gamesystem.Instance.StructuresTilemap.WorldToCell(targetPos);
+
+                if (!Gamesystem.Instance.TileNotifier.IsTileSafe(targetPosInt))
+                {
+                    return false;
+                }
+            }
+
+            return base.SetMoveTarget(target, forceChangePathNow, pathStartTime, pathNotAccessibleAction, resetWhenNotAccessible, onlyWhenPathPossible, forceThisPathUntilComplete, idleRotationTarget, pathType, updatePathSmoothing);
+        }
+
+        public override void PathFindFinishedCallback(Path p)
+        {
+            base.PathFindFinishedCallback(p);
+
+            if (IsAvoidingDangerousAreas() && !CheckPathSafe())
+            {
+                AbortPathAsUnsafe();
+            }
+        }
+
+        public bool CheckPathSafe()
+        {
+            var maxDistanceToLookAhead2 = avoidDangerousAreasLookAhead * avoidDangerousAreasLookAhead;
+            var position = GetPosition();
+            var tilemap = Gamesystem.Instance.StructuresTilemap;
+
+            var currentPath = GetCurrentPath();
+            if (currentPath != null && GetCurrentPathType() != MovementPathType.PlayerOrder)
+            {
+                if (currentPath is ABPath abPath)
+                {
+                    bool pathSafe = true;
+
+                    if (!CheckPositionSafe(abPath.endPoint))
+                    {
+                        pathSafe = false;
+                    }
+
+                    for (var index = 0; index < abPath.path.Count; index++)
+                    {
+                        var node = abPath.path[index];
+                        var nodePos = (Vector3)node.position;
+
+                        if (Utils.Dist2(position, nodePos) > maxDistanceToLookAhead2)
+                        {
+                            // other nodes are too far to be checked
+                            return true;
+                        }
+
+                        var nodePosInt = tilemap.WorldToCell(nodePos);
+
+                        if (!Gamesystem.Instance.TileNotifier.IsTileSafe(nodePosInt))
+                        {
+                            pathSafe = false;
+                            break;
+                        }
+                    }
+
+                    return pathSafe;
+                }
+            }
+
+            return true;
+        }
+
+        private bool CheckPositionSafe(Vector3 pos)
+        {
+            return Gamesystem.Instance.TileNotifier.IsTileSafe(Gamesystem.Instance.StructuresTilemap.WorldToCell(pos));
+        }
+
+        public bool IsAvoidingDangerousAreas()
+        {
+            return (avoidDangerousAreas && GetCurrentPathType() != MovementPathType.PlayerOrder) && CanWork();
         }
 
         public virtual int GetCarryingResourceAmount(GameResource resource)
@@ -935,10 +1035,39 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         icon = Gamesystem.References.orderPauseWorkIcon,
                         iconFunc = (ch) => (((Worker)ch).isPausingActivities ? Gamesystem.References.orderContinueWorkIcon : Gamesystem.References.orderPauseWorkIcon),
                     },
+                    new CharacterAction
+                    {
+                        defaultLabel = "Avoid dangerous areas",
+                        onClick = OnHoldFire,
+                        getLabelFunc = (ch) => (((Worker) ch).avoidDangerousAreas ? "Accept danger" : "Avoid dangerous areas"),
+                        getValue = (ch) => (((Worker) ch).avoidDangerousAreas ? 1 : 0),
+                        icon = Gamesystem.References.killIcon,
+                        iconFunc = (ch) =>
+                            (((Worker) ch).avoidDangerousAreas
+                                ? Gamesystem.References.killIcon
+                                : Gamesystem.References.killIcon),
+                    },
                 };
             }
 
             return actions.ToList();
+        }
+
+        private static void OnHoldFire(List<Character> obj, int val)
+        {
+            foreach (Worker worker in obj.Where(o => o is Worker))
+            {
+                worker.avoidDangerousAreas = val == 1 ? false : true;
+
+                if (val == 0)
+                {
+                    Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "I will avoid danger.", 1f);
+                }
+                else
+                {
+                    Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "I will not avoid danger.", 1f);
+                }
+            }
         }
 
         public override string GetEntityUiTitle()

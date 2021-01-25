@@ -158,11 +158,11 @@ namespace Pathfinding {
             return (uint) claimed.Count;
         }
 
-        public bool hasZombie;
+        public bool isDangerous;
 
-        public void SetHasZombie(bool val)
+        public void SetIsDangerous(bool val)
         {
-            hasZombie = val;
+            isDangerous = val;
         }
 
         /*public bool hasDoor;

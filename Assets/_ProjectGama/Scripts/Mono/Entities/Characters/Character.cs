@@ -91,6 +91,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Main")][Tooltip("-Currently not used-")] 
         public int level = 1;
 
+        [JsonProperty] [FoldoutGroup("Main")]
+        public Vector3Int positionInt;
+
         [JsonProperty] [FoldoutGroup("Health")] [Tooltip("If this character dies, how long until it disappears.")]
         public float onDieIntervalTillDisappears = 60f;
 
@@ -670,6 +673,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return currentPath;
         }
 
+        public MovementPathType GetCurrentPathType()
+        {
+            return currentPathType;
+        }
+
         public PathInterpolator GetCurrentPathInterpolator()
         {
             return zombiePath2.interpolator;
@@ -700,7 +708,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// <param name="forceThisPathUntilComplete">If true, no other path will be possible to set until entity moves to the target. It can be overriden only with 'forceChangePathNow' parameter</param>
         /// <param name="idleRotationTarget">Target to rotate towards immediatelly after path is completed</param>
         /// <returns>false if path could not be set, otherwise true</returns>
-        public bool SetMoveTarget(Func<Vector3> target, bool forceChangePathNow=false, float? pathStartTime=null, System.Action pathNotAccessibleAction=null, bool resetWhenNotAccessible=false, bool onlyWhenPathPossible=false, bool forceThisPathUntilComplete=false, Func<IdleRotationTarget> idleRotationTarget=null, MovementPathType pathType=MovementPathType.Unknown, bool updatePathSmoothing=false)
+        public virtual bool SetMoveTarget(Func<Vector3> target, bool forceChangePathNow=false, float? pathStartTime=null, System.Action pathNotAccessibleAction=null, bool resetWhenNotAccessible=false, bool onlyWhenPathPossible=false, bool forceThisPathUntilComplete=false, Func<IdleRotationTarget> idleRotationTarget=null, MovementPathType pathType=MovementPathType.Unknown, bool updatePathSmoothing=false)
         {
             if (isRooted) return false;
 
@@ -782,7 +790,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                     if (this is Player)
                     {
-                        p.traversalProvider = Gamesystem.Instance.SoldierTraversalProvider;
+                        p.traversalProvider = Gamesystem.Instance.playerTraversalProvider;
+                        if (this is Worker worker)
+                        {
+                            p.avoidDangerousAreas = worker.IsAvoidingDangerousAreas() && pathType != MovementPathType.PlayerOrder;
+                        }
                     }
 
                     /*if (physicalSize > 1)
@@ -799,7 +811,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     /*if(this is Player && IsClaimingPath())
                     {
                         p.claimedObject = this.gameObject;
-                        p.traversalProvider = Gamesystem.Instance.SoldierTraversalProvider;
+                        p.traversalProvider = Gamesystem.Instance.PlayerTraversalProvider;
                     }*/
 
                     return p;
@@ -1245,7 +1257,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// <summary>
         /// called when a pathfinding path was finished calculating
         /// </summary>
-        public void PathFindFinishedCallback(Path p)
+        public virtual void PathFindFinishedCallback(Path p)
         {
             PathUnclaim();
             PathClaim(p);
@@ -1598,11 +1610,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             for (var index = p.path.Count - 1; index >= 0; index--)
             {
                 var node = p.path[index];
-
-                if (this is ZombieBait)
-                {
-                    Debug.Log(Utils.Dist2(GetPosition(), (Vector3)node.position));
-                }
 
                 if (Utils.Dist2(position, (Vector3) node.position) > PathfindingConstants.maxDistanceToClaimNode2)
                 {
