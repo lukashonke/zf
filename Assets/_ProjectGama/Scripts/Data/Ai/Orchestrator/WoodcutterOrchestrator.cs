@@ -24,7 +24,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             {
                 var position = worker.GetPosition();
 
-                var potentialTargets = trees.Where(t => t.IsKnownToPlayer()).Select(ab => new { s = ab, pos = ab.GetPosition()}).ToList();
+                var potentialTargets = trees.Where(t => t.IsKnownToPlayer() && worker.CheckWorkIsSafe(t.GetPosition())).Select(ab => new { s = ab, pos = ab.GetPosition()}).ToList();
 
                 var mp = MultiTargetPath.Construct(position, potentialTargets.Select(pt => pt.pos).ToArray(), null, null);
                 mp.pathsForAll = true;

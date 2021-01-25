@@ -550,6 +550,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return (avoidDangerousAreas && GetCurrentPathType() != MovementPathType.PlayerOrder) && CanWork();
         }
 
+        public bool CheckWorkIsSafe(Vector3 position)
+        {
+            if (!avoidDangerousAreas) return true;
+
+            return Gamesystem.Instance.TileNotifier.IsTileSafe(Gamesystem.Instance.StructuresTilemap.WorldToCell(position));
+        }
+
         public bool IsInDangerousNode()
         {
             var node = AstarPath.active.GetNearest(GetPosition());
