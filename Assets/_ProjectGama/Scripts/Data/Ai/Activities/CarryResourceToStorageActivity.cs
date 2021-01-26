@@ -84,6 +84,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 {
                     return true;
                 }
+
+                /*if (targetStorageBox != null && !worker.CheckIfSafeToWorkAtPosition(targetStorageBox.GetPosition()))
+                {
+                    return true;
+                }*/
             }
             return false;
         }

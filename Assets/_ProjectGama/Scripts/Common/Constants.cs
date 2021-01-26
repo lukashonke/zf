@@ -26,5 +26,7 @@ namespace Assets._ProjectGama.Scripts.Common
         public const int buildDistance2Penalty = 4;
 
         public const float collisionDamageMultiplier = 2f;
+
+        public const bool cctvSpotUsingRaycast = false;
     }
 }

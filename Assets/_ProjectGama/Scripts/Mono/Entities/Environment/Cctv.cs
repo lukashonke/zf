@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
@@ -22,7 +23,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
     {
         public int visibilityRangeTiles = 10;
 
-        public List<Vector3Int> circleTiles = new List<Vector3Int>();
+        public HashSet<Vector3Int> circleTiles = new HashSet<Vector3Int>();
         private List<Vector3Int> circleTilesBuffer = new List<Vector3Int>();
 
         public List<GridNode> circleNodes = new List<GridNode>();
@@ -36,13 +37,55 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         {
             base.Start();
 
-            StartCoroutine(InitializeVisibleTiles());
+            StartCoroutine(RefreshVisibleTiles());
 
-            StartCoroutine(UpdateVisibleZombies());
+            if (Constants.cctvSpotUsingRaycast)
+            {
+                StartCoroutine(UpdateVisibleZombies());
+            }
+            else
+            {
+                StartCoroutine(UpdateSpottedZombies());
+            }
         }
 
         public void NotifyZombieOnTile(Zombie zombie, Vector3Int tile)
         {
+            if (circleTiles.Contains(tile))
+            {
+                spotted.Add(zombie);
+            }
+        }
+
+        private IEnumerator UpdateSpottedZombies()
+        {
+            var waiter = new WaitForSeconds(.5f);
+            while (isAlive)
+            {
+                if (spotted.Any())
+                {
+                    spotted.RemoveWhere(z => z == null || !z.isAlive || !circleTiles.Contains(((Character) z).positionInt));
+
+                    var newAnySpotted = spotted.Any();
+
+                    if (anySpotted != newAnySpotted)
+                    {
+                        anySpotted = newAnySpotted;
+                        UpdateSpottedEnemies();
+                    }
+                }
+                else
+                {
+                    if (anySpotted != false)
+                    {
+                        anySpotted = false;
+                        UpdateSpottedEnemies();
+                        
+                    }
+                }
+
+                yield return waiter;
+            }
         }
 
         public bool IsTileSafe(Vector3Int tile)
@@ -79,71 +122,79 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         }
 
         private const int updatesPerFrame = 10;
-        private static WaitForSecondsRealtime waiter = new WaitForSecondsRealtime(.5f);
 
-        private IEnumerator InitializeVisibleTiles()
+        private IEnumerator RefreshVisibleTiles()
         {
-            circleTilesBuffer.Clear();
-            circleNodesBuffer.Clear();
-
-            var pos = GetPosition();
-            var tilemap = Gamesystem.Instance.StructuresTilemap;
-            var posInt = tilemap.WorldToCell(pos);
-
-            var bottomLeft = posInt - new Vector3Int(visibilityRangeTiles, visibilityRangeTiles, 0);
-            var topRight = posInt + new Vector3Int(visibilityRangeTiles, visibilityRangeTiles, 0);
-
-            var squareTiles = TilemapUtils.GetTilePositionsInRect(bottomLeft, topRight, false);
-
-            circleTiles = new List<Vector3Int>();
-
-            var range2 = visibilityRangeTiles * visibilityRangeTiles;
-            int updates = 0;
-
-            foreach (Vector3Int tile in squareTiles)
+            var waiter = new WaitForSecondsRealtime(.5f);
+            while (isAlive)
             {
-                var center = TilemapUtils.TileCenter(tile, tilemap);
-                if (Utils.Dist2(pos, center) <= range2)
+                circleTilesBuffer.Clear();
+                circleNodesBuffer.Clear();
+
+                var pos = GetPosition();
+                var tilemap = Gamesystem.Instance.StructuresTilemap;
+                var posInt = tilemap.WorldToCell(pos);
+
+                var bottomLeft = posInt - new Vector3Int(visibilityRangeTiles, visibilityRangeTiles, 0);
+                var topRight = posInt + new Vector3Int(visibilityRangeTiles, visibilityRangeTiles, 0);
+
+                var squareTiles = TilemapUtils.GetTilePositionsInRect(bottomLeft, topRight, false);
+
+                var range2 = visibilityRangeTiles * visibilityRangeTiles;
+                int updates = 0;
+
+                foreach (Vector3Int tile in squareTiles)
                 {
-                    if (Utils.CanSee(pos, center))
+                    var center = TilemapUtils.TileCenter(tile, tilemap);
+                    if (Utils.Dist2(pos, center) <= range2)
                     {
-                        Gamesystem.Instance.TileNotifier.RegisterTile(tile, this);
-
-                        circleTilesBuffer.Add(tile);
-
-                        var n = AstarPath.active.GetNearest(center);
-                        if (n.node is GridNode gNode)
+                        if (Utils.CanSee(pos, center))
                         {
-                            circleNodesBuffer.Add(gNode);
+                            Gamesystem.Instance.TileNotifier.RegisterTile(tile, this);
+
+                            circleTilesBuffer.Add(tile);
+
+                            var n = AstarPath.active.GetNearest(center);
+                            if (n.node is GridNode gNode)
+                            {
+                                circleNodesBuffer.Add(gNode);
+                            }
+                        }
+                        else
+                        {
+                            Gamesystem.Instance.TileNotifier.UnregisterTile(tile, this);
                         }
                     }
-                    else
+
+                    updates++;
+                    if (updates >= updatesPerFrame)
                     {
-                        Gamesystem.Instance.TileNotifier.UnregisterTile(tile, this);
+                        updates = 0;
+                        yield return null;
                     }
                 }
 
-                updates++;
+                circleTiles.Clear();
+                circleNodes.Clear();
 
-                if (updates >= updatesPerFrame)
+                foreach (var circleTile in circleTilesBuffer)
                 {
-                    updates = 0;
-                    yield return null;
+                    circleTiles.Add(circleTile);
                 }
+
+                foreach (var circleNode in circleNodes)
+                {
+                    circleNodes.Add(circleNode);
+                }
+
+                yield return waiter;
             }
-
-            circleTiles.Clear();
-            circleNodes.Clear();
-            circleTiles.AddRange(circleTilesBuffer);
-            circleNodes.AddRange(circleNodesBuffer);
-
-            yield return waiter;
         }
 
         private IEnumerator UpdateVisibleZombies()
         {
             var waiter = new WaitForSeconds(1f);
-            while (true)
+            while (isAlive)
             {
                 SpotEnemies();
 
@@ -191,7 +242,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
 
                 anySpotted = true;
                 //spotted.Add(targetEntity);
-                break; // TODO can break imediatelly, right?
+                break;
             }
 
             UpdateSpottedEnemies();

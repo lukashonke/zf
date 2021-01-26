@@ -526,7 +526,7 @@ namespace Assets._ProjectGama.Scripts.Util
                     path.traversalProvider = Gamesystem.Instance.playerTraversalProvider;
                     if (owner is Worker worker)
                     {
-                        path.avoidDangerousAreas = worker.IsAvoidingDangerousAreas() && !worker.IsInDangerousNode() && !worker.isCurrentlyGettingAwayFromDangerousArea;
+                        path.avoidDangerousAreas = worker.CanCurrentlyAvoidPathToDangerousAreas();
                     }
                 }
             }
@@ -1291,6 +1291,11 @@ namespace Assets._ProjectGama.Scripts.Util
             Vector3 normal = collision.GetContact(0).normal;
 
             return Vector3.Angle(collision.relativeVelocity, -normal);
+        }
+
+        public static bool CheckPositionSafe(Vector3 pos)
+        {
+            return Gamesystem.Instance.TileNotifier.IsTileSafe(Gamesystem.Instance.StructuresTilemap.WorldToCell(pos));
         }
     }
 }

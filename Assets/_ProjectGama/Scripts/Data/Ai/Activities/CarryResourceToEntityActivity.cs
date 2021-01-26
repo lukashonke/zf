@@ -80,6 +80,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 {
                     return true;
                 }
+
+                /*if (!worker.CheckIfSafeToWorkAtPosition(targetEntity.GetPosition()))
+                {
+                    return true;
+                }*/
             }
             return false;
         }

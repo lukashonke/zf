@@ -22,7 +22,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Worker
         {
         }
 
-        private static NNConstraint dangerousNodeConstraing = new NNConstraint()
+        private static NNConstraint safeNodeConstraint = new NNConstraint()
         {
             constrainDanger = true,
             constrainDangerValue = false,
@@ -34,15 +34,15 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Worker
         {
             var worker = (Mono.Entities.Characters.Worker) character;
 
-            if (!worker.IsAvoidingDangerousAreas())
+            if (!worker.IsTryingToAvoidPathsToDangerousAreas())
             {
                 worker.isCurrentlyGettingAwayFromDangerousArea = false;
                 return;
             }
 
-            if (worker.IsInDangerousNode() && worker.mentalStatus != SoldierMentalStatus.Panic)
+            if (worker.IsInDangerousPosition() && worker.mentalStatus != SoldierMentalStatus.Panic)
             {
-                var nearestSafeNode = AstarPath.active.GetNearest(worker.GetPosition(), dangerousNodeConstraing);
+                var nearestSafeNode = AstarPath.active.GetNearest(worker.GetPosition(), safeNodeConstraint);
                 if (nearestSafeNode.node is GridNode node)
                 {
                     worker.isCurrentlyGettingAwayFromDangerousArea = true;
@@ -58,7 +58,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Worker
                 worker.isCurrentlyGettingAwayFromDangerousArea = false;
             }
 
-            worker.CheckPathSafe();
+            worker.CheckCurrentPathIsSafe();
         }
     }
 }

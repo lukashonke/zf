@@ -106,7 +106,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             var worker = (Worker) character;
             var workerPosition = character.GetPosition();
 
-            if (target == null || !target.isAlive || !target.CanBeHarvested())
+            if (target == null || !target.isAlive || !target.CanBeHarvested() || !worker.CheckIfSafeToWorkAtPosition(target.GetPosition()))
             {
                 worker.workBar.show = false;
                 worker.workBar.value = 0;

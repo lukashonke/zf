@@ -155,7 +155,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public float aggressionReduceInterval = 2f;
 
         [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
-        public bool avoidDangerousAreas = false;
+        public bool avoidPathsToDangerousAreas = false;
+        [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
+        public bool avoidWorkInDangerousAreas = false;
 
         public bool isCurrentlyGettingAwayFromDangerousArea = false;
 
@@ -470,7 +472,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             bool forceThisPathUntilComplete = false, Func<IdleRotationTarget> idleRotationTarget = null,
             MovementPathType pathType = MovementPathType.Unknown, bool updatePathSmoothing = false)
         {
-            if (IsAvoidingDangerousAreas() && target != null && pathType != MovementPathType.PlayerOrder && !IsInDangerousNode() && !isCurrentlyGettingAwayFromDangerousArea) // manual order does no checks
+            if (target != null && pathType != MovementPathType.PlayerOrder && CanCurrentlyAvoidPathToDangerousAreas()) // manual order does no checks
             {
                 var targetPos = target();
 
@@ -489,13 +491,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.PathFindFinishedCallback(p);
 
-            if (IsAvoidingDangerousAreas() && !IsInDangerousNode() && !CheckPathSafe() && !isCurrentlyGettingAwayFromDangerousArea)
+            if (CanCurrentlyAvoidPathToDangerousAreas() && !CheckCurrentPathIsSafe())
             {
                 AbortPathAsUnsafe();
             }
         }
 
-        public bool CheckPathSafe()
+        public bool CheckCurrentPathIsSafe()
         {
             var maxDistanceToLookAhead2 = avoidDangerousAreasLookAhead * avoidDangerousAreasLookAhead;
             var position = GetPosition();
@@ -508,7 +510,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     bool pathSafe = true;
 
-                    if (!CheckPositionSafe(abPath.endPoint))
+                    if (!Utils.CheckPositionSafe(abPath.endPoint))
                     {
                         pathSafe = false;
                     }
@@ -540,24 +542,46 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return true;
         }
 
-        private bool CheckPositionSafe(Vector3 pos)
+        public bool IsTryingToAvoidPathsToDangerousAreas()
         {
-            return Gamesystem.Instance.TileNotifier.IsTileSafe(Gamesystem.Instance.StructuresTilemap.WorldToCell(pos));
+            return (avoidPathsToDangerousAreas && GetCurrentPathType() != MovementPathType.PlayerOrder) && CanWork();
         }
 
-        public bool IsAvoidingDangerousAreas()
+        public bool IsTryingToAvoidWorkInDangerousAreas()
         {
-            return (avoidDangerousAreas && GetCurrentPathType() != MovementPathType.PlayerOrder) && CanWork();
+            return (avoidWorkInDangerousAreas && GetCurrentPathType() != MovementPathType.PlayerOrder) && CanWork();
         }
 
-        public bool CheckWorkIsSafe(Vector3 position)
+        public bool CanCurrentlyAvoidWorkInDangerousAreas()
         {
-            if (!avoidDangerousAreas) return true;
+            if (!IsTryingToAvoidWorkInDangerousAreas()) return false;
 
-            return Gamesystem.Instance.TileNotifier.IsTileSafe(Gamesystem.Instance.StructuresTilemap.WorldToCell(position));
+            if (IsInDangerousPosition()) return false;
+
+            if (isCurrentlyGettingAwayFromDangerousArea) return false;
+
+            return true;
         }
 
-        public bool IsInDangerousNode()
+        public bool CanCurrentlyAvoidPathToDangerousAreas()
+        {
+            if(!IsTryingToAvoidPathsToDangerousAreas()) return false;
+
+            if (IsInDangerousPosition()) return false;
+
+            if (isCurrentlyGettingAwayFromDangerousArea) return false;
+
+            return true;
+        }
+
+        public bool CheckIfSafeToWorkAtPosition(Vector3 position)
+        {
+            if (!CanCurrentlyAvoidWorkInDangerousAreas()) return true;
+
+            return Utils.CheckPositionSafe(position);
+        }
+
+        public bool IsInDangerousPosition()
         {
             var node = AstarPath.active.GetNearest(GetPosition());
             if (node.node is GridNode n)
@@ -1060,15 +1084,61 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     },
                     new CharacterAction
                     {
-                        defaultLabel = "Avoid dangerous areas",
-                        onClick = OnHoldFire,
-                        getLabelFunc = (ch) => (((Worker) ch).avoidDangerousAreas ? "Accept danger" : "Avoid dangerous areas"),
-                        getValue = (ch) => (((Worker) ch).avoidDangerousAreas ? 1 : 0),
+                        defaultLabel = "Avoid dangerous work",
+                        onClick = OnAvoidDanger,
+                        getLabelFunc = (ch) =>
+                        {
+                            var worker = (Worker) ch;
+
+                            if (worker.avoidPathsToDangerousAreas && worker.avoidWorkInDangerousAreas)
+                            {
+                                return "Ignore danger";
+                            }
+                            else if (worker.avoidWorkInDangerousAreas)
+                            {
+                                return "Avoid dangerous areas and work";
+                            }
+                            else
+                            {
+                                return "Avoid dangerous work";
+                            }
+                        },
+                        getValue = (ch) =>
+                        {
+                            var worker = (Worker) ch;
+
+                            if (worker.avoidPathsToDangerousAreas && worker.avoidWorkInDangerousAreas)
+                            {
+                                return 0; // avoiduje nebezpecny work i cesty
+                            }
+                            else if (worker.avoidWorkInDangerousAreas)
+                            {
+                                return 2; // avoiduje jen nebezpecny work
+                            }
+                            else
+                            {
+                                return 1; // neavoiduje nic
+                            }
+                        },
                         icon = Gamesystem.References.killIcon,
                         iconFunc = (ch) =>
-                            (((Worker) ch).avoidDangerousAreas
-                                ? Gamesystem.References.killIcon
-                                : Gamesystem.References.killIcon),
+                        {
+                            var worker = (Worker) ch;
+
+                            if (worker.avoidPathsToDangerousAreas && worker.avoidWorkInDangerousAreas)
+                            {
+                                //TODO rozdilne ikony
+                                return Gamesystem.References.killIcon;
+                            }
+                            else if (!worker.avoidPathsToDangerousAreas)
+                            {
+                                return Gamesystem.References.killIcon;
+                            }
+                            else
+                            {
+                                return Gamesystem.References.killIcon;
+                            }
+                        }
                     },
                 };
             }
@@ -1076,19 +1146,36 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return actions.ToList();
         }
 
-        private static void OnHoldFire(List<Character> obj, int val)
+        private static void OnAvoidDanger(List<Character> obj, int val)
         {
             foreach (Worker worker in obj.Where(o => o is Worker))
             {
-                worker.avoidDangerousAreas = val == 1 ? false : true;
+                switch (val)
+                {
+                    case 0:
+                    {
+                        worker.avoidWorkInDangerousAreas = false;
+                        worker.avoidPathsToDangerousAreas = false;
 
-                if (val == 0)
-                {
-                    Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "I will avoid danger.", 1f);
-                }
-                else
-                {
-                    Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "I will not avoid danger.", 1f);
+                        Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "I will avoid danger.", 1f);
+                        break;
+                    }
+                    case 1:
+                    {
+                        worker.avoidWorkInDangerousAreas = true;
+                        worker.avoidPathsToDangerousAreas = false;
+
+                        Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "I will avoid dangerous work.", 1f);
+                        break;
+                    }
+                    case 2:
+                    {
+                        worker.avoidWorkInDangerousAreas = true;
+                        worker.avoidPathsToDangerousAreas = true;
+
+                        Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "I will avoid dangerous work and areas.", 1f);
+                        break;
+                    }
                 }
             }
         }
@@ -1130,7 +1217,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                 if (GetActivity(typeof(PickupZombieActivity)) is PickupZombieActivity activity)
                 {
-                    return activity.AddZombieToCarry(this, zombie, false);
+                    return activity.AddZombieToCarry(this, zombie, false, true);
                 }
                 else
                 {
