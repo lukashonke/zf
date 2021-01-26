@@ -135,6 +135,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         protected bool onHoverSelected;
         protected bool onEntityInfoOpened;
 
+        private bool canBeInsideWalls = false;
+
         private Dictionary<LineRenderer, Func<Vector3[]>> lineRenderers;
 
         public Entity()
@@ -1649,15 +1651,34 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             }
         }
 
+        public bool CanBeInsideWalls()
+        {
+            return canBeInsideWalls;
+        }
+
         public virtual void SetDrawnBy(long? entityId)
         {
             this.drawnById = entityId;
 
             if (this.drawnById.HasValue)
             {
+                ToggleColliderWithWalls(false);
             }
             else
             {
+                ToggleColliderWithWalls(true);
+            }
+        }
+
+        public virtual void ToggleColliderWithWalls(bool enable)
+        {
+            foreach (Collider2D child in GetComponentsInChildren<Collider2D>())
+            {
+                if (child.gameObject.layer == Utils.COLLIDER_WITH_WALLS_LAYER)
+                {
+                    child.enabled = enable;
+                    canBeInsideWalls = !enable;
+                }
             }
         }
 

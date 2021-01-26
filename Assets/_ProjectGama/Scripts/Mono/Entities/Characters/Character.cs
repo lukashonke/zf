@@ -881,9 +881,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             foreach (Collider2D child in GetComponentsInChildren<Collider2D>())
             {
-                // set layer of all child objects w colliders so these dont block over walls and other stuff
-                child.gameObject.layer = 20;
-                //child.isTrigger = true;
+                if (child.gameObject.layer != Utils.COLLIDER_WITH_WALLS_LAYER)
+                {
+                    // set layer of all child objects w colliders so these dont block over walls and other stuff
+                    child.gameObject.layer = 20;
+                    //child.isTrigger = true;
+                }
             }
 
             Ai?.OnDie(killer);
@@ -2077,7 +2080,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             var cellPos = Gamesystem.Instance.StructuresTilemap.WorldToCell(this.GetPosition());
 
-            if (!Utils.CanStepOn(cellPos, true))
+            if (!Utils.CanStepOn(cellPos, true) && !CanBeInsideWalls())
             {
                 MoveToNextSafeTile();
             }

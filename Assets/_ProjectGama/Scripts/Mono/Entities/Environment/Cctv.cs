@@ -39,6 +39,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
 
             StartCoroutine(RefreshVisibleTiles());
 
+            GetComponent<Light2D>().enabled = false;
+
             if (Constants.cctvSpotUsingRaycast)
             {
                 StartCoroutine(UpdateVisibleZombies());
@@ -64,7 +66,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
             {
                 if (spotted.Any())
                 {
-                    spotted.RemoveWhere(z => z == null || !z.isAlive || !circleTiles.Contains(((Character) z).positionInt));
+                    spotted.RemoveWhere(z => z == null || !z.isAlive || !circleTiles.Contains(((Character)z).positionInt));
 
                     var newAnySpotted = spotted.Any();
 
@@ -80,7 +82,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
                     {
                         anySpotted = false;
                         UpdateSpottedEnemies();
-                        
+
                     }
                 }
 
@@ -256,11 +258,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
 
             if (anySpotted)
             {
-                sr.color = Color.blue;
+                GetComponent<Light2D>().enabled = true;
             }
             else
             {
-                sr.color = Color.white;
+                GetComponent<Light2D>().enabled = false;
             }
 
             foreach (GridNode node in circleNodes)

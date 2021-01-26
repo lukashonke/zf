@@ -58,7 +58,7 @@ MonoBehaviour:
     spawnedGroups:
     - spawnPosition: {fileID: 8967100633769959270}
       entitiesToSpawn:
-      - prefab: {fileID: 7315946960774672195, guid: 958da33045f95544d87cacd22bfd67e4,
+      - prefab: {fileID: 7315946960774672195, guid: 3d64177c212136f4eaa5046a20862aa5,
           type: 3}
         minCount: 1
         maxCount: 1

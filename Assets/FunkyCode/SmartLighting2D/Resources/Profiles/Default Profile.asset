@@ -45,7 +45,7 @@ MonoBehaviour:
           maskEffectDistance: 1
   qualitySettings:
     HDR: 0
-    lightTextureSize: 4
+    lightTextureSize: 5
     lightFilterMode: 1
     updateMethod: 0
   dayLightingSettings:
@@ -73,7 +73,6 @@ MonoBehaviour:
     lightLayers:
       names:
       - Default
-      - Light Layer 1
     nightLayers:
       names:
       - Default
