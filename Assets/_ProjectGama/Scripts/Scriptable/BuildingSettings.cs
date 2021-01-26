@@ -642,6 +642,21 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.ShipCannonTrap,
+                        label = "Ship cannon trap",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 100), new ItemCost(GameResource.Wood, 100), new ItemCost(GameResource.Corpse, 3)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.shipCannonTrap,
+                            snapToTileCenter = true
+                        },
+                        material = Gamesystem.References.trapBlueUiMaterial,
+                        description = new ShipCannonTrap().GetUiBriefDescription(),
+                        additionalDescription =  new List<string>() { "big boom cannon!" },
+                    },
+                    new BuildMenuItem
+                    {
                         id = PrefabIds.StunTrap,
                         label = "Stun trap",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50), new ItemCost(GameResource.Stone, 50)},

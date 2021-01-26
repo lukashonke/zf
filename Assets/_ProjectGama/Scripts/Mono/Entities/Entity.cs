@@ -49,6 +49,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [SoundGroup] [FoldoutGroup("Sounds")] public string onGunHitSound;
         [SoundGroup] [FoldoutGroup("Sounds")] public string onArrowHitWhenDeadSound;
         [SoundGroup] [FoldoutGroup("Sounds")] public string onGunHitWhenDeadSound;
+        [SoundGroup] [FoldoutGroup("Sounds")] public string onChickenHitSound;
 
         [JsonProperty][FoldoutGroup("Object")] [Tooltip("Required for save / load functionality. The enum is there only to reserve 'unique IDs' for prefabs. ")]
         public PrefabIds prefabId;
@@ -1340,6 +1341,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             else if (ammoType == GameResource.StoneBullet || ammoType == GameResource.AdvancedBullet)
             {
                 PlaySound(onGunHitSound);
+            }
+            else if (ammoType == GameResource.Chicken)
+            {
+                PlaySound(onChickenHitSound);
             }
         }
 

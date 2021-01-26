@@ -12,6 +12,7 @@
         Arrow,
         StoneBullet,
         AdvancedBullet,
+        Chicken,
 
         Explosium,
 

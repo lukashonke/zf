@@ -37,7 +37,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public ParticleSystem shootingEffect;
 
         [SoundGroup] [FoldoutGroup("Sounds")] [Tooltip("TODO")]
-        public string shotSound;
+        public string shotSound; 
 
         [SoundGroup] [FoldoutGroup("Sounds")] [Tooltip("TODO")]
         public string shotSoundSilenced;

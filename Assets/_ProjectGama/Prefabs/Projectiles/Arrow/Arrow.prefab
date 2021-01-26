@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7967586250280897880}
   - component: {fileID: 2976943596024399160}
   - component: {fileID: 8064605235688982099}
+  - component: {fileID: 1559965855619359157}
   m_Layer: 23
   m_Name: Arrow
   m_TagString: Untagged
@@ -210,6 +211,8 @@ MonoBehaviour:
   physicalSize: 1
   hp: 0
   maxHp: 0
+  armor: 0
+  maxArmor: 0
   isAlive: 0
   attackers: []
   attackersCount: 0
@@ -240,6 +243,98 @@ MonoBehaviour:
   pierceMaxCount: 1
   pierceChanceDecreaseWhenPenetrated: 0
   piercedCount: 0
+  chanceProjectileCollideWithDeadBodyMul: 1
   destroyOnContact: 0
   lifetimeUntilDespawned: 5
   ignores: []
+--- !u!114 &1559965855619359157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8996022978090475691}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fa8c7f52098d0e408f2e970fbc95055, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: markedCarriedById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: drawnById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: rotationTarget
+      Entry: 7
+      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: idleRotationTarget
+      Entry: 7
+      Data: System.Nullable`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.IdleRotationTarget,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+  parentEntity: {fileID: 0}
+  rb: {fileID: 0}
+  triggerCollider: {fileID: 0}
+  physicsCollider: {fileID: 0}
+  fowEvents: {fileID: 0}
+  healthbar: {fileID: 0}
+  statusbar: {fileID: 0}
+  onBuiltSound: 
+  onDieSound: 
+  onArrowHitSound: 
+  onGunHitSound: 
+  onArrowHitWhenDeadSound: 
+  onGunHitWhenDeadSound: 
+  prefabId: 0
+  entityId: 0
+  isBuildingPlaceholder: 0
+  isRegistered: 0
+  team: 0
+  physicalSize: 1
+  hp: 0
+  maxHp: 0
+  armor: 0
+  maxArmor: 0
+  isAlive: 0
+  attackers: []
+  attackersCount: 0
+  carriedBy: {fileID: 0}
+  carriedById: 0
+  currentlyVisibleDueToFow: 0
+  builtByWorker: 0
+  buildDuration: 4
+  bakawSound: ChickenCalls
+  flapingWingsSound: 

@@ -106,6 +106,7 @@
 
         ZombieRepulsor = 73,
         WerewolfRepulsor = 74,
-        SkeletonRepulsor = 75
+        SkeletonRepulsor = 75,
+        ShipCannonTrap = 76
     }
 }
