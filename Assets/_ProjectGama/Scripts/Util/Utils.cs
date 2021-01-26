@@ -43,6 +43,11 @@ namespace Assets._ProjectGama.Scripts.Util
         public const int REPULSOR_LAYER = 24;
         public const int TRIGGER_TRAP_LAYER = 12;
         public const int ENEMIES_LAYER = 10;
+        public const int SOLDIERS_LAYER = 11;
+        public const int DEFAULT_LAYER = 0;
+        public const int GROUNDTRAP_LAYER = 16;
+
+        public static int seeLayerMask = 1 << Utils.SOLDIERS_LAYER | 1 << Utils.ENEMIES_LAYER | 1 << Utils.DOOR_LAYER | 1 << Utils.GROUNDTRAP_LAYER;
 
         /// <summary>
         /// Get a list of all colliders that fall within a circular area.
@@ -72,6 +77,11 @@ namespace Assets._ProjectGama.Scripts.Util
         public static Collider2D[] GetObjectsAtSquare(Vector3 pos, float sizeX, float sizeY)
         {
             return Physics2D.OverlapAreaAll(new Vector2(pos.x, pos.y), new Vector2(pos.x + sizeX, pos.y + sizeY));
+        }
+
+        public static int GetObjectsAtSquare(Vector3 pos, Collider2D[] buffer, float sizeX, float sizeY)
+        {
+            return Physics2D.OverlapAreaNonAlloc(new Vector2(pos.x, pos.y), new Vector2(pos.x + sizeX, pos.y + sizeY), buffer);
         }
 
         /// <summary>
@@ -513,7 +523,11 @@ namespace Assets._ProjectGama.Scripts.Util
 
                 if (owner is Player)
                 {
-                    path.traversalProvider = Gamesystem.Instance.SoldierTraversalProvider;
+                    path.traversalProvider = Gamesystem.Instance.playerTraversalProvider;
+                    if (owner is Worker worker)
+                    {
+                        path.avoidDangerousAreas = worker.CanCurrentlyAvoidPathToDangerousAreas();
+                    }
                 }
             }
 
@@ -1277,6 +1291,11 @@ namespace Assets._ProjectGama.Scripts.Util
             Vector3 normal = collision.GetContact(0).normal;
 
             return Vector3.Angle(collision.relativeVelocity, -normal);
+        }
+
+        public static bool CheckPositionSafe(Vector3 pos)
+        {
+            return Gamesystem.Instance.TileNotifier.IsTileSafe(Gamesystem.Instance.StructuresTilemap.WorldToCell(pos));
         }
     }
 }

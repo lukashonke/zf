@@ -511,6 +511,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public override bool CanWork()
         {
+            if (this is Worker worker)
+            {
+                if (worker.isCurrentlyGettingAwayFromDangerousArea) return false;
+            }
+
             return attackTarget == null && mentalStatus == SoldierMentalStatus.None && !isRooted;
         }
 
@@ -519,7 +524,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             var bed = Gamestatus.Instance.FindFreeBed();
             if (bed != null)
             {
-                bed.assignedPlayer = this;
+                bed.assignedPlayers.Add(this);
                 assignedBed = bed;
             }
         }
@@ -528,7 +533,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             if (assignedBed != null)
             {
-                assignedBed.assignedPlayer = null;
+                assignedBed.assignedPlayers.Remove(this);
                 assignedBed = null;
                 nextApplyNoBedPenalty = Time.time + noBedApplyPenaltyDelaySeconds;
             }

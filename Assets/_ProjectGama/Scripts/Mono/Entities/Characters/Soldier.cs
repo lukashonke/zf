@@ -436,7 +436,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         getValue = (ch) => (((Soldier) ch).isAllowingRetreat ? 1 : 0),
                         icon = Gamesystem.References.genericIcon,
                         iconFunc = (ch) =>
-                            (((Soldier) ch).isHoldingFire
+                            (((Soldier) ch).isAllowingRetreat
                                 ? Gamesystem.References.genericIcon // TODO better icon
                                 : Gamesystem.References.genericIcon),
                     },

@@ -112,6 +112,8 @@ MonoBehaviour:
   physicalSize: 1
   hp: 1000000
   maxHp: 1000000
+  armor: 0
+  maxArmor: 0
   isAlive: 0
   attackers: []
   attackersCount: 0
@@ -164,7 +166,7 @@ MonoBehaviour:
   useRaycasting: 1
   mask:
     serializedVersion: 2
-    m_Bits: 33536
+    m_Bits: 16810752
   thickRaycast: 1
   thickRaycastRadius: 0.5
   use2DPhysics: 1

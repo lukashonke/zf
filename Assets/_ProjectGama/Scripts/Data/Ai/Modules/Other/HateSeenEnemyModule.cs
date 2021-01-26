@@ -55,14 +55,25 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
         {
         }
 
+        private Collider2D[] buffer = new Collider2D[4096];
+
+        /*public override bool CanUpdate(Character character)
+        {
+            if (!base.CanUpdate(character)) return false;
+
+            return character.IsVisibleInFogOfWar();
+        }*/
+
         public override void OnUpdate(Character character)
         {
-            var collliders = Physics2D.OverlapCircleAll(character.GetPosition(), visibilityRange);
-
+            var collidersCount = Physics2D.OverlapCircleNonAlloc(character.GetPosition(), visibilityRange, buffer, Utils.seeLayerMask);
+            
             int visibleEnemies = 0;
 
-            foreach (Collider2D colllider in collliders)
+            for (int i = 0; i < collidersCount; i++)
             {
+                Collider2D colllider = buffer[i];
+
                 if (colllider.gameObject == null)
                 {
                     continue;

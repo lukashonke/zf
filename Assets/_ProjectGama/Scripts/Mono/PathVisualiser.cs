@@ -30,7 +30,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public IEnumerator ShowPathCoroutine()
         {
-            var waiter = new WaitForSecondsRealtime(1f);
+            var waiter = new WaitForSecondsRealtime(3f);
             while (true)
             {
                 UpdatePath();

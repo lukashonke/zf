@@ -26,7 +26,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
         {
             foreach (GraphNode graphNode in previousUpdate)
             {
-                ((GridNode) graphNode).SetHasZombie(false);
+                ((GridNode) graphNode).SetIsDangerous(false);
             }
 
             var graph = AstarPath.active;
@@ -39,7 +39,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
             foreach (var toUpdateNode in previousUpdate)
             {
-                ((GridNode) toUpdateNode).SetHasZombie(true);
+                ((GridNode) toUpdateNode).SetIsDangerous(true);
             }
 
             //var points = PathUtilities.GetPointsOnNodes(new List<GraphNode> {graph.GetNearest(pos).node}, 10, 0.1f);

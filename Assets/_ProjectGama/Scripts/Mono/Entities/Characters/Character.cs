@@ -20,6 +20,7 @@ using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
 using Assets._ProjectGama.Scripts.Util.Animation;
 using DarkTonic.MasterAudio;
+using EPOOutline;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
 using Pathfinding;
@@ -27,6 +28,7 @@ using Pathfinding.RVO;
 using Pathfinding.Util;
 using PathologicalGames;
 using Sirenix.OdinInspector;
+using Sirenix.Utilities;
 using Spine.Unity;
 using TMPro;
 using UnityEngine;
@@ -88,6 +90,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [JsonProperty][FoldoutGroup("Main")][Tooltip("-Currently not used-")] 
         public int level = 1;
+
+        [JsonProperty] [FoldoutGroup("Main")]
+        public Vector3Int positionInt;
 
         [JsonProperty] [FoldoutGroup("Health")] [Tooltip("If this character dies, how long until it disappears.")]
         public float onDieIntervalTillDisappears = 60f;
@@ -406,7 +411,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             base.FixedUpdate();
 
             if (!isAlive)
+            {
                 return;
+            }
 
             combat.FixedUpdate();
 
@@ -596,34 +603,39 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         private float nextStepTime = 0;
         private float stepTimeInterval = 0.4f;
 
+        private const bool playFootsteps = true;
+
         private void PlayFootstep()
         {
-            var tilemap = Gamesystem.Instance.CustomFloorsTilemap;
-            var tilePos = tilemap.WorldToCell(GetPosition());
-
-            var structure = TilemapUtils.GetStructureAtTile(Gamesystem.Instance.GridInformation, tilePos);
-
-            if (structure != null && structure.GetMaterial() == StructureMaterial.Mud)
+            if (this is Player && playFootsteps)
             {
-                MasterAudio.PlaySound3DAtTransformAndForget(footstepsMud, this.transform);
-                return;
-            }
+                var tilemap = Gamesystem.Instance.CustomFloorsTilemap;
+                var tilePos = tilemap.WorldToCell(GetPosition());
 
-            var customFloor = tilemap.GetTile(tilePos);
+                var structure = TilemapUtils.GetStructureAtTile(Gamesystem.Instance.GridInformation, tilePos);
 
-            if (customFloor == null)
-            {
-                MasterAudio.PlaySound3DAtTransformAndForget(footstepsGrass, this.transform);
-            }
-            else
-            {
-                if (customFloor == Gamesystem.References.woodenFloorTile)
+                if (structure != null && structure.GetMaterial() == StructureMaterial.Mud)
+                {
+                    MasterAudio.PlaySound3DAtTransformAndForget(footstepsMud, this.transform);
+                    return;
+                }
+
+                var customFloor = tilemap.GetTile(tilePos);
+
+                if (customFloor == null)
                 {
                     MasterAudio.PlaySound3DAtTransformAndForget(footstepsGrass, this.transform);
                 }
                 else
                 {
-                    MasterAudio.PlaySound3DAtTransformAndForget(footstepsStone, this.transform);
+                    if (customFloor == Gamesystem.References.woodenFloorTile)
+                    {
+                        MasterAudio.PlaySound3DAtTransformAndForget(footstepsGrass, this.transform);
+                    }
+                    else
+                    {
+                        MasterAudio.PlaySound3DAtTransformAndForget(footstepsStone, this.transform);
+                    }
                 }
             }
         }
@@ -661,6 +673,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return currentPath;
         }
 
+        public MovementPathType GetCurrentPathType()
+        {
+            return currentPathType;
+        }
+
         public PathInterpolator GetCurrentPathInterpolator()
         {
             return zombiePath2.interpolator;
@@ -691,7 +708,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// <param name="forceThisPathUntilComplete">If true, no other path will be possible to set until entity moves to the target. It can be overriden only with 'forceChangePathNow' parameter</param>
         /// <param name="idleRotationTarget">Target to rotate towards immediatelly after path is completed</param>
         /// <returns>false if path could not be set, otherwise true</returns>
-        public bool SetMoveTarget(Func<Vector3> target, bool forceChangePathNow=false, float? pathStartTime=null, System.Action pathNotAccessibleAction=null, bool resetWhenNotAccessible=false, bool onlyWhenPathPossible=false, bool forceThisPathUntilComplete=false, Func<IdleRotationTarget> idleRotationTarget=null, MovementPathType pathType=MovementPathType.Unknown, bool updatePathSmoothing=false)
+        public virtual bool SetMoveTarget(Func<Vector3> target, bool forceChangePathNow=false, float? pathStartTime=null, System.Action pathNotAccessibleAction=null, bool resetWhenNotAccessible=false, bool onlyWhenPathPossible=false, bool forceThisPathUntilComplete=false, Func<IdleRotationTarget> idleRotationTarget=null, MovementPathType pathType=MovementPathType.Unknown, bool updatePathSmoothing=false)
         {
             if (isRooted) return false;
 
@@ -773,7 +790,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                     if (this is Player)
                     {
-                        p.traversalProvider = Gamesystem.Instance.SoldierTraversalProvider;
+                        p.traversalProvider = Gamesystem.Instance.playerTraversalProvider;
+                        if (this is Worker worker)
+                        {
+                            p.avoidDangerousAreas = worker.CanCurrentlyAvoidPathToDangerousAreas() && pathType != MovementPathType.PlayerOrder;
+                        }
                     }
 
                     /*if (physicalSize > 1)
@@ -790,7 +811,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     /*if(this is Player && IsClaimingPath())
                     {
                         p.claimedObject = this.gameObject;
-                        p.traversalProvider = Gamesystem.Instance.SoldierTraversalProvider;
+                        p.traversalProvider = Gamesystem.Instance.PlayerTraversalProvider;
                     }*/
 
                     return p;
@@ -915,6 +936,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 zombiePath2.canMove = false;
                 Destroy(zombiePath2);
+            }
+
+            if (seeker != null)
+            {
+                GetComponents<MonoModifier>().ForEach(m => Destroy(m));
+                Destroy(seeker);
+            }
+
+            if (statusbar != null)
+            {
+                statusbar.DeleteMe();
+                Destroy(statusbar);
+            }
+
+            var outline = GetComponent<Outlinable>();
+            if (outline != null)
+            {
+                Destroy(outline);
             }
 
             RegisterDeadBodyForBlockedPath();
@@ -1218,7 +1257,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// <summary>
         /// called when a pathfinding path was finished calculating
         /// </summary>
-        public void PathFindFinishedCallback(Path p)
+        public virtual void PathFindFinishedCallback(Path p)
         {
             PathUnclaim();
             PathClaim(p);
@@ -1571,11 +1610,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             for (var index = p.path.Count - 1; index >= 0; index--)
             {
                 var node = p.path[index];
-
-                if (this is ZombieBait)
-                {
-                    Debug.Log(Utils.Dist2(GetPosition(), (Vector3)node.position));
-                }
 
                 if (Utils.Dist2(position, (Vector3) node.position) > PathfindingConstants.maxDistanceToClaimNode2)
                 {

@@ -217,6 +217,10 @@ namespace Pathfinding {
 		/// </summary>
 		public bool constrainTags = true;
 
+        public bool constrainDanger = false;
+
+        public bool constrainDangerValue = false;
+
 		/// <summary>
 		/// Nodes which have any of these tags set are suitable.
 		/// This is a bitmask, i.e bit 0 indicates that tag 0 is good, bit 3 indicates tag 3 is good etc.
@@ -253,6 +257,8 @@ namespace Pathfinding {
 			if (constrainArea && area >= 0 && node.Area != area) return false;
 
 			if (constrainTags && ((tags >> (int)node.Tag) & 0x1) == 0) return false;
+
+            if (constrainDanger && ((GridNode) node).isDangerous != constrainDangerValue) return false;
 
 			return true;
 		}

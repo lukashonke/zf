@@ -76,11 +76,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             UpdateBlockedPath(out canBeDeleted);
         }
 
+        private Collider2D[] blockedPathBuffer = new Collider2D[2048];
+
         public void UpdateBlockedPath(out bool canBeDeleted)
         {
-            Collider2D[] objectsAtTile = Utils.GetObjectsAtSquare(tileCenterPos, 1f, 1f);
+            int objectsAtTileCount = Utils.GetObjectsAtSquare(tileCenterPos, blockedPathBuffer, 1f, 1f);
 
-            var newDeadBodies = CountDeadBodies(objectsAtTile);
+            var newDeadBodies = CountDeadBodies(objectsAtTileCount);
 
             if (newDeadBodies.Any())
             {
@@ -165,11 +167,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         /// </summary>
         /// <param name="objects">list of objects to count dead bodies from</param>
         /// <returns></returns>
-        private HashSet<Character> CountDeadBodies(Collider2D[] objects)
+        private HashSet<Character> CountDeadBodies(int objectsCount)
         {
             HashSet<Character> dead = new HashSet<Character>();
-            foreach (var o in objects)
+
+            for (int i = 0; i < objectsCount; i++)
             {
+                var o = blockedPathBuffer[i];
                 var entity = o.gameObject.GetEntity();
 
                 if (entity != null && entity is Character character)

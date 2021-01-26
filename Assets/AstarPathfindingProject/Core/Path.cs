@@ -580,6 +580,8 @@ namespace Pathfinding {
 
         public int entityClass = -1;
 
+        public bool avoidDangerousAreas;
+
 		/// <summary>
 		/// True if the path has been released with a non-silent call yet.
 		///
@@ -651,6 +653,7 @@ namespace Pathfinding {
 
             claimedObject = 0;
             entityClass = -1;
+            avoidDangerousAreas = false;
 
 			for (int i = 0; i < claimed.Count; i++) {
 				// Need to use ReferenceEquals because it might be called from another thread

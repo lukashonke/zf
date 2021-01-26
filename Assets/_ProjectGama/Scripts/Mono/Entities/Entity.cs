@@ -1603,6 +1603,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             return Gamesystem.Instance.FogOfWar.GetFogValue(GetPosition()) < 255;
         }
 
+        public virtual bool IsPositionSafeForPlayer()
+        {
+            return Gamesystem.Instance.TileNotifier.IsTileSafe(Gamesystem.Instance.StructuresTilemap.WorldToCell(GetPosition()));
+        }
+
         public virtual bool CanWalkOnThisEntity()
         {
             return true;

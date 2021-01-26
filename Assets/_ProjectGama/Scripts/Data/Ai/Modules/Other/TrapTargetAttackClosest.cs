@@ -43,6 +43,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
         private List<Entity> targets = new List<Entity>();
 
+        private Collider2D[] buffer = new Collider2D[4096];
+
         public override void OnUpdate(Character character)
         {
             if (!canRun())
@@ -55,23 +57,23 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
             targets.Clear();
 
-            //TODO to nonAlloc
-            var collliders = Physics2D.OverlapCircleAll(character.GetPosition(), visibilityRange);
-
-            foreach (Collider2D colllider in collliders)
+            var colllidersCount = Physics2D.OverlapCircleNonAlloc(character.GetPosition(), visibilityRange, buffer, Utils.seeLayerMask);
+            for (int i = 0; i < colllidersCount; i++)
             {
-                if (colllider.gameObject == null)
+                var collider = buffer[i];
+
+                if (collider.gameObject == null)
                 {
                     continue;
                 }
 
-                Entity targetEntity = colllider.gameObject.GetEntity();
+                Entity targetEntity = collider.gameObject.GetEntity();
 
-                if (targetEntity == null 
-                    || targetEntity == character 
-                    || !targetEntity.isAlive 
-                    || !targetEntity.IsVisibleInFogOfWar() 
-                    || character.IsFriendly(targetEntity) 
+                if (targetEntity == null
+                    || targetEntity == character
+                    || !targetEntity.isAlive
+                    || !targetEntity.IsVisibleInFogOfWar()
+                    || character.IsFriendly(targetEntity)
                     || targetEntity is Projectile)
                 {
                     continue;

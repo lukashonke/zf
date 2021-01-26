@@ -106,8 +106,18 @@ namespace Assets._ProjectGama.Scripts.Mono
         private List<AttackWave> spawnerAttackWavesToSpawn;
         public void OnTimeTick(int secondsSinceStart)
         {
-            if(spawnerAttackWavesToSpawn == null) return;
-            
+            if (spawnerAttackWavesToSpawn == null) return;
+
+            if (coroutineRunning) return;
+
+            StartCoroutine(TimeTickCoroutine(secondsSinceStart));
+        }
+
+        private bool coroutineRunning = false;
+
+        private IEnumerator TimeTickCoroutine(int secondsSinceStart)
+        {
+            coroutineRunning = true;
             foreach (var attackWave in spawnerAttackWavesToSpawn)
             {
                 if (attackWave.timeSecondsSinceStart <= secondsSinceStart)
@@ -133,7 +143,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                         // TODO schedule
                     }
                 }
+
+                yield return null;
             }
+
+            coroutineRunning = false;
         }
 
         public override IEnumerable<ContextAction> GetContextMenuActions()
