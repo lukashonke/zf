@@ -39,7 +39,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
             {
                 if (Utils.CanSee(player.GetPosition(), player.attackTarget.GetPosition()))
                 {
-                    Debug.Log("CAN see");
+                    //Debug.Log("CAN see");
 
                     var dist = Utils.Dist1(player.attackTarget.GetBoundsPosition(player.GetPosition()), player.GetPosition());
 

@@ -129,6 +129,8 @@ MonoBehaviour:
   rotateChainTrap: {fileID: 6482010053053118006, guid: c1a50731249408445b4ab881e9338249,
     type: 3}
   gunTrap: {fileID: 8795879104090344160, guid: c97c0b4935634584d818c03789732c14, type: 3}
+  shipCannonTrap: {fileID: 8795879104090344160, guid: 4bf0ac765a81a2c4b90e3506755c9dbd,
+    type: 3}
   stunTrap: {fileID: 8795879104090344160, guid: 3647db2f645e7394184888c0a89fabfd,
     type: 3}
   blowupManTrap: {fileID: 7101245214731153500, guid: 9d07b19e5e073ef41b770bff466da1a5,
@@ -161,7 +163,7 @@ MonoBehaviour:
     type: 3}
   zombieEnhancedPrefab: {fileID: 7315946960774672195, guid: 03a2115033847fa4ca59717a3592c7c1,
     type: 3}
-  zombiePrefab: {fileID: 7315946960774672195, guid: 958da33045f95544d87cacd22bfd67e4,
+  zombiePrefab: {fileID: 7315946960774672195, guid: 3d64177c212136f4eaa5046a20862aa5,
     type: 3}
   zombieFatPrefab: {fileID: 7315946960774672195, guid: e8d67b15bf76774499ccf3339283ae18,
     type: 3}
