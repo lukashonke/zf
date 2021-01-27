@@ -1060,7 +1060,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                     {
                         ch.BuyAndApplyUpgrade(upgrade);
 
-                        MasterAudio.PlaySoundAndForget(Gamesystem.References.buyUpgradeSoundEffect);
+                        //MasterAudio.PlaySoundAndForget(Gamesystem.References.buyUpgradeSoundEffect);
+                        SoundManager.PlaySound(Gamesystem.References.buyUpgradeSoundEffect);
 
                         //Gamesystem.Instance.ContextMenuManager.CloseOpenObjectContextMenu();
                         FillContextMenuInfoPanel(infoPanel);
@@ -1095,7 +1096,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                     {
                         action.Action(this);
 
-                        MasterAudio.PlaySoundAndForget(Gamesystem.References.contextMenuActionSoundEffect);
+                        //MasterAudio.PlaySoundAndForget(Gamesystem.References.contextMenuActionSoundEffect);
+                        SoundManager.PlaySound(Gamesystem.References.contextMenuActionSoundEffect);
 
                         if (action.closeInfoWindowAfterClick)
                         {
@@ -1275,25 +1277,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             }
         }
 
-        public virtual void PlaySound(string sType, float volumePercentage = 1f, float? pitch = null, float delaySoundTime = 0f, string variationName = null, double? timeToSchedulePlay = null)
+        public virtual void PlaySound(string sType)
         {
-            PlaySound(sType, transform, volumePercentage, pitch, delaySoundTime, variationName);
+            PlaySound(sType, transform);
         }
 
-        public virtual void PlaySound(string sType, Transform t, float volumePercentage = 1f, float? pitch = null, float delaySoundTime = 0f, string variationName = null, double? timeToSchedulePlay = null)
+        public virtual void PlaySound(string sType, Transform t)
         {
-            if (sType != null)
-            {
-                MasterAudio.PlaySound3DAtTransformAndForget(sType, t, volumePercentage, pitch, delaySoundTime, variationName);
-            }
+            SoundManager.PlaySoundAtTransform(t, sType);
         }
 
-        public virtual void PlaySound(string sType, Vector3 sourcePosition, float volumePercentage = 1f, float? pitch = null, float delaySoundTime = 0f, string variationName = null, double? timeToSchedulePlay = null)
+        public virtual void PlaySound(string sType, Vector3 sourcePositionl)
         {
-            if (sType != null)
-            {
-                MasterAudio.PlaySound3DAtVector3AndForget(sType, sourcePosition, volumePercentage, pitch, delaySoundTime, variationName);
-            }
+            SoundManager.PlaySoundAtVector(sourcePositionl, sType);
         }
 
         public virtual void PlayOnSelectedSound()
