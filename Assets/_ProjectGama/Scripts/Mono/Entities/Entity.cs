@@ -1286,12 +1286,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         public virtual void PlaySound(string sType, Transform t)
         {
-            SoundManager.PlaySoundAtTransform(t, sType);
+            SoundManager.PlaySoundAtTransform(sType, t);
         }
 
         public virtual void PlaySound(string sType, Vector3 sourcePositionl)
         {
-            SoundManager.PlaySoundAtVector(sourcePositionl, sType);
+            SoundManager.PlaySoundAtVector(sType, sourcePositionl);
         }
 
         public virtual void PlayOnSelectedSound()
