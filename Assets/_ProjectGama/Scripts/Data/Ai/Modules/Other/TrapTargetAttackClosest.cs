@@ -155,9 +155,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                 {
                     continue;
                 }
-                var hitEntity = hit.collider.GetEntity();
+                var hitEntity = hit.collider.gameObject.GetEntityIncludeParent();
 
-                if (hitEntity is Trap)
+                if (hitEntity is Trap || hitEntity is StationaryTrap)
                 {
                     continue;
                 }

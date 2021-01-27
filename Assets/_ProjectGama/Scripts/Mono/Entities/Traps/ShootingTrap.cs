@@ -136,7 +136,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             base.Reload(sendMsg);
 
-            var boughtRounds = Gamesystem.Instance.Status.GetOrBuyAmmo(GetProjectileResource(), maxAmmo, out int price);
+            var boughtRounds = NeedsToBuyAmmo() ? Gamesystem.Instance.Status.GetOrBuyAmmo(GetProjectileResource(), maxAmmo, out int price) : maxAmmo;
 
             if (boughtRounds > 0)
             {
@@ -146,8 +146,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
             else
             {
-                if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "No ammo!", 1f);                
+                if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "No ammo!", 1f);
             }
+        }
+
+        public virtual bool NeedsToBuyAmmo()
+        {
+            return true;
         }
 
         public override void FixedUpdate()

@@ -66,8 +66,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override void Update()
         {
             base.Update();
-
-            
         }
 
         protected override void Initialize()
@@ -93,6 +91,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return currentDeadBodies;
         }
 
+        public override bool HasResourcesToReload(bool createNotification)
+        {
+            return true;
+        }
+
+        public override bool NeedsToBuyAmmo()
+        {
+            return false;
+        }
+
         private bool isFiring = false;
 
         public override bool CanFire(Vector3 target)
@@ -108,20 +116,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             {
                 isFiring = true;
                 StartCoroutine(FireCoroutine());
-                
+
+                ammo--;
             }
         }
 
         public Dictionary<(ZombieClass, ZombieCorpseDamage), int> GetStoredZombies() => storedZombies;
 
-        static WaitForSeconds waiter = new WaitForSeconds(0.05f);
         static WaitForFixedUpdate fixedWaiter = new WaitForFixedUpdate();
 
         public float distanceToSuckIn = 0.5f;
-        public float distanceToSpitOut = 0.2f;
         public float speedBackToNormalSize = 1f;
         public float suckInSpeed = 50f;
-        public float spitOutSpeed = 30f;
 
         private IEnumerator FireCoroutine()
         {
@@ -130,7 +136,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             bool suckingIn = true;
 
             var distanceToSuckIn2 = distanceToSuckIn * distanceToSuckIn;
-            var distanceToSpitOut2 = distanceToSpitOut * distanceToSpitOut;
 
             float originalScale = attackTarget.GetVisualScale();
             float sizeRatio = originalScale;
