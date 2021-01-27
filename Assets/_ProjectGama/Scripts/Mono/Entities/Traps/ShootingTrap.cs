@@ -34,6 +34,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [FoldoutGroup("References")][Tooltip("Projectile fired by this trap.")]
         public GameObject projectile;
 
+        public Transform muzzle;
+
         public ParticleSystem shootingEffect;
 
         [SoundGroup] [FoldoutGroup("Sounds")] [Tooltip("TODO")]
@@ -113,18 +115,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             Initialize();
             Reload(false);
+
+            muzzle = transform.Find("Muzzle");
         }
 
-        private void Initialize()
+        protected virtual void Initialize()
         {
             Ai = new BaseAi(this, 0f);
             Ai.Modules = new List<AiModule>();
 
-            //Ai.Modules.Add(new FireInIntervalModule(updateInterval));
-            //Ai.Modules.Add(new TriggerResetModule(updateInterval));
-
-            //TODO cant have more angle than 30 deg cuz arrow gets stuck in surrounding walls
-            Ai.Modules.Add(new TrapTargetAttackClosest(0.2f, maxTriggerDistanceFromTrap, true, () => CanAutoAim(), originalRotation, CanAutoAttack));
+            Ai.Modules.Add(new TrapTargetAttackClosest(0.2f, maxTriggerDistanceFromTrap, true, () => CanAutoAim(), originalRotation, CanAutoAttack, false));
         }
 
         protected virtual bool CanAutoAttack(Entity target)
@@ -196,7 +196,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        public bool CanAutoAim()
+        public virtual bool CanAutoAim()
         {
             return canAutoAim; // && operatedBy != null;
         }
@@ -223,10 +223,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return canReload;
         }
 
+        public virtual Vector3 GetMuzzlePosition()
+        {
+            return muzzle != null ? muzzle.position : GetPosition();
+        }
+
         /// <summary>
         /// fire this trap on the specified target
         /// </summary>
-        public void Fire(Vector3 target)
+        public virtual void Fire(Vector3 target)
         {
             var angle = -((fireSpreadDegrees * projectilesShot) / 2f - (fireSpreadDegrees / 2f));
 
@@ -330,7 +335,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return angle <= 91 && angle >= 89;
         }
 
-        public bool CanFire(Vector3 target)
+        public virtual bool CanFire(Vector3 target)
         {
             if (attackTarget != null)
             {

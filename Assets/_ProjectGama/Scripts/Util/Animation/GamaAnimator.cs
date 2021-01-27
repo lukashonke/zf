@@ -20,6 +20,8 @@ namespace Assets._ProjectGama.Scripts.Util.Animation
         public abstract void SetSpeed(float speed);
         public abstract void SetFloat(string name, float val);
 
+        public abstract void SetVisible(bool b);
+
         public abstract void Destroy();
     }
 }

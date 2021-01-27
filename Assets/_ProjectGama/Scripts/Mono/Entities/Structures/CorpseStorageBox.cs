@@ -4,16 +4,18 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Item;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Newtonsoft.Json;
 using Sirenix.OdinInspector;
+using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 {
     [JsonObject(MemberSerialization.OptIn)]
-    public class CorpseStorageBox : StorageBox
+    public class CorpseStorageBox : StorageBox, IStoreZombies
     {
         public int zombieTakeCapacity = 100;
 
@@ -25,6 +27,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             width = 1;
         }
+
+        public Dictionary<(ZombieClass, ZombieCorpseDamage), int> GetStoredZombies() => storedZombies;
 
         public override void Awake()
         {
@@ -103,6 +107,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 UpdatePermanentTextInfo();
                 return toRemove;
             }
+        }
+
+        public Vector3? GetCollectPosition()
+        {
+            return null;
+        }
+
+        public void SetMarkedToBeEmpitedBy(long? entityId)
+        {
+            //TODO
         }
 
         public override List<Resource> Retrieve(GameResource resource, int ammount, bool removeFromGlobalStorage)

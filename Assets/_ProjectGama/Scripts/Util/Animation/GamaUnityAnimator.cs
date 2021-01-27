@@ -47,6 +47,14 @@ namespace Assets._ProjectGama.Scripts.Util.Animation
             animator.SetFloat(name, val);
         }
 
+        public override void SetVisible(bool b)
+        {
+            if (animator != null)
+            {
+                animator.enabled = b;
+            }
+        }
+
         public override void Destroy()
         {
             GameObject.Destroy(animator);

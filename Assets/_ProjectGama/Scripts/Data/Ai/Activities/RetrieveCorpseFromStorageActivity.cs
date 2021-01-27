@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Interfaces;
+using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Item;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
@@ -24,7 +26,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
         /// <summary>
         /// storage box to retrieve a resource from
         /// </summary>
-        private CorpseStorageBox storageFromSource;
+        private IStoreZombies storageFromSource;
 
         /// <summary>
         /// specify which resources are to be retrieved.
@@ -33,7 +35,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
         public Dictionary<ZombieClass, int> preferredToRetrieve;
 
         // pick up resources from some storage and move them elsewhere - to main storage usually
-        public RetrieveCorpseFromStorageActivity(Character character, CorpseStorageBox sourceStorageBox)
+        public RetrieveCorpseFromStorageActivity(Character character, IStoreZombies sourceStorageBox)
         {
             SetBoxToCarryFrom(character, sourceStorageBox);
             preferredToRetrieve = null;
@@ -45,7 +47,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             this.preferredToRetrieve = preferredToRetrieve;
         }*/
 
-        public bool SetBoxToCarryFrom(Character character, CorpseStorageBox box)
+        public bool SetBoxToCarryFrom(Character character, IStoreZombies box)
         {
             if (character is Worker)
             {
@@ -73,6 +75,10 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
         public override void OnRelease(Character character)
         {
+            if (storageFromSource != null)
+            {
+                storageFromSource.SetMarkedToBeEmpitedBy(null);
+            }
         }
 
         public override bool CanUpdate(Character character)
@@ -100,9 +106,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             var worker = (Worker) character;
             var workerPosition = character.GetPosition();
 
-            if (Utils.Dist2(workerPosition, storageFromSource.GetBoundsPosition(workerPosition)) > .5f)
+            var collectPosition = storageFromSource.GetCollectPosition() ?? ((Entity)storageFromSource).GetBoundsPosition(workerPosition);
+
+            if (Utils.Dist2(workerPosition, collectPosition) > .5f)
             {
-                character.SetMoveTarget(() => storageFromSource != null ? storageFromSource.GetPosition() : worker.GetPosition(), false, 1f);
+                character.SetMoveTarget(() => storageFromSource != null ? collectPosition : worker.GetPosition(), false, 1f);
             }
             else
             {
@@ -169,7 +177,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 }
                 else
                 {
-                    foreach (var kp in storageFromSource.storedZombies.ToList())
+                    foreach (var kp in storageFromSource.GetStoredZombies().ToList())
                     {
                         if (kp.Value > 0)
                         {

@@ -137,6 +137,8 @@ MonoBehaviour:
     type: 3}
   decoyTrap: {fileID: 7101245214731153500, guid: 0ef190197c5b162459c302ca1858c848,
     type: 3}
+  corpsePullTrap: {fileID: 8795879104090344160, guid: bc0c02bf2e0b2f9418a9b09f8b8a5391,
+    type: 3}
   soldierPrefab: {fileID: 7742578782498104342, guid: b1962fd2cd1ac8b4c89422c47b3b8f0c,
     type: 3}
   soldierSpearmanPrefab: {fileID: 7742578782498104342, guid: 605c89c8867214d4e8480183a37a3243,

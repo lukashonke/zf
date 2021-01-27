@@ -158,7 +158,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.stoneResource, references.stoneBulletResource, references.explosiumResource, references.wheatResource,
                 references.monsterExtractor,
                 references.corpseResource,
-                references.zombieRepulsor, references.werewolfRepulsor, references.skeletonRepulsor
+                references.zombieRepulsor, references.werewolfRepulsor, references.skeletonRepulsor,
+                references.corpsePullTrap
             };
 
             prefabsById = new Dictionary<int, GameObject>();

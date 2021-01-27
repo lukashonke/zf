@@ -28,13 +28,16 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
         private readonly Quaternion? baseRotation;
         private readonly Func<Entity, bool> canAutoAttackFunc;
 
-        public TrapTargetAttackClosest(float updateInterval, float visibilityRange, bool setRotationTarget, Func<bool> canRun, Quaternion? baseRotation, Func<Entity, bool> canAutoAttackFunc) : base(updateInterval)
+        private readonly bool onlyDead;
+
+        public TrapTargetAttackClosest(float updateInterval, float visibilityRange, bool setRotationTarget, Func<bool> canRun, Quaternion? baseRotation, Func<Entity, bool> canAutoAttackFunc, bool onlyDead) : base(updateInterval)
         {
             this.visibilityRange = visibilityRange;
             this.setRotationTarget = setRotationTarget;
             this.canRun = canRun;
             this.baseRotation = baseRotation;
             this.canAutoAttackFunc = canAutoAttackFunc;
+            this.onlyDead = onlyDead;
         }
 
         public override void OnStart(Character character)
@@ -57,7 +60,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
             targets.Clear();
 
-            var colllidersCount = Physics2D.OverlapCircleNonAlloc(character.GetPosition(), visibilityRange, buffer, Utils.seeLayerMask);
+            var colllidersCount = Physics2D.OverlapCircleNonAlloc(character.GetPosition(), visibilityRange, buffer, onlyDead ? Utils.seeLayerDeadBodyMask : Utils.seeLayerMask);
             for (int i = 0; i < colllidersCount; i++)
             {
                 var collider = buffer[i];
@@ -71,7 +74,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
                 if (targetEntity == null
                     || targetEntity == character
-                    || !targetEntity.isAlive
+                    || (targetEntity.isAlive != !onlyDead)
                     || !targetEntity.IsVisibleInFogOfWar()
                     || character.IsFriendly(targetEntity)
                     || targetEntity is Projectile)
