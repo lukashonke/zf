@@ -1,0 +1,350 @@
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Data;
+using Assets._ProjectGama.Scripts.Data.Ai;
+using Assets._ProjectGama.Scripts.Data.Ai.Modules;
+using Assets._ProjectGama.Scripts.Data.Ai.Modules.Other;
+using Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTraps;
+using Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap;
+using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Interfaces;
+using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
+using Assets._ProjectGama.Scripts.Util;
+using DarkTonic.MasterAudio;
+using Newtonsoft.Json;
+using PathologicalGames;
+using Sirenix.OdinInspector;
+using UnityEngine;
+using UnityEngine.UIElements;
+using Random = UnityEngine.Random;
+
+namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
+{
+    [JsonObject(MemberSerialization.OptIn)]
+    public class CorpsePullTrap : ShootingTrap, ICanFire, IStoreZombies
+    {
+        public Transform spitout;
+
+        [JsonProperty]
+        [FoldoutGroup("Storage")]
+        public Dictionary<(ZombieClass, ZombieCorpseDamage), int> storedZombies = new Dictionary<(ZombieClass, ZombieCorpseDamage), int>();
+
+        public int currentDeadBodies = 0;
+
+        public int deadBodiesCapacity = 20;
+
+        public long? markedToBeEmptiedBy = null;
+
+        public CorpsePullTrap()
+        {
+            
+        }
+
+        public override void Awake()
+        {
+            base.Awake();
+
+            storedZombies.Clear();
+
+            foreach (ZombieClass zombieType in Enum.GetValues(typeof(ZombieClass)))
+            {
+                foreach (ZombieCorpseDamage zombieCorpseDamage in Enum.GetValues(typeof(ZombieCorpseDamage)))
+                {
+                    storedZombies.Add((zombieType, zombieCorpseDamage), 0);
+                }
+            }
+
+            spitout = transform.Find("Spitout");
+        }
+       
+        public override void Update()
+        {
+            base.Update();
+
+            
+        }
+
+        protected override void Initialize()
+        {
+            Ai = new BaseAi(this, 0f);
+            Ai.Modules = new List<AiModule>();
+
+            Ai.Modules.Add(new TrapTargetAttackClosest(0.2f, maxTriggerDistanceFromTrap, true, () => CanAutoAim() && !isFiring, originalRotation, CanAutoAttack, true));
+        }
+
+        public override bool CanAutoAim()
+        {
+            return base.CanAutoAim() && HasCapacity();
+        }
+
+        public bool HasCapacity()
+        {
+            return currentDeadBodies < deadBodiesCapacity;
+        }
+
+        public int CountZombies()
+        {
+            return currentDeadBodies;
+        }
+
+        private bool isFiring = false;
+
+        public override bool CanFire(Vector3 target)
+        {
+            var baseValue = base.CanFire(target);
+
+            return baseValue && !isFiring;
+        }
+
+        public override void Fire(Vector3 target)
+        {
+            if (attackTarget != null)
+            {
+                isFiring = true;
+                StartCoroutine(FireCoroutine());
+                
+            }
+        }
+
+        public Dictionary<(ZombieClass, ZombieCorpseDamage), int> GetStoredZombies() => storedZombies;
+
+        static WaitForSeconds waiter = new WaitForSeconds(0.05f);
+        static WaitForFixedUpdate fixedWaiter = new WaitForFixedUpdate();
+
+        public float distanceToSuckIn = 0.5f;
+        public float distanceToSpitOut = 0.2f;
+        public float speedBackToNormalSize = 1f;
+        public float suckInSpeed = 50f;
+        public float spitOutSpeed = 30f;
+
+        private IEnumerator FireCoroutine()
+        {
+            var drawToPosition = GetMuzzlePosition();
+
+            bool suckingIn = true;
+
+            var distanceToSuckIn2 = distanceToSuckIn * distanceToSuckIn;
+            var distanceToSpitOut2 = distanceToSpitOut * distanceToSpitOut;
+
+            float originalScale = attackTarget.GetVisualScale();
+            float sizeRatio = originalScale;
+
+            while (attackTarget != null)
+            {
+                attackTarget.SetDrawnBy(GetEntityId());
+                attackTarget.markedCarriedById = GetEntityId();
+
+                if (suckingIn)
+                {
+                    var dist2 = Utils.Dist2(drawToPosition, attackTarget.GetPosition());
+                    if (dist2 <= distanceToSuckIn2)
+                    {
+                        sizeRatio = dist2 / distanceToSuckIn2;
+                        attackTarget.SetVisualScale(sizeRatio);
+
+                        if (sizeRatio < 0.05f)
+                        {
+                            attackTarget.SetVisible(false);
+
+                            drawToPosition = spitout.position;
+
+                            suckingIn = false;
+                        }
+                    }
+
+                    Vector3 direction = (attackTarget.GetPosition() - drawToPosition).normalized;
+                    attackTarget.rb.AddForce(direction * -1 * suckInSpeed);
+                }
+                else // spitting out
+                {
+                    attackTarget.SetDrawnBy(null);
+                    attackTarget.markedCarriedById = null;
+
+                    if (attackTarget is Zombie zombie)
+                    {
+                        zombie.wasSuckedInByTrap = true;
+                        StoreCorpse(zombie);
+                    }
+
+                    attackTarget = null;
+
+                    /*Vector3 direction = (attackTarget.GetPosition() - drawToPosition).normalized;
+                    attackTarget.rb.AddForce(direction * -1 * spitOutSpeed);
+
+                    var dist2 = Utils.Dist2(drawToPosition, attackTarget.GetPosition());
+                    if (dist2 <= distanceToSpitOut2)
+                    {
+                        sizeRatio += speedBackToNormalSize * Time.fixedDeltaTime;
+
+                        if (sizeRatio >= originalScale)
+                        {
+                            sizeRatio = originalScale;
+                            attackTarget.SetVisualScale(originalScale);
+
+                            attackTarget.SetDrawnBy(null);
+                            attackTarget.markedCarriedById = null;
+
+                            if (attackTarget is Zombie zombie)
+                            {
+                                zombie.wasSuckedInByTrap = true;
+                                StoreCorpse(zombie);
+                            }
+
+                            attackTarget = null;
+                        }
+                        else
+                        {
+                            attackTarget.SetVisualScale(originalScale);
+                        }
+                    }*/
+                }
+
+                yield return fixedWaiter;
+            }
+
+            nextFireTime = Time.time + fireInterval;
+            isFiring = false;
+        }
+
+        public void StoreCorpse(Zombie zombie)
+        {
+            storedZombies[(zombie.zombieClass, ZombieCorpseDamage.Undamaged)]++;
+
+            zombie.DeleteMe();
+
+            currentDeadBodies++;
+        }
+
+        public bool HasAnyZombie()
+        {
+            return storedZombies.Any(s => s.Value > 0);
+        }
+
+        public int GetAmount(ZombieClass zombieClass)
+        {
+            int amount = 0;
+
+            foreach (ZombieCorpseDamage zombieCorpseDamage in Enum.GetValues(typeof(ZombieCorpseDamage)))
+            {
+                amount += storedZombies[(zombieClass, zombieCorpseDamage)];
+            }
+
+            return amount;
+        }
+
+        public int RemoveAnyZombieCorpseFromStorage(int count)
+        {
+            int taken = 0;
+
+            foreach (var kp in storedZombies)
+            {
+                if (count == 0) break;
+
+                if (kp.Value > 0)
+                {
+                    if (kp.Value >= count)
+                    {
+                        storedZombies[kp.Key] -= count;
+
+                        currentDeadBodies -= count;
+
+                        taken += count;
+
+                        return count;
+                    }
+                    else
+                    {
+                        var toRemove = kp.Value;
+
+                        storedZombies[kp.Key] = 0;
+
+                        currentDeadBodies -= toRemove;
+
+                        taken += toRemove;
+
+                        count -= toRemove;
+                    }
+                }
+            }
+
+            return taken;
+        }
+
+        public int RemoveZombieCorpseFromStorage(ZombieClass zombieClass, ZombieCorpseDamage corpse, int count)
+        {
+            if (!storedZombies.ContainsKey((zombieClass, corpse))) return 0;
+
+            var countStored = storedZombies[(zombieClass, corpse)];
+
+            if (countStored >= count)
+            {
+                storedZombies[(zombieClass, corpse)] -= count;
+
+                currentDeadBodies -= count;
+
+                //UpdatePermanentTextInfo();
+                return count;
+            }
+            else
+            {
+                var toRemove = countStored;
+                storedZombies[(zombieClass, corpse)] = 0;
+
+                currentDeadBodies -= toRemove;
+
+                //UpdatePermanentTextInfo();
+                return toRemove;
+            }
+        }
+
+        public Vector3? GetCollectPosition()
+        {
+            return GetWorkerAccessPointWorldPos();
+        }
+
+        public void SetMarkedToBeEmpitedBy(long? entityId)
+        {
+            markedToBeEmptiedBy = entityId;
+        }
+
+        public override string GetUiStatsDescription()
+        {
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine($"Capacity: {currentDeadBodies} / {deadBodiesCapacity}");
+
+            return sb.ToString();
+        }
+
+        private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
+        {
+            
+        };
+
+        public override List<Upgrade> GetAvailableUpgrades()
+        {
+            return availableUpgrades;
+        }
+
+        public override GameResource GetProjectileResource()
+        {
+            return GameResource.StoneBullet;
+        }
+
+        public override string GetEntityUiTitle()
+        {
+            return $"Corpse Pull Trap";
+        }
+
+        public override string GetUiBriefDescription()
+        {
+            return "TODO.";
+        }
+    }
+}

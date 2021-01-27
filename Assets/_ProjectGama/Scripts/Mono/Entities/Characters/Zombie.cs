@@ -126,6 +126,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Combat")][Tooltip("Position of the attacker who damaged this zombie while it had no attack target.")]
         public Vector3? damagedByUnknownTargetPos = null;
 
+        public bool wasSuckedInByTrap = false;
+
         // --- climbing
 
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Climb Walls")][Tooltip("If true, this zombie is currently trying to climb a wall (not on it yet).")]

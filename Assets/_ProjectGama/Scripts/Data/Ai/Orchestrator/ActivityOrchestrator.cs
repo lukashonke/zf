@@ -219,7 +219,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                         {
                             if (worker.orchestratorData.nextZombieFindTime < Time.time)
                             {
-                                EnqueueCoroutine(worker, worker, transportAndBuildOrchestrator.FindDeadZombiesToCarry(worker, 20f), AiJobId.FindDeadZombiesToCarry);
+                                if (worker.corpseCarryPolicy == CarryCorpsePolicy.CarryCollectedByTrap)
+                                {
+                                    EnqueueCoroutine(worker, worker, transportAndBuildOrchestrator.FindDeadZombiesInTrapsToCarry(worker, 50f), AiJobId.FindDeadZombiesToCarry);
+                                }
+                                else
+                                {
+                                    EnqueueCoroutine(worker, worker, transportAndBuildOrchestrator.FindDeadZombiesToCarry(worker, 20f), AiJobId.FindDeadZombiesToCarry);
+                                }
                             }
                         }
 

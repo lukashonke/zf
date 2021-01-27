@@ -85,6 +85,11 @@ namespace Assets._ProjectGama.Scripts.Util.Animation
             }
         }
 
+        public override void SetVisible(bool b)
+        {
+            animation.enabled = b;
+        }
+
         public override void Destroy()
         {
             GameObject.Destroy(animation);

@@ -610,6 +610,22 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.CorpsePullTrap,
+                        label = "Corpse Pull Trap",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50), new ItemCost(GameResource.Stone, 50), new ItemCost(GameResource.Explosium, 10)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.corpsePullTrap,
+                            snapToTileCenter = true
+                        },
+                        material = Gamesystem.References.trapBlueUiMaterial,
+                        requiredStructures = new List<Type>() { typeof(Wall) },
+                        description = new GunTrap().GetUiBriefDescription(),
+                        additionalDescription = new List<string>() { "every shot consumes stone ammo" },
+                    },
+                    new BuildMenuItem
+                    {
                         id = PrefabIds.ArrowTrap,
                         label = "Crossbow trap",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50)},

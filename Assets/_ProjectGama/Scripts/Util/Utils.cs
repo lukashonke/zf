@@ -44,12 +44,14 @@ namespace Assets._ProjectGama.Scripts.Util
         public const int TRIGGER_TRAP_LAYER = 12;
         public const int ENEMIES_LAYER = 10;
         public const int SOLDIERS_LAYER = 11;
+        public const int DEADBODY_LAYER = 20;
         public const int DEFAULT_LAYER = 0;
         public const int GROUNDTRAP_LAYER = 16;
         public const int COLLIDER_WITH_WALLS_LAYER = 19;
 
 
         public static int seeLayerMask = 1 << Utils.SOLDIERS_LAYER | 1 << Utils.ENEMIES_LAYER | 1 << Utils.DOOR_LAYER | 1 << Utils.GROUNDTRAP_LAYER;
+        public static int seeLayerDeadBodyMask = 1 << Utils.DEADBODY_LAYER;
 
         /// <summary>
         /// Get a list of all colliders that fall within a circular area.
@@ -1233,6 +1235,11 @@ namespace Assets._ProjectGama.Scripts.Util
             if (worker.corpseCarryPolicy == CarryCorpsePolicy.CarryAll)
             {
                 return true;
+            }
+
+            if (worker.corpseCarryPolicy == CarryCorpsePolicy.CarryCollectedByTrap)
+            {
+                return zombie.wasSuckedInByTrap;
             }
 
             switch (zombie.zombieClass)

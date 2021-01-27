@@ -128,6 +128,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
     public enum CarryCorpsePolicy
     {
+        CarryCollectedByTrap,
+
         CarryAll,
 
         SkipZombies
@@ -195,7 +197,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty] [FoldoutGroup("Worker")] [Tooltip("Policy for workshop workers.")]
         public WorkshopWorkerPolicy workshopWorkerPolicy = WorkshopWorkerPolicy.CraftArrow;
         [JsonProperty] [FoldoutGroup("Worker")] [Tooltip("Policy for corpse carriers.")]
-        public CarryCorpsePolicy corpseCarryPolicy = CarryCorpsePolicy.CarryAll;
+        public CarryCorpsePolicy corpseCarryPolicy = CarryCorpsePolicy.CarryCollectedByTrap;
 
         [JsonProperty]
         [FoldoutGroup("Worker")]
@@ -1886,6 +1888,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         case WorkerFocus.CarryCorpse:
                             return new[]
                             {
+                                new DropdownItem
+                                {
+                                    name = "Carry collected by Trap",
+                                    value = CarryCorpsePolicy.CarryCollectedByTrap,
+                                    selected = this.corpseCarryPolicy == CarryCorpsePolicy.CarryCollectedByTrap
+                                },
                                 new DropdownItem
                                 {
                                     name = "Carry all monsters",

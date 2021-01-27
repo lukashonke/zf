@@ -1206,6 +1206,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             stepTimeInterval = 0.4f * maxSpeed;
         }
 
+        public override void SetVisualScale(float scale)
+        {
+            this.transform.localScale = new Vector3(scale, scale, 1);
+        }
+
+        public override void SetVisible(bool b)
+        {
+            renderer.enabled = b;
+            if (animator != null)
+            {
+                animator.SetVisible(b);
+            }
+        }
+
         /// <summary>
         /// make entity not able to attack at all
         /// </summary>

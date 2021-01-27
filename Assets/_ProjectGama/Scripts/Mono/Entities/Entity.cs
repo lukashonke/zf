@@ -1671,6 +1671,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             }
         }
 
+        public virtual float GetVisualScale()
+        {
+            return transform.localScale.x;
+        }
+
+        public virtual void SetVisualScale(float scale)
+        {
+
+        }
+
+        public virtual void SetVisible(bool b)
+        {
+
+        }
+
         public virtual void ToggleColliderWithWalls(bool enable)
         {
             foreach (Collider2D child in GetComponentsInChildren<Collider2D>())

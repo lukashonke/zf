@@ -7,6 +7,7 @@ using Assets._ProjectGama.Scripts.Data.Ai.Activities;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Util;
 using Pathfinding;
@@ -262,6 +263,45 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                     }
                 }
             });
+        }
+
+        public IEnumerator FindDeadZombiesInTrapsToCarry(Worker worker, float maxDistance)
+        {
+            var fromPosition = worker.GetPosition();
+
+            var maxDistSqr = maxDistance * maxDistance;
+
+            var traps = Gamesystem.Instance.GameobjectHolder.traps.OfType<CorpsePullTrap>()
+                .Where(t => t.isAlive && t.CountZombies() > 0 && t.markedToBeEmptiedBy == null);
+
+            var trapsFiltered = traps.Select(dz => new { trap = dz, dist = Utils.Dist2(fromPosition, dz.GetPosition()) }).Where(dz => dz.dist < maxDistSqr).OrderBy(dz => dz.trap.CountZombies()).ToArray();
+
+            if (!trapsFiltered.Any())
+            {
+                worker.orchestratorData.nextZombieFindTime = Time.time + 1f;
+                yield break;
+            }
+
+            var toEmpty = trapsFiltered.First().trap;
+
+            toEmpty.markedToBeEmptiedBy = worker.GetEntityId();
+
+            worker.SetMainWorkActivity(new RetrieveCorpseFromStorageActivity(worker, toEmpty));
+
+            /*var targets = trapsFiltered.Select(dz => dz.zomb.GetPosition()).ToArray();
+
+            yield return Utils.FindTargetWithShortestPath(worker, fromPosition, targets, (index) =>
+            {
+                if (index > -1)
+                {
+                    var foundTrap = trapsFiltered[index].zomb;
+
+                    if (foundTrap != null && !foundTrap.isAlive && foundTrap.carriedBy == null && foundTrap.markedCarriedById == null)
+                    {
+                        worker.SetMainWorkActivity(new PickupZombieActivity(worker, new List<Zombie>() { foundTrap }, true));
+                    }
+                }
+            });*/
         }
 
         public IEnumerator FindDeadZombiesToCarry(Worker worker, float maxDistance)
