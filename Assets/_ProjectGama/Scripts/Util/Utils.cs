@@ -46,6 +46,8 @@ namespace Assets._ProjectGama.Scripts.Util
         public const int SOLDIERS_LAYER = 11;
         public const int DEFAULT_LAYER = 0;
         public const int GROUNDTRAP_LAYER = 16;
+        public const int COLLIDER_WITH_WALLS_LAYER = 19;
+
 
         public static int seeLayerMask = 1 << Utils.SOLDIERS_LAYER | 1 << Utils.ENEMIES_LAYER | 1 << Utils.DOOR_LAYER | 1 << Utils.GROUNDTRAP_LAYER;
 
