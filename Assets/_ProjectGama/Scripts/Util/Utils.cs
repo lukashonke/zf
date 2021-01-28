@@ -1232,14 +1232,9 @@ namespace Assets._ProjectGama.Scripts.Util
 
         public static bool CanCarry(Zombie zombie, Worker worker)
         {
-            if (worker.corpseCarryPolicy == CarryCorpsePolicy.CarryAll)
+            if (worker.corpseCarryPolicy == CarryCorpsePolicy.CarryAll || worker.corpseCarryPolicy == CarryCorpsePolicy.CarryCollectedByTrap)
             {
                 return true;
-            }
-
-            if (worker.corpseCarryPolicy == CarryCorpsePolicy.CarryCollectedByTrap)
-            {
-                return zombie.wasSuckedInByTrap;
             }
 
             switch (zombie.zombieClass)
@@ -1305,6 +1300,21 @@ namespace Assets._ProjectGama.Scripts.Util
         public static bool CheckPositionSafe(Vector3 pos)
         {
             return Gamesystem.Instance.TileNotifier.IsTileSafe(Gamesystem.Instance.StructuresTilemap.WorldToCell(pos));
+        }
+
+        public static int GetZombieClassPriority(ZombieClass zombieClass)
+        {
+            switch (zombieClass)
+            {
+                case ZombieClass.Zombie:
+                    return 1;
+                case ZombieClass.Werewolf:
+                    return 100;
+                case ZombieClass.Skeleton:
+                    return 50;
+                default:
+                    return (int) zombieClass;
+            }
         }
     }
 }

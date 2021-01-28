@@ -173,7 +173,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: ccba7f2074e84b349a36c79c79e1e441, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -475,6 +475,37 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: storedZombies
+      Entry: 7
+      Data: 8|System.Collections.Generic.Dictionary`2[[System.ValueTuple`2[[Assets._ProjectGama.Scripts.Common.ZombieClass,
+        Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
+        Assembly-CSharp]], mscorlib],[System.Int32, mscorlib]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 9|System.Collections.Generic.GenericEqualityComparer`1[[System.ValueTuple`2[[Assets._ProjectGama.Scripts.Common.ZombieClass,
+        Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
+        Assembly-CSharp]], mscorlib]], mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: markedToBeEmptiedBy
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
   parentEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
@@ -623,7 +654,11 @@ MonoBehaviour:
   applyDamageWeaknessChance: 0
   applyDamageWeaknessDuration: 0
   spitout: {fileID: 0}
+  currentDeadBodies: 0
+  deadBodiesCapacity: 20
   distanceToSuckIn: 0.5
+  speedBackToNormalSize: 1
+  suckInSpeed: 50
 --- !u!1 &8826866056713680184
 GameObject:
   m_ObjectHideFlags: 0

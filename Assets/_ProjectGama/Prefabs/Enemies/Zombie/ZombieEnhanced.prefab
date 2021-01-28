@@ -334,6 +334,7 @@ MonoBehaviour:
   onGunHitSound: BulletFleshHit
   onArrowHitWhenDeadSound: ArrowFleshHitDead
   onGunHitWhenDeadSound: BulletFleshHitDead
+  onChickenHitSound: 
   prefabId: 60
   entityId: 0
   isBuildingPlaceholder: 0
@@ -370,7 +371,8 @@ MonoBehaviour:
   footstepsGrass: GrassFootstep
   footstepsMud: MudFootsteps
   level: 1
-  onDieIntervalTillDisappears: 60
+  positionInt: {x: 0, y: 0, z: 0}
+  onDieIntervalTillDisappears: 120
   attackTarget: {fileID: 0}
   attackTargetId: 0
   attackTargetDistance: 0
@@ -470,6 +472,7 @@ MonoBehaviour:
   damagedByUnknownTarget: 0
   lastDamagedbyUnknownTargetTime: 0
   lastDamagedTime: 0
+  wasSuckedInByTrap: 0
   isClimbingWall: 0
   isOnWall: 0
   canClimbDown: 0

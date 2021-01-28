@@ -73,7 +73,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             Ai = new BaseAi(this, 0f);
             Ai.Modules = new List<AiModule>();
 
-            Ai.Modules.Add(new TrapTargetAttackClosest(0.2f, maxTriggerDistanceFromTrap, true, () => CanAutoAim() && !isFiring, originalRotation, CanAutoAttack, true));
+            Ai.Modules.Add(new TrapTargetAttackClosest(0.2f, maxTriggerDistanceFromTrap, true, () => CanAutoAim() && !isFiring, originalRotation, CanAutoAttack, true, TrapTargetAttackClosest.TargetPriority.ByStrongest));
         }
 
         public override bool CanAutoAim()

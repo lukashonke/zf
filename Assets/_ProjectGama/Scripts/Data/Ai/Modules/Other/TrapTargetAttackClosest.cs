@@ -17,6 +17,12 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
     /// </summary>
     public class TrapTargetAttackClosest : AiModule
     {
+        public enum TargetPriority
+        {
+            ClosestFirst,
+            ByStrongest
+        }
+
         /// <summary>
         /// how far this entity can see enemies to hate them
         /// </summary>
@@ -29,8 +35,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
         private readonly Func<Entity, bool> canAutoAttackFunc;
 
         private readonly bool onlyDead;
+        private readonly TargetPriority targetPriority;
 
-        public TrapTargetAttackClosest(float updateInterval, float visibilityRange, bool setRotationTarget, Func<bool> canRun, Quaternion? baseRotation, Func<Entity, bool> canAutoAttackFunc, bool onlyDead) : base(updateInterval)
+        public TrapTargetAttackClosest(float updateInterval, float visibilityRange, bool setRotationTarget, Func<bool> canRun, Quaternion? baseRotation, Func<Entity, bool> canAutoAttackFunc, bool onlyDead, TargetPriority targetPriority) : base(updateInterval)
         {
             this.visibilityRange = visibilityRange;
             this.setRotationTarget = setRotationTarget;
@@ -38,6 +45,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
             this.baseRotation = baseRotation;
             this.canAutoAttackFunc = canAutoAttackFunc;
             this.onlyDead = onlyDead;
+            this.targetPriority = targetPriority;
         }
 
         public override void OnStart(Character character)
@@ -114,9 +122,22 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
             var pos = character.GetPosition();
 
-            var nearby = targets
-                .OrderBy(c => Utils.Dist2(pos, c.GetBoundsPosition(character.GetPosition())))
-                .FirstOrDefault();
+            Entity nearby;
+            switch (targetPriority)
+            {
+                case TargetPriority.ClosestFirst:
+                    nearby = targets
+                        .OrderBy(c => Utils.Dist2(pos, c.GetBoundsPosition(character.GetPosition())))
+                        .FirstOrDefault();
+                    break;
+                case TargetPriority.ByStrongest:
+                    nearby = targets
+                        .OrderByDescending(c => Utils.GetZombieClassPriority(((Zombie)c).zombieClass))
+                        .FirstOrDefault();
+                    break;
+                default:
+                    throw new NotImplementedException("no implementation for " + targetPriority);
+            }
 
             if (nearby != null)
             {
