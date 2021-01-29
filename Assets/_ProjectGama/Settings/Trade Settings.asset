@@ -40,7 +40,7 @@ MonoBehaviour:
     slotTaken: 100
     boughtAmountFirstButton: 10
     boughtAmountSecondButton: 100
-    canBeBoughtForMoney: 1
+    canBeBoughtForMoney: 0
     priceFor1WhenBoughtForMoney: 10
     canBeCrafted: 0
     craftAmmount: 1
@@ -52,7 +52,7 @@ MonoBehaviour:
     slotTaken: 100
     boughtAmountFirstButton: 10
     boughtAmountSecondButton: 100
-    canBeBoughtForMoney: 1
+    canBeBoughtForMoney: 0
     priceFor1WhenBoughtForMoney: 10
     canBeCrafted: 0
     craftAmmount: 1
@@ -64,7 +64,7 @@ MonoBehaviour:
     slotTaken: 1
     boughtAmountFirstButton: 1
     boughtAmountSecondButton: 10
-    canBeBoughtForMoney: 1
+    canBeBoughtForMoney: 0
     priceFor1WhenBoughtForMoney: 10
     canBeCrafted: 1
     craftAmmount: 10
