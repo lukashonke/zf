@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using System.Collections.Generic;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using UnityEngine;
 using UnityEngine.Events;
@@ -30,19 +31,26 @@ namespace Assets._ProjectGama.Scripts.Mono.UI.Views
         [SerializeField]
         public float DelayBetweenUpdate = 5f;
 
+        private Dictionary<long, Entity> entities;
         private bool IsEnabled = false;
+
+        void Start()
+        {
+            GameObject go = GameObject.Find("DamageView");
+            go.SetActive(true);
+        }
 
         public void DamageViewClick()
         {
             Debug.Log("User clicked on DameStateView button.");
             if(this.IsEnabled)
             {
-                StopCoroutine("EnableView");
+                StopCoroutine(EnableView());
                 this.DisableView();
             }
             else
             {
-                StartCoroutine("EnableView");
+                StartCoroutine(EnableView());
 
             }
         }
@@ -53,19 +61,19 @@ namespace Assets._ProjectGama.Scripts.Mono.UI.Views
             this.IsEnabled = true;
 
             // enabling of view
-            while (this.IsEnabled)
-            {
-                foreach (Entity entity in GetAllEntities())
+         
+                this.entities = GetAllEntities();
+                foreach (var valuePair in this.entities)
                 {
-                    var hpInPercent = GetCurrentHpInPercent(entity);
+                    var hpInPercent = GetCurrentHpInPercent(valuePair.Value);
                     var colorToAdd = GetColorBasedOnHpPercentage(hpInPercent);
 
-                    ChangeColor(entity, colorToAdd);
-                }
-
-                yield return new WaitForSeconds(this.DelayBetweenUpdate);
+                    ChangeColor(valuePair.Value, colorToAdd);
+                    yield return null;
             }
 
+                
+            
         }
 
         private void DisableView()
@@ -73,23 +81,25 @@ namespace Assets._ProjectGama.Scripts.Mono.UI.Views
             Debug.Log("Damage View is disabled");
             this.IsEnabled = false;
 
-            foreach (Entity entity in GetAllEntities())
+            this.entities = GetAllEntities();
+            foreach (var entity in this.entities)
             {
-                ChangeColor(entity, Color.white);
+                ChangeColor(entity.Value, Color.white);
             }
         }
 
-        private static void ChangeColor(Entity entity, Color toColor)
+        private void ChangeColor(Entity entity, Color toColor)
         {
-            if (entity.spriteRenrer != null)
+            if (entity.SpriteRenderer != null)
             {
-                entity.spriteRenrer.color = toColor;
+                entity.SpriteRenderer.color = toColor;
             }
         }
 
-        private static Entity[] GetAllEntities()
+        private static Dictionary<long, Entity> GetAllEntities()
         {
-           var allEntities = GameObject.FindObjectsOfType<Entity>();
+           //var allEntities = GameObject.FindObjectsOfType<Entity>();
+           var allEntities = GameobjectHolder.Instance.references;
            return allEntities;
         }
 

@@ -15,7 +15,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4294967295
   m_IsActive: 1
 --- !u!4 &5133736336406201613
 Transform:
@@ -48,3 +48,4 @@ MonoBehaviour:
   middleDamageColor: {r: 0.81960785, g: 0.73959565, b: 0.09019606, a: 0.8666667}
   littleDamageColor: {r: 0.40431264, g: 0.9056604, b: 0, a: 0.80784315}
   defaultColor: {r: 0.26415092, g: 0.25268778, b: 0.25268778, a: 0.8666667}
+  DelayBetweenUpdate: 5
