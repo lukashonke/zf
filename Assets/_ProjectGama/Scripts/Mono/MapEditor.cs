@@ -10,6 +10,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
+using Assets._ProjectGama.Scripts.Mono.UI.Views;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Michsky.UI.ModernUIPack;
@@ -46,6 +47,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public GameObject entityClickUpgradeTemplate;
 
         public GameObject finishTrapTriggerButton;
+
+        public GameObject damageView;
 
         public BuildMenuCategory[] buildMenus;
 
@@ -1848,6 +1851,12 @@ namespace Assets._ProjectGama.Scripts.Mono
                 Destroy(placeholder);
                 this.placeholder = null;
             }
+        }
+
+        public void CallDestroyView()
+        {
+            Debug.Log("CallDestroyView() was called from MapEditor.cs");
+            Gamesystem.Instance.damageView.DamageViewClick();
         }
 
         public void OpenMenu(string menuLabel)

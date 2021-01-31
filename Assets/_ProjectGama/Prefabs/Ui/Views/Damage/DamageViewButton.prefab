@@ -34,7 +34,7 @@ RectTransform:
   - {fileID: 4938789107951282588}
   - {fileID: 4938789107347203863}
   - {fileID: 4938789108204964834}
-  - {fileID: 7494171480062467744}
+  - {fileID: 7877178611593049966}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -125,11 +125,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4310054807213318465, guid: 7e147383b9513e0459d12e8439935f2b,
+      - m_Target: {fileID: 7035442425098767598, guid: 38dcabb6ffe559f4bba924b9610f1eaf,
           type: 3}
-        m_TargetAssemblyTypeName: Assets._ProjectGama.Scripts.Mono.UI.Views.DamageStateView,
-          Assembly-CSharp
-        m_MethodName: DamageViewClick
+        m_TargetAssemblyTypeName: Assets._ProjectGama.Scripts.Mono.MapEditor, Assembly-CSharp
+        m_MethodName: CallDestroyView
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -442,7 +441,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!1001 &3404181178188389293
+--- !u!1001 &3057924123281797731
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -511,9 +510,9 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7e147383b9513e0459d12e8439935f2b, type: 3}
---- !u!4 &7494171480062467744 stripped
+--- !u!4 &7877178611593049966 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5133736336406201613, guid: 7e147383b9513e0459d12e8439935f2b,
     type: 3}
-  m_PrefabInstance: {fileID: 3404181178188389293}
+  m_PrefabInstance: {fileID: 3057924123281797731}
   m_PrefabAsset: {fileID: 0}
