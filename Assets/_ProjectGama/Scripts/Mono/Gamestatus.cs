@@ -906,7 +906,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 int notificationId = "player-population-nobeds".GetHashCode();
                 if (playerPopulation > populationLimit)
                 {
-                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Not enough beds for your units!", "Some soldiers or workers will not regenerate HP.", float.MaxValue, Gamesystem.References.genericIcon);
+                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Population limit exceeded!", "TODO", float.MaxValue, Gamesystem.References.genericIcon);
                 }
                 else
                 {

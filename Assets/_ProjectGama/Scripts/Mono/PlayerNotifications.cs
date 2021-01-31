@@ -82,24 +82,24 @@ namespace Assets._ProjectGama.Scripts.Mono
                     notifyAboutStorage = false;
                 }
 
-                notificationId = "no-zombiestorage".GetHashCode();
-                if (notifyAboutMorgue && !GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == RoomType.ZombieStorage && r.CanFunction()))
+                /*notificationId = "no-zombiestorage".GetHashCode();
+                if (notifyAboutMorgue)
                 {
                     Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Morgue.", "Morgue allows you to store and sell enemy corpses.", float.MaxValue, Gamesystem.References.genericIcon);
                 }
-                else
+                else*/
                 {
-                    if (notifyAboutMorgue)
+                    /*if (notifyAboutMorgue)
                     {
                         Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
                         notifyAboutMorgue = false;
-                    }
+                    }*/
 
-                    if (adviceAboutFood)
+                    /*if (adviceAboutFood)
                     {
                         Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info, "advice-getfood".GetHashCode(), $"Focus on finding food", "Your units want to eat. No food makes them less effective.", float.MaxValue, Gamesystem.References.resourceFoodIcon);
                         adviceAboutFood = false;
-                    }
+                    }*/
 
                     if (adviceAboutWood)
                     {
@@ -136,7 +136,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
 
-                notificationId = "not-enough-food".GetHashCode();
+                /*notificationId = "not-enough-food".GetHashCode();
                 if (!Gamesystem.Instance.Status.HasResource(1, GameResource.Food) && GameobjectHolder.Instance.players.Any())
                 {
                     Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Not enough food for your units!", "Your workers and soldiers will not regenerate HP.", float.MaxValue, Utils.GetResourceIcon(GameResource.Food));
@@ -144,7 +144,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 else
                 {
                     Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
-                }
+                }*/
 
                 notificationId = "not-enough-money".GetHashCode();
                 if (!Gamesystem.Instance.Status.HasResource(1, GameResource.Money) && GameobjectHolder.Instance.players.Any())

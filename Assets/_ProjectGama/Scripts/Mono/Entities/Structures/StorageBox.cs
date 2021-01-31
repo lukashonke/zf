@@ -124,27 +124,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         /// </summary>
         public virtual int AddResourceToStorage(GameResource resource, int ammount)
         {
-            if (!resources.ContainsKey(resource))
+            /*if (!resources.ContainsKey(resource))
             {
                 resources.Add(resource, 0);
-            }
+            }*/
 
-            int currentStored = GetTakenCapacity();
-            int remainingCapacity = Gamestatus.Instance.GetResourceStorageCapacity() - currentStored;
-            int toBeAddedCapacity = ammount * resource.GetSlotsTaken();
+            //int currentStored = GetTakenCapacity();
+            //int remainingCapacity = Gamestatus.Instance.GetResourceStorageCapacity() - currentStored;
+            //int toBeAddedCapacity = ammount * resource.GetSlotsTaken();
 
-            int toAddCapacity = Math.Min(remainingCapacity, toBeAddedCapacity);
-            int toAdd = toAddCapacity / resource.GetSlotsTaken();
+            //int toAddCapacity = Math.Min(remainingCapacity, toBeAddedCapacity);
+            //int toAdd = toAddCapacity / resource.GetSlotsTaken();
 
-            if (toAdd > 0)
+            /*if (toAdd > 0)
             {
                 resources[resource] += toAdd;
-            }
+            }*/
 
             RecalcTakenCapacity();
             UpdatePermanentTextInfo();
 
-            return toAdd;
+            return ammount;
         }
 
         /// <summary>
@@ -153,7 +153,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         /// </summary>
         public virtual int RemoveResourceFromStorage(GameResource resource, int ammount)
         {
-            if (!resources.ContainsKey(resource)) return 0;
+            RecalcTakenCapacity();
+            UpdatePermanentTextInfo();
+
+            return ammount;
+
+            /*if (!resources.ContainsKey(resource)) return 0;
 
             if (resources[resource] >= ammount)
             {
@@ -173,7 +178,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 UpdatePermanentTextInfo();
 
                 return toRemove;
-            } 
+            } */
         }
 
         /// <summary>

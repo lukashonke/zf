@@ -62,8 +62,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
                 sr.sprite = sprites[random];
                 this.spriteIndex = random;
             }
-
-            triggerCollider = GetComponents<Collider2D>().SingleOrDefault(t => !t.isTrigger);
         }
 
         public override void Start()

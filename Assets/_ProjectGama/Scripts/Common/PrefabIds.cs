@@ -108,6 +108,12 @@
         WerewolfRepulsor = 74,
         SkeletonRepulsor = 75,
         ShipCannonTrap = 76,
-        CorpsePullTrap = 77
+        CorpsePullTrap = 77,
+
+        ZombieFatWeak = 78,
+        ZombieSkinnyWeak = 79,
+
+        ZombieFatEnhanced = 80,
+        ZombieSkinnyEnhanced = 81
     }
 }

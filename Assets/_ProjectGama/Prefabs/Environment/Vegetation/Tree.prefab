@@ -254,14 +254,17 @@ MonoBehaviour:
   onGunHitSound: 
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
+  onChickenHitSound: 
   prefabId: 10
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
   team: 0
   physicalSize: 1
-  hp: 3000
-  maxHp: 3000
+  hp: 6000
+  maxHp: 6000
+  armor: 0
+  maxArmor: 0
   isAlive: 0
   attackers: []
   attackersCount: 0

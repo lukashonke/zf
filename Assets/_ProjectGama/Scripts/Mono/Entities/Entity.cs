@@ -1336,10 +1336,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             {
                 PlaySound(onGunHitSound);
             }
-            else if (ammoType == GameResource.Chicken)
+            /*else if (ammoType == GameResource.Chicken)
             {
                 PlaySound(onChickenHitSound);
-            }
+            }*/
         }
 
         /// <summary>
