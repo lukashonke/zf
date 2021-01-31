@@ -29,6 +29,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
 
         public Dictionary<PrefabIds, Sprite> prefabIcons = new Dictionary<PrefabIds, Sprite>();
 
+        public Dictionary<DamageOverlayType, List<Sprite>> damageOverlay = new Dictionary<DamageOverlayType, List<Sprite>>();
+
         [Button("Recalculate shadows")]
         public void UpdateShadows()
         {
@@ -73,5 +75,11 @@ namespace Assets._ProjectGama.Scripts.Scriptable
 
         Tree,
         Bush
+    }
+
+    public enum DamageOverlayType
+    {
+        Unknown,
+        SquareWall
     }
 }

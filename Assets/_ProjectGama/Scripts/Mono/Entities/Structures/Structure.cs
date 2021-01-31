@@ -5,6 +5,7 @@ using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
+using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
@@ -31,6 +32,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     {
         //TODO Tile dat pryc u Structures a pouzivat jen GridInformation na ulozeni infa o tom kde je Structure
         [FoldoutGroup("Structure")] public Tile tile;
+
+        public SpriteRenderer damageOverlay;
+        public SpriteMask damageOverlayMask;
+        public DamageOverlayType damageOverlayType = DamageOverlayType.Unknown;
 
         public Vector3Int startPosition;
         public Vector3Int[] tilesPositions;
@@ -123,7 +128,32 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             lastReceivedDamage = Time.time;
 
-            return base.ReceiveDamage(damage, dealer, isCritical, damageLocation, attackType);
+            var retValue = base.ReceiveDamage(damage, dealer, isCritical, damageLocation, attackType);
+
+            UpdateDamageOverlay();
+
+            return retValue;
+        }
+
+        public void UpdateDamageOverlay()
+        {
+            if (damageOverlay != null)
+            {
+                if (damageOverlayMask != null)
+                {
+                    damageOverlayMask.sprite = this.SpriteRenderer.sprite;
+                }
+
+                var overlays = Gamesystem.Instance.visualSettings.damageOverlay[damageOverlayType];
+
+                var step = maxHp / (float)(overlays.Count + 1);
+
+                var overlayIndex = overlays.Count - (int)Math.Ceiling(hp / (float)step);
+
+                if (overlayIndex == -1) return;
+
+                damageOverlay.sprite = overlays[overlayIndex];
+            }
         }
 
         private float lastReceivedDamage;
@@ -153,6 +183,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                         healthbar.SetHp(hp);
                         healthbar.SetArmor(armor);
                     }
+
+                    UpdateDamageOverlay();
                 }
 
                 yield return waiter;

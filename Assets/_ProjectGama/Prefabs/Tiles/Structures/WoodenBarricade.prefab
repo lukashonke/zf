@@ -294,6 +294,9 @@ MonoBehaviour:
   buildDuration: 3
   SpriteRenderer: {fileID: 0}
   tile: {fileID: 0}
+  damageOverlay: {fileID: 0}
+  damageOverlayMask: {fileID: 0}
+  damageOverlayType: 1
   startPosition: {x: 0, y: 0, z: 0}
   tilesPositions: []
   regenerateHpAmount: 10
@@ -318,7 +321,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2.15, y: 2.05}
+    oldSize: {x: 0.8634538, y: 0.82329315}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
