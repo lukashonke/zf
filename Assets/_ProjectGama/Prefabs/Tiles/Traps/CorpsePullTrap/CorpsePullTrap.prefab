@@ -173,7 +173,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: ccba7f2074e84b349a36c79c79e1e441, type: 2}
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -194,7 +194,7 @@ SpriteRenderer:
   m_SortingLayerID: 760021439
   m_SortingLayer: -5
   m_SortingOrder: 10
-  m_Sprite: {fileID: 21300000, guid: 79f0d06139e15874a88d4f18306b0bbe, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b97369046f20f564389ef90dd95898c6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -222,7 +222,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.35341364, y: 1.0803213}
+    oldSize: {x: 1.55, y: 2.62}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -525,6 +525,7 @@ MonoBehaviour:
   isBuildingPlaceholder: 0
   isRegistered: 0
   team: 0
+  activityPoints: 0
   physicalSize: 1
   hp: 100
   maxHp: 100
@@ -538,6 +539,7 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
   buildDuration: 4
+  SpriteRenderer: {fileID: 0}
   receiveDamageEffect: {fileID: 0}
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 0}

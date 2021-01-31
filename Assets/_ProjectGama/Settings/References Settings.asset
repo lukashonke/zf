@@ -31,17 +31,18 @@ MonoBehaviour:
   autoOpenIcon: {fileID: 21300000, guid: a392cb367369c234fab00dc51a757a7d, type: 3}
   changeTriggerIcon: {fileID: 21300000, guid: a392cb367369c234fab00dc51a757a7d, type: 3}
   enableDisableIcon: {fileID: 21300000, guid: a392cb367369c234fab00dc51a757a7d, type: 3}
-  resourceMoneyIcon: {fileID: 21300000, guid: f522ca9a03c574a608d60dda39be6d47, type: 3}
-  resourceWoodIcon: {fileID: 21300000, guid: 01ddeadc742c6404f81c326827ed2f1f, type: 3}
-  resourceFoodIcon: {fileID: 21300000, guid: 4b7d82f39624b5c4cafcf414ba60ba24, type: 3}
-  resourceDemonEssenceIcon: {fileID: 456117211064905978, guid: 8cdd847ab4f914d4cb3d23e9eb98958d,
+  resourceMoneyIcon: {fileID: 21300000, guid: 5f64e408e51d2c245a929426573d1e9e, type: 3}
+  resourceWoodIcon: {fileID: 21300000, guid: fbbafa709888fcd4fa6d65e6cbb6b6b7, type: 3}
+  resourceFoodIcon: {fileID: 21300000, guid: 082eebc8b42b8c94d81131044e5e20f9, type: 3}
+  resourceDemonEssenceIcon: {fileID: 21300000, guid: 5d789cdcb1c283441b8f8294c08ab2ec,
     type: 3}
-  resourceWheatIcon: {fileID: 21300000, guid: bb2878004fbc0be4f8a81bdd8372ae87, type: 3}
+  resourceWheatIcon: {fileID: 21300000, guid: ab46278f043262b4cbe4e452f85bba7e, type: 3}
   resourceCorpseIcon: {fileID: 21300000, guid: 41298dacdcb159741ad4ec028c92dcec, type: 3}
-  resourceStoneIcon: {fileID: 21300000, guid: 465169b8500786940bf5f50b102f8f72, type: 3}
-  resourceExplosiumIcon: {fileID: 0}
-  resourceArrowsIcon: {fileID: 21300000, guid: 065f43df29dd2234fb5248677dccc962, type: 3}
-  resourceAmmoIcon: {fileID: 21300000, guid: de3132fca25699e44b49b4ed14814b36, type: 3}
+  resourceStoneIcon: {fileID: 21300000, guid: 051c5441200d26f4ba9572f6b59ea7f7, type: 3}
+  resourceExplosiumIcon: {fileID: 21300000, guid: d22be2126a8d7534d91c8a49ffcc7e2a,
+    type: 3}
+  resourceArrowsIcon: {fileID: 21300000, guid: 4fd4d39b53ff908448248524a784a28f, type: 3}
+  resourceAmmoIcon: {fileID: 21300000, guid: ed2f43c58f405e5448d3c7fd1eb07c5f, type: 3}
   resourceShotgunAmmoIcon: {fileID: 21300000, guid: 529769bfbb2b98942942817e49271cb6,
     type: 3}
   zombieDeadBodyIcon: {fileID: 21300000, guid: 84512996faa4c9e4ea414ed1f278b804, type: 3}

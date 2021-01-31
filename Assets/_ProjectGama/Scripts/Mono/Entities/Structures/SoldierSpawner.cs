@@ -14,6 +14,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public class SoldierSpawner : Structure
     {
+        public SoldierSpawner()
+        {
+            width = 3;
+        }
+
         public override void SaveReferences()
         {
             base.SaveReferences();

@@ -103,7 +103,7 @@ SpriteRenderer:
   m_SortingLayerID: 540008877
   m_SortingLayer: -8
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: bffb4f825339d0c4393867560da7bda2, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 017e8939657f2814d81a773003b725fd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.5294118}
   m_FlipX: 0
   m_FlipY: 0
@@ -190,7 +190,7 @@ SpriteRenderer:
   m_SortingLayerID: 96351001
   m_SortingLayer: -7
   m_SortingOrder: 2
-  m_Sprite: {fileID: 21300000, guid: b508b7bce43012042b03d0ccb6e9fee4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 223e015d7e914eb489287067a43cadcf, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -318,7 +318,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.0361446, y: 1.0361446}
+    oldSize: {x: 2.15, y: 2.05}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0

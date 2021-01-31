@@ -21,6 +21,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             craftedResource = GameResource.DemonEssence;
 
+            width = 2;
+
             foreach (ZombieClass zombieType in Enum.GetValues(typeof(ZombieClass)))
             {
                 foreach (ZombieCorpseDamage zombieCorpseDamage in Enum.GetValues(typeof(ZombieCorpseDamage)))

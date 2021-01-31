@@ -23,9 +23,10 @@ MonoBehaviour:
     SerializationNodes: []
   resources:
   - resource: 0
-    initialAmount: 500
+    initialAmount: 0
     visibleInResourcesOverview: 1
     slotTaken: 1
+    activityPointPerResource: 0
     boughtAmountFirstButton: 10
     boughtAmountSecondButton: 100
     canBeBoughtForMoney: 0
@@ -38,6 +39,7 @@ MonoBehaviour:
     initialAmount: 0
     visibleInResourcesOverview: 1
     slotTaken: 100
+    activityPointPerResource: 0
     boughtAmountFirstButton: 10
     boughtAmountSecondButton: 100
     canBeBoughtForMoney: 0
@@ -50,6 +52,7 @@ MonoBehaviour:
     initialAmount: 0
     visibleInResourcesOverview: 1
     slotTaken: 100
+    activityPointPerResource: 0
     boughtAmountFirstButton: 10
     boughtAmountSecondButton: 100
     canBeBoughtForMoney: 0
@@ -62,6 +65,7 @@ MonoBehaviour:
     initialAmount: 0
     visibleInResourcesOverview: 1
     slotTaken: 1
+    activityPointPerResource: 0
     boughtAmountFirstButton: 1
     boughtAmountSecondButton: 10
     canBeBoughtForMoney: 0
@@ -76,6 +80,7 @@ MonoBehaviour:
     initialAmount: 0
     visibleInResourcesOverview: 1
     slotTaken: 1
+    activityPointPerResource: 0
     boughtAmountFirstButton: 1
     boughtAmountSecondButton: 10
     canBeBoughtForMoney: 0
@@ -92,6 +97,7 @@ MonoBehaviour:
     initialAmount: 0
     visibleInResourcesOverview: 0
     slotTaken: 1
+    activityPointPerResource: 0
     boughtAmountFirstButton: 10
     boughtAmountSecondButton: 100
     canBeBoughtForMoney: 0
@@ -104,6 +110,7 @@ MonoBehaviour:
     initialAmount: 0
     visibleInResourcesOverview: 1
     slotTaken: 100
+    activityPointPerResource: 0
     boughtAmountFirstButton: 10
     boughtAmountSecondButton: 100
     canBeBoughtForMoney: 0
@@ -116,6 +123,7 @@ MonoBehaviour:
     initialAmount: 0
     visibleInResourcesOverview: 1
     slotTaken: 10
+    activityPointPerResource: 0
     boughtAmountFirstButton: 10
     boughtAmountSecondButton: 100
     canBeBoughtForMoney: 0
@@ -130,6 +138,7 @@ MonoBehaviour:
     initialAmount: 0
     visibleInResourcesOverview: 1
     slotTaken: 100
+    activityPointPerResource: 0
     boughtAmountFirstButton: 10
     boughtAmountSecondButton: 100
     canBeBoughtForMoney: 0

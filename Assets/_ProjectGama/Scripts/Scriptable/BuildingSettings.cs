@@ -897,7 +897,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.Worker,
                         label = "Worker",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 100)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
                         priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.workerPrefab.GetPlayer().dailyWage), new ItemCost(GameResource.Food, 1)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
