@@ -3,7 +3,7 @@
     public enum RoomType
     {
         Unknown,
-        Barracks,
+        HeroLounge,
         ZombieStorage,
         Storage,
         Workshop,

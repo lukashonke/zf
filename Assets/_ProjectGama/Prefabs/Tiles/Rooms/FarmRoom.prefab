@@ -215,6 +215,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   tiles: []
+  minimumWidthTiles: 4
+  minimumHeightTiles: 3
+  mustBeSurroundedByWalls: 1
   warningText: {fileID: 0}
   ovens: []
 --- !u!1001 &8291228730872421660

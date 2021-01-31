@@ -135,6 +135,20 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             UpdateBuildItemHovers();
 
+            if (scheduledBuilds.Count > 0)
+            {
+                foreach (ScheduledBuild build in scheduledBuilds)
+                {
+                    if (build.aborted)
+                    {
+                        scheduledBuilds.Remove(build);
+                        break;
+                    }
+
+                    build.OnUpdate();
+                }
+            }
+
             if (Gamesystem.Instance.MouseOverUi()) return;
 
             if (Input.GetKeyDown(KeyCode.Space))
@@ -966,27 +980,37 @@ namespace Assets._ProjectGama.Scripts.Mono
                                     var spawnAtPos = targetPos;
                                     Vector3? moveToPosition = null;
 
-                                    if (activeBuildingItem.spawnAtSoldierSpawner && GameobjectHolder.Instance.structures.ContainsKey(typeof(SoldierSpawner)))
+                                    if (activeBuildingItem.buildDuration > 0)
                                     {
-                                        var spawners = GameobjectHolder.Instance.structures[typeof(SoldierSpawner)];
-
-                                        if (spawners.Any())
+                                        AddScheduledBuild(new ScheduledBuild()
                                         {
-                                            moveToPosition = targetPos;
-                                            spawnAtPos = spawners.First().GetPosition();
+                                            menuItem = activeBuildingItem,
+                                        });
+                                    }
+                                    else
+                                    {
+                                        if (activeBuildingItem.spawnAtSoldierSpawner && GameobjectHolder.Instance.structures.ContainsKey(typeof(SoldierSpawner)))
+                                        {
+                                            var spawners = GameobjectHolder.Instance.structures[typeof(SoldierSpawner)];
+
+                                            if (spawners.Any())
+                                            {
+                                                moveToPosition = targetPos;
+                                                spawnAtPos = spawners.First().GetPosition();
+                                            }
                                         }
-                                    }
 
-                                    var go = SpawnObject(spawnAtPos, spawnTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity, spawnTile.onSpawnAction, activeBuildingItem);
+                                        var go = SpawnObject(spawnAtPos, spawnTile.prefab, placeholder?.transform.rotation ?? Quaternion.identity, spawnTile.onSpawnAction, activeBuildingItem);
 
-                                    if (!go?.GetEntity()?.PlayOnPlacedByPlayerSound() ?? false)
-                                    {
-                                        MasterAudio.PlaySoundAndForget(Gamesystem.References.buildSoundEffect);
-                                    }
+                                        if (!go?.GetEntity()?.PlayOnPlacedByPlayerSound() ?? false)
+                                        {
+                                            MasterAudio.PlaySoundAndForget(Gamesystem.References.buildSoundEffect);
+                                        }
 
-                                    if (moveToPosition.HasValue)
-                                    {
-                                        go?.GetCharacter()?.SetMoveTarget(() => targetPos, true);
+                                        if (moveToPosition.HasValue)
+                                        {
+                                            go?.GetCharacter()?.SetMoveTarget(() => targetPos, true);
+                                        }
                                     }
                                 }
                                 else
@@ -1153,7 +1177,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             switch (roomType)
             {
-                case RoomType.Barracks:
+                case RoomType.HeroLounge:
                 {
                     roomGo = Instantiate(Gamesystem.References.baracksRoomPrefab, roomPrefabPos, Quaternion.identity);
                     break;
@@ -1993,20 +2017,41 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private void OnBuildMenuItemSelected(BuildMenuItem menuItem, BuildMenuCategory category)
         {
-            CloseActiveMenu(false);
+            if (menuItem.builtWithoutPosition)
+            {
+                this.activeBuildingCategory = category;
+                this.activeBuildingItem = menuItem;
 
-            Gamesystem.Instance.GameobjectSelector.ClearSelected();
+                if (CanBuy(menuItem) && CanBuildAtPosition(Utils.GetMousePosition(), false, true))
+                {
+                    Buy(menuItem);
 
-            this.activeBuildingCategory = category;
-            this.activeBuildingItem = menuItem;
-            this.isChangingTrigger = false;
+                    AddScheduledBuild(new ScheduledBuild()
+                    {
+                        menuItem = menuItem,
+                    });
+                }
 
-            DeletePlaceholders();
-            DeletePlaceholder();
+                this.activeBuildingCategory = null;
+                this.activeBuildingItem = null;
+            }
+            else
+            {
+                CloseActiveMenu(false);
 
-            this.buildTooltip.SetActive(false);
+                Gamesystem.Instance.GameobjectSelector.ClearSelected();
 
-            this.placeholderRotation = Quaternion.identity;
+                this.activeBuildingCategory = category;
+                this.activeBuildingItem = menuItem;
+                this.isChangingTrigger = false;
+
+                DeletePlaceholders();
+                DeletePlaceholder();
+
+                this.buildTooltip.SetActive(false);
+
+                this.placeholderRotation = Quaternion.identity;
+            }
         }
 
         private IEnumerator CanBuildCheckCoroutine()
@@ -2095,6 +2140,18 @@ namespace Assets._ProjectGama.Scripts.Mono
                             disableBuild = true;
                         }*/
                     }
+                    else if (menuItem.entity is SpawnBuildEntity spawnEntity)
+                    {
+                        if (spawnEntity.prefab.GetEntity() is Soldier soldier)
+                        {
+                            var existing = GameobjectHolder.Instance.soldiers.Count(s => s.isAlive && s.prefabId == menuItem.id);
+
+                            if (existing >= menuItem.limitUnits)
+                            {
+                                disableBuild = true;
+                            }
+                        }
+                    }
                     else
                     {
                         throw new NotImplementedException("limit not supporting for this build type atm");
@@ -2119,6 +2176,15 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             if (activeBuildingItem != null && !isDeleting)
             {
+                if (activeBuildingItem.consumesPopulationLimit)
+                {
+                    if (Gamestatus.Instance.GetFreePopulationLimit() <= 0)
+                    {
+                        if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("No population limit.", false);
+                        return false;
+                    }
+                }
+
                 if (activeBuildingItem.spawnAtSoldierSpawner)
                 {
                     if (GameobjectHolder.Instance.structures.ContainsKey(typeof(SoldierSpawner)))
@@ -2127,9 +2193,14 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                         if (!spawners.Any())
                         {
-                            if(sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("You have no Barracks.", false);
+                            if(sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("You have no Portal.", false);
                             return false;
                         }
+                    }
+                    else
+                    {
+                        if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("You have no Portal.", false);
+                        return false;
                     }
                 }
 
@@ -2141,6 +2212,20 @@ namespace Assets._ProjectGama.Scripts.Mono
                     if (room == null || !activeBuildingItem.requiredRooms.Contains(room.GetRoomType()))
                     {
                         return false;
+                    }
+
+                    if (activeBuildingItem.maxPerRoom > 0)
+                    {
+                        var structures = room.GetStructuresInRoom(true);
+                        var constructionStructures = room.GetConstructionStructuresInRoom(true);
+
+                        int existingCount = structures.Count(s => s.prefabId == activeBuildingItem.id);
+                        existingCount += constructionStructures.Count(s => s.prefabId == activeBuildingItem.id);
+
+                        if (existingCount >= activeBuildingItem.maxPerRoom)
+                        {
+                            return false;
+                        }
                     }
                 }
 
@@ -2624,6 +2709,102 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
 
             return null;
+        }
+
+        public void AddScheduledBuild(ScheduledBuild build)
+        {
+            build.buildStart = Time.time;
+            build.buildEnd = Time.time + build.menuItem.buildDuration;
+
+            scheduledBuilds.Add(build);
+        }
+
+        public List<ScheduledBuild> scheduledBuilds = new List<ScheduledBuild>();
+
+        public class ScheduledBuild
+        {
+            private int buildId;
+
+            public ScheduledBuild()
+            {
+                buildId = Guid.NewGuid().ToString().GetHashCode();
+            }
+
+            public BuildMenuItem menuItem;
+
+            public float buildStart;
+            public float buildEnd;
+
+            private float updateInterval = .5f;
+            private float nextUpdate;
+
+            public bool aborted = false;
+
+            public void OnUpdate()
+            {
+                if (Time.time > nextUpdate)
+                {
+                    nextUpdate = Time.time + updateInterval;
+
+                    Sprite icon = Gamesystem.Instance.visualSettings.GetPrefabIcon(menuItem.id);
+                    if (icon == null) icon = Gamesystem.Instance.references.genericIcon;
+
+                    int seconds = (int) Math.Round((buildEnd - Time.time));
+
+                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Build, buildId, $"Building {menuItem.label}", "Remaining time: " + seconds, (buildEnd - Time.time), icon, true, Abort);
+                }
+
+                if (buildEnd < Time.time)
+                {
+                    Finish();
+                }
+            }
+
+            public void Finish()
+            {
+                if (aborted) return;
+
+                if (menuItem.spawnAtSoldierSpawner)
+                {
+                    if (GameobjectHolder.Instance.structures.ContainsKey(typeof(SoldierSpawner)))
+                    {
+                        var spawners = GameobjectHolder.Instance.structures[typeof(SoldierSpawner)];
+
+                        if (spawners.Any())
+                        {
+                            var spawnAtPos = spawners.First().GetPosition();
+
+                            var spawnEntity = menuItem.entity as SpawnBuildEntity;
+
+                            var go = Gamesystem.Instance.MapEditor.SpawnObject(spawnAtPos, spawnEntity.prefab, Quaternion.identity, spawnEntity.onSpawnAction, menuItem);
+                        }
+                        else
+                        {
+                            Abort();
+                        }
+                    }
+                }
+                else
+                {
+                    Abort();
+                }
+
+                Gamesystem.Instance.NotificationSystem.RemoveNotification(buildId);
+
+                aborted = true;
+            }
+
+            public void Abort()
+            {
+                aborted = true;
+
+                foreach (ItemCost cost in menuItem.priceItems)
+                {
+                    Gamesystem.Instance.Status.AddResource(cost.ammount, cost.resource, true, true);
+                }
+
+                Gamesystem.Instance.NotificationSystem.RemoveNotification(buildId);
+            }
         }
     }
 }

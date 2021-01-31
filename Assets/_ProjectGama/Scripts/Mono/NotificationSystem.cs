@@ -19,6 +19,7 @@ namespace Assets._ProjectGama.Scripts.Mono
     {
         public GameObject notificationWarningTemplate;
         public GameObject notificationTipTemplate;
+        public GameObject notificationBuildTemplate;
 
         [JsonProperty] // TODO save this
         public HashSet<int> shownNotificationIds = new HashSet<int>();
@@ -29,6 +30,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             notificationWarningTemplate.SetActive(false);
             notificationTipTemplate.SetActive(false);
+            notificationBuildTemplate.SetActive(false);
 
             StartCoroutine(UpdateCoroutine());
         }
@@ -69,6 +71,17 @@ namespace Assets._ProjectGama.Scripts.Mono
                             go.GetComponentInChildren<Button>().onClick.AddListener(() =>
                             {
                                 message.until = 0;
+                            });
+                            break;
+                        case MessageType.Build:
+                            go = Instantiate(notificationBuildTemplate, notificationBuildTemplate.transform.parent);
+                            go.GetComponentInChildren<Button>().onClick.AddListener(() =>
+                            {
+                                message.until = 0;
+                                if (message.onAbort != null)
+                                {
+                                    message.onAbort();
+                                }
                             });
                             break;
                         default:
@@ -135,7 +148,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        public void AddNotification(MessageType type, int id, string title, string content, float lifetime, Sprite image, bool canRepeatNotification=false)
+        public void AddNotification(MessageType type, int id, string title, string content, float lifetime, Sprite image, bool canRepeatNotification=false, Action onAbort=null)
         {
             if (shownNotificationIds.Contains(id) && !canRepeatNotification)
             {
@@ -152,7 +165,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 content = content,
                 until = Time.time + lifetime,
                 lifetime = lifetime,
-                image = image
+                image = image,
+                onAbort = onAbort
             };
 
             if (messages.Contains(msg))
@@ -192,6 +206,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             public bool created;
             public GameObject go;
 
+            public Action onAbort;
 
             protected bool Equals(Message other)
             {
@@ -215,7 +230,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public enum MessageType
         {
             Warning,
-            Info
+            Info,
+            Build
         }
     }
 }

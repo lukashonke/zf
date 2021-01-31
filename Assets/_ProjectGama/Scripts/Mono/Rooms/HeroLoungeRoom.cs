@@ -8,11 +8,11 @@ using UnityEngine.UIElements;
 namespace Assets._ProjectGama.Scripts.Mono.Rooms
 {
     [JsonObject(MemberSerialization.OptIn)]
-    public class BarracksRoom : Room
+    public class HeroLoungeRoom : Room
     {
         public override RoomType GetRoomType()
         {
-            return RoomType.Barracks;
+            return RoomType.HeroLounge;
         }
 
         public override bool CheckAndUpdateRequirementsNotifications(bool inBuildingWizard)
@@ -44,7 +44,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
 
         public override string GetRoomName()
         {
-            return "Barracks";
+            return "Hero Lounge";
         }
     }
 }

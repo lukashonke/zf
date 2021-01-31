@@ -170,8 +170,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
 
                 if (freeOven != null)
                 {
-                    worker.assignedOven = freeOven;
-                    freeOven.assignedWorker = worker;
+                    worker.SetAssignedOven(freeOven);
                 }
             }
 

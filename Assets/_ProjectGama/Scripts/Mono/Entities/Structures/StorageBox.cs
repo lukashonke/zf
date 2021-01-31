@@ -19,8 +19,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public class StorageBox : Structure
     {
-        [JsonProperty][FoldoutGroup("Storage")][Tooltip("resources and their amounts stored in this box")]
-        public Dictionary<GameResource, int> resources = new Dictionary<GameResource, int>();
+        public Dictionary<GameResource, int> resources => Gamestatus.Instance.resources;
 
         [JsonProperty][FoldoutGroup("Storage")][Tooltip("maximum storage capacity for this box")]
         public int capacity = 100 * 100;
@@ -85,7 +84,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         /// </summary>
         public virtual bool IsFree()
         {
-            return GetTakenCapacity() < capacity;
+            return GetTakenCapacity() < Gamestatus.Instance.GetResourceStorageCapacity();
         }
 
         /// <summary>
@@ -94,7 +93,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         /// <returns></returns>
         public virtual int GetRemainingCapacity()
         {
-            return capacity - GetTakenCapacity();
+            return Gamestatus.Instance.GetResourceStorageCapacity() - GetTakenCapacity();
         }
 
         /// <summary>
@@ -111,7 +110,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 resources[entity.GetResourceType()] += entity.amount;
 
                 //TODO store inside
-                Gamesystem.Instance.Status.AddResource(entity.amount, entity.GetResourceType(), false);
+                //Gamesystem.Instance.Status.AddResource(entity.amount, entity.GetResourceType(), false);
                 entity.DeleteMe();
             }
 
@@ -131,7 +130,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
 
             int currentStored = GetTakenCapacity();
-            int remainingCapacity = this.capacity - currentStored;
+            int remainingCapacity = Gamestatus.Instance.GetResourceStorageCapacity() - currentStored;
             int toBeAddedCapacity = ammount * resource.GetSlotsTaken();
 
             int toAddCapacity = Math.Min(remainingCapacity, toBeAddedCapacity);
@@ -186,12 +185,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return 0;
         }
 
+        //TODO rewrite into one global storage
+
         public int GetResourcesAmount(GameResource resource)
         {
             if (!resources.ContainsKey(resource)) return 0;
 
             return resources[resource];
         }
+
         /// <summary>
         /// Retrieve resource from the storage and returns living Entities of type Resource to represent the retrieves resources that can be physically carried
         /// </summary>
@@ -212,10 +214,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 return new List<Resource>();
             }
 
-            if (removeFromGlobalStorage)
+            /*if (removeFromGlobalStorage)
             {
                 Gamesystem.Instance.Status.RemoveResource(ammount, resource);
-            }
+            }*/
 
             List<Resource> retValue = new List<Resource>();
 
@@ -255,7 +257,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             StringBuilder sb = new StringBuilder();
 
-            int capacityPercent = (int) Math.Round(GetTakenCapacity() / (float)capacity * 100);
+            int capacityPercent = (int) Math.Round(GetTakenCapacity() / (float)Gamestatus.Instance.GetResourceStorageCapacity() * 100);
 
             sb.AppendLine($"Capacity: {capacityPercent}%");
 
@@ -272,7 +274,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             if (this.permanentInfo != null)
             {
-                return $"{GetTakenCapacity()/100f} / {capacity/100f}";
+                return $"{GetTakenCapacity()/100f} / {Gamestatus.Instance.GetResourceStorageCapacity() / 100f}";
             }
 
             return null;

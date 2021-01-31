@@ -4,6 +4,7 @@ using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
+using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Item;
@@ -77,7 +78,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
         {
             if (storageFromSource != null)
             {
-                storageFromSource.SetMarkedToBeEmpitedBy(null);
+                storageFromSource.SetMarkedToBeEmptiedBy(null);
             }
         }
 
@@ -186,6 +187,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
                             if (retrievedCount > 0)
                             {
+                                if (storageFromSource.CountsToGlobalStorage())
+                                {
+                                    Gamestatus.Instance.RemoveZombieCorpse(kp.Key.Item1, kp.Key.Item2, retrievedCount);
+                                }
+
                                 var resourceGo = Object.Instantiate(GameResource.Corpse.GetResourceGameobject(), worker.GetPosition(), Quaternion.identity);
                                 var resource = (CorpseResource)resourceGo.GetEntity();
 

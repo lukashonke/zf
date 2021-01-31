@@ -16,6 +16,7 @@ using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
+using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
@@ -96,7 +97,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public GameResource ammoType = GameResource.StoneBullet;
 
         public bool usesAmmo = true;
-        
+
         [FoldoutGroup("Combat")][HideInInspector][Tooltip("If true, the soldier is currently reloading and cannot fire.")]
         public bool isReloading = false;
         
@@ -270,6 +271,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             //TODO optimize call less often?
             RecalculateMovementSpeed();
+        }
+
+        public override void CheckHasRequirements()
+        {
+            base.CheckHasRequirements();
+
+            if (usesBed && assignedBed == null)
+            {
+                TryToFindBed();
+            }
         }
 
         public override void RecalculateMovementSpeed()
@@ -621,13 +632,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (isUnhappy)
             {
                 sb.AppendLine($"Unhappy - no HP regeneration");
-            }
-            else
-            {
-                if (assignedBed == null)
-                {
-                    sb.AppendLine($"Has no bed - will be unhappy soon");
-                }
             }
 
             if(isReloading) sb.AppendLine($"reloading");

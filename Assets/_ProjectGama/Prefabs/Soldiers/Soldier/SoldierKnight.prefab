@@ -463,6 +463,7 @@ MonoBehaviour:
   onGunHitSound: BulletFleshHit
   onArrowHitWhenDeadSound: ArrowFleshHitDead
   onGunHitWhenDeadSound: BulletFleshHitDead
+  onChickenHitSound: 
   prefabId: 57
   entityId: 0
   isBuildingPlaceholder: 0
@@ -471,6 +472,8 @@ MonoBehaviour:
   physicalSize: 1
   hp: 500
   maxHp: 500
+  armor: 0
+  maxArmor: 0
   isAlive: 0
   attackers: []
   attackersCount: 0
@@ -497,6 +500,7 @@ MonoBehaviour:
   footstepsGrass: GrassFootstep
   footstepsMud: MudFootsteps
   level: 1
+  positionInt: {x: 0, y: 0, z: 0}
   onDieIntervalTillDisappears: 300
   attackTarget: {fileID: 0}
   attackTargetId: 0
@@ -563,12 +567,13 @@ MonoBehaviour:
   isAllowingRetreat: 0
   meleeAttackInterval: 3
   dailyWage: 200
-  foodConsumed: 1
+  foodConsumed: 0
   activityUpdateInterval: 0.5
   isPausingActivities: 0
   nextMeleeAttackTime: 0
   meleeBarShown: 0
   delayToResurrectZombie: 5
+  usesBed: 0
   assignedBed: {fileID: 0}
   assignedBedId: 0
   isUnhappy: 0
@@ -776,6 +781,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 10
   curHealth: 10
+  maxArmor: 0
+  curArmor: 0
   displayThresholdPercent: 0.99
   forceDraw: 0
 --- !u!114 &1814384862

@@ -997,8 +997,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (focus != WorkerFocus.FoodGatherer && assignedOven != null)
             {
-                assignedOven.assignedWorker = null;
-                assignedOven = null;
+                SetAssignedOven(null);
             }
 
             if (focus != WorkerFocus.WorkshopWorker && workshopBench != null)
@@ -1022,17 +1021,32 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 workshopBench = null;
             }
 
-            if (assignedOven != null)
-            {
-                assignedOven.assignedWorker = null;
-                assignedOven = null;
-            }
+            SetAssignedOven(null);
 
             if (assignedMonsterExtractor != null)
             {
                 assignedMonsterExtractor.assignedWorker = null;
                 assignedMonsterExtractor = null;
             }
+        }
+
+        public void SetAssignedOven(Oven oven)
+        {
+            if (assignedOven == oven) return;
+
+            if (assignedOven != null)
+            {
+                assignedOven.assignedWorker = null;
+            }
+
+            assignedOven = oven;
+
+            if (assignedOven != null)
+            {
+                assignedOven.assignedWorker = this;
+            }
+
+            Gamestatus.Instance.OnOvenChange();
         }
 
         private static void OnDoNothing(List<Character> obj, int val)
@@ -1199,13 +1213,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (isUnhappy)
             {
                 sb.AppendLine($"Unhappy - no HP regeneration");
-            }
-            else
-            {
-                if (assignedBed == null)
-                {
-                    sb.AppendLine($"Has no bed - will be unhappy soon");
-                }
             }
 
             return sb.ToString();
@@ -1437,8 +1444,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                     SetWorkFocus(WorkerFocus.FoodGatherer);
 
-                    assignedOven = foundOven;
-                    foundOven.assignedWorker = this;
+                    SetAssignedOven(foundOven);
                 }
                 return true;
             });
@@ -1459,8 +1465,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                 if (assignedOven != null)
                 {
-                    assignedOven.assignedWorker = null;
-                    assignedOven = null;
+                    SetAssignedOven(null);
                 }
 
                 var foundOven = Gamesystem.Instance.ActivityOrchestrator.foodGathererOrchestrator.GetFreeOven(preferredOven);
@@ -1477,8 +1482,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                 SetWorkFocus(WorkerFocus.FoodGatherer);
 
-                assignedOven = foundOven;
-                foundOven.assignedWorker = this;
+                SetAssignedOven(foundOven);
 
                 return true;
             });

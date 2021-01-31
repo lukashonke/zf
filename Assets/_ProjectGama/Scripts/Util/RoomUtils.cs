@@ -12,19 +12,19 @@ namespace Assets._ProjectGama.Scripts.Util
 {
     public static class RoomUtils
     {
-        private static List<PrefabIds> storageAllowedStructures = new List<PrefabIds>() {PrefabIds.StorageBox, PrefabIds.LargeStorageBox};
-        private static List<PrefabIds> morgueAllowedStructures = new List<PrefabIds>() {PrefabIds.CorpseStorageBox, PrefabIds.LargeCorpseStorageBox, PrefabIds.MonsterExtractor};
+        private static List<PrefabIds> storageAllowedStructures = new List<PrefabIds>() {PrefabIds.LargeStorageBox};
+        private static List<PrefabIds> morgueAllowedStructures = new List<PrefabIds>() {PrefabIds.LargeCorpseStorageBox, PrefabIds.MonsterExtractor};
         private static List<PrefabIds> workshopAllowedStructures = new List<PrefabIds>() {PrefabIds.WorkshopBench, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall};
         private static List<PrefabIds> farmAllowedStructures = new List<PrefabIds>() {PrefabIds.Oven, PrefabIds.CropField, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall};
-        private static List<PrefabIds> barracksAllowedStructures = new List<PrefabIds>() {PrefabIds.Bed, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall};
+        private static List<PrefabIds> heroLoungeAllowedStructures = new List<PrefabIds>() {PrefabIds.Bed, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall};
         private static List<PrefabIds> portalAllowedStructures = new List<PrefabIds>() {PrefabIds.SoldierSpawner, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall};
 
 
-        private static List<PrefabIds> storageMinimumRequiredStructures = new List<PrefabIds>() {PrefabIds.StorageBox};
-        private static List<PrefabIds> morgueRequiredStructures = new List<PrefabIds>() {PrefabIds.CorpseStorageBox};
+        private static List<PrefabIds> storageMinimumRequiredStructures = new List<PrefabIds>() {PrefabIds.LargeStorageBox };
+        private static List<PrefabIds> morgueRequiredStructures = new List<PrefabIds>() {PrefabIds.LargeCorpseStorageBox };
         private static List<PrefabIds> workshopRequiredStructures = new List<PrefabIds>() {PrefabIds.WorkshopBench};
         private static List<PrefabIds> farmRequiredStructures = new List<PrefabIds>() {PrefabIds.Oven, PrefabIds.CropField};
-        private static List<PrefabIds> barracksRequiredStructures = new List<PrefabIds>() {PrefabIds.Bed};
+        private static List<PrefabIds> heroLoungeRequiredStructures = new List<PrefabIds>() {PrefabIds.Bed};
         private static List<PrefabIds> portalRequiredStructures = new List<PrefabIds>() {PrefabIds.SoldierSpawner};
 
 
@@ -34,8 +34,8 @@ namespace Assets._ProjectGama.Scripts.Util
             {
                 case RoomType.Unknown:
                     return null;
-                case RoomType.Barracks:
-                    return barracksRequiredStructures;
+                case RoomType.HeroLounge:
+                    return heroLoungeRequiredStructures;
                 case RoomType.ZombieStorage:
                     return morgueRequiredStructures;
                 case RoomType.Storage:
@@ -57,8 +57,8 @@ namespace Assets._ProjectGama.Scripts.Util
             {
                 case RoomType.Unknown:
                     return null;
-                case RoomType.Barracks:
-                    return barracksAllowedStructures;
+                case RoomType.HeroLounge:
+                    return heroLoungeAllowedStructures;
                 case RoomType.ZombieStorage:
                     return morgueAllowedStructures;
                 case RoomType.Storage:

@@ -183,6 +183,10 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
                         corpseBeingExtracted = removedZombie;
                     }
+                    else
+                    {
+                        return TERMINATE;
+                    }
                 }
                 else
                 {

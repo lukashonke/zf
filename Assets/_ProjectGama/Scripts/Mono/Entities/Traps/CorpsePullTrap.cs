@@ -313,9 +313,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return GetWorkerAccessPointWorldPos();
         }
 
-        public void SetMarkedToBeEmpitedBy(long? entityId)
+        public void SetMarkedToBeEmptiedBy(long? entityId)
         {
             markedToBeEmptiedBy = entityId;
+        }
+
+        public bool CountsToGlobalStorage()
+        {
+            return false;
         }
 
         public override string GetUiStatsDescription()

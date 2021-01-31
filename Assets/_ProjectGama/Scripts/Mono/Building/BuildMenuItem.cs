@@ -102,15 +102,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         /// </summary>
         public bool spawnAtSoldierSpawner;
 
+        public bool consumesPopulationLimit;
+
         /// <summary>
         /// can only be built on top of structures of the following types
         /// </summary>
         public List<Type> requiredStructures;
 
+        public float buildDuration;
+
+        public bool builtWithoutPosition;
+
         /// <summary>
         /// can only be built on empty ground (not on structure)
         /// </summary>
         public bool buildOnGround;
+
+        public int maxPerRoom;
 
         /// <summary>
         /// can only be built as attached to wall side (next to a wall)

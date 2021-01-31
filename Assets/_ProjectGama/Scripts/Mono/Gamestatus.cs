@@ -27,7 +27,9 @@ namespace Assets._ProjectGama.Scripts.Mono
         public static Gamestatus Instance;
 
         public int playerPopulation;
-        public int bedCount;
+        public int populationLimit;
+
+        public int initialPopulationLimitBoost = 10;
 
         public Dictionary<GameResource, ResourceMetadata> resourceMetadata = new Dictionary<GameResource, ResourceMetadata>();
         public Dictionary<(ZombieClass, ZombieCorpseDamage), ZombieCorpseMetadata> zombieCorpseMetadata = new Dictionary<(ZombieClass, ZombieCorpseDamage), ZombieCorpseMetadata>();
@@ -126,6 +128,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             InitializeReferences();
 
             StartCoroutine(UpdateStatusTexts());
+
+            OnOvenChange();
         }
 
         public void InitializeReferences()
@@ -629,15 +633,15 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             moneyText.text = $"{Utils.FormatMoney(resources[GameResource.Money])}g";
 
-            if (playerPopulation > bedCount)
+            if (playerPopulation > populationLimit)
             {
                 populationText.color = Color.red;
-                populationText.text = $"{playerPopulation}/{bedCount}";
+                populationText.text = $"{playerPopulation}/{populationLimit}";
             }
             else
             {
                 populationText.color = Color.white;
-                populationText.text = $"{playerPopulation}/{bedCount}";
+                populationText.text = $"{playerPopulation}/{populationLimit}";
             }
 
             foreach (var kp in resources)
@@ -882,13 +886,25 @@ namespace Assets._ProjectGama.Scripts.Mono
             UpdatePopulationInfo();
         }
 
+        public int GetResourceStorageCapacity()
+        {
+            var storageRoom = GameobjectHolder.Instance.rooms.FirstOrDefault(r => r.GetRoomType() == RoomType.Storage);
+
+            if (storageRoom != null)
+            {
+                return storageRoom.GetStructuresInRoom().OfType<LargeStorageBox>().Sum(s => s.capacity);
+            }
+
+            return 0;
+        }
+
         private void UpdatePopulationInfo()
         {
             // show notification about missing beds only if player has Barracks
-            if (GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == RoomType.Barracks))
+            if (GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == RoomType.HeroLounge))
             {
                 int notificationId = "player-population-nobeds".GetHashCode();
-                if (playerPopulation > bedCount)
+                if (playerPopulation > populationLimit)
                 {
                     Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Not enough beds for your units!", "Some soldiers or workers will not regenerate HP.", float.MaxValue, Gamesystem.References.genericIcon);
                 }
@@ -901,17 +917,47 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void OnBedsChange()
         {
-            if (GameobjectHolder.Instance.structures.ContainsKey(typeof(Bed)))
+            /*if (GameobjectHolder.Instance.structures.ContainsKey(typeof(Bed)))
             {
-                bedCount = GameobjectHolder.Instance.structures[typeof(Bed)].Where(b => b != null && b.isAlive).Sum(b => ((Bed)b).maxPlayers);
-            }
+                populationLimit = GameobjectHolder.Instance.structures[typeof(Bed)].Where(b => b != null && b.isAlive).Sum(b => ((Bed)b).maxPlayers) + initialPopulationLimitBoost;
+            }*/
 
             foreach (Player player in GameobjectHolder.Instance.players.Where(p => p.assignedBed == null))
             {
-                player.TryToFindBed();
+                if (player.usesBed)
+                {
+                    player.TryToFindBed();
+                }
+            }
+        }
+
+        public void OnCropFieldChange()
+        {
+            /*if (GameobjectHolder.Instance.structures.ContainsKey(typeof(CropField)))
+            {
+                populationLimit = GameobjectHolder.Instance.structures[typeof(CropField)].Where(b => b != null && b.isAlive).Sum(c => ((CropField)c).GeneratePopulationPoints()) + initialPopulationLimitBoost;
+            }
+
+            UpdatePopulationInfo();*/
+        }
+
+        public void OnOvenChange()
+        {
+            if (GameobjectHolder.Instance.structures.ContainsKey(typeof(Oven)))
+            {
+                populationLimit = GameobjectHolder.Instance.structures[typeof(Oven)].Where(b => b != null && b.isAlive).Sum(c => ((Oven)c).GeneratePopulationPoints()) + initialPopulationLimitBoost;
+            }
+            else
+            {
+                populationLimit = initialPopulationLimitBoost;
             }
 
             UpdatePopulationInfo();
+        }
+
+        public int GetFreePopulationLimit()
+        {
+            return populationLimit - playerPopulation;
         }
     }
 }

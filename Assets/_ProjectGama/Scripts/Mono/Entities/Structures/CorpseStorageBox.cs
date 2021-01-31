@@ -114,9 +114,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return null;
         }
 
-        public void SetMarkedToBeEmpitedBy(long? entityId)
+        public void SetMarkedToBeEmptiedBy(long? entityId)
         {
             //TODO
+        }
+
+        public bool CountsToGlobalStorage()
+        {
+            return true;
         }
 
         public override List<Resource> Retrieve(GameResource resource, int ammount, bool removeFromGlobalStorage)

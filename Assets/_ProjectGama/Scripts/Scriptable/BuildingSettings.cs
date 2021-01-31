@@ -184,6 +184,21 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
+                        label = "Workshop",
+                        action = BuildAction.Buy,
+                        tool = BuildTool.Rect,
+                        entity = new RoomDefineEntity()
+                        {
+                            roomType = RoomType.Workshop,
+                            placeholder = Gamesystem.References.roomPlaceholder,
+                            deletePlaceholder = Gamesystem.References.roomDeletePlaceholder,
+                            encloseWith = woodenWall
+                        },
+                        description = "Simple items like ammo can be crafted here.",
+                        additionalDescription = new List<string>() { "must be enclosed by walls" },
+                    },
+                    new BuildMenuItem
+                    {
                         label = "Morgue",
                         action = BuildAction.Buy,
                         tool = BuildTool.Rect,
@@ -214,34 +229,20 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        label = "Barracks",
+                        label = "Hero Lounge",
                         action = BuildAction.Buy,
                         tool = BuildTool.Rect,
                         entity = new RoomDefineEntity()
                         {
-                            roomType = RoomType.Barracks,
+                            roomType = RoomType.HeroLounge,
                             placeholder = Gamesystem.References.roomPlaceholder,
                             deletePlaceholder = Gamesystem.References.roomDeletePlaceholder,
                             encloseWith = woodenWall
                         },
-                        description = "Defined space for your soldiers to rest.",
+                        description = "Defined space for your heroes to rest.",
                         additionalDescription = new List<string>() { "must be enclosed by walls" },
                     },
-                    new BuildMenuItem
-                    {
-                        label = "Workshop",
-                        action = BuildAction.Buy,
-                        tool = BuildTool.Rect,
-                        entity = new RoomDefineEntity()
-                        {
-                            roomType = RoomType.Workshop,
-                            placeholder = Gamesystem.References.roomPlaceholder,
-                            deletePlaceholder = Gamesystem.References.roomDeletePlaceholder,
-                            encloseWith = woodenWall
-                        },
-                        description = "Simple items like ammo can be crafted here.",
-                        additionalDescription = new List<string>() { "must be enclosed by walls" },
-                    },
+                    
                     new BuildMenuItem
                     {
                         label = "Farm",
@@ -356,7 +357,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.References.bed,
                             snapToTileCenter = true
                         },
-                        requiredRooms = new List<RoomType> {RoomType.Barracks },
+                        requiredRooms = new List<RoomType> {RoomType.HeroLounge },
                         buildOnGround = true,
                         description = "Required by soldiers. Just knowing that they have a bed makes them able to regenerate health. One bed is good for " + ((Bed)Gamesystem.References.bed.GetEntity()).maxPlayers + " units.",
                         additionalDescription = new List<string>() { "must be built in Barracks room" },
@@ -373,6 +374,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         requiredRooms = new List<RoomType> {RoomType.Farm },
+                        maxPerRoom = 1,
                         buildOnGround = true,
                         description = "Required to bake bread from whey.",
                         additionalDescription = new List<string>() { "must be built in Farm room" },
@@ -422,30 +424,14 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         requiredRooms = new List<RoomType> {RoomType.Farm },
                         buildOnGround = true,
+                        maxPerRoom = 10,
                         description = "Enables growing food",
                         additionalDescription = new List<string>() { "must be built in Farm room" },
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.StorageBox,
-                        label = "Storage Box",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 10)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.storageBox,
-                            snapToTileCenter = true
-                        },
-                        requiredRooms = new List<RoomType> {RoomType.Storage },
-                        buildOnGround = true,
-                        description = "Small Box for storing resources.",
-                        additionalDescription = new List<string>() { "must be built in Storage room", "first one is free" },
-                        freeUnits = 1,
-                    },
-                    new BuildMenuItem
-                    {
                         id = PrefabIds.LargeStorageBox,
-                        label = "Large Storage Box",
+                        label = "Storage Box",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 20)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
@@ -456,9 +442,10 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredRooms = new List<RoomType> {RoomType.Storage },
                         buildOnGround = true,
                         description = "Large Box for storing resources.",
-                        additionalDescription = new List<string>() { "must be built in storage room" },
+                        additionalDescription = new List<string>() { "must be built in Storage room", "first one is free" },
+                        freeUnits = 1,
                     },
-                    new BuildMenuItem
+                    /*new BuildMenuItem
                     {
                         id = PrefabIds.CorpseStorageBox,
                         label = "Corpse Box",
@@ -474,11 +461,11 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         description = "Small Box for storing dead zombies.",
                         additionalDescription = new List<string>() { "must be built in zombie morgue", "first one is free" },
                         freeUnits = 1,
-                    },
+                    },*/
                     new BuildMenuItem
                     {
                         id = PrefabIds.LargeCorpseStorageBox,
-                        label = "Large Corpse Box",
+                        label = "Corpse Box",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 10), new ItemCost(GameResource.Stone, 10)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
@@ -489,21 +476,24 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredRooms = new List<RoomType> {RoomType.ZombieStorage },
                         buildOnGround = true,
                         description = "Large Box for storing dead zombies.",
-                        additionalDescription = new List<string>() { "must be built in zombie morgue" },
+                        additionalDescription = new List<string>() { "must be built in zombie morgue", "first one is free" },
+                        freeUnits = 1,
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.LargeWoodStorageBox,
-                        label = "Wood Storage",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 20)},
+                        id = PrefabIds.StorageBox,
+                        label = "Mining Storage Box",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 10)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.References.largeWoodStorageBox,
+                            prefab = Gamesystem.References.storageBox,
                             snapToTileCenter = true
                         },
+                        //requiredRooms = new List<RoomType> {RoomType.Storage },
                         buildOnGround = true,
-                        description = "Place where your woodcutters put wood before it gets transported to the central storage room.",
+                        description = "Small Box for storing resources.",
+                        additionalDescription = new List<string>() { "must be built in Storage room", "first one is free" },
                     },
                     new BuildMenuItem
                     {
@@ -779,6 +769,27 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 {
                     new BuildMenuItem
                     {
+                        id = PrefabIds.MageHero,
+                        label = "Hero",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200)},
+                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierSpearmanPrefab.GetPlayer().dailyWage), new ItemCost(GameResource.Food, 1)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.soldierMagePrefab,
+                        },
+                        buildOnGround = true,
+                        //requiredRooms = new List<RoomType> {RoomType.Barracks },
+                        spawnAtSoldierSpawner = true,
+                        consumesPopulationLimit = false,
+                        limitUnits = 1,
+                        builtWithoutPosition = true,
+                        buildDuration = 10f,
+                        description = "TODO",
+                        additionalDescription = new List<string>() { "wage is paid every day", "wields a spear" },
+                    },
+                    new BuildMenuItem
+                    {
                         id = PrefabIds.Spearman,
                         label = "Spearman",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200)},
@@ -792,6 +803,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         buildOnGround = true,
                         //requiredRooms = new List<RoomType> {RoomType.Barracks },
                         spawnAtSoldierSpawner = true,
+                        consumesPopulationLimit = true,
+                        builtWithoutPosition = true,
+                        buildDuration = 10f,
                         description = "TODO",
                         additionalDescription = new List<string>() { "wage is paid every day", "wields a spear" }, 
                     },
@@ -810,6 +824,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         buildOnGround = true,
                         //requiredRooms = new List<RoomType> {RoomType.Barracks },
                         spawnAtSoldierSpawner = true,
+                        consumesPopulationLimit = true,
+                        builtWithoutPosition = true,
+                        buildDuration = 10f,
                         description = "Basic soldier wielding a bow. Excellent at taking down single zombies silently.",
                         additionalDescription = new List<string>() { "wage is paid every day", "consumes arrow per shooting", "wields a knife" },
                     },
@@ -828,6 +845,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         buildOnGround = true,
                         //requiredRooms = new List<RoomType> {RoomType.Barracks },
                         spawnAtSoldierSpawner = true,
+                        consumesPopulationLimit = true,
+                        builtWithoutPosition = true,
+                        buildDuration = 10f,
                         description = "Perfect at tanking hordes of enemies.",
                         additionalDescription = new List<string>() { "wage is paid every day", "wields a sword" },
                     },
@@ -846,6 +866,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         buildOnGround = true,
                         //requiredRooms = new List<RoomType> {RoomType.Barracks },
                         spawnAtSoldierSpawner = true,
+                        consumesPopulationLimit = true,
+                        builtWithoutPosition = true,
+                        buildDuration = 10f,
                         description = "Soldier wielding a blunderbuss.",
                         additionalDescription = new List<string>() { "wage is paid every day", "consumes pistol ammo per shooting", "wields a knife" }, 
                     },
@@ -864,6 +887,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         buildOnGround = true,
                         //requiredRooms = new List<RoomType> {RoomType.Barracks },
                         spawnAtSoldierSpawner = true,
+                        consumesPopulationLimit = true,
+                        builtWithoutPosition = true,
+                        buildDuration = 10f,
                         description = "Basic soldier wielding a crossbow. Excellent at taking down single zombies silently.",
                         additionalDescription = new List<string>() { "wage is paid every day", "consumes arrow per shooting", "wields a knife" }, 
                     },
@@ -881,6 +907,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         buildOnGround = true,
                         //requiredRooms = new List<RoomType> {RoomType.Barracks },
                         spawnAtSoldierSpawner = true,
+                        consumesPopulationLimit = true,
+                        builtWithoutPosition = true,
+                        buildDuration = 10f,
                         description = "Basic worker that will do all that chores around the base, such as transporting resources, dead bodies, mining or crafting in workshop.",
                         additionalDescription = new List<string>() { "can have different roles", "wields a knife" }, 
                     },

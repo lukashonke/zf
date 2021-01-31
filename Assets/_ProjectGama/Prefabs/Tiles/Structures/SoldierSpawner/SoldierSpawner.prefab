@@ -105,7 +105,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 41196777
   m_SortingLayer: -3
-  m_SortingOrder: 10000
+  m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 43d18d9337bcd3a4f90f2f6270599411, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -214,6 +214,7 @@ MonoBehaviour:
   onGunHitSound: 
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
+  onChickenHitSound: 
   prefabId: 43
   entityId: 0
   isBuildingPlaceholder: 0
@@ -222,6 +223,8 @@ MonoBehaviour:
   physicalSize: 1
   hp: 10
   maxHp: 10
+  armor: 0
+  maxArmor: 0
   isAlive: 0
   attackers: []
   attackersCount: 0
@@ -231,6 +234,10 @@ MonoBehaviour:
   builtByWorker: 1
   buildDuration: 3
   tile: {fileID: 0}
+  startPosition: {x: 0, y: 0, z: 0}
+  tilesPositions: []
+  regenerateHpAmount: 10
+  regenerateHpIntervalSec: 1
 --- !u!1 &2222576652859453822
 GameObject:
   m_ObjectHideFlags: 0

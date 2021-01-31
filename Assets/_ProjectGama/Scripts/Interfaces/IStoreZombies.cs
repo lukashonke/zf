@@ -16,6 +16,8 @@ namespace Assets._ProjectGama.Scripts.Interfaces
 
         Vector3? GetCollectPosition();
 
-        void SetMarkedToBeEmpitedBy(long? entityId);
+        void SetMarkedToBeEmptiedBy(long? entityId);
+
+        bool CountsToGlobalStorage();
     }
 }

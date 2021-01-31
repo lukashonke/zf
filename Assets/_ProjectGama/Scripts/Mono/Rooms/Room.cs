@@ -341,10 +341,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
                     var structure = s.prefab.GetStructure();
                     if (structure != null)
                     {
-                        if (!foundConstructionEntities.Contains(structure))
-                        {
-                            foundConstructionEntities.Add(structure);
-                        }
+                        foundConstructionEntities.Add(structure);
                     }
                 }
             }

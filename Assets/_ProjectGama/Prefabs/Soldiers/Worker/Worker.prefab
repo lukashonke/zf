@@ -973,12 +973,13 @@ MonoBehaviour:
   isAllowingRetreat: 1
   meleeAttackInterval: 5
   dailyWage: 50
-  foodConsumed: 1
+  foodConsumed: 0
   activityUpdateInterval: 0.5
   isPausingActivities: 0
   nextMeleeAttackTime: 0
   meleeBarShown: 0
   delayToResurrectZombie: 5
+  usesBed: 0
   assignedBed: {fileID: 0}
   assignedBedId: 0
   isUnhappy: 0

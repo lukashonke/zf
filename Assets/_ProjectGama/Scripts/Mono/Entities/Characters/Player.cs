@@ -79,6 +79,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty] [Tooltip("TODO")]
         public float delayToResurrectZombie = 5f;
 
+        public bool usesBed = false;
         public Bed assignedBed;
         public long assignedBedId;
 
@@ -123,11 +124,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             Gamestatus.Instance.OnPlayersChange();
 
-            TryToFindBed();
-
-            if (assignedBed == null)
+            if (usesBed)
             {
-                nextApplyNoBedPenalty = Time.time + noBedApplyPenaltyDelaySeconds;
+                TryToFindBed();
+
+                if (assignedBed == null)
+                {
+                    nextApplyNoBedPenalty = Time.time + noBedApplyPenaltyDelaySeconds;
+                }
             }
         }
 
@@ -349,7 +353,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.OnDie(killer);
 
-            Invoke("ResurrectSoldierAsZombie", delayToResurrectZombie);
+            if (!usesBed)
+            {
+                Invoke("ResurrectSoldierAsZombie", delayToResurrectZombie);
+            }
 
             UnassignBed();
 
@@ -476,6 +483,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public virtual bool Feed(bool updateDaysNotFed)
         {
+            if (foodConsumed == 0)
+            {
+                return true;
+            }
+
             if (!Gamestatus.Instance.Pay(foodConsumed, false, GameResource.Food))
             {
                 if (updateDaysNotFed)
@@ -550,7 +562,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 return;
             }
 
-            if (daysNotFed > 0 || daysNotPaid > 0 || assignedBed == null)
+            if (daysNotFed > 0 || daysNotPaid > 0)
             {
                 if (daysNotFed > 0)
                 {
@@ -568,16 +580,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     }
                 }
 
-                bool applyNoBedPenalty = false;
-
-                if (assignedBed == null)
-                {
-                    TryToFindBed();
-
-                    applyNoBedPenalty = assignedBed == null && Time.time > nextApplyNoBedPenalty;
-                }
-
-                if (daysNotFed > 0 || daysNotPaid > 0 || applyNoBedPenalty)
+                if (daysNotFed > 0 || daysNotPaid > 0)
                 {
                     SetUnhappy(true);
                 }

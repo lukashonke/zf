@@ -37,7 +37,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             {
                 if (target is CropField field)
                 {
-                    field.assignedWorker = worker;
+                    field.SetAssignedWorker(worker);
                     //TODO pridat oznacovani i ke stromům
                 }
                 else
@@ -72,7 +72,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
             if (target is CropField field && field.assignedWorker == worker)
             {
-                field.assignedWorker = null;
+                field.SetAssignedWorker(null);
             }
 
             target = null;

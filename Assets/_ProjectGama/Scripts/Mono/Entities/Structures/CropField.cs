@@ -29,13 +29,32 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public float durationHarvest = 3f;
 
         public Worker assignedWorker;
-        public double assignedWorkerId;
+        public long assignedWorkerId;
+
+        public Worker beingWorkedAtBy;
+        public long beingWorkedAtById;
+
+        public int populationPoints = 1;
 
         public override void Awake()
         {
             base.Awake();
 
             UpdateSprite();
+        }
+
+        public override void Start()
+        {
+            base.Start();
+
+            Gamestatus.Instance.OnCropFieldChange();
+        }
+
+        public int GeneratePopulationPoints()
+        {
+            if (assignedWorker != null) return populationPoints;
+
+            return 0;
         }
 
         public void Seed()
@@ -89,6 +108,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     StartCoroutine(GrowCoroutine());
                 }
             }
+        }
+
+        public void SetAssignedWorker(Worker w)
+        {
+            assignedWorker = w;
+        }
+
+        public void SetBeingWorkedAtBy(Worker w)
+        {
+            beingWorkedAtBy = w;
+
+            Gamestatus.Instance.OnCropFieldChange();
         }
 
         public void UpdateSprite()

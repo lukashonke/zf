@@ -29,7 +29,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
         {
             if (character is Worker worker)
             {
-                entity.assignedWorker = worker;
+                entity.SetAssignedWorker(worker);
                 this.target = entity;
                 return true;
             }
@@ -48,7 +48,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
             if (this.target != null && this.target.assignedWorker == worker)
             {
-                this.target.assignedWorker = null;
+                this.target.SetAssignedWorker(null);
             }
 
             target = null;

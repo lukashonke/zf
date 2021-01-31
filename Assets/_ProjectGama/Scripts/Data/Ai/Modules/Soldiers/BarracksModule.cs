@@ -29,7 +29,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
 
             if (soldier.soldierGuardingFocus == SoldierFocus.None && soldier.attackTarget == null && !soldier.isCurrentlyMeleeAttacking && !soldier.HasMoveTarget())
             {
-                var room = RoomUtils.GetNearestRoom(RoomType.Barracks, soldier.GetPosition());
+                var room = RoomUtils.GetNearestRoom(RoomType.HeroLounge, soldier.GetPosition());
                 if (room != null)
                 {
                     Func<Vector3> posFunc = () => room != null ? RoomUtils.GetRandomPositionInRoom(room) : soldier.GetPosition();
