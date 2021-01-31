@@ -13,6 +13,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Movement.ZP;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
+using Assets._ProjectGama.Scripts.Mono.UI.Views;
 using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util.Animation;
 using Assets._ProjectGama.Scripts.Util;
@@ -78,6 +79,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("References")]public Tilemap GroundTilemap; // walkable (grass, path, etc.)
         [FoldoutGroup("References")]public Tilemap TerrainTilemap; // terrain elements that cannot be walked on - eg. rocks, tree
         [FoldoutGroup("References")]public Tilemap CustomFloorsTilemap;
+
+        [FoldoutGroup("References")] public DamageStateView damageView;
 
         [FoldoutGroup("References")]public GridInformation GridInformation;
 
@@ -247,6 +250,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             if (Application.isPlaying)
             {
+                damageView.gameObject.SetActive(false);
+
                 currentLevelSettings?.ApplyOnStart();
                 Invoke("ApplyLevelSettingsPostStart", 1f);
 

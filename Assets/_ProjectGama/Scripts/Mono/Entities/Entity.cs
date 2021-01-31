@@ -137,6 +137,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         protected bool onEntityInfoOpened;
 
         private bool canBeInsideWalls = false;
+        public SpriteRenderer SpriteRenderer;
 
         private Dictionary<LineRenderer, Func<Vector3[]>> lineRenderers;
 
@@ -192,6 +193,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             if(maxHp == 0 && hp > 0) Debug.LogWarning($"Entity {this} has zero maxhp. Needs to be corrected");
 
             isAlive = hp > 0;
+            this.SpriteRenderer = GetComponent<SpriteRenderer>();
         }
 
         /// <summary>
