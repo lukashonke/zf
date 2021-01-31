@@ -114,6 +114,8 @@
         ZombieSkinnyWeak = 79,
 
         ZombieFatEnhanced = 80,
-        ZombieSkinnyEnhanced = 81
+        ZombieSkinnyEnhanced = 81,
+
+        ZombieBloater = 82
     }
 }

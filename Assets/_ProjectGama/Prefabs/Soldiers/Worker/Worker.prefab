@@ -961,7 +961,7 @@ MonoBehaviour:
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1
   enableAnimator: 0
-  meleeAttackSchedulesEnd: 0
+  meleeAttackSchedulesEnd: 1
   onSelectedSound: 
   onOrderSound: GenericOrder
   mentalStatus: 0
@@ -1140,7 +1140,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.87, y: 3.31}
+    oldSize: {x: 0.6032258, y: 1.067742}
     newSize: {x: 0.29, y: 0.28}
     adaptiveTilingThreshold: 0.5
     drawMode: 0

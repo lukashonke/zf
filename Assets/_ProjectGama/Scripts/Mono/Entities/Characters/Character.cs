@@ -249,7 +249,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public Dictionary<Type, DamageModifier> damageModifiers = new Dictionary<Type, DamageModifier>();
 
-        [HideInInspector] public bool meleeAttackSchedulesEnd = false;
+        public bool meleeAttackSchedulesEnd = false;
 
         #region privates
 

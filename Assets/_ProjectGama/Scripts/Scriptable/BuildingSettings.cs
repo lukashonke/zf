@@ -772,7 +772,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         id = PrefabIds.MageHero,
                         label = "Hero",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200)},
-                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierSpearmanPrefab.GetPlayer().dailyWage), new ItemCost(GameResource.Food, 1)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
