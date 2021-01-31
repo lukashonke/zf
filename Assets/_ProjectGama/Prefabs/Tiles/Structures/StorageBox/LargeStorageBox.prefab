@@ -297,32 +297,6 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-    - Name: resources
-      Entry: 7
-      Data: 0|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.GameResource,
-        Assembly-CSharp],[System.Int32, mscorlib]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 1|System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Common.GameResource,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
   parentEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
@@ -336,6 +310,7 @@ MonoBehaviour:
   onGunHitSound: 
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
+  onChickenHitSound: 
   prefabId: 18
   entityId: 0
   isBuildingPlaceholder: 0
@@ -344,6 +319,8 @@ MonoBehaviour:
   physicalSize: 1
   hp: 10
   maxHp: 10
+  armor: 0
+  maxArmor: 0
   isAlive: 0
   attackers: []
   attackersCount: 0
@@ -353,7 +330,11 @@ MonoBehaviour:
   builtByWorker: 1
   buildDuration: 3
   tile: {fileID: 0}
-  capacity: 40000
+  startPosition: {x: 0, y: 0, z: 0}
+  tilesPositions: []
+  regenerateHpAmount: 10
+  regenerateHpIntervalSec: 1
+  capacity: 100000
 --- !u!1001 &6857061090053334731
 PrefabInstance:
   m_ObjectHideFlags: 0

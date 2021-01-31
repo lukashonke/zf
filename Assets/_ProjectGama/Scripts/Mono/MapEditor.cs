@@ -1880,7 +1880,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         public void CallDestroyView()
         {
             Debug.Log("CallDestroyView() was called from MapEditor.cs");
-            Gamesystem.Instance.damageView.DamageViewClick();
+            Gamesystem.Instance.damageView.DamageViewAction();
         }
 
         public void OpenMenu(string menuLabel)

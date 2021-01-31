@@ -258,16 +258,16 @@ MonoBehaviour:
   brightness: 1
   shapeType: 0
   absoluteOffset: 0
-  offset: {x: 0, y: 3}
+  offset: {x: 0, y: 3.5}
   boxSize: {x: 5, y: 5}
-  circleRadius: 6
+  circleRadius: 3.5
   innerRadius: 1
   angle: 180
   texture: {fileID: 0}
   rotateToForward: 1
   lineOfSightMask:
     serializedVersion: 2
-    m_Bits: 768
+    m_Bits: 512
   lineOfSightRaycastCount: 100
   lineOfSightPenetration: 1
   multithreading: 1
@@ -474,6 +474,7 @@ MonoBehaviour:
   onGunHitSound: 
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
+  onChickenHitSound: 
   prefabId: 72
   entityId: 0
   isBuildingPlaceholder: 0
@@ -482,6 +483,8 @@ MonoBehaviour:
   physicalSize: 1
   hp: 80
   maxHp: 80
+  armor: 0
+  maxArmor: 0
   isAlive: 0
   attackers: []
   attackersCount: 0
@@ -508,6 +511,7 @@ MonoBehaviour:
   footstepsGrass: 
   footstepsMud: 
   level: 1
+  positionInt: {x: 0, y: 0, z: 0}
   onDieIntervalTillDisappears: 60
   attackTarget: {fileID: 0}
   attackTargetId: 0
@@ -566,7 +570,7 @@ MonoBehaviour:
   reloadTrapSpeed: 2
   assignedWorkers: []
   triggeredBy: []
-  maxTriggerDistanceFromTrap: 10
+  maxTriggerDistanceFromTrap: 7
   isReloading: 0
   canBeActivatedByFriendly: 0
   triggerThickness: 0.5
@@ -574,11 +578,12 @@ MonoBehaviour:
   reloadStartSound: 
   reloadEndSound: 
   projectile: {fileID: 100000, guid: 9f67fb48a8974684db8f3e13ec9f76db, type: 3}
+  muzzle: {fileID: 0}
   shootingEffect: {fileID: 0}
   shotSound: 
   shotSoundSilenced: 
   hasSilencedSound: 0
-  canAutoAimIfWorkerIsNearby: 0
+  canAutoAim: 0
   fireInterval: 2
   fireSpreadDegrees: 10
   maxAmmo: 1

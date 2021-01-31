@@ -334,6 +334,7 @@ MonoBehaviour:
   onGunHitSound: 
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
+  onChickenHitSound: 
   prefabId: 63
   entityId: 0
   isBuildingPlaceholder: 0
@@ -370,6 +371,7 @@ MonoBehaviour:
   footstepsGrass: 
   footstepsMud: 
   level: 1
+  positionInt: {x: 0, y: 0, z: 0}
   onDieIntervalTillDisappears: 300
   attackTarget: {fileID: 0}
   attackTargetId: 0
@@ -424,6 +426,7 @@ MonoBehaviour:
   enableAnimator: 1
   meleeAttackSchedulesEnd: 0
   attractedMonsters: 26000000
+  zombieClass: 0
   baitSendInterval: 5
   baitSendIntervalLongRange: 10
   wanderToTrapDistancePerSecond: 0.064
@@ -517,9 +520,9 @@ MonoBehaviour:
   brightness: 1
   shapeType: 0
   absoluteOffset: 0
-  offset: {x: 0, y: 3}
+  offset: {x: 0, y: 0}
   boxSize: {x: 5, y: 5}
-  circleRadius: 3
+  circleRadius: 3.5
   innerRadius: 1
   angle: 180
   texture: {fileID: 0}

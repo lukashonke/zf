@@ -28,5 +28,7 @@ namespace Assets._ProjectGama.Scripts.Common
         public const float collisionDamageMultiplier = 2f;
 
         public const bool cctvSpotUsingRaycast = false;
+
+        public const int activityPointsPerSecond = 1;
     }
 }

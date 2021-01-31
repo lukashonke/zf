@@ -213,11 +213,13 @@ MonoBehaviour:
   onGunHitSound: 
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
+  onChickenHitSound: 
   prefabId: 73
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
   team: 0
+  activityPoints: 0
   physicalSize: 1
   hp: 100
   maxHp: 100
@@ -231,6 +233,7 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
   buildDuration: 4
+  SpriteRenderer: {fileID: 0}
   tile: {fileID: 0}
   startPosition: {x: 0, y: 0, z: 0}
   tilesPositions: []

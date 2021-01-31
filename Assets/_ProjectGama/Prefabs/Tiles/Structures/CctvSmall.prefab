@@ -227,11 +227,13 @@ MonoBehaviour:
   onGunHitSound: 
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
+  onChickenHitSound: 
   prefabId: 49
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
   team: 0
+  activityPoints: 10
   physicalSize: 1
   hp: 20
   maxHp: 20
@@ -245,6 +247,7 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 1
   buildDuration: 3
+  SpriteRenderer: {fileID: 0}
   visibilityRangeTiles: 10
 --- !u!61 &8610602795590401432
 BoxCollider2D:

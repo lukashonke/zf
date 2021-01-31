@@ -1178,12 +1178,12 @@ namespace Assets._ProjectGama.Scripts.Util
         /// <returns></returns>
         public static bool CanBuildTrapTrigger(Vector3Int triggerPosition, Vector3Int sourcePosition, int maxDistance)
         {
-            if (maxDistance > -1 && Math.Abs(triggerPosition.x - sourcePosition.x) > maxDistance)
+            if (maxDistance > -1 && Math.Abs(triggerPosition.x - sourcePosition.x) > maxDistance+1)
             {
                 return false;
             }
 
-            if (maxDistance > -1 && Math.Abs(triggerPosition.y - sourcePosition.y) > maxDistance)
+            if (maxDistance > -1 && Math.Abs(triggerPosition.y - sourcePosition.y) > maxDistance+1)
             {
                 return false;
             }

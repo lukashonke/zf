@@ -543,6 +543,26 @@ MonoBehaviour:
     - Name: upgrades
       Entry: 6
       Data: 
+    - Name: damageModifiers
+      Entry: 7
+      Data: 5|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Common.DamageModifiers.DamageModifier,
+        Assembly-CSharp]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 6|System.Collections.Generic.ObjectEqualityComparer`1[[System.Type, mscorlib]],
+        mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: reloadBar
       Entry: 6
       Data: 
@@ -559,6 +579,7 @@ MonoBehaviour:
   onGunHitSound: 
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
+  onChickenHitSound: 
   prefabId: 28
   entityId: 0
   isBuildingPlaceholder: 0
@@ -567,6 +588,8 @@ MonoBehaviour:
   physicalSize: 1
   hp: 10
   maxHp: 10
+  armor: 0
+  maxArmor: 0
   isAlive: 0
   attackers: []
   attackersCount: 0
@@ -593,6 +616,7 @@ MonoBehaviour:
   footstepsGrass: 
   footstepsMud: 
   level: 1
+  positionInt: {x: 0, y: 0, z: 0}
   onDieIntervalTillDisappears: 300
   attackTarget: {fileID: 0}
   attackTargetId: 0
@@ -605,6 +629,8 @@ MonoBehaviour:
   isRandomRageMoving: 0
   enemiesSeenCount: 0
   aiMovementBlockedUntil: 0
+  stunnedUntil: 0
+  isStunned: 0
   sedatedUntil: 0
   moveSpeed: 1
   minSeekPathPeriod: 0.3
@@ -640,7 +666,6 @@ MonoBehaviour:
   bleedUntil: 0
   physicalDamageResistance: 0
   physicalDamageResistanceNegation: 0
-  attachedToTrap: {fileID: 0}
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1
   enableAnimator: 1
@@ -662,6 +687,9 @@ MonoBehaviour:
   fired: 0
   shootDuration: 0.5
   shootSpeed: 20
+  stunDuration: 0
+  dealDamageOnContact: 0
+  dealDamageOnTriggerCollider: 0
 --- !u!50 &6681634270365891811
 Rigidbody2D:
   serializedVersion: 4
@@ -699,16 +727,16 @@ MonoBehaviour:
   brightness: 1
   shapeType: 0
   absoluteOffset: 0
-  offset: {x: 0, y: 3}
+  offset: {x: 0, y: 3.5}
   boxSize: {x: 5, y: 5}
-  circleRadius: 3
+  circleRadius: 3.5
   innerRadius: 1
   angle: 180
   texture: {fileID: 0}
   rotateToForward: 1
   lineOfSightMask:
     serializedVersion: 2
-    m_Bits: 768
+    m_Bits: 512
   lineOfSightRaycastCount: 100
   lineOfSightPenetration: 1
   multithreading: 1

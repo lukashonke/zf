@@ -875,6 +875,7 @@ MonoBehaviour:
   isBuildingPlaceholder: 0
   isRegistered: 0
   team: 0
+  activityPoints: 20
   physicalSize: 1
   hp: 100
   maxHp: 100
@@ -888,6 +889,7 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
   buildDuration: 4
+  SpriteRenderer: {fileID: 0}
   receiveDamageEffect: {fileID: 2592641596244273277}
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 4386114499554300079}
@@ -1094,7 +1096,7 @@ MonoBehaviour:
   brightness: 1
   shapeType: 0
   absoluteOffset: 0
-  offset: {x: 0, y: 3}
+  offset: {x: 0, y: 0}
   boxSize: {x: 5, y: 5}
   circleRadius: 6
   innerRadius: 1

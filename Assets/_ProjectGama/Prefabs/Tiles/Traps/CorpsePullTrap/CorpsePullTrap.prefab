@@ -259,16 +259,16 @@ MonoBehaviour:
   brightness: 1
   shapeType: 0
   absoluteOffset: 0
-  offset: {x: 0, y: 3}
+  offset: {x: 0, y: 3.5}
   boxSize: {x: 5, y: 5}
-  circleRadius: 6
+  circleRadius: 3.5
   innerRadius: 1
   angle: 180
   texture: {fileID: 0}
   rotateToForward: 1
   lineOfSightMask:
     serializedVersion: 2
-    m_Bits: 768
+    m_Bits: 512
   lineOfSightRaycastCount: 100
   lineOfSightPenetration: 1
   multithreading: 1
@@ -615,7 +615,7 @@ MonoBehaviour:
   reloadTrapSpeed: 2
   assignedWorkers: []
   triggeredBy: []
-  maxTriggerDistanceFromTrap: 10
+  maxTriggerDistanceFromTrap: 7
   isReloading: 0
   canBeActivatedByFriendly: 1
   triggerThickness: 0.5

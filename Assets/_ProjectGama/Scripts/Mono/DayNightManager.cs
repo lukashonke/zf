@@ -98,9 +98,17 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
+        private float nextAddActivityPoints;
+
         private void UpdateTime()
         {
             totalGameSeconds += secondsPerSecond * Time.deltaTime;
+
+            if (Time.time > nextAddActivityPoints)
+            {
+                nextAddActivityPoints = Time.time + 1f;
+                Gamestatus.Instance.AddActivityPoints(Constants.activityPointsPerSecond);
+            }
 
             int currentSeconds = (int)totalGameSeconds;
 

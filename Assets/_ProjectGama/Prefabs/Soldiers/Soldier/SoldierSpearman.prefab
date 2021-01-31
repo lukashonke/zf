@@ -369,6 +369,7 @@ MonoBehaviour:
   isBuildingPlaceholder: 0
   isRegistered: 0
   team: 0
+  activityPoints: 60
   physicalSize: 1
   hp: 100
   maxHp: 100
@@ -382,6 +383,7 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
   buildDuration: 4
+  SpriteRenderer: {fileID: 0}
   receiveDamageEffect: {fileID: 8515677015782139953}
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 3149942818859891017}

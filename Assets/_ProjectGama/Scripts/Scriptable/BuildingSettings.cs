@@ -32,8 +32,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
             {
                 id = PrefabIds.WoodenBarricade,
                 label = "Wooden Barricade",
-                priceItems = new ItemCost[] { new ItemCost(GameResource.Wood, 5) },
-                sellItems = new ItemCost[] { new ItemCost(GameResource.Wood, 3) },
+                priceItems = new ItemCost[] { new ItemCost(GameResource.Wood, 1) },
+                sellItems = new ItemCost[] { new ItemCost(GameResource.Wood, 1) },
                 action = BuildAction.Buy,
                 tool = BuildTool.Line,
                 entity = new TiledBuildEntity
@@ -42,15 +42,15 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     snapToTileCenter = true
                 },
                 description = "Basic wall to guard against zombies. Low strength.",
-                additionalDescription = new List<string>() { "can be breached by zombies" },
+                additionalDescription = new List<string>() { "cannot carry traps", "can be breached by zombies" },
                 buildOnGround = true
             };
             var woodenFence = new BuildMenuItem
             {
                 id = PrefabIds.ThinWall,
                 label = "Wooden Fence",
-                priceItems = new ItemCost[] {new ItemCost(GameResource.Wood, 5)},
-                sellItems = new ItemCost[] {new ItemCost(GameResource.Wood, 3)},
+                priceItems = new ItemCost[] {new ItemCost(GameResource.Wood, 1)},
+                sellItems = new ItemCost[] {new ItemCost(GameResource.Wood, 1)},
                 action = BuildAction.Buy,
                 tool = BuildTool.Line,
                 entity = new TiledBuildEntity
@@ -59,15 +59,15 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     snapToTileCenter = true
                 },
                 description = "Basic wall to guard against zombies. Low strength.",
-                additionalDescription = new List<string>() {"can be breached by zombies"},
+                additionalDescription = new List<string>() {"cannot carry traps", "can be breached by zombies"},
                 buildOnGround = true
             };
             var woodenWall = new BuildMenuItem
             {
                 id = PrefabIds.WoodenWall,
                 label = "Wooden Wall",
-                priceItems = new ItemCost[] {new ItemCost(GameResource.Wood, 10)},
-                sellItems = new ItemCost[] {new ItemCost(GameResource.Wood, 5)},
+                priceItems = new ItemCost[] {new ItemCost(GameResource.Wood, 2)},
+                sellItems = new ItemCost[] {new ItemCost(GameResource.Wood, 1)},
                 action = BuildAction.Buy,
                 tool = BuildTool.Line,
                 entity = new TiledBuildEntity
@@ -75,16 +75,16 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     prefab = Gamesystem.References.woodenWallPrefab,
                     snapToTileCenter = true
                 },
-                description = "Basic wall to guard against zombies. Medium strength.",
-                additionalDescription = new List<string>() {"can be breached by zombies"},
+                description = "Basic wall to guard against monsters. Medium strength.",
+                additionalDescription = new List<string>() {"can carry traps", "can be breached by zombies"},
                 buildOnGround = true
             };
             var stoneWall = new BuildMenuItem
             {
                 id = PrefabIds.StoneWall,
                 label = "Stone Wall",
-                priceItems = new ItemCost[] {new ItemCost(GameResource.Stone, 10)},
-                sellItems = new ItemCost[] {new ItemCost(GameResource.Stone, 5)},
+                priceItems = new ItemCost[] {new ItemCost(GameResource.Stone, 2)},
+                sellItems = new ItemCost[] {new ItemCost(GameResource.Stone, 1)},
                 action = BuildAction.Buy,
                 tool = BuildTool.Line,
                 entity = new TiledBuildEntity
@@ -93,7 +93,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     snapToTileCenter = true
                 },
                 description = "Basic wall to guard against zombies. High strength.",
-                additionalDescription = new List<string>() {"can be breached by zombies"},
+                additionalDescription = new List<string>() { "can carry traps", "can be breached by zombies" },
                 buildOnGround = true
                 //iconPath = ""
                 //materialPath = ""
@@ -143,7 +143,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.WoodenDoor,
                         label = "Wooden Gate",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 10)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 2)},
                         action = BuildAction.Buy,
                         entity = new TiledBuildEntity
                         {
@@ -178,7 +178,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             placeholder = Gamesystem.References.roomPlaceholder,
                             deletePlaceholder = Gamesystem.References.roomDeletePlaceholder
                         },
-                        description = "Defined space for storing resources into storage boxes.",
+                        description = "Defined place for storing resources into storage boxes.",
                         additionalDescription = new List<string>() { "only 1 can be defined" },
                         limitUnits = 1
                     },
@@ -194,23 +194,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             deletePlaceholder = Gamesystem.References.roomDeletePlaceholder,
                             encloseWith = woodenWall
                         },
-                        description = "Simple items like ammo can be crafted here.",
+                        description = "Defined place for crafting basic items such as ammo.",
                         additionalDescription = new List<string>() { "must be enclosed by walls" },
-                    },
-                    new BuildMenuItem
-                    {
-                        label = "Morgue",
-                        action = BuildAction.Buy,
-                        tool = BuildTool.Rect,
-                        entity = new RoomDefineEntity()
-                        {
-                            roomType = RoomType.ZombieStorage,
-                            placeholder = Gamesystem.References.roomPlaceholder,
-                            deletePlaceholder = Gamesystem.References.roomDeletePlaceholder
-                        },
-                        description = "Defined space for storing dead enemies into storage boxes.",
-                        additionalDescription = new List<string>() { "only 1 can be defined" },
-                        limitUnits = 1
                     },
                     new BuildMenuItem
                     {
@@ -229,6 +214,21 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
+                        label = "Morgue",
+                        action = BuildAction.Buy,
+                        tool = BuildTool.Rect,
+                        entity = new RoomDefineEntity()
+                        {
+                            roomType = RoomType.ZombieStorage,
+                            placeholder = Gamesystem.References.roomPlaceholder,
+                            deletePlaceholder = Gamesystem.References.roomDeletePlaceholder
+                        },
+                        description = "Defined space for storing and extracting dead monsters.",
+                        additionalDescription = new List<string>() { "only 1 can be defined" },
+                        limitUnits = 1
+                    },
+                    new BuildMenuItem
+                    {
                         label = "Hero Lounge",
                         action = BuildAction.Buy,
                         tool = BuildTool.Rect,
@@ -239,7 +239,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             deletePlaceholder = Gamesystem.References.roomDeletePlaceholder,
                             encloseWith = woodenWall
                         },
-                        description = "Defined space for your heroes to rest.",
+                        description = "Defined space for your heroes to rest and get stronger.",
                         additionalDescription = new List<string>() { "must be enclosed by walls" },
                     },
                     
@@ -255,7 +255,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             deletePlaceholder = Gamesystem.References.roomDeletePlaceholder,
                             encloseWith = woodenWall
                         },
-                        description = "Food can be grown here.",
+                        description = "Defined space for increasing your population limit.",
                         additionalDescription = new List<string>() { "must be enclosed by walls" },
                     },
                 }},
@@ -263,7 +263,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 {
                     new BuildMenuItem
                     {
-                        label = "TODO Wooden floor",
+                        label = "Wooden floor",
                         action = BuildAction.Buy,
                         tool = BuildTool.Rect,
                         entity = new TileBuildEntity()
@@ -309,7 +309,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.Lamp,
                         label = "Torch",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 5)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 1)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -321,7 +321,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.Cctv,
-                        label = "Saurron",
+                        label = "Eye of Vision",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 300)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
@@ -330,12 +330,12 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
-                        description = "Enables vision over area.",
+                        description = "Enables vision over large area.",
                     },
                     new BuildMenuItem
                     {
                         id = PrefabIds.CctvSmall,
-                        label = "Little Saurron",
+                        label = "Little Eye of Vision",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
@@ -344,13 +344,13 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = false
                         },
                         buildOnGround = true,
-                        description = "Enables vision over area.",
+                        description = "Enables vision over small area.",
                     },
                     new BuildMenuItem
                     {
                         id = PrefabIds.Bed,
                         label = "Bed",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 20)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 10)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -383,7 +383,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.MonsterExtractor,
                         label = "Monster Extractor",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 20)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 20), new ItemCost(GameResource.Money, 200)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -399,7 +399,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.SoldierSpawner,
                         label = "Soldier Portal",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 20)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -415,7 +415,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.CropField,
                         label = "Crop Field",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 10), new ItemCost(GameResource.Money, 20)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 10)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -492,8 +492,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         //requiredRooms = new List<RoomType> {RoomType.Storage },
                         buildOnGround = true,
-                        description = "Small Box for storing resources.",
-                        additionalDescription = new List<string>() { "must be built in Storage room", "first one is free" },
+                        description = "Box which can be placed anywhere for storing resources so that workers do not have to carry it all the way to the main base.",
+                        additionalDescription = new List<string>() { "can be built anywhere" },
                     },
                     new BuildMenuItem
                     {
@@ -508,7 +508,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         requiredRooms = new List<RoomType> {RoomType.Workshop },
                         buildOnGround = true,
-                        description = "TODO",
+                        description = "Bench which can be used to craft simple items, such as ammo.",
                         additionalDescription = new List<string>() { "must be built in workshop room" },
                     },
                 }},
@@ -518,7 +518,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.Zombiebait,
                         label = "Zombie bait",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.DemonEssence, 100)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
                         {
@@ -532,7 +532,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.WerewolfBait,
                         label = "Werewolf bait",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500) },
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 2000) },
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
                         {
@@ -546,7 +546,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.SkeletonBait,
                         label = "Skeleton bait",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500) },
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 1500) },
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
                         {
@@ -560,7 +560,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.ZombieRepulsor,
                         label = "Zombie Repulsor",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
                         {
@@ -574,7 +574,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.WerewolfRepulsor,
                         label = "Werewolf Repulsor",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
                         {
@@ -588,7 +588,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.SkeletonRepulsor,
                         label = "Skeleton Repulsor",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
                         {
@@ -602,7 +602,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.CorpsePullTrap,
                         label = "Corpse Pull Trap",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50), new ItemCost(GameResource.Stone, 50), new ItemCost(GameResource.Explosium, 10)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
                         {
@@ -650,7 +650,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.ShipCannonTrap,
                         label = "Ship cannon trap",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 100), new ItemCost(GameResource.Wood, 100), new ItemCost(GameResource.Corpse, 3)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 100), new ItemCost(GameResource.Wood, 100)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {

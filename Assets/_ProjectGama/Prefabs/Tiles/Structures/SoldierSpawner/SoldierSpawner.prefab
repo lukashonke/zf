@@ -220,6 +220,7 @@ MonoBehaviour:
   isBuildingPlaceholder: 0
   isRegistered: 0
   team: 0
+  activityPoints: 10
   physicalSize: 1
   hp: 10
   maxHp: 10
@@ -233,6 +234,7 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 1
   buildDuration: 3
+  SpriteRenderer: {fileID: 0}
   tile: {fileID: 0}
   startPosition: {x: 0, y: 0, z: 0}
   tilesPositions: []

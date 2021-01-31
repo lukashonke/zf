@@ -64,6 +64,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [JsonProperty][FoldoutGroup("Main")][Tooltip("Whether this entity is in the zombie team or in the player's team. Affects who this entity attacks.")]
         public Team team;
 
+        public int activityPoints = 0;
+
         /// <summary>
         /// relative size of this entity. 
         /// Default is 1. 
@@ -229,6 +231,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             if (!isAlive)
             {
                 OnDie(null);
+            }
+
+            if (activityPoints > 0)
+            {
+                Gamestatus.Instance.AddActivityPoints(activityPoints);
             }
         }
 

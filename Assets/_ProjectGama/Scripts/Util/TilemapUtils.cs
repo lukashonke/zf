@@ -149,7 +149,7 @@ namespace Assets._ProjectGama.Scripts.Util
             TileBase tile = tilemap.GetTile(tilePos);
             if (tile != null) return tilePos;
 
-            while (--limit > 0)
+            while (limit-- > 0)
             {
                 tilePos += direction;
                 fromPos += direction;

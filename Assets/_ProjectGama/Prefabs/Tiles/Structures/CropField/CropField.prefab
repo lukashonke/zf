@@ -181,14 +181,18 @@ MonoBehaviour:
   onGunHitSound: 
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
+  onChickenHitSound: 
   prefabId: 45
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
   team: 0
+  activityPoints: 10
   physicalSize: 1
   hp: 10
   maxHp: 10
+  armor: 0
+  maxArmor: 0
   isAlive: 0
   attackers: []
   attackersCount: 0
@@ -197,7 +201,12 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 1
   buildDuration: 2
+  SpriteRenderer: {fileID: 0}
   tile: {fileID: 0}
+  startPosition: {x: 0, y: 0, z: 0}
+  tilesPositions: []
+  regenerateHpAmount: 10
+  regenerateHpIntervalSec: 1
   growStage: 0
   wheyAmount: 1
   maxGrowStage: 3
@@ -207,3 +216,6 @@ MonoBehaviour:
   durationHarvest: 6
   assignedWorker: {fileID: 0}
   assignedWorkerId: 0
+  beingWorkedAtBy: {fileID: 0}
+  beingWorkedAtById: 0
+  populationPoints: 1

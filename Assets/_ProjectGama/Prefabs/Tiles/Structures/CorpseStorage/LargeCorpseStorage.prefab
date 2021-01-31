@@ -297,40 +297,14 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-    - Name: resources
-      Entry: 7
-      Data: 0|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.GameResource,
-        Assembly-CSharp],[System.Int32, mscorlib]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 1|System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Common.GameResource,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
     - Name: storedZombies
       Entry: 7
-      Data: 2|System.Collections.Generic.Dictionary`2[[System.ValueTuple`2[[Assets._ProjectGama.Scripts.Common.ZombieClass,
+      Data: 0|System.Collections.Generic.Dictionary`2[[System.ValueTuple`2[[Assets._ProjectGama.Scripts.Common.ZombieClass,
         Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
         Assembly-CSharp]], mscorlib],[System.Int32, mscorlib]], mscorlib
     - Name: comparer
       Entry: 7
-      Data: 3|System.Collections.Generic.GenericEqualityComparer`1[[System.ValueTuple`2[[Assets._ProjectGama.Scripts.Common.ZombieClass,
+      Data: 1|System.Collections.Generic.GenericEqualityComparer`1[[System.ValueTuple`2[[Assets._ProjectGama.Scripts.Common.ZombieClass,
         Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
         Assembly-CSharp]], mscorlib]], mscorlib
     - Name: 
@@ -358,6 +332,7 @@ MonoBehaviour:
   onGunHitSound: 
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
+  onChickenHitSound: 
   prefabId: 22
   entityId: 0
   isBuildingPlaceholder: 0
@@ -381,7 +356,7 @@ MonoBehaviour:
   tilesPositions: []
   regenerateHpAmount: 10
   regenerateHpIntervalSec: 1
-  capacity: 10000
+  capacity: 100000
   zombieTakeCapacity: 100
 --- !u!1001 &4944762845111075533
 PrefabInstance:

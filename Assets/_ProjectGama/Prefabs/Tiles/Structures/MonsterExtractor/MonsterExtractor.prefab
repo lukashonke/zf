@@ -229,12 +229,12 @@ MonoBehaviour:
       Data: 
     - Name: storedZombies
       Entry: 7
-      Data: 2|System.Collections.Generic.Dictionary`2[[System.ValueTuple`2[[Assets._ProjectGama.Scripts.Mono.Scenarios.ZombieClass,
+      Data: 2|System.Collections.Generic.Dictionary`2[[System.ValueTuple`2[[Assets._ProjectGama.Scripts.Common.ZombieClass,
         Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
         Assembly-CSharp]], mscorlib],[System.Int32, mscorlib]], mscorlib
     - Name: comparer
       Entry: 7
-      Data: 3|System.Collections.Generic.GenericEqualityComparer`1[[System.ValueTuple`2[[Assets._ProjectGama.Scripts.Mono.Scenarios.ZombieClass,
+      Data: 3|System.Collections.Generic.GenericEqualityComparer`1[[System.ValueTuple`2[[Assets._ProjectGama.Scripts.Common.ZombieClass,
         Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
         Assembly-CSharp]], mscorlib]], mscorlib
     - Name: 
@@ -242,59 +242,13 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 12
-      Data: 9
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 7
-      Data: System.ValueTuple`2[[Assets._ProjectGama.Scripts.Mono.Scenarios.ZombieClass,
-        Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
-        Assembly-CSharp]], mscorlib
-    - Name: Item1
-      Entry: 3
-      Data: 0
-    - Name: Item2
-      Entry: 3
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: $v
-      Entry: 3
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 7
-      Data: System.ValueTuple`2[[Assets._ProjectGama.Scripts.Mono.Scenarios.ZombieClass,
-        Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
-        Assembly-CSharp]], mscorlib
-    - Name: Item1
-      Entry: 3
-      Data: 0
-    - Name: Item2
-      Entry: 3
       Data: 1
     - Name: 
-      Entry: 8
-      Data: 
-    - Name: $v
-      Entry: 3
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
       Entry: 7
       Data: 
     - Name: $k
       Entry: 7
-      Data: System.ValueTuple`2[[Assets._ProjectGama.Scripts.Mono.Scenarios.ZombieClass,
+      Data: System.ValueTuple`2[[Assets._ProjectGama.Scripts.Common.ZombieClass,
         Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
         Assembly-CSharp]], mscorlib
     - Name: Item1
@@ -302,145 +256,7 @@ MonoBehaviour:
       Data: 0
     - Name: Item2
       Entry: 3
-      Data: 2
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: $v
-      Entry: 3
       Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 7
-      Data: System.ValueTuple`2[[Assets._ProjectGama.Scripts.Mono.Scenarios.ZombieClass,
-        Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
-        Assembly-CSharp]], mscorlib
-    - Name: Item1
-      Entry: 3
-      Data: 1
-    - Name: Item2
-      Entry: 3
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: $v
-      Entry: 3
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 7
-      Data: System.ValueTuple`2[[Assets._ProjectGama.Scripts.Mono.Scenarios.ZombieClass,
-        Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
-        Assembly-CSharp]], mscorlib
-    - Name: Item1
-      Entry: 3
-      Data: 1
-    - Name: Item2
-      Entry: 3
-      Data: 1
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: $v
-      Entry: 3
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 7
-      Data: System.ValueTuple`2[[Assets._ProjectGama.Scripts.Mono.Scenarios.ZombieClass,
-        Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
-        Assembly-CSharp]], mscorlib
-    - Name: Item1
-      Entry: 3
-      Data: 1
-    - Name: Item2
-      Entry: 3
-      Data: 2
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: $v
-      Entry: 3
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 7
-      Data: System.ValueTuple`2[[Assets._ProjectGama.Scripts.Mono.Scenarios.ZombieClass,
-        Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
-        Assembly-CSharp]], mscorlib
-    - Name: Item1
-      Entry: 3
-      Data: 2
-    - Name: Item2
-      Entry: 3
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: $v
-      Entry: 3
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 7
-      Data: System.ValueTuple`2[[Assets._ProjectGama.Scripts.Mono.Scenarios.ZombieClass,
-        Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
-        Assembly-CSharp]], mscorlib
-    - Name: Item1
-      Entry: 3
-      Data: 2
-    - Name: Item2
-      Entry: 3
-      Data: 1
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: $v
-      Entry: 3
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 7
-      Data: System.ValueTuple`2[[Assets._ProjectGama.Scripts.Mono.Scenarios.ZombieClass,
-        Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
-        Assembly-CSharp]], mscorlib
-    - Name: Item1
-      Entry: 3
-      Data: 2
-    - Name: Item2
-      Entry: 3
-      Data: 2
     - Name: 
       Entry: 8
       Data: 
@@ -469,14 +285,18 @@ MonoBehaviour:
   onGunHitSound: 
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
+  onChickenHitSound: 
   prefabId: 70
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
   team: 0
+  activityPoints: 10
   physicalSize: 1
   hp: 100
   maxHp: 100
+  armor: 0
+  maxArmor: 0
   isAlive: 0
   attackers: []
   attackersCount: 0
@@ -485,6 +305,7 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 1
   buildDuration: 4
+  SpriteRenderer: {fileID: 0}
   tile: {fileID: 0}
   startPosition: {x: 0, y: 0, z: 0}
   tilesPositions: []

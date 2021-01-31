@@ -270,16 +270,16 @@ MonoBehaviour:
   brightness: 1
   shapeType: 0
   absoluteOffset: 0
-  offset: {x: 0, y: 3}
+  offset: {x: 0, y: 3.5}
   boxSize: {x: 5, y: 5}
-  circleRadius: 6
+  circleRadius: 3.5
   innerRadius: 1
   angle: 180
   texture: {fileID: 0}
   rotateToForward: 1
   lineOfSightMask:
     serializedVersion: 2
-    m_Bits: 768
+    m_Bits: 512
   lineOfSightRaycastCount: 100
   lineOfSightPenetration: 1
   multithreading: 1
@@ -536,6 +536,7 @@ MonoBehaviour:
   footstepsGrass: 
   footstepsMud: 
   level: 1
+  positionInt: {x: 0, y: 0, z: 0}
   onDieIntervalTillDisappears: 60
   attackTarget: {fileID: 0}
   attackTargetId: 0
@@ -594,14 +595,15 @@ MonoBehaviour:
   reloadTrapSpeed: 2
   assignedWorkers: []
   triggeredBy: []
-  maxTriggerDistanceFromTrap: 10
+  maxTriggerDistanceFromTrap: 7
   isReloading: 0
   canBeActivatedByFriendly: 1
   triggerThickness: 0.5
   operatedBy: {fileID: 0}
   reloadStartSound: 
   reloadEndSound: 
-  projectile: {fileID: 100000, guid: 0d4a3af58ae20904696c63bab18ee221, type: 3}
+  projectile: {fileID: 100000, guid: f3141e0f9bfb2b54a9358d8e254c7209, type: 3}
+  muzzle: {fileID: 0}
   shootingEffect: {fileID: 5124166242607940845, guid: 18c726c96a72db84aa6f1ba4bbecff9d,
     type: 3}
   shotSound: ExplosionSmall

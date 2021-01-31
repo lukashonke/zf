@@ -363,6 +363,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
         public void OnTimeTick(int secondsSinceStart)
         {
+            if (attackWavesCopy == null) return;
             foreach (var attackWave in attackWavesCopy)
             {
                 if (attackWave.timeSecondsSinceStart <= secondsSinceStart)

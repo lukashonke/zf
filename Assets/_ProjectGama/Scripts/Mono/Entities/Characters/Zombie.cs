@@ -154,6 +154,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public bool sellOnDieAutomatically = false;
         public bool sellOnCorpseDisappear = false;
 
+        public int activityPointsWhenKilled;
+
         public Zombie()
         {
             this.team = Team.Zombies;
@@ -331,6 +333,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override void OnDie(Entity killer)
         {
             base.OnDie(killer);
+
+            if (activityPointsWhenKilled > 0)
+            {
+                Gamestatus.Instance.AddActivityPoints(activityPointsWhenKilled);
+            }
 
             if (sellOnDieAutomatically)
             {

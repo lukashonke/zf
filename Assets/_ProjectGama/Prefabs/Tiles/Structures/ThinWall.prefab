@@ -428,14 +428,18 @@ MonoBehaviour:
   onGunHitSound: 
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
+  onChickenHitSound: 
   prefabId: 32
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
   team: 0
+  activityPoints: 10
   physicalSize: 1
   hp: 600
   maxHp: 600
+  armor: 0
+  maxArmor: 0
   isAlive: 0
   attackers: []
   attackersCount: 0
@@ -444,9 +448,15 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 1
   buildDuration: 3
+  SpriteRenderer: {fileID: 0}
   tile: {fileID: 11400000, guid: e20c6ffb3a2505b4495b8d6d3e34ca02, type: 2}
+  startPosition: {x: 0, y: 0, z: 0}
+  tilesPositions: []
+  regenerateHpAmount: 10
+  regenerateHpIntervalSec: 1
   canSurroundRooms: 0
   pathfindingTag: 2
+  neighbourWalls: []
   originalPosition: {x: 0, y: 0, z: 0}
 --- !u!61 &5951466577213967966
 BoxCollider2D:
@@ -488,6 +498,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 0
   curHealth: 0
+  maxArmor: 0
+  curArmor: 0
   displayThresholdPercent: 0.5
   forceDraw: 0
 --- !u!114 &5200114212472592773

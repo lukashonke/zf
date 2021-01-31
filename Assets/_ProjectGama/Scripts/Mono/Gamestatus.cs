@@ -26,6 +26,8 @@ namespace Assets._ProjectGama.Scripts.Mono
     {
         public static Gamestatus Instance;
 
+        public int activityPoints;
+
         public int playerPopulation;
         public int populationLimit;
 
@@ -294,6 +296,13 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
+        public void AddActivityPoints(int points)
+        {
+            if (points == 0) return;
+
+            activityPoints += points;
+        }
+
         /// <summary>
         /// updates UI labels about zombie corpses stored in storage
         /// </summary>
@@ -441,6 +450,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 var notAdded = AddResourceToStorage(ammount, resourceToAdd);
                 toAdd = ammount - notAdded;
             }
+
+            AddActivityPoints(resourceMetadata[resourceToAdd].tradeSettings.activityPointPerResource * toAdd);
 
             resources[resourceToAdd] += toAdd;
             if (updateResources)
@@ -632,6 +643,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         private void UpdateCurrentResources(bool updateRatios)
         {
             moneyText.text = $"{Utils.FormatMoney(resources[GameResource.Money])}g";
+            zombieStatusText.text = $"{activityPoints} points";
 
             if (playerPopulation > populationLimit)
             {

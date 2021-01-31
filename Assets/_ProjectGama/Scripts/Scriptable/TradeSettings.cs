@@ -26,6 +26,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
 
         public int slotTaken = 100;
 
+        public int activityPointPerResource = 0;
+
         public int boughtAmountFirstButton = 10;
         public int boughtAmountSecondButton = 100;
 

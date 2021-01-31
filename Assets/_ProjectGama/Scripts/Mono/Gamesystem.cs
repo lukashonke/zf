@@ -250,7 +250,10 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             if (Application.isPlaying)
             {
-                damageView.gameObject.SetActive(false);
+                if (damageView != null)
+                {
+                    damageView.gameObject.SetActive(false);
+                }
 
                 currentLevelSettings?.ApplyOnStart();
                 Invoke("ApplyLevelSettingsPostStart", 1f);
