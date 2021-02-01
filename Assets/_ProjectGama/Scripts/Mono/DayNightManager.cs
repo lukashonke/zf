@@ -129,7 +129,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                     var secondsSinceStart = (int) ((totalGameSeconds - startAtSeconds) / secondsPerSecond);
 
-                    Gamesystem.Instance.currentLevelSettings.OnTimeTick(secondsSinceStart);
+                    Gamesystem.Instance.currentLevelSettings.OnTimeTick(secondsSinceStart, Gamestatus.Instance.activityPoints);
 
                     if (GameobjectHolder.Instance.genericObjects.ContainsKey(typeof(ZombieHole)))
                     {
@@ -137,7 +137,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         {
                             if (zombieHole is ZombieHole hole)
                             {
-                                hole.OnTimeTick(secondsSinceStart);
+                                hole.OnTimeTick(secondsSinceStart, Gamestatus.Instance.activityPoints);
                             }
                         }
                     }
