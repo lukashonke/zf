@@ -501,8 +501,8 @@ MonoBehaviour:
   team: 1
   activityPoints: 0
   physicalSize: 1
-  hp: 100
-  maxHp: 100
+  hp: 90
+  maxHp: 90
   armor: 0
   maxArmor: 0
   isAlive: 0

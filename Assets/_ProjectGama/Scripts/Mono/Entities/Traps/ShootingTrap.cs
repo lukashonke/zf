@@ -258,7 +258,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 shootingEffect.Play();
             }
 
-            EmitSound(shootEmitNoiseIntensity);
+            EmitSound(shootEmitNoiseIntensity, 20f);
 
             nextFireTime = Time.time + fireInterval;
         }

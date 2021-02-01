@@ -246,11 +246,13 @@ MonoBehaviour:
   onGunHitSound: 
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
+  onChickenHitSound: 
   prefabId: 0
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
   team: 0
+  activityPoints: 0
   physicalSize: 1
   hp: 0
   maxHp: 0
@@ -264,6 +266,7 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
   buildDuration: 4
+  SpriteRenderer: {fileID: 0}
   trailRenderer: {fileID: 0}
   spawnObjectOnFire: {fileID: 0}
   spawnObjectOnFireLifetime: 0
@@ -359,7 +362,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_Sprite: {fileID: -6904215040071366006, guid: 8cdd847ab4f914d4cb3d23e9eb98958d,
     type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.5471698, g: 0.5471698, b: 0.5471698, a: 1}
   m_FlipX: 0
   m_FlipY: 1
   m_DrawMode: 0

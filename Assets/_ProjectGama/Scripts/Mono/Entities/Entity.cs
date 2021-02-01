@@ -1269,22 +1269,33 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), msg, lifetime, true, startTime);
         }
 
+        private Collider2D[] soundBuffer = new Collider2D[2048];
+
         /// <summary>
         /// called to emit sound by this entity, eg. gunshot or scream.
         /// </summary>
         /// <param name="intensity">intensity (in Db) of this sound</param>
         //TODO davkovat - pri auto palbe jen prvni a pak kazdy n-ty vystrel, kvuli optimalizaci vykonu
-        public virtual void EmitSound(int intensity)
+        public virtual void EmitSound(int intensity, float distance=10f)
         {
             if (intensity < 10) return;
 
-            foreach (Zombie zombie in Gamesystem.Instance.GameobjectHolder.zombies)
+            var count = Utils.GetObjectsAtPosition(GetPosition(), soundBuffer, distance);
+            for (int i = 0; i < count; i++)
             {
-                if (!zombie.isAlive || !zombie.CanHearSound()) continue;
+                var zombie = soundBuffer[i].GetEntity() as Zombie;
+                if (zombie != null && zombie.isAlive && zombie.CanHearSound())
+                {
+                    var dist = Utils.Dist2(zombie.GetPosition(), this.GetPosition());
+                    var intensityInDistance = (int) Utils.GetSoundIntensity(intensity, dist);
 
-                var dist = Utils.Dist2(zombie.GetPosition(), this.GetPosition());
+                    if (intensityInDistance > 50)
+                    {
+                        Debug.Log($"after dist {Math.Sqrt(dist)} heard {intensityInDistance}");
+                    }
 
-                zombie.OnHearSound(this, (int) Utils.GetSoundIntensity(intensity, dist));
+                    zombie.OnHearSound(this, intensityInDistance);
+                }
             }
         }
 

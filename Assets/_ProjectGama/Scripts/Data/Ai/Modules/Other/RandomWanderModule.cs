@@ -68,7 +68,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
         public override void OnUpdate(Character character)
         {
-            if (character.attackTarget != null || (character is Zombie zombie && (zombie.isRandomRageMoving || zombie.HasPathOfType(MovementPathType.ScriptedAiPath))))
+            if (character.attackTarget != null || character.followingNoise || (character is Zombie zombie && (zombie.isRandomRageMoving || zombie.HasPathOfType(MovementPathType.ScriptedAiPath))))
             {
                 character.SetWandering(false);
                 return;

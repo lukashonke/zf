@@ -419,6 +419,7 @@ MonoBehaviour:
   isBuildingPlaceholder: 0
   isRegistered: 0
   team: 0
+  activityPoints: 0
   physicalSize: 1
   hp: 10
   maxHp: 10
@@ -432,6 +433,7 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 1
   buildDuration: 3
+  SpriteRenderer: {fileID: 0}
   receiveDamageEffect: {fileID: 0}
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 0}
@@ -541,7 +543,7 @@ MonoBehaviour:
   projectilePierceChance: 0
   projectilePierceMaxCount: 1
   projectilePierceChanceDecreaseWhenPenetrated: 0
-  maxAngleToAutoFire: 3
+  maxAngleToAutoFire: 2.5
   nextFireTime: 0
   stunChance: 0
   stunDuration: 10
