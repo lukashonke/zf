@@ -41,16 +41,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         {
             StringBuilder sb = new StringBuilder();
 
-            var time = waveSpawnTimeSeconds;
-            if (useCurrentGameTime)
-            {
-                time = (int) (Gamesystem.Instance.DayNightManager.GetTimeInGameSeconds() / (double) DayNightManager.secondsPerSecond);
-            }
-
-            double minutes = (float) Math.Round(time / (double)60);
-
-
-            sb.AppendLine($"Wave '{waveName}' has {quickWaveGroups.Count} groups that will spawn after {minutes} minutes.");
+            sb.AppendLine($"Wave '{waveName}' has {quickWaveGroups.Count} groups that will spawn after {waweSpawnTimeActivityPoints} points.");
 
             switch (waveType)
             {
@@ -99,10 +90,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         public string waveDescription = "";
 
         [FoldoutGroup("QUICK WAVE")] [OnValueChanged("SetQuickWaveDescription")]
-        public bool useCurrentGameTime = true;
-
-        [FoldoutGroup("QUICK WAVE")] [OnValueChanged("SetQuickWaveDescription")][HideIf("useCurrentGameTime")]
-        public int waveSpawnTimeSeconds;
+        public int waweSpawnTimeActivityPoints;
 
         [FoldoutGroup("QUICK WAVE")]
         [OnValueChanged("SetQuickWaveDescription")]
@@ -274,10 +262,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             {
                 attackWaves.Add(new AttackWave
                 {
-                    timeSecondsSinceStart = useCurrentGameTime ? (int)Gamesystem.Instance.DayNightManager.GetTimeInGameSeconds() : waveSpawnTimeSeconds,
+                    activityPointsSinceStart = waweSpawnTimeActivityPoints,
                     repeatCount = waveRepeatCount,
-                    repeatIntervalSecondsMax = waweRepeatIntervalSecondsMax,
-                    repeatIntervalSecondsMin = waweRepeatIntervalSecondsMin,
+                    repeatIntervalPointsMax = waweRepeatIntervalSecondsMax,
+                    repeatIntervalPointsMin = waweRepeatIntervalSecondsMin,
                     waveName = waveName,
                     waveType = waveType,
                     spawnedGroups = quickWaveGroups.ToList()
@@ -353,7 +341,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                 }
             }
 
-            attackWavesCopy = attackWaves.OrderBy(t => t.timeSecondsSinceStart).ToList();
+            attackWavesCopy = attackWaves.OrderBy(t => t.activityPointsSinceStart).ToList();
         }
 
         public void ApplyPostStart()
@@ -361,12 +349,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
         }
 
-        public void OnTimeTick(int secondsSinceStart)
+        public void OnTimeTick(int secondsSinceStart, int activityPoints)
         {
             if (attackWavesCopy == null) return;
             foreach (var attackWave in attackWavesCopy)
             {
-                if (attackWave.timeSecondsSinceStart <= secondsSinceStart)
+                if (attackWave.activityPointsSinceStart <= activityPoints)
                 {
                     attackWave.Spawn();
 
@@ -384,7 +372,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                         }
                         else
                         {
-                            attackWave.timeSecondsSinceStart += Random.Range(attackWave.repeatIntervalSecondsMin, attackWave.repeatIntervalSecondsMax);
+                            attackWave.activityPointsSinceStart += Random.Range(attackWave.repeatIntervalPointsMin, attackWave.repeatIntervalPointsMax);
                         }
                         // TODO schedule
                     }

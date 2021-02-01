@@ -1115,6 +1115,13 @@ namespace Assets._ProjectGama.Scripts.Util
             return Math.Max(0, originalIntensity + Mathf.Log(1 / distanceTraveled) * soundDecreaseCoefficient);
         }
 
+        public static float GetSoundDistance(float originalIntensity)
+        {
+            const float soundDecreaseCoefficient = 17f;
+
+            return (float) Math.Pow(Math.E, ((originalIntensity - 50) / soundDecreaseCoefficient));
+        }
+
         public static bool HasEnoughtResourcesToCraft(List<CraftCost> cost, Dictionary<GameResource, int> resources)
         {
             foreach (CraftCost craftCost in cost)

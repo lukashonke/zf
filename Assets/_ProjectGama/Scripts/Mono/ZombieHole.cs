@@ -45,7 +45,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     spawnerAttackWavesToSpawn.AddRange(setting.attackWaves);
                 }
 
-                spawnerAttackWavesToSpawn = spawnerAttackWavesToSpawn.OrderBy(t => t.timeSecondsSinceStart).ToList();
+                spawnerAttackWavesToSpawn = spawnerAttackWavesToSpawn.OrderBy(t => t.activityPointsSinceStart).ToList();
             }
 
             if (CanRegisterObject())
@@ -104,23 +104,23 @@ namespace Assets._ProjectGama.Scripts.Mono
         }
 
         private List<AttackWave> spawnerAttackWavesToSpawn;
-        public void OnTimeTick(int secondsSinceStart)
+        public void OnTimeTick(int secondsSinceStart, int activityPoints)
         {
             if (spawnerAttackWavesToSpawn == null) return;
 
             if (coroutineRunning) return;
 
-            StartCoroutine(TimeTickCoroutine(secondsSinceStart));
+            StartCoroutine(TimeTickCoroutine(secondsSinceStart, activityPoints));
         }
 
         private bool coroutineRunning = false;
 
-        private IEnumerator TimeTickCoroutine(int secondsSinceStart)
+        private IEnumerator TimeTickCoroutine(int secondsSinceStart, int activityPoints)
         {
             coroutineRunning = true;
             foreach (var attackWave in spawnerAttackWavesToSpawn)
             {
-                if (attackWave.timeSecondsSinceStart <= secondsSinceStart)
+                if (attackWave.activityPointsSinceStart <= activityPoints)
                 {
                     attackWave.Spawn();
 
@@ -138,7 +138,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         }
                         else
                         {
-                            attackWave.timeSecondsSinceStart += Random.Range(attackWave.repeatIntervalSecondsMin, attackWave.repeatIntervalSecondsMax);
+                            attackWave.activityPointsSinceStart += Random.Range(attackWave.repeatIntervalPointsMin, attackWave.repeatIntervalPointsMax);
                         }
                         // TODO schedule
                     }
