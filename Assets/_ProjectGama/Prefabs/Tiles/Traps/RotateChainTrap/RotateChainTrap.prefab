@@ -311,22 +311,27 @@ MonoBehaviour:
   onGunHitSound: 
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
+  onChickenHitSound: 
   prefabId: 29
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
   team: 0
+  activityPoints: 0
   physicalSize: 1
   hp: 10
   maxHp: 10
+  armor: 0
+  maxArmor: 0
   isAlive: 0
   attackers: []
   attackersCount: 0
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
-  builtByWorker: 0
+  builtByWorker: 1
   buildDuration: 4
+  SpriteRenderer: {fileID: 0}
   receiveDamageEffect: {fileID: 0}
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 0}
@@ -345,6 +350,7 @@ MonoBehaviour:
   footstepsGrass: 
   footstepsMud: 
   level: 1
+  positionInt: {x: 0, y: 0, z: 0}
   onDieIntervalTillDisappears: 300
   attackTarget: {fileID: 0}
   attackTargetId: 0

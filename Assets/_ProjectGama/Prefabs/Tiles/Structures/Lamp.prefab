@@ -158,14 +158,18 @@ MonoBehaviour:
   onGunHitSound: 
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
+  onChickenHitSound: 
   prefabId: 0
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
   team: 0
+  activityPoints: 0
   physicalSize: 1
   hp: 10
   maxHp: 10
+  armor: 0
+  maxArmor: 0
   isAlive: 0
   attackers: []
   attackersCount: 0
@@ -173,7 +177,8 @@ MonoBehaviour:
   carriedById: 0
   currentlyVisibleDueToFow: 0
   builtByWorker: 1
-  buildDuration: 2
+  buildDuration: 1
+  SpriteRenderer: {fileID: 0}
 --- !u!61 &3308109908021278136
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -221,7 +226,7 @@ MonoBehaviour:
   outerAngle: 5
   litMode: 0
   applyRotation: 0
-  textureSize: 4
+  textureSize: 5
   meshMode:
     enable: 0
     alpha: 0.5

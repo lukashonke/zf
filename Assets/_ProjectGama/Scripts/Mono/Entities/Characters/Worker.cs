@@ -1411,6 +1411,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     SetMainWorkActivity(new CarryResourceToStorageActivity(box));
                     return true;
                 }
+                else
+                {
+                    if (box is CorpseStorageBox && focus != WorkerFocus.CarryCorpse)
+                    {
+                        Message("I will be carrying dead bodies", 1f, .5f);
+
+                        SetWorkFocus(WorkerFocus.CarryCorpse);
+
+                        carrierPolicy = CarrierPolicy.DoAll;
+
+                        return true;
+                    }
+                }
 
                 return false;
             });

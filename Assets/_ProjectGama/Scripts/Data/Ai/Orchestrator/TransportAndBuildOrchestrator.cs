@@ -272,7 +272,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             var maxDistSqr = maxDistance * maxDistance;
 
             var traps = Gamesystem.Instance.GameobjectHolder.traps.OfType<CorpsePullTrap>()
-                .Where(t => t.isAlive && t.CountZombies() > 0 && t.markedToBeEmptiedBy == null);
+                .Where(t => t.isAlive && t.CountZombies() > 0 && (t.markedToBeEmptiedBy == null || t.markedToBeEmptiedBy == worker.GetEntityId()));
 
             var trapsFiltered = traps.Select(dz => new { trap = dz, dist = Utils.Dist2(fromPosition, dz.GetPosition()) }).Where(dz => dz.dist < maxDistSqr).OrderBy(dz => dz.trap.CountZombies()).ToArray();
 

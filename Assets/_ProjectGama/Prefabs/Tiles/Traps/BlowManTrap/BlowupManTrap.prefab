@@ -209,7 +209,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.83870965, y: 0.5193548}
+    oldSize: {x: 1.0441767, y: 0.64658636}
     newSize: {x: 0.85943776, y: 0.4698795}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -433,7 +433,7 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
-  builtByWorker: 0
+  builtByWorker: 1
   buildDuration: 4
   SpriteRenderer: {fileID: 0}
   receiveDamageEffect: {fileID: 0}

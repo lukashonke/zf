@@ -80,6 +80,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 zombie.DeleteMe();
             }
 
+            foreach (var zombie in dropped.OfType<CorpseResource>())
+            {
+                storedZombies[(zombie.zombieClass, ZombieCorpseDamage.Undamaged)]++;
+
+                Gamesystem.Instance.Status.AddZombieCorpse(zombie.zombieClass, ZombieCorpseDamage.Undamaged, 1);
+
+                zombie.DeleteMe();
+            }
+
             RecalcTakenCapacity();
             UpdatePermanentTextInfo();
         }

@@ -217,7 +217,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 worker.SetOperatingTrap(null);
             }
 
-            if (currentLoadingTrap != null && !currentLoadingTrap.isAlive)
+            if (currentLoadingTrap != null && (!currentLoadingTrap.isAlive || !assignedTraps.Contains(currentLoadingTrap)))
             {
                 currentLoadingTrap.assignedWorkers.Remove(character);
                 currentLoadingTrap = null;
@@ -298,7 +298,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 }
             }
 
-            if (Utils.Dist1(worker.GetPosition(), currentLoadingTrap.GetBoundsPosition(worker.GetPosition())) < worker.workDistance)
+            var trapReloadPosition = currentLoadingTrap.GetWorkerAccessPointWorldPos() ?? currentLoadingTrap.GetBoundsPosition(worker.GetPosition());
+
+            if (Utils.Dist1(worker.GetPosition(), trapReloadPosition) < worker.workDistance)
             {
                 if (currentLoadingTrap.CanReload() && currentLoadingTrap.HasResourcesToReload(true))
                 {
@@ -316,11 +318,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
                 if (!character.HasMoveTarget())
                 {
-                    var pos = currentLoadingTrap.GetWorkerAccessPointWorldPos();
-
-                    if (pos.HasValue && Utils.PathExists(worker.GetPosition(), pos.Value))
+                    if (Utils.PathExists(worker.GetPosition(), trapReloadPosition))
                     {
-                        worker.SetMoveTarget(() => pos.Value, false, null, () => PathNotAccessibleAction(character), true, false, false, () => new IdleRotationTarget()
+                        worker.SetMoveTarget(() => trapReloadPosition, false, null, () => PathNotAccessibleAction(character), true, false, false, () => new IdleRotationTarget()
                         {
                             target = currentLoadingTrap?.GetPosition(),
                             resetOnceRotated = false

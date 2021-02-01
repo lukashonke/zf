@@ -208,7 +208,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                         }
                     }
                 }
-                    
+
+                storageFromSource.SetMarkedToBeEmptiedBy(null);
                 storageFromSource = null;
                 return TERMINATE;
             }

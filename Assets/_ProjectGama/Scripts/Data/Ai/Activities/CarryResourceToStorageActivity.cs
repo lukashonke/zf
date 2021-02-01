@@ -4,6 +4,7 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Item;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
@@ -105,7 +106,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             var workerPosition = character.GetPosition();
 
             CarryingType carryingType = CarryingType.Resource;
-            if (worker.carrying.Any(c => c is Zombie))
+            if (worker.carrying.Any(c => c is Zombie || c is CorpseResource))
             {
                 carryingType = CarryingType.Zombie;
             }
