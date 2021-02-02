@@ -70,6 +70,8 @@ MonoBehaviour:
     type: 3}
   woodenDoor: {fileID: 3494488319911573077, guid: bb57a5eec15bd6846953cd103262b9e3,
     type: 3}
+  stoneDoor: {fileID: 3494488319911573077, guid: ee3485f333e269949b5e41b6b88c6e06,
+    type: 3}
   treePrefab: {fileID: 8424574509163431537, guid: d8cd543d13342e844953705830d3655c,
     type: 3}
   fruitBushPrefab: {fileID: 8424574509163431537, guid: 815bf3a5092bcc54eb13ebde7db2836f,

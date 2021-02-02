@@ -138,7 +138,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 references.woodenWallPrefab, references.arrowTrapPrefab, references.zombieSpawnerPrefab,
                 references.zombiePrefab, references.soldierPrefab, references.workerPrefab,
-                references.zombieBaitPrefab, references.woodenDoor, references.treePrefab, references.lampPrefab, references.rotateChainTrap,
+                references.zombieBaitPrefab, references.woodenDoor, references.stoneDoor, references.treePrefab, references.lampPrefab, references.rotateChainTrap,
                 references.shootingTargetPrefab, references.ammoBox, references.storageBox, references.largeStorageBox, references.largeWoodStorageBox, references.largeCorpseStorageBox,
                 references.woodResource, references.cctv, references.blockedPathPrefab, references.spreadArrowTrap, references.mudTrap, references.wallSpikesTrap, references.pushTrap,
                 references.workshopBench, references.arrowResource, references.thinWoodenWall,

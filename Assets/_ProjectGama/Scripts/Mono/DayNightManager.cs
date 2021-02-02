@@ -107,7 +107,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             if (Time.time > nextAddActivityPoints)
             {
                 nextAddActivityPoints = Time.time + 1f;
-                Gamestatus.Instance.AddActivityPoints(Constants.activityPointsPerSecond);
+                Gamestatus.Instance.AddActivityPoints(Constants.activityPointsPerSecond, false);
             }
 
             int currentSeconds = (int)totalGameSeconds;
@@ -129,7 +129,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                     var secondsSinceStart = (int) ((totalGameSeconds - startAtSeconds) / secondsPerSecond);
 
-                    Gamesystem.Instance.currentLevelSettings.OnTimeTick(secondsSinceStart, Gamestatus.Instance.activityPoints);
+                    Gamesystem.Instance.currentLevelSettings.OnTimeTick(secondsSinceStart, Gamestatus.Instance.activityPointsNoKilling);
 
                     if (GameobjectHolder.Instance.genericObjects.ContainsKey(typeof(ZombieHole)))
                     {
@@ -137,7 +137,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         {
                             if (zombieHole is ZombieHole hole)
                             {
-                                hole.OnTimeTick(secondsSinceStart, Gamestatus.Instance.activityPoints);
+                                hole.OnTimeTick(secondsSinceStart, Gamestatus.Instance.activityPointsNoKilling);
                             }
                         }
                     }

@@ -531,7 +531,7 @@ MonoBehaviour:
   ammoType: 4
   usesAmmo: 0
   isReloading: 0
-  shootDamage: 30
+  shootDamage: 50
   maxShootDistance: 5
   maxAngleToShoot: 8
   isHoldingFire: 0
@@ -627,7 +627,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   minAccuracy: 10
   minCritRate: 0
-  minAimingDuration: 0.5
+  minAimingDuration: 1
   forcedFireMode: 3
   currentFireMode: 0
   semiautoFireRounds: 3

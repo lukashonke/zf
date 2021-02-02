@@ -79,6 +79,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty] [Tooltip("TODO")]
         public float delayToResurrectZombie = 5f;
 
+        public bool fleeTowardsSafeZone = false;
+
         public bool usesBed = false;
         public Bed assignedBed;
         public long assignedBedId;

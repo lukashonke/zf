@@ -974,13 +974,14 @@ MonoBehaviour:
   interractionDistance: 0.5
   isAllowingRetreat: 1
   meleeAttackInterval: 5
-  dailyWage: 50
+  dailyWage: 25
   foodConsumed: 0
   activityUpdateInterval: 0.5
   isPausingActivities: 0
   nextMeleeAttackTime: 0
   meleeBarShown: 0
   delayToResurrectZombie: 5
+  fleeTowardsSafeZone: 1
   usesBed: 0
   assignedBed: {fileID: 0}
   assignedBedId: 0

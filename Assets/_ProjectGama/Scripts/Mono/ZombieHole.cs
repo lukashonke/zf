@@ -45,7 +45,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     spawnerAttackWavesToSpawn.AddRange(setting.attackWaves);
                 }
 
-                spawnerAttackWavesToSpawn = spawnerAttackWavesToSpawn.OrderBy(t => t.activityPointsSinceStart).ToList();
+                spawnerAttackWavesToSpawn = spawnerAttackWavesToSpawn.OrderBy(t => t.durationSinceStart).ToList();
             }
 
             if (CanRegisterObject())
@@ -120,7 +120,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             coroutineRunning = true;
             foreach (var attackWave in spawnerAttackWavesToSpawn)
             {
-                if (attackWave.activityPointsSinceStart <= activityPoints)
+                var compareTo = attackWave.durationIsTimeSeconds ? secondsSinceStart : activityPoints;
+
+                if (attackWave.durationSinceStart <= compareTo)
                 {
                     attackWave.Spawn();
 
@@ -138,7 +140,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         }
                         else
                         {
-                            attackWave.activityPointsSinceStart += Random.Range(attackWave.repeatIntervalPointsMin, attackWave.repeatIntervalPointsMax);
+                            attackWave.durationSinceStart += Random.Range(attackWave.repeatIntervalMin, attackWave.repeatIntervalMax);
                         }
                         // TODO schedule
                     }

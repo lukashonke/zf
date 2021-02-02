@@ -611,7 +611,7 @@ MonoBehaviour:
   ammoType: 4
   usesAmmo: 1
   isReloading: 0
-  shootDamage: 60
+  shootDamage: 90
   maxShootDistance: 7
   maxAngleToShoot: 8
   isHoldingFire: 0
@@ -619,7 +619,8 @@ MonoBehaviour:
   projectilePierceChance: 750
   pierceChanceDecreaseWhenPenetrated: 0
   currentWeapon: 4
-  shootEmitNoiseIntensity: 150
+  shootEmitNoiseIntensity: 135
+  shootEmitNoiseDistance: 10
   aimingDurationCurve:
     serializedVersion: 2
     m_Curve:

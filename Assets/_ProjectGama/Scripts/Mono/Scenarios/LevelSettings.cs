@@ -262,10 +262,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             {
                 attackWaves.Add(new AttackWave
                 {
-                    activityPointsSinceStart = waweSpawnTimeActivityPoints,
+                    durationSinceStart = waweSpawnTimeActivityPoints,
                     repeatCount = waveRepeatCount,
-                    repeatIntervalPointsMax = waweRepeatIntervalSecondsMax,
-                    repeatIntervalPointsMin = waweRepeatIntervalSecondsMin,
+                    repeatIntervalMax = waweRepeatIntervalSecondsMax,
+                    repeatIntervalMin = waweRepeatIntervalSecondsMin,
                     waveName = waveName,
                     waveType = waveType,
                     spawnedGroups = quickWaveGroups.ToList()
@@ -341,7 +341,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                 }
             }
 
-            attackWavesCopy = attackWaves.OrderBy(t => t.activityPointsSinceStart).ToList();
+            attackWavesCopy = attackWaves.OrderBy(t => t.durationSinceStart).ToList();
         }
 
         public void ApplyPostStart()
@@ -354,7 +354,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             if (attackWavesCopy == null) return;
             foreach (var attackWave in attackWavesCopy)
             {
-                if (attackWave.activityPointsSinceStart <= activityPoints)
+                var compareTo = attackWave.durationIsTimeSeconds ? secondsSinceStart : activityPoints;
+
+                if (attackWave.durationSinceStart <= compareTo)
                 {
                     attackWave.Spawn();
 
@@ -372,7 +374,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                         }
                         else
                         {
-                            attackWave.activityPointsSinceStart += Random.Range(attackWave.repeatIntervalPointsMin, attackWave.repeatIntervalPointsMax);
+                            attackWave.durationSinceStart += Random.Range(attackWave.repeatIntervalMin, attackWave.repeatIntervalMax);
                         }
                         // TODO schedule
                     }

@@ -3,6 +3,7 @@ using System.Text;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Newtonsoft.Json;
+using UnityEngine.Tilemaps;
 using UnityEngine.UIElements;
 
 namespace Assets._ProjectGama.Scripts.Mono.Rooms
@@ -13,6 +14,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
         public override RoomType GetRoomType()
         {
             return RoomType.Portal;
+        }
+
+        public override Tile GetDefaultRoomFloorTile()
+        {
+            return Gamesystem.References.woodenFloorTile;
         }
 
         public override bool CheckAndUpdateRequirementsNotifications(bool inBuildingWizard)

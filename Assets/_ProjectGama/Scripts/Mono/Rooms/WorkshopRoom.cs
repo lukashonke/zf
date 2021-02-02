@@ -4,6 +4,7 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Newtonsoft.Json;
+using UnityEngine.Tilemaps;
 
 namespace Assets._ProjectGama.Scripts.Mono.Rooms
 {
@@ -15,6 +16,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
         public override RoomType GetRoomType()
         {
             return RoomType.Workshop;
+        }
+
+        public override Tile GetDefaultRoomFloorTile()
+        {
+            return Gamesystem.References.woodenFloorTile;
         }
 
         public override void OnFoundStructuresInRoom(List<Structure> structures)

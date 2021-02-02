@@ -18,9 +18,11 @@ namespace Assets._ProjectGama.Scripts.Mono
         public bool notifyAboutMorgue = true;
         public bool notifyAboutPortal = true;
         public bool notifyAboutWorkshop = true;
+        public bool notifyAboutFarm = true;
 
         public bool adviceAboutFood = true;
         public bool adviceAboutWood = true;
+        public bool adviceAboutStone = true;
 
         public void Start()
         {
@@ -85,7 +87,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 /*notificationId = "no-zombiestorage".GetHashCode();
                 if (notifyAboutMorgue)
                 {
-                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Morgue.", "Morgue allows you to store and sell enemy corpses.", float.MaxValue, Gamesystem.References.genericIcon);
+                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Morgue.", "Morgue allows you to store and extract enemy corpses.", float.MaxValue, Gamesystem.References.genericIcon);
                 }
                 else*/
                 {
@@ -119,6 +121,18 @@ namespace Assets._ProjectGama.Scripts.Mono
                             Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
                             notifyAboutPortal = false;
                         }
+                    }
+
+                    if (Gamestatus.Instance.GetFreePopulationLimit() <= 1 && notifyAboutFarm)
+                    {
+                        Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info, "advice-getfarm".GetHashCode(), $"Build a Farm", "Farm increases your population limit.", float.MaxValue, Gamesystem.References.resourceWheatIcon);
+                        notifyAboutFarm = false;
+                    }
+
+                    if (adviceAboutStone && !notifyAboutPortal)
+                    {
+                        Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info, "advice-getstone".GetHashCode(), $"Focus on finding stone", "Stone allows you build more advanced traps and structures.", float.MaxValue, Gamesystem.References.resourceStoneIcon);
+                        adviceAboutStone = false;
                     }
 
                     if (notifyAboutWorkshop)

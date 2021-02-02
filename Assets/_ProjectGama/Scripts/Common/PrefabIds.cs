@@ -116,6 +116,8 @@
         ZombieFatEnhanced = 80,
         ZombieSkinnyEnhanced = 81,
 
-        ZombieBloater = 82
+        ZombieBloater = 82,
+
+        StoneDoor = 83
     }
 }
