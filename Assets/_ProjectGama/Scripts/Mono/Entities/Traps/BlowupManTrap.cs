@@ -61,6 +61,7 @@ public class BlowupManTrap : DecoyTrap
     public GameObject projectile;
 
     private int nextHpToShotOutProjectiles = 0;
+    private bool isNotKaboomedYet = true;
 
     public override void Start()
     {
@@ -135,20 +136,21 @@ public class BlowupManTrap : DecoyTrap
 
         fireEffects.ForEach(fe => fe.Play(true));
 
-        while (isAlive)
+        while (this.isNotKaboomedYet)
         {
             yield return null;
         }
 
-        fireEffects.ForEach(fe => fe.Play(false));
+        fireEffects.ForEach(fe => fe.Stop(true));
     }
 
     private IEnumerator Kaboom(bool immediatelly)
     {
         // init vars
         this.isRunning = true;
+        this.isNotKaboomedYet = false;
 
-        // ...and for this few lines of code...
+        // ...and for this code...
         var effects = this.GetComponentsInChildren<ParticleSystem>();
         ParticleSystem kaboomEffect = new ParticleSystem();
 
