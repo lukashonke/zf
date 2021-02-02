@@ -91,6 +91,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject arrowTrapPrefab;
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject spreadArrowTrap;
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject mudTrap;
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject bearTrap;
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject wallSpikesTrap;
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject pushTrap;
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject zombieSpawnerPrefab;

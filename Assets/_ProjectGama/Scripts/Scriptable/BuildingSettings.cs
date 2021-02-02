@@ -709,6 +709,21 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.BearTrap,
+                        label = "Bear trap",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 20)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.bearTrap,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = new BearTrap().GetUiBriefDescription(),
+                        additionalDescription = new List<string>() { "traps enemies" },
+                    },
+                    new BuildMenuItem
+                    {
                         id = PrefabIds.WallSpikesTrap,
                         label = "Wall Spike trap",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 25)},

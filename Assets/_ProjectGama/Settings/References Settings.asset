@@ -115,6 +115,8 @@ MonoBehaviour:
   spreadArrowTrap: {fileID: 8795879104090344160, guid: 9ee7fe8fd3f711945ba7ea689c8f4fd5,
     type: 3}
   mudTrap: {fileID: 4951417741800214609, guid: 739a5eb264374884caf8f0907b82bf5a, type: 3}
+  bearTrap: {fileID: 7101245214731153500, guid: 919cf0ab56f64cb4cbc445f162a2b9a9,
+    type: 3}
   wallSpikesTrap: {fileID: 4730649405698225348, guid: 9957ce0e553a0094ba782249724b6a91,
     type: 3}
   pushTrap: {fileID: 8795879104090344160, guid: 36113427698d71b49a599ef80e94b1ad,
