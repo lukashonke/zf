@@ -108,7 +108,7 @@ GameObject:
   - component: {fileID: 9121733350476860409}
   - component: {fileID: 8715121543173339744}
   m_Layer: 13
-  m_Name: WoodenDoor
+  m_Name: StoneDoor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -128,7 +128,6 @@ Transform:
   - {fileID: 6672669603464380899}
   - {fileID: 2134258469968598216}
   - {fileID: 4985866831698756294}
-  - {fileID: 8028445256022845248}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -197,11 +196,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6134693670515322068}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 5456922204216517019}
-  m_RootOrder: 3
+  m_Father: {fileID: 4985866831698756294}
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &4392106991865556175
 SpriteRenderer:
@@ -335,7 +334,8 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: 0.5, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_Children: []
+  m_Children:
+  - {fileID: 8028445256022845248}
   m_Father: {fileID: 5456922204216517019}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
@@ -379,7 +379,7 @@ SpriteRenderer:
   m_SortingLayerID: 96351001
   m_SortingLayer: -7
   m_SortingOrder: 3
-  m_Sprite: {fileID: 21300000, guid: 0c5901de8c795dd4bac67d47070544ca, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b571e08ca54f1624cbf5e68113eb63ef, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -407,7 +407,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
-    oldSize: {x: 0.31325302, y: 1.004016}
+    oldSize: {x: 0.35341364, y: 1.0441767}
     newSize: {x: 0.31325302, y: 1.004016}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -488,15 +488,15 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 9
+  prefabId: 83
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
   team: 0
   activityPoints: 10
   physicalSize: 1
-  hp: 300
-  maxHp: 300
+  hp: 900
+  maxHp: 900
   armor: 0
   maxArmor: 0
   isAlive: 0
@@ -509,9 +509,11 @@ MonoBehaviour:
   buildDuration: 3
   SpriteRenderer: {fileID: 0}
   tile: {fileID: 0}
-  damageOverlay: {fileID: 0}
-  damageOverlayMask: {fileID: 0}
-  damageOverlayType: 0
+  damageOverlay: {fileID: 4392106991865556175}
+  damageOverlayMask: {fileID: 6942503437936405620}
+  damageOverlayType: 1
+  leftOverWhenKilled: {fileID: 1666640375181082415, guid: 062a326eb3ccc1b4cacdaaad71c34b53,
+    type: 3}
   startPosition: {x: 0, y: 0, z: 0}
   tilesPositions: []
   regenerateHpAmount: 10

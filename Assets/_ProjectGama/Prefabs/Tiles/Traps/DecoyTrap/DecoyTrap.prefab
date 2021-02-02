@@ -472,7 +472,7 @@ MonoBehaviour:
   baitSendIntervalRandom: 1
   range: 15
   maxAttackers: 10
-  generateHate: 1
+  generateHate: 0
   sedationExplosionCloudOnDie: 0
   sedationExplosionRange: 5
   sedationDuration: 10

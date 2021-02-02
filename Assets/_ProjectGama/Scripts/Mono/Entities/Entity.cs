@@ -235,7 +235,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
             if (activityPoints > 0)
             {
-                Gamestatus.Instance.AddActivityPoints(activityPoints);
+                Gamestatus.Instance.AddActivityPoints(activityPoints, false);
             }
         }
 

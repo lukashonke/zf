@@ -6,6 +6,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 namespace Assets._ProjectGama.Scripts.Mono.Rooms
 {

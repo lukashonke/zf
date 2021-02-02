@@ -215,7 +215,10 @@ MonoBehaviour:
   SpriteRenderer: {fileID: 0}
   tile: {fileID: 11400000, guid: e20c6ffb3a2505b4495b8d6d3e34ca02, type: 2}
   damageOverlay: {fileID: 4445291071954892589}
+  damageOverlayMask: {fileID: 0}
   damageOverlayType: 1
+  leftOverWhenKilled: {fileID: 1666640375181082415, guid: 062a326eb3ccc1b4cacdaaad71c34b53,
+    type: 3}
   startPosition: {x: 0, y: 0, z: 0}
   tilesPositions: []
   regenerateHpAmount: 10

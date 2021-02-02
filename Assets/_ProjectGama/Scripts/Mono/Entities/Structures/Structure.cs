@@ -37,6 +37,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public SpriteMask damageOverlayMask;
         public DamageOverlayType damageOverlayType = DamageOverlayType.Unknown;
 
+        public GameObject leftOverWhenKilled;
+
         public Vector3Int startPosition;
         public Vector3Int[] tilesPositions;
         protected int width = 1;
@@ -308,6 +310,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             UpdatePathfindingGraph(bounds, true);
 
             RefreshTrapTriggers();
+
+            if (leftOverWhenKilled != null)
+            {
+                Object.Instantiate(leftOverWhenKilled, GetPosition(), Quaternion.identity);
+            }
         }
 
         protected Structure GetNeighbourWall(Vector3Int pos)

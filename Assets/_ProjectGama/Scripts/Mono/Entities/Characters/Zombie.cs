@@ -336,7 +336,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (activityPointsWhenKilled > 0)
             {
-                Gamestatus.Instance.AddActivityPoints(activityPointsWhenKilled);
+                Gamestatus.Instance.AddActivityPoints(activityPointsWhenKilled, true);
             }
 
             if (sellOnDieAutomatically)

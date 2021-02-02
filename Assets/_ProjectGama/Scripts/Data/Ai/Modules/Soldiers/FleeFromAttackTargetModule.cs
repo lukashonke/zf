@@ -3,6 +3,7 @@ using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
 using Pathfinding;
 using UnityEngine;
@@ -209,32 +210,53 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
                         if(player.mentalStatus == SoldierMentalStatus.Retreat) strength = 3500;
 
                         var start = character.GetPosition();
-                        var targets = character.AggressionPoints.Select(s => s.Key).Where(s => s != null);
-                        var vectors = targets.Select(t => start - t.GetPosition()).Select(v => v * (1/v.sqrMagnitude)).ToList();
 
-                        Vector3 finalVector = vectors[0];
+                        bool fleeing = false;
 
-                        foreach (Vector3 vector in vectors.Skip(1))
+                        if (player.fleeTowardsSafeZone)
                         {
-                            finalVector += vector;
+                            var safeZone = Gamesystem.Instance.GameobjectHolder.rooms
+                                .FirstOrDefault(r => r is StorageRoom);
+
+                            if (safeZone != null)
+                            {
+                                var center = RoomUtils.GetRoomCenter(safeZone);
+                                character.SetMoveTarget(() => center);
+                                nextPathRecalc = Time.time + pathRecalcInterval;
+                            }
+
+                            fleeing = true;
                         }
 
-                        //TODO zlepsit ... vojak se hejbe divne a obcas kdyz nema kam, tak na ne nabehne stejne. Pridat nejakou penalty na pathfinding?
-
-                        Func<Path> pathFunc = () =>
+                        if(!fleeing)
                         {
-                            FleePath path = FleePath.Construct(character.GetPosition(), finalVector, strength);
-                            path.aimStrength = 1;
-                            path.spread = 1000;
+                            var targets = character.AggressionPoints.Select(s => s.Key).Where(s => s != null);
+                            var vectors = targets.Select(t => start - t.GetPosition()).Select(v => v * (1 / v.sqrMagnitude)).ToList();
 
-                            path.aim = (finalVector.normalized * 100);
-                            path.traversalProvider = Gamesystem.Instance.playerTraversalProvider;
+                            Vector3 finalVector = vectors[0];
 
-                            nextPathRecalc = Time.time + pathRecalcInterval;
-                            return path;
-                        };
+                            foreach (Vector3 vector in vectors.Skip(1))
+                            {
+                                finalVector += vector;
+                            }
 
-                        character.SetPath(pathFunc);
+                            //TODO zlepsit ... vojak se hejbe divne a obcas kdyz nema kam, tak na ne nabehne stejne. Pridat nejakou penalty na pathfinding?
+
+                            Func<Path> pathFunc = () =>
+                            {
+                                FleePath path = FleePath.Construct(character.GetPosition(), finalVector, strength);
+                                path.aimStrength = 1;
+                                path.spread = 1000;
+
+                                path.aim = (finalVector.normalized * 100);
+                                path.traversalProvider = Gamesystem.Instance.playerTraversalProvider;
+
+                                nextPathRecalc = Time.time + pathRecalcInterval;
+                                return path;
+                            };
+
+                            character.SetPath(pathFunc);
+                        }
                     }
                 }
             }

@@ -92,7 +92,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     prefab = Gamesystem.References.stoneWallPrefab,
                     snapToTileCenter = true
                 },
-                description = "Basic wall to guard against zombies. High strength.",
+                description = "Advanced wall to guard against zombies. High strength.",
                 additionalDescription = new List<string>() { "can carry traps", "can be breached by zombies" },
                 buildOnGround = true
                 //iconPath = ""
@@ -150,7 +150,22 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.References.woodenDoor,
                             snapToTileCenter = true
                         },
-                        description = "Basic wall to guard against zombies.",
+                        description = "Basic gate to guard against zombies.",
+                        additionalDescription = new List<string>() { "can be breached by zombies" },
+                        buildOnGround = true
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.WoodenDoor,
+                        label = "Stone Gate",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 2)},
+                        action = BuildAction.Buy,
+                        entity = new TiledBuildEntity
+                        {
+                            prefab = Gamesystem.References.stoneDoor,
+                            snapToTileCenter = true
+                        },
+                        description = "Advanced gate to guard against zombies.",
                         additionalDescription = new List<string>() { "can be breached by zombies" },
                         buildOnGround = true
                     },
@@ -399,7 +414,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.SoldierSpawner,
                         label = "Soldier Portal",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200), new ItemCost(GameResource.Wood, 50)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -628,7 +643,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         material = Gamesystem.References.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new ArrowTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() { "every shot consumes arrows" },
+                        additionalDescription = new List<string>() { "every shot consumes arrows", "30% crit rate" },
                     },
                     new BuildMenuItem
                     {
@@ -644,13 +659,13 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         material = Gamesystem.References.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new GunTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() { "every shot consumes stone ammo" },
+                        additionalDescription = new List<string>() { "every shot consumes stone ammo", "30% crit rate" },
                     },
                     new BuildMenuItem
                     {
                         id = PrefabIds.ShipCannonTrap,
                         label = "Ship cannon trap",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 100), new ItemCost(GameResource.Wood, 100)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 100), new ItemCost(GameResource.Wood, 100), new ItemCost(GameResource.Explosium, 20)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -786,7 +801,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.MageHero,
                         label = "Hero",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -807,7 +822,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         id = PrefabIds.Spearman,
                         label = "Spearman",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200)},
-                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierSpearmanPrefab.GetPlayer().dailyWage), new ItemCost(GameResource.Food, 1)},
+                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierSpearmanPrefab.GetPlayer().dailyWage)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -820,15 +835,15 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         consumesPopulationLimit = true,
                         builtWithoutPosition = true,
                         buildDuration = 10f,
-                        description = "TODO",
-                        additionalDescription = new List<string>() { "wage is paid every day", "wields a spear" }, 
+                        description = "Basic soldier which is strong at killing single zombies but is easily overwhelmed by multiple monsters.",
+                        additionalDescription = new List<string>() { "wage is paid every day", "wields a spear", "100% critical rate" }, 
                     },
                     new BuildMenuItem
                     {
                         id = PrefabIds.Bowman,
                         label = "Bowman",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200)},
-                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierBowPrefab.GetPlayer().dailyWage), new ItemCost(GameResource.Food, 1)},
+                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierBowPrefab.GetPlayer().dailyWage)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -842,14 +857,14 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         builtWithoutPosition = true,
                         buildDuration = 10f,
                         description = "Basic soldier wielding a bow. Excellent at taking down single zombies silently.",
-                        additionalDescription = new List<string>() { "wage is paid every day", "consumes arrow per shooting", "wields a knife" },
+                        additionalDescription = new List<string>() { "wage is paid every day", "consumes arrow per shooting", "60% critical rate" },
                     },
                     new BuildMenuItem
                     {
                         id = PrefabIds.Knight,
                         label = "Knight",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500)},
-                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierKnightPrefab.GetPlayer().dailyWage), new ItemCost(GameResource.Food, 1)},
+                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierKnightPrefab.GetPlayer().dailyWage)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -870,7 +885,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         id = PrefabIds.Blunderbussman,
                         label = "Blunderbussman",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500)},
-                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierBlunderbussPrefab.GetPlayer().dailyWage), new ItemCost(GameResource.Food, 1)},
+                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierBlunderbussPrefab.GetPlayer().dailyWage)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -883,15 +898,15 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         consumesPopulationLimit = true,
                         builtWithoutPosition = true,
                         buildDuration = 10f,
-                        description = "Soldier wielding a blunderbuss.",
-                        additionalDescription = new List<string>() { "wage is paid every day", "consumes pistol ammo per shooting", "wields a knife" }, 
+                        description = "Deals lots of damage but makes a lot of noise.",
+                        additionalDescription = new List<string>() { "wage is paid every day", "consumes pistol ammo per shooting", "60% crit rate" }, 
                     },
-                    new BuildMenuItem
+                    /*new BuildMenuItem
                     {
                         id = PrefabIds.Crossbowman,
                         label = "Crossbowman",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500)},
-                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierCrossbowPrefab.GetPlayer().dailyWage), new ItemCost(GameResource.Food, 1)},
+                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierCrossbowPrefab.GetPlayer().dailyWage)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -906,13 +921,13 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         buildDuration = 10f,
                         description = "Basic soldier wielding a crossbow. Excellent at taking down single zombies silently.",
                         additionalDescription = new List<string>() { "wage is paid every day", "consumes arrow per shooting", "wields a knife" }, 
-                    },
+                    },*/
                     new BuildMenuItem
                     {
                         id = PrefabIds.Worker,
                         label = "Worker",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
-                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.workerPrefab.GetPlayer().dailyWage), new ItemCost(GameResource.Food, 1)},
+                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.workerPrefab.GetPlayer().dailyWage)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {

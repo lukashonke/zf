@@ -28,6 +28,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public int activityPoints;
 
+        public int activityPointsNoKilling = 0;
+
         public int playerPopulation;
         public int populationLimit;
 
@@ -296,11 +298,16 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        public void AddActivityPoints(int points)
+        public void AddActivityPoints(int points, bool forKilling)
         {
             if (points == 0) return;
 
             activityPoints += points;
+
+            if (!forKilling)
+            {
+                activityPointsNoKilling += points;
+            }
         }
 
         /// <summary>
@@ -451,7 +458,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 toAdd = ammount - notAdded;
             }
 
-            AddActivityPoints(resourceMetadata[resourceToAdd].tradeSettings.activityPointPerResource * toAdd);
+            AddActivityPoints(resourceMetadata[resourceToAdd].tradeSettings.activityPointPerResource * toAdd, false);
 
             resources[resourceToAdd] += toAdd;
             if (updateResources)
@@ -643,7 +650,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         private void UpdateCurrentResources(bool updateRatios)
         {
             moneyText.text = $"{Utils.FormatMoney(resources[GameResource.Money])}g";
-            zombieStatusText.text = $"{activityPoints} points";
+            zombieStatusText.text = $"{activityPointsNoKilling}/{activityPoints}";
 
             if (playerPopulation > populationLimit)
             {

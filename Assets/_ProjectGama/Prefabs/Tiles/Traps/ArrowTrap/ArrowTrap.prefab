@@ -508,7 +508,7 @@ MonoBehaviour:
   meleeAttackSchedulesEnd: 0
   trapTrigger: {fileID: 0}
   triggerTiles: []
-  reloadTrapSpeed: 2
+  reloadTrapSpeed: 1.5
   assignedWorkers: []
   triggeredBy: []
   maxTriggerDistanceFromTrap: 7

@@ -64,6 +64,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [FoldoutGroup("Prefabs Structures")] public GameObject woodenBarricade;
         [FoldoutGroup("Prefabs Structures")] public GameObject stoneWallPrefab;
         [FoldoutGroup("Prefabs Structures")] public GameObject woodenDoor;
+        [FoldoutGroup("Prefabs Structures")] public GameObject stoneDoor;
         [FoldoutGroup("Prefabs Structures")] public GameObject treePrefab;
         [FoldoutGroup("Prefabs Structures")] public GameObject fruitBushPrefab;
         [FoldoutGroup("Prefabs Structures")] public GameObject stoneRockPrefab;

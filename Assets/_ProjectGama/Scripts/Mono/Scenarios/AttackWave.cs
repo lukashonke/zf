@@ -7,7 +7,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
     [Serializable]
     public class AttackWave
     {
-        public string generatedWaveName => $"'{waveName}' at {activityPointsSinceStart} a. points {(waveType == WaveType.Repeated ? $"; repeat  {repeatCount}x each {repeatIntervalPointsMin}-{repeatIntervalPointsMax} sec" : "")}";
+        public string generatedWaveName => $"'{waveName}' at {durationSinceStart} {(durationIsTimeSeconds ? "seconds" : "activity points")} {(waveType == WaveType.Repeated ? $"; repeat  {repeatCount}x each {repeatIntervalMin}-{repeatIntervalMax} sec" : "")}";
 
         [Required]
         public string waveName;
@@ -17,15 +17,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
         public List<AttackWaveGroup> spawnedGroups = new List<AttackWaveGroup>();
 
-        public int activityPointsSinceStart;
+        public int durationSinceStart;
+
+        public bool durationIsTimeSeconds;
 
         public WaveType waveType;
 
         [ShowIf("waveType", WaveType.Repeated)]
-        public int repeatIntervalPointsMin;
+        public int repeatIntervalMin;
 
         [ShowIf("waveType", WaveType.Repeated)]
-        public int repeatIntervalPointsMax;
+        public int repeatIntervalMax;
 
         [ShowIf("waveType", WaveType.Repeated)]
         public int repeatCount;
