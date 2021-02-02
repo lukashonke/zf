@@ -61,6 +61,7 @@ public class BlowupManTrap : DecoyTrap
     public GameObject projectile;
 
     private int nextHpToShotOutProjectiles = 0;
+    private bool isNotKaboomedYet = true;
 
     public override void Start()
     {
@@ -72,6 +73,12 @@ public class BlowupManTrap : DecoyTrap
     public override void Update()
     {
         base.Update();
+
+        if (this.IsTriggered)
+        {
+            StartCoroutine(this.FireWarning());
+        }
+
 
         if (!kaboomOnlyIfLowHp && IsTriggered)
         {
@@ -101,7 +108,7 @@ public class BlowupManTrap : DecoyTrap
     {
         var res = base.ReceiveDamage(damage, dealer, isCritical, damageLocation, attackType);
 
-        if (hp < nextHpToShotOutProjectiles)
+        if (hp < nextHpToShotOutProjectiles && projectilesShotTimes > 0)
         {
             FireProjectilesAround();
 
@@ -116,10 +123,50 @@ public class BlowupManTrap : DecoyTrap
         return res;
     }
 
+    // I'm very sorry for this method.... 
+    private IEnumerator FireWarning()
+    {
+        var effects = this.GetComponentsInChildren<ParticleSystem>();
+        List<ParticleSystem> fireEffects = new List<ParticleSystem>();
+
+        foreach (var ef in effects)
+        {
+            if (ef.name == "Fire") fireEffects.Add(ef);
+        }
+
+        fireEffects.ForEach(fe => fe.Play(true));
+
+        while (this.isNotKaboomedYet)
+        {
+            yield return null;
+        }
+
+        fireEffects.ForEach(fe => fe.Stop(true));
+    }
+
     private IEnumerator Kaboom(bool immediatelly)
     {
         // init vars
         this.isRunning = true;
+        this.isNotKaboomedYet = false;
+
+        // ...and for this code...
+        var effects = this.GetComponentsInChildren<ParticleSystem>();
+        ParticleSystem kaboomEffect = new ParticleSystem();
+
+        foreach (var ef in effects)
+        {
+            if (ef.name == "Kaboom")
+            {
+                kaboomEffect = ef;
+            }
+            else
+            {
+                ef.Play(false);
+            }
+        }
+
+        
 
         if (!immediatelly)
         {
@@ -131,10 +178,8 @@ public class BlowupManTrap : DecoyTrap
         }
 
         // KABOOOOOM
-        var effect = this.GetComponentInChildren<ParticleSystem>();
-        effect.Play(true);
-
-        PlaySound(kaboomSound);
+        kaboomEffect.Play(true);
+        SoundManager.PlaySound(kaboomSound);
 
         // Camera shake
         CameraShaker.Instance.ShakeOnce(4f, 4f, .1f, 1f);
@@ -164,7 +209,7 @@ public class BlowupManTrap : DecoyTrap
         }
 
         // waaaaaaaait for it..........
-        while(effect.isPlaying)
+        while(kaboomEffect.isPlaying)
         {
             yield return new WaitForSeconds(0.2f);
         }

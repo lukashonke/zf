@@ -12,6 +12,7 @@ using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
+using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using PathologicalGames;
@@ -24,6 +25,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public class ShipCannonTrap : ShootingTrap, ICanFire
     {
+        [SoundGroup] [FoldoutGroup("Sounds")] public string kaboomShotSound;
+
+        private ParticleSystem reloadedFireEffect;
+        private ParticleSystem kaboomShotEffect;
+
         public ShipCannonTrap()
         {
             
@@ -32,11 +38,35 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override void Awake()
         {
             base.Awake();
+            var effects = GetComponentsInChildren<ParticleSystem>();
+
+            foreach (var ef in effects)
+            {
+                if (ef.name == "MuzzleFlash") this.kaboomShotEffect = ef;
+                if (ef.name == "FireEffect") this.reloadedFireEffect = ef;
+            }
+
         }
        
         public override void Update()
         {
             base.Update();
+
+            if (this.CanFire(Vector3.zero))
+            {
+                this.reloadedFireEffect.Play(true);
+            }
+            else
+            {
+                this.reloadedFireEffect.Stop(true);
+            }
+        }
+
+        public override void Fire(Vector3 target)
+        {
+            base.Fire(target);
+            this.kaboomShotEffect.Play(true);
+            SoundManager.PlaySoundAtTransform(this.kaboomShotSound, this.transform);
         }
 
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
