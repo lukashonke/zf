@@ -116,8 +116,8 @@
         ZombieFatEnhanced = 80,
         ZombieSkinnyEnhanced = 81,
 
-        ZombieBloater = 82
-        BearTrap = 83
-        StoneDoor = 84
-    }
+        ZombieBloater = 82,
+        BearTrap = 83,
+        StoneDoor = 84,
+    } // pro lepsi mergovani, na konci radku vzdy carku
 }

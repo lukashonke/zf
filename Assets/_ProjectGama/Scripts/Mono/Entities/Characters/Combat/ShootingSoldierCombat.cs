@@ -39,7 +39,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         public void SetIsAiming(Soldier s, bool b)
         {
             s.isAiming = b;
-            Debug.Log("IsAiming: " + b);
         }
 
         public override void Update()

@@ -316,7 +316,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         /// </summary>
         Generic,
 
-        /// <summary>
+        /// <summary>Bu
         /// store only Wood
         /// </summary>
         Wood,
