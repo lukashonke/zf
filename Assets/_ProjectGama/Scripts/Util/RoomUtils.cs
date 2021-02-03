@@ -12,13 +12,12 @@ namespace Assets._ProjectGama.Scripts.Util
 {
     public static class RoomUtils
     {
-        private static List<PrefabIds> storageAllowedStructures = new List<PrefabIds>() {PrefabIds.LargeStorageBox};
-        private static List<PrefabIds> morgueAllowedStructures = new List<PrefabIds>() {PrefabIds.LargeCorpseStorageBox, PrefabIds.MonsterExtractor};
-        private static List<PrefabIds> workshopAllowedStructures = new List<PrefabIds>() {PrefabIds.WorkshopBench, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall};
-        private static List<PrefabIds> farmAllowedStructures = new List<PrefabIds>() {PrefabIds.Oven, PrefabIds.CropField, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall};
-        private static List<PrefabIds> heroLoungeAllowedStructures = new List<PrefabIds>() {PrefabIds.Bed, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall};
-        private static List<PrefabIds> portalAllowedStructures = new List<PrefabIds>() {PrefabIds.SoldierSpawner, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall};
-
+        private static List<PrefabIds> storageAllowedStructures = new List<PrefabIds>() {PrefabIds.LargeStorageBox, PrefabIds.Lamp};
+        private static List<PrefabIds> morgueAllowedStructures = new List<PrefabIds>() {PrefabIds.LargeCorpseStorageBox, PrefabIds.MonsterExtractor, PrefabIds.Lamp};
+        private static List<PrefabIds> workshopAllowedStructures = new List<PrefabIds>() {PrefabIds.WorkshopBench, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
+        private static List<PrefabIds> farmAllowedStructures = new List<PrefabIds>() {PrefabIds.Oven, PrefabIds.CropField, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
+        private static List<PrefabIds> heroLoungeAllowedStructures = new List<PrefabIds>() {PrefabIds.Bed, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
+        private static List<PrefabIds> portalAllowedStructures = new List<PrefabIds>() {PrefabIds.SoldierSpawner, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
 
         private static List<PrefabIds> storageMinimumRequiredStructures = new List<PrefabIds>() {PrefabIds.LargeStorageBox };
         private static List<PrefabIds> morgueRequiredStructures = new List<PrefabIds>() {PrefabIds.LargeCorpseStorageBox };
@@ -26,7 +25,6 @@ namespace Assets._ProjectGama.Scripts.Util
         private static List<PrefabIds> farmRequiredStructures = new List<PrefabIds>() {PrefabIds.Oven, PrefabIds.CropField};
         private static List<PrefabIds> heroLoungeRequiredStructures = new List<PrefabIds>() {PrefabIds.Bed};
         private static List<PrefabIds> portalRequiredStructures = new List<PrefabIds>() {PrefabIds.SoldierSpawner};
-
 
         public static List<PrefabIds> GetMinimumRequiredStructuresForRoom(RoomType roomType)
         {

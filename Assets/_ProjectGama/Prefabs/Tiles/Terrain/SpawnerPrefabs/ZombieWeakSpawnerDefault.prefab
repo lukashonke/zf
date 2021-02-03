@@ -66,7 +66,7 @@ MonoBehaviour:
         specialType: 0
       behaviourType: 0
       behaviour:
-        behaviour: 2
+        behaviour: 0
         moveToPoint: {fileID: 0}
         wanderToPoint: {fileID: 0}
         guardTarget: {fileID: 0}
@@ -75,10 +75,10 @@ MonoBehaviour:
         targetToAttack: {fileID: 0}
         attackOnlyTarget: 0
       behaviourSteps: []
-    durationSinceStart: 60
+    durationSinceStart: 20
     durationIsTimeSeconds: 1
     waveType: 1
-    repeatIntervalMin: 60
-    repeatIntervalMax: 120
+    repeatIntervalMin: 20
+    repeatIntervalMax: 25
     repeatCount: 10000
     repeatedCount: 0

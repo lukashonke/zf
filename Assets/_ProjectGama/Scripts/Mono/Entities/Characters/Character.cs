@@ -913,6 +913,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 renderer.material = Gamesystem.References.deadMaterial;
                 defaultMaterial = renderer.material;
+                renderer.sortingOrder = -renderer.sortingOrder;
             }
 
             if (rvoController != null)

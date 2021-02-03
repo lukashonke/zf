@@ -56,6 +56,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         public const float structureBoundsIncrease = .125f;
 
+        private bool leftOverSpawned = false;
+
         public override void Awake()
         {
             base.Awake();
@@ -133,6 +135,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             var retValue = base.ReceiveDamage(damage, dealer, isCritical, damageLocation, attackType);
 
             UpdateDamageOverlay();
+
+            if (!isAlive)
+            {
+                if (leftOverWhenKilled != null && !leftOverSpawned)
+                {
+                    leftOverSpawned = true;
+                    Object.Instantiate(leftOverWhenKilled, GetPosition(), Quaternion.identity);
+                }
+            }
 
             return retValue;
         }
@@ -310,11 +321,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             UpdatePathfindingGraph(bounds, true);
 
             RefreshTrapTriggers();
-
-            if (leftOverWhenKilled != null)
-            {
-                Object.Instantiate(leftOverWhenKilled, GetPosition(), Quaternion.identity);
-            }
         }
 
         protected Structure GetNeighbourWall(Vector3Int pos)

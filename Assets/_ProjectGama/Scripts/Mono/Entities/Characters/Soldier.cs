@@ -222,7 +222,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (combat.HasAutoShootAttack())
             {
                 //Ai.Modules.Add(new AutoFireAttackModule(aiUpdateInterval));
-                Ai.Modules.Add(new SmartAutoFireAttackModule(.2f, false));
+                Ai.Modules.Add(new SmartAutoFireAttackModule(.1f, false));
             }
             else
             {
@@ -746,6 +746,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     return false;
                 }
+            }
+
+            if (isAiming)
+            {
+                return false;
             }
 
             return true;

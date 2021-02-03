@@ -23,11 +23,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         public List<AttackWaveGroupBehaviourStep> behaviourSteps;
 
         [Button("Test - Spawn Group")][GUIColor(0, 1, 0)]
-        public void Spawn()
+        public void Spawn(int waweRepeatCount=0)
         {
             foreach (AttackWaveGroupEntity entity in entitiesToSpawn)
             {
-                entity.SpawnEntity(spawnPosition.position, this);
+                entity.SpawnEntity(spawnPosition.position, this, waweRepeatCount);
             }
         }
     }

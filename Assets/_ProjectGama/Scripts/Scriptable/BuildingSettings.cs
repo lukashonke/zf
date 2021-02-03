@@ -156,7 +156,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.WoodenDoor,
+                        id = PrefabIds.StoneDoor,
                         label = "Stone Gate",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 2)},
                         action = BuildAction.Buy,

@@ -190,6 +190,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty] [FoldoutGroup("Worker")] [Tooltip("How far can be to harvest resource.")]
         public float harvestDistance = 0.5f;
 
+        [JsonProperty] [FoldoutGroup("Worker")] [Tooltip("1.0 = default, 1.1=+10%")]
+        public float workerConstructionSpeed = 1.0f;
+
         [JsonProperty][FoldoutGroup("Worker")][Tooltip("Policy for woodcutters.")]
         public WoodcuttingPolicy woodcuttingPolicy = WoodcuttingPolicy.CarryToClosestStorageBox;
         [JsonProperty][FoldoutGroup("Worker")][Tooltip("Policy for resource.")]

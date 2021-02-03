@@ -62,6 +62,7 @@ MonoBehaviour:
           type: 3}
         minCount: 2
         maxCount: 2
+        increaseWithRepetition: 0
         radius: 1
         specialType: 0
       behaviourType: 0
@@ -75,9 +76,9 @@ MonoBehaviour:
         targetToAttack: {fileID: 0}
         attackOnlyTarget: 0
       behaviourSteps: []
-    timeSecondsSinceStart: 5
+    durationSinceStart: 5
+    durationIsTimeSeconds: 1
     waveType: 1
-    repeatIntervalSecondsMin: 10
-    repeatIntervalSecondsMax: 15
+    repeatIntervalMin: 5
+    repeatIntervalMax: 5
     repeatCount: 100000
-    repeatedCount: 0

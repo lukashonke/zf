@@ -132,9 +132,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                     else if (attackWave.waveType == WaveType.Repeated)
                     {
-                        attackWave.repeatedCount++;
+                        attackWave.IncreaseRepeatedCount();
 
-                        if (attackWave.repeatCount <= attackWave.repeatedCount)
+                        if (attackWave.repeatCount <= attackWave.GetRepeatedCount())
                         {
                             spawnerAttackWavesToSpawn.Remove(attackWave);
                         }
@@ -142,7 +142,6 @@ namespace Assets._ProjectGama.Scripts.Mono
                         {
                             attackWave.durationSinceStart += Random.Range(attackWave.repeatIntervalMin, attackWave.repeatIntervalMax);
                         }
-                        // TODO schedule
                     }
                 }
 
