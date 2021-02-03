@@ -305,6 +305,11 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             if (points == 0) return;
 
+            if (Time.time < 3f) // workaround - no adding of a.p. on already spawned stuff
+            {
+                return;
+            }
+
             activityPoints += points;
 
             if (!forKilling)
