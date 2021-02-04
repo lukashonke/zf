@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -30,10 +31,15 @@ public class BearTrap : ReloadingTrap
     {
 
     }
-
+    
     public override void StartReloading(float reloadDuration)
     {
         base.StartReloading(reloadDuration);
+    }
+
+    public override void Reload(bool sendMsg)
+    {
+        base.Reload(sendMsg);
         this.isRealoaded = true;
         this.renderer.sprite = this.reloadedSprite;
     }
@@ -45,7 +51,7 @@ public class BearTrap : ReloadingTrap
 
         if (this.isRealoaded)
         {
-            if (!this.IsTriggered)
+            if (!this.IsTriggered && entity is Zombie)
             {
                 this.renderer.sprite = this.shootedSprite;
                 entity.SetRooted(true, this, Time.time + this.TrapDuraion);
