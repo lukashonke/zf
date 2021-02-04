@@ -284,16 +284,19 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void OnBuildStorage(StorageBox box)
         {
-            var count = GameobjectHolder.Instance.storages.Count(s =>
-                s.prefabId == PrefabIds.StorageBox || s.prefabId == PrefabIds.LargeStorageBox);
-
-            if (count == 1) // on build first storage - transfer there initial resources for this level
+            if (box.prefabId == PrefabIds.StorageBox || box.prefabId == PrefabIds.LargeStorageBox)
             {
-                foreach (var resourceSettings in Gamesystem.Instance.tradeSettings.resources)
-                {
-                    AddResourceToStorage(resourceSettings.initialAmount, resourceSettings.resource);
+                var count = GameobjectHolder.Instance.storages.Count(s =>
+                    s.prefabId == PrefabIds.StorageBox || s.prefabId == PrefabIds.LargeStorageBox);
 
-                    resources[resourceSettings.resource] = resourceSettings.initialAmount;
+                if (count == 1) // on build first storage - transfer there initial resources for this level
+                {
+                    foreach (var resourceSettings in Gamesystem.Instance.tradeSettings.resources)
+                    {
+                        AddResourceToStorage(resourceSettings.initialAmount, resourceSettings.resource);
+
+                        resources[resourceSettings.resource] = resourceSettings.initialAmount;
+                    }
                 }
             }
         }
@@ -301,6 +304,11 @@ namespace Assets._ProjectGama.Scripts.Mono
         public void AddActivityPoints(int points, bool forKilling)
         {
             if (points == 0) return;
+
+            if (Time.time < 3f) // workaround - no adding of a.p. on already spawned stuff
+            {
+                return;
+            }
 
             activityPoints += points;
 

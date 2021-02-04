@@ -44,7 +44,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
         private List<ConstructionEntity> constructionEntities = null;
         private List<Structure> constructionStructures = null;
 
-
         private bool canFunction = false;
         private float nextCanFunctionCheck = 0;
         private float nextCanFunctionInterval = 2f;

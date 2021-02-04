@@ -595,7 +595,7 @@ MonoBehaviour:
   meleeAttackSchedulesEnd: 0
   trapTrigger: {fileID: 0}
   triggerTiles: []
-  reloadTrapSpeed: 2
+  reloadTrapSpeed: 5
   assignedWorkers: []
   triggeredBy: []
   maxTriggerDistanceFromTrap: 7
@@ -615,10 +615,11 @@ MonoBehaviour:
   canAutoAim: 0
   fireInterval: 1
   fireSpreadDegrees: 1
-  maxAmmo: 1
-  ammo: 0
+  maxAmmo: 10
+  ammo: 10
+  ammoConsumedOnShot: 10
   projectilesShot: 1
-  projectileDamage: 30
+  projectileDamage: 100
   projectileCriticalRate: 300
   autoshootAngle: 60
   projectileApplyBleedChance: 0
@@ -626,10 +627,10 @@ MonoBehaviour:
   projectileBleedIntervalSec: 0
   projectileBleedDuration: 0
   chanceProjectileCollideWithDeadBodyMul: 1
-  shootEmitNoiseIntensity: 0
-  projectilePierceChance: 0
-  projectilePierceMaxCount: 1
-  projectilePierceChanceDecreaseWhenPenetrated: 0
+  shootEmitNoiseIntensity: 135
+  projectilePierceChance: 1000
+  projectilePierceMaxCount: 20
+  projectilePierceChanceDecreaseWhenPenetrated: 3
   maxAngleToAutoFire: 3
   nextFireTime: 0
   stunChance: 0

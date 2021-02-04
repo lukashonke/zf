@@ -118,6 +118,6 @@
 
         ZombieBloater = 82,
         BearTrap = 83,
-        StoneDoor = 84
-    }
+        StoneDoor = 84,
+    } // pro lepsi mergovani, na konci radku vzdy carku
 }

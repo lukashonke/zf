@@ -32,15 +32,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [ShowIf("waveType", WaveType.Repeated)]
         public int repeatCount;
 
-        [HideInEditorMode] public int repeatedCount = 0;
+        [HideInEditorMode] private int repeatedCount = 0;
 
         [Button("Test - Spawn wave")] [GUIColor(0, 1, 0)]
         public void Spawn()
         {
             foreach (AttackWaveGroup @group in spawnedGroups)
             {
-                @group.Spawn();
+                @group.Spawn(repeatedCount);
             }
         }
+
+        public void IncreaseRepeatedCount() => repeatedCount++;
+
+        public int GetRepeatedCount() => repeatedCount;
     }
 }

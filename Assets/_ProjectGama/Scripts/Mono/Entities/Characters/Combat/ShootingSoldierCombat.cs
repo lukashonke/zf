@@ -36,6 +36,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         {
         }
 
+        public void SetIsAiming(Soldier s, bool b)
+        {
+            s.isAiming = b;
+        }
+
         public override void Update()
         {
             var soldier = (Soldier) character;
@@ -60,7 +65,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                         && soldier.currentFireMode != FireMode.FullAuto // not full auto
                         && !semiautoStarted) // full auto doesnt aim
                     {
-                        soldier.isAiming = true;
+                        SetIsAiming(soldier, true);
 
                         var targetEntity = target.GetEntity();
                         float targetSize = 1f; // TODO zahrnout nejak spis do aiming duration
@@ -83,7 +88,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                     }
                     else
                     {
-                        if (CanFire(soldier, target))
+                        if (CanFire(soldier, target) == CanFireResult.Yes)
                         {
                             aimingTime += Time.deltaTime;
                             if (soldier.aimBar.show)
@@ -94,6 +99,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                         }
                         else
                         {
+                            SetIsAiming(soldier, false);
+
                             aimingTime = 0;
                             if (soldier.aimBar.show)
                             {
@@ -140,39 +147,58 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                         || (soldier.isAiming && aimingTime >= aimDuration)
                         || (semiautoStarted && semiautoRoundsLeft > 0)) // aimed long enought
                     {
-                        if (CanFire(soldier, target) && nextMinShootTime < Time.time)
+                        var canFireResult = CanFire(soldier, target);
+
+                        if (canFireResult == CanFireResult.Yes)
                         {
-                            soldier.aimBar.show = false;
-                            soldier.statusbar.Recalculate(soldier.aimBar);
-
-                            if (soldier.currentFireMode == FireMode.Burst && !semiautoStarted)
+                            if (nextMinShootTime < Time.time)
                             {
-                                semiautoStarted = true;
-                                semiautoRoundsLeft = soldier.semiautoFireRounds;
-                                burstFireStarted = Time.time;
+                                soldier.aimBar.show = false;
+                                soldier.statusbar.Recalculate(soldier.aimBar);
+
+                                if (soldier.currentFireMode == FireMode.Burst && !semiautoStarted)
+                                {
+                                    semiautoStarted = true;
+                                    semiautoRoundsLeft = soldier.semiautoFireRounds;
+                                    burstFireStarted = Time.time;
+                                }
+
+                                if (soldier.currentFireMode == FireMode.FullAuto || soldier.currentFireMode == FireMode.Burst)
+                                {
+                                    nextMinShootTime = Time.time + soldier.fullAutoShootInterval;
+                                }
+
+                                Fire(target);
+
+                                if (--semiautoRoundsLeft <= 0)
+                                {
+                                    semiautoStarted = false;
+                                }
+
+                                SetIsAiming(soldier, false);
+
+                                Debug.Log($"{soldier.currentWeapon.ToString()} ==============");
                             }
-
-                            if (soldier.currentFireMode == FireMode.FullAuto || soldier.currentFireMode == FireMode.Burst)
-                            {
-                                nextMinShootTime = Time.time + soldier.fullAutoShootInterval;
-                            }
-
-                            Fire(target);
-
-                            if (--semiautoRoundsLeft <= 0)
-                            {
-                                semiautoStarted = false;
-                            }
-
-                            soldier.isAiming = false; // reset aiming
-
-                            Debug.Log($"{soldier.currentWeapon.ToString()} ==============");
                         }
-                    } 
+                        else if (canFireResult == CanFireResult.AbortAim)
+                        {
+                            SetIsAiming(soldier, false);
+                            if (soldier.aimBar.shown)
+                            {
+                                soldier.aimBar.show = false;
+                                soldier.statusbar.Recalculate(soldier.aimBar);
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    SetIsAiming(soldier, false);
                 }
             }
             else
             {
+                SetIsAiming(soldier, false);
                 if (soldier.aimBar.shown)
                 {
                     soldier.aimBar.show = false;
@@ -182,15 +208,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
             if (soldier.attackTarget == null)
             {
-                soldier.isAiming = false;
+                SetIsAiming(soldier, false);
             }
         }
 
-        public bool CanFire(Soldier soldier, GameObject target)
+        public enum CanFireResult
+        {
+            Yes,
+            AbortAim,
+            Wait
+        }
+
+        public CanFireResult CanFire(Soldier soldier, GameObject target)
         {
             if (soldier.isHoldingFire)
             {
-                return false;
+                return CanFireResult.AbortAim;
+            }
+
+            if (target.GetEntity() is Entity e && !e.isAlive)
+            {
+                return CanFireResult.AbortAim;
             }
 
             if (nextAngleToAttackTargetTime < Time.time && soldier.attackTarget != null)
@@ -200,12 +238,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             }
 
             //TODO nový panic rezim - bude random strilet
-            var retValue = (soldier.magazineAmmo > 0 && !soldier.isReloading) &&
+            var canAim = (soldier.magazineAmmo > 0 && !soldier.isReloading) &&
                            soldier.mentalStatus != SoldierMentalStatus.Panic &&
                            soldier.mentalStatus != SoldierMentalStatus.FastRetreat &&
                            angleToAttackTarget < soldier.maxAngleToShoot;
 
-            return retValue;
+            if (!canAim) return CanFireResult.Wait;
+            return CanFireResult.Yes;
         }
 
         /// <summary>

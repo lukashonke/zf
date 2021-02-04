@@ -231,7 +231,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 {
                     float distancePenalty = dist <= 1 ? 1 : 2;
 
-                    nextBuildTarget.AddBuildProgress(0.1f, distancePenalty, out var buildFinished);
+                    nextBuildTarget.AddBuildProgress(0.1f * worker.workerConstructionSpeed, distancePenalty, out var buildFinished);
 
                     if (buildFinished)
                     {

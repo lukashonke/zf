@@ -65,6 +65,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override void Fire(Vector3 target)
         {
             base.Fire(target);
+
             this.kaboomShotEffect.Play(true);
             SoundManager.PlaySoundAtTransform(this.kaboomShotSound, this.transform);
         }
@@ -93,8 +94,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             return "TODO.";
         }
-
-        
 
         public override string GetUiStatsDescription()
         {

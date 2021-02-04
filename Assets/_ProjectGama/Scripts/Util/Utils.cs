@@ -1153,8 +1153,10 @@ namespace Assets._ProjectGama.Scripts.Util
 
         public static Entity GetAttackPlayerEntity(Vector3 fromPosition)
         {
-            var targets = Gamesystem.Instance.GameobjectHolder.rooms.Where(r => r is StorageRoom || r is ZombieStorageRoom).SelectMany(r => r.GetStructuresInRoom()).Where(s => s.isAlive).ToList();
+            var closestRoom = Gamesystem.Instance.GameobjectHolder.rooms.OrderBy(r => Utils.Dist2(RoomUtils.GetRoomCenter(r), fromPosition)).FirstOrDefault();
+            if (closestRoom == null) return null;
 
+            var targets = closestRoom.GetStructuresInRoom().Where(s => s.isAlive).ToList();
             if (targets.Any())
             {
                 return targets[Random.Range(0, targets.Count)];

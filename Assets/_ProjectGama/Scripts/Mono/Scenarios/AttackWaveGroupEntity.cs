@@ -21,6 +21,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         public int maxCount;
 
         [BoxGroup("Entity to spawn")]
+        [Tooltip("How many more spawned when wawe is repeated.")]
+        public int increaseWithRepetition;
+
+        [BoxGroup("Entity to spawn")]
         [Tooltip("Radius distance around spawn point where enemy can be spawned. Higher value = higher spread.")]
         public float radius = 1f;
 
@@ -28,9 +32,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [Tooltip("Whether this spawned entity will have some special settings")]
         public SpecialType specialType = SpecialType.Normal;
 
-        public void SpawnEntity(Vector3 targetPosition, AttackWaveGroup group)
+        public void SpawnEntity(Vector3 targetPosition, AttackWaveGroup group, int waweRepeatCount)
         {
-            var count = Random.Range(minCount, maxCount);
+            var count = Random.Range(minCount, maxCount) + waweRepeatCount * increaseWithRepetition;
+
+            Debug.Log($"Spawning {count} of {prefab.name} - repeated {waweRepeatCount}");
             for (int i = 0; i < count; i++)
             {
                 var pos = Utils.GenerateRandomPositionAround(targetPosition, 1f, 0.1f);

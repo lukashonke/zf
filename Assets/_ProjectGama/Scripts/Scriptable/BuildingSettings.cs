@@ -156,7 +156,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.WoodenDoor,
+                        id = PrefabIds.StoneDoor,
                         label = "Stone Gate",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 2)},
                         action = BuildAction.Buy,
@@ -664,7 +664,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.ShipCannonTrap,
-                        label = "Ship cannon trap",
+                        label = "Cannon trap",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 100), new ItemCost(GameResource.Wood, 100), new ItemCost(GameResource.Explosium, 20)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
@@ -674,7 +674,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         material = Gamesystem.References.trapBlueUiMaterial,
                         description = new ShipCannonTrap().GetUiBriefDescription(),
-                        additionalDescription =  new List<string>() { "big boom cannon!" },
+                        additionalDescription =  new List<string>() { "big boom cannon!", "consumes 10 stone ammo per shoot" },
                     },
                     new BuildMenuItem
                     {

@@ -371,8 +371,8 @@ MonoBehaviour:
   team: 0
   activityPoints: 60
   physicalSize: 1
-  hp: 100
-  maxHp: 100
+  hp: 200
+  maxHp: 200
   armor: 0
   maxArmor: 0
   isAlive: 0
@@ -475,6 +475,7 @@ MonoBehaviour:
   nextMeleeAttackTime: 0
   meleeBarShown: 0
   delayToResurrectZombie: 5
+  fleeTowardsSafeZone: 0
   usesBed: 0
   assignedBed: {fileID: 0}
   assignedBedId: 0
@@ -525,6 +526,7 @@ MonoBehaviour:
   pierceChanceDecreaseWhenPenetrated: 0
   currentWeapon: 6
   shootEmitNoiseIntensity: 150
+  shootEmitNoiseDistance: 10
   aimingDurationCurve:
     serializedVersion: 2
     m_Curve:
@@ -748,7 +750,7 @@ MonoBehaviour:
   useRaycasting: 1
   mask:
     serializedVersion: 2
-    m_Bits: 99072
+    m_Bits: 768
   thickRaycast: 1
   thickRaycastRadius: 0.5
   use2DPhysics: 1

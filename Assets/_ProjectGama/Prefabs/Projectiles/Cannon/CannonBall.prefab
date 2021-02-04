@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 9600000}
   - component: {fileID: -3046438791881442026}
   - component: {fileID: -2612583140139389143}
-  - component: {fileID: -521866968115288612}
   - component: {fileID: -7608383374927272053}
+  - component: {fileID: 1822647986282651305}
   m_Layer: 23
   m_Name: CannonBall
   m_TagString: Untagged
@@ -145,7 +145,7 @@ TrailRenderer:
     numCornerVertices: 0
     numCapVertices: 0
     alignment: 0
-    textureMode: 1
+    textureMode: 0
     shadowBias: 10
     generateLightingData: 0
   m_MinVertexDistance: 0.1
@@ -163,7 +163,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 0.01
+  m_Mass: 5
   m_LinearDrag: 0
   m_AngularDrag: 0.05
   m_GravityScale: 1
@@ -280,46 +280,20 @@ MonoBehaviour:
   isMiss: 0
   critRate: 0
   entitiesDealtDamageTo: 0
-  speed: 15
+  speed: 70
   range: 0
   projectileLifetime: 1
   damage: 100
   damageRandomAdd: 0
   forceApply: 100
-  pierceChance: 0
-  pierceMaxCount: 1
-  pierceChanceDecreaseWhenPenetrated: 0
+  pierceChance: 100
+  pierceMaxCount: 10
+  pierceChanceDecreaseWhenPenetrated: 3
   piercedCount: 0
   chanceProjectileCollideWithDeadBodyMul: 1
   destroyOnContact: 0
   lifetimeUntilDespawned: 5
   ignores: []
---- !u!61 &-521866968115288612
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100000}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0.002395153, y: -0.011978626}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.422, y: 0.452}
-    newSize: {x: 2.18, y: 2.04}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.42623043, y: 0.429492}
-  m_EdgeRadius: 0
 --- !u!212 &-7608383374927272053
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -372,3 +346,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!58 &1822647986282651305
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: -0.01}
+  serializedVersion: 2
+  m_Radius: 0.22

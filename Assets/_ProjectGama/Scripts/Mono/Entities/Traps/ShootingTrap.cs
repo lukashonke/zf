@@ -58,6 +58,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Current number of projectiles loaded into this trap.")]
         public int ammo;
 
+        [JsonProperty] [FoldoutGroup("Trap")] [Tooltip("How much ammo is consumed when shot.")]
+        public int ammoConsumedOnShot = 1;
+
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Per shot, how many projectiles are fired.")]
         public int projectilesShot = 1;
 
@@ -208,7 +211,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public override bool CanReload()
         {
-            return ammo == 0;
+            return ammo < ammoConsumedOnShot;
         }
 
         public override bool HasResourcesToReload(bool createNotification)
@@ -242,10 +245,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             for (int i = 0; i < projectilesShot; i++)
             {
-                if (ammo > 0)
+                if (ammo >= ammoConsumedOnShot)
                 {
                     FireOneProjectile(target, GetForwardVector(angle));
-                    ammo--;
+                    ammo -= ammoConsumedOnShot;
                 }
 
                 angle += fireSpreadDegrees;
@@ -261,6 +264,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             EmitSound(shootEmitNoiseIntensity, 20f);
 
             nextFireTime = Time.time + fireInterval;
+        }
+
+        public virtual void ApplyProjectileProperties(Projectile projectile)
+        {
+
         }
 
         private void FireOneProjectile(Vector3 target, Vector3 heading)
@@ -280,6 +288,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             projectile.pierceChance = this.projectilePierceChance;
             projectile.pierceMaxCount = this.projectilePierceMaxCount;
             projectile.pierceChanceDecreaseWhenPenetrated = this.projectilePierceChanceDecreaseWhenPenetrated;
+
+            ApplyProjectileProperties(projectile);
 
             if (Utils.ChanceCheck(projectileApplyBleedChance))
             {
@@ -353,7 +363,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
 
 
-            return isAlive && ammo > 0 && Time.time > nextFireTime;
+            return isAlive && ammo >= ammoConsumedOnShot && Time.time > nextFireTime;
         }
 
         public override IEnumerable<ContextAction> GetContextMenuActions()
@@ -409,6 +419,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             sb.AppendLine($"HP: {hp} / {maxHp}");
             sb.AppendLine($"Ammo: {ammo} / {maxAmmo}");
+            /*if (ammoConsumedOnShot > 1)
+            {
+                sb.AppendLine($"Consumes {ammoConsumedOnShot} ammo.");
+            }*/
 
             return sb.ToString();
         }
