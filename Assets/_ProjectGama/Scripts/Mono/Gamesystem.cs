@@ -6,6 +6,7 @@ using System.Threading;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data.Ai.Orchestrator;
 using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono.AmmoType;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Item;
@@ -27,6 +28,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
+using Tree = Assets._ProjectGama.Scripts.Mono.Entities.Environment.Tree;
 
 namespace Assets._ProjectGama.Scripts.Mono
 {
@@ -54,7 +56,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required]
         public VisualSettings visualSettings;
         [Required]
-        public References references; // TODO move all prefab and other references here
+        public References references;
 
         // other
         [FoldoutGroup("References")]public GamespaceCanvas GamespaceCanvas;
@@ -92,6 +94,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         [HideInInspector]public ZombieTraversalProvider ZombieTraversalProvider;
         [HideInInspector]public PlayerTraversalProvider playerTraversalProvider;
+
+        private Dictionary<GameResource, BaseAmmo> ammoTypes = new Dictionary<GameResource, BaseAmmo>();
 
         private Dictionary<Vector3Int, BlockedPath> blockedPathsByPosition = new Dictionary<Vector3Int, BlockedPath>();
 
@@ -141,14 +145,14 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.zombieBaitPrefab, references.woodenDoor, references.stoneDoor, references.treePrefab, references.lampPrefab, references.rotateChainTrap,
                 references.shootingTargetPrefab, references.ammoBox, references.storageBox, references.largeStorageBox, references.largeWoodStorageBox, references.largeCorpseStorageBox,
                 references.woodResource, references.cctv, references.blockedPathPrefab, references.spreadArrowTrap, references.mudTrap, references.wallSpikesTrap, references.pushTrap,
-                references.workshopBench, references.arrowResource, references.thinWoodenWall,
+                references.workshopBench, references.defaultArrowResource, references.thinWoodenWall, references.piercingArrowResource, references.piercingStoneBulletResource,
                 references.stoneRockPrefab, references.explosiumRockPrefab,
                 references.stoneWallPrefab,
                 references.corpseStorageBox,
                 references.werewolfBaitPrefab,
                 references.skeletonBaitPrefab,
                 references.zombieWeakPrefab,
-                references.bed, references.soldierSpawner, references.oven, references.cctvSmall,
+                references.bed, references.warriorPortal, references.oven, references.cctvSmall, references.workerPortal,
                 references.fruitBushPrefab,
                 references.cropField,
                 references.gunTrap,
@@ -158,12 +162,18 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.woodenBarricade,
                 references.soldierMagePrefab,
                 references.werewolfPrefab, references.skeletonPrefab, references.foodResource, references.demonEssenceResource,
-                references.stoneResource, references.stoneBulletResource, references.explosiumResource, references.wheatResource,
+                references.stoneResource, references.defaultStoneBulletResource, references.explosiumResource, references.wheatResource,
                 references.monsterExtractor,
                 references.corpseResource,
                 references.zombieRepulsor, references.werewolfRepulsor, references.skeletonRepulsor,
                 references.corpsePullTrap
             };
+
+            ammoTypes.Add(GameResource.DefaultMagicBullet, new DefaultMagicBullet());
+            ammoTypes.Add(GameResource.DefaultArrow, new DefaultArrow());
+            ammoTypes.Add(GameResource.DefaultStoneBullet, new DefaultStoneBullet());
+            ammoTypes.Add(GameResource.PiercingArrow, new PiercingArrow());
+            ammoTypes.Add(GameResource.PiercingStoneBullet, new PiercingStoneBullet());
 
             prefabsById = new Dictionary<int, GameObject>();
 
@@ -622,6 +632,13 @@ namespace Assets._ProjectGama.Scripts.Mono
             gameactionDropdown.value = 0;
         }
 
+        public BaseAmmo GetAmmo(GameResource resource)
+        {
+            if (!ammoTypes.ContainsKey(resource)) return null;
+
+            return ammoTypes[resource];
+        }
+
         public void Animate(string name)
         {
             foreach (Character character in GameobjectSelector.GetSelectedCharacters())
@@ -700,6 +717,23 @@ namespace Assets._ProjectGama.Scripts.Mono
                     {
                         count = 0;
                         yield return fixedUpdate;
+                    }
+                }
+
+                foreach (var treeEntity in GameobjectHolder.Instance.genericObjects[typeof(Tree)].ToArray())
+                {
+                    if (treeEntity == null || !treeEntity.isAlive) continue;
+
+                    if (treeEntity is Entities.Environment.Tree tree)
+                    {
+                        tree.DoAnyBackgroundCheck();
+                        count++;
+
+                        if (count >= numberOfBackgroundEntityChecksPerFrame)
+                        {
+                            count = 0;
+                            yield return fixedUpdate;
+                        }
                     }
                 }
             }

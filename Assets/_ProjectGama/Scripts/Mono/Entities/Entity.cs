@@ -1348,11 +1348,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         public virtual void PlayOnProjectileHitSound(GameResource ammoType)
         {
-            if (ammoType == GameResource.Arrow)
+            if (ammoType == GameResource.PiercingArrow)
             {
                 PlaySound(onArrowHitSound);
             }
-            else if (ammoType == GameResource.StoneBullet || ammoType == GameResource.AdvancedBullet)
+            else if (ammoType == GameResource.PiercingStoneBullet || ammoType == GameResource.AdvancedBullet)
             {
                 PlaySound(onGunHitSound);
             }

@@ -992,9 +992,20 @@ namespace Assets._ProjectGama.Scripts.Mono
                                     }
                                     else
                                     {
-                                        if (activeBuildingItem.spawnAtSoldierSpawner && GameobjectHolder.Instance.structures.ContainsKey(typeof(SoldierSpawner)))
+                                        if (activeBuildingItem.spawnAtWarriorPortal && GameobjectHolder.Instance.structures.ContainsKey(typeof(WarriorPortal)))
                                         {
-                                            var spawners = GameobjectHolder.Instance.structures[typeof(SoldierSpawner)];
+                                            var spawners = GameobjectHolder.Instance.structures[typeof(WarriorPortal)];
+
+                                            if (spawners.Any())
+                                            {
+                                                moveToPosition = targetPos;
+                                                spawnAtPos = spawners.First().GetPosition();
+                                            }
+                                        }
+
+                                        if (activeBuildingItem.spawnAtWorkerPortal && GameobjectHolder.Instance.structures.ContainsKey(typeof(WorkerPortal)))
+                                        {
+                                            var spawners = GameobjectHolder.Instance.structures[typeof(WorkerPortal)];
 
                                             if (spawners.Any())
                                             {
@@ -1205,9 +1216,14 @@ namespace Assets._ProjectGama.Scripts.Mono
                     roomGo = Instantiate(Gamesystem.References.farmRoomPrefab, roomPrefabPos, Quaternion.identity);
                     break;
                 }
-                case RoomType.Portal:
+                case RoomType.WarriorQuarters:
                 {
-                    roomGo = Instantiate(Gamesystem.References.portalRoomPrefab, roomPrefabPos, Quaternion.identity);
+                    roomGo = Instantiate(Gamesystem.References.warriorPortalRoomPrefab, roomPrefabPos, Quaternion.identity);
+                    break;
+                }
+                case RoomType.WorkerQuarters:
+                {
+                    roomGo = Instantiate(Gamesystem.References.workerPortalRoomPrefab, roomPrefabPos, Quaternion.identity);
                     break;
                 }
             }
@@ -2194,25 +2210,43 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
 
-                if (activeBuildingItem.spawnAtSoldierSpawner)
+                if (activeBuildingItem.spawnAtWarriorPortal)
                 {
-                    if (GameobjectHolder.Instance.structures.ContainsKey(typeof(SoldierSpawner)))
+                    if (GameobjectHolder.Instance.structures.ContainsKey(typeof(WarriorPortal)))
                     {
-                        var spawners = GameobjectHolder.Instance.structures[typeof(SoldierSpawner)];
+                        var spawners = GameobjectHolder.Instance.structures[typeof(WarriorPortal)];
 
                         if (!spawners.Any())
                         {
-                            if(sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("You have no Portal.", false);
+                            if(sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("You have no Warrior Portal.", false);
                             return false;
                         }
                     }
                     else
                     {
-                        if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("You have no Portal.", false);
+                        if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("You have no Warrior Portal.", false);
                         return false;
                     }
                 }
 
+                if (activeBuildingItem.spawnAtWorkerPortal)
+                {
+                    if (GameobjectHolder.Instance.structures.ContainsKey(typeof(WorkerPortal)))
+                    {
+                        var spawners = GameobjectHolder.Instance.structures[typeof(WorkerPortal)];
+
+                        if (!spawners.Any())
+                        {
+                            if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("You have no Worker Portal.", false);
+                            return false;
+                        }
+                    }
+                    else
+                    {
+                        if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("You have no Worker Portal.", false);
+                        return false;
+                    }
+                }
 
                 if (activeBuildingItem.requiredRooms != null)
                 {
@@ -2332,6 +2366,27 @@ namespace Assets._ProjectGama.Scripts.Mono
                 if (item.id == PrefabIds.StorageBox || item.id == PrefabIds.CorpseStorageBox || item.id == PrefabIds.LargeCorpseStorageBox || item.id == PrefabIds.LargeStorageBox)
                 {
                     int count = GameobjectHolder.Instance.storages.Count(s => s.prefabId == item.id);
+
+                    count += GameobjectHolder.Instance.constructionEntities.Count(ce => ce.prefab.GetEntity().prefabId == item.id);
+
+                    return count < item.freeUnits;
+                }
+                if (item.entity is SpawnBuildEntity sEntity && sEntity.prefab.GetEntity() is Trap trap)
+                {
+                    int count = 0;
+
+                    if (trap is BlowupManTrap) // TODO workaround for shitty registering code // TODO change genericObjects key to prefabID
+                    {
+                        if (GameobjectHolder.Instance.genericObjects.ContainsKey(typeof(BlowupManTrap))) count = GameobjectHolder.Instance.genericObjects[typeof(BlowupManTrap)].Count(s => s.prefabId == item.id);
+                    }
+                    else if (trap is DecoyTrap)
+                    {
+                        if(GameobjectHolder.Instance.genericObjects.ContainsKey(typeof(DecoyTrap))) count = GameobjectHolder.Instance.genericObjects[typeof(DecoyTrap)].Count(s => s.prefabId == item.id);
+                    }
+                    else
+                    {
+                        count = GameobjectHolder.Instance.traps.Count(s => s.prefabId == item.id);
+                    }
 
                     count += GameobjectHolder.Instance.constructionEntities.Count(ce => ce.prefab.GetEntity().prefabId == item.id);
 
@@ -2773,19 +2828,36 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 if (aborted) return;
 
-                if (menuItem.spawnAtSoldierSpawner)
+                Structure spawner = null;
+                Vector3? spawnAtPos = null;
+
+                if (menuItem.spawnAtWarriorPortal)
                 {
-                    if (GameobjectHolder.Instance.structures.ContainsKey(typeof(SoldierSpawner)))
+                    if (GameobjectHolder.Instance.structures.ContainsKey(typeof(WarriorPortal)))
                     {
-                        var spawners = GameobjectHolder.Instance.structures[typeof(SoldierSpawner)];
+                        var spawners = GameobjectHolder.Instance.structures[typeof(WarriorPortal)];
 
                         if (spawners.Any())
                         {
-                            var spawnAtPos = spawners.First().GetPosition();
+                            spawner = spawners.First();
+                            spawnAtPos = spawner.GetPosition();
+                        }
+                        else
+                        {
+                            Abort();
+                        }
+                    }
+                }
+                else if (menuItem.spawnAtWorkerPortal)
+                {
+                    if (GameobjectHolder.Instance.structures.ContainsKey(typeof(WorkerPortal)))
+                    {
+                        var spawners = GameobjectHolder.Instance.structures[typeof(WorkerPortal)];
 
-                            var spawnEntity = menuItem.entity as SpawnBuildEntity;
-
-                            var go = Gamesystem.Instance.MapEditor.SpawnObject(spawnAtPos, spawnEntity.prefab, Quaternion.identity, spawnEntity.onSpawnAction, menuItem);
+                        if (spawners.Any())
+                        {
+                            spawner = spawners.First();
+                            spawnAtPos = spawner.GetPosition();
                         }
                         else
                         {
@@ -2796,6 +2868,18 @@ namespace Assets._ProjectGama.Scripts.Mono
                 else
                 {
                     Abort();
+                }
+
+                if (spawnAtPos.HasValue && spawner != null)
+                {
+                    var spawnEntity = menuItem.entity as SpawnBuildEntity;
+
+                    var go = Gamesystem.Instance.MapEditor.SpawnObject(spawnAtPos.Value, spawnEntity.prefab, Quaternion.identity, spawnEntity.onSpawnAction, menuItem);
+
+                    var character = go.GetCharacter();
+                    var randomPosition = RoomUtils.GetRandomPositionInRoom(spawner.GetRoom());
+
+                    character.SetMoveTarget(() => randomPosition);
                 }
 
                 Gamesystem.Instance.NotificationSystem.RemoveNotification(buildId);

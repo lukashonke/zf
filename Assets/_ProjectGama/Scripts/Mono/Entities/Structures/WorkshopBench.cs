@@ -15,7 +15,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public class WorkshopBench : Structure
     {
-        public GameResource craftedResource = GameResource.Arrow;
+        public GameResource craftedResource = GameResource.PiercingArrow;
 
         /// <summary>
         /// resources currently in this workshop

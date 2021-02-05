@@ -274,7 +274,7 @@ MonoBehaviour:
     type: 3}
   spawnedObjectLifetime: 1
   forceAlwaysSpawnObjectOnHit: 0
-  projectileType: 4
+  projectileType: 12
   owner: {fileID: 0}
   originalTarget: {fileID: 0}
   isMiss: 0

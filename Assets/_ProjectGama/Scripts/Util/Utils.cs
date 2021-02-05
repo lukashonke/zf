@@ -6,6 +6,7 @@ using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
+using Assets._ProjectGama.Scripts.Mono.AmmoType;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
@@ -969,12 +970,18 @@ namespace Assets._ProjectGama.Scripts.Util
                     return Gamesystem.References.resourceWheatIcon;
                 case GameResource.Corpse:
                     return Gamesystem.References.resourceCorpseIcon;
-                case GameResource.Arrow:
+                case GameResource.DefaultArrow:
                     return Gamesystem.References.resourceArrowsIcon;
-                case GameResource.StoneBullet:
-                    return Gamesystem.References.resourceAmmoIcon;
+                case GameResource.PiercingArrow:
+                    return Gamesystem.References.resourcePiercingArrowsIcon;
+                case GameResource.DefaultStoneBullet:
+                    return Gamesystem.References.resourceStoneBulletIcon;
+                case GameResource.PiercingStoneBullet:
+                    return Gamesystem.References.resourcePiercingStoneBulletIcon;
                 case GameResource.AdvancedBullet:
-                    return Gamesystem.References.resourceAmmoIcon;
+                    return Gamesystem.References.resourceStoneBulletIcon;
+                case GameResource.DefaultMagicBullet:
+                    return Gamesystem.References.genericIcon;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(resource), resource, null);
             }
@@ -1023,9 +1030,9 @@ namespace Assets._ProjectGama.Scripts.Util
                 case GameResource.Arrow:
                     return Gamesystem.Instance.resourceArrowsIcon;
                 case GameResource.StoneBullet:
-                    return Gamesystem.Instance.resourceAmmoIcon;
+                    return Gamesystem.Instance.resourceStoneBulletIcon;
                 case GameResource.AdvancedBullet:
-                    return Gamesystem.Instance.resourceAmmoIcon;
+                    return Gamesystem.Instance.resourceStoneBulletIcon;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(resource), resource, null);
             }*/
@@ -1049,10 +1056,14 @@ namespace Assets._ProjectGama.Scripts.Util
                     return Gamesystem.References.wheatResource;
                 case GameResource.Corpse:
                     return Gamesystem.References.corpseResource;
-                case GameResource.Arrow:
-                    return Gamesystem.References.arrowResource;
-                case GameResource.StoneBullet:
-                    return Gamesystem.References.stoneBulletResource;
+                case GameResource.DefaultArrow:
+                    return Gamesystem.References.defaultArrowResource;
+                case GameResource.PiercingArrow:
+                    return Gamesystem.References.piercingArrowResource;
+                case GameResource.DefaultStoneBullet:
+                    return Gamesystem.References.defaultStoneBulletResource;
+                case GameResource.PiercingStoneBullet:
+                    return Gamesystem.References.piercingStoneBulletResource;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(resource), resource, null);
             }
@@ -1081,10 +1092,16 @@ namespace Assets._ProjectGama.Scripts.Util
                     return "Wheat";
                 case GameResource.Corpse:
                     return "Corpse";
-                case GameResource.Arrow:
-                    return "Arrows";
-                case GameResource.StoneBullet:
+                case GameResource.PiercingArrow:
+                    return "Piercing Arrow";
+                case GameResource.PiercingStoneBullet:
+                    return "Piercing Stone Bullet";
+                case GameResource.DefaultArrow:
+                    return "Arrow";
+                case GameResource.DefaultStoneBullet:
                     return "Stone Bullet";
+                case GameResource.DefaultMagicBullet:
+                    return "Magic Bullet";
                 case GameResource.AdvancedBullet:
                     return "-advanced- Bullet";
                 default:
@@ -1325,5 +1342,7 @@ namespace Assets._ProjectGama.Scripts.Util
                     return (int) zombieClass;
             }
         }
+
+        public static BaseAmmo GetAmmo(this GameResource resource) => Gamesystem.Instance.GetAmmo(resource);
     }
 }

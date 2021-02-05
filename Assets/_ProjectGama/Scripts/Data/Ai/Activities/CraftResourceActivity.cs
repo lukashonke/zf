@@ -120,24 +120,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                         bench.resources[cost.resource] -= cost.ammount;
                     }
 
-                    Entity item;
-                    switch (resourceToCraft)
-                    {
-                        case GameResource.Arrow:
-                            item = Object.Instantiate(Gamesystem.References.arrowResource, bench.GetPosition(), Utils.RandomRotation()).GetEntity();
-                            break;
-                        case GameResource.StoneBullet:
-                            item = Object.Instantiate(Gamesystem.References.stoneBulletResource, bench.GetPosition(), Utils.RandomRotation()).GetEntity();
-                            break;
-                        case GameResource.Food:
-                            item = Object.Instantiate(Gamesystem.References.foodResource, bench.GetPosition(), Utils.RandomRotation()).GetEntity();
-                            break;
-                        case GameResource.DemonEssence:
-                            item = Object.Instantiate(Gamesystem.References.demonEssenceResource, bench.GetPosition(), Utils.RandomRotation()).GetEntity();
-                            break;
-                        default:
-                            throw new ArgumentOutOfRangeException();
-                    }
+                    var item = Object.Instantiate(resourceToCraft.GetResourceGameobject(), bench.GetPosition(), Utils.RandomRotation()).GetEntity(); 
 
                     ((Resource) item).amount = craftAmount;
 

@@ -100,7 +100,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         /// <summary>
         /// entity will be spawned at soldier spawner
         /// </summary>
-        public bool spawnAtSoldierSpawner;
+        public bool spawnAtWarriorPortal;
+
+        public bool spawnAtWorkerPortal;
 
         public bool consumesPopulationLimit;
 

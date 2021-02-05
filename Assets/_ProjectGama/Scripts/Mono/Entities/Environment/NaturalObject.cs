@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using Assets._ProjectGama.Scripts.Util;
+using Newtonsoft.Json;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
@@ -33,6 +34,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         public override bool IsFriendly(Entity target)
         {
             return true;
+        }
+
+        public virtual void DoAnyBackgroundCheck()
+        {
         }
     }
 }

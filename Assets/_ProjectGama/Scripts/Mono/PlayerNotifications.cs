@@ -16,7 +16,8 @@ namespace Assets._ProjectGama.Scripts.Mono
     {
         public bool notifyAboutStorage = true;
         public bool notifyAboutMorgue = true;
-        public bool notifyAboutPortal = true;
+        public bool notifyAboutWarriorQuarters = true;
+        public bool notifyAboutWorkerQuarters = true;
         public bool notifyAboutWorkshop = true;
         public bool notifyAboutFarm = true;
 
@@ -109,17 +110,31 @@ namespace Assets._ProjectGama.Scripts.Mono
                         adviceAboutWood = false;
                     }
 
-                    if (notifyAboutPortal)
+                    if (notifyAboutWarriorQuarters)
                     {
-                        notificationId = "no-portal".GetHashCode();
-                        if (!GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == RoomType.Portal && r.CanFunction()))
+                        notificationId = "no-warrior-portal".GetHashCode();
+                        if (!GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == RoomType.WarriorQuarters && r.CanFunction()))
                         {
-                            Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Portal.", "Portal allows you to summon new units.", float.MaxValue, Gamesystem.References.genericIcon);
+                            Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Warrior Quarters.", "Warrior Quarters allows you to hire warriors.", float.MaxValue, Gamesystem.References.genericIcon);
                         }
                         else
                         {
                             Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
-                            notifyAboutPortal = false;
+                            notifyAboutWarriorQuarters = false;
+                        }
+                    }
+
+                    if (notifyAboutWorkerQuarters)
+                    {
+                        notificationId = "no-worker-portal".GetHashCode();
+                        if (!GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == RoomType.WorkerQuarters && r.CanFunction()))
+                        {
+                            Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Worker Quarters.", "Worker Quarters allows you to hire workers.", float.MaxValue, Gamesystem.References.genericIcon);
+                        }
+                        else
+                        {
+                            Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
+                            notifyAboutWorkerQuarters = false;
                         }
                     }
 
@@ -129,7 +144,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         notifyAboutFarm = false;
                     }
 
-                    if (adviceAboutStone && !notifyAboutPortal)
+                    if (adviceAboutStone && !notifyAboutWarriorQuarters)
                     {
                         Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info, "advice-getstone".GetHashCode(), $"Focus on finding stone", "Stone allows you build more advanced traps and structures.", float.MaxValue, Gamesystem.References.resourceStoneIcon);
                         adviceAboutStone = false;
