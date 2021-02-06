@@ -24,10 +24,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public class GunTrap : ShootingTrap, ICanFire
     {
-        
         public GunTrap()
         {
-            
+            ammoTypes.Add(GameResource.PiercingStoneBullet);
+            ammoTypes.Add(GameResource.DefaultStoneBullet);
         }
 
         public override void Awake()
@@ -38,8 +38,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override void Update()
         {
             base.Update();
-
-            
         }
 
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
@@ -57,11 +55,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override List<Upgrade> GetAvailableUpgrades()
         {
             return availableUpgrades;
-        }
-
-        public override GameResource GetProjectileResource()
-        {
-            return GameResource.StoneBullet;
         }
 
         public override string GetEntityUiTitle()

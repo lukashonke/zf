@@ -9,8 +9,8 @@
         Stone,
 
         // ammo
-        Arrow,
-        StoneBullet,
+        PiercingArrow,
+        PiercingStoneBullet,
         AdvancedBullet,
 
         Explosium,
@@ -18,6 +18,10 @@
         Food,
         DemonEssence,
         Wheat,
-        Corpse
+        Corpse,
+
+        DefaultArrow,
+        DefaultStoneBullet,
+        DefaultMagicBullet,
     }
 }

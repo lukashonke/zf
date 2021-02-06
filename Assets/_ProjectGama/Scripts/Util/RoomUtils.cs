@@ -17,14 +17,16 @@ namespace Assets._ProjectGama.Scripts.Util
         private static List<PrefabIds> workshopAllowedStructures = new List<PrefabIds>() {PrefabIds.WorkshopBench, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
         private static List<PrefabIds> farmAllowedStructures = new List<PrefabIds>() {PrefabIds.Oven, PrefabIds.CropField, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
         private static List<PrefabIds> heroLoungeAllowedStructures = new List<PrefabIds>() {PrefabIds.Bed, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
-        private static List<PrefabIds> portalAllowedStructures = new List<PrefabIds>() {PrefabIds.SoldierSpawner, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
+        private static List<PrefabIds> warriorPortalAllowedStructures = new List<PrefabIds>() {PrefabIds.WarriorPortal, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
+        private static List<PrefabIds> workerPortalAllowedStructures = new List<PrefabIds>() { PrefabIds.WorkerPortal, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
 
         private static List<PrefabIds> storageMinimumRequiredStructures = new List<PrefabIds>() {PrefabIds.LargeStorageBox };
         private static List<PrefabIds> morgueRequiredStructures = new List<PrefabIds>() {PrefabIds.LargeCorpseStorageBox };
         private static List<PrefabIds> workshopRequiredStructures = new List<PrefabIds>() {PrefabIds.WorkshopBench};
         private static List<PrefabIds> farmRequiredStructures = new List<PrefabIds>() {PrefabIds.Oven, PrefabIds.CropField};
         private static List<PrefabIds> heroLoungeRequiredStructures = new List<PrefabIds>() {PrefabIds.Bed};
-        private static List<PrefabIds> portalRequiredStructures = new List<PrefabIds>() {PrefabIds.SoldierSpawner};
+        private static List<PrefabIds> warriorPortalRequiredStructures = new List<PrefabIds>() {PrefabIds.WarriorPortal};
+        private static List<PrefabIds> workerPortalRequiredStructures = new List<PrefabIds>() { PrefabIds.WorkerPortal };
 
         public static List<PrefabIds> GetMinimumRequiredStructuresForRoom(RoomType roomType)
         {
@@ -42,8 +44,10 @@ namespace Assets._ProjectGama.Scripts.Util
                     return workshopRequiredStructures;
                 case RoomType.Farm:
                     return farmRequiredStructures;
-                case RoomType.Portal:
-                    return portalRequiredStructures;
+                case RoomType.WarriorQuarters:
+                    return warriorPortalRequiredStructures;
+                case RoomType.WorkerQuarters:
+                    return workerPortalRequiredStructures;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(roomType), roomType, null);
             }
@@ -65,8 +69,10 @@ namespace Assets._ProjectGama.Scripts.Util
                     return workshopAllowedStructures;
                 case RoomType.Farm:
                     return farmAllowedStructures;
-                case RoomType.Portal:
-                    return portalAllowedStructures;
+                case RoomType.WarriorQuarters:
+                    return warriorPortalAllowedStructures;
+                case RoomType.WorkerQuarters:
+                    return workerPortalAllowedStructures;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(roomType), roomType, null);
             }

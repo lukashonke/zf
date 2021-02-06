@@ -12,7 +12,5 @@ namespace Assets._ProjectGama.Scripts.Mono.Storages
         public GameResource resource;
 
         public TradeItem tradeSettings;
-
-        public bool resourceAutobuy;
     }
 }

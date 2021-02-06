@@ -45,7 +45,7 @@
         RotateChainTrap = 29,
 
         WorkshopBench = 30,
-        ArrowResource = 31,
+        DefaultArrowResource = 31,
 
         ThinWall = 32,
 
@@ -53,7 +53,7 @@
         ExplosiumRock = 34,
 
         ExplosiumResource = 35,
-        StoneBulletResource = 36,
+        DefaultStoneBulletResource = 36,
 
         StoneWall = 37,
         Werewolf = 38,
@@ -63,7 +63,7 @@
         DemonEssenceResource = 41,
 
         Bed = 42,
-        SoldierSpawner = 43,
+        WarriorPortal = 43,
         FruitBush = 44,
         CropField = 45,
 
@@ -119,5 +119,10 @@
         ZombieBloater = 82,
         BearTrap = 83,
         StoneDoor = 84,
+
+        WorkerPortal = 85,
+
+        PiercingArrowResource = 86,
+        PiercingStoneBulletResource = 87,
     } // pro lepsi mergovani, na konci radku vzdy carku
 }

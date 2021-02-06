@@ -342,11 +342,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return availableUpgrades;
         }
 
-        public override GameResource GetProjectileResource()
-        {
-            return GameResource.StoneBullet;
-        }
-
         public override string GetEntityUiTitle()
         {
             return $"Corpse Pull Trap";

@@ -288,7 +288,9 @@ MonoBehaviour:
   serializationData:
     SerializedFormat: 2
     SerializedBytes: 
-    ReferencedUnityObjects: []
+    ReferencedUnityObjects:
+    - {fileID: 100000, guid: 9f67fb48a8974684db8f3e13ec9f76db, type: 3}
+    - {fileID: 100000, guid: de623f240d3152c438194d277d172d9d, type: 3}
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -443,6 +445,56 @@ MonoBehaviour:
     - Name: reloadBar
       Entry: 6
       Data: 
+    - Name: projectiles
+      Entry: 7
+      Data: 7|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.GameResource,
+        Assembly-CSharp],[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 8|System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Common.GameResource,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 12
+    - Name: $v
+      Entry: 10
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 4
+    - Name: $v
+      Entry: 10
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: projectileVelocity
       Entry: 7
       Data: System.Nullable`1[[System.Int32, mscorlib]], mscorlib
@@ -579,7 +631,6 @@ MonoBehaviour:
   operatedBy: {fileID: 0}
   reloadStartSound: 
   reloadEndSound: 
-  projectile: {fileID: 100000, guid: 9f67fb48a8974684db8f3e13ec9f76db, type: 3}
   muzzle: {fileID: 0}
   shootingEffect: {fileID: 0}
   shotSound: 
@@ -590,6 +641,8 @@ MonoBehaviour:
   fireSpreadDegrees: 10
   maxAmmo: 1
   ammo: 0
+  loadedAmmo: 12
+  ammoConsumedOnShot: 1
   projectilesShot: 1
   projectileDamage: 0
   projectileCriticalRate: 300

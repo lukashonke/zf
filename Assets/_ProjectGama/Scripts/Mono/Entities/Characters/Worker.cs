@@ -2097,9 +2097,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             switch (workshopWorkerPolicy)
             {
                 case WorkshopWorkerPolicy.CraftArrow:
-                    return GameResource.Arrow;
+                    return GameResource.PiercingArrow;
                 case WorkshopWorkerPolicy.CraftStoneAmmo:
-                    return GameResource.StoneBullet;
+                    return GameResource.PiercingStoneBullet;
                 default:
                     throw new ArgumentOutOfRangeException();
             }

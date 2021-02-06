@@ -42,7 +42,9 @@ MonoBehaviour:
   resourceExplosiumIcon: {fileID: 21300000, guid: d22be2126a8d7534d91c8a49ffcc7e2a,
     type: 3}
   resourceArrowsIcon: {fileID: 21300000, guid: 4fd4d39b53ff908448248524a784a28f, type: 3}
-  resourceAmmoIcon: {fileID: 21300000, guid: ed2f43c58f405e5448d3c7fd1eb07c5f, type: 3}
+  resourceStoneBulletIcon: {fileID: 0}
+  resourcePiercingArrowsIcon: {fileID: 0}
+  resourcePiercingStoneBulletIcon: {fileID: 0}
   resourceShotgunAmmoIcon: {fileID: 21300000, guid: 529769bfbb2b98942942817e49271cb6,
     type: 3}
   zombieDeadBodyIcon: {fileID: 21300000, guid: 84512996faa4c9e4ea414ed1f278b804, type: 3}
@@ -102,7 +104,9 @@ MonoBehaviour:
   oven: {fileID: 1302649538763812383, guid: 62cc520ebb632cc4383ee882d802021f, type: 3}
   monsterExtractor: {fileID: 1302649538763812383, guid: c7387dcf36816a9448ba9b61c80ff416,
     type: 3}
-  soldierSpawner: {fileID: 1302649538763812383, guid: 079c1b7c71b467c46801fa37a225fccf,
+  warriorPortal: {fileID: 1302649538763812383, guid: 079c1b7c71b467c46801fa37a225fccf,
+    type: 3}
+  workerPortal: {fileID: 1302649538763812383, guid: 31e449b4e94bf3f4baad7b6f716b4c16,
     type: 3}
   cropField: {fileID: 2306889248763664602, guid: 09f8e57fc910c634f9b4ea14c2137468,
     type: 3}
@@ -194,9 +198,13 @@ MonoBehaviour:
     type: 3}
   explosiumResource: {fileID: 7884421441954127986, guid: 3b289cc67c9730d46b88136af344dc57,
     type: 3}
-  arrowResource: {fileID: 8996022978090475691, guid: 14d2b19d3478c1342b049523b30f080d,
+  defaultArrowResource: {fileID: 8996022978090475691, guid: 14d2b19d3478c1342b049523b30f080d,
     type: 3}
-  stoneBulletResource: {fileID: 8996022978090475691, guid: c17ecb78c82c286429a8f924f9361a51,
+  defaultStoneBulletResource: {fileID: 8996022978090475691, guid: c17ecb78c82c286429a8f924f9361a51,
+    type: 3}
+  piercingArrowResource: {fileID: 8996022978090475691, guid: 30c35891fd1e0fe479f79c2d73e579be,
+    type: 3}
+  piercingStoneBulletResource: {fileID: 8996022978090475691, guid: 8b8814b5577864c43bca4cac3bfb1603,
     type: 3}
   corpseResource: {fileID: 7884421441954127986, guid: fdab1606b5c6983428cd10140171f665,
     type: 3}
@@ -210,8 +218,18 @@ MonoBehaviour:
     type: 3}
   farmRoomPrefab: {fileID: 1863273048242744104, guid: 43de652fc1cb3a343a84f483a574efab,
     type: 3}
-  portalRoomPrefab: {fileID: 1863273048242744104, guid: ba9a89ebfd7374941bac1f7aebd2f33d,
+  warriorPortalRoomPrefab: {fileID: 1863273048242744104, guid: ba9a89ebfd7374941bac1f7aebd2f33d,
     type: 3}
+  workerPortalRoomPrefab: {fileID: 1863273048242744104, guid: e6ed2eae2c761304ea762eebba9ef142,
+    type: 3}
+  defaultArrow: {fileID: 8996022978090475691, guid: f3376b9c7dae5ff4c8890e10856d02e6,
+    type: 3}
+  defaultMagicBullet: {fileID: 1979048356021752, guid: 80f929001823afc45b8e837c6cef2de7,
+    type: 3}
+  piercingArrow: {fileID: 8996022978090475691, guid: 88d5c5e1dae62f04fbd7a68b91234909,
+    type: 3}
+  defaultStoneBullet: {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
+  piercingStoneBullet: {fileID: 100000, guid: f2b9fcf133b386e47847280cc0e6f672, type: 3}
   blockedPathPrefab: {fileID: 17655283166544753, guid: e7313d6a709e5104f89d5f54984107b0,
     type: 3}
   bloodPrefabs:

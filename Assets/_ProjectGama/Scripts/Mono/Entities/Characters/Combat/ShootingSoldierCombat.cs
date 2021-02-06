@@ -269,7 +269,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
                 var dist = Utils.Dist1(soldier.GetPosition(), targetPosition);
 
-                var bulletInstance = PoolManager.Pools[Pools.Projectiles].Spawn(soldier.projectile, soldier.muzzle.transform.position, soldier.transform.rotation, null).gameObject;
+                var projectilePrefab = soldier.projectiles[soldier.loadedAmmo];
+
+                var bulletInstance = PoolManager.Pools[Pools.Projectiles].Spawn(projectilePrefab, soldier.muzzle.transform.position, soldier.transform.rotation, null).gameObject;
 
                 if (soldier.instantRotateTowardsTargetBeforeFiring)
                 {
@@ -400,6 +402,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
         private float nextReloadTime = 0f;
 
+        private bool hadNoAmmo = false;
+
         /// <summary>
         /// starts Coroutine to reload gun
         /// </summary>
@@ -414,30 +418,46 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
             soldier.isReloading = true;
 
-            int boughtRounds;
-            if (soldier.usesAmmo)
-            {
-                boughtRounds = Gamesystem.Instance.Status.GetOrBuyAmmo(soldier.ammoType, soldier.magazineCapacity, out int price);
-            }
-            else
-            {
-                boughtRounds = soldier.magazineCapacity;
-            }
+            int boughtRounds = 0;
 
-            int notificationId = ("soldier_outof" + soldier.ammoType).GetHashCode();
+            foreach (GameResource type in soldier.ammoTypes)
+            {
+                var ammoType = type.GetAmmo();
+
+                if (ammoType.IsInfinite() || !soldier.usesAmmo)
+                {
+                    boughtRounds = soldier.magazineCapacity;
+                    soldier.loadedAmmo = type;
+                    break;
+                }
+
+                boughtRounds = Gamesystem.Instance.Status.GetAmmo(type, soldier.magazineCapacity, soldier.magazineCapacity, out int price);
+
+                if (boughtRounds > 0)
+                {
+                    soldier.loadedAmmo = type;
+                    break;
+                }
+            }
 
             if (boughtRounds > 0)
             {
-                Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
+                if (hadNoAmmo)
+                {
+                    int notificationId = ("soldier_outof" + soldier.ammoTypes.Last()).GetHashCode();
+                    Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
+                }
 
                 soldier.PlaySound(soldier.reloadSound);
                 Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "reloading!", 1f);
+
                 soldier.StartCoroutine(ReloadCoroutine(soldier, boughtRounds));
             }
             else
             {
-
-                Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Out of {soldier.ammoType.GetResourceUiName()}!", "One or more soldiers cannot shoot.", float.MaxValue, soldier.ammoType.GetResourceIcon());
+                int notificationId = ("soldier_outof" + soldier.ammoTypes.Last()).GetHashCode();
+                hadNoAmmo = true;
+                Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Out of {soldier.ammoTypes.Last().GetResourceUiName()}!", "One or more soldiers cannot shoot.", float.MaxValue, soldier.ammoTypes.Last().GetResourceIcon());
 
                 soldier.isReloading = false;
 
