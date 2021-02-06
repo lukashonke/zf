@@ -163,7 +163,7 @@ MonoBehaviour:
   isMiss: 0
   critRate: 0
   entitiesDealtDamageTo: 0
-  speed: 70
+  speed: 50
   range: 0
   projectileLifetime: 1
   damage: 100
