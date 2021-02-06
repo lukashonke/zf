@@ -169,6 +169,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.corpsePullTrap
             };
 
+            ammoTypes.Add(GameResource.InfiniteAmmo, new InfiniteAmmo());
             ammoTypes.Add(GameResource.DefaultMagicBullet, new DefaultMagicBullet());
             ammoTypes.Add(GameResource.DefaultArrow, new DefaultArrow());
             ammoTypes.Add(GameResource.DefaultStoneBullet, new DefaultStoneBullet());

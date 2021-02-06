@@ -46,7 +46,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 if (ef.name == "MuzzleFlash") this.kaboomShotEffect = ef;
                 if (ef.name == "FireEffect") this.reloadedFireEffect = ef;
             }
-
         }
        
         public override void Update()

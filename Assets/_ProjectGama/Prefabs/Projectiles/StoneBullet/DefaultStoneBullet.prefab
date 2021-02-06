@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: -2612583140139389143}
   - component: {fileID: -521866968115288612}
   m_Layer: 23
-  m_Name: StoneBullet
+  m_Name: DefaultStoneBullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -75,7 +75,7 @@ TrailRenderer:
   m_SortingLayerID: 41196777
   m_SortingLayer: -3
   m_SortingOrder: 0
-  m_Time: 0.4
+  m_Time: 0.3
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 1

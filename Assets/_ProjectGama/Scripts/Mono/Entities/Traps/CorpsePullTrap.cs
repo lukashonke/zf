@@ -43,7 +43,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public CorpsePullTrap()
         {
-            
+            ammoTypes.Add(GameResource.InfiniteAmmo);
         }
 
         public override void Awake()
