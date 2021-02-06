@@ -11,7 +11,9 @@ using Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTraps;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
+using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using PathologicalGames;
@@ -26,7 +28,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     {
         public ArrowTrap()
         {
-            
+            ammoTypes.Add(GameResource.PiercingArrow);
+            ammoTypes.Add(GameResource.DefaultArrow);
         }
 
         public override void Awake()
@@ -56,11 +59,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override List<Upgrade> GetAvailableUpgrades()
         {
             return availableUpgrades;
-        }
-
-        public override GameResource GetProjectileResource()
-        {
-            return GameResource.Arrow;
         }
 
         public override string GetEntityUiTitle()

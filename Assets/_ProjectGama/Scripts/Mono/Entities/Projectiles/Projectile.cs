@@ -405,7 +405,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 
                 var result = hitEntity.ReceiveDamage(finalDamage, this, isCritical, collisionPosition, AttackType.Ranged);
 
+                var ammo = this.projectileType.GetAmmo();
+
                 Utils.CalculateFinalDamage(ref damage, isCritical, AttackType.Ranged, hitEntity, ownerCharacter);
+
+                ammo.CalculateDamage(ref damage, isCritical, AttackType.Ranged, hitEntity, ownerCharacter);
 
                 onHitAction?.Invoke(hitEntity, isCritical);
 

@@ -36,10 +36,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     {
         [FoldoutGroup("References")][Tooltip("Child object where projectiles are spawned.")]
         public GameObject muzzle;
+        [FoldoutGroup("References")]
+        [Tooltip("Projectile fired by this soldier.")]
+        public Dictionary<GameResource, GameObject> projectiles;
         [FoldoutGroup("References")][Tooltip("VFX effect when soldier shoots.")]
         public ParticleSystem shootEffect;
-        [FoldoutGroup("References")][Tooltip("Prefab of projectile for shooting.")]
-        public GameObject projectile;
         [FoldoutGroup("References")][Tooltip("Weapon soldier holds if separated from soldiers animations.")]
         public GameObject weapon;
 
@@ -93,8 +94,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public int magazineCapacity = 10;
         [JsonProperty][FoldoutGroup("Combat")] [BoxGroup("Combat/Ranged")][Tooltip("How many rounds are currently in magazine.")]
         public int magazineAmmo = 10;
-        [JsonProperty][FoldoutGroup("Combat")] [BoxGroup("Combat/Ranged")][Tooltip("Ammo type consumed by this soldier when shooting.")]
-        public GameResource ammoType = GameResource.StoneBullet;
+
+        [JsonProperty] [FoldoutGroup("Combat")] [BoxGroup("Combat/Ranged")] [Tooltip("Ammo type consumed by this soldier when shooting.")]
+        public List<GameResource> ammoTypes;
+
+        public GameResource loadedAmmo;
 
         public bool usesAmmo = true;
 

@@ -2,6 +2,7 @@
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using Sirenix.OdinInspector;
@@ -55,6 +56,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         public override HarvestType GetHarvestType()
         {
             return HarvestType.HitToGainResource;
+        }
+
+        public override void DoAnyBackgroundCheck()
+        {
+            var cellPos = Gamesystem.Instance.StructuresTilemap.WorldToCell(this.GetPosition());
+
+            if (!Utils.CanStepOn(cellPos, true))
+            {
+                DeleteMe();
+            }
         }
     }
 }

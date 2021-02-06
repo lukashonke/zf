@@ -41,7 +41,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Icons")] public Sprite resourceStoneIcon;
         [Required] [FoldoutGroup("Icons")] public Sprite resourceExplosiumIcon;
         [Required] [FoldoutGroup("Icons")] public Sprite resourceArrowsIcon;
-        [Required] [FoldoutGroup("Icons")] public Sprite resourceAmmoIcon;
+        [Required] [FoldoutGroup("Icons")] public Sprite resourceStoneBulletIcon;
+        [Required] [FoldoutGroup("Icons")] public Sprite resourcePiercingArrowsIcon;
+        [Required] [FoldoutGroup("Icons")] public Sprite resourcePiercingStoneBulletIcon;
         [Required] [FoldoutGroup("Icons")] public Sprite resourceShotgunAmmoIcon;
 
         [Required] [FoldoutGroup("Icons")] public Sprite zombieDeadBodyIcon;
@@ -82,7 +84,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [FoldoutGroup("Prefabs Structures")] public GameObject bed;
         [FoldoutGroup("Prefabs Structures")] public GameObject oven;
         [FoldoutGroup("Prefabs Structures")] public GameObject monsterExtractor;
-        [FoldoutGroup("Prefabs Structures")] public GameObject soldierSpawner;
+        [FoldoutGroup("Prefabs Structures")] public GameObject warriorPortal;
+        [FoldoutGroup("Prefabs Structures")] public GameObject workerPortal;
         [FoldoutGroup("Prefabs Structures")] public GameObject cropField;
         [FoldoutGroup("Prefabs Structures")] public GameObject zombieRepulsor;
         [FoldoutGroup("Prefabs Structures")] public GameObject werewolfRepulsor;
@@ -135,8 +138,10 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject demonEssenceResource;
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject stoneResource;
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject explosiumResource;
-        [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject arrowResource;
-        [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject stoneBulletResource;
+        [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject defaultArrowResource;
+        [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject defaultStoneBulletResource;
+        [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject piercingArrowResource;
+        [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject piercingStoneBulletResource;
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject corpseResource;
 
         [Required] [FoldoutGroup("Prefabs Rooms")] public GameObject baracksRoomPrefab;
@@ -144,7 +149,14 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs Rooms")] public GameObject resourceStorageRoomPrefab;
         [Required] [FoldoutGroup("Prefabs Rooms")] public GameObject workshopRoomPrefab;
         [Required] [FoldoutGroup("Prefabs Rooms")] public GameObject farmRoomPrefab;
-        [Required] [FoldoutGroup("Prefabs Rooms")] public GameObject portalRoomPrefab;
+        [Required] [FoldoutGroup("Prefabs Rooms")] public GameObject warriorPortalRoomPrefab;
+        [Required] [FoldoutGroup("Prefabs Rooms")] public GameObject workerPortalRoomPrefab;
+
+        [Required] [FoldoutGroup("Prefabs Projectiles")] public GameObject defaultArrow;
+        [Required] [FoldoutGroup("Prefabs Projectiles")] public GameObject defaultMagicBullet;
+        [Required] [FoldoutGroup("Prefabs Projectiles")] public GameObject piercingArrow;
+        [Required] [FoldoutGroup("Prefabs Projectiles")] public GameObject defaultStoneBullet;
+        [Required] [FoldoutGroup("Prefabs Projectiles")] public GameObject piercingStoneBullet;
 
 
         [Required] [FoldoutGroup("Prefabs Misc")] public GameObject blockedPathPrefab;
