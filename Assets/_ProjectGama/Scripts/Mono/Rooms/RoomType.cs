@@ -8,6 +8,7 @@
         Storage,
         Workshop,
         Farm,
-        Portal
+        WarriorQuarters,
+        WorkerQuarters
     }
 }

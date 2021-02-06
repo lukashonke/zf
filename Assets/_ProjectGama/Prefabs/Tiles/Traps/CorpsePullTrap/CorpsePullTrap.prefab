@@ -457,6 +457,32 @@ MonoBehaviour:
     - Name: reloadBar
       Entry: 6
       Data: 
+    - Name: projectiles
+      Entry: 7
+      Data: 8|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.GameResource,
+        Assembly-CSharp],[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 9|System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Common.GameResource,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: projectileVelocity
       Entry: 7
       Data: System.Nullable`1[[System.Int32, mscorlib]], mscorlib
@@ -477,12 +503,12 @@ MonoBehaviour:
       Data: 
     - Name: storedZombies
       Entry: 7
-      Data: 8|System.Collections.Generic.Dictionary`2[[System.ValueTuple`2[[Assets._ProjectGama.Scripts.Common.ZombieClass,
+      Data: 10|System.Collections.Generic.Dictionary`2[[System.ValueTuple`2[[Assets._ProjectGama.Scripts.Common.ZombieClass,
         Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
         Assembly-CSharp]], mscorlib],[System.Int32, mscorlib]], mscorlib
     - Name: comparer
       Entry: 7
-      Data: 9|System.Collections.Generic.GenericEqualityComparer`1[[System.ValueTuple`2[[Assets._ProjectGama.Scripts.Common.ZombieClass,
+      Data: 11|System.Collections.Generic.GenericEqualityComparer`1[[System.ValueTuple`2[[Assets._ProjectGama.Scripts.Common.ZombieClass,
         Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
         Assembly-CSharp]], mscorlib]], mscorlib
     - Name: 
@@ -624,7 +650,6 @@ MonoBehaviour:
   operatedBy: {fileID: 0}
   reloadStartSound: 
   reloadEndSound: 
-  projectile: {fileID: 0}
   muzzle: {fileID: 0}
   shootingEffect: {fileID: 0}
   shotSound: 
@@ -634,7 +659,9 @@ MonoBehaviour:
   fireInterval: 1
   fireSpreadDegrees: 1
   maxAmmo: 1
-  ammo: 1
+  ammo: 0
+  loadedAmmo: 11
+  ammoConsumedOnShot: 1
   projectilesShot: 1
   projectileDamage: 30
   projectileCriticalRate: 300

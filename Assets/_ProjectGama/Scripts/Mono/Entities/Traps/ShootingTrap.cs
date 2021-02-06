@@ -32,7 +32,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     public abstract class ShootingTrap : ReloadingTrap, ICanFire
     {
         [FoldoutGroup("References")][Tooltip("Projectile fired by this trap.")]
-        public GameObject projectile;
+        public Dictionary<GameResource, GameObject> projectiles;
 
         public Transform muzzle;
 
@@ -57,6 +57,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public int maxAmmo = 1;
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Current number of projectiles loaded into this trap.")]
         public int ammo;
+
+        public GameResource loadedAmmo;
 
         [JsonProperty] [FoldoutGroup("Trap")] [Tooltip("How much ammo is consumed when shot.")]
         public int ammoConsumedOnShot = 1;
@@ -107,6 +109,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [FoldoutGroup("Trap")] [Tooltip("Chance to apply damage weakness")] public int applyDamageWeaknessChance = 0;
         [FoldoutGroup("Trap")] [Tooltip("In seconds")] public float applyDamageWeaknessDuration = 0;
 
+        protected List<GameResource> ammoTypes = new List<GameResource>();
+
         public ShootingTrap()
         {
             
@@ -139,15 +143,26 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             base.Reload(sendMsg);
 
-            var boughtRounds = NeedsToBuyAmmo() ? Gamesystem.Instance.Status.GetOrBuyAmmo(GetProjectileResource(), maxAmmo, out int price) : maxAmmo;
+            bool reloaded = false;
 
-            if (boughtRounds > 0)
+            foreach (GameResource type in GetProjectileResource())
             {
-                ammo = boughtRounds;
+                var ammoType = type.GetAmmo();
 
-                if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "Reloaded", 1f);
+                var boughtRounds = NeedsToBuyAmmo() && !ammoType.IsInfinite() ? Gamesystem.Instance.Status.GetAmmo(type, maxAmmo, maxAmmo, out int price) : maxAmmo;
+                if (boughtRounds > 0)
+                {
+                    ammo = boughtRounds;
+                    loadedAmmo = type;
+                    if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "Reloaded", 1f);
+
+                    reloaded = true;
+
+                    break;
+                }
             }
-            else
+
+            if (!reloaded)
             {
                 if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "No ammo!", 1f);
             }
@@ -178,7 +193,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        public abstract GameResource GetProjectileResource();
+        /// <summary>
+        /// 1st is the main priority ammo
+        /// </summary>
+        /// <returns></returns>
+        public List<GameResource> GetProjectileResource()
+        {
+            return ammoTypes;
+        }
 
         public override void Update()
         {
@@ -214,18 +236,43 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return ammo < ammoConsumedOnShot;
         }
 
+        private bool shotingNoAmmoNotification;
+
         public override bool HasResourcesToReload(bool createNotification)
         {
-            bool canReload = Gamesystem.Instance.Status.HasOrCanBuy(GetProjectileResource(), maxAmmo);
+            if (!NeedsToBuyAmmo()) return true;
+
+            bool canReload = false;
+            foreach (GameResource resource in GetProjectileResource())
+            {
+                var ammoType = resource.GetAmmo();
+
+                if (ammoType.IsInfinite())
+                {
+                    canReload = true;
+                }
+                else
+                {
+                    canReload = Gamesystem.Instance.Status.HasAmmo(resource, maxAmmo);
+                }
+
+                if (canReload)
+                {
+                    break;
+                }
+            }
 
             int id = ("trap_outof" + GetProjectileResource()).GetHashCode();
             if (!canReload)
             {
-                Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, id, $"Out of {GetProjectileResource().GetResourceUiName()}!", "One or more traps cannot operate.", 10f, GetProjectileResource().GetResourceIcon());
+                shotingNoAmmoNotification = true;
+                var resource = GetProjectileResource().Last();
+                Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, id, $"Out of {resource.GetResourceUiName()}!", "One or more traps cannot operate.", 10f, resource.GetResourceIcon());
             }
-            else
+            else if(shotingNoAmmoNotification)
             {
                 Gamesystem.Instance.NotificationSystem.RemoveNotification(id);
+                shotingNoAmmoNotification = false;
             }
 
             return canReload;
@@ -271,9 +318,42 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         }
 
+        public virtual void OnProjectileHit(Entity targetEntity, bool isCritical, GameResource projectileProjectileType)
+        {
+            if (targetEntity is Character character)
+            {
+                var ammo = projectileProjectileType.GetAmmo();
+                
+                if (Utils.ChanceCheck(stunChance))
+                {
+                    var duration = this.stunDuration;
+
+                    ammo?.GetDuration(DebuffType.Stun, duration);
+
+                    character.ReceiveStun(duration);
+
+                    if (Utils.ChanceCheck(applyDamageWeaknessChance))
+                    {
+                        character.AddDamageModifier(new DamageResistance(Time.time + applyDamageWeaknessDuration, -applyDamageWeaknessStrength));
+                    }
+                }
+
+                if (Utils.ChanceCheck(projectileApplyBleedChance))
+                {
+                    var duration = projectileBleedDuration;
+
+                    ammo?.GetDuration(DebuffType.Bleed, duration);
+
+                    character.SetBleeding(true, Time.time + duration, projectileApplyBleedDamagePerTick, projectileBleedIntervalSec);
+                }
+            }
+        }
+
         private void FireOneProjectile(Vector3 target, Vector3 heading)
         {
-            var projectileInstance = PoolManager.Pools[Pools.Projectiles].Spawn(this.projectile, this.GetPosition(), this.transform.rotation, null).gameObject;
+            var projectilePrefab = this.projectiles[loadedAmmo];
+
+            var projectileInstance = PoolManager.Pools[Pools.Projectiles].Spawn(projectilePrefab, this.GetPosition(), this.transform.rotation, null).gameObject;
 
             var rb = projectileInstance.GetComponent<Rigidbody2D>();
             var arrowCollider = projectileInstance.GetComponent<Collider2D>();
@@ -291,32 +371,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             ApplyProjectileProperties(projectile);
 
-            if (Utils.ChanceCheck(projectileApplyBleedChance))
+            projectile.onHitAction = (targetEntity, isCritical) =>
             {
-                projectile.onHitAction = (targetEntity, isCritical) =>
-                {
-                    if (targetEntity is Character character)
-                    {
-                        character.SetBleeding(true, Time.time + projectileBleedDuration, projectileApplyBleedDamagePerTick, projectileBleedIntervalSec);
-                    }
-                };
-            }
-
-            if (Utils.ChanceCheck(stunChance))
-            {
-                projectile.onHitAction = (targetEntity, isCritical) =>
-                {
-                    if (targetEntity is Character character)
-                    {
-                        character.ReceiveStun(this.stunDuration);
-
-                        if (Utils.ChanceCheck(applyDamageWeaknessChance))
-                        {
-                            character.AddDamageModifier(new DamageResistance(Time.time + applyDamageWeaknessDuration, -applyDamageWeaknessStrength));
-                        }
-                    }
-                };
-            }
+                OnProjectileHit(targetEntity, isCritical, projectile.projectileType);
+            };
 
             if (projectileForceApply.HasValue)
             {

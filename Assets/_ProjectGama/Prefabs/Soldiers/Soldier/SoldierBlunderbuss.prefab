@@ -268,7 +268,9 @@ MonoBehaviour:
   serializationData:
     SerializedFormat: 2
     SerializedBytes: 
-    ReferencedUnityObjects: []
+    ReferencedUnityObjects:
+    - {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
+    - {fileID: 100000, guid: f2b9fcf133b386e47847280cc0e6f672, type: 3}
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -439,6 +441,56 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: projectiles
+      Entry: 7
+      Data: 8|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.GameResource,
+        Assembly-CSharp],[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 9|System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Common.GameResource,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 12
+    - Name: $v
+      Entry: 10
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 4
+    - Name: $v
+      Entry: 10
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: aimBar
       Entry: 6
       Data: 
@@ -587,7 +639,6 @@ MonoBehaviour:
   movementPathVisualiser: {fileID: 0}
   muzzle: {fileID: 4768105878287737047}
   shootEffect: {fileID: 5953502734406154573}
-  projectile: {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
   weapon: {fileID: 0}
   shotSound: PistolShot
   reloadSound: PistolReloadStart
@@ -609,7 +660,8 @@ MonoBehaviour:
   reloadDuration: 6
   magazineCapacity: 1
   magazineAmmo: 1
-  ammoType: 4
+  ammoTypes: 040000000c000000
+  loadedAmmo: 12
   usesAmmo: 1
   isReloading: 0
   shootDamage: 90

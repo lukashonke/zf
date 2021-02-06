@@ -171,7 +171,8 @@ MonoBehaviour:
   serializationData:
     SerializedFormat: 2
     SerializedBytes: 
-    ReferencedUnityObjects: []
+    ReferencedUnityObjects:
+    - {fileID: 1979048356021752, guid: 80f929001823afc45b8e837c6cef2de7, type: 3}
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -359,6 +360,44 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: projectiles
+      Entry: 7
+      Data: 10|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.GameResource,
+        Assembly-CSharp],[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 11|System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Common.GameResource,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 13
+    - Name: $v
+      Entry: 10
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: aimBar
       Entry: 6
       Data: 
@@ -507,7 +546,6 @@ MonoBehaviour:
   movementPathVisualiser: {fileID: 0}
   muzzle: {fileID: 3712731638593126599}
   shootEffect: {fileID: 3712731638608501159}
-  projectile: {fileID: 1979048356021752, guid: 80f929001823afc45b8e837c6cef2de7, type: 3}
   weapon: {fileID: 0}
   shotSound: '[None]'
   reloadSound: '[None]'
@@ -529,7 +567,8 @@ MonoBehaviour:
   reloadDuration: 0.1
   magazineCapacity: 5
   magazineAmmo: 5
-  ammoType: 4
+  ammoTypes: 0d000000
+  loadedAmmo: 13
   usesAmmo: 0
   isReloading: 0
   shootDamage: 50

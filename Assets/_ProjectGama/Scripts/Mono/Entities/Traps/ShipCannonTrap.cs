@@ -32,7 +32,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public ShipCannonTrap()
         {
-            
+            ammoTypes.Add(GameResource.PiercingStoneBullet);
+            ammoTypes.Add(GameResource.DefaultStoneBullet);
         }
 
         public override void Awake()
@@ -45,7 +46,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 if (ef.name == "MuzzleFlash") this.kaboomShotEffect = ef;
                 if (ef.name == "FireEffect") this.reloadedFireEffect = ef;
             }
-
         }
        
         public override void Update()
@@ -78,11 +78,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override List<Upgrade> GetAvailableUpgrades()
         {
             return availableUpgrades;
-        }
-
-        public override GameResource GetProjectileResource()
-        {
-            return GameResource.StoneBullet;
         }
 
         public override string GetEntityUiTitle()

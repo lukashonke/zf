@@ -214,12 +214,27 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        label = "Portal",
+                        label = "Worker Quarters",
                         action = BuildAction.Buy,
                         tool = BuildTool.Rect,
                         entity = new RoomDefineEntity()
                         {
-                            roomType = RoomType.Portal,
+                            roomType = RoomType.WorkerQuarters,
+                            placeholder = Gamesystem.References.roomPlaceholder,
+                            deletePlaceholder = Gamesystem.References.roomDeletePlaceholder,
+                            encloseWith = woodenWall
+                        },
+                        description = "Defined space where workers will be summoned.",
+                        additionalDescription = new List<string>() { "must be enclosed by walls" },
+                    },
+                    new BuildMenuItem
+                    {
+                        label = "Warrior Quarters",
+                        action = BuildAction.Buy,
+                        tool = BuildTool.Rect,
+                        entity = new RoomDefineEntity()
+                        {
+                            roomType = RoomType.WarriorQuarters,
                             placeholder = Gamesystem.References.roomPlaceholder,
                             deletePlaceholder = Gamesystem.References.roomDeletePlaceholder,
                             encloseWith = woodenWall
@@ -412,19 +427,35 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.SoldierSpawner,
-                        label = "Soldier Portal",
+                        id = PrefabIds.WorkerPortal,
+                        label = "Worker Portal",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.workerPortal,
+                            snapToTileCenter = true
+                        },
+                        requiredRooms = new List<RoomType> {RoomType.WorkerQuarters },
+                        buildOnGround = true,
+                        description = "Required to spawn workers.",
+                        additionalDescription = new List<string>() { "must be built in Worker Portal room" },
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.WarriorPortal,
+                        label = "Warrior Portal",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200), new ItemCost(GameResource.Wood, 50)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.References.soldierSpawner,
+                            prefab = Gamesystem.References.warriorPortal,
                             snapToTileCenter = true
                         },
-                        requiredRooms = new List<RoomType> {RoomType.Portal },
+                        requiredRooms = new List<RoomType> {RoomType.WarriorQuarters },
                         buildOnGround = true,
                         description = "Required to spawn soldiers.",
-                        additionalDescription = new List<string>() { "must be built in Barracks room" },
+                        additionalDescription = new List<string>() { "must be built in Warrior Portal room" },
                     },
                     new BuildMenuItem
                     {
@@ -779,6 +810,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         description = new DecoyTrap().GetUiBriefDescription(),
+                        freeUnits = 1,
                     },
                     new BuildMenuItem
                     {
@@ -809,7 +841,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         //requiredRooms = new List<RoomType> {RoomType.Barracks },
-                        spawnAtSoldierSpawner = true,
+                        spawnAtWarriorPortal = true,
                         consumesPopulationLimit = false,
                         limitUnits = 1,
                         builtWithoutPosition = true,
@@ -831,7 +863,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         //requiredRooms = new List<RoomType> {RoomType.Barracks },
-                        spawnAtSoldierSpawner = true,
+                        spawnAtWarriorPortal = true,
                         consumesPopulationLimit = true,
                         builtWithoutPosition = true,
                         buildDuration = 10f,
@@ -852,7 +884,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         //requiredRooms = new List<RoomType> {RoomType.Barracks },
-                        spawnAtSoldierSpawner = true,
+                        spawnAtWarriorPortal = true,
                         consumesPopulationLimit = true,
                         builtWithoutPosition = true,
                         buildDuration = 10f,
@@ -873,7 +905,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         //requiredRooms = new List<RoomType> {RoomType.Barracks },
-                        spawnAtSoldierSpawner = true,
+                        spawnAtWarriorPortal = true,
                         consumesPopulationLimit = true,
                         builtWithoutPosition = true,
                         buildDuration = 10f,
@@ -894,7 +926,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         //requiredRooms = new List<RoomType> {RoomType.Barracks },
-                        spawnAtSoldierSpawner = true,
+                        spawnAtWarriorPortal = true,
                         consumesPopulationLimit = true,
                         builtWithoutPosition = true,
                         buildDuration = 10f,
@@ -915,7 +947,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         //requiredRooms = new List<RoomType> {RoomType.Barracks },
-                        spawnAtSoldierSpawner = true,
+                        spawnAtWarriorPortal = true,
                         consumesPopulationLimit = true,
                         builtWithoutPosition = true,
                         buildDuration = 10f,
@@ -935,7 +967,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         //requiredRooms = new List<RoomType> {RoomType.Barracks },
-                        spawnAtSoldierSpawner = true,
+                        spawnAtWorkerPortal = true,
                         consumesPopulationLimit = true,
                         builtWithoutPosition = true,
                         buildDuration = 10f,
