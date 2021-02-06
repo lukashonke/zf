@@ -94,16 +94,18 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
 
         private bool CanChangeStatus(Player player, BaseAi characterAi)
         {
-            if (player.mentalStatus == SoldierMentalStatus.FastRetreat || player.mentalStatus == SoldierMentalStatus.Retreat || player.mentalStatus == SoldierMentalStatus.None)
+            //if (player.mentalStatus == SoldierMentalStatus.FastRetreat || player.mentalStatus == SoldierMentalStatus.Retreat || player.mentalStatus == SoldierMentalStatus.None)
+            if (player.mentalStatus == SoldierMentalStatus.None)
             {
                 return true;
             }
 
-            if (nextRetreatStatusChange < Time.time)
+            if (nextRetreatStatusChange > Time.time)
             {
-                return true;
+                return false;
             }
-            return false;
+
+            return true;
         }
 
         private void SetMentalStatus(Player player, SoldierMentalStatus st)
@@ -127,7 +129,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
             }
             else if (st == SoldierMentalStatus.Retreat)
             {
-                nextRetreatStatusChange = 0; // retreat doesnt last long
+                if (player.retreatDuration > 0)
+                {
+                    nextRetreatStatusChange = Time.time + player.retreatDuration;
+                }
+                else
+                {
+                    nextRetreatStatusChange = 0; // retreat doesnt last long
+                }
             }
             else if (st == SoldierMentalStatus.None)
             {
@@ -176,7 +185,6 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
 
                     bool isTooClose = player.fastRetreatDistance > 0 && dist < player.fastRetreatDistance;
 
-
                     if (isTooClose) // too close - panic run away
                     {
                         if (player.mentalStatus != SoldierMentalStatus.Panic && CalcDoPanic(player, character.Ai))
@@ -199,70 +207,74 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
                         }
                     }
                 }
-
-                if (player.mentalStatus == SoldierMentalStatus.Panic || player.mentalStatus == SoldierMentalStatus.FastRetreat || player.mentalStatus == SoldierMentalStatus.Retreat)
+            }
+            else
+            {
+                if (CanChangeStatus(player, character.Ai))
                 {
-                    if (nextPathRecalc < Time.time)
+                    SetMentalStatus(player, SoldierMentalStatus.None);
+                }
+            }
+
+
+            if (player.mentalStatus == SoldierMentalStatus.Panic || player.mentalStatus == SoldierMentalStatus.FastRetreat || player.mentalStatus == SoldierMentalStatus.Retreat)
+            {
+                if (nextPathRecalc < Time.time)
+                {
+                    var start = character.GetPosition();
+
+                    bool fleeing = false;
+
+                    if (player.fleeTowardsSafeZone)
                     {
+                        var safeZone = Gamesystem.Instance.GameobjectHolder.rooms
+                            .FirstOrDefault(r => r is StorageRoom);
+
+                        if (safeZone != null)
+                        {
+                            var center = RoomUtils.GetRoomCenter(safeZone);
+                            character.SetMoveTarget(() => center);
+                            nextPathRecalc = Time.time + pathRecalcInterval;
+                        }
+
+                        fleeing = true;
+                    }
+
+                    if(!fleeing)
+                    {
+                        var targets = character.AggressionPoints.Select(s => s.Key).Where(s => s != null);
+                        var vectors = targets.Select(t => start - t.GetPosition()).Select(v => v * (1 / v.sqrMagnitude)).ToList();
+
+                        Vector3 finalVector = vectors[0];
+
+                        foreach (Vector3 vector in vectors.Skip(1))
+                        {
+                            finalVector += vector;
+                        }
+
+                        //TODO zlepsit ... vojak se hejbe divne a obcas kdyz nema kam, tak na ne nabehne stejne. Pridat nejakou penalty na pathfinding?
+
                         int strength = 1000;
                         if(player.mentalStatus == SoldierMentalStatus.Panic) strength = 6000;
                         if(player.mentalStatus == SoldierMentalStatus.FastRetreat) strength = 6000;
                         if(player.mentalStatus == SoldierMentalStatus.Retreat) strength = 3500;
 
-                        var start = character.GetPosition();
-
-                        bool fleeing = false;
-
-                        if (player.fleeTowardsSafeZone)
+                        Func<Path> pathFunc = () =>
                         {
-                            var safeZone = Gamesystem.Instance.GameobjectHolder.rooms
-                                .FirstOrDefault(r => r is StorageRoom);
+                            FleePath path = FleePath.Construct(character.GetPosition(), finalVector, strength);
+                            path.aimStrength = 1;
+                            path.spread = 1000;
 
-                            if (safeZone != null)
-                            {
-                                var center = RoomUtils.GetRoomCenter(safeZone);
-                                character.SetMoveTarget(() => center);
-                                nextPathRecalc = Time.time + pathRecalcInterval;
-                            }
+                            path.aim = (finalVector.normalized * 100);
+                            path.traversalProvider = Gamesystem.Instance.playerTraversalProvider;
 
-                            fleeing = true;
-                        }
+                            nextPathRecalc = Time.time + pathRecalcInterval;
+                            return path;
+                        };
 
-                        if(!fleeing)
-                        {
-                            var targets = character.AggressionPoints.Select(s => s.Key).Where(s => s != null);
-                            var vectors = targets.Select(t => start - t.GetPosition()).Select(v => v * (1 / v.sqrMagnitude)).ToList();
-
-                            Vector3 finalVector = vectors[0];
-
-                            foreach (Vector3 vector in vectors.Skip(1))
-                            {
-                                finalVector += vector;
-                            }
-
-                            //TODO zlepsit ... vojak se hejbe divne a obcas kdyz nema kam, tak na ne nabehne stejne. Pridat nejakou penalty na pathfinding?
-
-                            Func<Path> pathFunc = () =>
-                            {
-                                FleePath path = FleePath.Construct(character.GetPosition(), finalVector, strength);
-                                path.aimStrength = 1;
-                                path.spread = 1000;
-
-                                path.aim = (finalVector.normalized * 100);
-                                path.traversalProvider = Gamesystem.Instance.playerTraversalProvider;
-
-                                nextPathRecalc = Time.time + pathRecalcInterval;
-                                return path;
-                            };
-
-                            character.SetPath(pathFunc);
-                        }
+                        character.SetPath(pathFunc);
                     }
                 }
-            }
-            else
-            {
-                SetMentalStatus(player, SoldierMentalStatus.None);
             }
         }
     }
