@@ -968,9 +968,10 @@ MonoBehaviour:
   panicChancePerSingleZombie: 5
   fastRetreatChance: 100
   retreatDistance: 3
-  fastRetreatDistance: 1.5
+  fastRetreatDistance: 7
   panicDuration: 10
-  fastRetreatDuration: 3
+  fastRetreatDuration: 6
+  retreatDuration: 6
   interractionDistance: 0.5
   isAllowingRetreat: 1
   meleeAttackInterval: 5

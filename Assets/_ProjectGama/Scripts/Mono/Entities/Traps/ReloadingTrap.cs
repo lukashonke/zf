@@ -20,6 +20,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [SoundGroup] [FoldoutGroup("Sounds")] [Tooltip("TODO")]
         public string reloadEndSound;
 
+        //public abstract bool CanReload();
+
         public override void Update()
         {
             base.Update();

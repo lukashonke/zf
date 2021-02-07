@@ -47,6 +47,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("AI")][Tooltip("how long does a fast retreat (run away) take")] 
         public float fastRetreatDuration = 3f;
 
+        [JsonProperty][FoldoutGroup("AI")][Tooltip("how long does a retreat take")] 
+        public float retreatDuration = 0f;
+
         [JsonProperty][FoldoutGroup("AI")][Tooltip("Max distance in which this worker can still closely interract with something.")] 
         public float interractionDistance = 0.5f;
 

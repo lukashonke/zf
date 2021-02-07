@@ -212,7 +212,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 {
                     if (CanFire(Vector3.zero))
                     {
-                        Fire(Vector3.zero);
+                        Fire(attackTarget.GetPosition());
                     }
                 }
             }
@@ -221,9 +221,43 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 SetRotationTarget(null);
                 if (CanFire(Vector3.zero))
                 {
-                    Fire(Vector3.zero);
+                    Fire(GetFirstTargetToHit());
                 }
             }
+        }
+
+        public Vector3 GetFirstTargetToHit()
+        {
+            if (triggeredBy.Count > 0)
+            {
+                var trapPos = GetPosition();
+                float minDistance = float.MaxValue;
+                Entity closestTriggeredBy = null;
+
+                for (int i = 0; i < triggeredBy.Count; i++)
+                {
+                    var triggerer = triggeredBy[i];
+
+                    var entity = triggerer.gameObject.GetEntity();
+
+                    if (entity is Character character && !IsFriendly(character))
+                    {
+                        var dist2 = Utils.Dist2(trapPos, triggerer.gameObject.transform.position);
+                        if (dist2 < minDistance)
+                        {
+                            minDistance = dist2;
+                            closestTriggeredBy = entity;
+                        }
+                    }
+                }
+
+                if (closestTriggeredBy != null)
+                {
+                    return closestTriggeredBy.GetPosition();
+                }
+            }
+
+            return Vector3.zero;
         }
 
         public virtual bool CanAutoAim()
@@ -288,13 +322,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         /// </summary>
         public virtual void Fire(Vector3 target)
         {
+            Debug.DrawLine(GetPosition(), target, Color.blue, 2f);
+
             var angle = -((fireSpreadDegrees * projectilesShot) / 2f - (fireSpreadDegrees / 2f));
 
             for (int i = 0; i < projectilesShot; i++)
             {
                 if (ammo >= ammoConsumedOnShot)
                 {
-                    FireOneProjectile(target, GetForwardVector(angle));
+                    FireOneProjectile(target, angle);
                     ammo -= ammoConsumedOnShot;
                 }
 
@@ -349,15 +385,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        private void FireOneProjectile(Vector3 target, Vector3 heading)
+        private void FireOneProjectile(Vector3 target, float angle)
         {
             var projectilePrefab = this.projectiles[loadedAmmo];
 
-            var projectileInstance = PoolManager.Pools[Pools.Projectiles].Spawn(projectilePrefab, this.GetPosition(), this.transform.rotation, null).gameObject;
+            var pos = this.GetPosition();
+
+            var projectileInstance = PoolManager.Pools[Pools.Projectiles].Spawn(projectilePrefab, pos, this.transform.rotation, null).gameObject;
 
             var rb = projectileInstance.GetComponent<Rigidbody2D>();
             var arrowCollider = projectileInstance.GetComponent<Collider2D>();
             var projectile = projectileInstance.GetComponent<Projectile>();
+
 
             projectile.team = this.team;
             projectile.owner = this;
@@ -398,7 +437,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 }
             }
 
-            rb.velocity = heading * (projectileVelocity ?? projectile.speed);
+            Vector3 direction;
+            var projectileRotation = Quaternion.Euler(new Vector3(0, 0, angle));
+
+            if (target == Vector3.zero)
+            {
+                direction = GetForwardVector(angle);
+            }
+            else
+            {
+                Quaternion newRotation = Quaternion.LookRotation(pos - target, Vector3.forward);
+                newRotation.x = 0;
+                newRotation.y = 0;
+
+                rb.transform.rotation = newRotation;
+
+                direction = (projectileRotation * (target - pos).normalized);
+            }
+
+            rb.transform.rotation *= projectileRotation;
+
+            rb.velocity = direction * (projectileVelocity ?? projectile.speed);
         }
 
         private bool IsNextToTrap(Wall wall)
@@ -419,7 +478,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     return false;
                 }
             }
-
 
             return isAlive && ammo >= ammoConsumedOnShot && Time.time > nextFireTime;
         }

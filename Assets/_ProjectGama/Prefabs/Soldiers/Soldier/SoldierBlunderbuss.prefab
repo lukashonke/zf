@@ -660,7 +660,7 @@ MonoBehaviour:
   reloadDuration: 6
   magazineCapacity: 1
   magazineAmmo: 1
-  ammoTypes: 
+  ammoTypes: 040000000c000000
   loadedAmmo: 12
   usesAmmo: 1
   isReloading: 0

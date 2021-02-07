@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -7608383374927272053}
   - component: {fileID: 1822647986282651305}
   m_Layer: 23
-  m_Name: CannonBall
+  m_Name: PiercingCannonBall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -55,16 +55,7 @@ TrailRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c69d6e533692f2b4080cafa28f99f1b3, type: 2}
-  - {fileID: 2100000, guid: c69d6e533692f2b4080cafa28f99f1b3, type: 2}
-  - {fileID: 2100000, guid: c69d6e533692f2b4080cafa28f99f1b3, type: 2}
-  - {fileID: 2100000, guid: c69d6e533692f2b4080cafa28f99f1b3, type: 2}
-  - {fileID: 2100000, guid: c69d6e533692f2b4080cafa28f99f1b3, type: 2}
-  - {fileID: 2100000, guid: c69d6e533692f2b4080cafa28f99f1b3, type: 2}
-  - {fileID: 2100000, guid: c69d6e533692f2b4080cafa28f99f1b3, type: 2}
-  - {fileID: 2100000, guid: c69d6e533692f2b4080cafa28f99f1b3, type: 2}
-  - {fileID: 2100000, guid: c69d6e533692f2b4080cafa28f99f1b3, type: 2}
-  - {fileID: 2100000, guid: c69d6e533692f2b4080cafa28f99f1b3, type: 2}
+  - {fileID: 2100000, guid: 6a65471461894df4cad0f37757cba41b, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -94,16 +85,16 @@ TrailRenderer:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0
+        value: 0.19165954
         inSlope: 0
         outSlope: 0
         tangentMode: 0
         weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0.33333334
+        inWeight: 0
+        outWeight: 0
       - serializedVersion: 3
-        time: 1
-        value: 0.10212764
+        time: 0.9961613
+        value: 0.29582322
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -115,7 +106,7 @@ TrailRenderer:
       m_RotationOrder: 0
     colorGradient:
       serializedVersion: 2
-      key0: {r: 1, g: 1, b: 1, a: 0.48235294}
+      key0: {r: 1, g: 1, b: 1, a: 0.20784314}
       key1: {r: 1, g: 1, b: 1, a: 0}
       key2: {r: 1, g: 1, b: 1, a: 0}
       key3: {r: 1, g: 1, b: 1, a: 0}
@@ -313,7 +304,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 657879353344d2749b748a19038bc121, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -336,7 +327,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_Sprite: {fileID: -6904215040071366006, guid: 8cdd847ab4f914d4cb3d23e9eb98958d,
     type: 3}
-  m_Color: {r: 0.5471698, g: 0.5471698, b: 0.5471698, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 1
   m_DrawMode: 0

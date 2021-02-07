@@ -23,5 +23,7 @@
         DefaultArrow,
         DefaultStoneBullet,
         DefaultMagicBullet,
+
+        InfiniteAmmo, //generic infinite ammo for some traps - like CorpsePullTrap which has no physical ammo
     }
 }

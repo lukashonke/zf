@@ -1,37 +1,37 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using System.Text;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Sirenix.OdinInspector;
+using Sirenix.Utilities;
 using UnityEngine;
 
 public class BearTrap : ReloadingTrap
 {
     [SerializeField][FoldoutGroup("Trap")]
-    public float TrapDuraion = 10f;
+    public float TrapDuration = 10f;
 
     [SerializeField][FoldoutGroup("Images")]
-    public Sprite reloadedSprite;
+    public Sprite ReloadedSprite;
 
     [SerializeField][FoldoutGroup("Images")]
-    public Sprite shootedSprite;
+    public Sprite ShootedSprite;
 
-    private bool isRealoaded = true;
+    private bool isReloaded = true;
 
-    // Start is called before the first frame update
-    void Start()
+    public override void Start()
     {
-        
+        base.Start();
     }
 
-    // Update is called once per frame
-    void Update()
+    public override bool CanReload()
     {
-
+        return !this.isReloaded;
     }
-    
+
     public override void StartReloading(float reloadDuration)
     {
         base.StartReloading(reloadDuration);
@@ -40,8 +40,8 @@ public class BearTrap : ReloadingTrap
     public override void Reload(bool sendMsg)
     {
         base.Reload(sendMsg);
-        this.isRealoaded = true;
-        this.renderer.sprite = this.reloadedSprite;
+        this.isReloaded = true;
+        this.renderer.sprite = this.ReloadedSprite;
     }
 
     public override void OnTriggerEnter2D(Collider2D collider)
@@ -49,16 +49,31 @@ public class BearTrap : ReloadingTrap
         base.OnTriggerEnter2D(collider);
         var entity = collider.gameObject.GetCharacter();
 
-        if (this.isRealoaded)
+        if (this.isReloaded)
         {
             if (!this.IsTriggered && entity is Zombie)
             {
-                this.renderer.sprite = this.shootedSprite;
-                entity.SetRooted(true, this, Time.time + this.TrapDuraion);
-                entity.SetBleeding(true, this.TrapDuraion, bleedDamage, bleedInterval);
+                this.renderer.sprite = this.ShootedSprite;
+                entity.SetRooted(true, this, Time.time + this.TrapDuration);
+                entity.SetBleeding(true, this.TrapDuration, bleedDamage, bleedInterval);
                 entity.Message("Uggggrrrr....bear trap :(");
-                this.isRealoaded = false;
+                this.isReloaded = false;
             }
         }
+    }
+
+    public override string GetUiBriefDescription()
+    {
+        // TODO Brief description for Bear Trap
+        return "TODO";
+    }
+
+    public override string GetUiStatsDescription()
+    {
+        StringBuilder sb = new StringBuilder();
+        sb.AppendLine($"HP: {hp} / {maxHp}");
+        sb.AppendLine($"Reloaded: {(isReloaded ? "yes" : "no")}");
+
+        return sb.ToString();
     }
 }
