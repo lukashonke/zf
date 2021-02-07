@@ -378,7 +378,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
             if (CanUpdate(worker) && !CanTerminate(worker))
             {
-                if (Utils.Dist1(worker.GetPosition(), trap.GetBoundsPosition(worker.GetPosition())) < worker.workDistance)
+                var trapReloadPosition = trap.GetWorkerAccessPointWorldPos() ?? trap.GetBoundsPosition(worker.GetPosition());
+
+                if (Utils.Dist1(worker.GetPosition(), trapReloadPosition) < worker.workDistance)
                 {
                     trap.StopReloading();
                     trap.Reload(true);

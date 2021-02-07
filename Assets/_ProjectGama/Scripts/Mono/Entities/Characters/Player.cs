@@ -57,7 +57,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public float meleeAttackInterval = 5f;
 
         [JsonProperty][FoldoutGroup("Main")][Tooltip("Daily cost of this soldier, in money.")] 
-        public int dailyWage = 100;
+        public int dailyWage = 0;
 
         [JsonProperty] [FoldoutGroup("Main")] [Tooltip("Daily ammount of food eaten.")]
         public int foodConsumed = 1;
@@ -465,6 +465,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// </summary>
         public virtual bool PayDailyWage(bool updateDaysNotPaid)
         {
+            if (dailyWage <= 0) return true;
             if (!Gamestatus.Instance.Pay(dailyWage, false))
             {
                 if (updateDaysNotPaid)

@@ -727,7 +727,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.PushTrap,
                         label = "Push trap",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 30)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
                         {
@@ -854,7 +854,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         id = PrefabIds.Spearman,
                         label = "Spearman",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200)},
-                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierSpearmanPrefab.GetPlayer().dailyWage)},
+                        //priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierSpearmanPrefab.GetPlayer().dailyWage)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -875,7 +875,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         id = PrefabIds.Bowman,
                         label = "Bowman",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200)},
-                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierBowPrefab.GetPlayer().dailyWage)},
+                        //priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierBowPrefab.GetPlayer().dailyWage)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -896,7 +896,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         id = PrefabIds.Knight,
                         label = "Knight",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500)},
-                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierKnightPrefab.GetPlayer().dailyWage)},
+                        //priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierKnightPrefab.GetPlayer().dailyWage)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -917,7 +917,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         id = PrefabIds.Blunderbussman,
                         label = "Blunderbussman",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500)},
-                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierBlunderbussPrefab.GetPlayer().dailyWage)},
+                        //priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierBlunderbussPrefab.GetPlayer().dailyWage)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -959,7 +959,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         id = PrefabIds.Worker,
                         label = "Worker",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
-                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.workerPrefab.GetPlayer().dailyWage)},
+                        //priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.workerPrefab.GetPlayer().dailyWage)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
