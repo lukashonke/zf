@@ -23,6 +23,11 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
             soldier.panicChancePerSingleZombie = 5; // store previous val
         }
 
+        public override UpgradeBranch GetUpgradeBranch()
+        {
+            throw new System.NotImplementedException();
+        }
+
         public override Upgrade Clone()
         {
             return new MindTrainingUpgrade();

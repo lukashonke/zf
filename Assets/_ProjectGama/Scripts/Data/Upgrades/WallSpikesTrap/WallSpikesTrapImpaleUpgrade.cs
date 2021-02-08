@@ -32,6 +32,11 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.WallSpikesTrap
             //trap.damage += 15;
         }
 
+        public override UpgradeBranch GetUpgradeBranch()
+        {
+            throw new System.NotImplementedException();
+        }
+
         public override ItemCost[] GetResourceCost()
         {
             return new ItemCost[0];

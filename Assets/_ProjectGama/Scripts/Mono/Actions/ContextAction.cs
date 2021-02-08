@@ -2,7 +2,7 @@
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using UnityEngine;
 
-namespace Assets._ProjectGama.Scripts.Mono.Building
+namespace Assets._ProjectGama.Scripts.Mono.Actions
 {
     /// <summary>
     /// returns action that can be done on an Entity.
@@ -29,5 +29,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         /// UI icon of this context action
         /// </summary>
         public Sprite Icon;
+    }
+
+
+    public enum ContextActionPlacement
+    {
+        Secondary
     }
 }

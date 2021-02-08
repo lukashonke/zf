@@ -38,6 +38,11 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
             trap.applyDamageWeaknessStrength = 0.25f;
         }
 
+        public override UpgradeBranch GetUpgradeBranch()
+        {
+            throw new NotImplementedException();
+        }
+
         public override ItemCost[] GetResourceCost()
         {
             return new ItemCost[0];

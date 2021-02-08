@@ -121,6 +121,24 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: markedCarriedById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: drawnById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: rotationTarget
       Entry: 7
       Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
@@ -144,6 +162,9 @@ MonoBehaviour:
       Entry: 6
       Data: 
     - Name: animator
+      Entry: 6
+      Data: 
+    - Name: meleeAttackBar
       Entry: 6
       Data: 
     - Name: AggressionPoints
@@ -195,6 +216,15 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: randomWanderTarget
+      Entry: 7
+      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: movementSpeedMultipliers
       Entry: 7
       Data: 4|System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Single,
@@ -234,6 +264,26 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: damageModifiers
+      Entry: 7
+      Data: 7|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Common.DamageModifiers.DamageModifier,
+        Assembly-CSharp]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 8|System.Collections.Generic.ObjectEqualityComparer`1[[System.Type, mscorlib]],
+        mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: stressBar
       Entry: 6
       Data: 
@@ -242,7 +292,7 @@ MonoBehaviour:
       Data: 
     - Name: activities
       Entry: 7
-      Data: 7|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Ai.Activities.Activity,
+      Data: 9|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Ai.Activities.Activity,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
@@ -252,6 +302,9 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 8
+      Data: 
+    - Name: projectiles
+      Entry: 6
       Data: 
     - Name: aimBar
       Entry: 6
@@ -272,24 +325,32 @@ MonoBehaviour:
   onGunHitSound: BulletFleshHit
   onArrowHitWhenDeadSound: ArrowFleshHitDead
   onGunHitWhenDeadSound: BulletFleshHitDead
+  onChickenHitSound: 
   prefabId: 6
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
   team: 0
+  activityPoints: 0
   physicalSize: 1
   hp: 30
   maxHp: 30
+  armor: 0
+  maxArmor: 0
   isAlive: 0
   attackers: []
   attackersCount: 0
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
+  builtByWorker: 0
+  buildDuration: 4
+  SpriteRenderer: {fileID: 0}
   receiveDamageEffect: {fileID: 0}
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 0}
   renderer: {fileID: 0}
+  shadowRenderer: {fileID: 0}
   bloodPrefabs: []
   onSpotEnemySound: 
   onVelocityDamageSound: 
@@ -303,16 +364,22 @@ MonoBehaviour:
   footstepsGrass: GrassFootstep
   footstepsMud: MudFootsteps
   level: 1
+  positionInt: {x: 0, y: 0, z: 0}
+  onDieIntervalTillDisappears: 60
   attackTarget: {fileID: 0}
   attackTargetId: 0
   attackTargetDistance: 0
   lastHeardSoundIntensity: 0
+  canSeeThroughDoor: 0
   hearSoundMinIntensity: 50
   followingNoise: 0
   wandering: 0
   isRandomRageMoving: 0
   enemiesSeenCount: 0
   aiMovementBlockedUntil: 0
+  stunnedUntil: 0
+  isStunned: 0
+  sedatedUntil: 0
   moveSpeed: 1
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
@@ -327,11 +394,16 @@ MonoBehaviour:
   meleeDamage: 10
   meleeDamageRandomAdd: 1
   meleeAttackDuration: 0.5
+  meleeAttackFixedRotationDuration: 1
+  meleeAttackHitDuration: 0.4
   attackingDisabled: 0
+  attackSpeedBoost: 1
+  meleeReflectDamageMul: 0
+  projectileDamageResistance: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
   projectileCollideWithDeadBodyAlterMul: 0.8
-  blockedPathLinkedWithEntityId: 0
+  linkedPathBlockId: 0
   stopAutoRotation: 0
   isRooted: 0
   rootedBy: {fileID: 0}
@@ -339,9 +411,13 @@ MonoBehaviour:
   isBleeding: 0
   bleedDamage: 1
   bleedInterval: 2
-  attachedToTrap: {fileID: 0}
+  bleedUntil: 0
+  physicalDamageResistance: 0
+  physicalDamageResistanceNegation: 0
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1
+  enableAnimator: 1
+  meleeAttackSchedulesEnd: 0
   onSelectedSound: 
   onOrderSound: GenericOrder
   mentalStatus: 0
@@ -352,15 +428,32 @@ MonoBehaviour:
   panicDuration: 10
   fastRetreatDuration: 3
   interractionDistance: 0.5
+  isAllowingRetreat: 1
   meleeAttackInterval: 5
-  dailyWage: 2000
+  dailyWage: 0
+  foodConsumed: 1
   activityUpdateInterval: 0.5
   isPausingActivities: 0
   nextMeleeAttackTime: 0
   meleeBarShown: 0
+  delayToResurrectZombie: 5
+  fleeTowardsSafeZone: 0
+  usesBed: 0
+  assignedBed: {fileID: 0}
+  assignedBedId: 0
+  isUnhappy: 0
+  regenerateHpAmount: 1
+  regenerateHpInterval: 1
+  happinessMovementMul: 1
+  regenerateHpDelaySinceSeenZombie: 5
+  daysNotPaid: 0
+  daysNotFed: 0
+  timeWillBePaidAndFed: 0
+  payAndFeedIntervalGameSeconds: 86400
+  noBedApplyPenaltyDelaySeconds: 600
+  movementPathVisualiser: {fileID: 0}
   muzzle: {fileID: 3712731638593126599}
   shootEffect: {fileID: 3712731638608501159}
-  projectile: {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
   weapon: {fileID: 0}
   shotSound: 
   reloadSound: 
@@ -382,14 +475,20 @@ MonoBehaviour:
   reloadDuration: 5
   magazineCapacity: 10
   magazineAmmo: 15
-  ammoType: 4
+  ammoTypes: 
+  loadedAmmo: 0
+  usesAmmo: 1
   isReloading: 0
   shootDamage: 10
   maxShootDistance: 10
   maxAngleToShoot: 8
   isHoldingFire: 0
+  projectilePierceCount: 1
+  projectilePierceChance: 0
+  pierceChanceDecreaseWhenPenetrated: 0
   currentWeapon: 8
   shootEmitNoiseIntensity: 150
+  shootEmitNoiseDistance: 10
   aimingDurationCurve:
     serializedVersion: 2
     m_Curve:
@@ -486,6 +585,7 @@ MonoBehaviour:
   canFullAutoFire: 0
   canBurstFire: 0
   isAiming: 0
+  attackTargetVisualiser: {fileID: 0}
 --- !u!114 &7742578782498104350
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -528,6 +628,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 10
   curHealth: 10
+  maxArmor: 0
+  curArmor: 0
   displayThresholdPercent: 0.99
   forceDraw: 0
 --- !u!114 &1814384862

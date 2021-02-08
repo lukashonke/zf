@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Assets._ProjectGama.Scripts.Mono.Building
+namespace Assets._ProjectGama.Scripts.Mono.Actions
 {
     public class DropdownItem
     {

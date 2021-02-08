@@ -26,6 +26,11 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers.Knight
             // logic handled inside KnightCombat
         }
 
+        public override UpgradeBranch GetUpgradeBranch()
+        {
+            throw new NotImplementedException();
+        }
+
         public override Upgrade Clone()
         {
             return new KnightFullSwingUpgrade();

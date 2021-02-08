@@ -35,6 +35,16 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
             trap.maxAngleToAutoFire = 45f;
         }
 
+        public override UpgradeBranch GetUpgradeBranch()
+        {
+            return UpgradeBranch.Branch1;
+        }
+
+        public override int GetUpgradeIndex()
+        {
+            return 0;
+        }
+
         public override ItemCost[] GetResourceCost()
         {
             return new ItemCost[0];

@@ -518,7 +518,7 @@ MonoBehaviour:
   interractionDistance: 0.5
   isAllowingRetreat: 1
   meleeAttackInterval: 5
-  dailyWage: 200
+  dailyWage: 0
   foodConsumed: 0
   activityUpdateInterval: 0.5
   isPausingActivities: 0

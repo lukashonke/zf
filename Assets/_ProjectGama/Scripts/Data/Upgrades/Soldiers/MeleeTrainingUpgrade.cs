@@ -24,6 +24,11 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
             //soldier.meleeAttackInterval = 5f;
         }
 
+        public override UpgradeBranch GetUpgradeBranch()
+        {
+            throw new System.NotImplementedException();
+        }
+
         public override Upgrade Clone()
         {
             return new MeleeTrainingUpgrade();

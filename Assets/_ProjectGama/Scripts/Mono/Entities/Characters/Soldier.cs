@@ -14,6 +14,7 @@ using Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers;
 using Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers.Knight;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
+using Assets._ProjectGama.Scripts.Mono.Actions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
@@ -420,20 +421,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return $"Fire mode: {soldier.forcedFireMode.ToString()}";
         }
 
-        private static CharacterAction[] actions;
-        public static List<CharacterAction> GetActions()
+        private static PlayerOrder[] actions;
+        public static List<PlayerOrder> GetActions()
         {
             if (actions == null)
             {
-                actions = new CharacterAction[]
+                actions = new PlayerOrder[]
                 {
-                    new CharacterAction
+                    new PlayerOrder
                     {
                         defaultLabel = "Stop [S]",
                         onClick = OnStop,
                         icon = Gamesystem.References.orderStopIcon
                     },
-                    new CharacterAction
+                    new PlayerOrder
                     {
                         defaultLabel = "Guard here",
                         onClick = OnGuard,
@@ -445,7 +446,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                                 ? Gamesystem.References.orderStopGuardIcon
                                 : Gamesystem.References.orderGuardIcon),
                     },
-                    new CharacterAction
+                    new PlayerOrder
                     {
                         defaultLabel = "Allow Retreat",
                         onClick = OnChangeRetreat,
@@ -457,7 +458,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                                 ? Gamesystem.References.genericIcon // TODO better icon
                                 : Gamesystem.References.genericIcon),
                     },
-                    new CharacterAction
+                    new PlayerOrder
                     {
                         defaultLabel = "Hold fire",
                         onClick = OnHoldFire,
@@ -469,7 +470,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                                 ? Gamesystem.References.orderResumeFireIcon
                                 : Gamesystem.References.orderHoldFireIcon),
                     },
-                    /*new CharacterAction
+                    /*new PlayerOrder
                     {
                         defaultLabel = "Fire mode",
                         onClick = OnFireModeChangeByPlayerOrder,
@@ -633,7 +634,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             sb.AppendLine($"HP: {hp} / {maxHp}");
             if(armor > 0) sb.AppendLine($"Armor: {armor} / {maxArmor}");
-            sb.AppendLine($"Cost: {dailyWage}g. / day");
+            if(dailyWage > 0) sb.AppendLine($"Cost: {dailyWage}g. / day");
 
             if (isUnhappy)
             {

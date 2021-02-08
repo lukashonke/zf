@@ -5,7 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Assets._ProjectGama.Scripts.Data
+namespace Assets._ProjectGama.Scripts.Mono.Actions
 {
     /// <summary>
     /// represents an action/order that can be given to a Soldier/Worker by player.
@@ -16,7 +16,7 @@ namespace Assets._ProjectGama.Scripts.Data
     ///
     /// See current usage for more ideas.
     /// </summary>
-    public class CharacterAction
+    public class PlayerOrder
     {
         /// <summary>
         /// default label for this action/order

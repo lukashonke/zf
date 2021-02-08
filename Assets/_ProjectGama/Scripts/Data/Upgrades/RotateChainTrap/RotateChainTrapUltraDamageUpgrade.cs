@@ -42,6 +42,11 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.RotateChainTrap
             //trap.ammo = 2;
         }
 
+        public override UpgradeBranch GetUpgradeBranch()
+        {
+            throw new NotImplementedException();
+        }
+
         public override ItemCost[] GetResourceCost()
         {
             return new ItemCost[0];

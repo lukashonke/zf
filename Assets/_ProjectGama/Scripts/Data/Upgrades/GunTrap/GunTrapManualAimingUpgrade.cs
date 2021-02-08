@@ -35,6 +35,11 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap
             trap.maxAngleToAutoFire = 45f;
         }
 
+        public override UpgradeBranch GetUpgradeBranch()
+        {
+            throw new NotImplementedException();
+        }
+
         public override ItemCost[] GetResourceCost()
         {
             return new ItemCost[0];

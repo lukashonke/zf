@@ -36,6 +36,11 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
             trap.projectileForceApply = 500;
         }
 
+        public override UpgradeBranch GetUpgradeBranch()
+        {
+            return UpgradeBranch.Branch2;
+        }
+
         public override ItemCost[] GetResourceCost()
         {
             return new ItemCost[0];

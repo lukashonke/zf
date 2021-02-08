@@ -35,6 +35,11 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.PushTrap
             trap.reloadTrapSpeed *= 0.5f;
         }
 
+        public override UpgradeBranch GetUpgradeBranch()
+        {
+            throw new NotImplementedException();
+        }
+
         public override ItemCost[] GetResourceCost()
         {
             return new ItemCost[0];

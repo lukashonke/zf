@@ -36,6 +36,16 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
             trap.chanceProjectileCollideWithDeadBodyMul = 0.5f;
         }
 
+        public override UpgradeBranch GetUpgradeBranch()
+        {
+            return UpgradeBranch.Branch1;
+        }
+
+        public override int GetUpgradeIndex()
+        {
+            return 1;
+        }
+
         public override ItemCost[] GetResourceCost()
         {
             return new ItemCost[0];

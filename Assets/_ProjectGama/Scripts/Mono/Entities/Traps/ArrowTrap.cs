@@ -6,8 +6,10 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
+using Assets._ProjectGama.Scripts.Data.AmmoEffects;
 using Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap;
 using Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTraps;
+using Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Building;
@@ -44,16 +46,33 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             
         }
 
+        private static readonly List<BaseAmmoEffect> availableAmmoEffects = new List<BaseAmmoEffect>()
+        {
+            new ArrowBleedAmmoEffect(),
+            new ArrowPushbackAmmoEffect(),
+        };
+
+        public override List<BaseAmmoEffect> GetAvailableAmmoEffects()
+        {
+            return availableAmmoEffects;
+        }
+
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
+            // branch 1
             new ArrowTrapDoubleShotUpgrade(),
+            new ArrowTrapFourProjectilesUpgrade(),
+
+            // branch 2
             new ArrowTrapManualAimingUpgrade(),
             new ArrowTrapFasterAimUpgrade(),
-            new ArrowTrapRangeUpgrade(),
-            new ArrowTrapReloadSpeedUpgrade(),
-            new ArrowTrapForceUpgrade(),
-            new ArrowTrapFourProjectilesUpgrade(),
-            new ArrowTrapBleedUpgrade()
+
+            //new ArrowTrapRangeUpgrade(),
+            //new ArrowTrapReloadSpeedUpgrade(),
+
+            //new ArrowTrapForceUpgrade(), // TODO to ammo
+
+            //new ArrowTrapBleedUpgrade()
         };
 
         public override List<Upgrade> GetAvailableUpgrades()

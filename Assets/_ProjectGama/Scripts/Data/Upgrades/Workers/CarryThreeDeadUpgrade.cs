@@ -24,6 +24,11 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Workers
             trap.maximumCarry = 3; // store previous val
         }
 
+        public override UpgradeBranch GetUpgradeBranch()
+        {
+            throw new NotImplementedException();
+        }
+
         public override Upgrade Clone()
         {
             return new CarryThreeDeadUpgrade();

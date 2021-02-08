@@ -9,7 +9,9 @@ using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Common.DamageModifiers;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
+using Assets._ProjectGama.Scripts.Data.AmmoEffects;
 using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono.Actions;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
@@ -251,6 +253,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public bool meleeAttackSchedulesEnd = false;
 
+        public BaseAmmoEffect selectedAmmoEffect;
+
         #region privates
 
         protected float rotationTargetDifference; // how many degrees are missing to be rotated against target
@@ -334,6 +338,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (upgrades == null)
             {
                 upgrades = new Dictionary<Type, Upgrade>();
+            }
+
+            if (GetAvailableAmmoEffects() != null)
+            {
+                selectedAmmoEffect = GetAvailableAmmoEffects().First();
             }
 
 #if GAMA_DEBUG_STATE
@@ -2039,6 +2048,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override Dictionary<Type, Upgrade> GetUpgrades()
         {
             return upgrades;
+        }
+
+        public virtual List<BaseAmmoEffect> GetAvailableAmmoEffects()
+        {
+            return null;
         }
 
         public void SedateUntil(float time)
