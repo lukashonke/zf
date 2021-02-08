@@ -45,6 +45,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         public GameObject entityClickInfo;
         public GameObject entityClickActionTemplate;
         public GameObject entityClickUpgradeTemplate;
+        public GameObject entityClickAmmoEffect;
 
         public GameObject finishTrapTriggerButton;
 

@@ -42,10 +42,21 @@ MonoBehaviour:
   resourceExplosiumIcon: {fileID: 21300000, guid: d22be2126a8d7534d91c8a49ffcc7e2a,
     type: 3}
   resourceArrowsIcon: {fileID: 21300000, guid: 4fd4d39b53ff908448248524a784a28f, type: 3}
-  resourceStoneBulletIcon: {fileID: 0}
-  resourcePiercingArrowsIcon: {fileID: 0}
-  resourcePiercingStoneBulletIcon: {fileID: 0}
+  resourceStoneBulletIcon: {fileID: 21300000, guid: ed2f43c58f405e5448d3c7fd1eb07c5f,
+    type: 3}
+  resourcePiercingArrowsIcon: {fileID: 21300000, guid: 4fd4d39b53ff908448248524a784a28f,
+    type: 3}
+  resourcePiercingStoneBulletIcon: {fileID: 21300000, guid: ed2f43c58f405e5448d3c7fd1eb07c5f,
+    type: 3}
   resourceShotgunAmmoIcon: {fileID: 21300000, guid: 529769bfbb2b98942942817e49271cb6,
+    type: 3}
+  resourceLockedIcon: {fileID: 21300000, guid: a077cd9c967b69b4f9640f0de340e48e, type: 3}
+  resourceCheckIcon: {fileID: 21300000, guid: dce5d6183ad801e4fad90477b29cbeb9, type: 3}
+  resourceUpgrade1Icon: {fileID: 21300000, guid: 291adfb25dd7d9d4ca078aa1f7deeb1e,
+    type: 3}
+  resourceUpgrade2Icon: {fileID: 21300000, guid: 528939d241e451642aaf011382d40ebc,
+    type: 3}
+  resourceUpgrade3Icon: {fileID: 21300000, guid: 5b67c58366bab4a44bc307fda2a93215,
     type: 3}
   zombieDeadBodyIcon: {fileID: 21300000, guid: 84512996faa4c9e4ea414ed1f278b804, type: 3}
   orderAiFireIcon: {fileID: 21300000, guid: f3588f8b3b271f049a028e92e1b9b5ba, type: 3}
@@ -296,4 +307,10 @@ MonoBehaviour:
   highlightedMenuItemMaterial: {fileID: 2100000, guid: 4ba83abfb381e90418ce3ae7935678bb,
     type: 2}
   highlightedMenuItemBgMaterial: {fileID: 2100000, guid: 845a9254b6754e14e994c37d7123cbee,
+    type: 2}
+  actionButtonAMaterial: {fileID: 2100000, guid: 91e95ab7d6e5e9942a036c189bea4cdb,
+    type: 2}
+  actionButtonBMaterial: {fileID: 2100000, guid: 21f1a8712b3119b4d84626d3010fb61b,
+    type: 2}
+  actionButtonLockedMaterial: {fileID: 2100000, guid: 08519f546671eb3419c1c33c873bc700,
     type: 2}

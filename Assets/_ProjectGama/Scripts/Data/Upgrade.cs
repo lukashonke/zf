@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Runtime.Remoting.Messaging;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 
@@ -34,6 +35,10 @@ namespace Assets._ProjectGama.Scripts.Data
 
         }
 
+        public abstract UpgradeBranch GetUpgradeBranch();
+
+        public virtual int GetUpgradeIndex() => -1; // -1 = upgrade ignored
+
         public virtual Upgrade Clone()
         {
             return (Upgrade) Activator.CreateInstance(this.GetType());
@@ -65,5 +70,11 @@ namespace Assets._ProjectGama.Scripts.Data
         }
 
         public abstract ItemCost[] GetResourceCost();
+    }
+
+    public enum UpgradeBranch
+    {
+        Branch1,
+        Branch2,
     }
 }

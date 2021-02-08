@@ -15,6 +15,7 @@ using Assets._ProjectGama.Scripts.Data.Ai.Modules.Worker;
 using Assets._ProjectGama.Scripts.Data.Ai.Orchestrator;
 using Assets._ProjectGama.Scripts.Data.Upgrades.Workers;
 using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono.Actions;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat;
 using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
@@ -1079,20 +1080,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        private static CharacterAction[] actions;
-        public static List<CharacterAction> GetActions()
+        private static PlayerOrder[] actions;
+        public static List<PlayerOrder> GetActions()
         {
             if (actions == null)
             {
-                actions = new CharacterAction[]
+                actions = new PlayerOrder[]
                 {
-                    new CharacterAction
+                    new PlayerOrder
                     {
                         defaultLabel = "Stop work",
                         onClick = OnDoNothing,
                         icon = Gamesystem.References.orderStopIcon
                     },
-                    new CharacterAction
+                    new PlayerOrder
                     {
                         defaultLabel = "Pause work",
                         onClick = OnWaitHere,
@@ -1101,7 +1102,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         icon = Gamesystem.References.orderPauseWorkIcon,
                         iconFunc = (ch) => (((Worker)ch).isPausingActivities ? Gamesystem.References.orderContinueWorkIcon : Gamesystem.References.orderPauseWorkIcon),
                     },
-                    new CharacterAction
+                    new PlayerOrder
                     {
                         defaultLabel = "Avoid dangerous work",
                         onClick = OnAvoidDanger,

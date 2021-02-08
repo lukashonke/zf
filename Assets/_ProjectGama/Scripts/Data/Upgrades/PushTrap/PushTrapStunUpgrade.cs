@@ -33,6 +33,11 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.PushTrap
             trap.stunDuration = 4f;
         }
 
+        public override UpgradeBranch GetUpgradeBranch()
+        {
+            throw new NotImplementedException();
+        }
+
         public override ItemCost[] GetResourceCost()
         {
             return new ItemCost[0];

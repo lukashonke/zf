@@ -101,7 +101,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                         var rect = infoTabGo.GetComponent<RectTransform>();
 
-                        rect.position = Camera.main.WorldToScreenPoint(pos);
+                        rect.position = Camera.main.WorldToScreenPoint(entity.GetPosition());
 
                         //infoTabGo.SetActive(true);
                     }

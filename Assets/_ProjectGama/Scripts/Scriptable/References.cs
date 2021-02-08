@@ -46,6 +46,12 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Icons")] public Sprite resourcePiercingStoneBulletIcon;
         [Required] [FoldoutGroup("Icons")] public Sprite resourceShotgunAmmoIcon;
 
+        [Required] [FoldoutGroup("Icons")] public Sprite resourceLockedIcon;
+        [Required] [FoldoutGroup("Icons")] public Sprite resourceCheckIcon;
+        [Required] [FoldoutGroup("Icons")] public Sprite resourceUpgrade1Icon;
+        [Required] [FoldoutGroup("Icons")] public Sprite resourceUpgrade2Icon;
+        [Required] [FoldoutGroup("Icons")] public Sprite resourceUpgrade3Icon;
+
         [Required] [FoldoutGroup("Icons")] public Sprite zombieDeadBodyIcon;
 
         [Required] [FoldoutGroup("Icons")] public Sprite orderAiFireIcon;
@@ -213,5 +219,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Materials")] public Material unbuildableMenuItemBgMaterial;
         [Required] [FoldoutGroup("Materials")] public Material highlightedMenuItemMaterial;
         [Required] [FoldoutGroup("Materials")] public Material highlightedMenuItemBgMaterial;
+
+        [Required] [FoldoutGroup("Materials")] public Material actionButtonAMaterial;
+        [Required] [FoldoutGroup("Materials")] public Material actionButtonBMaterial;
+        [Required] [FoldoutGroup("Materials")] public Material actionButtonLockedMaterial;
     }
 }

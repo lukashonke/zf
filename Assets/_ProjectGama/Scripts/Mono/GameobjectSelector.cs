@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono.Actions;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
@@ -40,9 +41,9 @@ namespace Assets._ProjectGama.Scripts.Mono
         private RectTransform rt;
         private bool isSelecting;
 
-        private Dictionary<Type, List<CharacterAction>> actionsPerObjectType = new Dictionary<Type, List<CharacterAction>>();
+        private Dictionary<Type, List<PlayerOrder>> actionsPerObjectType = new Dictionary<Type, List<PlayerOrder>>();
         private bool redrawSelected = false;
-        private List<CharacterAction> previousActions;
+        private List<PlayerOrder> previousActions;
 
         private float nextSelectedUpdate;
         private float selectedUpdateInterval = .5f;
@@ -357,9 +358,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        private void BuildActionPanel(Type t, List<CharacterAction> actions)
+        private void BuildActionPanel(Type t, List<PlayerOrder> actions)
         {
-            foreach (CharacterAction action in actions)
+            foreach (PlayerOrder action in actions)
             {
                 var actionUiItem = Instantiate(orderItem, ordersPanel.GetComponent<RectTransform>());
                 action.buttonGameobject = actionUiItem;
@@ -395,14 +396,14 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private void OnSelectionChange(List<Character> selected)
         {
-            var actions = new List<CharacterAction>();
+            var actions = new List<PlayerOrder>();
 
             foreach (var type in selected.GroupBy(b => b.GetType()))
             {
                 var availableActions = actionsPerObjectType.Where(t => type.Key == t.Key || t.Key.IsSubclassOf(type.Key));
-                foreach (KeyValuePair<Type, List<CharacterAction>> a in availableActions)
+                foreach (KeyValuePair<Type, List<PlayerOrder>> a in availableActions)
                 {
-                    foreach (CharacterAction action in a.Value)
+                    foreach (PlayerOrder action in a.Value)
                     {
                         var selectedChar = selected.First(t => t.GetType() == type.Key);
 
@@ -470,7 +471,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 if (previousActions != null)
                 {
-                    foreach (CharacterAction action in previousActions)
+                    foreach (PlayerOrder action in previousActions)
                     {
                         action.buttonGameobject.SetActive(false);
                     }
@@ -478,7 +479,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 previousActions = actions;
 
-                foreach (CharacterAction action in actions)
+                foreach (PlayerOrder action in actions)
                 {
                     action.buttonGameobject.SetActive(true);
                 }
@@ -489,7 +490,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 if (previousActions != null)
                 {
-                    foreach (CharacterAction action in previousActions)
+                    foreach (PlayerOrder action in previousActions)
                     {
                         action.buttonGameobject.SetActive(false);
                     }

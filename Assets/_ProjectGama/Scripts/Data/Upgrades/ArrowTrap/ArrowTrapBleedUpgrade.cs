@@ -39,6 +39,11 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
             trap.projectileBleedDuration = 10;
         }
 
+        public override UpgradeBranch GetUpgradeBranch()
+        {
+            throw new NotImplementedException();
+        }
+
         public override ItemCost[] GetResourceCost()
         {
             return new ItemCost[0];

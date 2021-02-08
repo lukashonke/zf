@@ -6,6 +6,7 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono.Actions;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
@@ -21,6 +22,7 @@ using Shapes;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.Rendering;
 using UnityEngine.Tilemaps;
 using UnityEngine.UI;
@@ -960,7 +962,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 infoPanel.GetChildByNameRecursively("ItemBriefDescription").GetComponent<TextMeshProUGUI>().text = "";
             }
 
-            if (GetAdminInfoPanel().Any())
+            /*if (GetAdminInfoPanel().Any())
             {
                 infoPanel.GetChildByNameRecursively("ItemAdminDescription").SetActive(true);
                 infoPanel.GetChildByNameRecursively("ItemAdminDescription").GetComponent<TextMeshProUGUI>().text = string.Join(";", GetAdminInfoPanel());
@@ -968,117 +970,237 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             else
             {
                 infoPanel.GetChildByNameRecursively("ItemAdminDescription").SetActive(false);
-            }
+            }*/
 
             SetupContextMenuDropdown(infoPanel, 1);
             SetupContextMenuDropdown(infoPanel, 2);
 
-            var panelGo = infoPanel.GetChildByNameRecursively("ItemUpgradesPanel");
+            GameObject panelGo;
 
-            /*var layout = panelGo.GetComponent<VerticalLayoutGroup>();
-            layout.enabled = false;
+            panelGo = infoPanel.GetChildByNameRecursively("CircleContainer");
 
-            var fitter = panelGo.GetComponent<ContentSizeFitter>();
-            fitter.enabled = false;*/
-
-            foreach (Transform child in panelGo.transform)
+            if (this is Character ch)
             {
-                if(child.gameObject != Gamesystem.Instance.MapEditor.entityClickUpgradeTemplate && child.gameObject.name != "ItemAdminDescription") GameObject.Destroy(child.gameObject);
-            }
+                var ammoEffectGo = panelGo.gameObject.transform.Find("EntityAmmo")?.gameObject;
+                var ammoTypes = ch.GetAvailableAmmoEffects();
+                var visible = new List<GameObject>();
 
-            var upgrades = GetUpgrades();
-            if (upgrades != null)
-            {
-                foreach (var kp in upgrades)
+                if (ammoEffectGo != null && ch.selectedAmmoEffect != null)
                 {
-                    var upgrade = kp.Value;
-
-                    var actionRow = Instantiate(Gamesystem.Instance.MapEditor.entityClickUpgradeTemplate, panelGo.transform);
-
-                    var name = actionRow.GetChildrenWithName("Name").First();
-                    var description = actionRow.GetChildrenWithName("Description").First();
-                    actionRow.GetChildByNameRecursively("BuyButton").SetActive(false);
-
-                    var boughtButton = actionRow.GetChildByNameRecursively("BoughtButton");
-                    boughtButton.SetActive(true);
-
-                    actionRow.GetChildByNameRecursively($"CostItem1").SetActive(false);
-                    actionRow.GetChildByNameRecursively($"CostItem2").SetActive(false);
-                    actionRow.GetChildByNameRecursively($"CostItem3").SetActive(false);
-
-                    name.GetComponent<TextMeshProUGUI>().text = upgrade.GetName();
-                    description.GetComponent<TextMeshProUGUI>().text = upgrade.GetShortDescription();
-
-                    actionRow.SetActive(true);
-                }
-            }
-
-            if (GetAvailableUpgrades() != null && this is Character ch)
-            {
-                foreach (var upgrade in CharUtils.GetAvailableUpgrades(this, GetAvailableUpgrades()))
-                {
-                    var actionRow = Instantiate(Gamesystem.Instance.MapEditor.entityClickUpgradeTemplate, panelGo.transform);
-
-                    var name = actionRow.GetChildrenWithName("Name").First();
-                    var description = actionRow.GetChildrenWithName("Description").First();
-                    var buyButton = actionRow.GetChildByNameRecursively("BuyButton");
-                    buyButton.SetActive(true);
-
-                    var boughtButton = actionRow.GetChildByNameRecursively("BoughtButton");
-                    boughtButton.SetActive(false);
-
-                    var costs = upgrade.GetResourceCost();
-                    int index = 0;
-                    foreach (ItemCost cost in costs)
+                    if (ammoTypes != null)
                     {
-                        var costGo = actionRow.GetChildByNameRecursively($"CostItem{++index}");
+                        visible.Add(ammoEffectGo);
 
-                        if (costGo != null)
+                        var name = ammoEffectGo.GetChildrenWithName("Title").First().gameObject;
+                        name.GetComponent<TextMeshProUGUI>().text = ch.selectedAmmoEffect.GetName();
+
+                        var description = ammoEffectGo.GetChildrenWithName("Description").First().gameObject;
+                        description.GetComponent<TextMeshProUGUI>().text = ch.selectedAmmoEffect.GetDescription();
+
+                        var icon = ammoEffectGo.GetChildrenWithName("Icon").First().gameObject;
+                        icon.GetComponent<Image>().sprite = ch.selectedAmmoEffect.GetCostResourceType().GetResourceIcon();
+
+                        var cost = ammoEffectGo.GetChildrenWithName("Cost").First().gameObject;
+                        cost.GetComponent<TextMeshProUGUI>().text = $"consumes {ch.selectedAmmoEffect.GetCostResourceAmount()} {ch.selectedAmmoEffect.GetCostResourceType().GetResourceUiName()}";
+
+                        var toggleButton = ammoEffectGo.GetComponent<Button>();
+                        toggleButton.enabled = true;
+                        toggleButton.onClick.RemoveAllListeners();
+
+                        toggleButton.onClick.AddListener(() =>
                         {
-                            costGo.GetChildrenWithName("Ammount")[0].GetComponent<TextMeshProUGUI>().text = $"{cost.ammount}";
-                            costGo.GetChildrenWithName("Icon")[0].GetComponent<Image>().sprite = cost.resource.GetResourceIcon();
+                            var effectIndex = ch.GetAvailableAmmoEffects().IndexOf(ch.selectedAmmoEffect);
 
-                            costGo.SetActive(true);
-                        }
+                            if (effectIndex + 1 < ch.GetAvailableAmmoEffects().Count) effectIndex++;
+                            else effectIndex = 0;
+
+                            ch.selectedAmmoEffect = ch.GetAvailableAmmoEffects()[effectIndex];
+
+                            SoundManager.PlaySound(Gamesystem.References.uiClickSoundEffect);
+
+                            FillContextMenuInfoPanel(infoPanel);
+                        });
+
+                        ammoEffectGo.SetActive(true);
                     }
-
-                    if (costs.Length < 3)
+                    else
                     {
-                        actionRow.GetChildByNameRecursively($"CostItem3").SetActive(false);
-                        if (costs.Length < 2)
+                        ammoEffectGo.SetActive(false);
+                    }
+                }
+
+                var purchasedUpgrades = GetUpgrades();
+                var allUpgrades = GetAvailableUpgrades();
+                var purchasableUpgrades = CharUtils.GetAvailableUpgrades(this, allUpgrades);
+
+
+                if (allUpgrades != null)
+                {
+                    foreach (var upgrade in allUpgrades.Where(u => u.GetUpgradeIndex() >= 0))
+                    {
+                        string itemName = $"Action_{upgrade.GetUpgradeBranch().ToString()}_{upgrade.GetUpgradeIndex()}";
+
+                        var actionRow = panelGo.gameObject.transform.Find(itemName)?.gameObject;
+                        if (actionRow == null) continue;
+
+                        visible.Add(actionRow);
+
+                        var name = actionRow.GetChildrenWithName("Title").First().gameObject;
+                        var icon = actionRow.GetChildrenWithName("Icon").First().gameObject;
+                        var classGo = actionRow.GetChildrenWithName("Class").First().gameObject;
+                        var costItem1 = actionRow.GetChildrenWithName("CostItem1").First().gameObject;
+                        var costItem2 = actionRow.GetChildrenWithName("CostItem2").First().gameObject;
+                        var tooltip = actionRow.GetChildrenWithName("Tooltip").First().gameObject;
+
+                        var tooltipText = tooltip.GetChildrenWithName("Description").First().gameObject.GetComponent<TextMeshProUGUI>();
+
+                        tooltip.SetActive(false);
+
+                        Material material;
+
+                        switch (upgrade.GetUpgradeBranch())
                         {
-                            actionRow.GetChildByNameRecursively($"CostItem2").SetActive(false);
-                            if (costs.Length < 1) // free!
+                            case UpgradeBranch.Branch1:
+                                material = Gamesystem.Instance.references.actionButtonAMaterial;
+                                break;
+                            case UpgradeBranch.Branch2:
+                                material = Gamesystem.Instance.references.actionButtonBMaterial;
+                                break;
+                            default:
+                                throw new ArgumentOutOfRangeException();
+                        }
+
+                        var buyButton = actionRow.GetComponent<Button>();
+                        var eventTrigger = actionRow.GetComponent<EventTrigger>();
+
+                        eventTrigger.triggers.Clear();
+
+                        EventTrigger.Entry entry = new EventTrigger.Entry();
+                        entry.eventID = EventTriggerType.PointerEnter;
+                        entry.callback.AddListener((data) => { tooltip.SetActive(true); });
+                        eventTrigger.triggers.Add(entry);
+
+                        entry = new EventTrigger.Entry();
+                        entry.eventID = EventTriggerType.PointerExit;
+                        entry.callback.AddListener((data) => { tooltip.SetActive(false); });
+                        eventTrigger.triggers.Add(entry);
+
+                        buyButton.onClick.RemoveAllListeners();
+
+                        bool isBought = purchasedUpgrades.Any(p => p.Value.GetType() == upgrade.GetType());
+                        bool canBeBought = purchasableUpgrades.Any(p => p.GetType() == upgrade.GetType());
+
+                        name.GetComponent<TextMeshProUGUI>().text = upgrade.GetName();
+                        classGo.GetComponent<TextMeshProUGUI>().text = $"[{((int)upgrade.GetUpgradeBranch() + 1)}]";
+
+                        //eventTrigger.OnPointerEnter();
+
+                        if (isBought)
+                        {
+                            tooltipText.text = upgrade.GetLongDescription() + System.Environment.NewLine + "(purchased)";
+
+                            costItem1.SetActive(false);
+                            costItem2.SetActive(false);
+                            buyButton.enabled = false;
+                            icon.GetComponent<Image>().sprite = Gamesystem.Instance.references.resourceCheckIcon;
+                        }
+                        else if (canBeBought)
+                        {
+                            tooltipText.text = upgrade.GetLongDescription();
+
+                            var costs = upgrade.GetResourceCost();
+                            int index = 0;
+
+                            if (costs.Length == 1)
                             {
-                                var costGo = actionRow.GetChildByNameRecursively($"CostItem1");
+                                costItem1.SetActive(true);
+                                costItem2.SetActive(false);
+                            }
+                            else if(costs.Length == 2)
+                            {
+                                costItem1.SetActive(true);
+                                costItem2.SetActive(true);
+                            }
+                            else if (costs.Length == 0)
+                            {
+                                costItem1.SetActive(false);
+                                costItem2.SetActive(false);
+                            }
+                            else
+                            {
+                                throw new Exception("unsupported length count");
+                            }
+
+                            foreach (ItemCost cost in costs)
+                            {
+                                var costGo = actionRow.GetChildrenWithName($"CostItem{++index}").First().gameObject;
 
                                 if (costGo != null)
                                 {
-                                    costGo.GetChildrenWithName("Ammount")[0].GetComponent<TextMeshProUGUI>().text = $"Free!";
-                                    costGo.GetChildrenWithName("Icon")[0].GetComponent<Image>().sprite = GameResource.Money.GetResourceIcon();
+                                    costGo.GetChildrenWithName("Ammount")[0].GetComponent<TextMeshProUGUI>().text = $"{cost.ammount}";
+                                    costGo.GetChildrenWithName("Icon")[0].GetComponent<Image>().sprite = cost.resource.GetResourceIcon();
                                     costGo.SetActive(true);
                                 }
+                            }
 
-                                //actionRow.GetChildByNameRecursively($"CostItem1").SetActive(false);
+                            buyButton.enabled = true;
+                            buyButton.onClick.AddListener(() =>
+                            {
+                                if (ch.BuyAndApplyUpgrade(upgrade))
+                                {
+                                    //MasterAudio.PlaySoundAndForget(Gamesystem.References.buyUpgradeSoundEffect);
+                                    SoundManager.PlaySound(Gamesystem.References.buyUpgradeSoundEffect);
+
+                                    //Gamesystem.Instance.ContextMenuManager.CloseOpenObjectContextMenu();
+                                    FillContextMenuInfoPanel(infoPanel);
+                                }
+                                else
+                                {
+                                    Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enough resources", false);
+
+                                    SoundManager.PlaySound(Gamesystem.References.cannotBuildHereSoundEffect);
+                                }
+                            });
+
+                            switch (upgrade.GetUpgradeIndex())
+                            {
+                                case 0:
+                                    icon.GetComponent<Image>().sprite = Gamesystem.Instance.references.resourceUpgrade1Icon;
+                                    break;
+                                case 1:
+                                    icon.GetComponent<Image>().sprite = Gamesystem.Instance.references.resourceUpgrade2Icon;
+                                    break;
+                                case 2:
+                                    icon.GetComponent<Image>().sprite = Gamesystem.Instance.references.resourceUpgrade3Icon;
+                                    break;
+                                default:
+                                    icon.GetComponent<Image>().sprite = Gamesystem.Instance.references.resourceUpgrade3Icon;
+                                    break;
                             }
                         }
+                        else
+                        {
+                            tooltipText.text = upgrade.GetLongDescription() + System.Environment.NewLine + "(locked)";
+
+                            material = Gamesystem.Instance.references.actionButtonLockedMaterial;
+                            costItem1.SetActive(false);
+                            costItem2.SetActive(false);
+                            buyButton.enabled = false;
+                            icon.GetComponent<Image>().sprite = Gamesystem.Instance.references.resourceLockedIcon;
+                        }
+
+                        actionRow.GetComponent<Image>().material = material;
+
+                        actionRow.SetActive(true);
                     }
 
-                    name.GetComponent<TextMeshProUGUI>().text = upgrade.GetName();
-                    description.GetComponent<TextMeshProUGUI>().text = upgrade.GetShortDescription();
-
-                    buyButton.GetComponent<Button>().onClick.AddListener(() =>
+                    foreach (Transform child in panelGo.gameObject.transform)
                     {
-                        ch.BuyAndApplyUpgrade(upgrade);
-
-                        //MasterAudio.PlaySoundAndForget(Gamesystem.References.buyUpgradeSoundEffect);
-                        SoundManager.PlaySound(Gamesystem.References.buyUpgradeSoundEffect);
-
-                        //Gamesystem.Instance.ContextMenuManager.CloseOpenObjectContextMenu();
-                        FillContextMenuInfoPanel(infoPanel);
-                    });
-
-                    actionRow.SetActive(true);
+                        if (!visible.Contains(child.gameObject))
+                        {
+                            child.gameObject.SetActive(false);
+                        }
+                    }
                 }
             }
 

@@ -23,6 +23,11 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
             soldier.meleeDistance = 0.85f; // store previous val
         }
 
+        public override UpgradeBranch GetUpgradeBranch()
+        {
+            throw new System.NotImplementedException();
+        }
+
         public override Upgrade Clone()
         {
             return new LongerKnivesUpgrade();

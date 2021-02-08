@@ -34,6 +34,11 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
             trap.maxTriggerDistanceFromTrap += trap.maxTriggerDistanceFromTrap / 2;
         }
 
+        public override UpgradeBranch GetUpgradeBranch()
+        {
+            throw new NotImplementedException();
+        }
+
         public override ItemCost[] GetResourceCost()
         {
             return new ItemCost[0];

@@ -25,6 +25,11 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
             //soldier.baseCriticalRate += 50; // TODO
         }
 
+        public override UpgradeBranch GetUpgradeBranch()
+        {
+            throw new NotImplementedException();
+        }
+
         public override Upgrade Clone()
         {
             return new ExpertCombatTrainingUpgrade();
