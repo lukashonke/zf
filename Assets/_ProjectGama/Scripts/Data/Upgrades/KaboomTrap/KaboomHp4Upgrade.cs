@@ -38,7 +38,12 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.KaboomTrap
 
         public override UpgradeBranch GetUpgradeBranch()
         {
-            throw new NotImplementedException();
+            return UpgradeBranch.Branch1;
+        }
+
+        public override int GetUpgradeIndex()
+        {
+            return 1;
         }
 
         public override ItemCost[] GetResourceCost()

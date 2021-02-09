@@ -9,7 +9,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.DecoyTrap
     {
         public DecoyHappinessUpgrade()
         {
-            SetDisjunctiveUpgrades(new Type[] { typeof(DecoyHp2Upgrade) });
+            SetConditionUpgrades(new Type[] { typeof(DecoyHappinessUpgrade) });
         }
 
         public override string GetName()
@@ -32,11 +32,17 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.DecoyTrap
             var trap = (Mono.Entities.Traps.DecoyTrap) ch;
 
             trap.sedationExplosionCloudOnDie = true;
+            trap.sedationDuration = 20f;
         }
 
         public override UpgradeBranch GetUpgradeBranch()
         {
-            throw new NotImplementedException();
+            return UpgradeBranch.Branch2;
+        }
+
+        public override int GetUpgradeIndex()
+        {
+            return 1;
         }
 
         public override ItemCost[] GetResourceCost()

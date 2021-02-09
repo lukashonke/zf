@@ -8,7 +8,6 @@ using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
 using Assets._ProjectGama.Scripts.Data.AmmoEffects;
 using Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap;
-using Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTraps;
 using Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
@@ -30,8 +29,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     {
         public ArrowTrap()
         {
-            ammoTypes.Add(GameResource.PiercingArrow);
-            ammoTypes.Add(GameResource.DefaultArrow);
         }
 
         public override void Awake()
@@ -42,14 +39,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override void Update()
         {
             base.Update();
-
-            
         }
 
         private static readonly List<BaseAmmoEffect> availableAmmoEffects = new List<BaseAmmoEffect>()
         {
-            new ArrowBleedAmmoEffect(),
-            new ArrowPushbackAmmoEffect(),
+            new PushbackAmmoEffect("Arrow Effect", GameResource.PiercingArrow, 1, BaseAmmoEffectClass.Strong, 500),
+            new BleedAmmoEffect("Arrow Effect", GameResource.PiercingArrow, 1, BaseAmmoEffectClass.Strong, 100, 1f, 5, 10),
+            new NoAmmoEffect("Arrow Effect", GameResource.DefaultArrow, 0, BaseAmmoEffectClass.Default),
         };
 
         public override List<BaseAmmoEffect> GetAvailableAmmoEffects()
@@ -65,14 +61,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             // branch 2
             new ArrowTrapManualAimingUpgrade(),
-            new ArrowTrapFasterAimUpgrade(),
-
-            //new ArrowTrapRangeUpgrade(),
-            //new ArrowTrapReloadSpeedUpgrade(),
-
-            //new ArrowTrapForceUpgrade(), // TODO to ammo
-
-            //new ArrowTrapBleedUpgrade()
+            new ArrowTrapImprovedAimUpgrade(),
         };
 
         public override List<Upgrade> GetAvailableUpgrades()
@@ -98,6 +87,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             sb.AppendLine($"Ammo: {ammo} / {maxAmmo}");
 
             return sb.ToString();
+        }
+
+        public override GameResource GetDefaultAmmoType()
+        {
+            return GameResource.DefaultArrow;
         }
     }
 }

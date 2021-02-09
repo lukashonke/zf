@@ -1,23 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using Assets._ProjectGama.Scripts.Common;
+﻿using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
-using Assets._ProjectGama.Scripts.Data.Ai;
-using Assets._ProjectGama.Scripts.Data.Ai.Modules;
-using Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTraps;
 using Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap;
-using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
-using Assets._ProjectGama.Scripts.Mono.Building;
-using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
-using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
-using PathologicalGames;
-using Sirenix.OdinInspector;
-using UnityEngine;
-using Random = UnityEngine.Random;
+using System.Collections.Generic;
+using System.Text;
+using Assets._ProjectGama.Scripts.Data.AmmoEffects;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 {
@@ -26,8 +14,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     {
         public GunTrap()
         {
-            ammoTypes.Add(GameResource.PiercingStoneBullet);
-            ammoTypes.Add(GameResource.DefaultStoneBullet);
         }
 
         public override void Awake()
@@ -40,16 +26,26 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             base.Update();
         }
 
+        private static readonly List<BaseAmmoEffect> availableAmmoEffects = new List<BaseAmmoEffect>()
+        {
+            new PierceAmmoEffect("Bullet Effect", GameResource.PiercingStoneBullet, 1, BaseAmmoEffectClass.Strong, 1, null),
+            new NoAmmoEffect("Bullet Effect", GameResource.DefaultStoneBullet, 0, BaseAmmoEffectClass.Default),
+        };
+
+        public override List<BaseAmmoEffect> GetAvailableAmmoEffects()
+        {
+            return availableAmmoEffects;
+        }
+
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
+            // branch 1
             new GunTrapDualShotUpgrade(),
-            new GunTrapFasterAimUpgrade(),
             new GunTrapFourProjectilesUpgrade(),
+
+            // branch 2
             new GunTrapManualAimingUpgrade(),
-            new GunTrapPierceUpgrade(),
-            new GunTrapReloadSpeedUpgrade(),
-            new GunTrapSilencerUpgrade(),
-            new GunTrapRangeUpgrade()
+            new GunTrapImprovedAimUpgrade(),
         };
 
         public override List<Upgrade> GetAvailableUpgrades()
@@ -75,6 +71,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             sb.AppendLine($"Ammo: {ammo} / {maxAmmo}");
 
             return sb.ToString();
+        }
+
+        public override GameResource GetDefaultAmmoType()
+        {
+            return GameResource.DefaultStoneBullet;
         }
     }
 }

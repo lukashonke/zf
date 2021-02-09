@@ -442,6 +442,9 @@ MonoBehaviour:
     - Name: damageModifiers
       Entry: 6
       Data: 
+    - Name: selectedAmmoEffect
+      Entry: 6
+      Data: 
     - Name: reloadBar
       Entry: 6
       Data: 
@@ -494,6 +497,9 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 8
+      Data: 
+    - Name: loadedAmmoEffect
+      Entry: 6
       Data: 
     - Name: projectileVelocity
       Entry: 7
@@ -640,17 +646,14 @@ MonoBehaviour:
   fireInterval: 2
   fireSpreadDegrees: 10
   maxAmmo: 1
-  ammo: 0
-  loadedAmmo: 12
+  ammo: 1
+  loadedAmmoType: 12
   ammoConsumedOnShot: 1
   projectilesShot: 1
   projectileDamage: 0
+  projectileVelocityAdd: 0
   projectileCriticalRate: 300
   autoshootAngle: 45
-  projectileApplyBleedChance: 0
-  projectileApplyBleedDamagePerTick: 0
-  projectileBleedIntervalSec: 0
-  projectileBleedDuration: 0
   chanceProjectileCollideWithDeadBodyMul: 1
   shootEmitNoiseIntensity: 0
   projectilePierceChance: 0
@@ -658,11 +661,6 @@ MonoBehaviour:
   projectilePierceChanceDecreaseWhenPenetrated: 0
   maxAngleToAutoFire: 3
   nextFireTime: 0
-  stunChance: 100
-  stunDuration: 10
-  applyDamageWeaknessStrength: 0
-  applyDamageWeaknessChance: 0
-  applyDamageWeaknessDuration: 0
 --- !u!1001 &1243069793062011689
 PrefabInstance:
   m_ObjectHideFlags: 0

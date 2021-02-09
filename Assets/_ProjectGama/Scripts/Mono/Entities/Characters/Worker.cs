@@ -1605,28 +1605,28 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public override bool OnGoToOrder(Vector3 goToPosition)
         {
-            var roomAtPos = RoomUtils.GetRoomAtPosition(goToPosition);
+            //var roomAtPos = RoomUtils.GetRoomAtPosition(goToPosition);
 
-            if (roomAtPos != null)
-            {
-                switch (roomAtPos.GetRoomType())
-                {
-                    case RoomType.ZombieStorage:
-                    {
-                        /*if (GetActivity(typeof(CarryZombiesActivityOLD)) is CarryZombiesActivityOLD activity)
-                        {
-                            UnpauseActivities();
-                            if (activity.ForceBringDeadBodiesBack(this))
-                            {
-                                Message("I'll bring it back");
-                                return true;
-                            }
-                        }*/
+            //if (roomAtPos != null)
+            //{
+            //    switch (roomAtPos.GetRoomType())
+            //    {
+            //        case RoomType.ZombieStorage:
+            //        {
+            //            /*if (GetActivity(typeof(CarryZombiesActivityOLD)) is CarryZombiesActivityOLD activity)
+            //            {
+            //                UnpauseActivities();
+            //                if (activity.ForceBringDeadBodiesBack(this))
+            //                {
+            //                    Message("I'll bring it back");
+            //                    return true;
+            //                }
+            //            }*/
 
-                        break;
-                    }
-                }
-            }
+            //            break;
+            //        }
+            //    }
+            //}
 
             var colliders = Utils.GetObjectsAtPosition(goToPosition);
             foreach (Collider2D collider in colliders)
@@ -1778,7 +1778,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
-            new CarryTenDeadUpgrade()
         };
 
         public override List<Upgrade> GetAvailableUpgrades()

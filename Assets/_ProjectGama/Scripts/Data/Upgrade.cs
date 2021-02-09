@@ -37,7 +37,7 @@ namespace Assets._ProjectGama.Scripts.Data
 
         public abstract UpgradeBranch GetUpgradeBranch();
 
-        public virtual int GetUpgradeIndex() => -1; // -1 = upgrade ignored
+        public abstract int GetUpgradeIndex();
 
         public virtual Upgrade Clone()
         {

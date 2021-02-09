@@ -10,6 +10,7 @@ using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules.Other;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers;
+using Assets._ProjectGama.Scripts.Data.AmmoEffects;
 using Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers;
 using Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers.Knight;
 using Assets._ProjectGama.Scripts.Extensions;
@@ -92,14 +93,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public float reloadDuration = 5f;
 
         [JsonProperty][FoldoutGroup("Combat")] [BoxGroup("Combat/Ranged")][Tooltip("How many rounds can be in magazine.")]
-        public int magazineCapacity = 10;
+        public int magazineCapacity = 10; // TODO IF SET TO MORE THAN ONE, AMMO EFFECTS WILL NOT WORK PROPERLY - soldier's might reload and lose some paid ammo
         [JsonProperty][FoldoutGroup("Combat")] [BoxGroup("Combat/Ranged")][Tooltip("How many rounds are currently in magazine.")]
         public int magazineAmmo = 10;
 
-        [JsonProperty] [FoldoutGroup("Combat")] [BoxGroup("Combat/Ranged")] [Tooltip("Ammo type consumed by this soldier when shooting.")]
-        public List<GameResource> ammoTypes;
+        public GameResource defaultAmmoType;
 
         public GameResource loadedAmmo;
+        public BaseAmmoEffect loadedAmmoEffect;
 
         public bool usesAmmo = true;
 
@@ -802,9 +803,41 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Gamesystem.Instance.GameobjectHolder.soldiers.Remove(this);
         }
 
+        public virtual GameResource GetDefaultAmmoResource()
+        {
+            return defaultAmmoType;
+        }
+
+        private static readonly List<BaseAmmoEffect> availableArrowAmmoEffects = new List<BaseAmmoEffect>()
+        {
+            new NoAmmoEffect("Arrow Effect", GameResource.PiercingArrow, 1, BaseAmmoEffectClass.Strong).SetCustomName("Increased Damage"),
+            new NoAmmoEffect("Arrow Effect", GameResource.DefaultArrow, 0, BaseAmmoEffectClass.Default),
+        };
+
+        private static readonly List<BaseAmmoEffect> availableGunAmmoEffects = new List<BaseAmmoEffect>()
+        {
+            new NoAmmoEffect("Gun Effect", GameResource.PiercingArrow, 1, BaseAmmoEffectClass.Strong).SetCustomName("Increased Damage"),
+            new NoAmmoEffect("Gun Effect", GameResource.DefaultArrow, 0, BaseAmmoEffectClass.Default),
+        };
+
+        public override List<BaseAmmoEffect> GetAvailableAmmoEffects()
+        {
+            switch (currentWeapon)
+            {
+                case SoldierWeapon.Crossbow:
+                case SoldierWeapon.Bow:
+                    return availableArrowAmmoEffects;
+                case SoldierWeapon.Handgun:
+                case SoldierWeapon.Smg:
+                case SoldierWeapon.Blunderbuss:
+                case SoldierWeapon.Rifle:
+                    return availableGunAmmoEffects;
+            }
+            return null;
+        }
+
         private static readonly List<Upgrade> genericUpgrades = new List<Upgrade>()
         {
-            new BodyArmorUpgrade(), new CombatTrainingUpgrade(), new ExpertCombatTrainingUpgrade(), new ExpertMindTrainingUpgrade(), new ExpertMeleeTrainingUpgrade(), new FullBodyArmorUpgrade(), new LongerKnivesUpgrade(), new MeleeTrainingUpgrade(), new MindTrainingUpgrade(), new SharperKnivesUpgrade()
         };
 
         private static readonly List<Upgrade> knightUpgrades = new List<Upgrade>()

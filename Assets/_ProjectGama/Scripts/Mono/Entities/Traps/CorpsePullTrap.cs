@@ -8,7 +8,7 @@ using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules.Other;
-using Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTraps;
+using Assets._ProjectGama.Scripts.Data.Upgrades.CorpsePullTrap;
 using Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
@@ -43,7 +43,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public CorpsePullTrap()
         {
-            ammoTypes.Add(GameResource.InfiniteAmmo);
         }
 
         public override void Awake()
@@ -332,9 +331,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return sb.ToString();
         }
 
+        public override GameResource GetDefaultAmmoType()
+        {
+            return GameResource.InfiniteAmmo;
+        }
+
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
-            
+            new CorpsePullTrapCapacity1Upgrade(),
+            new CorpsePullTrapCapacity2Upgrade(),
         };
 
         public override List<Upgrade> GetAvailableUpgrades()

@@ -6,7 +6,7 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
-using Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTraps;
+using Assets._ProjectGama.Scripts.Data.AmmoEffects;
 using Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
@@ -27,8 +27,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     {
         public StunTrap()
         {
-            ammoTypes.Add(GameResource.PiercingStoneBullet);
-            ammoTypes.Add(GameResource.DefaultStoneBullet);
         }
 
         public override void Awake()
@@ -41,6 +39,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             base.Update();
         }
 
+        private static BaseAmmoEffect defaultStunEffect = new StunAmmoEffect("Bullet Effect", GameResource.DefaultStoneBullet, 0, BaseAmmoEffectClass.Default, 100, 10f);
+        private static BaseAmmoEffect weakenEffect = new WeakenAmmoEffect("Bullet Effect", GameResource.PiercingStoneBullet, 1, BaseAmmoEffectClass.Strong, 100, 60f, 0.25f);
+
+        private static readonly List<BaseAmmoEffect> availableAmmoEffects = new List<BaseAmmoEffect>()
+        {
+            new CombinedAmmoEffect("Bullet Effect", GameResource.PiercingStoneBullet, 1, BaseAmmoEffectClass.Strong, new List<BaseAmmoEffect>() { defaultStunEffect, weakenEffect })
+                .SetCustomName("Stun + Weaken")
+                .SetCustomDescription("Stunned enemies deal less damage"),
+            defaultStunEffect,
+        };
+
+        public override List<BaseAmmoEffect> GetAvailableAmmoEffects()
+        {
+            return availableAmmoEffects;
+        }
+
+        public override BaseAmmoEffect GetDefaultAmmoEffect()
+        {
+            return availableAmmoEffects[0];
+        }
+
         protected override bool CanAutoAttack(Entity target)
         {
             return target is Character character && !character.isStunned;
@@ -48,13 +67,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
-            new StunTrapTripleShotUpgrade(),
+            // branch 1
+            new StunTrap3ShotUpgrade(),
             new StunTrap6ShotUpgrade(),
+
+            // branch 2
             new StunTrapManualAimUpgrade(),
-            new StunTrapReloadSpeedUpgrade(),
-            new StunTrapRangeUpgrade(),
-            new StunTrapStunDurationUpgrade(),
-            new StunTrapVulnerableUpgrade()
+            new StunTrapImprovedAimUpgrade()
         };
 
         public override List<Upgrade> GetAvailableUpgrades()
@@ -80,6 +99,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             sb.AppendLine($"Ammo: {ammo} / {maxAmmo}");
 
             return sb.ToString();
+        }
+
+        public override GameResource GetDefaultAmmoType()
+        {
+            return GameResource.DefaultStoneBullet;
         }
     }
 }

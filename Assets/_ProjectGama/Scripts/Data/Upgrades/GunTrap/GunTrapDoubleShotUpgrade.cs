@@ -14,7 +14,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap
 
         public override string GetName()
         {
-            return "Dual Shot";
+            return "2 Bullets";
         }
 
         public override string GetShortDescription()
@@ -38,7 +38,12 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap
 
         public override UpgradeBranch GetUpgradeBranch()
         {
-            throw new NotImplementedException();
+            return UpgradeBranch.Branch1;
+        }
+
+        public override int GetUpgradeIndex()
+        {
+            return 0;
         }
 
         public override ItemCost[] GetResourceCost()

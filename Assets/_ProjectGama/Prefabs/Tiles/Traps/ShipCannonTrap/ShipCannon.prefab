@@ -468,6 +468,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: selectedAmmoEffect
+      Entry: 6
+      Data: 
     - Name: reloadBar
       Entry: 6
       Data: 
@@ -520,6 +523,9 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 8
+      Data: 
+    - Name: loadedAmmoEffect
+      Entry: 6
       Data: 
     - Name: projectileVelocity
       Entry: 7
@@ -666,18 +672,15 @@ MonoBehaviour:
   canAutoAim: 0
   fireInterval: 1
   fireSpreadDegrees: 1
-  maxAmmo: 10
-  ammo: 0
-  loadedAmmo: 12
-  ammoConsumedOnShot: 10
+  maxAmmo: 1
+  ammo: 1
+  loadedAmmoType: 0
+  ammoConsumedOnShot: 1
   projectilesShot: 1
   projectileDamage: 100
+  projectileVelocityAdd: 0
   projectileCriticalRate: 300
   autoshootAngle: 60
-  projectileApplyBleedChance: 0
-  projectileApplyBleedDamagePerTick: 0
-  projectileBleedIntervalSec: 0
-  projectileBleedDuration: 0
   chanceProjectileCollideWithDeadBodyMul: 1
   shootEmitNoiseIntensity: 135
   projectilePierceChance: 1000
@@ -685,11 +688,6 @@ MonoBehaviour:
   projectilePierceChanceDecreaseWhenPenetrated: 3
   maxAngleToAutoFire: 3
   nextFireTime: 0
-  stunChance: 0
-  stunDuration: 10
-  applyDamageWeaknessStrength: 0
-  applyDamageWeaknessChance: 0
-  applyDamageWeaknessDuration: 0
   kaboomShotSound: 
 --- !u!1001 &1243069793062011689
 PrefabInstance:

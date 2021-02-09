@@ -10,7 +10,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
     {
         public StunTrapManualAimUpgrade()
         {
-            SetDisjunctiveUpgrades(new Type[] { typeof(StunTrapTripleShotUpgrade) });
+            SetDisjunctiveUpgrades(new Type[] { typeof(StunTrap3ShotUpgrade) });
         }
 
         public override string GetName()
@@ -38,7 +38,12 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
 
         public override UpgradeBranch GetUpgradeBranch()
         {
-            throw new NotImplementedException();
+            return UpgradeBranch.Branch2;
+        }
+
+        public override int GetUpgradeIndex()
+        {
+            return 0;
         }
 
         public override ItemCost[] GetResourceCost()

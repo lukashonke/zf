@@ -10,8 +10,6 @@ using UnityEngine.Tilemaps;
 
 namespace Assets._ProjectGama.Scripts.Mono.Rooms
 {
-    //TODO when deleted, remove resources as well
-
     /// <summary>
     /// represents room that can contain Storage Box for storing resources
     /// </summary>

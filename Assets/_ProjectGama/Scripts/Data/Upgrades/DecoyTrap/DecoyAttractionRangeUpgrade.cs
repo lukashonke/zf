@@ -6,7 +6,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 
 namespace Assets._ProjectGama.Scripts.Data.Upgrades.DecoyTrap
 {
-    public sealed class DecoyAttractionRangeUpgrade : Upgrade
+    /*public sealed class DecoyAttractionRangeUpgrade : Upgrade
     {
         public DecoyAttractionRangeUpgrade()
         {
@@ -45,5 +45,5 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.DecoyTrap
         {
             return new ItemCost[0];
         }
-    }
+    }*/
 }

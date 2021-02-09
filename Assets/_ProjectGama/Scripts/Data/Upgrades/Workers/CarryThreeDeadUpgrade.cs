@@ -5,7 +5,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 
 namespace Assets._ProjectGama.Scripts.Data.Upgrades.Workers
 {
-    public class CarryThreeDeadUpgrade : Upgrade
+    /*public class CarryThreeDeadUpgrade : Upgrade
     {
         public override string GetName()
         {
@@ -38,5 +38,5 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Workers
         {
             return new ItemCost[] { new ItemCost(GameResource.Money, 500), };
         }
-    }
+    }*/
 }

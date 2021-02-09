@@ -91,12 +91,11 @@ public class BlowupManTrap : DecoyTrap
 
     private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
     {
-        new KaboomAttractionRangeUpgrade(),
         new KaboomHp2Upgrade(),
         new KaboomHp4Upgrade(),
+
         new KaboomPiercingUpgrade(),
         new KaboomProjectileUpgrade(),
-        new KaboomStunUpgrade()
     };
 
     public override List<Upgrade> GetAvailableUpgrades()

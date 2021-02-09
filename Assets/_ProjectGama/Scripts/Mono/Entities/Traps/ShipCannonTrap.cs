@@ -6,8 +6,9 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
-using Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTraps;
+using Assets._ProjectGama.Scripts.Data.AmmoEffects;
 using Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap;
+using Assets._ProjectGama.Scripts.Data.Upgrades.ShipCannonTrap;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Building;
@@ -32,8 +33,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public ShipCannonTrap()
         {
-            ammoTypes.Add(GameResource.PiercingStoneBullet);
-            ammoTypes.Add(GameResource.DefaultStoneBullet);
         }
 
         public override void Awake()
@@ -62,6 +61,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
+        private static readonly List<BaseAmmoEffect> availableAmmoEffects = new List<BaseAmmoEffect>()
+        {
+            new NoAmmoEffect("Hit Effect", GameResource.PiercingStoneBullet, 10, BaseAmmoEffectClass.Strong).SetCustomName("Increased Damage").SetCustomDescription("Deals more damage"),
+            new NoAmmoEffect("Hit Effect", GameResource.DefaultStoneBullet, 0, BaseAmmoEffectClass.Default),
+        };
+
+        public override List<BaseAmmoEffect> GetAvailableAmmoEffects()
+        {
+            return availableAmmoEffects;
+        }
+
         public override void Fire(Vector3 target)
         {
             base.Fire(target);
@@ -72,7 +82,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
-            // TODO Upgrades
+            new ShipCannonPowerUpgrade()
         };
 
         public override List<Upgrade> GetAvailableUpgrades()
@@ -98,6 +108,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             sb.AppendLine($"Ammo: {ammo} / {maxAmmo}");
 
             return sb.ToString();
+        }
+
+        public override GameResource GetDefaultAmmoType()
+        {
+            return GameResource.DefaultStoneBullet;
         }
     }
 }

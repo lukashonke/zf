@@ -7,7 +7,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 
 namespace Assets._ProjectGama.Scripts.Data.Upgrades.KaboomTrap
 {
-    public sealed class KaboomAttractionRangeUpgrade : Upgrade
+    /*public sealed class KaboomAttractionRangeUpgrade : Upgrade
     {
         public KaboomAttractionRangeUpgrade()
         {
@@ -46,5 +46,5 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.KaboomTrap
         {
             return new ItemCost[0];
         }
-    }
+    }*/
 }

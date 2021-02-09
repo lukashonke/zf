@@ -5,7 +5,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 
 namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
 {
-    public class ExpertCombatTrainingUpgrade : Upgrade
+    /*public class ExpertCombatTrainingUpgrade : Upgrade
     {
         public override string GetName()
         {
@@ -39,5 +39,5 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers
         {
             return new ItemCost[] { new ItemCost(GameResource.Money, 500), };
         }
-    }
+    }*/
 }

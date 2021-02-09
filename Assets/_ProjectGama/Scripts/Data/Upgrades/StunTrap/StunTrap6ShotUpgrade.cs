@@ -10,12 +10,12 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
     {
         public StunTrap6ShotUpgrade()
         {
-            SetConditionUpgrades(new Type[] { typeof(StunTrapTripleShotUpgrade) });
+            SetConditionUpgrades(new Type[] { typeof(StunTrap3ShotUpgrade) });
         }
 
         public override string GetName()
         {
-            return "6 Projectiles";
+            return "6 Bullets";
         }
 
         public override string GetShortDescription()
@@ -39,7 +39,12 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
 
         public override UpgradeBranch GetUpgradeBranch()
         {
-            throw new NotImplementedException();
+            return UpgradeBranch.Branch1;
+        }
+
+        public override int GetUpgradeIndex()
+        {
+            return 1;
         }
 
         public override ItemCost[] GetResourceCost()
