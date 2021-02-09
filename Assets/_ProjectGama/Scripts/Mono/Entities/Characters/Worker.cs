@@ -1611,7 +1611,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             //{
             //    switch (roomAtPos.GetRoomType())
             //    {
-            //        case RoomType.ZombieStorage:
+            //        case RoomType.ZombieExtractor:
             //        {
             //            /*if (GetActivity(typeof(CarryZombiesActivityOLD)) is CarryZombiesActivityOLD activity)
             //            {

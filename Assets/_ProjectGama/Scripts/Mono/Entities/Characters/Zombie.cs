@@ -440,7 +440,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.OnDropped(room);
 
-            if (room != null && room is ZombieStorageRoom)
+            if (room != null && room is ZombieExtractorRoom)
             {
                 isInZombieStorage = true;
             }

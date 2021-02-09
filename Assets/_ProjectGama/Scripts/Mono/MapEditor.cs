@@ -1197,9 +1197,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                     roomGo = Instantiate(Gamesystem.References.baracksRoomPrefab, roomPrefabPos, Quaternion.identity);
                     break;
                 }
-                case RoomType.ZombieStorage:
+                case RoomType.ZombieExtractor:
                 {
-                    roomGo = Instantiate(Gamesystem.References.zombieStorageRoomPrefab, roomPrefabPos, Quaternion.identity);
+                    roomGo = Instantiate(Gamesystem.References.monsterExtractorRoomPrefab, roomPrefabPos, Quaternion.identity);
                     break;
                 }
                 case RoomType.Storage:

@@ -32,9 +32,15 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                 yield break;
             }
 
-            var morgueRoom = extractor.GetRoom() as ZombieStorageRoom;
-
+            var morgueRoom = extractor.GetRoom() as ZombieExtractorRoom;
             if (morgueRoom == null)
+            {
+                worker.orchestratorData.nextMonsterExtractTime = Time.time + 1f;
+                yield break;
+            }
+
+            StorageRoom room = RoomUtils.GetNearestRoom(RoomType.Storage, worker.GetPosition()) as StorageRoom;
+            if (room == null)
             {
                 worker.orchestratorData.nextMonsterExtractTime = Time.time + 1f;
                 yield break;
@@ -54,7 +60,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             }
             else
             {
-                var storage = morgueRoom.storages.FirstOrDefault(s => s.HasAnyZombie());
+                var storage = room.corpseStorages.FirstOrDefault(s => s.HasAnyZombie());
                 if (storage == null)
                 {
                     worker.SetMoveTarget(() =>
@@ -73,7 +79,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
 
         public MonsterExtractor GetFreeMonsterExtractor(MonsterExtractor preference = null)
         {
-            foreach (ZombieStorageRoom room in GameobjectHolder.Instance.rooms.OfType<ZombieStorageRoom>())
+            foreach (ZombieExtractorRoom room in GameobjectHolder.Instance.rooms.OfType<ZombieExtractorRoom>())
             {
                 if (!room.CanFunction())
                 {

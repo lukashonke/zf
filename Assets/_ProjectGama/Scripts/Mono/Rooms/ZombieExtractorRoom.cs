@@ -14,14 +14,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
     /// represents room which can contain zombie storage boxes to store zombie corpses
     /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
-    public class ZombieStorageRoom : Room
+    public class ZombieExtractorRoom : Room
     {
         public List<MonsterExtractor> monsterExtractors;
-        public List<CorpseStorageBox> storages;
 
         public override RoomType GetRoomType()
         {
-            return RoomType.ZombieStorage;
+            return RoomType.ZombieExtractor;
         }
 
         public override void OnFoundStructuresInRoom(List<Structure> structures)
@@ -29,7 +28,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             base.OnFoundStructuresInRoom(structures);
 
             monsterExtractors = structures.OfType<MonsterExtractor>().ToList();
-            storages = structures.OfType<CorpseStorageBox>().ToList();
         }
 
         public StorageBox GetBoxForDrop(BoxType typ)
@@ -48,11 +46,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
 
             var structures = inBuildingWizard ? GetConstructionStructuresInRoom(true) : this.GetStructuresInRoom(true);
 
-            //TODO add requirement for corpse extractor?
-
-            if (!structures.OfType<StorageBox>().Any(b => b.GetStorageBoxType() == BoxType.Corpse))
+            if (!structures.OfType<MonsterExtractor>().Any())
             {
-                SetWarning("Build Corpse Storage Box");
+                SetWarning("Build Monster Extractor");
                 return false;
             }
             else
@@ -64,7 +60,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
 
         public override string GetRoomName()
         {
-            return "Morgue";
+            return "Monster Extractor";
         }
     }
 }

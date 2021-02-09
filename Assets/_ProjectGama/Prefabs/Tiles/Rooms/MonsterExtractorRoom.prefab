@@ -34,8 +34,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 3.9161487, y: 0.60700715}
+  m_AnchoredPosition: {x: 0.0318, y: 0}
+  m_SizeDelta: {x: 3.9797063, y: 0.60700715}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &3105617356218124114
 MeshRenderer:
@@ -98,7 +98,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Morgue
+  m_text: Monster Extractor
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -180,7 +180,7 @@ GameObject:
   - component: {fileID: 1406870808860924145}
   - component: {fileID: -2739818368210307761}
   m_Layer: 0
-  m_Name: ZombieStorageRoom
+  m_Name: MonsterExtractorRoom
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -219,6 +219,8 @@ MonoBehaviour:
   minimumHeightTiles: 3
   mustBeSurroundedByWalls: 0
   warningText: {fileID: 0}
+  monsterExtractors: []
+  corpseStorages: []
 --- !u!1001 &4670295638859873702
 PrefabInstance:
   m_ObjectHideFlags: 0
