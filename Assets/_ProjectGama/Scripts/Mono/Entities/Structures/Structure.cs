@@ -58,6 +58,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         private bool leftOverSpawned = false;
 
+        public bool unmaskFow = false;
+        public Vector2Int unmaskFowSize = Vector2Int.zero;
+
         public override void Awake()
         {
             base.Awake();
@@ -87,8 +90,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
                 foreach (Vector3Int tilePos in tilesPositions)
                 {
-                    //Debug.DrawLine(GetPosition(), tilePos, Color.yellow, 60f);
-                    gridInformation.SetPositionProperty(tilePos, "Structure", (Object) this.gameObject);
+                    if (RegisterStructureToTile())
+                    {
+                        //Debug.DrawLine(GetPosition(), tilePos, Color.yellow, 60f);
+                        gridInformation.SetPositionProperty(tilePos, "Structure", (Object)this.gameObject);
+                    }
 
                     if (!AllowRoomOnTiles())
                     {
@@ -298,7 +304,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 }
             }
 
-            if (tilesPositions != null)
+            if (tilesPositions != null && RegisterStructureToTile())
             {
                 foreach (Vector3Int tilePos in this.tilesPositions)
                 {
@@ -498,14 +504,26 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return true;
         }
 
+        private FowUnmask fowUnmask;
         public override void RegisterObject(GameObject prefab)
         {
             GameobjectHolder.Instance.AddStructure(this);
+
+            if (unmaskFow)
+            {
+                this.fowUnmask = FowUnmask.Create(gameObject, unmaskFowSize.x, unmaskFowSize.y);
+                GameobjectHolder.Instance.fowDrawInfos.Add(this.fowUnmask);
+            }
         }
 
         public override void UnregisterObject()
         {
             GameobjectHolder.Instance.RemoveStructure(this);
+
+            if (unmaskFow)
+            {
+                GameobjectHolder.Instance.fowDrawInfos.Remove(fowUnmask);
+            }
         }
 
         public override void OnDay()
@@ -633,6 +651,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public virtual bool AllowTriggerOnTiles()
         {
             return false;
+        }
+
+        public virtual bool ActsAsGroundWhenBuilding()
+        {
+            return false;
+        }
+
+        public virtual bool RegisterStructureToTile()
+        {
+            return true;
         }
 
         [Button("Debug Tiles")]

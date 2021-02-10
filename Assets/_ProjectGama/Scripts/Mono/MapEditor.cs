@@ -986,10 +986,43 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                                     if (activeBuildingItem.buildDuration > 0)
                                     {
-                                        AddScheduledBuild(new ScheduledBuild()
+                                        bool canScheduleBuild = false;
+
+                                        if (activeBuildingItem.spawnAtWarriorPortal &&
+                                            GameobjectHolder.Instance.structures.ContainsKey(typeof(WarriorPortal)))
                                         {
-                                            menuItem = activeBuildingItem,
-                                        });
+                                            var limit = GameobjectHolder.Instance.structures[typeof(WarriorPortal)].Sum(w => ((WarriorPortal) w).unitProduceQueueSize);
+
+                                            if (limit > GetScheduledBuildsCount())
+                                            {
+                                                canScheduleBuild = true;
+                                            }
+                                        }
+                                        else if (activeBuildingItem.spawnAtWorkerPortal &&
+                                            GameobjectHolder.Instance.structures.ContainsKey(typeof(WorkerPortal)))
+                                        {
+                                            var limit = GameobjectHolder.Instance.structures[typeof(WorkerPortal)].Sum(w => ((WorkerPortal)w).unitProduceQueueSize);
+
+                                            if (limit > GetScheduledBuildsCount())
+                                            {
+                                                canScheduleBuild = true;
+                                            }
+                                        }
+
+                                        if (canScheduleBuild)
+                                        {
+                                            AddScheduledBuild(new ScheduledBuild()
+                                            {
+                                                menuItem = activeBuildingItem,
+                                            });
+                                        }
+                                        else
+                                        {
+                                            Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enough recruit capacity", false);
+
+                                            MasterAudio.PlaySoundAndForget(Gamesystem.References.cannotBuildHereSoundEffect);
+                                        }
+                                        
                                     }
                                     else
                                     {
@@ -1197,9 +1230,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                     roomGo = Instantiate(Gamesystem.References.baracksRoomPrefab, roomPrefabPos, Quaternion.identity);
                     break;
                 }
-                case RoomType.ZombieStorage:
+                case RoomType.ZombieExtractor:
                 {
-                    roomGo = Instantiate(Gamesystem.References.zombieStorageRoomPrefab, roomPrefabPos, Quaternion.identity);
+                    roomGo = Instantiate(Gamesystem.References.monsterExtractorRoomPrefab, roomPrefabPos, Quaternion.identity);
                     break;
                 }
                 case RoomType.Storage:
@@ -1489,8 +1522,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 var tilePos = Gamesystem.Instance.StructuresTilemap.WorldToCell(pos);
 
-                var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, tilePos);
-                if (structure != null)
+                var structure = TilemapUtils.GetStructureAtTile(Gamesystem.Instance.GridInformation, tilePos);
+                if (structure != null && !structure.ActsAsGroundWhenBuilding())
                 {
                     return false;
                 }
@@ -2050,12 +2083,43 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (CanBuy(menuItem) && CanBuildAtPosition(Utils.GetMousePosition(), false, true))
                 {
-                    Buy(menuItem);
-
-                    AddScheduledBuild(new ScheduledBuild()
+                    bool canScheduleBuild = false;
+                    if (activeBuildingItem.spawnAtWarriorPortal &&
+                        GameobjectHolder.Instance.structures.ContainsKey(typeof(WarriorPortal)))
                     {
-                        menuItem = menuItem,
-                    });
+                        var limit = GameobjectHolder.Instance.structures[typeof(WarriorPortal)].Sum(w => ((WarriorPortal)w).unitProduceQueueSize);
+
+                        if (limit > GetScheduledBuildsCount())
+                        {
+                            canScheduleBuild = true;
+                        }
+                    }
+                    else if (activeBuildingItem.spawnAtWorkerPortal &&
+                             GameobjectHolder.Instance.structures.ContainsKey(typeof(WorkerPortal)))
+                    {
+                        var limit = GameobjectHolder.Instance.structures[typeof(WorkerPortal)].Sum(w => ((WorkerPortal)w).unitProduceQueueSize);
+
+                        if (limit > GetScheduledBuildsCount())
+                        {
+                            canScheduleBuild = true;
+                        }
+                    }
+
+                    if (canScheduleBuild)
+                    {
+                        Buy(menuItem);
+
+                        AddScheduledBuild(new ScheduledBuild()
+                        {
+                            menuItem = menuItem,
+                        });
+                    }
+                    else
+                    {
+                        Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enough recruitment capacity", false);
+
+                        MasterAudio.PlaySoundAndForget(Gamesystem.References.cannotBuildHereSoundEffect);
+                    }
                 }
 
                 this.activeBuildingCategory = null;
@@ -2278,7 +2342,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     var tilePos = Gamesystem.Instance.StructuresTilemap.WorldToCell(pos);
 
                     var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, tilePos);
-                    if (structure != null && structure.GetStructure() is Structure structureEntity && !structureEntity.AllowTriggerOnTiles())
+                      if (structure != null && structure.GetStructure() is Structure structureEntity && !structureEntity.AllowTriggerOnTiles() && !structureEntity.ActsAsGroundWhenBuilding())
                     {
                         return false;
                     }
@@ -2334,7 +2398,11 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                     if (structure == null || !activeBuildingItem.requiredStructures.Contains(structure.GetType()))
                     {
-                        return false;
+                        var constructionEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, tilePos);
+                        if (constructionEntity == null || !activeBuildingItem.requiredStructures.Contains(constructionEntity.prefab.GetStructure().GetType()))
+                        {
+                            return false;
+                        }
                     }
                 }
             }
@@ -2782,6 +2850,11 @@ namespace Assets._ProjectGama.Scripts.Mono
             build.buildEnd = Time.time + build.menuItem.buildDuration;
 
             scheduledBuilds.Add(build);
+        }
+
+        public int GetScheduledBuildsCount()
+        {
+            return scheduledBuilds.Count;
         }
 
         public List<ScheduledBuild> scheduledBuilds = new List<ScheduledBuild>();

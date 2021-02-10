@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Data.AmmoEffects;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
@@ -32,6 +33,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         public bool forceAlwaysSpawnObjectOnHit;
 
         public GameResource projectileType;
+
+        public BaseAmmoEffect projectileAmmoEffect;
 
         /// <summary>
         /// owner who shit this projectiel
@@ -144,6 +147,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         private bool originalDestroyOnContact;
         private float originalForceApply;
         private float originalChanceProjectileCollideWithDeadBodyMul;
+        private int originalLayer;
 
         public override void Start()
         {
@@ -172,6 +176,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             this.originalDestroyOnContact = destroyOnContact;
             this.originalForceApply = forceApply;
             this.originalChanceProjectileCollideWithDeadBodyMul = chanceProjectileCollideWithDeadBodyMul;
+            this.originalLayer = this.gameObject.layer;
         }
 
         private void RestorePrefabParameters()
@@ -192,10 +197,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             this.forceApply = originalForceApply;
             this.chanceProjectileCollideWithDeadBodyMul = originalChanceProjectileCollideWithDeadBodyMul;
 
+            this.gameObject.layer = originalLayer;
+
             this.owner = null;
             this.originalTarget = null;
             this.ignores = null;
             this.onHitAction = null;
+
+            this.projectileAmmoEffect = null;
         }
 
         public override void Awake()
@@ -407,11 +416,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 
                 var ammo = this.projectileType.GetAmmo();
 
+                // calculate base damage
                 Utils.CalculateFinalDamage(ref damage, isCritical, AttackType.Ranged, hitEntity, ownerCharacter);
 
+                // apply Ammo modifier
                 ammo.CalculateDamage(ref damage, isCritical, AttackType.Ranged, hitEntity, ownerCharacter);
 
+                // apply AmmoEffect modifier
+                projectileAmmoEffect?.CalculateDamage(ref damage, isCritical, AttackType.Ranged, hitEntity, ownerCharacter);
+
+                // run onhit triggers
                 onHitAction?.Invoke(hitEntity, isCritical);
+                projectileAmmoEffect?.OnProjectileHit(this, hitEntity, isCritical);
 
                 if (ownerCharacter != null)
                 {
@@ -530,6 +546,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 
         public override void UnregisterObject()
         {
+        }
+
+        public override void OnDisable()
+        {
+            base.OnDisable();
+
+
         }
     }
 

@@ -326,5 +326,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             return true;
         }
+
+        public override bool ActsAsGroundWhenBuilding()
+        {
+            return true;
+        }
+
+        public override bool RegisterStructureToTile()
+        {
+            return false;
+        }
     }
 }

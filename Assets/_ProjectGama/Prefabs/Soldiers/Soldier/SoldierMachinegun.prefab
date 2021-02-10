@@ -325,6 +325,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: selectedAmmoEffect
+      Entry: 6
+      Data: 
     - Name: stressBar
       Entry: 6
       Data: 
@@ -398,6 +401,9 @@ MonoBehaviour:
       Entry: 6
       Data: 
     - Name: reloadBar
+      Entry: 6
+      Data: 
+    - Name: loadedAmmoEffect
       Entry: 6
       Data: 
   parentEntity: {fileID: 0}
@@ -515,6 +521,7 @@ MonoBehaviour:
   fastRetreatDistance: 1.5
   panicDuration: 10
   fastRetreatDuration: 3
+  retreatDuration: 0
   interractionDistance: 0.5
   isAllowingRetreat: 1
   meleeAttackInterval: 5
@@ -563,8 +570,8 @@ MonoBehaviour:
   reloadDuration: 5
   magazineCapacity: 50
   magazineAmmo: 50
-  ammoTypes: 040000000c000000
   loadedAmmo: 12
+  defaultAmmoType: 12
   usesAmmo: 1
   isReloading: 0
   shootDamage: 25

@@ -151,7 +151,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject corpseResource;
 
         [Required] [FoldoutGroup("Prefabs Rooms")] public GameObject baracksRoomPrefab;
-        [Required] [FoldoutGroup("Prefabs Rooms")] public GameObject zombieStorageRoomPrefab;
+        [Required] [FoldoutGroup("Prefabs Rooms")] public GameObject monsterExtractorRoomPrefab;
         [Required] [FoldoutGroup("Prefabs Rooms")] public GameObject resourceStorageRoomPrefab;
         [Required] [FoldoutGroup("Prefabs Rooms")] public GameObject workshopRoomPrefab;
         [Required] [FoldoutGroup("Prefabs Rooms")] public GameObject farmRoomPrefab;

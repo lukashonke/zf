@@ -979,7 +979,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
             panelGo = infoPanel.GetChildByNameRecursively("CircleContainer");
 
-            if (this is Character ch)
+            if (this is Character ch && !(this is Zombie))
             {
                 var ammoEffectGo = panelGo.gameObject.transform.Find("EntityAmmo")?.gameObject;
                 var ammoTypes = ch.GetAvailableAmmoEffects();
@@ -992,7 +992,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                         visible.Add(ammoEffectGo);
 
                         var name = ammoEffectGo.GetChildrenWithName("Title").First().gameObject;
-                        name.GetComponent<TextMeshProUGUI>().text = ch.selectedAmmoEffect.GetName();
+                        name.GetComponent<TextMeshProUGUI>().text = ch.selectedAmmoEffect.GetTypeTitle() + ": " + ch.selectedAmmoEffect.GetName();
 
                         var description = ammoEffectGo.GetChildrenWithName("Description").First().gameObject;
                         description.GetComponent<TextMeshProUGUI>().text = ch.selectedAmmoEffect.GetDescription();
@@ -1001,7 +1001,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                         icon.GetComponent<Image>().sprite = ch.selectedAmmoEffect.GetCostResourceType().GetResourceIcon();
 
                         var cost = ammoEffectGo.GetChildrenWithName("Cost").First().gameObject;
-                        cost.GetComponent<TextMeshProUGUI>().text = $"consumes {ch.selectedAmmoEffect.GetCostResourceAmount()} {ch.selectedAmmoEffect.GetCostResourceType().GetResourceUiName()}";
+
+                        if (ch.selectedAmmoEffect.GetCostResourceAmount() > 0)
+                        {
+                            cost.GetComponent<TextMeshProUGUI>().text = $"consumes {ch.selectedAmmoEffect.GetCostResourceAmount()} {ch.selectedAmmoEffect.GetCostResourceType().GetResourceUiName()}";
+                        }
+                        else
+                        {
+                            cost.GetComponent<TextMeshProUGUI>().text = $"";
+                        }
 
                         var toggleButton = ammoEffectGo.GetComponent<Button>();
                         toggleButton.enabled = true;
@@ -2010,6 +2018,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             rb.collisionDetectionMode = continous ? CollisionDetectionMode2D.Continuous : CollisionDetectionMode2D.Discrete;
 
             temporarilyChangingRigidBodyType = false;
+        }
+
+        protected IEnumerator RunNextFrame(Action a)
+        {
+            yield return null;
+
+            a();
         }
 
         /// <summary>

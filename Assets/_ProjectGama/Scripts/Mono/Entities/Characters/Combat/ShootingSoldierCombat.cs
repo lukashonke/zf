@@ -294,6 +294,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                 projectile.pierceMaxCount = soldier.projectilePierceCount;
                 projectile.pierceChanceDecreaseWhenPenetrated = soldier.pierceChanceDecreaseWhenPenetrated;
 
+                projectile.projectileAmmoEffect = soldier.loadedAmmoEffect;
+
+                soldier.loadedAmmoEffect?.ApplyProjectileProperties(projectile);
+
                 Physics2D.IgnoreCollision(bulletCollider, soldier.GetComponent<Collider2D>());
                 if (soldier.parentEntity != null)
                 {
@@ -400,69 +404,53 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             }
         }
 
-        private float nextReloadTime = 0f;
-
-        private bool hadNoAmmo = false;
-
         /// <summary>
         /// starts Coroutine to reload gun
         /// </summary>
         public void StartReloading()
         {
-            if (Time.time < nextReloadTime)
-            {
-                return;
-            }
-
             var soldier = (Soldier) character;
 
             soldier.isReloading = true;
 
-            int boughtRounds = 0;
+            //TODO this will not work properly for soldiers with magazine > 1
+            // he will reload after some time and lose bought upgrades
 
-            foreach (GameResource type in soldier.ammoTypes)
+            if (soldier.selectedAmmoEffect != null)
             {
-                var ammoType = type.GetAmmo();
+                //TODO vzit v potaz obsah zasobniku, pokud ma v sobe ammo effect a nemuze si dovolit dobít na plno - pak by totiz to spadlo do defaultu a on by o to prisel
 
-                if (ammoType.IsInfinite() || !soldier.usesAmmo)
-                {
-                    boughtRounds = soldier.magazineCapacity;
-                    soldier.loadedAmmo = type;
-                    break;
-                }
+                var amount = soldier.selectedAmmoEffect.GetCostResourceAmount() * (soldier.magazineCapacity - soldier.magazineAmmo);
 
-                boughtRounds = Gamesystem.Instance.Status.GetAmmo(type, soldier.magazineCapacity, soldier.magazineCapacity, out int price);
+                //TODO oddelit typy nabitych nabojů u vojaka
+
+                bool hasEmptyMagazine = soldier.magazineAmmo == 0;
+
+                var boughtRounds = soldier.usesAmmo ? Gamesystem.Instance.Status.GetAmmo(soldier.selectedAmmoEffect.GetCostResourceType(),
+                    amount, amount,
+                    out int price) : soldier.magazineCapacity;
 
                 if (boughtRounds > 0)
                 {
-                    soldier.loadedAmmo = type;
-                    break;
+                    soldier.loadedAmmo = soldier.selectedAmmoEffect.GetCostResourceType();
+                    soldier.loadedAmmoEffect = soldier.selectedAmmoEffect;
                 }
-            }
-
-            if (boughtRounds > 0)
-            {
-                if (hadNoAmmo)
+                else
                 {
-                    int notificationId = ("soldier_outof" + soldier.ammoTypes.Last()).GetHashCode();
-                    Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
+                    soldier.loadedAmmo = soldier.GetDefaultAmmoResource();
+                    soldier.loadedAmmoEffect = soldier.GetDefaultAmmoEffect();
                 }
-
-                soldier.PlaySound(soldier.reloadSound);
-                Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "reloading!", 1f);
-
-                soldier.StartCoroutine(ReloadCoroutine(soldier, boughtRounds));
             }
             else
             {
-                int notificationId = ("soldier_outof" + soldier.ammoTypes.Last()).GetHashCode();
-                hadNoAmmo = true;
-                Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Out of {soldier.ammoTypes.Last().GetResourceUiName()}!", "One or more soldiers cannot shoot.", float.MaxValue, soldier.ammoTypes.Last().GetResourceIcon());
-
-                soldier.isReloading = false;
-
-                nextReloadTime = Time.time + .5f;
+                soldier.loadedAmmo = soldier.GetDefaultAmmoResource();
+                soldier.loadedAmmoEffect = soldier.GetDefaultAmmoEffect();
             }
+
+            soldier.PlaySound(soldier.reloadSound);
+            Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "reloading!", 1f);
+
+            soldier.StartCoroutine(ReloadCoroutine(soldier, soldier.magazineCapacity));
         }
 
         private IEnumerator ReloadCoroutine(Soldier soldier, int roundsBought)

@@ -6,11 +6,11 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 
 namespace Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap
 {
-    public sealed class GunTrapSilencerUpgrade : Upgrade
+    /*public sealed class GunTrapSilencerUpgrade : Upgrade
     {
         public GunTrapSilencerUpgrade()
         {
-            SetConditionUpgrades(new List<Type[]> { new Type[] { typeof(GunTrapManualAimingUpgrade), typeof(GunTrapFasterAimUpgrade), typeof(GunTrapReloadSpeedUpgrade), typeof(GunTrapRangeUpgrade) }, 
+            SetConditionUpgrades(new List<Type[]> { new Type[] { typeof(GunTrapManualAimingUpgrade), typeof(GunTrapImprovedAimUpgrade), typeof(GunTrapReloadSpeedUpgrade), typeof(GunTrapRangeUpgrade) }, 
                 new Type[] { typeof(GunTrapDualShotUpgrade), typeof(GunTrapPierceUpgrade), typeof(GunTrapReloadSpeedUpgrade), typeof(GunTrapFourProjectilesUpgrade) } });
         }
 
@@ -46,5 +46,5 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap
         {
             return new ItemCost[0];
         }
-    }
+    }*/
 }

@@ -4,7 +4,7 @@
     {
         Unknown,
         HeroLounge,
-        ZombieStorage,
+        ZombieExtractor,
         Storage,
         Workshop,
         Farm,

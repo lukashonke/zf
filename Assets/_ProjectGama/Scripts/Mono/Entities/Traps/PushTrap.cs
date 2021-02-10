@@ -209,7 +209,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             new PushTrapChainsawUpgrade(),
             new PushTrapForceUpgrade(),
-            new PushTrapReloadSpeedUpgrade(),
+
             new PushTrapSpikesUpgrade(),
             new PushTrapStunUpgrade()
         };

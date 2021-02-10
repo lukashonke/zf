@@ -21,7 +21,7 @@ namespace FoW
         public abstract void SetValues(byte[] values);
         public abstract void Draw(FogOfWarShape shape, bool ismultithreaded);
 
-        protected struct DrawInfo
+        public struct DrawInfo
         {
             public Vector2 fogCenterPos;
             public Vector2Int fogEyePos;

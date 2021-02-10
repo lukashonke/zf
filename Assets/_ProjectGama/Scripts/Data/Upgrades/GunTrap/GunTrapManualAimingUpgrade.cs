@@ -37,7 +37,12 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap
 
         public override UpgradeBranch GetUpgradeBranch()
         {
-            throw new NotImplementedException();
+            return UpgradeBranch.Branch2;
+        }
+
+        public override int GetUpgradeIndex()
+        {
+            return 0;
         }
 
         public override ItemCost[] GetResourceCost()

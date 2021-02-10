@@ -10,7 +10,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.KaboomTrap
     {
         public KaboomPiercingUpgrade()
         {
-            SetDisjunctiveUpgrades(new Type[] { typeof(KaboomHp2Upgrade) });
+            SetConditionUpgrades(new Type[] { typeof(KaboomProjectileUpgrade) });
         }
 
         public override string GetName()
@@ -41,7 +41,12 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.KaboomTrap
 
         public override UpgradeBranch GetUpgradeBranch()
         {
-            throw new NotImplementedException();
+            return UpgradeBranch.Branch2;
+        }
+
+        public override int GetUpgradeIndex()
+        {
+            return 1;
         }
 
         public override ItemCost[] GetResourceCost()

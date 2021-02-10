@@ -6,7 +6,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 
 namespace Assets._ProjectGama.Scripts.Data.Upgrades.KaboomTrap
 {
-    public sealed class KaboomStunUpgrade : Upgrade
+    /*public sealed class KaboomStunUpgrade : Upgrade
     {
         public KaboomStunUpgrade()
         {
@@ -37,12 +37,12 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.KaboomTrap
 
         public override UpgradeBranch GetUpgradeBranch()
         {
-            throw new NotImplementedException();
+            return UpgradeBranch.Branch2;
         }
 
         public override ItemCost[] GetResourceCost()
         {
             return new ItemCost[0];
         }
-    }
+    }*/
 }

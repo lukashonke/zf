@@ -450,6 +450,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: selectedAmmoEffect
+      Entry: 6
+      Data: 
     - Name: zombieRageBar
       Entry: 6
       Data: 
@@ -791,7 +794,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   team: 0
-  minFogStrength: 0.5
+  minFogStrength: 0.35
   onFogEnter:
     m_PersistentCalls:
       m_Calls:

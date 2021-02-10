@@ -289,6 +289,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: selectedAmmoEffect
+      Entry: 6
+      Data: 
     - Name: zombieRageBar
       Entry: 6
       Data: 
@@ -338,6 +341,7 @@ MonoBehaviour:
   isBuildingPlaceholder: 0
   isRegistered: 0
   team: 1
+  activityPoints: 0
   physicalSize: 1
   hp: 101000
   maxHp: 101000
@@ -351,6 +355,7 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
   buildDuration: 4
+  SpriteRenderer: {fileID: 0}
   receiveDamageEffect: {fileID: 9122114731627629023}
   onDieEffect: {fileID: 14412871960248657}
   receiveCriticalDamageEffect: {fileID: 3031172810863952928}
@@ -482,6 +487,7 @@ MonoBehaviour:
   randomSoundMaxInterval: 15
   sellOnDieAutomatically: 1
   sellOnCorpseDisappear: 0
+  activityPointsWhenKilled: 0
 --- !u!114 &7315946960774672250
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -639,7 +645,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   team: 0
-  minFogStrength: 0.5
+  minFogStrength: 0.35
   onFogEnter:
     m_PersistentCalls:
       m_Calls:

@@ -141,6 +141,8 @@ MonoBehaviour:
   tilesPositions: []
   regenerateHpAmount: 10
   regenerateHpIntervalSec: 1
+  unmaskFow: 1
+  unmaskFowSize: {x: 2, y: 2}
   canSurroundRooms: 1
   pathfindingTag: 2
   neighbourWalls: []

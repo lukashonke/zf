@@ -15,7 +15,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
 
         public override string GetName()
         {
-            return "Dual Arrow";
+            return "2 Arrows";
         }
 
         public override string GetShortDescription()

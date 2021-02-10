@@ -111,21 +111,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 carryingType = CarryingType.Zombie;
             }
 
-            Room room;
-            switch (carryingType)
-            {
-                case CarryingType.Zombie:
-                {
-                    room = RoomUtils.GetNearestRoom(RoomType.ZombieStorage, character.GetPosition());
-                    break;
-                }
-                case CarryingType.Resource:
-                {
-                    room = RoomUtils.GetNearestRoom(RoomType.Storage, character.GetPosition());
-                    break;
-                }
-                default: throw new NotImplementedException();
-            }
+            Room room = RoomUtils.GetNearestRoom(RoomType.Storage, character.GetPosition()) as StorageRoom;
 
             if (targetStorageBox == null)
             {
@@ -144,7 +130,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
                 int boxNotificationId;
                 string boxNotificationMessage;
-
+                var storageRoom = (StorageRoom)room;
                 switch (carryingType)
                 {
                     case CarryingType.Zombie:
@@ -152,7 +138,6 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                         boxNotificationId = ("worker_nofreezombiecorpsebox").GetHashCode();
                         boxNotificationMessage = "No free corpse capacity!";
 
-                        var storageRoom = (ZombieStorageRoom) room;
                         targetStorageBox = storageRoom.GetBoxForDrop(BoxType.Corpse);
                         break;
                     }
@@ -161,7 +146,6 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                         boxNotificationId = ("worker_nofreestoragebox").GetHashCode();
                         boxNotificationMessage = "No free storage capacity!";
 
-                        var storageRoom = (StorageRoom) room;
                         targetStorageBox = storageRoom.GetBoxForDrop(BoxType.Generic);
                         break;
                     }

@@ -408,6 +408,9 @@ MonoBehaviour:
     - Name: reloadBar
       Entry: 6
       Data: 
+    - Name: loadedAmmoEffect
+      Entry: 6
+      Data: 
   parentEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
@@ -572,8 +575,8 @@ MonoBehaviour:
   reloadDuration: 0.1
   magazineCapacity: 5
   magazineAmmo: 5
-  ammoTypes: 0d000000
   loadedAmmo: 13
+  defaultAmmoType: 13
   usesAmmo: 0
   isReloading: 0
   shootDamage: 50

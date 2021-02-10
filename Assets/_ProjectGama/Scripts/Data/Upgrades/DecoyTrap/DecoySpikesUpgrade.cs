@@ -10,7 +10,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.DecoyTrap
     {
         public DecoySpikesUpgrade()
         {
-            SetConditionUpgrades(new Type[] { typeof(DecoyHappinessUpgrade) });
+            SetDisjunctiveUpgrades(new Type[] { typeof(DecoyHp2Upgrade) });
         }
 
         public override string GetName()
@@ -37,7 +37,12 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.DecoyTrap
 
         public override UpgradeBranch GetUpgradeBranch()
         {
-            throw new NotImplementedException();
+            return UpgradeBranch.Branch2;
+        }
+
+        public override int GetUpgradeIndex()
+        {
+            return 0;
         }
 
         public override ItemCost[] GetResourceCost()

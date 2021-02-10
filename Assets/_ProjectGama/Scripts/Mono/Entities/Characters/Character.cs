@@ -2050,6 +2050,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return upgrades;
         }
 
+        /// <summary>
+        /// First item in the list is preselected for every new entity
+        /// </summary>
+        /// <returns></returns>
         public virtual List<BaseAmmoEffect> GetAvailableAmmoEffects()
         {
             return null;
@@ -2194,6 +2198,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public virtual PathSmoothingType GetDefaultPathSmoothing()
         {
             return PathSmoothingType.Default;
+        }
+
+        public virtual BaseAmmoEffect GetDefaultAmmoEffect()
+        {
+            return null;
         }
 
         public void ResetPathSmoothing()

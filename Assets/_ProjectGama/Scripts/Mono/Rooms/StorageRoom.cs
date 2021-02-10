@@ -10,23 +10,25 @@ using UnityEngine.Tilemaps;
 
 namespace Assets._ProjectGama.Scripts.Mono.Rooms
 {
-    //TODO when deleted, remove resources as well
-
     /// <summary>
     /// represents room that can contain Storage Box for storing resources
     /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
     public class StorageRoom : Room
     {
+        public List<CorpseStorageBox> corpseStorages;
+
         public override RoomType GetRoomType()
         {
             return RoomType.Storage;
         }
 
-        /*public Vector3 GetNextPositionForDrop(Entity droppedEntity)
+        public override void OnFoundStructuresInRoom(List<Structure> structures)
         {
-            return TilemapUtils.TileCenter(tiles[0], Gamesystem.Instance.StructuresTilemap);
-        }*/
+            base.OnFoundStructuresInRoom(structures);
+
+            corpseStorages = structures.OfType<CorpseStorageBox>().ToList();
+        }
 
         public StorageBox GetBoxForDrop(BoxType typ)
         {
@@ -49,15 +51,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
 
             var structures = inBuildingWizard ? GetConstructionStructuresInRoom(true) : this.GetStructuresInRoom(true);
 
-            if (!structures.OfType<StorageBox>().Any(b => b.GetStorageBoxType() == BoxType.Generic))
-            {
-                SetWarning("Build Storage Box");
-                return false;
-            }
-            else
+            if (structures.OfType<StorageBox>().Any(b => b.GetStorageBoxType() == BoxType.Generic) &&
+                structures.OfType<StorageBox>().Any(b => b.GetStorageBoxType() == BoxType.Corpse))
             {
                 SetWarning(null);
                 return true;
+            }
+            else
+            {
+                SetWarning("Build Storage and Corpse Box");
+                return false;
             }
         }
 

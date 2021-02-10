@@ -244,16 +244,17 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        label = "Morgue",
+                        label = "Monster Extractor",
                         action = BuildAction.Buy,
                         tool = BuildTool.Rect,
                         entity = new RoomDefineEntity()
                         {
-                            roomType = RoomType.ZombieStorage,
+                            roomType = RoomType.ZombieExtractor,
                             placeholder = Gamesystem.References.roomPlaceholder,
-                            deletePlaceholder = Gamesystem.References.roomDeletePlaceholder
+                            deletePlaceholder = Gamesystem.References.roomDeletePlaceholder,
+                            encloseWith = woodenWall
                         },
-                        description = "Defined space for storing and extracting dead monsters.",
+                        description = "Defined space for extracting dead monsters.",
                         additionalDescription = new List<string>() { "only 1 can be defined" },
                         limitUnits = 1
                     },
@@ -420,10 +421,10 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.References.monsterExtractor,
                             snapToTileCenter = true
                         },
-                        requiredRooms = new List<RoomType> {RoomType.ZombieStorage },
+                        requiredRooms = new List<RoomType> {RoomType.ZombieExtractor },
                         buildOnGround = true,
                         description = "Required to extract essence from monsters.",
-                        additionalDescription = new List<string>() { "must be built in Morgue room" },
+                        additionalDescription = new List<string>() { "must be built in Monster Extractor room" },
                     },
                     new BuildMenuItem
                     {
@@ -502,7 +503,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.References.corpseStorageBox,
                             snapToTileCenter = true
                         },
-                        requiredRooms = new List<RoomType> {RoomType.ZombieStorage },
+                        requiredRooms = new List<RoomType> {RoomType.ZombieExtractor },
                         buildOnGround = true,
                         description = "Small Box for storing dead zombies.",
                         additionalDescription = new List<string>() { "must be built in zombie morgue", "first one is free" },
@@ -519,10 +520,10 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.References.largeCorpseStorageBox,
                             snapToTileCenter = true
                         },
-                        requiredRooms = new List<RoomType> {RoomType.ZombieStorage },
+                        requiredRooms = new List<RoomType> {RoomType.Storage },
                         buildOnGround = true,
                         description = "Large Box for storing dead zombies.",
-                        additionalDescription = new List<string>() { "must be built in zombie morgue", "first one is free" },
+                        additionalDescription = new List<string>() { "must be built in storage room", "first one is free" },
                         freeUnits = 1,
                     },
                     new BuildMenuItem
