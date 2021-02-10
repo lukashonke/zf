@@ -247,6 +247,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Ai.Modules.Add(new PlayerRequirementModule(5f));
             Ai.Modules.Add(new HealthRegenerationModule(regenerateHpInterval));
             //Ai.Modules.Add(new BarracksModule(aiUpdateInterval));
+
+
+            this.HandleSpawnEffect();
+        }
+
+        private void HandleSpawnEffect()
+        {
+            var effectSpawner = GetComponentInChildren<SpawnEffect>();
+
+            if (effectSpawner != null)
+            {
+                effectSpawner.PlaySpawnEffect();
+            }
+            else
+            {
+                Debug.Log($"Soldier: {this.name} has no spawn effect");
+            }
         }
 
         protected override void RefreshRotationToAttackTarget()
