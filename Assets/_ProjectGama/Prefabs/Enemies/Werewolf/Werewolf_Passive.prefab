@@ -711,7 +711,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   team: 0
-  minFogStrength: 0.25
+  minFogStrength: 0.35
   onFogEnter:
     m_PersistentCalls:
       m_Calls:
