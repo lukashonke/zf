@@ -2020,6 +2020,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             temporarilyChangingRigidBodyType = false;
         }
 
+        protected IEnumerator RunNextFrame(Action a)
+        {
+            yield return null;
+
+            a();
+        }
+
         /// <summary>
         /// called when this entity is despawned and moved back to PoolManager
         /// </summary>

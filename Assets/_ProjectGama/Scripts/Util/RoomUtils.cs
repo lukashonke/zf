@@ -12,7 +12,7 @@ namespace Assets._ProjectGama.Scripts.Util
 {
     public static class RoomUtils
     {
-        private static List<PrefabIds> storageAllowedStructures = new List<PrefabIds>() {PrefabIds.LargeStorageBox, PrefabIds.Lamp};
+        private static List<PrefabIds> storageAllowedStructures = new List<PrefabIds>() {PrefabIds.LargeStorageBox, PrefabIds.LargeCorpseStorageBox, PrefabIds.Lamp};
         private static List<PrefabIds> monsterExtractorAllowedStructures = new List<PrefabIds>() {PrefabIds.MonsterExtractor, PrefabIds.Lamp};
         private static List<PrefabIds> workshopAllowedStructures = new List<PrefabIds>() {PrefabIds.WorkshopBench, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
         private static List<PrefabIds> farmAllowedStructures = new List<PrefabIds>() {PrefabIds.Oven, PrefabIds.CropField, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
@@ -20,7 +20,7 @@ namespace Assets._ProjectGama.Scripts.Util
         private static List<PrefabIds> warriorPortalAllowedStructures = new List<PrefabIds>() {PrefabIds.WarriorPortal, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
         private static List<PrefabIds> workerPortalAllowedStructures = new List<PrefabIds>() { PrefabIds.WorkerPortal, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
 
-        private static List<PrefabIds> storageMinimumRequiredStructures = new List<PrefabIds>() {PrefabIds.LargeStorageBox };
+        private static List<PrefabIds> storageMinimumRequiredStructures = new List<PrefabIds>() {PrefabIds.LargeStorageBox, PrefabIds.LargeCorpseStorageBox };
         private static List<PrefabIds> monsterExtractorRequiredStructures = new List<PrefabIds>() {PrefabIds.MonsterExtractor };
         private static List<PrefabIds> workshopRequiredStructures = new List<PrefabIds>() {PrefabIds.WorkshopBench};
         private static List<PrefabIds> farmRequiredStructures = new List<PrefabIds>() {PrefabIds.Oven, PrefabIds.CropField};

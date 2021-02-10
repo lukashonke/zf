@@ -1,4 +1,6 @@
-﻿using UnityEngine;
+﻿using Assets._ProjectGama.Scripts.Mono;
+using Assets._ProjectGama.Scripts.Mono.Entities;
+using UnityEngine;
 
 namespace FoW
 {
@@ -175,6 +177,36 @@ namespace FoW
                         continue;
 
                     Unfog(x, y, shape.GetFalloff(centeroffset.magnitude / lineofsightradius));
+                }
+            }
+        }
+
+        public void UnfogObject(DrawInfo info)
+        {
+            for (int y = info.yMin; y <= info.yMax; ++y)
+            {
+                for (int x = info.xMin; x <= info.xMax; ++x)
+                {
+                    Unfog(x, y, 1);
+                }
+            }
+        }
+
+        public void UnfogObject(GameObject gameObject)
+        {
+            var shape = new FogOfWarShapeBox();
+            shape.rotateToForward = false;
+            shape.eyePosition = gameObject.transform.position;
+            shape.brightness = 1;
+            shape.foward = FogOfWarConversion.TransformFogPlaneForward(gameObject.transform, FogOfWarPlane.XY);
+            shape.size = new Vector2(2, 2);
+
+            DrawInfo info = new DrawInfo(_map, shape);
+            for (int y = info.yMin; y <= info.yMax; ++y)
+            {
+                for (int x = info.xMin; x <= info.xMax; ++x)
+                {
+                    Unfog(x, y, 1);
                 }
             }
         }

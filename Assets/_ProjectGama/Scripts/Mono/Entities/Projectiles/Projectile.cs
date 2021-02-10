@@ -147,6 +147,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         private bool originalDestroyOnContact;
         private float originalForceApply;
         private float originalChanceProjectileCollideWithDeadBodyMul;
+        private int originalLayer;
 
         public override void Start()
         {
@@ -175,6 +176,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             this.originalDestroyOnContact = destroyOnContact;
             this.originalForceApply = forceApply;
             this.originalChanceProjectileCollideWithDeadBodyMul = chanceProjectileCollideWithDeadBodyMul;
+            this.originalLayer = this.gameObject.layer;
         }
 
         private void RestorePrefabParameters()
@@ -194,6 +196,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             this.destroyOnContact = originalDestroyOnContact;
             this.forceApply = originalForceApply;
             this.chanceProjectileCollideWithDeadBodyMul = originalChanceProjectileCollideWithDeadBodyMul;
+
+            this.gameObject.layer = originalLayer;
 
             this.owner = null;
             this.originalTarget = null;
@@ -542,6 +546,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 
         public override void UnregisterObject()
         {
+        }
+
+        public override void OnDisable()
+        {
+            base.OnDisable();
+
+
         }
     }
 

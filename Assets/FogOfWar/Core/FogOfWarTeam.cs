@@ -1,6 +1,11 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using UnityEngine;
+using Debug = UnityEngine.Debug;
 
 namespace FoW
 {
@@ -481,11 +486,42 @@ namespace FoW
             // draw unit shapes
             ProcessUnits(_stopwatch);
 
+            // ---------- custom code LH
+            if (_drawer is FogOfWarDrawerSoftware softwareDrawer)
+            {
+                for (var index = 0; index < GameobjectHolder.Instance.fowDrawInfos.Count; index++)
+                {
+                    FowUnmask unmask = GameobjectHolder.Instance.fowDrawInfos[index];
+                    softwareDrawer.UnfogObject(unmask.fowDrawInfo);
+                }
+            }
+
             // compile final texture
             _timeSinceLastUpdate += Time.deltaTime;
             CompileFinalTexture(ref _timeSinceLastUpdate, true);
 
             _stopwatch.Stop();
+        }
+
+        private FogOfWarMap cachedMap;
+
+        public FogOfWarDrawer.DrawInfo CreateFogOfWarDrawInfoForGameobject(GameObject gameObject, int sizeX, int sizeY)
+        {
+            if (cachedMap == null)
+            {
+                cachedMap = new FogOfWarMap(this);
+            }
+
+            var shape = new FogOfWarShapeBox();
+            shape.rotateToForward = false;
+            shape.eyePosition = gameObject.transform.position;
+            shape.brightness = 1;
+            shape.foward = FogOfWarConversion.TransformFogPlaneForward(gameObject.transform, FogOfWarPlane.XY);
+            shape.size = new Vector2(sizeX, sizeY);
+
+            FogOfWarDrawer.DrawInfo info = new FogOfWarDrawer.DrawInfo(cachedMap, shape);
+
+            return info;
         }
 
         static byte GetFadeAmount(float fadeduration, ref float fadeamount, float deltatime)

@@ -14,6 +14,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public class WorkerPortal : Structure
     {
+        public int unitProduceQueueSize = 5;
+
         public WorkerPortal()
         {
             width = 3;

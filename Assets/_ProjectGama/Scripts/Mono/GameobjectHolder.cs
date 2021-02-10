@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
@@ -20,6 +21,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public Dictionary<long, Entity> references = new Dictionary<long, Entity>();
 
+        public List<FowUnmask> fowDrawInfos = new List<FowUnmask>();
+
         public List<Player> soldiers = new List<Player>();
         public List<Player> workers = new List<Player>();
         public IEnumerable<Player> players => soldiers.Union(workers);
@@ -30,6 +33,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         public Dictionary<Type, List<Entity>> genericObjects = new Dictionary<Type, List<Entity>>();
         public List<Room> rooms = new List<Room>();
         public Dictionary<Vector3Int, int> customFloors = new Dictionary<Vector3Int, int>();
+
 
         public List<ConstructionEntity> constructionEntities = new List<ConstructionEntity>();
         
