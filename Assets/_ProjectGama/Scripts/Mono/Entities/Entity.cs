@@ -143,6 +143,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         private bool canBeInsideWalls = false;
         public SpriteRenderer SpriteRenderer;
 
+        public bool builtByPlayer = false;
+
         private Dictionary<LineRenderer, Func<Vector3[]>> lineRenderers;
 
         public Entity()
@@ -1692,7 +1694,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         {
             var item = Gamesystem.Instance.MapEditor.GetBuildMenuItem(prefabId);
 
-            if (item != null)
+            if (item != null/* && builtByPlayer*/) 
             {
                 var cost = item.sellItems;
 

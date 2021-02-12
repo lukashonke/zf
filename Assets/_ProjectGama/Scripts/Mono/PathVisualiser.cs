@@ -74,7 +74,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 lookingForPath = false;
                 PolylinePath polylinePath = new PolylinePath();
                 polylinePath.AddPoints(path.vectorPath);
-                ShapesDrawer.Draw(() => Shapes.Draw.Polyline(polylinePath, new Color(.5f, .5f, .5f, .5f)), 1.2f, this.gameObject, false, NotificationConstants.VisualiseGlobalZombieBaitPath.ToString());
+                ShapesDrawer.Draw(() => Shapes.Draw.Polyline(polylinePath, new Color(.5f, .5f, .5f, .5f)), 3.5f, this.gameObject, false, NotificationConstants.VisualiseGlobalZombieBaitPath.ToString());
             }));
 
             //Destroy(newPlaceholder);
