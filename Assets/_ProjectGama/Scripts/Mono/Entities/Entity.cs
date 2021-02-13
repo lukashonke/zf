@@ -1046,7 +1046,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
                 if (allUpgrades != null)
                 {
-                    foreach (var upgrade in allUpgrades.Where(u => u.GetUpgradeIndex() >= 0))
+                    foreach (Upgrade upgrade in allUpgrades.Where(u => u.GetUpgradeIndex() >= 0))
                     {
                         string itemName = $"Action_{upgrade.GetUpgradeBranch().ToString()}_{upgrade.GetUpgradeIndex()}";
 
@@ -1087,12 +1087,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
                         EventTrigger.Entry entry = new EventTrigger.Entry();
                         entry.eventID = EventTriggerType.PointerEnter;
-                        entry.callback.AddListener((data) => { tooltip.SetActive(true); });
+                        entry.callback.AddListener((data) =>
+                        {
+                            tooltip.SetActive(true);
+                            upgrade.OnHoverEnter(ch);
+                        });
                         eventTrigger.triggers.Add(entry);
 
                         entry = new EventTrigger.Entry();
                         entry.eventID = EventTriggerType.PointerExit;
-                        entry.callback.AddListener((data) => { tooltip.SetActive(false); });
+                        entry.callback.AddListener((data) =>
+                        {
+                            tooltip.SetActive(false);
+                            upgrade.OnHoverEnd(ch);
+                        });
                         eventTrigger.triggers.Add(entry);
 
                         buyButton.onClick.RemoveAllListeners();

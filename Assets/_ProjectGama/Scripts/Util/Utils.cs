@@ -395,6 +395,11 @@ namespace Assets._ProjectGama.Scripts.Util
             return pos;
         }
 
+        public static Vector3 GetPerpendicularVector(Vector3 vector)
+        {
+            return new Vector3(vector.y, -vector.x);
+        }
+
         /// <summary>
         /// returns true if path is possible between two points. 
         /// doesnt consider how difficult that path is, just if its possible at all
@@ -1347,5 +1352,12 @@ namespace Assets._ProjectGama.Scripts.Util
         }
 
         public static BaseAmmo GetAmmo(this GameResource resource) => Gamesystem.Instance.GetAmmo(resource);
+
+        public static float PingBetweenAngles(float angle, float speed)
+        {
+            var stage = (Time.time*speed) % (angle * 4) > (angle*2) ? -1 : 1;
+
+            return ((Time.time * speed) % (angle*2) - angle) * stage;
+        }
     }
 }
