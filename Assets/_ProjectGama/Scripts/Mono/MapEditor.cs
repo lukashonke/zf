@@ -2399,7 +2399,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     if (structure == null || !activeBuildingItem.requiredStructures.Contains(structure.GetType()))
                     {
                         var constructionEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, tilePos);
-                        if (constructionEntity == null || !activeBuildingItem.requiredStructures.Contains(constructionEntity.prefab.GetStructure().GetType()))
+                        if (constructionEntity == null || !activeBuildingItem.requiredStructures.Contains(constructionEntity.prefab.GetEntity().GetType()))
                         {
                             return false;
                         }

@@ -209,6 +209,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             if (entity != null)
             {
+                entity.builtByPlayer = true;
                 entity.PlayOnBuiltByWorkerSound();
             }
 

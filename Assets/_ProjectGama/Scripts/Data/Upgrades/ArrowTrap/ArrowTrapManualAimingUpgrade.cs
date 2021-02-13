@@ -1,12 +1,17 @@
 ﻿using System;
+using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
+using Assets._ProjectGama.Scripts.Util;
+using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
 {
     public sealed class ArrowTrapManualAimingUpgrade : Upgrade
     {
+        private const float angle = 45f;
+
         public ArrowTrapManualAimingUpgrade()
         {
             SetDisjunctiveUpgrades(new Type[] { typeof(ArrowTrapDoubleShotUpgrade) });
@@ -32,7 +37,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
             var trap = (ShootingTrap) ch;
 
             trap.canAutoAim = true;
-            trap.maxAngleToAutoFire = 45f;
+            trap.maxAngleToAutoFire = angle;
         }
 
         public override UpgradeBranch GetUpgradeBranch()
@@ -48,6 +53,31 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
         public override ItemCost[] GetResourceCost()
         {
             return new ItemCost[0];
+        }
+
+        public override void OnHoverUpdate(Character character)
+        {
+            if (character is Mono.Entities.Traps.ArrowTrap trap)
+            {
+                var heading = trap.GetForwardVector(Utils.PingBetweenAngles(angle, 20));
+
+                var heading1 = trap.GetForwardVector(angle);
+                var heading2 = trap.GetForwardVector(-angle);
+
+                var from1 = character.GetPosition();
+
+                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(from1, from1 + heading1*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(ArrowTrapManualAimingUpgrade) + "border1");
+                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(from1, from1 + heading2*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(ArrowTrapManualAimingUpgrade) + "border2");
+                ShapesDrawer.Draw(() => Shapes.Draw.Line(from1, from1 + heading*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(ArrowTrapManualAimingUpgrade) + "line1");
+            }
+        }
+
+        public override void OnHoverEnd(Character character)
+        {
+            base.OnHoverEnd(character);
+            ShapesDrawer.Remove(nameof(ArrowTrapManualAimingUpgrade) + "line1");
+            ShapesDrawer.Remove(nameof(ArrowTrapManualAimingUpgrade) + "border1");
+            ShapesDrawer.Remove(nameof(ArrowTrapManualAimingUpgrade) + "border2");
         }
     }
 }

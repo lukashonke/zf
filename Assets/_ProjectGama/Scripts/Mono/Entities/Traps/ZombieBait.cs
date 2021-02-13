@@ -108,7 +108,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             yield return new WaitForSeconds(1f);
 
-            while (isAlive)
+            while (isAlive && outerRange > 0)
             {
                 var nearbyCount = Utils.GetObjectsAtPosition(GetPosition(), buffer, outerRange, 1 << Utils.ENEMIES_LAYER);
                 for (int i = 0; i < nearbyCount; i++)

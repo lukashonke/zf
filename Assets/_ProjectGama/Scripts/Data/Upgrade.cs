@@ -1,8 +1,11 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Remoting.Messaging;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
+using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Data
 {
@@ -67,6 +70,39 @@ namespace Assets._ProjectGama.Scripts.Data
         protected virtual void SetDisjunctiveUpgrades(Type[] upgrades)
         {
             this.disjunctiveUpgrades = upgrades;
+        }
+
+        private bool hovered = false;
+        private bool hoverCoroutineStarted = false;
+
+        public virtual void OnHoverEnter(Character character)
+        {
+            hovered = true;
+            if (!hoverCoroutineStarted)
+            {
+                character.StartCoroutine(HoverCoroutine(character));
+            }
+        }
+
+        protected virtual IEnumerator HoverCoroutine(Character character)
+        {
+            hoverCoroutineStarted = true;
+            while (hovered)
+            {
+                OnHoverUpdate(character);
+                yield return null;
+            }
+            hoverCoroutineStarted = false;
+        }
+
+        public virtual void OnHoverUpdate(Character character)
+        {
+            //TODO
+        }
+
+        public virtual void OnHoverEnd(Character character)
+        {
+            hovered = false;
         }
 
         public abstract ItemCost[] GetResourceCost();
