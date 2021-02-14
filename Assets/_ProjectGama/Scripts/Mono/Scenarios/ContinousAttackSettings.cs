@@ -1,0 +1,133 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Util;
+using UnityEngine;
+using Object = UnityEngine.Object;
+using Random = UnityEngine.Random;
+
+namespace Assets._ProjectGama.Scripts.Mono.Scenarios
+{
+    [Serializable]
+    public class ContinousAttackSettings
+    {
+        public List<ContinousAttackSettingsType> settings = new List<ContinousAttackSettingsType>();
+
+        public List<Transform> spawns = new List<Transform>();
+
+        private Dictionary<ContinousAttacksEnemyClass, List<GameObject>> prefabs;
+
+        public void OnStart()
+        {
+            prefabs = new Dictionary<ContinousAttacksEnemyClass, List<GameObject>>();
+
+            prefabs.Add(ContinousAttacksEnemyClass.WeakZombie, new List<GameObject>()
+            {
+                Gamesystem.Instance.references.zombieWeakPrefab, 
+                Gamesystem.Instance.references.zombieWeakFatPrefab,
+                Gamesystem.Instance.references.zombieWeakSkinnyPrefab
+            });
+
+            prefabs.Add(ContinousAttacksEnemyClass.Zombie, new List<GameObject>()
+            {
+                Gamesystem.Instance.references.zombiePrefab, 
+                Gamesystem.Instance.references.zombieFatPrefab,
+                Gamesystem.Instance.references.zombieSkinnyPrefab
+            });
+
+            prefabs.Add(ContinousAttacksEnemyClass.EnhancedZombie, new List<GameObject>()
+            {
+                Gamesystem.Instance.references.zombieEnhancedPrefab, 
+                Gamesystem.Instance.references.zombieEnhancedFatPrefab,
+                Gamesystem.Instance.references.zombieEnhancedSkinnyPrefab
+            });
+
+            prefabs.Add(ContinousAttacksEnemyClass.Werewolf, new List<GameObject>()
+            {
+                Gamesystem.Instance.references.werewolfPrefab, 
+            });
+
+            prefabs.Add(ContinousAttacksEnemyClass.Skeleton, new List<GameObject>()
+            {
+                Gamesystem.Instance.references.skeletonPrefab, 
+            });
+
+            foreach (var settings in settings)
+            {
+                if (settings.countPerMinute > 0)
+                {
+                    settings.nextSpawnTime = Time.time + (60 / settings.countPerMinute);
+                }
+                else
+                {
+                    settings.nextSpawnTime = -1;
+                }
+            }
+        }
+
+        public void OnUpdate()
+        {
+            if (spawns.Count == 0) return;
+
+            foreach (var kp in settings)
+            {
+                if (kp.nextSpawnTime > 0 && kp.nextSpawnTime < Time.time)
+                {
+                    kp.nextSpawnTime = Time.time + (60 / kp.countPerMinute);
+                    SpawnSingle(spawns[Random.Range(0, spawns.Count)], kp, 1);
+                }
+            }
+        }
+
+        private void SpawnSingle(Transform transform, ContinousAttackSettingsType spawnSettings, int count)
+        {
+            var available = prefabs[spawnSettings.monsterClass];
+            for (int i = 0; i < count; i++)
+            {
+                var toSpawn = available[Random.Range(0, available.Count)];
+                    
+                var pos = Utils.GenerateRandomPositionAround(transform.transform.position, 1f, 0.1f);
+                var go = Gamesystem.CreateObject(toSpawn, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
+
+                if (spawnSettings.ai != null && spawnSettings.ai.behaviour != AttackWaveGroupBehaviour.None)
+                {
+                    go.GetZombie().scriptedBehaviour = spawnSettings.ai;
+                }
+
+                go.GetZombie().wanderCloserToPlayerDistancePerSecond = spawnSettings.wanderTowardsPlayerTilesPerSecond;
+                go.GetZombie().SetRandomWanderDistanceDecreasePerSecond(spawnSettings.wanderTowardsPlayerTilesPerSecond);
+            }
+        }
+    }
+
+    [Serializable]
+    public class ContinousAttackSettingsType
+    {
+        public ContinousAttacksEnemyClass monsterClass;
+
+        public float countPerMinute;
+
+        public float wanderTowardsPlayerTilesPerSecond = 0.016f;
+
+        public AttackWaveGroupBehaviourStep ai;
+
+        [HideInInspector] public float nextSpawnTime;
+
+        public void Recalculate()
+        {
+            nextSpawnTime = Time.time + (60 / countPerMinute);
+        }
+    }
+
+    public enum ContinousAttacksEnemyClass
+    {
+        WeakZombie,
+        Zombie,
+        EnhancedZombie,
+        Werewolf,
+        Skeleton
+    }
+}

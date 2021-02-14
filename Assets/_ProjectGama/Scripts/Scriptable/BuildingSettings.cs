@@ -39,7 +39,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 entity = new TiledBuildEntity
                 {
                     prefab = Gamesystem.References.woodenBarricade,
-                    snapToTileCenter = true
+                    snapToTileCenter = true,
                 },
                 description = "Basic wall to guard against zombies. Low strength.",
                 additionalDescription = new List<string>() { "cannot carry traps", "can be breached by zombies" },
@@ -565,7 +565,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.Zombiebait,
                         label = "Zombie bait",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.DemonEssence, 100)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 100)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
                         {
@@ -579,7 +579,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.WerewolfBait,
                         label = "Werewolf bait",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 2000) },
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200) },
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
                         {
@@ -593,7 +593,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.SkeletonBait,
                         label = "Skeleton bait",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 1500) },
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200) },
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
                         {

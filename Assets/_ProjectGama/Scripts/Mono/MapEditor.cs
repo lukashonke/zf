@@ -10,6 +10,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
+using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Mono.UI.Views;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
@@ -131,6 +132,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
 
             noCostMode = GameObject.Find("NoCostModeToggle").GetComponent<Toggle>().isOn;
+
+            PrepareAttacksWindow();
 
             StartCoroutine(CanBuildCheckCoroutine());
         }
@@ -2801,7 +2804,78 @@ namespace Assets._ProjectGama.Scripts.Mono
             zombieStorageOpened = false;
         }
 
-        
+        public GameObject attacksPanelWindow;
+        public GameObject attacksPanelWindowItem;
+        public GameObject attackWawesButton;
+
+        public void PrepareAttacksWindow()
+        {
+            attacksPanelWindow.SetActive(false);
+
+            attacksPanelWindowItem.SetActive(false);
+            var attacks = Gamesystem.Instance.currentLevelSettings.continousAttacks;
+            foreach (ContinousAttacksEnemyClass enemyClass in Enum.GetValues(typeof(ContinousAttacksEnemyClass)))
+            {
+                var newItem = Instantiate(attacksPanelWindowItem, attacksPanelWindowItem.transform.parent);
+                newItem.SetActive(true);
+
+                if (attacks.settings.Any(m => m.monsterClass == enemyClass))
+                {
+                    var countPerMinute = attacks.settings.First(m => m.monsterClass == enemyClass).countPerMinute;
+                    newItem.GetComponentInChildren<Slider>().value = countPerMinute;
+                    newItem.transform.Find("Amount").GetComponent<TextMeshProUGUI>().text = $"{countPerMinute} / min";
+                }
+
+                var sliderEvent = new Slider.SliderEvent();
+                sliderEvent.RemoveAllListeners();
+                sliderEvent.AddListener(val =>
+                {
+                    if (attacks.settings.Any(m => m.monsterClass == enemyClass) == false)
+                    {
+                        attacks.settings.Add(new ContinousAttackSettingsType()
+                        {
+                            monsterClass = enemyClass,
+                            countPerMinute = 0
+                        });
+                    }
+
+                    attacks.settings.First(m => m.monsterClass == enemyClass).countPerMinute = val;
+                    attacks.settings.First(m => m.monsterClass == enemyClass).Recalculate();
+                    newItem.transform.Find("Amount").GetComponent<TextMeshProUGUI>().text = $"{val} / min";
+                });
+
+                newItem.GetComponentInChildren<Slider>().onValueChanged = sliderEvent;
+
+                newItem.transform.Find("Title").GetComponent<TextMeshProUGUI>().text = enemyClass.ToString();
+            }
+
+            attackWawesButton.SetActive(false);
+
+            foreach (AttackWave wave in Gamesystem.Instance.currentLevelSettings.attackWaves.Where(w => w.isWaweTemplate))
+            {
+                var newItem = Object.Instantiate(attackWawesButton, attackWawesButton.transform.parent);
+
+                newItem.SetActive(true);
+
+                var ev = new Button.ButtonClickedEvent();
+                ev.AddListener(() =>
+                {
+                    wave.Spawn();
+                });
+                newItem.GetComponentInChildren<Button>().onClick = ev;
+                newItem.GetComponentInChildren<TextMeshProUGUI>().text = wave.waveName;
+            }
+        }
+
+        public void ToggleAttacksWindow()
+        {
+            attacksPanelWindow.SetActive(!attacksPanelWindow.activeInHierarchy);
+        }
+
+        public void CloseAttacksWindow()
+        {
+            attacksPanelWindow.SetActive(false);
+        }
 
         public void ConfirmTrapTrigger()
         {

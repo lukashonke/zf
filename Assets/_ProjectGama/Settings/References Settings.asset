@@ -183,13 +183,21 @@ MonoBehaviour:
     type: 3}
   zombieWeakPrefab: {fileID: 7315946960774672195, guid: 0fa25ab208a255348a9b67bc4e69603f,
     type: 3}
-  zombieEnhancedPrefab: {fileID: 7315946960774672195, guid: 03a2115033847fa4ca59717a3592c7c1,
+  zombieWeakFatPrefab: {fileID: 7315946960774672195, guid: 4e78e3d9e9f85e440a11717cd4384c66,
+    type: 3}
+  zombieWeakSkinnyPrefab: {fileID: 7315946960774672195, guid: a2d38fb5658392744bcda76864783378,
     type: 3}
   zombiePrefab: {fileID: 7315946960774672195, guid: 3d64177c212136f4eaa5046a20862aa5,
     type: 3}
   zombieFatPrefab: {fileID: 7315946960774672195, guid: e8d67b15bf76774499ccf3339283ae18,
     type: 3}
   zombieSkinnyPrefab: {fileID: 7315946960774672195, guid: 1e2d86d23c0bf6645963db4ec42558ed,
+    type: 3}
+  zombieEnhancedPrefab: {fileID: 7315946960774672195, guid: 03a2115033847fa4ca59717a3592c7c1,
+    type: 3}
+  zombieEnhancedFatPrefab: {fileID: 7315946960774672195, guid: ec9ce6c466ba04b43b1dad3cde237449,
+    type: 3}
+  zombieEnhancedSkinnyPrefab: {fileID: 7315946960774672195, guid: 33476571a96521a4b9c8f972b0bcae98,
     type: 3}
   werewolfPrefab: {fileID: 7315946960774672195, guid: 754dc1b08eb335e46b87de3bbbe51037,
     type: 3}

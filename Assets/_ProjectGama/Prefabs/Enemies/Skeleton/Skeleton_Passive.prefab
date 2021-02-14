@@ -375,6 +375,7 @@ MonoBehaviour:
   builtByWorker: 0
   buildDuration: 4
   SpriteRenderer: {fileID: 0}
+  builtByPlayer: 0
   receiveDamageEffect: {fileID: 5005996726316167900}
   onDieEffect: {fileID: 7317003695852775577}
   receiveCriticalDamageEffect: {fileID: 7515063037958490647}
@@ -1092,7 +1093,7 @@ MonoBehaviour:
   useRaycasting: 1
   mask:
     serializedVersion: 2
-    m_Bits: 16810752
+    m_Bits: 18907904
   thickRaycast: 1
   thickRaycastRadius: 0.5
   use2DPhysics: 1

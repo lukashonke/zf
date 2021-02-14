@@ -286,6 +286,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                 var bulletCollider = bulletInstance.GetComponent<Collider2D>();
                 var projectile = bulletInstance.GetComponent<Projectile>();
 
+                if (!projectile.enabled) projectile.enabled = true;
+
                 projectile.team = soldier.team;
                 projectile.owner = soldier;
                 projectile.damage = soldier.shootDamage;

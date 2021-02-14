@@ -41,6 +41,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
         private const float moveWanderInterval = 0.9f;
 
         private float recalculatePathToPlayerInterval = 15f;
+        private float firstRecalculatePathToPlayerInterval = 3f;
+
         private float nextRecalculatePathToPlayer;
 
         private PathInterpolator pathInterpolator;
@@ -51,7 +53,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
             this.maxWanderDistance = maxWanderDistance;
             this.slowlyMovePositionTowardsPlayer = slowlyMovePositionTowardsPlayer;
 
-            nextRecalculatePathToPlayer = Time.time + UnityEngine.Random.Range(0, recalculatePathToPlayerInterval);
+            nextRecalculatePathToPlayer = Time.time + UnityEngine.Random.Range(0, firstRecalculatePathToPlayerInterval);
         }
 
         public override void OnStart(Character character)
@@ -163,29 +165,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                 return basePosition.Value;
             };
 
-            //TODO better random movement
             character.SetMoveTarget(pathTarget);
-
-            Func<Path> pathFunc = () =>
-            {
-                if (basePosition == null)
-                {
-                    return null;
-                }
-
-
-                var range = Random.Range(1000, (int)(maxWanderDistance * 1000));
-                RandomPath rp = RandomPath.Construct(basePosition.Value, range);
-
-                rp.spread = 1000;
-
-                character.SetWandering(true);
-                rp.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
-                return rp;
-            };
-
-            
-            //character.SetPath(pathFunc);
 
             return true;
         }

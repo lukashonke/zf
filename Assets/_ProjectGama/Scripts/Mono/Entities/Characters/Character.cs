@@ -1641,7 +1641,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 if (Utils.Dist2(position, (Vector3) node.position) > PathfindingConstants.maxDistanceToClaimNode2)
                 {
                     // other nodes are too far to be claimed
-                    return;
+                    break;
+                }
+
+                ((GridNode) node).AddClaimed(this.GetEntityId(), PathfindingConstants.PenaltyPerClaimedNode);
+                claimedPathfindingNodes.Add(node);
+            }
+
+            for (var index = 0; index < p.path.Count; index++)
+            {
+                var node = p.path[index];
+
+                if (Utils.Dist2(position, (Vector3) node.position) > PathfindingConstants.maxDistanceToClaimNode2)
+                {
+                    // other nodes are too far to be claimed
+                    break;
                 }
 
                 ((GridNode) node).AddClaimed(this.GetEntityId(), PathfindingConstants.PenaltyPerClaimedNode);

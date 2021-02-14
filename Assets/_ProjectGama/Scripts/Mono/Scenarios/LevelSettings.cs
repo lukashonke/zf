@@ -18,6 +18,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
     {
         public int currentTimeSeconds => (int) Gamesystem.Instance.DayNightManager.GetTimeInGameSeconds();
 
+        [JsonProperty][TabGroup("Attacks")] [Title("Contnous attack.")]
+        public ContinousAttackSettings continousAttacks;
+
         [JsonProperty][TabGroup("Attacks")] [Title("Prescriped waves of attacks.")] [ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "generatedWaveName")]
         public List<AttackWave> attackWaves = new List<AttackWave>();
 
@@ -36,6 +39,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
         [FoldoutGroup("QUICK WAVE")] [MultiLineProperty(5)]
         public string quickWaveDescription;
+
+        public void Start()
+        {
+            if (continousAttacks != null)
+            {
+                continousAttacks.OnStart();
+            }
+        }
+
+        public void Update()
+        {
+            if (continousAttacks != null)
+            {
+                continousAttacks.OnUpdate();
+            }
+        }
 
         public void SetQuickWaveDescription()
         {
@@ -354,6 +373,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             if (attackWavesCopy == null) return;
             foreach (var attackWave in attackWavesCopy)
             {
+                if (attackWave.isWaweTemplate) continue;
+
                 var compareTo = attackWave.durationIsTimeSeconds ? secondsSinceStart : activityPoints;
 
                 if (attackWave.durationSinceStart <= compareTo)

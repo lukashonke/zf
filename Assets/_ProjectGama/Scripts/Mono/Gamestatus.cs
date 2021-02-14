@@ -33,7 +33,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         public int playerPopulation;
         public int populationLimit;
 
-        public int initialPopulationLimitBoost = 10;
+        public int initialPopulationLimitBoost = 20;
 
         public Dictionary<GameResource, ResourceMetadata> resourceMetadata = new Dictionary<GameResource, ResourceMetadata>();
         public Dictionary<(ZombieClass, ZombieCorpseDamage), ZombieCorpseMetadata> zombieCorpseMetadata = new Dictionary<(ZombieClass, ZombieCorpseDamage), ZombieCorpseMetadata>();

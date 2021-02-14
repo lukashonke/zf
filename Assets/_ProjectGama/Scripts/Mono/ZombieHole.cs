@@ -18,7 +18,6 @@ namespace Assets._ProjectGama.Scripts.Mono
 {
     /// <summary>
     /// zombies crawl outta this = main spawner of zombie at the moment.
-    /// TODO make it MUCH better
     /// </summary>
     public class ZombieHole : Entity
     {
@@ -121,6 +120,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             coroutineRunning = true;
             foreach (var attackWave in spawnerAttackWavesToSpawn)
             {
+                if (attackWave.isWaweTemplate) continue;
+
                 var compareTo = attackWave.durationIsTimeSeconds ? secondsSinceStart : activityPoints;
 
                 if (attackWave.durationSinceStart <= compareTo)

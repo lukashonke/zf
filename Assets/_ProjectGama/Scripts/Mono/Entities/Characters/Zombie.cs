@@ -46,6 +46,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
         public AttackWaveGroup scriptedWaveGroup = null;
 
+        public AttackWaveGroupBehaviourStep scriptedBehaviour;
+
         [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
         public float maxWanderDistance = 5f;
 

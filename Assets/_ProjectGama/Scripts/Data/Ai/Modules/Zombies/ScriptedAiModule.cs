@@ -31,18 +31,25 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
             var zombie = (Zombie) character;
 
             //TODO hasMoveTarget = cesta se nerefreshuje
-            if (zombie.scriptedWaveGroup == null || zombie.attackTarget != null || (zombie.HasMoveTarget() && !zombie.HasPathOfType(MovementPathType.ScriptedAiPath)))
+            if ((zombie.scriptedWaveGroup == null && zombie.scriptedBehaviour == null) || zombie.attackTarget != null || (zombie.HasMoveTarget() && !zombie.HasPathOfType(MovementPathType.ScriptedAiPath)))
             {
                 return;
             }
 
-            if (zombie.scriptedWaveGroup.behaviourType == BehaviourType.Complex)
+            if (zombie.scriptedBehaviour != null) // scriped AI defined by a step to do
             {
-                OnUpdateComplex(zombie);
+                OnUpdateSimpleStep(zombie, zombie.scriptedBehaviour);
             }
-            else
+            else if(zombie.scriptedWaveGroup != null) // scripted AI define by group
             {
-                OnUpdateSimpleStep(zombie, zombie.scriptedWaveGroup.behaviour);
+                if (zombie.scriptedWaveGroup.behaviourType == BehaviourType.Complex)
+                {
+                    OnUpdateComplex(zombie);
+                }
+                else
+                {
+                    OnUpdateSimpleStep(zombie, zombie.scriptedWaveGroup.behaviour);
+                }
             }
         }
 

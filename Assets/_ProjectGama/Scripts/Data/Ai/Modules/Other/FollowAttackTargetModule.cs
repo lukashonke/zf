@@ -72,7 +72,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
             {
                 if (!character.wandering && !character.followingNoise && !character.isRandomRageMoving)
                 {
-                    if (character is Zombie zombie && zombie.scriptedWaveGroup != null)
+                    if (character is Zombie zombie && (zombie.scriptedWaveGroup != null || zombie.scriptedBehaviour != null ))
                     {
                         return;
                     }

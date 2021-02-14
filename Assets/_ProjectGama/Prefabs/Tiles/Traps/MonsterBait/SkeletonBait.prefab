@@ -321,6 +321,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: selectedAmmoEffect
+      Entry: 6
+      Data: 
   parentEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
@@ -355,6 +358,7 @@ MonoBehaviour:
   builtByWorker: 1
   buildDuration: 3
   SpriteRenderer: {fileID: 0}
+  builtByPlayer: 0
   receiveDamageEffect: {fileID: 0}
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 0}
@@ -434,8 +438,8 @@ MonoBehaviour:
   wanderToTrapDistancePerSecond: 0.064
   baitSendIntervalRandom: 1
   aggroGenerated: 10
-  innerRange: 20
-  outerRange: 50
+  innerRange: 15
+  outerRange: 0
   generateHate: 1
 --- !u!114 &-1495089131030531666
 MonoBehaviour:

@@ -373,6 +373,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             var arrowCollider = projectileInstance.GetComponent<Collider2D>();
             var projectile = projectileInstance.GetComponent<Projectile>();
 
+            if (!projectile.enabled) projectile.enabled = true;
+
             projectile.team = this.team;
             projectile.owner = this;
 

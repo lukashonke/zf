@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
+using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 {
@@ -20,6 +21,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         public int durationSinceStart;
 
         public bool durationIsTimeSeconds;
+
+        [Tooltip("Wawe can be spawned by player from Attacks panel")]
+        public bool isWaweTemplate;
 
         public WaveType waveType;
 
