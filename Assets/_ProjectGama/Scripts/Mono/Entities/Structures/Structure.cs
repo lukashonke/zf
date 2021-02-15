@@ -58,6 +58,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         private bool leftOverSpawned = false;
 
+        public bool canBeAttackedWhenSeen = false;
+
         public bool unmaskFow = false;
         public Vector2Int unmaskFowSize = Vector2Int.zero;
 
@@ -661,6 +663,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public virtual bool RegisterStructureToTile()
         {
             return true;
+        }
+
+        public virtual bool CanBeAttacked()
+        {
+            return canBeAttackedWhenSeen;
         }
 
         [Button("Debug Tiles")]

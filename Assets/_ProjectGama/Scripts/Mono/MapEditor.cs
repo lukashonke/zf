@@ -697,9 +697,6 @@ namespace Assets._ProjectGama.Scripts.Mono
                                             surroundTilesResult.Add(tile);
                                         }
 
-                                        //TODO start room wizard
-                                        //TODO nahoru do menu kde je Confirm, Abort dat seznam staveb? 
-
                                         success = SurroundWallsAtTiles(surroundTilesResult.ToArray(), passageTile.encloseWith, true);
 
                                         if (success)

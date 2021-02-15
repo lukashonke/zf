@@ -51,7 +51,7 @@ namespace Assets._ProjectGama.Scripts.Util
         public const int COLLIDER_WITH_WALLS_LAYER = 19;
 
 
-        public static int seeLayerMask = 1 << Utils.SOLDIERS_LAYER | 1 << Utils.ENEMIES_LAYER | 1 << Utils.DOOR_LAYER | 1 << Utils.GROUNDTRAP_LAYER;
+        public static int seeLayerMask = 1 << Utils.SOLDIERS_LAYER | 1 << Utils.ENEMIES_LAYER | 1 << Utils.DOOR_LAYER | 1 << Utils.GROUNDTRAP_LAYER | 1 << Utils.UNWALKABLE_LAYER;
         public static int seeLayerDeadBodyMask = 1 << Utils.DEADBODY_LAYER;
 
         /// <summary>
@@ -260,7 +260,7 @@ namespace Assets._ProjectGama.Scripts.Util
         /// <summary>
         /// returns true if two points in game can see one another. There must be no walls or door between them
         /// </summary>
-        public static bool CanSee(Vector3 source, Vector3 target, bool visionAlsoBlockedByDoor=true)
+        public static bool CanSee(Vector3 source, Vector3 target, bool visionAlsoBlockedByDoor=true, GameObject objectToIgnore=null)
         {
             if (visionAlsoBlockedByDoor)
             {
@@ -271,7 +271,7 @@ namespace Assets._ProjectGama.Scripts.Util
                 Physics2D.queriesHitTriggers = true;
 
                 // find if there is any object between two positions on layer DOOR and OBSTACLES
-                if (hit)
+                if (hit && hit.transform.gameObject != objectToIgnore)
                     return false;
             }
             else
@@ -283,7 +283,7 @@ namespace Assets._ProjectGama.Scripts.Util
                 Physics2D.queriesHitTriggers = true;
 
                 // find if there is any object between two positions on layer DOOR and OBSTACLES
-                if (hit)
+                if (hit && hit.transform.gameObject != objectToIgnore)
                     return false;
 
             }

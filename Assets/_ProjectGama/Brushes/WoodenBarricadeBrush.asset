@@ -36,6 +36,6 @@ MonoBehaviour:
   m_Pivot: {x: 0, y: 0, z: 0}
   m_CanChangeZPosition: 0
   m_Anchor: {x: 0.5, y: 0.5, z: 0.5}
-  m_Prefab: {fileID: 3494488319911573077, guid: fdda4a3aaaf552b4a8cb4b4f810e0fa2,
+  m_Prefab: {fileID: 3494488319911573077, guid: efd71d088e2c0f542accb50cf7945c40,
     type: 3}
   m_ForceDelete: 0

@@ -86,12 +86,12 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                     continue;
                 }
 
-                if ((!canHateStructures && targetEntity is Structure) || (targetEntity is Trap trap && !canHateTraps && !trap.CanBeAttacked()))
+                if ((targetEntity is Structure stru && !canHateStructures && !stru.CanBeAttacked()) || (targetEntity is Trap trap && !canHateTraps && !trap.CanBeAttacked()))
                 {
                     continue;
                 }
 
-                if (!Utils.CanSee(targetEntity.GetPosition(), character.GetPosition(), !character.canSeeThroughDoor))
+                if (!Utils.CanSee(targetEntity.GetPosition(), character.GetPosition(), !character.canSeeThroughDoor, colllider.gameObject))
                 {
                     //TODO past zde nevidi pres zed asi
                     continue;
