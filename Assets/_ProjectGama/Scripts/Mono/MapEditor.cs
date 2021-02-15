@@ -672,6 +672,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                     {
                                         var surroundTiles = TilemapUtils.GetRectangleNextToBorderTilePositionsIncludeCorner(tiles, 1);
                                         var surroundTilesResult = new List<Vector3Int>();
+                                        var constructionEntitiesToAbort = new List<ConstructionEntity>();
 
                                         foreach (var tile in surroundTiles)
                                         {
@@ -685,7 +686,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                             {
                                                 if (cEntity.prefab != passageTile.passagePrefab)
                                                 {
-                                                    cEntity.Abort(true);
+                                                    constructionEntitiesToAbort.Add(cEntity);
                                                 }
                                                 else
                                                 {
@@ -696,13 +697,20 @@ namespace Assets._ProjectGama.Scripts.Mono
                                             surroundTilesResult.Add(tile);
                                         }
 
-                                        //TODO check if can buy first 
                                         //TODO start room wizard
                                         //TODO nahoru do menu kde je Confirm, Abort dat seznam staveb? 
 
+                                        success = SurroundWallsAtTiles(surroundTilesResult.ToArray(), passageTile.encloseWith, true);
 
-                                        //TODO neprostupny lesy
-                                        success = SurroundWallsAtTiles(surroundTilesResult.ToArray(), passageTile.encloseWith);
+                                        if (success)
+                                        {
+                                            foreach (ConstructionEntity cEntity in constructionEntitiesToAbort)
+                                            {
+                                                cEntity.Abort(true);
+                                            }
+
+                                            success = SurroundWallsAtTiles(surroundTilesResult.ToArray(), passageTile.encloseWith, false);
+                                        }
                                     }
 
                                     if (success)
@@ -1906,7 +1914,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             ResumeTime();
         }
 
-        public bool SurroundWallsAtTiles(Vector3Int[] roomTiles, BuildMenuItem surroundWalls)
+        public bool SurroundWallsAtTiles(Vector3Int[] roomTiles, BuildMenuItem surroundWalls, bool onlyCheckIfCanBuy)
         {
             var wallTiles = roomTiles;
 
@@ -1955,6 +1963,11 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (canBuyAll)
                 {
+                    if (onlyCheckIfCanBuy)
+                    {
+                        return true;
+                    }
+
                     //if (roomBuildWizard == null)
                     {
                         foreach (var kp in costs)
