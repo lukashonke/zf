@@ -2072,6 +2072,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             PlaySound(onDropSound);
         }
 
+        public void SetCanWalkThroughForest(bool b)
+        {
+            //seeker.
+        }
+
         public override void RegisterObject(GameObject prefab)
         {
             Gamesystem.Instance.GameobjectHolder.workers.Add(this);

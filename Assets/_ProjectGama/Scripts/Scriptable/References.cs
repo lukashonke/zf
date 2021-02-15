@@ -212,6 +212,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs Tiles")] public Tile stonePathFloorTile;
         [Required] [FoldoutGroup("Prefabs Tiles")] public Tile concreteFloorTile;
 
+        [Required] [FoldoutGroup("Prefabs Tiles")] public GameObject passagePlaceholder;
+
         [Required] [FoldoutGroup("Materials")] public Material selectedMaterial;
         [Required] [FoldoutGroup("Materials")] public Material unbuildableMaterial;
         [Required] [FoldoutGroup("Materials")] public Material hoverSelectedMaterial;

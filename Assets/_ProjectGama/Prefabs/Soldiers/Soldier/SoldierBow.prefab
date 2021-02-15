@@ -270,7 +270,6 @@ MonoBehaviour:
     SerializedBytes: 
     ReferencedUnityObjects:
     - {fileID: 8996022978090475691, guid: f3376b9c7dae5ff4c8890e10856d02e6, type: 3}
-    - {fileID: 8996022978090475691, guid: 88d5c5e1dae62f04fbd7a68b91234909, type: 3}
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -483,8 +482,8 @@ MonoBehaviour:
       Entry: 3
       Data: 3
     - Name: $v
-      Entry: 10
-      Data: 1
+      Entry: 6
+      Data: 
     - Name: 
       Entry: 8
       Data: 
@@ -537,6 +536,7 @@ MonoBehaviour:
   builtByWorker: 0
   buildDuration: 4
   SpriteRenderer: {fileID: 0}
+  builtByPlayer: 0
   receiveDamageEffect: {fileID: 1546290939640411537}
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 8612772123816884213}
@@ -667,8 +667,8 @@ MonoBehaviour:
   reloadDuration: 2
   magazineCapacity: 1
   magazineAmmo: 1
-  loadedAmmo: 11
   defaultAmmoType: 11
+  loadedAmmo: 11
   usesAmmo: 1
   isReloading: 0
   shootDamage: 30
@@ -904,7 +904,7 @@ MonoBehaviour:
   useRaycasting: 1
   mask:
     serializedVersion: 2
-    m_Bits: 768
+    m_Bits: 17152
   thickRaycast: 1
   thickRaycastRadius: 0.5
   use2DPhysics: 1

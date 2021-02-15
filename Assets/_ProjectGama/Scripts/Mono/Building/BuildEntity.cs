@@ -25,8 +25,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         /// object shown when 'drawing' where to built (some semi transparent box)
         /// </summary>
         public GameObject placeholder;
+
         public Tile tile;
         public TileType tileType;
+    }
+
+    public class PassageBuildEntity : BuildEntity
+    {
+        public GameObject passagePrefab;
+
+        public GameObject placeholder;
+        public Tile tile;
+        public TileType tileType;
+
+        public BuildMenuItem encloseWith;
     }
 
     public enum TileType

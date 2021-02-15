@@ -99,11 +99,47 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 //materialPath = ""
             };
 
+            var woodenPathway = new BuildMenuItem
+            {
+                id = PrefabIds.WoodenPassage,
+                label = "Passage - Wooden Wall",
+                action = BuildAction.Buy,
+                tool = BuildTool.Rect,
+                entity = new PassageBuildEntity()
+                {
+                    passagePrefab = null,
+                    placeholder = Gamesystem.References.passagePlaceholder,
+                    tile = Gamesystem.References.concreteFloorTile,
+                    tileType = TileType.CustomFloor,
+                    encloseWith = woodenWall
+                },
+                description = "Creates passage surrounded by Wooden Walls.",
+            };
+
+            var stonePathway = new BuildMenuItem
+            {
+                id = PrefabIds.StonePassage,
+                label = "Passage - Stone Wall",
+                action = BuildAction.Buy,
+                tool = BuildTool.Rect,
+                entity = new PassageBuildEntity()
+                {
+                    passagePrefab = null,
+                    placeholder = Gamesystem.References.passagePlaceholder,
+                    tile = Gamesystem.References.concreteFloorTile,
+                    tileType = TileType.CustomFloor,
+                    encloseWith = stoneWall
+                },
+                description = "Creates passage surrounded by Stone Walls.",
+            };
+
+            //TODO PATHWAY
+
             Items = new BuildMenuCategory[]
             {
                 new BuildMenuCategory { label = "Structures", items = new List<BuildMenuItem>()
                 {
-                    woodenBarricade, woodenFence, woodenWall, stoneWall,
+                    woodenPathway, stonePathway, woodenBarricade, woodenFence, woodenWall, stoneWall,
                     /*new BuildMenuItem
                     {
                         id = PrefabIds.WoodenWall,
@@ -315,7 +351,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             placeholder = Gamesystem.References.roomPlaceholder,
                             tile = Gamesystem.References.stonePathFloorTile,
-                            tileType = TileType.CustomFloor
+                            tileType = TileType.CustomFloor,
                         },
                         description = "Decorative flooring.",
                     },

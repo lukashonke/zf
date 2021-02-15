@@ -300,6 +300,8 @@ MonoBehaviour:
   sandPathFloorTile: {fileID: 11400000, guid: 256850cdead6e7f48ad3e99517f5399d, type: 2}
   stonePathFloorTile: {fileID: 11400000, guid: e6b4aed365bc2ca4bb6ccef4f447f868, type: 2}
   concreteFloorTile: {fileID: 11400000, guid: 42b1f14ece9afba4bb0ed1cbd478857d, type: 2}
+  passagePlaceholder: {fileID: 6612713358940660693, guid: 05950dd2f6347604290fbcae61d74f1b,
+    type: 3}
   selectedMaterial: {fileID: 2100000, guid: e5de27efc8f6cb74eacfde884d2962e3, type: 2}
   unbuildableMaterial: {fileID: 2100000, guid: 4f221e1e23b0e1340a00c36fc18e4ad5, type: 2}
   hoverSelectedMaterial: {fileID: 2100000, guid: b1a16ebe0a0f9fe43b7f9fcd6db8da5d,

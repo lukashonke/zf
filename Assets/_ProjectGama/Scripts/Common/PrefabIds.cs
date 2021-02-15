@@ -124,5 +124,8 @@
 
         PiercingArrowResource = 86,
         PiercingStoneBulletResource = 87,
+
+        WoodenPassage = 88,
+        StonePassage = 89,
     } // pro lepsi mergovani, na konci radku vzdy carku
 }

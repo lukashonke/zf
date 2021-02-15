@@ -1,10 +1,12 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
+using Pathfinding;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -50,7 +52,42 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
                 this.spriteIndex = random;
             }
 
-            triggerCollider = GetComponents<CircleCollider2D>().OrderBy(c => c.radius).First(t => t.isTrigger);
+            //triggerCollider = GetComponents<Collider2D>().First(t => t.isTrigger);
+        }
+
+        public override void Start()
+        {
+            base.Start();
+
+            UpdatePathfindingGraph(GetPathfindingBounds(), false);
+        }
+
+        public override Bounds GetPathfindingBounds()
+        {
+            var tilePos = Gamesystem.Instance.StructuresTilemap.WorldToCell(GetPosition());
+            var pos = TilemapUtils.TileCenter(tilePos, Gamesystem.Instance.StructuresTilemap);
+
+            var bounds = new Bounds(pos, new Vector3(1.5f, 1.5f));
+
+            return bounds;
+        }
+
+        public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
+        {
+            var update = new GraphUpdateObject(GetPathfindingBounds());
+
+            if (!destroying)
+            {
+                update.modifyTag = true;
+                update.setTag = 6;
+            }
+            else
+            {
+                update.modifyTag = true;
+                update.setTag = 0;
+            }
+
+            AstarPath.active.UpdateGraphs(update, Single.MinValue);
         }
 
         public override HarvestType GetHarvestType()

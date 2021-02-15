@@ -149,10 +149,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                     if (build.aborted)
                     {
                         scheduledBuilds.Remove(build);
+                        inProgressBuilds.Remove(build);
                         break;
                     }
 
-                    build.OnUpdate();
+                    build.OnUpdateInProgress();
                 }
             }
 
@@ -601,6 +602,194 @@ namespace Assets._ProjectGama.Scripts.Mono
                             }
                         }
                     }
+                    else if (activeBuildingItem.entity is PassageBuildEntity passageTile)
+                    {
+                        Tilemap tilemap;
+                        switch (passageTile.tileType)
+                        {
+                            case TileType.CustomFloor:
+                                tilemap = Gamesystem.Instance.CustomFloorsTilemap;
+                                break;
+                            default:
+                                throw new ArgumentOutOfRangeException();
+                        }
+
+                        var tilePos = tilemap.WorldToCell(mousePositionWorld);
+
+                        if (Input.GetMouseButtonDown(0))
+                        {
+                            mouseClickFrom = mousePositionWorld;
+                            isDragging = true;
+                            isDeleteDragging = false;
+                        }
+                        else if (Input.GetMouseButtonDown(1))
+                        {
+                            mouseClickFrom = mousePositionWorld;
+                            isDragging = true;
+                            isDeleteDragging = true;
+                        }
+                        else if (Input.GetMouseButtonUp(0) || Input.GetMouseButtonUp(1))
+                        {
+                            if (isDragging)
+                            {
+                                Vector3Int[] tiles = null;
+                                if (activeBuildingItem.tool == BuildTool.Line)
+                                {
+                                    tiles = TilemapUtils.GetTilePositionsInLine(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld);
+                                }
+                                else if (activeBuildingItem.tool == BuildTool.RectWalls)
+                                {
+                                    tiles = TilemapUtils.GetTilePositionsInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, true);
+                                }
+                                else if (activeBuildingItem.tool == BuildTool.Rect)
+                                {
+                                    tiles = TilemapUtils.GetTilePositionsInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, false);
+                                }
+
+                                if (isDeleteDragging)
+                                {
+                                    foreach (Vector3Int tile in tiles)
+                                    {
+                                        tilemap.SetTile(tile, null);
+                                        Gamesystem.Instance.GameobjectHolder.customFloors.Remove(tile);
+
+                                        var cEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, tile);
+                                        if (cEntity != null)
+                                        {
+                                            cEntity.Abort(true);
+                                        }
+                                    }
+
+                                    MasterAudio.PlaySound3DAtVector3AndForget(Gamesystem.References.removeTileSoundEffect, mousePositionWorld);
+                                }
+                                else
+                                {
+                                    var tileId = Gamesystem.Instance.GetTileId(passageTile.tile);
+
+                                    bool success = true;
+
+                                    if (passageTile.encloseWith != null)
+                                    {
+                                        var surroundTiles = TilemapUtils.GetRectangleNextToBorderTilePositionsIncludeCorner(tiles, 1);
+                                        var surroundTilesResult = new List<Vector3Int>();
+
+                                        foreach (var tile in surroundTiles)
+                                        {
+                                            if (tilemap.GetTile(tile) == passageTile.tile)
+                                            {
+                                                continue;
+                                            }
+
+                                            var cEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, tile);
+                                            if (cEntity != null)
+                                            {
+                                                if (cEntity.prefab != passageTile.passagePrefab)
+                                                {
+                                                    cEntity.Abort(true);
+                                                }
+                                                else
+                                                {
+                                                    continue;
+                                                }
+                                            }
+
+                                            surroundTilesResult.Add(tile);
+                                        }
+
+                                        //TODO check if can buy first 
+                                        //TODO start room wizard
+                                        //TODO nahoru do menu kde je Confirm, Abort dat seznam staveb? 
+
+
+                                        //TODO neprostupny lesy
+                                        success = SurroundWallsAtTiles(surroundTilesResult.ToArray(), passageTile.encloseWith);
+                                    }
+
+                                    if (success)
+                                    {
+                                        foreach (Vector3Int tile in tiles)
+                                        {
+                                            var cEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, tile);
+                                            if (cEntity != null)
+                                            {
+                                                if (cEntity.prefab != passageTile.passagePrefab)
+                                                {
+                                                    cEntity.Abort(true);
+                                                }
+                                            }
+
+                                            tilemap.SetTile(tile, passageTile.tile);
+                                            Gamesystem.Instance.GameobjectHolder.customFloors[tile] = tileId;
+                                        }
+                                    }
+
+                                    MasterAudio.PlaySound3DAtVector3AndForget(Gamesystem.References.drawTileSoundEffect, mousePositionWorld);
+                                }
+
+                                DeletePlaceholders();
+
+                                isDragging = false;
+                                isDeleteDragging = false;
+                            }
+                        }
+                        else
+                        {
+                            if (passageTile.placeholder != null)
+                            {
+                                if (this.placeholder == null)
+                                {
+                                    this.placeholder = CreatePlaceholder(passageTile.placeholder);
+                                }
+
+                                if (isDragging)
+                                {
+                                    Vector3Int[] tiles = null;
+                                    if (activeBuildingItem.tool == BuildTool.Line)
+                                    {
+                                        tiles = TilemapUtils.GetTilePositionsInLine(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld);
+                                    }
+                                    else if (activeBuildingItem.tool == BuildTool.RectWalls)
+                                    {
+                                        tiles = TilemapUtils.GetTilePositionsInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, true);
+                                    }
+                                    else if (activeBuildingItem.tool == BuildTool.Rect)
+                                    {
+                                        tiles = TilemapUtils.GetTilePositionsInRect(Gamesystem.Instance.StructuresTilemap, mouseClickFrom, mousePositionWorld, false);
+                                    }
+
+                                    var extendedTiles = TilemapUtils.GetRectangleNextToBorderTilePositionsIncludeCorner(tiles, 1);
+
+                                    var surroundTilesResult = new List<Vector3Int>();
+
+                                    foreach (var tile in extendedTiles)
+                                    {
+                                        if (tilemap.GetTile(tile) != passageTile.tile)
+                                        {
+                                            surroundTilesResult.Add(tile);
+                                        }
+                                    }
+
+                                    var selectedPlaceholder = passageTile.placeholder;
+
+                                    if (GetIfMousePositionChanged(Gamesystem.Instance.StructuresTilemap))
+                                    {
+                                        DeletePlaceholders();
+                                        CreateAndUpdatePlaceholders(selectedPlaceholder, tiles, Gamesystem.Instance.StructuresTilemap, false, null, false);
+
+                                        if (!isDeleteDragging)
+                                        {
+                                            CreateAndUpdatePlaceholders((passageTile.encloseWith.entity as TiledBuildEntity).prefab, surroundTilesResult.ToArray(), Gamesystem.Instance.StructuresTilemap, false, null, false);
+                                        }
+                                    }
+                                }
+                                else
+                                {
+                                    var newPos = TilemapUtils.TileCenter(tilePos, tilemap);
+                                    this.placeholder.transform.position = newPos;
+                                }
+                            }
+                        }
+                    }
                     else if (activeBuildingItem.entity is TileBuildEntity simpleTile)
                     {
                         Tilemap tilemap;
@@ -994,9 +1183,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                         if (activeBuildingItem.spawnAtWarriorPortal &&
                                             GameobjectHolder.Instance.structures.ContainsKey(typeof(WarriorPortal)))
                                         {
-                                            var limit = GameobjectHolder.Instance.structures[typeof(WarriorPortal)].Sum(w => ((WarriorPortal) w).unitProduceQueueSize);
-
-                                            if (limit > GetScheduledBuildsCount())
+                                            if (GetLimitBuildsQueueCount(ScheduledBuildType.Warrior) > GetScheduledBuildsCount())
                                             {
                                                 canScheduleBuild = true;
                                             }
@@ -1004,9 +1191,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                         else if (activeBuildingItem.spawnAtWorkerPortal &&
                                             GameobjectHolder.Instance.structures.ContainsKey(typeof(WorkerPortal)))
                                         {
-                                            var limit = GameobjectHolder.Instance.structures[typeof(WorkerPortal)].Sum(w => ((WorkerPortal)w).unitProduceQueueSize);
-
-                                            if (limit > GetScheduledBuildsCount())
+                                            if (GetLimitBuildsQueueCount(ScheduledBuildType.Worker) > GetScheduledBuildsCount())
                                             {
                                                 canScheduleBuild = true;
                                             }
@@ -1017,6 +1202,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                             AddScheduledBuild(new ScheduledBuild()
                                             {
                                                 menuItem = activeBuildingItem,
+                                                buildType = activeBuildingItem.spawnAtWarriorPortal ? ScheduledBuildType.Warrior : ScheduledBuildType.Worker
                                             });
                                         }
                                         else
@@ -1360,10 +1546,29 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
+        private bool GetIfMousePositionChanged(Tilemap tilemap)
+        {
+            if (previousMouseTilePosition == null)
+            {
+                previousMouseTilePosition = tilemap.WorldToCell(Utils.GetMousePosition());
+            }
+            else
+            {
+                var mousePositionTile = tilemap.WorldToCell(Utils.GetMousePosition());
+                if (mousePositionTile == previousMouseTilePosition)
+                {
+                    return false;
+                }
+
+                previousMouseTilePosition = mousePositionTile;
+            }
+
+            return true;
+        }
+
         private Vector3Int? previousMouseTilePosition; // TODO implement this - set prefabs only if position is changed
 
-        //TODO optimize ! call this only when mouse position changed
-        private void CreateAndUpdatePlaceholders(GameObject prefab, Vector3Int[] tiles, Tilemap tilemap, bool onlyIfTilesChanged, BuildMenuItem borderPrefab=null)
+        private void CreateAndUpdatePlaceholders(GameObject prefab, Vector3Int[] tiles, Tilemap tilemap, bool onlyIfTilesChanged, BuildMenuItem borderPrefab=null, bool deletePrevious=true)
         {
             if (onlyIfTilesChanged)
             {
@@ -1419,33 +1624,36 @@ namespace Assets._ProjectGama.Scripts.Mono
             var tilesV3 = tiles.Select(t => TilemapUtils.TileCenter(t, tilemap)).Where(t => CanBuildAtPosition(t, false)).ToList();
             var borderTilesV3 = borderTiles != null ? borderTiles.Select(t => TilemapUtils.TileCenter(t, tilemap)).Where(t => CanBuildOn(borderPrefab, t) && CanBuildAtPosition(t, false)).ToList() : null;
 
-            foreach (var kp in this.placeholders.ToList())
+            if (deletePrevious)
             {
-                bool delete = false;
-                if (tilesV3.Contains(kp.Key))
+                foreach (var kp in this.placeholders.ToList())
                 {
-                    if (kp.Value.name != prefab.name)
+                    bool delete = false;
+                    if (tilesV3.Contains(kp.Key))
+                    {
+                        if (kp.Value.name != prefab.name)
+                        {
+                            delete = true;
+                        }
+                    }
+                    else if (borderTilesV3 != null && borderTilesV3.Contains(kp.Key))
+                    {
+                        if (kp.Value.name != borderPrefabGo.name)
+                        {
+                            delete = true;
+                        }
+                    }
+                    else
                     {
                         delete = true;
                     }
-                }
-                else if (borderTilesV3 != null && borderTilesV3.Contains(kp.Key))
-                {
-                    if (kp.Value.name != borderPrefabGo.name)
-                    {
-                        delete = true;
-                    }
-                }
-                else
-                {
-                    delete = true;
-                }
 
-                //if (!tilesV3.Contains(kp.Key) && (borderTilesV3 == null || !borderTilesV3.Contains(kp.Key)))
-                if(delete)
-                {
-                    Destroy(kp.Value);
-                    this.placeholders.Remove(kp.Key);
+                    //if (!tilesV3.Contains(kp.Key) && (borderTilesV3 == null || !borderTilesV3.Contains(kp.Key)))
+                    if (delete)
+                    {
+                        Destroy(kp.Value);
+                        this.placeholders.Remove(kp.Key);
+                    }
                 }
             }
 
@@ -1696,6 +1904,98 @@ namespace Assets._ProjectGama.Scripts.Mono
             roomBuildWizard = null;
 
             ResumeTime();
+        }
+
+        public bool SurroundWallsAtTiles(Vector3Int[] roomTiles, BuildMenuItem surroundWalls)
+        {
+            var wallTiles = roomTiles;
+
+            /*if (surroundWalls != null)
+            {
+                wallTiles = TilemapUtils.GetRectangleBorderTilePositions(roomTiles);
+            }*/
+
+            if (wallTiles != null)
+            {
+                Dictionary<GameResource, ItemCost> costs = new Dictionary<GameResource, ItemCost>();
+                List<Vector3Int> toBuildOn = new List<Vector3Int>();
+                var tilemap = Gamesystem.Instance.StructuresTilemap;
+
+                foreach (Vector3Int tile in wallTiles)
+                {
+                    var worldPos = TilemapUtils.TileCenter(tile, Gamesystem.Instance.StructuresTilemap);
+
+                    if (CanBuildOn(surroundWalls, worldPos) && CanBuildAtPosition(worldPos, false) && !TilemapUtils.IsWallOrDoorOnTile(Gamesystem.Instance.GridInformation, tile))
+                    {
+                        foreach (ItemCost cost in surroundWalls.priceItems)
+                        {
+                            if (!costs.ContainsKey(cost.resource))
+                            {
+                                costs.Add(cost.resource, new ItemCost(cost.resource, cost.ammount));
+                            }
+                            else
+                            {
+                                costs[cost.resource].ammount += cost.ammount;
+                            }
+                        }
+
+                        toBuildOn.Add(tile);
+                    }
+                }
+
+                bool canBuyAll = true;
+                foreach (KeyValuePair<GameResource, ItemCost> kp in costs)
+                {
+                    if (!CanBuy(kp.Value.ammount, kp.Value.resource))
+                    {
+                        canBuyAll = false;
+                        break;
+                    }
+                }
+
+                if (canBuyAll)
+                {
+                    //if (roomBuildWizard == null)
+                    {
+                        foreach (var kp in costs)
+                        {
+                            Buy(kp.Value.ammount, kp.Value.resource);
+                        }
+                    }
+
+                    GameObject surroundPrefab = null;
+                    if (surroundWalls.entity is TiledBuildEntity tile)
+                    {
+                        surroundPrefab = tile.prefab;
+                    }
+                    else
+                    {
+                        throw new NotImplementedException("only tiledbuildentity implemented for surrounded with");
+                    }
+
+                    GameObject lastGo = null;
+                    foreach (Vector3Int vector3Int in toBuildOn)
+                    {
+                        lastGo = SpawnObject(TilemapUtils.TileCenter(vector3Int, tilemap), surroundPrefab, placeholder?.transform.rotation ?? Quaternion.identity, null, surroundWalls);
+                    }
+
+                    if (!lastGo?.GetEntity()?.PlayOnPlacedByPlayerSound() ?? false)
+                    {
+                        MasterAudio.PlaySoundAndForget(Gamesystem.References.buildSoundEffect);
+                    }
+
+                    return true;
+                }
+                else
+                {
+                    Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enough resources", false);
+
+                    MasterAudio.PlaySoundAndForget(Gamesystem.References.cannotBuildHereSoundEffect);
+                    return false;
+                }
+            }
+
+            return true;
         }
 
         public bool SetRoomAtTiles(RoomType roomType, Vector3Int[] roomTiles, bool sendMessage, BuildMenuItem surroundWalls)
@@ -2090,9 +2390,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     if (activeBuildingItem.spawnAtWarriorPortal &&
                         GameobjectHolder.Instance.structures.ContainsKey(typeof(WarriorPortal)))
                     {
-                        var limit = GameobjectHolder.Instance.structures[typeof(WarriorPortal)].Sum(w => ((WarriorPortal)w).unitProduceQueueSize);
-
-                        if (limit > GetScheduledBuildsCount())
+                        if (GetLimitBuildsQueueCount(ScheduledBuildType.Warrior) > GetScheduledBuildsCount())
                         {
                             canScheduleBuild = true;
                         }
@@ -2100,9 +2398,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     else if (activeBuildingItem.spawnAtWorkerPortal &&
                              GameobjectHolder.Instance.structures.ContainsKey(typeof(WorkerPortal)))
                     {
-                        var limit = GameobjectHolder.Instance.structures[typeof(WorkerPortal)].Sum(w => ((WorkerPortal)w).unitProduceQueueSize);
-
-                        if (limit > GetScheduledBuildsCount())
+                        if (GetLimitBuildsQueueCount(ScheduledBuildType.Worker) > GetScheduledBuildsCount())
                         {
                             canScheduleBuild = true;
                         }
@@ -2115,6 +2411,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         AddScheduledBuild(new ScheduledBuild()
                         {
                             menuItem = menuItem,
+                            buildType = activeBuildingItem.spawnAtWarriorPortal ? ScheduledBuildType.Warrior : ScheduledBuildType.Worker
                         });
                     }
                     else
@@ -2924,6 +3221,63 @@ namespace Assets._ProjectGama.Scripts.Mono
             build.buildEnd = Time.time + build.menuItem.buildDuration;
 
             scheduledBuilds.Add(build);
+
+            UpdateInProgressBuilds();
+        }
+
+        public void UpdateInProgressBuilds()
+        {
+            foreach (ScheduledBuildType scheduledBuildType in Enum.GetValues(typeof(ScheduledBuildType)))
+            {
+                int freeLimit = GetLimitBuildsInProgressCount(scheduledBuildType);
+                int currentBuilding = inProgressBuilds.Count(b => b.buildType == scheduledBuildType && !b.aborted);
+
+                while (freeLimit > currentBuilding)
+                {
+                    var newBuildingItem = scheduledBuilds.FirstOrDefault(sb => !sb.aborted && !sb.inProgress && sb.buildType == scheduledBuildType);
+                    if (newBuildingItem != null)
+                    {
+                        newBuildingItem.buildStart = Time.time;
+                        newBuildingItem.buildEnd = Time.time + newBuildingItem.menuItem.buildDuration;
+
+                        inProgressBuilds.Add(newBuildingItem);
+                        newBuildingItem.inProgress = true;
+
+                        currentBuilding = inProgressBuilds.Count(b => b.buildType == scheduledBuildType);
+                    }
+                    else break;
+                }
+            }
+        }
+
+        public int GetLimitBuildsQueueCount(ScheduledBuildType type)
+        {
+            switch (type)
+            {
+                case ScheduledBuildType.Worker:
+                    if (!GameobjectHolder.Instance.structures.ContainsKey(typeof(WorkerPortal))) return 0;
+                    return GameobjectHolder.Instance.structures[typeof(WorkerPortal)].Sum(w => ((WorkerPortal)w).unitProduceQueueSize);
+                case ScheduledBuildType.Warrior:
+                    if (!GameobjectHolder.Instance.structures.ContainsKey(typeof(WarriorPortal))) return 0;
+                    return GameobjectHolder.Instance.structures[typeof(WarriorPortal)].Sum(w => ((WarriorPortal)w).unitProduceQueueSize);
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(type), type, null);
+            }
+        }
+
+        public int GetLimitBuildsInProgressCount(ScheduledBuildType type)
+        {
+            switch (type)
+            {
+                case ScheduledBuildType.Worker:
+                    if (!GameobjectHolder.Instance.structures.ContainsKey(typeof(WorkerPortal))) return 0;
+                    return GameobjectHolder.Instance.structures[typeof(WorkerPortal)].Count;
+                case ScheduledBuildType.Warrior:
+                    if (!GameobjectHolder.Instance.structures.ContainsKey(typeof(WarriorPortal))) return 0;
+                    return GameobjectHolder.Instance.structures[typeof(WarriorPortal)].Count;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(type), type, null);
+            }
         }
 
         public int GetScheduledBuildsCount()
@@ -2931,7 +3285,15 @@ namespace Assets._ProjectGama.Scripts.Mono
             return scheduledBuilds.Count;
         }
 
+        public enum ScheduledBuildType
+        {
+            Worker,
+            Warrior
+        }
+
         public List<ScheduledBuild> scheduledBuilds = new List<ScheduledBuild>();
+
+        public List<ScheduledBuild> inProgressBuilds = new List<ScheduledBuild>();
 
         public class ScheduledBuild
         {
@@ -2940,9 +3302,14 @@ namespace Assets._ProjectGama.Scripts.Mono
             public ScheduledBuild()
             {
                 buildId = Guid.NewGuid().ToString().GetHashCode();
+                inProgress = false;
             }
 
+            public ScheduledBuildType buildType;
+
             public BuildMenuItem menuItem;
+
+            public bool inProgress;
 
             public float buildStart;
             public float buildEnd;
@@ -2952,7 +3319,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             public bool aborted = false;
 
-            public void OnUpdate()
+            public void OnUpdateInProgress()
             {
                 if (Time.time > nextUpdate)
                 {
@@ -2963,10 +3330,18 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                     int seconds = (int) Math.Round((buildEnd - Time.time));
 
-                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Build, buildId, $"Building {menuItem.label}", "Remaining time: " + seconds, (buildEnd - Time.time), icon, true, Abort);
+                    if (inProgress)
+                    {
+                        Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Build, buildId, $"Building {menuItem.label}", "Building, remaining time: " + seconds, float.MaxValue, icon, true, Abort);
+                    }
+                    else
+                    {
+                        Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Build, buildId, $"Building {menuItem.label}", "In queue", float.MaxValue, icon, true, Abort);
+                    }
+
                 }
 
-                if (buildEnd < Time.time)
+                if (inProgress && buildEnd < Time.time)
                 {
                     Finish();
                 }
@@ -3033,6 +3408,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 Gamesystem.Instance.NotificationSystem.RemoveNotification(buildId);
 
                 aborted = true;
+
+                Gamesystem.Instance.MapEditor.UpdateInProgressBuilds();
             }
 
             public void Abort()
@@ -3045,6 +3422,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
 
                 Gamesystem.Instance.NotificationSystem.RemoveNotification(buildId);
+
+                Gamesystem.Instance.MapEditor.UpdateInProgressBuilds();
             }
         }
     }

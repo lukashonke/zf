@@ -383,6 +383,66 @@ namespace Assets._ProjectGama.Scripts.Util
             return retValue;
         }
 
+        public static List<Vector3Int> GetRectangleNextToBorderTilePositionsIncludeCorner(Vector3Int[] rectTiles, int offset = 1)
+        {
+            var retValue = new List<Vector3Int>();
+
+            foreach (Vector3Int tile in rectTiles)
+            {
+                var left = new Vector3Int(tile.x - 1, tile.y, 0);
+                var right = new Vector3Int(tile.x + 1, tile.y, 0);
+                var up = new Vector3Int(tile.x, tile.y + 1, 0);
+                var down = new Vector3Int(tile.x, tile.y - 1, 0);
+
+                var upLeft = new Vector3Int(tile.x - 1, tile.y + 1, 0);
+                var upRight = new Vector3Int(tile.x + 1, tile.y + 1, 0);
+                var downLeft = new Vector3Int(tile.x - 1, tile.y - 1, 0);
+                var downRight = new Vector3Int(tile.x + 1, tile.y - 1, 0);
+
+                if (rectTiles.All(r => r != left))
+                {
+                    retValue.Add(left);
+                }
+
+                if (rectTiles.All(r => r != right))
+                {
+                    retValue.Add(right);
+                }
+
+                if (rectTiles.All(r => r != up))
+                {
+                    retValue.Add(up);
+                }
+
+                if (rectTiles.All(r => r != down))
+                {
+                    retValue.Add(down);
+                }
+
+                if (rectTiles.All(r => r != upLeft))
+                {
+                    retValue.Add(upLeft);
+                }
+
+                if (rectTiles.All(r => r != downLeft))
+                {
+                    retValue.Add(downLeft);
+                }
+
+                if (rectTiles.All(r => r != upRight))
+                {
+                    retValue.Add(upRight);
+                }
+
+                if (rectTiles.All(r => r != downRight))
+                {
+                    retValue.Add(downRight);
+                }
+            }
+
+            return retValue.Distinct().ToList();
+        }
+
         /// <summary>
         /// create a rectangle with FROM position (bottom left corner) and TO position (top right corner)
         /// returns all tile positions that are within this rectangle

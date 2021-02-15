@@ -325,6 +325,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: selectedAmmoEffect
+      Entry: 6
+      Data: 
     - Name: stressBar
       Entry: 6
       Data: 
@@ -351,6 +354,9 @@ MonoBehaviour:
       Entry: 6
       Data: 
     - Name: reloadBar
+      Entry: 6
+      Data: 
+    - Name: loadedAmmoEffect
       Entry: 6
       Data: 
   parentEntity: {fileID: 0}
@@ -387,6 +393,7 @@ MonoBehaviour:
   builtByWorker: 0
   buildDuration: 4
   SpriteRenderer: {fileID: 0}
+  builtByPlayer: 0
   receiveDamageEffect: {fileID: 8515677015782139953}
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 3149942818859891017}
@@ -468,6 +475,7 @@ MonoBehaviour:
   fastRetreatDistance: 0
   panicDuration: 10
   fastRetreatDuration: 3
+  retreatDuration: 0
   interractionDistance: 0.5
   isAllowingRetreat: 0
   meleeAttackInterval: 2
@@ -516,7 +524,7 @@ MonoBehaviour:
   reloadDuration: 5
   magazineCapacity: 1
   magazineAmmo: 1
-  ammoTypes: 
+  defaultAmmoType: 0
   loadedAmmo: 0
   usesAmmo: 1
   isReloading: 0
@@ -753,7 +761,7 @@ MonoBehaviour:
   useRaycasting: 1
   mask:
     serializedVersion: 2
-    m_Bits: 768
+    m_Bits: 17152
   thickRaycast: 1
   thickRaycastRadius: 0.5
   use2DPhysics: 1
