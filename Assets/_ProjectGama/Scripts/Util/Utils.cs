@@ -1196,10 +1196,12 @@ namespace Assets._ProjectGama.Scripts.Util
             walkable = true
         };
 
-        public static bool IsAreaWalkable(Vector3 pos)
+        public static bool IsAreaWalkable(Vector3 pos, bool ignoreTrees=false)
         {
             var nearest = AstarPath.active.GetNearest(pos);
             if (!nearest.node.Walkable)
+                return false;
+            if (!ignoreTrees && nearest.node.Tag == 6)
                 return false;
             return true;
         }

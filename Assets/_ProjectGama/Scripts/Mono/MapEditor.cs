@@ -84,6 +84,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         private bool resourcesOpened = false;
         private bool zombieStorageOpened = false;
 
+        public GameObject spawnWaypoint;
+
         private RoomBuildWizard roomBuildWizard = null;
 
         void Awake()
@@ -193,6 +195,28 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 SpeedupTimeMore();
                 return;
+            }
+
+            if (Input.GetMouseButtonDown(1) && openedMenuCategory != null)
+            {
+                bool updated = false;
+
+                if (openedMenuCategory.setsWarriorWaypointOnRightClick)
+                {
+                    Waypoints.warriorWaypoint = Utils.GetMousePosition();
+                    updated = true;
+                }
+
+                if (openedMenuCategory.setsWorkerWaypointOnRightClick)
+                {
+                    Waypoints.workerWaypoint = Utils.GetMousePosition();
+                    updated = true;
+                }
+
+                if (updated)
+                {
+                    RefreshSpawnWaypointVisibility();
+                }
             }
 
             if (isChangingTrigger)
@@ -2229,6 +2253,52 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 UnmarkAll();
             }
+
+            RefreshSpawnWaypointVisibility();
+        }
+
+        private void RefreshSpawnWaypointVisibility()
+        {
+            bool hide = true;
+
+            if (openedMenuCategory != null && (openedMenuCategory.setsWorkerWaypointOnRightClick || openedMenuCategory.setsWarriorWaypointOnRightClick))
+            {
+                hide = false;
+            }
+
+            if (hide)
+            {
+                if (spawnWaypoint != null)
+                {
+                    Destroy(spawnWaypoint);
+                    spawnWaypoint = null;
+                }
+            }
+            else
+            {
+                Vector3? pos = null;
+
+                if (openedMenuCategory.setsWorkerWaypointOnRightClick)
+                {
+                    pos = Waypoints.workerWaypoint;
+                }
+                else if (openedMenuCategory.setsWarriorWaypointOnRightClick)
+                {
+                    pos = Waypoints.warriorWaypoint;
+                }
+
+                if (pos.HasValue)
+                {
+                    if (spawnWaypoint == null)
+                    {
+                        spawnWaypoint = Instantiate(Gamesystem.Instance.references.waypointIndicator, pos.Value, Quaternion.identity);
+                    }
+                    else
+                    {
+                        spawnWaypoint.transform.position = pos.Value;
+                    }
+                }
+            }
         }
 
         private void DeletePlaceholder()
@@ -2271,6 +2341,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             MasterAudio.PlaySoundAndForget(Gamesystem.References.openTabSoundEffect);
 
             openedMenuCategory = menu;
+
+            RefreshSpawnWaypointVisibility();
 
             CheckWhatCanBuy();
 
@@ -2452,6 +2524,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 this.placeholderRotation = Quaternion.identity;
             }
+
+            RefreshSpawnWaypointVisibility();
         }
 
         private IEnumerator CanBuildCheckCoroutine()
@@ -3410,9 +3484,29 @@ namespace Assets._ProjectGama.Scripts.Mono
                     var go = Gamesystem.Instance.MapEditor.SpawnObject(spawnAtPos.Value, spawnEntity.prefab, Quaternion.identity, spawnEntity.onSpawnAction, menuItem);
 
                     var character = go.GetCharacter();
-                    var randomPosition = RoomUtils.GetRandomPositionInRoom(spawner.GetRoom());
 
-                    character.SetMoveTarget(() => randomPosition);
+                    Vector3? position = null;
+
+                    switch (buildType)
+                    {
+                        case ScheduledBuildType.Warrior:
+                        {
+                            position = Waypoints.warriorWaypoint;
+                            break;
+                        }
+                        case ScheduledBuildType.Worker:
+                        {
+                            position = Waypoints.workerWaypoint;
+                            break;
+                        }
+                    }
+
+                    if (position == null)
+                    {
+                        position = RoomUtils.GetRandomPositionInRoom(spawner.GetRoom());
+                    }
+
+                    character.SetMoveTarget(() => position.Value);
                 }
 
                 Gamesystem.Instance.NotificationSystem.RemoveNotification(buildId);

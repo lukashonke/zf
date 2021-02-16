@@ -230,7 +230,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2.008032, y: 1.004016}
+    oldSize: {x: 2.0040162, y: 1}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -316,6 +316,7 @@ MonoBehaviour:
   isBuildingPlaceholder: 0
   isRegistered: 0
   team: 0
+  activityPoints: 0
   physicalSize: 1
   hp: 10
   maxHp: 10
@@ -329,12 +330,21 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 1
   buildDuration: 3
+  SpriteRenderer: {fileID: 0}
+  builtByPlayer: 0
   tile: {fileID: 0}
+  damageOverlay: {fileID: 0}
+  damageOverlayMask: {fileID: 0}
+  damageOverlayType: 0
+  leftOverWhenKilled: {fileID: 0}
   startPosition: {x: 0, y: 0, z: 0}
   tilesPositions: []
   regenerateHpAmount: 10
   regenerateHpIntervalSec: 1
-  capacity: 100000
+  canBeAttackedWhenSeen: 0
+  unmaskFow: 0
+  unmaskFowSize: {x: 0, y: 0}
+  capacity: 1000000
 --- !u!1001 &6857061090053334731
 PrefabInstance:
   m_ObjectHideFlags: 0

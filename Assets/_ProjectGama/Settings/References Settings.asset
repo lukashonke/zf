@@ -269,6 +269,8 @@ MonoBehaviour:
     type: 3}
   moveToIndicator: {fileID: 943708460506100485, guid: 52b040f6ffb08d44caeaedb500650f9e,
     type: 3}
+  waypointIndicator: {fileID: 943708460506100485, guid: d28d068b96deb844f950fd1dfa8c7b62,
+    type: 3}
   projectileHitEffect: {fileID: 4474788649252394028, guid: f74b3947f27a45d42a685e20bd171a33,
     type: 3}
   hitEffect: {fileID: 6414356965754425502, guid: a199a43ee3c04034c811de1389bee751,
@@ -294,12 +296,13 @@ MonoBehaviour:
   onSellZombieSoundEffect: SellZombie
   onBuyResourceSoundEffect: BuyResource
   grassTile: {fileID: 11400000, guid: b15a79b3fad0d924a8df423c1e9840e2, type: 2}
-  defaultRoomFloorTile: {fileID: 11400000, guid: e6b4aed365bc2ca4bb6ccef4f447f868,
+  defaultRoomFloorTile: {fileID: 11400000, guid: 42b1f14ece9afba4bb0ed1cbd478857d,
     type: 2}
   woodenFloorTile: {fileID: 11400000, guid: 44083d9fb3e49754bb320ea3f27c0079, type: 2}
   sandPathFloorTile: {fileID: 11400000, guid: 256850cdead6e7f48ad3e99517f5399d, type: 2}
   stonePathFloorTile: {fileID: 11400000, guid: e6b4aed365bc2ca4bb6ccef4f447f868, type: 2}
-  concreteFloorTile: {fileID: 11400000, guid: 42b1f14ece9afba4bb0ed1cbd478857d, type: 2}
+  stoneBricksFloorTile: {fileID: 11400000, guid: 42b1f14ece9afba4bb0ed1cbd478857d,
+    type: 2}
   passagePlaceholder: {fileID: 6612713358940660693, guid: 05950dd2f6347604290fbcae61d74f1b,
     type: 3}
   selectedMaterial: {fileID: 2100000, guid: e5de27efc8f6cb74eacfde884d2962e3, type: 2}

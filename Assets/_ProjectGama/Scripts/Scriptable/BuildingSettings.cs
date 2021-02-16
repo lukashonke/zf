@@ -109,7 +109,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 {
                     passagePrefab = null,
                     placeholder = Gamesystem.References.passagePlaceholder,
-                    tile = Gamesystem.References.concreteFloorTile,
+                    tile = Gamesystem.References.stonePathFloorTile,
                     tileType = TileType.CustomFloor,
                     encloseWith = woodenWall
                 },
@@ -126,20 +126,23 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 {
                     passagePrefab = null,
                     placeholder = Gamesystem.References.passagePlaceholder,
-                    tile = Gamesystem.References.concreteFloorTile,
+                    tile = Gamesystem.References.stonePathFloorTile,
                     tileType = TileType.CustomFloor,
                     encloseWith = stoneWall
                 },
                 description = "Creates passage surrounded by Stone Walls.",
             };
 
-            //TODO PATHWAY
-
             Items = new BuildMenuCategory[]
             {
                 new BuildMenuCategory { label = "Structures", items = new List<BuildMenuItem>()
                 {
-                    woodenPathway, stonePathway, woodenBarricade, woodenFence, woodenWall, stoneWall,
+                    woodenPathway, 
+                    stonePathway,
+                    woodenBarricade, 
+                    //woodenFence, 
+                    woodenWall, 
+                    stoneWall,
                     /*new BuildMenuItem
                     {
                         id = PrefabIds.WoodenWall,
@@ -364,7 +367,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         entity = new TileBuildEntity()
                         {
                             placeholder = Gamesystem.References.roomPlaceholder,
-                            tile = Gamesystem.References.concreteFloorTile,
+                            tile = Gamesystem.References.stoneBricksFloorTile,
                             tileType = TileType.CustomFloor
                         },
                         description = "Decorative flooring.",
@@ -864,7 +867,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         description = new BlowupManTrap().GetUiBriefDescription(),
                     }
                 }},
-                new BuildMenuCategory { label = "Soldiers", items = new List<BuildMenuItem>()
+                new BuildMenuCategory { label = "Soldiers", setsWarriorWaypointOnRightClick = true, setsWorkerWaypointOnRightClick = true, items = new List<BuildMenuItem>()
                 {
                     new BuildMenuItem
                     {

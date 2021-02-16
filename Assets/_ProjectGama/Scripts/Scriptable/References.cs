@@ -179,6 +179,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs Misc")] public GameObject debugTextInfo;
         [Required] [FoldoutGroup("Prefabs Misc")] public GameObject markKillIndicator;
         [Required] [FoldoutGroup("Prefabs Misc")] public GameObject moveToIndicator;
+        [Required] [FoldoutGroup("Prefabs Misc")] public GameObject waypointIndicator;
 
 
         [Required] [FoldoutGroup("Prefabs Effects")] public GameObject projectileHitEffect;
@@ -210,7 +211,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs Tiles")] public Tile woodenFloorTile;
         [Required] [FoldoutGroup("Prefabs Tiles")] public Tile sandPathFloorTile;
         [Required] [FoldoutGroup("Prefabs Tiles")] public Tile stonePathFloorTile;
-        [Required] [FoldoutGroup("Prefabs Tiles")] public Tile concreteFloorTile;
+        [Required] [FoldoutGroup("Prefabs Tiles")] public Tile stoneBricksFloorTile;
 
         [Required] [FoldoutGroup("Prefabs Tiles")] public GameObject passagePlaceholder;
 

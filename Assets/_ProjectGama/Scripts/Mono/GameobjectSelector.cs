@@ -123,6 +123,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         var hitInfo = colliders.First();
                         //We check if we clicked on an object with a Selectable component
                         Entity entity = hitInfo.GetEntity();
+                        //ConstructionEntity cEntity = hitInfo.GetConstructionEntity();
                         if (entity != null)
                         {
                             if (doubleClick)

@@ -26,5 +26,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         /// reference to the UI panel that contains items of this category
         /// </summary>
         public GameObject buildPanel;
+
+        public bool setsWarriorWaypointOnRightClick;
+        public bool setsWorkerWaypointOnRightClick;
     }
 }

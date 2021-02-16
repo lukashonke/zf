@@ -138,7 +138,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         }
                     }
 
-                    if (Gamestatus.Instance.GetFreePopulationLimit() <= 1 && notifyAboutFarm)
+                    if (Gamestatus.Instance.GetFreePopulationLimit() == 0 && notifyAboutFarm)
                     {
                         Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info, "advice-getfarm".GetHashCode(), $"Build a Farm", "Farm increases your population limit.", float.MaxValue, Gamesystem.References.resourceWheatIcon);
                         notifyAboutFarm = false;
@@ -175,7 +175,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
                 }*/
 
-                notificationId = "not-enough-money".GetHashCode();
+                /*notificationId = "not-enough-money".GetHashCode();
                 if (!Gamesystem.Instance.Status.HasResource(1, GameResource.Money) && GameobjectHolder.Instance.players.Any())
                 {
                     Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Not enough money!", "Your workers and soldiers will be unpaid and will not regenerate HP.", float.MaxValue, Utils.GetResourceIcon(GameResource.Money));
@@ -183,7 +183,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 else
                 {
                     Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
-                }
+                }*/
             }
         }
     }

@@ -195,7 +195,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             tilesById.Add((int)TileIds.WoodenFloor, references.woodenFloorTile);
             tilesById.Add((int)TileIds.SandPathFloor, references.sandPathFloorTile);
             tilesById.Add((int)TileIds.StonePathFloor, references.stonePathFloorTile);
-            tilesById.Add((int)TileIds.ConcreteFloor, references.concreteFloorTile);
+            tilesById.Add((int)TileIds.ConcreteFloor, references.stoneBricksFloorTile);
         }
 
         public void Start()

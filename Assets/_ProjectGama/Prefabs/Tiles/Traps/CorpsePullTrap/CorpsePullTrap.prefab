@@ -572,6 +572,7 @@ MonoBehaviour:
   builtByWorker: 1
   buildDuration: 4
   SpriteRenderer: {fileID: 0}
+  builtByPlayer: 0
   receiveDamageEffect: {fileID: 0}
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 0}
@@ -682,7 +683,7 @@ MonoBehaviour:
   nextFireTime: 0
   spitout: {fileID: 0}
   currentDeadBodies: 0
-  deadBodiesCapacity: 20
+  deadBodiesCapacity: 50
   distanceToSuckIn: 0.5
   speedBackToNormalSize: 1
   suckInSpeed: 50

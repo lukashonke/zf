@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 201466482887630184}
   - component: {fileID: -8234567118291475653}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: PassagePlaceholder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -71,7 +71,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 39c503d68792ed44195f514a5f6efcd0, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a2e60f45869cd454e89bd10c8c56cbed, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

@@ -18,7 +18,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
 
         public override Tile GetDefaultRoomFloorTile()
         {
-            return Gamesystem.References.stonePathFloorTile;
+            return Gamesystem.References.stoneBricksFloorTile;
         }
 
         public override bool CheckAndUpdateRequirementsNotifications(bool inBuildingWizard)
