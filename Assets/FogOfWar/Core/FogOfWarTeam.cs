@@ -336,6 +336,13 @@ namespace FoW
                 _fogValuesTotal[i] = value;
         }
 
+        public void SetFullyRevealed(bool b)
+        {
+            isFullyRevealed = b;
+        }
+
+        public bool isFullyRevealed = false;
+
         /// <summary>
         /// Checks the average visibility of an area. 0 is fully unfogged and 1 if fully fogged.
         /// </summary>
@@ -494,6 +501,11 @@ namespace FoW
                     FowUnmask unmask = GameobjectHolder.Instance.fowDrawInfos[index];
                     softwareDrawer.UnfogObject(unmask.fowDrawInfo);
                 }
+            }
+
+            if (isFullyRevealed)
+            {
+                SetAll(0);
             }
 
             // compile final texture

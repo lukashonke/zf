@@ -69,7 +69,10 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             StartCoroutine(Utils.FindEnemyInfoPath(this, seeker, transform.position, targetPosition, path =>
             {
-                this.GetComponent<RaycastModifier>().Apply(path);
+                if (this.GetComponent<RaycastModifier>().enabled)
+                {
+                    this.GetComponent<RaycastModifier>().Apply(path);
+                }
 
                 lookingForPath = false;
                 PolylinePath polylinePath = new PolylinePath();

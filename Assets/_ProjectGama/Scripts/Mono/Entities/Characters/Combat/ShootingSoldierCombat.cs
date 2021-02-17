@@ -398,7 +398,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                 }
 
                 soldier.magazineAmmo--;
-                soldier.EmitSound(soldier.shootEmitNoiseIntensity, soldier.shootEmitNoiseDistance);
+                soldier.EmitSound(soldier.shootEmitNoiseIntensity, 20f);
 
                 soldier.PlaySound(soldier.shotSound);
 

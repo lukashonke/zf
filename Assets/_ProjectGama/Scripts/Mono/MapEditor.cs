@@ -3285,6 +3285,11 @@ namespace Assets._ProjectGama.Scripts.Mono
             finishTrapTriggerButton.SetActive(true);
         }
 
+        public void FogOfWarButton()
+        {
+            Gamesystem.Instance.FogOfWar.SetFullyRevealed(!Gamesystem.Instance.FogOfWar.isFullyRevealed);
+        }
+
         public BuildMenuItem GetBuildMenuItem(PrefabIds id)
         {
             foreach (var mapEditorBuildMenu in Gamesystem.Instance.MapEditor.buildMenus)

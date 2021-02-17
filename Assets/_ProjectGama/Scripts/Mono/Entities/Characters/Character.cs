@@ -127,6 +127,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("AI")][Tooltip("How loud (in Db) must the sound be to be registered by this entity. Default value is 50Db.")] 
         public float hearSoundMinIntensity = 50; // 50db - well hearing zombie can hear 30db
 
+        [JsonProperty] [FoldoutGroup("AI")] [Tooltip("Chance that a zombie will hear a sound. Max is 100.")]
+        public int minHearSoundChance = 5;
+
+        [JsonProperty] [FoldoutGroup("AI")] [Tooltip("For every 1 intensity above 'hearSoundMinIntensity', how much is the hearing chance increased.")]
+        public float hearSoundChanceIncreasePerIntensityPoint = 1;
+
         [JsonProperty][FoldoutGroup("AI")][ReadOnly][Tooltip("If true, this entity is currently following the noise it last heard.")] 
         public bool followingNoise = false;
         [JsonProperty][FoldoutGroup("AI")][ReadOnly][Tooltip("If true, this entity is currently moving to some random near point.")] 
@@ -1943,9 +1949,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (!lastHeardSound.HasValue // no previous sound heard
                 || lastHeardSoundIntensity < intensity) // new sound is more intense than previous
             {
-                lastHeardSound = source.GetPosition(); // save source of sound position 
-                lastHeardSoundIntensity = intensity;
-                //nextAcceptHearSoundTime = Time.time + hearSoundAcceptInterval; // if he hears too many noises at the same time, ignores the rest
+                int hearChance = (int) (minHearSoundChance + Math.Round((intensity - hearSoundMinIntensity) * hearSoundChanceIncreasePerIntensityPoint));
+
+                Message($"{hearChance}% {intensity}");
+
+                if (Utils.ChanceCheck(hearChance))
+                {
+                    lastHeardSound = source.GetPosition(); // save source of sound position 
+                    lastHeardSoundIntensity = intensity;
+                }
             }
         }
 

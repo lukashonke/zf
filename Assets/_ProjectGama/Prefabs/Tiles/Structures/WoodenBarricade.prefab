@@ -293,6 +293,7 @@ MonoBehaviour:
   builtByWorker: 1
   buildDuration: 3
   SpriteRenderer: {fileID: 0}
+  builtByPlayer: 0
   tile: {fileID: 0}
   damageOverlay: {fileID: 0}
   damageOverlayMask: {fileID: 0}
@@ -303,10 +304,11 @@ MonoBehaviour:
   tilesPositions: []
   regenerateHpAmount: 10
   regenerateHpIntervalSec: 1
+  canBeAttackedWhenSeen: 0
   unmaskFow: 1
   unmaskFowSize: {x: 2, y: 2}
   canSurroundRooms: 0
-  pathfindingTag: 6
+  pathfindingTag: 2
   neighbourWalls: []
 --- !u!61 &5951466577213967966
 BoxCollider2D:

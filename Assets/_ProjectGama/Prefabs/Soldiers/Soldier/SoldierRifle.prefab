@@ -466,6 +466,8 @@ MonoBehaviour:
   lastHeardSoundIntensity: 0
   canSeeThroughDoor: 0
   hearSoundMinIntensity: 50
+  minHearSoundChance: 10
+  hearSoundChanceIncreasePerIntensityPoint: 3
   followingNoise: 0
   wandering: 0
   isRandomRageMoving: 0
@@ -582,8 +584,7 @@ MonoBehaviour:
   projectilePierceChance: 0
   pierceChanceDecreaseWhenPenetrated: 0
   currentWeapon: 2
-  shootEmitNoiseIntensity: 150
-  shootEmitNoiseDistance: 10
+  shootEmitNoiseIntensity: 125
   aimingDurationCurve:
     serializedVersion: 2
     m_Curve:

@@ -1135,7 +1135,7 @@ namespace Assets._ProjectGama.Scripts.Util
         /// <returns>new loudness of the sound</returns>
         public static float GetSoundIntensity(float originalIntensity, float distanceTraveled)
         {
-            const float soundDecreaseCoefficient = 17f;
+            const float soundDecreaseCoefficient = 15f;
 
             return Math.Max(0, originalIntensity + Mathf.Log(1 / distanceTraveled) * soundDecreaseCoefficient);
         }

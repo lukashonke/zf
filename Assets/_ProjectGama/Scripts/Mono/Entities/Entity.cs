@@ -1416,11 +1416,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         /// <param name="intensity">intensity (in Db) of this sound</param>
         //TODO davkovat - pri auto palbe jen prvni a pak kazdy n-ty vystrel, kvuli optimalizaci vykonu
-        public virtual void EmitSound(int intensity, float distance=10f)
+        public virtual void EmitSound(int intensity, float distance=20f)
         {
             if (intensity < 10) return;
 
-            var count = Utils.GetObjectsAtPosition(GetPosition(), soundBuffer, distance);
+            var count = Utils.GetObjectsAtPosition(GetPosition(), soundBuffer, distance, 1 << Utils.ENEMIES_LAYER);
             for (int i = 0; i < count; i++)
             {
                 var zombie = soundBuffer[i].GetEntity() as Zombie;
@@ -1428,11 +1428,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 {
                     var dist = Utils.Dist2(zombie.GetPosition(), this.GetPosition());
                     var intensityInDistance = (int) Utils.GetSoundIntensity(intensity, dist);
-
-                    if (intensityInDistance > 50)
-                    {
-                        Debug.Log($"after dist {Math.Sqrt(dist)} heard {intensityInDistance}");
-                    }
 
                     zombie.OnHearSound(this, intensityInDistance);
                 }

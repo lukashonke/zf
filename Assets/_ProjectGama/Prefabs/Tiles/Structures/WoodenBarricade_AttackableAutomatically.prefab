@@ -308,7 +308,7 @@ MonoBehaviour:
   unmaskFow: 1
   unmaskFowSize: {x: 2, y: 2}
   canSurroundRooms: 0
-  pathfindingTag: 6
+  pathfindingTag: 2
   neighbourWalls: []
 --- !u!61 &5951466577213967966
 BoxCollider2D:
