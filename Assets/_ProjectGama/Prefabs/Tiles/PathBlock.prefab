@@ -70,9 +70,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingLayerID: 96351001
+  m_SortingLayer: -7
+  m_SortingOrder: 1000
   m_Sprite: {fileID: 21300000, guid: a88693bbc6633354395b4ed011096a91, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -168,14 +168,18 @@ MonoBehaviour:
   onGunHitSound: 
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
+  onChickenHitSound: 
   prefabId: 24
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
   team: 0
+  activityPoints: 0
   physicalSize: 1
   hp: 10
   maxHp: 10
+  armor: 0
+  maxArmor: 0
   isAlive: 0
   attackers: []
   attackersCount: 0
@@ -184,14 +188,28 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
   buildDuration: 4
+  SpriteRenderer: {fileID: 0}
+  builtByPlayer: 0
   tile: {fileID: 0}
-  corpsesCountBeforeUnwalkable: 10
-  minCorpsesToShowUp: 2
+  damageOverlay: {fileID: 0}
+  damageOverlayMask: {fileID: 0}
+  damageOverlayType: 0
+  leftOverWhenKilled: {fileID: 0}
+  startPosition: {x: 0, y: 0, z: 0}
+  tilesPositions: []
+  regenerateHpAmount: 10
+  regenerateHpIntervalSec: 1
+  canBeAttackedWhenSeen: 0
+  unmaskFow: 0
+  unmaskFowSize: {x: 0, y: 0}
+  minCorpsesToShowUp: 3
   corpsesCount: 0
   slowDownPerCorpse: 0.025
   affectedList: []
   cellPos: {x: 0, y: 0, z: 0}
   tileCenterPos: {x: 0, y: 0, z: 0}
+  blockChancePerDeadBody: 1.5
+  blockChanceDeadBodyDecrease: 3
 --- !u!61 &8745483111674829241
 BoxCollider2D:
   m_ObjectHideFlags: 0

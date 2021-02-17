@@ -1601,6 +1601,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public override int GetProjectileCollideWithDeadAndCancelBodyChance()
         {
+            if (linkedPathBlockId > 0)
+            {
+                var pathBlock = Gamesystem.Instance.GetEntityById(linkedPathBlockId) as BlockedPath;
+                if (pathBlock != null)
+                {
+                    return pathBlock.GetBlockProjectileChance();
+                }
+            }
             return projectileCollideWithDeadBodyAndStopChance;
         }
 

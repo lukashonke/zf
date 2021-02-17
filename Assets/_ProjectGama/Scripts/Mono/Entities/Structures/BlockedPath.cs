@@ -322,6 +322,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             AstarPath.active.UpdateGraphs(update, Single.MinValue);
         }
 
+        public float blockChancePerDeadBody = 2f;
+        public int blockChanceDeadBodyDecrease = 2;
+
+        public int GetBlockProjectileChance()
+        {
+            return (int) Math.Round((corpsesCount - blockChanceDeadBodyDecrease) * blockChancePerDeadBody * blockChancePerDeadBody);
+        }
+
         public override bool AllowTriggerOnTiles()
         {
             return true;

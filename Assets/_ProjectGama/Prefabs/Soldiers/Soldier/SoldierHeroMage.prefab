@@ -472,6 +472,8 @@ MonoBehaviour:
   lastHeardSoundIntensity: 0
   canSeeThroughDoor: 0
   hearSoundMinIntensity: 50
+  minHearSoundChance: 10
+  hearSoundChanceIncreasePerIntensityPoint: 3
   followingNoise: 0
   wandering: 0
   isRandomRageMoving: 0
@@ -500,8 +502,8 @@ MonoBehaviour:
   attackSpeedBoost: 1
   meleeReflectDamageMul: 0
   projectileDamageResistance: 0
-  projectileCollideWithDeadBodyAndStopChance: 20
-  projectileColliderWithDeadBodyAndAlterDamageChance: 100
+  projectileCollideWithDeadBodyAndStopChance: 0
+  projectileColliderWithDeadBodyAndAlterDamageChance: 0
   projectileCollideWithDeadBodyAlterMul: 0.8
   linkedPathBlockId: 0
   stopAutoRotation: 0
@@ -589,7 +591,6 @@ MonoBehaviour:
   pierceChanceDecreaseWhenPenetrated: 0
   currentWeapon: 8
   shootEmitNoiseIntensity: 120
-  shootEmitNoiseDistance: 10
   aimingDurationCurve:
     serializedVersion: 2
     m_Curve:

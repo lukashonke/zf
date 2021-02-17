@@ -491,8 +491,8 @@ MonoBehaviour:
   attackSpeedBoost: 1
   meleeReflectDamageMul: 0
   projectileDamageResistance: 0
-  projectileCollideWithDeadBodyAndStopChance: 20
-  projectileColliderWithDeadBodyAndAlterDamageChance: 100
+  projectileCollideWithDeadBodyAndStopChance: 0
+  projectileColliderWithDeadBodyAndAlterDamageChance: 0
   projectileCollideWithDeadBodyAlterMul: 0.8
   linkedPathBlockId: 0
   stopAutoRotation: 0
