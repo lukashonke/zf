@@ -1,4 +1,5 @@
 ﻿using System;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
@@ -52,7 +53,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
 
         public override ItemCost[] GetResourceCost()
         {
-            return new ItemCost[0];
+            return new ItemCost[] { new ItemCost(GameResource.DemonEssence, 100) };
         }
 
         public override void OnHoverUpdate(Character character)

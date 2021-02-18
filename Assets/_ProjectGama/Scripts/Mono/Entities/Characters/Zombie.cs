@@ -44,9 +44,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public float aggressionReduceInterval = 3f;
 
         [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
-        public AttackWaveGroup scriptedWaveGroup = null;
+        private AttackWaveGroup scriptedWaveGroup = null;
 
-        public AttackWaveGroupBehaviourStep scriptedBehaviour;
+        private AttackWaveGroupBehaviourStep scriptedBehaviour;
 
         [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
         public float maxWanderDistance = 5f;
@@ -734,6 +734,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             return currentWanderCloserToPlayerDistancePerSecond;
         }
+
+        public void SetScriptedGroup(AttackWaveGroup group) => this.scriptedWaveGroup = @group;
+
+        public AttackWaveGroup GetScriptedGroup() => scriptedWaveGroup;
+
+        public void SetScriptedBehaviour(AttackWaveGroupBehaviourStep scriptedBehaviour) => this.scriptedBehaviour = scriptedBehaviour;
+
+        public AttackWaveGroupBehaviourStep GetScriptedBehaviour() => scriptedBehaviour;
 
         private float currentWanderCloserToPlayerDistancePerSecond;
         public override void SetRandomWanderDistanceDecreasePerSecond(float f)

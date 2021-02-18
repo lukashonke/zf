@@ -47,7 +47,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                     go.GetZombie().isZombieLeader = true;
                 }
 
-                go.GetZombie().scriptedWaveGroup = group;
+                go.GetZombie().SetScriptedGroup(group);
             }
         }
     }

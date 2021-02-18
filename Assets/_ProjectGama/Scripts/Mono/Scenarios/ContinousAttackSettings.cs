@@ -94,7 +94,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
                 if (spawnSettings.ai != null && spawnSettings.ai.behaviour != AttackWaveGroupBehaviour.None)
                 {
-                    go.GetZombie().scriptedBehaviour = spawnSettings.ai;
+                    go.GetZombie().SetScriptedBehaviour(spawnSettings.ai);
                 }
 
                 go.GetZombie().wanderCloserToPlayerDistancePerSecond = spawnSettings.wanderTowardsPlayerTilesPerSecond;

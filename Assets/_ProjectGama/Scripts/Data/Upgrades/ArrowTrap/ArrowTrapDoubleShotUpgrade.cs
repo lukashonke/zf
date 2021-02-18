@@ -53,7 +53,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
 
         public override ItemCost[] GetResourceCost()
         {
-            return new ItemCost[] { new ItemCost(GameResource.Wood, 10) };
+            return new ItemCost[] { new ItemCost(GameResource.DemonEssence, 50) };
         }
 
         public override void OnHoverUpdate(Character character)
@@ -88,6 +88,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
         public override void OnHoverEnd(Character character)
         {
             base.OnHoverEnd(character);
+
             var projectilesShot = 2;
             for (int i = 0; i < projectilesShot; i++)
                 ShapesDrawer.Remove(nameof(ArrowTrapDoubleShotUpgrade) + "line" + i);

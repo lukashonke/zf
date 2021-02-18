@@ -125,7 +125,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             base.OnTriggerEnter2D(collider);
 
             var entity = collider.gameObject.GetCharacter();
-            if (entity != null)
+            if (entity != null && !entity.IsFriendly(this))
             {
                 if (holdingEnemies >= maxHoldingEnemies)
                 {

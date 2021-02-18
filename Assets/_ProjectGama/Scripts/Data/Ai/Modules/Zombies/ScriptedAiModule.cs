@@ -31,36 +31,36 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
             var zombie = (Zombie) character;
 
             //TODO hasMoveTarget = cesta se nerefreshuje
-            if ((zombie.scriptedWaveGroup == null && zombie.scriptedBehaviour == null) || zombie.attackTarget != null || (zombie.HasMoveTarget() && !zombie.HasPathOfType(MovementPathType.ScriptedAiPath)))
+            if ((zombie.GetScriptedGroup() == null && zombie.GetScriptedBehaviour() == null) || zombie.attackTarget != null || (zombie.HasMoveTarget() && !zombie.HasPathOfType(MovementPathType.ScriptedAiPath)))
             {
                 return;
             }
 
-            if (zombie.scriptedBehaviour != null) // scriped AI defined by a step to do
+            if (zombie.GetScriptedBehaviour() != null) // scriped AI defined by a step to do
             {
-                OnUpdateSimpleStep(zombie, zombie.scriptedBehaviour);
+                OnUpdateSimpleStep(zombie, zombie.GetScriptedBehaviour());
             }
-            else if(zombie.scriptedWaveGroup != null) // scripted AI define by group
+            else if(zombie.GetScriptedGroup() != null) // scripted AI define by group
             {
-                if (zombie.scriptedWaveGroup.behaviourType == BehaviourType.Complex)
+                if (zombie.GetScriptedGroup().behaviourType == BehaviourType.Complex)
                 {
                     OnUpdateComplex(zombie);
                 }
                 else
                 {
-                    OnUpdateSimpleStep(zombie, zombie.scriptedWaveGroup.behaviour);
+                    OnUpdateSimpleStep(zombie, zombie.GetScriptedGroup().behaviour);
                 }
             }
         }
 
         private void OnUpdateComplex(Zombie zombie)
         {
-            if (zombie.attackWaveGroupBehaviourIndex > zombie.scriptedWaveGroup.behaviourSteps.Count - 1)
+            if (zombie.attackWaveGroupBehaviourIndex > zombie.GetScriptedGroup().behaviourSteps.Count - 1)
             {
                 zombie.attackWaveGroupBehaviourIndex = 0;
             }
 
-            var step = zombie.scriptedWaveGroup.behaviourSteps[zombie.attackWaveGroupBehaviourIndex];
+            var step = zombie.GetScriptedGroup().behaviourSteps[zombie.attackWaveGroupBehaviourIndex];
 
             if (OnUpdateSimpleStep(zombie, step, true))
             {

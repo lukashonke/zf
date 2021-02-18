@@ -554,7 +554,7 @@ MonoBehaviour:
   stunnedUntil: 0
   isStunned: 0
   sedatedUntil: 0
-  moveSpeed: 0.85
+  moveSpeed: 0.9
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
   rotationSpeed: 800

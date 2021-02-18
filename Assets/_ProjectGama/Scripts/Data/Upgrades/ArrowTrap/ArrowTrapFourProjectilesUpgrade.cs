@@ -53,7 +53,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
 
         public override ItemCost[] GetResourceCost()
         {
-            return new ItemCost[] { new ItemCost(GameResource.Wood, 10), new ItemCost(GameResource.Money, 20), };
+            return new ItemCost[] { new ItemCost(GameResource.DemonEssence, 200) };
         }
 
         public override void OnHoverUpdate(Character character)

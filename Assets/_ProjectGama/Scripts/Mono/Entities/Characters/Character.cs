@@ -1959,8 +1959,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 int hearChance = (int) (minHearSoundChance + Math.Round((intensity - hearSoundMinIntensity) * hearSoundChanceIncreasePerIntensityPoint));
 
-                Message($"{hearChance}% {intensity}");
-
                 if (Utils.ChanceCheck(hearChance))
                 {
                     lastHeardSound = source.GetPosition(); // save source of sound position 
