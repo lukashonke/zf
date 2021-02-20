@@ -55,13 +55,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
-            // branch 1
-            new ArrowTrapDoubleShotUpgrade(),
             new ArrowTrapFourProjectilesUpgrade(),
-
-            // branch 2
-            new ArrowTrapManualAimingUpgrade(),
-            new ArrowTrapImprovedAimUpgrade(),
         };
 
         public override List<Upgrade> GetAvailableUpgrades()

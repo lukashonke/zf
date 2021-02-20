@@ -492,6 +492,7 @@ MonoBehaviour:
   builtByWorker: 1
   buildDuration: 3
   SpriteRenderer: {fileID: 0}
+  builtByPlayer: 0
   receiveDamageEffect: {fileID: 0}
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 0}
@@ -518,6 +519,8 @@ MonoBehaviour:
   lastHeardSoundIntensity: 0
   canSeeThroughDoor: 0
   hearSoundMinIntensity: 50
+  minHearSoundChance: 5
+  hearSoundChanceIncreasePerIntensityPoint: 1
   followingNoise: 0
   wandering: 0
   isRandomRageMoving: 0
@@ -584,15 +587,14 @@ MonoBehaviour:
   canAutoAim: 0
   fireInterval: 1
   fireSpreadDegrees: 5
-  maxAmmo: 1
-  ammo: 1
-  loadedAmmoType: 0
+  maxAmmo: 2
+  ammo: 2
+  loadedAmmoType: 11
   ammoConsumedOnShot: 1
-  projectilesShot: 1
+  projectilesShot: 2
   projectileDamage: 30
   projectileVelocityAdd: 0
   projectileCriticalRate: 300
-  autoshootAngle: 45
   chanceProjectileCollideWithDeadBodyMul: 1
   shootEmitNoiseIntensity: 0
   projectilePierceChance: 0

@@ -67,13 +67,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
-            // branch 1
-            new StunTrap3ShotUpgrade(),
             new StunTrap6ShotUpgrade(),
-
-            // branch 2
-            new StunTrapManualAimUpgrade(),
-            new StunTrapImprovedAimUpgrade()
         };
 
         public override List<Upgrade> GetAvailableUpgrades()

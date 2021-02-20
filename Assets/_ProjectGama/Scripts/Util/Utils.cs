@@ -237,6 +237,16 @@ namespace Assets._ProjectGama.Scripts.Util
             return new Vector3(Mathf.Cos(angleRad), Mathf.Sin(angleRad), 0);
         }
 
+        public static Vector3 GetHeading(Vector3 heading, float angle)
+        {
+            return Quaternion.Euler(new Vector3(0, 0, angle)) * heading;
+        }
+
+        public static Vector3 GetHeading(Quaternion rotation, float angle)
+        {
+            return Quaternion.Euler(new Vector3(0, 0, angle)) * GetHeading(rotation);
+        }
+
         public static Vector3 GetHeading(Quaternion rotation)
         {
             float angleRad = (rotation.eulerAngles.z + 90) * Mathf.Deg2Rad;

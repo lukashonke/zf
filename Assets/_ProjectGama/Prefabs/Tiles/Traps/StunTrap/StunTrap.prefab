@@ -553,6 +553,7 @@ MonoBehaviour:
   builtByWorker: 1
   buildDuration: 4
   SpriteRenderer: {fileID: 0}
+  builtByPlayer: 0
   receiveDamageEffect: {fileID: 0}
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 0}
@@ -579,6 +580,8 @@ MonoBehaviour:
   lastHeardSoundIntensity: 0
   canSeeThroughDoor: 0
   hearSoundMinIntensity: 50
+  minHearSoundChance: 5
+  hearSoundChanceIncreasePerIntensityPoint: 1
   followingNoise: 0
   wandering: 0
   isRandomRageMoving: 0
@@ -645,21 +648,21 @@ MonoBehaviour:
   canAutoAim: 0
   fireInterval: 2
   fireSpreadDegrees: 10
-  maxAmmo: 1
-  ammo: 1
+  maxAmmo: 3
+  ammo: 3
   loadedAmmoType: 12
   ammoConsumedOnShot: 1
-  projectilesShot: 1
+  projectilesShot: 3
   projectileDamage: 0
   projectileVelocityAdd: 0
   projectileCriticalRate: 300
-  autoshootAngle: 45
   chanceProjectileCollideWithDeadBodyMul: 1
   shootEmitNoiseIntensity: 0
   projectilePierceChance: 0
   projectilePierceMaxCount: 1
   projectilePierceChanceDecreaseWhenPenetrated: 0
   maxAngleToAutoFire: 3
+  maxAngleToHelpAim: 3
   nextFireTime: 0
 --- !u!1001 &1243069793062011689
 PrefabInstance:

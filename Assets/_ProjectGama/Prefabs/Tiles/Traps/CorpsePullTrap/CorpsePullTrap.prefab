@@ -599,6 +599,8 @@ MonoBehaviour:
   lastHeardSoundIntensity: 0
   canSeeThroughDoor: 0
   hearSoundMinIntensity: 50
+  minHearSoundChance: 5
+  hearSoundChanceIncreasePerIntensityPoint: 1
   followingNoise: 0
   wandering: 0
   isRandomRageMoving: 0
@@ -679,7 +681,7 @@ MonoBehaviour:
   projectilePierceChance: 0
   projectilePierceMaxCount: 1
   projectilePierceChanceDecreaseWhenPenetrated: 0
-  maxAngleToAutoFire: 3
+  maxAngleToAutoFire: 60
   nextFireTime: 0
   spitout: {fileID: 0}
   currentDeadBodies: 0

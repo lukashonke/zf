@@ -14,7 +14,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
     {
         public ArrowTrapFourProjectilesUpgrade()
         {
-            SetConditionUpgrades(new Type[] { typeof(ArrowTrapDoubleShotUpgrade) });
+            //SetConditionUpgrades(new Type[] { typeof(ArrowTrapDoubleShotUpgrade) });
         }
 
         public override string GetName()

@@ -13288,7 +13288,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 3209562053345922478}
   m_HandleRect: {fileID: 2083810349127576227}
   m_Direction: 2
-  m_Value: 1
+  m_Value: 0
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -30472,7 +30472,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6b78480f7bbec4fd7bb8da9047faf2dc, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5be5922ab5baa634e870f3348a2dd223, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -31899,7 +31899,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 9c9758b8c32874d8aa74f80752c430a0, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 1de88375d47feac4987cba3f66548d34, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -47440,7 +47440,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 3f4f85d7ba97440bbb0879b91daeae0c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 860c1773fdcf19840ba58a9099b0c839, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -48615,11 +48615,11 @@ RectTransform:
   - {fileID: 7035442424811865877}
   - {fileID: 7035442424200849775}
   m_Father: {fileID: 7035442425913874324}
-  m_RootOrder: 2
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 327.5, y: -52.15}
+  m_AnchoredPosition: {x: 433.5, y: -52.15}
   m_SizeDelta: {x: 90, y: 85}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7035442424816309196
@@ -59240,7 +59240,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 3858ed142191646b0bf0e8675217b8e4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: bf9d12ec276a7e1478a98143530957d0, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -68442,7 +68442,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: d5bce53b32ae54713b437f372b265ee5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 797d9dced30d8ca4185e5d640da0467c, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -73488,11 +73488,11 @@ RectTransform:
   - {fileID: 7035442426273070425}
   - {fileID: 7035442425531043778}
   m_Father: {fileID: 7035442425913874324}
-  m_RootOrder: 3
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 433.5, y: -52.15}
+  m_AnchoredPosition: {x: 327.5, y: -52.15}
   m_SizeDelta: {x: 90, y: 85}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7035442425772809193
@@ -76853,7 +76853,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Decor
+  m_text: Baits
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4bd810f1cbcb0f446a8f5a31453e243f, type: 2}
   m_sharedMaterial: {fileID: 21539420542967178, guid: 4bd810f1cbcb0f446a8f5a31453e243f,
@@ -77206,8 +77206,8 @@ RectTransform:
   m_Children:
   - {fileID: 7035442424451197792}
   - {fileID: 7035442425110256429}
-  - {fileID: 7035442424816309197}
   - {fileID: 7035442425772809194}
+  - {fileID: 7035442424816309197}
   - {fileID: 7035442426148691504}
   - {fileID: 7035442424871145799}
   - {fileID: 7035442425245887173}
@@ -83733,7 +83733,7 @@ GameObject:
   - component: {fileID: 7035442426148691515}
   - component: {fileID: 7035442426148691505}
   m_Layer: 5
-  m_Name: BuildMenu_Decorations
+  m_Name: BuildMenu_Baits
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -83781,7 +83781,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a12ddbc47b17cd478cb447d1113a22b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  buttonText: Decor
+  buttonText: Baits
   clickEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -83848,7 +83848,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: Decorations
+          m_StringArgument: Baits
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &7035442426148691516

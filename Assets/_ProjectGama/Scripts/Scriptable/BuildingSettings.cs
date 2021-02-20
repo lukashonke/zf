@@ -329,48 +329,91 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         additionalDescription = new List<string>() { "must be enclosed by walls" },
                     },
                 }},
-                new BuildMenuCategory { label = "Decorations", items = new List<BuildMenuItem>()
+                new BuildMenuCategory { label = "Baits", items = new List<BuildMenuItem>()
                 {
                     new BuildMenuItem
                     {
-                        label = "Wooden floor",
+                        id = PrefabIds.Zombiebait,
+                        label = "Zombie bait",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 100)},
                         action = BuildAction.Buy,
-                        tool = BuildTool.Rect,
-                        entity = new TileBuildEntity()
+                        entity = new SpawnBuildEntity
                         {
-                            placeholder = Gamesystem.References.roomPlaceholder,
-                            tile = Gamesystem.References.woodenFloorTile,
-                            tileType = TileType.CustomFloor
+                            prefab = Gamesystem.References.zombieBaitPrefab,
+                            snapToTileCenter = true
                         },
-                        description = "Decorative flooring.",
+                        buildOnGround = true,
+                        description = new ZombieBait().GetUiBriefDescription(),
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.StonePath,
-                        label = "Stone Path",
+                        id = PrefabIds.WerewolfBait,
+                        label = "Werewolf bait",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200) },
                         action = BuildAction.Buy,
-                        tool = BuildTool.Rect,
-                        entity = new TileBuildEntity()
+                        entity = new SpawnBuildEntity
                         {
-                            placeholder = Gamesystem.References.roomPlaceholder,
-                            tile = Gamesystem.References.stonePathFloorTile,
-                            tileType = TileType.CustomFloor,
+                            prefab = Gamesystem.References.werewolfBaitPrefab,
+                            snapToTileCenter = true
                         },
-                        description = "Decorative flooring.",
+                        buildOnGround = true,
+                        description = new ZombieBait().GetUiBriefDescription(),
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.StoneBricks,
-                        label = "Stone Bricks",
+                        id = PrefabIds.SkeletonBait,
+                        label = "Skeleton bait",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200) },
                         action = BuildAction.Buy,
-                        tool = BuildTool.Rect,
-                        entity = new TileBuildEntity()
+                        entity = new SpawnBuildEntity
                         {
-                            placeholder = Gamesystem.References.roomPlaceholder,
-                            tile = Gamesystem.References.stoneBricksFloorTile,
-                            tileType = TileType.CustomFloor
+                            prefab = Gamesystem.References.skeletonBaitPrefab,
+                            snapToTileCenter = true
                         },
-                        description = "Decorative flooring.",
+                        buildOnGround = true,
+                        description = new ZombieBait().GetUiBriefDescription(),
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.ZombieRepulsor,
+                        label = "Zombie Repulsor",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.zombieRepulsor,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = "Zombies will do their best to not step on this object",
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.WerewolfRepulsor,
+                        label = "Werewolf Repulsor",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.werewolfRepulsor,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = "Werewolves will do their best to not step on this object",
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.SkeletonRepulsor,
+                        label = "Skeleton Repulsor",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.skeletonRepulsor,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = "Skeletons will do their best to not step on this object",
                     },
                 }},
                 new BuildMenuCategory { label = "Objects", items = new List<BuildMenuItem>()
@@ -597,93 +640,51 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         description = "Bench which can be used to craft simple items, such as ammo.",
                         additionalDescription = new List<string>() { "must be built in workshop room" },
                     },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.WoodenFloor,
+                        label = "Wooden floor",
+                        action = BuildAction.Buy,
+                        tool = BuildTool.Rect,
+                        entity = new TileBuildEntity()
+                        {
+                            placeholder = Gamesystem.References.roomPlaceholder,
+                            tile = Gamesystem.References.woodenFloorTile,
+                            tileType = TileType.CustomFloor
+                        },
+                        description = "Decorative flooring.",
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.StonePath,
+                        label = "Stone Path",
+                        action = BuildAction.Buy,
+                        tool = BuildTool.Rect,
+                        entity = new TileBuildEntity()
+                        {
+                            placeholder = Gamesystem.References.roomPlaceholder,
+                            tile = Gamesystem.References.stonePathFloorTile,
+                            tileType = TileType.CustomFloor,
+                        },
+                        description = "Decorative flooring.",
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.StoneBricks,
+                        label = "Stone Bricks",
+                        action = BuildAction.Buy,
+                        tool = BuildTool.Rect,
+                        entity = new TileBuildEntity()
+                        {
+                            placeholder = Gamesystem.References.roomPlaceholder,
+                            tile = Gamesystem.References.stoneBricksFloorTile,
+                            tileType = TileType.CustomFloor
+                        },
+                        description = "Decorative flooring.",
+                    },
                 }},
                 new BuildMenuCategory { label = "Traps", items = new List<BuildMenuItem>()
                 {
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.Zombiebait,
-                        label = "Zombie bait",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 100)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity
-                        {
-                            prefab = Gamesystem.References.zombieBaitPrefab,
-                            snapToTileCenter = true
-                        },
-                        buildOnGround = true,
-                        description = new ZombieBait().GetUiBriefDescription(),
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.WerewolfBait,
-                        label = "Werewolf bait",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200) },
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity
-                        {
-                            prefab = Gamesystem.References.werewolfBaitPrefab,
-                            snapToTileCenter = true
-                        },
-                        buildOnGround = true,
-                        description = new ZombieBait().GetUiBriefDescription(),
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.SkeletonBait,
-                        label = "Skeleton bait",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200) },
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity
-                        {
-                            prefab = Gamesystem.References.skeletonBaitPrefab,
-                            snapToTileCenter = true
-                        },
-                        buildOnGround = true,
-                        description = new ZombieBait().GetUiBriefDescription(),
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.ZombieRepulsor,
-                        label = "Zombie Repulsor",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity
-                        {
-                            prefab = Gamesystem.References.zombieRepulsor,
-                            snapToTileCenter = true
-                        },
-                        buildOnGround = true,
-                        description = "Zombies will do their best to not step on this object",
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.WerewolfRepulsor,
-                        label = "Werewolf Repulsor",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity
-                        {
-                            prefab = Gamesystem.References.werewolfRepulsor,
-                            snapToTileCenter = true
-                        },
-                        buildOnGround = true,
-                        description = "Werewolves will do their best to not step on this object",
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.SkeletonRepulsor,
-                        label = "Skeleton Repulsor",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity
-                        {
-                            prefab = Gamesystem.References.skeletonRepulsor,
-                            snapToTileCenter = true
-                        },
-                        buildOnGround = true,
-                        description = "Skeletons will do their best to not step on this object",
-                    },
                     new BuildMenuItem
                     {
                         id = PrefabIds.CorpsePullTrap,
@@ -702,8 +703,24 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.RotatingArrowTrap,
+                        label = "Rotating Crossbow trap",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.rotatingArrowTrapPrefab,
+                            snapToTileCenter = true
+                        },
+                        material = Gamesystem.References.trapBlueUiMaterial,
+                        requiredStructures = new List<Type>() { typeof(Wall) },
+                        description = new ArrowTrap().GetUiBriefDescription(),
+                        additionalDescription = new List<string>() { "every shot consumes arrows", "30% crit rate" },
+                    },
+                    new BuildMenuItem
+                    {
                         id = PrefabIds.ArrowTrap,
-                        label = "Crossbow trap",
+                        label = "Dual Crossbow trap",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
@@ -715,6 +732,22 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new ArrowTrap().GetUiBriefDescription(),
                         additionalDescription = new List<string>() { "every shot consumes arrows", "30% crit rate" },
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.RotatingGunTrap,
+                        label = "Dual Gun trap",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50), new ItemCost(GameResource.Stone, 50), new ItemCost(GameResource.Explosium, 10)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.rotatingGunTrap,
+                            snapToTileCenter = true
+                        },
+                        material = Gamesystem.References.trapBlueUiMaterial,
+                        requiredStructures = new List<Type>() { typeof(Wall) },
+                        description = new GunTrap().GetUiBriefDescription(),
+                        additionalDescription = new List<string>() { "every shot consumes stone ammo", "30% crit rate" },
                     },
                     new BuildMenuItem
                     {
@@ -746,6 +779,22 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         material = Gamesystem.References.trapBlueUiMaterial,
                         description = new ShipCannonTrap().GetUiBriefDescription(),
                         additionalDescription =  new List<string>() { "big boom cannon!", "consumes 10 stone ammo per shoot" },
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.RotatingStunTrap,
+                        label = "Rotating Stun trap",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50), new ItemCost(GameResource.Stone, 50)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.rotatingStunTrap,
+                            snapToTileCenter = true
+                        },
+                        material = Gamesystem.References.trapBlueUiMaterial,
+                        requiredStructures = new List<Type>() { typeof(Wall) },
+                        description = new StunTrap().GetUiBriefDescription(),
+                        additionalDescription = new List<string>() { "every shot consumes stone ammo" },
                     },
                     new BuildMenuItem
                     {

@@ -13,7 +13,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap
     {
         public GunTrapFourProjectilesUpgrade()
         {
-            SetConditionUpgrades(new Type[] { typeof(GunTrapDualShotUpgrade) });
+            //SetConditionUpgrades(new Type[] { typeof(GunTrapDualShotUpgrade) });
         }
 
         public override string GetName()

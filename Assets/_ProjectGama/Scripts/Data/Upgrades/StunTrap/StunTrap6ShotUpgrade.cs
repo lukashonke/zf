@@ -12,7 +12,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
     {
         public StunTrap6ShotUpgrade()
         {
-            SetConditionUpgrades(new Type[] { typeof(StunTrap3ShotUpgrade) });
+            //SetConditionUpgrades(new Type[] { typeof(StunTrap3ShotUpgrade) });
         }
 
         public override string GetName()

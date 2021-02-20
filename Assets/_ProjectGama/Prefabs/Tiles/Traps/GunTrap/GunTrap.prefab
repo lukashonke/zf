@@ -634,15 +634,14 @@ MonoBehaviour:
   canAutoAim: 0
   fireInterval: 1
   fireSpreadDegrees: 5
-  maxAmmo: 1
-  ammo: 1
+  maxAmmo: 2
+  ammo: 2
   loadedAmmoType: 0
   ammoConsumedOnShot: 1
-  projectilesShot: 1
+  projectilesShot: 2
   projectileDamage: 90
   projectileVelocityAdd: 0
   projectileCriticalRate: 300
-  autoshootAngle: 45
   chanceProjectileCollideWithDeadBodyMul: 1
   shootEmitNoiseIntensity: 125
   projectilePierceChance: 1000

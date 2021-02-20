@@ -14,7 +14,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap
 
         public GunTrapImprovedAimUpgrade()
         {
-            SetConditionUpgrades(new Type[] { typeof(GunTrapManualAimingUpgrade )});
+            //SetConditionUpgrades(new Type[] { typeof(GunTrapManualAimingUpgrade )});
         }
 
         public override string GetName()
@@ -37,7 +37,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap
             var trap = (ShootingTrap) ch;
 
             trap.rotationSpeed *= 2;
-            trap.autoshootAngle = angle;
+            trap.maxAngleToAutoFire = angle;
             trap.chanceProjectileCollideWithDeadBodyMul = 0.5f;
             trap.maxTriggerDistanceFromTrap += trap.maxTriggerDistanceFromTrap / 2;
         }

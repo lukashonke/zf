@@ -11,6 +11,7 @@ using Assets._ProjectGama.Scripts.Data.Ai.Modules;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules.Other;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules.Traps.Obsolete;
 using Assets._ProjectGama.Scripts.Data.AmmoEffects;
+using Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Actions;
@@ -82,8 +83,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [JsonProperty] [FoldoutGroup("Trap")] [Tooltip("TODO")]
         public int projectileCriticalRate = 300;
 
-        public float autoshootAngle = 60f;
-
         public float chanceProjectileCollideWithDeadBodyMul = 1;
 
         public int shootEmitNoiseIntensity = 0;
@@ -96,6 +95,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public int projectilePierceChanceDecreaseWhenPenetrated = 0;
 
         public float maxAngleToAutoFire = 3f;
+
+        public float maxAngleToHelpAim = 3f;
 
         [FoldoutGroup("Trap")][ReadOnly][Tooltip("Next time when this trap will be able to shoot.")]
         public float nextFireTime;
@@ -452,7 +453,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             {
                 var angleToAttackTarget = Math.Abs(Utils.AngleToTarget(this.transform.rotation, GetPosition(), attackTarget.GetPosition()));
 
-                if (angleToAttackTarget > maxAngleToAutoFire)
+                if (angleToAttackTarget > maxAngleToHelpAim)
                 {
                     return false;
                 }
@@ -533,6 +534,57 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         }
 
         public abstract GameResource GetDefaultAmmoType();
+
+        public override Func<Vector3, Vector3, List<Action>> GetPlaceholderVisualiseShapesDraws()
+        {
+            return (placeholderPos, placeholderHeading) =>
+            {
+                if (canAutoAim)
+                {
+                    var heading = Utils.GetHeading(placeholderHeading, Utils.PingBetweenAngles(maxAngleToAutoFire, 20));
+
+                    var heading1 = Utils.GetHeading(placeholderHeading, maxAngleToAutoFire);
+                    var heading2 = Utils.GetHeading(placeholderHeading, -maxAngleToAutoFire);
+
+                    Action action1 = () => Shapes.Draw.LineDashed(placeholderPos, placeholderPos + heading1 * maxTriggerDistanceFromTrap);
+                    Action action2 = () => Shapes.Draw.LineDashed(placeholderPos, placeholderPos + heading2 * maxTriggerDistanceFromTrap);
+                    Action action3 = () => Shapes.Draw.Line(placeholderPos, placeholderPos + heading*maxTriggerDistanceFromTrap);
+
+                    return new List<Action>() { action1, action2, action3 };
+                }
+                else
+                {
+                    var perpendicular = Utils.GetPerpendicularVector(placeholderHeading).normalized;
+
+                    var borderFrom1 = placeholderPos - perpendicular * (physicalSize / 2f);
+                    var borderFrom2 = placeholderPos + perpendicular * (physicalSize / 2f);
+
+                    var angle = -((fireSpreadDegrees * projectilesShot) / 2f - (fireSpreadDegrees / 2f));
+
+                    List<Action> actions = new List<Action>();
+
+                    for (int i = 0; i < projectilesShot; i++)
+                    {
+                        var heading = Utils.GetHeading(placeholderHeading, angle);
+
+                        actions.Add(() => Shapes.Draw.Line(placeholderPos, placeholderPos + heading * maxTriggerDistanceFromTrap));
+
+                        angle += fireSpreadDegrees;
+                    }
+
+                    actions.Add(() => Shapes.Draw.LineDashed(borderFrom1, borderFrom1 + placeholderHeading*maxTriggerDistanceFromTrap));
+                    actions.Add(() => Shapes.Draw.LineDashed(borderFrom2, borderFrom2 + placeholderHeading*maxTriggerDistanceFromTrap));
+
+                    return actions;
+                }
+            };
+        }
+
+        public override Func<Vector3, Vector3, List<Vector3Int>> GetPlaceholderVisualiseTilesArea()
+        {
+            return null;
+            //return GetDefaultTriggerTilesFunc();
+        }
 
         protected override IEnumerator OnHoverSelectedTick()
         {

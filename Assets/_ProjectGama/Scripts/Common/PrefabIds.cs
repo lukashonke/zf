@@ -127,5 +127,12 @@
 
         WoodenPassage = 88,
         StonePassage = 89,
+
+        RotatingArrowTrap = 90,
+        RotatingGunTrap = 91,
+        RotatingStunTrap = 92,
+
+        WoodenFloor = 93,
+
     } // pro lepsi mergovani, na konci radku vzdy carku
 }

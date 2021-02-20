@@ -64,7 +64,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
             }
 
             float autoshootAngle = 0;
-            if (character is ShootingTrap trap) autoshootAngle = trap.autoshootAngle;
+            if (character is ShootingTrap trap) autoshootAngle = trap.maxAngleToAutoFire;
 
             targets.Clear();
 

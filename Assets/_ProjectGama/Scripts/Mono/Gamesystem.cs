@@ -140,9 +140,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             //TODO replace with a more robust solution
             allPrefabs = new GameObject[]
             {
-                references.woodenWallPrefab, references.arrowTrapPrefab, references.zombieSpawnerPrefab,
+                references.woodenWallPrefab, references.arrowTrapPrefab, references.rotatingArrowTrapPrefab, references.rotatingGunTrap, references.zombieSpawnerPrefab,
                 references.zombiePrefab, references.soldierPrefab, references.workerPrefab,
-                references.zombieBaitPrefab, references.woodenDoor, references.stoneDoor, references.treePrefab, references.lampPrefab, references.rotateChainTrap,
+                references.zombieBaitPrefab, references.stunTrap, references.rotatingStunTrap, references.woodenDoor, references.stoneDoor, references.treePrefab, references.lampPrefab, references.rotateChainTrap,
                 references.shootingTargetPrefab, references.ammoBox, references.storageBox, references.largeStorageBox, references.largeWoodStorageBox, references.largeCorpseStorageBox,
                 references.woodResource, references.cctv, references.blockedPathPrefab, references.spreadArrowTrap, references.mudTrap, references.wallSpikesTrap, references.pushTrap,
                 references.workshopBench, references.defaultArrowResource, references.thinWoodenWall, references.piercingArrowResource, references.piercingStoneBulletResource,
