@@ -166,6 +166,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             var arrowCollider = arrowInstance.GetComponent<Collider2D>();
             var projectile = arrowInstance.GetComponent<Projectile>();
 
+            projectile.Initialize();
+
             projectile.team = this.team;
             projectile.owner = this;
 

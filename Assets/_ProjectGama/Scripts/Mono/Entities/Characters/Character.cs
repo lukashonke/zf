@@ -1710,7 +1710,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// </summary>
         public virtual bool BuyAndApplyUpgrade(Upgrade upgrade, bool payCost=true)
         {
-            if (payCost)
+            if (payCost && !Gamesystem.Instance.MapEditor.noCostMode)
             {
                 foreach (ItemCost cost in upgrade.GetResourceCost())
                 {

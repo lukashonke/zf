@@ -148,10 +148,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         private float originalForceApply;
         private float originalChanceProjectileCollideWithDeadBodyMul;
         private int originalLayer;
+        private Vector3 originalScale;
 
-        public override void Start()
+        public override void Awake()
         {
-            base.Start();
+            base.Awake();
+
+            trailRenderer = GetComponent<TrailRenderer>();
+
+            particleSystems = GetComponentsInChildren<ParticleSystem>();
 
             SavePrefabParameters();
 
@@ -177,6 +182,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             this.originalForceApply = forceApply;
             this.originalChanceProjectileCollideWithDeadBodyMul = chanceProjectileCollideWithDeadBodyMul;
             this.originalLayer = this.gameObject.layer;
+            this.originalScale = this.gameObject.transform.localScale;
+        }
+
+        public void Initialize()
+        {
+            if (!enabled) enabled = true;
+
+            RestorePrefabParameters();
         }
 
         private void RestorePrefabParameters()
@@ -196,7 +209,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             this.destroyOnContact = originalDestroyOnContact;
             this.forceApply = originalForceApply;
             this.chanceProjectileCollideWithDeadBodyMul = originalChanceProjectileCollideWithDeadBodyMul;
-
+            this.gameObject.transform.localScale = originalScale;
             this.gameObject.layer = originalLayer;
 
             this.owner = null;
@@ -205,15 +218,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             this.onHitAction = null;
 
             this.projectileAmmoEffect = null;
-        }
-
-        public override void Awake()
-        {
-            base.Awake();
-
-            trailRenderer = GetComponent<TrailRenderer>();
-
-            particleSystems = GetComponentsInChildren<ParticleSystem>();
         }
 
         public override void OnKill(Entity target)

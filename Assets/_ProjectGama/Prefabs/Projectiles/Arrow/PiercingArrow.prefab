@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 957530943665517522}
   - component: {fileID: 5809507805542098641}
   - component: {fileID: 7967586250280897880}
-  - component: {fileID: 2976943596024399160}
   - component: {fileID: 8064605235688982099}
   - component: {fileID: 1911623984962386023}
+  - component: {fileID: -3565278556429745648}
   m_Layer: 23
   m_Name: PiercingArrow
   m_TagString: Untagged
@@ -107,28 +107,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 0
---- !u!68 &2976943596024399160
-EdgeCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8996022978090475691}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  m_EdgeRadius: 0
-  m_Points:
-  - {x: -0.44294357, y: 0.44014835}
-  - {x: 0.41441536, y: -0.3993938}
-  m_AdjacentStartPoint: {x: 0, y: 0}
-  m_AdjacentEndPoint: {x: 0, y: 0}
-  m_UseAdjacentStartPoint: 0
-  m_UseAdjacentEndPoint: 0
 --- !u!114 &8064605235688982099
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -187,6 +165,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: projectileAmmoEffect
+      Entry: 6
+      Data: 
     - Name: onHitAction
       Entry: 6
       Data: 
@@ -224,6 +205,7 @@ MonoBehaviour:
   builtByWorker: 1
   buildDuration: 4
   SpriteRenderer: {fileID: 0}
+  builtByPlayer: 0
   trailRenderer: {fileID: 0}
   spawnObjectOnFire: {fileID: 0}
   spawnObjectOnFireLifetime: 0
@@ -357,3 +339,29 @@ TrailRenderer:
   m_MinVertexDistance: 0.1
   m_Autodestruct: 0
   m_Emitting: 1
+--- !u!61 &-3565278556429745648
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8996022978090475691}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0.25}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.23293173, y: 0.7550201}
+    newSize: {x: 0.23293173, y: 0.7550201}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 0.15, y: 0.15}
+  m_EdgeRadius: 0

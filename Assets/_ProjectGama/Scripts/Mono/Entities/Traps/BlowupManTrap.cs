@@ -238,7 +238,7 @@ public class BlowupManTrap : DecoyTrap
         var arrowCollider = projectileInstance.GetComponent<Collider2D>();
         var projectile = projectileInstance.GetComponent<Projectile>();
 
-        if (!projectile.enabled) projectile.enabled = true;
+        projectile.Initialize();
 
         projectile.team = this.team;
         projectile.owner = this;

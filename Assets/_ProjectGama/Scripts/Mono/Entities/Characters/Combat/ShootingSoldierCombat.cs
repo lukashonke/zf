@@ -272,7 +272,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                 var projectilePrefab = soldier.projectiles[soldier.loadedAmmo];
 
                 var bulletInstance = PoolManager.Pools[Pools.Projectiles].Spawn(projectilePrefab, soldier.muzzle.transform.position, soldier.transform.rotation, null).gameObject;
-
                 if (soldier.instantRotateTowardsTargetBeforeFiring)
                 {
                     Quaternion newRotation = Quaternion.LookRotation(position - targetPosition, Vector3.forward);
@@ -286,7 +285,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                 var bulletCollider = bulletInstance.GetComponent<Collider2D>();
                 var projectile = bulletInstance.GetComponent<Projectile>();
 
-                if (!projectile.enabled) projectile.enabled = true;
+                projectile.Initialize();
 
                 projectile.team = soldier.team;
                 projectile.owner = soldier;

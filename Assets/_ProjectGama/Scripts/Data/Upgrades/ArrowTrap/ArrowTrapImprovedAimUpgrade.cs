@@ -37,7 +37,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
         {
             var trap = (ShootingTrap) ch;
 
-            trap.rotationSpeed *= 2;
+            trap.rotationSpeed *= 3;
             trap.maxAngleToAutoFire = angle;
             trap.chanceProjectileCollideWithDeadBodyMul = 0.5f;
             trap.maxTriggerDistanceFromTrap += trap.maxTriggerDistanceFromTrap / 2;
