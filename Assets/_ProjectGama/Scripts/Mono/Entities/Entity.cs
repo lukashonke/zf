@@ -556,6 +556,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             rotationTarget = position;
         }
 
+        public virtual bool CanRotateToRotationTarget()
+        {
+            return true;
+        }
+
         /// <summary>
         /// called when this entity is about to be removed from the world (OnDestroy)
         /// </summary>

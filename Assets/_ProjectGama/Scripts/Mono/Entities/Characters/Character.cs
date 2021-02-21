@@ -435,7 +435,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (!stopAutoRotation)
             {
                 //TODO call only for needed characters
-                if (rotationTarget != null && !isRooted)
+                if (rotationTarget != null && !isRooted && CanRotateToRotationTarget())
                 {
                     Quaternion newRotation = Quaternion.LookRotation(GetPosition() - rotationTarget.Value, Vector3.forward);
                     newRotation.x = 0;

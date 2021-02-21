@@ -129,6 +129,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return true;
         }
 
+        public override bool CanRotateToRotationTarget()
+        {
+            return CanAutoAim() && assignedWorkers.Count > 0;
+        }
+
         public override void FixedUpdate()
         {
             base.FixedUpdate();
