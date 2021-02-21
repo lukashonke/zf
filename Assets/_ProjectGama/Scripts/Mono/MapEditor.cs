@@ -1796,6 +1796,20 @@ namespace Assets._ProjectGama.Scripts.Mono
             this.activeBuildingCategory = buildMenus.First(w => w.label == "Structures");
             this.activeBuildingItem = this.activeBuildingCategory.items.First(i => i.label == "Destroy");
             isChangingTrigger = false;
+
+            UpdateCursor();
+        }
+
+        private void UpdateCursor()
+        {
+            if (activeBuildingItem == null)
+            {
+                CursorUtils.SetCursor(CorsorType.Normal);
+            }
+            else
+            {
+                CursorUtils.SetCursor(activeBuildingItem.cursorType);
+            }
         }
 
         private void SetPlaceholderPossibleToBuild(GameObject o, bool v)
@@ -2248,6 +2262,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 activeBuildingItem = null;
                 activeBuildingCategory = null;
                 isChangingTrigger = false;
+                UpdateCursor();
 
                 DeletePlaceholder();
 
@@ -2506,6 +2521,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 this.activeBuildingCategory = null;
                 this.activeBuildingItem = null;
+
+                UpdateCursor();
             }
             else
             {
@@ -2519,6 +2536,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 DeletePlaceholders();
                 DeletePlaceholder();
+
+                UpdateCursor();
 
                 this.buildTooltip.SetActive(false);
 

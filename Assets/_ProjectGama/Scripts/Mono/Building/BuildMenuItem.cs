@@ -127,6 +127,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         /// </summary>
         public bool buildOnWallSide;
 
+        public CorsorType cursorType = CorsorType.Normal;
+
         public BuildMenuItem()
         {
             buildDisabled = false;

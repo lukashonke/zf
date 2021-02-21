@@ -586,7 +586,7 @@ MonoBehaviour:
   hasSilencedSound: 0
   canAutoAim: 0
   fireInterval: 1
-  fireSpreadDegrees: 5
+  fireSpreadDegrees: 3.5
   maxAmmo: 2
   ammo: 2
   loadedAmmoType: 11
@@ -601,6 +601,7 @@ MonoBehaviour:
   projectilePierceMaxCount: 1
   projectilePierceChanceDecreaseWhenPenetrated: 0
   maxAngleToAutoFire: 2.5
+  maxAngleToHelpAim: 3
   nextFireTime: 0
 --- !u!114 &4609867099861056740
 MonoBehaviour:

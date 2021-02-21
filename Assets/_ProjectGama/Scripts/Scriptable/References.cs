@@ -66,6 +66,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Icons")] public Sprite orderSingleFireIcon;
         [Required] [FoldoutGroup("Icons")] public Sprite orderStopGuardIcon;
 
+        // cursors
+        [Required] [FoldoutGroup("Cursors")] public Texture2D deleteCursor;
+
         // prefabs
         [FoldoutGroup("Prefabs Structures")] public GameObject woodenWallPrefab;
         [FoldoutGroup("Prefabs Structures")] public GameObject thinWoodenWall;

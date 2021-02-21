@@ -73,6 +73,7 @@ MonoBehaviour:
   orderSingleFireIcon: {fileID: 21300000, guid: 430a55cc004d9b94882fb6f8be9d751f,
     type: 3}
   orderStopGuardIcon: {fileID: 21300000, guid: 8a177b8cabe840145ac5ce1fabf51abb, type: 3}
+  deleteCursor: {fileID: 2800000, guid: c730485723dee4bcbad9d8a7593a8799, type: 3}
   woodenWallPrefab: {fileID: 3494488319911573077, guid: 70fe2c95703ca2f4fb1682c07b2fd85f,
     type: 3}
   thinWoodenWall: {fileID: 3494488319911573077, guid: 426acd5077dc472498f3b1f75e05f3e3,

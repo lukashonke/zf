@@ -214,6 +214,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         priceItems = new ItemCost[0],
                         action = BuildAction.DeleteStructure,
                         tool = BuildTool.Rect,
+                        cursorType = CorsorType.Delete,
                         entity = new TiledBuildEntity
                         {
                         }
@@ -1285,7 +1286,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         label = "Delete",
-                        action = BuildAction.DeleteLiving
+                        action = BuildAction.DeleteLiving,
+                        cursorType = CorsorType.Delete,
                     }
                 }}
             };
