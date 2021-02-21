@@ -675,17 +675,17 @@ MonoBehaviour:
   projectileDamage: 30
   projectileVelocityAdd: 0
   projectileCriticalRate: 300
-  autoshootAngle: 60
   chanceProjectileCollideWithDeadBodyMul: 1
   shootEmitNoiseIntensity: 0
   projectilePierceChance: 0
   projectilePierceMaxCount: 1
   projectilePierceChanceDecreaseWhenPenetrated: 0
   maxAngleToAutoFire: 60
+  maxAngleToHelpAim: 3
   nextFireTime: 0
   spitout: {fileID: 0}
   currentDeadBodies: 0
-  deadBodiesCapacity: 50
+  deadBodiesCapacity: 5
   distanceToSuckIn: 0.5
   speedBackToNormalSize: 1
   suckInSpeed: 50

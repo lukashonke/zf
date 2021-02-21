@@ -304,6 +304,12 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                     }
                     case WorkerFocus.ReloadTraps:
                     {
+                        if (worker.carrying.Count > 0)
+                        {
+                            transportAndBuildOrchestrator.CarryResourcesToStorage(worker);
+                            continue;
+                        }
+
                         worker.SetMainWorkActivity(new ReloadTrapActivity(null));
                         break;
                     }

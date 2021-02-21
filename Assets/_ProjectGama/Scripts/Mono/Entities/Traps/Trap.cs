@@ -593,6 +593,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             isTriggerCheckCoroutineActive = false;
         }
 
+        public virtual bool CanDoAnyCustomAiAction(Worker worker)
+        {
+            return false;
+        }
+
+        public enum WorkerCustomActionResult
+        {
+            None,
+            AbortReloadTrapsActivity
+        }
+
+        public virtual WorkerCustomActionResult DoAnyAiCustomAction(Worker worker)
+        {
+            return WorkerCustomActionResult.None;
+        }
+
         public virtual bool CanBeAttacked()
         {
             return false;

@@ -136,8 +136,16 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
                 if (!p.isPausingActivities)
                 {
                     List<Activity> toRemove = null;
-                    foreach (Activity activity in p.activities)
+                    int activityCount = p.activities.Count;
+
+                    for (var index = 0; index < activityCount; index++)
                     {
+                        if (activityCount != p.activities.Count)
+                        {
+                            break;
+                        }
+
+                        Activity activity = p.activities[index];
                         if (p.gameObject != null && !p.isAlive && !activity.CanUpdateWhenDead(p))
                         {
                             if (toRemove == null) toRemove = new List<Activity>();

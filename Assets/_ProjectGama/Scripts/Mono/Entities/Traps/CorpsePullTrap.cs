@@ -6,6 +6,7 @@ using System.Text;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
+using Assets._ProjectGama.Scripts.Data.Ai.Activities;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules.Other;
 using Assets._ProjectGama.Scripts.Data.Upgrades.CorpsePullTrap;
@@ -315,6 +316,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public void SetMarkedToBeEmptiedBy(long? entityId)
         {
             markedToBeEmptiedBy = entityId;
+        }
+
+        public override bool CanDoAnyCustomAiAction(Worker worker)
+        {
+            return !HasCapacity() && markedToBeEmptiedBy == null;
+        }
+
+        public override WorkerCustomActionResult DoAnyAiCustomAction(Worker worker)
+        {
+            SetMarkedToBeEmptiedBy(worker.GetEntityId());
+            worker.SetMainWorkActivity(new RetrieveCorpseFromStorageActivity(worker, this));
+
+            return WorkerCustomActionResult.AbortReloadTrapsActivity;
         }
 
         public bool CountsToGlobalStorage()

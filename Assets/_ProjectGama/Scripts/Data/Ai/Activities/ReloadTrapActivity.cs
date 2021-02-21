@@ -235,7 +235,16 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 this.assignedTraps.Remove(trap);
             }
 
-            // check if no trap needs loading - wait for next update
+            foreach (Trap trap in this.assignedTraps.Where(t => t.isAlive && t.CanDoAnyCustomAiAction(worker)))
+            {
+                var result = trap.DoAnyAiCustomAction(worker);
+                if (result == Trap.WorkerCustomActionResult.AbortReloadTrapsActivity)
+                {
+                    return TERMINATE;
+                }
+            }
+
+            // if no trap needs loading - wait for next update
             if (this.assignedTraps.Where(t => t.isAlive).All(t => !t.CanReload()))
             {
                 var closest = this.assignedTraps.Where(t => t.isAlive)
