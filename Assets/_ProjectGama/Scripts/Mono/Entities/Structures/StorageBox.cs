@@ -99,7 +99,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         /// <summary>
         /// stores a carried entity to this storage
         /// </summary>
-        public virtual void DropAndStoreEntity(List<Entity> dropped)
+        public virtual void DropAndStoreEntity(IEnumerable<Entity> dropped)
         {
             foreach (Resource entity in dropped.OfType<Resource>()) // only entities of type Resource can be stored here
             {

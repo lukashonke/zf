@@ -67,7 +67,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return amount;
         }
 
-        public override void DropAndStoreEntity(List<Entity> dropped)
+        public override void DropAndStoreEntity(IEnumerable<Entity> dropped)
         {
             //TODO add zombie corpse management
 

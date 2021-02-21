@@ -16,6 +16,7 @@ using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
+using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
@@ -39,6 +40,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public int currentDeadBodies = 0;
 
         public int deadBodiesCapacity = 20;
+
+        public bool teleportCorpsesToMainStorage = false;
 
         public long? markedToBeEmptiedBy = null;
 
@@ -219,11 +222,30 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public void StoreCorpse(Zombie zombie)
         {
-            storedZombies[(zombie.zombieClass, ZombieCorpseDamage.Undamaged)]++;
+            bool stored = false;
 
-            zombie.DeleteMe();
+            if (teleportCorpsesToMainStorage)
+            {
+                StorageRoom room = RoomUtils.GetNearestRoom(RoomType.Storage, GetPosition()) as StorageRoom;
+                if (room != null)
+                {
+                    var storage = room.corpseStorages.FirstOrDefault();
+                    if (storage != null)
+                    {
+                        storage.DropAndStoreEntity(zombie.SingleItemAsEnumerable());
+                        stored = true;
+                    }
+                }
 
-            currentDeadBodies++;
+                //TODO co s temi co uz jsou uvnitr?
+            }
+
+            if(!stored)
+            {
+                storedZombies[(zombie.zombieClass, ZombieCorpseDamage.Undamaged)]++;
+                currentDeadBodies++;
+                zombie.DeleteMe();
+            }
         }
 
         public bool HasAnyZombie()
@@ -353,7 +375,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
             new CorpsePullTrapCapacity1Upgrade(),
-            new CorpsePullTrapCapacity2Upgrade(),
+            //new CorpsePullTrapCapacity2Upgrade(),
+            new CorpsePullTrapEmptingUpgrade()
         };
 
         public override List<Upgrade> GetAvailableUpgrades()
