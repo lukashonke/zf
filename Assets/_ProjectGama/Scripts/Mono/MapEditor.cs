@@ -3247,6 +3247,50 @@ namespace Assets._ProjectGama.Scripts.Mono
                 newItem.GetComponentInChildren<Slider>().onValueChanged = sliderEvent;
 
                 newItem.transform.Find("Title").GetComponent<TextMeshProUGUI>().text = enemyClass.ToString();
+
+                var increaseEvent = new Button.ButtonClickedEvent();
+                increaseEvent.AddListener(() =>
+                {
+                    if (attacks.settings.Any(m => m.monsterClass == enemyClass) == false)
+                    {
+                        attacks.settings.Add(new ContinousAttackSettingsType()
+                        {
+                            monsterClass = enemyClass,
+                            countPerMinute = 0
+                        });
+                    }
+
+                    var val = attacks.settings.First(m => m.monsterClass == enemyClass).countPerMinute + 1;
+
+                    attacks.settings.First(m => m.monsterClass == enemyClass).countPerMinute = val;
+                    attacks.settings.First(m => m.monsterClass == enemyClass).Recalculate();
+                    newItem.transform.Find("Amount").GetComponent<TextMeshProUGUI>().text = $"{val} / min";
+
+                    newItem.GetComponentInChildren<Slider>().value = val;
+                });
+                var decreaseEvent = new Button.ButtonClickedEvent();
+                decreaseEvent.AddListener(() =>
+                {
+                    if (attacks.settings.Any(m => m.monsterClass == enemyClass) == false)
+                    {
+                        attacks.settings.Add(new ContinousAttackSettingsType()
+                        {
+                            monsterClass = enemyClass,
+                            countPerMinute = 0
+                        });
+                    }
+
+                    var val = attacks.settings.First(m => m.monsterClass == enemyClass).countPerMinute - 1;
+
+                    attacks.settings.First(m => m.monsterClass == enemyClass).countPerMinute = val;
+                    attacks.settings.First(m => m.monsterClass == enemyClass).Recalculate();
+                    newItem.transform.Find("Amount").GetComponent<TextMeshProUGUI>().text = $"{val} / min";
+
+                    newItem.GetComponentInChildren<Slider>().value = val;
+                });
+
+                newItem.transform.Find("IncreaseButton").GetComponent<Button>().onClick = increaseEvent;
+                newItem.transform.Find("DecreaseButton").GetComponent<Button>().onClick = decreaseEvent;
             }
 
             attackWawesButton.SetActive(false);
