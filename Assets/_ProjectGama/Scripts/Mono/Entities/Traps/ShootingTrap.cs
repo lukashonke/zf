@@ -138,26 +138,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             base.FixedUpdate();
 
-            if (attackTarget == null || !CanAutoAim())
-            {
-                Quaternion nextRotation;
-                if (rb != null)
-                {
-                    nextRotation = Quaternion.RotateTowards(this.rb.transform.rotation, originalRotation, rotationSpeed * Time.deltaTime);
-                    SetRotation(nextRotation);
-                }
-                else
-                {
-                    nextRotation = Quaternion.RotateTowards(this.transform.rotation, originalRotation, rotationSpeed * Time.deltaTime);
-                    SetTransformRotation(nextRotation);
-                }
-            }
-        }
-
-        public override void Update()
-        {
-            base.Update();
-
             if (CanAutoAim())
             {
                 if (attackTarget != null)
@@ -176,6 +156,45 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     Fire(GetFirstTargetToHit());
                 }
             }
+
+            if (attackTarget == null || !CanAutoAim())
+            {
+                Quaternion nextRotation;
+                if (rb != null)
+                {
+                    nextRotation = Quaternion.RotateTowards(this.rb.transform.rotation, originalRotation, rotationSpeed * Time.fixedDeltaTime);
+                    SetRotation(nextRotation);
+                }
+                else
+                {
+                    nextRotation = Quaternion.RotateTowards(this.transform.rotation, originalRotation, rotationSpeed * Time.fixedDeltaTime);
+                    SetTransformRotation(nextRotation);
+                }
+            }
+        }
+
+        public override void Update()
+        {
+            base.Update();
+
+            /*if (CanAutoAim())
+            {
+                if (attackTarget != null)
+                {
+                    if (CanFire(Vector3.zero))
+                    {
+                        Fire(attackTarget.GetPosition());
+                    }
+                }
+            }
+            else if (IsTriggered && isAlive)
+            {
+                SetRotationTarget(null);
+                if (CanFire(Vector3.zero))
+                {
+                    Fire(GetFirstTargetToHit());
+                }
+            }*/
         }
 
         public Vector3 GetFirstTargetToHit()
@@ -460,6 +479,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                 if (angleToAttackTarget > maxAngleToHelpAim)
                 {
+                    Debug.Log($"Cannot fire! Angle {angleToAttackTarget}");
                     return false;
                 }
             }

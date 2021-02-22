@@ -221,6 +221,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: projectileAmmoEffect
+      Entry: 6
+      Data: 
     - Name: onHitAction
       Entry: 6
       Data: 
@@ -258,6 +261,7 @@ MonoBehaviour:
   builtByWorker: 0
   buildDuration: 4
   SpriteRenderer: {fileID: 0}
+  builtByPlayer: 0
   trailRenderer: {fileID: 0}
   spawnObjectOnFire: {fileID: 0}
   spawnObjectOnFireLifetime: 0
@@ -322,8 +326,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -1818573213
+  m_SortingLayer: -4
   m_SortingOrder: 0
   m_Sprite: {fileID: -6904215040071366006, guid: 8cdd847ab4f914d4cb3d23e9eb98958d,
     type: 3}

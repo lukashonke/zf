@@ -710,7 +710,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             while (ClimbCoroutineCanRun() && Utils.Dist1(this.GetPosition(), nextTarget) > 0.1f)
             {
                 var direction = nextTarget - GetPosition();
-                this.transform.position = this.transform.position + (direction.normalized * Time.deltaTime);
+                this.transform.position = this.transform.position + (direction.normalized * Time.fixedDeltaTime);
 
                 yield return new WaitForFixedUpdate();
             }

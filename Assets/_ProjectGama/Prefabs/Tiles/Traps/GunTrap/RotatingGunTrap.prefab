@@ -606,7 +606,7 @@ MonoBehaviour:
   moveSpeed: 0
   minSeekPathPeriod: 0.3
   maxSeekPathPeriod: 1.5
-  rotationSpeed: 400
+  rotationSpeed: 800
   currentMovementSpeedMultiplier: 1
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
@@ -675,7 +675,7 @@ MonoBehaviour:
   projectilePierceMaxCount: 1
   projectilePierceChanceDecreaseWhenPenetrated: 0
   maxAngleToAutoFire: 45
-  maxAngleToHelpAim: 3
+  maxAngleToHelpAim: 4.5
   nextFireTime: 0
 --- !u!1001 &1243069793062011689
 PrefabInstance:

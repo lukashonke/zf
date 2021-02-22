@@ -348,7 +348,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override WorkerCustomActionResult DoAnyAiCustomAction(Worker worker)
         {
             SetMarkedToBeEmptiedBy(worker.GetEntityId());
-            worker.SetMainWorkActivity(new RetrieveCorpseFromStorageActivity(worker, this));
+            worker.SetMainWorkActivity(new RetrieveCorpseFromStorageActivity(worker, this, 100));
 
             return WorkerCustomActionResult.AbortReloadTrapsActivity;
         }

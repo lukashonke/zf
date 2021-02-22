@@ -648,7 +648,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             int size = 0;
             foreach (Entity entity in this.carrying)
             {
-                size += GetCarryEntityCapacityMultiplier(entity.GetType());
+                size += GetCarryEntityCapacityMultiplier(entity);
             }
             return size;
         }
@@ -798,7 +798,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         nextDrawNearRaycastTime = Time.time + drawNearRaycastInterval;
 
-                        int canDraw = (maximumCarry - GetTotalCarried()) / GetCarryEntityCapacityMultiplier(typeof(Zombie));
+                        const int zombieCapacityMultiplier = 1;
+
+                        int canDraw = (maximumCarry - GetTotalCarried()) / zombieCapacityMultiplier;
 
                         if (canDraw > 0)
                         {
@@ -2087,11 +2089,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Gamesystem.Instance.GameobjectHolder.workers.Remove(this);
         }
 
-        public int GetCarryEntityCapacityMultiplier(Type t)
+        public int GetCarryEntityCapacityMultiplier(Entity entity)
         {
-            if (t.IsSubclassOf(typeof(Resource)))
+            if (entity is Resource resource)
             {
-                return 3;
+                return resource.GetCarryCapacityMultiplier();
             }
 
             return 1;

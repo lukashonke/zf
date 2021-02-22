@@ -444,12 +444,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     Quaternion nextRotation;
                     if (rb != null)
                     {
-                        nextRotation = Quaternion.RotateTowards(this.rb.transform.rotation, newRotation, rotationSpeed * Time.deltaTime);
+                        nextRotation = Quaternion.RotateTowards(this.rb.transform.rotation, newRotation, rotationSpeed * Time.fixedDeltaTime);
                         SetRotation(nextRotation);
                     }
                     else
                     {
-                        nextRotation = Quaternion.RotateTowards(this.transform.rotation, newRotation, rotationSpeed * Time.deltaTime);
+                        nextRotation = Quaternion.RotateTowards(this.transform.rotation, newRotation, rotationSpeed * Time.fixedDeltaTime);
                         SetTransformRotation(nextRotation);
                     }
                 }
@@ -469,12 +469,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     Quaternion nextRotation;
                     if (rb != null)
                     {
-                        nextRotation = Quaternion.RotateTowards(this.rb.transform.rotation, newRotation, rotationSpeed * Time.deltaTime);
+                        nextRotation = Quaternion.RotateTowards(this.rb.transform.rotation, newRotation, rotationSpeed * Time.fixedDeltaTime);
                         SetRotation(nextRotation);
                     }
                     else
                     {
-                        nextRotation = Quaternion.RotateTowards(this.transform.rotation, newRotation, rotationSpeed * Time.deltaTime);
+                        nextRotation = Quaternion.RotateTowards(this.transform.rotation, newRotation, rotationSpeed * Time.fixedDeltaTime);
                         SetTransformRotation(nextRotation);
                     }
 

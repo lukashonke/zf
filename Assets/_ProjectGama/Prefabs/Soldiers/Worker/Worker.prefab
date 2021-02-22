@@ -1019,7 +1019,7 @@ MonoBehaviour:
   workDistance: 0.75
   reloadTrapSpeedMul: 1
   focus: 2
-  maximumCarry: 30
+  maximumCarry: 50
   carrySlowDown: 1
   harvestHitInterval: 1
   harvestDistance: 0.5

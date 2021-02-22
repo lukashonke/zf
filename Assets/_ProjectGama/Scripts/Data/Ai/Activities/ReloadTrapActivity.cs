@@ -69,12 +69,28 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                     }
                     assignedTraps.Clear();
                     assignedTraps.Add(t);
+
+                    foreach (Trap assignedTrap in assignedTraps)
+                    {
+                        if (!assignedTrap.assignedWorkers.Contains(character))
+                        {
+                            assignedTrap.assignedWorkers.Add(character);
+                        }
+                    }
                 }
                 else
                 {
                     if (!assignedTraps.Contains(t))
                     {
                         assignedTraps.Add(t);
+
+                        foreach (Trap assignedTrap in assignedTraps)
+                        {
+                            if (!assignedTrap.assignedWorkers.Contains(character))
+                            {
+                                assignedTrap.assignedWorkers.Add(character);
+                            }
+                        }
                     }
                     else
                     {

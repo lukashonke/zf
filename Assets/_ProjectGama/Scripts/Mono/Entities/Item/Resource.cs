@@ -31,5 +31,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Item
         {
             return false;
         }
+
+        public virtual int GetCarryCapacityMultiplier()
+        {
+            return 5;
+        }
     }
 }

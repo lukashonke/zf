@@ -20,5 +20,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Item
         {
             return GameResource.Corpse;
         }
+
+        public override int GetCarryCapacityMultiplier()
+        {
+            return 1;
+        }
     }
 }

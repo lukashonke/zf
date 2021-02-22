@@ -172,6 +172,7 @@ MonoBehaviour:
     SerializedFormat: 2
     SerializedBytes: 
     ReferencedUnityObjects:
+    - {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
     - {fileID: 100000, guid: f2b9fcf133b386e47847280cc0e6f672, type: 3}
     SerializedBytesString: 
     Prefab: {fileID: 0}
@@ -373,8 +374,8 @@ MonoBehaviour:
       Entry: 3
       Data: 12
     - Name: $v
-      Entry: 6
-      Data: 
+      Entry: 10
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -386,7 +387,7 @@ MonoBehaviour:
       Data: 4
     - Name: $v
       Entry: 10
-      Data: 0
+      Data: 1
     - Name: 
       Entry: 8
       Data: 

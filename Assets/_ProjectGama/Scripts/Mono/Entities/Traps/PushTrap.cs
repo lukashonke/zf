@@ -117,7 +117,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                     if (status < 1)
                     {
-                        status += Time.deltaTime / shootDuration;
+                        status += Time.fixedDeltaTime / shootDuration;
                     }
                     else
                     {
@@ -138,7 +138,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                     if (status > 0)
                     {
-                        status -= Time.deltaTime / reloadTrapSpeed;
+                        status -= Time.fixedDeltaTime / reloadTrapSpeed;
                     }
                     else
                     {

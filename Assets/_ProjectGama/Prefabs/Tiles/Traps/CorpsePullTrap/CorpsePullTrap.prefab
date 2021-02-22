@@ -685,7 +685,8 @@ MonoBehaviour:
   nextFireTime: 0
   spitout: {fileID: 0}
   currentDeadBodies: 0
-  deadBodiesCapacity: 5
+  deadBodiesCapacity: 50
+  teleportCorpsesToMainStorage: 0
   distanceToSuckIn: 0.5
   speedBackToNormalSize: 1
   suckInSpeed: 50

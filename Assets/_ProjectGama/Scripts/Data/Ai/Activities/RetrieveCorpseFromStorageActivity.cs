@@ -24,6 +24,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
     /// </summary>
     public class RetrieveCorpseFromStorageActivity : Activity
     {
+        private readonly int delayBetweenRetrieves;
+
         /// <summary>
         /// storage box to retrieve a resource from
         /// </summary>
@@ -36,8 +38,10 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
         public Dictionary<ZombieClass, int> preferredToRetrieve;
 
         // pick up resources from some storage and move them elsewhere - to main storage usually
-        public RetrieveCorpseFromStorageActivity(Character character, IStoreZombies sourceStorageBox)
+        public RetrieveCorpseFromStorageActivity(Character character, IStoreZombies sourceStorageBox, int delayBetweenRetrieves=250)
         {
+            this.delayBetweenRetrieves = delayBetweenRetrieves;
+
             SetBoxToCarryFrom(character, sourceStorageBox);
             preferredToRetrieve = null;
         }
@@ -203,7 +207,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                                 worker.PlayPickupSound(GameResource.Corpse);
 
                                 //TODO pickup animation
-                                return 500;
+                                return delayBetweenRetrieves;
                             }
                         }
                     }

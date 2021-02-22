@@ -71,8 +71,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 41196777
-  m_SortingLayer: -3
+  m_SortingLayerID: -1818573213
+  m_SortingLayer: -4
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 2d6cb5c92daa52f4bb44001e3a2cfa54, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
