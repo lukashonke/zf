@@ -202,6 +202,8 @@ MonoBehaviour:
     type: 3}
   zombieEnhancedPrefab: {fileID: 7315946960774672195, guid: 03a2115033847fa4ca59717a3592c7c1,
     type: 3}
+  zombieCorpsePrefab: {fileID: 7315946960774672195, guid: 8d63c7475a7d63b47bf3d5a537a6e723,
+    type: 3}
   zombieEnhancedFatPrefab: {fileID: 7315946960774672195, guid: ec9ce6c466ba04b43b1dad3cde237449,
     type: 3}
   zombieEnhancedSkinnyPrefab: {fileID: 7315946960774672195, guid: 33476571a96521a4b9c8f972b0bcae98,

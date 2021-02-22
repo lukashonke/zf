@@ -142,6 +142,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject zombieFatPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject zombieSkinnyPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject zombieEnhancedPrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject zombieCorpsePrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject zombieEnhancedFatPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject zombieEnhancedSkinnyPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject werewolfPrefab;

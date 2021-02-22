@@ -1135,6 +1135,19 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.Zombie,
+                        label = "Weak Zombie",
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.zombieWeakPrefab,
+                        },
+                        canBuildNearZombies = true
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Zombie,
                         label = "Zombie",
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
@@ -1147,27 +1160,27 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.ZombieFat,
-                        label = "Zombie Fat",
+                        id = PrefabIds.Zombie,
+                        label = "Enhanced Zombie",
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.References.zombieFatPrefab,
+                            prefab = Gamesystem.References.zombieEnhancedPrefab,
                         },
                         canBuildNearZombies = true
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.ZombieSkinny,
-                        label = "Zombie Skinny",
+                        id = PrefabIds.Zombie,
+                        label = "Zombie Corpse",
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.References.zombieSkinnyPrefab,
+                            prefab = Gamesystem.References.zombieCorpsePrefab,
                         },
                         canBuildNearZombies = true
                     },
@@ -1183,17 +1196,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             {
                                 go.GetZombie().isZombieLeader = true;
                             }
-                        },
-                        canBuildNearZombies = true
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.ZombieEnhanced,
-                        label = "Zombie Enhanced",
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.zombieEnhancedPrefab,
                         },
                         canBuildNearZombies = true
                     },
@@ -1246,18 +1248,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.References.shootingTargetPrefab,
-                        },
-                        canBuildNearZombies = true
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.ZombieSpawner,
-                        label = "Zombie hole",
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.zombieSpawnerPrefab,
-                            snapToTileCenter = true
                         },
                         canBuildNearZombies = true
                     },

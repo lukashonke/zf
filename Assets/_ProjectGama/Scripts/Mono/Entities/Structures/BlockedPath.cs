@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
@@ -259,9 +260,43 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             if (collisionChar != null && collisionChar.isAlive)
             {
                 ApplyAffectedBonuses(collisionChar, true);
+                SlowDownEntityWithVelocity(collisionChar);
 
                 AddAffected(collisionChar);
                 StartCheckAffectedValidityCoroutine();
+            }
+        }
+
+        public float velocitySlowdownPerCorpse = 0.05f;
+        public int minCorpsesForVelocitySlowdown = 1;
+
+        public void SlowDownEntityWithVelocity(Character character)
+        {
+            if (corpsesCount > minCorpsesForVelocitySlowdown)
+            {
+                var slowdownMul = Math.Min((corpsesCount-minCorpsesForVelocitySlowdown) * velocitySlowdownPerCorpse, 0.5f);
+
+                if (character.rb.velocity.sqrMagnitude > 0.05f)
+                {
+                    StartCoroutine(SlowDown(character, 1 - slowdownMul, 5));
+                }
+            }
+        }
+
+        private WaitForFixedUpdate waitForFixedUpdate;
+
+        private IEnumerator SlowDown(Character character, float slowDown, int frames)
+        {
+            for (int i = 0; i < frames; i++)
+            {
+                if (character == null || character.rb == null || character.rb.velocity.sqrMagnitude < 0.05f)
+                {
+                    break;
+                }
+                
+                character.rb.velocity = character.rb.velocity * slowDown;
+
+                yield return waitForFixedUpdate;
             }
         }
 

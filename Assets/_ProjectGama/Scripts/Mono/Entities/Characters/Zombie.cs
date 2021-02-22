@@ -385,6 +385,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         }
 
         private Collider2D[] buffer = new Collider2D[255];
+        public int meleePushNearbyCountObjects = 3;
+
         public override void BeginMeleeAttack(GameObject target)
         {
             base.BeginMeleeAttack(target);
@@ -393,7 +395,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 var aroundCount = Utils.GetObjectsAtPosition(this.GetPosition(), buffer, physicalSize / 2f);
 
-                for (int i = 0; i < aroundCount; i++)
+                for (int i = 0; i < Math.Min(aroundCount, meleePushNearbyCountObjects); i++)
                 {
                     var collider = buffer[i];
                     var entity = collider.GetEntity();
