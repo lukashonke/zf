@@ -2716,7 +2716,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
 
-                if (activeBuildingItem.requiredRooms != null)
+                if (activeBuildingItem.requiredRooms != null && !activeBuildingItem.builtWithoutPosition)
                 {
                     var room = RoomUtils.GetRoomAtPosition(pos);
 
@@ -2740,7 +2740,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
 
-                if (activeBuildingItem.buildOnGround) // check if there is no structure
+                if (activeBuildingItem.buildOnGround && !activeBuildingItem.builtWithoutPosition) // check if there is no structure
                 {
                     var tilePos = Gamesystem.Instance.StructuresTilemap.WorldToCell(pos);
 
@@ -2762,7 +2762,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
 
-                if (activeBuildingItem.buildOnWallSide)
+                if (activeBuildingItem.buildOnWallSide && !activeBuildingItem.builtWithoutPosition)
                 {
                     var tilemap = Gamesystem.Instance.StructuresTilemap;
 
@@ -2793,7 +2793,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
 
-                if (activeBuildingItem.requiredStructures != null)
+                if (activeBuildingItem.requiredStructures != null && !activeBuildingItem.builtWithoutPosition)
                 {
                     var tilePos = Gamesystem.Instance.StructuresTilemap.WorldToCell(pos);
 

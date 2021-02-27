@@ -84,6 +84,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return base.CanAutoAim() && HasCapacity();
         }
 
+        protected override bool CanAutoAttack(Entity target)
+        {
+            return target is Character character && (character.markedCarriedById == null || character.markedCarriedById == GetEntityId());
+        }
+
         public bool HasCapacity()
         {
             return currentDeadBodies < deadBodiesCapacity;
@@ -143,10 +148,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             float originalScale = attackTarget.GetVisualScale();
             float sizeRatio = originalScale;
 
-            while (attackTarget != null)
+            if (attackTarget != null)
+            {
+                attackTarget.markedCarriedById = GetEntityId();
+            }
+
+            while (attackTarget != null && attackTarget.markedCarriedById == GetEntityId())
             {
                 attackTarget.SetDrawnBy(GetEntityId());
-                attackTarget.markedCarriedById = GetEntityId();
 
                 if (suckingIn)
                 {
@@ -214,7 +223,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 }
 
                 yield return fixedWaiter;
-            }
+            } 
+
 
             nextFireTime = Time.time + fireInterval;
             isFiring = false;
