@@ -1471,7 +1471,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// <summary>
         /// set main attack target of this entity. Entity will attempt to attack it if possible.
         /// </summary>
-        public void SetAttackTarget(Entity target, bool force=false)
+        public virtual void SetAttackTarget(Entity target, bool force=false)
         {
             if (!CanChangeAttackTarget() && !force)
             {

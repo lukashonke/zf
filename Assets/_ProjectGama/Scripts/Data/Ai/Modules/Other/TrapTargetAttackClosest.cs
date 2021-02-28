@@ -20,7 +20,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
         public enum TargetPriority
         {
             ClosestFirst,
-            ByStrongest
+            ByStrongest,
+            Custom
         }
 
         /// <summary>
@@ -36,8 +37,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
         private readonly bool onlyDead;
         private readonly TargetPriority targetPriority;
+        private readonly Func<List<Entity>, Entity> getTargetFromCandidatesFunc;
 
-        public TrapTargetAttackClosest(float updateInterval, float visibilityRange, bool setRotationTarget, Func<bool> canRun, Quaternion? baseRotation, Func<Entity, bool> canAutoAttackFunc, bool onlyDead, TargetPriority targetPriority) : base(updateInterval)
+        public TrapTargetAttackClosest(float updateInterval, float visibilityRange, bool setRotationTarget, Func<bool> canRun, Quaternion? baseRotation, Func<Entity, bool> canAutoAttackFunc, bool onlyDead, TargetPriority targetPriority, Func<List<Entity>, Entity> getTargetFromCandidatesFunc=null) : base(updateInterval)
         {
             this.visibilityRange = visibilityRange;
             this.setRotationTarget = setRotationTarget;
@@ -46,6 +48,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
             this.canAutoAttackFunc = canAutoAttackFunc;
             this.onlyDead = onlyDead;
             this.targetPriority = targetPriority;
+            this.getTargetFromCandidatesFunc = getTargetFromCandidatesFunc;
         }
 
         public override void OnStart(Character character)
@@ -123,20 +126,27 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
             var pos = character.GetPosition();
 
             Entity nearby;
-            switch (targetPriority)
+            if (getTargetFromCandidatesFunc != null)
             {
-                case TargetPriority.ClosestFirst:
-                    nearby = targets
-                        .OrderBy(c => Utils.Dist2(pos, c.GetBoundsPosition(character.GetPosition())))
-                        .FirstOrDefault();
-                    break;
-                case TargetPriority.ByStrongest:
-                    nearby = targets
-                        .OrderByDescending(c => Utils.GetZombieClassPriority(((Zombie)c).zombieClass))
-                        .FirstOrDefault();
-                    break;
-                default:
-                    throw new NotImplementedException("no implementation for " + targetPriority);
+                nearby = getTargetFromCandidatesFunc(targets);
+            }
+            else
+            {
+                switch (targetPriority)
+                {
+                    case TargetPriority.ClosestFirst:
+                        nearby = targets
+                            .OrderBy(c => Utils.Dist2(pos, c.GetBoundsPosition(character.GetPosition())))
+                            .FirstOrDefault();
+                        break;
+                    case TargetPriority.ByStrongest:
+                        nearby = targets
+                            .OrderByDescending(c => Utils.GetZombieClassPriority(((Zombie)c).zombieClass))
+                            .FirstOrDefault();
+                        break;
+                    default:
+                        throw new NotImplementedException("no implementation for " + targetPriority);
+                }
             }
 
             if (nearby != null)

@@ -16,6 +16,7 @@ using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
@@ -76,7 +77,35 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             Ai = new BaseAi(this, 0f);
             Ai.Modules = new List<AiModule>();
 
-            Ai.Modules.Add(new TrapTargetAttackClosest(0.2f, maxTriggerDistanceFromTrap, true, () => CanAutoAim() && !isFiring, originalRotation, CanAutoAttack, true, TrapTargetAttackClosest.TargetPriority.ByStrongest));
+            Ai.Modules.Add(new TrapTargetAttackClosest(0.2f, maxTriggerDistanceFromTrap, true, () => CanAutoAim() && !isFiring, originalRotation, CanAutoAttack, true, TrapTargetAttackClosest.TargetPriority.Custom, GetTargetFromCandidatesFunc));
+        }
+
+        private Entity GetTargetFromCandidatesFunc(List<Entity> candidates)
+        {
+            return candidates
+                .OfType<Zombie>()
+                .OrderByDescending(z =>
+                z.linkedPathBlockId > 0
+                    ? ((BlockedPath) Gamesystem.Instance.GetEntityById(z.linkedPathBlockId)).corpsesCount
+                    : 0).FirstOrDefault();
+        }
+
+        public override void SetAttackTarget(Entity target, bool force = false)
+        {
+            if (target != attackTarget && attackTarget != null)
+            {
+                if (attackTarget.markedCarriedById == GetEntityId())
+                {
+                    attackTarget.markedCarriedById = null;
+                }
+            }
+
+            base.SetAttackTarget(target, force);
+
+            if (target != null)
+            {
+                target.markedCarriedById = GetEntityId();
+            }
         }
 
         public override bool CanAutoAim()
