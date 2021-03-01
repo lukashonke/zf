@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,7 +8,9 @@ using System.Threading.Tasks;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
+using Assets._ProjectGama.Scripts.Util;
 using Pathfinding;
+using Sirenix.Utilities;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono
@@ -15,6 +18,12 @@ namespace Assets._ProjectGama.Scripts.Mono
     public class TileNotifier : MonoBehaviour
     {
         public Dictionary<Vector3Int, HashSet<Cctv>> cctvs = new Dictionary<Vector3Int, HashSet<Cctv>>();
+
+        public Dictionary<Vector3Int, HashSet<Cctv>> buildableTiles = new Dictionary<Vector3Int, HashSet<Cctv>>();
+
+        public List<PlaceholderUpdater> placeholderIndicators = new List<PlaceholderUpdater>();
+
+        public bool displayingOverlay = false;
 
         public void NotifyZombieOnTile(Vector3Int tile, Zombie zombie)
         {
@@ -30,7 +39,144 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        public void RegisterTile(Vector3Int tile, Cctv cctv)
+        public void AddTemporaryBuildingIndicators(PlaceholderUpdater tiles)
+        {
+            if (placeholderIndicators.Contains(tiles))
+            {
+                return;
+            }
+
+            placeholderIndicators.Add(tiles);
+        }
+
+        public void RemoveTemporaryBuildingIndicator(PlaceholderUpdater tiles)
+        {
+            if (placeholderIndicators.Contains(tiles))
+            {
+                placeholderIndicators.Remove(tiles);
+            }
+        }
+
+        public void Start()
+        {
+            StartCoroutine(PrespawnIndicators());
+        }
+
+        private IEnumerator PrespawnIndicators()
+        {
+            int batch = 0;
+            for (int i = 0; i < 1500; i++)
+            {
+                var indicator = Instantiate(Gamesystem.Instance.references.buildableTileIndicator, Vector3.zero,
+                    Quaternion.identity);
+
+                indicator.SetActive(false);
+
+                indicators.Add(indicator);
+
+                if (++batch == 10)
+                {
+                    yield return null;
+                }
+            }
+        }
+
+        private float nextOverlayUpdate = 0;
+
+        private List<GameObject> indicators = new List<GameObject>();
+
+        public void Update()
+        {
+            if (Gamesystem.Instance.MapEditor.automaticContinousConstruction && displayingOverlay && Time.time > nextOverlayUpdate)
+            {
+                nextOverlayUpdate = Time.time + 0.1f;
+
+                var tilemap = Gamesystem.Instance.StructuresTilemap;
+
+                //TODO massively optimize !!! lowers FPS by 10
+                var allTiles = buildableTiles.Keys.Union(placeholderIndicators.SelectMany(s => s.effectingTilesFunc(s.transform.position))).Distinct();
+
+                int index = 0;
+
+                foreach (Vector3Int tile in allTiles)
+                {
+                    if (Utils.IsAreaWalkable(tilemap.CellToWorld(tile)))
+                    {
+                        var pos = TilemapUtils.TileCenter(tile, Gamesystem.Instance.StructuresTilemap);
+
+                        if (indicators.Count <= index) // ran out of indicators
+                        {
+                            break;
+                        }
+
+                        indicators[index].SetActive(true);
+                        indicators[index].transform.position = pos;
+
+                        index++;
+                    }
+                }
+
+                for (int i = index; i < indicators.Count; i++)
+                {
+                    indicators[i].SetActive(false);
+                }
+            }
+        }
+
+        private void HideIndicators()
+        {
+            foreach (GameObject o in indicators)
+            {
+                o.SetActive(false);
+            }
+        }
+
+        public void ToggleOverlay(bool b)
+        {
+            displayingOverlay = b;
+
+            if (!b)
+            {
+                HideIndicators();
+            }
+        }
+
+        public bool CanBuildOn(Vector3Int tile)
+        {
+            if (buildableTiles.ContainsKey(tile))
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        public void RegisterBuildableTile(Vector3Int tile, Cctv cctv)
+        {
+            if (!buildableTiles.ContainsKey(tile))
+            {
+                buildableTiles.Add(tile, new HashSet<Cctv>() { cctv });
+            }
+            else
+            {
+                buildableTiles[tile].Add(cctv);
+            }
+        }
+
+        public void UnregisterBuildableTile(Vector3Int tile, Cctv cctv)
+        {
+            if (buildableTiles.ContainsKey(tile))
+            {
+                buildableTiles[tile].Remove(cctv);
+
+                if (buildableTiles[tile].Count == 0)
+                {
+                    buildableTiles.Remove(tile);
+                }
+            }
+        }
+
+        public void RegisterWatchedTile(Vector3Int tile, Cctv cctv)
         {
             if (!cctvs.ContainsKey(tile))
             {
@@ -42,7 +188,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        public void UnregisterTile(Vector3Int tile, Cctv cctv)
+        public void UnregisterWatchedTile(Vector3Int tile, Cctv cctv)
         {
             if (cctvs.ContainsKey(tile))
             {

@@ -793,18 +793,22 @@ namespace Assets._ProjectGama.Scripts.Util
             if (e != null)
             {
                 var tilesFunc = e.GetPlaceholderVisualiseTilesArea();
-                PlaceholderUpdater placeholderUpdater = null;
+                PlaceholderUpdater placeholderUpdater = newPlaceholder.AddComponent<PlaceholderUpdater>();
+
+                placeholderUpdater.onStart = e.OnPlaceholderStart;
+                placeholderUpdater.onEnd = e.OnPlaceholderEnd;
+                placeholderUpdater.onUpdate = e.OnPlaceholderUpdate;
+
+                e.UpdatePlaceholderUpdater(placeholderUpdater);
 
                 if (tilesFunc != null)
                 {
-                    if(placeholderUpdater == null) placeholderUpdater = newPlaceholder.AddComponent<PlaceholderUpdater>();
                     placeholderUpdater.visualiseTilesFunc = tilesFunc;
                 }
 
                 Func<Vector3, Vector3, List<Action>> shapesFunc = e.GetPlaceholderVisualiseShapesDraws();
                 if (shapesFunc != null)
                 {
-                    if (placeholderUpdater == null) placeholderUpdater = newPlaceholder.AddComponent<PlaceholderUpdater>();
                     placeholderUpdater.visualiseShapesFunc = shapesFunc;
                 }
 

@@ -30,5 +30,7 @@ namespace Assets._ProjectGama.Scripts.Common
         public const bool cctvSpotUsingRaycast = false;
 
         public const int activityPointsPerSecond = 1;
+
+        public const float automaticConstructionSpeedMul = 0.25f;
     }
 }

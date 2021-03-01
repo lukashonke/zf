@@ -436,7 +436,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.Cctv,
                         label = "Eye of Vision",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 300)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 100)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -450,7 +450,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.CctvSmall,
                         label = "Little Eye of Vision",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {

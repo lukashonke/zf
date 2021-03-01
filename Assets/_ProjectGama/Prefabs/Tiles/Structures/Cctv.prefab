@@ -248,7 +248,10 @@ MonoBehaviour:
   builtByWorker: 1
   buildDuration: 3
   SpriteRenderer: {fileID: 0}
-  visibilityRangeTiles: 10
+  builtByPlayer: 0
+  visibilityRangeTiles: 8
+  unlockBuildAreaWidth: 8
+  unlockBuildAreaWidthDiagonally: 6
 --- !u!61 &8610602795590401432
 BoxCollider2D:
   m_ObjectHideFlags: 0

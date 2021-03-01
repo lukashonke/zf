@@ -594,6 +594,26 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             return true;
         }
 
+        public virtual void OnPlaceholderStart()
+        {
+
+        }
+
+        public virtual void OnPlaceholderUpdate(Vector3 position)
+        {
+
+        }
+
+        public virtual void OnPlaceholderEnd()
+        {
+
+        }
+
+        public virtual void UpdatePlaceholderUpdater(PlaceholderUpdater updater)
+        {
+
+        }
+
         /// <summary>
         /// method to destroy this entity from the game world
         /// </summary>

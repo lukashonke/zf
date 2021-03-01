@@ -92,6 +92,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")] [BoxGroup("Combat/Ranged")][Tooltip("How long it takes to reload gun (restore magazine to its max capacity).")]
         public float reloadDuration = 5f;
 
+        public bool canReloadWhileMoving = true;
+
         [JsonProperty][FoldoutGroup("Combat")] [BoxGroup("Combat/Ranged")][Tooltip("How many rounds can be in magazine.")]
         public int magazineCapacity = 10; // TODO IF SET TO MORE THAN ONE, AMMO EFFECTS WILL NOT WORK PROPERLY - soldier's might reload and lose some paid ammo
         [JsonProperty][FoldoutGroup("Combat")] [BoxGroup("Combat/Ranged")][Tooltip("How many rounds are currently in magazine.")]

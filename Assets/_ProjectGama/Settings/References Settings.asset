@@ -280,6 +280,8 @@ MonoBehaviour:
     type: 3}
   waypointIndicator: {fileID: 943708460506100485, guid: d28d068b96deb844f950fd1dfa8c7b62,
     type: 3}
+  buildableTileIndicator: {fileID: 17655283166544753, guid: c3805eb7777bcb4428983ce043a4f76c,
+    type: 3}
   projectileHitEffect: {fileID: 4474788649252394028, guid: f74b3947f27a45d42a685e20bd171a33,
     type: 3}
   hitEffect: {fileID: 6414356965754425502, guid: a199a43ee3c04034c811de1389bee751,

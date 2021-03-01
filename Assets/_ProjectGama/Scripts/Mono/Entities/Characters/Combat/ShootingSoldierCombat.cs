@@ -454,6 +454,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             soldier.StartCoroutine(ReloadCoroutine(soldier, soldier.magazineCapacity));
         }
 
+        private bool CanBeReloading(Soldier soldier)
+        {
+            if (soldier.canReloadWhileMoving) return true;
+
+            if (soldier.GetCurrentPath() != null) return false;
+
+            if (soldier.isStunned) return false;
+
+            return true;
+        }
+
         private IEnumerator ReloadCoroutine(Soldier soldier, int roundsBought)
         {
             if (soldier.reloadBar != null)
@@ -466,19 +477,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             var reloadDurationRemaining = soldier.reloadDuration;
 
             const float reloadRefreshRate = .1f;
+            var waiter = new WaitForSeconds(reloadRefreshRate);
             const int reloadRefreshRateMs = 100;
 
             while (reloadDurationRemaining > 0)
             {
-                reloadDurationRemaining -= reloadRefreshRate;
-
-                if (soldier.statusbar != null)
+                if (CanBeReloading(soldier))
                 {
-                    soldier.reloadBar.value += reloadRefreshRateMs;
-                    soldier.statusbar.Recalculate(soldier.reloadBar);
+                    reloadDurationRemaining -= reloadRefreshRate;
+
+                    if (soldier.statusbar != null)
+                    {
+                        soldier.reloadBar.value += reloadRefreshRateMs;
+                        soldier.statusbar.Recalculate(soldier.reloadBar);
+                    }
                 }
 
-                yield return new WaitForSeconds(reloadRefreshRate);
+                yield return waiter;
             }
 
             if (soldier.reloadBar != null && soldier.statusbar != null)

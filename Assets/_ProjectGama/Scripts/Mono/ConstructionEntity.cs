@@ -69,6 +69,22 @@ namespace Assets._ProjectGama.Scripts.Mono
                 healthbarPreviousVisibleThreshold = healthbar.displayThresholdPercent;
                 healthbar.displayThresholdPercent = 0.99f;
             }
+
+            if (Gamesystem.Instance.MapEditor.automaticContinousConstruction)
+            {
+                StartCoroutine(AutomaticConstructionCoroutine());
+            }
+        }
+
+        private static WaitForSeconds waiter = new WaitForSeconds(0.1f);
+        private IEnumerator AutomaticConstructionCoroutine()
+        {
+            while (!isFinished && !isAborted)
+            {
+                yield return waiter;
+
+                AddBuildProgress(0.1f * Constants.automaticConstructionSpeedMul, 1, out _);
+            }
         }
 
         private IEnumerator Initialize()

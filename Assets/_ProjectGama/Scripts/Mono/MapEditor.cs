@@ -84,6 +84,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         private bool resourcesOpened = false;
         private bool zombieStorageOpened = false;
 
+        public bool automaticContinousConstruction = false;
+
         public GameObject spawnWaypoint;
 
         private RoomBuildWizard roomBuildWizard = null;
@@ -1376,6 +1378,11 @@ namespace Assets._ProjectGama.Scripts.Mono
             Constants.InstantBuild = val;
         }
 
+        public void AutomaticContinousBuildModeChange(bool val)
+        {
+            automaticContinousConstruction = val;
+        }
+
         public bool IsEnabled()
         {
             return activeBuildingItem != null || isChangingTrigger;
@@ -1779,6 +1786,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                     return false;
                 }
 
+                if (!CheckIsBuildableArea(pos))
+                {
+                    return false;
+                }
+
                 if (Gamesystem.Instance.TerrainTilemap.GetTile(tilePos) != null)
                 {
                     return false;
@@ -1798,6 +1810,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             isChangingTrigger = false;
 
             UpdateCursor();
+            UpdateOverlay();
         }
 
         private void UpdateCursor()
@@ -1809,6 +1822,18 @@ namespace Assets._ProjectGama.Scripts.Mono
             else
             {
                 CursorUtils.SetCursor(activeBuildingItem.cursorType);
+            }
+        }
+
+        private void UpdateOverlay()
+        {
+            if (activeBuildingItem == null)
+            {
+                Gamesystem.Instance.TileNotifier.ToggleOverlay(false);
+            }
+            else
+            {
+                Gamesystem.Instance.TileNotifier.ToggleOverlay(true);
             }
         }
 
@@ -2263,6 +2288,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 activeBuildingCategory = null;
                 isChangingTrigger = false;
                 UpdateCursor();
+                UpdateOverlay();
 
                 DeletePlaceholder();
 
@@ -2523,6 +2549,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 this.activeBuildingItem = null;
 
                 UpdateCursor();
+                UpdateOverlay();
             }
             else
             {
@@ -2538,6 +2565,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 DeletePlaceholder();
 
                 UpdateCursor();
+                UpdateOverlay();
 
                 this.buildTooltip.SetActive(false);
 
@@ -2655,6 +2683,16 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
+        private bool CheckIsBuildableArea(Vector3 pos)
+        {
+            if (Gamesystem.Instance.MapEditor.automaticContinousConstruction)
+            {
+                return Gamesystem.Instance.TileNotifier.CanBuildOn(Gamesystem.Instance.StructuresTilemap.WorldToCell(pos));
+            }
+
+            return true;
+        }
+
         private bool CanBuildAtPosition(Vector3 pos, bool isDeleting, bool sendMsg=false)
         {
             if (this.activeBuildingItem != null && this.activeBuildingItem.canBuildNearZombies) return true;
@@ -2718,6 +2756,11 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (activeBuildingItem.requiredRooms != null && !activeBuildingItem.builtWithoutPosition)
                 {
+                    if (!CheckIsBuildableArea(pos))
+                    {
+                        return false;
+                    }
+
                     var room = RoomUtils.GetRoomAtPosition(pos);
 
                     if (room == null || !activeBuildingItem.requiredRooms.Contains(room.GetRoomType()))
@@ -2742,6 +2785,11 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (activeBuildingItem.buildOnGround && !activeBuildingItem.builtWithoutPosition) // check if there is no structure
                 {
+                    if (!CheckIsBuildableArea(pos))
+                    {
+                        return false;
+                    }
+
                     var tilePos = Gamesystem.Instance.StructuresTilemap.WorldToCell(pos);
 
                     var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, tilePos);
@@ -2764,6 +2812,11 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (activeBuildingItem.buildOnWallSide && !activeBuildingItem.builtWithoutPosition)
                 {
+                    if (!CheckIsBuildableArea(pos))
+                    {
+                        return false;
+                    }
+
                     var tilemap = Gamesystem.Instance.StructuresTilemap;
 
                     var tilePos = tilemap.WorldToCell(pos);
@@ -2795,6 +2848,11 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (activeBuildingItem.requiredStructures != null && !activeBuildingItem.builtWithoutPosition)
                 {
+                    if (!CheckIsBuildableArea(pos))
+                    {
+                        return false;
+                    }
+
                     var tilePos = Gamesystem.Instance.StructuresTilemap.WorldToCell(pos);
 
                     var structure = TilemapUtils.GetStructureAtTile(Gamesystem.Instance.GridInformation, tilePos);

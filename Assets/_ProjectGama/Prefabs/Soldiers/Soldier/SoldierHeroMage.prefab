@@ -576,6 +576,7 @@ MonoBehaviour:
   hasRangedAttack: 1
   fullAutoShootInterval: 0
   reloadDuration: 0.1
+  canReloadWhileMoving: 0
   magazineCapacity: 5
   magazineAmmo: 5
   defaultAmmoType: 13
@@ -839,7 +840,7 @@ MonoBehaviour:
   absoluteOffset: 0
   offset: {x: 0, y: 0}
   boxSize: {x: 5, y: 5}
-  circleRadius: 6
+  circleRadius: 7
   innerRadius: 1
   angle: 180
   texture: {fileID: 0}

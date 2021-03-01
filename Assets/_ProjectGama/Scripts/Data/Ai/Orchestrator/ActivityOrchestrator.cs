@@ -268,7 +268,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                                 case CarrierPolicy.DoAll:
                                 {
                                     //if (worker.orchestratorData.nextConstructionEntityFindTime < Time.time)
-                                    if(AnythingToBuild())
+                                    if(!Gamesystem.Instance.MapEditor.automaticContinousConstruction && AnythingToBuild())
                                     {
                                         var guid = Guid.NewGuid();
                                         EnqueueCoroutine(worker, worker, transportAndBuildOrchestrator.FindConstructionEntity(worker, guid), AiJobId.FindConstructionEntity, guid);
@@ -290,7 +290,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                                 }
                                 case CarrierPolicy.Build:
                                 {
-                                    if (worker.orchestratorData.nextConstructionEntityFindTime < Time.time)
+                                    if (!Gamesystem.Instance.MapEditor.automaticContinousConstruction && worker.orchestratorData.nextConstructionEntityFindTime < Time.time)
                                     {
                                         var guid = Guid.NewGuid();
                                         EnqueueCoroutine(worker, worker, transportAndBuildOrchestrator.FindConstructionEntity(worker, guid), AiJobId.FindConstructionEntity, guid);

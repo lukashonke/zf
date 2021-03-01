@@ -15,10 +15,26 @@ namespace Assets._ProjectGama.Scripts.Mono
         public Func<Vector3, Vector3, List<Vector3Int>> visualiseTilesFunc;
         public Func<Vector3, Vector3, List<Action>> visualiseShapesFunc;
 
+        public Action onStart;
+        public Action onEnd;
+        public Action<Vector3> onUpdate;
+
+        public Func<Vector3, Vector3Int[]> effectingTilesFunc;
+
         public void Awake()
         {
             StartCoroutine(PlaceholderTilesUpdateCoroutine());
             StartCoroutine(PlaceholderShapesUpdateCoroutine());
+
+            onStart?.Invoke();
+        }
+
+        public void Start()
+        {
+            if (effectingTilesFunc != null)
+            {
+                Gamesystem.Instance.TileNotifier.AddTemporaryBuildingIndicators(this);
+            }
         }
 
         private Vector3Int previousTile;
@@ -56,6 +72,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 VisualiseShapes();
 
+                onUpdate?.Invoke(transform.position);
+
                 yield return null;
             }
         }
@@ -67,6 +85,13 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             UnvisualiseTiles();
             UnvisualiseShapes();
+
+            onEnd?.Invoke();
+
+            if (effectingTilesFunc != null)
+            {
+                Gamesystem.Instance.TileNotifier.RemoveTemporaryBuildingIndicator(this);
+            }
         }
 
         private void UnvisualiseTiles()

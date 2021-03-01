@@ -668,6 +668,7 @@ MonoBehaviour:
   hasRangedAttack: 1
   fullAutoShootInterval: 0.2
   reloadDuration: 2
+  canReloadWhileMoving: 0
   magazineCapacity: 1
   magazineAmmo: 1
   defaultAmmoType: 11
@@ -675,14 +676,14 @@ MonoBehaviour:
   usesAmmo: 1
   isReloading: 0
   shootDamage: 30
-  maxShootDistance: 7
+  maxShootDistance: 5
   maxAngleToShoot: 8
   isHoldingFire: 0
   projectilePierceCount: 1
   projectilePierceChance: 0
   pierceChanceDecreaseWhenPenetrated: 0
   currentWeapon: 5
-  shootEmitNoiseIntensity: 0
+  shootEmitNoiseIntensity: 115
   aimingDurationCurve:
     serializedVersion: 2
     m_Curve:
@@ -943,7 +944,7 @@ MonoBehaviour:
   absoluteOffset: 0
   offset: {x: 0, y: 0}
   boxSize: {x: 5, y: 5}
-  circleRadius: 6
+  circleRadius: 7
   innerRadius: 1
   angle: 180
   texture: {fileID: 0}

@@ -25,11 +25,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
 
         public HashSet<Vector3Int> circleTiles = new HashSet<Vector3Int>();
         private List<Vector3Int> circleTilesBuffer = new List<Vector3Int>();
+        private List<Vector3Int> buildableTiles = new List<Vector3Int>();
 
         public List<GridNode> circleNodes = new List<GridNode>();
         private List<GridNode> circleNodesBuffer = new List<GridNode>();
 
         public HashSet<Entity> spotted = new HashSet<Entity>();
+
+        public int unlockBuildAreaWidth = 8;
+        public int unlockBuildAreaWidthDiagonally = 6;
 
         private bool anySpotted = false;
 
@@ -48,6 +52,26 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
             else
             {
                 StartCoroutine(UpdateSpottedZombies());
+            }
+        }
+
+        public override void Awake()
+        {
+            base.Awake();
+
+            if (isBuildingPlaceholder)
+            {
+                //Gamesystem.Instance.TileNotifier.AddTemporaryBuildingIndicators(this);
+            }
+        }
+
+        public override void OnDestroy()
+        {
+            base.OnDestroy();
+
+            if (isBuildingPlaceholder)
+            {
+                //Gamesystem.Instance.TileNotifier.RemoveTemporaryBuildingIndicator(this);
             }
         }
 
@@ -113,14 +137,52 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
             return true;*/
         }
 
+        public override void OnPlaceholderStart()
+        {
+            base.OnPlaceholderStart();
+        }
+
+        public override void OnPlaceholderUpdate(Vector3 position)
+        {
+            base.OnPlaceholderUpdate(position);
+        }
+
+        public override void OnPlaceholderEnd()
+        {
+            base.OnPlaceholderEnd();
+        }
+
         public override void DeleteMe()
         {
             base.DeleteMe();
 
             foreach (var tile in circleTiles)
             {
-                Gamesystem.Instance.TileNotifier.UnregisterTile(tile, this);
+                Gamesystem.Instance.TileNotifier.UnregisterWatchedTile(tile, this);
             }
+
+            foreach (var tile in GetEffectingTiles(GetPosition()))
+            {
+                Gamesystem.Instance.TileNotifier.UnregisterBuildableTile(tile, this);
+            }
+        }
+
+        public override void UpdatePlaceholderUpdater(PlaceholderUpdater updater)
+        {
+            base.UpdatePlaceholderUpdater(updater);
+
+            updater.effectingTilesFunc = GetEffectingTiles;
+        }
+
+        public Vector3Int[] GetEffectingTiles(Vector3 pos)
+        {
+            var tilemap = Gamesystem.Instance.StructuresTilemap;
+            var posInt = tilemap.WorldToCell(pos);
+
+            var bottomLeft = posInt - new Vector3Int(visibilityRangeTiles, visibilityRangeTiles, 0);
+            var topRight = posInt + new Vector3Int(visibilityRangeTiles, visibilityRangeTiles, 0);
+
+            return TilemapUtils.GetTilePositionsInRect(bottomLeft, topRight, false);
         }
 
         private const int updatesPerFrame = 10;
@@ -135,24 +197,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
 
                 var pos = GetPosition();
                 var tilemap = Gamesystem.Instance.StructuresTilemap;
-                var posInt = tilemap.WorldToCell(pos);
 
-                var bottomLeft = posInt - new Vector3Int(visibilityRangeTiles, visibilityRangeTiles, 0);
-                var topRight = posInt + new Vector3Int(visibilityRangeTiles, visibilityRangeTiles, 0);
-
-                var squareTiles = TilemapUtils.GetTilePositionsInRect(bottomLeft, topRight, false);
+                Vector3Int[] squareTiles = GetEffectingTiles(pos);
 
                 var range2 = visibilityRangeTiles * visibilityRangeTiles;
                 int updates = 0;
 
                 foreach (Vector3Int tile in squareTiles)
                 {
+                    Gamesystem.Instance.TileNotifier.RegisterBuildableTile(tile, this);
+
                     var center = TilemapUtils.TileCenter(tile, tilemap);
                     if (Utils.Dist2(pos, center) <= range2)
                     {
                         if (Utils.CanSee(pos, center))
                         {
-                            Gamesystem.Instance.TileNotifier.RegisterTile(tile, this);
+                            Gamesystem.Instance.TileNotifier.RegisterWatchedTile(tile, this);
 
                             circleTilesBuffer.Add(tile);
 
@@ -164,7 +224,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
                         }
                         else
                         {
-                            Gamesystem.Instance.TileNotifier.UnregisterTile(tile, this);
+                            Gamesystem.Instance.TileNotifier.UnregisterWatchedTile(tile, this);
                         }
                     }
 
