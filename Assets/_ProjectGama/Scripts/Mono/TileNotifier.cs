@@ -170,6 +170,11 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 o.SetActive(false);
             }
+            
+            foreach (GameObject o in temporaryIndicators)
+            {
+                o.SetActive(false);
+            }
         }
 
         public void ToggleOverlay(bool b)
