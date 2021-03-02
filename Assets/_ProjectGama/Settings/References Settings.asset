@@ -282,6 +282,8 @@ MonoBehaviour:
     type: 3}
   buildableTileIndicator: {fileID: 17655283166544753, guid: c3805eb7777bcb4428983ce043a4f76c,
     type: 3}
+  temporaryBuildableTileIndicator: {fileID: 17655283166544753, guid: 50fdb843bd656bb46be172574f169caa,
+    type: 3}
   projectileHitEffect: {fileID: 4474788649252394028, guid: f74b3947f27a45d42a685e20bd171a33,
     type: 3}
   hitEffect: {fileID: 6414356965754425502, guid: a199a43ee3c04034c811de1389bee751,

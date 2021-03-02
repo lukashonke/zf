@@ -188,6 +188,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs Misc")] public GameObject moveToIndicator;
         [Required] [FoldoutGroup("Prefabs Misc")] public GameObject waypointIndicator;
         [Required] [FoldoutGroup("Prefabs Misc")] public GameObject buildableTileIndicator;
+        [Required] [FoldoutGroup("Prefabs Misc")] public GameObject temporaryBuildableTileIndicator;
 
 
         [Required] [FoldoutGroup("Prefabs Effects")] public GameObject projectileHitEffect;

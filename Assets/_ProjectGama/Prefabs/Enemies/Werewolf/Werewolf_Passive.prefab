@@ -514,7 +514,7 @@ MonoBehaviour:
   aiUpdateInterval: 0.2
   visibilityRange: 12
   aggressionReduceInterval: 3
-  maxWanderDistance: 5
+  maxWanderDistance: 5.5
   slowlyWanderCloserToPlayer: 0
   wanderCloserToPlayerDistancePerSecond: 0.016
   attackWaveGroupBehaviourIndex: 0

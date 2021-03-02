@@ -79,11 +79,26 @@ namespace Assets._ProjectGama.Scripts.Mono
                     yield return null;
                 }
             }
+
+            for (int i = 0; i < 200; i++)
+            {
+                var indicator = Instantiate(Gamesystem.Instance.references.temporaryBuildableTileIndicator, Vector3.zero, Quaternion.identity);
+
+                indicator.SetActive(false);
+
+                temporaryIndicators.Add(indicator);
+
+                if (++batch == 10)
+                {
+                    yield return null;
+                }
+            }
         }
 
         private float nextOverlayUpdate = 0;
 
         private List<GameObject> indicators = new List<GameObject>();
+        private List<GameObject> temporaryIndicators = new List<GameObject>();
 
         public void Update()
         {
@@ -94,7 +109,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 var tilemap = Gamesystem.Instance.StructuresTilemap;
 
                 //TODO massively optimize !!! lowers FPS by 10
-                var allTiles = buildableTiles.Keys.Union(placeholderIndicators.SelectMany(s => s.effectingTilesFunc(s.transform.position))).Distinct();
+                var allTiles = buildableTiles.Keys.Distinct().ToArray();
+                var placeholderTiles = placeholderIndicators.SelectMany(s => s.effectingTilesFunc(s.transform.position)).Except(allTiles).ToArray();
 
                 int index = 0;
 
@@ -115,10 +131,35 @@ namespace Assets._ProjectGama.Scripts.Mono
                         index++;
                     }
                 }
-
+                
                 for (int i = index; i < indicators.Count; i++)
                 {
                     indicators[i].SetActive(false);
+                }
+
+                index = 0;
+
+                foreach (var tile in placeholderTiles)
+                {
+                    if (Utils.IsAreaWalkable(tilemap.CellToWorld(tile)))
+                    {
+                        var pos = TilemapUtils.TileCenter(tile, Gamesystem.Instance.StructuresTilemap);
+
+                        if (temporaryIndicators.Count <= index) // ran out of indicators
+                        {
+                            break;
+                        }
+
+                        temporaryIndicators[index].SetActive(true);
+                        temporaryIndicators[index].transform.position = pos;
+
+                        index++;
+                    }
+                }
+
+                for (int i = index; i < temporaryIndicators.Count; i++)
+                {
+                    temporaryIndicators[i].SetActive(false);
                 }
             }
         }
