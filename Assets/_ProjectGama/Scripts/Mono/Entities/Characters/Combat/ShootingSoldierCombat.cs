@@ -204,6 +204,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                     soldier.aimBar.show = false;
                     soldier.statusbar.Recalculate(soldier.aimBar);
                 }
+
+                if (autoShootTarget != null)
+                {
+                    var targetEntity = autoShootTarget()?.GetEntity();
+
+                    if (targetEntity != null)
+                    {
+                        var dist = Utils.Dist1(soldier.GetPosition(), targetEntity.GetPosition());
+                        soldier.attackTargetDistance = dist;    
+                    }
+                }
             }
 
             if (soldier.attackTarget == null)

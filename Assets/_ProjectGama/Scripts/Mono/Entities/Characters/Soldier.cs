@@ -247,8 +247,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             Ai.Modules.Add(new PlayerRequirementModule(5f));
             Ai.Modules.Add(new HealthRegenerationModule(regenerateHpInterval));
-            //Ai.Modules.Add(new BarracksModule(aiUpdateInterval));
-
+            
+            Ai.Modules.Add(new SoldierPlayerAttackModule(0.1f));
 
             this.HandleSpawnEffect();
         }
@@ -729,6 +729,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             UpdateOrderVisualization();
         }
+        
+        public override void OnKill(Entity target)
+        {
+            base.OnKill(target);
+
+            if (fixedAttackTargetByPlayer && attackTarget != null && target == attackTarget)
+            {
+                fixedAttackTargetByPlayer = false;
+                UpdateOrderVisualization();    
+            }
+        }
 
         protected override void VisualiseOrderTick()
         {
@@ -782,6 +793,26 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override bool HasOrdersToVisualize()
         {
             return fixedAttackTargetByPlayer || HasPathOfType(MovementPathType.PlayerOrder);
+        }
+
+        public bool HasFixedAttackTargetByPlayer()
+        {
+            return fixedAttackTargetByPlayer;
+        }
+
+        public float GetMinDistanceToAttack()
+        {
+            if (combat.HasAutoShootAttack())
+            {
+                return maxShootDistance - 0.5f;
+            }
+            
+            if (combat.HasMeleeAttack())
+            {
+                return meleeDistance - 0.3f;
+            }
+
+            return .5f;
         }
 
         public override bool ShowInfoOnMouseHover()

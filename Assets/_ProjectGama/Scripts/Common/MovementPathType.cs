@@ -10,6 +10,7 @@ namespace Assets._ProjectGama.Scripts.Common
     {
         Unknown = 0,
         ScriptedAiPath = 1,
-        PlayerOrder = 2
+        PlayerOrder = 2,
+        AutoMoveCloser = 3
     }
 }
