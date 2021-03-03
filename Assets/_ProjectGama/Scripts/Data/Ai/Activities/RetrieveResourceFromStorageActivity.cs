@@ -109,7 +109,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                         if (amount > 0)
                         {
                             var retrieved = storageFromSource.Retrieve(kp.Key, 1, true);
-                            if (retrieved != null)
+                            if (retrieved != null && retrieved.Count > 0)
                             {
                                 //TODO animation
                                 foreach (var resource in retrieved)
