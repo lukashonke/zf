@@ -68,7 +68,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             for (int i = 0; i < 1500; i++)
             {
                 var indicator = Instantiate(Gamesystem.Instance.references.buildableTileIndicator, Vector3.zero,
-                    Quaternion.identity);
+                    Quaternion.identity, Gamesystem.Instance.TileNotifier.transform);
 
                 indicator.SetActive(false);
 
@@ -82,7 +82,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             for (int i = 0; i < 200; i++)
             {
-                var indicator = Instantiate(Gamesystem.Instance.references.temporaryBuildableTileIndicator, Vector3.zero, Quaternion.identity);
+                var indicator = Instantiate(Gamesystem.Instance.references.temporaryBuildableTileIndicator, Vector3.zero, Quaternion.identity, Gamesystem.Instance.TileNotifier.transform);
 
                 indicator.SetActive(false);
 
