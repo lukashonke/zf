@@ -559,6 +559,9 @@ namespace Pathfinding {
 		/// <summary>If true, all nodes' tag will be set to <see cref="setTag"/></summary>
 		public bool modifyTag;
 
+		public bool modifyTagOnlyIfItHasTag;
+		public int modifyTagOnlyIfItHasTagValue;
+
 		/// <summary>If <see cref="modifyTag"/> is true, all nodes' tag will be set to this value</summary>
 		public int setTag;
 
@@ -691,7 +694,13 @@ namespace Pathfinding {
                 }
 
 				//Update tags
-				if (modifyTag) node.Tag = (uint)setTag;
+				if (modifyTag)
+				{
+					if (!modifyTagOnlyIfItHasTag || node.Tag ==  modifyTagOnlyIfItHasTagValue)
+					{
+						node.Tag = (uint)setTag;
+					}
+				}
 			}
 		}
 

@@ -1192,6 +1192,15 @@ namespace Assets._ProjectGama.Scripts.Util
 
         public static Entity GetAttackPlayerEntity(Vector3 fromPosition)
         {
+            if (GameobjectHolder.Instance.structures.ContainsKey(typeof(BaseCenter)))
+            {
+                var center = GameobjectHolder.Instance.structures[typeof(BaseCenter)].FirstOrDefault();
+                if (center != null)
+                {
+                    return center;
+                }
+            }
+            
             var closestRoom = Gamesystem.Instance.GameobjectHolder.rooms.OrderBy(r => Utils.Dist2(RoomUtils.GetRoomCenter(r), fromPosition)).FirstOrDefault();
             if (closestRoom == null) return null;
 

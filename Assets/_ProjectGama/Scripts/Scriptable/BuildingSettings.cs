@@ -210,6 +210,21 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.BaseCenter,
+                        label = "Base Center",
+                        priceItems = new ItemCost[]{},
+                        action = BuildAction.Buy,
+                        entity = new TiledBuildEntity
+                        {
+                            prefab = Gamesystem.References.baseCenter,
+                            snapToTileCenter = true
+                        },
+                        description = "TESTING: if this is built, zombie waves will attack it primarily.",
+                        additionalDescription = new List<string>() { "only 1 can exist" },
+                        buildOnGround = true,
+                    },
+                    new BuildMenuItem
+                    {
                         label = "Destroy",
                         priceItems = new ItemCost[0],
                         action = BuildAction.DeleteStructure,

@@ -133,6 +133,7 @@
         RotatingStunTrap = 92,
 
         WoodenFloor = 93,
+        BaseCenter = 94,
 
     } // pro lepsi mergovani, na konci radku vzdy carku
 }

@@ -90,7 +90,9 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         [FoldoutGroup("UI")]public Dropdown gameactionDropdown;
 
-        [FoldoutGroup("Settings")] public int numberOfBackgroundEntityChecksPerFrame = 1;
+        [FoldoutGroup("Settings")] public int numberOfHighPriorityBackgroundEntityChecksPerFrame = 1;
+        [FoldoutGroup("Settings")] public int numberOfMediumPriorityBackgroundEntityChecksPerFrame = 1;
+        [FoldoutGroup("Settings")] public int numberOfLowPriorityBackgroundEntityChecksPerFrame = 1;
 
         [HideInInspector]public ZombieTraversalProvider ZombieTraversalProvider;
         [HideInInspector]public PlayerTraversalProvider playerTraversalProvider;
@@ -166,7 +168,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.monsterExtractor,
                 references.corpseResource,
                 references.zombieRepulsor, references.werewolfRepulsor, references.skeletonRepulsor,
-                references.corpsePullTrap
+                references.corpsePullTrap,
+                references.baseCenter
             };
 
             ammoTypes.Add(GameResource.InfiniteAmmo, new InfiniteAmmo());
@@ -273,7 +276,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                 //VectorLine.canvas.sortingOrder = 1000;
                 //VectorLine.SetCanvasCamera(Camera.main);
 
-                StartCoroutine(RunChecks());
+                StartCoroutine(RunLowPriorityChecks());
+                StartCoroutine(RunMediumPriorityChecks());
+                StartCoroutine(RunHighPriorityChecks());
             }
         }
 
@@ -668,7 +673,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        private void CheckCollection(Character[] chars, ref int index, int count)
+        /*private void CheckCollection(Character[] chars, ref int index, int count)
         {
             if (index < chars.Length)
             {
@@ -686,9 +691,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
             }
-        }
+        }*/
 
-        private IEnumerator RunChecks()
+        private IEnumerator RunHighPriorityChecks()
         {
             var fixedUpdate = new WaitForFixedUpdate();
 
@@ -701,26 +706,44 @@ namespace Assets._ProjectGama.Scripts.Mono
                     player.DoAnyBackgroundCheck();
                     count++;
 
-                    if (count >= numberOfBackgroundEntityChecksPerFrame)
+                    if (count >= numberOfHighPriorityBackgroundEntityChecksPerFrame)
                     {
                         count = 0;
                         yield return fixedUpdate;
                     }
                 }
+            }
+        }
+        
+        private IEnumerator RunMediumPriorityChecks()
+        {
+            var fixedUpdate = new WaitForFixedUpdate();
 
+            int count = 0;
+            while (true)
+            {
                 foreach (Zombie zombie in GameobjectHolder.Instance.zombies.ToArray())
                 {
                     if (zombie == null || !zombie.isAlive) continue;
                     zombie.DoAnyBackgroundCheck();
                     count++;
 
-                    if (count >= numberOfBackgroundEntityChecksPerFrame)
+                    if (count >= numberOfMediumPriorityBackgroundEntityChecksPerFrame)
                     {
                         count = 0;
                         yield return fixedUpdate;
                     }
                 }
+            }
+        }
 
+        private IEnumerator RunLowPriorityChecks()
+        {
+            var fixedUpdate = new WaitForFixedUpdate();
+
+            int count = 0;
+            while (true)
+            {
                 foreach (var treeEntity in GameobjectHolder.Instance.genericObjects[typeof(Tree)].ToArray())
                 {
                     if (treeEntity == null || !treeEntity.isAlive) continue;
@@ -730,7 +753,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         tree.DoAnyBackgroundCheck();
                         count++;
 
-                        if (count >= numberOfBackgroundEntityChecksPerFrame)
+                        if (count >= numberOfLowPriorityBackgroundEntityChecksPerFrame)
                         {
                             count = 0;
                             yield return fixedUpdate;

@@ -92,7 +92,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
                 foreach (Vector3Int tilePos in tilesPositions)
                 {
-                    if (RegisterStructureToTile())
+                    if (RegisterStructureToTile(GetPosition()))
                     {
                         //Debug.DrawLine(GetPosition(), tilePos, Color.yellow, 60f);
                         gridInformation.SetPositionProperty(tilePos, "Structure", (Object)this.gameObject);
@@ -306,7 +306,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 }
             }
 
-            if (tilesPositions != null && RegisterStructureToTile())
+            if (tilesPositions != null && RegisterStructureToTile(GetPosition()))
             {
                 foreach (Vector3Int tilePos in this.tilesPositions)
                 {
@@ -660,7 +660,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return false;
         }
 
-        public virtual bool RegisterStructureToTile()
+        public virtual bool RegisterStructureToTile(Vector3 position)
         {
             return true;
         }

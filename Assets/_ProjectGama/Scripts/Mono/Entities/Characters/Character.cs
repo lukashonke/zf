@@ -2145,6 +2145,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             var cellPos = Gamesystem.Instance.StructuresTilemap.WorldToCell(this.GetPosition());
 
+            //TODO rozsirit i o skaly?
             if (!Utils.CanStepOn(cellPos, true) && !CanBeInsideWalls())
             {
                 MoveToNextSafeTile();

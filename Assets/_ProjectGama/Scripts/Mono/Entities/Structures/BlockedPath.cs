@@ -339,16 +339,25 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
         {
             var update = new GraphUpdateObject(bounds);
+            
+            //TODO do not update if there is wall yet
+            // rozsirit o moznost - change tag if 0
 
             if (corpsesCount >= PathfindingConstants.corpsesCountBeforeUnwalkable && !destroying)
             {
                 update.modifyTag = true;
                 update.setTag = 3;
+
+                update.modifyTagOnlyIfItHasTag = true;
+                update.modifyTagOnlyIfItHasTagValue = 0;
             }
             else
             {
                 update.modifyTag = true;
                 update.setTag = 0;
+                
+                update.modifyTagOnlyIfItHasTag = true;
+                update.modifyTagOnlyIfItHasTagValue = 3;
             }
 
             update.setCorpseCount = true;
@@ -375,7 +384,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return true;
         }
 
-        public override bool RegisterStructureToTile()
+        public override bool RegisterStructureToTile(Vector3 position)
         {
             return false;
         }
