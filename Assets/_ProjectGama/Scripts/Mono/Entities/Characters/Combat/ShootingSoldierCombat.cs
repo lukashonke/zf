@@ -378,7 +378,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                         throw new ArgumentOutOfRangeException();
                 }
 
-                soldier.Message($"{(int)(hitChance / 1000f * 100)}% (crit {(int)(critChance / 1000f * 100)}%)");
+                //soldier.Message($"{(int)(hitChance / 1000f * 100)}% (crit {(int)(critChance / 1000f * 100)}%)");
 
                 bool doMiss = !Utils.ChanceCheck(hitChance, ShootingConstants.MaxChance);
                 var missDegrees = doMiss 

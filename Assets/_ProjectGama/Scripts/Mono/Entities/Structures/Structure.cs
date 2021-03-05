@@ -173,7 +173,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
                 if (overlayIndex == -1) return;
 
-                damageOverlay.sprite = overlays[overlayIndex];
+                try
+                {
+                    damageOverlay.sprite = overlays[overlayIndex];
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError($"Wrong overlayIndex {overlayIndex} - only has {overlays.Count}");
+                }
             }
         }
 

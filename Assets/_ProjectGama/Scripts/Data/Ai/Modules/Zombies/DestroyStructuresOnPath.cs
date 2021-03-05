@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
@@ -96,6 +97,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                 // check one more time if still touching the same structure
                 if (attackTarget != null)
                 {
+                    ShapesDrawer.Draw(() => Shapes.Draw.Line(zombie.GetPosition(), attackTarget.GetPosition(), Color.green, Color.yellow), 10f, zombie.gameObject, false);
+                    
                     Debug.DrawLine(zombie.GetPosition(), attackTarget.GetPosition(), Color.blue, 1f);
                     zombie.AddAggression(attackTarget, aggroGenerated, aggroGenerated, aggroGenerated);
                 }

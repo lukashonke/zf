@@ -122,7 +122,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
                 {
                     if (module.CanUpdate(owner))
                     {
-                        module.OnUpdate(owner);
+                        try
+                        {
+                            module.OnUpdate(owner);
+                        }
+                        catch (Exception e)
+                        {
+                            Debug.LogError(e);
+                        }
                     }
                 }
             }
@@ -143,7 +150,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
                 {
                     if (module.CanUpdate(owner))
                     {
-                        module.OnUpdate(owner);
+                        try
+                        {
+                            module.OnUpdate(owner);
+                        }
+                        catch (Exception e)
+                        {
+                            Debug.LogError(e);
+                        }
                     }
                 }
             }

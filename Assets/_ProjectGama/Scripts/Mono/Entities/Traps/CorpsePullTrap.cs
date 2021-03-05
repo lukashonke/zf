@@ -86,7 +86,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 .OfType<Zombie>()
                 .OrderByDescending(z =>
                 z.linkedPathBlockId > 0
-                    ? ((BlockedPath) Gamesystem.Instance.GetEntityById(z.linkedPathBlockId)).corpsesCount
+                    ? (((BlockedPath) Gamesystem.Instance.GetEntityById(z.linkedPathBlockId))?.corpsesCount ?? 0)
                     : 0).FirstOrDefault();
         }
 

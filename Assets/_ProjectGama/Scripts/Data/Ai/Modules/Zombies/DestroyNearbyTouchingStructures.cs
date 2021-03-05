@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
@@ -108,6 +109,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                     // check one more time if still touching the same structure
                     if (nearest == nearestTouchingStructure)
                     {
+                        ShapesDrawer.Draw(() => Shapes.Draw.Line(zombie.GetPosition(), nearest.GetPosition(), Color.red, Color.blue), 10f, zombie.gameObject, false);
+                        
                         zombie.AddAggression(nearestTouchingStructure, aggroGenerated, aggroGenerated, aggroGenerated);
                         touchingTime = 0;
                         nearestTouchingStructure = null;

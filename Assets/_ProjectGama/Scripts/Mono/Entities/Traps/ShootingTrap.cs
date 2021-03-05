@@ -172,7 +172,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 }
             }
         }
-
+        
         public override void Update()
         {
             base.Update();
