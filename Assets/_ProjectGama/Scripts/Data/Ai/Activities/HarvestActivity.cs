@@ -47,6 +47,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                     {
                         return false;
                     }
+
+                    if (target is Tree tree)
+                    {
+                        tree.assignedWorkerId = character.GetEntityId();
+                    }
                 }
 
                 this.target = target;
@@ -75,6 +80,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 field.SetAssignedWorker(null);
             }
 
+            if (target is Tree tree)
+            {
+                if (tree.assignedWorkerId == character.GetEntityId())
+                {
+                    tree.assignedWorkerId = null;
+                }
+            }
+
             target = null;
 
             if (worker.workBar.show)
@@ -100,7 +113,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
         {
             return !((Worker)character).CanStillCarry();
         }
-
+        
         public override int Update(Character character)
         {
             var worker = (Worker) character;
@@ -137,7 +150,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                         if (nextHarvestAttack < Time.time)
                         {
                             nextHarvestAttack = Time.time + worker.harvestHitInterval;
-
+                            
                             worker.BeginMeleeAttack(worker.harvestTarget.gameObject);
                         }
                     }

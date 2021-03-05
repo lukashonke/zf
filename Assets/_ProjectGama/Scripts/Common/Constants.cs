@@ -32,5 +32,7 @@ namespace Assets._ProjectGama.Scripts.Common
         public const int activityPointsPerSecond = 1;
 
         public const float automaticConstructionSpeedMul = 0.25f;
+
+        public const float hitResourceBecomeTransparentMinDuration = 3f;
     }
 }

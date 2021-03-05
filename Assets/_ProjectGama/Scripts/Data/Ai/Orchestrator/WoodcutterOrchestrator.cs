@@ -24,7 +24,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             {
                 var position = worker.GetPosition();
 
-                var potentialTargets = trees.Where(t => t.IsKnownToPlayer() && worker.CheckIfSafeToWorkAtPosition(t.GetPosition())).Select(ab => new { s = ab, pos = ab.GetPosition()}).ToList();
+                var potentialTargets = trees.Where(t => t.IsKnownToPlayer() && (((Tree)t).assignedWorkerId == null || ((Tree)t).assignedWorkerId == worker.GetEntityId()) && worker.CheckIfSafeToWorkAtPosition(t.GetPosition())).Select(ab => new { s = ab, pos = ab.GetPosition()}).ToList();
 
                 var mp = MultiTargetPath.Construct(position, potentialTargets.Select(pt => pt.pos).ToArray(), null, null);
                 mp.pathsForAll = true;
@@ -40,7 +40,10 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                 {
                     var tree = (Tree) potentialTargets[closestPathIndex].s;
 
-                    worker.SetMainWorkActivity(new HarvestActivity(worker, tree));
+                    if (tree.assignedWorkerId == null || tree.assignedWorkerId == worker.GetEntityId())
+                    {
+                        worker.SetMainWorkActivity(new HarvestActivity(worker, tree));
+                    }
                 }
             }
         }

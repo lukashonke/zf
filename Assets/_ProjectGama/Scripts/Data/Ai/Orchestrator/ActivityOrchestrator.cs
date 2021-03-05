@@ -378,6 +378,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                 case AiJobId.Unknown:
                     return int.MaxValue;
                 case AiJobId.FindConstructionEntity:
+                case AiJobId.FindAndChopTree:
                     return 1;
                 default:
                     //TODO possible configuration per job type here

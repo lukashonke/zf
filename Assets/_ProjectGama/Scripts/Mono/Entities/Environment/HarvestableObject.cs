@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -19,6 +20,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class HarvestableObject : NaturalObject // TODO procistit a ostatni at od tohoto odvodi
     {
+        public SpriteRenderer renderer;
+        
+        private Color originalColor;
+        private Color transparentColor;
+        
         public int droppedWhenKilled = 1;
         public int droppedPerHit = 1;
         public int droppedEveryHpLoss = 60;
@@ -31,6 +37,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         public override void Awake()
         {
             base.Awake();
+
+            renderer = GetComponent<SpriteRenderer>();
+
+            originalColor = renderer.color;
+            transparentColor = new Color(originalColor.r, originalColor.g, originalColor.b, .5f);
         }
 
         public override void Start()
@@ -64,8 +75,33 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
             return null;
         }
 
+        private float transparentUntil;
+        private bool transparentUntilRunning = false;
+
+        private static WaitForSeconds waiter = new WaitForSeconds(.5f);
+
+        private IEnumerator BeingHitMakeTransparent()
+        {
+            transparentUntilRunning = true;
+            while (transparentUntil > Time.time)
+            {
+                renderer.color = transparentColor;
+
+                yield return waiter;
+            }
+
+            renderer.color = originalColor;
+            transparentUntilRunning = false;
+        }
+
         public override List<Entity> OnHarvestBeingHit(Worker worker)
         {
+            transparentUntil = Time.time + Constants.hitResourceBecomeTransparentMinDuration;
+            if (!transparentUntilRunning)
+            {
+                StartCoroutine(BeingHitMakeTransparent());
+            }
+            
             if (hp <= nextResourceDrop)
             {
                 List<Entity> res = new List<Entity>();
@@ -74,7 +110,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
                 var go = Instantiate(resource.GetResourceGameobject(), this.GetPosition(), Quaternion.identity)?.gameObject?.GetEntity() as Resource;
                 go.amount = droppedPerHit;
                 res.Add(go);
-
+                
                 return res;
             }
 

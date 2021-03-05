@@ -49,7 +49,9 @@ namespace Assets._ProjectGama.Scripts.Mono
         private float selectedUpdateInterval = .5f;
 
         private float lastClickTime = 0f;
+        private Vector3 lastClickPos;
         private float doubleClickDuration = 0.4f;
+        private float doubleClickMaxDistance = 0.4f;
 
         public void Awake()
         {
@@ -81,7 +83,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private bool IsDoubleClick()
         {
-            return Time.time - lastClickTime < doubleClickDuration;
+            return Time.time - lastClickTime < doubleClickDuration && Vector3.Distance(lastClickPos, Utils.GetMousePosition()) < doubleClickMaxDistance;
         }
 
         public void Update()
@@ -113,6 +115,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 doubleClick = IsDoubleClick();
 
                 lastClickTime = Time.time;
+                lastClickPos = Utils.GetMousePosition();
                 isSelecting = false;
 
                 if (!IsDragNDropSelecting())
@@ -129,6 +132,45 @@ namespace Assets._ProjectGama.Scripts.Mono
                             if (doubleClick)
                             {
                                 entity.OnPlayerDoubleClick();
+
+                                if (entity is Player)
+                                {
+                                    IEnumerable<Player> toSelect = null;
+                                    if (entity is Worker)
+                                    {
+                                        toSelect = GameobjectHolder.Instance.workers;
+                                    }
+                                    else if (entity is Soldier soldier)
+                                    {
+                                        toSelect = GameobjectHolder.Instance.soldiers.Where(s => ((Soldier)s).currentWeapon == soldier.currentWeapon);
+                                    }
+
+                                    if (toSelect != null)
+                                    {
+                                        bool anySelected = false;
+                                        foreach (Player player in toSelect)
+                                        {
+                                            if (player == null || !player.isAlive) continue;
+                                            
+                                            var pos = player.GetPosition();
+                                            var viewport = Camera.main.WorldToViewportPoint(pos);
+                                            
+                                            if (viewport.x >= 0 && viewport.x <= 1 && viewport.y >= 0 &&
+                                                viewport.y <= 1)
+                                            {
+                                                UpdateSelection(player, true);
+                                                anySelected = true;
+                                            }
+                                        }
+
+                                        if (anySelected)
+                                        {
+                                            entity.PlayOnSelectedSound();
+                                        }
+                                    }
+
+                                    return;
+                                }
                             }
 
                             bool foundSelectable = false;

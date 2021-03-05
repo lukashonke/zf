@@ -729,7 +729,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 2
-  radiusBackingField: 0.17
+  radiusBackingField: 0.09
   heightBackingField: 2
   centerBackingField: 1
   locked: 0

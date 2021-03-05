@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
@@ -31,6 +32,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
 
         [JsonProperty] public int spriteIndex = 0;
         [JsonProperty] public float sizeVariationMax = 0.1f;
+
+        public long? assignedWorkerId;
 
         public override void OnEnable()
         {
@@ -89,6 +92,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
 
             AstarPath.active.UpdateGraphs(update, Single.MinValue);
         }
+        
+        //TODO finish somehow
+        
+        /*private NNConstraint cachedNNConstraint = NNConstraint.Default;
+
+        public bool IsAccessableForWorker(Character character)
+        {
+            cachedNNConstraint.tags = character.seeker.traversableTags & ~(Utils.wallLayerTag);
+
+            var point = AstarPath.active.GetNearest(GetPosition(), cachedNNConstraint);
+            var nodePos = (Vector3) point.node.position;
+
+            if (this.rb != null)
+            {
+                this.rb.position = nodePos;
+            }
+            else
+            {
+                this.transform.position = nodePos;
+            }
+        }*/
 
         public override HarvestType GetHarvestType()
         {

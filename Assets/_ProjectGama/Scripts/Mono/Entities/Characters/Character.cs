@@ -64,7 +64,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [HideInInspector]public GamaAnimator animator;
         [HideInInspector]protected ZombiePath2 zombiePath2;
-        [HideInInspector]protected Seeker seeker;
+        [HideInInspector]public Seeker seeker;
         [HideInInspector] protected SimpleSmoothModifier simpleSmoothModifier;
         [HideInInspector] protected RaycastModifier raycastModifier;
         [HideInInspector]protected RVOController rvoController;
