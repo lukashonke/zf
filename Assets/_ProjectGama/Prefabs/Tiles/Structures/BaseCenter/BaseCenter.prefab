@@ -745,6 +745,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lamp (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 7738431843579994945, guid: b8add7250685c2d4fa05f6488b60c3b0,
+        type: 3}
+      propertyPath: color.a
+      value: 0.109
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b8add7250685c2d4fa05f6488b60c3b0, type: 3}
 --- !u!4 &6412553014209140748 stripped
@@ -855,6 +860,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Lamp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7738431843579994945, guid: b8add7250685c2d4fa05f6488b60c3b0,
+        type: 3}
+      propertyPath: color.a
+      value: 0.109
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b8add7250685c2d4fa05f6488b60c3b0, type: 3}
@@ -1042,6 +1052,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lamp (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 7738431843579994945, guid: b8add7250685c2d4fa05f6488b60c3b0,
+        type: 3}
+      propertyPath: color.a
+      value: 0.109
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b8add7250685c2d4fa05f6488b60c3b0, type: 3}
 --- !u!4 &8347254655926289690 stripped
@@ -1152,6 +1167,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Lamp (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7738431843579994945, guid: b8add7250685c2d4fa05f6488b60c3b0,
+        type: 3}
+      propertyPath: color.a
+      value: 0.109
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b8add7250685c2d4fa05f6488b60c3b0, type: 3}

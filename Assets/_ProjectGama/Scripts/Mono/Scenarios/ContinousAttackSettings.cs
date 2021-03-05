@@ -84,14 +84,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
             foreach (var kp in settings)
             {
-                if (updateCurves && kp.hasUpdateCurve)
+                if (updateCurves && kp.hasUpdateCurve && !kp.countPerMinuteFixed)
                 {
                     kp.countPerMinute = kp.curve.Evaluate(Gamesystem.Instance.Status.activityPointsNoKilling);
+                    kp.Recalculate();
                 }
                 
                 if (kp.nextSpawnTime > 0 && kp.nextSpawnTime < Time.time)
                 {
-                    kp.nextSpawnTime = Time.time + (60 / kp.countPerMinute);
+                    kp.lastSpawnTime = Time.time;
+                    kp.nextSpawnTime = kp.lastSpawnTime + (60 / kp.countPerMinute);
                     SpawnSingle(spawns[Random.Range(0, spawns.Count)], kp, 1);
                 }
             }
@@ -134,11 +136,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [ShowIf("hasUpdateCurve")]
         public AnimationCurve curve;
 
-        [HideInInspector] public float nextSpawnTime;
+        [ReadOnly] public float nextSpawnTime;
+        [HideInInspector] public bool countPerMinuteFixed = false;
+
+        [ReadOnly] public float lastSpawnTime = 0;
 
         public void Recalculate()
         {
-            nextSpawnTime = Time.time + (60 / countPerMinute);
+            nextSpawnTime = lastSpawnTime + (60 / countPerMinute);
         }
     }
 

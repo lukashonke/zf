@@ -3298,6 +3298,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
 
                     attacks.settings.First(m => m.monsterClass == enemyClass).countPerMinute = val;
+                    attacks.settings.First(m => m.monsterClass == enemyClass).countPerMinuteFixed = true;
                     attacks.settings.First(m => m.monsterClass == enemyClass).Recalculate();
                     newItem.transform.Find("Amount").GetComponent<TextMeshProUGUI>().text = $"{val} / min";
                 });
@@ -3321,6 +3322,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     var val = attacks.settings.First(m => m.monsterClass == enemyClass).countPerMinute + 1;
 
                     attacks.settings.First(m => m.monsterClass == enemyClass).countPerMinute = val;
+                    attacks.settings.First(m => m.monsterClass == enemyClass).countPerMinuteFixed = true;
                     attacks.settings.First(m => m.monsterClass == enemyClass).Recalculate();
                     newItem.transform.Find("Amount").GetComponent<TextMeshProUGUI>().text = $"{val} / min";
 
@@ -3341,6 +3343,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     var val = attacks.settings.First(m => m.monsterClass == enemyClass).countPerMinute - 1;
 
                     attacks.settings.First(m => m.monsterClass == enemyClass).countPerMinute = val;
+                    attacks.settings.First(m => m.monsterClass == enemyClass).countPerMinuteFixed = true;
                     attacks.settings.First(m => m.monsterClass == enemyClass).Recalculate();
                     newItem.transform.Find("Amount").GetComponent<TextMeshProUGUI>().text = $"{val} / min";
 
