@@ -101,6 +101,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [FoldoutGroup("Trap")][ReadOnly][Tooltip("Next time when this trap will be able to shoot.")]
         public float nextFireTime;
 
+        public float nextCanResetRotationTime;
+
         public ShootingTrap()
         {
             
@@ -157,7 +159,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 }
             }
 
-            if (attackTarget == null || !CanAutoAim())
+            if ((attackTarget == null || !CanAutoAim()) && Time.time > nextCanResetRotationTime)
             {
                 Quaternion nextRotation;
                 if (rb != null)

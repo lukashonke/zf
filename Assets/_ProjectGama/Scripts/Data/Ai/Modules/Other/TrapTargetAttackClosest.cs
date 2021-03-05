@@ -151,6 +151,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
             if (nearby != null)
             {
+                if (character is ShootingTrap shootingTrap)
+                {
+                    shootingTrap.nextCanResetRotationTime = Time.time + 1.5f;
+                }
+                
                 character.SetAttackTarget(nearby);
 
                 if (setRotationTarget)

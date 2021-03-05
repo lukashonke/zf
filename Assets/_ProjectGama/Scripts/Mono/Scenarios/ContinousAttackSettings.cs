@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Util;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
@@ -68,12 +69,26 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             }
         }
 
+        private float nextCurvesUpdate;
+
         public void OnUpdate()
         {
             if (spawns.Count == 0) return;
 
+            bool updateCurves = false;
+            if (Time.time > nextCurvesUpdate)
+            {
+                nextCurvesUpdate = Time.time + 1f;
+                updateCurves = true;
+            }
+
             foreach (var kp in settings)
             {
+                if (updateCurves && kp.hasUpdateCurve)
+                {
+                    kp.countPerMinute = kp.curve.Evaluate(Gamesystem.Instance.Status.activityPointsNoKilling);
+                }
+                
                 if (kp.nextSpawnTime > 0 && kp.nextSpawnTime < Time.time)
                 {
                     kp.nextSpawnTime = Time.time + (60 / kp.countPerMinute);
@@ -113,6 +128,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         public float wanderTowardsPlayerTilesPerSecond = 0.016f;
 
         public AttackWaveGroupBehaviourStep ai;
+
+        public bool hasUpdateCurve = false;
+        
+        [ShowIf("hasUpdateCurve")]
+        public AnimationCurve curve;
 
         [HideInInspector] public float nextSpawnTime;
 

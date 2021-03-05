@@ -26,8 +26,7 @@ namespace Assets._ProjectGama.Scripts.Mono
     {
         public static Gamestatus Instance;
 
-        public int activityPoints;
-
+        public int activityPointsIncludingKilling;
         public int activityPointsNoKilling = 0;
 
         public int playerPopulation;
@@ -314,7 +313,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 return;
             }
 
-            activityPoints += points;
+            activityPointsIncludingKilling += points;
 
             if (!forKilling)
             {
@@ -613,7 +612,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         private void UpdateCurrentResources(bool updateRatios)
         {
             moneyText.text = $"{Utils.FormatMoney(resources[GameResource.Money])}g";
-            zombieStatusText.text = $"{activityPointsNoKilling}/{activityPoints}";
+            zombieStatusText.text = $"{activityPointsNoKilling} AP";
 
             if (playerPopulation > populationLimit)
             {
