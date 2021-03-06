@@ -83,7 +83,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             if (reloadIndicator == null)
             {
                 reloadIndicator = GetComponentInChildren<ReloadIndicator>();
-                reloadIndicator.UnhookPosition();
+
+                if (reloadIndicator != null)
+                {
+                    reloadIndicator.UnhookPosition();
+                }
             }
 
             combat = new NoCombat(this);

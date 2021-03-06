@@ -451,7 +451,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.Cctv,
                         label = "Eye of Vision",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 100)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50), new ItemCost(GameResource.Wood, 50)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -465,7 +465,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.CctvSmall,
                         label = "Little Eye of Vision",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50), new ItemCost(GameResource.Wood, 50)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -488,7 +488,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         requiredRooms = new List<RoomType> {RoomType.HeroLounge },
                         buildOnGround = true,
-                        description = "Required by soldiers. Just knowing that they have a bed makes them able to regenerate health. One bed is good for " + ((Bed)Gamesystem.References.bed.GetEntity()).maxPlayers + " units.",
+                        description = "currently unused",
                         additionalDescription = new List<string>() { "must be built in Barracks room" },
                     },
                     new BuildMenuItem

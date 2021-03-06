@@ -26615,7 +26615,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Continous build
+  m_Text: Automatic build
 --- !u!1 &5935166335229719737
 GameObject:
   m_ObjectHideFlags: 0
@@ -56877,7 +56877,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: No cost mode
+  m_Text: Infinite resources
 --- !u!1 &7035442425071082125
 GameObject:
   m_ObjectHideFlags: 0
@@ -59552,7 +59552,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7035442425152027192
 RectTransform:
   m_ObjectHideFlags: 0
