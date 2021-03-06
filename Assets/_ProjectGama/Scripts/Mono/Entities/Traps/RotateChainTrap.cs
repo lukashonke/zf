@@ -183,6 +183,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             isRunning = false;
             this.fired = true;
+            
+            if (fired)
+            {
+                SetUnloaded();
+            }
         }
 
         public override void FixedUpdate()

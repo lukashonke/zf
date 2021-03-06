@@ -25,6 +25,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [FoldoutGroup("References")]
         public TrapTrigger.TrapTrigger trapTrigger;
 
+        [FoldoutGroup("References")]
+        public ReloadIndicator reloadIndicator;
+
         [FoldoutGroup("Trap")][Tooltip("List of tiles where this trap can be triggered.")]
         public List<Vector3Int> triggerTiles = new List<Vector3Int>();
 
@@ -75,6 +78,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             if (trapTrigger == null)
             {
                 trapTrigger = GetComponentInChildren<TrapTrigger.TrapTrigger>();
+            }
+
+            if (reloadIndicator == null)
+            {
+                reloadIndicator = GetComponentInChildren<ReloadIndicator>();
+                reloadIndicator.UnhookPosition();
             }
 
             combat = new NoCombat(this);
@@ -297,7 +306,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             InitializeParentEntity();
         }
-
+        
         private void InitializeParentEntity()
         {
             if (this.parentEntity == null)
@@ -334,6 +343,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             if (trapTrigger != null)
             {
                 trapTrigger.DeleteMe();
+            }
+
+            if (reloadIndicator != null)
+            {
+                reloadIndicator.DeleteMe();
             }
 
             /*if (isInTilemap)

@@ -132,6 +132,7 @@ Transform:
   - {fileID: 2315943589766457042}
   - {fileID: 4824869151566227619}
   - {fileID: 4170124032091167095}
+  - {fileID: 4490367624652911838}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -496,6 +497,7 @@ MonoBehaviour:
   receiveDamageEffect: {fileID: 0}
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 0}
+  seeker: {fileID: 0}
   renderer: {fileID: 0}
   shadowRenderer: {fileID: 0}
   bloodPrefabs: []
@@ -568,6 +570,7 @@ MonoBehaviour:
   enableAnimator: 1
   meleeAttackSchedulesEnd: 0
   trapTrigger: {fileID: 0}
+  reloadIndicator: {fileID: 0}
   triggerTiles: []
   reloadTrapSpeed: 1.5
   assignedWorkers: []
@@ -588,7 +591,7 @@ MonoBehaviour:
   fireInterval: 1
   fireSpreadDegrees: 3.5
   maxAmmo: 2
-  ammo: 2
+  ammo: 0
   loadedAmmoType: 11
   ammoConsumedOnShot: 1
   projectilesShot: 2
@@ -603,6 +606,7 @@ MonoBehaviour:
   maxAngleToAutoFire: 2.5
   maxAngleToHelpAim: 3
   nextFireTime: 0
+  nextCanResetRotationTime: 0
 --- !u!114 &4609867099861056740
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -646,6 +650,81 @@ MonoBehaviour:
   multithreading: 1
   cellBased: 0
   snapToPixelCenter: 0
+--- !u!1001 &1035038099410795403
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 132071381038193966}
+    m_Modifications:
+    - target: {fileID: 3462648240920973141, guid: 4b1502639e7a04646862391186a8a7f1,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.335
+      objectReference: {fileID: 0}
+    - target: {fileID: 3462648240920973141, guid: 4b1502639e7a04646862391186a8a7f1,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.364
+      objectReference: {fileID: 0}
+    - target: {fileID: 3462648240920973141, guid: 4b1502639e7a04646862391186a8a7f1,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3462648240920973141, guid: 4b1502639e7a04646862391186a8a7f1,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3462648240920973141, guid: 4b1502639e7a04646862391186a8a7f1,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3462648240920973141, guid: 4b1502639e7a04646862391186a8a7f1,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3462648240920973141, guid: 4b1502639e7a04646862391186a8a7f1,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3462648240920973141, guid: 4b1502639e7a04646862391186a8a7f1,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3462648240920973141, guid: 4b1502639e7a04646862391186a8a7f1,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3462648240920973141, guid: 4b1502639e7a04646862391186a8a7f1,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3462648240920973141, guid: 4b1502639e7a04646862391186a8a7f1,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3462648240920973142, guid: 4b1502639e7a04646862391186a8a7f1,
+        type: 3}
+      propertyPath: m_Name
+      value: TrapReloadIndicator
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4b1502639e7a04646862391186a8a7f1, type: 3}
+--- !u!4 &4490367624652911838 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3462648240920973141, guid: 4b1502639e7a04646862391186a8a7f1,
+    type: 3}
+  m_PrefabInstance: {fileID: 1035038099410795403}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1243069793062011689
 PrefabInstance:
   m_ObjectHideFlags: 0

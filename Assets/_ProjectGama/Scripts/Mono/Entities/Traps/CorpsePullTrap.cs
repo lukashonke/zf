@@ -254,6 +254,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 yield return fixedWaiter;
             } 
 
+            if (ammo < ammoConsumedOnShot)
+            {
+                SetUnloaded();
+            }
 
             nextFireTime = Time.time + fireInterval;
             isFiring = false;

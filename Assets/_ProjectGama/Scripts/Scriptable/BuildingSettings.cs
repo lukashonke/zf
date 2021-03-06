@@ -752,7 +752,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.RotatingGunTrap,
-                        label = "Dual Gun trap",
+                        label = "Rotating Gun trap",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50), new ItemCost(GameResource.Stone, 50), new ItemCost(GameResource.Explosium, 10)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
@@ -768,7 +768,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.GunTrap,
-                        label = "Gun trap",
+                        label = "Dual Gun trap",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50), new ItemCost(GameResource.Stone, 50), new ItemCost(GameResource.Explosium, 10)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity

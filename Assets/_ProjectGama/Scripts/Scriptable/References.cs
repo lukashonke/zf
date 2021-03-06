@@ -240,5 +240,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Materials")] public Material actionButtonAMaterial;
         [Required] [FoldoutGroup("Materials")] public Material actionButtonBMaterial;
         [Required] [FoldoutGroup("Materials")] public Material actionButtonLockedMaterial;
+        
+        [Required] [FoldoutGroup("Sprites")] public Sprite reloadIndicatorRed;
+        [Required] [FoldoutGroup("Sprites")] public Sprite reloadIndicatorYellow;
+        [Required] [FoldoutGroup("Sprites")] public Sprite reloadIndicatorGreen;
     }
 }

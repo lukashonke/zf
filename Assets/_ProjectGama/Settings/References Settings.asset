@@ -342,3 +342,8 @@ MonoBehaviour:
     type: 2}
   actionButtonLockedMaterial: {fileID: 2100000, guid: 08519f546671eb3419c1c33c873bc700,
     type: 2}
+  reloadIndicatorRed: {fileID: 21300000, guid: 9bca8b7d02c2bc9408a349babc0f0933, type: 3}
+  reloadIndicatorYellow: {fileID: 21300000, guid: 52f62df3e1d10a84da87eab52c9fb2e7,
+    type: 3}
+  reloadIndicatorGreen: {fileID: 21300000, guid: 7b784709715bda14aa7ff677b82479dd,
+    type: 3}

@@ -198,6 +198,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             handle.SwitchCollider(true);
 
             fired = true;
+            
+            if (fired)
+            {
+                SetUnloaded();
+            }
         }
 
         public bool CanFire(Vector3 target)

@@ -66,7 +66,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             base.Awake();
 
             Initialize();
-            Reload(false);
+            //Reload(false);
         }
 
         private void Initialize()

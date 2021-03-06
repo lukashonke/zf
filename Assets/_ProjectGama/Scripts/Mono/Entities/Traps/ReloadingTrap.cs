@@ -50,6 +50,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 reloadBar.value = 0;
             }
 
+            if (reloadIndicator != null)
+            {
+                reloadIndicator.UpdateState(ReloadIndicator.ReloadState.Reloading);
+            }
+
             PlaySound(reloadStartSound);
         }
 
@@ -57,8 +62,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             base.Reload(sendMsg);
 
+            if (reloadIndicator != null)
+            {
+                reloadIndicator.UpdateState(ReloadIndicator.ReloadState.Reloaded);
+            }
+
             MasterAudio.StopAllSoundsOfTransform(transform);
             PlaySound(reloadEndSound);
+        }
+
+        public void SetUnloaded()
+        {
+            if (reloadIndicator != null)
+            {
+                reloadIndicator.UpdateState(ReloadIndicator.ReloadState.NotLoaded);
+            }
         }
 
         public override void Start()

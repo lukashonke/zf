@@ -113,9 +113,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             base.Awake();
 
             Initialize();
-            Reload(false);
+            //Reload(false);
 
             muzzle = transform.Find("Muzzle");
+
+            if (ammo < ammoConsumedOnShot)
+            {
+                SetUnloaded();
+            }
         }
 
         protected virtual void Initialize()
@@ -376,6 +381,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             EmitSound(shootEmitNoiseIntensity, 20f);
 
             nextFireTime = Time.time + fireInterval;
+
+            if (ammo < ammoConsumedOnShot)
+            {
+                SetUnloaded();
+            }
         }
 
         public virtual void ApplyProjectileProperties(Projectile projectile)
