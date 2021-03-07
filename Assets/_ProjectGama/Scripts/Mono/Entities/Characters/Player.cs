@@ -511,6 +511,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 return true;
             }
         }
+        
+        public void AbortPlayerMoveOrderIfAny()
+        {
+            if (GetCurrentPath() != null && GetCurrentPathType() == MovementPathType.PlayerOrder)
+            {
+                StopMovement();
+            }
+        }
+
+        public void OnManualOrder()
+        {
+            AbortPlayerMoveOrderIfAny();
+        }
 
         public override void PlayOnSelectedSound()
         {

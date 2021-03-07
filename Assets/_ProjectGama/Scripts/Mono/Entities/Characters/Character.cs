@@ -855,6 +855,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                 forceFindPathNow = forceChangePathNow;
 
+                if (forceFindPathNow)
+                {
+                    this.forceThisPathUntilComplete = false;
+                }
+
                 if (idleRotationTarget != null)
                 {
                     this.idleRotationTarget = idleRotationTarget();
