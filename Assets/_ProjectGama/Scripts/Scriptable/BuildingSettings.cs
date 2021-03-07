@@ -249,8 +249,38 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             deletePlaceholder = Gamesystem.References.roomDeletePlaceholder
                         },
                         description = "Defined place for storing resources into storage boxes.",
-                        additionalDescription = new List<string>() { "only 1 can be defined" },
+                        additionalDescription = new List<string>() { "3x3", "only 1 can be defined" },
                         limitUnits = 1
+                    },
+                    new BuildMenuItem
+                    {
+                        label = "Woodcutters Hut",
+                        action = BuildAction.Buy,
+                        tool = BuildTool.Rect,
+                        entity = new RoomDefineEntity()
+                        {
+                            roomType = RoomType.WoodcuttersHut,
+                            placeholder = Gamesystem.References.roomPlaceholder,
+                            deletePlaceholder = Gamesystem.References.roomDeletePlaceholder,
+                            encloseWith = woodenWall
+                        },
+                        description = "Woodcutters can carry wood here.",
+                        additionalDescription = new List<string>() { "2x2 + walls" },
+                    },
+                    new BuildMenuItem
+                    {
+                        label = "Mining Hut",
+                        action = BuildAction.Buy,
+                        tool = BuildTool.Rect,
+                        entity = new RoomDefineEntity()
+                        {
+                            roomType = RoomType.MinersHut,
+                            placeholder = Gamesystem.References.roomPlaceholder,
+                            deletePlaceholder = Gamesystem.References.roomDeletePlaceholder,
+                            encloseWith = woodenWall
+                        },
+                        description = "Miners can carry ores and stores here.",
+                        additionalDescription = new List<string>() { "2x2 + walls" },
                     },
                     new BuildMenuItem
                     {
@@ -265,7 +295,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             encloseWith = woodenWall
                         },
                         description = "Defined place for crafting basic items such as ammo.",
-                        additionalDescription = new List<string>() { "must be enclosed by walls" },
+                        additionalDescription = new List<string>() { "3x3 + walls" },
                     },
                     new BuildMenuItem
                     {
@@ -280,7 +310,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             encloseWith = woodenWall
                         },
                         description = "Defined space where workers will be summoned.",
-                        additionalDescription = new List<string>() { "must be enclosed by walls" },
+                        additionalDescription = new List<string>() { "3x3 + walls" },
                     },
                     new BuildMenuItem
                     {
@@ -295,7 +325,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             encloseWith = woodenWall
                         },
                         description = "Defined space where soldiers will be summoned.",
-                        additionalDescription = new List<string>() { "must be enclosed by walls" },
+                        additionalDescription = new List<string>() { "3x3 + walls" },
                     },
                     new BuildMenuItem
                     {
@@ -310,7 +340,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             encloseWith = woodenWall
                         },
                         description = "Defined space for extracting dead monsters.",
-                        additionalDescription = new List<string>() { "only 1 can be defined" },
+                        additionalDescription = new List<string>() { "3x3 + walls" },
                         limitUnits = 1
                     },
                     new BuildMenuItem
@@ -326,7 +356,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             encloseWith = woodenWall
                         },
                         description = "Defined space for your heroes to rest and get stronger.",
-                        additionalDescription = new List<string>() { "must be enclosed by walls" },
+                        additionalDescription = new List<string>() { "3x3 + walls" },
                     },
                     
                     new BuildMenuItem
@@ -342,7 +372,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             encloseWith = woodenWall
                         },
                         description = "Defined space for increasing your population limit.",
-                        additionalDescription = new List<string>() { "must be enclosed by walls" },
+                        additionalDescription = new List<string>() { "4x3 + walls" },
                     },
                 }},
                 new BuildMenuCategory { label = "Baits", items = new List<BuildMenuItem>()
@@ -635,10 +665,10 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.References.storageBox,
                             snapToTileCenter = true
                         },
-                        //requiredRooms = new List<RoomType> {RoomType.Storage },
+                        requiredRooms = new List<RoomType> {RoomType.MinersHut, RoomType.WoodcuttersHut },
                         buildOnGround = true,
                         description = "Box which can be placed anywhere for storing resources so that workers do not have to carry it all the way to the main base.",
-                        additionalDescription = new List<string>() { "can be built anywhere" },
+                        additionalDescription = new List<string>() { "must be built in Woodcutters or Mining hut" },
                     },
                     new BuildMenuItem
                     {

@@ -252,6 +252,10 @@ MonoBehaviour:
     type: 3}
   workerPortalRoomPrefab: {fileID: 1863273048242744104, guid: e6ed2eae2c761304ea762eebba9ef142,
     type: 3}
+  woodcuttersHutRoomPrefab: {fileID: 1863273048242744104, guid: 4af4617840d4aa54ab8a7ab915640d12,
+    type: 3}
+  minersHutRoomPrefab: {fileID: 1863273048242744104, guid: 82abd39e0d9fe744dbf8e6041b65415c,
+    type: 3}
   defaultArrow: {fileID: 8996022978090475691, guid: f3376b9c7dae5ff4c8890e10856d02e6,
     type: 3}
   defaultMagicBullet: {fileID: 1979048356021752, guid: 80f929001823afc45b8e837c6cef2de7,

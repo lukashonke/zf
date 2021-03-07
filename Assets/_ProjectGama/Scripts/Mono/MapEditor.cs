@@ -1485,6 +1485,16 @@ namespace Assets._ProjectGama.Scripts.Mono
                     roomGo = Instantiate(Gamesystem.References.workerPortalRoomPrefab, roomPrefabPos, Quaternion.identity);
                     break;
                 }
+                case RoomType.WoodcuttersHut:
+                {
+                    roomGo = Instantiate(Gamesystem.References.woodcuttersHutRoomPrefab, roomPrefabPos, Quaternion.identity);
+                    break;
+                }
+                case RoomType.MinersHut:
+                {
+                    roomGo = Instantiate(Gamesystem.References.minersHutRoomPrefab, roomPrefabPos, Quaternion.identity);
+                    break;
+                }
             }
 
             if (roomGo == null) return null;
@@ -2617,13 +2627,20 @@ namespace Assets._ProjectGama.Scripts.Mono
                 var roomReq = menuItem.requiredRooms?.Any() ?? false;
                 if (roomReq)
                 {
+                    bool anyRoomExists = false;
                     foreach (RoomType room in menuItem.requiredRooms)
                     {
-                        if (!GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == room))
+                        if (GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == room))
                         {
-                            disableBuild = true;
+                            anyRoomExists = true;
                             break;
+                            
                         }
+                    }
+
+                    if (!anyRoomExists)
+                    {
+                        disableBuild = true;
                     }
                 }
 

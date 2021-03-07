@@ -19,6 +19,8 @@ namespace Assets._ProjectGama.Scripts.Util
         private static List<PrefabIds> heroLoungeAllowedStructures = new List<PrefabIds>() {PrefabIds.Bed, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
         private static List<PrefabIds> warriorPortalAllowedStructures = new List<PrefabIds>() {PrefabIds.WarriorPortal, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
         private static List<PrefabIds> workerPortalAllowedStructures = new List<PrefabIds>() { PrefabIds.WorkerPortal, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
+        private static List<PrefabIds> woodcuttersHutAllowedStructures = new List<PrefabIds>() { PrefabIds.StorageBox, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
+        private static List<PrefabIds> minersHutAllowedStructures = new List<PrefabIds>() { PrefabIds.StorageBox, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
 
         private static List<PrefabIds> storageMinimumRequiredStructures = new List<PrefabIds>() {PrefabIds.LargeStorageBox, PrefabIds.LargeCorpseStorageBox };
         private static List<PrefabIds> monsterExtractorRequiredStructures = new List<PrefabIds>() {PrefabIds.MonsterExtractor };
@@ -27,6 +29,8 @@ namespace Assets._ProjectGama.Scripts.Util
         private static List<PrefabIds> heroLoungeRequiredStructures = new List<PrefabIds>() {PrefabIds.Bed};
         private static List<PrefabIds> warriorPortalRequiredStructures = new List<PrefabIds>() {PrefabIds.WarriorPortal};
         private static List<PrefabIds> workerPortalRequiredStructures = new List<PrefabIds>() { PrefabIds.WorkerPortal };
+        private static List<PrefabIds> woodcuttersHutRequiredStructures = new List<PrefabIds>() { PrefabIds.StorageBox };
+        private static List<PrefabIds> minersHutRequiredStructures = new List<PrefabIds>() { PrefabIds.StorageBox };
 
         public static List<PrefabIds> GetMinimumRequiredStructuresForRoom(RoomType roomType)
         {
@@ -48,6 +52,10 @@ namespace Assets._ProjectGama.Scripts.Util
                     return warriorPortalRequiredStructures;
                 case RoomType.WorkerQuarters:
                     return workerPortalRequiredStructures;
+                case RoomType.WoodcuttersHut:
+                    return woodcuttersHutRequiredStructures;
+                case RoomType.MinersHut:
+                    return minersHutRequiredStructures;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(roomType), roomType, null);
             }
@@ -73,6 +81,10 @@ namespace Assets._ProjectGama.Scripts.Util
                     return warriorPortalAllowedStructures;
                 case RoomType.WorkerQuarters:
                     return workerPortalAllowedStructures;
+                case RoomType.WoodcuttersHut:
+                    return woodcuttersHutAllowedStructures;
+                case RoomType.MinersHut:
+                    return minersHutAllowedStructures;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(roomType), roomType, null);
             }
