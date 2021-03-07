@@ -24124,7 +24124,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  m_IsOn: 0
+  m_IsOn: 1
 --- !u!1 &5362683981162847613
 GameObject:
   m_ObjectHideFlags: 0
@@ -57714,7 +57714,7 @@ MonoBehaviour:
   isChangingTrigger: 0
   changingTriggerTrap: {fileID: 0}
   noCostMode: 0
-  automaticContinousConstruction: 0
+  automaticContinousConstruction: 1
   spawnWaypoint: {fileID: 0}
   buildWizard: {fileID: 4874506273257354222}
   attacksPanelWindow: {fileID: 1072719245618387051}
