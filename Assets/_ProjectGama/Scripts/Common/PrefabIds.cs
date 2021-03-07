@@ -134,6 +134,7 @@
 
         WoodenFloor = 93,
         BaseCenter = 94,
+        BaseCenterCctv = 95,
 
     } // pro lepsi mergovani, na konci radku vzdy carku
 }

@@ -10,7 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8460504167467162961}
   - component: {fileID: 8657125609829365362}
-  m_Layer: 8
+  - component: {fileID: 5931498827431734323}
+  m_Layer: 18
   m_Name: SuperHen
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25,7 +26,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1035980951595389304}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.47, y: -0.44, z: 0}
+  m_LocalPosition: {x: 0.499, y: -0.499, z: 0}
   m_LocalScale: {x: 1.5, y: 1.5, z: 0.6410307}
   m_Children: []
   m_Father: {fileID: 5226784082527332321}
@@ -82,6 +83,140 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &5931498827431734323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1035980951595389304}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1922a566629c543a2f10f41d0f99f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: markedCarriedById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: drawnById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: rotationTarget
+      Entry: 7
+      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: idleRotationTarget
+      Entry: 7
+      Data: System.Nullable`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.IdleRotationTarget,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: circleTiles
+      Entry: 7
+      Data: 0|System.Collections.Generic.HashSet`1[[UnityEngine.Vector3Int, UnityEngine.CoreModule]],
+        System.Core
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: circleNodes
+      Entry: 7
+      Data: 1|System.Collections.Generic.List`1[[Pathfinding.GridNode, AstarPathfindingProject]],
+        mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: spotted
+      Entry: 7
+      Data: 2|System.Collections.Generic.HashSet`1[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
+        Assembly-CSharp]], System.Core
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+  parentEntity: {fileID: 0}
+  rb: {fileID: 0}
+  triggerCollider: {fileID: 0}
+  physicsCollider: {fileID: 0}
+  fowEvents: {fileID: 0}
+  healthbar: {fileID: 0}
+  statusbar: {fileID: 0}
+  onBuiltSound: 
+  onDieSound: 
+  onArrowHitSound: 
+  onGunHitSound: 
+  onArrowHitWhenDeadSound: 
+  onGunHitWhenDeadSound: 
+  onChickenHitSound: 
+  prefabId: 95
+  entityId: 0
+  isBuildingPlaceholder: 0
+  isRegistered: 0
+  team: 0
+  activityPoints: 0
+  physicalSize: 1
+  hp: 1
+  maxHp: 1
+  armor: 0
+  maxArmor: 0
+  isAlive: 0
+  attackers: []
+  attackersCount: 0
+  carriedBy: {fileID: 0}
+  carriedById: 0
+  currentlyVisibleDueToFow: 0
+  builtByWorker: 0
+  buildDuration: 4
+  SpriteRenderer: {fileID: 0}
+  builtByPlayer: 0
+  visibilityRangeTiles: 10
+  buildAreaIsBaseCenter: 1
 --- !u!1 &1813469254797962243
 GameObject:
   m_ObjectHideFlags: 0
@@ -92,7 +227,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2841719818627177855}
   - component: {fileID: 4068659803944900785}
-  m_Layer: 8
+  m_Layer: 18
   m_Name: Tile3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -174,7 +309,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6840504871835359227}
   - component: {fileID: 3567359624417967590}
-  m_Layer: 8
+  m_Layer: 18
   m_Name: Tile2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -255,7 +390,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5456922204216517019}
-  m_Layer: 8
+  m_Layer: 18
   m_Name: BaseCenter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -291,7 +426,7 @@ GameObject:
   - component: {fileID: 2789446455793026543}
   - component: {fileID: 5200114212472592773}
   - component: {fileID: 84465438442964738}
-  m_Layer: 8
+  m_Layer: 18
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -385,7 +520,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.5, y: -0.5}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -570,7 +705,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8697450332321049272}
   - component: {fileID: 866489056253096853}
-  m_Layer: 8
+  m_Layer: 18
   m_Name: Tile4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -745,6 +880,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lamp (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 2101307183541214743, guid: b8add7250685c2d4fa05f6488b60c3b0,
+        type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 4952344667850261583, guid: b8add7250685c2d4fa05f6488b60c3b0,
+        type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
     - target: {fileID: 7738431843579994945, guid: b8add7250685c2d4fa05f6488b60c3b0,
         type: 3}
       propertyPath: color.a
@@ -861,6 +1006,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lamp
       objectReference: {fileID: 0}
+    - target: {fileID: 2101307183541214743, guid: b8add7250685c2d4fa05f6488b60c3b0,
+        type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 4952344667850261583, guid: b8add7250685c2d4fa05f6488b60c3b0,
+        type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
     - target: {fileID: 7738431843579994945, guid: b8add7250685c2d4fa05f6488b60c3b0,
         type: 3}
       propertyPath: color.a
@@ -881,6 +1036,16 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 5226784082527332321}
     m_Modifications:
+    - target: {fileID: 4677423898623671318, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784776, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
     - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -940,6 +1105,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Healthbar
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784782, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_Layer
+      value: 18
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7a17c69f5366f1641b5da4d59c1b50f5, type: 3}
@@ -1051,6 +1221,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Lamp (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2101307183541214743, guid: b8add7250685c2d4fa05f6488b60c3b0,
+        type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 4952344667850261583, guid: b8add7250685c2d4fa05f6488b60c3b0,
+        type: 3}
+      propertyPath: m_Layer
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 7738431843579994945, guid: b8add7250685c2d4fa05f6488b60c3b0,
         type: 3}
@@ -1167,6 +1347,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Lamp (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2101307183541214743, guid: b8add7250685c2d4fa05f6488b60c3b0,
+        type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 4952344667850261583, guid: b8add7250685c2d4fa05f6488b60c3b0,
+        type: 3}
+      propertyPath: m_Layer
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 7738431843579994945, guid: b8add7250685c2d4fa05f6488b60c3b0,
         type: 3}

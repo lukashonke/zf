@@ -37,6 +37,7 @@ namespace Assets._ProjectGama.Scripts.Common
         public const float hitResourceBecomeTransparentMinDuration = 3f;
 
         public static Vector3Int[] cctvTiles;
+        public static Vector3Int[] mapTilesCenter;
 
         static Constants()
         {
@@ -61,6 +62,33 @@ namespace Assets._ProjectGama.Scripts.Common
                 "00001111111110000",
             };
             
+            string[] mapBaseCenter = new string[]
+            {
+                "11111111111111111",
+                "11111111111111111",
+                "11111111111111111",
+                "11111111111111111",
+                "11111111111111111",
+                "11111111111111111",
+                "11111111111111111",
+                "11111111111111111",
+                "11111111C11111111",
+                "11111111111111111",
+                "11111111111111111",
+                "11111111111111111",
+                "11111111111111111",
+                "11111111111111111",
+                "11111111111111111",
+                "11111111111111111",
+                "11111111111111111",
+            };
+
+            cctvTiles = MapToTileArray(map);
+            mapTilesCenter = MapToTileArray(mapBaseCenter);
+        }
+
+        private static Vector3Int[] MapToTileArray(string[] map)
+        {
             var tiles = new List<Vector3Int>();
 
             int centerY = 0;
@@ -95,16 +123,16 @@ namespace Assets._ProjectGama.Scripts.Common
             {
                 for (int y = fromY; y <= targetY; y++)
                 {
+                    var v = new Vector3Int(x, y, fromInt.z);
+                    
                     if (map[y+centerPos.y][x+centerPos.x] == '1')
                     {
-                        var v = new Vector3Int(x, y, fromInt.z);
-
                         tiles.Add(v);
                     }
                 }
             }
 
-            cctvTiles = tiles.ToArray();
+            return tiles.ToArray();
         }
     }
 }
