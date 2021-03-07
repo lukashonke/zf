@@ -106,8 +106,6 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 nextOverlayUpdate = Time.time + 0.1f;
 
-                var tilemap = Gamesystem.Instance.StructuresTilemap;
-
                 //TODO massively optimize !!! lowers FPS by 10
                 var allTiles = buildableTiles.Keys.Distinct().ToArray();
                 var placeholderTiles = placeholderIndicators.SelectMany(s => s.effectingTilesFunc(s.transform.position)).Distinct().Except(allTiles).ToArray();
@@ -116,10 +114,9 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 foreach (Vector3Int tile in allTiles)
                 {
-                    if (Utils.IsAreaWalkable(tilemap.CellToWorld(tile)))
+                    var pos = TilemapUtils.TileCenter(tile, Gamesystem.Instance.StructuresTilemap);
+                    if (Utils.IsAreaWalkable(pos))
                     {
-                        var pos = TilemapUtils.TileCenter(tile, Gamesystem.Instance.StructuresTilemap);
-
                         if (indicators.Count <= index) // ran out of indicators
                         {
                             break;
@@ -141,10 +138,9 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 foreach (var tile in placeholderTiles)
                 {
-                    if (Utils.IsAreaWalkable(tilemap.CellToWorld(tile)))
+                    var pos = TilemapUtils.TileCenter(tile, Gamesystem.Instance.StructuresTilemap);
+                    if (Utils.IsAreaWalkable(pos))
                     {
-                        var pos = TilemapUtils.TileCenter(tile, Gamesystem.Instance.StructuresTilemap);
-
                         if (temporaryIndicators.Count <= index) // ran out of indicators
                         {
                             break;
@@ -152,7 +148,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                         temporaryIndicators[index].SetActive(true);
                         temporaryIndicators[index].transform.position = pos;
-
+                        
                         index++;
                     }
                 }
