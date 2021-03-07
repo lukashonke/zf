@@ -35,6 +35,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
 
         public long? assignedWorkerId;
 
+        public bool isHarvestable = true;
+
         public override void OnEnable()
         {
             base.OnEnable();
@@ -117,6 +119,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         public override HarvestType GetHarvestType()
         {
             return HarvestType.HitToGainResource;
+        }
+
+        public override bool CanBeHarvested()
+        {
+            return isHarvestable;
         }
 
         public override void DoAnyBackgroundCheck()

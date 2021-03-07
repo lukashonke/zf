@@ -108,7 +108,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
 
                     foreach (StorageRoom storageRoom in GameobjectHolder.Instance.rooms.OfType<StorageRoom>().Where(st => st.CanFunction()))
                     {
-                        foreach (StorageBox box in storageRoom.GetStorageBoxes())
+                        foreach (StorageBox box in storageRoom.GetStorageBoxes().Where(sb => sb.GetStorageBoxType() == BoxType.Generic))
                         {
                             var amount = box.GetResourcesAmount(kp.Key);
                             if (amount > 0)

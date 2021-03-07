@@ -442,6 +442,27 @@ namespace Assets._ProjectGama.Scripts.Util
 
             return retValue.Distinct().ToList();
         }
+        
+        public static Vector3Int[] GetTilePositionsFromCenter(Vector3Int center, Vector3Int[] tilesToAdd)
+        {
+            var tiles = Pathfinding.Util.ListPool<Vector3Int>.Claim();
+
+            try
+            {
+                for (var index = 0; index < tilesToAdd.Length; index++)
+                {
+                    Vector3Int tile = tilesToAdd[index];
+                    
+                    tiles.Add(tile + center);
+                }
+
+                return tiles.ToArray();
+            }
+            finally
+            {
+                Pathfinding.Util.ListPool<Vector3Int>.Release(tiles);
+            }
+        }
 
         /// <summary>
         /// create a rectangle with FROM position (bottom left corner) and TO position (top right corner)
@@ -459,20 +480,29 @@ namespace Assets._ProjectGama.Scripts.Util
             int fromY = Math.Min(fromInt.y, toInt.y);
             int targetY = Math.Max(fromInt.y, toInt.y);
 
-            var tiles = new List<Vector3Int>();
+            var tiles = Pathfinding.Util.ListPool<Vector3Int>.Claim();
 
-            for (int x = fromX; x <= targetX; x++)
+            try
             {
-                for (int y = fromY; y <= targetY; y++)
+                for (int x = fromX; x <= targetX; x++)
                 {
-                    if (!borderOnly || x == fromX || x == targetX || y == fromY || y == targetY)
+                    for (int y = fromY; y <= targetY; y++)
                     {
-                        tiles.Add(new Vector3Int(x, y, fromInt.z));
+                        if (!borderOnly || x == fromX || x == targetX || y == fromY || y == targetY)
+                        {
+                            var v = new Vector3Int(x, y, fromInt.z);
+
+                            tiles.Add(v);
+                        }
                     }
                 }
+                
+                return tiles.ToArray();
             }
-
-            return tiles.ToArray();
+            finally
+            {
+                Pathfinding.Util.ListPool<Vector3Int>.Release(tiles);
+            }
         }
 
         // same as GetTilePositionsInRect but uses world position

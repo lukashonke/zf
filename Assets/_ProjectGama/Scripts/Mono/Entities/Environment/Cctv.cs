@@ -182,7 +182,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
             var bottomLeft = posInt - new Vector3Int(visibilityRangeTiles, visibilityRangeTiles, 0);
             var topRight = posInt + new Vector3Int(visibilityRangeTiles, visibilityRangeTiles, 0);
 
-            return TilemapUtils.GetTilePositionsInRect(bottomLeft, topRight, false);
+            return TilemapUtils.GetTilePositionsFromCenter(posInt, Constants.cctvTiles);
         }
 
         private const int updatesPerFrame = 10;

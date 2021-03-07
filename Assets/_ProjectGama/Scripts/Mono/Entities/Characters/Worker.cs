@@ -1312,6 +1312,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         private bool ForceChopDownTree(Tree tree)
         {
+            if (!tree.isAlive || !tree.CanBeHarvested())
+            {
+                return false;
+            }
+            
             Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
             {
                 UnpauseActivities();
