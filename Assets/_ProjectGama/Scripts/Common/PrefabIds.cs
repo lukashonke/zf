@@ -134,6 +134,8 @@
 
         WoodenFloor = 93,
         BaseCenter = 94,
+        Leshy = 95,
+        Vodyanoy = 96
 
     } // pro lepsi mergovani, na konci radku vzdy carku
 }

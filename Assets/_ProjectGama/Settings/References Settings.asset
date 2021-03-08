@@ -212,6 +212,10 @@ MonoBehaviour:
     type: 3}
   werewolfPrefab: {fileID: 7315946960774672195, guid: 754dc1b08eb335e46b87de3bbbe51037,
     type: 3}
+  leshyPrefab: {fileID: 7315946960774672195, guid: 51c185a11258170498f45ad93b07e4ec,
+    type: 3}
+  vodyanoyPrefab: {fileID: 7315946960774672195, guid: 30306725f8c03f04798312e96cc6ba12,
+    type: 3}
   skeletonPrefab: {fileID: 7315946960774672195, guid: 3beb43bc0f7a7e74fbd7291a82e7850d,
     type: 3}
   shootingTargetPrefab: {fileID: 7315946960774672195, guid: 35801611ece1873459058cd9010ece12,
