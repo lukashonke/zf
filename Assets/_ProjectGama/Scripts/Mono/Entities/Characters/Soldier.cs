@@ -702,6 +702,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             fixedAttackTargetByPlayer = true;
 
+            AbortPlayerMoveOrderIfAny();
+
             UpdateOrderVisualization();
 
             // hate new target so much to attack it

@@ -1,4 +1,5 @@
 ﻿using System;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 
@@ -8,7 +9,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.DecoyTrap
     {
         public DecoyHp2Upgrade()
         {
-            SetDisjunctiveUpgrades(new Type[] { typeof(DecoyHappinessUpgrade) });
+            SetDisjunctiveUpgrades(new Type[] { typeof(DecoySpikesUpgrade) });
         }
 
         public override string GetName()
@@ -46,7 +47,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.DecoyTrap
 
         public override ItemCost[] GetResourceCost()
         {
-            return new ItemCost[0];
+            return new ItemCost[] { new ItemCost(GameResource.Wood, 100), new ItemCost(GameResource.DemonEssence, 100) };
         }
     }
 }

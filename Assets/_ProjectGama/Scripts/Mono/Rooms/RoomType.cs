@@ -9,6 +9,9 @@
         Workshop,
         Farm,
         WarriorQuarters,
-        WorkerQuarters
+        WorkerQuarters,
+        
+        WoodcuttersHut,
+        MinersHut,
     }
 }

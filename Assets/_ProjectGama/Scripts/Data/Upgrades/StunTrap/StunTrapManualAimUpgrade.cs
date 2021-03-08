@@ -14,7 +14,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
 
         public StunTrapManualAimUpgrade()
         {
-            SetDisjunctiveUpgrades(new Type[] { typeof(StunTrap3ShotUpgrade) });
+            SetDisjunctiveUpgrades(new Type[] { typeof(StunTrapProjectile1Upgrade) });
         }
 
         public override string GetName()

@@ -425,6 +425,7 @@ MonoBehaviour:
   operatedBy: {fileID: 0}
   reloadStartSound: 
   reloadEndSound: 
+  automaticReloadDuration: 20
   chains: []
   damage: 15
   motorSpeed: 1000

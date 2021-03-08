@@ -1,4 +1,5 @@
-﻿using DarkTonic.MasterAudio;
+﻿using System.Collections;
+using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -19,6 +20,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         [SoundGroup] [FoldoutGroup("Sounds")] [Tooltip("TODO")]
         public string reloadEndSound;
+
+        public float automaticReloadDuration = 0;
 
         //public abstract bool CanReload();
 
@@ -77,6 +80,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             {
                 reloadIndicator.UpdateState(ReloadIndicator.ReloadState.NotLoaded);
             }
+
+            if (automaticReloadDuration > 0)
+            {
+                StartCoroutine(AutomaticReloadCoroutine());
+            }
+        }
+
+        private static WaitForSeconds waiter = new WaitForSeconds(.1f);
+
+        private IEnumerator AutomaticReloadCoroutine()
+        {
+            StartReloading(automaticReloadDuration);
+
+            yield return new WaitForSeconds(automaticReloadDuration);
+            
+            StopReloading();
+            Reload(true);
         }
 
         public override void Start()

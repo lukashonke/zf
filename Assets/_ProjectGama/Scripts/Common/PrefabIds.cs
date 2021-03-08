@@ -134,8 +134,14 @@
 
         WoodenFloor = 93,
         BaseCenter = 94,
-        Leshy = 95,
-        Vodyanoy = 96
+        BaseCenterCctv = 95,
+        
+        ZombieCrippled = 96,
+        ZombieSkinnyCrippled = 97,
+        ZombieFatCrippled = 98,
+  		Leshy = 99,
+        Vodyanoy = 100,
+
 
     } // pro lepsi mergovani, na konci radku vzdy carku
 }

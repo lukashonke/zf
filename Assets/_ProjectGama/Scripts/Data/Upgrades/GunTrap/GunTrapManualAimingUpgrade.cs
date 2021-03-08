@@ -14,7 +14,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap
 
         public GunTrapManualAimingUpgrade()
         {
-            SetDisjunctiveUpgrades(new Type[] { typeof(GunTrapDualShotUpgrade) });
+            SetDisjunctiveUpgrades(new Type[] { typeof(GunTrapProjectile1Upgrade) });
         }
 
         public override string GetName()

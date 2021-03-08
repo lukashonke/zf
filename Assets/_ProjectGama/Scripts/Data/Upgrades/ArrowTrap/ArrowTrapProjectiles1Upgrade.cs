@@ -10,35 +10,35 @@ using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
 {
-    public sealed class ArrowTrapFourProjectilesUpgrade : Upgrade
+    public sealed class ArrowTrapProjectiles1Upgrade : Upgrade
     {
-        public ArrowTrapFourProjectilesUpgrade()
+        public ArrowTrapProjectiles1Upgrade()
         {
-            //SetConditionUpgrades(new Type[] { typeof(ArrowTrapDoubleShotUpgrade) });
+            //SetDisjunctiveUpgrades(new Type[] { typeof(ArrowTrapRelo) });
         }
 
         public override string GetName()
         {
-            return "4 Arrows";
+            return "3 Arrows";
         }
 
         public override string GetShortDescription()
         {
-            return "trap fires 4 arrows at once";
+            return "trap fires 3 arrows at once";
         }
 
         public override string GetLongDescription()
         {
-            return "Improves firepower of this trap by making it fire 4 arrows at once.";
+            return "Improves firepower of this trap by making it fire 3 arrows at once.";
         }
 
         public override void Apply(Character ch)
         {
-            var trap = (ShootingTrap)ch;
+            var trap = (ShootingTrap) ch;
 
-            trap.projectilesShot = 4;
-            trap.maxAmmo = 4;
-            trap.ammo = 4;
+            trap.projectilesShot = 3;
+            trap.maxAmmo = 3;
+            trap.ammo = 3;
         }
 
         public override UpgradeBranch GetUpgradeBranch()
@@ -48,12 +48,12 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
 
         public override int GetUpgradeIndex()
         {
-            return 1;
+            return 0;
         }
 
         public override ItemCost[] GetResourceCost()
         {
-            return new ItemCost[] { new ItemCost(GameResource.DemonEssence, 200) };
+            return new ItemCost[] { new ItemCost(GameResource.Wood, 100), new ItemCost(GameResource.DemonEssence, 100) };
         }
 
         public override void OnHoverUpdate(Character character)
@@ -66,7 +66,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
                 var borderFrom2 = character.GetPosition() + perpendicular * (character.physicalSize / 2f);
                 var headingBorder = trap.GetForwardVector();
 
-                var projectilesShot = 4;
+                var projectilesShot = 3;
                 var from = character.GetPosition();
 
                 var angle = -((trap.fireSpreadDegrees * projectilesShot) / 2f - (trap.fireSpreadDegrees / 2f));
@@ -75,24 +75,25 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
                 {
                     var heading = trap.GetForwardVector(angle);
 
-                    ShapesDrawer.Draw(() => Shapes.Draw.Line(from, from + heading*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(ArrowTrapDoubleShotUpgrade) + "line" + i);
+                    ShapesDrawer.Draw(() => Shapes.Draw.Line(from, from + heading*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(ArrowTrapProjectiles1Upgrade) + "line" + i);
 
                     angle += trap.fireSpreadDegrees;
                 }
 
-                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(borderFrom1, borderFrom1 + headingBorder*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(ArrowTrapDoubleShotUpgrade) + "border1");
-                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(borderFrom2, borderFrom2 + headingBorder*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(ArrowTrapDoubleShotUpgrade) + "border2");
+                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(borderFrom1, borderFrom1 + headingBorder*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(ArrowTrapProjectiles1Upgrade) + "border1");
+                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(borderFrom2, borderFrom2 + headingBorder*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(ArrowTrapProjectiles1Upgrade) + "border2");
             }
         }
 
         public override void OnHoverEnd(Character character)
         {
             base.OnHoverEnd(character);
-            var projectilesShot = 4;
+
+            var projectilesShot = 3;
             for (int i = 0; i < projectilesShot; i++)
-                ShapesDrawer.Remove(nameof(ArrowTrapDoubleShotUpgrade) + "line" + i);
-            ShapesDrawer.Remove(nameof(ArrowTrapDoubleShotUpgrade) + "border1");
-            ShapesDrawer.Remove(nameof(ArrowTrapDoubleShotUpgrade) + "border2");
+                ShapesDrawer.Remove(nameof(ArrowTrapProjectiles1Upgrade) + "line" + i);
+            ShapesDrawer.Remove(nameof(ArrowTrapProjectiles1Upgrade) + "border1");
+            ShapesDrawer.Remove(nameof(ArrowTrapProjectiles1Upgrade) + "border2");
         }
     }
 }

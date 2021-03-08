@@ -154,6 +154,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.werewolfBaitPrefab,
                 references.skeletonBaitPrefab,
                 references.zombieWeakPrefab,
+                references.zombieCrippledPrefab, references.zombieCrippledFatPrefab, references.zombieCrippledSkinnyPrefab,
                 references.bed, references.warriorPortal, references.oven, references.cctvSmall, references.workerPortal,
                 references.fruitBushPrefab,
                 references.cropField,

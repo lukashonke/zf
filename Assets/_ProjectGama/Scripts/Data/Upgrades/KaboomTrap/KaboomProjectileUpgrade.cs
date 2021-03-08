@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
@@ -11,7 +12,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.KaboomTrap
     {
         public KaboomProjectileUpgrade()
         {
-            SetDisjunctiveUpgrades(new Type[] { typeof(KaboomHp2Upgrade) });
+            SetConditionUpgrades(new Type[] { typeof(KaboomPiercingUpgrade) });
         }
 
         public override string GetName()
@@ -44,12 +45,12 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.KaboomTrap
 
         public override int GetUpgradeIndex()
         {
-            return 0;
+            return 1;
         }
 
         public override ItemCost[] GetResourceCost()
         {
-            return new ItemCost[0];
+            return new ItemCost[] { new ItemCost(GameResource.Wood, 100), new ItemCost(GameResource.DemonEssence, 400) };
         }
     }
 }

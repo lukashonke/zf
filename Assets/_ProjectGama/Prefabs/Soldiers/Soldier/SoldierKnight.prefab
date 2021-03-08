@@ -496,6 +496,7 @@ MonoBehaviour:
   receiveDamageEffect: {fileID: 4476862601430698207}
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 1338233678297731759}
+  seeker: {fileID: 0}
   renderer: {fileID: 0}
   shadowRenderer: {fileID: 0}
   bloodPrefabs: []
@@ -540,7 +541,7 @@ MonoBehaviour:
   primaryAttackDistance: 7
   meleeDistance: 0.9
   isCurrentlyMeleeAttacking: 0
-  meleeDamage: 25
+  meleeDamage: 30
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.75
   meleeAttackFixedRotationDuration: 1
@@ -614,8 +615,8 @@ MonoBehaviour:
   instantRotateTowardsTargetBeforeFiring: 0
   maxAttackers: 10
   meleeCriticalHitChance: 200
-  meleeCriticalDamageMultiplier: 5
-  rangedCriticalDamageMultiplier: 5
+  meleeCriticalDamageMultiplier: 4
+  rangedCriticalDamageMultiplier: 4
   aimingMovementSpeedPenalty: 1
   soldierGuardingFocus: 0
   hasGuardTarget: 0

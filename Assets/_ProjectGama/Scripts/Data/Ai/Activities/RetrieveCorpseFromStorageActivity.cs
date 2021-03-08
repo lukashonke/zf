@@ -182,7 +182,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 }
                 else
                 {
-                    foreach (var kp in storageFromSource.GetStoredZombies().ToList())
+                    foreach (var kp in storageFromSource.GetStoredZombies().ToList().OrderByDescending(zs => Gamestatus.Instance.zombieCorpseMetadata[(zs.Key)].extractEssenceAmount))
                     {
                         if (kp.Value > 0)
                         {

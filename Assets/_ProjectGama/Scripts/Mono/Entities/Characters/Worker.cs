@@ -1229,6 +1229,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
             {
                 UnpauseActivities();
+                
+                OnManualOrder();
 
                 if (GetActivity(typeof(PickupZombieActivity)) is PickupZombieActivity activity)
                 {
@@ -1269,6 +1271,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     SetWorkFocus(WorkerFocus.ReloadTraps);
                 }
 
+                OnManualOrder();
+
                 if (GetActivity(typeof(ReloadTrapActivity)) is ReloadTrapActivity activity)
                 {
                     return activity.AddOrRemoveTrap(trap, this, makeOnlyTrap);
@@ -1295,6 +1299,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
             {
                 UnpauseActivities();
+                
+                OnManualOrder();
 
                 if (GetActivity(typeof(PickupResourceActivity)) is PickupResourceActivity activity)
                 {
@@ -1312,6 +1318,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         private bool ForceChopDownTree(Tree tree)
         {
+            if (!tree.isAlive || !tree.CanBeHarvested())
+            {
+                return false;
+            }
+            
             Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
             {
                 UnpauseActivities();
@@ -1321,6 +1332,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     SetWorkFocus(WorkerFocus.Woodcutter);
                     Message("I will be cutting trees", 1f, .5f);
                 }
+                
+                OnManualOrder();
 
                 SetMainWorkActivity(new HarvestActivity(this, tree));
 
@@ -1342,6 +1355,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                     Message("I will be mining.", 1f, .5f);
                 }
+                
+                OnManualOrder();
 
                 SetMainWorkActivity(new HarvestActivity(this, rock));
 
@@ -1363,6 +1378,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                     Message("I will be gathering food.", 1f, .5f);
                 }
+                
+                OnManualOrder();
 
                 SetMainWorkActivity(new HarvestActivity(this, bush));
 
@@ -1374,9 +1391,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         private bool ForceBuildConstructionEntity(ConstructionEntity constructionEntity)
         {
+            if (!Gamesystem.Instance.MapEditor.automaticContinousConstruction) return false;
+            
             Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
             {
                 UnpauseActivities();
+                
+                OnManualOrder();
 
                 if (focus != WorkerFocus.TransportAndBuild)
                 {
@@ -1398,6 +1419,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
             {
                 UnpauseActivities();
+                
+                OnManualOrder();
 
                 SetMainWorkActivity(new RetrieveResourceFromStorageActivity(this, box));
                 return true;
@@ -1414,6 +1437,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                 if (this.carrying.Any())
                 {
+                    OnManualOrder();
+                    
                     SetMainWorkActivity(new CarryResourceToStorageActivity(box));
                     return true;
                 }
@@ -1422,6 +1447,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     if (box is CorpseStorageBox && focus != WorkerFocus.CarryCorpse)
                     {
                         Message("I will be carrying dead bodies", 1f, .5f);
+                        
+                        OnManualOrder();
 
                         SetWorkFocus(WorkerFocus.CarryCorpse);
 
@@ -1452,6 +1479,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
             {
                 UnpauseActivities();
+                
+                OnManualOrder();
+                
                 if (assignedOven == null)
                 {
                     var foundOven = Gamesystem.Instance.ActivityOrchestrator.foodGathererOrchestrator.GetFreeOven();
@@ -1498,6 +1528,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         return false;
                     }
                 }
+                
+                OnManualOrder();
 
                 SetWorkFocus(WorkerFocus.FoodGatherer);
 
@@ -1537,6 +1569,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         return false;
                     }
                 }
+                
+                OnManualOrder();
 
                 SetWorkFocus(WorkerFocus.MonsterExtractor);
 
@@ -1565,6 +1599,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     workshopBench.assignedWorker = null;
                     workshopBench = null;
                 }
+                
+                OnManualOrder();
 
                 var freeBench = Gamesystem.Instance.ActivityOrchestrator.workshopOrchestrator.GetWorkshopBenchToWorkAt(preferedWorkshopBench);
                 if (freeBench != null)

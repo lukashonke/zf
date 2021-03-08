@@ -20,7 +20,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         private float nextCheckNearby = 0;
         private float nextCheckNearbyInterval = 2f;
 
-        private const int aggroGenerated = 15;
+        private const int aggroGenerated = 3;
 
         private List<Structure> structures = new List<Structure>();
 
@@ -97,7 +97,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                 // check one more time if still touching the same structure
                 if (attackTarget != null)
                 {
-                    ShapesDrawer.Draw(() => Shapes.Draw.Line(zombie.GetPosition(), attackTarget.GetPosition(), Color.green, Color.yellow), 10f, zombie.gameObject, false);
+                    //ShapesDrawer.Draw(() => Shapes.Draw.Line(zombie.GetPosition(), attackTarget.GetPosition(), Color.green, Color.yellow), 10f, zombie.gameObject, false);
                     
                     Debug.DrawLine(zombie.GetPosition(), attackTarget.GetPosition(), Color.blue, 1f);
                     zombie.AddAggression(attackTarget, aggroGenerated, aggroGenerated, aggroGenerated);

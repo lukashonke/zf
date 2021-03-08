@@ -10,7 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8460504167467162961}
   - component: {fileID: 8657125609829365362}
-  m_Layer: 8
+  - component: {fileID: 5931498827431734323}
+  m_Layer: 18
   m_Name: SuperHen
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25,7 +26,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1035980951595389304}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.47, y: -0.44, z: 0}
+  m_LocalPosition: {x: 0.499, y: -0.499, z: 0}
   m_LocalScale: {x: 1.5, y: 1.5, z: 0.6410307}
   m_Children: []
   m_Father: {fileID: 5226784082527332321}
@@ -82,6 +83,64 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &5931498827431734323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1035980951595389304}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1922a566629c543a2f10f41d0f99f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes: 0301110000006d00610072006b0065006400430061007200720069006500640042007900490064002f000000000135000000530079007300740065006d002e004e0075006c006c00610062006c006500600031005b005b00530079007300740065006d002e0049006e007400360034002c0020006d00730063006f0072006c00690062005d005d002c0020006d00730063006f0072006c00690062002e0503010900000064007200610077006e00420079004900640030000000002e0503010e00000072006f0074006100740069006f006e005400610072006700650074002f01000000014a000000530079007300740065006d002e004e0075006c006c00610062006c006500600031005b005b0055006e0069007400790045006e00670069006e0065002e0056006500630074006f00720033002c00200055006e0069007400790045006e00670069006e0065002e0043006f00720065004d006f00640075006c0065005d005d002c0020006d00730063006f0072006c00690062002e05030112000000690064006c00650052006f0074006100740069006f006e005400610072006700650074002f020000000177000000530079007300740065006d002e004e0075006c006c00610062006c006500600031005b005b004100730073006500740073002e005f00500072006f006a00650063007400470061006d0061002e0053006300720069007000740073002e004d006f006e006f002e0045006e007400690074006900650073002e0043006800610072006100630074006500720073002e00490064006c00650052006f0074006100740069006f006e005400610072006700650074002c00200041007300730065006d0062006c0079002d004300530068006100720070005d005d002c0020006d00730063006f0072006c00690062002e0501010b00000063006900720063006c006500540069006c00650073002f030000000163000000530079007300740065006d002e0043006f006c006c0065006300740069006f006e0073002e00470065006e0065007200690063002e004800610073006800530065007400600031005b005b0055006e0069007400790045006e00670069006e0065002e0056006500630074006f007200330049006e0074002c00200055006e0069007400790045006e00670069006e0065002e0043006f00720065004d006f00640075006c0065005d005d002c002000530079007300740065006d002e0043006f007200650000000000060000000000000000070501010b00000063006900720063006c0065004e006f006400650073002f04000000015c000000530079007300740065006d002e0043006f006c006c0065006300740069006f006e0073002e00470065006e0065007200690063002e004c00690073007400600031005b005b005000610074006800660069006e00640069006e0067002e0047007200690064004e006f00640065002c002000410073007400610072005000610074006800660069006e00640069006e006700500072006f006a006500630074005d005d002c0020006d00730063006f0072006c0069006200010000000600000000000000000705010107000000730070006f0074007400650064002f050000000176000000530079007300740065006d002e0043006f006c006c0065006300740069006f006e0073002e00470065006e0065007200690063002e004800610073006800530065007400600031005b005b004100730073006500740073002e005f00500072006f006a00650063007400470061006d0061002e0053006300720069007000740073002e004d006f006e006f002e0045006e007400690074006900650073002e0045006e0074006900740079002c00200041007300730065006d0062006c0079002d004300530068006100720070005d005d002c002000530079007300740065006d002e0043006f0072006500020000000600000000000000000705
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  parentEntity: {fileID: 0}
+  rb: {fileID: 0}
+  triggerCollider: {fileID: 0}
+  physicsCollider: {fileID: 0}
+  fowEvents: {fileID: 0}
+  healthbar: {fileID: 0}
+  statusbar: {fileID: 0}
+  onBuiltSound: 
+  onDieSound: 
+  onArrowHitSound: 
+  onGunHitSound: 
+  onArrowHitWhenDeadSound: 
+  onGunHitWhenDeadSound: 
+  onChickenHitSound: 
+  prefabId: 95
+  entityId: 0
+  isBuildingPlaceholder: 0
+  isRegistered: 0
+  team: 0
+  activityPoints: 0
+  physicalSize: 1
+  hp: 1
+  maxHp: 1
+  armor: 0
+  maxArmor: 0
+  isAlive: 0
+  attackers: []
+  attackersCount: 0
+  carriedBy: {fileID: 0}
+  carriedById: 0
+  currentlyVisibleDueToFow: 0
+  builtByWorker: 0
+  buildDuration: 4
+  SpriteRenderer: {fileID: 0}
+  builtByPlayer: 0
+  visibilityRangeTiles: 10
+  buildAreaIsBaseCenter: 1
 --- !u!1 &1813469254797962243
 GameObject:
   m_ObjectHideFlags: 0
@@ -92,7 +151,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2841719818627177855}
   - component: {fileID: 4068659803944900785}
-  m_Layer: 8
+  m_Layer: 18
   m_Name: Tile3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -174,7 +233,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6840504871835359227}
   - component: {fileID: 3567359624417967590}
-  m_Layer: 8
+  m_Layer: 18
   m_Name: Tile2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -255,7 +314,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5456922204216517019}
-  m_Layer: 8
+  m_Layer: 18
   m_Name: BaseCenter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -291,7 +350,7 @@ GameObject:
   - component: {fileID: 2789446455793026543}
   - component: {fileID: 5200114212472592773}
   - component: {fileID: 84465438442964738}
-  m_Layer: 8
+  m_Layer: 18
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -385,7 +444,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.5, y: -0.5}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -468,51 +527,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
+    SerializedFormat: 0
+    SerializedBytes: 0301110000006d00610072006b0065006400430061007200720069006500640042007900490064002f000000000135000000530079007300740065006d002e004e0075006c006c00610062006c006500600031005b005b00530079007300740065006d002e0049006e007400360034002c0020006d00730063006f0072006c00690062005d005d002c0020006d00730063006f0072006c00690062002e0503010900000064007200610077006e00420079004900640030000000002e0503010e00000072006f0074006100740069006f006e005400610072006700650074002f01000000014a000000530079007300740065006d002e004e0075006c006c00610062006c006500600031005b005b0055006e0069007400790045006e00670069006e0065002e0056006500630074006f00720033002c00200055006e0069007400790045006e00670069006e0065002e0043006f00720065004d006f00640075006c0065005d005d002c0020006d00730063006f0072006c00690062002e05030112000000690064006c00650052006f0074006100740069006f006e005400610072006700650074002f020000000177000000530079007300740065006d002e004e0075006c006c00610062006c006500600031005b005b004100730073006500740073002e005f00500072006f006a00650063007400470061006d0061002e0053006300720069007000740073002e004d006f006e006f002e0045006e007400690074006900650073002e0043006800610072006100630074006500720073002e00490064006c00650052006f0074006100740069006f006e005400610072006700650074002c00200041007300730065006d0062006c0079002d004300530068006100720070005d005d002c0020006d00730063006f0072006c00690062002e05
     ReferencedUnityObjects: []
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
-    SerializationNodes:
-    - Name: markedCarriedById
-      Entry: 7
-      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
-    - Name: 
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: drawnById
-      Entry: 7
-      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
-    - Name: 
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: rotationTarget
-      Entry: 7
-      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
-    - Name: 
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: idleRotationTarget
-      Entry: 7
-      Data: System.Nullable`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.IdleRotationTarget,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+    SerializationNodes: []
   parentEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
@@ -570,7 +592,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8697450332321049272}
   - component: {fileID: 866489056253096853}
-  m_Layer: 8
+  m_Layer: 18
   m_Name: Tile4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -707,7 +729,7 @@ PrefabInstance:
     - target: {fileID: 2101307183541214742, guid: b8add7250685c2d4fa05f6488b60c3b0,
         type: 3}
       propertyPath: serializationData.PrefabModifications.Array.size
-      value: 4
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2101307183541214742, guid: b8add7250685c2d4fa05f6488b60c3b0,
         type: 3}
@@ -718,8 +740,7 @@ PrefabInstance:
         type: 3}
       propertyPath: serializationData.Prefab
       value: 
-      objectReference: {fileID: 2101307183541214742, guid: b8add7250685c2d4fa05f6488b60c3b0,
-        type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 2101307183541214742, guid: b8add7250685c2d4fa05f6488b60c3b0,
         type: 3}
       propertyPath: serializationData.PrefabModifications.Array.data[0]
@@ -744,6 +765,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Lamp (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2101307183541214743, guid: b8add7250685c2d4fa05f6488b60c3b0,
+        type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 4952344667850261583, guid: b8add7250685c2d4fa05f6488b60c3b0,
+        type: 3}
+      propertyPath: m_Layer
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 7738431843579994945, guid: b8add7250685c2d4fa05f6488b60c3b0,
         type: 3}
@@ -823,7 +854,7 @@ PrefabInstance:
     - target: {fileID: 2101307183541214742, guid: b8add7250685c2d4fa05f6488b60c3b0,
         type: 3}
       propertyPath: serializationData.PrefabModifications.Array.size
-      value: 4
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2101307183541214742, guid: b8add7250685c2d4fa05f6488b60c3b0,
         type: 3}
@@ -834,8 +865,7 @@ PrefabInstance:
         type: 3}
       propertyPath: serializationData.Prefab
       value: 
-      objectReference: {fileID: 2101307183541214742, guid: b8add7250685c2d4fa05f6488b60c3b0,
-        type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 2101307183541214742, guid: b8add7250685c2d4fa05f6488b60c3b0,
         type: 3}
       propertyPath: serializationData.PrefabModifications.Array.data[0]
@@ -861,6 +891,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lamp
       objectReference: {fileID: 0}
+    - target: {fileID: 2101307183541214743, guid: b8add7250685c2d4fa05f6488b60c3b0,
+        type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 4952344667850261583, guid: b8add7250685c2d4fa05f6488b60c3b0,
+        type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
     - target: {fileID: 7738431843579994945, guid: b8add7250685c2d4fa05f6488b60c3b0,
         type: 3}
       propertyPath: color.a
@@ -881,6 +921,16 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 5226784082527332321}
     m_Modifications:
+    - target: {fileID: 4677423898623671318, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784776, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
     - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -940,6 +990,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Healthbar
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784782, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_Layer
+      value: 18
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7a17c69f5366f1641b5da4d59c1b50f5, type: 3}
@@ -1014,7 +1069,7 @@ PrefabInstance:
     - target: {fileID: 2101307183541214742, guid: b8add7250685c2d4fa05f6488b60c3b0,
         type: 3}
       propertyPath: serializationData.PrefabModifications.Array.size
-      value: 4
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2101307183541214742, guid: b8add7250685c2d4fa05f6488b60c3b0,
         type: 3}
@@ -1025,8 +1080,7 @@ PrefabInstance:
         type: 3}
       propertyPath: serializationData.Prefab
       value: 
-      objectReference: {fileID: 2101307183541214742, guid: b8add7250685c2d4fa05f6488b60c3b0,
-        type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 2101307183541214742, guid: b8add7250685c2d4fa05f6488b60c3b0,
         type: 3}
       propertyPath: serializationData.PrefabModifications.Array.data[0]
@@ -1051,6 +1105,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Lamp (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2101307183541214743, guid: b8add7250685c2d4fa05f6488b60c3b0,
+        type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 4952344667850261583, guid: b8add7250685c2d4fa05f6488b60c3b0,
+        type: 3}
+      propertyPath: m_Layer
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 7738431843579994945, guid: b8add7250685c2d4fa05f6488b60c3b0,
         type: 3}
@@ -1130,7 +1194,7 @@ PrefabInstance:
     - target: {fileID: 2101307183541214742, guid: b8add7250685c2d4fa05f6488b60c3b0,
         type: 3}
       propertyPath: serializationData.PrefabModifications.Array.size
-      value: 4
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2101307183541214742, guid: b8add7250685c2d4fa05f6488b60c3b0,
         type: 3}
@@ -1141,8 +1205,7 @@ PrefabInstance:
         type: 3}
       propertyPath: serializationData.Prefab
       value: 
-      objectReference: {fileID: 2101307183541214742, guid: b8add7250685c2d4fa05f6488b60c3b0,
-        type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 2101307183541214742, guid: b8add7250685c2d4fa05f6488b60c3b0,
         type: 3}
       propertyPath: serializationData.PrefabModifications.Array.data[0]
@@ -1167,6 +1230,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Lamp (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2101307183541214743, guid: b8add7250685c2d4fa05f6488b60c3b0,
+        type: 3}
+      propertyPath: m_Layer
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 4952344667850261583, guid: b8add7250685c2d4fa05f6488b60c3b0,
+        type: 3}
+      propertyPath: m_Layer
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 7738431843579994945, guid: b8add7250685c2d4fa05f6488b60c3b0,
         type: 3}

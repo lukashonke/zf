@@ -32,8 +32,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
 
         public HashSet<Entity> spotted = new HashSet<Entity>();
 
-        public int unlockBuildAreaWidth = 8;
-        public int unlockBuildAreaWidthDiagonally = 6;
+        public bool buildAreaIsBaseCenter = false;
 
         private bool anySpotted = false;
 
@@ -43,7 +42,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
 
             StartCoroutine(RefreshVisibleTiles());
 
-            GetComponent<Light2D>().enabled = false;
+            if (GetComponent<Light2D>() != null)
+            {
+                GetComponent<Light2D>().enabled = false;
+            }
 
             if (Constants.cctvSpotUsingRaycast)
             {
@@ -182,7 +184,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
             var bottomLeft = posInt - new Vector3Int(visibilityRangeTiles, visibilityRangeTiles, 0);
             var topRight = posInt + new Vector3Int(visibilityRangeTiles, visibilityRangeTiles, 0);
 
-            return TilemapUtils.GetTilePositionsInRect(bottomLeft, topRight, false);
+            return TilemapUtils.GetTilePositionsFromCenter(posInt, buildAreaIsBaseCenter ? Constants.mapTilesCenter : Constants.cctvTiles);
         }
 
         private const int updatesPerFrame = 10;
@@ -318,11 +320,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
 
             if (anySpotted)
             {
-                GetComponent<Light2D>().enabled = true;
+                if (GetComponent<Light2D>() != null)
+                {
+                    GetComponent<Light2D>().enabled = true;
+                }
             }
             else
             {
-                GetComponent<Light2D>().enabled = false;
+                if (GetComponent<Light2D>() != null)
+                {
+                    GetComponent<Light2D>().enabled = false;
+                }
             }
 
             foreach (GridNode node in circleNodes)

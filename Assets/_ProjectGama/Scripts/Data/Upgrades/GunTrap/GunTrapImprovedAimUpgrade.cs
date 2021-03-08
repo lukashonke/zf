@@ -14,7 +14,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap
 
         public GunTrapImprovedAimUpgrade()
         {
-            //SetConditionUpgrades(new Type[] { typeof(GunTrapManualAimingUpgrade )});
+            SetDisjunctiveUpgrades(new Type[] { typeof(GunTrapReloadSpeed1Upgrade )});
         }
 
         public override string GetName()

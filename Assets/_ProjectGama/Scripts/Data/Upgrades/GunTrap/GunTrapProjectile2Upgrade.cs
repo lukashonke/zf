@@ -9,35 +9,35 @@ using Assets._ProjectGama.Scripts.Util;
 
 namespace Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap
 {
-    public sealed class GunTrapDualShotUpgrade : Upgrade
+    public sealed class GunTrapProjectile2Upgrade : Upgrade
     {
-        public GunTrapDualShotUpgrade()
+        public GunTrapProjectile2Upgrade()
         {
-            SetDisjunctiveUpgrades(new Type[] { typeof(GunTrapManualAimingUpgrade) });
+            SetConditionUpgrades(new Type[] { typeof(GunTrapProjectile1Upgrade) });
         }
 
         public override string GetName()
         {
-            return "2 Bullets";
+            return "4 Bullets";
         }
 
         public override string GetShortDescription()
         {
-            return "trap fires two bullets at once";
+            return "trap fires 4 bullets at once";
         }
 
         public override string GetLongDescription()
         {
-            return "Improves firepower of this trap by making it fire two bullets at once.";
+            return "Improves firepower of this trap by making it fire 4 bullets at once.";
         }
 
         public override void Apply(Character ch)
         {
-            var trap = (ShootingTrap) ch;
+            var trap = (ShootingTrap)ch;
 
-            trap.projectilesShot = 2;
-            trap.maxAmmo = 2;
-            trap.ammo = 2;
+            trap.projectilesShot = 4;
+            trap.maxAmmo = 4;
+            trap.ammo = 4;
         }
 
         public override UpgradeBranch GetUpgradeBranch()
@@ -47,7 +47,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap
 
         public override int GetUpgradeIndex()
         {
-            return 0;
+            return 1;
         }
 
         public override ItemCost[] GetResourceCost()
@@ -65,7 +65,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap
                 var borderFrom2 = character.GetPosition() + perpendicular * (character.physicalSize / 2f);
                 var headingBorder = trap.GetForwardVector();
 
-                var projectilesShot = 2;
+                var projectilesShot = 4;
                 var from = character.GetPosition();
 
                 var angle = -((trap.fireSpreadDegrees * projectilesShot) / 2f - (trap.fireSpreadDegrees / 2f));
@@ -74,24 +74,25 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap
                 {
                     var heading = trap.GetForwardVector(angle);
 
-                    ShapesDrawer.Draw(() => Shapes.Draw.Line(from, from + heading*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(GunTrapDualShotUpgrade) + "line" + i);
+                    ShapesDrawer.Draw(() => Shapes.Draw.Line(from, from + heading*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(GunTrapProjectile2Upgrade) + "line" + i);
 
                     angle += trap.fireSpreadDegrees;
                 }
 
-                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(borderFrom1, borderFrom1 + headingBorder*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(GunTrapDualShotUpgrade) + "border1");
-                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(borderFrom2, borderFrom2 + headingBorder*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(GunTrapDualShotUpgrade) + "border2");
+                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(borderFrom1, borderFrom1 + headingBorder*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(GunTrapProjectile2Upgrade) + "border1");
+                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(borderFrom2, borderFrom2 + headingBorder*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(GunTrapProjectile2Upgrade) + "border2");
             }
         }
 
         public override void OnHoverEnd(Character character)
         {
             base.OnHoverEnd(character);
-            var projectilesShot = 2;
+            var projectilesShot = 4;
             for (int i = 0; i < projectilesShot; i++)
-                ShapesDrawer.Remove(nameof(GunTrapDualShotUpgrade) + "line" + i);
-            ShapesDrawer.Remove(nameof(GunTrapDualShotUpgrade) + "border1");
-            ShapesDrawer.Remove(nameof(GunTrapDualShotUpgrade) + "border2");
+                ShapesDrawer.Remove(nameof(GunTrapProjectile2Upgrade) + "line" + i);
+
+            ShapesDrawer.Remove(nameof(GunTrapProjectile2Upgrade) + "border1");
+            ShapesDrawer.Remove(nameof(GunTrapProjectile2Upgrade) + "border2");
         }
     }
 }

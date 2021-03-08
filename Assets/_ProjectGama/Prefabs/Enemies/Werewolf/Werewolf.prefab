@@ -437,6 +437,7 @@ MonoBehaviour:
   receiveDamageEffect: {fileID: 5005996726316167900}
   onDieEffect: {fileID: 7317003695852775577}
   receiveCriticalDamageEffect: {fileID: 7515063037958490647}
+  seeker: {fileID: 0}
   renderer: {fileID: 0}
   shadowRenderer: {fileID: 0}
   bloodPrefabs: []
@@ -536,7 +537,7 @@ MonoBehaviour:
   predictTargetMovement: 1
   isZombieLeader: 0
   zombieLeadRange: 5
-  zombieClass: 1
+  zombieClass: 4
   zombieSubClass: 9
   damagedByUnknownTarget: 0
   lastDamagedbyUnknownTargetTime: 0
