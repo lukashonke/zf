@@ -6,6 +6,7 @@ using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.Text;
 using Assets._ProjectGama.Scripts.Data.AmmoEffects;
+using Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 {
@@ -29,6 +30,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
             new GunTrapImprovedAimUpgrade(),
+            
+            new GunTrapReloadSpeed1Upgrade(),
+            new GunTrapReloadSpeed2Upgrade(),
         };
 
         public override List<Upgrade> GetAvailableUpgrades()

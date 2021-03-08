@@ -418,8 +418,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
             new CorpsePullTrapCapacity1Upgrade(),
-            //new CorpsePullTrapCapacity2Upgrade(),
-            new CorpsePullTrapEmptingUpgrade()
+            new CorpsePullTrapCapacity2Upgrade(),
+            //new CorpsePullTrapEmptingUpgrade(),
+            
+            new CorpsePullTrapSpeed1Upgrade(),
+            new CorpsePullTrapSpeed2Upgrade(),
         };
 
         public override List<Upgrade> GetAvailableUpgrades()

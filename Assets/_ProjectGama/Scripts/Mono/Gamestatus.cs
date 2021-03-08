@@ -102,13 +102,34 @@ namespace Assets._ProjectGama.Scripts.Mono
                     });
                 }
             }
-
+            
+            zombieCorpseMetadata[(ZombieClass.ZombieCrippled, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 10;
+            zombieCorpseMetadata[(ZombieClass.ZombieCrippled, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 10;
+            zombieCorpseMetadata[(ZombieClass.ZombieCrippled, ZombieCorpseDamage.MajorDamage)].corpseSellPrice = 10;
+            zombieCorpseMetadata[(ZombieClass.ZombieCrippled, ZombieCorpseDamage.Undamaged)].extractEssenceAmount = 1;
+            zombieCorpseMetadata[(ZombieClass.ZombieCrippled, ZombieCorpseDamage.MinorDamage)].extractEssenceAmount = 1;
+            zombieCorpseMetadata[(ZombieClass.ZombieCrippled, ZombieCorpseDamage.MajorDamage)].extractEssenceAmount = 1;
+            
+            zombieCorpseMetadata[(ZombieClass.ZombieWeak, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 10;
+            zombieCorpseMetadata[(ZombieClass.ZombieWeak, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 10;
+            zombieCorpseMetadata[(ZombieClass.ZombieWeak, ZombieCorpseDamage.MajorDamage)].corpseSellPrice = 10;
+            zombieCorpseMetadata[(ZombieClass.ZombieWeak, ZombieCorpseDamage.Undamaged)].extractEssenceAmount = 1;
+            zombieCorpseMetadata[(ZombieClass.ZombieWeak, ZombieCorpseDamage.MinorDamage)].extractEssenceAmount = 1;
+            zombieCorpseMetadata[(ZombieClass.ZombieWeak, ZombieCorpseDamage.MajorDamage)].extractEssenceAmount = 1;
+            
             zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 10;
             zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 10;
             zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.MajorDamage)].corpseSellPrice = 10;
             zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.Undamaged)].extractEssenceAmount = 1;
             zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.MinorDamage)].extractEssenceAmount = 1;
             zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.MajorDamage)].extractEssenceAmount = 1;
+
+            zombieCorpseMetadata[(ZombieClass.ZombieEnhanced, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 10;
+            zombieCorpseMetadata[(ZombieClass.ZombieEnhanced, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 10;
+            zombieCorpseMetadata[(ZombieClass.ZombieEnhanced, ZombieCorpseDamage.MajorDamage)].corpseSellPrice = 10;
+            zombieCorpseMetadata[(ZombieClass.ZombieEnhanced, ZombieCorpseDamage.Undamaged)].extractEssenceAmount = 1;
+            zombieCorpseMetadata[(ZombieClass.ZombieEnhanced, ZombieCorpseDamage.MinorDamage)].extractEssenceAmount = 1;
+            zombieCorpseMetadata[(ZombieClass.ZombieEnhanced, ZombieCorpseDamage.MajorDamage)].extractEssenceAmount = 1;
 
             zombieCorpseMetadata[(ZombieClass.Werewolf, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 1000;
             zombieCorpseMetadata[(ZombieClass.Werewolf, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 1000;

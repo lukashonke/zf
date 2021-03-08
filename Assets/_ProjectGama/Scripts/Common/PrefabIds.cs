@@ -135,6 +135,10 @@
         WoodenFloor = 93,
         BaseCenter = 94,
         BaseCenterCctv = 95,
+        
+        ZombieCrippled = 96,
+        ZombieSkinnyCrippled = 97,
+        ZombieFatCrippled = 98,
 
     } // pro lepsi mergovani, na konci radku vzdy carku
 }

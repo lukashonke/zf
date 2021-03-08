@@ -24,7 +24,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         public void OnStart()
         {
             prefabs = new Dictionary<ContinousAttacksEnemyClass, List<GameObject>>();
-
+            
             prefabs.Add(ContinousAttacksEnemyClass.WeakZombie, new List<GameObject>()
             {
                 Gamesystem.Instance.references.zombieWeakPrefab, 

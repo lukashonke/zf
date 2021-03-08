@@ -7,6 +7,7 @@ using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
 using Assets._ProjectGama.Scripts.Data.AmmoEffects;
+using Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap;
 using Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap;
 using Assets._ProjectGama.Scripts.Data.Upgrades.ShipCannonTrap;
 using Assets._ProjectGama.Scripts.Extensions;
@@ -82,7 +83,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
-            new ShipCannonPowerUpgrade()
+            new ShipCannonPowerUpgrade(),
+            new ShipCannonProjectileUpgrade(),
+            new ShipCannonTrapReloadSpeed1Upgrade(),
+            new ShipCannonTrapReloadSpeed2Upgrade(),
         };
 
         public override List<Upgrade> GetAvailableUpgrades()

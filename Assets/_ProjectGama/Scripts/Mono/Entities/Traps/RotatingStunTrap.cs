@@ -7,6 +7,7 @@ using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
 using Assets._ProjectGama.Scripts.Data.AmmoEffects;
+using Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap;
 using Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
@@ -46,7 +47,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
-            new StunTrapImprovedAimUpgrade()
+            new StunTrapImprovedAimUpgrade(),
+            
+            new StunTrapReloadSpeed1Upgrade(),
+            new StunTrapReloadSpeed2Upgrade(),
         };
 
         public override List<Upgrade> GetAvailableUpgrades()

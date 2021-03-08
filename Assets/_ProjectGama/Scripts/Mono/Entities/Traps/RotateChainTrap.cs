@@ -44,7 +44,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         private float minReloadTime;
 
         public int chainsCount = 1;
-
+        
         private Vector3 retracterdPosittion;
         private float status = 0f;
         private bool isRecracting = false;
@@ -66,6 +66,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             chainTemplate.SetActive(false);
 
             SetChains(chainsCount);
+            
+            if (reloadIndicator != null)
+            {
+                reloadIndicator.UpdateState(ReloadIndicator.ReloadState.Reloaded);
+            }
         }
 
         public void SetChains(int count)

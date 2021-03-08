@@ -190,6 +190,12 @@ MonoBehaviour:
     type: 3}
   soldierSpineTestPrefab: {fileID: 7742578782498104342, guid: b1962fd2cd1ac8b4c89422c47b3b8f0c,
     type: 3}
+  zombieCrippledPrefab: {fileID: 7315946960774672195, guid: 0a52960a07f5e1d439da78c8d507ad92,
+    type: 3}
+  zombieCrippledFatPrefab: {fileID: 7315946960774672195, guid: 0015345e4ecaa274ba1fe6580fdb9111,
+    type: 3}
+  zombieCrippledSkinnyPrefab: {fileID: 7315946960774672195, guid: 9e8c00ea186a234428a12245e406f7b3,
+    type: 3}
   zombieWeakPrefab: {fileID: 7315946960774672195, guid: 0fa25ab208a255348a9b67bc4e69603f,
     type: 3}
   zombieWeakFatPrefab: {fileID: 7315946960774672195, guid: 4e78e3d9e9f85e440a11717cd4384c66,

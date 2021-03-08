@@ -503,8 +503,8 @@ MonoBehaviour:
   team: 1
   activityPoints: 0
   physicalSize: 1
-  hp: 90
-  maxHp: 90
+  hp: 120
+  maxHp: 120
   armor: 0
   maxArmor: 0
   isAlive: 0
@@ -520,6 +520,7 @@ MonoBehaviour:
   receiveDamageEffect: {fileID: 5005996726316167900}
   onDieEffect: {fileID: 7317003695852775577}
   receiveCriticalDamageEffect: {fileID: 7515063037958490647}
+  seeker: {fileID: 0}
   renderer: {fileID: 0}
   shadowRenderer: {fileID: 0}
   bloodPrefabs: []
@@ -619,7 +620,7 @@ MonoBehaviour:
   predictTargetMovement: 1
   isZombieLeader: 0
   zombieLeadRange: 5
-  zombieClass: 0
+  zombieClass: 1
   zombieSubClass: 0
   damagedByUnknownTarget: 0
   lastDamagedbyUnknownTargetTime: 0
@@ -701,7 +702,7 @@ MonoBehaviour:
   curHealth: 100
   maxArmor: 0
   curArmor: 0
-  displayThresholdPercent: 0.5
+  displayThresholdPercent: 0.9
   forceDraw: 0
 --- !u!114 &-4260504730755098326
 MonoBehaviour:

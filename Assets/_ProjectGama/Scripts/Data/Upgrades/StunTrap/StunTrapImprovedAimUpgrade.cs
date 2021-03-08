@@ -1,4 +1,5 @@
 ﻿using System;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Building;
@@ -14,7 +15,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
 
         public StunTrapImprovedAimUpgrade()
         {
-            //SetConditionUpgrades(new Type[] { typeof(StunTrapManualAimUpgrade )});
+            SetDisjunctiveUpgrades(new Type[] { typeof(StunTrapReloadSpeed1Upgrade )});
         }
 
         public override string GetName()
@@ -54,7 +55,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
 
         public override ItemCost[] GetResourceCost()
         {
-            return new ItemCost[0];
+            return new ItemCost[] { new ItemCost(GameResource.Wood, 100), new ItemCost(GameResource.DemonEssence, 100) };
         }
 
         public override void OnHoverUpdate(Character character)

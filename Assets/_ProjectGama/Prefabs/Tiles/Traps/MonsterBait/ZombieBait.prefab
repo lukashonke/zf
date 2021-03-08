@@ -362,6 +362,7 @@ MonoBehaviour:
   receiveDamageEffect: {fileID: 0}
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 0}
+  seeker: {fileID: 0}
   renderer: {fileID: 0}
   shadowRenderer: {fileID: 0}
   bloodPrefabs: []
@@ -385,6 +386,8 @@ MonoBehaviour:
   lastHeardSoundIntensity: 0
   canSeeThroughDoor: 0
   hearSoundMinIntensity: 50
+  minHearSoundChance: 5
+  hearSoundChanceIncreasePerIntensityPoint: 1
   followingNoise: 0
   wandering: 0
   isRandomRageMoving: 0
@@ -431,8 +434,8 @@ MonoBehaviour:
   collisionDamageInterval: 1
   enableAnimator: 1
   meleeAttackSchedulesEnd: 0
-  attractedMonsters: 040000003d0000003e0000003c00000041000000
-  zombieClass: 0
+  attractedMonsters: 040000003d0000003e0000004e0000004f000000410000006000000062000000610000003c0000005000000051000000
+  zombieClass: 2
   baitSendInterval: 5
   baitSendIntervalLongRange: 10
   wanderToTrapDistancePerSecond: 0.064

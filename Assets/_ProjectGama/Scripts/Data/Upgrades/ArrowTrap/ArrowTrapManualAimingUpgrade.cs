@@ -15,7 +15,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
 
         public ArrowTrapManualAimingUpgrade()
         {
-            SetDisjunctiveUpgrades(new Type[] { typeof(ArrowTrapDoubleShotUpgrade) });
+            SetDisjunctiveUpgrades(new Type[] { typeof(ArrowTrapProjectiles1Upgrade) });
         }
 
         public override string GetName()

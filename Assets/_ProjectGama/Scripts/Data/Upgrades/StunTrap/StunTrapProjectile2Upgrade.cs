@@ -1,4 +1,5 @@
 ﻿using System;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Building;
@@ -8,21 +9,21 @@ using Assets._ProjectGama.Scripts.Util;
 
 namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
 {
-    public sealed class StunTrap6ShotUpgrade : Upgrade
+    public sealed class StunTrapProjectile2Upgrade : Upgrade
     {
-        public StunTrap6ShotUpgrade()
+        public StunTrapProjectile2Upgrade()
         {
-            //SetConditionUpgrades(new Type[] { typeof(StunTrap3ShotUpgrade) });
+            SetConditionUpgrades(new Type[] { typeof(StunTrapProjectile1Upgrade) });
         }
 
         public override string GetName()
         {
-            return "6 Bullets";
+            return "7 Bullets";
         }
 
         public override string GetShortDescription()
         {
-            return "fires 6 projectiles instead of 3";
+            return "fires 7 projectiles";
         }
 
         public override string GetLongDescription()
@@ -34,9 +35,9 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
         {
             var trap = (ShootingTrap) ch;
 
-            trap.projectilesShot = 6;
-            trap.maxAmmo = 6;
-            trap.ammo = 6;
+            trap.projectilesShot = 7;
+            trap.maxAmmo = 7;
+            trap.ammo = 7;
         }
 
         public override UpgradeBranch GetUpgradeBranch()
@@ -51,7 +52,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
 
         public override ItemCost[] GetResourceCost()
         {
-            return new ItemCost[0];
+            return new ItemCost[] { new ItemCost(GameResource.Wood, 100), new ItemCost(GameResource.DemonEssence, 400) };
         }
 
         public override void OnHoverUpdate(Character character)
@@ -59,7 +60,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
             if (character is Mono.Entities.Traps.StunTrap trap)
             {
                 var perpendicular = Utils.GetPerpendicularVector(trap.GetForwardVector()).normalized;
-                var projectilesShot = 6;
+                var projectilesShot = 7;
                 var from = character.GetPosition();
 
                 var angle = -((trap.fireSpreadDegrees * projectilesShot) / 2f - (trap.fireSpreadDegrees / 2f));
@@ -68,7 +69,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
                 {
                     var heading = trap.GetForwardVector(angle);
 
-                    ShapesDrawer.Draw(() => Shapes.Draw.Line(from, from + heading*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(StunTrap3ShotUpgrade) + "line" + i);
+                    ShapesDrawer.Draw(() => Shapes.Draw.Line(from, from + heading*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(StunTrapProjectile1Upgrade) + "line" + i);
 
                     angle += trap.fireSpreadDegrees;
                 }
@@ -77,8 +78,8 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
                 var borderFrom2 = character.GetPosition() + perpendicular * (character.physicalSize / 2f);
                 var headingBorder = trap.GetForwardVector();
 
-                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(borderFrom1, borderFrom1 + headingBorder*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(StunTrap3ShotUpgrade) + "border1");
-                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(borderFrom2, borderFrom2 + headingBorder*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(StunTrap3ShotUpgrade) + "border2");
+                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(borderFrom1, borderFrom1 + headingBorder*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(StunTrapProjectile1Upgrade) + "border1");
+                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(borderFrom2, borderFrom2 + headingBorder*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(StunTrapProjectile1Upgrade) + "border2");
             }
         }
 
@@ -86,12 +87,12 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
         {
             base.OnHoverEnd(character);
 
-            var projectilesShot = 6;
+            var projectilesShot = 7;
             for (int i = 0; i < projectilesShot; i++)
-                ShapesDrawer.Remove(nameof(StunTrap3ShotUpgrade) + "line" + i);
+                ShapesDrawer.Remove(nameof(StunTrapProjectile1Upgrade) + "line" + i);
 
-            ShapesDrawer.Remove(nameof(StunTrap3ShotUpgrade) + "border1");
-            ShapesDrawer.Remove(nameof(StunTrap3ShotUpgrade) + "border2");
+            ShapesDrawer.Remove(nameof(StunTrapProjectile1Upgrade) + "border1");
+            ShapesDrawer.Remove(nameof(StunTrapProjectile1Upgrade) + "border2");
         }
     }
 }

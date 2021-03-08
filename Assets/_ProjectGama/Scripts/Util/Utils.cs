@@ -1298,7 +1298,10 @@ namespace Assets._ProjectGama.Scripts.Util
 
             switch (zombie.zombieClass)
             {
+                case ZombieClass.ZombieCrippled:
+                case ZombieClass.ZombieWeak:
                 case ZombieClass.Zombie:
+                case ZombieClass.ZombieEnhanced:
                     if (worker.corpseCarryPolicy == CarryCorpsePolicy.SkipZombies)
                     {
                         return false;
@@ -1365,8 +1368,14 @@ namespace Assets._ProjectGama.Scripts.Util
         {
             switch (zombieClass)
             {
-                case ZombieClass.Zombie:
+                case ZombieClass.ZombieCrippled:
                     return 1;
+                case ZombieClass.ZombieWeak:
+                    return 2;
+                case ZombieClass.Zombie:
+                    return 3;
+                case ZombieClass.ZombieEnhanced:
+                    return 4;
                 case ZombieClass.Werewolf:
                     return 100;
                 case ZombieClass.Skeleton:

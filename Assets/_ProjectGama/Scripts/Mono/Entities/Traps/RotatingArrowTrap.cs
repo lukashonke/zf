@@ -44,6 +44,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
             new ArrowTrapImprovedAimUpgrade(),
+            
+            new ArrowTrapReloadSpeed1Upgrade(),
+            new ArrowTrapReloadSpeed2Upgrade(),
         };
 
         public override List<Upgrade> GetAvailableUpgrades()

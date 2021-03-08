@@ -15,7 +15,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
 
         public ArrowTrapImprovedAimUpgrade()
         {
-            //SetConditionUpgrades(new Type[] { typeof(ArrowTrapManualAimingUpgrade )});
+            SetDisjunctiveUpgrades(new Type[] { typeof(ArrowTrapReloadSpeed1Upgrade )});
         }
 
         public override string GetName()
@@ -50,12 +50,12 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
 
         public override int GetUpgradeIndex()
         {
-            return 1;
+            return 0;
         }
 
         public override ItemCost[] GetResourceCost()
         {
-            return new ItemCost[] { new ItemCost(GameResource.DemonEssence, 200) };
+            return new ItemCost[] { new ItemCost(GameResource.Wood, 100), new ItemCost(GameResource.DemonEssence, 100) };
         }
 
         public override void OnHoverUpdate(Character character)
