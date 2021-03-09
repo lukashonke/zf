@@ -170,7 +170,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.corpseResource,
                 references.zombieRepulsor, references.werewolfRepulsor, references.skeletonRepulsor,
                 references.corpsePullTrap,
-                references.baseCenter
+                references.baseCenter,
+                references.zombieHouse,
+                references.zombieHouseStrong,  
             };
 
             ammoTypes.Add(GameResource.InfiniteAmmo, new InfiniteAmmo());

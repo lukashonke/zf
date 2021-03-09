@@ -405,6 +405,15 @@ namespace Assets._ProjectGama.Scripts.Util
             return pos;
         }
 
+        public static Vector3 GenerateRandomPositionWithinBounds(Bounds bounds)
+        {
+            return new Vector3(
+                Random.Range(bounds.min.x, bounds.max.x),
+                Random.Range(bounds.min.y, bounds.max.y),
+                Random.Range(bounds.min.z, bounds.max.z)
+            );
+        }
+
         public static Vector3 GetPerpendicularVector(Vector3 vector)
         {
             return new Vector3(vector.y, -vector.x);

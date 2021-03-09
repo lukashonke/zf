@@ -179,7 +179,12 @@ namespace Assets._ProjectGama.Scripts.Mono
             var zombieStorageGo = Gamesystem.Instance.MapEditor.zombieStoragePanelContent;
             foreach (var kp in storedZombies.Select(s => s.Key.Item1).Distinct().ToArray())
             {
-                zombieStorageObjects.Add(kp, zombieStorageGo.GetChildrenWithName($"Zombie_{kp.ToString()}")[0].gameObject);
+                var uiObject = zombieStorageGo.GetChildrenWithName($"Zombie_{kp.ToString()}");
+
+                if (uiObject.Length > 0)
+                {
+                    zombieStorageObjects.Add(kp, zombieStorageGo.GetChildrenWithName($"Zombie_{kp.ToString()}")[0].gameObject);
+                }
             }
 
             foreach (var kp in zombieStorageObjects)

@@ -39,7 +39,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [HideInInspector][FoldoutGroup("References")] public Rigidbody2D rb;
         [HideInInspector][FoldoutGroup("References")] public Collider2D triggerCollider; // if entity has a trigger collider, its here. Otherwise any other collider is here
         [HideInInspector][FoldoutGroup("References")] public Collider2D physicsCollider; // if entity has a non-Trigger collider, its here. Otherwise any collider is here.
-        [HideInInspector][FoldoutGroup("References")] public FogOfWarEvents fowEvents; // fog of war event subscriber
+        [HideInInspector][FoldoutGroup("References")] public FogOfWarEvents fowEvents; // fog of war event subscriberCh
 
         [HideInInspector][FoldoutGroup("References")] public Healthbar healthbar; // TODO healthbar should be replaced by more generic statusbar
         [HideInInspector][FoldoutGroup("References")] public Statusbar statusbar;

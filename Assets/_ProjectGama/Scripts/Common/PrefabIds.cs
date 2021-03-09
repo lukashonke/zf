@@ -139,6 +139,9 @@
         ZombieCrippled = 96,
         ZombieSkinnyCrippled = 97,
         ZombieFatCrippled = 98,
+        
+        ZombieHouse = 99,
+        StrongZombieHouse = 100,
 
     } // pro lepsi mergovani, na konci radku vzdy carku
 }

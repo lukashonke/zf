@@ -1,5 +1,6 @@
 ﻿using System;
 using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -32,22 +33,32 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [Tooltip("Whether this spawned entity will have some special settings")]
         public SpecialType specialType = SpecialType.Normal;
 
-        public void SpawnEntity(Vector3 targetPosition, AttackWaveGroup group, int waweRepeatCount)
+        public void SpawnEntity(Vector3 targetPosition, AttackWaveGroup group, int waweRepeatCount, Action<Zombie> onSpawnAction=null)
         {
             var count = Random.Range(minCount, maxCount) + waweRepeatCount * increaseWithRepetition;
 
-            Debug.Log($"Spawning {count} of {prefab.name} - repeated {waweRepeatCount}");
+            //Debug.Log($"Spawning {count} of {prefab.name} - repeated {waweRepeatCount}");
             for (int i = 0; i < count; i++)
             {
                 var pos = Utils.GenerateRandomPositionAround(targetPosition, 1f, 0.1f);
                 var go = Gamesystem.CreateObject(prefab, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
 
+                Zombie zombie = go.GetZombie();
+
                 if (specialType == SpecialType.Leader)
                 {
-                    go.GetZombie().isZombieLeader = true;
+                    zombie.isZombieLeader = true;
                 }
 
-                go.GetZombie().SetScriptedGroup(group);
+                if (group != null)
+                {
+                    zombie.SetScriptedGroup(group);
+                }
+
+                if (onSpawnAction != null)
+                {
+                    onSpawnAction(zombie);
+                }
             }
         }
     }

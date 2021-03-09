@@ -22,7 +22,12 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             yield return new WaitForSeconds(delay);
 
-            this.gameObject.GetComponent<Entity>().ReceiveDamage(1000000000, null, false, transform.position, AttackType.Magic);
+            var entity = this.gameObject.GetComponent<Entity>();
+
+            if (entity != null)
+            {
+                entity.ReceiveDamage(1000000000, null, false, transform.position, AttackType.Magic);
+            }
         }
     }
 }
