@@ -1298,6 +1298,32 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         canBuildNearZombies = true
                     },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Leshy,
+                        label = "Leshy",
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.leshyPrefab,
+                        },
+                        canBuildNearZombies = true
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Vodyanoy,
+                        label = "Vodyanoy",
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.vodyanoyPrefab,
+                        },
+                        canBuildNearZombies = true
+                    },
                     new BuildMenuItem // TODO skeleton a werewolf nemaji utok
                     {
                         id = PrefabIds.Zombie,

@@ -164,6 +164,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.decoyTrap,
                 references.woodenBarricade,
                 references.soldierMagePrefab,
+                references.leshyPrefab, references.vodyanoyPrefab,
                 references.werewolfPrefab, references.skeletonPrefab, references.foodResource, references.demonEssenceResource,
                 references.stoneResource, references.defaultStoneBulletResource, references.explosiumResource, references.wheatResource,
                 references.monsterExtractor,
