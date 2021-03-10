@@ -140,7 +140,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     woodenPathway, 
                     stonePathway,
                     woodenBarricade, 
-                    //woodenFence, 
+                    woodenFence, 
                     woodenWall, 
                     stoneWall,
                     /*new BuildMenuItem
