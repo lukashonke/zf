@@ -878,6 +878,7 @@ MonoBehaviour:
   operatedBy: {fileID: 0}
   reloadStartSound: 
   reloadEndSound: BulletIn
+  automaticReloadDuration: 0
   muzzle: {fileID: 0}
   shootingEffect: {fileID: 4099534640170459282}
   shotSound: PistolShot
@@ -896,7 +897,7 @@ MonoBehaviour:
   projectileCriticalRate: 300
   chanceProjectileCollideWithDeadBodyMul: 1
   shootEmitNoiseIntensity: 125
-  projectilePierceChance: 1000
+  projectilePierceChance: 0
   projectilePierceMaxCount: 2
   projectilePierceChanceDecreaseWhenPenetrated: 0
   maxAngleToAutoFire: 3

@@ -681,7 +681,7 @@ MonoBehaviour:
   maxAngleToShoot: 8
   isHoldingFire: 0
   projectilePierceCount: 2
-  projectilePierceChance: 750
+  projectilePierceChance: 0
   pierceChanceDecreaseWhenPenetrated: 0
   currentWeapon: 4
   shootEmitNoiseIntensity: 125

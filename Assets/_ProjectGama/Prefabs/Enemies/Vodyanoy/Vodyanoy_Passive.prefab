@@ -83,7 +83,7 @@ GameObject:
   - component: {fileID: 5480140752840275794}
   - component: {fileID: -1278892875212504729}
   m_Layer: 10
-  m_Name: Vodyanoy_Passive 1
+  m_Name: Vodyanoy_Passive
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -413,7 +413,7 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: ArrowFleshHitDead
   onGunHitWhenDeadSound: BulletFleshHitDead
   onChickenHitSound: 
-  prefabId: 38
+  prefabId: 100
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

@@ -139,9 +139,12 @@
         ZombieCrippled = 96,
         ZombieSkinnyCrippled = 97,
         ZombieFatCrippled = 98,
-  		Leshy = 99,
+
+		Leshy = 99,
         Vodyanoy = 100,
 
+		ZombieHouse = 101,
+        StrongZombieHouse = 102,
 
     } // pro lepsi mergovani, na konci radku vzdy carku
 }

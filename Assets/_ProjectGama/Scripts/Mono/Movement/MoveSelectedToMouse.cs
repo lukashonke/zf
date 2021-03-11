@@ -194,14 +194,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
 
             if (setMoveTarget)
             {
+                selected = selected.OrderBy(c => c.GetEntityId()).ToList();
+                
+                var firstSelectedPos = selected[0].GetPosition();
+
+                if (Utils.Dist2(firstSelectedPos, targets[0]) >
+                    Utils.Dist2(firstSelectedPos, targets[targets.Count - 1]))
+                {
+                    selected.Reverse();
+                }
+
                 for (int i = 0; i < selected.Count; i++)
                 {
                     var entity = selected[i];
 
-                    var entityPos = entity.GetPosition();
-
-                    var closestTarget = targets.OrderBy(t => Utils.Dist2(entityPos, t)).First();
-                    targets.Remove(closestTarget);
+                    //var entityPos = entity.GetPosition();
+                    //var closestTarget = targets.OrderBy(t => Utils.Dist2(entityPos, t)).First();
+                    //targets.Remove(closestTarget);
+                    var closestTarget = targets[i];                    
 
                     entity.SetMoveTarget(() => closestTarget, true, null, null, false, false, true, () => new IdleRotationTarget()
                     {
@@ -218,6 +228,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
             bool canPlayMoveSound = true;
 
             Player playSoundFrom = null;
+            
+            selected = selected.OrderBy(c => c.GetEntityId()).ToList();
 
             foreach (Character character in selected.ToArray())
             {
@@ -271,8 +283,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
 
                 var entityPos = entity.GetPosition();
 
-                var closestTarget = targets.OrderBy(t => Utils.Dist2(entityPos, t)).First();
-                targets.Remove(closestTarget);
+                //var closestTarget = targets.OrderBy(t => Utils.Dist2(entityPos, t)).First();
+                var closestTarget = targets[i];
+                //targets.Remove(closestTarget);
 
                 entity.SetMoveTarget(() => closestTarget, true, forceThisPathUntilComplete: true, pathType: MovementPathType.PlayerOrder);
             }
