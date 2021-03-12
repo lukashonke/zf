@@ -89,7 +89,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
         private IEnumerator Reload(Player player)
         {
             isFetchingAmmo = true;
-            Gamesystem.Instance.GamespaceCanvas.AddMessage(player.GetPosition(), "fetching ammo", 1f);
+            //Gamesystem.Instance.GamespaceCanvas.AddMessage(player.GetPosition(), "fetching ammo", 1f);
 
             yield return new WaitForSeconds(0);//player.fetchAmmoSpeed);
 

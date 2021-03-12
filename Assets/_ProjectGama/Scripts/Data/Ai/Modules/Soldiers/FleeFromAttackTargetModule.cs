@@ -227,13 +227,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
 
                     if (player.fleeTowardsSafeZone)
                     {
-                        var safeZone = Gamesystem.Instance.GameobjectHolder.rooms
-                            .FirstOrDefault(r => r is StorageRoom);
+                        var safeZone = Utils.GetPlayerSafeZone(player);
 
                         if (safeZone != null)
                         {
-                            var center = RoomUtils.GetRoomCenter(safeZone);
-                            character.SetMoveTarget(() => center);
+                            character.SetMoveTarget(() => safeZone.Value);
                             nextPathRecalc = Time.time + pathRecalcInterval;
                         }
 

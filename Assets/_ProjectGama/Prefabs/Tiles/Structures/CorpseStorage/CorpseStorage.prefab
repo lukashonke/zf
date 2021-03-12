@@ -43,6 +43,7 @@ GameObject:
   - component: {fileID: 4211566127390255730}
   - component: {fileID: 89692885495257803}
   - component: {fileID: 2130967053459687635}
+  - component: {fileID: 7891788501412409344}
   m_Layer: 18
   m_Name: Sprite
   m_TagString: Untagged
@@ -63,6 +64,7 @@ Transform:
   m_Children:
   - {fileID: 7842338077885314789}
   - {fileID: 4773733238874260157}
+  - {fileID: 5775632838258866123}
   m_Father: {fileID: 4550012975730239606}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -134,7 +136,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.004016, y: 1.004016}
+    oldSize: {x: 1, y: 1}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -201,40 +203,14 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-    - Name: resources
-      Entry: 7
-      Data: 0|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.GameResource,
-        Assembly-CSharp],[System.Int32, mscorlib]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 1|System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Common.GameResource,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
     - Name: storedZombies
       Entry: 7
-      Data: 2|System.Collections.Generic.Dictionary`2[[System.ValueTuple`2[[Assets._ProjectGama.Scripts.Mono.Scenarios.ZombieClass,
+      Data: 0|System.Collections.Generic.Dictionary`2[[System.ValueTuple`2[[Assets._ProjectGama.Scripts.Common.ZombieClass,
         Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
         Assembly-CSharp]], mscorlib],[System.Int32, mscorlib]], mscorlib
     - Name: comparer
       Entry: 7
-      Data: 3|System.Collections.Generic.GenericEqualityComparer`1[[System.ValueTuple`2[[Assets._ProjectGama.Scripts.Mono.Scenarios.ZombieClass,
+      Data: 1|System.Collections.Generic.GenericEqualityComparer`1[[System.ValueTuple`2[[Assets._ProjectGama.Scripts.Common.ZombieClass,
         Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
         Assembly-CSharp]], mscorlib]], mscorlib
     - Name: 
@@ -242,59 +218,13 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 12
-      Data: 9
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 7
-      Data: System.ValueTuple`2[[Assets._ProjectGama.Scripts.Mono.Scenarios.ZombieClass,
-        Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
-        Assembly-CSharp]], mscorlib
-    - Name: Item1
-      Entry: 3
-      Data: 0
-    - Name: Item2
-      Entry: 3
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: $v
-      Entry: 3
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 7
-      Data: System.ValueTuple`2[[Assets._ProjectGama.Scripts.Mono.Scenarios.ZombieClass,
-        Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
-        Assembly-CSharp]], mscorlib
-    - Name: Item1
-      Entry: 3
-      Data: 0
-    - Name: Item2
-      Entry: 3
       Data: 1
     - Name: 
-      Entry: 8
-      Data: 
-    - Name: $v
-      Entry: 3
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
       Entry: 7
       Data: 
     - Name: $k
       Entry: 7
-      Data: System.ValueTuple`2[[Assets._ProjectGama.Scripts.Mono.Scenarios.ZombieClass,
+      Data: System.ValueTuple`2[[Assets._ProjectGama.Scripts.Common.ZombieClass,
         Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
         Assembly-CSharp]], mscorlib
     - Name: Item1
@@ -302,145 +232,7 @@ MonoBehaviour:
       Data: 0
     - Name: Item2
       Entry: 3
-      Data: 2
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: $v
-      Entry: 3
       Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 7
-      Data: System.ValueTuple`2[[Assets._ProjectGama.Scripts.Mono.Scenarios.ZombieClass,
-        Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
-        Assembly-CSharp]], mscorlib
-    - Name: Item1
-      Entry: 3
-      Data: 1
-    - Name: Item2
-      Entry: 3
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: $v
-      Entry: 3
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 7
-      Data: System.ValueTuple`2[[Assets._ProjectGama.Scripts.Mono.Scenarios.ZombieClass,
-        Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
-        Assembly-CSharp]], mscorlib
-    - Name: Item1
-      Entry: 3
-      Data: 1
-    - Name: Item2
-      Entry: 3
-      Data: 1
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: $v
-      Entry: 3
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 7
-      Data: System.ValueTuple`2[[Assets._ProjectGama.Scripts.Mono.Scenarios.ZombieClass,
-        Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
-        Assembly-CSharp]], mscorlib
-    - Name: Item1
-      Entry: 3
-      Data: 1
-    - Name: Item2
-      Entry: 3
-      Data: 2
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: $v
-      Entry: 3
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 7
-      Data: System.ValueTuple`2[[Assets._ProjectGama.Scripts.Mono.Scenarios.ZombieClass,
-        Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
-        Assembly-CSharp]], mscorlib
-    - Name: Item1
-      Entry: 3
-      Data: 2
-    - Name: Item2
-      Entry: 3
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: $v
-      Entry: 3
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 7
-      Data: System.ValueTuple`2[[Assets._ProjectGama.Scripts.Mono.Scenarios.ZombieClass,
-        Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
-        Assembly-CSharp]], mscorlib
-    - Name: Item1
-      Entry: 3
-      Data: 2
-    - Name: Item2
-      Entry: 3
-      Data: 1
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: $v
-      Entry: 3
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 7
-      Data: System.ValueTuple`2[[Assets._ProjectGama.Scripts.Mono.Scenarios.ZombieClass,
-        Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage,
-        Assembly-CSharp]], mscorlib
-    - Name: Item1
-      Entry: 3
-      Data: 2
-    - Name: Item2
-      Entry: 3
-      Data: 2
     - Name: 
       Entry: 8
       Data: 
@@ -469,14 +261,18 @@ MonoBehaviour:
   onGunHitSound: 
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
+  onChickenHitSound: 
   prefabId: 50
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
   team: 0
+  activityPoints: 0
   physicalSize: 1
   hp: 100
   maxHp: 100
+  armor: 0
+  maxArmor: 0
   isAlive: 0
   attackers: []
   attackersCount: 0
@@ -485,8 +281,41 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 1
   buildDuration: 3
+  SpriteRenderer: {fileID: 0}
+  builtByPlayer: 0
   tile: {fileID: 0}
+  damageOverlay: {fileID: 0}
+  damageOverlayMask: {fileID: 0}
+  damageOverlayType: 0
+  leftOverWhenKilled: {fileID: 0}
+  startPosition: {x: 0, y: 0, z: 0}
+  tilesPositions: []
+  regenerateHpAmount: 10
+  regenerateHpIntervalSec: 1
+  canBeAttackedWhenSeen: 0
+  unmaskFow: 0
+  unmaskFowSize: {x: 0, y: 0}
+  parentStructure: {fileID: 0}
   capacity: 10000
+  zombieTakeCapacity: 100
+--- !u!114 &7891788501412409344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1961525441505700098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e7b8d4c0bc037543a8e4354a362ccad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHealth: 0
+  curHealth: 0
+  maxArmor: 0
+  curArmor: 0
+  displayThresholdPercent: 0.99
+  forceDraw: 0
 --- !u!1 &2222576652859453822
 GameObject:
   m_ObjectHideFlags: 0
@@ -583,6 +412,81 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   shadowType: 1
+--- !u!1001 &257284609058970689
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 6718948209164704150}
+    m_Modifications:
+    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.269
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.577
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784782, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_Name
+      value: Healthbar
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7a17c69f5366f1641b5da4d59c1b50f5, type: 3}
+--- !u!4 &5775632838258866123 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+    type: 3}
+  m_PrefabInstance: {fileID: 257284609058970689}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6624083885692992124
 PrefabInstance:
   m_ObjectHideFlags: 0

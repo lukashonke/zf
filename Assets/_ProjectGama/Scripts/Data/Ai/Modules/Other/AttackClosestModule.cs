@@ -129,7 +129,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                         if (character.attackTarget == null)
                         {
                             // new target
-                            Gamesystem.Instance.GamespaceCanvas.AddMessage(character.GetPosition(), "Ou shit", 1f);
+                            //Gamesystem.Instance.GamespaceCanvas.AddMessage(character.GetPosition(), "Ou shit", 1f);
                         }
 
                         character.SetAttackTarget(hated);

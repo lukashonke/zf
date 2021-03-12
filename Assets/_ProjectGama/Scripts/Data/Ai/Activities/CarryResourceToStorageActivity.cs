@@ -111,26 +111,12 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 carryingType = CarryingType.Zombie;
             }
 
-            Room room = RoomUtils.GetNearestRoom(RoomType.Storage, character.GetPosition()) as StorageRoom;
-
             if (targetStorageBox == null)
             {
                 int roomNotificationId = ("worker_nofreestorageroom").GetHashCode();
 
-                if (room == null)
-                {
-                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, roomNotificationId, "No storage room!", "One or more workers cannot work.", 10f, Gamesystem.References.genericIcon);
-                    //Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "We do not have a storage room.", 1f);
-                    return TERMINATE;
-                }
-                else
-                {
-                    Gamesystem.Instance.NotificationSystem.RemoveNotification(roomNotificationId);
-                }
-
                 int boxNotificationId;
                 string boxNotificationMessage;
-                var storageRoom = (StorageRoom)room;
                 switch (carryingType)
                 {
                     case CarryingType.Zombie:
@@ -138,7 +124,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                         boxNotificationId = ("worker_nofreezombiecorpsebox").GetHashCode();
                         boxNotificationMessage = "No free corpse capacity!";
 
-                        targetStorageBox = storageRoom.GetBoxForDrop(BoxType.Corpse);
+                        if (GameobjectHolder.Instance.structures.ContainsKey(typeof(LargeCorpseStorageBox)))
+                        {
+                            targetStorageBox = (StorageBox) GameobjectHolder.Instance.structures[typeof(LargeCorpseStorageBox)].FirstOrDefault(s => ((LargeCorpseStorageBox)s).IsFree());
+                        }
+
                         break;
                     }
                     case CarryingType.Resource:
@@ -146,7 +136,10 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                         boxNotificationId = ("worker_nofreestoragebox").GetHashCode();
                         boxNotificationMessage = "No free storage capacity!";
 
-                        targetStorageBox = storageRoom.GetBoxForDrop(BoxType.Generic);
+                        if (GameobjectHolder.Instance.structures.ContainsKey(typeof(LargeStorageBox)))
+                        {
+                            targetStorageBox = (StorageBox) GameobjectHolder.Instance.structures[typeof(LargeStorageBox)].FirstOrDefault(s => ((LargeStorageBox)s).IsFree());
+                        }
                         break;
                     }
                     default: throw new NotImplementedException();
@@ -155,7 +148,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 if (targetStorageBox == null)
                 {
                     Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, boxNotificationId, boxNotificationMessage, "One or more workers cannot work.", 10f, Gamesystem.References.genericIcon);
-                    Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "We do not have any free storage box.", 1f);
+                    //Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "We do not have any free storage box.", 1f);
                     return TERMINATE;
                 }
                 else
@@ -190,7 +183,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
                 foreach (Entity entity in toDrop)
                 {
-                    worker.Drop(entity, targetStorageBox.GetPosition(), room, true);
+                    worker.Drop(entity, targetStorageBox.GetPosition(), true);
                 }
 
                 worker.PlayDropSound();

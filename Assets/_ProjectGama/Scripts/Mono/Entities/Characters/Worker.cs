@@ -668,9 +668,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// </summary>
         /// <param name="entity">entity to be dropped</param>
         /// <param name="position">position where to drop it</param>
-        /// <param name="room">room where its being dropped at or null if there's no room</param>
         /// <param name="removePhysics">if true, remove physics of the dropped item</param>
-        public virtual void Drop(Entity entity, Vector3 position, Room room, bool removePhysics)
+        public virtual void Drop(Entity entity, Vector3 position, bool removePhysics)
         {
             if (entity != null)
             {
@@ -684,7 +683,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     entity.AddPhysics();
                 }
-                entity.OnDropped(room);
+                
+                entity.OnDropped();
             }
 
             carrying.Remove(entity);

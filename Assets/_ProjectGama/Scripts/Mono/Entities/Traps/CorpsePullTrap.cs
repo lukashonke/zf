@@ -269,17 +269,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             if (teleportCorpsesToMainStorage)
             {
-                StorageRoom room = RoomUtils.GetNearestRoom(RoomType.Storage, GetPosition()) as StorageRoom;
-                if (room != null)
+                CorpseStorageBox storage = null;
+                
+                if (GameobjectHolder.Instance.structures.ContainsKey(typeof(LargeCorpseStorageBox)))
                 {
-                    var storage = room.corpseStorages.FirstOrDefault();
-                    if (storage != null)
-                    {
-                        storage.DropAndStoreEntity(zombie.SingleItemAsEnumerable());
-                        stored = true;
-                    }
+                    storage = (CorpseStorageBox) GameobjectHolder.Instance.structures[typeof(LargeCorpseStorageBox)].FirstOrDefault();
                 }
-
+                else if (GameobjectHolder.Instance.structures.ContainsKey(typeof(CorpseStorageBox)))
+                {
+                    storage = (CorpseStorageBox) GameobjectHolder.Instance.structures[typeof(CorpseStorageBox)].FirstOrDefault();
+                } 
+                
+                if (storage != null)
+                {
+                    storage.DropAndStoreEntity(zombie.SingleItemAsEnumerable());
+                    stored = true;
+                }
+                
                 //TODO co s temi co uz jsou uvnitr?
             }
 

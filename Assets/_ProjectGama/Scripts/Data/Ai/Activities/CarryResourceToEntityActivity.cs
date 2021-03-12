@@ -110,7 +110,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
                 foreach (Entity entity in toDrop) // TODO add filter to what can be dropped
                 {
-                    worker.Drop(entity, targetEntity.GetPosition(), null, true);
+                    worker.Drop(entity, targetEntity.GetPosition(), true);
                     targetEntity.ReceiveCarryingEntity(entity);
                 }
 

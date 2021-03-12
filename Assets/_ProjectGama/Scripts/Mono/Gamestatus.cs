@@ -898,20 +898,20 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public int GetResourceStorageCapacity()
         {
-            var storageRoom = GameobjectHolder.Instance.rooms.FirstOrDefault(r => r.GetRoomType() == RoomType.Storage);
-
-            if (storageRoom != null)
+            if (GameobjectHolder.Instance.structures.ContainsKey(typeof(LargeStorageBox)))
             {
-                return storageRoom.GetStructuresInRoom().OfType<LargeStorageBox>().Sum(s => s.capacity);
+                return GameobjectHolder.Instance.structures[typeof(LargeStorageBox)].Sum(s => ((LargeStorageBox) s).capacity);
             }
-
+            
             return 0;
         }
 
         private void UpdatePopulationInfo()
         {
+            //TODO
+            
             // show notification about missing beds only if player has Barracks
-            if (GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == RoomType.HeroLounge))
+            /*if (GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == RoomType.HeroLounge))
             {
                 int notificationId = "player-population-nobeds".GetHashCode();
                 if (playerPopulation > populationLimit)
@@ -922,7 +922,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
                 }
-            }
+            }*/
         }
 
         public void OnBedsChange()

@@ -90,7 +90,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             else
             {
                 Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, boxNotificationId, "No free storage capacity!", "One or more workers cannot work.", 10f, Gamesystem.References.genericIcon);
-                Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "Cannot find any free storage box!", 1f);
+                //Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "Cannot find any free storage box!", 1f);
                 worker.orchestratorData.nextOrchestrationTime = Time.time + 1f;
             }
         }
