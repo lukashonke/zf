@@ -145,6 +145,8 @@
 
 		ZombieHouse = 101,
         StrongZombieHouse = 102,
+        
+        Farm = 103,
 
     } // pro lepsi mergovani, na konci radku vzdy carku
 }

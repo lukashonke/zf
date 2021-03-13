@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
 using Sirenix.OdinInspector;
@@ -71,9 +72,10 @@ namespace Assets._ProjectGama.Scripts.Mono
                     Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
                 }
             }
-
+            
             notificationId = "no-resourcestorage".GetHashCode();
-            if (notifyAboutStorage && !GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == RoomType.Storage && r.CanFunction()))
+
+            if (notifyAboutStorage && !GameobjectHolder.Instance.structures.ContainsKey(typeof(LargeStorageBox)))
             {
                 Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Storage.", "Storage allows you to gather and use various resources.", float.MaxValue, Gamesystem.References.genericIcon);
             }
@@ -113,9 +115,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                     if (notifyAboutWarriorQuarters)
                     {
                         notificationId = "no-warrior-portal".GetHashCode();
-                        if (!GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == RoomType.WarriorQuarters && r.CanFunction()))
+                        if(!GameobjectHolder.Instance.structures.ContainsKey(typeof(WarriorPortal)))
                         {
-                            Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Warrior Quarters.", "Warrior Quarters allows you to hire warriors.", float.MaxValue, Gamesystem.References.genericIcon);
+                            Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Warrior ¨Portal.", "Warrior Portal allows you to hire warriors.", float.MaxValue, Gamesystem.References.genericIcon);
                         }
                         else
                         {
@@ -127,9 +129,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                     if (notifyAboutWorkerQuarters)
                     {
                         notificationId = "no-worker-portal".GetHashCode();
-                        if (!GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == RoomType.WorkerQuarters && r.CanFunction()))
+                        if(!GameobjectHolder.Instance.structures.ContainsKey(typeof(WorkerPortal)))
                         {
-                            Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Worker Quarters.", "Worker Quarters allows you to hire workers.", float.MaxValue, Gamesystem.References.genericIcon);
+                            Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Worker Portal.", "Worker Portal allows you to hire workers.", float.MaxValue, Gamesystem.References.genericIcon);
                         }
                         else
                         {
@@ -153,9 +155,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                     if (notifyAboutWorkshop)
                     {
                         notificationId = "no-workshop".GetHashCode();
-                        if (!GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == RoomType.Workshop && r.CanFunction()))
+                        if(!GameobjectHolder.Instance.structures.ContainsKey(typeof(WorkshopBench)))
                         {
-                            Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Workshop.", "Workshop allows you to craft ammunition for soldiers and traps.", float.MaxValue, Gamesystem.References.genericIcon);
+                            Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Workshop Bench.", "Workshop allows you to craft ammunition for soldiers and traps.", float.MaxValue, Gamesystem.References.genericIcon);
                         }
                         else
                         {

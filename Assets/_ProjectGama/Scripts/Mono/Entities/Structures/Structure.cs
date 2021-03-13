@@ -63,11 +63,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public bool unmaskFow = false;
         public Vector2Int unmaskFowSize = Vector2Int.zero;
 
+        public CompositeStructure parentStructure;
+
         public override void Awake()
         {
             base.Awake();
 
             this.permanentInfo = this.transform.Find("PermanentInfo")?.gameObject;
+
+            parentStructure = GetComponentInParent<CompositeStructure>();
         }
 
         public override void Start()

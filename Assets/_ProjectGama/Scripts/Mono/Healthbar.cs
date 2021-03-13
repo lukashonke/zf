@@ -57,7 +57,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 healthbarSpriteRenderer = healthGo.GetComponent<SpriteRenderer>();
                 healthbarSpriteVisible = false;
 
-                healthbarSprite.transform.parent = this.gameObject.transform.parent;
+                healthbarSprite.transform.parent = null;//this.gameObject.transform.parent;
 
                 healthbarSprite.transform.rotation = Quaternion.identity;
 

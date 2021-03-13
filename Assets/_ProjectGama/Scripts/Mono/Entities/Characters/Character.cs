@@ -1770,9 +1770,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             UnregisterDeadBodyForBlockedPath();
         }
 
-        public override void OnDropped(Room room)
+        public override void OnDropped()
         {
-            base.OnDropped(room);
+            base.OnDropped();
 
             RegisterDeadBodyForBlockedPath();
         }

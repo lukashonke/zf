@@ -116,7 +116,7 @@ MonoBehaviour:
   oven: {fileID: 1302649538763812383, guid: 62cc520ebb632cc4383ee882d802021f, type: 3}
   monsterExtractor: {fileID: 1302649538763812383, guid: c7387dcf36816a9448ba9b61c80ff416,
     type: 3}
-  warriorPortal: {fileID: 1302649538763812383, guid: 079c1b7c71b467c46801fa37a225fccf,
+  warriorPortal: {fileID: 1302649538763812383, guid: ab914acd5edaada448c97c91fd2f05dc,
     type: 3}
   workerPortal: {fileID: 1302649538763812383, guid: 31e449b4e94bf3f4baad7b6f716b4c16,
     type: 3}
@@ -134,6 +134,7 @@ MonoBehaviour:
     type: 3}
   zombieHouseStrong: {fileID: 4301589151745487146, guid: f9ddde49e4d6730429741b0c5027bacf,
     type: 3}
+  farm: {fileID: 7408188350029805069, guid: 3f1f9a86a39d4c442a460248876c8b1a, type: 3}
   arrowTrapPrefab: {fileID: 8795879104090344160, guid: a182350df14b52c42b6dc35affdbe19a,
     type: 3}
   rotatingArrowTrapPrefab: {fileID: 8795879104090344160, guid: 53e29e8ac49c1684181975bf2f326607,

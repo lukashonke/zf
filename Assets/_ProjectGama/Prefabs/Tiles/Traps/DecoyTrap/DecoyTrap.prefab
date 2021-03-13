@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3492944966504918980}
   - component: {fileID: 8986987417114124777}
   - component: {fileID: 4343304203238190124}
-  - component: {fileID: -9013963631789677633}
+  - component: {fileID: 717154368581860263}
   m_Layer: 16
   m_Name: DecoyTrap
   m_TagString: Untagged
@@ -35,6 +35,7 @@ Transform:
   m_Children:
   - {fileID: 794213988635799684}
   - {fileID: 2586552771371164635}
+  - {fileID: 4416882484352509745}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -351,6 +352,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: selectedAmmoEffect
+      Entry: 6
+      Data: 
   parentEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
@@ -385,9 +389,11 @@ MonoBehaviour:
   builtByWorker: 1
   buildDuration: 3
   SpriteRenderer: {fileID: 0}
+  builtByPlayer: 0
   receiveDamageEffect: {fileID: 0}
   onDieEffect: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 0}
+  seeker: {fileID: 0}
   renderer: {fileID: 0}
   shadowRenderer: {fileID: 0}
   bloodPrefabs: []
@@ -411,6 +417,8 @@ MonoBehaviour:
   lastHeardSoundIntensity: 0
   canSeeThroughDoor: 0
   hearSoundMinIntensity: 50
+  minHearSoundChance: 5
+  hearSoundChanceIncreasePerIntensityPoint: 1
   followingNoise: 0
   wandering: 0
   isRandomRageMoving: 0
@@ -458,6 +466,7 @@ MonoBehaviour:
   enableAnimator: 1
   meleeAttackSchedulesEnd: 0
   trapTrigger: {fileID: 0}
+  reloadIndicator: {fileID: 0}
   triggerTiles: []
   reloadTrapSpeed: 2
   assignedWorkers: []
@@ -477,7 +486,7 @@ MonoBehaviour:
   sedationExplosionRange: 5
   sedationDuration: 10
   sedationExplosionSound: ExplosionGasSmall
---- !u!114 &-9013963631789677633
+--- !u!114 &717154368581860263
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -486,9 +495,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 7101245214731153500}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ee158225ee1e59f4791627785501d950, type: 3}
+  m_Script: {fileID: 11500000, guid: 9e7b8d4c0bc037543a8e4354a362ccad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  maxHealth: 0
+  curHealth: 0
+  maxArmor: 0
+  curArmor: 0
+  displayThresholdPercent: 0.99
+  forceDraw: 0
 --- !u!1001 &1704457399927688357
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -588,6 +603,81 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3765637054241222526, guid: 4a12c9bc7f9ad1f489a15511bb3ce851,
     type: 3}
   m_PrefabInstance: {fileID: 1704457399927688357}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7998057303072525499
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 2771623448849806982}
+    m_Modifications:
+    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.292
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.582
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784782, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_Name
+      value: Healthbar
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7a17c69f5366f1641b5da4d59c1b50f5, type: 3}
+--- !u!4 &4416882484352509745 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+    type: 3}
+  m_PrefabInstance: {fileID: 7998057303072525499}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8704728727514898981
 PrefabInstance:

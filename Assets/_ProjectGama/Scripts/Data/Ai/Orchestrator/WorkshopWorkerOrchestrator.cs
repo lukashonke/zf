@@ -27,22 +27,18 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
     {
         public WorkshopBench GetWorkshopBenchToWorkAt(WorkshopBench preference=null)
         {
-            foreach (WorkshopRoom room in GameobjectHolder.Instance.rooms.OfType<WorkshopRoom>())
+            if (GameobjectHolder.Instance.structures.ContainsKey(typeof(WorkshopBench)))
             {
-                if (!room.CanFunction())
+                foreach (var structure in GameobjectHolder.Instance.structures[typeof(WorkshopBench)])
                 {
-                    continue;
-                }
-
-                foreach (WorkshopBench bench in room.workshopBenches)
-                {
+                    var bench = (WorkshopBench) structure;
                     if ((preference == null || preference == bench) && bench.assignedWorker == null && bench.CanFunction())
                     {
                         return bench;
                     }
                 }
             }
-
+            
             return null;
         }
 
@@ -106,10 +102,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                 {
                     Dictionary<StorageBox, int> boxesWithAmounts = new Dictionary<StorageBox, int>();
 
-                    foreach (StorageRoom storageRoom in GameobjectHolder.Instance.rooms.OfType<StorageRoom>().Where(st => st.CanFunction()))
+                    if (GameobjectHolder.Instance.structures.ContainsKey(typeof(LargeStorageBox)))
                     {
-                        foreach (StorageBox box in storageRoom.GetStorageBoxes().Where(sb => sb.GetStorageBoxType() == BoxType.Generic))
+                        foreach (var structure in GameobjectHolder.Instance.structures[typeof(LargeStorageBox)].Where(sb => ((LargeStorageBox)sb).GetStorageBoxType() == BoxType.Generic))
                         {
+                            var box = (StorageBox) structure;
                             var amount = box.GetResourcesAmount(kp.Key);
                             if (amount > 0)
                             {

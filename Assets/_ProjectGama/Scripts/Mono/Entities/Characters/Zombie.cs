@@ -440,14 +440,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 GetComponent<LightCollider2D>().enabled = true;*/
         }
 
-        public override void OnDropped(Room room)
+        public override void OnDropped()
         {
-            base.OnDropped(room);
-
-            if (room != null && room is ZombieExtractorRoom)
-            {
-                isInZombieStorage = true;
-            }
+            base.OnDropped();
+            
+            isInZombieStorage = true;
         }
 
         public virtual void DeleteZombieAsSold()

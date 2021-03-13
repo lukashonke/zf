@@ -237,7 +237,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 }},
                 new BuildMenuCategory { label = "Rooms", items = new List<BuildMenuItem>()
                 {
-                    new BuildMenuItem
+                    /*new BuildMenuItem
                     {
                         label = "Storage",
                         action = BuildAction.Buy,
@@ -251,8 +251,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         description = "Defined place for storing resources into storage boxes.",
                         additionalDescription = new List<string>() { "3x3", "only 1 can be defined" },
                         limitUnits = 1
-                    },
-                    new BuildMenuItem
+                    },*/
+                    /*new BuildMenuItem
                     {
                         label = "Woodcutters Hut",
                         action = BuildAction.Buy,
@@ -281,8 +281,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         description = "Miners can carry ores and stores here.",
                         additionalDescription = new List<string>() { "2x2 + walls" },
-                    },
-                    new BuildMenuItem
+                    },*/
+                    /*new BuildMenuItem
                     {
                         label = "Workshop",
                         action = BuildAction.Buy,
@@ -296,8 +296,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         description = "Defined place for crafting basic items such as ammo.",
                         additionalDescription = new List<string>() { "3x3 + walls" },
-                    },
-                    new BuildMenuItem
+                    },*/
+                    /*new BuildMenuItem
                     {
                         label = "Worker Quarters",
                         action = BuildAction.Buy,
@@ -311,8 +311,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         description = "Defined space where workers will be summoned.",
                         additionalDescription = new List<string>() { "3x3 + walls" },
-                    },
-                    new BuildMenuItem
+                    },*/
+                    /*new BuildMenuItem
                     {
                         label = "Warrior Quarters",
                         action = BuildAction.Buy,
@@ -326,8 +326,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         description = "Defined space where soldiers will be summoned.",
                         additionalDescription = new List<string>() { "3x3 + walls" },
-                    },
-                    new BuildMenuItem
+                    },*/
+                    /*new BuildMenuItem
                     {
                         label = "Monster Extractor",
                         action = BuildAction.Buy,
@@ -342,8 +342,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         description = "Defined space for extracting dead monsters.",
                         additionalDescription = new List<string>() { "3x3 + walls" },
                         limitUnits = 1
-                    },
-                    new BuildMenuItem
+                    },*/
+                    /*new BuildMenuItem
                     {
                         label = "Hero Lounge",
                         action = BuildAction.Buy,
@@ -357,9 +357,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         description = "Defined space for your heroes to rest and get stronger.",
                         additionalDescription = new List<string>() { "3x3 + walls" },
-                    },
-                    
-                    new BuildMenuItem
+                    },*/
+                    /*new BuildMenuItem
                     {
                         label = "Farm",
                         action = BuildAction.Buy,
@@ -373,7 +372,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         description = "Defined space for increasing your population limit.",
                         additionalDescription = new List<string>() { "4x3 + walls" },
-                    },
+                    },*/
                 }},
                 new BuildMenuCategory { label = "Baits", items = new List<BuildMenuItem>()
                 {
@@ -505,7 +504,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         buildOnGround = true,
                         description = "Enables vision over small area.",
                     },
-                    new BuildMenuItem
+                    /*new BuildMenuItem
                     {
                         id = PrefabIds.Bed,
                         label = "Bed",
@@ -520,23 +519,21 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         buildOnGround = true,
                         description = "-currently unused-",
                         additionalDescription = new List<string>() { "must be built in Barracks room" },
-                    },
+                    },*/
                     new BuildMenuItem
                     {
-                        id = PrefabIds.Oven,
-                        label = "Oven",
-                        priceItems = new ItemCost[]{},
+                        id = PrefabIds.Farm,
+                        label = "Farm",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 50), new ItemCost(GameResource.Money, 500)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.References.oven,
+                            prefab = Gamesystem.References.farm,
                             snapToTileCenter = true
                         },
-                        requiredRooms = new List<RoomType> {RoomType.Farm },
-                        maxPerRoom = 1,
                         buildOnGround = true,
-                        description = "Required to bake bread from whey.",
-                        additionalDescription = new List<string>() { "must be built in Farm room" },
+                        description = "Increases population limit.",
+                        additionalDescription = new List<string>() { "TODO" },
                     },
                     new BuildMenuItem
                     {
@@ -549,10 +546,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.References.monsterExtractor,
                             snapToTileCenter = true
                         },
-                        requiredRooms = new List<RoomType> {RoomType.ZombieExtractor },
                         buildOnGround = true,
                         description = "Required to extract essence from monsters.",
-                        additionalDescription = new List<string>() { "must be built in Monster Extractor room" },
+                        additionalDescription = new List<string>() { "" },
                     },
                     new BuildMenuItem
                     {
@@ -565,10 +561,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.References.workerPortal,
                             snapToTileCenter = true
                         },
-                        requiredRooms = new List<RoomType> {RoomType.WorkerQuarters },
                         buildOnGround = true,
                         description = "Required to spawn workers.",
-                        additionalDescription = new List<string>() { "must be built in Worker Portal room" },
+                        additionalDescription = new List<string>() { "" },
                     },
                     new BuildMenuItem
                     {
@@ -581,27 +576,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.References.warriorPortal,
                             snapToTileCenter = true
                         },
-                        requiredRooms = new List<RoomType> {RoomType.WarriorQuarters },
                         buildOnGround = true,
                         description = "Required to spawn soldiers.",
-                        additionalDescription = new List<string>() { "must be built in Warrior Portal room" },
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.CropField,
-                        label = "Crop Field",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 10), new ItemCost(GameResource.Money, 30)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.cropField,
-                            snapToTileCenter = true
-                        },
-                        requiredRooms = new List<RoomType> {RoomType.Farm },
-                        buildOnGround = true,
-                        maxPerRoom = 10,
-                        description = "Enables growing food",
-                        additionalDescription = new List<string>() { "must be built in Farm room" },
+                        additionalDescription = new List<string>() { "" },
                     },
                     new BuildMenuItem
                     {
@@ -614,7 +591,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.References.largeStorageBox,
                             snapToTileCenter = true
                         },
-                        requiredRooms = new List<RoomType> {RoomType.Storage },
                         buildOnGround = true,
                         description = "Large Box for storing resources.",
                         additionalDescription = new List<string>() { "must be built in Storage room" },
@@ -648,7 +624,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.References.largeCorpseStorageBox,
                             snapToTileCenter = true
                         },
-                        requiredRooms = new List<RoomType> {RoomType.Storage },
                         buildOnGround = true,
                         description = "Large Box for storing dead zombies.",
                         additionalDescription = new List<string>() { "must be built in storage room" },
@@ -665,10 +640,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.References.storageBox,
                             snapToTileCenter = true
                         },
-                        requiredRooms = new List<RoomType> {RoomType.MinersHut, RoomType.WoodcuttersHut },
                         buildOnGround = true,
                         description = "Box which can be placed anywhere for storing resources so that workers do not have to carry it all the way to the main base.",
-                        additionalDescription = new List<string>() { "must be built in Woodcutters or Mining hut" },
+                        additionalDescription = new List<string>() { "" },
                     },
                     new BuildMenuItem
                     {
@@ -681,10 +655,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.References.workshopBench,
                             snapToTileCenter = true
                         },
-                        requiredRooms = new List<RoomType> {RoomType.Workshop },
                         buildOnGround = true,
                         description = "Bench which can be used to craft simple items, such as ammo.",
-                        additionalDescription = new List<string>() { "must be built in workshop room" },
+                        additionalDescription = new List<string>() { "" },
                     },
                     new BuildMenuItem
                     {

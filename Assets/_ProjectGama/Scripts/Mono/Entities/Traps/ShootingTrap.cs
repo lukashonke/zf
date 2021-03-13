@@ -271,7 +271,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                     reloaded = true;
 
-                    if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "Reloaded", 1f);
+                    //if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "Reloaded", 1f);
                 }
                 else
                 {
@@ -295,7 +295,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             if (!reloaded)
             {
-                if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "No ammo!", 1f);
+                //if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "No ammo!", 1f);
             }
         }
 

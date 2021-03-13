@@ -17,6 +17,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     {
         public Oven()
         {
+            width = 2;
             craftedResource = GameResource.Food;
         }
 
@@ -29,10 +30,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         public int GeneratePopulationPoints()
         {
-            FarmRoom room = GetRoom() as FarmRoom;
-            if (room != null && assignedWorker != null)
+            Farm farm = parentStructure as Farm;
+            if (farm != null && assignedWorker != null)
             {
-                var cropFields = room.GetStructuresInRoom().OfType<CropField>();
+                var cropFields = farm.cropFields;
 
                 return cropFields.Count();
             }

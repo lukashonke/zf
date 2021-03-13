@@ -1199,6 +1199,20 @@ namespace Assets._ProjectGama.Scripts.Util
             return fromPosition;
         }
 
+        public static Vector3? GetPlayerSafeZone(Player player)
+        {
+            if (GameobjectHolder.Instance.structures.ContainsKey(typeof(BaseCenter)))
+            {
+                var center = GameobjectHolder.Instance.structures[typeof(BaseCenter)].FirstOrDefault();
+                if (center != null)
+                {
+                    return center.GetPosition();
+                }
+            }
+
+            return null;
+        }
+
         public static Entity GetAttackPlayerEntity(Vector3 fromPosition)
         {
             if (GameobjectHolder.Instance.structures.ContainsKey(typeof(BaseCenter)))
@@ -1210,14 +1224,14 @@ namespace Assets._ProjectGama.Scripts.Util
                 }
             }
             
-            var closestRoom = Gamesystem.Instance.GameobjectHolder.rooms.OrderBy(r => Utils.Dist2(RoomUtils.GetRoomCenter(r), fromPosition)).FirstOrDefault();
+            /*var closestRoom = Gamesystem.Instance.GameobjectHolder.rooms.OrderBy(r => Utils.Dist2(RoomUtils.GetRoomCenter(r), fromPosition)).FirstOrDefault();
             if (closestRoom == null) return null;
 
             var targets = closestRoom.GetStructuresInRoom().Where(s => s.isAlive).ToList();
             if (targets.Any())
             {
                 return targets[Random.Range(0, targets.Count)];
-            }
+            }*/
 
             return null;
         }

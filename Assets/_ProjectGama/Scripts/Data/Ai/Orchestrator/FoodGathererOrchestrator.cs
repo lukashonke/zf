@@ -64,9 +64,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                 yield break;
             }
 
-            var farmRoom = oven.GetRoom() as FarmRoom;
-
-            if (farmRoom == null)
+            var farm = oven.parentStructure as Farm;
+            if (farm == null)
             {
                 worker.orchestratorData.nextFarmWorkTime = Time.time + 1f;
                 yield break;
@@ -79,7 +78,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                 yield break;
             }
 
-            var fieldsQuery = farmRoom.GetStructuresInRoom().OfType<CropField>().Where(t => t.assignedWorker == null || t.assignedWorker == worker);
+            var fieldsQuery = farm.cropFields.Where(t => t.assignedWorker == null || t.assignedWorker == worker);
 
             var toSeed = fieldsQuery.Where(f => f.CanBeSeeded()).ToArray();
 
@@ -143,18 +142,18 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
 
         public Oven GetFreeOven(Oven preferenceOven=null)
         {
-            foreach (FarmRoom room in GameobjectHolder.Instance.rooms.OfType<FarmRoom>())
+            if (GameobjectHolder.Instance.structures.ContainsKey(typeof(Farm)))
             {
-                if (!room.CanFunction())
+                foreach (var structure in GameobjectHolder.Instance.structures[typeof(Farm)])
                 {
-                    continue;
-                }
-
-                foreach (Oven oven in room.ovens)
-                {
-                    if ((preferenceOven == null || oven == preferenceOven) && oven.assignedWorker == null)
+                    var farm = (Farm) structure;
+                    
+                    foreach (Oven oven in farm.ovens)
                     {
-                        return oven;
+                        if ((preferenceOven == null || oven == preferenceOven) && oven.assignedWorker == null)
+                        {
+                            return oven;
+                        }
                     }
                 }
             }

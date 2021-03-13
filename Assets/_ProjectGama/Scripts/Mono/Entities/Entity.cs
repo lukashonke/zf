@@ -898,8 +898,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// <summary>
         /// called when this entity is dropped on the ground (stops being carried)
         /// </summary>
-        /// <param name="room"></param>
-        public virtual void OnDropped(Room room)
+        public virtual void OnDropped()
         {
             var renderer = GetComponent<SpriteRenderer>();
 

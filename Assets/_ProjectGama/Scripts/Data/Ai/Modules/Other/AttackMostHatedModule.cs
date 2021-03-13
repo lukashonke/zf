@@ -43,7 +43,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                     if (hated != character.attackTarget)
                     {
                         character.PlaySound(character.onSpotEnemySound);
-                        Gamesystem.Instance.GamespaceCanvas.AddMessage(character.GetPosition(), "Ou shit", 1f);
+                        //Gamesystem.Instance.GamespaceCanvas.AddMessage(character.GetPosition(), "Ou shit", 1f);
                     }
 
                     character.SetAttackTarget(hated);
