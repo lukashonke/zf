@@ -1,5 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Data;
+using Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
@@ -17,6 +20,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public override bool CanWalkOnThisEntity()
         {
             return false;
+        }
+        
+        public override List<Upgrade> GetAvailableUpgrades()
+        {
+            switch (prefabId)
+            {
+                case PrefabIds.ThinWoodenWall:
+                {
+                    return new List<Upgrade>()
+                    {
+                        new WoodenWallToPlatformUpgrade(),
+                    };
+                }
+            }
+            return null;
         }
 
         public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)

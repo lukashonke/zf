@@ -6,6 +6,7 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Activities;
 using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono.Actions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
@@ -735,6 +736,34 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 StartCoroutine(VisualiseOrderCoroutine());
             }
+        }
+        
+        private static void OnStop(List<Entity> obj, int val)
+        {
+            foreach (Player soldier in obj.Where(o => o is Player))
+            {
+                soldier.StopMovement();
+            }
+        }
+        
+        private static PlayerOrder[] actions;
+        public static List<PlayerOrder> GetActions()
+        {
+            if (actions == null)
+            {
+                actions = new PlayerOrder[]
+                {
+                    new PlayerOrder
+                    {
+                        preferedSlotIndex = 0,
+                        defaultLabel = "Stop Movement [S]",
+                        onClick = OnStop,
+                        icon = Gamesystem.References.orderStopIcon
+                    },
+                };
+            }
+
+            return actions.ToList();
         }
     }
 }

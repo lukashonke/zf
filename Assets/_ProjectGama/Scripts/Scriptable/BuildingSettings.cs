@@ -47,8 +47,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
             };
             var woodenFence = new BuildMenuItem
             {
-                id = PrefabIds.ThinWall,
-                label = "Wooden Fence",
+                id = PrefabIds.ThinWoodenWall,
+                label = "Wooden Wall",
                 priceItems = new ItemCost[] {new ItemCost(GameResource.Wood, 1)},
                 sellItems = new ItemCost[] {new ItemCost(GameResource.Wood, 1)},
                 action = BuildAction.Buy,
@@ -65,7 +65,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
             var woodenWall = new BuildMenuItem
             {
                 id = PrefabIds.WoodenWall,
-                label = "Wooden Wall",
+                label = "Wooden Platform",
                 priceItems = new ItemCost[] {new ItemCost(GameResource.Wood, 2)},
                 sellItems = new ItemCost[] {new ItemCost(GameResource.Wood, 1)},
                 action = BuildAction.Buy,
@@ -82,7 +82,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
             var stoneWall = new BuildMenuItem
             {
                 id = PrefabIds.StoneWall,
-                label = "Stone Wall",
+                label = "Stone Platform",
                 priceItems = new ItemCost[] {new ItemCost(GameResource.Stone, 2)},
                 sellItems = new ItemCost[] {new ItemCost(GameResource.Stone, 1)},
                 action = BuildAction.Buy,
@@ -111,7 +111,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     placeholder = Gamesystem.References.passagePlaceholder,
                     tile = Gamesystem.References.stonePathFloorTile,
                     tileType = TileType.CustomFloor,
-                    encloseWith = woodenWall
+                    encloseWith = woodenFence
                 },
                 description = "Creates passage surrounded by Wooden Walls.",
             };

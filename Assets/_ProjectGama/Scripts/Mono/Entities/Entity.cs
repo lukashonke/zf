@@ -5,6 +5,7 @@ using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
+using Assets._ProjectGama.Scripts.Data.AmmoEffects;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Actions;
 using Assets._ProjectGama.Scripts.Mono.Building;
@@ -629,25 +630,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 statusbar.DeleteMe();
             }
 
-            if (!(this is Character))
-            {
-                foreach (Projectile projectile in this.GetComponentsInChildren<Projectile>())
-                {
-
-                }
-
-                foreach (Transform child in this.transform)
-                {
-                    if (child.gameObject.GetProjectile() is Projectile proj)
-                    {
-
-                    }
-                }
-            }
-
             GameObject.Destroy(this.gameObject);
-
-            
         }
 
         /// <summary>
@@ -1005,68 +988,73 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
             panelGo = infoPanel.GetChildByNameRecursively("CircleContainer");
 
-            if (this is Character ch && !(this is Zombie))
+            if (team == Team.Player && IsKnownToPlayer())
             {
                 var ammoEffectGo = panelGo.gameObject.transform.Find("EntityAmmo")?.gameObject;
-                var ammoTypes = ch.GetAvailableAmmoEffects();
+                var ammoTypes = GetAvailableAmmoEffects();
                 var visible = new List<GameObject>();
 
-                if (ammoEffectGo != null && ch.selectedAmmoEffect != null)
+                BaseAmmoEffect ammoEffect = null;
+                if (this is Character ch)
                 {
-                    if (ammoTypes != null)
+                    ammoEffect = ch.selectedAmmoEffect;
+                    
+                    if (ammoEffectGo != null && ammoEffect != null)
                     {
-                        visible.Add(ammoEffectGo);
-
-                        var name = ammoEffectGo.GetChildrenWithName("Title").First().gameObject;
-                        name.GetComponent<TextMeshProUGUI>().text = ch.selectedAmmoEffect.GetTypeTitle() + ": " + ch.selectedAmmoEffect.GetName();
-
-                        var description = ammoEffectGo.GetChildrenWithName("Description").First().gameObject;
-                        description.GetComponent<TextMeshProUGUI>().text = ch.selectedAmmoEffect.GetDescription();
-
-                        var icon = ammoEffectGo.GetChildrenWithName("Icon").First().gameObject;
-                        icon.GetComponent<Image>().sprite = ch.selectedAmmoEffect.GetCostResourceType().GetResourceIcon();
-
-                        var cost = ammoEffectGo.GetChildrenWithName("Cost").First().gameObject;
-
-                        if (ch.selectedAmmoEffect.GetCostResourceAmount() > 0)
+                        if (ammoTypes != null)
                         {
-                            cost.GetComponent<TextMeshProUGUI>().text = $"consumes {ch.selectedAmmoEffect.GetCostResourceAmount()} {ch.selectedAmmoEffect.GetCostResourceType().GetResourceUiName()}";
+                            visible.Add(ammoEffectGo);
+
+                            var name = ammoEffectGo.GetChildrenWithName("Title").First().gameObject;
+                            name.GetComponent<TextMeshProUGUI>().text = ch.selectedAmmoEffect.GetTypeTitle() + ": " + ch.selectedAmmoEffect.GetName();
+
+                            var description = ammoEffectGo.GetChildrenWithName("Description").First().gameObject;
+                            description.GetComponent<TextMeshProUGUI>().text = ch.selectedAmmoEffect.GetDescription();
+
+                            var icon = ammoEffectGo.GetChildrenWithName("Icon").First().gameObject;
+                            icon.GetComponent<Image>().sprite = ch.selectedAmmoEffect.GetCostResourceType().GetResourceIcon();
+
+                            var cost = ammoEffectGo.GetChildrenWithName("Cost").First().gameObject;
+
+                            if (ch.selectedAmmoEffect.GetCostResourceAmount() > 0)
+                            {
+                                cost.GetComponent<TextMeshProUGUI>().text = $"consumes {ch.selectedAmmoEffect.GetCostResourceAmount()} {ch.selectedAmmoEffect.GetCostResourceType().GetResourceUiName()}";
+                            }
+                            else
+                            {
+                                cost.GetComponent<TextMeshProUGUI>().text = $"";
+                            }
+
+                            var toggleButton = ammoEffectGo.GetComponent<Button>();
+                            toggleButton.enabled = true;
+                            toggleButton.onClick.RemoveAllListeners();
+
+                            toggleButton.onClick.AddListener(() =>
+                            {
+                                var effectIndex = ch.GetAvailableAmmoEffects().IndexOf(ch.selectedAmmoEffect);
+
+                                if (effectIndex + 1 < ch.GetAvailableAmmoEffects().Count) effectIndex++;
+                                else effectIndex = 0;
+
+                                ch.selectedAmmoEffect = ch.GetAvailableAmmoEffects()[effectIndex];
+
+                                SoundManager.PlaySound(Gamesystem.References.uiClickSoundEffect);
+
+                                FillContextMenuInfoPanel(infoPanel);
+                            });
+
+                            ammoEffectGo.SetActive(true);
                         }
                         else
                         {
-                            cost.GetComponent<TextMeshProUGUI>().text = $"";
+                            ammoEffectGo.SetActive(false);
                         }
-
-                        var toggleButton = ammoEffectGo.GetComponent<Button>();
-                        toggleButton.enabled = true;
-                        toggleButton.onClick.RemoveAllListeners();
-
-                        toggleButton.onClick.AddListener(() =>
-                        {
-                            var effectIndex = ch.GetAvailableAmmoEffects().IndexOf(ch.selectedAmmoEffect);
-
-                            if (effectIndex + 1 < ch.GetAvailableAmmoEffects().Count) effectIndex++;
-                            else effectIndex = 0;
-
-                            ch.selectedAmmoEffect = ch.GetAvailableAmmoEffects()[effectIndex];
-
-                            SoundManager.PlaySound(Gamesystem.References.uiClickSoundEffect);
-
-                            FillContextMenuInfoPanel(infoPanel);
-                        });
-
-                        ammoEffectGo.SetActive(true);
-                    }
-                    else
-                    {
-                        ammoEffectGo.SetActive(false);
                     }
                 }
-
+                
                 var purchasedUpgrades = GetUpgrades();
                 var allUpgrades = GetAvailableUpgrades();
                 var purchasableUpgrades = CharUtils.GetAvailableUpgrades(this, allUpgrades);
-
 
                 if (allUpgrades != null)
                 {
@@ -1114,7 +1102,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                         entry.callback.AddListener((data) =>
                         {
                             tooltip.SetActive(true);
-                            upgrade.OnHoverEnter(ch);
+                            upgrade.OnHoverEnter(this);
                         });
                         eventTrigger.triggers.Add(entry);
 
@@ -1123,13 +1111,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                         entry.callback.AddListener((data) =>
                         {
                             tooltip.SetActive(false);
-                            upgrade.OnHoverEnd(ch);
+                            upgrade.OnHoverEnd(this);
                         });
                         eventTrigger.triggers.Add(entry);
 
                         buyButton.onClick.RemoveAllListeners();
 
-                        bool isBought = purchasedUpgrades.Any(p => p.Value.GetType() == upgrade.GetType());
+                        bool isBought = purchasedUpgrades != null ? purchasedUpgrades.Any(p => p.Value.GetType() == upgrade.GetType()) : false;
                         bool canBeBought = purchasableUpgrades.Any(p => p.GetType() == upgrade.GetType());
 
                         name.GetComponent<TextMeshProUGUI>().text = upgrade.GetName();
@@ -1188,13 +1176,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                             buyButton.enabled = true;
                             buyButton.onClick.AddListener(() =>
                             {
-                                if (ch.BuyAndApplyUpgrade(upgrade))
+                                if (BuyAndApplyUpgrade(upgrade))
                                 {
                                     //MasterAudio.PlaySoundAndForget(Gamesystem.References.buyUpgradeSoundEffect);
                                     SoundManager.PlaySound(Gamesystem.References.buyUpgradeSoundEffect);
 
-                                    //Gamesystem.Instance.ContextMenuManager.CloseOpenObjectContextMenu();
-                                    FillContextMenuInfoPanel(infoPanel);
+                                    if (upgrade.OnApplyUpgradeCloseContextMenu())
+                                    {
+                                        Gamesystem.Instance.ContextMenuManager.CloseOpenObjectContextMenu();
+                                    }
+                                    else
+                                    {
+                                        //Gamesystem.Instance.ContextMenuManager.CloseOpenObjectContextMenu();
+                                        FillContextMenuInfoPanel(infoPanel);
+                                    }
                                 }
                                 else
                                 {
@@ -1235,13 +1230,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
                         actionRow.SetActive(true);
                     }
-
-                    foreach (Transform child in panelGo.gameObject.transform)
+                }
+                
+                foreach (Transform child in panelGo.gameObject.transform)
+                {
+                    if (!visible.Contains(child.gameObject))
                     {
-                        if (!visible.Contains(child.gameObject))
-                        {
-                            child.gameObject.SetActive(false);
-                        }
+                        child.gameObject.SetActive(false);
                     }
                 }
             }
@@ -1289,6 +1284,28 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             }
 
             Gamesystem.Instance.ContextMenuManager.tooltipNeedsRebuild = true;
+        }
+        
+        public virtual bool BuyAndApplyUpgrade(Upgrade upgrade, bool payCost=true)
+        {
+            if (payCost && !Gamesystem.Instance.MapEditor.noCostMode)
+            {
+                foreach (ItemCost cost in upgrade.GetResourceCost())
+                {
+                    if (!Gamesystem.Instance.Status.HasResource(cost.ammount, cost.resource))
+                    {
+                        return false;
+                    }
+                }
+
+                foreach (ItemCost cost in upgrade.GetResourceCost())
+                {
+                    Gamesystem.Instance.Status.Pay(cost.ammount, false, cost.resource);
+                }
+            }
+
+            upgrade.Apply(this);
+            return true;
         }
 
         public void OnContextMenuAction()
@@ -1418,6 +1435,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         }
 
         public virtual Dictionary<Type, Upgrade> GetUpgrades()
+        {
+            return null;
+        }
+        
+        /// <summary>
+        /// First item in the list is preselected for every new entity
+        /// </summary>
+        /// <returns></returns>
+        public virtual List<BaseAmmoEffect> GetAvailableAmmoEffects()
         {
             return null;
         }

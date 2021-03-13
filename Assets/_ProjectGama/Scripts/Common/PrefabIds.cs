@@ -47,7 +47,7 @@
         WorkshopBench = 30,
         DefaultArrowResource = 31,
 
-        ThinWall = 32,
+        ThinWoodenWall = 32,
 
         StoneRock = 33,
         ExplosiumRock = 34,

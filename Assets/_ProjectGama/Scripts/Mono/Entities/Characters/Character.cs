@@ -1713,28 +1713,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// Upgrades are applied by cloning their 'template' instances and calling their Apply method.
         /// Returns false if player has not enought resources to purchase the upgrade.
         /// </summary>
-        public virtual bool BuyAndApplyUpgrade(Upgrade upgrade, bool payCost=true)
+        public override bool BuyAndApplyUpgrade(Upgrade upgrade, bool payCost=true)
         {
-            if (payCost && !Gamesystem.Instance.MapEditor.noCostMode)
+            if (base.BuyAndApplyUpgrade(upgrade, payCost))
             {
-                foreach (ItemCost cost in upgrade.GetResourceCost())
-                {
-                    if (!Gamesystem.Instance.Status.HasResource(cost.ammount, cost.resource))
-                    {
-                        return false;
-                    }
-                }
-
-                foreach (ItemCost cost in upgrade.GetResourceCost())
-                {
-                    Gamesystem.Instance.Status.Pay(cost.ammount, false, cost.resource);
-                }
+                upgrades.Add(upgrade.GetType(), upgrade.Clone());
+                return true;
             }
 
-            upgrades.Add(upgrade.GetType(), upgrade.Clone());
-            upgrade.Apply(this);
-
-            return true;
+            return false;
         }
 
         /// <summary>
@@ -2085,15 +2072,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override Dictionary<Type, Upgrade> GetUpgrades()
         {
             return upgrades;
-        }
-
-        /// <summary>
-        /// First item in the list is preselected for every new entity
-        /// </summary>
-        /// <returns></returns>
-        public virtual List<BaseAmmoEffect> GetAvailableAmmoEffects()
-        {
-            return null;
         }
 
         public void SedateUntil(float time)

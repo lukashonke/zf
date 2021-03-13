@@ -80,16 +80,18 @@ namespace Assets._ProjectGama.Scripts.Mono
                     var selectedCount = Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters().Count;
                     if (selectedCount == 0 || (selectedCount == 1 && Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters()[0] == selectedEntitiesViaRightClick[0]))
                     {
-                        menuPosition = pos;
-
                         menuShown = true;
 
                         var infoTabGo = Gamesystem.Instance.MapEditor.entityClickInfo;
 
                         var entity = selectedEntitiesViaRightClick[0];
+                        
+                        menuPosition = entity.GetPosition();
 
                         // draw first entity info
                         entity.FillContextMenuInfoPanel(infoTabGo);
+
+                        Gamesystem.Instance.GameobjectSelector.SelectSingleEntity(entity);
 
                         MasterAudio.PlaySoundAndForget(Gamesystem.References.contextMenuOpenSoundEffect);
 

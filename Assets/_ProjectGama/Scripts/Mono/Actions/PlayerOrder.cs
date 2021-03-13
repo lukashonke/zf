@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using TMPro;
 using UnityEngine;
@@ -18,6 +19,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
     /// </summary>
     public class PlayerOrder
     {
+        public int preferedSlotIndex;
+        
         /// <summary>
         /// default label for this action/order
         /// </summary>
@@ -36,23 +39,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
         /// <summary>
         /// function to return a sprite for this order from a character
         /// </summary>
-        public Func<Character, Sprite> iconFunc;
+        public Func<Entity, Sprite> iconFunc;
 
         /// <summary>
         /// function to return a label for this order from a character
         /// </summary>
-        public Func<Character, string> getLabelFunc;
+        public Func<Entity, string> getLabelFunc;
 
         /// <summary>
         /// function to do something when this order is trigered by player on a selection of Characters.
         /// Second parameter - int - is the 'value' from getValue func
         /// </summary>
-        public Action<List<Character>, int> onClick;
+        public Action<List<Entity>, int> onClick;
 
         /// <summary>
         /// get 'value' of the order. Used to keep state and is passed to 'onClick' method.
         /// </summary>
-        public Func<Character, int> getValue;
+        public Func<Entity, int> getValue;
 
         /// <summary>
         /// current order value
@@ -64,19 +67,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
         /// </summary>
         public Sprite icon;
 
-        /// <summary>
-        /// reference to the UI button gameobject
-        /// </summary>
-        public GameObject buttonGameobject;
-
-        /// <summary>
-        /// reference to UI text object
-        /// </summary>
-        public TextMeshProUGUI text;
-
-        /// <summary>
-        /// reference to UI image object
-        /// </summary>
-        public Image image;
+        public GameobjectSelector.UnitActionPlaceholder actionPlaceholder;
     }
 }

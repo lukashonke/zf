@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Remoting.Messaging;
 using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using UnityEngine;
@@ -33,7 +34,7 @@ namespace Assets._ProjectGama.Scripts.Data
             return "";
         }
 
-        public virtual void Apply(Character ch)
+        public virtual void Apply(Entity ch)
         {
 
         }
@@ -75,34 +76,39 @@ namespace Assets._ProjectGama.Scripts.Data
         private bool hovered = false;
         private bool hoverCoroutineStarted = false;
 
-        public virtual void OnHoverEnter(Character character)
+        public virtual void OnHoverEnter(Entity entity)
         {
             hovered = true;
             if (!hoverCoroutineStarted)
             {
-                character.StartCoroutine(HoverCoroutine(character));
+                entity.StartCoroutine(HoverCoroutine(entity));
             }
         }
 
-        protected virtual IEnumerator HoverCoroutine(Character character)
+        protected virtual IEnumerator HoverCoroutine(Entity entity)
         {
             hoverCoroutineStarted = true;
             while (hovered)
             {
-                OnHoverUpdate(character);
+                OnHoverUpdate(entity);
                 yield return null;
             }
             hoverCoroutineStarted = false;
         }
 
-        public virtual void OnHoverUpdate(Character character)
+        public virtual void OnHoverUpdate(Entity entity)
         {
             //TODO
         }
 
-        public virtual void OnHoverEnd(Character character)
+        public virtual void OnHoverEnd(Entity entity)
         {
             hovered = false;
+        }
+
+        public virtual bool OnApplyUpgradeCloseContextMenu()
+        {
+            return false;
         }
 
         public abstract ItemCost[] GetResourceCost();

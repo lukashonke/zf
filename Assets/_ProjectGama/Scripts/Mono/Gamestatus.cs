@@ -36,8 +36,9 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public Dictionary<GameResource, ResourceMetadata> resourceMetadata = new Dictionary<GameResource, ResourceMetadata>();
         public Dictionary<(ZombieClass, ZombieCorpseDamage), ZombieCorpseMetadata> zombieCorpseMetadata = new Dictionary<(ZombieClass, ZombieCorpseDamage), ZombieCorpseMetadata>();
-
+        
         public Dictionary<GameResource, int> resources = new Dictionary<GameResource, int>();
+        public Dictionary<GameResource, int> resourceLimits = new Dictionary<GameResource, int>();
         public Dictionary<GameResource, GameObject> resourceObjects = new Dictionary<GameResource, GameObject>();
         public Dictionary<ZombieClass, GameObject> zombieStorageObjects = new Dictionary<ZombieClass, GameObject>();
 
@@ -46,11 +47,6 @@ namespace Assets._ProjectGama.Scripts.Mono
         private Dictionary<(ZombieClass, ZombieCorpseDamage), TextMeshProUGUI> zombieCorpseDamageTexts = new Dictionary<(ZombieClass, ZombieCorpseDamage), TextMeshProUGUI>(); 
         private Dictionary<ZombieClass, TextMeshProUGUI> zombieCorpseTexts = new Dictionary<ZombieClass, TextMeshProUGUI>();
         private Dictionary<(ZombieClass, ZombieCorpseDamage), GameObject> policySelectors = new Dictionary<(ZombieClass, ZombieCorpseDamage), GameObject>(); 
-
-        public TextMeshProUGUI moneyText;
-        public TextMeshProUGUI balanceText;
-        public TextMeshProUGUI populationText;
-        public TextMeshProUGUI zombieStatusText;
 
         public List<Incomes> incomes = new List<Incomes>();
 
@@ -65,10 +61,25 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             foreach (GameResource o in Enum.GetValues(typeof(GameResource)))
             {
+                var go = Gamesystem.Instance.MapEditor.topResourcesPanel.transform.Find("Resources_" + o);
+
+                TextMeshProUGUI uiPanelText = null;
+                TextMeshProUGUI uiPanelLimitText = null;
+                if (go != null)
+                {
+                    uiPanelText = go.transform.Find("Amount").GetComponent<TextMeshProUGUI>();
+                    uiPanelLimitText = go.transform.Find("Limit").GetComponent<TextMeshProUGUI>();
+                }
+                
+                TradeItem tradeSettings = Gamesystem.Instance.tradeSettings.resources.FirstOrDefault(t => t.resource == o);
+                
                 resources.Add(o, 0);
+                resourceLimits.Add(o, tradeSettings?.initialLimitInStorage ?? 0);
                 resourceMetadata.Add(o, new ResourceMetadata()
                 {
-                    tradeSettings = new TradeItem()
+                    tradeSettings = new TradeItem(),
+                    uiPanelAmountInfo = uiPanelText,
+                    uiPanelLimitInfo = uiPanelLimitText
                 });
             }
 
@@ -488,7 +499,19 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void AddResource(int ammount, GameResource resourceToAdd=GameResource.Money, bool updateResources=true, bool addToStorageBoxes=false)
         {
+            var limit = resourceLimits[resourceToAdd];
+
             var toAdd = ammount;
+            if (limit > 0)
+            {
+                if (resources[resourceToAdd] + toAdd > limit)
+                {
+                    toAdd = limit - resources[resourceToAdd];
+                }
+            }
+
+            if (toAdd <= 0) return;
+            
             if (addToStorageBoxes)
             {
                 var notAdded = AddResourceToStorage(ammount, resourceToAdd);
@@ -637,18 +660,18 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private void UpdateCurrentResources(bool updateRatios)
         {
-            moneyText.text = $"{Utils.FormatMoney(resources[GameResource.Money])}g";
-            zombieStatusText.text = $"{activityPointsNoKilling} AP";
+            //moneyText.text = $"{Utils.FormatMoney(resources[GameResource.Money])}g";
+            Gamesystem.Instance.MapEditor.zombieStatusText.text = $"{activityPointsNoKilling} AP";
 
             if (playerPopulation > populationLimit)
             {
-                populationText.color = Color.red;
-                populationText.text = $"{playerPopulation}/{populationLimit}";
+                Gamesystem.Instance.MapEditor.populationText.color = Color.red;
+                Gamesystem.Instance.MapEditor.populationText.text = $"{playerPopulation}/{populationLimit}";
             }
             else
             {
-                populationText.color = Color.white;
-                populationText.text = $"{playerPopulation}/{populationLimit}";
+                Gamesystem.Instance.MapEditor.populationText.color = Color.white;
+                Gamesystem.Instance.MapEditor.populationText.text = $"{playerPopulation}/{populationLimit}";
             }
 
             foreach (var kp in resources)
@@ -667,6 +690,22 @@ namespace Assets._ProjectGama.Scripts.Mono
                     else if (!tradeSettings.canBeBoughtForMoney)
                     {
                         enableTrade = false;
+                    }
+                }
+
+                var metadata = resourceMetadata[kp.Key];
+                var limit = resourceLimits[kp.Key];
+
+                if (metadata.uiPanelAmountInfo != null)
+                {
+                    metadata.uiPanelAmountInfo.text = $"{kp.Value}";
+                    if (limit <= 0)
+                    {
+                        metadata.uiPanelLimitInfo.enabled = false;
+                    }
+                    else
+                    {
+                        metadata.uiPanelLimitInfo.text = $"/{limit}";
                     }
                 }
 
@@ -720,6 +759,13 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
 
             UpdateZombieStorageCount();
+        }
+
+        public int GetFreeCapacityForResource(GameResource resource)
+        {
+            if (resourceLimits[resource] <= 0) return int.MaxValue;
+            
+            return resourceLimits[resource] - resources[resource];
         }
 
         private readonly WaitForSeconds updateStatusTextWait = new WaitForSeconds(1f);

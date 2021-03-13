@@ -199,54 +199,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return availableUpgrades;
         }
 
-        public override IEnumerable<ContextAction> GetContextMenuActions()
-        {
-            return base.GetContextMenuActions().Union(
-                new List<ContextAction>()
-                {
-                    /*new ContextAction
-                    {
-                        Label = "Rotate left",
-                        Action = (e) =>
-                        {
-                            transform.Rotate(0, 0, 90);
-                            Refresh();
-                        },
-                        IconPath = "Sprites/Icons/RotateLeft"
-                    },
-                    new ContextAction
-                    {
-                        Label = "Rotate right",
-                        Action = (e) =>
-                        {
-                            transform.Rotate(0, 0, 90);
-                            Refresh();
-                        },
-                        IconPath = "Sprites/Icons/RotateRight"
-                    },*/
-                    new ContextAction
-                    {
-                        Label = "Change trigger",
-                        Action = (e) =>
-                        {
-                            Gamesystem.Instance.MapEditor.StartSettingTrigger(this);
-                        },
-                        closeInfoWindowAfterClick = true,
-                        Icon = Gamesystem.References.changeTriggerIcon
-                    },
-                    new ContextAction
-                    {
-                        Label = "Reset trigger",
-                        Action = (e) =>
-                        {
-                            InitDefaultTrapTiles();
-                        },
-                        closeInfoWindowAfterClick = true,
-                        Icon = Gamesystem.References.changeTriggerIcon
-                    }
-                });
-        }
-
         public override string GetEntityUiTitle()
         {
             return $"Spread Crossbow Trap";

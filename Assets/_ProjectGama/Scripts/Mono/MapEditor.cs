@@ -34,6 +34,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         // new building system
         public GameObject itemSelectorPanel;
         public GameObject itemTemplate;
+        
+        public GameObject unitSelectorPanel;
 
         public GameObject buildTooltip;
         public GameObject buildRowTemplate;
@@ -47,8 +49,18 @@ namespace Assets._ProjectGama.Scripts.Mono
         public GameObject entityClickActionTemplate;
         public GameObject entityClickUpgradeTemplate;
         public GameObject entityClickAmmoEffect;
+        
+        public TextMeshProUGUI populationText;
+        public TextMeshProUGUI zombieStatusText;
+        
+        public GameObject ordersPanel;
+        public GameObject orderItem;
+
+        public GameObject topResourcesPanel;
 
         public GameObject finishTrapTriggerButton;
+
+        public GameObject buildCategoriesContainer;
 
         public GameObject damageView;
 
@@ -67,7 +79,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private GameObject placeholder;
         private Dictionary<Vector3, GameObject> placeholders;
-
+        
         private Vector3 mouseClickFrom;
         private bool isDragging = false;
         private bool isDeleteDragging = false;
@@ -127,6 +139,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             buildMenus = Gamesystem.Instance.buildingSettings.Items;
 
             itemSelectorPanel.SetActive(false);
+            unitSelectorPanel.SetActive(false);
             itemTemplate.SetActive(false);
 
             foreach (BuildMenuCategory menu in buildMenus)

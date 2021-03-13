@@ -2,6 +2,7 @@
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
 
@@ -29,7 +30,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ShipCannonTrap
             return "TODO";
         }
 
-        public override void Apply(Character ch)
+        public override void Apply(Entity ch)
         {
             var trap = (Mono.Entities.Traps.ShipCannonTrap) ch;
 
@@ -53,18 +54,18 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ShipCannonTrap
             return new ItemCost[] { new ItemCost(GameResource.Wood, 100), new ItemCost(GameResource.DemonEssence, 400) };
         }
         
-        public override void OnHoverUpdate(Character character)
+        public override void OnHoverUpdate(Entity entity)
         {
-            if (character is Mono.Entities.Traps.ShipCannonTrap trap)
+            if (entity is Mono.Entities.Traps.ShipCannonTrap trap)
             {
                 var perpendicular = Utils.GetPerpendicularVector(trap.GetForwardVector()).normalized;
 
-                var borderFrom1 = character.GetPosition() - perpendicular * (character.physicalSize / 2f);
-                var borderFrom2 = character.GetPosition() + perpendicular * (character.physicalSize / 2f);
+                var borderFrom1 = entity.GetPosition() - perpendicular * (entity.physicalSize / 2f);
+                var borderFrom2 = entity.GetPosition() + perpendicular * (entity.physicalSize / 2f);
                 var headingBorder = trap.GetForwardVector();
 
                 var projectilesShot = 2;
-                var from = character.GetPosition();
+                var from = entity.GetPosition();
 
                 var angle = -((trap.fireSpreadDegrees * projectilesShot) / 2f - (trap.fireSpreadDegrees / 2f));
 
@@ -72,19 +73,19 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ShipCannonTrap
                 {
                     var heading = trap.GetForwardVector(angle);
 
-                    ShapesDrawer.Draw(() => Shapes.Draw.Line(from, from + heading*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(ShipCannonProjectileUpgrade) + "line" + i);
+                    ShapesDrawer.Draw(() => Shapes.Draw.Line(from, from + heading*trap.maxTriggerDistanceFromTrap), 0.1f, entity.gameObject, false, nameof(ShipCannonProjectileUpgrade) + "line" + i);
 
                     angle += trap.fireSpreadDegrees;
                 }
 
-                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(borderFrom1, borderFrom1 + headingBorder*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(ShipCannonProjectileUpgrade) + "border1");
-                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(borderFrom2, borderFrom2 + headingBorder*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(ShipCannonProjectileUpgrade) + "border2");
+                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(borderFrom1, borderFrom1 + headingBorder*trap.maxTriggerDistanceFromTrap), 0.1f, entity.gameObject, false, nameof(ShipCannonProjectileUpgrade) + "border1");
+                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(borderFrom2, borderFrom2 + headingBorder*trap.maxTriggerDistanceFromTrap), 0.1f, entity.gameObject, false, nameof(ShipCannonProjectileUpgrade) + "border2");
             }
         }
 
-        public override void OnHoverEnd(Character character)
+        public override void OnHoverEnd(Entity entity)
         {
-            base.OnHoverEnd(character);
+            base.OnHoverEnd(entity);
 
             var projectilesShot = 2;
             for (int i = 0; i < projectilesShot; i++)

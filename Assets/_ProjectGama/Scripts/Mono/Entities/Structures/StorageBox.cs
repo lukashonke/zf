@@ -103,11 +103,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             foreach (Resource entity in dropped.OfType<Resource>()) // only entities of type Resource can be stored here
             {
-                if (!resources.ContainsKey(entity.GetResourceType()))
+                var resourceType = entity.GetResourceType();
+                if (!resources.ContainsKey(resourceType))
                 {
-                    resources.Add(entity.GetResourceType(), 0);
+                    resources.Add(resourceType, 0);
                 }
-                resources[entity.GetResourceType()] += entity.amount;
+                
+                var limit = Gamestatus.Instance.resourceLimits[resourceType];
+
+                var toAdd = entity.amount;
+                if (limit > 0)
+                {
+                    if (resources[resourceType] + toAdd > limit)
+                    {
+                        toAdd = limit - resources[resourceType];
+                    }
+                }
+                
+                resources[resourceType] += toAdd;
 
                 //TODO store inside
                 //Gamesystem.Instance.Status.AddResource(entity.amount, entity.GetResourceType(), false);
