@@ -1,5 +1,6 @@
 ﻿using System;
 using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 
 namespace Assets._ProjectGama.Scripts.Data.Upgrades.PushTrap
@@ -26,7 +27,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.PushTrap
             return "TODO";
         }
 
-        public override void Apply(Character ch)
+        public override void Apply(Entity ch)
         {
             var trap = (Mono.Entities.Traps.PushTrap)ch;
 

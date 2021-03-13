@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap;
 using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 
@@ -30,7 +31,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.KaboomTrap
             return "TODO";
         }
 
-        public override void Apply(Character ch)
+        public override void Apply(Entity ch)
         {
             var trap = (BlowupManTrap) ch;
 

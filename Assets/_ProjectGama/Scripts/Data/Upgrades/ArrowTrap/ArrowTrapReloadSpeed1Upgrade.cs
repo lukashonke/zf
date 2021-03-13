@@ -2,6 +2,7 @@
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Util;
@@ -31,7 +32,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
             return "increases reload speed by 30%";
         }
 
-        public override void Apply(Character ch)
+        public override void Apply(Entity ch)
         {
             var trap = (ShootingTrap) ch;
 

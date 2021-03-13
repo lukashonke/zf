@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 
 namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers.Knight
@@ -21,7 +22,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers.Knight
             return "Knight hits in 360 degrees";
         }
 
-        public override void Apply(Character ch)
+        public override void Apply(Entity ch)
         {
             // logic handled inside KnightCombat
         }

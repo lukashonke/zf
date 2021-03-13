@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data.Upgrades.KaboomTrap;
 using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 
 namespace Assets._ProjectGama.Scripts.Data.Upgrades.DecoyTrap
@@ -29,7 +30,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.DecoyTrap
             return "TODO";
         }
 
-        public override void Apply(Character ch)
+        public override void Apply(Entity ch)
         {
             var trap = (Mono.Entities.Traps.DecoyTrap) ch;
 

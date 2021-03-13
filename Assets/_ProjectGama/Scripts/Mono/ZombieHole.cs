@@ -153,46 +153,6 @@ namespace Assets._ProjectGama.Scripts.Mono
             coroutineRunning = false;
         }
 
-        public override IEnumerable<ContextAction> GetContextMenuActions()
-        {
-            return base.GetContextMenuActions().Union(
-                new List<ContextAction>()
-                {
-                    new ContextAction
-                    {
-                        Label = this.enabled ? "Disable" : "Enable",
-                        Action = (e) =>
-                        {
-                            this.enabled = !this.enabled;
-                        },
-                        Icon = Gamesystem.References.enableDisableIcon
-                    },
-                    new ContextAction
-                    {
-                        Label = "Spawn 1",
-                        Action = (e) =>
-                        {
-                            Spawn();
-                        },
-                        Icon = Gamesystem.References.genericIcon
-                    },
-                    new ContextAction
-                    {
-                        Label = "Spawn 5",
-                        Action = (e) =>
-                        {
-                            Spawn();
-                            Spawn();
-                            Spawn();
-                            Spawn();
-                            Spawn();
-                        },
-                        Icon = Gamesystem.References.genericIcon
-                    },
-
-                });
-        }
-
         public override void RegisterObject(GameObject prefab)
         {
             GameobjectHolder.Instance.AddGenericObject(this);

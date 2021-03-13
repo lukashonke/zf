@@ -448,12 +448,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     new PlayerOrder
                     {
-                        defaultLabel = "Stop [S]",
-                        onClick = OnStop,
-                        icon = Gamesystem.References.orderStopIcon
-                    },
-                    new PlayerOrder
-                    {
+                        preferedSlotIndex = 5,
                         defaultLabel = "Guard here",
                         onClick = OnGuard,
                         getLabelFunc = (ch) => (((Soldier) ch).hasGuardTarget ? "Stop guarding" : "Guard here"),
@@ -466,6 +461,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     },
                     new PlayerOrder
                     {
+                        preferedSlotIndex = 6,
                         defaultLabel = "Allow Retreat",
                         onClick = OnChangeRetreat,
                         getLabelFunc = (ch) => (((Soldier) ch).isAllowingRetreat ? "Do Not Retreat" : "Allow Retreat"),
@@ -478,6 +474,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     },
                     new PlayerOrder
                     {
+                        preferedSlotIndex = 7,
                         defaultLabel = "Hold fire",
                         onClick = OnHoldFire,
                         getLabelFunc = (ch) => (((Soldier) ch).isHoldingFire ? "Resume fire" : "Hold fire"),
@@ -518,15 +515,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return actions.ToList();
         }
 
-        private static void OnStop(List<Character> obj, int val)
-        {
-            foreach (Soldier soldier in obj.Where(o => o is Soldier))
-            {
-                soldier.StopMovement();
-            }
-        }
-
-        private static void OnHoldFire(List<Character> obj, int val)
+        private static void OnHoldFire(List<Entity> obj, int val)
         {
             foreach (Soldier soldier in obj.Where(o => o is Soldier))
             {
@@ -543,7 +532,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        private static void OnChangeRetreat(List<Character> obj, int val)
+        private static void OnChangeRetreat(List<Entity> obj, int val)
         {
             foreach (Soldier soldier in obj.Where(o => o is Soldier))
             {
@@ -560,7 +549,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        private static void OnGuard(List<Character> obj, int val)
+        private static void OnGuard(List<Entity> obj, int val)
         {
             foreach (Soldier soldier in obj.Where(o => o is Soldier))
             {

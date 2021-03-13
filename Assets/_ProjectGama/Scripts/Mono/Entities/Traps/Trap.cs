@@ -5,6 +5,7 @@ using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
+using Assets._ProjectGama.Scripts.Mono.Actions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
@@ -630,6 +631,35 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public virtual bool CanBeAttacked()
         {
             return false;
+        }
+        
+        private static void OnSell(List<Entity> obj, int val)
+        {
+            foreach (Trap structure in obj.Where(o => o is Trap))
+            {
+                structure.OnPlayerDestroy();
+                structure.DeleteMe();
+            }
+        }
+        
+        private static PlayerOrder[] actions;
+        public static List<PlayerOrder> GetActions()
+        {
+            if (actions == null)
+            {
+                actions = new PlayerOrder[]
+                {
+                    new PlayerOrder
+                    {
+                        preferedSlotIndex = 14,
+                        defaultLabel = "Sell",
+                        onClick = OnSell,
+                        icon = Gamesystem.References.orderStopIcon
+                    },
+                };
+            }
+
+            return actions.ToList();
         }
     }
 }

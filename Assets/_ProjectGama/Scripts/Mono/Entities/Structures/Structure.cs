@@ -3,6 +3,8 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Mono.Actions;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Scriptable;
@@ -329,7 +331,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 foreach (Entity o in childObjects)
                 {
-                    o.DeleteMe();
+                    if(o != null) o.DeleteMe();
                 }
             }
 
@@ -692,6 +694,50 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             var tilePosition = Gamesystem.Instance.StructuresTilemap.WorldToCell(GetPosition());
 
             return Gamesystem.Instance.GridInformation.GetPositionProperty(tilePosition, "Room", (Object)null) as Room;
+        }
+        
+        private static void OnSell(List<Entity> obj, int val)
+        {
+            foreach (Structure structure in obj.Where(o => o is Structure))
+            {
+                structure.OnPlayerDestroy();
+                structure.DeleteMe();
+            }
+        }
+        
+        private static PlayerOrder[] actions;
+        public static List<PlayerOrder> GetActions()
+        {
+            if (actions == null)
+            {
+                actions = new PlayerOrder[]
+                {
+                    new PlayerOrder
+                    {
+                        preferedSlotIndex = 14,
+                        defaultLabel = "Sell",
+                        onClick = OnSell,
+                        icon = Gamesystem.References.orderStopIcon
+                    },
+                };
+            }
+
+            return actions.ToList();
+        }
+        
+        public override string GetEntityUiTitle()
+        {
+            return $"TODO";
+        }
+
+        public override string GetUiBriefDescription()
+        {
+            return "TODO";
+        }
+        
+        public override IEnumerable<ContextAction> GetContextMenuActions()
+        {
+            return base.GetContextMenuActions().Union(new List<ContextAction>());
         }
     }
 }

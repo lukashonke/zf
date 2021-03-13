@@ -1055,7 +1055,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Gamestatus.Instance.OnOvenChange();
         }
 
-        private static void OnDoNothing(List<Character> obj, int val)
+        private static void OnDoNothing(List<Entity> obj, int val)
         {
             foreach (Worker worker in obj.Where(o => o is Worker))
             {
@@ -1065,7 +1065,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        private static void OnWaitHere(List<Character> obj, int val)
+        private static void OnWaitHere(List<Entity> obj, int val)
         {
             foreach (Worker worker in obj.Where(o => o is Worker))
             {
@@ -1091,12 +1091,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     new PlayerOrder
                     {
-                        defaultLabel = "Stop work",
+                        preferedSlotIndex = 1,
+                        defaultLabel = "Stop Work",
                         onClick = OnDoNothing,
                         icon = Gamesystem.References.orderStopIcon
                     },
                     new PlayerOrder
                     {
+                        preferedSlotIndex = 2,
                         defaultLabel = "Pause work",
                         onClick = OnWaitHere,
                         getLabelFunc = (ch) => (((Worker)ch).isPausingActivities ? "Continue work" : "Pause work"),
@@ -1104,8 +1106,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         icon = Gamesystem.References.orderPauseWorkIcon,
                         iconFunc = (ch) => (((Worker)ch).isPausingActivities ? Gamesystem.References.orderContinueWorkIcon : Gamesystem.References.orderPauseWorkIcon),
                     },
-                    new PlayerOrder
+                    /*new PlayerOrder
                     {
+                        preferedSlotIndex = 2,
                         defaultLabel = "Avoid dangerous work",
                         onClick = OnAvoidDanger,
                         getLabelFunc = (ch) =>
@@ -1161,14 +1164,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                                 return Gamesystem.References.killIcon;
                             }
                         }
-                    },
+                    },*/
                 };
             }
 
             return actions.ToList();
         }
 
-        private static void OnAvoidDanger(List<Character> obj, int val)
+        private static void OnAvoidDanger(List<Entity> obj, int val)
         {
             foreach (Worker worker in obj.Where(o => o is Worker))
             {

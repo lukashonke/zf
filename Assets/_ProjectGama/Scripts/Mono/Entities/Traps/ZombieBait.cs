@@ -132,23 +132,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             base.Update();
         }
 
-        public override IEnumerable<ContextAction> GetContextMenuActions()
-        {
-            return base.GetContextMenuActions().Union(
-                new List<ContextAction>()
-                {
-                    new ContextAction
-                    {
-                        Label = this.generateHate ? "Disable" : "Enable",
-                        Action = (e) =>
-                        {
-                            this.generateHate = !this.generateHate;
-                        },
-                        Icon = Gamesystem.References.enableDisableIcon
-                    },
-                });
-        }
-
         public override void RegisterObject(GameObject prefab)
         {
             GameobjectHolder.Instance.AddGenericObject(this);

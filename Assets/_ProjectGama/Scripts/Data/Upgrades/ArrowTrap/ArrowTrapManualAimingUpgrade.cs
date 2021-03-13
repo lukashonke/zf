@@ -2,6 +2,7 @@
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Util;
@@ -33,7 +34,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
             return "Improves accuracy of this trap by enabling workers to aim this trap at incoming enemies in a wide angle.";
         }
 
-        public override void Apply(Character ch)
+        public override void Apply(Entity ch)
         {
             var trap = (ShootingTrap) ch;
 
@@ -56,26 +57,26 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap
             return new ItemCost[] { new ItemCost(GameResource.DemonEssence, 100) };
         }
 
-        public override void OnHoverUpdate(Character character)
+        public override void OnHoverUpdate(Entity entity)
         {
-            if (character is Mono.Entities.Traps.ArrowTrap trap)
+            if (entity is Mono.Entities.Traps.ArrowTrap trap)
             {
                 var heading = trap.GetForwardVector(Utils.PingBetweenAngles(angle, 20));
 
                 var heading1 = trap.GetForwardVector(angle);
                 var heading2 = trap.GetForwardVector(-angle);
 
-                var from1 = character.GetPosition();
+                var from1 = entity.GetPosition();
 
-                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(from1, from1 + heading1*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(ArrowTrapManualAimingUpgrade) + "border1");
-                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(from1, from1 + heading2*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(ArrowTrapManualAimingUpgrade) + "border2");
-                ShapesDrawer.Draw(() => Shapes.Draw.Line(from1, from1 + heading*trap.maxTriggerDistanceFromTrap), 0.1f, character.gameObject, false, nameof(ArrowTrapManualAimingUpgrade) + "line1");
+                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(from1, from1 + heading1*trap.maxTriggerDistanceFromTrap), 0.1f, entity.gameObject, false, nameof(ArrowTrapManualAimingUpgrade) + "border1");
+                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(from1, from1 + heading2*trap.maxTriggerDistanceFromTrap), 0.1f, entity.gameObject, false, nameof(ArrowTrapManualAimingUpgrade) + "border2");
+                ShapesDrawer.Draw(() => Shapes.Draw.Line(from1, from1 + heading*trap.maxTriggerDistanceFromTrap), 0.1f, entity.gameObject, false, nameof(ArrowTrapManualAimingUpgrade) + "line1");
             }
         }
 
-        public override void OnHoverEnd(Character character)
+        public override void OnHoverEnd(Entity entity)
         {
-            base.OnHoverEnd(character);
+            base.OnHoverEnd(entity);
             ShapesDrawer.Remove(nameof(ArrowTrapManualAimingUpgrade) + "line1");
             ShapesDrawer.Remove(nameof(ArrowTrapManualAimingUpgrade) + "border1");
             ShapesDrawer.Remove(nameof(ArrowTrapManualAimingUpgrade) + "border2");

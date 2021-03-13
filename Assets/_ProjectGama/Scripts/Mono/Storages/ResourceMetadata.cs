@@ -1,5 +1,6 @@
 ﻿using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Scriptable;
+using TMPro;
 
 namespace Assets._ProjectGama.Scripts.Mono.Storages
 {
@@ -12,5 +13,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Storages
         public GameResource resource;
 
         public TradeItem tradeSettings;
+
+        public TextMeshProUGUI uiPanelAmountInfo;
+        public TextMeshProUGUI uiPanelLimitInfo;
     }
 }

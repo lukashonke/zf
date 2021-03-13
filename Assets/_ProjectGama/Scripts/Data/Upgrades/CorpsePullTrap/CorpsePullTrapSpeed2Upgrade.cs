@@ -2,6 +2,7 @@
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data.Upgrades.DecoyTrap;
 using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 
 namespace Assets._ProjectGama.Scripts.Data.Upgrades.CorpsePullTrap
@@ -28,7 +29,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.CorpsePullTrap
             return "pull speed +100%";
         }
 
-        public override void Apply(Character ch)
+        public override void Apply(Entity ch)
         {
             var trap = (Mono.Entities.Traps.CorpsePullTrap) ch;
 

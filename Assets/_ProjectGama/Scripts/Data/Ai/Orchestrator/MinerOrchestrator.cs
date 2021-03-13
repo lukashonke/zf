@@ -2,10 +2,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data.Ai.Activities;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
+using Assets._ProjectGama.Scripts.Mono.Entities.Item;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
 using Pathfinding;
@@ -49,6 +51,13 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
 
         public IEnumerator FindClosestBoxToCarryResourcesTo(Worker worker)
         {
+            var resource = worker.carrying.OfType<Resource>().FirstOrDefault()?.GetResourceType() ?? GameResource.Money;
+            if (Gamestatus.Instance.GetFreeCapacityForResource(resource) <= 0)
+            {
+                worker.orchestratorData.nextOrchestrationTime = Time.time + 1f;
+                yield break;
+            }
+            
             List<StorageBox> allBoxes = new List<StorageBox>();
 
             if (Gamesystem.Instance.GameobjectHolder.structures.TryGetValue(typeof(StorageBox), out var smallBoxes))

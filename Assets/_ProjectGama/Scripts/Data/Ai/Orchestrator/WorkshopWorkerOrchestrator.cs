@@ -47,6 +47,12 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             var bench = worker.workshopBench;
             var craftedResource = worker.workshopBench.craftedResource;
             var craftedResourceMetadata = Gamestatus.Instance.resourceMetadata[craftedResource];
+            
+            if (Gamestatus.Instance.GetFreeCapacityForResource(craftedResource) <= 0)
+            {
+                worker.orchestratorData.nextOrchestrationTime = Time.time + 1f;
+                yield break;
+            }
 
             var requiredResources = craftedResourceMetadata.tradeSettings.costToCraft;
 

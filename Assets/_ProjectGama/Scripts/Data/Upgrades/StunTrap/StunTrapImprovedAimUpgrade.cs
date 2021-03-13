@@ -3,6 +3,7 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Util;
@@ -33,7 +34,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
             return "TODO";
         }
 
-        public override void Apply(Character ch)
+        public override void Apply(Entity ch)
         {
             var trap = (ShootingTrap) ch;
 
@@ -58,9 +59,9 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
             return new ItemCost[] { new ItemCost(GameResource.Wood, 100), new ItemCost(GameResource.DemonEssence, 100) };
         }
 
-        public override void OnHoverUpdate(Character character)
+        public override void OnHoverUpdate(Entity entity)
         {
-            if (character is Mono.Entities.Traps.StunTrap trap)
+            if (entity is Mono.Entities.Traps.StunTrap trap)
             {
                 int distance = trap.maxTriggerDistanceFromTrap + trap.maxTriggerDistanceFromTrap / 2;
                 var heading = trap.GetForwardVector(Utils.PingBetweenAngles(angle, 40));
@@ -68,17 +69,17 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
                 var heading1 = trap.GetForwardVector(angle);
                 var heading2 = trap.GetForwardVector(-angle);
 
-                var from1 = character.GetPosition();
+                var from1 = entity.GetPosition();
 
-                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(from1, from1 + heading1*distance), 0.1f, character.gameObject, false, nameof(StunTrapImprovedAimUpgrade) + "border1");
-                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(from1, from1 + heading2*distance), 0.1f, character.gameObject, false, nameof(StunTrapImprovedAimUpgrade) + "border2");
-                ShapesDrawer.Draw(() => Shapes.Draw.Line(from1, from1 + heading*distance), 0.1f, character.gameObject, false, nameof(StunTrapImprovedAimUpgrade) + "line1");
+                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(from1, from1 + heading1*distance), 0.1f, entity.gameObject, false, nameof(StunTrapImprovedAimUpgrade) + "border1");
+                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(from1, from1 + heading2*distance), 0.1f, entity.gameObject, false, nameof(StunTrapImprovedAimUpgrade) + "border2");
+                ShapesDrawer.Draw(() => Shapes.Draw.Line(from1, from1 + heading*distance), 0.1f, entity.gameObject, false, nameof(StunTrapImprovedAimUpgrade) + "line1");
             }
         }
 
-        public override void OnHoverEnd(Character character)
+        public override void OnHoverEnd(Entity entity)
         {
-            base.OnHoverEnd(character);
+            base.OnHoverEnd(entity);
             ShapesDrawer.Remove(nameof(StunTrapImprovedAimUpgrade) + "line1");
             ShapesDrawer.Remove(nameof(StunTrapImprovedAimUpgrade) + "border1");
             ShapesDrawer.Remove(nameof(StunTrapImprovedAimUpgrade) + "border2");
