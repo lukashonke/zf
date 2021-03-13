@@ -94,7 +94,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.52, y: 0.58}
+  m_Size: {x: 0.74, y: 0.80333334}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -359,6 +359,7 @@ MonoBehaviour:
   receiveDamageEffect: {fileID: 8277492051551087822}
   onDieEffect: {fileID: 5267273719304130785}
   receiveCriticalDamageEffect: {fileID: 1934169506257394260}
+  seeker: {fileID: 0}
   renderer: {fileID: 0}
   shadowRenderer: {fileID: 0}
   bloodPrefabs: []
@@ -435,29 +436,6 @@ MonoBehaviour:
   aiUpdateInterval: 0.5
   visibilityRange: 25
   aggressionReduceInterval: 3
-  scriptedWaveGroup:
-    spawnPosition: {fileID: 0}
-    entitiesToSpawn: []
-    behaviourType: 0
-    behaviour:
-      behaviour: 0
-      moveToPoint: {fileID: 0}
-      wanderToPoint: {fileID: 0}
-      guardTarget: {fileID: 0}
-      maxGuardDistance: 0
-      attackOnlyPlayer: 0
-      targetToAttack: {fileID: 0}
-      attackOnlyTarget: 0
-    behaviourSteps: []
-  scriptedBehaviour:
-    behaviour: 0
-    moveToPoint: {fileID: 0}
-    wanderToPoint: {fileID: 0}
-    guardTarget: {fileID: 0}
-    maxGuardDistance: 0
-    attackOnlyPlayer: 0
-    targetToAttack: {fileID: 0}
-    attackOnlyTarget: 0
   maxWanderDistance: 5
   slowlyWanderCloserToPlayer: 1
   wanderCloserToPlayerDistancePerSecond: 0.016
@@ -499,6 +477,7 @@ MonoBehaviour:
   sellOnDieAutomatically: 1
   sellOnCorpseDisappear: 0
   activityPointsWhenKilled: 0
+  meleePushNearbyCountObjects: 3
 --- !u!114 &7315946960774672250
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -724,7 +703,7 @@ BoxCollider2D:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 0.74, y: 0.80333334}
-    newSize: {x: 0.52, y: 0.58}
+    newSize: {x: 0.74, y: 0.80333334}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0

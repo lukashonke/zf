@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 5340148927789869841}
   - component: {fileID: 8610602795590401432}
   - component: {fileID: 3268486299502640232}
+  - component: {fileID: 2829924461518884231}
   m_Layer: 0
   m_Name: Cctv
   m_TagString: Untagged
@@ -250,8 +251,7 @@ MonoBehaviour:
   SpriteRenderer: {fileID: 0}
   builtByPlayer: 0
   visibilityRangeTiles: 8
-  unlockBuildAreaWidth: 8
-  unlockBuildAreaWidthDiagonally: 6
+  buildAreaIsBaseCenter: 0
 --- !u!61 &8610602795590401432
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -321,3 +321,22 @@ MonoBehaviour:
     enable: 0
     useColliders: 1
     useTilemapColliders: 0
+--- !u!95 &2829924461518884231
+Animator:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2306889248763664602}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 9781bd1e7302f87489842faf75792e6c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorControllerStateOnDisable: 0
