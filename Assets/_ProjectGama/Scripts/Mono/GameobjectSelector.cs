@@ -521,11 +521,18 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             if (GetSingleSelectedEntity() != null)
             {
+                Gamesystem.Instance.ContextMenuManager.OpenContextMenu(GetSingleSelectedEntity(), false);
+                
                 OnSelectionChanged(true);
                 OnSelectionChangeCharacters(new List<Entity>() {GetSingleSelectedEntity()});
             }
             else
             {
+                if (selected.Count == 1)
+                {
+                    Gamesystem.Instance.ContextMenuManager.OpenContextMenu(selected[0], false);    
+                }
+                
                 OnSelectionChanged(selected.Count > 0);
                 OnSelectionChangeCharacters(selected);
             }
