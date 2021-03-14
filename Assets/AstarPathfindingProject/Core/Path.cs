@@ -574,7 +574,7 @@ namespace Pathfinding {
 		private List<System.Object> claimed = new List<System.Object>();
 
         //TODO claimnout
-        // a pak v ITraversalModifieru, nody co jsou pod timto objektem, tak budou mit vyrazne snizenou Penalty - co vznikla diky velkemu poctu traverserù???
+        // a pak v ITraversalModifieru, nody co jsou pod timto objektem, tak budou mit vyrazne snizenou Penalty - co vznikla diky velkemu poctu traverserÅ¯???
 
         public long claimedObject = 0;
 

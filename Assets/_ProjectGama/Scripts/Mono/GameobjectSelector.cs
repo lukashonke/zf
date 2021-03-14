@@ -383,7 +383,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (redrawSelected)
                 {
-                    OnSelectionChange(GetSelectedEntities());
+                    OnSelectionChange(GetSelectedEntities(), false);
                     redrawSelected = false;
                 }
             }
@@ -517,18 +517,21 @@ namespace Assets._ProjectGama.Scripts.Mono
             actionsPerObjectType.Add(t, actions);
         }
 
-        private void OnSelectionChange(List<Entity> selected)
+        private void OnSelectionChange(List<Entity> selected, bool openContextMenu=true)
         {
             if (GetSingleSelectedEntity() != null)
             {
-                Gamesystem.Instance.ContextMenuManager.OpenContextMenu(GetSingleSelectedEntity(), false);
+                if (openContextMenu)
+                {
+                    Gamesystem.Instance.ContextMenuManager.OpenContextMenu(GetSingleSelectedEntity(), false);
+                }
                 
                 OnSelectionChanged(true);
                 OnSelectionChangeCharacters(new List<Entity>() {GetSingleSelectedEntity()});
             }
             else
             {
-                if (selected.Count == 1)
+                if (openContextMenu && selected.Count == 1)
                 {
                     Gamesystem.Instance.ContextMenuManager.OpenContextMenu(selected[0], false);    
                 }
