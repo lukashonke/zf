@@ -448,7 +448,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     new PlayerOrder
                     {
-                        preferedSlotIndex = 5,
+                        preferedSlotIndex = 4,
                         defaultLabel = "Guard here",
                         onClick = OnGuard,
                         getLabelFunc = (ch) => (((Soldier) ch).hasGuardTarget ? "Stop guarding" : "Guard here"),
@@ -474,7 +474,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     },
                     new PlayerOrder
                     {
-                        preferedSlotIndex = 7,
+                        preferedSlotIndex = 5,
                         defaultLabel = "Hold fire",
                         onClick = OnHoldFire,
                         getLabelFunc = (ch) => (((Soldier) ch).isHoldingFire ? "Resume fire" : "Hold fire"),

@@ -714,7 +714,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 {
                     new PlayerOrder
                     {
-                        preferedSlotIndex = 14,
+                        preferedSlotIndex = 11,
                         defaultLabel = "Sell",
                         onClick = OnSell,
                         icon = Gamesystem.References.orderStopIcon

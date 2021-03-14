@@ -44,13 +44,6 @@ namespace Assets._ProjectGama.Scripts.Mono
                 //LayoutRebuilder.ForceRebuildLayoutImmediate(go.GetComponent<RectTransform>());
             }
 
-            if (Gamesystem.Instance.MapEditor.entityClickInfo.IsActive())
-            {
-                var rect = Gamesystem.Instance.MapEditor.entityClickInfo.GetComponent<RectTransform>();
-
-                rect.position = Camera.main.WorldToScreenPoint(menuPosition);
-            }
-
             if (!enableContextMenus) return;
 
             bool noUIcontrolsInUse = EventSystem.current?.currentSelectedGameObject == null;
@@ -80,30 +73,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                     var selectedCount = Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters().Count;
                     if (selectedCount == 0 || (selectedCount == 1 && Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters()[0] == selectedEntitiesViaRightClick[0]))
                     {
-                        menuShown = true;
-
-                        var infoTabGo = Gamesystem.Instance.MapEditor.entityClickInfo;
-
                         var entity = selectedEntitiesViaRightClick[0];
-                        
-                        menuPosition = entity.GetPosition();
 
-                        // draw first entity info
-                        entity.FillContextMenuInfoPanel(infoTabGo);
+                        OpenContextMenu(entity, true);
 
-                        Gamesystem.Instance.GameobjectSelector.SelectSingleEntity(entity);
-
-                        MasterAudio.PlaySoundAndForget(Gamesystem.References.contextMenuOpenSoundEffect);
-
-                        this.entityInfoOpen = entity;
-
-                        this.tooltipNeedsRebuild = true;
-
-                        entity.OnEntityContextMenuOpen(true);
-
-                        var rect = infoTabGo.GetComponent<RectTransform>();
-
-                        rect.position = Camera.main.WorldToScreenPoint(entity.GetPosition());
+                        //rect.position = Camera.main.WorldToScreenPoint(entity.GetPosition());
 
                         //infoTabGo.SetActive(true);
                     }
@@ -117,6 +91,33 @@ namespace Assets._ProjectGama.Scripts.Mono
                     CloseOpenObjectContextMenu();
                 }
             }
+        }
+
+        public void OpenContextMenu(Entity entity, bool setAsSelected)
+        {
+            menuShown = true;
+
+            var infoTabGo = Gamesystem.Instance.MapEditor.entityClickInfo;
+                        
+            menuPosition = entity.GetPosition();
+
+            // draw first entity info
+            entity.FillContextMenuInfoPanel(infoTabGo);
+
+            if (setAsSelected)
+            {
+                Gamesystem.Instance.GameobjectSelector.SelectSingleEntity(entity);
+            }
+
+            MasterAudio.PlaySoundAndForget(Gamesystem.References.contextMenuOpenSoundEffect);
+
+            this.entityInfoOpen = entity;
+
+            this.tooltipNeedsRebuild = true;
+
+            entity.OnEntityContextMenuOpen(true);
+
+            var rect = infoTabGo.GetComponent<RectTransform>();
         }
 
         public void CloseOpenObjectContextMenu()

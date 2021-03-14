@@ -986,7 +986,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
             GameObject panelGo;
 
-            panelGo = infoPanel.GetChildByNameRecursively("CircleContainer");
+            panelGo = infoPanel.GetChildByNameRecursively("UpgradesContainer");
 
             if (team == Team.Player && IsKnownToPlayer())
             {
