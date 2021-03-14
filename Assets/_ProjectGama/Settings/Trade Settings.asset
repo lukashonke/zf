@@ -40,7 +40,7 @@ MonoBehaviour:
     initialAmount: 0
     visibleInResourcesOverview: 1
     slotTaken: 100
-    initialLimitInStorage: 55
+    initialLimitInStorage: 500
     activityPointPerResource: 0
     boughtAmountFirstButton: 10
     boughtAmountSecondButton: 100
@@ -54,7 +54,7 @@ MonoBehaviour:
     initialAmount: 0
     visibleInResourcesOverview: 1
     slotTaken: 100
-    initialLimitInStorage: 15
+    initialLimitInStorage: 500
     activityPointPerResource: 0
     boughtAmountFirstButton: 10
     boughtAmountSecondButton: 100
@@ -68,7 +68,7 @@ MonoBehaviour:
     initialAmount: 0
     visibleInResourcesOverview: 1
     slotTaken: 1
-    initialLimitInStorage: 5
+    initialLimitInStorage: 1000
     activityPointPerResource: 0
     boughtAmountFirstButton: 1
     boughtAmountSecondButton: 10
@@ -146,7 +146,7 @@ MonoBehaviour:
     initialAmount: 0
     visibleInResourcesOverview: 1
     slotTaken: 100
-    initialLimitInStorage: 5
+    initialLimitInStorage: 0
     activityPointPerResource: 0
     boughtAmountFirstButton: 10
     boughtAmountSecondButton: 100
