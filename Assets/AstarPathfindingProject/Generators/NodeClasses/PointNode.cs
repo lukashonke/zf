@@ -61,8 +61,8 @@ namespace Pathfinding {
 			AstarPath.active.hierarchicalGraph.AddDirtyNode(this);
 		}
 
-		public override void UpdateRecursiveG (Path path, PathNode pathNode, PathHandler handler) {
-			pathNode.UpdateG(path);
+		public override void UpdateRecursiveG (Path path, PathNode pathNode, PathHandler handler, GraphNode fromNode) {
+			pathNode.UpdateG(path, fromNode);
 
 			handler.heap.Add(pathNode);
 
@@ -70,7 +70,7 @@ namespace Pathfinding {
 				GraphNode other = connections[i].node;
 				PathNode otherPN = handler.GetPathNode(other);
 				if (otherPN.parent == pathNode && otherPN.pathID == handler.PathID) {
-					other.UpdateRecursiveG(path, otherPN, handler);
+					other.UpdateRecursiveG(path, otherPN, handler, pathNode.node);
 				}
 			}
 		}
@@ -185,7 +185,7 @@ namespace Pathfinding {
 			for (int i = 0; i < connections.Length; i++) {
 				GraphNode other = connections[i].node;
 
-				if (path.CanTraverse(other)) {
+				if (path.CanTraverse(other, pathNode.node)) {
 					PathNode pathOther = handler.GetPathNode(other);
 
 					if (pathOther.pathID != handler.PathID) {
@@ -195,18 +195,18 @@ namespace Pathfinding {
 						pathOther.cost = connections[i].cost;
 
 						pathOther.H = path.CalculateHScore(other);
-						pathOther.UpdateG(path);
+						pathOther.UpdateG(path, pathNode.node);
 
 						handler.heap.Add(pathOther);
 					} else {
 						//If not we can test if the path from this node to the other one is a better one then the one already used
 						uint tmpCost = connections[i].cost;
 
-						if (pathNode.G + tmpCost + path.GetTraversalCost(other) < pathOther.G) {
+						if (pathNode.G + tmpCost + path.GetTraversalCost(other, pathNode.node) < pathOther.G) {
 							pathOther.cost = tmpCost;
 							pathOther.parent = pathNode;
 
-							other.UpdateRecursiveG(path, pathOther, handler);
+							other.UpdateRecursiveG(path, pathOther, handler, pathNode.node);
 						}
 					}
 				}

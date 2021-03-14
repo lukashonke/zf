@@ -329,7 +329,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
             if (childObjects != null)
             {
-                foreach (Entity o in childObjects)
+                foreach (Entity o in childObjects.ToList())
                 {
                     if(o != null) o.DeleteMe();
                 }
@@ -366,11 +366,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         /// add child object to this structure - object that cannot live without this structure.
         /// Example: trap built upon wall
         /// </summary>
-        public void AddChildObject(Entity obj)
+        public virtual void AddChildObject(Entity obj)
         {
             if(childObjects == null) childObjects = new List<Entity>();
 
             childObjects.Add(obj);
+        }
+        
+        public virtual void RemoveChildObject(Entity obj)
+        {
+            if (childObjects != null)
+            {
+                childObjects.Remove(obj);
+            }
         }
 
         /// <summary>

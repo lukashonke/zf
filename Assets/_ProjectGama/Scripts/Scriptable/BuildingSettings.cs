@@ -195,6 +195,21 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.Stairs,
+                        label = "Stairs",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 2)},
+                        action = BuildAction.Buy,
+                        entity = new TiledBuildEntity
+                        {
+                            prefab = Gamesystem.References.stairs,
+                            snapToTileCenter = true
+                        },
+                        description = "Allows climbing on wooden platforms.",
+                        additionalDescription = new List<string>() { "" },
+                        buildOnGround = true
+                    },
+                    new BuildMenuItem
+                    {
                         id = PrefabIds.StoneDoor,
                         label = "Stone Gate",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 2)},

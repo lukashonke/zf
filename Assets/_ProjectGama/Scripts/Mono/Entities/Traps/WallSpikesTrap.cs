@@ -3,6 +3,7 @@ using System.Collections;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
@@ -261,6 +262,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
 
             parentInitialized = true;
+        }
+
+        public override void DeleteMe()
+        {
+            base.DeleteMe();
+
+            if (this.parentEntity != null)
+            {
+                if (this.parentEntity.GetEntity() is Structure s)
+                {
+                    s.RemoveChildObject(this);
+                }    
+            }
         }
 
         public override string GetVelocityDamageSound()

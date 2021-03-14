@@ -141,7 +141,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         protected bool onHoverSelected;
         protected bool onEntityInfoOpened;
 
-        private bool canBeInsideWalls = false;
+        public bool hasColliderWithWallsDisabled = false;
         public SpriteRenderer SpriteRenderer;
 
         public bool builtByPlayer = false;
@@ -1857,7 +1857,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         public bool CanBeInsideWalls()
         {
-            return canBeInsideWalls;
+            return hasColliderWithWallsDisabled;
         }
 
         public virtual void SetDrawnBy(long? entityId)
@@ -1896,7 +1896,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 if (child.gameObject.layer == Utils.COLLIDER_WITH_WALLS_LAYER)
                 {
                     child.enabled = enable;
-                    canBeInsideWalls = !enable;
+                    hasColliderWithWallsDisabled = !enable;
                 }
             }
         }
@@ -2092,6 +2092,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public virtual void UpdateWhilePlayerSelected()
         {
 
+        }
+
+        public virtual bool WhenBuiltOnWallOccupiesFullWall()
+        {
+            return false;
         }
 
         /// <summary>

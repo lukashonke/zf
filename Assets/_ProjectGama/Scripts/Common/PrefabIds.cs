@@ -147,6 +147,8 @@
         StrongZombieHouse = 102,
         
         Farm = 103,
+        
+        Stairs = 104,
 
     } // pro lepsi mergovani, na konci radku vzdy carku
 }

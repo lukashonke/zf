@@ -300,13 +300,13 @@ namespace Pathfinding {
 			return false;
 		}
 
-		public override void UpdateRecursiveG (Path path, PathNode pathNode, PathHandler handler) {
+		public override void UpdateRecursiveG (Path path, PathNode pathNode, PathHandler handler, GraphNode fromNode) {
 			GridGraph gg = GetGridGraph(GraphIndex);
 
 			int[] neighbourOffsets = gg.neighbourOffsets;
 			GridNode[] nodes = gg.nodes;
 
-			pathNode.UpdateG(path);
+			pathNode.UpdateG(path, fromNode);
 			handler.heap.Add(pathNode);
 
 			ushort pid = handler.PathID;
@@ -315,12 +315,12 @@ namespace Pathfinding {
 				if (HasConnectionInDirection(i)) {
 					GridNode other = nodes[index + neighbourOffsets[i]];
 					PathNode otherPN = handler.GetPathNode(other);
-					if (otherPN.parent == pathNode && otherPN.pathID == pid) other.UpdateRecursiveG(path, otherPN, handler);
+					if (otherPN.parent == pathNode && otherPN.pathID == pid) other.UpdateRecursiveG(path, otherPN, handler, this);
 				}
 			}
 
 #if !ASTAR_GRID_NO_CUSTOM_CONNECTIONS
-			base.UpdateRecursiveG(path, pathNode, handler);
+			base.UpdateRecursiveG(path, pathNode, handler, fromNode);
 #endif
 		}
 
@@ -864,7 +864,7 @@ namespace Pathfinding {
 				for (int i = 0; i < 8; i++) {
 					if (HasConnectionInDirection(i)) {
 						GridNode other = nodes[index + neighbourOffsets[i]];
-						if (!path.CanTraverse(other)) continue;
+						if (!path.CanTraverse(other, pathNode.node)) continue;
 
 						PathNode otherPN = handler.GetPathNode(other);
 
@@ -878,7 +878,7 @@ namespace Pathfinding {
 							otherPN.cost = tmpCost;
 
 							otherPN.H = path.CalculateHScore(other);
-							otherPN.UpdateG(path);
+							otherPN.UpdateG(path, pathNode.node);
 
 							handler.heap.Add(otherPN);
 						} else {
@@ -889,7 +889,7 @@ namespace Pathfinding {
 #if ASTAR_NO_TRAVERSAL_COST
 							if (pathNode.G+tmpCost < otherPN.G)
 #else
-							if (pathNode.G+tmpCost+path.GetTraversalCost(other) < otherPN.G)
+							if (pathNode.G+tmpCost+path.GetTraversalCost(other, pathNode.node) < otherPN.G)
 #endif
 							{
 								//Debug.Log ("Path better from " + NodeIndex + " to " + otherPN.node.NodeIndex + " " + (pathNode.G+tmpCost+path.GetTraversalCost(other)) + " < " + otherPN.G);
@@ -897,7 +897,7 @@ namespace Pathfinding {
 
 								otherPN.parent = pathNode;
 
-								other.UpdateRecursiveG(path, otherPN, handler);
+								other.UpdateRecursiveG(path, otherPN, handler, pathNode.node);
 							}
 						}
 					}

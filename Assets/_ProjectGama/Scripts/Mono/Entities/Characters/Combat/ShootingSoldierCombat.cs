@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
 using PathologicalGames;
 using UnityEngine;
@@ -310,10 +311,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
                 soldier.loadedAmmoEffect?.ApplyProjectileProperties(projectile);
 
-                Physics2D.IgnoreCollision(bulletCollider, soldier.GetComponent<Collider2D>());
+                projectile.ResetIgnoredColliders();
+                
+                projectile.IgnoreCollider(soldier.GetComponent<Collider2D>());
                 if (soldier.parentEntity != null)
                 {
-                    Physics2D.IgnoreCollision(bulletCollider, soldier.parentEntity.GetComponent<Collider2D>());
+                    projectile.IgnoreCollider(soldier.parentEntity.GetComponent<Collider2D>());
+                }
+
+                if (soldier.hasColliderWithWallsDisabled)
+                {
+                    if (soldier.structureStandingOn is Wall wall)
+                    {
+                        projectile.IgnoreCollider(soldier.structureStandingOn.physicsCollider);
+                        foreach (Wall neighbourWall in wall.neighbourWalls)
+                        {
+                            projectile.IgnoreCollider(neighbourWall.physicsCollider);
+                        }
+                    }
                 }
 
                 int hitChance; // 100% - 1000

@@ -1295,8 +1295,10 @@ namespace Assets._ProjectGama.Scripts.Util
             return true;
         }
 
-        public static bool CanBeAttackedByZombie(Structure s)
+        public static bool CanBeAttackedByZombie(Structure s, Zombie z)
         {
+            //TODO !! check is walking on walls
+            //return (s is Wall wall && (!wall.isWalkable || !z.hasColliderWithWallsDisabled)) || s is Door;
             return s is Wall || s is Door;
         }
 

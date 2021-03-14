@@ -174,6 +174,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.baseCenter,
                 references.zombieHouse,
                 references.zombieHouseStrong,  
+                references.stairs,
             };
 
             ammoTypes.Add(GameResource.InfiniteAmmo, new InfiniteAmmo());

@@ -35,7 +35,7 @@ namespace Assets._ProjectGama.Scripts.Util
         public static List<Upgrade> GetAvailableUpgrades(Entity entity, List<Upgrade> availableUpgrades)
         {
             var character = entity as Character;
-            if (character == null) return availableUpgrades;
+            if (character == null || availableUpgrades == null) return availableUpgrades;
 
             var retValue = new List<Upgrade>();
 
