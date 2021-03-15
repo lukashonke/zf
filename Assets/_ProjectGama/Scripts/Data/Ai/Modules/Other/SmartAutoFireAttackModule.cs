@@ -184,7 +184,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
                 if (character.structureStandingOn != null && hitEntity is Wall hitWall)
                 {
-                    if (character.structureStandingOn is Wall wall)
+                    if (character.structureStandingOn is Wall wall && wall.isAlive)
                     {
                         // TODO vzit jen zdi kolmy k targetu
                         if (hitEntity != null && wall.neighbourWalls.Contains(hitWall))

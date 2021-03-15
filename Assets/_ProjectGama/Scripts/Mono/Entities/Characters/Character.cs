@@ -2227,6 +2227,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 isStunned = false;
                 RecalculateMovementSpeed();
             }
+
+            if (hasColliderWithWallsDisabled)
+            {
+                if (structureStandingOn == null || !structureStandingOn.isAlive)
+                {
+                    structureStandingOn = null;
+                    ToggleColliderWithWalls(false);
+                }
+            }
         }
 
         protected virtual void ModifierCheck()

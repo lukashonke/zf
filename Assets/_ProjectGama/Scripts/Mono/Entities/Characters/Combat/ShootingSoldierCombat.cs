@@ -80,7 +80,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                         soldier.attackTargetDistance = dist;
 
                         aimDuration = Math.Max(soldier.minAimingDuration, soldier.aimingDurationCurve.Evaluate(dist / 10f));
-                        Debug.Log($"{soldier.currentWeapon.ToString()} aim duration " + aimDuration);
+                        //Debug.Log($"{soldier.currentWeapon.ToString()} aim duration " + aimDuration);
 
                         aimingTime = 0;
                         soldier.aimBar.show = true;
@@ -178,7 +178,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
                                 SetIsAiming(soldier, false);
 
-                                Debug.Log($"{soldier.currentWeapon.ToString()} ==============");
+                                //Debug.Log($"{soldier.currentWeapon.ToString()} ==============");
                             }
                         }
                         else if (canFireResult == CanFireResult.AbortAim)
@@ -321,7 +321,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
                 if (soldier.hasColliderWithWallsDisabled)
                 {
-                    if (soldier.structureStandingOn is Wall wall)
+                    if (soldier.structureStandingOn is Wall wall && wall.isAlive)
                     {
                         projectile.IgnoreCollider(soldier.structureStandingOn.physicsCollider);
                         foreach (Wall neighbourWall in wall.neighbourWalls)
@@ -347,8 +347,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                         hitChance = (int)Mathf.Clamp(1 * aimReductionPerDistance * singleFireAccuracyChanceBonusMul * 1000, soldier.minAccuracy, 1000);
                         critChance = (int)Mathf.Clamp(1 * critReduction * singleFireCritChanceBonusMul * 1000, soldier.minCritRate, 1000);
 
-                        Debug.Log($"{soldier.currentWeapon.ToString()} accuracy reduced {aimReductionPerDistance}%      hit chance {hitChance / 1000f}");
-                        Debug.Log($"{soldier.currentWeapon.ToString()} crit rate reduction {critReduction}%    crit chance {critChance / 1000f}");
+                        //Debug.Log($"{soldier.currentWeapon.ToString()} accuracy reduced {aimReductionPerDistance}%      hit chance {hitChance / 1000f}");
+                        //Debug.Log($"{soldier.currentWeapon.ToString()} crit rate reduction {critReduction}%    crit chance {critChance / 1000f}");
 
                         break;
                     case FireMode.Burst:
@@ -370,8 +370,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                             critChance = Mathf.Clamp(critChance - soldier.burstFireReduceChancePerNextShot * semiautoRoundIndex, soldier.minCritRate, 1000);
                         }
 
-                        Debug.Log($"{soldier.currentWeapon.ToString()} accuracy reduced {burstFireAimReductionPerDistance}%      hit chance {hitChance / 1000f}");
-                        Debug.Log($"{soldier.currentWeapon.ToString()} crit rate reduction {burstFireCritReduction}%    crit chance {critChance / 1000f}");
+                        //Debug.Log($"{soldier.currentWeapon.ToString()} accuracy reduced {burstFireAimReductionPerDistance}%      hit chance {hitChance / 1000f}");
+                        //Debug.Log($"{soldier.currentWeapon.ToString()} crit rate reduction {burstFireCritReduction}%    crit chance {critChance / 1000f}");
 
                         break;
                     case FireMode.FullAuto:
@@ -385,8 +385,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                         hitChance = (int)Mathf.Clamp(1 * fullAutoAimReductionPerDistance * fullAutoFireAccuracyChanceBonusMul * 1000, soldier.minAccuracy, 1000);
                         critChance = (int)Mathf.Clamp(1 * fullAutoCritReduction * fullAutoFireCritChanceBonusMul * 1000, soldier.minCritRate, 1000);
 
-                        Debug.Log($"{soldier.currentWeapon.ToString()} accuracy reduced {fullAutoAimReductionPerDistance}%      hit chance {hitChance / 1000f}");
-                        Debug.Log($"{soldier.currentWeapon.ToString()} crit rate reduction {fullAutoCritReduction}%    crit chance {critChance / 1000f}");
+                        //Debug.Log($"{soldier.currentWeapon.ToString()} accuracy reduced {fullAutoAimReductionPerDistance}%      hit chance {hitChance / 1000f}");
+                        //Debug.Log($"{soldier.currentWeapon.ToString()} crit rate reduction {fullAutoCritReduction}%    crit chance {critChance / 1000f}");
 
                         break;
                     default:

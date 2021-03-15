@@ -201,8 +201,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 
         public void IgnoreCollider(Collider2D collider)
         {
-            Physics2D.IgnoreCollision(collider, collider);
-            ignoredColliders.Add(collider);
+            if (collider != null)
+            {
+                Physics2D.IgnoreCollision(collider, collider);
+                ignoredColliders.Add(collider);    
+            }
         }
 
         private void RestorePrefabParameters()

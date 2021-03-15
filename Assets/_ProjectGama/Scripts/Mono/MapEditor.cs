@@ -3662,7 +3662,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                     if (position == null)
                     {
-                        position = RoomUtils.GetRandomPositionInRoom(spawner.GetRoom());
+                        position = Utils.GenerateRandomPositionAround(spawner.GetPosition(), 2f, 1f);
                     }
 
                     character.SetMoveTarget(() => position.Value);
