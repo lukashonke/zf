@@ -213,6 +213,7 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
   buildDuration: 4
+  hasColliderWithWallsDisabled: 0
   SpriteRenderer: {fileID: 0}
   builtByPlayer: 0
   visibilityRangeTiles: 10
@@ -426,6 +427,7 @@ GameObject:
   - component: {fileID: 2789446455793026543}
   - component: {fileID: 5200114212472592773}
   - component: {fileID: 84465438442964738}
+  - component: {fileID: 4118172859368865124}
   m_Layer: 18
   m_Name: Sprite
   m_TagString: Untagged
@@ -681,6 +683,7 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 1
   buildDuration: 4
+  hasColliderWithWallsDisabled: 0
   SpriteRenderer: {fileID: 0}
   builtByPlayer: 0
   tile: {fileID: 0}
@@ -696,6 +699,37 @@ MonoBehaviour:
   unmaskFow: 0
   unmaskFowSize: {x: 0, y: 0}
   parentStructure: {fileID: 0}
+--- !u!114 &4118172859368865124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6382595962929755651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b130f358dcb26548b2ff0923d496dc6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  team: 0
+  brightness: 1
+  shapeType: 1
+  absoluteOffset: 0
+  offset: {x: 0, y: 0}
+  boxSize: {x: 16, y: 16}
+  circleRadius: 5
+  innerRadius: 1
+  angle: 180
+  texture: {fileID: 0}
+  rotateToForward: 0
+  lineOfSightMask:
+    serializedVersion: 2
+    m_Bits: 0
+  lineOfSightRaycastCount: 100
+  lineOfSightPenetration: 0
+  multithreading: 0
+  cellBased: 0
+  snapToPixelCenter: 0
 --- !u!1 &8209814869204838015
 GameObject:
   m_ObjectHideFlags: 0
