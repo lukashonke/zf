@@ -503,10 +503,13 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
   buildDuration: 4
+  hasColliderWithWallsDisabled: 0
   SpriteRenderer: {fileID: 0}
   builtByPlayer: 0
+  colliderWithWalls: {fileID: 0}
   receiveDamageEffect: {fileID: 2019913173692898082}
   onDieEffect: {fileID: 0}
+  fowUnit: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 7680474967044716264}
   seeker: {fileID: 0}
   renderer: {fileID: 0}
@@ -578,9 +581,9 @@ MonoBehaviour:
   physicalDamageResistanceNegation: 0
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1
-  enableAnimator: 0
+  enableAnimator: 1
   meleeAttackSchedulesEnd: 0
-  canWalkOnWalls: 0
+  structureStandingOn: {fileID: 0}
   onSelectedSound: 
   onOrderSound: GenericOrder
   mentalStatus: 0
@@ -788,7 +791,7 @@ Animator:
   m_GameObject: {fileID: 7742578782498104342}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 0476e545977c5b24aabaeeba3f16e835, type: 2}
+  m_Controller: {fileID: 9100000, guid: a3c9d814e1ffebe4886e182ff3ed9e1d, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

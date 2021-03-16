@@ -2460,10 +2460,11 @@ namespace Assets._ProjectGama.Scripts.Mono
         private void BuildMenu(BuildMenuCategory menu)
         {
             var panel = GameObject.Instantiate(itemSelectorPanel, itemSelectorPanel.transform.parent);
+            //panel.transform.SetSiblingIndex(itemSelectorPanel.transform.GetSiblingIndex() + 1);
 
             var panelTransform = panel.GetComponent<RectTransform>();
-
-            panelTransform.SetAsFirstSibling();
+            panelTransform.SetSiblingIndex(itemSelectorPanel.transform.GetSiblingIndex() + 1);
+            //panelTransform.SetAsFirstSibling();
 
             foreach (BuildMenuItem item in menu.items)
             {
