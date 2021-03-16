@@ -195,6 +195,21 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.WoodenTower,
+                        label = "Wooden Tower/Bunker",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 2)},
+                        action = BuildAction.Buy,
+                        entity = new TiledBuildEntity
+                        {
+                            prefab = Gamesystem.References.woodenTower,
+                            snapToTileCenter = true
+                        },
+                        description = "Zombies can climb this.",
+                        additionalDescription = new List<string>() { "" },
+                        buildOnGround = true
+                    },
+                    new BuildMenuItem
+                    {
                         id = PrefabIds.Stairs,
                         label = "Stairs",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 2)},

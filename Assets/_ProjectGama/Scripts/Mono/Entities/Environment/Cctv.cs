@@ -19,7 +19,7 @@ using UnityEngine.Tilemaps;
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
 {
     [JsonObject(MemberSerialization.OptIn)]
-    public class Cctv : PlayerObject
+    public class Cctv : Structure
     {
         public int visibilityRangeTiles = 10;
 

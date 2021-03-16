@@ -149,6 +149,7 @@
         Farm = 103,
         
         Stairs = 104,
+        WoodenTower = 105,
 
     } // pro lepsi mergovani, na konci radku vzdy carku
 }

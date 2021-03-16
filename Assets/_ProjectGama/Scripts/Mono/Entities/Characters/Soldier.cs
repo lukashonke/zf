@@ -572,6 +572,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 }
             }
         }
+        
+        public override bool CanGenerateAggressionInOthers()
+        {
+            if (hasColliderWithWallsDisabled)
+            {
+                // is on or inside walls
+                return false;
+            }
+            
+            return true;
+        }
 
         /// <summary>
         /// sets the desired target (obtained by calling the func) as automatic shooting target.

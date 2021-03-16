@@ -212,6 +212,7 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 1
   buildDuration: 3
+  hasColliderWithWallsDisabled: 0
   SpriteRenderer: {fileID: 0}
   builtByPlayer: 0
   tile: {fileID: 11400000, guid: e20c6ffb3a2505b4495b8d6d3e34ca02, type: 2}
@@ -229,8 +230,9 @@ MonoBehaviour:
   unmaskFowSize: {x: 2, y: 2}
   parentStructure: {fileID: 0}
   canSurroundRooms: 1
-  pathfindingTag: 7
-  isWalkable: 1
+  pathfindingTag: 2
+  pathfindingTagWhenAnyChildObject: 2
+  isWalkable: 0
   neighbourWalls: []
 --- !u!212 &6713588047526161907
 SpriteRenderer:

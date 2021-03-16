@@ -36,6 +36,8 @@ namespace Assets._ProjectGama.Scripts.Common
 
         public const float hitResourceBecomeTransparentMinDuration = 3f;
 
+        public const bool soldiersGenerateAggressionWhenOnWalls = false;
+
         public static Vector3Int[] cctvTiles;
         public static Vector3Int[] mapTilesCenter;
 
