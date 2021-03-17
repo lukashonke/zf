@@ -47,6 +47,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         {
 
         }
+        
+        public virtual void OnAnimationEvent(Character.AnimationEvents eventId)
+        {
+            
+        }
 
         public virtual void OnNotifiedCollisionEnter2D(NotifyParentAboutCollisions collision, Collision2D collision2D)
         {

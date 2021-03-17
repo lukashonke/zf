@@ -151,7 +151,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public int minCritRate = 10;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("When shooting-aiming (no automatic fire), this is the minimum duration the soldier needs to aim before it can shoot.")]
         public float minAimingDuration = 0.1f;
-
+        
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("Player orders to soldier's fire mode. Default value is 'AI' - AI manages its shooting mode.")]
         public FireMode forcedFireMode = FireMode.AI;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("Current soldier's fire mode.")]

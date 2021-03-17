@@ -17,6 +17,8 @@ namespace Assets._ProjectGama.Scripts.Util.Animation
         public abstract void SetTrigger(string name);
         public abstract void ResetTrigger(string name);
 
+        public abstract void SetBool(string name, bool val);
+
         public abstract void SetSpeed(float speed);
         public abstract void SetFloat(string name, float val);
 

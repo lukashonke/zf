@@ -42,9 +42,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             s.isAiming = b;
         }
 
+        public void SetAimAnimation(Soldier s, bool b)
+        {
+            Debug.Log("SetShootAnimation = " + b, s);
+            
+            s.animator?.SetBool("RangedAttack", b);
+        }
+
         public override void Update()
         {
             var soldier = (Soldier) character;
+            
+            soldier.animator?.ResetTrigger("Shoot");
 
             if (soldier.magazineAmmo <= 0 && !soldier.isReloading)
             {
@@ -78,6 +87,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
                         dist = Utils.Dist1(soldier.GetPosition(), targetEntity != null ? targetEntity.GetPosition() : target.transform.position);
                         soldier.attackTargetDistance = dist;
+                        
+                        
+                        
+                        //TODO rozdelit animace!! AIM a FIRE
+                        
 
                         aimDuration = Math.Max(soldier.minAimingDuration, soldier.aimingDurationCurve.Evaluate(dist / 10f));
                         //Debug.Log($"{soldier.currentWeapon.ToString()} aim duration " + aimDuration);
@@ -86,6 +100,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                         soldier.aimBar.show = true;
                         soldier.aimBar.maxValue = (int) (aimDuration * 1000); // to ms
                         soldier.aimBar.value = 0;
+                        
+                        //SetAimAnimation(soldier, true);
                     }
                     else
                     {
@@ -97,6 +113,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                                 soldier.aimBar.value = (int)(aimingTime * 1000); // to ms
                                 soldier.statusbar.Recalculate(soldier.aimBar);
                             }
+
+                            SetAimAnimation(soldier, true);
                         }
                         else
                         {
@@ -108,6 +126,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                                 soldier.aimBar.value = (int)(aimingTime * 1000); // to ms
                                 soldier.statusbar.Recalculate(soldier.aimBar);
                             }
+                            
+                            SetAimAnimation(soldier, false);
                         }
                     }
 
@@ -177,6 +197,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                                 }
 
                                 SetIsAiming(soldier, false);
+                                
+                                SetAimAnimation(soldier, false);
 
                                 //Debug.Log($"{soldier.currentWeapon.ToString()} ==============");
                             }
@@ -189,12 +211,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                                 soldier.aimBar.show = false;
                                 soldier.statusbar.Recalculate(soldier.aimBar);
                             }
+                            
+                            SetAimAnimation(soldier, false);
                         }
                     }
                 }
                 else
                 {
                     SetIsAiming(soldier, false);
+                    
+                    SetAimAnimation(soldier, false);
                 }
             }
             else
@@ -205,6 +231,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                     soldier.aimBar.show = false;
                     soldier.statusbar.Recalculate(soldier.aimBar);
                 }
+                
+                SetAimAnimation(soldier, false);
 
                 if (autoShootTarget != null)
                 {
@@ -221,6 +249,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             if (soldier.attackTarget == null)
             {
                 SetIsAiming(soldier, false);
+                SetAimAnimation(soldier, false);
             }
         }
 

@@ -1482,10 +1482,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return 1f;
         }
 
-        enum AnimationEvents
+        public enum AnimationEvents
         {
             AttackHit = 1,
-            AttackFinished = 2
+            AttackFinished = 2,
+            Shoot = 3
         }
 
         /// <summary>
@@ -1497,6 +1498,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 case (int) AnimationEvents.AttackHit:
                     MeleeAttackAnimationHit();
+                    break;
+                case (int) AnimationEvents.Shoot:
+                    combat.OnAnimationEvent((AnimationEvents) eventId);
                     break;
                 case (int) AnimationEvents.AttackFinished:
 
