@@ -63,7 +63,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
 
         public override ItemCost[] GetResourceCost()
         {
-            return new ItemCost[] { new ItemCost(GameResource.Wood, 10) };
+            return new ItemCost[] { new ItemCost(GameResource.Wood, 2) };
         }
     }
 }

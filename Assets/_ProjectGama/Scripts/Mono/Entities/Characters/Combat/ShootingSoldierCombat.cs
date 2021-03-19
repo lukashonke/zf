@@ -88,11 +88,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                         dist = Utils.Dist1(soldier.GetPosition(), targetEntity != null ? targetEntity.GetPosition() : target.transform.position);
                         soldier.attackTargetDistance = dist;
                         
-                        
-                        
-                        //TODO rozdelit animace!! AIM a FIRE
-                        
-
                         aimDuration = Math.Max(soldier.minAimingDuration, soldier.aimingDurationCurve.Evaluate(dist / 10f));
                         //Debug.Log($"{soldier.currentWeapon.ToString()} aim duration " + aimDuration);
 
