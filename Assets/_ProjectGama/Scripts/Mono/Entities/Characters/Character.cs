@@ -1798,8 +1798,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (crit)
             {
                 damage = (int) Math.Round(damage * GetCriticalDamageMultiplier(type));
-
-                Gamesystem.Instance.GamespaceCanvas.AddMessage(hitEntity.GetPosition(), "Critical!", 1f);
             }
 
             return crit;

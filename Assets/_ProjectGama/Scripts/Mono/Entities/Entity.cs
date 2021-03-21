@@ -11,7 +11,9 @@ using Assets._ProjectGama.Scripts.Mono.Actions;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
+using Assets._ProjectGama.Scripts.Mono.Entities.Item;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
@@ -45,6 +47,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [HideInInspector][FoldoutGroup("References")] public Healthbar healthbar; // TODO healthbar should be replaced by more generic statusbar
         [HideInInspector][FoldoutGroup("References")] public Statusbar statusbar;
         [HideInInspector][FoldoutGroup("References")] protected GameObject selectedIndicator;
+        
+        [HideInInspector][FoldoutGroup("References")] public CompositeStructure parentCompositeStructure;
 
         [SoundGroup] [FoldoutGroup("Sounds")] public string onBuiltSound;
         [SoundGroup] [FoldoutGroup("Sounds")] public string onDieSound;
@@ -201,6 +205,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
             isAlive = hp > 0;
             this.SpriteRenderer = GetComponent<SpriteRenderer>();
+
+            if (!(this is Projectile) && !(this is Resource))
+            {
+                parentCompositeStructure = GetComponentInParent<CompositeStructure>();
+            }
         }
 
         /// <summary>
@@ -466,6 +475,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
                     OnDie(dealer);
                 }
+                else
+                {
+                    if (dealer is Zombie)
+                    {
+                        Gamesystem.Instance.TextManager.Add($"{damage}", damageLocation, "enemydmg");
+                    }
+                    else
+                    {
+                        if (isCritical)
+                        {
+                            Gamesystem.Instance.TextManager.Add($"{damage}", damageLocation, "crit");
+                        }
+                        else
+                        {
+                            Gamesystem.Instance.TextManager.Add($"{damage}", damageLocation, "dmg");
+                        }
+                    }
+                }
             }
 
             return new ReceiveDamageResult() { canPlayAdditionalHitEffect = PlayAdditionalEffectWhenThisEntityIsHit() };
@@ -720,6 +747,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         {
             if (this is Projectile) return;
 
+            if (parentCompositeStructure != null)
+            {
+                if (parentCompositeStructure.OnCompositeStructureHovered(selected))
+                {
+                    return;
+                }
+            }
+
             this.onHoverSelected = selected;
 
             if (!hoverSelectedCalculactorActive)
@@ -729,6 +764,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
             if (IsSelectedByPlayer && selectedIndicator == null) return;
 
+            SetHoverSelected(selected);
+
+            return;
+        }
+
+        public void SetHoverSelected(bool selected)
+        {
             var renderer = GetComponent<SpriteRenderer>();
 
             if (renderer != null)
@@ -742,7 +784,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                     renderer.material = defaultMaterial;
                 }
             }
-
         }
 
         /// <summary>

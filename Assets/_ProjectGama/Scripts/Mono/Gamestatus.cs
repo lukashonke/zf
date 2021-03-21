@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
@@ -25,6 +26,8 @@ namespace Assets._ProjectGama.Scripts.Mono
     public class  Gamestatus : MonoBehaviour
     {
         public static Gamestatus Instance;
+
+        public List<Upgrade> globalUpgrades = new List<Upgrade>();
 
         public int activityPointsIncludingKilling;
         public int activityPointsNoKilling = 0;

@@ -12,11 +12,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
     {
         public bool CanTraverse (Path path, GraphNode node, GraphNode fromNode=null)
         {
+            const bool canTravelBetweenWalkableWalls = false;
+            
             if (node.Tag == PathfindingConstants.walkableWallLayer) // 7 = walkable wall
             {
                 if (fromNode is GridNode fromGridNode)
                 {
-                    if ((fromGridNode.Tag == PathfindingConstants.walkableWallLayer || fromGridNode.Tag == PathfindingConstants.stairsLayer)) // must be going from stairs or other walkable wall
+                    if (((canTravelBetweenWalkableWalls && fromGridNode.Tag == PathfindingConstants.walkableWallLayer) || fromGridNode.Tag == PathfindingConstants.stairsLayer)) // must be going from stairs or other walkable wall
                     {
                         return node.Walkable && (path.enabledTags >> (int)node.Tag & 0x1) != 0;
                     }
@@ -32,7 +34,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                 {
                     if (fromGridNode.Tag == PathfindingConstants.walkableWallLayer) // going from walkable wall
                     {
-                        if (node.Tag == PathfindingConstants.walkableWallLayer || node.Tag == PathfindingConstants.stairsLayer) // can only go to other walkable wall or stairs
+                        if ((canTravelBetweenWalkableWalls && node.Tag == PathfindingConstants.walkableWallLayer) || node.Tag == PathfindingConstants.stairsLayer) // can only go to other walkable wall or stairs
                         {
                             return node.Walkable && (path.enabledTags >> (int)node.Tag & 0x1) != 0;
                         }

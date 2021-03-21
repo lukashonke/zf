@@ -55,6 +55,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         
         public GameObject ordersPanel;
         public GameObject orderItem;
+        public GameObject orderTooltip;
+        public GameObject orderBuyTooltip;
 
         public GameObject topResourcesPanel;
 
@@ -117,6 +119,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             this.buildTooltip.SetActive(false);
             this.buildRowTemplate.SetActive(false);
             this.resourcesPanel.SetActive(false);
+            
+            this.orderTooltip.SetActive(false);
+            this.orderBuyTooltip.SetActive(false);
 
             this.zombieStoragePanel.SetActive(false);
 

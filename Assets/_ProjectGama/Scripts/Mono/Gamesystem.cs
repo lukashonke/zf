@@ -20,6 +20,7 @@ using Assets._ProjectGama.Scripts.Util.Animation;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using FoW;
+using Guirao.UltimateTextDamage;
 using Shapes;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -43,7 +44,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         public static Gamesystem Instance;
 
         public static References References;
-
+        
         [Required]
         public Scenarios.LevelSettings currentLevelSettings;
 
@@ -73,6 +74,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("References")] public LightingManager2D LightingManager;
         [FoldoutGroup("References")] public NotificationSystem NotificationSystem;
         [FoldoutGroup("References")] public TileNotifier TileNotifier;
+        [FoldoutGroup("References")] public UltimateTextDamageManager TextManager;
         //[FoldoutGroup("References")]public MMFeedback MMFeedback;
 
         [FoldoutGroup("References")]public Grid Grid;
@@ -125,6 +127,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             GameobjectHolder = GameObject.Find("GameobjectHolder").GetComponent<GameobjectHolder>();
             LightingManager = GameObject.Find("Lighting Manager 2D").GetComponent<LightingManager2D>();
             TileNotifier = GameObject.Find("TileNotifier").GetComponent<TileNotifier>();
+            TextManager = GameObject.Find("TextDamageManager").GetComponent<UltimateTextDamageManager>();
 
             trapTriggersParent = GameObject.Find("TrapTriggers");
 

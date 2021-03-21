@@ -111,6 +111,11 @@ namespace Assets._ProjectGama.Scripts.Data
             return false;
         }
 
+        public virtual bool IsGlobal()
+        {
+            return false;
+        }
+
         public abstract ItemCost[] GetResourceCost();
     }
 

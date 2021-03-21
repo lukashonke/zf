@@ -62,6 +62,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             public GameObject tooltip;
             public TextMeshProUGUI tooltipTitle;
             public TextMeshProUGUI tooltipDescription;
+            
+            public GameObject buyTooltip;
         }
 
         public void Awake()
@@ -85,21 +87,20 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 var button = order.gameObject.GetComponent<Button>();
                 var icon = order.Find("Icon").GetComponent<Image>();
-                var tooltip = order.Find("Tooltip").gameObject;
+                
+                var tooltip = Instantiate(Gamesystem.Instance.MapEditor.orderTooltip, Vector3.zero, Quaternion.identity, order);
+                var buyTooltip = Instantiate(Gamesystem.Instance.MapEditor.orderBuyTooltip, Vector3.zero, Quaternion.identity, order);
+                
+                tooltip.transform.localPosition = Vector3.zero;
+                buyTooltip.transform.localPosition = Vector3.zero;
+                
+                tooltip.SetActive(false);
+                buyTooltip.SetActive(false);
+                
                 var tooltipTitle = tooltip.transform.Find("Text").gameObject.GetComponent<TextMeshProUGUI>();
+                
                 //var tooltipDescription = tooltip.transform.Find("Description").gameObject.GetComponent<TextMeshProUGUI>();
 
-                var trigger = order.gameObject.GetComponent<EventTrigger>();
-                EventTrigger.Entry entry = new EventTrigger.Entry();
-                entry.eventID = EventTriggerType.PointerEnter;
-                entry.callback.AddListener( (eventData) => { tooltip.SetActive(true); } );
-                trigger.triggers.Add(entry);
-
-                entry = new EventTrigger.Entry();
-                entry.eventID = EventTriggerType.PointerExit;
-                entry.callback.AddListener( (eventData) => { tooltip.SetActive(false); } );
-                trigger.triggers.Add(entry);
-                
                 var item = new UnitActionPlaceholder()
                 {
                     buttonGameobject = order.gameObject,
@@ -107,6 +108,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     icon = icon,
                     tooltip = tooltip,
                     tooltipTitle = tooltipTitle,
+                    buyTooltip = buyTooltip
 //                    tooltipDescription = tooltipDescription
                 };
                 
@@ -122,6 +124,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             BuildActionPanel(typeof(Worker), Worker.GetActions());
             BuildActionPanel(typeof(Structure), Structure.GetActions());
             BuildActionPanel(typeof(Trap), Trap.GetActions());
+            BuildActionPanel(typeof(Farm), Farm.GetActions());
 
             Gamesystem.Instance.MapEditor.orderItem.SetActive(false);
             Gamesystem.Instance.MapEditor.ordersPanel.SetActive(false);
@@ -521,13 +524,18 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             if (GetSingleSelectedEntity() != null)
             {
+                var singleSelectedEntity = GetSingleSelectedEntity();
+                var singleSelectedEntityRepresentant = singleSelectedEntity.parentCompositeStructure != null
+                    ? singleSelectedEntity.parentCompositeStructure
+                    : singleSelectedEntity; 
+                
                 if (openContextMenu)
                 {
-                    Gamesystem.Instance.ContextMenuManager.OpenContextMenu(GetSingleSelectedEntity(), false);
+                    Gamesystem.Instance.ContextMenuManager.OpenContextMenu(singleSelectedEntityRepresentant, false);
                 }
                 
                 OnSelectionChanged(true);
-                OnSelectionChangeCharacters(new List<Entity>() {GetSingleSelectedEntity()});
+                OnSelectionChangeCharacters(new List<Entity>() {singleSelectedEntityRepresentant});
             }
             else
             {
@@ -622,6 +630,40 @@ namespace Assets._ProjectGama.Scripts.Mono
                             action.onClick(selected, action.value);
                             redrawSelected = true;
                         });
+                        
+                        var trigger = action.actionPlaceholder.buttonGameobject.GetComponent<EventTrigger>();
+                        trigger.triggers.Clear();
+                        
+                        EventTrigger.Entry entry = new EventTrigger.Entry();
+                        entry.eventID = EventTriggerType.PointerEnter;
+                        entry.callback.AddListener((eventData) =>
+                        {
+                            if (action is PlayerBuyOrder)
+                            {
+                                action.actionPlaceholder.buyTooltip.SetActive(true);   
+                            }
+                            else
+                            {
+                                action.actionPlaceholder.tooltip.SetActive(true);
+                            }
+                        } );
+                        trigger.triggers.Add(entry);
+
+                        entry = new EventTrigger.Entry();
+                        entry.eventID = EventTriggerType.PointerExit;
+                        entry.callback.AddListener((eventData) =>
+                        {
+                            if (action is PlayerBuyOrder)
+                            {
+                                action.actionPlaceholder.buyTooltip.SetActive(false);
+                            }
+                            else
+                            {
+                                action.actionPlaceholder.tooltip.SetActive(false);
+                            }
+                            
+                        } );
+                        trigger.triggers.Add(entry);
 
                         actions.Add(action);
                     }

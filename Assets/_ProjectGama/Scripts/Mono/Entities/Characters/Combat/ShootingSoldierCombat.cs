@@ -44,8 +44,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
         public void SetAimAnimation(Soldier s, bool b)
         {
-            Debug.Log("SetShootAnimation = " + b, s);
-            
             s.animator?.SetBool("RangedAttack", b);
         }
 

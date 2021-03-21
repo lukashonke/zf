@@ -35,7 +35,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
         /// currently shown icon on UI (Order can have multiple icons per state - like Guard / Stop Guarding has a different icon)
         /// </summary>
         public Sprite shownIcon;
-
+        
         /// <summary>
         /// function to return a sprite for this order from a character
         /// </summary>
