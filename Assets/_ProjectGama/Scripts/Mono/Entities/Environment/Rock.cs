@@ -8,6 +8,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Item;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
+using Pathfinding;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -70,6 +71,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
 
             resourcesToDrop = (int)Math.Floor(maxHp / (float)droppedEveryHpLoss);
             nextResourceDrop = Math.Max(0, hp - droppedEveryHpLoss);
+            
+            UpdatePathfindingGraph(GetPathfindingBounds(), false);
         }
 
         public override void OnDie(Entity killer)
@@ -77,6 +80,29 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
             base.OnDie(killer);
 
             Destroy(this.gameObject);
+        }
+        
+        public override Bounds GetPathfindingBounds()
+        {
+            return TilemapUtils.GetTileBounds(GetPosition());
+        }
+        
+        public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
+        {
+            var update = new GraphUpdateObject(GetPathfindingBounds());
+
+            if (!destroying)
+            {
+                update.modifyWalkability = true;
+                update.setWalkability = false;
+            }
+            else
+            {
+                update.modifyWalkability = true;
+                update.setWalkability = true;
+            }
+
+            AstarPath.active.UpdateGraphs(update, Single.MinValue);
         }
 
         public override List<Entity> DropOnKill()
@@ -110,7 +136,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
             }
 
             return null;
-
         }
 
         public override HarvestType GetHarvestType()

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 178389102861405930}
   - component: {fileID: 6846245312955984768}
   - component: {fileID: 1657465441123114473}
-  m_Layer: 0
+  m_Layer: 21
   m_Name: Shadow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -108,7 +108,7 @@ GameObject:
   - component: {fileID: 7150204458762649546}
   - component: {fileID: 5188876667996350659}
   - component: {fileID: 6641956939071566276}
-  m_Layer: 0
+  m_Layer: 21
   m_Name: StoneRock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -123,8 +123,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8424574509163431537}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -33.04, y: -5.26, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -13.5005, y: -35.5, z: 0}
+  m_LocalScale: {x: 1.25, y: 1.25, z: 1}
   m_Children:
   - {fileID: 178389102861405930}
   m_Father: {fileID: 0}
@@ -246,17 +246,20 @@ MonoBehaviour:
   fowEvents: {fileID: 0}
   healthbar: {fileID: 0}
   statusbar: {fileID: 0}
+  parentCompositeStructure: {fileID: 0}
   onBuiltSound: 
   onDieSound: 
   onArrowHitSound: 
   onGunHitSound: 
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
+  onChickenHitSound: 
   prefabId: 33
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
   team: 0
+  activityPoints: 0
   physicalSize: 1
   hp: 6000
   maxHp: 6000
@@ -270,6 +273,9 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
   buildDuration: 4
+  hasColliderWithWallsDisabled: 0
+  SpriteRenderer: {fileID: 0}
+  builtByPlayer: 0
   stoneMeleeHitEffect: 
   harvestSoundEmited: 0
   droppedWhenKilled: 1
@@ -296,7 +302,7 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.32, y: 1.32}
+    oldSize: {x: 0.79518074, y: 0.79518074}
     newSize: {x: 0.68, y: 0.68}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -304,41 +310,41 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.42000002, y: -0.44}
-      - {x: 0.5, y: -0.32}
-      - {x: 0.5466667, y: -0.24666667}
-      - {x: 0.58000004, y: -0.17333333}
-      - {x: 0.62666667, y: -0.026666667}
-      - {x: 0.6333333, y: -0.006666667}
-      - {x: 0.6333333, y: 0.14}
-      - {x: 0.56666666, y: 0.43333334}
-      - {x: 0.5466667, y: 0.49333334}
-      - {x: 0.5266667, y: 0.53333336}
-      - {x: 0.48000002, y: 0.6333333}
-      - {x: 0.41333336, y: 0.66}
-      - {x: -0.02, y: 0.66}
-      - {x: -0.06666667, y: 0.62}
-      - {x: -0.12666667, y: 0.56}
-      - {x: -0.2, y: 0.53333336}
-      - {x: -0.3, y: 0.5133333}
-      - {x: -0.46666667, y: 0.41333336}
-      - {x: -0.5266667, y: 0.34}
-      - {x: -0.59333336, y: 0.24000001}
-      - {x: -0.64, y: 0.093333334}
-      - {x: -0.66, y: 0.053333335}
-      - {x: -0.66, y: -0.04}
-      - {x: -0.6466667, y: -0.060000002}
-      - {x: -0.59333336, y: -0.13333334}
-      - {x: -0.5866667, y: -0.18666667}
-      - {x: -0.53333336, y: -0.3}
-      - {x: -0.50666666, y: -0.32666668}
-      - {x: -0.42666668, y: -0.34666666}
-      - {x: -0.34666666, y: -0.36}
-      - {x: -0.31333333, y: -0.41333336}
-      - {x: -0.25333333, y: -0.5733333}
-      - {x: -0.19333334, y: -0.6066667}
-      - {x: -0.046666667, y: -0.66}
-      - {x: 0.13333334, y: -0.66}
-      - {x: 0.26000002, y: -0.6066667}
-      - {x: 0.32666668, y: -0.56}
-      - {x: 0.35333335, y: -0.53333336}
+    - - {x: 0.25301203, y: -0.26506025}
+      - {x: 0.3012048, y: -0.19277108}
+      - {x: 0.32931727, y: -0.14859438}
+      - {x: 0.34939757, y: -0.10441767}
+      - {x: 0.37751, y: -0.016064256}
+      - {x: 0.38152608, y: -0.004016064}
+      - {x: 0.38152608, y: 0.084337346}
+      - {x: 0.34136546, y: 0.26104417}
+      - {x: 0.32931727, y: 0.29718876}
+      - {x: 0.31726906, y: 0.32128513}
+      - {x: 0.28915662, y: 0.38152608}
+      - {x: 0.24899597, y: 0.39759034}
+      - {x: -0.012048192, y: 0.39759034}
+      - {x: -0.04016064, y: 0.37349397}
+      - {x: -0.07630522, y: 0.33734939}
+      - {x: -0.12048192, y: 0.32128513}
+      - {x: -0.18072289, y: 0.30923694}
+      - {x: -0.28112447, y: 0.24899597}
+      - {x: -0.31726906, y: 0.20481926}
+      - {x: -0.3574297, y: 0.14457831}
+      - {x: -0.38554215, y: 0.056224898}
+      - {x: -0.39759034, y: 0.032128513}
+      - {x: -0.39759034, y: -0.024096385}
+      - {x: -0.38955823, y: -0.036144577}
+      - {x: -0.3574297, y: -0.08032128}
+      - {x: -0.35341364, y: -0.112449795}
+      - {x: -0.32128513, y: -0.18072289}
+      - {x: -0.30522087, y: -0.19678715}
+      - {x: -0.2570281, y: -0.20883533}
+      - {x: -0.20883533, y: -0.21686746}
+      - {x: -0.188755, y: -0.24899597}
+      - {x: -0.15261044, y: -0.3453815}
+      - {x: -0.11646586, y: -0.36546183}
+      - {x: -0.028112449, y: -0.39759034}
+      - {x: 0.08032128, y: -0.39759034}
+      - {x: 0.1566265, y: -0.36546183}
+      - {x: 0.19678715, y: -0.33734939}
+      - {x: 0.2128514, y: -0.32128513}

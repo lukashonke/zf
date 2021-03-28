@@ -596,5 +596,15 @@ namespace Assets._ProjectGama.Scripts.Util
 
             Shapes.Draw.Rectangle(new Rect(min, new Vector2(1, 1)), color);
         }
+        
+        public static Bounds GetTileBounds(Vector3 position)
+        {
+            var tilePos = Gamesystem.Instance.StructuresTilemap.WorldToCell(position);
+            var pos = TilemapUtils.TileCenter(tilePos, Gamesystem.Instance.StructuresTilemap);
+
+            var bounds = new Bounds(pos, new Vector3(1.5f, 1.5f));
+
+            return bounds;
+        }
     }
 }
