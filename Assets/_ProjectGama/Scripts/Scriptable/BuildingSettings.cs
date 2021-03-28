@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
@@ -24,7 +25,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
     {
         [ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "label")]
         public BuildMenuCategory[] Items;
-
+        
+        [HideInInspector] public ILookup<PrefabIds, BuildMenuItem> ItemsLookup;
+        
         [Button("Initialize building settings from code")][GUIColor(0, 1, 0)]
         public void InitDefault()
         {
@@ -135,7 +138,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
 
             Items = new BuildMenuCategory[]
             {
-                new BuildMenuCategory { label = "Structures", items = new List<BuildMenuItem>()
+                new BuildMenuCategory { label = "Walls", items = new List<BuildMenuItem>()
                 {
                     woodenPathway, 
                     stonePathway,
@@ -191,6 +194,36 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         description = "Basic gate to guard against zombies.",
                         additionalDescription = new List<string>() { "can be breached by zombies" },
+                        buildOnGround = true
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.WoodenTower,
+                        label = "Wooden Tower/Bunker",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 2)},
+                        action = BuildAction.Buy,
+                        entity = new TiledBuildEntity
+                        {
+                            prefab = Gamesystem.References.woodenTower,
+                            snapToTileCenter = true
+                        },
+                        description = "Zombies can climb this.",
+                        additionalDescription = new List<string>() { "" },
+                        buildOnGround = true
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Stairs,
+                        label = "Stairs",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 2)},
+                        action = BuildAction.Buy,
+                        entity = new TiledBuildEntity
+                        {
+                            prefab = Gamesystem.References.stairs,
+                            snapToTileCenter = true
+                        },
+                        description = "Allows climbing on wooden platforms.",
+                        additionalDescription = new List<string>() { "" },
                         buildOnGround = true
                     },
                     new BuildMenuItem
@@ -461,7 +494,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         description = "Skeletons will do their best to not step on this object",
                     },
                 }},
-                new BuildMenuCategory { label = "Objects", items = new List<BuildMenuItem>()
+                new BuildMenuCategory { label = "Buildings", items = new List<BuildMenuItem>()
                 {
                     new BuildMenuItem
                     {
@@ -1338,6 +1371,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     }
                 }}
             };
+            
+            ItemsLookup = Items.SelectMany(s => s.items).ToLookup(s => s.id);
+
         }
 
     }

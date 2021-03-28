@@ -861,11 +861,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             lastDamagedTime = Time.time;
 
-            if (isCritical)
-            {
-                Message("Critical!");
-            }
-
             return result;
         }
     }

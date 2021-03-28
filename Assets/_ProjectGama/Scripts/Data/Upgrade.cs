@@ -39,6 +39,11 @@ namespace Assets._ProjectGama.Scripts.Data
 
         }
 
+        public virtual bool CanApply(Entity ch)
+        {
+            return true;
+        }
+
         public abstract UpgradeBranch GetUpgradeBranch();
 
         public abstract int GetUpgradeIndex();
@@ -107,6 +112,11 @@ namespace Assets._ProjectGama.Scripts.Data
         }
 
         public virtual bool OnApplyUpgradeCloseContextMenu()
+        {
+            return false;
+        }
+
+        public virtual bool IsGlobal()
         {
             return false;
         }

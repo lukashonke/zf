@@ -34,8 +34,10 @@ namespace Assets._ProjectGama.Scripts.Util
         /// </summary>
         public static List<Upgrade> GetAvailableUpgrades(Entity entity, List<Upgrade> availableUpgrades)
         {
+            //TODO support for Structures
+            
             var character = entity as Character;
-            if (character == null) return availableUpgrades;
+            if (character == null || availableUpgrades == null) return availableUpgrades;
 
             var retValue = new List<Upgrade>();
 

@@ -99,11 +99,11 @@ namespace Pathfinding {
 		/// <summary>F score. H score + G score</summary>
 		public uint F { get { return g+h; } }
 
-		public void UpdateG (Path path) {
+		public void UpdateG (Path path, GraphNode fromNode) {
 #if ASTAR_NO_TRAVERSAL_COST
 			g = parent.g + cost;
 #else
-			g = parent.g + cost + path.GetTraversalCost(node);
+			g = parent.g + cost + path.GetTraversalCost(node, fromNode);
 #endif
 		}
 	}

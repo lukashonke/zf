@@ -35,7 +35,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
         /// currently shown icon on UI (Order can have multiple icons per state - like Guard / Stop Guarding has a different icon)
         /// </summary>
         public Sprite shownIcon;
-
+        
         /// <summary>
         /// function to return a sprite for this order from a character
         /// </summary>
@@ -68,5 +68,37 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
         public Sprite icon;
 
         public GameobjectSelector.UnitActionPlaceholder actionPlaceholder;
+
+        public virtual void OnSelect(List<Entity> selectedEntities, int value)
+        {
+            onClick(selectedEntities, value);
+        }
+
+        public virtual void OnPointerEnter()
+        {
+            actionPlaceholder.tooltip.SetActive(true);
+        }
+
+        public virtual void OnPointerExit()
+        {
+            actionPlaceholder.tooltip.SetActive(false);
+        }
+
+        public virtual void Activate()
+        {
+            actionPlaceholder.buttonGameobject.SetActive(true);
+            actionPlaceholder.tooltip.SetActive(false);
+        }
+
+        public virtual void Deactivate()
+        {
+            actionPlaceholder.buttonGameobject.SetActive(false);
+            actionPlaceholder.tooltip.SetActive(false);
+        }
+
+        public virtual bool IsVisible(List<Entity> selectedEntities)
+        {
+            return true;
+        }
     }
 }

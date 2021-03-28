@@ -36,5 +36,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Item
         {
             return 5;
         }
+        
+        public override bool CanReceiveGlobalUpgrade()
+        {
+            return false;
+        }
     }
 }

@@ -45,7 +45,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                 var structure = collider.gameObject.GetStructure();
                 if (structure != null)
                 {
-                    if (!structure.IsFriendly(zombie) && Utils.CanBeAttackedByZombie(structure))
+                    if (!structure.IsFriendly(zombie) && Utils.CanBeAttackedByZombie(structure, zombie))
                     {
                         structures.Add(structure);
                     }

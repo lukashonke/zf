@@ -209,13 +209,13 @@ namespace Pathfinding {
 			if (connections != null) for (int i = 0; i < connections.Length; i++) action(connections[i].node);
 		}
 
-		public override void UpdateRecursiveG (Path path, PathNode pathNode, PathHandler handler) {
+		public override void UpdateRecursiveG (Path path, PathNode pathNode, PathHandler handler, GraphNode fromNode) {
 			ushort pid = handler.PathID;
 
 			if (connections != null) for (int i = 0; i < connections.Length; i++) {
 					GraphNode other = connections[i].node;
 					PathNode otherPN = handler.GetPathNode(other);
-					if (otherPN.parent == pathNode && otherPN.pathID == pid) other.UpdateRecursiveG(path, otherPN, handler);
+					if (otherPN.parent == pathNode && otherPN.pathID == pid) other.UpdateRecursiveG(path, otherPN, handler, pathNode.node);
 				}
 		}
 
@@ -224,7 +224,7 @@ namespace Pathfinding {
 
 			if (connections != null) for (int i = 0; i < connections.Length; i++) {
 					GraphNode other = connections[i].node;
-					if (!path.CanTraverse(other)) continue;
+					if (!path.CanTraverse(other, pathNode.node)) continue;
 
 					PathNode otherPN = handler.GetPathNode(other);
 
@@ -237,7 +237,7 @@ namespace Pathfinding {
 						otherPN.cost = tmpCost;
 
 						otherPN.H = path.CalculateHScore(other);
-						otherPN.UpdateG(path);
+						otherPN.UpdateG(path, pathNode.node);
 
 						//Debug.Log ("G " + otherPN.G + " F " + otherPN.F);
 						handler.heap.Add(otherPN);
@@ -250,7 +250,7 @@ namespace Pathfinding {
 #if ASTAR_NO_TRAVERSAL_COST
 						if (pathNode.G+tmpCost < otherPN.G)
 #else
-						if (pathNode.G+tmpCost+path.GetTraversalCost(other) < otherPN.G)
+						if (pathNode.G+tmpCost+path.GetTraversalCost(other, pathNode.node) < otherPN.G)
 #endif
 						{
 							//Debug.Log ("Path better from " + NodeIndex + " to " + otherPN.node.NodeIndex + " " + (pathNode.G+tmpCost+path.GetTraversalCost(other)) + " < " + otherPN.G);
@@ -258,7 +258,7 @@ namespace Pathfinding {
 
 							otherPN.parent = pathNode;
 
-							other.UpdateRecursiveG(path, otherPN, handler);
+							other.UpdateRecursiveG(path, otherPN, handler, pathNode.node);
 						}
 					}
 				}

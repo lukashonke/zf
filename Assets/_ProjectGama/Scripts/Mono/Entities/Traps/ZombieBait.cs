@@ -186,8 +186,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                 lookingForPath = true;
 
-                ZombieTraversalProvider.idToBreak = GetEntityId();
-
                 StartCoroutine(Utils.FindEnemyInfoPath(this, seeker, mousePosition, GetPosition(), path =>
                 {
                     var rc = this.GetComponent<RaycastModifier>();

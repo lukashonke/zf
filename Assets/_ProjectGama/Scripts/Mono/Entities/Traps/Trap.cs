@@ -355,6 +355,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 reloadIndicator.DeleteMe();
             }
 
+            if (this.parentEntity != null)
+            {
+                if (this.parentEntity.GetEntity() is Structure s)
+                {
+                    s.RemoveChildObject(this);
+                }
+            }
+
             /*if (isInTilemap)
             {
                 var tilemap = Gamesystem.Instance.TrapsTilemap;
@@ -631,6 +639,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public virtual bool CanBeAttacked()
         {
             return false;
+        }
+        
+        public override bool WhenBuiltOnWallOccupiesFullWall()
+        {
+            return true;
         }
         
         private static void OnSell(List<Entity> obj, int val)

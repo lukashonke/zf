@@ -69,12 +69,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
 
         public override Bounds GetPathfindingBounds()
         {
-            var tilePos = Gamesystem.Instance.StructuresTilemap.WorldToCell(GetPosition());
-            var pos = TilemapUtils.TileCenter(tilePos, Gamesystem.Instance.StructuresTilemap);
-
-            var bounds = new Bounds(pos, new Vector3(1.5f, 1.5f));
-
-            return bounds;
+            return TilemapUtils.GetTileBounds(GetPosition());
         }
 
         public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)

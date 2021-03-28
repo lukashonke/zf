@@ -103,6 +103,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [FoldoutGroup("Prefabs Structures")] public GameObject zombieHouse;
         [FoldoutGroup("Prefabs Structures")] public GameObject zombieHouseStrong;
         [FoldoutGroup("Prefabs Structures")] public GameObject farm;
+        [FoldoutGroup("Prefabs Structures")] public GameObject stairs;
+        [FoldoutGroup("Prefabs Structures")] public GameObject woodenTower;
 
 
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject arrowTrapPrefab;

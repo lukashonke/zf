@@ -4,10 +4,13 @@ using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers;
+using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Util;
 using UnityEngine;
 
@@ -60,11 +63,22 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                         anyHatedIsDead = true;
                         continue;
                     }
-
-                    if (!Utils.CanSee(character.GetPosition(), hatedWithDistance.entity.GetPosition(), !character.canSeeThroughDoor))
+                    
+                    if (character.hasColliderWithWallsDisabled)
                     {
-                        continue;
+                        if (!CanSeeWithoutSurroundingWalls(character, hatedWithDistance.entity.GetPosition()))
+                        {
+                            continue;
+                        }
                     }
+                    else
+                    {
+                        if (!Utils.CanSee(character.GetPosition(), hatedWithDistance.entity.GetPosition(), !character.canSeeThroughDoor))
+                        {
+                            continue;
+                        }
+                    }
+                    
 
                     if (onlyWithinAttackDistance && hatedWithDistance.dist2 > character.primaryAttackDistance * character.primaryAttackDistance)
                     {
@@ -144,6 +158,48 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                     character.Ai.ResetAggression(e);
                 }
             }
+        }
+        
+        RaycastHit2D[] hitsResult = new RaycastHit2D[500];
+        
+        private bool CanSeeWithoutSurroundingWalls(Character character, Vector3 target)
+        {
+            Physics2D.queriesHitTriggers = false;
+
+            var hits = Physics2D.LinecastNonAlloc(character.GetPosition(), target, hitsResult, 1 << Utils.UNWALKABLE_LAYER | 1 << Utils.DOOR_LAYER);
+
+            for (int i = 0; i < hits; i++)
+            {
+                var hit = hitsResult[i];
+                if (hit.collider != null && (hit.collider.gameObject == character.gameObject || hit.collider.gameObject == character.parentEntity))
+                {
+                    continue;
+                }
+                var hitEntity = hit.collider.gameObject.GetEntityIncludeParent();
+
+                if (hitEntity is Trap || hitEntity is StationaryTrap || character.structureStandingOn == hitEntity)
+                {
+                    continue;
+                }
+
+                if (character.structureStandingOn != null && hitEntity is Wall hitWall)
+                {
+                    if (character.structureStandingOn is Wall wall && wall.isAlive)
+                    {
+                        // TODO vzit jen zdi kolmy k targetu
+                        if (hitEntity != null && wall.neighbourWalls.Contains(hitWall))
+                        {
+                            continue;
+                        }
+                    }
+                }
+
+                return false;
+            }
+
+            Physics2D.queriesHitTriggers = true;
+
+            return true;
         }
     }
 }

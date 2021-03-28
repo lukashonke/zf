@@ -738,6 +738,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
         
+        public override bool CanWalkOnWalls()
+        {
+            return true;
+        }
+        
         private static void OnStop(List<Entity> obj, int val)
         {
             foreach (Player soldier in obj.Where(o => o is Player))

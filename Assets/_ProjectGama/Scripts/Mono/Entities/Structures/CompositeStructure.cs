@@ -12,5 +12,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
             childStructures = GetComponentsInChildren<Structure>();
         }
+
+        public bool OnCompositeStructureHovered(bool selected)
+        {
+            foreach (Structure structure in childStructures)
+            {
+                structure.SetHoverSelected(selected);
+            }
+            
+            return true;
+        }
     }
 }

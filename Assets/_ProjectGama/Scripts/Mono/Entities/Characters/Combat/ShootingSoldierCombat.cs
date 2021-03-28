@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
 using PathologicalGames;
 using UnityEngine;
@@ -41,9 +42,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             s.isAiming = b;
         }
 
+        public void SetAimAnimation(Soldier s, bool b)
+        {
+            s.animator?.SetBool("RangedAttack", b);
+        }
+
         public override void Update()
         {
             var soldier = (Soldier) character;
+            
+            soldier.animator?.ResetTrigger("Shoot");
 
             if (soldier.magazineAmmo <= 0 && !soldier.isReloading)
             {
@@ -77,14 +85,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
                         dist = Utils.Dist1(soldier.GetPosition(), targetEntity != null ? targetEntity.GetPosition() : target.transform.position);
                         soldier.attackTargetDistance = dist;
-
+                        
                         aimDuration = Math.Max(soldier.minAimingDuration, soldier.aimingDurationCurve.Evaluate(dist / 10f));
-                        Debug.Log($"{soldier.currentWeapon.ToString()} aim duration " + aimDuration);
+                        //Debug.Log($"{soldier.currentWeapon.ToString()} aim duration " + aimDuration);
 
                         aimingTime = 0;
                         soldier.aimBar.show = true;
                         soldier.aimBar.maxValue = (int) (aimDuration * 1000); // to ms
                         soldier.aimBar.value = 0;
+                        
+                        //SetAimAnimation(soldier, true);
                     }
                     else
                     {
@@ -96,6 +106,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                                 soldier.aimBar.value = (int)(aimingTime * 1000); // to ms
                                 soldier.statusbar.Recalculate(soldier.aimBar);
                             }
+
+                            SetAimAnimation(soldier, true);
                         }
                         else
                         {
@@ -107,6 +119,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                                 soldier.aimBar.value = (int)(aimingTime * 1000); // to ms
                                 soldier.statusbar.Recalculate(soldier.aimBar);
                             }
+                            
+                            SetAimAnimation(soldier, false);
                         }
                     }
 
@@ -176,8 +190,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                                 }
 
                                 SetIsAiming(soldier, false);
+                                
+                                SetAimAnimation(soldier, false);
 
-                                Debug.Log($"{soldier.currentWeapon.ToString()} ==============");
+                                //Debug.Log($"{soldier.currentWeapon.ToString()} ==============");
                             }
                         }
                         else if (canFireResult == CanFireResult.AbortAim)
@@ -188,12 +204,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                                 soldier.aimBar.show = false;
                                 soldier.statusbar.Recalculate(soldier.aimBar);
                             }
+                            
+                            SetAimAnimation(soldier, false);
                         }
                     }
                 }
                 else
                 {
                     SetIsAiming(soldier, false);
+                    
+                    SetAimAnimation(soldier, false);
                 }
             }
             else
@@ -204,6 +224,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                     soldier.aimBar.show = false;
                     soldier.statusbar.Recalculate(soldier.aimBar);
                 }
+                
+                SetAimAnimation(soldier, false);
 
                 if (autoShootTarget != null)
                 {
@@ -220,6 +242,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             if (soldier.attackTarget == null)
             {
                 SetIsAiming(soldier, false);
+                SetAimAnimation(soldier, false);
             }
         }
 
@@ -310,10 +333,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
                 soldier.loadedAmmoEffect?.ApplyProjectileProperties(projectile);
 
-                Physics2D.IgnoreCollision(bulletCollider, soldier.GetComponent<Collider2D>());
+                projectile.ResetIgnoredColliders();
+                
+                projectile.IgnoreCollider(soldier.GetComponent<Collider2D>());
                 if (soldier.parentEntity != null)
                 {
-                    Physics2D.IgnoreCollision(bulletCollider, soldier.parentEntity.GetComponent<Collider2D>());
+                    projectile.IgnoreCollider(soldier.parentEntity.GetComponent<Collider2D>());
+                }
+
+                if (soldier.hasColliderWithWallsDisabled)
+                {
+                    if (soldier.structureStandingOn is Wall wall && wall.isAlive)
+                    {
+                        projectile.IgnoreCollider(soldier.structureStandingOn.physicsCollider);
+                        foreach (Wall neighbourWall in wall.neighbourWalls)
+                        {
+                            projectile.IgnoreCollider(neighbourWall.physicsCollider);
+                        }
+                    }
                 }
 
                 int hitChance; // 100% - 1000
@@ -332,8 +369,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                         hitChance = (int)Mathf.Clamp(1 * aimReductionPerDistance * singleFireAccuracyChanceBonusMul * 1000, soldier.minAccuracy, 1000);
                         critChance = (int)Mathf.Clamp(1 * critReduction * singleFireCritChanceBonusMul * 1000, soldier.minCritRate, 1000);
 
-                        Debug.Log($"{soldier.currentWeapon.ToString()} accuracy reduced {aimReductionPerDistance}%      hit chance {hitChance / 1000f}");
-                        Debug.Log($"{soldier.currentWeapon.ToString()} crit rate reduction {critReduction}%    crit chance {critChance / 1000f}");
+                        //Debug.Log($"{soldier.currentWeapon.ToString()} accuracy reduced {aimReductionPerDistance}%      hit chance {hitChance / 1000f}");
+                        //Debug.Log($"{soldier.currentWeapon.ToString()} crit rate reduction {critReduction}%    crit chance {critChance / 1000f}");
 
                         break;
                     case FireMode.Burst:
@@ -355,8 +392,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                             critChance = Mathf.Clamp(critChance - soldier.burstFireReduceChancePerNextShot * semiautoRoundIndex, soldier.minCritRate, 1000);
                         }
 
-                        Debug.Log($"{soldier.currentWeapon.ToString()} accuracy reduced {burstFireAimReductionPerDistance}%      hit chance {hitChance / 1000f}");
-                        Debug.Log($"{soldier.currentWeapon.ToString()} crit rate reduction {burstFireCritReduction}%    crit chance {critChance / 1000f}");
+                        //Debug.Log($"{soldier.currentWeapon.ToString()} accuracy reduced {burstFireAimReductionPerDistance}%      hit chance {hitChance / 1000f}");
+                        //Debug.Log($"{soldier.currentWeapon.ToString()} crit rate reduction {burstFireCritReduction}%    crit chance {critChance / 1000f}");
 
                         break;
                     case FireMode.FullAuto:
@@ -370,8 +407,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                         hitChance = (int)Mathf.Clamp(1 * fullAutoAimReductionPerDistance * fullAutoFireAccuracyChanceBonusMul * 1000, soldier.minAccuracy, 1000);
                         critChance = (int)Mathf.Clamp(1 * fullAutoCritReduction * fullAutoFireCritChanceBonusMul * 1000, soldier.minCritRate, 1000);
 
-                        Debug.Log($"{soldier.currentWeapon.ToString()} accuracy reduced {fullAutoAimReductionPerDistance}%      hit chance {hitChance / 1000f}");
-                        Debug.Log($"{soldier.currentWeapon.ToString()} crit rate reduction {fullAutoCritReduction}%    crit chance {critChance / 1000f}");
+                        //Debug.Log($"{soldier.currentWeapon.ToString()} accuracy reduced {fullAutoAimReductionPerDistance}%      hit chance {hitChance / 1000f}");
+                        //Debug.Log($"{soldier.currentWeapon.ToString()} crit rate reduction {fullAutoCritReduction}%    crit chance {critChance / 1000f}");
 
                         break;
                     default:

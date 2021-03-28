@@ -36,6 +36,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
             return true;
         }
 
+        public override bool CanReceiveGlobalUpgrade()
+        {
+            return false;
+        }
+
         public virtual void DoAnyBackgroundCheck()
         {
         }

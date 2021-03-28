@@ -242,8 +242,10 @@ public class BlowupManTrap : DecoyTrap
 
         projectile.team = this.team;
         projectile.owner = this;
-
-        Physics2D.IgnoreCollision(arrowCollider, this.GetComponent<Collider2D>());
+        
+        projectile.ResetIgnoredColliders();
+        
+        projectile.IgnoreCollider(this.GetComponent<Collider2D>());
 
         rb.velocity = heading * projectile.speed;
     }

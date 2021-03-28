@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 178389102861405930}
   - component: {fileID: 6846245312955984768}
   - component: {fileID: 1657465441123114473}
-  m_Layer: 0
+  m_Layer: 21
   m_Name: Shadow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -108,7 +108,7 @@ GameObject:
   - component: {fileID: 7150204458762649546}
   - component: {fileID: 5188876667996350659}
   - component: {fileID: 5280681170810638431}
-  m_Layer: 0
+  m_Layer: 21
   m_Name: ExplosiumRock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -124,7 +124,7 @@ Transform:
   m_GameObject: {fileID: 8424574509163431537}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -33.04, y: -5.26, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.1381224, y: 1.1351703, z: 1}
   m_Children:
   - {fileID: 178389102861405930}
   m_Father: {fileID: 0}
@@ -246,20 +246,25 @@ MonoBehaviour:
   fowEvents: {fileID: 0}
   healthbar: {fileID: 0}
   statusbar: {fileID: 0}
+  parentCompositeStructure: {fileID: 0}
   onBuiltSound: 
   onDieSound: 
   onArrowHitSound: 
   onGunHitSound: 
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
+  onChickenHitSound: 
   prefabId: 34
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
   team: 0
+  activityPoints: 0
   physicalSize: 1
   hp: 6000
   maxHp: 6000
+  armor: 0
+  maxArmor: 0
   isAlive: 0
   attackers: []
   attackersCount: 0
@@ -268,6 +273,9 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
   buildDuration: 4
+  hasColliderWithWallsDisabled: 0
+  SpriteRenderer: {fileID: 0}
+  builtByPlayer: 0
   stoneMeleeHitEffect: 
   harvestSoundEmited: 0
   droppedWhenKilled: 1

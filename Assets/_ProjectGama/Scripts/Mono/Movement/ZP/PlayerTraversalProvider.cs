@@ -10,8 +10,42 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
     /// </summary>
     public class PlayerTraversalProvider : ITraversalProvider 
     {
-        public bool CanTraverse (Path path, GraphNode node)
+        public bool CanTraverse (Path path, GraphNode node, GraphNode fromNode=null)
         {
+            const bool canTravelBetweenWalkableWalls = false;
+            
+            if (node.Tag == PathfindingConstants.walkableWallLayer) // 7 = walkable wall
+            {
+                if (fromNode is GridNode fromGridNode)
+                {
+                    if (((canTravelBetweenWalkableWalls && fromGridNode.Tag == PathfindingConstants.walkableWallLayer) || fromGridNode.Tag == PathfindingConstants.stairsLayer)) // must be going from stairs or other walkable wall
+                    {
+                        return node.Walkable && (path.enabledTags >> (int)node.Tag & 0x1) != 0;
+                    }
+                    else
+                    {
+                        return false;
+                    }
+                }
+            }
+            else
+            {
+                if (fromNode is GridNode fromGridNode)
+                {
+                    if (fromGridNode.Tag == PathfindingConstants.walkableWallLayer) // going from walkable wall
+                    {
+                        if ((canTravelBetweenWalkableWalls && node.Tag == PathfindingConstants.walkableWallLayer) || node.Tag == PathfindingConstants.stairsLayer) // can only go to other walkable wall or stairs
+                        {
+                            return node.Walkable && (path.enabledTags >> (int)node.Tag & 0x1) != 0;
+                        }
+                        else
+                        {
+                            return false;
+                        }
+                    }
+                }
+            }
+            
             if (path.avoidDangerousAreas)
             {
                 return node.Walkable && (path.enabledTags >> (int)node.Tag & 0x1) != 0 && !((GridNode) node).isDangerous;
@@ -21,44 +55,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                 return node.Walkable && (path.enabledTags >> (int)node.Tag & 0x1) != 0;
             }
         }
-
-        public uint GetTraversalCost (Path path, GraphNode node)
+        
+        public uint GetTraversalCost (Path path, GraphNode node, GraphNode fromNode=null)
         {
             return path.GetTagPenalty((int)node.Tag) 
                    + node.Penalty
                    + GetDeadBodyPenalty(((GridNode) node).corpseCount)
                 ;
-
-            //TODO add zombie dead body penalty
-
-            /*var pathsSoldier = path.claimedObject;
-            if (pathsSoldier != null)
-            {
-                unchecked
-                {
-                    if (((GridNode) node).hasZombie)
-                    {
-                        return path.GetTagPenalty((int)node.Tag) + node.Penalty + 5000;
-                    }
-                    else
-                    {
-                        return path.GetTagPenalty((int)node.Tag) + node.Penalty;
-                    }
-                }
-            }
-            else
-            {
-                unchecked
-                {
-                    return path.GetTagPenalty((int)node.Tag) + node.Penalty;
-                }
-            }*/
         }
 
         private static uint GetDeadBodyPenalty(uint count)
         {
             return count * PathfindingConstants.penaltyPerDeadBody;
 
+            /*int mul = (int) ((1 + count) * (count/2f));
+            return (uint) (mul * GridNode.penaltyPerDeadBody);*/
+            
             // 1x250 (1-1)
             // 1x250 + 2x250 = 750 (2-3)
             // 1x250 + 2x250 + 3x250 = 1500 (3-6)
@@ -66,9 +78,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
             // 5->15
             // 6->21
             // 7->21
-
-            /*int mul = (int) ((1 + count) * (count/2f));
-            return (uint) (mul * GridNode.penaltyPerDeadBody);*/
         }
     }
 }

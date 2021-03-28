@@ -28,6 +28,16 @@ namespace Assets._ProjectGama.Scripts.Util.Animation
             if (!enabled) return;
             animator.SetTrigger(name);
         }
+        
+        public override void SetBool(string name, bool val)
+        {
+            if (!enabled) return;
+
+            if (animator.GetBool(name) != val)
+            {
+                animator.SetBool(name, val);
+            }
+        }
 
         public override void ResetTrigger(string name)
         {

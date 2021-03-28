@@ -50,6 +50,11 @@ namespace Assets._ProjectGama.Scripts.Util.Animation
         {
         }
 
+        public override void SetBool(string name, bool val)
+        {
+            //TODO
+        }
+
         public override void SetSpeed(float speed)
         {
             if (!enabled) return;

@@ -1174,9 +1174,9 @@ namespace Pathfinding {
 			return false;
 		}
 
-		public override void UpdateRecursiveG (Path path, PathNode pathNode, PathHandler handler) {
+		public override void UpdateRecursiveG (Path path, PathNode pathNode, PathHandler handler, GraphNode fromNode) {
 			handler.heap.Add(pathNode);
-			pathNode.UpdateG(path);
+			pathNode.UpdateG(path, fromNode);
 
 			LayerGridGraph graph = GetGridGraph(GraphIndex);
 			int[] neighbourOffsets = graph.neighbourOffsets;
@@ -1190,13 +1190,13 @@ namespace Pathfinding {
 					PathNode otherPN = handler.GetPathNode(other);
 
 					if (otherPN != null && otherPN.parent == pathNode && otherPN.pathID == handler.PathID) {
-						other.UpdateRecursiveG(path, otherPN, handler);
+						other.UpdateRecursiveG(path, otherPN, handler, pathNode.node);
 					}
 				}
 			}
 
 #if !ASTAR_GRID_NO_CUSTOM_CONNECTIONS
-			base.UpdateRecursiveG(path, pathNode, handler);
+			base.UpdateRecursiveG(path, pathNode, handler, pathNode.node);
 #endif
 		}
 
@@ -1213,7 +1213,7 @@ namespace Pathfinding {
 				if (conn != LevelGridNode.NoConnection) {
 					GraphNode other = nodes[index+neighbourOffsets[i] + graph.lastScannedWidth*graph.lastScannedDepth*conn];
 
-					if (!path.CanTraverse(other)) {
+					if (!path.CanTraverse(other, pathNode.node)) {
 						continue;
 					}
 
@@ -1226,7 +1226,7 @@ namespace Pathfinding {
 						otherPN.cost = neighbourCosts[i];
 
 						otherPN.H = path.CalculateHScore(other);
-						otherPN.UpdateG(path);
+						otherPN.UpdateG(path, pathNode.node);
 
 						handler.heap.Add(otherPN);
 					} else {
@@ -1236,14 +1236,14 @@ namespace Pathfinding {
 #if ASTAR_NO_TRAVERSAL_COST
 						if (pathNode.G + tmpCost < otherPN.G)
 #else
-						if (pathNode.G + tmpCost + path.GetTraversalCost(other) < otherPN.G)
+						if (pathNode.G + tmpCost + path.GetTraversalCost(other, pathNode.node) < otherPN.G)
 #endif
 						{
 							otherPN.cost = tmpCost;
 
 							otherPN.parent = pathNode;
 
-							other.UpdateRecursiveG(path, otherPN, handler);
+							other.UpdateRecursiveG(path, otherPN, handler, pathNode.node);
 						}
 					}
 				}

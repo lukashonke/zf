@@ -10,8 +10,8 @@ namespace Pathfinding {
 	/// See: turnbased (view in online documentation for working links)
 	/// </summary>
 	public interface ITraversalProvider {
-		bool CanTraverse (Path path, GraphNode node);
-		uint GetTraversalCost (Path path, GraphNode node);
+		bool CanTraverse (Path path, GraphNode node, GraphNode fromNode=null);
+		uint GetTraversalCost (Path path, GraphNode node, GraphNode fromNode=null);
 	}
 
 	/// <summary>Convenience class to access the default implementation of the ITraversalProvider</summary>
@@ -265,7 +265,11 @@ namespace Pathfinding {
         {
             if (vectorPath == null) return 0;
             float tot = GetTotalLength() * Int3.Precision;
-            for (int i = 0; i < path.Count - 1; i++) tot += GetTraversalCost(path[i]);
+            for (int i = 0; i < path.Count - 1; i++)
+            {
+	            var prev = i > 0 ? path[i - 1] : null;
+	            tot += GetTraversalCost(path[i], prev);
+            }
 			return tot;
         }
 
@@ -374,24 +378,24 @@ namespace Pathfinding {
 		/// Returns if the node can be traversed.
 		/// This per default equals to if the node is walkable and if the node's tag is included in <see cref="enabledTags"/>
 		/// </summary>
-		internal bool CanTraverse (GraphNode node) {
+		internal bool CanTraverse (GraphNode node, GraphNode fromNode=null) {
 			// Use traversal provider if set, otherwise fall back on default behaviour
 			// This method is hot, but this branch is extremely well predicted so it
 			// doesn't affect performance much (profiling indicates it is just above
 			// the noise level, somewhere around 0%-0.3%)
 			if (traversalProvider != null)
-				return traversalProvider.CanTraverse(this, node);
+				return traversalProvider.CanTraverse(this, node, fromNode);
 
 			unchecked { return node.Walkable && (enabledTags >> (int)node.Tag & 0x1) != 0; }
 		}
 
-		internal uint GetTraversalCost (GraphNode node) {
+		internal uint GetTraversalCost (GraphNode node, GraphNode fromNode=null) {
 #if ASTAR_NO_TRAVERSAL_COST
 			return 0;
 #else
 			// Use traversal provider if set, otherwise fall back on default behaviour
 			if (traversalProvider != null)
-				return traversalProvider.GetTraversalCost(this, node);
+				return traversalProvider.GetTraversalCost(this, node, fromNode);
 
 			unchecked { return GetTagPenalty((int)node.Tag) + node.Penalty; }
 #endif
@@ -574,7 +578,7 @@ namespace Pathfinding {
 		private List<System.Object> claimed = new List<System.Object>();
 
         //TODO claimnout
-        // a pak v ITraversalModifieru, nody co jsou pod timto objektem, tak budou mit vyrazne snizenou Penalty - co vznikla diky velkemu poctu traverserù???
+        // a pak v ITraversalModifieru, nody co jsou pod timto objektem, tak budou mit vyrazne snizenou Penalty - co vznikla diky velkemu poctu traverserÅ¯???
 
         public long claimedObject = 0;
 

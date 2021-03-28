@@ -515,10 +515,13 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
   buildDuration: 4
+  hasColliderWithWallsDisabled: 0
   SpriteRenderer: {fileID: 0}
   builtByPlayer: 0
+  colliderWithWalls: {fileID: 0}
   receiveDamageEffect: {fileID: 5005996726316167900}
   onDieEffect: {fileID: 7317003695852775577}
+  fowUnit: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 7515063037958490647}
   seeker: {fileID: 0}
   renderer: {fileID: 0}
@@ -592,6 +595,7 @@ MonoBehaviour:
   collisionDamageInterval: 1
   enableAnimator: 1
   meleeAttackSchedulesEnd: 1
+  structureStandingOn: {fileID: 0}
   onZombieRandomSound: 
   meleeAttackInterval: 1.5
   aiUpdateInterval: 0.5
@@ -664,7 +668,7 @@ MonoBehaviour:
       m_Bits: 4294967295
     useGraphRaycasting: 0
   traversableTags: -65
-  tagPenalties: 0000000050460000204e0000204e000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  tagPenalties: 0000000050460000204e0000204e0000000000000000000000000000204e0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1
 --- !u!95 &8702750734133715455
@@ -677,7 +681,7 @@ Animator:
   m_GameObject: {fileID: 7315946960774672195}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 8e7685aaec6199d4e88f163226512b23, type: 2}
+  m_Controller: {fileID: 9100000, guid: d6b0943ceb6fea94d8113878ed906fbe, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

@@ -91,11 +91,22 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                     continue;
                 }
 
-                if (!Utils.CanSee(targetEntity.GetPosition(), character.GetPosition(), !character.canSeeThroughDoor, colllider.gameObject))
+                if (character.hasColliderWithWallsDisabled)
                 {
-                    //TODO past zde nevidi pres zed asi
-                    continue;
+                    if (!CanSeeWithoutSurroundingWalls(character, targetEntity.GetPosition()))
+                    {
+                        continue;
+                    }
                 }
+                else
+                {
+                    if (!Utils.CanSee(targetEntity.GetPosition(), character.GetPosition(), !character.canSeeThroughDoor, colllider.gameObject))
+                    {
+                        //TODO past zde nevidi pres zed asi
+                        continue;
+                    }
+                }
+
 
                 visibleEnemies++;
 
@@ -108,6 +119,48 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
             }
 
             character.enemiesSeenCount = visibleEnemies;
+        }
+        
+        RaycastHit2D[] hitsResult = new RaycastHit2D[500];
+
+        private bool CanSeeWithoutSurroundingWalls(Character character, Vector3 target)
+        {
+            Physics2D.queriesHitTriggers = false;
+
+            var hits = Physics2D.LinecastNonAlloc(character.GetPosition(), target, hitsResult, 1 << Utils.UNWALKABLE_LAYER | 1 << Utils.DOOR_LAYER);
+
+            for (int i = 0; i < hits; i++)
+            {
+                var hit = hitsResult[i];
+                if (hit.collider != null && (hit.collider.gameObject == character.gameObject || hit.collider.gameObject == character.parentEntity))
+                {
+                    continue;
+                }
+                var hitEntity = hit.collider.gameObject.GetEntityIncludeParent();
+
+                if (hitEntity is Trap || hitEntity is StationaryTrap || character.structureStandingOn == hitEntity)
+                {
+                    continue;
+                }
+
+                if (character.structureStandingOn != null && hitEntity is Wall hitWall)
+                {
+                    if (character.structureStandingOn is Wall wall && wall.isAlive)
+                    {
+                        // TODO vzit jen zdi kolmy k targetu
+                        if (hitEntity != null && (wall.neighbourWalls?.Contains(hitWall) ?? false))
+                        {
+                            continue;
+                        }
+                    }
+                }
+
+                return false;
+            }
+
+            Physics2D.queriesHitTriggers = true;
+
+            return true;
         }
     }
 }

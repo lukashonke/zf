@@ -3,7 +3,11 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Data;
+using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
+using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
@@ -25,6 +29,8 @@ namespace Assets._ProjectGama.Scripts.Mono
     public class  Gamestatus : MonoBehaviour
     {
         public static Gamestatus Instance;
+
+        public Dictionary<Type, Upgrade> globalUpgrades = new Dictionary<Type, Upgrade>();
 
         public int activityPointsIncludingKilling;
         public int activityPointsNoKilling = 0;
@@ -54,7 +60,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private float autosellStartTime;
         private float autosellStartTimeSinceChange = 10f;
-
+        
         void OnEnable()
         {
             Instance = this;
@@ -1014,6 +1020,39 @@ namespace Assets._ProjectGama.Scripts.Mono
         public int GetFreePopulationLimit()
         {
             return populationLimit - playerPopulation;
+        }
+
+        public void AddGlobalUpgrade(Upgrade upgrade, bool apply=true)
+        {
+            globalUpgrades.Add(upgrade.GetType(), upgrade);
+
+            if (apply)
+            {
+                foreach (Entity entity in GameobjectHolder.Instance.references.Values)
+                {
+                    ApplyGlobalUpgrade(entity, upgrade);
+                }
+            }
+        }
+
+        public bool CanAddGlobalUpgrade(Upgrade upgrade)
+        {
+            return !globalUpgrades.ContainsKey(upgrade.GetType());
+        }
+
+        public void OnSpawn(Entity e)
+        {
+            if (e == null || !e.CanReceiveGlobalUpgrade()) return;
+            
+            foreach (Upgrade upgrade in globalUpgrades.Values)
+            {
+                ApplyGlobalUpgrade(e, upgrade);
+            }
+        }
+
+        public void ApplyGlobalUpgrade(Entity e, Upgrade upgrade)
+        {
+            e.BuyAndApplyUpgrade(upgrade, false);
         }
     }
 }

@@ -30,6 +30,65 @@ Transform:
   m_Father: {fileID: 7742578782498104338}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4137452384490973060
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 373566119593185217}
+  - component: {fileID: 8253437357768102174}
+  m_Layer: 19
+  m_Name: Collider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &373566119593185217
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4137452384490973060}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 7742578782498104338}
+  m_RootOrder: 11
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!60 &8253437357768102174
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4137452384490973060}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.11447942, y: -0.21348214}
+      - {x: 0.16066617, y: -0.21504447}
+      - {x: 0.010967374, y: 0.025996566}
 --- !u!1 &7742578782498104342
 GameObject:
   m_ObjectHideFlags: 0
@@ -81,6 +140,7 @@ Transform:
   - {fileID: 7680474967044716263}
   - {fileID: 2019913173692898093}
   - {fileID: 678273634954098884}
+  - {fileID: 373566119593185217}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -417,6 +477,7 @@ MonoBehaviour:
   fowEvents: {fileID: 0}
   healthbar: {fileID: 0}
   statusbar: {fileID: 0}
+  parentCompositeStructure: {fileID: 0}
   onBuiltSound: '[None]'
   onDieSound: 
   onArrowHitSound: ArrowFleshHit
@@ -443,10 +504,13 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
   buildDuration: 4
+  hasColliderWithWallsDisabled: 0
   SpriteRenderer: {fileID: 0}
   builtByPlayer: 0
+  colliderWithWalls: {fileID: 0}
   receiveDamageEffect: {fileID: 2019913173692898082}
   onDieEffect: {fileID: 0}
+  fowUnit: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 7680474967044716264}
   seeker: {fileID: 0}
   renderer: {fileID: 0}
@@ -518,8 +582,9 @@ MonoBehaviour:
   physicalDamageResistanceNegation: 0
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1
-  enableAnimator: 0
+  enableAnimator: 1
   meleeAttackSchedulesEnd: 0
+  structureStandingOn: {fileID: 0}
   onSelectedSound: 
   onOrderSound: GenericOrder
   mentalStatus: 0
@@ -645,7 +710,7 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0.10037595
-      value: 1
+      value: 0.9
       inSlope: 0
       outSlope: 0
       tangentMode: 34
@@ -654,7 +719,7 @@ MonoBehaviour:
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 1.0039062
-      value: 1
+      value: 0.9
       inSlope: 0
       outSlope: 0
       tangentMode: 34
@@ -727,7 +792,7 @@ Animator:
   m_GameObject: {fileID: 7742578782498104342}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 0476e545977c5b24aabaeeba3f16e835, type: 2}
+  m_Controller: {fileID: 9100000, guid: a3c9d814e1ffebe4886e182ff3ed9e1d, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -1190,11 +1255,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400004, guid: 5b3b6337d372a444e82d7da3a83990dd, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.06
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 400004, guid: 5b3b6337d372a444e82d7da3a83990dd, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.45
+      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 400004, guid: 5b3b6337d372a444e82d7da3a83990dd, type: 3}
       propertyPath: m_LocalRotation.x

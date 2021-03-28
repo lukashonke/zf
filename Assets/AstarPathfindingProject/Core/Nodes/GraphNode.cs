@@ -357,15 +357,15 @@ namespace Pathfinding {
 		public void RecalculateConnectionCosts () {
 		}
 
-		public virtual void UpdateRecursiveG (Path path, PathNode pathNode, PathHandler handler) {
+		public virtual void UpdateRecursiveG (Path path, PathNode pathNode, PathHandler handler, GraphNode fromNode) {
 			//Simple but slow default implementation
-			pathNode.UpdateG(path);
+			pathNode.UpdateG(path, fromNode);
 
 			handler.heap.Add(pathNode);
 
 			GetConnections((GraphNode other) => {
 				PathNode otherPN = handler.GetPathNode(other);
-				if (otherPN.parent == pathNode && otherPN.pathID == handler.PathID) other.UpdateRecursiveG(path, otherPN, handler);
+				if (otherPN.parent == pathNode && otherPN.pathID == handler.PathID) other.UpdateRecursiveG(path, otherPN, handler, pathNode.node);
 			});
 		}
 
@@ -629,8 +629,8 @@ namespace Pathfinding {
 			return false;
 		}
 
-		public override void UpdateRecursiveG (Path path, PathNode pathNode, PathHandler handler) {
-			pathNode.UpdateG(path);
+		public override void UpdateRecursiveG (Path path, PathNode pathNode, PathHandler handler, GraphNode fromNode) {
+			pathNode.UpdateG(path, fromNode);
 
 			handler.heap.Add(pathNode);
 
@@ -638,7 +638,7 @@ namespace Pathfinding {
 				GraphNode other = connections[i].node;
 				PathNode otherPN = handler.GetPathNode(other);
 				if (otherPN.parent == pathNode && otherPN.pathID == handler.PathID) {
-					other.UpdateRecursiveG(path, otherPN, handler);
+					other.UpdateRecursiveG(path, otherPN, handler, this);
 				}
 			}
 		}

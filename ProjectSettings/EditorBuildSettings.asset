@@ -14,4 +14,7 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/_ProjectGama/Scenes/Defense.unity
     guid: 22ea878a129545a42a340e12d42cdf85
+  - enabled: 0
+    path: Assets/_ProjectGama/Scenes/GraphicsAndAnimationsShowcase.unity
+    guid: 7837c6e61dce03041aab3d3f48765940
   m_configObjects: {}

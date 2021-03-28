@@ -390,11 +390,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             {
                 OnProjectileHit(targetEntity, isCritical, projectile.projectileType);
             };
+            
+            projectile.ResetIgnoredColliders();
 
-            Physics2D.IgnoreCollision(arrowCollider, this.GetComponent<Collider2D>());
+            projectile.IgnoreCollider(this.GetComponent<Collider2D>());
             if (parentEntity != null)
             {
-                Physics2D.IgnoreCollision(arrowCollider, this.parentEntity.GetComponent<Collider2D>());
+                projectile.IgnoreCollider(parentEntity.GetComponent<Collider2D>());
 
                 if (parentEntity.GetEntity() is Wall wall)
                 {
@@ -402,7 +404,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     {
                         if (IsNextToTrap(neighbourWall))
                         {
-                            Physics2D.IgnoreCollision(arrowCollider, neighbourWall.physicsCollider);
+                            projectile.IgnoreCollider(neighbourWall.physicsCollider);
                         }
                     }
                 }

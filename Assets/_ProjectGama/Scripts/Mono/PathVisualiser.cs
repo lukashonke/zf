@@ -82,5 +82,10 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             //Destroy(newPlaceholder);
         }
+        
+        public override bool CanReceiveGlobalUpgrade()
+        {
+            return false;
+        }
     }
 }

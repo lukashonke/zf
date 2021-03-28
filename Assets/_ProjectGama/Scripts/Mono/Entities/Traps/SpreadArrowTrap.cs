@@ -174,11 +174,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             projectile.pierceChance = this.arrowPierceChance;
             projectile.pierceMaxCount = this.arrowPierceMaxCount;
             projectile.pierceChanceDecreaseWhenPenetrated = this.arrowPierceChanceDecreaseWhenPenetrated;
-
-            Physics2D.IgnoreCollision(arrowCollider, this.GetComponent<Collider2D>());
+            
+            projectile.ResetIgnoredColliders();
+            
+            projectile.IgnoreCollider(this.GetComponent<Collider2D>());
             if (parentEntity != null)
             {
-                Physics2D.IgnoreCollision(arrowCollider, this.parentEntity.GetComponent<Collider2D>());
+                projectile.IgnoreCollider(this.parentEntity.GetComponent<Collider2D>());
             }
 
             rb.velocity = heading * projectile.speed;

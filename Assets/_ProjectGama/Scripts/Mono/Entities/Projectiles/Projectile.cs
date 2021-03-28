@@ -22,6 +22,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
     /// </summary>
     public class Projectile : Entity
     {
+        public Collider2D collider;
         public TrailRenderer trailRenderer;
 
         public GameObject spawnObjectOnFire;
@@ -128,6 +129,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         /// </summary>
         public List<Entity> ignores = null;
 
+        public HashSet<Collider2D> ignoredColliders;
+
         private ParticleSystem[] particleSystems;
 
         private bool despawned = false;
@@ -154,9 +157,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         {
             base.Awake();
 
+            collider = GetComponent<Collider2D>();
+
             trailRenderer = GetComponent<TrailRenderer>();
 
             particleSystems = GetComponentsInChildren<ParticleSystem>();
+
+            ignoredColliders = new HashSet<Collider2D>();
 
             SavePrefabParameters();
 
@@ -190,6 +197,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             if (!enabled) enabled = true;
 
             RestorePrefabParameters();
+        }
+
+        public void IgnoreCollider(Collider2D collider)
+        {
+            if (collider != null)
+            {
+                Physics2D.IgnoreCollision(collider, collider);
+                ignoredColliders.Add(collider);    
+            }
         }
 
         private void RestorePrefabParameters()
@@ -257,7 +273,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             despawned = true;
 
             RestorePrefabParameters();
-
+            
             if (particleSystems.Length > 0)
             {
                 foreach (ParticleSystem ps in particleSystems)
@@ -267,6 +283,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             }
         }
 
+        public void ResetIgnoredColliders()
+        {
+            foreach (var otherCollider in ignoredColliders)
+            {
+                if (otherCollider != null)
+                {
+                    Physics2D.IgnoreCollision(collider, otherCollider, false);
+                }
+            }
+            ignoredColliders.Clear();
+        }
+
         public override void DeleteMe()
         {
             this.transform.parent = null;
@@ -274,7 +302,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 
             if (!despawned)
             {
-                
                 PoolManager.Pools[Pools.Projectiles].Despawn(this.transform);
             }
         }
@@ -500,6 +527,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         public override void OnCollisionEnter2D(Collision2D collision)
         {
             base.OnCollisionEnter2D(collision);
+            
+            if (ignoredColliders.Contains(collision.collider))
+            {
+                return;
+            }
 
             OnCollisionOrTriggerEnter(collision.gameObject, false, false, collision.otherCollider.ClosestPoint(owner?.GetPosition() ?? gameObject.transform.position));
         }
@@ -507,6 +539,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         public override void OnTriggerEnter2D(Collider2D collider)
         {
             base.OnTriggerEnter2D(collider);
+
+            if (ignoredColliders.Contains(collider))
+            {
+                return;
+            }
 
             OnCollisionOrTriggerEnter(collider.gameObject, true, collider.isTrigger, collider.ClosestPoint(owner?.GetPosition() ?? gameObject.transform.position));
         }
@@ -542,6 +579,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         public override Entity GetRepresentingEntity()
         {
             return owner ?? this;
+        }
+        
+        public override bool CanReceiveGlobalUpgrade()
+        {
+            return false;
         }
 
         public override void RegisterObject(GameObject prefab)

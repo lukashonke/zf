@@ -59,9 +59,12 @@ namespace Assets._ProjectGama.Scripts.Mono
             public GameObject buttonGameobject;
             public Button button;
             public Image icon;
+            
             public GameObject tooltip;
             public TextMeshProUGUI tooltipTitle;
             public TextMeshProUGUI tooltipDescription;
+            
+            public GameObject buyTooltip;
         }
 
         public void Awake()
@@ -85,21 +88,20 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 var button = order.gameObject.GetComponent<Button>();
                 var icon = order.Find("Icon").GetComponent<Image>();
-                var tooltip = order.Find("Tooltip").gameObject;
+                
+                var tooltip = Instantiate(Gamesystem.Instance.MapEditor.orderTooltip, Vector3.zero, Quaternion.identity, order);
+                var buyTooltip = Instantiate(Gamesystem.Instance.MapEditor.orderBuyTooltip, Vector3.zero, Quaternion.identity, order);
+                
+                tooltip.transform.localPosition = Vector3.zero;
+                buyTooltip.transform.localPosition = Vector3.zero;
+                
+                tooltip.SetActive(false);
+                buyTooltip.SetActive(false);
+                
                 var tooltipTitle = tooltip.transform.Find("Text").gameObject.GetComponent<TextMeshProUGUI>();
+                
                 //var tooltipDescription = tooltip.transform.Find("Description").gameObject.GetComponent<TextMeshProUGUI>();
 
-                var trigger = order.gameObject.GetComponent<EventTrigger>();
-                EventTrigger.Entry entry = new EventTrigger.Entry();
-                entry.eventID = EventTriggerType.PointerEnter;
-                entry.callback.AddListener( (eventData) => { tooltip.SetActive(true); } );
-                trigger.triggers.Add(entry);
-
-                entry = new EventTrigger.Entry();
-                entry.eventID = EventTriggerType.PointerExit;
-                entry.callback.AddListener( (eventData) => { tooltip.SetActive(false); } );
-                trigger.triggers.Add(entry);
-                
                 var item = new UnitActionPlaceholder()
                 {
                     buttonGameobject = order.gameObject,
@@ -107,6 +109,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     icon = icon,
                     tooltip = tooltip,
                     tooltipTitle = tooltipTitle,
+                    buyTooltip = buyTooltip
 //                    tooltipDescription = tooltipDescription
                 };
                 
@@ -116,12 +119,17 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
 
             //actionPlaceholders.Reverse();
+            
+            Gamesystem.Instance.buildingSettings.InitDefault();
 
             BuildActionPanel(typeof(Player), Player.GetActions());
             BuildActionPanel(typeof(Soldier), Soldier.GetActions());
             BuildActionPanel(typeof(Worker), Worker.GetActions());
             BuildActionPanel(typeof(Structure), Structure.GetActions());
             BuildActionPanel(typeof(Trap), Trap.GetActions());
+            BuildActionPanel(typeof(Farm), Farm.GetActions());
+            BuildActionPanel(typeof(WarriorPortal), WarriorPortal.GetActions());
+            BuildActionPanel(typeof(WorkerPortal), WorkerPortal.GetActions());
 
             Gamesystem.Instance.MapEditor.orderItem.SetActive(false);
             Gamesystem.Instance.MapEditor.ordersPanel.SetActive(false);
@@ -383,7 +391,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (redrawSelected)
                 {
-                    OnSelectionChange(GetSelectedEntities());
+                    OnSelectionChange(GetSelectedEntities(), false);
                     redrawSelected = false;
                 }
             }
@@ -517,18 +525,26 @@ namespace Assets._ProjectGama.Scripts.Mono
             actionsPerObjectType.Add(t, actions);
         }
 
-        private void OnSelectionChange(List<Entity> selected)
+        private void OnSelectionChange(List<Entity> selected, bool openContextMenu=true)
         {
             if (GetSingleSelectedEntity() != null)
             {
-                Gamesystem.Instance.ContextMenuManager.OpenContextMenu(GetSingleSelectedEntity(), false);
+                var singleSelectedEntity = GetSingleSelectedEntity();
+                var singleSelectedEntityRepresentant = singleSelectedEntity.parentCompositeStructure != null
+                    ? singleSelectedEntity.parentCompositeStructure
+                    : singleSelectedEntity; 
+                
+                if (openContextMenu)
+                {
+                    Gamesystem.Instance.ContextMenuManager.OpenContextMenu(singleSelectedEntityRepresentant, false);
+                }
                 
                 OnSelectionChanged(true);
-                OnSelectionChangeCharacters(new List<Entity>() {GetSingleSelectedEntity()});
+                OnSelectionChangeCharacters(new List<Entity>() {singleSelectedEntityRepresentant});
             }
             else
             {
-                if (selected.Count == 1)
+                if (openContextMenu && selected.Count == 1)
                 {
                     Gamesystem.Instance.ContextMenuManager.OpenContextMenu(selected[0], false);    
                 }
@@ -536,6 +552,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 OnSelectionChanged(selected.Count > 0);
                 OnSelectionChangeCharacters(selected);
             }
+
+            Gamesystem.Instance.MapEditor.RefreshSpawnWaypointVisibility();
         }
 
         private void OnSelectionChangeCharacters(List<Entity> selected)
@@ -549,6 +567,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     foreach (PlayerOrder action in a.Value)
                     {
+                        if (!action.IsVisible(selected))
+                        {
+                            continue;
+                        }
+                        
                         var selectedChar = selected.First(t => t.GetType() == type.Key);
 
                         if (action.getLabelFunc != null)
@@ -616,9 +639,34 @@ namespace Assets._ProjectGama.Scripts.Mono
                         {
                             MasterAudio.PlaySoundAndForget(Gamesystem.References.genericOrderSoundEffect);
 
-                            action.onClick(selected, action.value);
+                            action.OnSelect(selected, action.value);
+                            
+                            foreach (Entity entity in selected)
+                            {
+                                entity.FillContextMenuInfoPanel(Gamesystem.Instance.MapEditor.entityClickInfo);
+                            }
+                            
                             redrawSelected = true;
                         });
+                        
+                        var trigger = action.actionPlaceholder.buttonGameobject.GetComponent<EventTrigger>();
+                        trigger.triggers.Clear();
+                        
+                        EventTrigger.Entry entry = new EventTrigger.Entry();
+                        entry.eventID = EventTriggerType.PointerEnter;
+                        entry.callback.AddListener((eventData) =>
+                        {
+                             action.OnPointerEnter();
+                        } );
+                        trigger.triggers.Add(entry);
+
+                        entry = new EventTrigger.Entry();
+                        entry.eventID = EventTriggerType.PointerExit;
+                        entry.callback.AddListener((eventData) =>
+                        {
+                            action.OnPointerExit();
+                        } );
+                        trigger.triggers.Add(entry);
 
                         actions.Add(action);
                     }
@@ -631,9 +679,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     foreach (PlayerOrder action in previousActions)
                     {
-                        action.actionPlaceholder.buttonGameobject.SetActive(false);
-                        action.actionPlaceholder.tooltip.SetActive(false);
-                        //action.buttonGameobject.SetActive(false);
+                        action.Deactivate();
                     }
                 }
 
@@ -641,9 +687,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 foreach (PlayerOrder action in actions)
                 {
-                    action.actionPlaceholder.buttonGameobject.SetActive(true);
-                    action.actionPlaceholder.tooltip.SetActive(false);
-                    //action.buttonGameobject.SetActive(true);
+                    action.Activate();
                 }
 
                 Gamesystem.Instance.MapEditor.ordersPanel.SetActive(true);
@@ -654,9 +698,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     foreach (PlayerOrder action in previousActions)
                     {
-                        action.actionPlaceholder.buttonGameobject.SetActive(false);
-                        action.actionPlaceholder.tooltip.SetActive(false);
-                        //action.buttonGameobject.SetActive(false);
+                        action.Deactivate();
                     }
                 }
 

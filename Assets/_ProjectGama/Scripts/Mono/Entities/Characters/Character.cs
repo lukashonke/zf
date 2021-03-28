@@ -23,6 +23,7 @@ using Assets._ProjectGama.Scripts.Util;
 using Assets._ProjectGama.Scripts.Util.Animation;
 using DarkTonic.MasterAudio;
 using EPOOutline;
+using FoW;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
 using Pathfinding;
@@ -49,6 +50,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [FoldoutGroup("References")][Tooltip("AI of this entity.")] 
         public BaseAi Ai;
+        
+        [HideInInspector][FoldoutGroup("References")] public Collider2D colliderWithWalls; // if entity has a collider with layer ColliderWithWalls, it will be here
 
         [FoldoutGroup("References")]
         [Tooltip("VFX effect when character receives damage.")]
@@ -57,6 +60,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("References")]
         [Tooltip("VFX effect when character dies.")]
         public ParticleSystem onDieEffect;
+
+        [FoldoutGroup("References")]
+        public FogOfWarUnit fowUnit;
 
         [FoldoutGroup("References")]
         [Tooltip("VFX effect when character receives damage with critical attack")]
@@ -260,6 +266,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public bool meleeAttackSchedulesEnd = false;
 
         public BaseAmmoEffect selectedAmmoEffect;
+        
+        [HideInInspector] public Structure structureStandingOn;
 
         #region privates
 
@@ -293,6 +301,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             
         }
 
+        private int defaultFowMask;
+
         public override void Awake()
         {
             base.Awake();
@@ -301,8 +311,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             rvoController = GetComponent<RVOController>();
             renderer = GetComponent<SpriteRenderer>();
 
+            fowUnit = GetComponent<FogOfWarUnit>();
+
             simpleSmoothModifier = GetComponent<SimpleSmoothModifier>();
             raycastModifier = GetComponent<RaycastModifier>();
+
+            colliderWithWalls = GetComponentsInChildren<Collider2D>().FirstOrDefault(c => c.gameObject.layer == Utils.COLLIDER_WITH_WALLS_LAYER);
 
             canChangePathSmoothing = raycastModifier != null && simpleSmoothModifier != null;
 
@@ -482,6 +496,35 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
+        public virtual void OnTileChanged(Vector3Int newTile, Vector3Int oldTile)
+        {
+            if (CanWalkOnWalls())
+            {
+                var newWorldPos = TilemapUtils.TileCenter(newTile, Gamesystem.Instance.StructuresTilemap);
+                //var oldWorldPos = TilemapUtils.TileCenter(oldTile, Gamesystem.Instance.StructuresTilemap);
+            
+                // Connect two nodes
+                var newNode = AstarPath.active.GetNearest(newWorldPos, NNConstraint.None).node;
+                //var oldNode = AstarPath.active.GetNearest(oldWorldPos, NNConstraint.None).node;
+
+                bool isOnStairs = newNode.Tag == PathfindingConstants.stairsLayer;
+                bool isOnWalkableWall = newNode.Tag == PathfindingConstants.walkableWallLayer;
+                //bool wasOnStairs = oldNode.Tag == PathfindingConstants.stairsLayer;
+                //bool wasOnWalkableWall = oldNode.Tag == PathfindingConstants.walkableWallLayer;
+
+                if (isOnStairs || isOnWalkableWall)
+                {
+                    structureStandingOn = TilemapUtils.GetStructureAtTile(Gamesystem.Instance.GridInformation, newTile);
+                    ToggleColliderWithWalls(false);
+                }
+                else //if(!isOnStairs && !isOnWalkableWall)
+                {
+                    structureStandingOn = null;
+                    ToggleColliderWithWalls(true);
+                }
+            }
+        }
+
         public override void Update()
         {
 #if GAMA_DEBUG_STATE
@@ -505,6 +548,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (Ai != null)
             {
                 Ai.OnUpdate();
+            }
+            
+            var currentPositionInt = Gamesystem.Instance.StructuresTilemap.WorldToCell(GetPosition());
+
+            if (positionInt != currentPositionInt)
+            {
+                OnTileChanged(currentPositionInt, positionInt);            
+                positionInt = currentPositionInt;
             }
 
             combat.Update();
@@ -1431,10 +1482,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return 1f;
         }
 
-        enum AnimationEvents
+        public enum AnimationEvents
         {
             AttackHit = 1,
-            AttackFinished = 2
+            AttackFinished = 2,
+            Shoot = 3
         }
 
         /// <summary>
@@ -1446,6 +1498,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 case (int) AnimationEvents.AttackHit:
                     MeleeAttackAnimationHit();
+                    break;
+                case (int) AnimationEvents.Shoot:
+                    combat.OnAnimationEvent((AnimationEvents) eventId);
                     break;
                 case (int) AnimationEvents.AttackFinished:
 
@@ -1717,7 +1772,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             if (base.BuyAndApplyUpgrade(upgrade, payCost))
             {
-                upgrades.Add(upgrade.GetType(), upgrade.Clone());
+                if (!upgrade.IsGlobal())
+                {
+                    upgrades.Add(upgrade.GetType(), upgrade.Clone());
+                }
                 return true;
             }
 
@@ -1743,8 +1801,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (crit)
             {
                 damage = (int) Math.Round(damage * GetCriticalDamageMultiplier(type));
-
-                Gamesystem.Instance.GamespaceCanvas.AddMessage(hitEntity.GetPosition(), "Critical!", 1f);
             }
 
             return crit;
@@ -1991,6 +2047,32 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
+        public override void ToggleColliderWithWalls(bool enable)
+        {
+            if (enable == hasColliderWithWallsDisabled && colliderWithWalls != null)
+            {
+                colliderWithWalls.enabled = enable;
+                hasColliderWithWallsDisabled = !enable;
+
+                if (fowUnit != null)
+                {
+                    if (enable)
+                    {
+                        fowUnit.lineOfSightMask |= (1 << Utils.UNWALKABLE_LAYER);
+                    }
+                    else
+                    {
+                        fowUnit.lineOfSightMask &= ~(1 << Utils.UNWALKABLE_LAYER);
+                    }
+                }
+            }
+        }
+
+        public virtual bool CanWalkOnWalls()
+        {
+            return false;
+        }
+
         /// <summary>
         /// set AI movement is blocked until some time. Entity cannot move by itself until Time.time > this value
         /// </summary>
@@ -2149,6 +2231,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 isStunned = false;
                 RecalculateMovementSpeed();
+            }
+
+            if (hasColliderWithWallsDisabled)
+            {
+                if (structureStandingOn == null || !structureStandingOn.isAlive)
+                {
+                    structureStandingOn = null;
+                    ToggleColliderWithWalls(false);
+                }
             }
         }
 

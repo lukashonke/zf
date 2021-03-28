@@ -10,53 +10,92 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
     /// </summary>
     public class ZombieTraversalProvider : ITraversalProvider
     {
-        public bool CanTraverse (Path path, GraphNode node) 
+        public bool CanTraverse (Path path, GraphNode node, GraphNode fromNode=null) 
         {
             return node.Walkable && (path.enabledTags >> (int)node.Tag & 0x1) != 0;
         }
+        
+        static long entity = -1;
 
-        public static long idToBreak = -1;
-
-        public uint GetTraversalCost (Path path, GraphNode node)
+        public uint GetTraversalCost (Path path, GraphNode node, GraphNode fromNode=null)
         {
+            int tag = (int) node.Tag;
+
+            // TODO finish following code to allow zombies run on walls?
+            /*if (node.Tag == PathfindingConstants.walkableWallLayer) // 7 = walkable wall
+            {
+                if (fromNode is GridNode fromGridNode)
+                {
+                    if ((fromGridNode.Tag == PathfindingConstants.walkableWallLayer || fromGridNode.Tag == PathfindingConstants.stairsLayer)) // must be going from stairs or other walkable wall
+                    {
+                        // no change
+                    }
+                    else
+                    {
+                        tag = PathfindingConstants.unwalkableWallLayer;
+                    }
+                }
+                else
+                {
+                    tag = PathfindingConstants.unwalkableWallLayer;
+                }
+            }
+            else
+            {
+                if (fromNode is GridNode fromGridNode)
+                {
+                    if (fromGridNode.Tag == PathfindingConstants.walkableWallLayer) // going from walkable wall
+                    {
+                        if (node.Tag == PathfindingConstants.walkableWallLayer || node.Tag == PathfindingConstants.stairsLayer) // can only go to other walkable wall or stairs
+                        {
+                            // no change
+                        }
+                        else
+                        {
+                            tag = PathfindingConstants.unwalkableWallLayer;
+                        }
+                    }
+                }
+            }*/
+            
             if (path.claimedObject > 0)
             {
                 var claimed = ((GridNode) node).HasClaimed(path.claimedObject);
                 if (claimed)
                 {
-                    unchecked
-                    {
-                        return (path.GetTagPenalty((int)node.Tag) 
-                            + node.Penalty 
-                            /*+ ((uint)((GridNode) node).claimedCount * PathfindingConstants.PenaltyPerClaimedNode) 
-                            - PathfindingConstants.PenaltyReducePerClaimed*/
-                            + GetDeadBodyPenalty(((GridNode) node).corpseCount)
-                            + GetRepulsorPenalty(((GridNode)node), path.entityClass)
-                            );
-                    }
+                    return SumPenaltyWhenPathClaimed(path, node, tag, fromNode);
                 }
                 else
                 {
-                    unchecked
-                    {
-                        return path.GetTagPenalty((int)node.Tag) 
-                               + node.Penalty 
-                               + ((uint)((GridNode) node).claimedCount * PathfindingConstants.PenaltyPerClaimedNode)
-                               + GetDeadBodyPenalty(((GridNode) node).corpseCount)
-                               + GetRepulsorPenalty(((GridNode)node), path.entityClass)
-                            ;
-                    }        
+                    return SumPenaltyWhenPathUnclaimed(path, node, tag, fromNode);
                 }
             }
 
+            return SumPenaltyWhenPathUnclaimed(path, node, tag, fromNode);
+        }
+
+        private uint SumPenaltyWhenPathUnclaimed(Path path, GraphNode node, int tag, GraphNode fromNode=null)
+        {
             unchecked
             {
-                return path.GetTagPenalty((int)node.Tag) 
+                return path.GetTagPenalty(tag) 
                        + node.Penalty 
-                       + ((uint)((GridNode) node).claimedCount * PathfindingConstants.PenaltyPerClaimedNode)
                        + GetDeadBodyPenalty(((GridNode) node).corpseCount)
                        + GetRepulsorPenalty(((GridNode)node), path.entityClass)
+                       + ((uint)((GridNode) node).claimedCount * PathfindingConstants.PenaltyPerClaimedNode)
                     ;
+            }
+        }
+        
+        private uint SumPenaltyWhenPathClaimed(Path path, GraphNode node, int tag, GraphNode fromNode=null)
+        {
+            unchecked
+            {
+                return (path.GetTagPenalty((int)node.Tag) 
+                        + node.Penalty 
+                        + GetDeadBodyPenalty(((GridNode) node).corpseCount)
+                        + GetRepulsorPenalty(((GridNode)node), path.entityClass)
+                    );
             }
         }
 
