@@ -640,6 +640,12 @@ namespace Assets._ProjectGama.Scripts.Mono
                             MasterAudio.PlaySoundAndForget(Gamesystem.References.genericOrderSoundEffect);
 
                             action.OnSelect(selected, action.value);
+                            
+                            foreach (Entity entity in selected)
+                            {
+                                entity.FillContextMenuInfoPanel(Gamesystem.Instance.MapEditor.entityClickInfo);
+                            }
+                            
                             redrawSelected = true;
                         });
                         

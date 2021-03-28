@@ -50,6 +50,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public GameObject entityClickActionTemplate;
         public GameObject entityClickUpgradeTemplate;
         public GameObject entityClickAmmoEffect;
+
+        public GameObject entityBuildQueueItemTemplate;
         
         public TextMeshProUGUI populationText;
         public TextMeshProUGUI zombieStatusText;
@@ -129,6 +131,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             this.entityClickInfo.SetActive(false);
             this.entityClickUpgradeTemplate.SetActive(false);
             this.entityClickActionTemplate.SetActive(false);
+            
+            this.entityBuildQueueItemTemplate.SetActive(false);
 
             this.buildWizard.SetActive(false);
 
@@ -2599,6 +2603,16 @@ namespace Assets._ProjectGama.Scripts.Mono
             UpdateInProgressBuilds();
         }
 
+        public void OnSelectedByPlayer(bool selected)
+        {
+            
+        }
+        
+        public bool BuildQueueDisplayNotifications()
+        {
+            return true;
+        }
+
         public bool IsAlreadyScheduled(BuildMenuItem item)
         {
             return scheduledBuilds.Any(sb => sb.menuItem == item);
@@ -2714,6 +2728,16 @@ namespace Assets._ProjectGama.Scripts.Mono
         public int GetScheduledBuildsCount()
         {
             return scheduledBuilds.Count;
+        }
+        
+        public List<ScheduledBuild> GetScheduledBuilds()
+        {
+            return scheduledBuilds;
+        }
+
+        public List<ScheduledBuild> GetInProgressBuilds()
+        {
+            return inProgressBuilds;
         }
 
         public List<ScheduledBuild> scheduledBuilds = new List<ScheduledBuild>();

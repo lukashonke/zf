@@ -5,7 +5,9 @@ using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.MapEditors;
 using Assets._ProjectGama.Scripts.Util;
+using TMPro;
 using UnityEngine;
+using Object = System.Object;
 
 namespace Assets._ProjectGama.Scripts.Mono.Building
 {
@@ -22,6 +24,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         public ScheduledBuildType buildType;
 
         public ICanQueueBuild owner; 
+        
+        public GameObject progressDisplayGo;
+        public TextMeshProUGUI progressDisplayText;
 
         public BuildMenuItem menuItem;
 
@@ -48,11 +53,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
 
                 if (inProgress)
                 {
-                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Build, buildId, $"Building {menuItem.label}", "Building, remaining time: " + seconds, float.MaxValue, icon, true, Abort);
+                    if (progressDisplayText != null)
+                    {
+                        progressDisplayText.text = seconds + "s";
+                    }
+
+                    if (owner.BuildQueueDisplayNotifications())
+                    {
+                        Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Build, buildId, $"Building {menuItem.label}", "Building, remaining time: " + seconds, float.MaxValue, icon, true, Abort);
+                    }
                 }
                 else
                 {
-                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Build, buildId, $"Building {menuItem.label}", "In queue", float.MaxValue, icon, true, Abort);
+                    if (progressDisplayText != null)
+                    {
+                        progressDisplayText.text = "";
+                    }
+
+                    if (owner.BuildQueueDisplayNotifications())
+                    {
+                        Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Build, buildId, $"Building {menuItem.label}", "In queue", float.MaxValue, icon, true, Abort);
+                    }
                 }
 
             }
@@ -72,7 +93,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
                 Abort();
             }
 
-            Gamesystem.Instance.NotificationSystem.RemoveNotification(buildId);
+            if (owner.BuildQueueDisplayNotifications())
+            {
+                Gamesystem.Instance.NotificationSystem.RemoveNotification(buildId);
+            }
+            
+            if (progressDisplayGo != null)
+            {
+                GameObject.Destroy(progressDisplayGo);
+                progressDisplayGo = null;
+            }
 
             aborted = true;
 
@@ -88,9 +118,32 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
                 Gamesystem.Instance.Status.AddResource(cost.ammount, cost.resource, true, true);
             }
 
-            Gamesystem.Instance.NotificationSystem.RemoveNotification(buildId);
+            if (owner.BuildQueueDisplayNotifications())
+            {
+                Gamesystem.Instance.NotificationSystem.RemoveNotification(buildId);
+            }
+
+            if (progressDisplayGo != null)
+            {
+                GameObject.Destroy(progressDisplayGo);
+                progressDisplayGo = null;
+            }
 
             owner.UpdateInProgressBuilds();
+        }
+        
+        public void SetVisible(bool b)
+        {
+            if (progressDisplayGo != null)
+            {
+                progressDisplayGo.SetActive(b);
+            }
+        }
+
+        public void InitializeStatusGameobject(GameObject go)
+        {
+            progressDisplayGo = go;
+            progressDisplayText = progressDisplayGo.transform.Find("Status").GetComponent<TextMeshProUGUI>();
         }
     }
 

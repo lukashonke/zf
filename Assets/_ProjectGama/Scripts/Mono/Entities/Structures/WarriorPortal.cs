@@ -76,10 +76,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     new PlayerBuyOrder()
                     {
                         preferedSlotIndex = 4,
-                        defaultLabel = "Spawn Speed Upgrade",
+                        defaultLabel = "Build Speed Upgrade",
                         menuItem = new BuildMenuItem
                         {
-                            label = "Spawn Speed Upgrade",
+                            label = "Build Speed Upgrade",
                             priceItems = new ItemCost[] { new ItemCost(GameResource.Wood, 5) },
                             sellItems = new ItemCost[] { new ItemCost(GameResource.Wood, 5) },
                             entity = new UpgradeBuildEntity()
@@ -96,6 +96,26 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     new PlayerBuyOrder()
                     {
                         preferedSlotIndex = 5,
+                        defaultLabel = "Build Count +1",
+                        menuItem = new BuildMenuItem
+                        {
+                            label = "Build Count +1",
+                            priceItems = new ItemCost[] { new ItemCost(GameResource.Wood, 5) },
+                            sellItems = new ItemCost[] { new ItemCost(GameResource.Wood, 5) },
+                            entity = new UpgradeBuildEntity()
+                            {
+                                upgrade = new WarriorPortalBuildCountUpgrade()
+                            },
+                            description = "Build Count +1",
+                            additionalDescription = new List<string>() { "huhu", "haha" },
+                            buildDuration = 5f,
+                            icon = Gamesystem.Instance.visualSettings.prefabIcons[PrefabIds.WarriorPortal] 
+                        },
+                        icon = Gamesystem.Instance.visualSettings.prefabIcons[PrefabIds.WarriorPortal]
+                    },
+                    new PlayerBuyOrder()
+                    {
+                        preferedSlotIndex = 8,
                         defaultLabel = "Global Speed Upgrade",
                         menuItem = new BuildMenuItem
                         {

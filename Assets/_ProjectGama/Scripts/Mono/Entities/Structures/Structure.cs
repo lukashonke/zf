@@ -72,6 +72,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public CompositeStructure parentStructure;
 
         public int buildUnitsQueueSize = 5;
+        public int buildUnitsInProgressCount = 1;
 
         public Vector3? spawnUnitWaypoint;
         
@@ -814,6 +815,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
         }
 
+        public List<ScheduledBuild> GetScheduledBuilds()
+        {
+            return scheduledBuilds;
+        }
+
+        public List<ScheduledBuild> GetInProgressBuilds()
+        {
+            return inProgressBuilds;
+        }
+
+        public bool BuildQueueDisplayNotifications()
+        {
+            return false;
+        }
+
         public bool IsAlreadyScheduled(BuildMenuItem item)
         {
             if (scheduledBuilds == null)
@@ -865,26 +881,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         
         public void UpdateInProgressBuilds()
         {
-            foreach (ScheduledBuildType scheduledBuildType in Enum.GetValues(typeof(ScheduledBuildType)))
+            int freeLimit = GetLimitBuildsInProgressCount(null);
+            int currentBuilding = inProgressBuilds.Count(b => !b.aborted);
+
+            while (freeLimit > currentBuilding)
             {
-                int freeLimit = GetLimitBuildsInProgressCount(null);
-                int currentBuilding = inProgressBuilds.Count(b => b.buildType == scheduledBuildType && !b.aborted);
-
-                while (freeLimit > currentBuilding)
+                var newBuildingItem = scheduledBuilds.FirstOrDefault(sb => !sb.aborted && !sb.inProgress);
+                if (newBuildingItem != null)
                 {
-                    var newBuildingItem = scheduledBuilds.FirstOrDefault(sb => !sb.aborted && !sb.inProgress && sb.buildType == scheduledBuildType);
-                    if (newBuildingItem != null)
-                    {
-                        newBuildingItem.buildStart = Time.time;
-                        newBuildingItem.buildEnd = Time.time + newBuildingItem.menuItem.buildDuration;
+                    newBuildingItem.buildStart = Time.time;
+                    newBuildingItem.buildEnd = Time.time + newBuildingItem.menuItem.buildDuration;
 
-                        inProgressBuilds.Add(newBuildingItem);
-                        newBuildingItem.inProgress = true;
+                    inProgressBuilds.Add(newBuildingItem);
+                    newBuildingItem.inProgress = true;
 
-                        currentBuilding = inProgressBuilds.Count(b => b.buildType == scheduledBuildType);
-                    }
-                    else break;
+                    currentBuilding = inProgressBuilds.Count();
                 }
+                else break;
             }
         }
 
@@ -900,9 +913,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         public int GetLimitBuildsInProgressCount(BuildMenuItem item)
         {
-            return 1;
+            return buildUnitsInProgressCount;
         }
-        
+
+        public override void OnSelectedByPlayer(bool selected)
+        {
+            base.OnSelectedByPlayer(selected);
+            
+            var inProgress = GetInProgressBuilds() ?? Enumerable.Empty<ScheduledBuild>();
+            var scheduled = GetScheduledBuilds() ?? Enumerable.Empty<ScheduledBuild>();
+
+            foreach (ScheduledBuild builds in inProgress.Union(scheduled))
+            {
+                builds.SetVisible(selected);
+            }
+        }
+
         public override Vector3? GetSpawnWaypoint()
         {
             return spawnUnitWaypoint;
