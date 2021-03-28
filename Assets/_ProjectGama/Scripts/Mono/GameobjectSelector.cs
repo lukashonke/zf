@@ -59,6 +59,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             public GameObject buttonGameobject;
             public Button button;
             public Image icon;
+            
             public GameObject tooltip;
             public TextMeshProUGUI tooltipTitle;
             public TextMeshProUGUI tooltipDescription;
@@ -118,6 +119,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
 
             //actionPlaceholders.Reverse();
+            
+            Gamesystem.Instance.buildingSettings.InitDefault();
 
             BuildActionPanel(typeof(Player), Player.GetActions());
             BuildActionPanel(typeof(Soldier), Soldier.GetActions());
@@ -125,6 +128,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             BuildActionPanel(typeof(Structure), Structure.GetActions());
             BuildActionPanel(typeof(Trap), Trap.GetActions());
             BuildActionPanel(typeof(Farm), Farm.GetActions());
+            BuildActionPanel(typeof(WarriorPortal), WarriorPortal.GetActions());
+            BuildActionPanel(typeof(WorkerPortal), WorkerPortal.GetActions());
 
             Gamesystem.Instance.MapEditor.orderItem.SetActive(false);
             Gamesystem.Instance.MapEditor.ordersPanel.SetActive(false);
@@ -547,6 +552,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 OnSelectionChanged(selected.Count > 0);
                 OnSelectionChangeCharacters(selected);
             }
+
+            Gamesystem.Instance.MapEditor.RefreshSpawnWaypointVisibility();
         }
 
         private void OnSelectionChangeCharacters(List<Entity> selected)
@@ -560,6 +567,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     foreach (PlayerOrder action in a.Value)
                     {
+                        if (!action.IsVisible(selected))
+                        {
+                            continue;
+                        }
+                        
                         var selectedChar = selected.First(t => t.GetType() == type.Key);
 
                         if (action.getLabelFunc != null)
@@ -627,7 +639,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         {
                             MasterAudio.PlaySoundAndForget(Gamesystem.References.genericOrderSoundEffect);
 
-                            action.onClick(selected, action.value);
+                            action.OnSelect(selected, action.value);
                             redrawSelected = true;
                         });
                         
@@ -638,14 +650,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         entry.eventID = EventTriggerType.PointerEnter;
                         entry.callback.AddListener((eventData) =>
                         {
-                            if (action is PlayerBuyOrder)
-                            {
-                                action.actionPlaceholder.buyTooltip.SetActive(true);   
-                            }
-                            else
-                            {
-                                action.actionPlaceholder.tooltip.SetActive(true);
-                            }
+                             action.OnPointerEnter();
                         } );
                         trigger.triggers.Add(entry);
 
@@ -653,15 +658,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         entry.eventID = EventTriggerType.PointerExit;
                         entry.callback.AddListener((eventData) =>
                         {
-                            if (action is PlayerBuyOrder)
-                            {
-                                action.actionPlaceholder.buyTooltip.SetActive(false);
-                            }
-                            else
-                            {
-                                action.actionPlaceholder.tooltip.SetActive(false);
-                            }
-                            
+                            action.OnPointerExit();
                         } );
                         trigger.triggers.Add(entry);
 
@@ -676,9 +673,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     foreach (PlayerOrder action in previousActions)
                     {
-                        action.actionPlaceholder.buttonGameobject.SetActive(false);
-                        action.actionPlaceholder.tooltip.SetActive(false);
-                        //action.buttonGameobject.SetActive(false);
+                        action.Deactivate();
                     }
                 }
 
@@ -686,9 +681,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 foreach (PlayerOrder action in actions)
                 {
-                    action.actionPlaceholder.buttonGameobject.SetActive(true);
-                    action.actionPlaceholder.tooltip.SetActive(false);
-                    //action.buttonGameobject.SetActive(true);
+                    action.Activate();
                 }
 
                 Gamesystem.Instance.MapEditor.ordersPanel.SetActive(true);
@@ -699,9 +692,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     foreach (PlayerOrder action in previousActions)
                     {
-                        action.actionPlaceholder.buttonGameobject.SetActive(false);
-                        action.actionPlaceholder.tooltip.SetActive(false);
-                        //action.buttonGameobject.SetActive(false);
+                        action.Deactivate();
                     }
                 }
 

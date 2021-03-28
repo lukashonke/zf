@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
@@ -24,7 +25,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
     {
         [ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "label")]
         public BuildMenuCategory[] Items;
-
+        
+        [HideInInspector] public ILookup<PrefabIds, BuildMenuItem> ItemsLookup;
+        
         [Button("Initialize building settings from code")][GUIColor(0, 1, 0)]
         public void InitDefault()
         {
@@ -1368,6 +1371,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     }
                 }}
             };
+            
+            ItemsLookup = Items.SelectMany(s => s.items).ToLookup(s => s.id);
+
         }
 
     }

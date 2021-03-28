@@ -580,6 +580,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         {
             return owner ?? this;
         }
+        
+        public override bool CanReceiveGlobalUpgrade()
+        {
+            return false;
+        }
 
         public override void RegisterObject(GameObject prefab)
         {

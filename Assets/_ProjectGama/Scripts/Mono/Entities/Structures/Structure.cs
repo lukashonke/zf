@@ -3,9 +3,13 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Data;
+using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Actions;
+using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
+using Assets._ProjectGama.Scripts.Mono.MapEditors;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
@@ -30,7 +34,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     /// represents a static structure, eg. piece of wall, that is usually built by player
     /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
-    public abstract class Structure : Entity
+    public abstract class Structure : Entity, ICanQueueBuild
     {
         //TODO Tile dat pryc u Structures a pouzivat jen GridInformation na ulozeni infa o tom kde je Structure
         [FoldoutGroup("Structure")] public Tile tile;
@@ -67,6 +71,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         public CompositeStructure parentStructure;
 
+        public int buildUnitsQueueSize = 5;
+
+        public Vector3? spawnUnitWaypoint;
+        
+        [JsonProperty][FoldoutGroup("Upgrades")][Tooltip("List of upgrades owned by this entity.")] 
+        public Dictionary<Type, Upgrade> upgrades = new Dictionary<Type, Upgrade>();
+
+        public float buildDurationMul = 1.0f;
+
         public override void Awake()
         {
             base.Awake();
@@ -74,6 +87,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             this.permanentInfo = this.transform.Find("PermanentInfo")?.gameObject;
 
             parentStructure = GetComponentInParent<CompositeStructure>();
+            
+            if (upgrades == null)
+            {
+                upgrades = new Dictionary<Type, Upgrade>();
+            }
         }
 
         public override void Start()
@@ -334,6 +352,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     if(o != null) o.DeleteMe();
                 }
             }
+
+            if (scheduledBuilds != null)
+            {
+                foreach (ScheduledBuild build in scheduledBuilds)
+                {
+                    build.Abort();
+                }
+            }
+
+            if (inProgressBuilds != null)
+            {
+                foreach (ScheduledBuild build in inProgressBuilds)
+                {
+                    build.Abort();
+                }
+            }
+
+            
 
             UpdateNeighbours();
 
@@ -746,6 +782,195 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public override IEnumerable<ContextAction> GetContextMenuActions()
         {
             return base.GetContextMenuActions().Union(new List<ContextAction>());
+        }
+
+        public List<ScheduledBuild> scheduledBuilds = null;
+        public List<ScheduledBuild> inProgressBuilds = null;
+
+        public void AddScheduledBuild(ScheduledBuild build)
+        {
+            if (scheduledBuilds == null)
+            {
+                scheduledBuilds = new List<ScheduledBuild>();
+            }
+            
+            if (inProgressBuilds == null)
+            {
+                inProgressBuilds = new List<ScheduledBuild>();
+            }
+            
+            build.buildStart = Time.time;
+            build.buildEnd = Time.time + (build.menuItem.buildDuration * buildDurationMul);
+
+            scheduledBuilds.Add(build);
+            
+            //TODO UI support when selected
+
+            UpdateInProgressBuilds();
+
+            if (!updateScheduleBuildCoroutineRunning)
+            {
+                StartCoroutine(UpdateScheduleBuildCoroutine());
+            }
+        }
+
+        public bool IsAlreadyScheduled(BuildMenuItem item)
+        {
+            if (scheduledBuilds == null)
+            {
+                scheduledBuilds = new List<ScheduledBuild>();
+            }
+            
+            return scheduledBuilds.Any(sb => sb.menuItem == item);
+        }
+
+        public bool CanScheduleBuild(BuildMenuItem item)
+        {
+            if (item.entity is UpgradeBuildEntity upgradeItem)
+            {
+                if (upgrades.ContainsKey(upgradeItem.upgrade.GetType()))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        private bool updateScheduleBuildCoroutineRunning = false;
+
+        private IEnumerator UpdateScheduleBuildCoroutine()
+        {
+            updateScheduleBuildCoroutineRunning = true;
+
+            while(scheduledBuilds.Count > 0)
+            {
+                foreach (ScheduledBuild build in scheduledBuilds)
+                {
+                    if (build.aborted)
+                    {
+                        scheduledBuilds.Remove(build);
+                        inProgressBuilds.Remove(build);
+                        break;
+                    }
+
+                    build.OnUpdateInProgress();
+                }
+
+                yield return null;
+            }
+
+            updateScheduleBuildCoroutineRunning = false;
+        }
+        
+        public void UpdateInProgressBuilds()
+        {
+            foreach (ScheduledBuildType scheduledBuildType in Enum.GetValues(typeof(ScheduledBuildType)))
+            {
+                int freeLimit = GetLimitBuildsInProgressCount(null);
+                int currentBuilding = inProgressBuilds.Count(b => b.buildType == scheduledBuildType && !b.aborted);
+
+                while (freeLimit > currentBuilding)
+                {
+                    var newBuildingItem = scheduledBuilds.FirstOrDefault(sb => !sb.aborted && !sb.inProgress && sb.buildType == scheduledBuildType);
+                    if (newBuildingItem != null)
+                    {
+                        newBuildingItem.buildStart = Time.time;
+                        newBuildingItem.buildEnd = Time.time + newBuildingItem.menuItem.buildDuration;
+
+                        inProgressBuilds.Add(newBuildingItem);
+                        newBuildingItem.inProgress = true;
+
+                        currentBuilding = inProgressBuilds.Count(b => b.buildType == scheduledBuildType);
+                    }
+                    else break;
+                }
+            }
+        }
+
+        public int GetScheduledBuildsCount()
+        {
+            return scheduledBuilds?.Count ?? 0;
+        }
+
+        public int GetLimitBuildsQueueCount(BuildMenuItem item)
+        {
+            return buildUnitsQueueSize;
+        }
+
+        public int GetLimitBuildsInProgressCount(BuildMenuItem item)
+        {
+            return 1;
+        }
+        
+        public override Vector3? GetSpawnWaypoint()
+        {
+            return spawnUnitWaypoint;
+        }
+
+        public override void SetSpawnWaypoint(Vector3? waypoint)
+        {
+            spawnUnitWaypoint = waypoint;
+        }
+        
+        public override bool BuyAndApplyUpgrade(Upgrade upgrade, bool payCost=true)
+        {
+            if (base.BuyAndApplyUpgrade(upgrade, payCost))
+            {
+                if (!upgrade.IsGlobal())
+                {
+                    upgrades.Add(upgrade.GetType(), upgrade.Clone());
+                }
+                return true;
+            }
+
+            return false;
+        }
+        
+        public override Dictionary<Type, Upgrade> GetUpgrades()
+        {
+            return upgrades;
+        }
+
+        public bool Spawn(ScheduledBuildType buildType, BuildMenuItem menuItem)
+        {
+            if (buildType == ScheduledBuildType.Upgrade)
+            {
+                var upgradeEntity = menuItem.entity as UpgradeBuildEntity;
+
+                if (upgradeEntity.upgrade.IsGlobal())
+                {
+                    if (!Gamestatus.Instance.CanAddGlobalUpgrade(upgradeEntity.upgrade))
+                    {
+                        return false;
+                    }
+                    
+                    Gamestatus.Instance.AddGlobalUpgrade(upgradeEntity.upgrade);
+                }
+
+                return BuyAndApplyUpgrade(upgradeEntity.upgrade, false);
+            }
+            else if (buildType == ScheduledBuildType.Warrior || buildType == ScheduledBuildType.Worker)
+            {
+                var spawnEntity = menuItem.entity as SpawnBuildEntity;
+
+                var go = Gamesystem.Instance.MapEditor.SpawnObject(GetPosition(), spawnEntity.prefab, Quaternion.identity, spawnEntity.onSpawnAction, menuItem);
+
+                var character = go.GetCharacter();
+
+                Vector3? position = spawnUnitWaypoint;
+                //TODO ability to set waypoint
+
+                if (position == null)
+                {
+                    position = Utils.GenerateRandomPositionAround(GetPosition(), 2f, 1f);
+                }
+
+                character.SetMoveTarget(() => position.Value);
+                return true;
+            }
+
+            return false;
         }
     }
 }

@@ -1772,7 +1772,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             if (base.BuyAndApplyUpgrade(upgrade, payCost))
             {
-                upgrades.Add(upgrade.GetType(), upgrade.Clone());
+                if (!upgrade.IsGlobal())
+                {
+                    upgrades.Add(upgrade.GetType(), upgrade.Clone());
+                }
                 return true;
             }
 

@@ -30,7 +30,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     {
                         preferedSlotIndex = 1,
                         defaultLabel = "Global Upgrade",
-                        priceItems = new ItemCost[] { new ItemCost(GameResource.Wood, 1)},
+                        menuItem = new BuildMenuItem
+                        {
+                            
+                        },
+                        //priceItems = new ItemCost[] { new ItemCost(GameResource.Wood, 1)},
                         //onClick = OnSell,
                         icon = Gamesystem.References.orderStopIcon
                     },

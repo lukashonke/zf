@@ -1031,68 +1031,72 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
             if (team == Team.Player && IsKnownToPlayer())
             {
-                var ammoEffectGo = panelGo.gameObject.transform.Find("EntityAmmo")?.gameObject;
-                var ammoTypes = GetAvailableAmmoEffects();
                 var visible = new List<GameObject>();
 
-                BaseAmmoEffect ammoEffect = null;
-                if (this is Character ch)
+                if (!Constants.disableAmmoEffects)
                 {
-                    ammoEffect = ch.selectedAmmoEffect;
+                    var ammoEffectGo = panelGo.gameObject.transform.Find("EntityAmmo")?.gameObject;
+                    var ammoTypes = GetAvailableAmmoEffects();
                     
-                    if (ammoEffectGo != null && ammoEffect != null)
+                    BaseAmmoEffect ammoEffect = null;
+                    if (this is Character ch)
                     {
-                        if (ammoTypes != null)
+                        ammoEffect = ch.selectedAmmoEffect;
+                        
+                        if (ammoEffectGo != null && ammoEffect != null)
                         {
-                            visible.Add(ammoEffectGo);
-
-                            var name = ammoEffectGo.GetChildrenWithName("Title").First().gameObject;
-                            name.GetComponent<TextMeshProUGUI>().text = ch.selectedAmmoEffect.GetTypeTitle() + ": " + ch.selectedAmmoEffect.GetName();
-
-                            var description = ammoEffectGo.GetChildrenWithName("Description").First().gameObject;
-                            description.GetComponent<TextMeshProUGUI>().text = ch.selectedAmmoEffect.GetDescription();
-
-                            var icon = ammoEffectGo.GetChildrenWithName("Icon").First().gameObject;
-                            icon.GetComponent<Image>().sprite = ch.selectedAmmoEffect.GetCostResourceType().GetResourceIcon();
-
-                            var cost = ammoEffectGo.GetChildrenWithName("Cost").First().gameObject;
-
-                            if (ch.selectedAmmoEffect.GetCostResourceAmount() > 0)
+                            if (ammoTypes != null)
                             {
-                                cost.GetComponent<TextMeshProUGUI>().text = $"consumes {ch.selectedAmmoEffect.GetCostResourceAmount()} {ch.selectedAmmoEffect.GetCostResourceType().GetResourceUiName()}";
+                                visible.Add(ammoEffectGo);
+
+                                var name = ammoEffectGo.GetChildrenWithName("Title").First().gameObject;
+                                name.GetComponent<TextMeshProUGUI>().text = ch.selectedAmmoEffect.GetTypeTitle() + ": " + ch.selectedAmmoEffect.GetName();
+
+                                var description = ammoEffectGo.GetChildrenWithName("Description").First().gameObject;
+                                description.GetComponent<TextMeshProUGUI>().text = ch.selectedAmmoEffect.GetDescription();
+
+                                var icon = ammoEffectGo.GetChildrenWithName("Icon").First().gameObject;
+                                icon.GetComponent<Image>().sprite = ch.selectedAmmoEffect.GetCostResourceType().GetResourceIcon();
+
+                                var cost = ammoEffectGo.GetChildrenWithName("Cost").First().gameObject;
+
+                                if (ch.selectedAmmoEffect.GetCostResourceAmount() > 0)
+                                {
+                                    cost.GetComponent<TextMeshProUGUI>().text = $"consumes {ch.selectedAmmoEffect.GetCostResourceAmount()} {ch.selectedAmmoEffect.GetCostResourceType().GetResourceUiName()}";
+                                }
+                                else
+                                {
+                                    cost.GetComponent<TextMeshProUGUI>().text = $"";
+                                }
+
+                                var toggleButton = ammoEffectGo.GetComponent<Button>();
+                                toggleButton.enabled = true;
+                                toggleButton.onClick.RemoveAllListeners();
+
+                                toggleButton.onClick.AddListener(() =>
+                                {
+                                    var effectIndex = ch.GetAvailableAmmoEffects().IndexOf(ch.selectedAmmoEffect);
+
+                                    if (effectIndex + 1 < ch.GetAvailableAmmoEffects().Count) effectIndex++;
+                                    else effectIndex = 0;
+
+                                    ch.selectedAmmoEffect = ch.GetAvailableAmmoEffects()[effectIndex];
+
+                                    SoundManager.PlaySound(Gamesystem.References.uiClickSoundEffect);
+
+                                    FillContextMenuInfoPanel(infoPanel);
+                                });
+
+                                ammoEffectGo.SetActive(true);
                             }
                             else
                             {
-                                cost.GetComponent<TextMeshProUGUI>().text = $"";
+                                ammoEffectGo.SetActive(false);
                             }
-
-                            var toggleButton = ammoEffectGo.GetComponent<Button>();
-                            toggleButton.enabled = true;
-                            toggleButton.onClick.RemoveAllListeners();
-
-                            toggleButton.onClick.AddListener(() =>
-                            {
-                                var effectIndex = ch.GetAvailableAmmoEffects().IndexOf(ch.selectedAmmoEffect);
-
-                                if (effectIndex + 1 < ch.GetAvailableAmmoEffects().Count) effectIndex++;
-                                else effectIndex = 0;
-
-                                ch.selectedAmmoEffect = ch.GetAvailableAmmoEffects()[effectIndex];
-
-                                SoundManager.PlaySound(Gamesystem.References.uiClickSoundEffect);
-
-                                FillContextMenuInfoPanel(infoPanel);
-                            });
-
-                            ammoEffectGo.SetActive(true);
-                        }
-                        else
-                        {
-                            ammoEffectGo.SetActive(false);
                         }
                     }
                 }
-                
+
                 var purchasedUpgrades = GetUpgrades();
                 var allUpgrades = GetAvailableUpgrades();
                 var purchasableUpgrades = CharUtils.GetAvailableUpgrades(this, allUpgrades);
@@ -2123,6 +2127,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             a();
         }
 
+        public virtual bool HasSpawnWaypoint()
+        {
+            return false;
+        }
+
+        public virtual Vector3? GetSpawnWaypoint()
+        {
+            return null;
+        }
+
+        public virtual void SetSpawnWaypoint(Vector3? waypoint)
+        {
+            
+        }
+
         /// <summary>
         /// called when this entity is despawned and moved back to PoolManager
         /// </summary>
@@ -2138,6 +2157,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public virtual bool WhenBuiltOnWallOccupiesFullWall()
         {
             return false;
+        }
+
+        public virtual bool CanReceiveGlobalUpgrade()
+        {
+            return true;
         }
 
         /// <summary>

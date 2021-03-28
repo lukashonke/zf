@@ -1,4 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
+using Assets._ProjectGama.Scripts.Data;
+using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -14,6 +17,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         /// true to snap the item to tile center. False to free build anywhere
         /// </summary>
         public bool snapToTileCenter;
+
+        // list is list of selected entities; null if building from MapEditor
+        public Func<List<Entity>, bool> canBuildFunc = null;
+        
+        public Func<List<Entity>, bool> isVisibleFunc = null;
     }
 
     /// <summary>
@@ -82,5 +90,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
     {
         public GameObject prefab;
         public Action<GameObject> onSpawnAction;
+    }
+
+    public class UpgradeBuildEntity : BuildEntity
+    {
+        public Upgrade upgrade;
     }
 }

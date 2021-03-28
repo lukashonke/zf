@@ -154,8 +154,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         {
             var child = this.go.transform.Find("Icon").GetComponent<Image>();
 
-            previousIconMaterial = child.material;
-            previousBgMaterial = this.go.GetComponent<Image>().material;
+            if (previousBgMaterial == null)
+            {
+                previousIconMaterial = child.material;
+            }
+
+            if (previousBgMaterial == null)
+            {
+                previousBgMaterial = this.go.GetComponent<Image>().material;
+            }
         }
 
         private GameObject go;

@@ -40,6 +40,8 @@ namespace Assets._ProjectGama.Scripts.Common
 
         public static Vector3Int[] cctvTiles;
         public static Vector3Int[] mapTilesCenter;
+        
+        public const bool disableAmmoEffects = true;
 
         static Constants()
         {

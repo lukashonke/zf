@@ -433,6 +433,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                     {
                         lastEntityId = entity.GetEntityId();
                     }
+                    
+                    Gamestatus.Instance.OnSpawn(entity);
 
                     Instance.GameobjectHolder.references.Add(entity.GetEntityId(), entity);
                 }
