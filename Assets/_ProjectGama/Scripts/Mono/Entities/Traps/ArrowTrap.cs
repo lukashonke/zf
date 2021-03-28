@@ -27,18 +27,32 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public class ArrowTrap : ShootingTrap, ICanFire
     {
+        private Animator animator;
+        
         public ArrowTrap()
         {
+            
         }
 
         public override void Awake()
         {
             base.Awake();
+            this.animator = GetComponent<Animator>();
+        }
+
+        public override void Fire(Vector3 target)
+        {
+            base.Fire(target);
+            this.animator.SetTrigger("shooting");
         }
 
         public override void Update()
         {
             base.Update();
+            if (isReloading)
+            {
+                this.animator.SetTrigger("reloading");
+            }
         }
 
         private static readonly List<BaseAmmoEffect> availableAmmoEffects = new List<BaseAmmoEffect>()

@@ -103,18 +103,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public float nextCanResetRotationTime;
 
+        private bool reloaded;
+        private bool isReloading;
+
         public ShootingTrap()
         {
             
         }
-
+        
         public override void Awake()
         {
             base.Awake();
-
             Initialize();
-            //Reload(false);
-
             muzzle = transform.Find("Muzzle");
 
             if (ammo < ammoConsumedOnShot)
@@ -248,13 +248,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return ammo < ammoConsumedOnShot;
         }
 
-        //private bool shotingNoAmmoNotification;
+        public bool IsReloaded()
+        {
+            return this.reloaded;
+        }
 
+        public bool IsReloading()
+        {
+            return this.isReloading;
+        }
+        
         public override void Reload(bool sendMsg)
         {
             base.Reload(sendMsg);
-
-            bool reloaded = false;
+            this.isReloading = true;
+            this.reloaded = false;
 
             if (selectedAmmoEffect != null)
             {
@@ -268,10 +276,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     ammo = maxAmmo;
                     loadedAmmoType = selectedAmmoEffect.GetCostResourceType();
                     loadedAmmoEffect = selectedAmmoEffect;
-
-                    reloaded = true;
-
-                    //if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "Reloaded", 1f);
+                    this.reloaded = true;
                 }
                 else
                 {
@@ -279,8 +284,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                     loadedAmmoType = GetDefaultAmmoType();
                     loadedAmmoEffect = GetDefaultAmmoEffect();
-
-                    reloaded = true;
+                    this.reloaded = true;
                 }
             }
             else
@@ -289,13 +293,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                 loadedAmmoType = GetDefaultAmmoType();
                 loadedAmmoEffect = GetDefaultAmmoEffect();
-
-                reloaded = true;
-            }
-
-            if (!reloaded)
-            {
-                //if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddMessage(GetPosition(), "No ammo!", 1f);
+                this.reloaded = true;
+                this.isReloading = false;
             }
         }
 
@@ -307,42 +306,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override bool HasResourcesToReload(bool createNotification)
         {
             if (!NeedsToBuyAmmo()) return true;
-
-            /*bool canReload = false;
-            foreach (GameResource resource in GetProjectileResource())
-            {
-                var ammoType = resource.GetAmmo();
-
-                if (ammoType.IsInfinite())
-                {
-                    canReload = true;
-                }
-                else
-                {
-                    canReload = Gamesystem.Instance.Status.HasAmmo(resource, maxAmmo);
-                }
-
-                if (canReload)
-                {
-                    break;
-                }
-            }
-
-            int id = ("trap_outof" + GetProjectileResource()).GetHashCode();
-            if (!canReload)
-            {
-                shotingNoAmmoNotification = true;
-                var resource = GetProjectileResource().Last();
-                Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, id, $"Out of {resource.GetResourceUiName()}!", "One or more traps cannot operate.", 10f, resource.GetResourceIcon());
-            }
-            else if(shotingNoAmmoNotification)
-            {
-                Gamesystem.Instance.NotificationSystem.RemoveNotification(id);
-                shotingNoAmmoNotification = false;
-            }
-
-            return canReload;*/
-
             return true;
         }
 
@@ -357,7 +320,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public virtual void Fire(Vector3 target)
         {
             Debug.DrawLine(GetPosition(), target, Color.blue, 2f);
-
             var angle = -((fireSpreadDegrees * projectilesShot) / 2f - (fireSpreadDegrees / 2f));
 
             for (int i = 0; i < projectilesShot; i++)
@@ -379,7 +341,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
 
             EmitSound(shootEmitNoiseIntensity, 20f);
-
             nextFireTime = Time.time + fireInterval;
 
             if (ammo < ammoConsumedOnShot)
@@ -401,23 +362,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         private void FireOneProjectile(Vector3 target, float angle)
         {
             var projectilePrefab = this.projectiles[loadedAmmoType];
-
             var pos = this.GetPosition();
-
             var projectileInstance = PoolManager.Pools[Pools.Projectiles].Spawn(projectilePrefab, pos, this.transform.rotation, null).gameObject;
-
             var rb = projectileInstance.GetComponent<Rigidbody2D>();
             var arrowCollider = projectileInstance.GetComponent<Collider2D>();
             var projectile = projectileInstance.GetComponent<Projectile>();
 
             projectile.Initialize();
-
             projectile.team = this.team;
             projectile.owner = this;
-
             projectile.damage = projectileDamage;
             projectile.critRate = projectileCriticalRate;
-
             projectile.pierceChance = this.projectilePierceChance;
             projectile.pierceMaxCount = this.projectilePierceMaxCount;
             projectile.pierceChanceDecreaseWhenPenetrated = this.projectilePierceChanceDecreaseWhenPenetrated;
@@ -465,21 +420,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 Quaternion newRotation = Quaternion.LookRotation(pos - target, Vector3.forward);
                 newRotation.x = 0;
                 newRotation.y = 0;
-
                 rb.transform.rotation = newRotation;
-
                 direction = (projectileRotation * (target - pos).normalized);
             }
 
             rb.transform.rotation *= projectileRotation;
-
             rb.velocity = direction * ((projectileVelocity ?? projectile.speed) + (projectileVelocityAdd));
         }
 
         private bool IsNextToTrap(Wall wall)
         {
             var angle = Math.Abs(Utils.AngleToTarget(originalRotation, this.GetPosition(), wall.GetPosition()));
-
             return angle <= 91 && angle >= 89;
         }
 
@@ -549,14 +500,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override string GetUiStatsDescription()
         {
             StringBuilder sb = new StringBuilder();
-
             sb.AppendLine($"HP: {hp} / {maxHp}");
             sb.AppendLine($"Ammo: {ammo} / {maxAmmo}");
-            /*if (ammoConsumedOnShot > 1)
-            {
-                sb.AppendLine($"Consumes {ammoConsumedOnShot} ammo.");
-            }*/
-
             return sb.ToString();
         }
 
@@ -579,7 +524,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 if (canAutoAim)
                 {
                     var heading = Utils.GetHeading(placeholderHeading, Utils.PingBetweenAngles(maxAngleToAutoFire, 20));
-
                     var heading1 = Utils.GetHeading(placeholderHeading, maxAngleToAutoFire);
                     var heading2 = Utils.GetHeading(placeholderHeading, -maxAngleToAutoFire);
 
@@ -592,10 +536,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 else
                 {
                     var perpendicular = Utils.GetPerpendicularVector(placeholderHeading).normalized;
-
                     var borderFrom1 = placeholderPos - perpendicular * (physicalSize / 2f);
                     var borderFrom2 = placeholderPos + perpendicular * (physicalSize / 2f);
-
                     var angle = -((fireSpreadDegrees * projectilesShot) / 2f - (fireSpreadDegrees / 2f));
 
                     List<Action> actions = new List<Action>();
@@ -603,9 +545,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     for (int i = 0; i < projectilesShot; i++)
                     {
                         var heading = Utils.GetHeading(placeholderHeading, angle);
-
                         actions.Add(() => Shapes.Draw.Line(placeholderPos, placeholderPos + heading * maxTriggerDistanceFromTrap));
-
                         angle += fireSpreadDegrees;
                     }
 
@@ -620,26 +560,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override Func<Vector3, Vector3, List<Vector3Int>> GetPlaceholderVisualiseTilesArea()
         {
             return null;
-            //return GetDefaultTriggerTilesFunc();
         }
 
         protected override IEnumerator OnHoverSelectedTick()
         {
-            //if (IsSelectedByPlayer || onEntityInfoOpened)
+            if (canAutoAim)
             {
-                if (canAutoAim)
-                {
-                    var pos = this.gameObject.transform.position;
+                var pos = this.gameObject.transform.position;
+                var headingLeft = pos + GetForwardVector(-45) * maxTriggerDistanceFromTrap;
+                var headingRight = pos + GetForwardVector(45) * maxTriggerDistanceFromTrap;
 
-                    var headingLeft = pos + GetForwardVector(-45) * maxTriggerDistanceFromTrap;
-
-                    var headingRight = pos + GetForwardVector(45) * maxTriggerDistanceFromTrap;
-
-                    ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(pos, headingLeft, Color.gray), 0.1f, this.gameObject, false, NotificationConstants.VisualiseTrapAim.ToString());
-                    ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(pos, headingRight, Color.gray), 0.1f, this.gameObject, false, NotificationConstants.VisualiseTrapAim2.ToString());
-                }
+                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(pos, headingLeft, Color.gray), 0.1f, this.gameObject, false, NotificationConstants.VisualiseTrapAim.ToString());
+                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(pos, headingRight, Color.gray), 0.1f, this.gameObject, false, NotificationConstants.VisualiseTrapAim2.ToString());
             }
-
+                
             return null;
         }
 
