@@ -97,6 +97,41 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: spawnUnitWaypoint
+      Entry: 7
+      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: upgrades
+      Entry: 7
+      Data: 0|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Data.Upgrade,
+        Assembly-CSharp]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 1|System.Collections.Generic.ObjectEqualityComparer`1[[System.Type, mscorlib]],
+        mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: scheduledBuilds
+      Entry: 6
+      Data: 
+    - Name: inProgressBuilds
+      Entry: 6
+      Data: 
   parentEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
@@ -104,6 +139,7 @@ MonoBehaviour:
   fowEvents: {fileID: 0}
   healthbar: {fileID: 0}
   statusbar: {fileID: 0}
+  parentCompositeStructure: {fileID: 0}
   onBuiltSound: 
   onDieSound: 
   onArrowHitSound: 
@@ -128,8 +164,9 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
-  builtByWorker: 0
+  builtByWorker: 1
   buildDuration: 4
+  hasColliderWithWallsDisabled: 0
   SpriteRenderer: {fileID: 0}
   builtByPlayer: 0
   tile: {fileID: 0}
@@ -145,6 +182,9 @@ MonoBehaviour:
   unmaskFow: 0
   unmaskFowSize: {x: 0, y: 0}
   parentStructure: {fileID: 0}
+  buildUnitsQueueSize: 5
+  buildUnitsInProgressCount: 1
+  buildDurationMul: 1
   childStructures: []
   cropFields: []
   ovens: []
