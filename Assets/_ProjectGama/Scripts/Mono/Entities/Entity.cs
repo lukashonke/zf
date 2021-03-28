@@ -463,6 +463,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                     healthbar.SetArmor(armor);
                     healthbar.SetHp(hp);
                 }
+                
+                if (dealer is Zombie)
+                {
+                    Gamesystem.Instance.TextManager.Add($"{damage}", damageLocation, "enemydmg");
+                }
+                else
+                {
+                    if (isCritical)
+                    {
+                        Gamesystem.Instance.TextManager.Add($"{damage}", damageLocation, "crit");
+                    }
+                    else
+                    {
+                        Gamesystem.Instance.TextManager.Add($"{damage}", damageLocation, "dmg");
+                    }
+                }
 
                 if (hp <= 0)
                 {
@@ -474,24 +490,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                     }
 
                     OnDie(dealer);
-                }
-                else
-                {
-                    if (dealer is Zombie)
-                    {
-                        Gamesystem.Instance.TextManager.Add($"{damage}", damageLocation, "enemydmg");
-                    }
-                    else
-                    {
-                        if (isCritical)
-                        {
-                            Gamesystem.Instance.TextManager.Add($"{damage}", damageLocation, "crit");
-                        }
-                        else
-                        {
-                            Gamesystem.Instance.TextManager.Add($"{damage}", damageLocation, "dmg");
-                        }
-                    }
                 }
             }
 

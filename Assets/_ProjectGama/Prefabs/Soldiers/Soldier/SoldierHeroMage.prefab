@@ -477,6 +477,7 @@ MonoBehaviour:
   fowEvents: {fileID: 0}
   healthbar: {fileID: 0}
   statusbar: {fileID: 0}
+  parentCompositeStructure: {fileID: 0}
   onBuiltSound: '[None]'
   onDieSound: 
   onArrowHitSound: ArrowFleshHit
@@ -709,7 +710,7 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0.10037595
-      value: 1
+      value: 0.9
       inSlope: 0
       outSlope: 0
       tangentMode: 34
@@ -718,7 +719,7 @@ MonoBehaviour:
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 1.0039062
-      value: 1
+      value: 0.9
       inSlope: 0
       outSlope: 0
       tangentMode: 34

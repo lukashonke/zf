@@ -357,8 +357,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 if (crit)
                 {
                     if(type == AttackType.Ranged) damage = (int) Math.Round(damage * GetCriticalDamageMultiplier(type));
-
-                    Gamesystem.Instance.GamespaceCanvas.AddMessage(hitEntity.GetPosition(), "Critical!", 1f);
                 }
 
                 return crit;
