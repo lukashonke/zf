@@ -31348,8 +31348,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 76.68921, y: -61.100037}
-  m_SizeDelta: {x: 137.76666, y: 30.98413}
+  m_AnchoredPosition: {x: 76.68921, y: -62.08}
+  m_SizeDelta: {x: 137.76666, y: 116.73682}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5477968834881698662
 CanvasRenderer:
@@ -47407,7 +47407,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: Structures
+          m_StringArgument: Walls
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &7035442424451197804
@@ -80239,7 +80239,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: Objects
+          m_StringArgument: Buildings
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &7035442425772809206
