@@ -834,7 +834,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             CloseActiveMenu(true);
             DeletePlaceholders();
 
-            this.activeBuildingCategory = buildMenus.First(w => w.label == "Structures");
+            this.activeBuildingCategory = buildMenus.First(w => w.label == "Walls");
             this.activeBuildingItem = this.activeBuildingCategory.items.First(i => i.label == "Destroy");
             isChangingTrigger = false;
 
@@ -950,7 +950,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             if (openObjectsMenu)
             {
-                OpenMenu("Objects");
+                OpenMenu("Buildings");
             }
         }
 

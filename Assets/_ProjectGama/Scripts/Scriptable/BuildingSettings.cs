@@ -138,7 +138,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
 
             Items = new BuildMenuCategory[]
             {
-                new BuildMenuCategory { label = "Structures", items = new List<BuildMenuItem>()
+                new BuildMenuCategory { label = "Walls", items = new List<BuildMenuItem>()
                 {
                     woodenPathway, 
                     stonePathway,
@@ -494,7 +494,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         description = "Skeletons will do their best to not step on this object",
                     },
                 }},
-                new BuildMenuCategory { label = "Objects", items = new List<BuildMenuItem>()
+                new BuildMenuCategory { label = "Buildings", items = new List<BuildMenuItem>()
                 {
                     new BuildMenuItem
                     {
