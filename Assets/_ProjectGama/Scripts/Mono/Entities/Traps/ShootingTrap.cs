@@ -102,10 +102,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public float nextFireTime;
 
         public float nextCanResetRotationTime;
-
-        private bool reloaded;
-        private bool isReloading;
-
+        
         public ShootingTrap()
         {
             
@@ -247,22 +244,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             return ammo < ammoConsumedOnShot;
         }
-
-        public bool IsReloaded()
-        {
-            return this.reloaded;
-        }
-
-        public bool IsReloading()
-        {
-            return this.isReloading;
-        }
         
         public override void Reload(bool sendMsg)
         {
             base.Reload(sendMsg);
-            this.isReloading = true;
-            this.reloaded = false;
+            isReloading = true;
+            var reloaded = false;
 
             if (selectedAmmoEffect != null)
             {
@@ -276,7 +263,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     ammo = maxAmmo;
                     loadedAmmoType = selectedAmmoEffect.GetCostResourceType();
                     loadedAmmoEffect = selectedAmmoEffect;
-                    this.reloaded = true;
+                    reloaded = true;
                 }
                 else
                 {
@@ -284,7 +271,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                     loadedAmmoType = GetDefaultAmmoType();
                     loadedAmmoEffect = GetDefaultAmmoEffect();
-                    this.reloaded = true;
+                    reloaded = true;
                 }
             }
             else
@@ -293,8 +280,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                 loadedAmmoType = GetDefaultAmmoType();
                 loadedAmmoEffect = GetDefaultAmmoEffect();
-                this.reloaded = true;
-                this.isReloading = false;
+                reloaded = true;
+                isReloading = false;
             }
         }
 
