@@ -111,6 +111,7 @@ GameObject:
   - component: {fileID: 4609867099861056740}
   - component: {fileID: -2338341818959282176}
   - component: {fileID: 4110361601857628116}
+  - component: {fileID: 5141004477105225392}
   m_Layer: 8
   m_Name: ArrowTrap
   m_TagString: Untagged
@@ -671,6 +672,25 @@ MonoBehaviour:
   curArmor: 0
   displayThresholdPercent: 0.99
   forceDraw: 0
+--- !u!95 &5141004477105225392
+Animator:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8795879104090344160}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: ac147ba9e5478b1488b72288a4670237, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!1001 &1021904394925004301
 PrefabInstance:
   m_ObjectHideFlags: 0
