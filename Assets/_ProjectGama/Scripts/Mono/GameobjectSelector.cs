@@ -148,7 +148,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void Update()
         {
-            if (Gamesystem.Instance.MouseOverUi() && !redrawSelected)
+            if (Gamesystem.Instance.MouseOverUi() && !redrawSelected && !isSelecting)
             {
                 return;
             }
