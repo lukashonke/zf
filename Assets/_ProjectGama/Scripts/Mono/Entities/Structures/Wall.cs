@@ -22,6 +22,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         public bool isWalkable = false;
 
+        public WallType wallType;
+
         public override bool CanWalkOnThisEntity()
         {
             return isWalkable;
@@ -172,7 +174,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
             foreach (Vector3Int vector3Int in positions)
             {
-                if (TilemapUtils.GetStructureAtTile(gi, vector3Int) is Wall wall)
+                if (TilemapUtils.GetStructureAtTile(gi, vector3Int) is Wall wall && wall.wallType == this.wallType)
                 {
                     neighbourWalls.Add(wall);
                 }
@@ -189,6 +191,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public bool CanSurroundRooms()
         {
             return canSurroundRooms;
+        }
+
+        public enum WallType
+        {
+            Wall,
+            Barricade
         }
     }
 }
