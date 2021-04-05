@@ -49,6 +49,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [HideInInspector][FoldoutGroup("References")] public Statusbar statusbar;
         [HideInInspector][FoldoutGroup("References")] protected GameObject selectedIndicator;
         
+        [HideInInspector][FoldoutGroup("References")] public SpriteRenderer spriteRenderer;
+        
         [HideInInspector][FoldoutGroup("References")] public CompositeStructure parentCompositeStructure;
 
         [SoundGroup] [FoldoutGroup("Sounds")] public string onBuiltSound;
@@ -72,6 +74,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [JsonProperty][FoldoutGroup("Main")][Tooltip("Whether this entity is in the zombie team or in the player's team. Affects who this entity attacks.")]
         public Team team;
 
+        [FoldoutGroup("Object")][Tooltip("How many AP are generated when this entity spawns.")]
         public int activityPoints = 0;
 
         /// <summary>
@@ -84,8 +87,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         [JsonProperty][FoldoutGroup("Health")][HorizontalGroup("Health/Hp")][MinValue(0)][MaxValue("maxHp")][Tooltip("How much health points does the entity currently have")]
         public int hp;
-
-        //TODO add armor
 
         [JsonProperty][FoldoutGroup("Health")][HorizontalGroup("Health/Hp")][MinValue(0)][MaxValue(1000000)][Tooltip("Max number of health points")]
         public int maxHp;
@@ -128,8 +129,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [FoldoutGroup("Main")][Tooltip("Points towards which this entity is rotated ONLY if it has nothing to do.")]
         public IdleRotationTarget? idleRotationTarget;
 
+        [FoldoutGroup("Main")][Tooltip("If true, this entity is not built instantly.")]
         public bool builtByWorker;
 
+        [FoldoutGroup("Object")][Tooltip("How long does it take to build this entity by a worker (or automatically).")]
         public float buildDuration = 4f;
 
         /// <summary>
@@ -146,9 +149,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         protected bool onHoverSelected;
         protected bool onEntityInfoOpened;
 
+        [ReadOnly][FoldoutGroup("Movement")][Tooltip("If true, this entity can walk 'inside walls'.")]
         public bool hasColliderWithWallsDisabled = false;
-        public SpriteRenderer SpriteRenderer;
 
+        [ReadOnly][FoldoutGroup("Main")][Tooltip("If true, this entity was constructed or purchased by Player ingame.")]
         public bool builtByPlayer = false;
 
         private Dictionary<LineRenderer, Func<Vector3[]>> lineRenderers;
@@ -205,7 +209,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             if(maxHp == 0 && hp > 0) Debug.LogWarning($"Entity {this} has zero maxhp. Needs to be corrected");
 
             isAlive = hp > 0;
-            this.SpriteRenderer = GetComponent<SpriteRenderer>();
+            this.spriteRenderer = GetComponent<SpriteRenderer>();
 
             if (!(this is Projectile) && !(this is Resource))
             {

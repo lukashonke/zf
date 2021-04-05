@@ -92,6 +92,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")] [BoxGroup("Combat/Ranged")][Tooltip("How long it takes to reload gun (restore magazine to its max capacity).")]
         public float reloadDuration = 5f;
 
+        [FoldoutGroup("Combat")] [Tooltip("TODO")]
         public bool canReloadWhileMoving = true;
 
         [JsonProperty][FoldoutGroup("Combat")] [BoxGroup("Combat/Ranged")][Tooltip("How many rounds can be in magazine.")]
@@ -99,11 +100,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")] [BoxGroup("Combat/Ranged")][Tooltip("How many rounds are currently in magazine.")]
         public int magazineAmmo = 10;
 
+        [FoldoutGroup("Combat")] [Tooltip("TODO")]
         public GameResource defaultAmmoType;
 
+        [FoldoutGroup("Combat")] [Tooltip("TODO")]
         public GameResource loadedAmmo;
+        [FoldoutGroup("Combat")] [Tooltip("TODO")]
         public BaseAmmoEffect loadedAmmoEffect;
 
+        [FoldoutGroup("Combat")] [Tooltip("TODO")]
         public bool usesAmmo = true;
 
         [FoldoutGroup("Combat")][HideInInspector][Tooltip("If true, the soldier is currently reloading and cannot fire.")]

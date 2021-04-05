@@ -61,6 +61,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [Tooltip("TODO")]
         public float wanderCloserToPlayerDistancePerSecond = 0.016f;
 
+        [FoldoutGroup("AI")] [Tooltip("TODO")]
         public int attackWaveGroupBehaviourIndex = 0;
 
         [FoldoutGroup("Combat")][BoxGroup("Combat/Rampage")][Tooltip("List of entities that were selected as zombie rampage targets.")]
@@ -121,13 +122,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Combat")][Tooltip("If true, this zombie was recently damaged but the zombie has no attack target.")]
         public bool damagedByUnknownTarget = false;
 
+        [FoldoutGroup("Combat")] [Tooltip("TODO")]
         public float lastDamagedbyUnknownTargetTime;
 
+        [FoldoutGroup("Combat")] [Tooltip("TODO")]
         public float lastDamagedTime;
 
         [FoldoutGroup("Combat")][Tooltip("Position of the attacker who damaged this zombie while it had no attack target.")]
         public Vector3? damagedByUnknownTargetPos = null;
 
+        [FoldoutGroup("Combat")] [Tooltip("TODO")]
         public bool wasSuckedInByTrap = false;
 
         // --- climbing
@@ -141,6 +145,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Climb Walls")][Tooltip("Position where the zombie will be able to climb down from the wall. Selected using pathfinding.")]
         public Vector3? climbDownPlace;
 
+        [FoldoutGroup("Combat")] [Tooltip("TODO")]
         public float pushBackSurroundingOnAttackForce = 50f;
 
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Climb Walls")][Tooltip("How long does it take this zombie to climb a wall when all condititions are met.")]
@@ -153,9 +158,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Sounds")] [Tooltip("TODO")] public float randomSoundMinInterval = 5f;
         [FoldoutGroup("Sounds")] [Tooltip("TODO")] public float randomSoundMaxInterval = 15f;
 
+        [FoldoutGroup("Main")] [Tooltip("TODO")]
         public bool sellOnDieAutomatically = false;
+        [FoldoutGroup("Main")] [Tooltip("TODO")]
         public bool sellOnCorpseDisappear = false;
 
+        [FoldoutGroup("Main")] [Tooltip("TODO")]
         public int activityPointsWhenKilled;
 
         public Zombie()

@@ -23,6 +23,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
     [CreateAssetMenu(fileName = "Build Settings", menuName = "Gama/Configuration/Build Settings")]
     public class BuildingSettings : SerializedScriptableObject
     {
+        public float automaticConstructionSpeedMul = 0.25f;
+        
         [ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "label")]
         public BuildMenuCategory[] Items;
         

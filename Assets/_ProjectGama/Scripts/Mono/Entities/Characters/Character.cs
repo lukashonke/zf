@@ -125,6 +125,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
         public bool canSeeThroughDoor = false;
 
+        [FoldoutGroup("Movement")][Tooltip("If this has a value, this character will slowly walk to this position")]
         public Vector3? randomWanderTarget = null;
 
         /// <summary>
@@ -155,8 +156,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("AI")] [ReadOnly] [Tooltip("TODO")]
         public float stunnedUntil;
 
+        [FoldoutGroup("AI")][Tooltip("If true, character is stunned")]
         public bool isStunned;
 
+        [FoldoutGroup("AI")][Tooltip("TODO")]
         public float sedatedUntil = 0;
 
         [JsonProperty][FoldoutGroup("Movement")][HorizontalGroup("Movement/Speeds")][Tooltip("How fast is entity moving. Default val is 1.")] 
@@ -243,6 +246,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("How often is bleed damage received.")]
         public float bleedInterval = 2f;
 
+        [JsonProperty][FoldoutGroup("Combat")][Tooltip("TODO")]
         public float bleedUntil = 0;
 
         [JsonProperty] [FoldoutGroup("Combat")] [Tooltip("0 = no resistance, 0.1 = 10% resistance, -0.1 = 10% weakness.")]
@@ -258,13 +262,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("How often can collision damage be received.")]
         public float collisionDamageInterval = 1f;
 
-        [Tooltip("True to disable animations when they are not yet finished.")]
+        [FoldoutGroup("Main")][Tooltip("True to disable animations when they are not yet finished.")]
         public bool enableAnimator = true;
 
+        [FoldoutGroup("Combat")][Tooltip("TODO")]
         public Dictionary<Type, DamageModifier> damageModifiers = new Dictionary<Type, DamageModifier>();
 
+        [FoldoutGroup("Combat")][Tooltip("TODO")]
         public bool meleeAttackSchedulesEnd = false;
 
+        [FoldoutGroup("Combat")][Tooltip("TODO")]
         public BaseAmmoEffect selectedAmmoEffect;
         
         [HideInInspector] public Structure structureStandingOn;

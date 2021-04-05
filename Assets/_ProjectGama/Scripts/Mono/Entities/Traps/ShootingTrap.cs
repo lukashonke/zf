@@ -104,7 +104,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public float nextCanResetRotationTime;
 
         private bool reloaded;
-        private bool isReloading;
+        private bool isReloadingInternal;
 
         public ShootingTrap()
         {
@@ -255,13 +255,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public bool IsReloading()
         {
-            return this.isReloading;
+            return this.isReloadingInternal;
         }
         
         public override void Reload(bool sendMsg)
         {
             base.Reload(sendMsg);
-            this.isReloading = true;
+            this.isReloadingInternal = true;
             this.reloaded = false;
 
             if (selectedAmmoEffect != null)
@@ -294,7 +294,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 loadedAmmoType = GetDefaultAmmoType();
                 loadedAmmoEffect = GetDefaultAmmoEffect();
                 this.reloaded = true;
-                this.isReloading = false;
+                this.isReloadingInternal = false;
             }
         }
 
