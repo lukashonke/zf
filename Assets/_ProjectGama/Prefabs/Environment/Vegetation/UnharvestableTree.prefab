@@ -26,8 +26,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4262922606430664027}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.03, y: -0.1, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -0.0235, y: -0.1278, z: 0}
+  m_LocalScale: {x: 0.8821208, y: 0.9234655, z: 1}
   m_Children: []
   m_Father: {fileID: 1417383812118846741}
   m_RootOrder: 0
@@ -72,7 +72,7 @@ SpriteRenderer:
   m_SortingLayerID: 540008877
   m_SortingLayer: -8
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: bd11b1fca96dafa429158a5f84df07a0, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8f91dc9414281e64181debcc0781f4e6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.43137255}
   m_FlipX: 0
   m_FlipY: 0
@@ -171,7 +171,7 @@ SpriteRenderer:
   m_SortingLayerID: 1733145279
   m_SortingLayer: -2
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 18f4435266f9a4b42b2b7cd50e0f1444, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 080907a6fb980ed43a4bbe9b71cca99a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -256,6 +256,8 @@ MonoBehaviour:
   fowEvents: {fileID: 0}
   healthbar: {fileID: 0}
   statusbar: {fileID: 0}
+  spriteRenderer: {fileID: 0}
+  parentCompositeStructure: {fileID: 0}
   onBuiltSound: 
   onDieSound: 
   onArrowHitSound: 
@@ -263,7 +265,7 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 10
+  prefabId: 110
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
@@ -282,7 +284,7 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
   buildDuration: 4
-  SpriteRenderer: {fileID: 0}
+  hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
   renderer: {fileID: 0}
   droppedWhenKilled: 1
@@ -351,7 +353,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.7241379, y: 1.7241379}
+    oldSize: {x: 0.8795181, y: 0.9196787}
     newSize: {x: 0.68, y: 0.68}
     adaptiveTilingThreshold: 0.5
     drawMode: 0

@@ -766,7 +766,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     return "Zombie";
                 case PrefabIds.Werewolf:
                     return "Werewolf";
-                case PrefabIds.Skeleton:
+                case PrefabIds.ArmoredSkeleton:
                     return "Skeleton";
             }
             return $"Unknown";

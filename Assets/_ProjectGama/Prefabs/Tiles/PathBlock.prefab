@@ -73,8 +73,8 @@ SpriteRenderer:
   m_SortingLayerID: 96351001
   m_SortingLayer: -7
   m_SortingOrder: 1000
-  m_Sprite: {fileID: 21300000, guid: a88693bbc6633354395b4ed011096a91, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 35daa518f514cac4899be0dd1dcbd87b, type: 3}
+  m_Color: {r: 1, g: 0.21176471, b: 0.23921569, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -142,9 +142,44 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: spawnUnitWaypoint
+      Entry: 7
+      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: upgrades
+      Entry: 7
+      Data: 0|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Data.Upgrade,
+        Assembly-CSharp]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 1|System.Collections.Generic.ObjectEqualityComparer`1[[System.Type, mscorlib]],
+        mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: scheduledBuilds
+      Entry: 6
+      Data: 
+    - Name: inProgressBuilds
+      Entry: 6
+      Data: 
     - Name: corpses
       Entry: 7
-      Data: 0|System.Collections.Generic.HashSet`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.Character,
+      Data: 2|System.Collections.Generic.HashSet`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.Character,
         Assembly-CSharp]], System.Core
     - Name: 
       Entry: 12
@@ -162,6 +197,8 @@ MonoBehaviour:
   fowEvents: {fileID: 0}
   healthbar: {fileID: 0}
   statusbar: {fileID: 0}
+  spriteRenderer: {fileID: 0}
+  parentCompositeStructure: {fileID: 0}
   onBuiltSound: 
   onDieSound: 
   onArrowHitSound: 
@@ -188,7 +225,7 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
   buildDuration: 4
-  SpriteRenderer: {fileID: 0}
+  hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
   tile: {fileID: 0}
   damageOverlay: {fileID: 0}
@@ -202,12 +239,18 @@ MonoBehaviour:
   canBeAttackedWhenSeen: 0
   unmaskFow: 0
   unmaskFowSize: {x: 0, y: 0}
+  parentStructure: {fileID: 0}
+  buildUnitsQueueSize: 5
+  buildUnitsInProgressCount: 1
+  buildDurationMul: 1
   minCorpsesToShowUp: 3
   corpsesCount: 0
   slowDownPerCorpse: 0.025
   affectedList: []
   cellPos: {x: 0, y: 0, z: 0}
   tileCenterPos: {x: 0, y: 0, z: 0}
+  velocitySlowdownPerCorpse: 0.05
+  minCorpsesForVelocitySlowdown: 1
   blockChancePerDeadBody: 1.5
   blockChanceDeadBodyDecrease: 3
 --- !u!61 &8745483111674829241
@@ -227,7 +270,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.97656244, y: 0.97656244}
+    oldSize: {x: 1.004016, y: 1.004016}
     newSize: {x: 0.97656244, y: 0.97656244}
     adaptiveTilingThreshold: 0.5
     drawMode: 0

@@ -168,7 +168,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.woodenBarricade,
                 references.soldierMagePrefab,
                 references.leshyPrefab, references.vodyanoyPrefab,
-                references.werewolfPrefab, references.skeletonPrefab, references.foodResource, references.demonEssenceResource,
+                references.werewolfPrefab, references.armoredSkeleton, references.foodResource, references.demonEssenceResource,
                 references.stoneResource, references.defaultStoneBulletResource, references.explosiumResource, references.wheatResource,
                 references.monsterExtractor,
                 references.corpseResource,
@@ -178,7 +178,13 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.zombieHouse,
                 references.zombieHouseStrong,  
                 references.stairs,
-                references.woodenTower,
+                references.woodenBunker,
+                references.thinStoneWall,
+                references.treasureChest,
+                references.tree2Prefab,
+                references.deadTreePrefab,
+                references.ironResource,
+                references.bloaterZombie, references.wolf, references.vampire, references.skeleton, references.dryad, references.ironRockPrefab, references.lycanSpreader
             };
 
             ammoTypes.Add(GameResource.InfiniteAmmo, new InfiniteAmmo());

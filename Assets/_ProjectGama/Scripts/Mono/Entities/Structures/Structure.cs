@@ -167,11 +167,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             base.Update();
 
-            if (!isAlive) // TODO je tohle potreba?
-            {
-                DeleteMe();
-            }
-
             if (hp < maxHp && !regeneratingHp)
             {
                 StartCoroutine(RegenerateHpCoroutine());
@@ -338,8 +333,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public override void OnDie(Entity killer)
         {
             base.OnDie(killer);
+            
+            if (DeleteOnDie())
+            {
+                DeleteMe();
+            }
 
             PlaySound(onDieSound);
+        }
+
+        public virtual bool DeleteOnDie()
+        {
+            return true;
         }
 
         public override void DeleteMe()

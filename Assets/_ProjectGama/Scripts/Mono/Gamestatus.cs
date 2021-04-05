@@ -93,6 +93,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             resourceMetadata[GameResource.Wood].tradeSettings.priceFor1WhenBoughtForMoney = 5;
             resourceMetadata[GameResource.Stone].tradeSettings.priceFor1WhenBoughtForMoney = 10;
+            
+            resourceMetadata[GameResource.Iron].tradeSettings.priceFor1WhenBoughtForMoney = 100;
 
             resourceMetadata[GameResource.PiercingArrow].tradeSettings.priceFor1WhenBoughtForMoney = 1;
             resourceMetadata[GameResource.PiercingArrow].tradeSettings.slotTaken = 1;

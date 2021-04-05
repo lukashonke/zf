@@ -53,7 +53,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
             prefabs.Add(ContinousAttacksEnemyClass.Skeleton, new List<GameObject>()
             {
-                Gamesystem.Instance.references.skeletonPrefab, 
+                Gamesystem.Instance.references.armoredSkeleton, 
             });
 
             foreach (var settings in settings)

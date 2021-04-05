@@ -232,7 +232,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [FoldoutGroup("QUICK WAVE")]
         [BoxGroup("QUICK WAVE/Quick Wave groups")]
         [ResponsiveButtonGroup("QUICK WAVE/Quick Wave groups/Quick Wave Group Buttons")]
-        public void AddSkeleton() => AddQuickWaveGroupEnemies(Gamesystem.References.skeletonPrefab, waveGroupMinCount, waveGroupMaxCount, waveGroupRadius, waveGroupSpecialType);
+        public void AddSkeleton() => AddQuickWaveGroupEnemies(Gamesystem.References.armoredSkeleton, waveGroupMinCount, waveGroupMaxCount, waveGroupRadius, waveGroupSpecialType);
 
         public void AddQuickWaveGroupEnemies(GameObject prefab, int minCount, int maxCount, float radius, SpecialType sType)
         {

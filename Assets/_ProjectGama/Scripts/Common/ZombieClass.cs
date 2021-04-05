@@ -7,6 +7,9 @@
         Zombie,
         ZombieEnhanced,
         Werewolf,
-        Skeleton
+        Skeleton,
+        Vampire,
+        WoodDemon,
+        Demon
     }
 }

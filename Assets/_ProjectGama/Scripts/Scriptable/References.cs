@@ -77,9 +77,12 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [FoldoutGroup("Prefabs Structures")] public GameObject woodenDoor;
         [FoldoutGroup("Prefabs Structures")] public GameObject stoneDoor;
         [FoldoutGroup("Prefabs Structures")] public GameObject treePrefab;
+        [FoldoutGroup("Prefabs Structures")] public GameObject tree2Prefab;
+        [FoldoutGroup("Prefabs Structures")] public GameObject deadTreePrefab;
         [FoldoutGroup("Prefabs Structures")] public GameObject fruitBushPrefab;
         [FoldoutGroup("Prefabs Structures")] public GameObject stoneRockPrefab;
         [FoldoutGroup("Prefabs Structures")] public GameObject explosiumRockPrefab;
+        [FoldoutGroup("Prefabs Structures")] public GameObject ironRockPrefab;
         [FoldoutGroup("Prefabs Structures")] public GameObject lampPrefab;
         [FoldoutGroup("Prefabs Structures")] public GameObject ammoBox;
         [FoldoutGroup("Prefabs Structures")] public GameObject storageBox;
@@ -104,7 +107,10 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [FoldoutGroup("Prefabs Structures")] public GameObject zombieHouseStrong;
         [FoldoutGroup("Prefabs Structures")] public GameObject farm;
         [FoldoutGroup("Prefabs Structures")] public GameObject stairs;
-        [FoldoutGroup("Prefabs Structures")] public GameObject woodenTower;
+        [FoldoutGroup("Prefabs Structures")] public GameObject woodenBunker;
+        [FoldoutGroup("Prefabs Structures")] public GameObject thinStoneWall;
+        
+        [FoldoutGroup("Prefabs Structures")] public GameObject treasureChest;
 
 
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject arrowTrapPrefab;
@@ -157,8 +163,15 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject werewolfPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject leshyPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject vodyanoyPrefab;
-        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject skeletonPrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject armoredSkeleton;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject shootingTargetPrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject skeleton;
+        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject bloaterZombie;
+        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject bloaterZombieEnhanced;
+        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject wolf;
+        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject vampire;
+        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject dryad;
+        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject lycanSpreader;
 
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject woodResource;
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject wheatResource;
@@ -171,6 +184,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject piercingArrowResource;
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject piercingStoneBulletResource;
         [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject corpseResource;
+        [Required] [FoldoutGroup("Prefabs ResourceObjects")] public GameObject ironResource;
 
         [Required] [FoldoutGroup("Prefabs Rooms")] public GameObject baracksRoomPrefab;
         [Required] [FoldoutGroup("Prefabs Rooms")] public GameObject monsterExtractorRoomPrefab;
