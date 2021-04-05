@@ -83,7 +83,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 yield return waiter;
 
-                AddBuildProgress(0.1f * Constants.automaticConstructionSpeedMul, 1, out _);
+                AddBuildProgress(0.1f * Gamesystem.Instance.buildingSettings.automaticConstructionSpeedMul, 1, out _);
             }
         }
 

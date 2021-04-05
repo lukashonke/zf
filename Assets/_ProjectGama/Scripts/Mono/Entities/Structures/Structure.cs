@@ -39,18 +39,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         //TODO Tile dat pryc u Structures a pouzivat jen GridInformation na ulozeni infa o tom kde je Structure
         [FoldoutGroup("Structure")] public Tile tile;
 
+        [FoldoutGroup("Structure")] 
         public SpriteRenderer damageOverlay;
+        [FoldoutGroup("Structure")] 
         public SpriteMask damageOverlayMask;
+        [FoldoutGroup("Structure")] 
         public DamageOverlayType damageOverlayType = DamageOverlayType.Unknown;
 
+        [FoldoutGroup("Structure")] 
         public GameObject leftOverWhenKilled;
 
+        [FoldoutGroup("Structure")] 
         public Vector3Int startPosition;
+        [FoldoutGroup("Structure")] 
         public Vector3Int[] tilesPositions;
+        
         protected int width = 1;
         protected int height = 1;
 
+        [FoldoutGroup("Health")] 
         public int regenerateHpAmount = 10;
+        [FoldoutGroup("Health")] 
         public float regenerateHpIntervalSec = 1f;
 
         /// <summary>
@@ -60,25 +69,36 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         protected GameObject permanentInfo;
 
+        [FoldoutGroup("Structure")]
         public const float structureBoundsIncrease = .125f;
 
         private bool leftOverSpawned = false;
 
+        [FoldoutGroup("Structure")]
         public bool canBeAttackedWhenSeen = false;
 
+        [FoldoutGroup("Structure")]
         public bool unmaskFow = false;
+        
+        [FoldoutGroup("Structure")]
         public Vector2Int unmaskFowSize = Vector2Int.zero;
 
+        [FoldoutGroup("References")]
         public CompositeStructure parentStructure;
 
+        [FoldoutGroup("Structure")]
         public int buildUnitsQueueSize = 5;
+        
+        [FoldoutGroup("Structure")]
         public int buildUnitsInProgressCount = 1;
 
+        [FoldoutGroup("Structure")]
         public Vector3? spawnUnitWaypoint;
         
         [JsonProperty][FoldoutGroup("Upgrades")][Tooltip("List of upgrades owned by this entity.")] 
         public Dictionary<Type, Upgrade> upgrades = new Dictionary<Type, Upgrade>();
 
+        [FoldoutGroup("Structure")]
         public float buildDurationMul = 1.0f;
 
         public override void Awake()
@@ -147,11 +167,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             base.Update();
 
-            if (!isAlive) // TODO je tohle potreba?
-            {
-                DeleteMe();
-            }
-
             if (hp < maxHp && !regeneratingHp)
             {
                 StartCoroutine(RegenerateHpCoroutine());
@@ -187,7 +202,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 if (damageOverlayMask != null)
                 {
-                    damageOverlayMask.sprite = this.SpriteRenderer.sprite;
+                    damageOverlayMask.sprite = this.spriteRenderer.sprite;
                 }
 
                 var overlays = Gamesystem.Instance.visualSettings.damageOverlay[damageOverlayType];
@@ -318,8 +333,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public override void OnDie(Entity killer)
         {
             base.OnDie(killer);
+            
+            if (DeleteOnDie())
+            {
+                DeleteMe();
+            }
 
             PlaySound(onDieSound);
+        }
+
+        public virtual bool DeleteOnDie()
+        {
+            return true;
         }
 
         public override void DeleteMe()

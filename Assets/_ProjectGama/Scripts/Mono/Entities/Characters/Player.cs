@@ -83,27 +83,41 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty] [Tooltip("TODO")]
         public float delayToResurrectZombie = 5f;
 
+        [FoldoutGroup("AI")][Tooltip("TODO")]
         public bool fleeTowardsSafeZone = false;
 
+        [FoldoutGroup("Obsolete")][Tooltip("TODO")]
         public bool usesBed = false;
+        [FoldoutGroup("Obsolete")][Tooltip("TODO")]
         public Bed assignedBed;
+        [FoldoutGroup("Obsolete")][Tooltip("TODO")]
         public long assignedBedId;
 
+        [FoldoutGroup("Obsolete")][Tooltip("TODO")]
         public bool isUnhappy;
+        [FoldoutGroup("Health")][Tooltip("TODO")]
         public int regenerateHpAmount = 1;
+        [FoldoutGroup("Health")][Tooltip("TODO")]
         public float regenerateHpInterval = 1f;
 
+        [FoldoutGroup("Movement")][Tooltip("TODO")]
         public float happinessMovementMul = 1f;
 
+        [FoldoutGroup("Health")][Tooltip("TODO")]
         public float regenerateHpDelaySinceSeenZombie = 5f;
         private float nextRegenerateHp = 0;
 
+        [FoldoutGroup("Obsolete")][Tooltip("TODO")]
         public int daysNotPaid = 0;
+        [FoldoutGroup("Obsolete")][Tooltip("TODO")]
         public int daysNotFed = 0;
 
+        [FoldoutGroup("Obsolete")][Tooltip("TODO")]
         public int timeWillBePaidAndFed = 0;
+        [FoldoutGroup("Obsolete")][Tooltip("TODO")]
         public int payAndFeedIntervalGameSeconds = 86400;
 
+        [FoldoutGroup("Obsolete")][Tooltip("TODO")]
         public float noBedApplyPenaltyDelaySeconds = 600f;
 
         private float nextApplyNoBedPenalty = 0;

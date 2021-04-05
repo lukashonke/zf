@@ -91,9 +91,9 @@ namespace Assets._ProjectGama.Scripts.Mono.UI.Views
 
         private void ChangeColor(Entity entity, Color toColor)
         {
-            if (entity.SpriteRenderer != null)
+            if (entity.spriteRenderer != null)
             {
-                entity.SpriteRenderer.color = toColor;
+                entity.spriteRenderer.color = toColor;
             }
         }
 

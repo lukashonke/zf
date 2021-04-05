@@ -179,6 +179,41 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: spawnUnitWaypoint
+      Entry: 7
+      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: upgrades
+      Entry: 7
+      Data: 0|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Data.Upgrade,
+        Assembly-CSharp]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 1|System.Collections.Generic.ObjectEqualityComparer`1[[System.Type, mscorlib]],
+        mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: scheduledBuilds
+      Entry: 6
+      Data: 
+    - Name: inProgressBuilds
+      Entry: 6
+      Data: 
   parentEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
@@ -186,6 +221,8 @@ MonoBehaviour:
   fowEvents: {fileID: 0}
   healthbar: {fileID: 0}
   statusbar: {fileID: 0}
+  spriteRenderer: {fileID: 0}
+  parentCompositeStructure: {fileID: 0}
   onBuiltSound: BuildWood
   onDieSound: DestroyWood
   onArrowHitSound: ArrowWoodHit
@@ -213,7 +250,6 @@ MonoBehaviour:
   builtByWorker: 1
   buildDuration: 3
   hasColliderWithWallsDisabled: 0
-  SpriteRenderer: {fileID: 0}
   builtByPlayer: 0
   tile: {fileID: 11400000, guid: e20c6ffb3a2505b4495b8d6d3e34ca02, type: 2}
   damageOverlay: {fileID: 4445291071954892589}
@@ -229,10 +265,14 @@ MonoBehaviour:
   unmaskFow: 1
   unmaskFowSize: {x: 2, y: 2}
   parentStructure: {fileID: 0}
+  buildUnitsQueueSize: 5
+  buildUnitsInProgressCount: 1
+  buildDurationMul: 1
   canSurroundRooms: 1
   pathfindingTag: 7
   pathfindingTagWhenAnyChildObject: 2
   isWalkable: 1
+  wallType: 0
   neighbourWalls: []
 --- !u!212 &6713588047526161907
 SpriteRenderer:
@@ -253,7 +293,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c4afa2a218d22a949855c35c140b442c, type: 2}
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -274,7 +314,7 @@ SpriteRenderer:
   m_SortingLayerID: 96351001
   m_SortingLayer: -7
   m_SortingOrder: 2
-  m_Sprite: {fileID: 21300000, guid: a79bbb6ffd8859348b54a5368a75edbe, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6074f61642dfbeb4289cfc8c9743bfe8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -302,7 +342,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.124498, y: 1.124498}
+    oldSize: {x: 1.1124498, y: 1.128514}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -424,7 +464,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3847229056570191074}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.01, y: -0.09, z: 0}
+  m_LocalPosition: {x: 0.027, y: -0.047, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 5456922204216517019}
@@ -470,7 +510,7 @@ SpriteRenderer:
   m_SortingLayerID: 540008877
   m_SortingLayer: -8
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 73d586c0af3fec14c9fdccf992861ae0, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 39d2cb701104e95438fb2589bfda858d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.5294118}
   m_FlipX: 0
   m_FlipY: 0

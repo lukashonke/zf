@@ -139,11 +139,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 sr.enabled = true;
                 if (corpsesCount < PathfindingConstants.corpsesCountBeforeUnwalkable)
                 {
-                    sr.color = new Color(1, 1, 1, corpsesCount / (float)PathfindingConstants.corpsesCountBeforeUnwalkable);
+                    sr.color = new Color(1, 0.2117f, 0.2392f, corpsesCount / (float)PathfindingConstants.corpsesCountBeforeUnwalkable);
                 }
                 else
                 {
-                    sr.color = new Color(1, 0, 0, corpsesCount / (float)PathfindingConstants.corpsesCountBeforeUnwalkable);
+                    sr.color = new Color(1, 0.2117f, 0.2392f, corpsesCount / (float)PathfindingConstants.corpsesCountBeforeUnwalkable);
                 }
             }
         }

@@ -539,12 +539,19 @@ namespace Assets._ProjectGama.Scripts.Util
         /// </summary>
         public static Structure GetStructureAtTile(GridInformation gridInformation, Vector3Int posInt)
         {
-            return (gridInformation.GetPositionProperty(posInt, "Structure", (Object) null) as GameObject)?.GetEntity() as Structure;
+            var obj = (gridInformation.GetPositionProperty(posInt, "Structure", (Object) null) as GameObject);
+            if(obj != null)
+                return obj.GetEntity() as Structure;
+            return null;
         }
 
         public static ConstructionEntity GetConstructionEntityAtTile(GridInformation gridInformation, Vector3Int posInt)
         {
-            return (gridInformation.GetPositionProperty(posInt, "ConstructionEntity", (Object)null) as GameObject)?.GetComponent<ConstructionEntity>();
+            var obj = (gridInformation.GetPositionProperty(posInt, "ConstructionEntity", (Object) null) as GameObject);
+            if(obj != null)
+                return obj.GetComponent<ConstructionEntity>();
+
+            return null;
         }
 
         public static GameObject GetConstructionGameobjectAtTile(GridInformation gridInformation, Vector3Int posInt)

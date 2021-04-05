@@ -23,6 +23,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
     [CreateAssetMenu(fileName = "Build Settings", menuName = "Gama/Configuration/Build Settings")]
     public class BuildingSettings : SerializedScriptableObject
     {
+        public float automaticConstructionSpeedMul = 0.25f;
+        
         [ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "label")]
         public BuildMenuCategory[] Items;
         
@@ -80,6 +82,23 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 },
                 description = "Basic wall to guard against monsters. Medium strength.",
                 additionalDescription = new List<string>() {"can carry traps", "can be breached by zombies"},
+                buildOnGround = true
+            };
+            var stoneFence = new BuildMenuItem
+            {
+                id = PrefabIds.StoneThinWall,
+                label = "Stone Wall",
+                priceItems = new ItemCost[] {new ItemCost(GameResource.Stone, 1)},
+                sellItems = new ItemCost[] {new ItemCost(GameResource.Stone, 1)},
+                action = BuildAction.Buy,
+                tool = BuildTool.Line,
+                entity = new TiledBuildEntity
+                {
+                    prefab = Gamesystem.References.thinStoneWall,
+                    snapToTileCenter = true
+                },
+                description = "Strong wall to guard against zombies.",
+                additionalDescription = new List<string>() {"cannot carry traps", "can be breached by zombies"},
                 buildOnGround = true
             };
             var stoneWall = new BuildMenuItem
@@ -144,8 +163,10 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     stonePathway,
                     woodenBarricade, 
                     woodenFence, 
-                    woodenWall, 
+                    woodenWall,
+                    stoneFence,
                     stoneWall,
+                    
                     /*new BuildMenuItem
                     {
                         id = PrefabIds.WoodenWall,
@@ -198,31 +219,16 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.WoodenTower,
-                        label = "Wooden Tower/Bunker",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 2)},
+                        id = PrefabIds.StoneBunker,
+                        label = "Bunker",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 2)},
                         action = BuildAction.Buy,
                         entity = new TiledBuildEntity
                         {
-                            prefab = Gamesystem.References.woodenTower,
+                            prefab = Gamesystem.References.woodenBunker,
                             snapToTileCenter = true
                         },
-                        description = "Zombies can climb this.",
-                        additionalDescription = new List<string>() { "" },
-                        buildOnGround = true
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.Stairs,
-                        label = "Stairs",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 2)},
-                        action = BuildAction.Buy,
-                        entity = new TiledBuildEntity
-                        {
-                            prefab = Gamesystem.References.stairs,
-                            snapToTileCenter = true
-                        },
-                        description = "Allows climbing on wooden platforms.",
+                        description = "",
                         additionalDescription = new List<string>() { "" },
                         buildOnGround = true
                     },
@@ -240,21 +246,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         description = "Advanced gate to guard against zombies.",
                         additionalDescription = new List<string>() { "can be breached by zombies" },
                         buildOnGround = true
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.BaseCenter,
-                        label = "Base Center",
-                        priceItems = new ItemCost[]{},
-                        action = BuildAction.Buy,
-                        entity = new TiledBuildEntity
-                        {
-                            prefab = Gamesystem.References.baseCenter,
-                            snapToTileCenter = true
-                        },
-                        description = "TESTING: if this is built, zombie waves will attack it primarily.",
-                        additionalDescription = new List<string>() { "only 1 can exist" },
-                        buildOnGround = true,
                     },
                     new BuildMenuItem
                     {
@@ -1036,7 +1027,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.Knight,
                         label = "Knight",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 700)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 700), new ItemCost(GameResource.Iron, 100)},
                         //priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierKnightPrefab.GetPlayer().dailyWage)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
@@ -1194,6 +1185,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.zombieCrippledPrefab,
                         },
+                        description = "Extremely slow zombie. More like annoyance for player than challenge.",
                         canBuildNearZombies = true
                     },
                     new BuildMenuItem
@@ -1207,7 +1199,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.zombieWeakPrefab,
                         },
-                        canBuildNearZombies = true
+                        canBuildNearZombies = true,
+                        description = "Slow zombie.",
                     },
                     new BuildMenuItem
                     {
@@ -1220,7 +1213,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.zombiePrefab,
                         },
-                        canBuildNearZombies = true
+                        canBuildNearZombies = true,
+                        description = "Regular zombie.",
                     },
                     new BuildMenuItem
                     {
@@ -1233,7 +1227,36 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.zombieEnhancedPrefab,
                         },
-                        canBuildNearZombies = true
+                        canBuildNearZombies = true,
+                        description = "Demon-essence-enhanced zombie.",
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.ZombieBloater,
+                        label = "Zombie",
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.bloaterZombie,
+                        },
+                        canBuildNearZombies = true,
+                        description = "TODO",
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.BloaterZombieEnhanced,
+                        label = "Enhanced Zombie",
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.bloaterZombieEnhanced,
+                        },
+                        canBuildNearZombies = true,
+                        description = "TODO",
                     },
                     new BuildMenuItem
                     {
@@ -1246,37 +1269,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.zombieCorpsePrefab,
                         },
-                        canBuildNearZombies = true
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.Zombie,
-                        label = "Zombie Leader",
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.zombiePrefab,
-                            onSpawnAction = (go) =>
-                            {
-                                go.GetZombie().isZombieLeader = true;
-                            }
-                        },
-                        canBuildNearZombies = true
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.ZombieEnhanced,
-                        label = "Zombie Enhanced Leader",
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.zombieEnhancedPrefab,
-                            onSpawnAction = (go) =>
-                            {
-                                go.GetZombie().isZombieLeader = true;
-                            }
-                        },
-                        canBuildNearZombies = true
+                        canBuildNearZombies = true,
+                        description = "A corpse.",
                     },
                     new BuildMenuItem
                     {
@@ -1287,9 +1281,38 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.References.skeletonPrefab,
+                            prefab = Gamesystem.References.skeleton,
                         },
-                        canBuildNearZombies = true
+                        canBuildNearZombies = true,
+                        description = "TODO",
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.ArmoredSkeleton,
+                        label = "Armored Skeleton",
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.armoredSkeleton,
+                        },
+                        canBuildNearZombies = true,
+                        description = "TODO",
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Wolf,
+                        label = "Wolf",
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.wolf,
+                        },
+                        canBuildNearZombies = true,
+                        description = "TODO",
                     },
                     new BuildMenuItem
                     {
@@ -1302,7 +1325,36 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.werewolfPrefab,
                         },
-                        canBuildNearZombies = true
+                        canBuildNearZombies = true,
+                        description = "TODO",
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.LycanSpreader,
+                        label = "Lycan Spreader",
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.lycanSpreader,
+                        },
+                        canBuildNearZombies = true,
+                        description = "TODO",
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Dryad,
+                        label = "Dryad",
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.dryad,
+                        },
+                        canBuildNearZombies = true,
+                        description = "A wood demon",
                     },
                     new BuildMenuItem
                     {
@@ -1315,7 +1367,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.leshyPrefab,
                         },
-                        canBuildNearZombies = true
+                        canBuildNearZombies = true,
+                        description = "A wood demon",
                     },
                     new BuildMenuItem
                     {
@@ -1328,7 +1381,22 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.vodyanoyPrefab,
                         },
-                        canBuildNearZombies = true
+                        canBuildNearZombies = true,
+                        description = "A demon",
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Vodyanoy,
+                        label = "Vampire",
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.vampire,
+                        },
+                        canBuildNearZombies = true,
+                        description = "A vampire",
                     },
                     new BuildMenuItem // TODO skeleton a werewolf nemaji utok
                     {
@@ -1338,28 +1406,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.References.shootingTargetPrefab,
-                        },
-                        canBuildNearZombies = true
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.Tree,
-                        label = "Tree",
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.treePrefab,
-                        },
-                        canBuildNearZombies = true
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.FruitBush,
-                        label = "Fruit Bush",
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.fruitBushPrefab,
                         },
                         canBuildNearZombies = true
                     },

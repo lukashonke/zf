@@ -162,6 +162,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
         public bool avoidWorkInDangerousAreas = false;
 
+        [FoldoutGroup("AI")] [Tooltip("TODO")]
         public bool isCurrentlyGettingAwayFromDangerousArea = false;
 
         [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
@@ -221,16 +222,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Worker")] [Tooltip("Maximum distance in which worker can build.")]
         public float maxBuildDistance = 2f;
 
+        [FoldoutGroup("AI")] [Tooltip("TODO")]
         public Oven assignedOven;
+        [FoldoutGroup("AI")] [Tooltip("TODO")]
         public long assignedOvenId; // TODO use
 
+        [FoldoutGroup("AI")] [Tooltip("TODO")]
         public MonsterExtractor assignedMonsterExtractor;
+        [FoldoutGroup("AI")] [Tooltip("TODO")]
         public long assignedMonsterExtractorId; // TODO use
 
+        [FoldoutGroup("AI")] [Tooltip("TODO")]
         public WorkshopBench workshopBench; // TODO save / restore
+        [FoldoutGroup("AI")] [Tooltip("TODO")]
         public long workshopBenchId; // TODO use
 
+        [FoldoutGroup("References")]
         public GameObject carryingInfoTemplate;
+        [FoldoutGroup("References")]
         public List<CarryingInfo> carryingInfo = new List<CarryingInfo>();
 
         public Worker()

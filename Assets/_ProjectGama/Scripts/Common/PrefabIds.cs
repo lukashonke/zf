@@ -57,7 +57,7 @@
 
         StoneWall = 37,
         Werewolf = 38,
-        Skeleton = 39,
+        ArmoredSkeleton = 39,
 
         FoodResource = 40,
         DemonEssenceResource = 41,
@@ -149,7 +149,28 @@
         Farm = 103,
         
         Stairs = 104,
-        WoodenTower = 105,
+        WoodenBunker = 105,
+        
+        StoneThinWall = 106,
+        
+        StoneBunker = 107,
+        
+        TreasureChest = 108,
+        
+        Tree2 = 109,
+        DeadTree = 110,
+        
+        IronResource = 111,
+        Skeleton = 112,
+        BloaterZombie = 113,
+        Wolf = 114,
+        Vampire = 115,
+        Dryad = 116,
+        
+        IronRock = 117,
+        BloaterZombieEnhanced = 118,
+        
+        LycanSpreader = 119,
 
     } // pro lepsi mergovani, na konci radku vzdy carku
 }
