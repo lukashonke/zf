@@ -6,12 +6,15 @@ using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.Text;
 using Assets._ProjectGama.Scripts.Data.AmmoEffects;
+using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 {
     [JsonObject(MemberSerialization.OptIn)]
     public class GunTrap : ShootingTrap, ICanFire
     {
+        private Animator animator;
+        
         public GunTrap()
         {
         }
@@ -19,11 +22,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override void Awake()
         {
             base.Awake();
+            this.animator = GetComponent<Animator>();
         }
        
         public override void Update()
         {
             base.Update();
+            if (isReloading)
+            {
+                this.animator.SetTrigger("reloading");
+            }
+        }
+
+        public override void Fire(Vector3 target)
+        {
+            base.Fire(target);
+            this.animator.SetTrigger("shooting");
         }
 
         private static readonly List<BaseAmmoEffect> availableAmmoEffects = new List<BaseAmmoEffect>()

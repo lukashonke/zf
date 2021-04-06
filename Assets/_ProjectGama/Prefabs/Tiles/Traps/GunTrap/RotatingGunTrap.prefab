@@ -128,6 +128,7 @@ GameObject:
   - component: {fileID: 8836939977304326257}
   - component: {fileID: -7990579810304535798}
   - component: {fileID: 6568586468653286134}
+  - component: {fileID: 3788931180319768674}
   m_Layer: 8
   m_Name: RotatingGunTrap
   m_TagString: Untagged
@@ -542,6 +543,7 @@ MonoBehaviour:
   fowEvents: {fileID: 0}
   healthbar: {fileID: 0}
   statusbar: {fileID: 0}
+  parentCompositeStructure: {fileID: 0}
   onBuiltSound: 
   onDieSound: 
   onArrowHitSound: 
@@ -568,10 +570,13 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 1
   buildDuration: 4
+  hasColliderWithWallsDisabled: 0
   SpriteRenderer: {fileID: 0}
   builtByPlayer: 0
+  colliderWithWalls: {fileID: 0}
   receiveDamageEffect: {fileID: 0}
   onDieEffect: {fileID: 0}
+  fowUnit: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 0}
   seeker: {fileID: 0}
   renderer: {fileID: 0}
@@ -645,6 +650,7 @@ MonoBehaviour:
   collisionDamageInterval: 1
   enableAnimator: 1
   meleeAttackSchedulesEnd: 0
+  structureStandingOn: {fileID: 0}
   trapTrigger: {fileID: 0}
   reloadIndicator: {fileID: 0}
   triggerTiles: []
@@ -702,6 +708,25 @@ MonoBehaviour:
   curArmor: 0
   displayThresholdPercent: 0.99
   forceDraw: 0
+--- !u!95 &3788931180319768674
+Animator:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8795879104090344160}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 9e0952201f9c2cc4e8dc229c63b52afe, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!1001 &1243069793062011689
 PrefabInstance:
   m_ObjectHideFlags: 0
