@@ -729,6 +729,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         yield return fixedUpdate;
                     }
                 }
+                yield return fixedUpdate;
             }
         }
         
@@ -751,6 +752,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         yield return fixedUpdate;
                     }
                 }
+                yield return fixedUpdate;
             }
         }
 
@@ -777,6 +779,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         }
                     }
                 }
+                yield return fixedUpdate;
             }
         }
 
