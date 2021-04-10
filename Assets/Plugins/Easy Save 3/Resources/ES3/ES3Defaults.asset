@@ -29,24 +29,24 @@ MonoBehaviour:
     referenceMode: 2
     serializationDepthLimit: 32
     assemblyNames:
-    - spine-unity
-    - Assembly-CSharp-firstpass
     - Assembly-CSharp
-    - ShapesRuntime
-    - Destructible2D
     - AstarPathfindingProject
+    - Assembly-CSharp-firstpass
+    - Destructible2D
+    - spine-unity
+    - ShapesRuntime
+    - CFXRDemo
     - Sirenix.OdinInspector.CompatibilityLayer
     - CFXRRuntime
-    - CFXRDemo
-    - spine-unity-editor
-    - AstarPathfindingProjectEditor
-    - Sirenix.OdinInspector.CompatibilityLayer.Editor
     - AH_AssemblyDefinition
-    - ShapesEditor
-    - PsdPlugin
-    - PackageToolsEditor
     - Heureka_GlobalAssemblyDefinition
+    - PsdPlugin
+    - Sirenix.OdinInspector.CompatibilityLayer.Editor
+    - AstarPathfindingProjectEditor
+    - ShapesEditor
+    - spine-unity-editor
     - CFXREditor
+    - PackageToolsEditor
     - CFXRDemoEditor
     - Sirenix.OdinInspector.Modules.UnityMathematics
     showAdvancedSettings: 0
