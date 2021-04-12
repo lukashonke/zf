@@ -124,7 +124,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
                 if (distanceCheck)
                 {
-                    if (Utils.Dist1(character.GetPosition(), hated.GetPosition()) < character.primaryAttackDistance && Utils.CanSee(character.GetPosition(), hated.GetPosition(), !character.canSeeThroughDoor))
+                    if (Utils.Dist1(character.GetPosition(), hated.GetPosition()) < character.distanceToSetEnemyAsAttackTarget && Utils.CanSee(character.GetPosition(), hated.GetPosition(), !character.canSeeThroughDoor))
                     {
                         if (character.attackTarget == null)
                         {

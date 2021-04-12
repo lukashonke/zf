@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
@@ -89,11 +90,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
                     if (dist <= character.meleeDistance)
                     {
-                        var isCritical = character.CalculateCritical(null, ref damage, AttackType.Melee, targetEntity);
+                        var isCritical = character.CalculateCritical(null, ref damage, character.attackType, targetEntity);
 
-                        Utils.CalculateFinalDamage(ref damage, isCritical, AttackType.Melee, targetEntity, character);
+                        Utils.CalculateFinalDamage(ref damage, isCritical, character.attackType, targetEntity, character);
 
-                        targetEntity.ReceiveDamage(damage, character, isCritical, targetEntity.GetPosition(), AttackType.Melee);
+                        targetEntity.ReceiveDamage(damage, character, isCritical, targetEntity.GetPosition(), character.attackType);
 
                         var spawned = PoolManager.Pools[Pools.Effects].Spawn(Gamesystem.References.hitEffect, targetEntity.physicsCollider.ClosestPoint(character.GetPosition()), Utils.RandomRotation());
                         PoolManager.Pools[Pools.Effects].Despawn(spawned, 1f);

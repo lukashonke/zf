@@ -350,6 +350,9 @@ MonoBehaviour:
   armor: 0
   maxArmor: 0
   isAlive: 0
+  armorStrength: 0
+  armorType: 0
+  attackType: 1
   attackers: []
   attackersCount: 0
   carriedBy: {fileID: 0}
@@ -398,6 +401,9 @@ MonoBehaviour:
   stunnedUntil: 0
   isStunned: 0
   sedatedUntil: 0
+  regenerateHpAmount: 1
+  regenerateHpIntervalSec: 1
+  regenerateHpDelaySinceReceivingDamage: 10
   moveSpeed: 1
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
@@ -406,7 +412,7 @@ MonoBehaviour:
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
-  primaryAttackDistance: 0.5
+  distanceToSetEnemyAsAttackTarget: 0.5
   meleeDistance: 0.5
   isCurrentlyMeleeAttacking: 0
   meleeDamage: 10
@@ -417,7 +423,6 @@ MonoBehaviour:
   attackingDisabled: 0
   attackSpeedBoost: 1
   meleeReflectDamageMul: 0
-  projectileDamageResistance: 0
   projectileCollideWithDeadBodyAndStopChance: 0
   projectileColliderWithDeadBodyAndAlterDamageChance: 0
   projectileCollideWithDeadBodyAlterMul: 0.8
@@ -430,8 +435,6 @@ MonoBehaviour:
   bleedDamage: 1
   bleedInterval: 2
   bleedUntil: 0
-  physicalDamageResistance: 0
-  physicalDamageResistanceNegation: 0
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1
   enableAnimator: 1
@@ -474,10 +477,10 @@ MonoBehaviour:
   isClimbingWall: 0
   isOnWall: 0
   canClimbDown: 0
-  pushBackSurroundingOnAttackForce: 50
   climbUpDuration: 2
   climbDownDuration: 0.5
   minZombiesAroundToClimb: 10
+  pushBackSurroundingOnAttackForce: 50
   randomSoundMinInterval: 5
   randomSoundMaxInterval: 15
   sellOnDieAutomatically: 1

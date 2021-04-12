@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Text;
+using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Upgrades.DecoyTrap;

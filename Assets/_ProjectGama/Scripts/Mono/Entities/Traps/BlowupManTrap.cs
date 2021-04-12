@@ -12,6 +12,7 @@ using Sirenix.OdinInspector;
 using System.Collections;
 using System.Collections.Generic;
 using System.Text;
+using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap;
@@ -56,6 +57,8 @@ public class BlowupManTrap : DecoyTrap
     private float runningTime = 0f;
 
     public bool kaboomOnlyIfLowHp = true;
+    
+    public AttackType projectileAttackType;
 
     [FoldoutGroup("References")] [Tooltip("Prefab of projectile for shooting.")]
     public GameObject projectile;
@@ -242,6 +245,7 @@ public class BlowupManTrap : DecoyTrap
 
         projectile.team = this.team;
         projectile.owner = this;
+        projectile.attackType = projectileAttackType;
         
         projectile.ResetIgnoredColliders();
         

@@ -985,14 +985,6 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 populationLimit = GameobjectHolder.Instance.structures[typeof(Bed)].Where(b => b != null && b.isAlive).Sum(b => ((Bed)b).maxPlayers) + initialPopulationLimitBoost;
             }*/
-
-            foreach (Player player in GameobjectHolder.Instance.players.Where(p => p.assignedBed == null))
-            {
-                if (player.usesBed)
-                {
-                    player.TryToFindBed();
-                }
-            }
         }
 
         public void OnCropFieldChange()

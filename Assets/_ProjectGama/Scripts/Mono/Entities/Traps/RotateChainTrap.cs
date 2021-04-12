@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Text;
+using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
 using Assets._ProjectGama.Scripts.Data.Upgrades.KaboomTrap;
@@ -290,11 +291,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                 var finalDamage = this.damage;
 
-                Utils.CalculateFinalDamage(ref finalDamage, false, AttackType.Melee, entity, this);
+                Utils.CalculateFinalDamage(ref finalDamage, false, attackType, entity, this);
 
                 //if (!entity.isAlive) // entity doesnt have to be alive, it can hit dead bodies as well
                 {
-                    entity.ReceiveDamage(finalDamage, this, false, entity.GetPosition(), AttackType.Melee);
+                    entity.ReceiveDamage(finalDamage, this, false, entity.GetPosition(), attackType);
                 }
             }
         }

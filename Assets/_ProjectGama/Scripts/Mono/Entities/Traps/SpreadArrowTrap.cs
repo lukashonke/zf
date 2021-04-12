@@ -170,6 +170,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             projectile.team = this.team;
             projectile.owner = this;
+            projectile.attackType = attackType;
 
             projectile.pierceChance = this.arrowPierceChance;
             projectile.pierceMaxCount = this.arrowPierceMaxCount;

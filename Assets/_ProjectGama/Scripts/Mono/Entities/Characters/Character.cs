@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
+using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Common.DamageModifiers;
@@ -30,10 +31,13 @@ using Pathfinding;
 using Pathfinding.RVO;
 using Pathfinding.Util;
 using PathologicalGames;
+using SawceGames.DesignVariables;
 using Sirenix.OdinInspector;
 using Sirenix.Utilities;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
+using AttackType = _ProjectGama.Scripts.Common.AttackType;
 using Random = UnityEngine.Random;
 using Tree = Assets._ProjectGama.Scripts.Mono.Entities.Environment.Tree;
 
@@ -47,7 +51,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     {
         #region references 
 
-        [FoldoutGroup("References")][Tooltip("AI of this entity.")] 
+        [FoldoutGroup("References")][Tooltip("AI of this entity.")] [ReadOnly]
         public BaseAi Ai;
         
         [HideInInspector][FoldoutGroup("References")] public Collider2D colliderWithWalls; // if entity has a collider with layer ColliderWithWalls, it will be here
@@ -60,7 +64,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [Tooltip("VFX effect when character dies.")]
         public ParticleSystem onDieEffect;
 
-        [FoldoutGroup("References")]
+        [HideInInspector][FoldoutGroup("References")][ReadOnly]
         public FogOfWarUnit fowUnit;
 
         [FoldoutGroup("References")]
@@ -98,7 +102,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Main")][Tooltip("-Currently not used-")] 
         public int level = 1;
 
-        [JsonProperty] [FoldoutGroup("Main")]
+        [JsonProperty] [FoldoutGroup("Main")][ReadOnly]
         public Vector3Int positionInt;
 
         [JsonProperty] [FoldoutGroup("Health")] [Tooltip("If this character dies, how long until it disappears.")]
@@ -109,22 +113,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][HideInInspector] 
         public Dictionary<long, int> AggressionPointsSave = new Dictionary<long, int>();
 
-        [FoldoutGroup("AI")][Tooltip("Current attack target of this entity")] 
+        [FoldoutGroup("AI")][Tooltip("Current attack target of this entity")][ReadOnly] 
         public Entity attackTarget;
         [JsonProperty][HideInInspector] 
         public long attackTargetId;
         [JsonProperty][FoldoutGroup("AI")][ReadOnly][Tooltip("Distance between this entity and its attack target.")] 
         public float attackTargetDistance;
 
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("Position where a sound was last heard.")] 
+        [JsonProperty][FoldoutGroup("AI")][Tooltip("Position where a sound was last heard.")][ReadOnly] 
         public Vector3? lastHeardSound;
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("How loud (in Db) was the last heard heard. See SoundConstants for value reference.")] 
+        [JsonProperty][FoldoutGroup("AI")][Tooltip("How loud (in Db) was the last heard heard. See SoundConstants for value reference.")][ReadOnly] 
         public int lastHeardSoundIntensity;
 
         [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
         public bool canSeeThroughDoor = false;
 
-        [FoldoutGroup("Movement")][Tooltip("If this has a value, this character will slowly walk to this position")]
+        [FoldoutGroup("Movement")][Tooltip("If this has a value, this character will slowly walk to this position")][ReadOnly]
         public Vector3? randomWanderTarget = null;
 
         /// <summary>
@@ -143,7 +147,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public bool followingNoise = false;
         [JsonProperty][FoldoutGroup("AI")][ReadOnly][Tooltip("If true, this entity is currently moving to some random near point.")] 
         public bool wandering = false;
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("If true, this entity is currently moving 'in rage' because it was recently hit by something and it doesn't see any enemy.")] 
+        [JsonProperty][FoldoutGroup("AI")][Tooltip("If true, this entity is currently moving 'in rage' because it was recently hit by something and it doesn't see any enemy.")][ReadOnly] 
         public bool isRandomRageMoving = false;
 
         [JsonProperty][FoldoutGroup("AI")][ReadOnly][Tooltip("How many enemies this entity is currently seeing.")] 
@@ -155,11 +159,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("AI")] [ReadOnly] [Tooltip("TODO")]
         public float stunnedUntil;
 
-        [FoldoutGroup("AI")][Tooltip("If true, character is stunned")]
+        [FoldoutGroup("AI")][Tooltip("If true, character is stunned")][ReadOnly]
         public bool isStunned;
 
-        [FoldoutGroup("AI")][Tooltip("TODO")]
+        [FoldoutGroup("AI")][Tooltip("TODO")][ReadOnly]
         public float sedatedUntil = 0;
+        
+        [FoldoutGroup("Health")][Tooltip("TODO")]
+        public int regenerateHpAmount = 1;
+        
+        [FoldoutGroup("Health")][Tooltip("In seconds.")]
+        public float regenerateHpIntervalSec = 1f;
+        
+        [FoldoutGroup("Health")][Tooltip("How long (in seconds) since receiving damage until HP regen starts.")]
+        public float regenerateHpDelaySinceReceivingDamage = 10f;
 
         [JsonProperty][FoldoutGroup("Movement")][HorizontalGroup("Movement/Speeds")][Tooltip("How fast is entity moving. Default val is 1.")] 
         public float moveSpeed;
@@ -180,11 +193,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Movement")][Tooltip("How often to check if the current move path is possible.")] 
         public float pathAccessibleCheckInterval = .5f;
 
-        [JsonProperty][FoldoutGroup("Combat")][Tooltip("Contains logic of special combat behaviour specific to this character. Can be null.")]
+        [JsonProperty][FoldoutGroup("Combat")][Tooltip("Contains logic of special combat behaviour specific to this character. Can be null.")][ReadOnly]
         public CharacterCombat combat;
 
-        [JsonProperty][FoldoutGroup("Combat")][Tooltip("Max distance in which seen enemies are considered as potential attack targets.")] 
-        public float primaryAttackDistance = 0.5f;
+        [FormerlySerializedAs("primaryAttackDistance")] [JsonProperty][FoldoutGroup("Combat")][Tooltip("Max distance in which seen enemies are considered as potential attack targets.")] 
+        public float distanceToSetEnemyAsAttackTarget = 0.5f;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("How far can attack in melee")] 
         public float meleeDistance = 0.5f;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][ReadOnly][Tooltip("If true, entity is currently melee attacking (and thus cannot move, etc.)")] 
@@ -208,8 +221,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty] [FoldoutGroup("Combat")] [Tooltip("TODO - 0 = no reflect, 0.1 = 10% damage reflected")]
         public float meleeReflectDamageMul = 0f;
 
-        [JsonProperty] [FoldoutGroup("Combat")] [Tooltip("0 = no resistance, 0.1=10% resistance, -0.1=10% weakness")]
-        public float projectileDamageResistance = 0f;
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("Chance that a dead body of this entity will stop a projectile if it passes thru")][PropertySpace(10, 0)]
         public int projectileCollideWithDeadBodyAndStopChance = 20;
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("Chance that projectile passing thru this dead body will change projectile damage")] 
@@ -220,23 +231,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Upgrades")][Tooltip("List of upgrades owned by this entity.")] 
         public Dictionary<Type, Upgrade> upgrades = new Dictionary<Type, Upgrade>();
 
-        [JsonProperty][FoldoutGroup("Movement")][Tooltip("BlockedPath is a special object spawned in positions with multiple dead bodies. This is the entityId of the BlockedPath object which contains this dead body. Can be 0.")] 
+        [JsonProperty][FoldoutGroup("Movement")][Tooltip("BlockedPath is a special object spawned in positions with multiple dead bodies. This is the entityId of the BlockedPath object which contains this dead body. Can be 0.")][ReadOnly] 
         public long linkedPathBlockId;
 
         [JsonProperty][FoldoutGroup("Movement")][Tooltip("If true, entity cannot rotate on its own")] 
         public bool stopAutoRotation;
 
-        [JsonProperty][FoldoutGroup("Movement")][Tooltip("If true, this entity is rooted and cannot move or rotate.")]
+        [JsonProperty][FoldoutGroup("Movement")][Tooltip("If true, this entity is rooted and cannot move or rotate.")][ReadOnly]
         public bool isRooted = false;
 
         private float isRootedUntil = 0;
 
-        [FoldoutGroup("Movement")][StoreEntityReferenceUsing(nameof(rootedById))][Tooltip("Entity that has rooted this entity.")]
+        [FoldoutGroup("Movement")][StoreEntityReferenceUsing(nameof(rootedById))][Tooltip("Entity that has rooted this entity.")][ReadOnly]
         public Entity rootedBy = null;
         [JsonProperty][HideInInspector] 
         public long rootedById;
 
-        [JsonProperty][FoldoutGroup("Combat")][Tooltip("If true, this entity is bleeding and taking damage from it.")]
+        [JsonProperty][FoldoutGroup("Combat")][Tooltip("If true, this entity is bleeding and taking damage from it.")][ReadOnly]
         public bool isBleeding = false;
 
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("Amount of damage received every 'bleedInterval'")]
@@ -245,16 +256,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("How often is bleed damage received.")]
         public float bleedInterval = 2f;
 
-        [JsonProperty][FoldoutGroup("Combat")][Tooltip("TODO")]
+        [JsonProperty][FoldoutGroup("Combat")][Tooltip("TODO")][ReadOnly]
         public float bleedUntil = 0;
-
-        [JsonProperty] [FoldoutGroup("Combat")] [Tooltip("0 = no resistance, 0.1 = 10% resistance, -0.1 = 10% weakness.")]
-        public float physicalDamageResistance = 0f;
-
-        [JsonProperty]
-        [FoldoutGroup("Combat")]
-        [Tooltip("0 = no negation, 0.1 = 10% of opponents 'physicalDamageResistance' is negated.")]
-        public float physicalDamageResistanceNegation = 0f;
 
         [FoldoutGroup("Combat")][ReadOnly][Tooltip("Time when next collision damage can occur.")]
         public float nextCollisionDamageTime;
@@ -295,6 +298,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         private MovementPathType pathToFindType;
         private MovementPathType currentPathType;
+        
+        private float nextRegenerateHp = 0;
 
         private List<GraphNode> claimedPathfindingNodes = new List<GraphNode>();
 
@@ -1082,11 +1087,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
             else
             {
-                if (meleeReflectDamageMul > 0 && dealer != null && dealer.isAlive && attackType == AttackType.Melee)
+                nextRegenerateHp = Time.time + regenerateHpDelaySinceReceivingDamage;
+                
+                if (meleeReflectDamageMul > 0 && dealer != null && dealer.isAlive && attackType.IsMeleeAttackType())
                 {
                     var dmgToReflect = (int) (damage * meleeReflectDamageMul);
 
-                    Utils.CalculateFinalDamage(ref dmgToReflect, false, AttackType.Melee, dealer, this);
+                    Utils.CalculateFinalDamage(ref dmgToReflect, false, attackType, dealer, this);
 
                     // reflect some of the damage
                     dealer.ReceiveDamage(dmgToReflect, this, false, dealer.GetPosition(), attackType);
@@ -1234,6 +1241,29 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             RefreshRotationToAttackTarget();
         }
+        
+        public bool CanRegenerateHp()
+        {
+            return nextRegenerateHp < Time.time;
+        }
+        
+        public virtual void RegenerateHp()
+        {
+            if (hp < maxHp)
+            {
+                hp += regenerateHpAmount;
+                if (hp > maxHp)
+                {
+                    hp = maxHp;
+                }
+
+                if (healthbar != null)
+                {
+                    healthbar.SetHp(hp);
+                    healthbar.SetArmor(armor);
+                }
+            }
+        }
 
         protected virtual void RefreshRotationToAttackTarget()
         {
@@ -1371,7 +1401,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         var hitPoint = collision.GetContact(0).point;
 
-                        ReceiveDamage(damage, collidedWith, false, hitPoint, AttackType.Melee);
+                        ReceiveDamage(damage, collidedWith, false, hitPoint, AttackType.PhysicalForce);
 
                         PlaySound(collidedWith.GetVelocityDamageSound() ?? onVelocityDamageSound);
                     }
@@ -2131,11 +2161,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override bool PlayAdditionalEffectWhenThisEntityIsHit()
         {
             return false;
-        }
-
-        public override float GetProjectileDamageResistance()
-        {
-            return projectileDamageResistance;
         }
 
         public virtual void PlayRandomSound()

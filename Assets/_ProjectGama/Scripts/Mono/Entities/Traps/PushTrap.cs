@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
@@ -333,8 +334,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             if (dealDamageOnContact > 0)
             {
                 var damage = dealDamageOnContact;
-                Utils.CalculateFinalDamage(ref damage, false, AttackType.Melee, character, this);
-                character.ReceiveDamage(damage, this, false, position, AttackType.Melee);
+                Utils.CalculateFinalDamage(ref damage, false, attackType, character, this);
+                character.ReceiveDamage(damage, this, false, position, attackType);
             }
         }
     }

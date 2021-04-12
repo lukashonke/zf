@@ -58,6 +58,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public VisualSettings visualSettings;
         [Required]
         public References references;
+        [Required]
+        public DamageSettings damageSettings;
 
         // other
         [FoldoutGroup("References")]public GamespaceCanvas GamespaceCanvas;
@@ -294,6 +296,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 StartCoroutine(RunLowPriorityChecks());
                 StartCoroutine(RunMediumPriorityChecks());
                 StartCoroutine(RunHighPriorityChecks());
+                
+                damageSettings.Initialize();
             }
         }
 

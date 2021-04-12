@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text;
+using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
@@ -54,6 +55,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public StatusbarData aimBar;
         [HideInInspector][FoldoutGroup("References")][Tooltip("Shows progress of reloading.")]
         public StatusbarData reloadBar;
+        
+        [FoldoutGroup("References")][ReadOnly]
+        public GameObject attackTargetVisualiser;
 
         [JsonProperty][FoldoutGroup("AI")][Tooltip("All historically hated entities are continously 'forgotten' by decreasing their hatred value. This interval specifies how often is hatred reduced. Lower value means if forgets hated objects more quickly.")]
         public float aggressionReduceInterval = 2f;
@@ -251,7 +255,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Ai.Modules.Add(new GuardPositionModule(aiUpdateInterval));
 
             Ai.Modules.Add(new PlayerRequirementModule(5f));
-            Ai.Modules.Add(new HealthRegenerationModule(regenerateHpInterval));
+            Ai.Modules.Add(new HealthRegenerationModule(regenerateHpIntervalSec));
             
             Ai.Modules.Add(new SoldierPlayerAttackModule(0.1f));
 
@@ -306,11 +310,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override void CheckHasRequirements()
         {
             base.CheckHasRequirements();
-
-            if (usesBed && assignedBed == null)
-            {
-                TryToFindBed();
-            }
         }
 
         public override void RecalculateMovementSpeed()
@@ -332,7 +331,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public override int GetCriticalHitChance(AttackType type)
         {
-            if (type == AttackType.Melee)
+            if (type.IsMeleeAttackType())
             {
                 return meleeCriticalHitChance;
             }
@@ -343,32 +342,34 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public override float GetCriticalDamageMultiplier(AttackType type)
         {
-            switch (type)
+            if (type.IsMeleeAttackType())
             {
-                case AttackType.Ranged:
-                    return rangedCriticalDamageMultiplier;
-                case AttackType.Melee:
-                    return meleeCriticalDamageMultiplier;
-                default:
-                    return 1;
+                return meleeCriticalDamageMultiplier;
             }
+
+            if (type.IsRangedAttackType())
+            {
+                return rangedCriticalDamageMultiplier;
+            }
+            
+            return 1;
         }
 
-        public override bool CalculateCritical(Projectile projectile, ref int damage, AttackType type, Entity hitEntity)
+        public override bool CalculateCritical(Projectile projectile, ref int damage, AttackType attackType, Entity hitEntity)
         {
             if (projectile != null)
             {
                 bool crit = Utils.ChanceCheck(projectile.critRate / (projectile.piercedCount+1), ShootingConstants.MaxChance);
                 if (crit)
                 {
-                    if(type == AttackType.Ranged) damage = (int) Math.Round(damage * GetCriticalDamageMultiplier(type));
+                    if(attackType.IsRangedAttackType()) damage = (int) Math.Round(damage * GetCriticalDamageMultiplier(attackType));
                 }
 
                 return crit;
             }
             else
             {
-                return base.CalculateCritical(projectile, ref damage, type, hitEntity);
+                return base.CalculateCritical(projectile, ref damage, attackType, hitEntity);
             }
         }
 
@@ -655,7 +656,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             sb.AppendLine($"HP: {hp} / {maxHp}");
             if(armor > 0) sb.AppendLine($"Armor: {armor} / {maxArmor}");
-            if(dailyWage > 0) sb.AppendLine($"Cost: {dailyWage}g. / day");
 
             if (isUnhappy)
             {
@@ -722,8 +722,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             Ai.AddAggression(target, aggroToAdd, aggroToAdd);*/
         }
-
-        public GameObject attackTargetVisualiser;
 
         public override void OnPlayerMovementTargetChange()
         {

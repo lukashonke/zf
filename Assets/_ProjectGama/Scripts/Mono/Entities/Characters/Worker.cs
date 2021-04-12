@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
@@ -292,7 +293,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             Ai.Modules.Add(new PlayerRequirementModule(5f));
-            Ai.Modules.Add(new HealthRegenerationModule(regenerateHpInterval));
+            Ai.Modules.Add(new HealthRegenerationModule(regenerateHpIntervalSec));
 
             Ai.Modules.Add(new CheckPathSafeModule(.5f));
             //Ai.Modules.Add(new FindWorkModule( aiUpdateInterval));
@@ -1225,7 +1226,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             sb.AppendLine($"HP: {hp} / {maxHp}");
             if (armor > 0) sb.AppendLine($"Armor: {armor} / {maxArmor}");
-            if (dailyWage > 0) sb.AppendLine($"Cost: {dailyWage}g / day");
             sb.AppendLine($"Focus: {focus.GetWorkerFocusName()}");
 
             if (isUnhappy)

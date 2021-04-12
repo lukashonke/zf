@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers.Knight;
 using Assets._ProjectGama.Scripts.Extensions;
@@ -162,11 +163,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                         meleeHitEntities.Add(entity);
 
                         int damage = soldier.meleeDamage + Random.Range(-soldier.meleeDamageRandomAdd, soldier.meleeDamageRandomAdd);
-                        var isCritical = soldier.CalculateCritical(null, ref damage, AttackType.Melee, entity);
+                        var isCritical = soldier.CalculateCritical(null, ref damage, character.attackType, entity);
 
-                        Utils.CalculateFinalDamage(ref damage, isCritical, AttackType.Melee, entity, character);
+                        Utils.CalculateFinalDamage(ref damage, isCritical, character.attackType, entity, character);
 
-                        entity.ReceiveDamage(damage, soldier, isCritical, collision.ClosestPoint(notifyParentAboutCollisions.gameObject.transform.position), AttackType.Melee);
+                        entity.ReceiveDamage(damage, soldier, isCritical, collision.ClosestPoint(notifyParentAboutCollisions.gameObject.transform.position), character.attackType);
 
                         entity.PlaySound(soldier.GetMeleeHitEntitySound(entity, isCritical));
 

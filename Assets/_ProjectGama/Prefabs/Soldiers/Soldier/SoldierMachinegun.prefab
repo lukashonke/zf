@@ -492,6 +492,9 @@ MonoBehaviour:
   armor: 0
   maxArmor: 0
   isAlive: 0
+  armorStrength: 0
+  armorType: 0
+  attackType: 4
   attackers: []
   attackersCount: 0
   carriedBy: {fileID: 0}
@@ -540,6 +543,9 @@ MonoBehaviour:
   stunnedUntil: 0
   isStunned: 0
   sedatedUntil: 0
+  regenerateHpAmount: 1
+  regenerateHpIntervalSec: 1
+  regenerateHpDelaySinceReceivingDamage: 10
   moveSpeed: 1
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
@@ -548,7 +554,7 @@ MonoBehaviour:
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
-  primaryAttackDistance: 15
+  distanceToSetEnemyAsAttackTarget: 15
   meleeDistance: 0.75
   isCurrentlyMeleeAttacking: 0
   meleeDamage: 25
@@ -559,7 +565,6 @@ MonoBehaviour:
   attackingDisabled: 0
   attackSpeedBoost: 1
   meleeReflectDamageMul: 0
-  projectileDamageResistance: 0
   projectileCollideWithDeadBodyAndStopChance: 0
   projectileColliderWithDeadBodyAndAlterDamageChance: 0
   projectileCollideWithDeadBodyAlterMul: 0.8
@@ -572,13 +577,12 @@ MonoBehaviour:
   bleedDamage: 1
   bleedInterval: 2
   bleedUntil: 0
-  physicalDamageResistance: 0
-  physicalDamageResistanceNegation: 0
   nextCollisionDamageTime: 0
   collisionDamageInterval: 1
   enableAnimator: 0
   meleeAttackSchedulesEnd: 0
   structureStandingOn: {fileID: 0}
+  movementPathVisualiser: {fileID: 0}
   onSelectedSound: 
   onOrderSound: GenericOrder
   mentalStatus: 0
@@ -592,34 +596,21 @@ MonoBehaviour:
   interractionDistance: 0.5
   isAllowingRetreat: 1
   meleeAttackInterval: 5
-  dailyWage: 0
-  foodConsumed: 0
   activityUpdateInterval: 0.5
   isPausingActivities: 0
   nextMeleeAttackTime: 0
   meleeBarShown: 0
   delayToResurrectZombie: 5
   fleeTowardsSafeZone: 0
-  usesBed: 0
-  assignedBed: {fileID: 0}
-  assignedBedId: 0
   isUnhappy: 0
-  regenerateHpAmount: 1
-  regenerateHpInterval: 1
   happinessMovementMul: 1
-  regenerateHpDelaySinceSeenZombie: 5
-  daysNotPaid: 0
-  daysNotFed: 0
-  timeWillBePaidAndFed: 0
-  payAndFeedIntervalGameSeconds: 86400
-  noBedApplyPenaltyDelaySeconds: 600
-  movementPathVisualiser: {fileID: 0}
   muzzle: {fileID: 3712731638593126599}
   shootEffect: {fileID: 3712731638608501159}
   weapon: {fileID: 0}
   shotSound: PistolShot
   reloadSound: PistolReloadStart
   reloadFinishSound: PistolReloadFinish
+  attackTargetVisualiser: {fileID: 0}
   aggressionReduceInterval: 3
   aiUpdateInterval: 0.5
   visibilityRange: 7
@@ -783,7 +774,6 @@ MonoBehaviour:
   canFullAutoFire: 1
   canBurstFire: 1
   isAiming: 0
-  attackTargetVisualiser: {fileID: 0}
 --- !u!114 &7742578782498104350
 MonoBehaviour:
   m_ObjectHideFlags: 0

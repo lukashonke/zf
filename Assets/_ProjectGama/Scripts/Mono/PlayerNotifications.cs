@@ -48,31 +48,6 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             int notificationId;
 
-            if (Time.time > nextPlayerPaidCheck)
-            {
-                nextPlayerPaidCheck = Time.time + playerPaidCheckInterval;
-
-                notificationId = "unpaid-units".GetHashCode();
-                if (GameobjectHolder.Instance.players.Any(p => p.isAlive && p.daysNotPaid > 0))
-                {
-                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Units were not paid.", "Some of your soldiers or workers were not paid.", float.MaxValue, Gamesystem.References.resourceMoneyIcon);
-                }
-                else
-                {
-                    Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
-                }
-
-                notificationId = "unfed-units".GetHashCode();
-                if (GameobjectHolder.Instance.players.Any(p => p.isAlive && p.daysNotFed > 0))
-                {
-                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Units were not fed.", "Some of your soldiers or workers were not fed.", float.MaxValue, Gamesystem.References.resourceFoodIcon);
-                }
-                else
-                {
-                    Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
-                }
-            }
-            
             notificationId = "no-resourcestorage".GetHashCode();
 
             if (notifyAboutStorage && !GameobjectHolder.Instance.structures.ContainsKey(typeof(LargeStorageBox)))

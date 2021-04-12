@@ -137,7 +137,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierSpearmanPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierKnightPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierBlunderbussPrefab;
-        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierSmgPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierBowPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierMagePrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject workerPrefab;

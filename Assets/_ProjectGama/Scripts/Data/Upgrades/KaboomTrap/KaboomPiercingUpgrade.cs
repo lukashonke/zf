@@ -34,7 +34,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.KaboomTrap
         {
             var trap = (Mono.Entities.Traps.DecoyTrap) ch;
 
-            trap.physicalDamageResistanceNegation += 0.5f;
+            //trap.physicalDamageResistanceNegation += 0.5f;
 
             //TODO
             //trap.maxHp *= 2; // we already doubled it in previous upgreade

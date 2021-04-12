@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 
@@ -19,8 +20,7 @@ namespace Assets._ProjectGama.Scripts.Common.DamageModifiers
 
         public override void ApplyReceivedDamage(ref int damage, bool isCritical, AttackType attackType, Entity receiver, Entity dealer)
         {
-            if (attackType == AttackType.Melee || attackType == AttackType.Ranged ||
-                attackType == AttackType.PhysicalExplosion)
+            if (!attackType.IsMagicalDamageAttackType())
             {
                 var resistedDamage = (int)(damage * resistance);
 
