@@ -23,11 +23,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     {
         [HideInInspector][FoldoutGroup("References")]public StatusbarData stressBar;
         [HideInInspector][FoldoutGroup("References")]public StatusbarData meleeBar;
+        
+        [FoldoutGroup("References")][ReadOnly]
+        public GameObject movementPathVisualiser;
 
         [SoundGroup][FoldoutGroup("Sounds")] public string onSelectedSound;
         [SoundGroup][FoldoutGroup("Sounds")] public string onOrderSound;
 
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("Chance to panic per single zombie seen")] 
+        [JsonProperty][FoldoutGroup("AI")][Tooltip("Chance to panic per single zombie seen")][ReadOnly] 
         public SoldierMentalStatus mentalStatus;
 
         [JsonProperty][FoldoutGroup("AI")][Tooltip("Chance to panic per single zombie seen")] 
@@ -60,19 +63,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("How often can melee attack.")] 
         public float meleeAttackInterval = 5f;
 
-        [JsonProperty][FoldoutGroup("Main")][Tooltip("Daily cost of this soldier, in money.")] 
-        public int dailyWage = 0;
-
-        [JsonProperty] [FoldoutGroup("Main")] [Tooltip("Daily ammount of food eaten.")]
-        public int foodConsumed = 1;
-
         [JsonProperty][FoldoutGroup("AI")][Tooltip("How often is Update() method called in activites.")] 
         public float activityUpdateInterval = .5f;
 
         [JsonProperty][FoldoutGroup("AI")][Tooltip("List of activities running on this entity.")] 
         public List<Activity> activities = new List<Activity>();
 
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("If true, activities are currently paused and not running.")] 
+        [JsonProperty][FoldoutGroup("AI")][Tooltip("If true, activities are currently paused and not running.")][ReadOnly] 
         public bool isPausingActivities = false;
 
         [HideInInspector][Tooltip("Time when next melee attack will be possible.")] 
@@ -80,47 +77,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [HideInInspector][Tooltip("If melee attack status bar is shown.")] 
         public bool meleeBarShown = false;
 
-        [JsonProperty] [Tooltip("TODO")]
+        [JsonProperty][FoldoutGroup("Health")][Tooltip("TODO")]
         public float delayToResurrectZombie = 5f;
 
         [FoldoutGroup("AI")][Tooltip("TODO")]
         public bool fleeTowardsSafeZone = false;
 
         [FoldoutGroup("Obsolete")][Tooltip("TODO")]
-        public bool usesBed = false;
-        [FoldoutGroup("Obsolete")][Tooltip("TODO")]
-        public Bed assignedBed;
-        [FoldoutGroup("Obsolete")][Tooltip("TODO")]
-        public long assignedBedId;
-
-        [FoldoutGroup("Obsolete")][Tooltip("TODO")]
         public bool isUnhappy;
-        [FoldoutGroup("Health")][Tooltip("TODO")]
-        public int regenerateHpAmount = 1;
-        [FoldoutGroup("Health")][Tooltip("TODO")]
-        public float regenerateHpInterval = 1f;
+        
 
         [FoldoutGroup("Movement")][Tooltip("TODO")]
         public float happinessMovementMul = 1f;
-
-        [FoldoutGroup("Health")][Tooltip("TODO")]
-        public float regenerateHpDelaySinceSeenZombie = 5f;
-        private float nextRegenerateHp = 0;
-
-        [FoldoutGroup("Obsolete")][Tooltip("TODO")]
-        public int daysNotPaid = 0;
-        [FoldoutGroup("Obsolete")][Tooltip("TODO")]
-        public int daysNotFed = 0;
-
-        [FoldoutGroup("Obsolete")][Tooltip("TODO")]
-        public int timeWillBePaidAndFed = 0;
-        [FoldoutGroup("Obsolete")][Tooltip("TODO")]
-        public int payAndFeedIntervalGameSeconds = 86400;
-
-        [FoldoutGroup("Obsolete")][Tooltip("TODO")]
-        public float noBedApplyPenaltyDelaySeconds = 600f;
-
-        private float nextApplyNoBedPenalty = 0;
 
         private bool visualiseOrderCoroutineRunning = false;
         protected bool visualiseOrder;
@@ -128,8 +96,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override void Awake()
         {
             base.Awake();
-
-            timeWillBePaidAndFed = (int) (Gamesystem.Instance.DayNightManager.GetTimeInGameSeconds() + payAndFeedIntervalGameSeconds);
         }
 
         public override void Start()
@@ -143,16 +109,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             Gamestatus.Instance.OnPlayersChange();
-
-            if (usesBed)
-            {
-                TryToFindBed();
-
-                if (assignedBed == null)
-                {
-                    nextApplyNoBedPenalty = Time.time + noBedApplyPenaltyDelaySeconds;
-                }
-            }
         }
 
         public override void Update()
@@ -373,12 +329,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.OnDie(killer);
 
-            if (!usesBed)
-            {
-                Invoke("ResurrectSoldierAsZombie", delayToResurrectZombie);
-            }
-
-            UnassignBed();
+            Invoke("ResurrectSoldierAsZombie", delayToResurrectZombie);
 
             Gamestatus.Instance.OnPlayersChange();
         }
@@ -478,55 +429,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        /// <summary>
-        /// pay resources required for this soldier every day
-        /// </summary>
-        public virtual bool PayDailyWage(bool updateDaysNotPaid)
-        {
-            if (dailyWage <= 0) return true;
-            if (!Gamestatus.Instance.Pay(dailyWage, false))
-            {
-                if (updateDaysNotPaid)
-                {
-                    daysNotPaid++;
-                }
-                return false;
-            }
-            else
-            {
-                if (updateDaysNotPaid)
-                {
-                    daysNotPaid = 0;
-                }
-                return true;
-            }
-        }
-
-        public virtual bool Feed(bool updateDaysNotFed)
-        {
-            if (foodConsumed == 0)
-            {
-                return true;
-            }
-
-            if (!Gamestatus.Instance.Pay(foodConsumed, false, GameResource.Food))
-            {
-                if (updateDaysNotFed)
-                {
-                    daysNotFed++;
-                }
-                return false;
-            }
-            else
-            {
-                if (updateDaysNotFed)
-                { 
-                    daysNotFed = 0;
-                }
-                return true;
-            }
-        }
-        
         public void AbortPlayerMoveOrderIfAny()
         {
             if (GetCurrentPath() != null && GetCurrentPathType() == MovementPathType.PlayerOrder)
@@ -565,68 +467,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return attackTarget == null && mentalStatus == SoldierMentalStatus.None && !isRooted;
         }
 
-        public void TryToFindBed()
-        {
-            var bed = Gamestatus.Instance.FindFreeBed();
-            if (bed != null)
-            {
-                bed.assignedPlayers.Add(this);
-                assignedBed = bed;
-            }
-        }
-
-        public void UnassignBed()
-        {
-            if (assignedBed != null)
-            {
-                assignedBed.assignedPlayers.Remove(this);
-                assignedBed = null;
-                nextApplyNoBedPenalty = Time.time + noBedApplyPenaltyDelaySeconds;
-            }
-        }
-
         public virtual void CheckHasRequirements()
         {
-            if (Gamesystem.Instance.DayNightManager.GetTimeInGameSeconds() >= timeWillBePaidAndFed)
-            {
-                timeWillBePaidAndFed = (int) (Gamesystem.Instance.DayNightManager.GetTimeInGameSeconds() + payAndFeedIntervalGameSeconds);
-
-                PayDailyWage(true);
-                Feed(true);
-                return;
-            }
-
-            if (daysNotFed > 0 || daysNotPaid > 0)
-            {
-                if (daysNotFed > 0)
-                {
-                    if(Feed(false))
-                    {
-                        daysNotFed = 0;
-                    }
-                }
-
-                if (daysNotPaid > 0)
-                {
-                    if (PayDailyWage(false))
-                    {
-                        daysNotPaid = 0;
-                    }
-                }
-
-                if (daysNotFed > 0 || daysNotPaid > 0)
-                {
-                    SetUnhappy(true);
-                }
-                else
-                {
-                    SetUnhappy(false);
-                }
-            }
-            else 
-            {
-                SetUnhappy(false);
-            }
         }
 
         public override float GetHappinessMovementMul()
@@ -647,36 +489,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 //happinessMovementMul = 1f;
                 RecalculateMovementSpeed();
-            }
-        }
-
-        public bool CanRegenerateHp()
-        {
-            if (attackTarget != null)
-            {
-                nextRegenerateHp = Time.time + regenerateHpDelaySinceSeenZombie;
-                return false;
-            }
-
-            //TODO make better
-            return !isUnhappy && attackTarget == null && nextRegenerateHp < Time.time;
-        }
-
-        public void RegenerateHp()
-        {
-            if (hp < maxHp)
-            {
-                hp += regenerateHpAmount;
-                if (hp > maxHp)
-                {
-                    hp = maxHp;
-                }
-
-                if (healthbar != null)
-                {
-                    healthbar.SetHp(hp);
-                    healthbar.SetArmor(armor);
-                }
             }
         }
 
@@ -708,8 +520,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 Destroy(movementPathVisualiser);
             }
         }
-
-        public GameObject movementPathVisualiser;
 
         protected virtual void VisualiseOrderTick()
         {

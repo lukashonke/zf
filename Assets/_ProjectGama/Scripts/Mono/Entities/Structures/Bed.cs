@@ -39,18 +39,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public override void DeleteMe()
         {
             base.DeleteMe();
-
-            foreach (var assignedPlayer in assignedPlayers)
-            {
-                assignedPlayer.UnassignBed();
-            }
-
-            Invoke("InvokeBedChange", .5f);
-        }
-
-        private void InvokeBedChange()
-        {
-            Gamestatus.Instance.OnBedsChange();
         }
 
         public override Vector3 GetPosition()

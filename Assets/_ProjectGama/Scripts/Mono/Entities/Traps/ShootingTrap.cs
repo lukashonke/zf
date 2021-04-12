@@ -358,6 +358,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             projectile.Initialize();
             projectile.team = this.team;
             projectile.owner = this;
+            projectile.attackType = attackType;
             projectile.damage = projectileDamage;
             projectile.critRate = projectileCriticalRate;
             projectile.pierceChance = this.projectilePierceChance;

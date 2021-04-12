@@ -80,7 +80,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                     }
                     
 
-                    if (onlyWithinAttackDistance && hatedWithDistance.dist2 > character.primaryAttackDistance * character.primaryAttackDistance)
+                    if (onlyWithinAttackDistance && hatedWithDistance.dist2 > character.distanceToSetEnemyAsAttackTarget * character.distanceToSetEnemyAsAttackTarget)
                     {
                         continue;
                     }

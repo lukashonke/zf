@@ -32,22 +32,19 @@ MonoBehaviour:
     - Assembly-CSharp
     - AstarPathfindingProject
     - Assembly-CSharp-firstpass
-    - Destructible2D
-    - spine-unity
     - ShapesRuntime
-    - CFXRDemo
+    - DesignVariables
     - Sirenix.OdinInspector.CompatibilityLayer
     - CFXRRuntime
     - AH_AssemblyDefinition
     - Heureka_GlobalAssemblyDefinition
+    - DesignVariablesEditor
     - PsdPlugin
     - Sirenix.OdinInspector.CompatibilityLayer.Editor
     - AstarPathfindingProjectEditor
     - ShapesEditor
-    - spine-unity-editor
     - CFXREditor
     - PackageToolsEditor
-    - CFXRDemoEditor
     - Sirenix.OdinInspector.Modules.UnityMathematics
     showAdvancedSettings: 0
   addMgrToSceneAutomatically: 0

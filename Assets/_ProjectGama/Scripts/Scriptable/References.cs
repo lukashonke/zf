@@ -134,18 +134,12 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject decoyTrap;
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject corpsePullTrap;
 
-        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierSpearmanPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierKnightPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierBlunderbussPrefab;
-        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierSmgPrefab;
-        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierRiflePrefab;
-        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierCrossbowPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierBowPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierMagePrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject workerPrefab;
-
-        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierSpineTestPrefab;
 
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject zombieCrippledPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject zombieCrippledFatPrefab;

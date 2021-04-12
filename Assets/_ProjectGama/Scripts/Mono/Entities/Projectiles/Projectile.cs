@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data.AmmoEffects;
 using Assets._ProjectGama.Scripts.Extensions;
@@ -229,6 +230,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             this.gameObject.layer = originalLayer;
 
             this.owner = null;
+            this.attackType = AttackType.Default;
             this.originalTarget = null;
             this.ignores = null;
             this.onHitAction = null;
@@ -438,23 +440,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 
                 if (ownerCharacter != null)
                 {
-                    isCritical = ownerCharacter.CalculateCritical(this, ref damage, AttackType.Ranged, hitEntity);
+                    isCritical = ownerCharacter.CalculateCritical(this, ref damage, attackType, hitEntity);
                 }
 
                 var finalDamage = damage + Random.Range(-damageRandomAdd, damageRandomAdd);
 
-                var result = hitEntity.ReceiveDamage(finalDamage, this, isCritical, collisionPosition, AttackType.Ranged);
+                var result = hitEntity.ReceiveDamage(finalDamage, this, isCritical, collisionPosition, attackType);
 
                 var ammo = this.projectileType.GetAmmo();
 
                 // calculate base damage
-                Utils.CalculateFinalDamage(ref damage, isCritical, AttackType.Ranged, hitEntity, ownerCharacter);
+                Utils.CalculateFinalDamage(ref damage, isCritical, attackType, hitEntity, ownerCharacter);
 
                 // apply Ammo modifier
-                ammo.CalculateDamage(ref damage, isCritical, AttackType.Ranged, hitEntity, ownerCharacter);
+                ammo.CalculateDamage(ref damage, isCritical, attackType, hitEntity, ownerCharacter);
 
                 // apply AmmoEffect modifier
-                projectileAmmoEffect?.CalculateDamage(ref damage, isCritical, AttackType.Ranged, hitEntity, ownerCharacter);
+                projectileAmmoEffect?.CalculateDamage(ref damage, isCritical, attackType, hitEntity, ownerCharacter);
 
                 // run onhit triggers
                 onHitAction?.Invoke(hitEntity, isCritical);
@@ -600,15 +602,5 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 
 
         }
-    }
-
-    public enum AttackType
-    {
-        Ranged,
-        Melee,
-        Magic,
-        PhysicalExplosion,
-        Bleed,
-        Reflected
     }
 }

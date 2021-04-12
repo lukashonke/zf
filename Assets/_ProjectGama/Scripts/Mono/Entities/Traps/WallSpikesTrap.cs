@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
@@ -146,9 +147,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                         int finalDamage = minDamageDealt;
 
-                        Utils.CalculateFinalDamage(ref finalDamage, false, AttackType.Melee, entity, this);
+                        Utils.CalculateFinalDamage(ref finalDamage, false, attackType, entity, this);
 
-                        entity.ReceiveDamage(finalDamage, this, false, entity.GetPosition(), AttackType.Melee);
+                        entity.ReceiveDamage(finalDamage, this, false, entity.GetPosition(), attackType);
 
                         PlaySound(dealDamageSound);
                     }

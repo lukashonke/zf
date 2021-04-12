@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data.AmmoType;
 using Assets._ProjectGama.Scripts.Extensions;
@@ -1340,11 +1341,6 @@ namespace Assets._ProjectGama.Scripts.Util
 
         public static void CalculateFinalDamage(ref int damage, bool isCritical, AttackType attackType, Entity receiver, Entity dealer)
         {
-            if (attackType == AttackType.Ranged)
-            {
-                damage -= (int)(damage * receiver.GetProjectileDamageResistance());
-            }
-
             if (receiver is Character receiverCharacter)
             {
                 foreach (var damageModifier in receiverCharacter.damageModifiers)
@@ -1355,26 +1351,26 @@ namespace Assets._ProjectGama.Scripts.Util
                     }
                 }
             }
-
-            if (attackType == AttackType.Melee || attackType == AttackType.Ranged || attackType == AttackType.PhysicalExplosion)
+            
+            if (!attackType.IsStaticDamageAttackType())
             {
-                float physicalDamageResistance = 0f;
-                float attackerPhysicalDamageResistanceNegation = 0f;
+                var armorTypeMul = GetAttackToArmorDamageMultiplier(attackType, receiver.armorType);
+                
+                var armorStrengthMul = GetDefDamageMultiplier(receiver.armorStrength);
 
-                if (receiver is Character)
-                {
-                    physicalDamageResistance = ((Character)receiver).physicalDamageResistance;
-                }
-
-                if (dealer is Character)
-                {
-                    attackerPhysicalDamageResistanceNegation = Math.Max(0, ((Character)dealer).physicalDamageResistanceNegation);
-                }
-
-                physicalDamageResistance = Math.Max(0, physicalDamageResistance - attackerPhysicalDamageResistanceNegation);
-
-                damage -= (int)(damage * physicalDamageResistance);
+                damage -= (int)(damage * armorStrengthMul * armorTypeMul);
             }
+        }
+        
+        public static float GetDefDamageMultiplier(int def)
+        {
+            return 1 - (Gamesystem.Instance.damageSettings.defStrengthConstant * def) /
+                (1 + Gamesystem.Instance.damageSettings.defStrengthConstant * Math.Abs(def));
+        }
+        
+        public static float GetAttackToArmorDamageMultiplier(AttackType attackType, ArmorType armorType)
+        {
+            return Gamesystem.Instance.damageSettings.GetDamageMultiplier(attackType, armorType);
         }
 
         public static float GetCollisionAngle(Collision2D collision)

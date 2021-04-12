@@ -20,7 +20,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
 
         public override void OnUpdate(Character character)
         {
-            var player = (Player) character;
+            var player = (Character) character;
 
             if (player.isAlive && player.CanRegenerateHp())
             {

@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
@@ -39,7 +40,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Entity : SerializedMonoBehaviour
     {
-        [FoldoutGroup("References")] public GameObject parentEntity;
+        [FoldoutGroup("References")][ReadOnly] public GameObject parentEntity;
         [HideInInspector][FoldoutGroup("References")] public Rigidbody2D rb;
         [HideInInspector][FoldoutGroup("References")] public Collider2D triggerCollider; // if entity has a trigger collider, its here. Otherwise any other collider is here
         [HideInInspector][FoldoutGroup("References")] public Collider2D physicsCollider; // if entity has a non-Trigger collider, its here. Otherwise any collider is here.
@@ -63,7 +64,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         [JsonProperty][FoldoutGroup("Object")] [Tooltip("Required for save / load functionality. The enum is there only to reserve 'unique IDs' for prefabs. ")]
         public PrefabIds prefabId;
-        [FoldoutGroup("Object")][Tooltip("ID of the living entity")]
+        [FoldoutGroup("Object")][Tooltip("ID of the living entity")][ReadOnly]
         public long entityId;
 
         [HideInInspector][Tooltip("If true, this is not a real living object, but only a half faded out 'placeholder' that the player is currently building")]
@@ -74,7 +75,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [JsonProperty][FoldoutGroup("Main")][Tooltip("Whether this entity is in the zombie team or in the player's team. Affects who this entity attacks.")]
         public Team team;
 
-        [FoldoutGroup("Object")][Tooltip("How many AP are generated when this entity spawns.")]
+        [FoldoutGroup("Main")][Tooltip("How many AP are generated when this entity spawns.")]
         public int activityPoints = 0;
 
         /// <summary>
@@ -99,6 +100,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [JsonProperty] [FoldoutGroup("Health")] [ReadOnly] [Tooltip("Specifies if entity is alive or dead.")]
         public bool isAlive;
 
+        [FoldoutGroup("Combat")] public int armorStrength = 0;
+        
+        [FoldoutGroup("Combat")][Tooltip("TODO")]
+        public ArmorType armorType;
+        
+        [FoldoutGroup("Combat")][Tooltip("TODO")]
+        public AttackType attackType;
+
         #if UNITY_EDITOR
         [FoldoutGroup("AI")][Tooltip("List of entities that currently have this entity as attack target.")]
         public List<Entity> attackers = new List<Entity>(); // list is visible in Unity Editor
@@ -109,30 +118,30 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [HideInInspector][Tooltip("Stored size of attackers of make accessing it fast.")]
         public int attackersCount;
 
-        [StoreEntityReferenceUsing(nameof(carriedById))][FoldoutGroup("Main")][Tooltip("Who is currently carrying this entity")]
+        [StoreEntityReferenceUsing(nameof(carriedById))][FoldoutGroup("Main")][Tooltip("Who is currently carrying this entity")][ReadOnly]
         public Entity carriedBy = null;
         [JsonProperty][HideInInspector] 
         public long carriedById;
 
-        [JsonProperty] [FoldoutGroup("Main")] [Tooltip("Which entity marked this entity as target for carrying. Used as 'reservation' for pick up and carry.")]
+        [JsonProperty] [FoldoutGroup("Main")] [Tooltip("Which entity marked this entity as target for carrying. Used as 'reservation' for pick up and carry.")][ReadOnly]
         public long? markedCarriedById = null;
 
-        [JsonProperty] [FoldoutGroup("Main")] [Tooltip("TODO")]
+        [JsonProperty] [FoldoutGroup("Main")] [Tooltip("TODO")][ReadOnly]
         public long? drawnById = null;
 
-        [FoldoutGroup("Main")][Tooltip("Is this entity visible in fog of war?")]
+        [FoldoutGroup("Main")][Tooltip("Is this entity visible in fog of war?")][ReadOnly]
         public bool currentlyVisibleDueToFow;
 
-        [FoldoutGroup("Main")][Tooltip("Point towards which this entity is ALWAYS rotated (including when moving). Used eg. when shooting at a target.")]
+        [FoldoutGroup("Main")][Tooltip("Point towards which this entity is ALWAYS rotated (including when moving). Used eg. when shooting at a target.")][ReadOnly]
         public Vector3? rotationTarget;
 
-        [FoldoutGroup("Main")][Tooltip("Points towards which this entity is rotated ONLY if it has nothing to do.")]
+        [FoldoutGroup("Main")][Tooltip("Points towards which this entity is rotated ONLY if it has nothing to do.")][ReadOnly]
         public IdleRotationTarget? idleRotationTarget;
 
         [FoldoutGroup("Main")][Tooltip("If true, this entity is not built instantly.")]
         public bool builtByWorker;
 
-        [FoldoutGroup("Object")][Tooltip("How long does it take to build this entity by a worker (or automatically).")]
+        [FoldoutGroup("Main")][Tooltip("How long does it take to build this entity by a worker (or automatically).")]
         public float buildDuration = 4f;
 
         /// <summary>
@@ -156,7 +165,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public bool builtByPlayer = false;
 
         private Dictionary<LineRenderer, Func<Vector3[]>> lineRenderers;
-
+        
         public Entity()
         {
             
@@ -1877,11 +1886,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public virtual bool PlayAdditionalEffectWhenThisEntityIsHit()
         {
             return true;
-        }
-
-        public virtual float GetProjectileDamageResistance()
-        {
-            return 0f;
         }
 
         /// <summary>

@@ -323,6 +323,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
                 projectile.team = soldier.team;
                 projectile.owner = soldier;
+                projectile.attackType = soldier.attackType;
                 projectile.damage = soldier.shootDamage;
 
                 projectile.pierceChance = soldier.projectilePierceChance;
