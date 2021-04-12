@@ -32,7 +32,6 @@ using Pathfinding.Util;
 using PathologicalGames;
 using Sirenix.OdinInspector;
 using Sirenix.Utilities;
-using Spine.Unity;
 using TMPro;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -343,15 +342,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (unityAnimator != null)
             {
                 animator = new GamaUnityAnimator(unityAnimator, enableAnimator);
-            }
-            else
-            {
-                var skeletonAnimator = GetComponent<SkeletonAnimation>();
-
-                if (skeletonAnimator != null)
-                {
-                    animator = new GamaSpineAnimator(skeletonAnimator, enableAnimator);
-                }
             }
 
             zombiePath2 = GetComponent<ZombiePath2>();
