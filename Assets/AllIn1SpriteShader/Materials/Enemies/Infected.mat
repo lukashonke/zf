@@ -80,8 +80,8 @@ Material:
     - _ClipUvLeft: 0
     - _ClipUvRight: 0
     - _ClipUvUp: 0
-    - _ColorChangeLuminosity: 0.04
-    - _ColorChangeTolerance: 0.683
+    - _ColorChangeLuminosity: 0.128
+    - _ColorChangeTolerance: 0
     - _ColorRampLuminosity: 0
     - _ColorRampOutline: 0
     - _ColorSwapBlueLuminosity: 0.5
@@ -189,7 +189,7 @@ Material:
     - _ZoomUvAmount: 0.5
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorChangeNewCol: {r: 1, g: 0.3915094, b: 0.4266145, a: 1}
+    - _ColorChangeNewCol: {r: 0.6741292, g: 0.3915094, b: 1, a: 1}
     - _ColorChangeTarget: {r: 0.24313727, g: 0.23137257, b: 0.30980393, a: 1}
     - _ColorSwapBlue: {r: 1, g: 1, b: 1, a: 1}
     - _ColorSwapGreen: {r: 1, g: 1, b: 1, a: 1}
