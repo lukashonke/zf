@@ -93,7 +93,7 @@
         SkeletonBait = 64,
 
         ZombieWeak = 65,
-        MageHero = 66,
+        Scientist = 66,
         WoodenBarricade = 67,
 
         PathVisualiser = 68,

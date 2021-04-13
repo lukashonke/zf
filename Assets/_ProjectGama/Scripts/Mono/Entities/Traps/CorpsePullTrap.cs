@@ -36,7 +36,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         [JsonProperty]
         [FoldoutGroup("Storage")]
-        public Dictionary<(ZombieClass, ZombieCorpseDamage), int> storedZombies = new Dictionary<(ZombieClass, ZombieCorpseDamage), int>();
+        public Dictionary<(PrefabIds, ZombieCorpseDamage), int> storedZombies = new Dictionary<(PrefabIds, ZombieCorpseDamage), int>();
 
         public int currentDeadBodies = 0;
 
@@ -55,14 +55,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             base.Awake();
 
             storedZombies.Clear();
-
-            foreach (ZombieClass zombieType in Enum.GetValues(typeof(ZombieClass)))
-            {
-                foreach (ZombieCorpseDamage zombieCorpseDamage in Enum.GetValues(typeof(ZombieCorpseDamage)))
-                {
-                    storedZombies.Add((zombieType, zombieCorpseDamage), 0);
-                }
-            }
 
             spitout = transform.Find("Spitout");
         }
@@ -158,7 +150,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        public Dictionary<(ZombieClass, ZombieCorpseDamage), int> GetStoredZombies() => storedZombies;
+        public Dictionary<(PrefabIds, ZombieCorpseDamage), int> GetStoredZombies() => storedZombies;
 
         static WaitForFixedUpdate fixedWaiter = new WaitForFixedUpdate();
 
@@ -291,7 +283,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             if(!stored)
             {
-                storedZombies[(zombie.zombieClass, ZombieCorpseDamage.Undamaged)]++;
+                if (!storedZombies.ContainsKey((zombie.prefabId, ZombieCorpseDamage.Undamaged)))
+                {
+                    storedZombies.Add((zombie.prefabId, ZombieCorpseDamage.Undamaged), 0);
+                }
+                
+                storedZombies[(zombie.prefabId, ZombieCorpseDamage.Undamaged)]++;
                 currentDeadBodies++;
                 zombie.DeleteMe();
             }
@@ -302,13 +299,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return storedZombies.Any(s => s.Value > 0);
         }
 
-        public int GetAmount(ZombieClass zombieClass)
+        public int GetAmount(PrefabIds zombieClass)
         {
             int amount = 0;
 
             foreach (ZombieCorpseDamage zombieCorpseDamage in Enum.GetValues(typeof(ZombieCorpseDamage)))
             {
-                amount += storedZombies[(zombieClass, zombieCorpseDamage)];
+                if (storedZombies.ContainsKey((zombieClass, ZombieCorpseDamage.Undamaged)))
+                {
+                    amount += storedZombies[(zombieClass, zombieCorpseDamage)];
+                }
             }
 
             return amount;
@@ -352,15 +352,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return taken;
         }
 
-        public int RemoveZombieCorpseFromStorage(ZombieClass zombieClass, ZombieCorpseDamage corpse, int count)
+        public int RemoveZombieCorpseFromStorage(PrefabIds zombieId, ZombieCorpseDamage corpse, int count)
         {
-            if (!storedZombies.ContainsKey((zombieClass, corpse))) return 0;
+            if (!storedZombies.ContainsKey((zombieId, corpse))) return 0;
 
-            var countStored = storedZombies[(zombieClass, corpse)];
+            var countStored = storedZombies[(zombieId, corpse)];
 
             if (countStored >= count)
             {
-                storedZombies[(zombieClass, corpse)] -= count;
+                storedZombies[(zombieId, corpse)] -= count;
 
                 currentDeadBodies -= count;
 
@@ -370,7 +370,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             else
             {
                 var toRemove = countStored;
-                storedZombies[(zombieClass, corpse)] = 0;
+                storedZombies[(zombieId, corpse)] = 0;
 
                 currentDeadBodies -= toRemove;
 

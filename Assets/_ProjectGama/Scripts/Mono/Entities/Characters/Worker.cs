@@ -355,7 +355,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public class CarryingInfo
         {
             public GameResource? resource;
-            public ZombieClass? zombieClass;
+            public PrefabIds? zombieId;
 
             public int ammount;
             public GameObject go;
@@ -407,17 +407,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 }
             }
 
-            foreach (var grouping in carrying.OfType<Zombie>().GroupBy(z => z.zombieClass))
+            foreach (var grouping in carrying.OfType<Zombie>().GroupBy(z => z.prefabId))
             {
                 var count = grouping.Count();
-                var currentInfo = carryingInfo.FirstOrDefault(c => c.zombieClass == grouping.Key);
+                var currentInfo = carryingInfo.FirstOrDefault(c => c.zombieId == grouping.Key);
 
                 if (currentInfo == null)
                 {
                     var newInfo = new CarryingInfo()
                     {
                         ammount = count,
-                        zombieClass = grouping.Key,
+                        zombieId = grouping.Key,
                         go = Instantiate(carryingInfoTemplate, carryingInfoTemplate.transform.localPosition,
                             carryingInfoTemplate.transform.localRotation),
                         toKeep = true
@@ -426,12 +426,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     newInfo.go.SetActive(true);
 
                     newInfo.go.GetComponentInChildren<TextMeshPro>().text = count + "x";
-                    newInfo.go.GetComponentInChildren<SpriteRenderer>().sprite = grouping.Key.GetZombieClassIcon();
+                    newInfo.go.GetComponentInChildren<SpriteRenderer>().sprite =
+                        Gamesystem.Instance.visualSettings.GetPrefabIcon(grouping.Key);
                     newInfo.go.GetComponentInChildren<KeepPosition>().target = this.transform;
 
                     carryingInfo.Add(newInfo);
                 }
-                else if (currentInfo.zombieClass == grouping.Key)
+                else if (currentInfo.zombieId == grouping.Key)
                 {
                     if (currentInfo.ammount != count)
                     {

@@ -963,7 +963,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 {
                     new BuildMenuItem
                     {
-                        id = PrefabIds.MageHero,
+                        id = PrefabIds.Scientist,
                         label = "Hero",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
                         action = BuildAction.Buy,
@@ -1420,6 +1420,15 @@ namespace Assets._ProjectGama.Scripts.Scriptable
             
             ItemsLookup = Items.SelectMany(s => s.items).ToLookup(s => s.id);
 
+            foreach (BuildMenuItem item in Items.SelectMany(s =>s.items))
+            {
+                var costs = Gamesystem.Instance.priceSettings.GetCosts(item.id);
+                if (costs != null)
+                {
+                    item.priceItems = costs.buyCosts.ToArray();
+                    item.sellItems = costs.sellReceive.ToArray();
+                }
+            }
         }
 
     }

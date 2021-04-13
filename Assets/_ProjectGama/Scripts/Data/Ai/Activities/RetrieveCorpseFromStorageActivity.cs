@@ -35,7 +35,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
         /// specify which resources are to be retrieved.
         /// If null, retrieves any resource
         /// </summary>
-        public Dictionary<ZombieClass, int> preferredToRetrieve;
+        public Dictionary<PrefabIds, int> preferredToRetrieve;
 
         // pick up resources from some storage and move them elsewhere - to main storage usually
         public RetrieveCorpseFromStorageActivity(Character character, IStoreZombies sourceStorageBox, int delayBetweenRetrieves=250)
@@ -182,7 +182,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 }
                 else
                 {
-                    foreach (var kp in storageFromSource.GetStoredZombies().ToList().OrderByDescending(zs => Gamestatus.Instance.zombieCorpseMetadata[(zs.Key)].extractEssenceAmount))
+                    foreach (var kp in storageFromSource.GetStoredZombies().ToList().OrderByDescending(zs => Gamesystem.Instance.GetZombiePrefab(zs.Key.Item1).essenceAwarded))
                     {
                         if (kp.Value > 0)
                         {
@@ -199,7 +199,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                                 var resourceGo = Object.Instantiate(GameResource.Corpse.GetResourceGameobject(), worker.GetPosition(), Quaternion.identity);
                                 var resource = (CorpseResource)resourceGo.GetEntity();
 
-                                resource.zombieClass = kp.Key.Item1;
+                                resource.zombieId = kp.Key.Item1;
                                 resource.corpseDamage = kp.Key.Item2;
 
                                 worker.Carry(resource);

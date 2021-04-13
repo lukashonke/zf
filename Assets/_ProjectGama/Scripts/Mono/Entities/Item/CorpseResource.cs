@@ -12,8 +12,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Item
     [JsonObject(MemberSerialization.OptIn)]
     public class CorpseResource : Resource
     {
-        public ZombieClass zombieClass;
-        public ZombieSubClass zombieSubClass;
+        public PrefabIds zombieId;
         public ZombieCorpseDamage corpseDamage;
 
         public override GameResource GetResourceType()

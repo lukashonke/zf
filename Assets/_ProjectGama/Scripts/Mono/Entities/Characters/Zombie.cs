@@ -21,6 +21,7 @@ using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using Pathfinding;
+using SawceGames.DesignVariables;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -52,6 +53,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
         public float maxWanderDistance = 5f;
+
+        [FoldoutGroup("Main")] [Tooltip("TODO")][DesignVariable]
+        public int experienceAwarded = 0;
 
         [JsonProperty]
         [FoldoutGroup("AI")]
@@ -102,9 +106,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("If true, this dead zombie was moved to zombie storage by workers.")][ReadOnly]
         public bool isInZombieStorage = false;
-        [JsonProperty][FoldoutGroup("Combat")][Tooltip("How much money is received if player sells this zombie dead body.")]
-        public int sellValue = 1000;
-
+        [JsonProperty][FoldoutGroup("Combat")][Tooltip("How much money is received if player kills this monster.")][DesignVariable]
+        public int goldAwarded = 0;
+        [JsonProperty][FoldoutGroup("Combat")][Tooltip("How much monster essence is received if player extracts this dead body.")][DesignVariable]
+        public int essenceAwarded = 0;
+        
+        [JsonProperty][FoldoutGroup("Combat")][Tooltip("TODO")][DesignVariable]
+        public float extractEssenceDuration = 0;
+        
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("When zombie is idle and roams around randomly, this is the position his random movement 'sort of' aim to. In time, he will there.")][ReadOnly]
         public Vector3? randomPathAim;
 
@@ -163,11 +172,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [FoldoutGroup("Main")] [Tooltip("TODO")]
         public bool sellOnDieAutomatically = false;
-        [FoldoutGroup("Main")] [Tooltip("TODO")]
-        public bool sellOnCorpseDisappear = false;
 
         [FoldoutGroup("Main")] [Tooltip("TODO")]
         public int activityPointsWhenKilled;
+
+        [FoldoutGroup("Combat")] [Tooltip("TODO")][ReadOnly]
+        public HashSet<Entity> wasAttackedBy = new HashSet<Entity>();
 
         public Zombie()
         {
@@ -356,7 +366,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (sellOnDieAutomatically)
             {
-                Gamestatus.Instance.SellZombie(zombieClass, ZombieCorpseDamage.Undamaged, 1, false);
+                Gamestatus.Instance.AddResource(goldAwarded, GameResource.Money, true, true);
+                //Gamestatus.Instance.SellZombie(zombieClass, ZombieCorpseDamage.Undamaged, 1, false);
+            }
+
+            if (experienceAwarded > 0 && wasAttackedBy != null)
+            {
+                foreach (Entity entity in wasAttackedBy)
+                {
+                    if (entity is Character ch)
+                    {
+                        ch.AddXp(experienceAwarded);
+                    }
+                }
             }
         }
 
@@ -796,7 +818,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             sb.AppendLine($"HP: {hp} / {maxHp}");
             if (armor > 0) sb.AppendLine($"Armor: {armor} / {maxArmor}");
-            sb.AppendLine($"Kill reward: ${sellValue}");
+            sb.AppendLine($"Kill reward: {goldAwarded}gold");
 
             if (isRooted) sb.AppendLine($"Rooted");
             if (isStunned) sb.AppendLine($"Stunned");
@@ -807,11 +829,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override void OnDeadBodyDisappear()
         {
             base.OnDeadBodyDisappear();
-
-            if (sellOnCorpseDisappear)
-            {
-                Gamestatus.Instance.SellZombie(zombieClass, ZombieCorpseDamage.Undamaged, 1, false);
-            }
         }
 
         /// <summary>
@@ -864,6 +881,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation, AttackType attackType)
         {
             var result = base.ReceiveDamage(damage, dealer, isCritical, damageLocation, attackType);
+
+            if (wasAttackedBy == null) wasAttackedBy = new HashSet<Entity>();
+            if (dealer != null && !wasAttackedBy.Contains(dealer.GetRepresentingEntity()))
+            {
+                wasAttackedBy.Add(dealer.GetRepresentingEntity());
+            }
 
             if (attackTarget == null)
             {

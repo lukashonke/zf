@@ -97,7 +97,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             menuShown = true;
 
-            var infoTabGo = Gamesystem.Instance.MapEditor.entityClickInfo;
+            var infoTabGo = Gamesystem.Instance.MapEditor.entityClickInfoCache;
                         
             menuPosition = entity.GetPosition();
 
@@ -116,8 +116,6 @@ namespace Assets._ProjectGama.Scripts.Mono
             this.tooltipNeedsRebuild = true;
 
             entity.OnEntityContextMenuOpen(true);
-
-            var rect = infoTabGo.GetComponent<RectTransform>();
         }
 
         public void CloseOpenObjectContextMenu()

@@ -46,6 +46,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public GameObject zombieStoragePanel;
         public GameObject zombieStoragePanelContent;
 
+        public EntityClickInfoCache entityClickInfoCache;
+
         public GameObject entityClickInfo;
         public GameObject entityClickActionTemplate;
         public GameObject entityClickUpgradeTemplate;
@@ -60,6 +62,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public GameObject orderItem;
         public GameObject orderTooltip;
         public GameObject orderBuyTooltip;
+
+        public GameObject topViewObject;
 
         public GameObject topResourcesPanel;
 
@@ -106,10 +110,43 @@ namespace Assets._ProjectGama.Scripts.Mono
         public GameObject spawnWaypoint;
 
         public RoomBuildWizard roomBuildWizard = null;
+        
+        public class EntityClickInfoCache
+        {
+            public GameObject entityClickInfo;
+            
+            public GameObject itemTitle;
+            public GameObject itemBriefDescription;
+            public GameObject upgradesContainer;
+            public GameObject buildingInfo;
+            public GameObject itemActionsPanel;
+
+            public GameObject dropdown1;
+            public GameObject dropdown2;
+            
+            public GameObject dropdownLabel1;
+            public GameObject dropdownLabel2;
+        }
 
         void Awake()
         {
             //Gamesystem.Instance.buildingSettings.InitDefault();
+            entityClickInfoCache = new EntityClickInfoCache()
+            {
+                entityClickInfo = this.entityClickInfo,
+                
+                itemTitle = this.entityClickInfo.GetChildByNameRecursively("ItemTitle"),
+                itemBriefDescription = this.entityClickInfo.GetChildByNameRecursively("ItemBriefDescription"),
+                upgradesContainer = this.entityClickInfo.GetChildByNameRecursively("UpgradesContainer"),
+                buildingInfo = this.entityClickInfo.GetChildByNameRecursively("BuildingInfo"),
+                itemActionsPanel = this.entityClickInfo.GetChildByNameRecursively("ItemActionsPanel"),
+                
+                dropdown1 = this.entityClickInfo.GetChildByNameRecursively("ItemDropdown1"),
+                dropdown2 = this.entityClickInfo.GetChildByNameRecursively("ItemDropdown2"),
+                
+                dropdownLabel1 = this.entityClickInfo.GetChildByNameRecursively("ItemDropdown1Label"),
+                dropdownLabel2 = this.entityClickInfo.GetChildByNameRecursively("ItemDropdown2Label"),
+            };
         }
 
         private void Start()

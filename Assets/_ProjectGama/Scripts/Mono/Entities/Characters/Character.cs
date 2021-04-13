@@ -99,8 +99,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [HideInInspector] [FoldoutGroup("References")] public StatusbarData meleeAttackBar;
 
-        [JsonProperty][FoldoutGroup("Main")][Tooltip("-Currently not used-")] 
+        [JsonProperty][FoldoutGroup("Main")][Tooltip("Level of character")] 
         public int level = 1;
+
+        [JsonProperty][FoldoutGroup("Main")][Tooltip("Current experience used for leveling")]
+        public int experience = 0;
+
+        [JsonProperty][FoldoutGroup("Main")][Tooltip("Current experience used for leveling")]
+        public bool canLevelUp = false;
 
         [JsonProperty] [FoldoutGroup("Main")][ReadOnly]
         public Vector3Int positionInt;
@@ -2263,6 +2269,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     ToggleColliderWithWalls(false);
                 }
             }
+        }
+        
+        public virtual void AddXp(int xp)
+        {
+        }
+
+        public virtual void LevelUp()
+        {
         }
 
         protected virtual void ModifierCheck()

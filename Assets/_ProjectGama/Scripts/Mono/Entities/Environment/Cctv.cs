@@ -13,6 +13,7 @@ using Assets._ProjectGama.Scripts.Util;
 using FoW;
 using Newtonsoft.Json;
 using Pathfinding;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -23,14 +24,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
     {
         public int visibilityRangeTiles = 10;
 
-        public HashSet<Vector3Int> circleTiles = new HashSet<Vector3Int>();
         private List<Vector3Int> circleTilesBuffer = new List<Vector3Int>();
         private List<Vector3Int> buildableTiles = new List<Vector3Int>();
 
-        public List<GridNode> circleNodes = new List<GridNode>();
+        [ReadOnly]public HashSet<Vector3Int> circleTiles = new HashSet<Vector3Int>();
+        [ReadOnly]public List<GridNode> circleNodes = new List<GridNode>();
+        [ReadOnly]public HashSet<Entity> spotted = new HashSet<Entity>();
+        
         private List<GridNode> circleNodesBuffer = new List<GridNode>();
 
-        public HashSet<Entity> spotted = new HashSet<Entity>();
 
         public bool buildAreaIsBaseCenter = false;
 

@@ -80,7 +80,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             return false;
         }
 
-        private (ZombieClass zombieClass, ZombieCorpseDamage damage) corpseBeingExtracted;
+        private (PrefabIds zombieClass, ZombieCorpseDamage damage) corpseBeingExtracted;
 
         public override int Update(Character character)
         {
@@ -110,9 +110,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                         extractor.RemoveZombieCorpseFromStorage(corpseBeingExtracted.zombieClass,
                             corpseBeingExtracted.damage, 1);
 
-                        var metadata = Gamestatus.Instance.zombieCorpseMetadata[(corpseBeingExtracted.zombieClass, corpseBeingExtracted.damage)];
-
-                        craftAmount = metadata.extractEssenceAmount;
+                        craftAmount = Gamesystem.Instance.GetZombiePrefab(corpseBeingExtracted.zombieClass).essenceAwarded;
                     }
 
                     foreach (CraftCost cost in craftedResourceSettings.costToCraft)
@@ -160,9 +158,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
                     if (extractor.GetAnyZombieCorpse(out var removedZombie, false))
                     {
-                        var metadata = Gamestatus.Instance.zombieCorpseMetadata[(removedZombie.zombieClass, removedZombie.damage)];
+                        var zombie = Gamesystem.Instance.GetZombiePrefab(corpseBeingExtracted.zombieClass);
 
-                        worker.workBar.maxValue = (int)(metadata.extractEssenceDuration * 1000);
+                        worker.workBar.maxValue = (int)(zombie.extractEssenceDuration * 1000);
 
                         corpseBeingExtracted = removedZombie;
                     }

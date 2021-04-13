@@ -60,6 +60,10 @@ namespace Assets._ProjectGama.Scripts.Mono
         public References references;
         [Required]
         public DamageSettings damageSettings;
+        [Required]
+        public ProgressSettings progressSettings;
+        [Required]
+        public PriceSettings priceSettings;
 
         // other
         [FoldoutGroup("References")]public GamespaceCanvas GamespaceCanvas;
@@ -77,6 +81,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("References")] public NotificationSystem NotificationSystem;
         [FoldoutGroup("References")] public TileNotifier TileNotifier;
         [FoldoutGroup("References")] public UltimateTextDamageManager TextManager;
+        [FoldoutGroup("References")] public SkillSystem SkillSystem;
         //[FoldoutGroup("References")]public MMFeedback MMFeedback;
 
         [FoldoutGroup("References")]public Grid Grid;
@@ -130,7 +135,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             LightingManager = GameObject.Find("Lighting Manager 2D").GetComponent<LightingManager2D>();
             TileNotifier = GameObject.Find("TileNotifier").GetComponent<TileNotifier>();
             TextManager = GameObject.Find("TextDamageManager").GetComponent<UltimateTextDamageManager>();
-
+            SkillSystem = new SkillSystem();
+            
             trapTriggersParent = GameObject.Find("TrapTriggers");
 
             Grid = GameObject.Find("Grid").GetComponent<Grid>();
@@ -298,6 +304,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 StartCoroutine(RunHighPriorityChecks());
                 
                 damageSettings.Initialize();
+                
+                SkillSystem.Initialize();
             }
         }
 
@@ -351,6 +359,17 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
 
             return false;
+        }
+
+        public Zombie GetZombiePrefab(PrefabIds prefabId)
+        {
+            var prefab = GetPrefabById((int) prefabId);
+            if (prefab.GetZombie() is Zombie zombie)
+            {
+                return zombie;
+            }
+
+            return null;
         }
 
         private static long lastEntityId = 0;

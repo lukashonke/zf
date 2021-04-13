@@ -94,11 +94,15 @@ namespace Assets._ProjectGama.Scripts.Mono
                 
                 tooltip.transform.localPosition = Vector3.zero;
                 buyTooltip.transform.localPosition = Vector3.zero;
+
+                tooltip.transform.parent = Gamesystem.Instance.MapEditor.topViewObject.transform;
+                tooltip.transform.position = order.transform.position;
                 
                 tooltip.SetActive(false);
                 buyTooltip.SetActive(false);
                 
                 var tooltipTitle = tooltip.transform.Find("Text").gameObject.GetComponent<TextMeshProUGUI>();
+                var tooltipDescription = tooltip.transform.Find("Description").gameObject.GetComponent<TextMeshProUGUI>();
                 
                 //var tooltipDescription = tooltip.transform.Find("Description").gameObject.GetComponent<TextMeshProUGUI>();
 
@@ -109,8 +113,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                     icon = icon,
                     tooltip = tooltip,
                     tooltipTitle = tooltipTitle,
-                    buyTooltip = buyTooltip
-//                    tooltipDescription = tooltipDescription
+                    buyTooltip = buyTooltip,
+                    tooltipDescription = tooltipDescription
                 };
                 
                 order.gameObject.SetActive(false);
@@ -524,6 +528,36 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             actionsPerObjectType.Add(t, actions);
         }
+        
+        public List<long> lastSelectionChangeCharacters = new List<long>();
+
+        private bool DidSelectionChange(List<Entity> selected)
+        {
+            bool anyChange = false;
+
+            if (lastSelectionChangeCharacters.Count != selected.Count)
+            {
+                anyChange = true;
+            }
+            else
+            {
+                for (int i = 0; i < selected.Count; i++)
+                {
+                    if (selected[i].GetEntityId() != lastSelectionChangeCharacters[i])
+                    {
+                        anyChange = true;
+                        break;
+                    }
+                }
+            }
+
+            if (!anyChange) return false;
+            
+            lastSelectionChangeCharacters.Clear();
+            lastSelectionChangeCharacters.AddRange(selected.Select(s => s.GetEntityId()));
+
+            return true;
+        }
 
         private void OnSelectionChange(List<Entity> selected, bool openContextMenu=true)
         {
@@ -532,142 +566,209 @@ namespace Assets._ProjectGama.Scripts.Mono
                 var singleSelectedEntity = GetSingleSelectedEntity();
                 var singleSelectedEntityRepresentant = singleSelectedEntity.parentCompositeStructure != null
                     ? singleSelectedEntity.parentCompositeStructure
-                    : singleSelectedEntity; 
-                
-                if (openContextMenu)
+                    : singleSelectedEntity;
+
+                var selection = new List<Entity>() {singleSelectedEntityRepresentant};
+
+                if (DidSelectionChange(selection))
                 {
-                    Gamesystem.Instance.ContextMenuManager.OpenContextMenu(singleSelectedEntityRepresentant, false);
-                }
+                    if (openContextMenu)
+                    {
+                        Gamesystem.Instance.ContextMenuManager.OpenContextMenu(singleSelectedEntityRepresentant, false);
+                    }
                 
-                OnSelectionChanged(true);
-                OnSelectionChangeCharacters(new List<Entity>() {singleSelectedEntityRepresentant});
+                    OnSelectionChanged(true);
+                    OnSelectionChangeCharacters(selection);
+                }
             }
             else
             {
-                if (openContextMenu && selected.Count == 1)
+                if (DidSelectionChange(selected))
                 {
-                    Gamesystem.Instance.ContextMenuManager.OpenContextMenu(selected[0], false);    
-                }
+                    if (openContextMenu && selected.Count == 1)
+                    {
+                        Gamesystem.Instance.ContextMenuManager.OpenContextMenu(selected[0], false);    
+                    }
                 
-                OnSelectionChanged(selected.Count > 0);
-                OnSelectionChangeCharacters(selected);
+                    OnSelectionChanged(selected.Count > 0);
+                    OnSelectionChangeCharacters(selected);
+                }
             }
 
             Gamesystem.Instance.MapEditor.RefreshSpawnWaypointVisibility();
+        }
+
+        public void ScheduleRefresh(PlayerOrder action, float duration)
+        {
+            StartCoroutine(RefreshCoroutine(action, duration));
+        }
+
+        private IEnumerator RefreshCoroutine(PlayerOrder action, float duration)
+        {
+            yield return new WaitForSeconds(duration);
+
+            List<Entity> selected = null;
+            
+            if (GetSingleSelectedEntity() != null)
+            {
+                var singleSelectedEntity = GetSingleSelectedEntity();
+                var singleSelectedEntityRepresentant = singleSelectedEntity.parentCompositeStructure != null
+                    ? singleSelectedEntity.parentCompositeStructure
+                    : singleSelectedEntity; 
+                
+                selected = new List<Entity>() {singleSelectedEntityRepresentant};
+            }
+            else
+            {
+                selected = GetSelectedEntities();
+            }
+
+            if (selected != null && selected.Count > 0)
+            {
+                var button = action.actionPlaceholder.button;
+                button.interactable = action.IsClickable(selected);    
+            }
+        }
+
+        private void DrawAction(List<Entity> selected, PlayerOrder action, Type type)
+        {
+            if (!action.IsVisible(selected))
+            {
+                return;
+            }
+            
+            var selectedChar = selected.First(t => t.GetType() == type);
+
+            if (action.getLabelFunc != null)
+            {
+                string val = action.getLabelFunc(selectedChar);
+                if (selected.Where(t => t.GetType() == type).All(s => action.getLabelFunc(s) == val))
+                {
+                    action.shownLabel = val;
+                }
+                else
+                {
+                    action.shownLabel = action.defaultLabel;
+                }
+            }
+            else
+            {
+                action.shownLabel = action.defaultLabel;
+            }
+
+            action.actionPlaceholder.tooltipTitle.text = action.shownLabel;
+            action.actionPlaceholder.tooltipDescription.text = action.defaultDescription;
+            //action.text.text = action.shownLabel;
+
+            if (action.iconFunc != null)
+            {
+                var icon = action.iconFunc(selectedChar);
+
+                if (selected.Where(t => t.GetType() == type)
+                    .All(s => action.iconFunc(s) == icon))
+                {
+                    action.shownIcon = icon;
+                }
+                else
+                {
+                    action.shownIcon = action.icon;
+                }
+
+                var sprite = action.shownIcon;
+                action.actionPlaceholder.icon.overrideSprite = sprite;
+            }
+            else if (action.icon != null)
+            {
+                action.actionPlaceholder.icon.overrideSprite = action.icon;
+            }
+
+            if (action.getValue != null)
+            {
+                int val = action.getValue(selectedChar);
+                if (selected.Where(t => t.GetType() == type).All(s => action.getValue(s) == val))
+                {
+                    action.value = val;
+                }
+                else
+                {
+                    action.value = 0;
+                }
+            }
+            else
+            {
+                action.value = 0;
+            }
+            
+            var button = action.actionPlaceholder.button;
+
+            button.interactable = action.IsClickable(selected);
+            
+            button.onClick.RemoveAllListeners();
+            button.onClick.AddListener(() =>
+            {
+                MasterAudio.PlaySoundAndForget(Gamesystem.References.genericOrderSoundEffect);
+
+                action.OnSelect(selected, action.value);
+                
+                foreach (Entity entity in selected)
+                {
+                    entity.FillContextMenuInfoPanel(Gamesystem.Instance.MapEditor.entityClickInfoCache);
+                }
+                
+                redrawSelected = true;
+            });
+            
+            var trigger = action.actionPlaceholder.buttonGameobject.GetComponent<EventTrigger>();
+            trigger.triggers.Clear();
+            
+            EventTrigger.Entry entry = new EventTrigger.Entry();
+            entry.eventID = EventTriggerType.PointerEnter;
+            entry.callback.AddListener((eventData) =>
+            {
+                 action.OnPointerEnter();
+            } );
+            trigger.triggers.Add(entry);
+
+            entry = new EventTrigger.Entry();
+            entry.eventID = EventTriggerType.PointerExit;
+            entry.callback.AddListener((eventData) =>
+            {
+                action.OnPointerExit();
+            } );
+            trigger.triggers.Add(entry);
+
         }
 
         private void OnSelectionChangeCharacters(List<Entity> selected)
         {
             var actions = new List<PlayerOrder>();
 
+            if (selected.Count == 1 && selected[0] is Player player)
+            {
+                var skillActions = player.skillActions;
+
+                if (skillActions != null)
+                {
+                    foreach (PlayerOrder action in skillActions)
+                    {
+                        var actionPlaceholder = actionPlaceholders[action.preferedSlotIndex];
+                        action.actionPlaceholder = actionPlaceholder;
+                    
+                        DrawAction(selected, action, player.GetType());
+                        actions.Add(action);
+                    }
+                }
+            }
+
             foreach (var type in selected.GroupBy(b => b.GetType()))
             {
                 var availableActions = actionsPerObjectType.Where(t => type.Key == t.Key || type.Key.IsSubclassOf(t.Key));
+                
                 foreach (KeyValuePair<Type, List<PlayerOrder>> a in availableActions)
                 {
                     foreach (PlayerOrder action in a.Value)
                     {
-                        if (!action.IsVisible(selected))
-                        {
-                            continue;
-                        }
-                        
-                        var selectedChar = selected.First(t => t.GetType() == type.Key);
-
-                        if (action.getLabelFunc != null)
-                        {
-                            string val = action.getLabelFunc(selectedChar);
-                            if (selected.Where(t => t.GetType() == type.Key).All(s => action.getLabelFunc(s) == val))
-                            {
-                                action.shownLabel = val;
-                            }
-                            else
-                            {
-                                action.shownLabel = action.defaultLabel;
-                            }
-                        }
-                        else
-                        {
-                            action.shownLabel = action.defaultLabel;
-                        }
-
-                        action.actionPlaceholder.tooltipTitle.text = action.shownLabel;
-                        //action.text.text = action.shownLabel;
-
-                        if (action.iconFunc != null)
-                        {
-                            var icon = action.iconFunc(selectedChar);
-
-                            if (selected.Where(t => t.GetType() == type.Key)
-                                .All(s => action.iconFunc(s) == icon))
-                            {
-                                action.shownIcon = icon;
-                            }
-                            else
-                            {
-                                action.shownIcon = action.icon;
-                            }
-
-                            var sprite = action.shownIcon;
-                            action.actionPlaceholder.icon.overrideSprite = sprite;
-                        }
-                        else if (action.icon != null)
-                        {
-                            action.actionPlaceholder.icon.overrideSprite = action.icon;
-                        }
-
-                        if (action.getValue != null)
-                        {
-                            int val = action.getValue(selectedChar);
-                            if (selected.Where(t => t.GetType() == type.Key).All(s => action.getValue(s) == val))
-                            {
-                                action.value = val;
-                            }
-                            else
-                            {
-                                action.value = 0;
-                            }
-                        }
-                        else
-                        {
-                            action.value = 0;
-                        }
-                        
-                        var button = action.actionPlaceholder.button;
-                        button.onClick.RemoveAllListeners();
-                        button.onClick.AddListener(() =>
-                        {
-                            MasterAudio.PlaySoundAndForget(Gamesystem.References.genericOrderSoundEffect);
-
-                            action.OnSelect(selected, action.value);
-                            
-                            foreach (Entity entity in selected)
-                            {
-                                entity.FillContextMenuInfoPanel(Gamesystem.Instance.MapEditor.entityClickInfo);
-                            }
-                            
-                            redrawSelected = true;
-                        });
-                        
-                        var trigger = action.actionPlaceholder.buttonGameobject.GetComponent<EventTrigger>();
-                        trigger.triggers.Clear();
-                        
-                        EventTrigger.Entry entry = new EventTrigger.Entry();
-                        entry.eventID = EventTriggerType.PointerEnter;
-                        entry.callback.AddListener((eventData) =>
-                        {
-                             action.OnPointerEnter();
-                        } );
-                        trigger.triggers.Add(entry);
-
-                        entry = new EventTrigger.Entry();
-                        entry.eventID = EventTriggerType.PointerExit;
-                        entry.callback.AddListener((eventData) =>
-                        {
-                            action.OnPointerExit();
-                        } );
-                        trigger.triggers.Add(entry);
-
+                        DrawAction(selected, action, type.Key);
                         actions.Add(action);
                     }
                 }

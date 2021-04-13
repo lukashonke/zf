@@ -225,6 +225,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 aimBar = statusbar.LoadBar(StatusbarTypes.Aimbar, false);
                 reloadBar = statusbar.LoadBar(StatusbarTypes.Reloadbar, false);
             }
+            
+            //AddSkill(Gamesystem.Instance.SkillSystem.CreateEntitySkill(SkillTypeId.TestSkill, 8));
+            //BuildSkills();
         }
 
         private void Initialize()
@@ -656,6 +659,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             sb.AppendLine($"HP: {hp} / {maxHp}");
             if(armor > 0) sb.AppendLine($"Armor: {armor} / {maxArmor}");
+            
+            sb.AppendLine($"Level: {level}");
+            sb.AppendLine($"XP: {experience} / {Gamesystem.Instance.progressSettings.levelUpExperienceRequired[level+1]}");
 
             if (isUnhappy)
             {

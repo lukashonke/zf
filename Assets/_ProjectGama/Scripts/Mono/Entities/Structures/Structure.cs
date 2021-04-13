@@ -38,7 +38,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     public abstract class Structure : Entity, ICanQueueBuild
     {
         //TODO Tile dat pryc u Structures a pouzivat jen GridInformation na ulozeni infa o tom kde je Structure
-        [FoldoutGroup("Structure")] public Tile tile;
+        [ReadOnly][FoldoutGroup("Structure")] public Tile tile;
 
         [FoldoutGroup("Structure")] 
         public SpriteRenderer damageOverlay;
@@ -50,9 +50,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         [FoldoutGroup("Structure")] 
         public GameObject leftOverWhenKilled;
 
-        [FoldoutGroup("Structure")] 
+        [ReadOnly][FoldoutGroup("Structure")] 
         public Vector3Int startPosition;
-        [FoldoutGroup("Structure")] 
+        [ReadOnly][FoldoutGroup("Structure")] 
         public Vector3Int[] tilesPositions;
         
         protected int width = 1;
@@ -93,14 +93,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         [FoldoutGroup("Structure")]
         public int buildUnitsInProgressCount = 1;
 
-        [FoldoutGroup("Structure")]
+        [ReadOnly][FoldoutGroup("Structure")]
         public Vector3? spawnUnitWaypoint;
         
-        [JsonProperty][FoldoutGroup("Upgrades")][Tooltip("List of upgrades owned by this entity.")] 
+        [JsonProperty][FoldoutGroup("Upgrades")][Tooltip("List of upgrades owned by this entity.")][ReadOnly] 
         public Dictionary<Type, Upgrade> upgrades = new Dictionary<Type, Upgrade>();
 
         [FoldoutGroup("Structure")]
         public float buildDurationMul = 1.0f;
+        
+        [ReadOnly]public List<ScheduledBuild> scheduledBuilds = null;
+        [ReadOnly]public List<ScheduledBuild> inProgressBuilds = null;
 
         public override void Awake()
         {
@@ -810,9 +813,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             return base.GetContextMenuActions().Union(new List<ContextAction>());
         }
-
-        public List<ScheduledBuild> scheduledBuilds = null;
-        public List<ScheduledBuild> inProgressBuilds = null;
 
         public void AddScheduledBuild(ScheduledBuild build)
         {

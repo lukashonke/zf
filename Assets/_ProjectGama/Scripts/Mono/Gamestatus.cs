@@ -41,26 +41,17 @@ namespace Assets._ProjectGama.Scripts.Mono
         public int initialPopulationLimitBoost = 20;
 
         public Dictionary<GameResource, ResourceMetadata> resourceMetadata = new Dictionary<GameResource, ResourceMetadata>();
-        public Dictionary<(ZombieClass, ZombieCorpseDamage), ZombieCorpseMetadata> zombieCorpseMetadata = new Dictionary<(ZombieClass, ZombieCorpseDamage), ZombieCorpseMetadata>();
         
         public Dictionary<GameResource, int> resources = new Dictionary<GameResource, int>();
         public Dictionary<GameResource, int> resourceLimits = new Dictionary<GameResource, int>();
         public Dictionary<GameResource, GameObject> resourceObjects = new Dictionary<GameResource, GameObject>();
-        public Dictionary<ZombieClass, GameObject> zombieStorageObjects = new Dictionary<ZombieClass, GameObject>();
 
-        public Dictionary<(ZombieClass, ZombieCorpseDamage), int> storedZombies = new Dictionary<(ZombieClass, ZombieCorpseDamage), int>();
-
-        private Dictionary<(ZombieClass, ZombieCorpseDamage), TextMeshProUGUI> zombieCorpseDamageTexts = new Dictionary<(ZombieClass, ZombieCorpseDamage), TextMeshProUGUI>(); 
-        private Dictionary<ZombieClass, TextMeshProUGUI> zombieCorpseTexts = new Dictionary<ZombieClass, TextMeshProUGUI>();
-        private Dictionary<(ZombieClass, ZombieCorpseDamage), GameObject> policySelectors = new Dictionary<(ZombieClass, ZombieCorpseDamage), GameObject>(); 
+        public Dictionary<(PrefabIds, ZombieCorpseDamage), int> storedZombies = new Dictionary<(PrefabIds, ZombieCorpseDamage), int>();
 
         public List<Incomes> incomes = new List<Incomes>();
 
         private GameObject openedZombieStorageItem;
 
-        private float autosellStartTime;
-        private float autosellStartTimeSinceChange = 10f;
-        
         void OnEnable()
         {
             Instance = this;
@@ -104,65 +95,6 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             resourceMetadata[GameResource.AdvancedBullet].tradeSettings.priceFor1WhenBoughtForMoney = 4;
             resourceMetadata[GameResource.AdvancedBullet].tradeSettings.slotTaken = 1;
-
-            foreach (ZombieClass zombieType in Enum.GetValues(typeof(ZombieClass)))
-            {
-                foreach (ZombieCorpseDamage zombieCorpseDamage in Enum.GetValues(typeof(ZombieCorpseDamage)))
-                {
-                    //if we filter it here it wont be in that mission
-
-                    storedZombies.Add((zombieType, zombieCorpseDamage), 0);
-
-                    zombieCorpseMetadata.Add((zombieType, zombieCorpseDamage), new ZombieCorpseMetadata()
-                    {
-                        autosell = false,
-                        policy = AutosellPolicy.SellAll,
-                        corpseSellPrice = 0
-                    });
-                }
-            }
-            
-            zombieCorpseMetadata[(ZombieClass.ZombieCrippled, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 10;
-            zombieCorpseMetadata[(ZombieClass.ZombieCrippled, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 10;
-            zombieCorpseMetadata[(ZombieClass.ZombieCrippled, ZombieCorpseDamage.MajorDamage)].corpseSellPrice = 10;
-            zombieCorpseMetadata[(ZombieClass.ZombieCrippled, ZombieCorpseDamage.Undamaged)].extractEssenceAmount = 1;
-            zombieCorpseMetadata[(ZombieClass.ZombieCrippled, ZombieCorpseDamage.MinorDamage)].extractEssenceAmount = 1;
-            zombieCorpseMetadata[(ZombieClass.ZombieCrippled, ZombieCorpseDamage.MajorDamage)].extractEssenceAmount = 1;
-            
-            zombieCorpseMetadata[(ZombieClass.ZombieWeak, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 10;
-            zombieCorpseMetadata[(ZombieClass.ZombieWeak, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 10;
-            zombieCorpseMetadata[(ZombieClass.ZombieWeak, ZombieCorpseDamage.MajorDamage)].corpseSellPrice = 10;
-            zombieCorpseMetadata[(ZombieClass.ZombieWeak, ZombieCorpseDamage.Undamaged)].extractEssenceAmount = 1;
-            zombieCorpseMetadata[(ZombieClass.ZombieWeak, ZombieCorpseDamage.MinorDamage)].extractEssenceAmount = 1;
-            zombieCorpseMetadata[(ZombieClass.ZombieWeak, ZombieCorpseDamage.MajorDamage)].extractEssenceAmount = 1;
-            
-            zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 10;
-            zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 10;
-            zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.MajorDamage)].corpseSellPrice = 10;
-            zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.Undamaged)].extractEssenceAmount = 1;
-            zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.MinorDamage)].extractEssenceAmount = 1;
-            zombieCorpseMetadata[(ZombieClass.Zombie, ZombieCorpseDamage.MajorDamage)].extractEssenceAmount = 1;
-
-            zombieCorpseMetadata[(ZombieClass.ZombieEnhanced, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 10;
-            zombieCorpseMetadata[(ZombieClass.ZombieEnhanced, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 10;
-            zombieCorpseMetadata[(ZombieClass.ZombieEnhanced, ZombieCorpseDamage.MajorDamage)].corpseSellPrice = 10;
-            zombieCorpseMetadata[(ZombieClass.ZombieEnhanced, ZombieCorpseDamage.Undamaged)].extractEssenceAmount = 1;
-            zombieCorpseMetadata[(ZombieClass.ZombieEnhanced, ZombieCorpseDamage.MinorDamage)].extractEssenceAmount = 1;
-            zombieCorpseMetadata[(ZombieClass.ZombieEnhanced, ZombieCorpseDamage.MajorDamage)].extractEssenceAmount = 1;
-
-            zombieCorpseMetadata[(ZombieClass.Werewolf, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 1000;
-            zombieCorpseMetadata[(ZombieClass.Werewolf, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 1000;
-            zombieCorpseMetadata[(ZombieClass.Werewolf, ZombieCorpseDamage.MajorDamage)].corpseSellPrice = 1000;
-            zombieCorpseMetadata[(ZombieClass.Werewolf, ZombieCorpseDamage.Undamaged)].extractEssenceAmount = 1000;
-            zombieCorpseMetadata[(ZombieClass.Werewolf, ZombieCorpseDamage.MinorDamage)].extractEssenceAmount = 900;
-            zombieCorpseMetadata[(ZombieClass.Werewolf, ZombieCorpseDamage.MajorDamage)].extractEssenceAmount = 500;
-
-            zombieCorpseMetadata[(ZombieClass.Skeleton, ZombieCorpseDamage.Undamaged)].corpseSellPrice = 500;
-            zombieCorpseMetadata[(ZombieClass.Skeleton, ZombieCorpseDamage.MinorDamage)].corpseSellPrice = 500;
-            zombieCorpseMetadata[(ZombieClass.Skeleton, ZombieCorpseDamage.MajorDamage)].corpseSellPrice = 500;
-            zombieCorpseMetadata[(ZombieClass.Skeleton, ZombieCorpseDamage.Undamaged)].extractEssenceAmount = 500;
-            zombieCorpseMetadata[(ZombieClass.Skeleton, ZombieCorpseDamage.MinorDamage)].extractEssenceAmount = 450;
-            zombieCorpseMetadata[(ZombieClass.Skeleton, ZombieCorpseDamage.MajorDamage)].extractEssenceAmount = 250;
         }
 
         public void Start()
@@ -176,11 +108,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void InitializeReferences()
         {
-            zombieCorpseTexts.Clear();
-            zombieCorpseDamageTexts.Clear();
-            zombieCorpseDamageTexts.Clear();
             resourceObjects.Clear();
-            policySelectors.Clear();
 
             var resourcesGo = Gamesystem.Instance.MapEditor.resourcesPanelContent;
             foreach (KeyValuePair<GameResource, int> kp in resources)
@@ -190,133 +118,6 @@ namespace Assets._ProjectGama.Scripts.Mono
                 if (child != null && child.Length > 0)
                 {
                     resourceObjects.Add(kp.Key, child[0].gameObject);
-                }
-            }
-
-            zombieStorageObjects.Clear();
-
-            var zombieStorageGo = Gamesystem.Instance.MapEditor.zombieStoragePanelContent;
-            foreach (var kp in storedZombies.Select(s => s.Key.Item1).Distinct().ToArray())
-            {
-                var uiObject = zombieStorageGo.GetChildrenWithName($"Zombie_{kp.ToString()}");
-
-                if (uiObject.Length > 0)
-                {
-                    zombieStorageObjects.Add(kp, zombieStorageGo.GetChildrenWithName($"Zombie_{kp.ToString()}")[0].gameObject);
-                }
-            }
-
-            foreach (var kp in zombieStorageObjects)
-            {
-                var go = kp.Value;
-
-                // collapse
-                var rect2 = go.GetComponent<RectTransform>();
-                rect2.sizeDelta = new Vector2(rect2.sizeDelta.x, 80);
-
-                zombieCorpseTexts.Add(kp.Key, go.GetChildrenWithName("Value")[0].gameObject.GetComponent<TextMeshProUGUI>());
-
-                var iconGo = go.GetChildrenWithName("UncollapseIcon")[0].gameObject;
-
-                var ratioText = go.GetChildrenWithName("Ratio")[0].gameObject.GetComponent<TextMeshProUGUI>();
-                ratioText.text = $"sell value: {zombieCorpseMetadata[(kp.Key, ZombieCorpseDamage.Undamaged)].corpseSellPrice.ToString()}${Environment.NewLine}extraction: 0 essence";
-
-                iconGo.GetComponent<UnityEngine.UI.Button>().onClick.AddListener(() =>
-                {
-                    MasterAudio.PlaySoundAndForget(Gamesystem.References.categoryCollapseSoundEffect);
-
-                    OnZombieStorageItemCollapse(go);
-                });
-
-                var hiddenControlsGo = go.GetChildrenWithName("HiddenControls")[0].gameObject;
-
-                hiddenControlsGo.SetActive(false);
-                foreach (ZombieCorpseDamage zombieCorpseDamage in Enum.GetValues(typeof(ZombieCorpseDamage)))
-                {
-                    zombieCorpseDamageTexts.Add((kp.Key, zombieCorpseDamage), go.GetChildByNameRecursively($"{zombieCorpseDamage.ToString()}Count").GetComponent<TextMeshProUGUI>());
-
-                    var corpseDamagePanel = hiddenControlsGo.transform.Find($"{zombieCorpseDamage.ToString()}Group");
-
-                    foreach (Transform transform in corpseDamagePanel.transform)
-                    {
-                        if (transform.gameObject.name == "AutosellToggle")
-                        {
-                            transform.gameObject.GetComponent<Toggle>().isOn = zombieCorpseMetadata[(kp.Key, zombieCorpseDamage)].autosell;
-
-                            transform.gameObject.GetComponent<Toggle>().onValueChanged.AddListener(val =>
-                            {
-                                ToggleAutobuyZombieCorpse(kp.Key, zombieCorpseDamage, val);
-
-                                policySelectors[(kp.Key, zombieCorpseDamage)].SetActive(val);
-                            });
-                        }
-
-                        if (transform.gameObject.name == "Sell1")
-                        {
-                            transform.gameObject.GetComponent<Button>().onClick.AddListener(() =>
-                            {
-                                MasterAudio.PlaySoundAndForget(Gamesystem.References.onSellZombieSoundEffect);
-
-                                SellZombie(kp.Key, zombieCorpseDamage, 1, true);
-                            });
-                        }
-
-                        if (transform.gameObject.name == "Sell10")
-                        {
-                            transform.gameObject.GetComponent<Button>().onClick.AddListener(() =>
-                            {
-                                MasterAudio.PlaySoundAndForget(Gamesystem.References.onSellZombieSoundEffect);
-
-                                SellZombie(kp.Key, zombieCorpseDamage, 10, true);
-                            });
-                        }
-
-                        if (transform.gameObject.name == "PolicySelector")
-                        {
-                            var selector = transform.gameObject.GetComponent<HorizontalSelector>();
-                            selector.itemList.Clear();
-
-                            foreach (AutosellPolicy policy in Enum.GetValues(typeof(AutosellPolicy)))
-                            {
-                                string toCreateLabel = "";
-                                switch (policy)
-                                {
-                                    case AutosellPolicy.SellAll:
-                                        toCreateLabel = "Sell all";
-                                        break;
-                                    case AutosellPolicy.Keep5:
-                                        toCreateLabel = "Keep 5 for extraction";
-                                        break;
-                                    case AutosellPolicy.Keep10:
-                                        toCreateLabel = "Keep 10 for extraction";
-                                        break;
-                                    case AutosellPolicy.Keep100:
-                                        toCreateLabel = "Keep 100 for extraction";
-                                        break;
-                                    default:
-                                        throw new ArgumentOutOfRangeException();
-                                }
-
-                                selector.CreateNewItem(toCreateLabel);
-                            }
-
-                            selector.selectorEvent.AddListener(pick =>
-                            {
-                                MasterAudio.PlaySoundAndForget(Gamesystem.References.uiClickSoundEffect);
-
-                                OnHorizontalSelectorEvent(kp.Key, zombieCorpseDamage, pick);
-                            });
-
-                            selector.index = (int) zombieCorpseMetadata[(kp.Key, zombieCorpseDamage)].policy;
-
-                            policySelectors.Add((kp.Key, zombieCorpseDamage), transform.gameObject);
-
-                            if (!zombieCorpseMetadata[(kp.Key, zombieCorpseDamage)].autosell)
-                            {
-                                transform.gameObject.SetActive(false);
-                            }
-                        }
-                    }
                 }
             }
 
@@ -366,71 +167,6 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        /// <summary>
-        /// updates UI labels about zombie corpses stored in storage
-        /// </summary>
-        private void UpdateZombieStorageCount()
-        {
-            foreach (var kp in zombieCorpseTexts)
-            {
-                int sum = 0;
-
-                foreach (var storedKp in zombieCorpseDamageTexts)
-                {
-                    var countOfThisCorpseType = storedZombies[storedKp.Key];
-                    sum += countOfThisCorpseType;
-
-                    zombieCorpseDamageTexts[storedKp.Key].text = countOfThisCorpseType.ToString();
-                }
-
-                kp.Value.text = sum.ToString();
-            }
-        }
-
-        public void OnHorizontalSelectorEvent(ZombieClass zombieClass, ZombieCorpseDamage corpse, int choice)
-        {
-            zombieCorpseMetadata[(zombieClass, corpse)].policy = (AutosellPolicy) choice;
-        }
-
-        /// <summary>
-        /// takes a zombie corpse and deletes it. Receives money. 
-        /// </summary>
-        public void SellZombie(ZombieClass zombieClass, ZombieCorpseDamage corpse, int count, bool removeFromStorage)
-        {
-            if (removeFromStorage)
-            {
-                var currentCount = storedZombies[(zombieClass, corpse)];
-
-                if (currentCount >= count)
-                {
-                    storedZombies[(zombieClass, corpse)] -= count;
-                }
-
-                //TODO remove from storage
-
-                RemoveFromStorageBoxes(zombieClass, corpse, count);
-            }
-
-            AddResource(GetZombieCorpseSellValue(zombieClass, corpse) * count, GameResource.Money, true, true);
-
-            if (removeFromStorage)
-            {
-                UpdateZombieStorageCount();
-            }
-        }
-
-        public int GetZombieCorpseSellValue(ZombieClass zombieClass, ZombieCorpseDamage corpse)
-        {
-            return zombieCorpseMetadata[(zombieClass, corpse)].corpseSellPrice;
-        }
-
-        public void ToggleAutobuyZombieCorpse(ZombieClass zombieClass, ZombieCorpseDamage corpse, bool val)
-        {
-            zombieCorpseMetadata[(zombieClass, corpse)].autosell = val;
-
-            autosellStartTime = Time.time + autosellStartTimeSinceChange;
-        }
-
         private void RemoveFromStorageBoxes(int ammount, GameResource resource)
         {
             if (resource == GameResource.Money) return;
@@ -439,16 +175,6 @@ namespace Assets._ProjectGama.Scripts.Mono
             foreach (var storage in GameobjectHolder.Instance.storages.Where(r => r.ResourcesStoredCountToGlobalResources()))
             {
                 toRemove -= storage.RemoveResourceFromStorage(resource, ammount);
-                if (toRemove <= 0) break;
-            }
-        }
-
-        private void RemoveFromStorageBoxes(ZombieClass zombieClass, ZombieCorpseDamage corpse, int count)
-        {
-            int toRemove = count;
-            foreach (var storage in GameobjectHolder.Instance.storages.Where(r => r.ResourcesStoredCountToGlobalResources()))
-            {
-                toRemove -= storage.RemoveZombieCorpseFromStorage(zombieClass, corpse, count);
                 if (toRemove <= 0) break;
             }
         }
@@ -552,21 +278,36 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        public void AddZombieCorpse(ZombieClass zombieClass, ZombieCorpseDamage zombieCorpseDamageType, int count)
+        public void AddZombieCorpse(PrefabIds zombieId, ZombieCorpseDamage zombieCorpseDamageType, int count)
         {
-            storedZombies[(zombieClass, zombieCorpseDamageType)] += count;
+            if (!storedZombies.ContainsKey((zombieId, zombieCorpseDamageType)))
+            {
+                storedZombies.Add((zombieId, zombieCorpseDamageType), 0);
+            }
+            
+            storedZombies[(zombieId, zombieCorpseDamageType)] += count;
 
             UpdateCurrentResources(false);
         }
 
-        public bool HasZombieCorpse(ZombieClass zombieClass, ZombieCorpseDamage zombieCorpseDamageType, int count)
+        public bool HasZombieCorpse(PrefabIds zombieId, ZombieCorpseDamage zombieCorpseDamageType, int count)
         {
-            return storedZombies[(zombieClass, zombieCorpseDamageType)] >= count;
+            if (!storedZombies.ContainsKey((zombieId, zombieCorpseDamageType)))
+            {
+                storedZombies.Add((zombieId, zombieCorpseDamageType), 0);
+            }
+            
+            return storedZombies[(zombieId, zombieCorpseDamageType)] >= count;
         }
 
-        public void RemoveZombieCorpse(ZombieClass zombieClass, ZombieCorpseDamage zombieCorpseDamageType, int count)
+        public void RemoveZombieCorpse(PrefabIds zombieId, ZombieCorpseDamage zombieCorpseDamageType, int count)
         {
-            storedZombies[(zombieClass, zombieCorpseDamageType)] -= count;
+            if (!storedZombies.ContainsKey((zombieId, zombieCorpseDamageType)))
+            {
+                storedZombies.Add((zombieId, zombieCorpseDamageType), 0);
+            }
+            
+            storedZombies[(zombieId, zombieCorpseDamageType)] -= count;
 
             UpdateCurrentResources(false);
         }
@@ -630,40 +371,6 @@ namespace Assets._ProjectGama.Scripts.Mono
                 AddResource(income.money, GameResource.Money, false, true);
             }
             UpdateCurrentResources(false);
-        }
-
-        private void UpdateAutosellZombieCorpse(ZombieClass zombieClass, ZombieCorpseDamage zombieCorpseDamageType)
-        {
-            var autosellSettings = zombieCorpseMetadata[(zombieClass, zombieCorpseDamageType)];
-
-            if (autosellSettings.autosell)
-            {
-                var countStoredZombies = storedZombies[(zombieClass, zombieCorpseDamageType)];
-                int toKeep = 0;
-                switch (autosellSettings.policy)
-                {
-                    case AutosellPolicy.SellAll:
-                        toKeep = 0;
-                        break;
-                    case AutosellPolicy.Keep5:
-                        toKeep = 5;
-                        break;
-                    case AutosellPolicy.Keep10:
-                        toKeep = 10;
-                        break;
-                    case AutosellPolicy.Keep100:
-                        toKeep = 100;
-                        break;
-                    default:
-                        throw new ArgumentOutOfRangeException();
-                }
-
-                int toSell = countStoredZombies <= toKeep ? 0 : countStoredZombies - toKeep;
-                if (toSell > 0)
-                {
-                    SellZombie(zombieClass, zombieCorpseDamageType, toSell, true);
-                }
-            }
         }
 
         private void UpdateCurrentResources(bool updateRatios)
@@ -765,8 +472,6 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
             }
-
-            UpdateZombieStorageCount();
         }
 
         public int GetFreeCapacityForResource(GameResource resource)
@@ -784,16 +489,6 @@ namespace Assets._ProjectGama.Scripts.Mono
             while (true)
             {
                 UpdateCurrentResources(false);
-
-                if (autosellStartTime < Time.time)
-                {
-                    foreach (var kp in storedZombies.Keys.ToList())
-                    {
-                        UpdateAutosellZombieCorpse(kp.Item1, kp.Item2);
-                    }
-
-                    autosellStartTime = Time.time + 5f;
-                }
 
                 yield return updateStatusTextWait;
             }
@@ -933,16 +628,6 @@ namespace Assets._ProjectGama.Scripts.Mono
             // TODO skryvat i horizontal picker kdyz neni autobuy oznacen
         }
 
-        public Bed FindFreeBed()
-        {
-            if (GameobjectHolder.Instance.structures.ContainsKey(typeof(Bed)))
-            {
-                return (Bed) GameobjectHolder.Instance.structures[typeof(Bed)].FirstOrDefault(b => b != null && b is Bed bed && bed.isAlive && bed.assignedPlayers.Count < bed.maxPlayers);
-            }
-
-            return null;
-        }
-
         public void OnPlayersChange()
         {
             playerPopulation = GameobjectHolder.Instance.players.Count(p => p != null && p.isAlive);
@@ -962,39 +647,14 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private void UpdatePopulationInfo()
         {
-            //TODO
-            
-            // show notification about missing beds only if player has Barracks
-            /*if (GameobjectHolder.Instance.rooms.Any(r => r.GetRoomType() == RoomType.HeroLounge))
-            {
-                int notificationId = "player-population-nobeds".GetHashCode();
-                if (playerPopulation > populationLimit)
-                {
-                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Population limit exceeded!", "TODO", float.MaxValue, Gamesystem.References.genericIcon);
-                }
-                else
-                {
-                    Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
-                }
-            }*/
         }
 
         public void OnBedsChange()
         {
-            /*if (GameobjectHolder.Instance.structures.ContainsKey(typeof(Bed)))
-            {
-                populationLimit = GameobjectHolder.Instance.structures[typeof(Bed)].Where(b => b != null && b.isAlive).Sum(b => ((Bed)b).maxPlayers) + initialPopulationLimitBoost;
-            }*/
         }
 
         public void OnCropFieldChange()
         {
-            /*if (GameobjectHolder.Instance.structures.ContainsKey(typeof(CropField)))
-            {
-                populationLimit = GameobjectHolder.Instance.structures[typeof(CropField)].Where(b => b != null && b.isAlive).Sum(c => ((CropField)c).GeneratePopulationPoints()) + initialPopulationLimitBoost;
-            }
-
-            UpdatePopulationInfo();*/
         }
 
         public void OnOvenChange()

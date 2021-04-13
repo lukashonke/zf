@@ -1004,44 +1004,34 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// <summary>
         /// fill information about entity to a panel which is shown by right clicking the entity (=context menu)
         /// </summary>
-        public virtual void FillContextMenuInfoPanel(GameObject infoPanel)
+        public virtual void FillContextMenuInfoPanel(MapEditor.EntityClickInfoCache infoPanel)
         {
             if (GetEntityUiTitle() != null)
             {
-                infoPanel.GetChildByNameRecursively("ItemTitle").GetComponent<TextMeshProUGUI>().text = GetEntityUiTitle();
+                infoPanel.itemTitle.GetComponent<TextMeshProUGUI>().text = GetEntityUiTitle();
             }
             else
             {
-                infoPanel.GetChildByNameRecursively("ItemTitle").GetComponent<TextMeshProUGUI>().text = "Info";
+                infoPanel.itemTitle.GetComponent<TextMeshProUGUI>().text = "Info";
             }
 
             if (GetUiBriefDescription() != null)
             {
-                infoPanel.GetChildByNameRecursively("ItemBriefDescription").GetComponent<TextMeshProUGUI>().text = GetUiBriefDescription();
+                infoPanel.itemBriefDescription.GetComponent<TextMeshProUGUI>().text = GetUiBriefDescription();
             }
             else
             {
-                infoPanel.GetChildByNameRecursively("ItemBriefDescription").GetComponent<TextMeshProUGUI>().text = "";
+                infoPanel.itemBriefDescription.GetComponent<TextMeshProUGUI>().text = "";
             }
-
-            /*if (GetAdminInfoPanel().Any())
-            {
-                infoPanel.GetChildByNameRecursively("ItemAdminDescription").SetActive(true);
-                infoPanel.GetChildByNameRecursively("ItemAdminDescription").GetComponent<TextMeshProUGUI>().text = string.Join(";", GetAdminInfoPanel());
-            }
-            else
-            {
-                infoPanel.GetChildByNameRecursively("ItemAdminDescription").SetActive(false);
-            }*/
 
             SetupContextMenuDropdown(infoPanel, 1);
             SetupContextMenuDropdown(infoPanel, 2);
 
             GameObject panelGo;
 
-            panelGo = infoPanel.GetChildByNameRecursively("UpgradesContainer");
-            
-            GameObject buildingInfoGo = infoPanel.GetChildByNameRecursively("BuildingInfo");
+            panelGo = infoPanel.upgradesContainer;
+
+            GameObject buildingInfoGo = infoPanel.buildingInfo;
 
             if (team == Team.Player && IsKnownToPlayer())
             {
@@ -1343,7 +1333,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 panelGo.SetActive(false);
             }
 
-            panelGo = infoPanel.GetChildByNameRecursively("ItemActionsPanel");
+            panelGo = infoPanel.itemActionsPanel;
 
             foreach (Transform child in panelGo.transform)
             {
@@ -1467,14 +1457,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// <summary>
         /// Fill entity info to a dropdown panel
         /// </summary>
-        private void SetupContextMenuDropdown(GameObject infoPanel, int dropdownIndex)
+        private void SetupContextMenuDropdown(MapEditor.EntityClickInfoCache infoPanel, int dropdownIndex)
         {
             // ---- first dropdown (worker role)
             var dropdownItems = GetContextMenuDropdownItems(dropdownIndex);
-            var dropdownGo1 = infoPanel.GetChildByNameRecursively("ItemDropdown" + dropdownIndex);
+            var dropdownGo1 = dropdownIndex == 1 ? infoPanel.dropdown1 : infoPanel.dropdown2;
             if (dropdownItems != null)
             {
-                infoPanel.GetChildByNameRecursively($"ItemDropdown{dropdownIndex}Label").GetComponent<TextMeshProUGUI>().text = GetContextMenuDropdownLabel(dropdownIndex);
+                var label = dropdownIndex == 1 ? infoPanel.dropdownLabel1 : infoPanel.dropdownLabel2;
+                
+                label.GetComponent<TextMeshProUGUI>().text = GetContextMenuDropdownLabel(dropdownIndex);
 
                 dropdownGo1.SetActive(true);
 

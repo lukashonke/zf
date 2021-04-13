@@ -3,11 +3,13 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Activities;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Actions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Scriptable;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using Sirenix.OdinInspector;
@@ -68,6 +70,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [JsonProperty][FoldoutGroup("AI")][Tooltip("List of activities running on this entity.")] 
         public List<Activity> activities = new List<Activity>();
+        
+        [HideInInspector]
+        public List<PlayerOrder> skillActions;
 
         [JsonProperty][FoldoutGroup("AI")][Tooltip("If true, activities are currently paused and not running.")][ReadOnly] 
         public bool isPausingActivities = false;
@@ -89,6 +94,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [FoldoutGroup("Movement")][Tooltip("TODO")]
         public float happinessMovementMul = 1f;
+        
+        public List<EntitySkill> skills = new List<EntitySkill>();
 
         private bool visualiseOrderCoroutineRunning = false;
         protected bool visualiseOrder;
@@ -221,6 +228,92 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public bool HasWorkActivity()
         {
             return this.activities.Any(a => a.GetActivityType() == ActivityType.Work);
+        }
+
+        public void AddSkill(EntitySkill skill, bool rebuildSkills=false)
+        {
+            if (this.skills.Any(sk => sk.skill.SkillTypeId == skill.skill.SkillTypeId))
+            {
+                // already has it 
+                return;
+            }
+            
+            this.skills.Add(skill);
+
+            if (rebuildSkills)
+            {
+                BuildSkills();
+            }
+        }
+
+        public void BuildSkills()
+        {
+            if (skillActions == null) skillActions = new List<PlayerOrder>();
+            else skillActions.Clear();
+            
+            foreach (EntitySkill skill in skills)
+            {
+                if (!skill.actionGridIndex.HasValue) continue;
+                
+                skillActions.Add(new PlayerSkillOrder()
+                {
+                    skill = skill,
+                    preferedSlotIndex = skill.actionGridIndex.Value,
+                    icon = skill.skill.DefaultIcon,
+                    defaultLabel = skill.skill.Name,
+                    defaultDescription = skill.skill.Description
+                });    
+            }
+        }
+
+        public override void AddXp(int xp)
+        {
+            if (!canLevelUp) return;
+            
+            experience += xp;
+
+            while (true)
+            {
+                var experienceForNextLevel = Gamesystem.Instance.progressSettings.levelUpExperienceRequired[level + 1];
+
+                if (experienceForNextLevel <= experience)
+                {
+                    LevelUp();
+                }
+                else
+                {
+                    break;
+                }
+            }
+        }
+
+        public override void LevelUp()
+        {
+            if (!canLevelUp) return;
+            
+            level ++;
+            
+            Message("Level up!");
+
+            bool anyAdded = false;
+
+            var skillInfo = Gamesystem.Instance.progressSettings.GetSkillInfo(this.prefabId);
+            if (skillInfo != null)
+            {
+                foreach (SkillInfoUnlock skillUnlock in skillInfo.skillUnlocks)
+                {
+                    if (skillUnlock.level == this.level)
+                    {
+                        AddSkill(Gamesystem.Instance.SkillSystem.CreateEntitySkill(skillUnlock.skill, skillUnlock.actionGridIndex));
+                        anyAdded = true;
+                    }
+                }
+            }
+
+            if (anyAdded)
+            {
+                BuildSkills();
+            }
         }
 
         public override void OnCollisionEnter2D(Collision2D collision)
@@ -585,7 +678,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     new PlayerOrder
                     {
                         preferedSlotIndex = 0,
-                        defaultLabel = "Stop Movement [S]",
+                        defaultLabel = "Stop Movement",
+                        defaultDescription = "Shortcut: S",
                         onClick = OnStop,
                         icon = Gamesystem.References.orderStopIcon
                     },

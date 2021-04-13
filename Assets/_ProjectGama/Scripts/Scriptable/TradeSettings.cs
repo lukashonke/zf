@@ -14,6 +14,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
     {
         [ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "resource")]
         public List<TradeItem> resources = new List<TradeItem>();
+        
     }
 
     [Serializable]

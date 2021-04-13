@@ -5,6 +5,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Object = System.Object;
 
 namespace Assets._ProjectGama.Scripts.Mono.Actions
 {
@@ -25,6 +26,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
         /// default label for this action/order
         /// </summary>
         public string defaultLabel;
+
+        public string defaultDescription;
 
         /// <summary>
         /// currently shown label of order on UI (Order can have multiple labels per state - like 'Guard' / 'Stop Guarding')
@@ -99,6 +102,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
         public virtual bool IsVisible(List<Entity> selectedEntities)
         {
             return true;
+        }
+
+        public virtual bool IsClickable(List<Entity> selectedEntities)
+        {
+            return true;
+        }
+
+        public virtual void RefreshIn(float duration)
+        {
+            Gamesystem.Instance.GameobjectSelector.ScheduleRefresh(this, duration);
         }
     }
 }
