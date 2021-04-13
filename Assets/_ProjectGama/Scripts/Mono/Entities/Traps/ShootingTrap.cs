@@ -432,7 +432,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                 if (angleToAttackTarget > maxAngleToHelpAim)
                 {
-                    Debug.Log($"Cannot fire! Angle {angleToAttackTarget}");
+                    //Debug.Log($"Cannot fire! Angle {angleToAttackTarget}");
                     return false;
                 }
             }

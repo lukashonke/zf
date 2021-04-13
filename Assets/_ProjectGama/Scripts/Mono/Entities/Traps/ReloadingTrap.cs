@@ -61,6 +61,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             PlaySound(reloadStartSound);
         }
 
+        public override void StopReloading()
+        {
+            base.StopReloading();
+            
+            reloadBar.show = false;
+            statusbar.Recalculate(reloadBar);
+        }
+
         public override void Reload(bool sendMsg)
         {
             base.Reload(sendMsg);

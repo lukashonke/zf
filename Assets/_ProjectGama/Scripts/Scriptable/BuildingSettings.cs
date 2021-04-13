@@ -839,7 +839,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         description = new StunTrap().GetUiBriefDescription(),
                         additionalDescription = new List<string>() { "every shot consumes stone ammo" },
                     },
-                    new BuildMenuItem
+                    /*new BuildMenuItem
                     {
                         id = PrefabIds.StunTrap,
                         label = "Stun trap",
@@ -854,7 +854,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new StunTrap().GetUiBriefDescription(),
                         additionalDescription = new List<string>() { "every shot consumes stone ammo" },
-                    },
+                    },*/
                     new BuildMenuItem
                     {
                         id = PrefabIds.PushTrap,

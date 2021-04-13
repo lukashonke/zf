@@ -226,7 +226,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 var pos = GetPosition();
 
                 ShapesDrawer.Draw(() => Shapes.Draw.RingDashed(pos, Quaternion.Euler(0, 0, Time.time % 360), innerRange, Color.gray),  0.1f, this.gameObject, false, NotificationConstants.VisualiseZombieBait.ToString());
-                ShapesDrawer.Draw(() => Shapes.Draw.RingDashed(pos, Quaternion.Euler(0, 0, Time.time % 360), outerRange, Color.gray),  0.1f, this.gameObject, false, NotificationConstants.VisualiseZombieBait.ToString());
+                ShapesDrawer.Draw(() => Shapes.Draw.RingDashed(pos, Quaternion.Euler(0, 0, Time.time % 360), outerRange, Color.gray),  0.1f, this.gameObject, false, NotificationConstants.VisualiseZombieBait.ToString() + "2");
             }
 
             return null;

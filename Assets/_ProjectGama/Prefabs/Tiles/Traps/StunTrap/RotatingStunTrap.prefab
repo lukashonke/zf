@@ -175,7 +175,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 0fe9a57ce6fcfc6419647ebd9de9ddc7, type: 2}
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -596,6 +596,8 @@ MonoBehaviour:
   footstepsGrass: 
   footstepsMud: 
   level: 1
+  experience: 0
+  canLevelUp: 0
   positionInt: {x: 0, y: 0, z: 0}
   onDieIntervalTillDisappears: 60
   attackTarget: {fileID: 0}
@@ -680,7 +682,7 @@ MonoBehaviour:
   loadedAmmoType: 12
   ammoConsumedOnShot: 1
   projectilesShot: 1
-  projectileDamage: 30
+  projectileDamage: 10
   projectileVelocityAdd: 0
   projectileCriticalRate: 300
   chanceProjectileCollideWithDeadBodyMul: 1

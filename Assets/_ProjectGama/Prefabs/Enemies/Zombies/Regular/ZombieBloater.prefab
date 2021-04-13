@@ -508,8 +508,8 @@ MonoBehaviour:
   team: 1
   activityPoints: 0
   physicalSize: 1
-  hp: 90
-  maxHp: 90
+  hp: 2000
+  maxHp: 2000
   armor: 0
   maxArmor: 0
   isAlive: 0
@@ -569,7 +569,7 @@ MonoBehaviour:
   regenerateHpAmount: 1
   regenerateHpIntervalSec: 1
   regenerateHpDelaySinceReceivingDamage: 10
-  moveSpeed: 0.9
+  moveSpeed: 0.45
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
   rotationSpeed: 800
@@ -580,7 +580,7 @@ MonoBehaviour:
   distanceToSetEnemyAsAttackTarget: 0.5
   meleeDistance: 0.5
   isCurrentlyMeleeAttacking: 0
-  meleeDamage: 20
+  meleeDamage: 50
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1
@@ -630,7 +630,9 @@ MonoBehaviour:
   criticalHitChance: 0
   criticalDamageMultiplier: 5
   isInZombieStorage: 0
-  sellValue: 50
+  goldAwarded: 0
+  essenceAwarded: 0
+  extractEssenceDuration: 0
   predictTargetMovement: 1
   isZombieLeader: 0
   zombieLeadRange: 5
@@ -650,7 +652,6 @@ MonoBehaviour:
   randomSoundMinInterval: 5
   randomSoundMaxInterval: 15
   sellOnDieAutomatically: 1
-  sellOnCorpseDisappear: 0
   activityPointsWhenKilled: 25
   meleePushNearbyCountObjects: 3
 --- !u!114 &7315946960774672250

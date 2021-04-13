@@ -502,13 +502,29 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: skillActions
+      Entry: 6
+      Data: 
+    - Name: skills
+      Entry: 7
+      Data: 8|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.EntitySkill,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: projectiles
       Entry: 7
-      Data: 8|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.GameResource,
+      Data: 9|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.GameResource,
         Assembly-CSharp],[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib
     - Name: comparer
       Entry: 7
-      Data: 9|System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Common.GameResource,
+      Data: 10|System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Common.GameResource,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
@@ -577,7 +593,7 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: ArrowFleshHitDead
   onGunHitWhenDeadSound: BulletFleshHitDead
   onChickenHitSound: 
-  prefabId: 53
+  prefabId: 54
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
@@ -622,6 +638,8 @@ MonoBehaviour:
   footstepsGrass: GrassFootstep
   footstepsMud: MudFootsteps
   level: 1
+  experience: 0
+  canLevelUp: 0
   positionInt: {x: 0, y: 0, z: 0}
   onDieIntervalTillDisappears: 300
   attackTarget: {fileID: 0}

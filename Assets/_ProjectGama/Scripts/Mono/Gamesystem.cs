@@ -64,7 +64,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         public ProgressSettings progressSettings;
         [Required]
         public PriceSettings priceSettings;
-
+        
         // other
         [FoldoutGroup("References")]public GamespaceCanvas GamespaceCanvas;
         [FoldoutGroup("References")]public ContextMenuManager ContextMenuManager;
@@ -155,11 +155,14 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 references.woodenWallPrefab, references.arrowTrapPrefab, references.rotatingArrowTrapPrefab, references.rotatingGunTrap, references.zombieSpawnerPrefab,
                 references.zombiePrefab, references.soldierBowPrefab, references.workerPrefab,
-                references.zombieBaitPrefab, references.stunTrap, references.rotatingStunTrap, references.woodenDoor, references.stoneDoor, references.treePrefab, references.lampPrefab, references.rotateChainTrap,
+                references.zombieBaitPrefab, references.rotatingStunTrap, references.woodenDoor, references.stoneDoor, references.treePrefab, references.lampPrefab, references.rotateChainTrap,
                 references.shootingTargetPrefab, references.ammoBox, references.storageBox, references.largeStorageBox, references.largeWoodStorageBox, references.largeCorpseStorageBox,
                 references.woodResource, references.cctv, references.blockedPathPrefab, references.spreadArrowTrap, references.mudTrap, references.wallSpikesTrap, references.pushTrap,
                 references.workshopBench, references.defaultArrowResource, references.thinWoodenWall, references.piercingArrowResource, references.piercingStoneBulletResource,
                 references.stoneRockPrefab, references.explosiumRockPrefab,
+                references.soldierBlunderbussPrefab,
+                references.soldierKnightPrefab,
+                references.soldierSpearmanPrefab,
                 references.stoneWallPrefab,
                 references.corpseStorageBox,
                 references.werewolfBaitPrefab,

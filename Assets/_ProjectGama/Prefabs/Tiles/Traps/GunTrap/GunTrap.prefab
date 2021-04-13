@@ -817,6 +817,8 @@ MonoBehaviour:
   footstepsGrass: 
   footstepsMud: 
   level: 1
+  experience: 0
+  canLevelUp: 0
   positionInt: {x: 0, y: 0, z: 0}
   onDieIntervalTillDisappears: 300
   attackTarget: {fileID: 0}
@@ -877,7 +879,7 @@ MonoBehaviour:
   trapTrigger: {fileID: 0}
   reloadIndicator: {fileID: 0}
   triggerTiles: []
-  reloadTrapSpeed: 2
+  reloadTrapSpeed: 2.5
   assignedWorkers: []
   triggeredBy: []
   maxTriggerDistanceFromTrap: 7

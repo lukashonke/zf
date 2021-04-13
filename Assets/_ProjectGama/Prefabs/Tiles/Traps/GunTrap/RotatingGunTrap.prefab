@@ -597,6 +597,8 @@ MonoBehaviour:
   footstepsGrass: 
   footstepsMud: 
   level: 1
+  experience: 0
+  canLevelUp: 0
   positionInt: {x: 0, y: 0, z: 0}
   onDieIntervalTillDisappears: 60
   attackTarget: {fileID: 0}
@@ -657,7 +659,7 @@ MonoBehaviour:
   trapTrigger: {fileID: 0}
   reloadIndicator: {fileID: 0}
   triggerTiles: []
-  reloadTrapSpeed: 2
+  reloadTrapSpeed: 2.5
   assignedWorkers: []
   triggeredBy: []
   maxTriggerDistanceFromTrap: 10
@@ -681,7 +683,7 @@ MonoBehaviour:
   loadedAmmoType: 12
   ammoConsumedOnShot: 1
   projectilesShot: 1
-  projectileDamage: 30
+  projectileDamage: 90
   projectileVelocityAdd: 0
   projectileCriticalRate: 300
   chanceProjectileCollideWithDeadBodyMul: 1
