@@ -96,6 +96,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
                         targetEntity.ReceiveDamage(damage, character, isCritical, targetEntity.GetPosition(), character.attackType);
 
+                        var ammoEffect = character.selectedAmmoEffect;
+                        
+                        ammoEffect?.OnMeleeHit(character, targetEntity, isCritical);
+
                         var spawned = PoolManager.Pools[Pools.Effects].Spawn(Gamesystem.References.hitEffect, targetEntity.physicsCollider.ClosestPoint(character.GetPosition()), Utils.RandomRotation());
                         PoolManager.Pools[Pools.Effects].Despawn(spawned, 1f);
 

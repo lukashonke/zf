@@ -1358,7 +1358,7 @@ namespace Assets._ProjectGama.Scripts.Util
                 
                 var armorStrengthMul = GetDefDamageMultiplier(receiver.armorStrength);
 
-                damage -= (int)(damage * armorStrengthMul * armorTypeMul);
+                damage = (int)(damage * armorStrengthMul * armorTypeMul);
             }
         }
         

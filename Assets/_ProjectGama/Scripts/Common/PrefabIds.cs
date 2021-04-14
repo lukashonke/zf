@@ -171,6 +171,8 @@
         BloaterZombieEnhanced = 118,
         
         LycanSpreader = 119,
+        
+        DemonicLeshy = 120,
 
     } // pro lepsi mergovani, na konci radku vzdy carku
 }

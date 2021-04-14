@@ -284,6 +284,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         
         [HideInInspector] public Structure structureStandingOn;
 
+        [HideInInspector]
+        public bool transformationCoroutineRunning = false;
+
         #region privates
 
         protected float rotationTargetDifference; // how many degrees are missing to be rotated against target

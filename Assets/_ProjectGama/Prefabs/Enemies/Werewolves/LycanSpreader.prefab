@@ -426,8 +426,8 @@ MonoBehaviour:
   team: 1
   activityPoints: 0
   physicalSize: 1
-  hp: 500
-  maxHp: 500
+  hp: 600
+  maxHp: 600
   armor: 0
   maxArmor: 0
   isAlive: 0
@@ -498,7 +498,7 @@ MonoBehaviour:
   distanceToSetEnemyAsAttackTarget: 0.5
   meleeDistance: 0.5
   isCurrentlyMeleeAttacking: 0
-  meleeDamage: 50
+  meleeDamage: 20
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1
@@ -523,6 +523,7 @@ MonoBehaviour:
   enableAnimator: 0
   meleeAttackSchedulesEnd: 1
   structureStandingOn: {fileID: 0}
+  transformationCoroutineRunning: 0
   onZombieRandomSound: 
   meleeAttackInterval: 1
   aiUpdateInterval: 0.2
@@ -545,10 +546,12 @@ MonoBehaviour:
   canRampage: 0
   canRampageDestroy: 0
   canRampageClimbWalls: 0
-  criticalHitChance: 25
+  criticalHitChance: 0
   criticalDamageMultiplier: 5
   isInZombieStorage: 0
-  sellValue: 50
+  goldAwarded: 0
+  essenceAwarded: 0
+  extractEssenceDuration: 0
   predictTargetMovement: 1
   isZombieLeader: 0
   zombieLeadRange: 5
@@ -568,7 +571,6 @@ MonoBehaviour:
   randomSoundMinInterval: 5
   randomSoundMaxInterval: 15
   sellOnDieAutomatically: 1
-  sellOnCorpseDisappear: 0
   activityPointsWhenKilled: 100
   meleePushNearbyCountObjects: 3
 --- !u!114 &7315946960774672250

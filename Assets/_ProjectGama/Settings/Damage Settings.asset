@@ -23,6 +23,37 @@ MonoBehaviour:
     SerializationNodes: []
   defStrengthConstant: 0.06
   damageMultipliers:
-  - attackType: 0
-    armorType: 0
-    damageMultiplier: 1
+  - armorType: 4
+    attackTypeMuls:
+    - attackType: 0
+      multiplier: 1
+    - attackType: 1
+      multiplier: 1
+    - attackType: 2
+      multiplier: 0.1
+    - attackType: 3
+      multiplier: 0.1
+    - attackType: 4
+      multiplier: 1
+    - attackType: 5
+      multiplier: 1
+    - attackType: 6
+      multiplier: 1
+    - attackType: 7
+      multiplier: 1
+    - attackType: 8
+      multiplier: 1
+    - attackType: 9
+      multiplier: 1
+    - attackType: 10
+      multiplier: 1
+    - attackType: 11
+      multiplier: 1
+    - attackType: 12
+      multiplier: 1
+    - attackType: 13
+      multiplier: 1
+    - attackType: 14
+      multiplier: 1
+    - attackType: 15
+      multiplier: 1

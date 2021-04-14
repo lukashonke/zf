@@ -596,6 +596,8 @@ MonoBehaviour:
   reloadStartSound: TrapArrowReload
   reloadEndSound: 
   automaticReloadDuration: 0
+  projectileReference: {fileID: 8996022978090475691, guid: f3376b9c7dae5ff4c8890e10856d02e6,
+    type: 3}
   muzzle: {fileID: 0}
   shootingEffect: {fileID: 0}
   shotSound: TrapArrowShot

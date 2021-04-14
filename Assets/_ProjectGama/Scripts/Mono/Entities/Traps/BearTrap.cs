@@ -2,23 +2,35 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
+using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Sirenix.OdinInspector;
 using Sirenix.Utilities;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class BearTrap : ReloadingTrap
 {
     [SerializeField][FoldoutGroup("Trap")]
-    public float TrapDuration = 10f;
+    public float immobilizeDuration = 10f;
+
+    [SerializeField] [FoldoutGroup("Trap")]
+    public float bleedGiveDuration = 20f;
+
+    [SerializeField] [FoldoutGroup("Trap")]
+    public int bleedGiveDamage = 5;
+
+    [SerializeField] [FoldoutGroup("Trap")]
+    public float bleedGiveInterval = 2;
 
     [SerializeField][FoldoutGroup("Images")]
-    public Sprite ReloadedSprite;
+    public Sprite reloadedSprite;
 
     [SerializeField][FoldoutGroup("Images")]
-    public Sprite ShootedSprite;
+    public Sprite shootedSprite;
 
     private bool isReloaded = true;
 
@@ -41,7 +53,7 @@ public class BearTrap : ReloadingTrap
     {
         base.Reload(sendMsg);
         this.isReloaded = true;
-        this.renderer.sprite = this.ReloadedSprite;
+        this.renderer.sprite = this.reloadedSprite;
     }
 
     public override void OnTriggerEnter2D(Collider2D collider)
@@ -53,10 +65,12 @@ public class BearTrap : ReloadingTrap
         {
             if (!this.IsTriggered && entity is Zombie)
             {
-                this.renderer.sprite = this.ShootedSprite;
-                entity.SetRooted(true, this, Time.time + this.TrapDuration);
-                entity.SetBleeding(true, this.TrapDuration, bleedDamage, bleedInterval);
-                entity.Message("Uggggrrrr....bear trap :(");
+                this.renderer.sprite = this.shootedSprite;
+                entity.SetRooted(true, this, Time.time + this.immobilizeDuration);
+                entity.SetBleeding(true, this.immobilizeDuration, this.bleedDamage, bleedInterval);
+                
+                Gamesystem.Instance.TextManager.Add($"clap!", entity.GetPosition(), TextManagerKeys.keyDebuff);
+                
                 this.isReloaded = false;
             }
         }

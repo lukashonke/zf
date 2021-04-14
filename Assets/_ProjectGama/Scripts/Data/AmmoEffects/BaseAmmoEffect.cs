@@ -7,6 +7,7 @@ using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 
 namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
@@ -55,6 +56,10 @@ namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
         /// can be used to apply effects on hit 
         /// </summary>
         public virtual void OnProjectileHit(Projectile projectile, Entity targetEntity, bool isCritical)
+        {
+        }
+
+        public virtual void OnMeleeHit(Entity sourceEntity, Entity targetEntity, bool isCritical)
         {
         }
 

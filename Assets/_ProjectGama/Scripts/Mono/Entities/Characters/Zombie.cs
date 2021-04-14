@@ -10,6 +10,7 @@ using Assets._ProjectGama.Scripts.Data.Ai.Modules;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules.Other;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies;
+using Assets._ProjectGama.Scripts.Data.AmmoEffects;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
@@ -280,6 +281,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Ai.Modules.Add(new HealthRegenerationModule(regenerateHpIntervalSec));
 
             Ai.Modules.Add(new NotifyTileModule(.1f));
+        }
+        
+        private static readonly List<BaseAmmoEffect> lycanSpreaderAmmoEffect = new List<BaseAmmoEffect>()
+        {
+            new TurnToAnotherEntityAmmoEffect("Turn to Werewolf", GameResource.InfiniteAmmo, 1, BaseAmmoEffectClass.Default, PrefabIds.Werewolf, 10f),
+        };
+
+        public override List<BaseAmmoEffect> GetAvailableAmmoEffects()
+        {
+            switch (this.prefabId)
+            {
+                case PrefabIds.LycanSpreader: return lycanSpreaderAmmoEffect;
+            }
+
+            return null;
         }
 
         public override void FixedUpdate()

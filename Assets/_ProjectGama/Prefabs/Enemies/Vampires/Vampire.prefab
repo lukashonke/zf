@@ -431,7 +431,7 @@ MonoBehaviour:
   maxArmor: 0
   isAlive: 0
   armorStrength: 0
-  armorType: 0
+  armorType: 5
   attackType: 1
   attackers: []
   attackersCount: 0
@@ -547,7 +547,9 @@ MonoBehaviour:
   criticalHitChance: 25
   criticalDamageMultiplier: 5
   isInZombieStorage: 0
-  sellValue: 50
+  goldAwarded: 0
+  essenceAwarded: 0
+  extractEssenceDuration: 0
   predictTargetMovement: 1
   isZombieLeader: 0
   zombieLeadRange: 5
@@ -567,7 +569,6 @@ MonoBehaviour:
   randomSoundMinInterval: 5
   randomSoundMaxInterval: 15
   sellOnDieAutomatically: 1
-  sellOnCorpseDisappear: 0
   activityPointsWhenKilled: 100
   meleePushNearbyCountObjects: 3
 --- !u!114 &7315946960774672250

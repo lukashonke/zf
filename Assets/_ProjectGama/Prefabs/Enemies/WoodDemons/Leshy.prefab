@@ -425,13 +425,13 @@ MonoBehaviour:
   team: 1
   activityPoints: 0
   physicalSize: 1
-  hp: 500
-  maxHp: 500
+  hp: 1000
+  maxHp: 1000
   armor: 0
   maxArmor: 0
   isAlive: 0
   armorStrength: 0
-  armorType: 0
+  armorType: 4
   attackType: 1
   attackers: []
   attackersCount: 0
@@ -486,10 +486,10 @@ MonoBehaviour:
   regenerateHpAmount: 1
   regenerateHpIntervalSec: 1
   regenerateHpDelaySinceReceivingDamage: 10
-  moveSpeed: 1.5
+  moveSpeed: 0.55
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
-  rotationSpeed: 800
+  rotationSpeed: 500
   currentMovementSpeedMultiplier: 1
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
@@ -497,7 +497,7 @@ MonoBehaviour:
   distanceToSetEnemyAsAttackTarget: 0.5
   meleeDistance: 0.5
   isCurrentlyMeleeAttacking: 0
-  meleeDamage: 75
+  meleeDamage: 60
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1
@@ -522,6 +522,7 @@ MonoBehaviour:
   enableAnimator: 0
   meleeAttackSchedulesEnd: 1
   structureStandingOn: {fileID: 0}
+  transformationCoroutineRunning: 0
   onZombieRandomSound: 
   meleeAttackInterval: 1
   aiUpdateInterval: 0.2
@@ -547,7 +548,9 @@ MonoBehaviour:
   criticalHitChance: 25
   criticalDamageMultiplier: 5
   isInZombieStorage: 0
-  sellValue: 50
+  goldAwarded: 0
+  essenceAwarded: 0
+  extractEssenceDuration: 0
   predictTargetMovement: 1
   isZombieLeader: 0
   zombieLeadRange: 5
@@ -567,7 +570,6 @@ MonoBehaviour:
   randomSoundMinInterval: 5
   randomSoundMaxInterval: 15
   sellOnDieAutomatically: 1
-  sellOnCorpseDisappear: 0
   activityPointsWhenKilled: 100
   meleePushNearbyCountObjects: 3
 --- !u!114 &7315946960774672250

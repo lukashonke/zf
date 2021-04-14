@@ -155,6 +155,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject zombieEnhancedSkinnyPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject werewolfPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject leshyPrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject demonicLeshyPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject vodyanoyPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject armoredSkeleton;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject shootingTargetPrefab;
@@ -190,8 +191,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs Rooms")] public GameObject minersHutRoomPrefab;
 
         [Required] [FoldoutGroup("Prefabs Projectiles")] public GameObject defaultArrow;
-        [Required] [FoldoutGroup("Prefabs Projectiles")] public GameObject defaultMagicBullet;
         [Required] [FoldoutGroup("Prefabs Projectiles")] public GameObject piercingArrow;
+        [Required] [FoldoutGroup("Prefabs Projectiles")] public GameObject defaultMagicBullet;
         [Required] [FoldoutGroup("Prefabs Projectiles")] public GameObject defaultStoneBullet;
         [Required] [FoldoutGroup("Prefabs Projectiles")] public GameObject piercingStoneBullet;
 

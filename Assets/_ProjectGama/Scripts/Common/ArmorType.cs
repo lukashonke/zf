@@ -10,5 +10,8 @@
         
         WoodenSkin = 4,
         VampireSkin = 5,
+        
+        WoodenStructure = 6,
+        StoneStructure = 7,
     }
 }
