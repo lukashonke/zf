@@ -42,7 +42,7 @@ namespace Assets._ProjectGama.Scripts.Common
         public const bool disableAmmoEffects = true;
 
         public const bool workerAutofindNearbytraps = true;
-
+        
         static Constants()
         {
             string[] map = new string[]

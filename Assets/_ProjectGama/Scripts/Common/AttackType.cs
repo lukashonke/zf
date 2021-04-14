@@ -2,33 +2,36 @@
 {
     public enum AttackType
     {
-        Default,
+        Default = 0,
         
-        Melee,
-        MeleePiercing,
+        MeleeSmashing = 1,
+        MeleePiercing = 2,
         
-        Arrow,
-        HugeArrow,
-        StoneBullet,
-        IronBullet,
-        Blaster,
+        Arrow = 3, // 
+        StoneBullet = 5, // basic stone round bullets
+        IronBullet = 6, // advanced high speed penetration bullets
+        MonsterEssenceBlaster = 7, // 
         
-        Cannon,
+        SiegePiercing = 4, // ballista
+        SiegeCrushing = 8, // cannon
         
-        Magic,
+        Magic = 9,
         
-        PhysicalExplosion,
-        PhysicalForce,
+        PhysicalExplosion = 10,
+        PhysicalForce = 11,
         
-        Bleed,
-        Reflected
+        Bleed = 12, // damage caused by bleeding
+        Reflected = 13, // damage was reflected by some shield
+        
+        Heat = 14,
+        Cold = 15
     }
 
     public static class AttackTypeExtensions
     {
         public static bool IsMeleeAttackType(this AttackType attackType)
         {
-            return attackType == AttackType.Melee 
+            return attackType == AttackType.MeleeSmashing 
                    || attackType == AttackType.MeleePiercing;
         }
         
@@ -37,9 +40,9 @@
             return attackType == AttackType.Arrow
                    || attackType == AttackType.StoneBullet
                    || attackType == AttackType.IronBullet
-                   || attackType == AttackType.Cannon
-                   || attackType == AttackType.HugeArrow
-                   || attackType == AttackType.Blaster;
+                   || attackType == AttackType.SiegeCrushing
+                   || attackType == AttackType.SiegePiercing
+                   || attackType == AttackType.MonsterEssenceBlaster;
         }
         
         /// <summary>

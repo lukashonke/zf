@@ -81,6 +81,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
 --- !u!114 &114600978523305578
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -102,15 +103,33 @@ MonoBehaviour:
   offsetUnits: 40
   damping: 10
   textTypes:
-  - keyType: dmg
-    poolCount: 200
+  - keyType: dmgNormal
+    poolCount: 40
     prefab: {fileID: 114685088414384168, guid: 87e403c3373914e409fd4673dff5fee1, type: 3}
   - keyType: crit
-    poolCount: 100
+    poolCount: 20
     prefab: {fileID: 114865973802963578, guid: 29e222daeff3b9a40986ac968c956ebf, type: 3}
   - keyType: debuff
-    poolCount: 100
-    prefab: {fileID: 114685088414384168, guid: daa6955a8fc2886449455351b9c67564, type: 3}
-  - keyType: enemydmg
     poolCount: 20
-    prefab: {fileID: 114685088414384168, guid: 0575a7b7a79cdc745865a170449f3e34, type: 3}
+    prefab: {fileID: 114685088414384168, guid: daa6955a8fc2886449455351b9c67564, type: 3}
+  - keyType: buff
+    poolCount: 20
+    prefab: {fileID: 114685088414384168, guid: c88cd5d7ceb6ea04ab65eb239f7c6140, type: 3}
+  - keyType: dmgHighVulnerability
+    poolCount: 40
+    prefab: {fileID: 114685088414384168, guid: e6d5383c6d4c41b4aa36db0d9a6434a8, type: 3}
+  - keyType: dmgMediumVulnerability
+    poolCount: 40
+    prefab: {fileID: 114685088414384168, guid: 33cfcaa0268ffb248bc8987ff3d1087d, type: 3}
+  - keyType: dmgLowVulnerability
+    poolCount: 40
+    prefab: {fileID: 114685088414384168, guid: d1e2fc392bbf530408b16215a1f5093a, type: 3}
+  - keyType: dmgHighResistance
+    poolCount: 40
+    prefab: {fileID: 114685088414384168, guid: 9df2d34970c32754ebf6062d158777a1, type: 3}
+  - keyType: dmgMediumResistance
+    poolCount: 40
+    prefab: {fileID: 114685088414384168, guid: 29001a63ad4dd9941b9dfedb446e5a75, type: 3}
+  - keyType: dmgLowResistance
+    poolCount: 40
+    prefab: {fileID: 114685088414384168, guid: 00ee3a44c6c8cdc4394475d368dd8769, type: 3}

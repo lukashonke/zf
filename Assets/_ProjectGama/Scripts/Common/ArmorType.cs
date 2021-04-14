@@ -2,13 +2,13 @@
 {
     public enum ArmorType
     {
-        NoArmor,
+        NoArmor = 0,
         
-        Light,
-        Medium,
-        Heavy,
+        Light = 1,
+        Medium = 2,
+        Heavy = 3,
         
-        Wooden,
-        Vampire
+        WoodenSkin = 4,
+        VampireSkin = 5,
     }
 }

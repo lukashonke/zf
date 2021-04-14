@@ -56,6 +56,29 @@ namespace Assets._ProjectGama.Scripts.Scriptable
 
             return 1f;
         }
+        
+        public DamageMulType GetDamageMultiplierType(AttackType attackType, ArmorType armorType)
+        {
+            var tuple = new Tuple<AttackType, ArmorType>(attackType, armorType);
+            
+            if (damageMultipliersDict.ContainsKey(tuple))
+            {
+                var val = damageMultipliersDict[tuple];
+
+                if (val > 2.01f) return DamageMulType.HighWeakness;
+                if (val > 1.51f) return DamageMulType.MediumWeakness;
+                if (val > 1.01f) return DamageMulType.LowWeakness;
+                
+                if (val > 0.99f) return DamageMulType.Neutral;
+                
+                if (val > 0.66f) return DamageMulType.LowWeakness;
+                if (val > 0.33f) return DamageMulType.MediumWeakness;
+                
+                return DamageMulType.HighWeakness;
+            }
+
+            return DamageMulType.Neutral;
+        }
     }
 
     [Serializable]
@@ -64,5 +87,17 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         public AttackType attackType;
         public ArmorType armorType;
         public float damageMultiplier;
+    }
+
+    public enum DamageMulType
+    {
+        Neutral, // 1
+        HighResistance, // 0-0.25
+        MediumResistance, // 0.26-0.75
+        LowResistance, // 0.76-0.99
+        
+        HighWeakness, // 2.01+
+        MediumWeakness, // 1.51-2
+        LowWeakness // 1.01-1.5
     }
 }

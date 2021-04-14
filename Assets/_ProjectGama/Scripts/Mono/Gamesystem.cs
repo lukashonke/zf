@@ -197,6 +197,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.ironResource,
                 references.bloaterZombie, references.wolf, references.vampire, references.skeleton, references.dryad, references.ironRockPrefab, references.lycanSpreader
             };
+            
+            ammoTypes.Clear();
 
             ammoTypes.Add(GameResource.InfiniteAmmo, new InfiniteAmmo());
             ammoTypes.Add(GameResource.DefaultMagicBullet, new DefaultMagicBullet());

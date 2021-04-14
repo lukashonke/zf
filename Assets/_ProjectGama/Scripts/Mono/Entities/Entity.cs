@@ -17,6 +17,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.MapEditors;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
+using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using FoW;
@@ -479,19 +480,39 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                     healthbar.SetHp(hp);
                 }
                 
-                if (dealer is Zombie)
+                if (isCritical)
                 {
-                    Gamesystem.Instance.TextManager.Add($"{damage}", damageLocation, "enemydmg");
+                    Gamesystem.Instance.TextManager.Add($"{damage}", damageLocation, TextManagerKeys.keyCrit);
                 }
                 else
                 {
-                    if (isCritical)
+                    var damageMultiplierType =
+                        Gamesystem.Instance.damageSettings.GetDamageMultiplierType(attackType, this.armorType);
+
+                    switch (damageMultiplierType)
                     {
-                        Gamesystem.Instance.TextManager.Add($"{damage}", damageLocation, "crit");
-                    }
-                    else
-                    {
-                        Gamesystem.Instance.TextManager.Add($"{damage}", damageLocation, "dmg");
+                        case DamageMulType.HighResistance:
+                            Gamesystem.Instance.TextManager.Add($"{damage}", damageLocation, TextManagerKeys.KeyDmgHighResistance);
+                            break;
+                        case DamageMulType.MediumResistance:
+                            Gamesystem.Instance.TextManager.Add($"{damage}", damageLocation, TextManagerKeys.KeyDmgMediumResistance);
+                            break;
+                        case DamageMulType.LowResistance:
+                            Gamesystem.Instance.TextManager.Add($"{damage}", damageLocation, TextManagerKeys.KeyDmgLowResistance);
+                            break;
+                        case DamageMulType.HighWeakness:
+                            Gamesystem.Instance.TextManager.Add($"{damage}", damageLocation, TextManagerKeys.KeyDmgHighVulnerability);
+                            break;
+                        case DamageMulType.MediumWeakness:
+                            Gamesystem.Instance.TextManager.Add($"{damage}", damageLocation, TextManagerKeys.KeyDmgMediumVulnerability);
+                            break;
+                        case DamageMulType.LowWeakness:
+                            Gamesystem.Instance.TextManager.Add($"{damage}", damageLocation, TextManagerKeys.KeyDmgLowVulnerability);
+                            break;
+                        case DamageMulType.Neutral:
+                        default:
+                            Gamesystem.Instance.TextManager.Add($"{damage}", damageLocation, TextManagerKeys.keyDmgNormal);
+                            break;
                     }
                 }
 
