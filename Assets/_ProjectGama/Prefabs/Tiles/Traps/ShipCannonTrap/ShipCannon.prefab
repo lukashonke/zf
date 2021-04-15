@@ -304,9 +304,7 @@ MonoBehaviour:
   serializationData:
     SerializedFormat: 2
     SerializedBytes: 
-    ReferencedUnityObjects:
-    - {fileID: 100000, guid: f3141e0f9bfb2b54a9358d8e254c7209, type: 3}
-    - {fileID: 100000, guid: 677627a77b1c4c44590414406400a823, type: 3}
+    ReferencedUnityObjects: []
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -477,56 +475,6 @@ MonoBehaviour:
     - Name: reloadBar
       Entry: 6
       Data: 
-    - Name: projectiles
-      Entry: 7
-      Data: 8|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.GameResource,
-        Assembly-CSharp],[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 9|System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Common.GameResource,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 12
-      Data: 2
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 12
-    - Name: $v
-      Entry: 10
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 4
-    - Name: $v
-      Entry: 10
-      Data: 1
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
     - Name: loadedAmmoEffect
       Entry: 6
       Data: 
@@ -534,8 +482,8 @@ MonoBehaviour:
       Entry: 7
       Data: System.Nullable`1[[System.Int32, mscorlib]], mscorlib
     - Name: 
-      Entry: 6
-      Data: 
+      Entry: 3
+      Data: 200
     - Name: 
       Entry: 8
       Data: 
@@ -571,9 +519,10 @@ MonoBehaviour:
   team: 0
   activityPoints: 0
   physicalSize: 1
+  physicalWeight: 1
   hp: 500
-  maxHp: 500
   armor: 0
+  maxHp: 500
   maxArmor: 0
   isAlive: 0
   armorStrength: 0
@@ -609,6 +558,8 @@ MonoBehaviour:
   footstepsGrass: 
   footstepsMud: 
   level: 1
+  experience: 0
+  canLevelUp: 0
   positionInt: {x: 0, y: 0, z: 0}
   onDieIntervalTillDisappears: 60
   attackTarget: {fileID: 0}
@@ -666,10 +617,11 @@ MonoBehaviour:
   enableAnimator: 1
   meleeAttackSchedulesEnd: 0
   structureStandingOn: {fileID: 0}
+  transformationCoroutineRunning: 0
   trapTrigger: {fileID: 0}
   reloadIndicator: {fileID: 0}
   triggerTiles: []
-  reloadTrapSpeed: 5
+  reloadTrapSpeed: 1
   assignedWorkers: []
   triggeredBy: []
   maxTriggerDistanceFromTrap: 7

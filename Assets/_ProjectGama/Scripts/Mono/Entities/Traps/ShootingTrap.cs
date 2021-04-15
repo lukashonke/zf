@@ -378,7 +378,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             
             projectile.ResetIgnoredColliders();
 
-            projectile.IgnoreCollider(this.GetComponent<Collider2D>());
+            projectile.IgnoreCollider(triggerCollider);
             if (parentEntity != null)
             {
                 projectile.IgnoreCollider(parentEntity.GetComponent<Collider2D>());
