@@ -303,7 +303,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
                 var dist = Utils.Dist1(soldier.GetPosition(), targetPosition);
 
-                var projectilePrefab = soldier.projectiles[soldier.loadedAmmo];
+                var projectilePrefab =
+                    Gamesystem.Instance.projectileSettings.GetProjectile(soldier.loadedAmmo, soldier.prefabId);
 
                 var bulletInstance = PoolManager.Pools[Pools.Projectiles].Spawn(projectilePrefab, soldier.muzzle.transform.position, soldier.transform.rotation, null).gameObject;
                 if (soldier.instantRotateTowardsTargetBeforeFiring)

@@ -48,12 +48,42 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
             prefabs.Add(ContinousAttacksEnemyClass.Werewolf, new List<GameObject>()
             {
-                Gamesystem.Instance.references.werewolfPrefab, 
+                Gamesystem.Instance.references.werewolfPrefab,
+                Gamesystem.Instance.references.werewolfPrefab,
+                Gamesystem.Instance.references.werewolfPrefab,
+                Gamesystem.Instance.references.werewolfPrefab,
+                Gamesystem.Instance.references.lycanSpreader,
             });
 
             prefabs.Add(ContinousAttacksEnemyClass.Skeleton, new List<GameObject>()
             {
-                Gamesystem.Instance.references.armoredSkeleton, 
+                Gamesystem.Instance.references.armoredSkeleton,
+                Gamesystem.Instance.references.skeleton, 
+            });
+            
+            prefabs.Add(ContinousAttacksEnemyClass.Wolf, new List<GameObject>()
+            {
+                Gamesystem.Instance.references.wolf, 
+            });
+            
+            prefabs.Add(ContinousAttacksEnemyClass.WoodDemons, new List<GameObject>()
+            {
+                Gamesystem.Instance.references.leshyPrefab, 
+            });
+            
+            prefabs.Add(ContinousAttacksEnemyClass.Dryads, new List<GameObject>()
+            {
+                Gamesystem.Instance.references.dryad, 
+            });
+            
+            prefabs.Add(ContinousAttacksEnemyClass.Vampires, new List<GameObject>()
+            {
+                Gamesystem.Instance.references.vampire, 
+            });
+            
+            prefabs.Add(ContinousAttacksEnemyClass.BloaterZombie, new List<GameObject>()
+            {
+                Gamesystem.Instance.references.bloaterZombie, 
             });
 
             foreach (var settings in settings)
@@ -152,7 +182,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         WeakZombie,
         Zombie,
         EnhancedZombie,
+        BloaterZombie,
         Werewolf,
-        Skeleton
+        Wolf,
+        Skeleton,
+        Vampires,
+        Dryads,
+        WoodDemons
     }
 }

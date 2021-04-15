@@ -834,7 +834,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             sb.AppendLine($"HP: {hp} / {maxHp}");
             if (armor > 0) sb.AppendLine($"Armor: {armor} / {maxArmor}");
-            sb.AppendLine($"Kill reward: {goldAwarded}gold");
+            
+            sb.AppendLine($"XP reward: {essenceAwarded}");
+            sb.AppendLine($"Gold reward: {goldAwarded}");
+            sb.AppendLine($"Extraction: {essenceAwarded} essence");
+            
+            sb.AppendLine($"Attack type: {attackType.ToString()}");
+            sb.AppendLine($"Armor type: {armorType.ToString()}");
+
+            if (armorStrength > 0)
+            {
+                sb.AppendLine($"Armor strength: {armorStrength}");
+            }
 
             if (isRooted) sb.AppendLine($"Rooted");
             if (isStunned) sb.AppendLine($"Stunned");

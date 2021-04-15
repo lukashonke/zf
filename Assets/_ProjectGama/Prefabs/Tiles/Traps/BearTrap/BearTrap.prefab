@@ -391,9 +391,10 @@ MonoBehaviour:
   team: 0
   activityPoints: 0
   physicalSize: 1
+  physicalWeight: 1
   hp: 50
-  maxHp: 50
   armor: 0
+  maxHp: 50
   maxArmor: 0
   isAlive: 0
   armorStrength: 0
@@ -488,6 +489,7 @@ MonoBehaviour:
   enableAnimator: 1
   meleeAttackSchedulesEnd: 0
   structureStandingOn: {fileID: 0}
+  transformationCoroutineRunning: 0
   trapTrigger: {fileID: 0}
   reloadIndicator: {fileID: 0}
   triggerTiles: []
@@ -503,7 +505,7 @@ MonoBehaviour:
   reloadEndSound: 
   automaticReloadDuration: 0
   immobilizeDuration: 10
-  bleedGiveDuration: 20
+  bleedGiveDuration: 30
   bleedGiveDamage: 5
   bleedGiveInterval: 2
   reloadedSprite: {fileID: 21300000, guid: 939f47275e0ddec48b17853c663eb875, type: 3}

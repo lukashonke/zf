@@ -406,8 +406,21 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-    - Name: projectiles
+    - Name: skillActions
       Entry: 6
+      Data: 
+    - Name: skills
+      Entry: 7
+      Data: 8|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.EntitySkill,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
       Data: 
     - Name: aimBar
       Entry: 6
@@ -441,13 +454,14 @@ MonoBehaviour:
   team: 0
   activityPoints: 60
   physicalSize: 1
-  hp: 200
-  maxHp: 200
+  physicalWeight: 1
+  hp: 100
   armor: 0
+  maxHp: 100
   maxArmor: 0
   isAlive: 0
   armorStrength: 0
-  armorType: 0
+  armorType: 2
   attackType: 2
   attackers: []
   attackersCount: 0
@@ -479,6 +493,8 @@ MonoBehaviour:
   footstepsGrass: GrassFootstep
   footstepsMud: MudFootsteps
   level: 1
+  experience: 0
+  canLevelUp: 0
   positionInt: {x: 0, y: 0, z: 0}
   onDieIntervalTillDisappears: 300
   attackTarget: {fileID: 0}
@@ -509,9 +525,9 @@ MonoBehaviour:
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
   distanceToSetEnemyAsAttackTarget: 7
-  meleeDistance: 1.7
+  meleeDistance: 1.15
   isCurrentlyMeleeAttacking: 0
-  meleeDamage: 30
+  meleeDamage: 50
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 1.25
   meleeAttackFixedRotationDuration: 0.75
@@ -536,6 +552,7 @@ MonoBehaviour:
   enableAnimator: 0
   meleeAttackSchedulesEnd: 0
   structureStandingOn: {fileID: 0}
+  transformationCoroutineRunning: 0
   movementPathVisualiser: {fileID: 0}
   onSelectedSound: 
   onOrderSound: GenericOrder
@@ -549,7 +566,7 @@ MonoBehaviour:
   retreatDuration: 0
   interractionDistance: 0.5
   isAllowingRetreat: 0
-  meleeAttackInterval: 2
+  meleeAttackInterval: 1.5
   activityUpdateInterval: 0.5
   isPausingActivities: 0
   nextMeleeAttackTime: 0
@@ -570,7 +587,7 @@ MonoBehaviour:
   visibilityRange: 7
   instantRotateTowardsTargetBeforeFiring: 0
   maxAttackers: 10
-  meleeCriticalHitChance: 1000
+  meleeCriticalHitChance: 0
   meleeCriticalDamageMultiplier: 4
   rangedCriticalDamageMultiplier: 4
   aimingMovementSpeedPenalty: 1
@@ -1048,18 +1065,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2344376125209424300, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
         type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.8355
+      objectReference: {fileID: 0}
+    - target: {fileID: 2344376125209424300, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
+        type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.1564586
+      value: 0.78377414
       objectReference: {fileID: 0}
     - target: {fileID: 2344376125209424300, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.168
+      value: 0.164
       objectReference: {fileID: 0}
     - target: {fileID: 2344376125209424300, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.45
+      value: 0.229
       objectReference: {fileID: 0}
     - target: {fileID: 2344376125209424300, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
         type: 3}
@@ -1099,12 +1121,43 @@ PrefabInstance:
     - target: {fileID: 2344376125209424300, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: 9.35
       objectReference: {fileID: 0}
     - target: {fileID: 3483443768723025771, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
         type: 3}
       propertyPath: m_Name
       value: Spear
+      objectReference: {fileID: 0}
+    - target: {fileID: 4518254980117775293, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
+        type: 3}
+      propertyPath: m_Size.x
+      value: 0.16064256
+      objectReference: {fileID: 0}
+    - target: {fileID: 4518254980117775293, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
+        type: 3}
+      propertyPath: m_Size.y
+      value: 1.2851405
+      objectReference: {fileID: 0}
+    - target: {fileID: 4518254980117775293, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: ff736c2597246fe4f8492e64e543dc4a,
+        type: 3}
+    - target: {fileID: 4518254980117775293, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
+        type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4518254980117775293, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
+        type: 3}
+      propertyPath: m_Color.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4518254980117775293, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
+        type: 3}
+      propertyPath: m_Color.r
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4518254980117775293, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
         type: 3}
@@ -1120,6 +1173,31 @@ PrefabInstance:
         type: 3}
       propertyPath: m_SortingLayerID
       value: 41196777
+      objectReference: {fileID: 0}
+    - target: {fileID: 4518254980117775293, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
+        type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5858432644834721831, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
+        type: 3}
+      propertyPath: m_Points.Array.data[0].x
+      value: -0.0025111437
+      objectReference: {fileID: 0}
+    - target: {fileID: 5858432644834721831, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
+        type: 3}
+      propertyPath: m_Points.Array.data[0].y
+      value: -0.58964884
+      objectReference: {fileID: 0}
+    - target: {fileID: 5858432644834721831, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
+        type: 3}
+      propertyPath: m_Points.Array.data[1].x
+      value: -0.007316865
+      objectReference: {fileID: 0}
+    - target: {fileID: 5858432644834721831, guid: a24a4a06597d76f4d8ed282d7fe00b2e,
+        type: 3}
+      propertyPath: m_Points.Array.data[1].y
+      value: 0.62786543
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a24a4a06597d76f4d8ed282d7fe00b2e, type: 3}
@@ -1661,6 +1739,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: StressBar
       objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784782, guid: 1b0a09966cd57694b820200488997ea0,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1b0a09966cd57694b820200488997ea0, type: 3}
 --- !u!4 &175985274248468449 stripped
@@ -1735,6 +1818,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: ReloadingBar
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784782, guid: 883d278259581564a839d426a9d7313b,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 883d278259581564a839d426a9d7313b, type: 3}
@@ -1811,6 +1899,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Healthbar
       objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784782, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7a17c69f5366f1641b5da4d59c1b50f5, type: 3}
 --- !u!4 &2693306996490788347 stripped
@@ -1885,6 +1978,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: AimBar
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784782, guid: b1e10a3364ae7d441a988ab102bcc1f9,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b1e10a3364ae7d441a988ab102bcc1f9, type: 3}

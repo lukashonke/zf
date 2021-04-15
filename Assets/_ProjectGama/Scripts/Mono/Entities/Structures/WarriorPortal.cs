@@ -55,31 +55,38 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     new PlayerBuyOrder()
                     {
                         preferedSlotIndex = 1,
-                        defaultLabel = "Spearman",
+                        defaultLabel = "Bowman",
                         menuItem = Gamesystem.Instance.buildingSettings.ItemsLookup[PrefabIds.Bowman].First(),
                         icon = Gamesystem.Instance.visualSettings.prefabIcons[PrefabIds.Bowman]
                     },
                     new PlayerBuyOrder()
                     {
                         preferedSlotIndex = 2,
-                        defaultLabel = "Spearman",
+                        defaultLabel = "Knight",
                         menuItem = Gamesystem.Instance.buildingSettings.ItemsLookup[PrefabIds.Knight].First(),
                         icon = Gamesystem.Instance.visualSettings.prefabIcons[PrefabIds.Knight]
                     },
                     new PlayerBuyOrder()
                     {
                         preferedSlotIndex = 3,
-                        defaultLabel = "Spearman",
+                        defaultLabel = "Blunderbussman",
                         menuItem = Gamesystem.Instance.buildingSettings.ItemsLookup[PrefabIds.Blunderbussman].First(),
                         icon = Gamesystem.Instance.visualSettings.prefabIcons[PrefabIds.Blunderbussman]
                     },
                     new PlayerBuyOrder()
                     {
                         preferedSlotIndex = 4,
-                        defaultLabel = "Build Speed Upgrade",
+                        defaultLabel = "Machinegunman",
+                        menuItem = Gamesystem.Instance.buildingSettings.ItemsLookup[PrefabIds.Machinegunman].First(),
+                        icon = Gamesystem.Instance.visualSettings.prefabIcons[PrefabIds.Machinegunman]
+                    },
+                    new PlayerBuyOrder()
+                    {
+                        preferedSlotIndex = 5,
+                        defaultLabel = "TEST Build Speed Upgrade",
                         menuItem = new BuildMenuItem
                         {
-                            label = "Build Speed Upgrade",
+                            label = "TEST Build Speed Upgrade",
                             priceItems = new ItemCost[] { new ItemCost(GameResource.Wood, 5) },
                             sellItems = new ItemCost[] { new ItemCost(GameResource.Wood, 5) },
                             entity = new UpgradeBuildEntity()
@@ -95,11 +102,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     },
                     new PlayerBuyOrder()
                     {
-                        preferedSlotIndex = 5,
-                        defaultLabel = "Build Count +1",
+                        preferedSlotIndex = 6,
+                        defaultLabel = "TEST Build Count +1",
                         menuItem = new BuildMenuItem
                         {
-                            label = "Build Count +1",
+                            label = "TEST Build Count +1",
                             priceItems = new ItemCost[] { new ItemCost(GameResource.Wood, 5) },
                             sellItems = new ItemCost[] { new ItemCost(GameResource.Wood, 5) },
                             entity = new UpgradeBuildEntity()
@@ -115,11 +122,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     },
                     new PlayerBuyOrder()
                     {
-                        preferedSlotIndex = 8,
-                        defaultLabel = "Global Speed Upgrade",
+                        preferedSlotIndex = 7,
+                        defaultLabel = "TEST Global Speed Upgrade",
                         menuItem = new BuildMenuItem
                         {
-                            label = "Global Speed Upgrade",
+                            label = "TEST Global Speed Upgrade",
                             priceItems = new ItemCost[] { new ItemCost(GameResource.Wood, 5) },
                             sellItems = new ItemCost[] { new ItemCost(GameResource.Wood, 5) },
                             entity = new UpgradeBuildEntity()

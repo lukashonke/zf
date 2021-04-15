@@ -64,6 +64,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public ProgressSettings progressSettings;
         [Required]
         public PriceSettings priceSettings;
+        [Required]
+        public ProjectileSettings projectileSettings;
         
         // other
         [FoldoutGroup("References")]public GamespaceCanvas GamespaceCanvas;
@@ -160,6 +162,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.woodResource, references.cctv, references.blockedPathPrefab, references.spreadArrowTrap, references.mudTrap, references.wallSpikesTrap, references.pushTrap,
                 references.workshopBench, references.defaultArrowResource, references.thinWoodenWall, references.piercingArrowResource, references.piercingStoneBulletResource,
                 references.stoneRockPrefab, references.explosiumRockPrefab,
+                references.soldierMachinegunPrefab,
                 references.soldierBlunderbussPrefab,
                 references.soldierKnightPrefab,
                 references.soldierSpearmanPrefab,
@@ -309,6 +312,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 StartCoroutine(RunHighPriorityChecks());
                 
                 damageSettings.Initialize();
+                projectileSettings.Initialize();
                 
                 SkillSystem.Initialize();
             }

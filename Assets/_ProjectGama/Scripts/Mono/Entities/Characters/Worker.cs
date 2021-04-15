@@ -294,7 +294,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (combat.HasMeleeAttack())
             {
-                Ai.Modules.Add(new SoldierMeleeAttackModule( aiUpdateInterval,  meleeAttackInterval));
+                Ai.Modules.Add(new SoldierMeleeAttackModule(aiUpdateInterval));
             }
 
             Ai.Modules.Add(new PlayerRequirementModule(5f));
@@ -1234,9 +1234,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (armor > 0) sb.AppendLine($"Armor: {armor} / {maxArmor}");
             sb.AppendLine($"Focus: {focus.GetWorkerFocusName()}");
 
-            if (isUnhappy)
+            sb.AppendLine($"Armor type: {armorType.ToString()}");
+
+            if (armorStrength > 0)
             {
-                sb.AppendLine($"Unhappy - no HP regeneration");
+                sb.AppendLine($"Armor strength: {armorStrength}");
             }
 
             return sb.ToString();

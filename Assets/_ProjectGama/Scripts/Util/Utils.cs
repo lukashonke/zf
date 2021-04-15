@@ -1007,7 +1007,7 @@ namespace Assets._ProjectGama.Scripts.Util
                     return Gamesystem.References.resourceStoneBulletIcon;
                 case GameResource.PiercingStoneBullet:
                     return Gamesystem.References.resourcePiercingStoneBulletIcon;
-                case GameResource.AdvancedBullet:
+                case GameResource.PiercingIronBullet:
                     return Gamesystem.References.resourceStoneBulletIcon;
                 case GameResource.DefaultMagicBullet:
                 case GameResource.InfiniteAmmo:
@@ -1134,8 +1134,8 @@ namespace Assets._ProjectGama.Scripts.Util
                     return "Magic Bullet";
                 case GameResource.InfiniteAmmo:
                     return "Infinite Ammo";
-                case GameResource.AdvancedBullet:
-                    return "-advanced- Bullet";
+                case GameResource.PiercingIronBullet:
+                    return "Iron Bullet";
                 default:
                     throw new ArgumentOutOfRangeException(nameof(resource), resource, null);
             }

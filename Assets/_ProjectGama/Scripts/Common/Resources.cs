@@ -11,7 +11,7 @@
         // ammo
         PiercingArrow,
         PiercingStoneBullet,
-        AdvancedBullet,
+        PiercingIronBullet,
 
         Explosium,
 
@@ -27,5 +27,7 @@
         InfiniteAmmo, //generic infinite ammo for some traps - like CorpsePullTrap which has no physical ammo
         
         Iron,
+        
+        DefaultIronBullet,
     }
 }

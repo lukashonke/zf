@@ -12,11 +12,14 @@ namespace Assets._ProjectGama.Scripts.Scriptable
     [CreateAssetMenu(fileName = "Damage Settings", menuName = "Gama/Configuration/Damage Settings")]
     public class DamageSettings : SerializedScriptableObject
     {
+        [Tooltip("Affects Armor strength formula")]
         public float defStrengthConstant = 0.06f;
+        
+        [Tooltip("More = more damage from hitting walls")]
+        public float collisionDamageMultiplier = 2f;
 
         [TableList]
         public List<DamageMul> damageMultipliers;
-        
         
         [Button("Create Armor Modifier")]
         private void CreateDamageMultiplier(ArmorType armorType)

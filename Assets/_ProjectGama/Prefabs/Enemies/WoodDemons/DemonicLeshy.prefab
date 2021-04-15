@@ -426,9 +426,10 @@ MonoBehaviour:
   team: 1
   activityPoints: 0
   physicalSize: 1
-  hp: 1000
-  maxHp: 1000
+  physicalWeight: 2.5
+  hp: 1500
   armor: 0
+  maxHp: 1500
   maxArmor: 0
   isAlive: 0
   armorStrength: 0
@@ -498,7 +499,7 @@ MonoBehaviour:
   distanceToSetEnemyAsAttackTarget: 0.5
   meleeDistance: 0.5
   isCurrentlyMeleeAttacking: 0
-  meleeDamage: 60
+  meleeDamage: 100
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1
@@ -636,7 +637,7 @@ MonoBehaviour:
   curHealth: 150
   maxArmor: 50
   curArmor: 0
-  displayThresholdPercent: 0.5
+  displayThresholdPercent: 0.9
   forceDraw: 0
 --- !u!114 &-4260504730755098326
 MonoBehaviour:

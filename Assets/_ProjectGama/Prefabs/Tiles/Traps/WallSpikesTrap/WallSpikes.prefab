@@ -328,9 +328,10 @@ MonoBehaviour:
   team: 0
   activityPoints: 0
   physicalSize: 1
+  physicalWeight: 1
   hp: 10
-  maxHp: 10
   armor: 0
+  maxHp: 10
   maxArmor: 0
   isAlive: 0
   armorStrength: 0
@@ -367,9 +368,9 @@ MonoBehaviour:
   minDamageDealt: 10
   damageDealInterval: 2
   holdEnemyInterval: 2
-  bleedDuration: 10
-  bleedInterval: 1
-  bleedDamage: 10
+  bleedDuration: 20
+  bleedInterval: 2
+  bleedDamage: 5
   baseChanceToHoldEnemy: 0
   holdingEnemies: 0
   maxHoldingEnemies: 5

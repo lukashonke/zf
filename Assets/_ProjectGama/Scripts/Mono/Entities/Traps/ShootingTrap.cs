@@ -33,9 +33,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class ShootingTrap : ReloadingTrap, ICanFire
     {
-        [FoldoutGroup("References")][Tooltip("Projectile fired by this trap.")]
-        public Dictionary<GameResource, GameObject> projectiles;
-
         public Transform muzzle;
 
         public ParticleSystem shootingEffect;
@@ -348,7 +345,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         private void FireOneProjectile(Vector3 target, float angle)
         {
-            var projectilePrefab = this.projectiles[loadedAmmoType];
+            var projectilePrefab = Gamesystem.Instance.projectileSettings.GetProjectile(loadedAmmoType, prefabId);
             var pos = this.GetPosition();
             var projectileInstance = PoolManager.Pools[Pools.Projectiles].Spawn(projectilePrefab, pos, this.transform.rotation, null).gameObject;
             var rb = projectileInstance.GetComponent<Rigidbody2D>();

@@ -173,6 +173,9 @@
         LycanSpreader = 119,
         
         DemonicLeshy = 120,
+        
+        VampireBait = 121,
+        WoodDemonBait = 122,
 
     } // pro lepsi mergovani, na konci radku vzdy carku
 }

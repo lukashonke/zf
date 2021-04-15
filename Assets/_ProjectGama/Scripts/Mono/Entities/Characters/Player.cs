@@ -422,7 +422,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.OnDie(killer);
 
-            Invoke("ResurrectSoldierAsZombie", delayToResurrectZombie);
+            if (killer != null && killer is Zombie zombie && (zombie.zombieClass.IsZombieType()))
+            {
+                Invoke("ResurrectSoldierAsZombie", delayToResurrectZombie);
+            }
 
             Gamestatus.Instance.OnPlayersChange();
         }

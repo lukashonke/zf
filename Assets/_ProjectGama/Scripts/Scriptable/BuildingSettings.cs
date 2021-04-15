@@ -444,6 +444,34 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.SkeletonBait,
+                        label = "Vampire bait",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200) },
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.vampireBaitPrefab,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = new ZombieBait().GetUiBriefDescription(),
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.SkeletonBait,
+                        label = "Wood Demon bait",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200) },
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.woodDemonBaitPrefab,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = new ZombieBait().GetUiBriefDescription(),
+                    },
+                    new BuildMenuItem
+                    {
                         id = PrefabIds.ZombieRepulsor,
                         label = "Zombie Repulsor",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
@@ -1065,6 +1093,27 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         description = "Deals lots of damage but makes a lot of noise.",
                         additionalDescription = new List<string>() { "60% crit rate" }, 
                     },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Machinegunman,
+                        label = "Machinegunman",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 700), new ItemCost(GameResource.Explosium, 50), new ItemCost(GameResource.Iron, 50)},
+                        //priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierBlunderbussPrefab.GetPlayer().dailyWage)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.soldierMachinegunPrefab,
+                            onSpawnAction = (go) => go.GetComponent<Soldier>().SetWeapon(SoldierWeapon.Smg)
+                        },
+                        buildOnGround = true,
+                        //requiredRooms = new List<RoomType> {RoomType.Barracks },
+                        spawnAtWarriorPortal = true,
+                        consumesPopulationLimit = true,
+                        builtWithoutPosition = true,
+                        buildDuration = 40f,
+                        description = "Deals lots of damage but makes a lot of noise.",
+                        additionalDescription = new List<string>() { "60% crit rate" }, 
+                    },
                     /*new BuildMenuItem
                     {
                         id = PrefabIds.Crossbowman,
@@ -1109,71 +1158,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 }},
                 new BuildMenuCategory { label = "Admin", items = new List<BuildMenuItem>()
                 {
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.Zombie,
-                        label = "Zombie Weak HORDE",
-                        priceItems = new ItemCost[0],
-                        priceDaily = new ItemCost[0],
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.zombieWeakPrefab,
-                            onSpawnAction = go =>
-                            {
-                                for (int i = 0; i < 10; i++)
-                                {
-                                    var pos = Utils.GenerateRandomPositionAround(go.transform.position, 1f, 0.1f);
-                                    Gamesystem.CreateObject(Gamesystem.References.zombieWeakPrefab, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
-                                }
-                            }
-                        },
-                        canBuildNearZombies = true
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.Infected,
-                        label = "Zombie HORDE",
-                        priceItems = new ItemCost[0],
-                        priceDaily = new ItemCost[0],
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.zombiePrefab,
-                            onSpawnAction = go =>
-                            {
-                                List<GameObject> zombies = new List<GameObject>() { Gamesystem.References.zombiePrefab, Gamesystem.References.zombieFatPrefab, Gamesystem.References.zombieSkinnyPrefab };
-
-                                for (int i = 0; i < 10; i++)
-                                {
-                                    var pos = Utils.GenerateRandomPositionAround(go.transform.position, 1f, 0.1f);
-                                    Gamesystem.CreateObject(zombies[Random.Range(0, zombies.Count)], pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
-                                }
-                            }
-                        },
-                        canBuildNearZombies = true
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.Zombie,
-                        label = "Zombie Enhanced HORDE",
-                        priceItems = new ItemCost[0],
-                        priceDaily = new ItemCost[0],
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.zombieEnhancedPrefab,
-                            onSpawnAction = go =>
-                            {
-                                for (int i = 0; i < 10; i++)
-                                {
-                                    var pos = Utils.GenerateRandomPositionAround(go.transform.position, 1f, 0.1f);
-                                    Gamesystem.CreateObject(Gamesystem.References.zombieEnhancedPrefab, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
-                                }
-                            }
-                        },
-                        canBuildNearZombies = true
-                    },
                     new BuildMenuItem
                     {
                         id = PrefabIds.ZombieCrippled,
@@ -1372,21 +1356,21 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.Vodyanoy,
-                        label = "Vodyanoy",
+                        id = PrefabIds.DemonicLeshy,
+                        label = "Demonic Leshy",
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.References.vodyanoyPrefab,
+                            prefab = Gamesystem.References.demonicLeshyPrefab,
                         },
                         canBuildNearZombies = true,
-                        description = "A demon",
+                        description = "A wood demon",
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.Vodyanoy,
+                        id = PrefabIds.Vampire,
                         label = "Vampire",
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
@@ -1398,6 +1382,20 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         canBuildNearZombies = true,
                         description = "A vampire",
                     },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Vodyanoy,
+                        label = "Vodyanoy (TODO)",
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.vodyanoyPrefab,
+                        },
+                        canBuildNearZombies = true,
+                        description = "A demon",
+                    },
                     new BuildMenuItem // TODO skeleton a werewolf nemaji utok
                     {
                         id = PrefabIds.Zombie,
@@ -1406,6 +1404,101 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.References.shootingTargetPrefab,
+                        },
+                        canBuildNearZombies = true
+                    },
+                    new BuildMenuItem
+                    {
+                        label = "Delete",
+                        action = BuildAction.DeleteLiving,
+                        cursorType = CorsorType.Delete,
+                    }
+                }},
+                new BuildMenuCategory { label = "AdminHordes", items = new List<BuildMenuItem>()
+                {
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Zombie,
+                        label = "Crippled Zombies",
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.zombieCrippledPrefab,
+                            onSpawnAction = go =>
+                            {
+                                for (int i = 0; i < 10; i++)
+                                {
+                                    var pos = Utils.GenerateRandomPositionAround(go.transform.position, 1f, 0.1f);
+                                    Gamesystem.CreateObject(Gamesystem.References.zombieCrippledPrefab, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
+                                }
+                            }
+                        },
+                        canBuildNearZombies = true
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Zombie,
+                        label = "Weak Zombies",
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.zombieWeakPrefab,
+                            onSpawnAction = go =>
+                            {
+                                for (int i = 0; i < 10; i++)
+                                {
+                                    var pos = Utils.GenerateRandomPositionAround(go.transform.position, 1f, 0.1f);
+                                    Gamesystem.CreateObject(Gamesystem.References.zombieWeakPrefab, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
+                                }
+                            }
+                        },
+                        canBuildNearZombies = true
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Zombie,
+                        label = "Zombies",
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.zombiePrefab,
+                            onSpawnAction = go =>
+                            {
+                                List<GameObject> zombies = new List<GameObject>() { Gamesystem.References.zombiePrefab, Gamesystem.References.zombieFatPrefab, Gamesystem.References.zombieSkinnyPrefab };
+
+                                for (int i = 0; i < 10; i++)
+                                {
+                                    var pos = Utils.GenerateRandomPositionAround(go.transform.position, 1f, 0.1f);
+                                    Gamesystem.CreateObject(zombies[Random.Range(0, zombies.Count)], pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
+                                }
+                            }
+                        },
+                        canBuildNearZombies = true
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Zombie,
+                        label = "Demonic Zombies",
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.zombieEnhancedPrefab,
+                            onSpawnAction = go =>
+                            {
+                                for (int i = 0; i < 10; i++)
+                                {
+                                    var pos = Utils.GenerateRandomPositionAround(go.transform.position, 1f, 0.1f);
+                                    Gamesystem.CreateObject(Gamesystem.References.zombieEnhancedPrefab, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
+                                }
+                            }
                         },
                         canBuildNearZombies = true
                     },

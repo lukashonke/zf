@@ -86,6 +86,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
         private bool isHitting;
 
+        private int rotationDirection = -1; // -1 = clock-wise
+
         private IEnumerator SwordAttackCoroutine()
         {
             var soldier = (Soldier) character;
@@ -116,7 +118,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             var origRotation = soldier.transform.rotation;
             var origWeaponRotation = weapon.transform.localRotation;
 
-            soldier.rb.AddTorque(firstTorque);
+            soldier.rb.AddTorque(firstTorque * rotationDirection);
 
             yield return new WaitForSeconds(0.2f);
 
@@ -132,7 +134,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                 weapon.transform.localPosition.z);
             while (meleeAttackTime < meleeAttackEnd)
             {
-                soldier.rb.AddTorque(animationCurve.Evaluate(meleeAttackTime));
+                soldier.rb.AddTorque(animationCurve.Evaluate(meleeAttackTime) * rotationDirection);
 
                 meleeAttackTime += Time.fixedDeltaTime;
 

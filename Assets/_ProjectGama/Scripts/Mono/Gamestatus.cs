@@ -93,8 +93,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             resourceMetadata[GameResource.PiercingStoneBullet].tradeSettings.priceFor1WhenBoughtForMoney = 2;
             resourceMetadata[GameResource.PiercingStoneBullet].tradeSettings.slotTaken = 1;
 
-            resourceMetadata[GameResource.AdvancedBullet].tradeSettings.priceFor1WhenBoughtForMoney = 4;
-            resourceMetadata[GameResource.AdvancedBullet].tradeSettings.slotTaken = 1;
+            resourceMetadata[GameResource.PiercingIronBullet].tradeSettings.priceFor1WhenBoughtForMoney = 4;
+            resourceMetadata[GameResource.PiercingIronBullet].tradeSettings.slotTaken = 1;
         }
 
         public void Start()
@@ -530,7 +530,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         }
 
         public void OnPistolAmmoAutobuy(bool b) => OnAutobuy(b, GameResource.PiercingStoneBullet);
-        public void OnRifleAmmoAutobuy(bool b) => OnAutobuy(b, GameResource.AdvancedBullet);
+        public void OnRifleAmmoAutobuy(bool b) => OnAutobuy(b, GameResource.PiercingIronBullet);
         public void OnArrowAutobuy(bool b) => OnAutobuy(b, GameResource.PiercingArrow);
 
         private void OnAutobuy(bool b, GameResource resource)

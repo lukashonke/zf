@@ -40,8 +40,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("References")][Tooltip("Child object where projectiles are spawned.")]
         public GameObject muzzle;
         [FoldoutGroup("References")]
-        [Tooltip("Projectile fired by this soldier.")]
-        public Dictionary<GameResource, GameObject> projectiles;
         [FoldoutGroup("References")][Tooltip("VFX effect when soldier shoots.")]
         public ParticleSystem shootEffect;
         [FoldoutGroup("References")][Tooltip("Weapon soldier holds if separated from soldiers animations.")]
@@ -252,7 +250,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (combat.HasMeleeAttack())
             {
-                Ai.Modules.Add(new SoldierMeleeAttackModule(.05f, meleeAttackInterval));
+                Ai.Modules.Add(new SoldierMeleeAttackModule(.05f));
             }
 
             Ai.Modules.Add(new GuardPositionModule(aiUpdateInterval));
@@ -663,9 +661,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             sb.AppendLine($"Level: {level}");
             sb.AppendLine($"XP: {experience} / {Gamesystem.Instance.progressSettings.levelUpExperienceRequired[level+1]}");
 
-            if (isUnhappy)
+            sb.AppendLine($"Attack type: {attackType.ToString()}");
+            sb.AppendLine($"Armor type: {armorType.ToString()}");
+
+            if (armorStrength > 0)
             {
-                sb.AppendLine($"Unhappy - no HP regeneration");
+                sb.AppendLine($"Armor strength: {armorStrength}");
             }
 
             if(isReloading) sb.AppendLine($"reloading");

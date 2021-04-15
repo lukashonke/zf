@@ -425,9 +425,10 @@ MonoBehaviour:
   team: 1
   activityPoints: 0
   physicalSize: 1
-  hp: 500
-  maxHp: 500
+  physicalWeight: 1.5
+  hp: 200
   armor: 0
+  maxHp: 200
   maxArmor: 0
   isAlive: 0
   armorStrength: 0
@@ -522,6 +523,7 @@ MonoBehaviour:
   enableAnimator: 0
   meleeAttackSchedulesEnd: 1
   structureStandingOn: {fileID: 0}
+  transformationCoroutineRunning: 0
   onZombieRandomSound: 
   meleeAttackInterval: 1
   aiUpdateInterval: 0.2
@@ -634,7 +636,7 @@ MonoBehaviour:
   curHealth: 150
   maxArmor: 50
   curArmor: 0
-  displayThresholdPercent: 0.5
+  displayThresholdPercent: 0.9
   forceDraw: 0
 --- !u!114 &-4260504730755098326
 MonoBehaviour:

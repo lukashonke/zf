@@ -13,5 +13,6 @@
         
         WoodenStructure = 6,
         StoneStructure = 7,
+        Skeleton = 8,
     }
 }

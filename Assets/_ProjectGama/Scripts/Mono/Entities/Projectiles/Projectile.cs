@@ -428,9 +428,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
                     }
                 }
 
-                if (hitEntity is Character ch)
+                if (hitEntity is Character ch && forceApply > 0)
                 {
-                    ch.ApplyForce(this.rb.velocity.normalized * forceApply);
+                    var armorTypeMul = Utils.GetAttackToArmorDamageMultiplier(attackType, ch.armorType);
+                    
+                    ch.ApplyForce(this.rb.velocity.normalized * forceApply * armorTypeMul);
                 }
 
                 entitiesDealtDamageTo ++;
@@ -445,8 +447,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 
                 var finalDamage = damage + Random.Range(-damageRandomAdd, damageRandomAdd);
 
-                var result = hitEntity.ReceiveDamage(finalDamage, this, isCritical, collisionPosition, attackType);
-
                 var ammo = this.projectileType.GetAmmo();
 
                 // calculate base damage
@@ -458,6 +458,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
                 // apply AmmoEffect modifier
                 projectileAmmoEffect?.CalculateDamage(ref finalDamage, isCritical, attackType, hitEntity, ownerCharacter);
 
+                var result = hitEntity.ReceiveDamage(finalDamage, this, isCritical, collisionPosition, attackType);
+                
                 // run onhit triggers
                 onHitAction?.Invoke(hitEntity, isCritical);
                 projectileAmmoEffect?.OnProjectileHit(this, hitEntity, isCritical);

@@ -328,8 +328,7 @@ MonoBehaviour:
   serializationData:
     SerializedFormat: 2
     SerializedBytes: 
-    ReferencedUnityObjects:
-    - {fileID: 100000, guid: f2b9fcf133b386e47847280cc0e6f672, type: 3}
+    ReferencedUnityObjects: []
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -503,50 +502,16 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-    - Name: projectiles
+    - Name: skillActions
+      Entry: 6
+      Data: 
+    - Name: skills
       Entry: 7
-      Data: 8|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.GameResource,
-        Assembly-CSharp],[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 9|System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Common.GameResource,
+      Data: 8|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.EntitySkill,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 12
-      Data: 2
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 12
-    - Name: $v
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 4
-    - Name: $v
-      Entry: 10
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
     - Name: 
       Entry: 13
       Data: 
@@ -585,13 +550,14 @@ MonoBehaviour:
   team: 0
   activityPoints: 60
   physicalSize: 1
+  physicalWeight: 1
   hp: 100
-  maxHp: 100
   armor: 0
+  maxHp: 100
   maxArmor: 0
   isAlive: 0
   armorStrength: 0
-  armorType: 0
+  armorType: 1
   attackType: 3
   attackers: []
   attackersCount: 0
@@ -623,6 +589,8 @@ MonoBehaviour:
   footstepsGrass: GrassFootstep
   footstepsMud: MudFootsteps
   level: 1
+  experience: 0
+  canLevelUp: 0
   positionInt: {x: 0, y: 0, z: 0}
   onDieIntervalTillDisappears: 300
   attackTarget: {fileID: 0}
@@ -680,6 +648,7 @@ MonoBehaviour:
   enableAnimator: 0
   meleeAttackSchedulesEnd: 0
   structureStandingOn: {fileID: 0}
+  transformationCoroutineRunning: 0
   movementPathVisualiser: {fileID: 0}
   onSelectedSound: 
   onOrderSound: GenericOrder
@@ -723,7 +692,7 @@ MonoBehaviour:
   guardTarget: {x: 0, y: 0, z: 0}
   hasRangedAttack: 1
   fullAutoShootInterval: 0
-  reloadDuration: 6
+  reloadDuration: 2.5
   canReloadWhileMoving: 0
   magazineCapacity: 1
   magazineAmmo: 1
@@ -793,7 +762,7 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0.1
-      value: 0.3
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 34
@@ -802,7 +771,7 @@ MonoBehaviour:
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 1.2
-      value: 0.3
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 34
@@ -825,7 +794,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   minAccuracy: 10
-  minCritRate: 10
+  minCritRate: 0
   minAimingDuration: 0.25
   forcedFireMode: 3
   currentFireMode: 0
@@ -1417,12 +1386,12 @@ PrefabInstance:
     - target: {fileID: 2147349491090910160, guid: 648fadc303a338e4d98709034318503b,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.182
+      value: -0.01
       objectReference: {fileID: 0}
     - target: {fileID: 2147349491090910160, guid: 648fadc303a338e4d98709034318503b,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.201
+      value: 0.44
       objectReference: {fileID: 0}
     - target: {fileID: 2147349491090910160, guid: 648fadc303a338e4d98709034318503b,
         type: 3}
@@ -1493,6 +1462,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_RootOrder
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4096043224924891649, guid: 648fadc303a338e4d98709034318503b,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 5.88
+      objectReference: {fileID: 0}
+    - target: {fileID: 4096043224924891649, guid: 648fadc303a338e4d98709034318503b,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.81
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2147349491090910162, guid: 648fadc303a338e4d98709034318503b, type: 3}

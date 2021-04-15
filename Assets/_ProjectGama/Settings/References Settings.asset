@@ -163,20 +163,12 @@ MonoBehaviour:
     type: 3}
   zombieSpawnerPrefab: {fileID: 7133796177211762843, guid: 9f8e7fb38f8b1a143b616330c92a218e,
     type: 3}
-  zombieBaitPrefab: {fileID: 4221405765708741739, guid: 5584e6d05ef1b8943b8a51e5450bff4a,
-    type: 3}
-  werewolfBaitPrefab: {fileID: 4221405765708741739, guid: 1d97a738f8183c24fae7f6c771e50d54,
-    type: 3}
-  skeletonBaitPrefab: {fileID: 4221405765708741739, guid: b9350e63494623f469f187e3cfedcb1a,
-    type: 3}
   rotateChainTrap: {fileID: 6482010053053118006, guid: c1a50731249408445b4ab881e9338249,
     type: 3}
   gunTrap: {fileID: 8795879104090344160, guid: c97c0b4935634584d818c03789732c14, type: 3}
   rotatingGunTrap: {fileID: 8795879104090344160, guid: 1f3f8bcc5f937bc429dd6b57fa634f82,
     type: 3}
   shipCannonTrap: {fileID: 8795879104090344160, guid: 4bf0ac765a81a2c4b90e3506755c9dbd,
-    type: 3}
-  stunTrap: {fileID: 8795879104090344160, guid: 3647db2f645e7394184888c0a89fabfd,
     type: 3}
   rotatingStunTrap: {fileID: 8795879104090344160, guid: 4f67e38ab69974546a399106baa93a2d,
     type: 3}
@@ -186,7 +178,15 @@ MonoBehaviour:
     type: 3}
   corpsePullTrap: {fileID: 8795879104090344160, guid: bc0c02bf2e0b2f9418a9b09f8b8a5391,
     type: 3}
-  soldierPrefab: {fileID: 7742578782498104342, guid: b1962fd2cd1ac8b4c89422c47b3b8f0c,
+  zombieBaitPrefab: {fileID: 4221405765708741739, guid: 5584e6d05ef1b8943b8a51e5450bff4a,
+    type: 3}
+  werewolfBaitPrefab: {fileID: 4221405765708741739, guid: 1d97a738f8183c24fae7f6c771e50d54,
+    type: 3}
+  skeletonBaitPrefab: {fileID: 4221405765708741739, guid: b9350e63494623f469f187e3cfedcb1a,
+    type: 3}
+  vampireBaitPrefab: {fileID: 4221405765708741739, guid: 80eefd3a33c7ea14d9a34eff5a0baa28,
+    type: 3}
+  woodDemonBaitPrefab: {fileID: 4221405765708741739, guid: a597ef1229fd13b4a8cbf86c15add80c,
     type: 3}
   soldierSpearmanPrefab: {fileID: 7742578782498104342, guid: 605c89c8867214d4e8480183a37a3243,
     type: 3}
@@ -194,19 +194,13 @@ MonoBehaviour:
     type: 3}
   soldierBlunderbussPrefab: {fileID: 7742578782498104342, guid: 5c6e5c62b1af76441b2bb5b3d2ead041,
     type: 3}
-  soldierSmgPrefab: {fileID: 7742578782498104342, guid: bdb079d37a5d6fa42b44997acc3e8f8d,
-    type: 3}
-  soldierRiflePrefab: {fileID: 7742578782498104342, guid: 0d38c0c81a7fc25448b78be50af863fe,
-    type: 3}
-  soldierCrossbowPrefab: {fileID: 7742578782498104342, guid: f76e5a61a553ee44198e84d153655ad5,
-    type: 3}
   soldierBowPrefab: {fileID: 7742578782498104342, guid: 78b57ea9dad337d4cadb7807cd8b3e70,
     type: 3}
   soldierMagePrefab: {fileID: 7742578782498104342, guid: 73c06f464457d8a47a994d766782438a,
     type: 3}
-  workerPrefab: {fileID: 5436768287058948171, guid: c69b7a4516cdc8a47a680e57c64c5bbd,
+  soldierMachinegunPrefab: {fileID: 7742578782498104342, guid: bdb079d37a5d6fa42b44997acc3e8f8d,
     type: 3}
-  soldierSpineTestPrefab: {fileID: 7742578782498104342, guid: b1962fd2cd1ac8b4c89422c47b3b8f0c,
+  workerPrefab: {fileID: 5436768287058948171, guid: c69b7a4516cdc8a47a680e57c64c5bbd,
     type: 3}
   zombieCrippledPrefab: {fileID: 7315946960774672195, guid: 0a52960a07f5e1d439da78c8d507ad92,
     type: 3}
@@ -237,6 +231,8 @@ MonoBehaviour:
   werewolfPrefab: {fileID: 7315946960774672195, guid: 754dc1b08eb335e46b87de3bbbe51037,
     type: 3}
   leshyPrefab: {fileID: 7315946960774672195, guid: 51c185a11258170498f45ad93b07e4ec,
+    type: 3}
+  demonicLeshyPrefab: {fileID: 7315946960774672195, guid: 9999db5264689874aa51a0b4d8b6d55f,
     type: 3}
   vodyanoyPrefab: {fileID: 7315946960774672195, guid: 30306725f8c03f04798312e96cc6ba12,
     type: 3}
@@ -299,9 +295,9 @@ MonoBehaviour:
     type: 3}
   defaultArrow: {fileID: 8996022978090475691, guid: f3376b9c7dae5ff4c8890e10856d02e6,
     type: 3}
-  defaultMagicBullet: {fileID: 1979048356021752, guid: 80f929001823afc45b8e837c6cef2de7,
-    type: 3}
   piercingArrow: {fileID: 8996022978090475691, guid: 88d5c5e1dae62f04fbd7a68b91234909,
+    type: 3}
+  defaultMagicBullet: {fileID: 1979048356021752, guid: 80f929001823afc45b8e837c6cef2de7,
     type: 3}
   defaultStoneBullet: {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
   piercingStoneBullet: {fileID: 100000, guid: f2b9fcf133b386e47847280cc0e6f672, type: 3}

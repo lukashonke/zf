@@ -88,7 +88,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                     character.SetAttackTarget(hatedWithDistance.entity);
                     foundAttackTarget = true;
 
-                    ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(character.GetPosition(), hatedWithDistance.entity.GetPosition(), new Color(1, 0, 0, 0.2f)), .2f, character.gameObject, false);
+                    //ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(character.GetPosition(), hatedWithDistance.entity.GetPosition(), new Color(1, 0, 0, 0.2f)), .2f, character.gameObject, false);
 
                     break;
                 }

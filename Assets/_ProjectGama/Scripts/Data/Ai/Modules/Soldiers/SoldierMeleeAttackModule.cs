@@ -10,14 +10,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
     /// </summary>
     public class SoldierMeleeAttackModule : AiModule
     {
-        /// <summary>
-        /// how often can backup melee attack be activated
-        /// </summary>
-        public float meleeAttackInterval;
-
-        public SoldierMeleeAttackModule(float updateInterval, float attackInterval) : base(updateInterval)
+        public SoldierMeleeAttackModule(float updateInterval) : base(updateInterval)
         {
-            this.meleeAttackInterval = attackInterval;
         }
 
         public override void OnStart(Character character)
@@ -47,7 +41,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
                     {
                         if (player.nextMeleeAttackTime < Time.time)
                         {
-                            player.nextMeleeAttackTime = Time.time + meleeAttackInterval;
+                            player.nextMeleeAttackTime = Time.time + player.meleeAttackInterval;
 
                             if (player.meleeBar != null)
                             {

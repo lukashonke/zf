@@ -88,16 +88,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [JsonProperty][FoldoutGroup("Main")][Tooltip("Default 1. Affects accuracy of projectiles, etc. Bigger entities are easier to hit. Smaller are more difficult to hit.")]
         public float physicalSize = 1;
 
-        [DesignVariable][JsonProperty][FoldoutGroup("Health")][HorizontalGroup("Health/Hp")][MinValue(0)][MaxValue("maxHp")][Tooltip("How much health points does the entity currently have")]
+        [JsonProperty][FoldoutGroup("Main")][Tooltip("Default 1. Affects physical pushing of this entity. This value affects RigidBody2D mass making this object physically heavier.")]
+        public float physicalWeight = 1;
+
+        [DesignVariable][JsonProperty][FoldoutGroup("Health")][HorizontalGroup("Health/CurrentHp")][Tooltip("How much health points does the entity currently have")][ProgressBar(0, "maxHp", 1, 0, 0, Height = 20)]
         public int hp;
-
-        [JsonProperty][FoldoutGroup("Health")][HorizontalGroup("Health/Hp")][MinValue(0)][MaxValue(1000000)][Tooltip("Max number of health points")]
-        public int maxHp;
-
-        [JsonProperty] [FoldoutGroup("Health")] [HorizontalGroup("Health/Armor")] [Tooltip("How much armor points does the entity currently have")]
+        [JsonProperty] [FoldoutGroup("Health")] [HorizontalGroup("Health/CurrentArmor")] [ProgressBar(0, "maxArmor", 1, 1, 0)][Tooltip("How much armor points does the entity currently have")]
         public int armor;
-        [JsonProperty] [FoldoutGroup("Health")] [HorizontalGroup("Health/Armor")] [Tooltip("How much armor points does the entity currently have")]
+
+        [JsonProperty][FoldoutGroup("Health")][HorizontalGroup("Health/MaxHp")][MinValue(0)][MaxValue(1000000)][Tooltip("Max number of health points")]
+        public int maxHp;
+        [JsonProperty] [FoldoutGroup("Health")] [HorizontalGroup("Health/MaxHp")] [Tooltip("How much armor points does the entity currently have")]
         public int maxArmor;
+
 
         [JsonProperty] [FoldoutGroup("Health")] [ReadOnly] [Tooltip("Specifies if entity is alive or dead.")]
         public bool isAlive;
@@ -197,6 +200,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             }
 
             rb = GetComponent<Rigidbody2D>();
+
+            if (rb != null)
+            {
+                rb.mass *= physicalWeight;
+            }
 
             triggerCollider = GetComponents<Collider2D>().FirstOrDefault(t => t.isTrigger);
             if (triggerCollider == null)
@@ -1649,11 +1657,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         public virtual void PlayOnProjectileHitSound(GameResource ammoType)
         {
-            if (ammoType == GameResource.PiercingArrow)
+            if (ammoType == GameResource.PiercingArrow || ammoType == GameResource.DefaultArrow)
             {
                 PlaySound(onArrowHitSound);
             }
-            else if (ammoType == GameResource.PiercingStoneBullet || ammoType == GameResource.AdvancedBullet)
+            else if (ammoType == GameResource.PiercingStoneBullet || ammoType == GameResource.PiercingIronBullet || ammoType == GameResource.DefaultStoneBullet || ammoType == GameResource.DefaultIronBullet)
             {
                 PlaySound(onGunHitSound);
             }
@@ -1839,7 +1847,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         public virtual int GetCollisionDamage(float velocity)
         {
-            return (int) (velocity * Constants.collisionDamageMultiplier);
+            return (int) (velocity * Gamesystem.Instance.damageSettings.collisionDamageMultiplier);
         }
 
         public virtual bool CollisionDamageHasReuse()

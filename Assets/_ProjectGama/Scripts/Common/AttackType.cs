@@ -50,8 +50,7 @@
         /// </summary>
         public static bool IsStaticDamageAttackType(this AttackType attackType)
         {
-            return attackType == AttackType.Bleed
-                   || attackType == AttackType.Reflected;
+            return attackType == AttackType.Reflected;
         }
         
         public static bool IsMagicalDamageAttackType(this AttackType attackType)

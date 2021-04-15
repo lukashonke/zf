@@ -1401,6 +1401,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     var angle = Utils.GetCollisionAngle(collision);
 
                     var damage = collidedWith.GetCollisionDamage(velocity);
+                    
+                    Utils.CalculateFinalDamage(ref damage, false, AttackType.PhysicalForce, this, collidedWith);
 
                     Debug.Log("collision damage " + damage + ", angle " + angle);
 
@@ -2161,8 +2163,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             while(isAlive && isBleeding && Time.time < bleedUntil)
             {
-                ReceiveDamage(bleedDamage, null, false, GetPosition(), AttackType.Bleed);
-                Message("Bleeding!");
+                var finalDamage = bleedDamage;
+                
+                Utils.CalculateFinalDamage(ref finalDamage, false, AttackType.Bleed, this, null);
+
+                if (finalDamage > 0)
+                {
+                    ReceiveDamage(finalDamage, null, false, GetPosition(), AttackType.Bleed);
+                    Message("Bleeding!");    
+                }
+                
                 yield return new WaitForSeconds(bleedInterval);
             }
         }

@@ -112,7 +112,7 @@ GameObject:
   - component: {fileID: 4760270669870375528}
   - component: {fileID: 6012403455395438956}
   m_Layer: 11
-  m_Name: SoldierHeroMage
+  m_Name: SoldierScientist
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -231,8 +231,7 @@ MonoBehaviour:
   serializationData:
     SerializedFormat: 2
     SerializedBytes: 
-    ReferencedUnityObjects:
-    - {fileID: 1979048356021752, guid: 80f929001823afc45b8e837c6cef2de7, type: 3}
+    ReferencedUnityObjects: []
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -423,6 +422,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: skillActions
+      Entry: 6
+      Data: 
     - Name: skills
       Entry: 7
       Data: 10|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.EntitySkill,
@@ -430,47 +432,6 @@ MonoBehaviour:
     - Name: 
       Entry: 12
       Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: skillActions
-      Entry: 6
-      Data: 
-    - Name: projectiles
-      Entry: 7
-      Data: 11|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.GameResource,
-        Assembly-CSharp],[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 12|System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Common.GameResource,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 13
-    - Name: $v
-      Entry: 10
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
     - Name: 
       Entry: 13
       Data: 
@@ -509,14 +470,15 @@ MonoBehaviour:
   team: 0
   activityPoints: 0
   physicalSize: 1
-  hp: 200
-  maxHp: 200
+  physicalWeight: 1
+  hp: 100
   armor: 0
+  maxHp: 100
   maxArmor: 0
   isAlive: 0
   armorStrength: 0
-  armorType: 0
-  attackType: 5
+  armorType: 1
+  attackType: 7
   attackers: []
   attackersCount: 0
   carriedBy: {fileID: 0}
@@ -606,6 +568,7 @@ MonoBehaviour:
   enableAnimator: 1
   meleeAttackSchedulesEnd: 0
   structureStandingOn: {fileID: 0}
+  transformationCoroutineRunning: 0
   movementPathVisualiser: {fileID: 0}
   onSelectedSound: 
   onOrderSound: GenericOrder
@@ -640,7 +603,7 @@ MonoBehaviour:
   visibilityRange: 7
   instantRotateTowardsTargetBeforeFiring: 0
   maxAttackers: 10
-  meleeCriticalHitChance: 750
+  meleeCriticalHitChance: 0
   meleeCriticalDamageMultiplier: 4
   rangedCriticalDamageMultiplier: 4
   aimingMovementSpeedPenalty: 1
@@ -657,7 +620,7 @@ MonoBehaviour:
   loadedAmmo: 13
   usesAmmo: 0
   isReloading: 0
-  shootDamage: 40
+  shootDamage: 50
   maxShootDistance: 5
   maxAngleToShoot: 8
   isHoldingFire: 0
@@ -718,8 +681,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: 0.10037595
-      value: 0.9
+      time: 0.1
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 34
@@ -727,8 +690,8 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 1.0039062
-      value: 0.9
+      time: 1.2
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 34

@@ -121,9 +121,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject wallSpikesTrap;
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject pushTrap;
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject zombieSpawnerPrefab;
-        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject zombieBaitPrefab;
-        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject werewolfBaitPrefab;
-        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject skeletonBaitPrefab;
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject rotateChainTrap;
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject gunTrap;
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject rotatingGunTrap;
@@ -132,12 +129,19 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject blowupManTrap;
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject decoyTrap;
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject corpsePullTrap;
+        
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject zombieBaitPrefab;
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject werewolfBaitPrefab;
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject skeletonBaitPrefab;
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject vampireBaitPrefab;
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject woodDemonBaitPrefab;
 
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierSpearmanPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierKnightPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierBlunderbussPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierBowPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierMagePrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierMachinegunPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject workerPrefab;
 
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject zombieCrippledPrefab;

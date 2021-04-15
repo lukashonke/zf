@@ -327,8 +327,7 @@ MonoBehaviour:
   serializationData:
     SerializedFormat: 2
     SerializedBytes: 
-    ReferencedUnityObjects:
-    - {fileID: 8996022978090475691, guid: f3376b9c7dae5ff4c8890e10856d02e6, type: 3}
+    ReferencedUnityObjects: []
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -518,56 +517,6 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-    - Name: projectiles
-      Entry: 7
-      Data: 9|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.GameResource,
-        Assembly-CSharp],[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 10|System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Common.GameResource,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 12
-      Data: 2
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 11
-    - Name: $v
-      Entry: 10
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 3
-    - Name: $v
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
     - Name: aimBar
       Entry: 6
       Data: 
@@ -600,13 +549,14 @@ MonoBehaviour:
   team: 0
   activityPoints: 60
   physicalSize: 1
+  physicalWeight: 1
   hp: 100
-  maxHp: 100
   armor: 0
+  maxHp: 100
   maxArmor: 0
   isAlive: 0
   armorStrength: 0
-  armorType: 0
+  armorType: 1
   attackType: 2
   attackers: []
   attackersCount: 0
@@ -697,6 +647,7 @@ MonoBehaviour:
   enableAnimator: 0
   meleeAttackSchedulesEnd: 0
   structureStandingOn: {fileID: 0}
+  transformationCoroutineRunning: 0
   movementPathVisualiser: {fileID: 0}
   onSelectedSound: 
   onOrderSound: GenericOrder
@@ -740,7 +691,7 @@ MonoBehaviour:
   guardTarget: {x: 0, y: 0, z: 0}
   hasRangedAttack: 1
   fullAutoShootInterval: 0.2
-  reloadDuration: 2
+  reloadDuration: 1.25
   canReloadWhileMoving: 0
   magazineCapacity: 1
   magazineAmmo: 1
@@ -763,17 +714,17 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0.10076904
       value: 0.305188
-      inSlope: 0.81396884
-      outSlope: 0.81396884
+      inSlope: 0.630402
+      outSlope: 0.630402
       tangentMode: 34
       weightedMode: 0
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 1.2029419
-      value: 1.2023224
-      inSlope: 0.81396884
-      outSlope: 0.81396884
+      value: 1
+      inSlope: 0.630402
+      outSlope: 0.630402
       tangentMode: 34
       weightedMode: 0
       inWeight: 0.33333334
@@ -810,7 +761,7 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0.1
-      value: 0.3
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 34
@@ -819,7 +770,7 @@ MonoBehaviour:
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 1.2
-      value: 0.3
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 34
@@ -842,7 +793,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   minAccuracy: 10
-  minCritRate: 10
+  minCritRate: 0
   minAimingDuration: 0.1
   forcedFireMode: 3
   currentFireMode: 0

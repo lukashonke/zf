@@ -67,9 +67,9 @@ public class BearTrap : ReloadingTrap
             {
                 this.renderer.sprite = this.shootedSprite;
                 entity.SetRooted(true, this, Time.time + this.immobilizeDuration);
-                entity.SetBleeding(true, this.immobilizeDuration, this.bleedDamage, bleedInterval);
+                entity.SetBleeding(true, Time.time + this.bleedGiveDuration, this.bleedDamage, bleedInterval);
                 
-                Gamesystem.Instance.TextManager.Add($"clap!", entity.GetPosition(), TextManagerKeys.keyDebuff);
+                Gamesystem.Instance.TextManager.Add($"CLAP!", entity.GetPosition(), TextManagerKeys.keyDebuff);
                 
                 this.isReloaded = false;
             }
