@@ -163,6 +163,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.workshopBench, references.defaultArrowResource, references.thinWoodenWall, references.piercingArrowResource, references.piercingStoneBulletResource,
                 references.stoneRockPrefab, references.explosiumRockPrefab,
                 references.soldierMachinegunPrefab,
+                references.ballistaTrap,
                 references.soldierBlunderbussPrefab,
                 references.soldierKnightPrefab,
                 references.soldierSpearmanPrefab,

@@ -25,6 +25,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     {
         [FoldoutGroup("References")]
         public TrapTrigger.TrapTrigger trapTrigger;
+        
+        [FoldoutGroup("References")]
+        public GameObject workerAccessPoint;
+
+        [FoldoutGroup("Trap")] [ReadOnly] public Vector3Int[] tiles;
 
         [FoldoutGroup("References")]
         public ReloadIndicator reloadIndicator;
@@ -62,6 +67,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         protected float triggerValidityCheckInterval = .3f;
 
         private bool forceTriggerShown = false;
+        
+        protected int width = 1;
+        protected int height = 1;
 
         protected Quaternion originalRotation;
 
@@ -114,6 +122,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
 
             RunDelayedStart();
+
+            this.tiles = GetTiles();
         }
 
         /// <summary>
@@ -335,6 +345,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             parentInitialized = true;
         }
+        
+        private Vector3Int[] GetTiles()
+        {
+            if (width == 1 && height == 1)
+            {
+                return new Vector3Int[] {GetTilePosition(Gamesystem.Instance.StructuresTilemap)};
+            }
+            else
+            {
+                Debug.DrawRay(GetPosition(), GetForwardVector(), Color.yellow, 60f);
+
+                var newTiles = TilemapUtils.GetTilePositionsFromBounds(triggerCollider.bounds, Gamesystem.Instance.StructuresTilemap);
+
+                return newTiles;
+            }
+        }
 
         public override bool CanGenerateAggressionInOthers()
         {
@@ -362,14 +388,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     s.RemoveChildObject(this);
                 }
             }
-
-            /*if (isInTilemap)
-            {
-                var tilemap = Gamesystem.Instance.TrapsTilemap;
-                var posInt = GetTilePosition(tilemap);
-
-                tilemap.SetTile(posInt, null);
-            }*/
         }
 
         public override void RegisterObject(GameObject prefab)
@@ -389,6 +407,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public Vector3Int? GetWorkerAccessPoint()
         {
             const bool onlyFromBehind = false;
+
+            if (this.workerAccessPoint != null)
+            {
+                return Gamesystem.Instance.GroundTilemap.WorldToCell(this.workerAccessPoint.transform.position);
+            }
 
             var tilePosition = GetTilePosition(Gamesystem.Instance.GroundTilemap);
             var direction = Utils.GetHeading(originalRotation);

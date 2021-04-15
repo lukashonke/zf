@@ -806,6 +806,22 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.BallistaTrap,
+                        label = "Ballista",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 400)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.ballistaTrap,
+                            snapToTileCenter = true
+                        },
+                        material = Gamesystem.References.trapBlueUiMaterial,
+                        requiredStructures = new List<Type>() { typeof(Wall) },
+                        description = new ArrowTrap().GetUiBriefDescription(),
+                        additionalDescription = new List<string>() { "huge arrow!" },
+                    },
+                    new BuildMenuItem
+                    {
                         id = PrefabIds.RotatingGunTrap,
                         label = "Rotating Gun trap",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 50), new ItemCost(GameResource.Explosium, 10)},
@@ -1217,7 +1233,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.ZombieBloater,
-                        label = "Zombie",
+                        label = "Zombie Bloater",
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
                         action = BuildAction.Buy,
@@ -1231,7 +1247,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.BloaterZombieEnhanced,
-                        label = "Enhanced Zombie",
+                        label = "Enhanced Zombie Bloater",
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
                         action = BuildAction.Buy,
