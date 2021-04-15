@@ -40,6 +40,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Icons")] public Sprite resourceCorpseIcon;
         [Required] [FoldoutGroup("Icons")] public Sprite resourceStoneIcon;
         [Required] [FoldoutGroup("Icons")] public Sprite resourceExplosiumIcon;
+        [Required] [FoldoutGroup("Icons")] public Sprite resourceIronIcon;
         [Required] [FoldoutGroup("Icons")] public Sprite resourceArrowsIcon;
         [Required] [FoldoutGroup("Icons")] public Sprite resourceStoneBulletIcon;
         [Required] [FoldoutGroup("Icons")] public Sprite resourcePiercingArrowsIcon;

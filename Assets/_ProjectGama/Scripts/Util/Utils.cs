@@ -991,6 +991,8 @@ namespace Assets._ProjectGama.Scripts.Util
                     return Gamesystem.References.resourceStoneIcon;
                 case GameResource.Explosium:
                     return Gamesystem.References.resourceExplosiumIcon;
+                case GameResource.Iron:
+                    return Gamesystem.References.resourceIronIcon;
                 case GameResource.Food:
                     return Gamesystem.References.resourceFoodIcon;
                 case GameResource.DemonEssence:
@@ -1094,6 +1096,8 @@ namespace Assets._ProjectGama.Scripts.Util
                     return Gamesystem.References.defaultStoneBulletResource;
                 case GameResource.PiercingStoneBullet:
                     return Gamesystem.References.piercingStoneBulletResource;
+                case GameResource.Iron:
+                    return Gamesystem.References.ironResource;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(resource), resource, null);
             }
@@ -1136,6 +1140,8 @@ namespace Assets._ProjectGama.Scripts.Util
                     return "Infinite Ammo";
                 case GameResource.PiercingIronBullet:
                     return "Iron Bullet";
+                case GameResource.Iron:
+                    return "Iron";
                 default:
                     throw new ArgumentOutOfRangeException(nameof(resource), resource, null);
             }
