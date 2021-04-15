@@ -232,7 +232,7 @@ MonoBehaviour:
   projectileLifetime: 1
   damage: 10
   damageRandomAdd: 0
-  forceApply: 100
+  forceApply: 200
   pierceChance: 0
   pierceMaxCount: 1
   pierceChanceDecreaseWhenPenetrated: 0

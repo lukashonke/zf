@@ -481,7 +481,7 @@ MonoBehaviour:
   projectilesShot: 1
   projectileDamage: 200
   projectileVelocityAdd: 0
-  projectileCriticalRate: 300
+  projectileCriticalRate: 0
   chanceProjectileCollideWithDeadBodyMul: 1
   shootEmitNoiseIntensity: 0
   projectilePierceChance: 0
@@ -823,7 +823,7 @@ PrefabInstance:
     - target: {fileID: 3462648240920973141, guid: 4b1502639e7a04646862391186a8a7f1,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.36399996
+      value: -0.79
       objectReference: {fileID: 0}
     - target: {fileID: 3462648240920973141, guid: 4b1502639e7a04646862391186a8a7f1,
         type: 3}

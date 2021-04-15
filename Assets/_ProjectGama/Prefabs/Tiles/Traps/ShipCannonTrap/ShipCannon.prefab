@@ -482,8 +482,8 @@ MonoBehaviour:
       Entry: 7
       Data: System.Nullable`1[[System.Int32, mscorlib]], mscorlib
     - Name: 
-      Entry: 3
-      Data: 200
+      Entry: 6
+      Data: 
     - Name: 
       Entry: 8
       Data: 
@@ -619,6 +619,8 @@ MonoBehaviour:
   structureStandingOn: {fileID: 0}
   transformationCoroutineRunning: 0
   trapTrigger: {fileID: 0}
+  workerAccessPoint: {fileID: 0}
+  tiles: []
   reloadIndicator: {fileID: 0}
   triggerTiles: []
   reloadTrapSpeed: 7
@@ -646,7 +648,7 @@ MonoBehaviour:
   loadedAmmoType: 12
   ammoConsumedOnShot: 1
   projectilesShot: 1
-  projectileDamage: 100
+  projectileDamage: 300
   projectileVelocityAdd: 0
   projectileCriticalRate: 300
   chanceProjectileCollideWithDeadBodyMul: 1
