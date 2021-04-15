@@ -621,7 +621,7 @@ MonoBehaviour:
   trapTrigger: {fileID: 0}
   reloadIndicator: {fileID: 0}
   triggerTiles: []
-  reloadTrapSpeed: 1
+  reloadTrapSpeed: 7
   assignedWorkers: []
   triggeredBy: []
   maxTriggerDistanceFromTrap: 7

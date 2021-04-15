@@ -468,7 +468,7 @@ MonoBehaviour:
   onZombieRandomSound: 
   meleeAttackInterval: 1
   aiUpdateInterval: 0.5
-  visibilityRange: 12
+  visibilityRange: 5
   aggressionReduceInterval: 3
   maxWanderDistance: 5
   experienceAwarded: 10
