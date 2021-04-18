@@ -55,8 +55,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         [ReadOnly][FoldoutGroup("Structure")] 
         public Vector3Int[] tilesPositions;
         
-        protected int width = 1;
-        protected int height = 1;
+        public int width = 1;
+        public int height = 1;
 
         [FoldoutGroup("Health")] 
         public int regenerateHpAmount = 10;

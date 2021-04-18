@@ -531,6 +531,20 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.Cctv,
+                        label = "Obelisk",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 100)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.miniObelisk,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = "Extends Build Area.",
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Cctv,
                         label = "Eye of Vision",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 100)},
                         action = BuildAction.Buy,
