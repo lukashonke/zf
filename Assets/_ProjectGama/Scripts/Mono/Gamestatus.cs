@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using _ProjectGama.Scripts.Mono.Entities.Structures.Buildings;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Mono.Entities;
@@ -103,7 +104,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             StartCoroutine(UpdateStatusTexts());
 
-            OnOvenChange();
+            UpdatePopulationLimit();
         }
 
         public void InitializeReferences()
@@ -657,11 +658,11 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
         }
 
-        public void OnOvenChange()
+        public void UpdatePopulationLimit()
         {
-            if (GameobjectHolder.Instance.structures.ContainsKey(typeof(Oven)))
+            if (GameobjectHolder.Instance.structures.ContainsKey(typeof(Cottage)))
             {
-                populationLimit = GameobjectHolder.Instance.structures[typeof(Oven)].Where(b => b != null && b.isAlive).Sum(c => ((Oven)c).GeneratePopulationPoints()) + initialPopulationLimitBoost;
+                populationLimit = GameobjectHolder.Instance.structures[typeof(Cottage)].Where(b => b != null && b.isAlive).Sum(c => ((Cottage)c).GetPopulationLimitGenerate()) + initialPopulationLimitBoost;
             }
             else
             {

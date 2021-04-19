@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 2829924461518884231}
   - component: {fileID: 6280835904394296920}
   m_Layer: 0
-  m_Name: MiniBaseCenter
+  m_Name: SmallObelisk
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -268,7 +268,7 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 23
+  prefabId: 125
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

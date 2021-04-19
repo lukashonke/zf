@@ -1068,7 +1068,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 assignedOven.assignedWorker = this;
             }
 
-            Gamestatus.Instance.OnOvenChange();
+            Gamestatus.Instance.UpdatePopulationLimit();
         }
 
         private static void OnDoNothing(List<Entity> obj, int val)

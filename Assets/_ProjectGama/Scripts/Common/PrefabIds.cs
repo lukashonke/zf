@@ -183,9 +183,12 @@
         SmallObelisk = 125,
         CentralStorage = 126,
         Forge = 127,
-        Pub = 128,
+        Tavern = 128,
         ResourceCollectorBasic = 129,
         ResourceCollectorAdvanced = 130,
+        
+        SolarBurner = 131,
+        VanDinci = 132,
 
     } // pro lepsi mergovani, na konci radku vzdy carku
 }

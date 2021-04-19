@@ -111,9 +111,14 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [FoldoutGroup("Prefabs Structures")] public GameObject stairs;
         [FoldoutGroup("Prefabs Structures")] public GameObject woodenBunker;
         [FoldoutGroup("Prefabs Structures")] public GameObject thinStoneWall;
-        
         [FoldoutGroup("Prefabs Structures")] public GameObject treasureChest;
-
+        
+        [FoldoutGroup("Prefabs Structures")] public GameObject centralStorage;
+        [FoldoutGroup("Prefabs Structures")] public GameObject cottage;
+        [FoldoutGroup("Prefabs Structures")] public GameObject forge;
+        [FoldoutGroup("Prefabs Structures")] public GameObject heroPub;
+        [FoldoutGroup("Prefabs Structures")] public GameObject resourceCollectorBasic;
+        [FoldoutGroup("Prefabs Structures")] public GameObject resourceCollectorAdvanced;
 
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject arrowTrapPrefab;
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject rotatingArrowTrapPrefab;

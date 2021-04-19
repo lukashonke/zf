@@ -434,7 +434,7 @@ GameObject:
   - component: {fileID: 4599896766418238910}
   - component: {fileID: 6994027836860264212}
   m_Layer: 11
-  m_Name: Worker
+  m_Name: Worker_Advanced
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -483,7 +483,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: ae699396a19059a4aa53ee7ce783c397, type: 2}
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -897,6 +897,7 @@ MonoBehaviour:
   team: 0
   activityPoints: 20
   physicalSize: 1
+  physicalWeight: 1
   hp: 100
   armor: 0
   maxHp: 100

@@ -544,76 +544,31 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.Cctv,
-                        label = "Eye of Vision",
+                        id = PrefabIds.Cottage,
+                        label = "Cottage",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 100)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.References.cctv,
+                            prefab = Gamesystem.References.cottage,
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
-                        description = "Enables vision over large area.",
+                        description = "Extends population limit",
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.CctvSmall,
-                        label = "Little Eye of Vision",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 100)},
+                        id = PrefabIds.ResourceCollectorBasic,
+                        label = "Resource Collection",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500), new ItemCost(GameResource.Wood, 50)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.References.cctvSmall,
-                            snapToTileCenter = false
-                        },
-                        buildOnGround = true,
-                        description = "Enables vision over small area.",
-                    },
-                    /*new BuildMenuItem
-                    {
-                        id = PrefabIds.Bed,
-                        label = "Bed",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 10)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.bed,
-                            snapToTileCenter = true
-                        },
-                        requiredRooms = new List<RoomType> {RoomType.HeroLounge },
-                        buildOnGround = true,
-                        description = "-currently unused-",
-                        additionalDescription = new List<string>() { "must be built in Barracks room" },
-                    },*/
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.Farm,
-                        label = "Farm",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 50), new ItemCost(GameResource.Money, 500)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.farm,
+                            prefab = Gamesystem.References.resourceCollectorBasic,
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
-                        description = "Increases population limit.",
-                        additionalDescription = new List<string>() { "TODO" },
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.MonsterExtractor,
-                        label = "Monster Extractor",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 50), new ItemCost(GameResource.Money, 500)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.monsterExtractor,
-                            snapToTileCenter = true
-                        },
-                        buildOnGround = true,
-                        description = "Required to extract essence from monsters.",
+                        description = "Required for harvesting Wood and Stone.",
                         additionalDescription = new List<string>() { "" },
                     },
                     new BuildMenuItem
@@ -648,6 +603,140 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.Forge,
+                        label = "Forge",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500), new ItemCost(GameResource.Wood, 50)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.forge,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = "Required for purchasing offensive upgrades.",
+                        additionalDescription = new List<string>() { "" },
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Tavern,
+                        label = "Tavern",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500), new ItemCost(GameResource.Wood, 50)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.heroPub,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = "Required for purchasing and upgrading new Heros.",
+                        additionalDescription = new List<string>() { "" },
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.CentralStorage,
+                        label = "Central Storage",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500), new ItemCost(GameResource.Wood, 50)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.centralStorage,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = "Required for purchasing economical upgrades.",
+                        additionalDescription = new List<string>() { "" },
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.ResourceCollectorAdvanced,
+                        label = "Advanced Resource Harvester",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500), new ItemCost(GameResource.Wood, 50)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.resourceCollectorAdvanced,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = "Required for harvesting Iron, Explosium and Monster Essence.",
+                        additionalDescription = new List<string>() { "" },
+                    },
+                    /*new BuildMenuItem
+                    {
+                        id = PrefabIds.Cctv,
+                        label = "Eye of Vision",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 100)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.cctv,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = "Enables vision over large area.",
+                    },*/
+                    /*new BuildMenuItem
+                    {
+                        id = PrefabIds.CctvSmall,
+                        label = "Little Eye of Vision",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 100)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.cctvSmall,
+                            snapToTileCenter = false
+                        },
+                        buildOnGround = true,
+                        description = "Enables vision over small area.",
+                    },*/
+                    /*new BuildMenuItem
+                    {
+                        id = PrefabIds.Bed,
+                        label = "Bed",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 10)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.bed,
+                            snapToTileCenter = true
+                        },
+                        requiredRooms = new List<RoomType> {RoomType.HeroLounge },
+                        buildOnGround = true,
+                        description = "-currently unused-",
+                        additionalDescription = new List<string>() { "must be built in Barracks room" },
+                    },*/
+                    /*new BuildMenuItem
+                    {
+                        id = PrefabIds.Farm,
+                        label = "Farm",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 50), new ItemCost(GameResource.Money, 500)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.farm,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = "Increases population limit.",
+                        additionalDescription = new List<string>() { "TODO" },
+                    },*/
+                    /*new BuildMenuItem
+                    {
+                        id = PrefabIds.MonsterExtractor,
+                        label = "Monster Extractor",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 50), new ItemCost(GameResource.Money, 500)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.monsterExtractor,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = "Required to extract essence from monsters.",
+                        additionalDescription = new List<string>() { "" },
+                    },*/
+                    /*new BuildMenuItem
+                    {
                         id = PrefabIds.LargeStorageBox,
                         label = "Storage Box",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 20)},
@@ -661,7 +750,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         description = "Large Box for storing resources.",
                         additionalDescription = new List<string>() { "must be built in Storage room" },
                         freeUnits = 1,
-                    },
+                    },*/
                     /*new BuildMenuItem
                     {
                         id = PrefabIds.CorpseStorageBox,
@@ -679,7 +768,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         additionalDescription = new List<string>() { "must be built in zombie morgue", "first one is free" },
                         freeUnits = 1,
                     },*/
-                    new BuildMenuItem
+                    /*new BuildMenuItem
                     {
                         id = PrefabIds.LargeCorpseStorageBox,
                         label = "Corpse Box",
@@ -709,8 +798,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         buildOnGround = true,
                         description = "Box which can be placed anywhere for storing resources so that workers do not have to carry it all the way to the main base.",
                         additionalDescription = new List<string>() { "" },
-                    },
-                    new BuildMenuItem
+                    },*/
+                    /*new BuildMenuItem
                     {
                         id = PrefabIds.WorkshopBench,
                         label = "Workshop Bench",
@@ -724,7 +813,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         buildOnGround = true,
                         description = "Bench which can be used to craft simple items, such as ammo.",
                         additionalDescription = new List<string>() { "" },
-                    },
+                    },*/
                     new BuildMenuItem
                     {
                         id = PrefabIds.WoodenFloor,
@@ -1022,7 +1111,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.Scientist,
-                        label = "Hero",
+                        label = "Scientist",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
