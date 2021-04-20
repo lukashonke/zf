@@ -178,6 +178,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.fruitBushPrefab,
                 references.cropField,
                 references.gunTrap,
+                references.solarBurnerTrap,
                 references.shipCannonTrap,
                 references.blowupManTrap,
                 references.decoyTrap,

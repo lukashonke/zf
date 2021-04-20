@@ -115,6 +115,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("TODO")][DesignVariable]
         public float extractEssenceDuration = 0;
         
+        [JsonProperty][FoldoutGroup("Combat")][Tooltip("TODO")][DesignVariable]
+        public float burnDuration = 1;
+        
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("When zombie is idle and roams around randomly, this is the position his random movement 'sort of' aim to. In time, he will there.")][ReadOnly]
         public Vector3? randomPathAim;
 
@@ -179,6 +182,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [FoldoutGroup("Combat")] [Tooltip("TODO")][ReadOnly]
         public HashSet<Entity> wasAttackedBy = new HashSet<Entity>();
+
+        [FoldoutGroup("Main")] [Tooltip("TODO")]
+        public bool hasDrainedSoul = false;
 
         public Zombie()
         {
@@ -925,6 +931,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             lastDamagedTime = Time.time;
 
             return result;
+        }
+
+        public virtual void SetSoulDrained(bool b)
+        {
+            this.hasDrainedSoul = b;
+
+            if (b)
+            {
+                if (renderer != null)
+                {
+                    renderer.material = Gamesystem.References.entityDrainedSoulMaterial;
+                }
+            }
         }
     }
 }

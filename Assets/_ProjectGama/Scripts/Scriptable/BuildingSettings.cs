@@ -861,6 +861,22 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 {
                     new BuildMenuItem
                     {
+                        id = PrefabIds.SolarBurner,
+                        label = "Solar Burner Trap",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.solarBurnerTrap,
+                            snapToTileCenter = true
+                        },
+                        material = Gamesystem.References.trapBlueUiMaterial,
+                        requiredStructures = new List<Type>() { typeof(Wall) },
+                        description = new SolarBurnerTrap().GetUiBriefDescription(),
+                        additionalDescription = new List<string>() { "every shot consumes stone ammo" },
+                    },
+                    new BuildMenuItem
+                    {
                         id = PrefabIds.CorpsePullTrap,
                         label = "Corpse Pull Trap",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50)},
@@ -872,7 +888,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         material = Gamesystem.References.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
-                        description = new GunTrap().GetUiBriefDescription(),
+                        description = new CorpsePullTrap().GetUiBriefDescription(),
                         additionalDescription = new List<string>() { "every shot consumes stone ammo" },
                     },
                     new BuildMenuItem

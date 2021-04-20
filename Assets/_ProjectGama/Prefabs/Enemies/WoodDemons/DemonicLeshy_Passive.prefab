@@ -468,7 +468,7 @@ MonoBehaviour:
   experience: 0
   canLevelUp: 0
   positionInt: {x: 0, y: 0, z: 0}
-  onDieIntervalTillDisappears: 120
+  onDieIntervalTillDisappears: 180
   attackTarget: {fileID: 0}
   attackTargetId: 0
   attackTargetDistance: 0
@@ -552,7 +552,7 @@ MonoBehaviour:
   isInZombieStorage: 0
   goldAwarded: 1
   essenceAwarded: 1
-  extractEssenceDuration: 0
+  extractEssenceDuration: 2
   predictTargetMovement: 1
   isZombieLeader: 0
   zombieLeadRange: 5
@@ -573,6 +573,7 @@ MonoBehaviour:
   randomSoundMaxInterval: 15
   sellOnDieAutomatically: 1
   activityPointsWhenKilled: 100
+  hasDrainedSoul: 0
   meleePushNearbyCountObjects: 3
 --- !u!114 &7315946960774672250
 MonoBehaviour:

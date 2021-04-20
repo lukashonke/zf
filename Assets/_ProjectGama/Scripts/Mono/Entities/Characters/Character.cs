@@ -2292,6 +2292,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
         }
 
+        public virtual void Burn()
+        {
+            //TODO any effect?
+            this.DeleteMe();
+        }
+
         protected virtual void ModifierCheck()
         {
             if (damageModifiers.Count > 0)

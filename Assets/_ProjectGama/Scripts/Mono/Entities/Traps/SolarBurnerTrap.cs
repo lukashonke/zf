@@ -1,0 +1,242 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using _ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Data;
+using Assets._ProjectGama.Scripts.Data.Ai;
+using Assets._ProjectGama.Scripts.Data.Ai.Modules;
+using Assets._ProjectGama.Scripts.Data.Ai.Modules.Other;
+using Assets._ProjectGama.Scripts.Interfaces;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Util;
+using Newtonsoft.Json;
+using UnityEngine;
+
+namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
+{
+    [JsonObject(MemberSerialization.OptIn)]
+    public class SolarBurnerTrap : ShootingTrap, ICanFire
+    {
+        public float burnSpeed = 1f;
+
+        public SolarBurnerTrap()
+        {
+        }
+
+        public override void Awake()
+        {
+            base.Awake();
+        }
+       
+        protected override void Initialize()
+        {
+            Ai = new BaseAi(this, 0f);
+            Ai.Modules = new List<AiModule>();
+
+            Ai.Modules.Add(new TrapTargetAttackClosest(0.2f, maxTriggerDistanceFromTrap, true, () => CanAutoAim(), originalRotation, CanAutoAttack, null, TrapTargetAttackClosest.TargetPriority.Custom, GetTargetFromCandidatesFunc));
+        }
+
+        private Entity GetTargetFromCandidatesFunc(List<Entity> candidates)
+        {
+            return candidates
+                .OfType<Zombie>()
+                .OrderByDescending(z => GetPriority(z)
+                ).FirstOrDefault();
+        }
+
+        private int GetPriority(Zombie z)
+        {
+            int priority = 0;
+            
+            if (!z.isAlive)
+            {
+                priority = 100;
+                if (z.linkedPathBlockId > 0)
+                {
+                    priority += ((BlockedPath) Gamesystem.Instance.GetEntityById(z.linkedPathBlockId))?.corpsesCount ?? 0;
+                }
+                
+                if (z.hasDrainedSoul)
+                {
+                    priority *= 10000;
+                }
+            }
+            else
+            {
+                priority = 0;
+            }
+
+            return priority;
+        }
+
+        public override void SetAttackTarget(Entity target, bool force = false)
+        {
+            if (target != attackTarget && attackTarget != null)
+            {
+                if (attackTarget.markedCarriedById == GetEntityId())
+                {
+                    attackTarget.markedCarriedById = null;
+                }
+            }
+
+            base.SetAttackTarget(target, force);
+
+            if (target != null)
+            {
+                target.markedCarriedById = GetEntityId();
+            }
+        }
+
+        protected override bool CanAutoAttack(Entity target)
+        {
+            return target is Zombie zombie && (zombie.markedCarriedById == null || zombie.markedCarriedById == GetEntityId());
+        }
+
+        public override bool HasResourcesToReload(bool createNotification)
+        {
+            return true;
+        }
+
+        public override bool NeedsToBuyAmmo()
+        {
+            return false;
+        }
+
+        private bool isFiring = false;
+
+        public override bool CanFire(Vector3 target)
+        {
+            var baseValue = base.CanFire(target);
+
+            return baseValue && !isFiring;
+        }
+
+        public override void Fire(Vector3 target)
+        {
+            if (attackTarget != null)
+            {
+                isFiring = true;
+                StartCoroutine(FireCoroutine());
+
+                ammo--;
+            }
+        }
+
+        public float damageInterval = 0.5f;
+        public int damagePerInterval = 5;
+
+        static WaitForFixedUpdate fixedWaiter = new WaitForFixedUpdate();
+
+        private IEnumerator FireCoroutine()
+        {
+            var zombieAttackTarget = attackTarget as Zombie;
+            if (zombieAttackTarget == null) yield break;
+            
+            if (attackTarget != null)
+            {
+                attackTarget.markedCarriedById = GetEntityId();
+            }
+
+            float burnProgress = 0;
+            float burnDuration = zombieAttackTarget.extractEssenceDuration;
+
+            float nextBurnDamage = damageInterval;
+            
+            while (attackTarget != null && zombieAttackTarget.GetEntityId() == attackTarget.GetEntityId() && attackTarget.markedCarriedById == GetEntityId())
+            {
+                //attackTarget.SetDrawnBy(GetEntityId());
+                burnProgress += Time.fixedDeltaTime * burnSpeed;
+                
+                SetRotationTarget(attackTarget.GetPosition());
+
+                if (attackTarget.isAlive)
+                {
+                    if (burnProgress >= nextBurnDamage)
+                    {
+                        int finalDamage = damagePerInterval;
+                        Utils.CalculateFinalDamage(ref finalDamage, false, AttackType.Heat, zombieAttackTarget, this);
+                        zombieAttackTarget.ReceiveDamage(finalDamage, this, false, zombieAttackTarget.GetPosition(), AttackType.Heat);
+
+                        burnProgress = 0;
+                    }
+                }
+                else
+                {
+                    if (burnProgress >= burnDuration)
+                    {
+                        zombieAttackTarget.markedCarriedById = null;
+                    
+                        zombieAttackTarget.Burn();
+                    
+                        attackTarget = null;
+                    }
+                }
+
+                yield return fixedWaiter;
+            } 
+
+            if (ammo < ammoConsumedOnShot)
+            {
+                SetUnloaded();
+            }
+
+            nextFireTime = Time.time + fireInterval;
+            isFiring = false;
+        }
+
+        public Vector3? GetCollectPosition()
+        {
+            return GetWorkerAccessPointWorldPos();
+        }
+
+        public override bool CanDoAnyCustomAiAction(Worker worker)
+        {
+            return false;
+        }
+
+        public bool CountsToGlobalStorage()
+        {
+            return false;
+        }
+
+        public override string GetUiStatsDescription()
+        {
+            StringBuilder sb = new StringBuilder();
+
+            return sb.ToString();
+        }
+
+        public override GameResource GetDefaultAmmoType()
+        {
+            return GameResource.InfiniteAmmo;
+        }
+
+        private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
+        {
+            /*new CorpsePullTrapCapacity1Upgrade(),
+            new CorpsePullTrapCapacity2Upgrade(),
+            //new CorpsePullTrapEmptingUpgrade(),
+            
+            new CorpsePullTrapSpeed1Upgrade(),
+            new CorpsePullTrapSpeed2Upgrade(),*/
+        };
+
+        public override List<Upgrade> GetAvailableUpgrades()
+        {
+            return availableUpgrades;
+        }
+
+        public override string GetEntityUiTitle()
+        {
+            return $"Solar Burner Trap";
+        }
+
+        public override string GetUiBriefDescription()
+        {
+            return "TODO.";
+        }
+    }
+}

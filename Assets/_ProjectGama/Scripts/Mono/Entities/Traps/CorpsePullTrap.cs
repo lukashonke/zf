@@ -32,8 +32,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public class CorpsePullTrap : ShootingTrap, ICanFire, IStoreZombies
     {
-        public Transform spitout;
-
         [JsonProperty]
         [FoldoutGroup("Storage")]
         public Dictionary<(PrefabIds, ZombieCorpseDamage), int> storedZombies = new Dictionary<(PrefabIds, ZombieCorpseDamage), int>();
@@ -45,6 +43,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public bool teleportCorpsesToMainStorage = false;
 
         public long? markedToBeEmptiedBy = null;
+        
+        public float drainSpeed = 1f;
 
         public CorpsePullTrap()
         {
@@ -57,15 +57,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             if (storedZombies == null) storedZombies = new Dictionary<(PrefabIds, ZombieCorpseDamage), int>();
 
             storedZombies.Clear();
-
-            spitout = transform.Find("Spitout");
         }
        
-        public override void Update()
-        {
-            base.Update();
-        }
-
         protected override void Initialize()
         {
             Ai = new BaseAi(this, 0f);
@@ -109,7 +102,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         protected override bool CanAutoAttack(Entity target)
         {
-            return target is Character character && (character.markedCarriedById == null || character.markedCarriedById == GetEntityId());
+            return target is Zombie zombie && !zombie.hasDrainedSoul && (zombie.markedCarriedById == null || zombie.markedCarriedById == GetEntityId());
         }
 
         public bool HasCapacity()
@@ -156,93 +149,34 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         static WaitForFixedUpdate fixedWaiter = new WaitForFixedUpdate();
 
-        public float distanceToSuckIn = 0.5f;
-        public float speedBackToNormalSize = 1f;
-        public float suckInSpeed = 50f;
-
         private IEnumerator FireCoroutine()
         {
-            var drawToPosition = GetMuzzlePosition();
-
-            bool suckingIn = true;
-
-            var distanceToSuckIn2 = distanceToSuckIn * distanceToSuckIn;
-
-            float originalScale = attackTarget.GetVisualScale();
-            float sizeRatio = originalScale;
-
+            var zombieAttackTarget = attackTarget as Zombie;
+            if (zombieAttackTarget == null) yield break;
+            
             if (attackTarget != null)
             {
                 attackTarget.markedCarriedById = GetEntityId();
             }
 
-            while (attackTarget != null && attackTarget.markedCarriedById == GetEntityId())
+            float drainProgress = 0;
+            float drainDuration = zombieAttackTarget.extractEssenceDuration;
+
+            while (attackTarget != null && zombieAttackTarget.GetEntityId() == attackTarget.GetEntityId() && attackTarget.markedCarriedById == GetEntityId())
             {
-                attackTarget.SetDrawnBy(GetEntityId());
+                //attackTarget.SetDrawnBy(GetEntityId());
 
-                if (suckingIn)
+                drainProgress += Time.fixedDeltaTime * drainSpeed;
+
+                if (drainProgress >= drainDuration)
                 {
-                    var dist2 = Utils.Dist2(drawToPosition, attackTarget.GetPosition());
-                    if (dist2 <= distanceToSuckIn2)
-                    {
-                        sizeRatio = dist2 / distanceToSuckIn2;
-                        attackTarget.SetVisualScale(sizeRatio);
-
-                        if (sizeRatio < 0.05f)
-                        {
-                            attackTarget.SetVisible(false);
-
-                            drawToPosition = spitout.position;
-
-                            suckingIn = false;
-                        }
-                    }
-
-                    Vector3 direction = (attackTarget.GetPosition() - drawToPosition).normalized;
-                    attackTarget.rb.AddForce(direction * -1 * suckInSpeed);
-                }
-                else // spitting out
-                {
-                    attackTarget.SetDrawnBy(null);
-                    attackTarget.markedCarriedById = null;
-
-                    if (attackTarget is Zombie zombie)
-                    {
-                        zombie.wasSuckedInByTrap = true;
-                        StoreCorpse(zombie);
-                    }
-
+                    StoreCorpse(zombieAttackTarget);
+                    
+                    zombieAttackTarget.SetSoulDrained(true);
+                    zombieAttackTarget.markedCarriedById = null;
+                    //attackTarget.SetDrawnBy(null);
+                    
                     attackTarget = null;
-
-                    /*Vector3 direction = (attackTarget.GetPosition() - drawToPosition).normalized;
-                    attackTarget.rb.AddForce(direction * -1 * spitOutSpeed);
-
-                    var dist2 = Utils.Dist2(drawToPosition, attackTarget.GetPosition());
-                    if (dist2 <= distanceToSpitOut2)
-                    {
-                        sizeRatio += speedBackToNormalSize * Time.fixedDeltaTime;
-
-                        if (sizeRatio >= originalScale)
-                        {
-                            sizeRatio = originalScale;
-                            attackTarget.SetVisualScale(originalScale);
-
-                            attackTarget.SetDrawnBy(null);
-                            attackTarget.markedCarriedById = null;
-
-                            if (attackTarget is Zombie zombie)
-                            {
-                                zombie.wasSuckedInByTrap = true;
-                                StoreCorpse(zombie);
-                            }
-
-                            attackTarget = null;
-                        }
-                        else
-                        {
-                            attackTarget.SetVisualScale(originalScale);
-                        }
-                    }*/
                 }
 
                 yield return fixedWaiter;
@@ -297,7 +231,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 
                 storedZombies[(zombie.prefabId, ZombieCorpseDamage.Undamaged)]++;
                 currentDeadBodies++;
-                zombie.DeleteMe();
+                //zombie.DeleteMe();
             }
         }
 

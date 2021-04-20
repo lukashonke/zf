@@ -136,6 +136,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject blowupManTrap;
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject decoyTrap;
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject corpsePullTrap;
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject solarBurnerTrap;
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject ballistaTrap;
         
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject zombieBaitPrefab;
@@ -268,6 +269,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Materials")] public Material unbuildableMenuItemBgMaterial;
         [Required] [FoldoutGroup("Materials")] public Material highlightedMenuItemMaterial;
         [Required] [FoldoutGroup("Materials")] public Material highlightedMenuItemBgMaterial;
+        [Required] [FoldoutGroup("Materials")] public Material entityDrainedSoulMaterial;
 
         [Required] [FoldoutGroup("Materials")] public Material actionButtonAMaterial;
         [Required] [FoldoutGroup("Materials")] public Material actionButtonBMaterial;

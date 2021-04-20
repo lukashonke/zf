@@ -33,7 +33,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.CorpsePullTrap
         {
             var trap = (Mono.Entities.Traps.CorpsePullTrap) ch;
 
-            trap.suckInSpeed += 25;
+            trap.drainSpeed += .5f;
             trap.reloadTrapSpeed -= 0.5f;
         }
 

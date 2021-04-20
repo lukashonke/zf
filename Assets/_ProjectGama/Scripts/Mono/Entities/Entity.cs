@@ -2007,7 +2007,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         {
 
         }
-
+        
         public virtual void ToggleColliderWithWalls(bool enable)
         {
             foreach (Collider2D child in GetComponentsInChildren<Collider2D>())
