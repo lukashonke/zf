@@ -883,6 +883,22 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         description = new StunTrap().GetUiBriefDescription(),
                         additionalDescription = new List<string>() { "every shot consumes stone ammo" },
                     },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.FlamethrowerTrap,
+                        label = "Flamethrower Trap",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 100), new ItemCost(GameResource.Iron, 25)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.flamethrowerTrap,
+                            snapToTileCenter = true
+                        },
+                        material = Gamesystem.References.trapBlueUiMaterial,
+                        requiredStructures = new List<Type>() { typeof(Wall) },
+                        description =  new FlamethrowerTrap().GetUiBriefDescription(),
+                        additionalDescription = new List<string>() { "Grill on the Wall!" }
+                    },
                     /*new BuildMenuItem
                     {
                         id = PrefabIds.StunTrap,

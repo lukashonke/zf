@@ -164,6 +164,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.stoneRockPrefab, references.explosiumRockPrefab,
                 references.soldierMachinegunPrefab,
                 references.ballistaTrap,
+                references.flamethrowerTrap,
                 references.soldierBlunderbussPrefab,
                 references.soldierKnightPrefab,
                 references.soldierSpearmanPrefab,

@@ -306,6 +306,365 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d047cc9ef934e4746b29198ad93d5b26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: markedCarriedById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: drawnById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: rotationTarget
+      Entry: 7
+      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: idleRotationTarget
+      Entry: 7
+      Data: System.Nullable`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.IdleRotationTarget,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: Ai
+      Entry: 6
+      Data: 
+    - Name: animator
+      Entry: 6
+      Data: 
+    - Name: meleeAttackBar
+      Entry: 6
+      Data: 
+    - Name: AggressionPoints
+      Entry: 7
+      Data: 0|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
+        Assembly-CSharp],[System.Int32, mscorlib]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 1|System.Collections.Generic.ObjectEqualityComparer`1[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: AggressionPointsSave
+      Entry: 7
+      Data: 2|System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Int32,
+        mscorlib]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 3|System.Collections.Generic.GenericEqualityComparer`1[[System.Int64,
+        mscorlib]], mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: lastHeardSound
+      Entry: 7
+      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: randomWanderTarget
+      Entry: 7
+      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: movementSpeedMultipliers
+      Entry: 7
+      Data: 4|System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Single,
+        mscorlib]], mscorlib
+    - Name: comparer
+      Entry: 9
+      Data: 3
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: combat
+      Entry: 6
+      Data: 
+    - Name: upgrades
+      Entry: 7
+      Data: 5|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Data.Upgrade,
+        Assembly-CSharp]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 6|System.Collections.Generic.ObjectEqualityComparer`1[[System.Type, mscorlib]],
+        mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: damageModifiers
+      Entry: 7
+      Data: 7|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Common.DamageModifiers.DamageModifier,
+        Assembly-CSharp]], mscorlib
+    - Name: comparer
+      Entry: 9
+      Data: 6
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: selectedAmmoEffect
+      Entry: 6
+      Data: 
+    - Name: reloadBar
+      Entry: 6
+      Data: 
+    - Name: loadedAmmoEffect
+      Entry: 6
+      Data: 
+    - Name: projectileVelocity
+      Entry: 7
+      Data: System.Nullable`1[[System.Int32, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: projectileForceApply
+      Entry: 7
+      Data: System.Nullable`1[[System.Int32, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+  parentEntity: {fileID: 0}
+  rb: {fileID: 0}
+  triggerCollider: {fileID: 0}
+  physicsCollider: {fileID: 0}
+  fowEvents: {fileID: 0}
+  healthbar: {fileID: 0}
+  statusbar: {fileID: 0}
+  spriteRenderer: {fileID: 0}
+  parentCompositeStructure: {fileID: 0}
+  onBuiltSound: 
+  onDieSound: 
+  onArrowHitSound: 
+  onGunHitSound: 
+  onArrowHitWhenDeadSound: 
+  onGunHitWhenDeadSound: 
+  onChickenHitSound: 
+  prefabId: 0
+  entityId: 0
+  isBuildingPlaceholder: 0
+  isRegistered: 0
+  team: 0
+  activityPoints: 0
+  physicalSize: 1
+  physicalWeight: 1
+  hp: 150
+  armor: 0
+  maxHp: 150
+  maxArmor: 0
+  isAlive: 0
+  armorStrength: 0
+  armorType: 0
+  attackType: 0
+  attackers: []
+  attackersCount: 0
+  carriedBy: {fileID: 0}
+  carriedById: 0
+  currentlyVisibleDueToFow: 0
+  builtByWorker: 0
+  buildDuration: 4
+  hasColliderWithWallsDisabled: 0
+  builtByPlayer: 0
+  colliderWithWalls: {fileID: 0}
+  receiveDamageEffect: {fileID: 0}
+  onDieEffect: {fileID: 0}
+  fowUnit: {fileID: 0}
+  receiveCriticalDamageEffect: {fileID: 0}
+  seeker: {fileID: 0}
+  renderer: {fileID: 0}
+  shadowRenderer: {fileID: 0}
+  bloodPrefabs: []
+  onSpotEnemySound: 
+  onVelocityDamageSound: 
+  meleeStartSoundEffect: 
+  meleeHitFleshSoundEffect: 
+  meleeHitArmorSoundEffect: 
+  meleeHitWoodSoundEffect: 
+  meleeHitStoneSoundEffect: 
+  footstepsWood: 
+  footstepsStone: 
+  footstepsGrass: 
+  footstepsMud: 
+  level: 1
+  experience: 0
+  canLevelUp: 0
+  positionInt: {x: 0, y: 0, z: 0}
+  onDieIntervalTillDisappears: 60
+  attackTarget: {fileID: 0}
+  attackTargetId: 0
+  attackTargetDistance: 0
+  lastHeardSoundIntensity: 0
+  canSeeThroughDoor: 0
+  hearSoundMinIntensity: 50
+  minHearSoundChance: 5
+  hearSoundChanceIncreasePerIntensityPoint: 1
+  followingNoise: 0
+  wandering: 0
+  isRandomRageMoving: 0
+  enemiesSeenCount: 0
+  aiMovementBlockedUntil: 0
+  stunnedUntil: 0
+  isStunned: 0
+  sedatedUntil: 0
+  regenerateHpAmount: 1
+  regenerateHpIntervalSec: 1
+  regenerateHpDelaySinceReceivingDamage: 10
+  moveSpeed: 0
+  minSeekPathPeriod: 0.3
+  maxSeekPathPeriod: 1.5
+  rotationSpeed: 10
+  currentMovementSpeedMultiplier: 1
+  currentMovementSpeedAdd: 0
+  nextPathAccessibleCheck: 0
+  pathAccessibleCheckInterval: 0.5
+  distanceToSetEnemyAsAttackTarget: 0.5
+  meleeDistance: 0.5
+  isCurrentlyMeleeAttacking: 0
+  meleeDamage: 10
+  meleeDamageRandomAdd: 0
+  meleeAttackDuration: 0.5
+  meleeAttackFixedRotationDuration: 1
+  meleeAttackHitDuration: 0.4
+  attackingDisabled: 0
+  attackSpeedBoost: 1
+  meleeReflectDamageMul: 0
+  projectileCollideWithDeadBodyAndStopChance: 20
+  projectileColliderWithDeadBodyAndAlterDamageChance: 100
+  projectileCollideWithDeadBodyAlterMul: 0.8
+  linkedPathBlockId: 0
+  stopAutoRotation: 0
+  isRooted: 0
+  rootedBy: {fileID: 0}
+  rootedById: 0
+  isBleeding: 0
+  bleedDamage: 1
+  bleedInterval: 2
+  bleedUntil: 0
+  nextCollisionDamageTime: 0
+  collisionDamageInterval: 1
+  enableAnimator: 1
+  meleeAttackSchedulesEnd: 0
+  structureStandingOn: {fileID: 0}
+  transformationCoroutineRunning: 0
+  trapTrigger: {fileID: 0}
+  workerAccessPoint: {fileID: 0}
+  tiles: []
+  reloadIndicator: {fileID: 0}
+  triggerTiles: []
+  reloadTrapSpeed: 2
+  assignedWorkers: []
+  triggeredBy: []
+  maxTriggerDistanceFromTrap: 10
+  isReloading: 0
+  canBeActivatedByFriendly: 1
+  triggerThickness: 0.5
+  operatedBy: {fileID: 0}
+  reloadStartSound: 
+  reloadEndSound: 
+  automaticReloadDuration: 0
+  muzzle: {fileID: 0}
+  shootingEffect: {fileID: 0}
+  shotSound: 
+  shotSoundSilenced: 
+  hasSilencedSound: 0
+  canAutoAim: 0
+  fireInterval: 1
+  fireSpreadDegrees: 1
+  maxAmmo: 1
+  ammo: 0
+  loadedAmmoType: 0
+  ammoConsumedOnShot: 1
+  projectilesShot: 1
+  projectileDamage: 30
+  projectileVelocityAdd: 0
+  projectileCriticalRate: 300
+  chanceProjectileCollideWithDeadBodyMul: 1
+  shootEmitNoiseIntensity: 0
+  projectilePierceChance: 0
+  projectilePierceMaxCount: 1
+  projectilePierceChanceDecreaseWhenPenetrated: 0
+  maxAngleToAutoFire: 3
+  maxAngleToHelpAim: 3
+  nextFireTime: 0
+  nextCanResetRotationTime: 0
+  throwerWeight: 45
 --- !u!1001 &1243069793062011689
 PrefabInstance:
   m_ObjectHideFlags: 0

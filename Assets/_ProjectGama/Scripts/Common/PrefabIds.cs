@@ -178,6 +178,6 @@
         WoodDemonBait = 122,
         
         BallistaTrap = 123,
-
+        FlamethrowerTrap = 124,
     } // pro lepsi mergovani, na konci radku vzdy carku
 }
