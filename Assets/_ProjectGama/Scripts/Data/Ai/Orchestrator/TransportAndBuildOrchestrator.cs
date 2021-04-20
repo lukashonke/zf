@@ -244,11 +244,6 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
         {
             var storageBoxesToMove = new List<StorageBox>();
 
-            if (Gamesystem.Instance.GameobjectHolder.structures.TryGetValue(typeof(LargeWoodStorageBox), out var woodBoxes))
-            {
-                storageBoxesToMove.AddRange(woodBoxes.Cast<StorageBox>());
-            }
-
             storageBoxesToMove = storageBoxesToMove.Where(b => b.GetTakenCapacity() > 0).ToList();
 
             yield return Utils.FindTargetWithShortestPath(worker, worker.GetPosition(), storageBoxesToMove.Select(dz => dz.GetPosition()).ToArray(), (index) =>

@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4550012975730239606}
-  m_Layer: 18
+  m_Layer: 25
   m_Name: ResourceCollectorAdvanced
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44,7 +44,7 @@ GameObject:
   - component: {fileID: 89692885495257803}
   - component: {fileID: 3791189862301932966}
   - component: {fileID: 3461094320693482289}
-  m_Layer: 18
+  m_Layer: 25
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -59,7 +59,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1961525441505700098}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1, y: -1, z: 0}
+  m_LocalPosition: {x: 0.5, y: -0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 7842338077885314789}
@@ -297,6 +297,7 @@ MonoBehaviour:
   buildDuration: 4
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
+  spawnUnitPosition: {fileID: 0}
   tile: {fileID: 0}
   damageOverlay: {fileID: 0}
   damageOverlayMask: {fileID: 0}
@@ -304,7 +305,7 @@ MonoBehaviour:
   leftOverWhenKilled: {fileID: 0}
   startPosition: {x: 0, y: 0, z: 0}
   tilesPositions: []
-  width: 3
+  width: 2
   height: 2
   regenerateHpAmount: 10
   regenerateHpIntervalSec: 1
@@ -315,6 +316,9 @@ MonoBehaviour:
   buildUnitsQueueSize: 5
   buildUnitsInProgressCount: 1
   buildDurationMul: 1
+  isWalkable: 1
+  isBuilding: 1
+  capacity: 10000
 --- !u!1 &2222576652859453822
 GameObject:
   m_ObjectHideFlags: 0
@@ -325,7 +329,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4773733238874260157}
   - component: {fileID: 8969286797918689378}
-  m_Layer: 18
+  m_Layer: 25
   m_Name: Shadow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -404,6 +408,16 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 6718948209164704150}
     m_Modifications:
+    - target: {fileID: 4677423898623671318, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_Layer
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784776, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_Layer
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
         type: 3}
       propertyPath: m_RootOrder
@@ -463,6 +477,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Healthbar
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784782, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_Layer
+      value: 25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7a17c69f5366f1641b5da4d59c1b50f5, type: 3}
@@ -618,7 +637,7 @@ PrefabInstance:
     - target: {fileID: 8078047581201364861, guid: b56441932ab7f314cb254d41aaf929a5,
         type: 3}
       propertyPath: m_Layer
-      value: 18
+      value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 8904057772297267087, guid: b56441932ab7f314cb254d41aaf929a5,
         type: 3}

@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 3268486299502640232}
   - component: {fileID: 2829924461518884231}
   - component: {fileID: 6280835904394296920}
-  m_Layer: 0
+  m_Layer: 25
   m_Name: SmallObelisk
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -293,6 +293,7 @@ MonoBehaviour:
   buildDuration: 3
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
+  spawnUnitPosition: {fileID: 0}
   tile: {fileID: 0}
   damageOverlay: {fileID: 0}
   damageOverlayMask: {fileID: 0}
@@ -311,6 +312,8 @@ MonoBehaviour:
   buildUnitsQueueSize: 5
   buildUnitsInProgressCount: 1
   buildDurationMul: 1
+  isWalkable: 1
+  isBuilding: 1
   visibilityRangeTiles: 8
   buildAreaIsBaseCenter: 0
 --- !u!61 &8610602795590401432
@@ -426,6 +429,16 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 5815903072660549819}
     m_Modifications:
+    - target: {fileID: 4677423898623671318, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_Layer
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784776, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_Layer
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
         type: 3}
       propertyPath: m_RootOrder
@@ -485,6 +498,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Healthbar
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784782, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_Layer
+      value: 25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7a17c69f5366f1641b5da4d59c1b50f5, type: 3}

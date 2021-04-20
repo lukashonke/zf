@@ -22,11 +22,23 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
     {
         public IEnumerator FindAndChopTree(Worker worker)
         {
+            if (!Gamestatus.Instance.CanMine(GameResource.Wood))
+            {
+                worker.orchestratorData.nextOrchestrationTime = Time.time + 1f;
+                yield break;
+            }
+            
             if (Gamesystem.Instance.GameobjectHolder.genericObjects.TryGetValue(typeof(Tree), out var trees))
             {
                 var position = worker.GetPosition();
 
                 var potentialTargets = trees.Where(t => t.IsKnownToPlayer() && t.CanBeHarvested() && (((Tree)t).assignedWorkerId == null || ((Tree)t).assignedWorkerId == worker.GetEntityId()) && worker.CheckIfSafeToWorkAtPosition(t.GetPosition())).Select(ab => new { s = ab, pos = ab.GetPosition()}).ToList();
+                
+                if (potentialTargets.Count == 0)
+                {
+                    worker.orchestratorData.nextOrchestrationTime = Time.time + 1f;
+                    yield break;
+                }
 
                 var mp = MultiTargetPath.Construct(position, potentialTargets.Select(pt => pt.pos).ToArray(), null, null);
                 mp.pathsForAll = true;
@@ -64,27 +76,23 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                     }
                     
                     List<StorageBox> allBoxes = new List<StorageBox>();
-
-                    if (Gamesystem.Instance.GameobjectHolder.structures.TryGetValue(typeof(LargeWoodStorageBox),
-                        out var woodBoxes))
-                    {
-                        allBoxes.AddRange(woodBoxes.Cast<StorageBox>());
-                    }
+                    
 
                     if(Gamesystem.Instance.GameobjectHolder.structures.TryGetValue(typeof(StorageBox), out var smallBoxes))
                     {
                         allBoxes.AddRange(smallBoxes.Cast<StorageBox>());
                     }
 
-                    if (Gamesystem.Instance.GameobjectHolder.structures.TryGetValue(typeof(LargeStorageBox),
+                    /*if (Gamesystem.Instance.GameobjectHolder.structures.TryGetValue(typeof(LargeStorageBox),
                         out var largeBoxes))
                     {
                         allBoxes.AddRange(largeBoxes.Cast<StorageBox>());
-                    }
+                    }*/
 
+                    var carriedResource = worker.GetFirstCarriedResource();
                     var position = worker.GetPosition();
 
-                    var freeBoxes = allBoxes.OfType<StorageBox>().Where(b => b.IsFree() && b.isAlive).ToList();
+                    var freeBoxes = allBoxes.OfType<StorageBox>().Where(b => b.IsFree() && b.isAlive && (carriedResource == null || b.CanCollectResource(carriedResource.Value))).ToList();
 
                     var potentialTargets = freeBoxes.Select(ab => new { s = ab, pos = ab.GetPosition()}).ToList();
 

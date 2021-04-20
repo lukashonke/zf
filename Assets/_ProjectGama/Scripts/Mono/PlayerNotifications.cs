@@ -49,19 +49,19 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             int notificationId;
 
-            notificationId = "no-resourcestorage".GetHashCode();
+            //notificationId = "no-resourcestorage".GetHashCode();
 
-            if (notifyAboutStorage && !GameobjectHolder.Instance.structures.ContainsKey(typeof(LargeStorageBox)))
+            /*if (notifyAboutStorage && !GameobjectHolder.Instance.structures.ContainsKey(typeof(LargeStorageBox)))
             {
                 Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, notificationId, $"Build a Storage.", "Storage allows you to gather and use various resources.", float.MaxValue, Gamesystem.References.genericIcon);
             }
-            else
+            else*/
             {
-                if (notifyAboutStorage)
+                /*if (notifyAboutStorage)
                 {
                     Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
                     notifyAboutStorage = false;
-                }
+                }*/
 
                 /*notificationId = "no-zombiestorage".GetHashCode();
                 if (notifyAboutMorgue)

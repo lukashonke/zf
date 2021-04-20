@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4550012975730239606}
-  m_Layer: 18
+  m_Layer: 25
   m_Name: WarriorPortal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44,7 +44,7 @@ GameObject:
   - component: {fileID: 89692885495257803}
   - component: {fileID: 1879318968841195348}
   - component: {fileID: 6021894657813744338}
-  m_Layer: 18
+  m_Layer: 25
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -65,6 +65,7 @@ Transform:
   - {fileID: 7842338077885314789}
   - {fileID: 4773733238874260157}
   - {fileID: 4055324408472188432}
+  - {fileID: 1444559120108917508}
   m_Father: {fileID: 4550012975730239606}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -279,6 +280,7 @@ MonoBehaviour:
   buildDuration: 4
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
+  spawnUnitPosition: {fileID: 5535067514957306231}
   tile: {fileID: 0}
   damageOverlay: {fileID: 0}
   damageOverlayMask: {fileID: 0}
@@ -297,6 +299,8 @@ MonoBehaviour:
   buildUnitsQueueSize: 5
   buildUnitsInProgressCount: 1
   buildDurationMul: 1
+  isWalkable: 1
+  isBuilding: 1
 --- !u!114 &6021894657813744338
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -326,7 +330,7 @@ GameObject:
   - component: {fileID: 4773733238874260157}
   - component: {fileID: 8969286797918689378}
   - component: {fileID: 7880753463638171997}
-  m_Layer: 18
+  m_Layer: 25
   m_Name: Shadow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -411,6 +415,36 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   shadowType: 1
+--- !u!1 &5535067514957306231
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1444559120108917508}
+  m_Layer: 25
+  m_Name: SpawnPosition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1444559120108917508
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5535067514957306231}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -1.87, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 6718948209164704150}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &6624083885692992124
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -557,7 +591,7 @@ PrefabInstance:
     - target: {fileID: 8078047581201364861, guid: b56441932ab7f314cb254d41aaf929a5,
         type: 3}
       propertyPath: m_Layer
-      value: 18
+      value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 8904057772297267087, guid: b56441932ab7f314cb254d41aaf929a5,
         type: 3}
@@ -585,6 +619,16 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 6718948209164704150}
     m_Modifications:
+    - target: {fileID: 4677423898623671318, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_Layer
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784776, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_Layer
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
         type: 3}
       propertyPath: m_RootOrder
@@ -644,6 +688,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Healthbar
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784782, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_Layer
+      value: 25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7a17c69f5366f1641b5da4d59c1b50f5, type: 3}

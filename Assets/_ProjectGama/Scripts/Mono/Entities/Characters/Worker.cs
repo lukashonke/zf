@@ -634,6 +634,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             return count;
         }
+        
+        public GameResource? GetFirstCarriedResource()
+        {
+            foreach (Entity entity in carrying)
+            {
+                if (entity is Resource res)
+                {
+                    return res.GetResourceType();
+                }
+            }
+
+            return null;
+        }
 
         public virtual bool CarryingAnythingExceptResourceOfType(params GameResource[] resourceToExclude)
         {
@@ -1350,6 +1363,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 return false;
             }
+
+            if (!Gamestatus.Instance.CanMine(GameResource.Wood))
+            {
+                Message($"We have no {GameResource.Wood} resource collector!");
+                return false;
+            }
             
             Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
             {
@@ -1373,6 +1392,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         private bool ForceMineRock(Rock rock)
         {
+            if (!Gamestatus.Instance.CanMine(rock.resource))
+            {
+                Message($"We have no {rock.resource} resource collector!");
+                return false;
+            }
+            
             Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
             {
                 UnpauseActivities();
@@ -1747,14 +1772,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     if (ForceFruitBush(bush))
                     {
                         Message("I'll mine it.");
-                        return true;
-                    }
-                }
-                else if (collider.GetEntity() is LargeWoodStorageBox woodBox)
-                {
-                    if (ForceCarryFromStorageBox(woodBox))
-                    {
-                        Message("I'll move it to the main storage.");
                         return true;
                     }
                 }
@@ -2205,29 +2222,26 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     break;
                 }
                 case WorkerFocus.Woodcutter:
+                case WorkerFocus.Miner:
                 {
                     List<StorageBox> allBoxes = new List<StorageBox>();
-
-                    if (Gamesystem.Instance.GameobjectHolder.structures.TryGetValue(typeof(LargeWoodStorageBox),
-                        out var woodBoxes))
-                    {
-                        allBoxes.AddRange(woodBoxes.Cast<StorageBox>());
-                    }
 
                     if(Gamesystem.Instance.GameobjectHolder.structures.TryGetValue(typeof(StorageBox), out var smallBoxes))
                     {
                         allBoxes.AddRange(smallBoxes.Cast<StorageBox>());
                     }
 
-                    if (Gamesystem.Instance.GameobjectHolder.structures.TryGetValue(typeof(LargeStorageBox),
+                    /*if (Gamesystem.Instance.GameobjectHolder.structures.TryGetValue(typeof(LargeStorageBox),
                         out var largeBoxes))
                     {
                         allBoxes.AddRange(largeBoxes.Cast<StorageBox>());
-                    }
+                    }*/
+                    
+                    var carriedResource = GetFirstCarriedResource();
 
                     var position = this.GetPosition();
 
-                    var freeBoxes = allBoxes.OfType<StorageBox>().Where(b => b.IsFree() && b.isAlive).ToList();
+                    var freeBoxes = allBoxes.OfType<StorageBox>().Where(b => b.IsFree() && b.isAlive && (carriedResource == null || b.CanCollectResource(carriedResource.Value))).ToList();
 
                     var potentialTargets = freeBoxes.Select(ab => new { s = ab, pos = ab.GetPosition()}).ToList();
 

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Newtonsoft.Json;
@@ -6,12 +7,15 @@ using Newtonsoft.Json;
 namespace _ProjectGama.Scripts.Mono.Entities.Structures.Buildings
 {
     [JsonObject(MemberSerialization.OptIn)]
-    public abstract class ResourceCollector : Structure
+    public abstract class ResourceCollector : StorageBox
     {
         public ResourceCollector()
         {
         }
 
-        public abstract HashSet<GameResource> GetCollectedResources();
+        public override Type GetRepresentingTypeForGameobjectHolder()
+        {
+            return typeof(StorageBox);
+        }
     }
 }

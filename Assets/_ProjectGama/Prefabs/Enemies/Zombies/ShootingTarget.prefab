@@ -471,8 +471,8 @@ MonoBehaviour:
   criticalHitChance: 10
   criticalDamageMultiplier: 10
   isInZombieStorage: 0
-  goldAwarded: 0
-  essenceAwarded: 0
+  goldAwarded: 1
+  essenceAwarded: 1
   extractEssenceDuration: 0
   predictTargetMovement: 0
   isZombieLeader: 0
@@ -519,7 +519,7 @@ MonoBehaviour:
       serializedVersion: 2
       m_Bits: 4294967295
     useGraphRaycasting: 0
-  traversableTags: -65
+  traversableTags: -321
   tagPenalties: 0000000050460000204e0000204e0000000000000000000000000000204e0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1

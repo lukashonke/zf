@@ -27,7 +27,15 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             {
                 var position = worker.GetPosition();
 
-                var potentialTargets = rocks.Where(t => t.IsKnownToPlayer() && worker.CheckIfSafeToWorkAtPosition(t.GetPosition())).Select(ab => new {s = ab, pos = ab.GetPosition()}).ToList();
+                var potentialRocks = rocks.Where(r => Gamestatus.Instance.CanMine(((Rock) r).resource));
+
+                var potentialTargets = potentialRocks.Where(t => t.IsKnownToPlayer() && worker.CheckIfSafeToWorkAtPosition(t.GetPosition())).Select(ab => new {s = ab, pos = ab.GetPosition()}).ToList();
+
+                if (potentialTargets.Count == 0)
+                {
+                    worker.orchestratorData.nextOrchestrationTime = Time.time + 1f;
+                    yield break;
+                }
 
                 var mp = MultiTargetPath.Construct(position, potentialTargets.Select(pt => pt.pos).ToArray(), null,
                     null);
@@ -59,21 +67,23 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             }
             
             List<StorageBox> allBoxes = new List<StorageBox>();
+            
 
             if (Gamesystem.Instance.GameobjectHolder.structures.TryGetValue(typeof(StorageBox), out var smallBoxes))
             {
                 allBoxes.AddRange(smallBoxes.Cast<StorageBox>());
             }
 
-            if (Gamesystem.Instance.GameobjectHolder.structures.TryGetValue(typeof(LargeStorageBox),
+            /*if (Gamesystem.Instance.GameobjectHolder.structures.TryGetValue(typeof(LargeStorageBox),
                 out var largeBoxes))
             {
                 allBoxes.AddRange(largeBoxes.Cast<StorageBox>());
-            }
+            }*/
 
+            var carriedResource = worker.GetFirstCarriedResource();
             var position = worker.GetPosition();
 
-            var freeBoxes = allBoxes.OfType<StorageBox>().Where(b => b.IsFree() && b.isAlive).ToList();
+            var freeBoxes = allBoxes.OfType<StorageBox>().Where(b => b.IsFree() && b.isAlive && (carriedResource == null || b.CanCollectResource(carriedResource.Value))).ToList();
 
             var potentialTargets = freeBoxes.Select(ab => new {s = ab, pos = ab.GetPosition()}).ToList();
 

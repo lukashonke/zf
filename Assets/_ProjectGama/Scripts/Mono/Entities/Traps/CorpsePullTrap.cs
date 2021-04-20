@@ -54,6 +54,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             base.Awake();
 
+            if (storedZombies == null) storedZombies = new Dictionary<(PrefabIds, ZombieCorpseDamage), int>();
+
             storedZombies.Clear();
 
             spitout = transform.Find("Spitout");
@@ -261,16 +263,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             if (teleportCorpsesToMainStorage)
             {
-                CorpseStorageBox storage = null;
+                StorageBox storage = null;
                 
-                if (GameobjectHolder.Instance.structures.ContainsKey(typeof(LargeCorpseStorageBox)))
+                if (GameobjectHolder.Instance.structures.ContainsKey(typeof(StorageBox)))
+                {
+                    storage = (CorpseStorageBox) GameobjectHolder.Instance.structures[typeof(StorageBox)].FirstOrDefault(s => ((StorageBox)s).CanCollectResource(GameResource.Corpse));
+                }
+                
+                /*if (GameobjectHolder.Instance.structures.ContainsKey(typeof(LargeCorpseStorageBox)))
                 {
                     storage = (CorpseStorageBox) GameobjectHolder.Instance.structures[typeof(LargeCorpseStorageBox)].FirstOrDefault();
                 }
                 else if (GameobjectHolder.Instance.structures.ContainsKey(typeof(CorpseStorageBox)))
                 {
                     storage = (CorpseStorageBox) GameobjectHolder.Instance.structures[typeof(CorpseStorageBox)].FirstOrDefault();
-                } 
+                }*/
                 
                 if (storage != null)
                 {

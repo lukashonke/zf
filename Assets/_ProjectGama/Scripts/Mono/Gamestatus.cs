@@ -638,9 +638,9 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public int GetResourceStorageCapacity()
         {
-            if (GameobjectHolder.Instance.structures.ContainsKey(typeof(LargeStorageBox)))
+            if (GameobjectHolder.Instance.structures.ContainsKey(typeof(StorageBox)))
             {
-                return GameobjectHolder.Instance.structures[typeof(LargeStorageBox)].Sum(s => ((LargeStorageBox) s).capacity);
+                return GameobjectHolder.Instance.structures[typeof(StorageBox)].Sum(s => ((StorageBox) s).capacity);
             }
             
             return 0;
@@ -708,6 +708,28 @@ namespace Assets._ProjectGama.Scripts.Mono
         public void ApplyGlobalUpgrade(Entity e, Upgrade upgrade)
         {
             e.BuyAndApplyUpgrade(upgrade, false);
+        }
+
+        public bool CanMine(GameResource resource)
+        {
+            switch (resource)
+            {
+                case GameResource.Iron:
+                case GameResource.Explosium:
+                case GameResource.DemonEssence:
+                case GameResource.Wood:
+                case GameResource.Stone:
+                {
+                    if(Gamesystem.Instance.GameobjectHolder.structures.TryGetValue(typeof(StorageBox), out var smallBoxes))
+                    {
+                        return smallBoxes.Any(sb => ((StorageBox) sb).CanCollectResource(resource));
+                    }
+
+                    return false;
+                }
+            }
+
+            return true;
         }
     }
 }
