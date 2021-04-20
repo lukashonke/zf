@@ -530,7 +530,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.Cctv,
+                        id = PrefabIds.SmallObelisk,
                         label = "Obelisk",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 100)},
                         action = BuildAction.Buy,
@@ -628,7 +628,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
-                        description = "Required for purchasing and upgrading new Heros.",
+                        description = "Required for purchasing and upgrading new Heroes.",
                         additionalDescription = new List<string>() { "" },
                     },
                     new BuildMenuItem
