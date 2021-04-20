@@ -7,6 +7,9 @@ using UnityEngine;
 
 public class FlamethrowerTrap : ShootingTrap
 {
+    public float throwerWeight = 45f;
+    private Vector3 horizontalMovement;
+    
     // Start is called before the first frame update
     public override void Awake()
     {
@@ -17,6 +20,19 @@ public class FlamethrowerTrap : ShootingTrap
     public override void Update()
     {
         base.Update();
+    }
+
+    public override void Fire(Vector3 target)
+    {
+        base.Fire(target);
+
+        RaycastHit2D hit1 = Physics2D.Raycast(transform.position, transform.TransformDirection(new Vector3(0, 1)), 10f);
+        RaycastHit2D hit2 = Physics2D.Raycast(transform.position, transform.TransformDirection(new Vector3(-1f, 1)), 10f);
+        RaycastHit2D hit3 = Physics2D.Raycast(transform.position, transform.TransformDirection(new Vector3(1f, 1)), 10f);
+        if (hit1 || hit2 || hit3)
+        {
+            Debug.Log("hit");
+        }
     }
 
     public override string GetEntityUiTitle() => $"Flamethrower Trap";
