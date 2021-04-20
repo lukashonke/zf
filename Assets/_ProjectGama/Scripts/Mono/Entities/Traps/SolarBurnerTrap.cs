@@ -13,6 +13,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
+using PathologicalGames;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
@@ -21,6 +22,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     public class SolarBurnerTrap : ShootingTrap, ICanFire
     {
         public float burnSpeed = 1f;
+
+        public GameObject hitEffectTemplate;
 
         public SolarBurnerTrap()
         {
@@ -128,6 +131,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public float damageInterval = 0.5f;
         public int damagePerInterval = 5;
 
+        public float hitEffectInterval = .5f;
+        public float hitEffectLifetime = 1f;
+
         static WaitForFixedUpdate fixedWaiter = new WaitForFixedUpdate();
 
         private IEnumerator FireCoroutine()
@@ -141,6 +147,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
 
             float burnProgress = 0;
+            float hitEffectProgress = 0;
+            
             float burnDuration = zombieAttackTarget.extractEssenceDuration;
 
             float nextBurnDamage = damageInterval;
@@ -149,8 +157,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             {
                 //attackTarget.SetDrawnBy(GetEntityId());
                 burnProgress += Time.fixedDeltaTime * burnSpeed;
+                hitEffectProgress += Time.fixedDeltaTime * burnSpeed;
                 
                 SetRotationTarget(attackTarget.GetPosition());
+
+                if (hitEffectProgress >= hitEffectInterval && hitEffectTemplate != null)
+                {
+                    var spawned = PoolManager.Pools[Pools.Effects].Spawn(hitEffectTemplate, zombieAttackTarget.GetPosition(), Utils.RandomRotation());
+                    PoolManager.Pools[Pools.Effects].Despawn(spawned, hitEffectLifetime);
+
+                    hitEffectProgress = 0;
+                }
 
                 if (attackTarget.isAlive)
                 {

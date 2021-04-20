@@ -148,6 +148,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public Dictionary<(PrefabIds, ZombieCorpseDamage), int> GetStoredZombies() => storedZombies;
 
         static WaitForFixedUpdate fixedWaiter = new WaitForFixedUpdate();
+        
+        public GameObject hitEffectTemplate;
+        public float hitEffectInterval = .5f;
+        public float hitEffectLifetime = 1f;
 
         private IEnumerator FireCoroutine()
         {
@@ -160,6 +164,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
 
             float drainProgress = 0;
+            float hitEffectProgress = 0;
             float drainDuration = zombieAttackTarget.extractEssenceDuration;
 
             while (attackTarget != null && zombieAttackTarget.GetEntityId() == attackTarget.GetEntityId() && attackTarget.markedCarriedById == GetEntityId())
@@ -167,6 +172,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 //attackTarget.SetDrawnBy(GetEntityId());
 
                 drainProgress += Time.fixedDeltaTime * drainSpeed;
+                
+                if (hitEffectProgress >= hitEffectInterval && hitEffectTemplate != null)
+                {
+                    var spawned = PoolManager.Pools[Pools.Effects].Spawn(hitEffectTemplate, zombieAttackTarget.physicsCollider.ClosestPoint(GetPosition()), Utils.RandomRotation());
+                    PoolManager.Pools[Pools.Effects].Despawn(spawned, hitEffectLifetime);
+
+                    hitEffectProgress = 0;
+                }
 
                 if (drainProgress >= drainDuration)
                 {

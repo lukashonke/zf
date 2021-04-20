@@ -666,8 +666,12 @@ MonoBehaviour:
   nextFireTime: 0
   nextCanResetRotationTime: 0
   burnSpeed: 1
+  hitEffectTemplate: {fileID: 2708878423271103129, guid: cbb249ab7385c4e41ac7e5f8b8b24dc1,
+    type: 3}
   damageInterval: 0.5
   damagePerInterval: 5
+  hitEffectInterval: 0.5
+  hitEffectLifetime: 1
 --- !u!1 &8826866056713680184
 GameObject:
   m_ObjectHideFlags: 0
