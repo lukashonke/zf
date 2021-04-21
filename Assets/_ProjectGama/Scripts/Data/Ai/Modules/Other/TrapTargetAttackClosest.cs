@@ -35,11 +35,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
         private readonly Quaternion? baseRotation;
         private readonly Func<Entity, bool> canAutoAttackFunc;
 
-        private readonly bool onlyDead;
+        private readonly bool? onlyDead;
         private readonly TargetPriority targetPriority;
         private readonly Func<List<Entity>, Entity> getTargetFromCandidatesFunc;
 
-        public TrapTargetAttackClosest(float updateInterval, float visibilityRange, bool setRotationTarget, Func<bool> canRun, Quaternion? baseRotation, Func<Entity, bool> canAutoAttackFunc, bool onlyDead, TargetPriority targetPriority, Func<List<Entity>, Entity> getTargetFromCandidatesFunc=null) : base(updateInterval)
+        public TrapTargetAttackClosest(float updateInterval, float visibilityRange, bool setRotationTarget, Func<bool> canRun, Quaternion? baseRotation, Func<Entity, bool> canAutoAttackFunc, bool? onlyDead, TargetPriority targetPriority, Func<List<Entity>, Entity> getTargetFromCandidatesFunc=null) : base(updateInterval)
         {
             this.visibilityRange = visibilityRange;
             this.setRotationTarget = setRotationTarget;
@@ -71,7 +71,10 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
             targets.Clear();
 
-            var colllidersCount = Physics2D.OverlapCircleNonAlloc(character.GetPosition(), visibilityRange, buffer, onlyDead ? Utils.seeLayerDeadBodyMask : Utils.seeLayerMask);
+            var colllidersCount = Physics2D.OverlapCircleNonAlloc(character.GetPosition(), visibilityRange, buffer, 
+                onlyDead.HasValue 
+                    ? (onlyDead == true ? Utils.seeLayerDeadBodyMask : Utils.seeLayerMask) 
+                    : Utils.seeLayerDeadBodyAndAliveMask);
             for (int i = 0; i < colllidersCount; i++)
             {
                 var collider = buffer[i];
@@ -85,7 +88,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
                 if (targetEntity == null
                     || targetEntity == character
-                    || (targetEntity.isAlive != !onlyDead)
+                    || (onlyDead != null && targetEntity.isAlive != !onlyDead)
                     || !targetEntity.IsVisibleInFogOfWar()
                     || character.IsFriendly(targetEntity)
                     || targetEntity is Projectile)

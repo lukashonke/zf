@@ -37,6 +37,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Structure : Entity, ICanQueueBuild
     {
+        [FoldoutGroup("References")] 
+        public GameObject spawnUnitPosition;
+        
         //TODO Tile dat pryc u Structures a pouzivat jen GridInformation na ulozeni infa o tom kde je Structure
         [ReadOnly][FoldoutGroup("Structure")] public Tile tile;
 
@@ -55,8 +58,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         [ReadOnly][FoldoutGroup("Structure")] 
         public Vector3Int[] tilesPositions;
         
-        protected int width = 1;
-        protected int height = 1;
+        public int width = 1;
+        public int height = 1;
 
         [FoldoutGroup("Health")] 
         public int regenerateHpAmount = 10;
@@ -104,6 +107,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         
         [ReadOnly]public List<ScheduledBuild> scheduledBuilds = null;
         [ReadOnly]public List<ScheduledBuild> inProgressBuilds = null;
+        
+        public bool isWalkable = true;
 
         public override void Awake()
         {
@@ -167,6 +172,33 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
         }
 
+        public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
+        {
+            if (isBuilding)
+            {
+                var update = new GraphUpdateObject(physicsCollider.bounds);
+                
+                if (!destroying)
+                {
+                    update.modifyTag = true;
+                    update.setTag = Utils.pathfindingBuildingTag;
+                }
+                else
+                {
+                    update.modifyTag = true;
+                    update.setTag = 0;
+                }
+
+                AstarPath.active.UpdateGraphs(update, Single.MinValue);
+            }
+            else
+            {
+                base.UpdatePathfindingGraph(bounds, destroying);
+            }
+        }
+
+        public bool isBuilding = false;
+        
         public override void Update()
         {
             base.Update();
@@ -983,6 +1015,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             return upgrades;
         }
+        
+        public override bool CanWalkOnThisEntity()
+        {
+            return isWalkable;
+        }
 
         public bool Spawn(ScheduledBuildType buildType, BuildMenuItem menuItem)
         {
@@ -1006,23 +1043,37 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 var spawnEntity = menuItem.entity as SpawnBuildEntity;
 
-                var go = Gamesystem.Instance.MapEditor.SpawnObject(GetPosition(), spawnEntity.prefab, Quaternion.identity, spawnEntity.onSpawnAction, menuItem);
+                Vector3 spawnPosition;
+                if (spawnUnitPosition != null)
+                {
+                    spawnPosition = spawnUnitPosition.transform.position;
+                }
+                else
+                {
+                    spawnPosition = GetPosition();
+                }
+
+                var go = Gamesystem.Instance.MapEditor.SpawnObject(spawnPosition, spawnEntity.prefab, Quaternion.identity, spawnEntity.onSpawnAction, menuItem);
 
                 var character = go.GetCharacter();
 
                 Vector3? position = spawnUnitWaypoint;
-                //TODO ability to set waypoint
 
-                if (position == null)
+                if (position != null)
                 {
-                    position = Utils.GenerateRandomPositionAround(GetPosition(), 2f, 1f);
+                    //position = Utils.GenerateRandomPositionAround(GetPosition(), 2f, 1f);
+                    character.SetMoveTarget(() => position.Value);
                 }
 
-                character.SetMoveTarget(() => position.Value);
                 return true;
             }
 
             return false;
+        }
+
+        public virtual Type GetRepresentingTypeForGameobjectHolder()
+        {
+            return this.GetType();
         }
     }
 }

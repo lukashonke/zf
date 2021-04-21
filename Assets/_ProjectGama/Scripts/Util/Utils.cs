@@ -51,9 +51,11 @@ namespace Assets._ProjectGama.Scripts.Util
         public const int GROUNDTRAP_LAYER = 16;
         public const int COLLIDER_WITH_WALLS_LAYER = 19;
 
+        public const int pathfindingBuildingTag = 8;
 
         public static int seeLayerMask = 1 << Utils.SOLDIERS_LAYER | 1 << Utils.ENEMIES_LAYER | 1 << Utils.DOOR_LAYER | 1 << Utils.GROUNDTRAP_LAYER | 1 << Utils.UNWALKABLE_LAYER;
         public static int seeLayerDeadBodyMask = 1 << Utils.DEADBODY_LAYER;
+        public static int seeLayerDeadBodyAndAliveMask = seeLayerMask | seeLayerDeadBodyMask;
 
         /// <summary>
         /// Get a list of all colliders that fall within a circular area.

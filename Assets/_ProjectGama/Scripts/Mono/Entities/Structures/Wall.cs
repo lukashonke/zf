@@ -20,14 +20,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         public int pathfindingTagWhenAnyChildObject = 2;
 
-        public bool isWalkable = false;
-
         public WallType wallType;
-
-        public override bool CanWalkOnThisEntity()
-        {
-            return isWalkable;
-        }
         
         public override List<Upgrade> GetAvailableUpgrades()
         {

@@ -483,7 +483,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: ae699396a19059a4aa53ee7ce783c397, type: 2}
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -504,7 +504,7 @@ SpriteRenderer:
   m_SortingLayerID: 41196777
   m_SortingLayer: -3
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: bf47add9d01172049a6a87a10b7ec1d5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f87be72ef1382234e84bbc41d7117738, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -560,7 +560,7 @@ MonoBehaviour:
       serializedVersion: 2
       m_Bits: 4294967295
     useGraphRaycasting: 0
-  traversableTags: -37
+  traversableTags: -293
   tagPenalties: 000000000000000000000000204e0000a00f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1
@@ -897,6 +897,7 @@ MonoBehaviour:
   team: 0
   activityPoints: 20
   physicalSize: 1
+  physicalWeight: 1
   hp: 100
   armor: 0
   maxHp: 100
@@ -1096,7 +1097,7 @@ MonoBehaviour:
   useRaycasting: 1
   mask:
     serializedVersion: 2
-    m_Bits: 2114304
+    m_Bits: 35668736
   thickRaycast: 1
   thickRaycastRadius: 0.5
   use2DPhysics: 1
@@ -1163,7 +1164,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.6032258, y: 1.067742}
+    oldSize: {x: 0.58709675, y: 0.6870968}
     newSize: {x: 0.29, y: 0.28}
     adaptiveTilingThreshold: 0.5
     drawMode: 0

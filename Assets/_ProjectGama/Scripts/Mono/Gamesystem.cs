@@ -163,6 +163,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.workshopBench, references.defaultArrowResource, references.thinWoodenWall, references.piercingArrowResource, references.piercingStoneBulletResource,
                 references.stoneRockPrefab, references.explosiumRockPrefab,
                 references.soldierMachinegunPrefab,
+                references.miniObelisk,
                 references.ballistaTrap,
                 references.soldierBlunderbussPrefab,
                 references.soldierKnightPrefab,
@@ -177,6 +178,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.fruitBushPrefab,
                 references.cropField,
                 references.gunTrap,
+                references.solarBurnerTrap,
                 references.shipCannonTrap,
                 references.blowupManTrap,
                 references.decoyTrap,
@@ -189,7 +191,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.corpseResource,
                 references.zombieRepulsor, references.werewolfRepulsor, references.skeletonRepulsor,
                 references.corpsePullTrap,
-                references.baseCenter,
+                references.obelisk,
                 references.zombieHouse,
                 references.zombieHouseStrong,  
                 references.stairs,
@@ -199,7 +201,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.tree2Prefab,
                 references.deadTreePrefab,
                 references.ironResource,
-                references.bloaterZombie, references.wolf, references.vampire, references.skeleton, references.dryad, references.ironRockPrefab, references.lycanSpreader
+                references.bloaterZombie, references.wolf, references.vampire, references.skeleton, references.dryad, references.ironRockPrefab, references.lycanSpreader,
+                references.cottage,
+                references.centralStorage, references.forge, references.heroPub, references.resourceCollectorBasic, references.resourceCollectorAdvanced
             };
             
             ammoTypes.Clear();

@@ -133,7 +133,7 @@
         RotatingStunTrap = 92,
 
         WoodenFloor = 93,
-        BaseCenter = 94,
+        Obelisk = 94,
         BaseCenterCctv = 95,
         
         ZombieCrippled = 96,
@@ -178,6 +178,17 @@
         WoodDemonBait = 122,
         
         BallistaTrap = 123,
+
+        Cottage = 124,
+        SmallObelisk = 125,
+        CentralStorage = 126,
+        Forge = 127,
+        Tavern = 128,
+        ResourceCollectorBasic = 129,
+        ResourceCollectorAdvanced = 130,
+        
+        SolarBurner = 131,
+        VanDinci = 132,
 
     } // pro lepsi mergovani, na konci radku vzdy carku
 }

@@ -348,6 +348,7 @@ MonoBehaviour:
   team: 0
   activityPoints: 0
   physicalSize: 1
+  physicalWeight: 1
   hp: 205
   armor: 0
   maxHp: 205
@@ -498,7 +499,7 @@ MonoBehaviour:
       serializedVersion: 2
       m_Bits: 4294967295
     useGraphRaycasting: 0
-  traversableTags: -65
+  traversableTags: -321
   tagPenalties: 0000000050460000204e0000204e0000000000000000000000000000204e0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1
@@ -518,7 +519,7 @@ MonoBehaviour:
   useRaycasting: 1
   mask:
     serializedVersion: 2
-    m_Bits: 18924288
+    m_Bits: 52478720
   thickRaycast: 1
   thickRaycastRadius: 0.5
   use2DPhysics: 1

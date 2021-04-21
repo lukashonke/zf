@@ -19,8 +19,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     {
         public BaseCenter()
         {
-            width = 2;
-            height = 2;
         }
     }
 }

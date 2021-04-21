@@ -36,7 +36,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.WarriorPortal
         {
             if (ch.prefabId == PrefabIds.WarriorPortal)
             {
-                var portal = ch as Mono.Entities.Structures.WarriorPortal;
+                var portal = ch as global::_ProjectGama.Scripts.Mono.Entities.Structures.Buildings.WarriorPortal;
 
                 portal.buildUnitsInProgressCount++;
             }

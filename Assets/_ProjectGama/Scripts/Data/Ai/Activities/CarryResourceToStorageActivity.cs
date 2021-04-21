@@ -123,11 +123,18 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                     {
                         boxNotificationId = ("worker_nofreezombiecorpsebox").GetHashCode();
                         boxNotificationMessage = "No free corpse capacity!";
+                        
+                        var carriedResource = worker.GetFirstCarriedResource();
+                        
+                        if (GameobjectHolder.Instance.structures.ContainsKey(typeof(StorageBox)))
+                        {
+                            targetStorageBox = (StorageBox) GameobjectHolder.Instance.structures[typeof(StorageBox)].FirstOrDefault(s => ((StorageBox)s).IsFree() && (carriedResource == null || ((StorageBox)s).CanCollectResource(carriedResource.Value)));
+                        }
 
-                        if (GameobjectHolder.Instance.structures.ContainsKey(typeof(LargeCorpseStorageBox)))
+                        /*if (targetStorageBox == null && GameobjectHolder.Instance.structures.ContainsKey(typeof(LargeCorpseStorageBox)))
                         {
                             targetStorageBox = (StorageBox) GameobjectHolder.Instance.structures[typeof(LargeCorpseStorageBox)].FirstOrDefault(s => ((LargeCorpseStorageBox)s).IsFree());
-                        }
+                        }*/
 
                         break;
                     }
@@ -136,9 +143,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                         boxNotificationId = ("worker_nofreestoragebox").GetHashCode();
                         boxNotificationMessage = "No free storage capacity!";
 
-                        if (GameobjectHolder.Instance.structures.ContainsKey(typeof(LargeStorageBox)))
+                        if (GameobjectHolder.Instance.structures.ContainsKey(typeof(StorageBox)))
                         {
-                            targetStorageBox = (StorageBox) GameobjectHolder.Instance.structures[typeof(LargeStorageBox)].FirstOrDefault(s => ((LargeStorageBox)s).IsFree());
+                            var carriedResource = worker.GetFirstCarriedResource();
+                            
+                            targetStorageBox = (StorageBox) GameobjectHolder.Instance.structures[typeof(StorageBox)].FirstOrDefault(s => ((StorageBox)s).IsFree() && (carriedResource == null || ((StorageBox)s).CanCollectResource(carriedResource.Value)));
                         }
                         break;
                     }
@@ -157,7 +166,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 }
             }
 
-            if (carryingType == CarryingType.Zombie && !(targetStorageBox is CorpseStorageBox))
+            /*if (carryingType == CarryingType.Zombie && !(targetStorageBox is CorpseStorageBox))
             {
                 return TERMINATE;
             }
@@ -165,7 +174,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             if (carryingType == CarryingType.Resource && (targetStorageBox is CorpseStorageBox))
             {
                 return TERMINATE;
-            }
+            }*/
 
             if (Utils.Dist2(workerPosition, targetStorageBox.GetBoundsPosition(workerPosition)) > 1f)
             {

@@ -108,9 +108,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                 {
                     Dictionary<StorageBox, int> boxesWithAmounts = new Dictionary<StorageBox, int>();
 
-                    if (GameobjectHolder.Instance.structures.ContainsKey(typeof(LargeStorageBox)))
+                    if (GameobjectHolder.Instance.structures.ContainsKey(typeof(StorageBox)))
                     {
-                        foreach (var structure in GameobjectHolder.Instance.structures[typeof(LargeStorageBox)].Where(sb => ((LargeStorageBox)sb).GetStorageBoxType() == BoxType.Generic))
+                        foreach (var structure in GameobjectHolder.Instance.structures[typeof(StorageBox)].Where(sb => ((StorageBox)sb).GetStorageBoxType() == BoxType.Generic))
                         {
                             var box = (StorageBox) structure;
                             var amount = box.GetResourcesAmount(kp.Key);

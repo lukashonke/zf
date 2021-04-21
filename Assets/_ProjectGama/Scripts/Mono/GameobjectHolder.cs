@@ -44,22 +44,22 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void AddStructure(Structure s)
         {
-            if (!structures.ContainsKey(s.GetType()))
+            if (!structures.ContainsKey(s.GetRepresentingTypeForGameobjectHolder()))
             {
-                structures.Add(s.GetType(), new List<Structure>());
+                structures.Add(s.GetRepresentingTypeForGameobjectHolder(), new List<Structure>());
             }
 
-            structures[s.GetType()].Add(s);
+            structures[s.GetRepresentingTypeForGameobjectHolder()].Add(s);
         }
 
         public void RemoveStructure(Structure s)
         {
-            if (!structures.ContainsKey(s.GetType()))
+            if (!structures.ContainsKey(s.GetRepresentingTypeForGameobjectHolder()))
             {
-                structures.Add(s.GetType(), new List<Structure>());
+                structures.Add(s.GetRepresentingTypeForGameobjectHolder(), new List<Structure>());
             }
 
-            structures[s.GetType()].Remove(s);
+            structures[s.GetRepresentingTypeForGameobjectHolder()].Remove(s);
         }
 
         public void AddGenericObject(Entity s)

@@ -251,6 +251,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return retValue;
         }
 
+        public virtual HashSet<GameResource> GetCollectedResources()
+        {
+            return null;
+        }
+
+        public virtual bool CanCollectResource(GameResource res)
+        {
+            var collectedResources = GetCollectedResources();
+            
+            if (collectedResources == null) return true;
+            return collectedResources.Contains(res);
+        }
+
         public override void DeleteMe()
         {
             foreach (var kp in resources)

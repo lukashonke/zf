@@ -25,7 +25,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             base.Start();
 
-            Gamestatus.Instance.OnOvenChange();
+            Gamestatus.Instance.UpdatePopulationLimit();
         }
 
         public int GeneratePopulationPoints()
