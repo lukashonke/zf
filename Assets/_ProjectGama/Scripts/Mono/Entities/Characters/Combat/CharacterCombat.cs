@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Assets._ProjectGama.Scripts.Data.Ai.Modules;
 using Newtonsoft.Json;
 using UnityEngine;
 
@@ -12,6 +13,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
     public abstract class CharacterCombat
     {
         protected readonly Character character;
+        
+        public string combatName;
+        
+        public List<AiModule> combatModules = new List<AiModule>();
 
         public CharacterCombat(Character character)
         {
@@ -21,6 +26,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         public virtual void Start()
         {
 
+        }
+
+        public virtual void InitializeAiModules()
+        {
+            
         }
 
         public virtual void Update()
@@ -101,6 +111,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         public virtual bool CombatHandlesMeleeAttackState()
         {
             return false;
+        }
+        
+        public virtual void SetAutoShootTarget(Func<GameObject> target)
+        {
+        }
+
+        public virtual void StartReloading()
+        {
+        }
+
+        public string GetCombatName()
+        {
+            return combatName;
         }
     }
 }

@@ -1256,6 +1256,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return nextRegenerateHp < Time.time;
         }
         
+        public virtual void OnSetCombat(CharacterCombat characterCombat, string combatName)
+        {
+        }
+        
         public virtual void RegenerateHp()
         {
             if (hp < maxHp)

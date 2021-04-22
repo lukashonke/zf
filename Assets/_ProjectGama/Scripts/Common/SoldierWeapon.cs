@@ -12,7 +12,9 @@
         Spear,
         Sword,
 
-        MageHero,
+        Scientist,
+        
+        VanDinci,
 
         Test
         

@@ -12,6 +12,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Newtonsoft.Json;
 using Sirenix.OdinInspector;
+using Sirenix.Serialization;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Scriptable
@@ -30,6 +31,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         public Dictionary<PrefabIds, Sprite> prefabIcons = new Dictionary<PrefabIds, Sprite>();
 
         public Dictionary<DamageOverlayType, List<Sprite>> damageOverlay = new Dictionary<DamageOverlayType, List<Sprite>>();
+
+        public Dictionary<PrefabIds, PrefabVisualSettings> prefabVisualSettings = new Dictionary<PrefabIds, PrefabVisualSettings>();
 
         [Button("Recalculate shadows")]
         public void UpdateShadows()
@@ -81,5 +84,14 @@ namespace Assets._ProjectGama.Scripts.Scriptable
     {
         Unknown,
         SquareWall
+    }
+
+    public class PrefabVisualSettings
+    {
+        [OdinSerialize]
+        public Dictionary<string, Sprite> visuals = new Dictionary<string, Sprite>();
+
+        [OdinSerialize]
+        public Dictionary<string, bool> hideWeapon = new Dictionary<string, bool>();
     }
 }

@@ -205,6 +205,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     case SoldierWeapon.Test:
                         combat = new GenericMeleeCombat(this);
                         break;
+                    case SoldierWeapon.VanDinci:
+                    {
+                        combat = new HybridCharacterCombat(this, new List<CharacterCombat>()
+                        {
+                            new AnimationMeleeCombat(this) { combatName = "melee"},
+                            new ShootingSoldierCombat(this) { combatName = "ranged"}
+                        });
+                        break;
+                    }
                     default:
                         combat = new ShootingSoldierCombat(this);
                         break;
@@ -223,9 +232,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 aimBar = statusbar.LoadBar(StatusbarTypes.Aimbar, false);
                 reloadBar = statusbar.LoadBar(StatusbarTypes.Reloadbar, false);
             }
+
+            switch (currentWeapon)
+            {
+                case SoldierWeapon.VanDinci:
+                    AddSkill(Gamesystem.Instance.SkillSystem.CreateEntitySkill(SkillTypeId.SwitchCombat, 8));
+                    break;
+            }
             
-            //AddSkill(Gamesystem.Instance.SkillSystem.CreateEntitySkill(SkillTypeId.TestSkill, 8));
-            //BuildSkills();
+            BuildSkills();
         }
 
         private void Initialize()
@@ -233,25 +248,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Ai = new PlayerAi(this, aggressionReduceInterval, activityUpdateInterval);
             Ai.Modules = new List<AiModule>();
             Ai.Modules.Add(new HateSeenEnemyModule(aiUpdateInterval, visibilityRange));
-            //Ai.Modules.Add(new AttackMostHatedModule(aiUpdateInterval));
-
-            if (combat.HasAutoShootAttack())
-            {
-                //Ai.Modules.Add(new AutoFireAttackModule(aiUpdateInterval));
-                Ai.Modules.Add(new SmartAutoFireAttackModule(.1f, false));
-            }
-            else
-            {
-                Ai.Modules.Add(new AttackClosestModule(0.1f, true, () => true, true));
-            }
 
             Ai.Modules.Add(new ReloadWhenIdleModule(aiUpdateInterval));
             Ai.Modules.Add(new FleeFromAttackTargetModule(aiUpdateInterval));
-
-            if (combat.HasMeleeAttack())
-            {
-                Ai.Modules.Add(new SoldierMeleeAttackModule(.05f));
-            }
 
             Ai.Modules.Add(new GuardPositionModule(aiUpdateInterval));
 
@@ -259,6 +258,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Ai.Modules.Add(new HealthRegenerationModule(regenerateHpIntervalSec));
             
             Ai.Modules.Add(new SoldierPlayerAttackModule(0.1f));
+            
+            combat.InitializeAiModules();
 
             this.HandleSpawnEffect();
         }
@@ -379,10 +380,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// </summary>
         public void StartReloading()
         {
-            if (combat is ShootingSoldierCombat shootingCombat)
-            {
-                shootingCombat.StartReloading();
-            }
+            combat.StartReloading();
         }
 
         public override void DeleteMe()
@@ -427,7 +425,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             return selected;
         }
-
+        
         private static int GetFireModeValueForPlayerOrder(Character arg)
         {
             var soldier = (Soldier) arg;
@@ -595,10 +593,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// </summary>
         public virtual void SetAutoShootTarget(Func<GameObject> target)
         {
-            if (combat is ShootingSoldierCombat shootingCombat)
-            {
-                shootingCombat.autoShootTarget = target;
-            }
+            combat.SetAutoShootTarget(target);
         }
 
         public override List<Upgrade> GetAvailableUpgrades()
@@ -639,8 +634,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     return "Spearman";
                 case SoldierWeapon.Sword:
                     return "Knight";
-                case SoldierWeapon.MageHero:
-                    return "Hero - Mage";
+                case SoldierWeapon.Scientist:
+                    return "Scientist";
+                case SoldierWeapon.VanDinci:
+                    return "Van Dinci";
                 default:
                     return "Soldier";
             }
@@ -864,6 +861,28 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public virtual GameResource GetDefaultAmmoResource()
         {
             return defaultAmmoType;
+        }
+
+        public override void OnSetCombat(CharacterCombat characterCombat, string combatName)
+        {
+            switch (currentWeapon)
+            {
+                case SoldierWeapon.VanDinci:
+                    var settings = Gamesystem.Instance.visualSettings.prefabVisualSettings[this.prefabId];
+                    var sprite = settings.visuals[combatName];
+
+                    if (settings.hideWeapon.TryGetValue(combatName, out bool hideWeapon))
+                    {
+                        if (weapon != null)
+                        {
+                            weapon.SetActive(!hideWeapon);
+                        }    
+                    }
+
+                    this.spriteRenderer.sprite = sprite;
+                    
+                    break;
+            }
         }
 
         private static readonly List<BaseAmmoEffect> availableArrowAmmoEffects = new List<BaseAmmoEffect>()

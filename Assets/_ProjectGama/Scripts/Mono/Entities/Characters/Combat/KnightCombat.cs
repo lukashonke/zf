@@ -6,6 +6,8 @@ using System.Text;
 using System.Threading.Tasks;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Data.Ai.Modules.Other;
+using Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers;
 using Assets._ProjectGama.Scripts.Data.Upgrades.Soldiers.Knight;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
@@ -32,6 +34,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             base.Start();
 
             character.StartCoroutine(RandomSwordMovement());
+        }
+        
+        public override void InitializeAiModules()
+        {
+            base.InitializeAiModules();
+
+            var attackClosestModule = new AttackClosestModule(0.1f, true, () => true, true);
+            combatModules.Add(attackClosestModule);
+            character.Ai.Modules.Add(attackClosestModule);
+
+            var meleeAttackModule = new SoldierMeleeAttackModule(.05f);
+            combatModules.Add(meleeAttackModule);
+            character.Ai.Modules.Add(meleeAttackModule);
         }
 
         public override void BeginMeleeAttack(GameObject target)
