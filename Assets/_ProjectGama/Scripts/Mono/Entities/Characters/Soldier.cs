@@ -209,7 +209,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         combat = new HybridCharacterCombat(this, new List<CharacterCombat>()
                         {
-                            new GenericMeleeCombat(this) { combatName = "melee"},
+                            new AnimationMeleeCombat(this) { combatName = "melee"},
                             new ShootingSoldierCombat(this) { combatName = "ranged"}
                         });
                         break;
@@ -875,7 +875,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         if (weapon != null)
                         {
-                            weapon.SetActive(hideWeapon);
+                            weapon.SetActive(!hideWeapon);
                         }    
                     }
 
