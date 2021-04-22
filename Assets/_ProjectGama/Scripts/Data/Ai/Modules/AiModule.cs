@@ -10,6 +10,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules
     /// </summary>
     public abstract class AiModule
     {
+        public bool isPaused;
+        
         /// <summary>
         /// how often is Update() method called for this module
         /// </summary>
@@ -18,6 +20,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules
         protected AiModule(float updateInterval)
         {
             this.updateInterval = updateInterval;
+
+            this.isPaused = false;
         }
 
         /// <summary>
@@ -77,6 +81,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules
         public virtual void OnDestinationReached(Character character)
         {
 
+        }
+
+        public void SetPaused(bool b)
+        {
+            isPaused = b;
         }
     }
 }

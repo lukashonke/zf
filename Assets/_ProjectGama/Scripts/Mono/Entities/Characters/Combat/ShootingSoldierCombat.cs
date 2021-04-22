@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Data.Ai.Modules.Other;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
@@ -37,6 +38,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         {
         }
 
+        public override void InitializeAiModules()
+        {
+            base.InitializeAiModules();
+
+            var smartFireAutoAttack = new SmartAutoFireAttackModule(.1f, false);
+            combatModules.Add(smartFireAutoAttack);
+            character.Ai.Modules.Add(smartFireAutoAttack);
+        }
+
         public void SetIsAiming(Soldier s, bool b)
         {
             s.isAiming = b;
@@ -45,6 +55,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         public void SetAimAnimation(Soldier s, bool b)
         {
             s.animator?.SetBool("RangedAttack", b);
+        }
+
+        public override void SetAutoShootTarget(Func<GameObject> target)
+        {
+            autoShootTarget = target;
         }
 
         public override void Update()
@@ -458,7 +473,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         /// <summary>
         /// starts Coroutine to reload gun
         /// </summary>
-        public void StartReloading()
+        public override void StartReloading()
         {
             var soldier = (Soldier) character;
 

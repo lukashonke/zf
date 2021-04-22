@@ -118,18 +118,15 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
             {
                 yield return waiter;
 
-                if (owner.isAlive)
+                if (!module.isPaused && module.CanUpdate(owner))
                 {
-                    if (module.CanUpdate(owner))
+                    try
                     {
-                        try
-                        {
-                            module.OnUpdate(owner);
-                        }
-                        catch (Exception e)
-                        {
-                            Debug.LogError(e);
-                        }
+                        module.OnUpdate(owner);
+                    }
+                    catch (Exception e)
+                    {
+                        Debug.LogError(e);
                     }
                 }
             }
@@ -148,7 +145,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
 
                 foreach (AiModule module in modules)
                 {
-                    if (module.CanUpdate(owner))
+                    if (!module.isPaused && module.CanUpdate(owner))
                     {
                         try
                         {
@@ -170,6 +167,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
         {
             foreach (var module in Modules)
             {
+                if (!module.isPaused) continue;
                 module.OnDestinationReached(owner);
             }
         }
@@ -181,6 +179,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
         {
             foreach (var module in Modules)
             {
+                if (!module.isPaused) continue;
                 module.OnAttack(owner, target, damage);
             }
         }
@@ -192,6 +191,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
         {
             foreach (var module in Modules)
             {
+                if (!module.isPaused) continue;
                 module.OnKill(owner, target);
             }
         }
@@ -204,6 +204,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
         {
             foreach (AiModule module in Modules)
             {
+                if (!module.isPaused) continue;
                 module.OnAttackTargetDied(owner, attackTarget);
             }
         }

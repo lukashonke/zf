@@ -3,6 +3,7 @@
     public enum SkillTypeId
     {
         Unknown,
-        TestSkill
+        TestSkill,
+        SwitchCombat
     }
 }

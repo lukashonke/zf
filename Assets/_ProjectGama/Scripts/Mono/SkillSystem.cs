@@ -13,6 +13,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         public void Initialize()
         {
             skills.Add(SkillTypeId.TestSkill, new TestSkill(2f, "Test skill", "Test skill name", SkillTypeId.TestSkill));
+            skills.Add(SkillTypeId.SwitchCombat, new SwitchCombatSkill(1f, "Toggles to next combat type", "Switch Combat", SkillTypeId.SwitchCombat));
         }
 
         public Skill GetSkill(SkillTypeId typeId)
