@@ -574,6 +574,8 @@ MonoBehaviour:
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
+  meleeAttackReuse: 0
+  nextMeleeAttackTime: 0
   distanceToSetEnemyAsAttackTarget: 7
   meleeDistance: 1
   isCurrentlyMeleeAttacking: 0
@@ -619,7 +621,6 @@ MonoBehaviour:
   meleeAttackInterval: 0.5
   activityUpdateInterval: 0.5
   isPausingActivities: 0
-  nextMeleeAttackTime: 0
   meleeBarShown: 0
   delayToResurrectZombie: 5
   fleeTowardsSafeZone: 0

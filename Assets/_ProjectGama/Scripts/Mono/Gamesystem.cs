@@ -225,6 +225,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                     continue;
                 }
 
+                if (prefabsById.ContainsKey((int) prefab.GetEntity().prefabId))
+                {
+                    Debug.LogError("duplicate prefab ID: " + prefab.name);
+                }
+
                 prefabsById.Add((int)prefab.GetEntity().prefabId, prefab);
             }
 

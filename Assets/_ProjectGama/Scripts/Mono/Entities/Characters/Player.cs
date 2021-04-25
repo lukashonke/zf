@@ -61,10 +61,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [JsonProperty] [FoldoutGroup("AI")] [Tooltip("The soldier is ordered to retreat if zombie gets too close.")]
         public bool isAllowingRetreat = true;
-
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("How often can melee attack.")] 
-        public float meleeAttackInterval = 5f;
-
+        
         [JsonProperty][FoldoutGroup("AI")][Tooltip("How often is Update() method called in activites.")] 
         public float activityUpdateInterval = .5f;
 
@@ -77,8 +74,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("AI")][Tooltip("If true, activities are currently paused and not running.")][ReadOnly] 
         public bool isPausingActivities = false;
 
-        [HideInInspector][Tooltip("Time when next melee attack will be possible.")] 
-        public float nextMeleeAttackTime = 0f;
         [HideInInspector][Tooltip("If melee attack status bar is shown.")] 
         public bool meleeBarShown = false;
 
@@ -127,7 +122,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 if (!meleeBar.shown)
                 {
                     meleeBar.show = true;
-                    meleeBar.maxValue = (int) (meleeAttackInterval * 1000);
+                    meleeBar.maxValue = (int) (meleeAttackDuration * 1000);
                     meleeBar.value = 0;
                 }
 

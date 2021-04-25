@@ -9,11 +9,6 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
     /// </summary>
     public class MeleeAttackModule : AiModule
     {
-        /// <summary>
-        /// when can next melee attack happen
-        /// </summary>
-        private float nextMeleeAttack = 0f;
-
         public MeleeAttackModule(float updateInterval) : base(updateInterval)
         {
         }
@@ -26,9 +21,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         {
             if (character.attackingDisabled) return;
 
-            if (character.isCurrentlyMeleeAttacking)
+            /*if (character.isCurrentlyMeleeAttacking)
             {
-                if (nextMeleeAttack < Time.time)
+                if (character.nextMeleeAttackTime < Time.time)
                 {
                     //TODO this might not be needed anymore, handled by Invoke(ResetCombat)
                     character.ResetMeleeAttack();
@@ -36,7 +31,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                 }
 
                 return;
-            }
+            }*/
 
             if (character.attackTarget != null && character.attackTarget.isAlive)
             {
@@ -44,10 +39,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
 
                 if (dist <= character.meleeDistance)
                 {
-                    if (nextMeleeAttack < Time.time)
+                    if (character.nextMeleeAttackTime < Time.time)
                     {
-                        nextMeleeAttack = Time.time + character.meleeAttackIn;
-
                         //character.SetMovementAutorotation(false);
                         //character.SetRotationTarget(characterAi.AttackTarget.GetPosition());
 
