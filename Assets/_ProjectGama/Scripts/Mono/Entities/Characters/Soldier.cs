@@ -880,6 +880,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     }
 
                     this.spriteRenderer.sprite = sprite;
+
+                    if (characterCombat is ShootingSoldierCombat)
+                    {
+                        this.attackType = AttackType.StoneBullet;
+                    }
+                    else if (characterCombat is AnimationMeleeCombat)
+                    {
+                        this.attackType = AttackType.MeleeSmashing;
+                    }
                     
                     break;
             }

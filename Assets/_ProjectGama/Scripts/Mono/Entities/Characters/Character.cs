@@ -71,6 +71,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [Tooltip("VFX effect when character receives damage with critical attack")]
         public ParticleSystem receiveCriticalDamageEffect;
 
+        [FoldoutGroup("References")]
+        [Tooltip("References to animations.")]
+        public Dictionary<string, AnimationClip> animationReferences = new Dictionary<string, AnimationClip>();
+
         [HideInInspector]public GamaAnimator animator;
         [HideInInspector]protected ZombiePath2 zombiePath2;
         [HideInInspector]public Seeker seeker;
@@ -201,6 +205,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("Contains logic of special combat behaviour specific to this character. Can be null.")][ReadOnly]
         public CharacterCombat combat;
+        
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("How often can melee attack.")] 
+        public float meleeAttackReuse = 1f;
+        
+        [HideInInspector][Tooltip("Time when next melee attack will be possible.")] 
+        public float nextMeleeAttackTime = 0f;
 
         [FormerlySerializedAs("primaryAttackDistance")] [JsonProperty][FoldoutGroup("Combat")][Tooltip("Max distance in which seen enemies are considered as potential attack targets.")] 
         public float distanceToSetEnemyAsAttackTarget = 0.5f;
@@ -214,9 +224,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public int meleeDamageRandomAdd = 0;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("How long does a melee attack take.")] 
         public float meleeAttackDuration = .5f;
-        [JsonProperty] [FoldoutGroup("Combat")] [BoxGroup("Combat/Melee")] [Tooltip("How long has fixed rotation after melee attacking")]
+        [JsonProperty] [FoldoutGroup("Combat")] [BoxGroup("Combat/Melee Advanced Settings")] [Tooltip("How long has fixed rotation after melee attacking")]
         public float meleeAttackFixedRotationDuration = 1f;
-        [JsonProperty] [FoldoutGroup("Combat")] [BoxGroup("Combat/Melee")] [Tooltip("How long does a melee attack take.")]
+        [JsonProperty] [FoldoutGroup("Combat")] [BoxGroup("Combat/Melee Advanced Settings")] [Tooltip("From the total meleeAttackDuration, how long since a 'hit is made'. Only applies to some melee attack styles.")]
         public float meleeAttackHitDuration = .4f;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][ReadOnly][Tooltip("If true, this entity cannot attack.")]
         public bool attackingDisabled = false;
@@ -1209,6 +1219,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             if (!isCurrentlyMeleeAttacking)
             {
+                Debug.Log("begin melee attack");
                 combat.BeginMeleeAttack(target);
 
                 if (combat.HasMeleeAttackAnimation())
@@ -1241,7 +1252,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public void ResetMeleeAttack()
         {
+            if (combat.HasMeleeAttackAnimation())
+            {
+                animator?.ResetTrigger("MeleeAttack");
+            }
+
             isCurrentlyMeleeAttacking = false;
+
+            nextMeleeAttackTime = Time.time + (meleeAttackReuse);
         }
 
         public void StopMovement()

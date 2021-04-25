@@ -38,8 +38,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [SoundGroup][FoldoutGroup("Sounds")] public string onZombieRandomSound;
 
-        [JsonProperty][FoldoutGroup("AI")][BoxGroup("Combat/Melee")][Tooltip("How often can melee attack.")]
-        public float meleeAttackInterval = 1f;
         [JsonProperty][FoldoutGroup("AI")][Tooltip("How often are AI modules updated. Lower value means more responsive AI.")]
         public float aiUpdateInterval = 0.5f;
         [JsonProperty][FoldoutGroup("AI")][Tooltip("Max distance in which other entities can be seen.")]
@@ -259,7 +257,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (combat.HasMeleeAttack())
             {
-                Ai.Modules.Add(new MeleeAttackModule(0.2f, meleeAttackInterval));
+                Ai.Modules.Add(new MeleeAttackModule(0.2f));
             }
 
             if (canRampage)

@@ -377,7 +377,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             };
             
             projectile.ResetIgnoredColliders();
-
+            
             projectile.IgnoreCollider(triggerCollider);
             if (parentEntity != null)
             {

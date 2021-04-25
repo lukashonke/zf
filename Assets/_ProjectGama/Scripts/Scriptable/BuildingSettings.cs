@@ -559,7 +559,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.ResourceCollectorBasic,
-                        label = "Resource Collection",
+                        label = "Resource Collector",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500), new ItemCost(GameResource.Wood, 50)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
@@ -574,7 +574,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.WorkerPortal,
-                        label = "Worker Portal",
+                        label = "Worker Quarters",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
@@ -583,13 +583,13 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
-                        description = "Required to spawn workers.",
+                        description = "Required to buy workers.",
                         additionalDescription = new List<string>() { "" },
                     },
                     new BuildMenuItem
                     {
                         id = PrefabIds.WarriorPortal,
-                        label = "Warrior Portal",
+                        label = "Warrior Quarters",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500), new ItemCost(GameResource.Wood, 50)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
@@ -628,7 +628,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
-                        description = "Required for purchasing and upgrading new Heroes.",
+                        description = "Required for purchasing and upgrading Heroes.",
                         additionalDescription = new List<string>() { "" },
                     },
                     new BuildMenuItem
