@@ -505,14 +505,14 @@ MonoBehaviour:
   activityPoints: 0
   physicalSize: 1
   physicalWeight: 1
-  hp: 100
+  hp: 400
   armor: 0
-  maxHp: 100
+  maxHp: 400
   maxArmor: 0
   isAlive: 0
   armorStrength: 0
   armorType: 1
-  attackType: 7
+  attackType: 1
   attackers: []
   attackersCount: 0
   carriedBy: {fileID: 0}
@@ -618,7 +618,6 @@ MonoBehaviour:
   retreatDuration: 0
   interractionDistance: 0.5
   isAllowingRetreat: 0
-  meleeAttackInterval: 0.5
   activityUpdateInterval: 0.5
   isPausingActivities: 0
   meleeBarShown: 0
@@ -651,8 +650,8 @@ MonoBehaviour:
   canReloadWhileMoving: 0
   magazineCapacity: 5
   magazineAmmo: 5
-  defaultAmmoType: 13
-  loadedAmmo: 13
+  defaultAmmoType: 12
+  loadedAmmo: 12
   usesAmmo: 0
   isReloading: 0
   shootDamage: 50
