@@ -41,6 +41,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
                     {
                         if (player.nextMeleeAttackTime < Time.time)
                         {
+                            Debug.Log("attack");
                             player.nextMeleeAttackTime = Time.time + player.meleeAttackInterval;
 
                             if (player.meleeBar != null)

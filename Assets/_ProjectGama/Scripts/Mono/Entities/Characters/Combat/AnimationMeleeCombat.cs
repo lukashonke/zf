@@ -18,8 +18,6 @@ using Random = UnityEngine.Random;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 {
-    //TODO spustit animaci u postavy, ktera pohne fyzickou zbrani a zde se jen odchyti collisions !! 
-    
     [JsonObject(MemberSerialization.OptIn)]
     public class AnimationMeleeCombat : CharacterCombat
     {
@@ -31,7 +29,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         private int maxHits = 1;
 
         public float maxAngleToAttack = 10f;
-        
+
+        private AnimationClip clip;
+
         public AnimationMeleeCombat(Soldier soldier) : base(soldier)
         {
 
@@ -40,6 +40,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         public override void Start()
         {
             base.Start();
+
+            // TOOD unhardcode
+            clip = this.character.animationReferences["melee"];
         }
         
         public override void InitializeAiModules()
@@ -76,8 +79,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             soldier.stopAutoRotation = true;
 
             meleeAttackTime = 0;
-            meleeAttackEnd = soldier.meleeAttackDuration;
+            meleeAttackEnd = clip.length;
             meleeHitEntities = new HashSet<Entity>();
+
+            //TODO zavest neco jako meleeAttackReuse misto meleeAttackInterval a ten zrusit.
 
             character.PlaySound(character.meleeStartSoundEffect);
 
@@ -140,8 +145,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             }
 
             var retValue = angleToAttackTarget < this.maxAngleToAttack;
-
-            Debug.Log("can attack? " + retValue + "(" + angleToAttackTarget + ")");
 
             return retValue;
         }

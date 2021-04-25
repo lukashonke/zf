@@ -71,6 +71,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [Tooltip("VFX effect when character receives damage with critical attack")]
         public ParticleSystem receiveCriticalDamageEffect;
 
+        [FoldoutGroup("References")]
+        [Tooltip("References to animations.")]
+        public Dictionary<string, AnimationClip> animationReferences = new Dictionary<string, AnimationClip>();
+
         [HideInInspector]public GamaAnimator animator;
         [HideInInspector]protected ZombiePath2 zombiePath2;
         [HideInInspector]public Seeker seeker;
@@ -1209,6 +1213,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             if (!isCurrentlyMeleeAttacking)
             {
+                Debug.Log("begin melee attack");
                 combat.BeginMeleeAttack(target);
 
                 if (combat.HasMeleeAttackAnimation())
@@ -1241,6 +1246,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public void ResetMeleeAttack()
         {
+            if (combat.HasMeleeAttackAnimation())
+            {
+                animator?.ResetTrigger("MeleeAttack");
+            }
+
             isCurrentlyMeleeAttacking = false;
         }
 
