@@ -133,7 +133,7 @@
         RotatingStunTrap = 92,
 
         WoodenFloor = 93,
-        Obelisk = 94,
+        BaseCenter = 94,
         BaseCenterCctv = 95,
         
         ZombieCrippled = 96,
@@ -186,9 +186,8 @@
         Tavern = 128,
         ResourceCollectorBasic = 129,
         ResourceCollectorAdvanced = 130,
-        
         SolarBurner = 131,
         VanDinci = 132,
-
+        FlamethrowerTrap = 133,
     } // pro lepsi mergovani, na konci radku vzdy carku
 }

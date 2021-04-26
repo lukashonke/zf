@@ -193,6 +193,8 @@ MonoBehaviour:
     type: 3}
   ballistaTrap: {fileID: 8795879104090344160, guid: b8067123f02ae47428baefa7e13306a8,
     type: 3}
+  flamethrowerTrap: {fileID: 8795879104090344160, guid: ae9405782fc89b846a311dcb90bacb3f,
+    type: 3}
   zombieBaitPrefab: {fileID: 4221405765708741739, guid: 5584e6d05ef1b8943b8a51e5450bff4a,
     type: 3}
   werewolfBaitPrefab: {fileID: 4221405765708741739, guid: 1d97a738f8183c24fae7f6c771e50d54,

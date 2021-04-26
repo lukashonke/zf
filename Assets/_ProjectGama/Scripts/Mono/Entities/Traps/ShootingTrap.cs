@@ -241,6 +241,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             return ammo < ammoConsumedOnShot;
         }
+
+        public bool IsReloaded = false;
         
         public override void Reload(bool sendMsg)
         {
@@ -280,6 +282,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 reloaded = true;
                 isReloading = false;
             }
+
+            this.IsReloaded = reloaded;
         }
 
         public virtual bool NeedsToBuyAmmo()

@@ -155,7 +155,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public float hitEffectInterval = .5f;
         public float hitEffectLifetime = 1f;
 
-        private IEnumerator FireCoroutine()
+        private IEnumerator FireCoroutine() // tady odsud si muzes vzit priklad
         {
             var zombieAttackTarget = attackTarget as Zombie;
             if (zombieAttackTarget == null) yield break;
