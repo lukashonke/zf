@@ -24,7 +24,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3877611198071934966}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.03, y: 0.56, z: 0}
+  m_LocalPosition: {x: 0.03, y: 0.44, z: 0}
   m_LocalScale: {x: 0.1, y: 0.1, z: 1}
   m_Children:
   - {fileID: 955926755012229338}
@@ -356,6 +356,26 @@ MonoBehaviour:
     - Name: Ai
       Entry: 6
       Data: 
+    - Name: animationReferences
+      Entry: 7
+      Data: 0|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[UnityEngine.AnimationClip,
+        UnityEngine.AnimationModule]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 1|System.Collections.Generic.GenericEqualityComparer`1[[System.String,
+        mscorlib]], mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: animator
       Entry: 6
       Data: 
@@ -364,11 +384,11 @@ MonoBehaviour:
       Data: 
     - Name: AggressionPoints
       Entry: 7
-      Data: 0|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
+      Data: 2|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
         Assembly-CSharp],[System.Int32, mscorlib]], mscorlib
     - Name: comparer
       Entry: 7
-      Data: 1|System.Collections.Generic.ObjectEqualityComparer`1[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
+      Data: 3|System.Collections.Generic.ObjectEqualityComparer`1[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 8
@@ -384,11 +404,11 @@ MonoBehaviour:
       Data: 
     - Name: AggressionPointsSave
       Entry: 7
-      Data: 2|System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Int32,
+      Data: 4|System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Int32,
         mscorlib]], mscorlib
     - Name: comparer
       Entry: 7
-      Data: 3|System.Collections.Generic.GenericEqualityComparer`1[[System.Int64,
+      Data: 5|System.Collections.Generic.GenericEqualityComparer`1[[System.Int64,
         mscorlib]], mscorlib
     - Name: 
       Entry: 8
@@ -422,11 +442,11 @@ MonoBehaviour:
       Data: 
     - Name: movementSpeedMultipliers
       Entry: 7
-      Data: 4|System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Single,
+      Data: 6|System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Single,
         mscorlib]], mscorlib
     - Name: comparer
       Entry: 9
-      Data: 3
+      Data: 5
     - Name: 
       Entry: 12
       Data: 0
@@ -441,11 +461,11 @@ MonoBehaviour:
       Data: 
     - Name: upgrades
       Entry: 7
-      Data: 5|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Data.Upgrade,
+      Data: 7|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Data.Upgrade,
         Assembly-CSharp]], mscorlib
     - Name: comparer
       Entry: 7
-      Data: 6|System.Collections.Generic.ObjectEqualityComparer`1[[System.Type, mscorlib]],
+      Data: 8|System.Collections.Generic.ObjectEqualityComparer`1[[System.Type, mscorlib]],
         mscorlib
     - Name: 
       Entry: 8
@@ -461,11 +481,11 @@ MonoBehaviour:
       Data: 
     - Name: damageModifiers
       Entry: 7
-      Data: 7|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Common.DamageModifiers.DamageModifier,
+      Data: 9|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Common.DamageModifiers.DamageModifier,
         Assembly-CSharp]], mscorlib
     - Name: comparer
       Entry: 9
-      Data: 6
+      Data: 8
     - Name: 
       Entry: 12
       Data: 0
@@ -595,6 +615,8 @@ MonoBehaviour:
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
+  meleeAttackReuse: 1
+  nextMeleeAttackTime: 0
   distanceToSetEnemyAsAttackTarget: 0.5
   meleeDistance: 0.5
   isCurrentlyMeleeAttacking: 0
@@ -665,6 +687,8 @@ MonoBehaviour:
   maxAngleToHelpAim: 3
   nextFireTime: 0
   nextCanResetRotationTime: 0
+  laserEffect: {fileID: 1955173974842222, guid: e0159d7c05382534e92cb4361d3e94d2,
+    type: 3}
   burnSpeed: 1
   hitEffectTemplate: {fileID: 2708878423271103129, guid: cbb249ab7385c4e41ac7e5f8b8b24dc1,
     type: 3}

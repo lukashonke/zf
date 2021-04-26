@@ -32,6 +32,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public class CorpsePullTrap : ShootingTrap, ICanFire, IStoreZombies
     {
+        public GameObject laserEffect;
+        
         [JsonProperty]
         [FoldoutGroup("Storage")]
         public Dictionary<(PrefabIds, ZombieCorpseDamage), int> storedZombies = new Dictionary<(PrefabIds, ZombieCorpseDamage), int>();
@@ -167,6 +169,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             float hitEffectProgress = 0;
             float drainDuration = zombieAttackTarget.extractEssenceDuration;
 
+            var laserGo = Instantiate(laserEffect.gameObject, GetMuzzlePosition(), this.transform.rotation);
+            var laser = laserGo.GetComponent<ILaser>();
+            laser.Target = attackTarget.gameObject;
+            laser.TargetPos = attackTarget.GetPosition();
+
             while (attackTarget != null && zombieAttackTarget.GetEntityId() == attackTarget.GetEntityId() && attackTarget.markedCarriedById == GetEntityId())
             {
                 //attackTarget.SetDrawnBy(GetEntityId());
@@ -194,6 +201,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                 yield return fixedWaiter;
             } 
+            
+            laser.DisablePrepare();
+            Destroy(laserGo, 1f);
 
             if (ammo < ammoConsumedOnShot)
             {

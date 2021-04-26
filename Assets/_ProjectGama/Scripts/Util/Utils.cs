@@ -57,6 +57,8 @@ namespace Assets._ProjectGama.Scripts.Util
         public static int seeLayerDeadBodyMask = 1 << Utils.DEADBODY_LAYER;
         public static int seeLayerDeadBodyAndAliveMask = seeLayerMask | seeLayerDeadBodyMask;
 
+        public static int livingLayerMask = 1 << Utils.SOLDIERS_LAYER | 1 << Utils.ENEMIES_LAYER | 1 << Utils.DEADBODY_LAYER;
+
         /// <summary>
         /// Get a list of all colliders that fall within a circular area.
         /// </summary>

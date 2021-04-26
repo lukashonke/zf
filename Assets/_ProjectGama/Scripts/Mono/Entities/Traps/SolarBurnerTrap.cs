@@ -21,6 +21,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public class SolarBurnerTrap : ShootingTrap, ICanFire
     {
+        public GameObject laserEffect;
+        
         public float burnSpeed = 1f;
 
         public GameObject hitEffectTemplate;
@@ -153,6 +155,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             float nextBurnDamage = damageInterval;
             
+            var laserGo = Instantiate(laserEffect.gameObject, GetMuzzlePosition(), this.transform.rotation);
+            var laser = laserGo.GetComponent<ILaser>();
+            laser.Target = attackTarget.gameObject;
+            laser.TargetPos = attackTarget.GetPosition();
+            
             while (attackTarget != null && zombieAttackTarget.GetEntityId() == attackTarget.GetEntityId() && attackTarget.markedCarriedById == GetEntityId())
             {
                 //attackTarget.SetDrawnBy(GetEntityId());
@@ -193,7 +200,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 }
 
                 yield return fixedWaiter;
-            } 
+            }
+            
+            laser.DisablePrepare();
+            Destroy(laserGo, 1f);
 
             if (ammo < ammoConsumedOnShot)
             {
