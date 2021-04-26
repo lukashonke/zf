@@ -53,6 +53,7 @@ namespace Assets._ProjectGama.Scripts.Util
 
 
         public static int seeLayerMask = 1 << Utils.SOLDIERS_LAYER | 1 << Utils.ENEMIES_LAYER | 1 << Utils.DOOR_LAYER | 1 << Utils.GROUNDTRAP_LAYER | 1 << Utils.UNWALKABLE_LAYER;
+        public static int seeEntitesMask = 1 << Utils.SOLDIERS_LAYER | 1 << Utils.ENEMIES_LAYER;
         public static int seeLayerDeadBodyMask = 1 << Utils.DEADBODY_LAYER;
 
         /// <summary>

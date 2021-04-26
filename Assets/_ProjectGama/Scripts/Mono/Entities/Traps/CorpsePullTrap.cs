@@ -158,7 +158,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public float speedBackToNormalSize = 1f;
         public float suckInSpeed = 50f;
 
-        private IEnumerator FireCoroutine()
+        private IEnumerator FireCoroutine() // tady odsud si muzes vzit priklad
         {
             var drawToPosition = GetMuzzlePosition();
 
