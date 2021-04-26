@@ -43,7 +43,6 @@ public class FlamethrowerTrap : ShootingTrap
     public override bool CanFire(Vector3 target)
     {
         var baseValue = base.CanFire(target);
-
         return baseValue && !isFiring;
     }
     
@@ -81,8 +80,8 @@ public class FlamethrowerTrap : ShootingTrap
             currentFireDuration += .5f;
             yield return waiter;
         }
-        
-        // ted uz by to melo fungovat. Kdyz ma ammo = 0, worker to jde nabit.
+
+        ammo--;
         if (ammo < ammoConsumedOnShot)
         {
             fireEffect.Stop(true);
