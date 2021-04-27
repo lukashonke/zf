@@ -310,11 +310,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             Debug.DrawLine(GetPosition(), target, Color.blue, 2f);
             var angle = -((fireSpreadDegrees * projectilesShot) / 2f - (fireSpreadDegrees / 2f));
 
+            var muzzle = this.GetMuzzlePosition();
+
             for (int i = 0; i < projectilesShot; i++)
             {
                 if (ammo >= ammoConsumedOnShot)
                 {
-                    FireOneProjectile(target, angle);
+                    FireOneProjectile(target, angle, muzzle);
                     ammo -= ammoConsumedOnShot;
                 }
 
@@ -325,6 +327,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             if(shootingEffect != null)
             {
+                shootingEffect.transform.position = muzzle;
                 shootingEffect.Play();
             }
 
@@ -347,10 +350,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         }
 
-        private void FireOneProjectile(Vector3 target, float angle)
+        private void FireOneProjectile(Vector3 target, float angle, Vector3 pos)
         {
             var projectilePrefab = Gamesystem.Instance.projectileSettings.GetProjectile(loadedAmmoType, prefabId);
-            var pos = this.GetPosition();
             var projectileInstance = PoolManager.Pools[Pools.Projectiles].Spawn(projectilePrefab, pos, this.transform.rotation, null).gameObject;
             var rb = projectileInstance.GetComponent<Rigidbody2D>();
             var arrowCollider = projectileInstance.GetComponent<Collider2D>();

@@ -1136,7 +1136,39 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         description = new BlowupManTrap().GetUiBriefDescription(),
-                    }
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.MachinegunTrap,
+                        label = "Machinegun trap",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 100), new ItemCost(GameResource.Explosium, 20)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.machinegunTrap,
+                            snapToTileCenter = true
+                        },
+                        material = Gamesystem.References.trapBlueUiMaterial,
+                        requiredStructures = new List<Type>() { typeof(Wall) },
+                        description = new MachinegunTrap().GetUiBriefDescription(),
+                        additionalDescription = new List<string>() {  },
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.ShotgunTrap,
+                        label = "Shotgun trap",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 100), new ItemCost(GameResource.Explosium, 20)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.shotgunTrap,
+                            snapToTileCenter = true
+                        },
+                        material = Gamesystem.References.trapBlueUiMaterial,
+                        requiredStructures = new List<Type>() { typeof(Wall) },
+                        description = new ShotgunTrap().GetUiBriefDescription(),
+                        additionalDescription = new List<string>() {  },
+                    },
                 }},
                 new BuildMenuCategory { label = "Soldiers", setsWarriorWaypointOnRightClick = true, setsWorkerWaypointOnRightClick = true, items = new List<BuildMenuItem>()
                 {
