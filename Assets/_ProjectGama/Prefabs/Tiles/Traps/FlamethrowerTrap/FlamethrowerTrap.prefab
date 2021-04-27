@@ -688,6 +688,8 @@ MonoBehaviour:
   nextCanResetRotationTime: 0
   IsReloaded: 0
   throwerWeight: 45
+  burningEffectPrefab: {fileID: 4380206397460911831, guid: bb808b41205c2f4438c01fa48758545d,
+    type: 3}
   attackDistance: 2.5
   FireDuration: 10
   raycastAngle: 2.5

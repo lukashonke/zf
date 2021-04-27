@@ -14,6 +14,7 @@ public class FlamethrowerTrap : ShootingTrap
 {
     public float throwerWeight = 45f;
     private ParticleSystem fireEffect;
+    public GameObject burningEffectPrefab;
     
     // Start is called before the first frame update
     public override void Awake()
@@ -90,6 +91,14 @@ public class FlamethrowerTrap : ShootingTrap
         
         isFiring = false;
     }
+
+    private void StartBurning(Character target)
+    {
+        var go = Instantiate(burningEffectPrefab, target.GetPosition(), Quaternion.identity, target.gameObject.transform);
+        var burning = go.GetComponent<Burning>();
+        burning.character = target;
+        StartCoroutine(burning.CreateEffectWithDamage());
+    }
     
     public override bool NeedsToBuyAmmo()
     {
@@ -124,6 +133,7 @@ public class FlamethrowerTrap : ShootingTrap
                     var finalDamage = fireDamage;
                     Utils.CalculateFinalDamage(ref finalDamage, false, this.attackType, zombie, this);
                     zombie.ReceiveDamage(finalDamage, this, false, transform.position, this.attackType);
+                    this.StartBurning(zombie);
                 }
             }
         }
