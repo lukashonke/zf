@@ -647,7 +647,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             //TODO footsteps
 
-            if (animator != null)
+            if (animator != null && !(this is Trap))
             {
                 if (isCurrentlyMeleeAttacking)
                 {

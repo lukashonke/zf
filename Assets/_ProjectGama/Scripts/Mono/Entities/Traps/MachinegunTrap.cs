@@ -72,8 +72,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
-            //new GunTrapProjectile1Upgrade(),
-            //new GunTrapProjectile2Upgrade(),
+            new MachinegunCadence1Upgrade(),
+            new MachinegunMagazine1Upgrade()
         };
 
         public override List<Upgrade> GetAvailableUpgrades()

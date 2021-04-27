@@ -645,7 +645,7 @@ MonoBehaviour:
   isAlive: 0
   armorStrength: 0
   armorType: 0
-  attackType: 0
+  attackType: 6
   attackers: []
   attackersCount: 0
   carriedBy: {fileID: 0}
@@ -743,7 +743,7 @@ MonoBehaviour:
   tiles: []
   reloadIndicator: {fileID: 0}
   triggerTiles: []
-  reloadTrapSpeed: 2
+  reloadTrapSpeed: 4
   assignedWorkers: []
   triggeredBy: []
   maxTriggerDistanceFromTrap: 3

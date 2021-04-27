@@ -220,7 +220,13 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: projectileAmmoEffect
+      Entry: 6
+      Data: 
     - Name: onHitAction
+      Entry: 6
+      Data: 
+    - Name: ignoredColliders
       Entry: 6
       Data: 
   parentEntity: {fileID: 0}
@@ -230,6 +236,8 @@ MonoBehaviour:
   fowEvents: {fileID: 0}
   healthbar: {fileID: 0}
   statusbar: {fileID: 0}
+  spriteRenderer: {fileID: 0}
+  parentCompositeStructure: {fileID: 0}
   onBuiltSound: 
   onDieSound: 
   onArrowHitSound: 
@@ -244,11 +252,15 @@ MonoBehaviour:
   team: 0
   activityPoints: 0
   physicalSize: 1
+  physicalWeight: 1
   hp: 0
-  maxHp: 0
   armor: 0
+  maxHp: 0
   maxArmor: 0
   isAlive: 0
+  armorStrength: 0
+  armorType: 0
+  attackType: 0
   attackers: []
   attackersCount: 0
   carriedBy: {fileID: 0}
@@ -256,7 +268,9 @@ MonoBehaviour:
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
   buildDuration: 4
-  SpriteRenderer: {fileID: 0}
+  hasColliderWithWallsDisabled: 0
+  builtByPlayer: 0
+  collider: {fileID: 0}
   trailRenderer: {fileID: 0}
   spawnObjectOnFire: {fileID: 0}
   spawnObjectOnFireLifetime: 0
@@ -270,7 +284,7 @@ MonoBehaviour:
   isMiss: 0
   critRate: 0
   entitiesDealtDamageTo: 0
-  speed: 30
+  speed: 20
   range: 0
   projectileLifetime: 0.5
   damage: 60

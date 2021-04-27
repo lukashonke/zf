@@ -70,7 +70,7 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
                 }
                 else if (activeBuildingItem.tool == BuildTool.Line || activeBuildingItem.tool == BuildTool.RectWalls || activeBuildingItem.tool == BuildTool.Rect)
                 {
-                    mouseClickFrom = mousePositionWorld;
+                    MapEditor.mouseClickFrom = mousePositionWorld;
                     MapEditor.isDragging = true;
                     MapEditor.isDeleteDragging = false;
                 }

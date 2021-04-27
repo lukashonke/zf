@@ -38,7 +38,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 id = PrefabIds.WoodenBarricade,
                 label = "Wooden Barricade",
                 priceItems = new ItemCost[] { new ItemCost(GameResource.Wood, 1) },
-                sellItems = new ItemCost[] { new ItemCost(GameResource.Wood, 1) },
+                sellItems = new ItemCost[] { new ItemCost(GameResource.Wood, 0) },
                 action = BuildAction.Buy,
                 tool = BuildTool.Line,
                 entity = new TiledBuildEntity
@@ -46,7 +46,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     prefab = Gamesystem.References.woodenBarricade,
                     snapToTileCenter = true,
                 },
-                description = "Basic wall to guard against zombies. Low strength.",
+                description = "Basic wall to guard against zombies. Very low strength.",
                 additionalDescription = new List<string>() { "cannot carry traps", "can be breached by zombies" },
                 buildOnGround = true
             };
@@ -54,7 +54,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
             {
                 id = PrefabIds.ThinWoodenWall,
                 label = "Wooden Wall",
-                priceItems = new ItemCost[] {new ItemCost(GameResource.Wood, 1)},
+                priceItems = new ItemCost[] {new ItemCost(GameResource.Wood, 2)},
                 sellItems = new ItemCost[] {new ItemCost(GameResource.Wood, 1)},
                 action = BuildAction.Buy,
                 tool = BuildTool.Line,
@@ -71,8 +71,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
             {
                 id = PrefabIds.WoodenWall,
                 label = "Wooden Platform",
-                priceItems = new ItemCost[] {new ItemCost(GameResource.Wood, 2)},
-                sellItems = new ItemCost[] {new ItemCost(GameResource.Wood, 1)},
+                priceItems = new ItemCost[] {new ItemCost(GameResource.Wood, 4)},
+                sellItems = new ItemCost[] {new ItemCost(GameResource.Wood, 2)},
                 action = BuildAction.Buy,
                 tool = BuildTool.Line,
                 entity = new TiledBuildEntity
@@ -88,7 +88,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
             {
                 id = PrefabIds.StoneThinWall,
                 label = "Stone Wall",
-                priceItems = new ItemCost[] {new ItemCost(GameResource.Stone, 1)},
+                priceItems = new ItemCost[] {new ItemCost(GameResource.Stone, 2)},
                 sellItems = new ItemCost[] {new ItemCost(GameResource.Stone, 1)},
                 action = BuildAction.Buy,
                 tool = BuildTool.Line,
@@ -105,8 +105,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
             {
                 id = PrefabIds.StoneWall,
                 label = "Stone Platform",
-                priceItems = new ItemCost[] {new ItemCost(GameResource.Stone, 2)},
-                sellItems = new ItemCost[] {new ItemCost(GameResource.Stone, 1)},
+                priceItems = new ItemCost[] {new ItemCost(GameResource.Stone, 4)},
+                sellItems = new ItemCost[] {new ItemCost(GameResource.Stone, 2)},
                 action = BuildAction.Buy,
                 tool = BuildTool.Line,
                 entity = new TiledBuildEntity
@@ -125,6 +125,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
             {
                 id = PrefabIds.WoodenPassage,
                 label = "Passage - Wooden Wall",
+                priceItems = new ItemCost[] {new ItemCost(GameResource.Wood, 2)},
+                sellItems = new ItemCost[] {new ItemCost(GameResource.Wood, 1)},
                 action = BuildAction.Buy,
                 tool = BuildTool.Rect,
                 entity = new PassageBuildEntity()
@@ -142,6 +144,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
             {
                 id = PrefabIds.StonePassage,
                 label = "Passage - Stone Wall",
+                priceItems = new ItemCost[] {new ItemCost(GameResource.Stone, 2)},
+                sellItems = new ItemCost[] {new ItemCost(GameResource.Stone, 1)},
                 action = BuildAction.Buy,
                 tool = BuildTool.Rect,
                 entity = new PassageBuildEntity()
@@ -219,21 +223,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.StoneBunker,
-                        label = "Bunker",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 2)},
-                        action = BuildAction.Buy,
-                        entity = new TiledBuildEntity
-                        {
-                            prefab = Gamesystem.References.woodenBunker,
-                            snapToTileCenter = true
-                        },
-                        description = "",
-                        additionalDescription = new List<string>() { "" },
-                        buildOnGround = true
-                    },
-                    new BuildMenuItem
-                    {
                         id = PrefabIds.StoneDoor,
                         label = "Stone Gate",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 2)},
@@ -243,8 +232,23 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.References.stoneDoor,
                             snapToTileCenter = true
                         },
-                        description = "Advanced gate to guard against zombies.",
+                        description = "Strong gate to guard against zombies.",
                         additionalDescription = new List<string>() { "can be breached by zombies" },
+                        buildOnGround = true
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.StoneBunker,
+                        label = "Outpost",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 2)},
+                        action = BuildAction.Buy,
+                        entity = new TiledBuildEntity
+                        {
+                            prefab = Gamesystem.References.woodenBunker,
+                            snapToTileCenter = true
+                        },
+                        description = "Soldiers can get into this building and fire through walls.",
+                        additionalDescription = new List<string>() { "" },
                         buildOnGround = true
                     },
                     new BuildMenuItem
@@ -517,19 +521,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 {
                     new BuildMenuItem
                     {
-                        id = PrefabIds.Lamp,
-                        label = "Torch",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 1), new ItemCost(GameResource.Money, 10)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.lampPrefab,
-                        },
-                        buildOnGround = true,
-                        description = "Decorative lamp.",
-                    },
-                    new BuildMenuItem
-                    {
                         id = PrefabIds.SmallObelisk,
                         label = "Obelisk",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 100)},
@@ -660,6 +651,19 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         buildOnGround = true,
                         description = "Required for harvesting Iron, Explosium and Monster Essence.",
                         additionalDescription = new List<string>() { "" },
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Lamp,
+                        label = "Torch",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 1), new ItemCost(GameResource.Money, 10)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.lampPrefab,
+                        },
+                        buildOnGround = true,
+                        description = "Decorative lamp.",
                     },
                     /*new BuildMenuItem
                     {
