@@ -575,7 +575,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         public float GetProjectileLifetimeFromRange(float range)
         {
             if(range > 0)
-                return range/(speed) + 0.5f;
+                return range/(speed) + .1f;
             
             return projectileLifetime;
         }

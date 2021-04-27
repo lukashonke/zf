@@ -16,6 +16,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         private Animator animator;
         
         public GameObject[] muzzles;
+        public GameObject[] muzzlesForEffects;
         
         public ShotgunTrap()
         {
@@ -38,11 +39,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         private int lastMuzzle = 0;
         
-        public override Vector3 GetMuzzlePosition()
+        public override Vector3 GetMuzzleForProjectilePosition()
         {
             lastMuzzle++;
             if(lastMuzzle >= muzzles.Length) lastMuzzle = 0;
             return muzzles[lastMuzzle].transform.position;
+        }
+        
+        public override Vector3 GetMuzzleForEffectPosition()
+        {
+            return muzzlesForEffects[lastMuzzle].transform.position;
         }
 
         public override void Fire(Vector3 target)

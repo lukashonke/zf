@@ -297,7 +297,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return true;
         }
 
-        public virtual Vector3 GetMuzzlePosition()
+        public virtual Vector3 GetMuzzleForProjectilePosition()
+        {
+            return muzzle != null ? muzzle.position : GetPosition();
+        }
+        
+        public virtual Vector3 GetMuzzleForEffectPosition()
         {
             return muzzle != null ? muzzle.position : GetPosition();
         }
@@ -310,7 +315,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             Debug.DrawLine(GetPosition(), target, Color.blue, 2f);
             var angle = -((fireSpreadDegrees * projectilesShot) / 2f - (fireSpreadDegrees / 2f));
 
-            var muzzle = this.GetMuzzlePosition();
+            var muzzle = this.GetMuzzleForProjectilePosition();
 
             for (int i = 0; i < projectilesShot; i++)
             {
@@ -327,7 +332,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             if(shootingEffect != null)
             {
-                shootingEffect.transform.position = muzzle;
+                shootingEffect.transform.position = GetMuzzleForEffectPosition();
                 shootingEffect.Play();
             }
 
