@@ -1254,7 +1254,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             if (combat.HasMeleeAttackAnimation())
             {
-                animator?.ResetTrigger("MeleeAttack");
+                if (animator != null)
+                {
+                    animator.ResetTrigger("MeleeAttack");
+                }
             }
 
             isCurrentlyMeleeAttacking = false;
