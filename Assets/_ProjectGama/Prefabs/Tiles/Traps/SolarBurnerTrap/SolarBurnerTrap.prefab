@@ -687,15 +687,17 @@ MonoBehaviour:
   maxAngleToHelpAim: 3
   nextFireTime: 0
   nextCanResetRotationTime: 0
-  laserEffect: {fileID: 1955173974842222, guid: e0159d7c05382534e92cb4361d3e94d2,
+  IsReloaded: 0
+  laserEffect: {fileID: 1955173974842222, guid: 2df922eb260abba488408f759692fe85,
     type: 3}
-  burnSpeed: 1
-  hitEffectTemplate: {fileID: 2708878423271103129, guid: cbb249ab7385c4e41ac7e5f8b8b24dc1,
-    type: 3}
+  burnSpeed: 4
   damageInterval: 0.5
   damagePerInterval: 5
   hitEffectInterval: 0.5
   hitEffectLifetime: 1
+  hitEffectTemplate: {fileID: 2708878423271103129, guid: cbb249ab7385c4e41ac7e5f8b8b24dc1,
+    type: 3}
+  corpseDestroyPolicy: 0
 --- !u!1 &8826866056713680184
 GameObject:
   m_ObjectHideFlags: 0

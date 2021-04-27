@@ -8,7 +8,9 @@ using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules.Other;
+using Assets._ProjectGama.Scripts.Data.Upgrades.CorpsePullTrap;
 using Assets._ProjectGama.Scripts.Interfaces;
+using Assets._ProjectGama.Scripts.Mono.Actions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
@@ -18,14 +20,28 @@ using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 {
+    public enum CorpseDestroyPolicy
+    {
+        All,
+        OnlyExtracted
+    }
+    
     [JsonObject(MemberSerialization.OptIn)]
     public class SolarBurnerTrap : ShootingTrap, ICanFire
     {
         public GameObject laserEffect;
         
-        public float burnSpeed = 1f;
+        public float burnSpeed = 4f;
+        
+        public float damageInterval = 0.5f;
+        public int damagePerInterval = 5;
+
+        public float hitEffectInterval = .5f;
+        public float hitEffectLifetime = 1f;
 
         public GameObject hitEffectTemplate;
+
+        public CorpseDestroyPolicy corpseDestroyPolicy = CorpseDestroyPolicy.All;
 
         public SolarBurnerTrap()
         {
@@ -49,7 +65,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return candidates
                 .OfType<Zombie>()
                 .OrderByDescending(z => GetPriority(z)
-                ).FirstOrDefault();
+                ).FirstOrDefault(p => GetPriority(p) >= 0);
         }
 
         private int GetPriority(Zombie z)
@@ -67,6 +83,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 if (z.hasDrainedSoul)
                 {
                     priority *= 10000;
+                }
+                else
+                {
+                    if (corpseDestroyPolicy == CorpseDestroyPolicy.OnlyExtracted)
+                    {
+                        priority = -1;
+                    }
                 }
             }
             else
@@ -129,12 +152,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 ammo--;
             }
         }
-
-        public float damageInterval = 0.5f;
-        public int damagePerInterval = 5;
-
-        public float hitEffectInterval = .5f;
-        public float hitEffectLifetime = 1f;
 
         static WaitForFixedUpdate fixedWaiter = new WaitForFixedUpdate();
 
@@ -243,12 +260,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
-            /*new CorpsePullTrapCapacity1Upgrade(),
-            new CorpsePullTrapCapacity2Upgrade(),
-            //new CorpsePullTrapEmptingUpgrade(),
-            
-            new CorpsePullTrapSpeed1Upgrade(),
-            new CorpsePullTrapSpeed2Upgrade(),*/
+            new SolarBurnerTrapRay1Upgrade(),
+            new SolarBurnerTrapRay2Upgrade(),
         };
 
         public override List<Upgrade> GetAvailableUpgrades()
@@ -264,6 +277,58 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override string GetUiBriefDescription()
         {
             return "TODO.";
+        }
+        
+        public override string GetContextMenuDropdownLabel(int dropdownIndex)
+        {
+            switch (dropdownIndex)
+            {
+                case 1:
+                {
+                    return "Destroy:";
+                }
+            }
+
+            return "";
+        }
+        
+        public override IEnumerable<DropdownItem> GetContextMenuDropdownItems(int dropdownIndex)
+        {
+            switch (dropdownIndex)
+            {
+                case 1:
+                {
+                    return new[]
+                    {
+                        new DropdownItem
+                        {
+                            name = "Burn All corpses",
+                            value = CorpseDestroyPolicy.All,
+                            selected = this.corpseDestroyPolicy == CorpseDestroyPolicy.All
+                        }, 
+                        new DropdownItem
+                        {
+                            name = "Burn Extracted corpses",
+                            value = CorpseDestroyPolicy.OnlyExtracted,
+                            selected = this.corpseDestroyPolicy == CorpseDestroyPolicy.OnlyExtracted
+                        }, 
+                    };
+                }
+            }
+
+            return null;
+        }
+        
+        public override void OnContextMenuDropdownChange(int dropdownIndex, DropdownItem item)
+        {
+            switch (dropdownIndex)
+            {
+                case 1:
+                {
+                    this.corpseDestroyPolicy = ((CorpseDestroyPolicy) item.value);
+                    break;
+                }
+            }
         }
     }
 }

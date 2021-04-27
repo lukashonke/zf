@@ -151,6 +151,14 @@ namespace Assets._ProjectGama.Scripts.Mono
             return Time.time - lastClickTime < doubleClickDuration && Vector3.Distance(lastClickPos, Utils.GetMousePosition()) < doubleClickMaxDistance;
         }
 
+        private int GetSelectPriority(Collider2D collider)
+        {
+            var entity = collider.gameObject.GetEntity();
+            if (entity is Player) return 100;
+            if (entity is Trap) return 50;
+            return 0;
+        }
+
         public void Update()
         {
             if (Gamesystem.Instance.MouseOverUi() && !redrawSelected && !isSelecting)
@@ -188,7 +196,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     var colliders = Physics2D.OverlapCircleAll(Camera.main.ScreenToWorldPoint(Input.mousePosition), 0.1f, ~(1 << Utils.TRIGGER_TRAP_LAYER));
                     if (colliders.Length > 0)
                     {
-                        var hitInfo = colliders.First();
+                        var hitInfo = colliders.OrderByDescending(GetSelectPriority).First();
                         //We check if we clicked on an object with a Selectable component
                         Entity entity = hitInfo.GetEntity();
                         //ConstructionEntity cEntity = hitInfo.GetConstructionEntity();
