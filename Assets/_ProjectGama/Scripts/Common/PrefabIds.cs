@@ -189,5 +189,8 @@
         SolarBurner = 131,
         VanDinci = 132,
         FlamethrowerTrap = 133,
+        
+        MachinegunTrap = 134,
+        ShotgunTrap = 135,
     } // pro lepsi mergovani, na konci radku vzdy carku
 }

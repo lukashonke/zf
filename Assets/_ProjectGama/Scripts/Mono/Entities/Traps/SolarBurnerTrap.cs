@@ -172,7 +172,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             float nextBurnDamage = damageInterval;
             
-            var laserGo = Instantiate(laserEffect.gameObject, GetMuzzlePosition(), this.transform.rotation);
+            var laserGo = Instantiate(laserEffect.gameObject, GetMuzzleForProjectilePosition(), this.transform.rotation);
             var laser = laserGo.GetComponent<ILaser>();
             laser.Target = attackTarget.gameObject;
             laser.TargetPos = attackTarget.GetPosition();
