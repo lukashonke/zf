@@ -256,12 +256,12 @@ public class BlowupManTrap : DecoyTrap
 
     public override string GetEntityUiTitle()
     {
-        return $"Blow-up Man Trap";
+        return $"Kaboom Trap";
     }
 
     public override string GetUiBriefDescription()
     {
-        return "Kaboooooom trap!.";
+        return "Monsters attack this trap if they see it. Then this trap explodes.";
     }
 
     public override string GetUiStatsDescription()

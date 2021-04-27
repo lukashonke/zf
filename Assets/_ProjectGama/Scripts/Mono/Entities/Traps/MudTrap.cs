@@ -30,6 +30,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return $"Mud Trap";
         }
 
+        public override string GetUiBriefDescription()
+        {
+            return "Slows down passing enemies.";
+        }
+
         public override List<Entity> GetAffectedList()
         {
             return affectedList;

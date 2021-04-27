@@ -42,12 +42,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public override string GetEntityUiTitle()
         {
-            return $"Gun Trap";
+            return $"Rotating Gun Trap";
         }
 
         public override string GetUiBriefDescription()
         {
-            return "TODO.";
+            return "Single stone bullet shooting trap which can rotate towards enemies.";
         }
 
         public override string GetUiStatsDescription()

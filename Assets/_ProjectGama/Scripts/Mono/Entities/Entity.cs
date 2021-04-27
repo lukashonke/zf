@@ -1130,8 +1130,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                         }
                     }
                 }
+                
+                var allUpgrades = GetAvailableUpgrades();
 
-                if(this is ICanQueueBuild buildQueue)
+                if(this is ICanQueueBuild buildQueue && allUpgrades == null)
                 {
                     panelGo.SetActive(false);
                     buildingInfoGo.SetActive(true);
@@ -1166,7 +1168,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 else
                 {
                     var purchasedUpgrades = GetUpgrades();
-                    var allUpgrades = GetAvailableUpgrades();
                     var purchasableUpgrades = CharUtils.GetAvailableUpgrades(this, allUpgrades);
 
                     if (allUpgrades != null)

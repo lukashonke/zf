@@ -88,7 +88,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public override string GetUiBriefDescription()
         {
-            return "TODO.";
+            return $"Shoots {1/fireInterval}/s iron bullets.";
         }
 
         public override string GetUiStatsDescription()

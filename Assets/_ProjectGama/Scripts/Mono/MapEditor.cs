@@ -2283,7 +2283,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             if (additionalDescription != null)
             {
                 buildTooltip.GetChildByNameRecursively("ItemAdditionalDescription").SetActive(true);
-                buildTooltip.GetChildByNameRecursively("ItemAdditionalDescription").GetComponent<TextMeshProUGUI>().text = string.Join($"\\n", additionalDescription);
+                buildTooltip.GetChildByNameRecursively("ItemAdditionalDescription").GetComponent<TextMeshProUGUI>().text = string.Join($"\n", additionalDescription);
             }
             else
             {

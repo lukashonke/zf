@@ -76,10 +76,14 @@ public class BearTrap : ReloadingTrap
         }
     }
 
+    public override string GetEntityUiTitle()
+    {
+        return "Bear Trap";
+    }
+
     public override string GetUiBriefDescription()
     {
-        // TODO Brief description for Bear Trap
-        return "TODO";
+        return "Traps single enemy for " + immobilizeDuration + " seconds and makes them bleed. Needs to be reloaded by worker.";
     }
 
     public override string GetUiStatsDescription()

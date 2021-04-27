@@ -64,12 +64,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public override string GetEntityUiTitle()
         {
-            return $"Gun Trap";
+            return $"Dual Gun Trap";
         }
 
         public override string GetUiBriefDescription()
         {
-            return "TODO.";
+            return "Dual stone bullet shooting trap.";
         }
 
         public override string GetUiStatsDescription()

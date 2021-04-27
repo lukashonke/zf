@@ -11,9 +11,9 @@ using Assets._ProjectGama.Scripts.Util;
 
 namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
 {
-    public sealed class WoodenWallToPlatformUpgrade : Upgrade
+    public sealed class StoneWallToPlatformUpgrade : Upgrade
     {
-        public WoodenWallToPlatformUpgrade()
+        public StoneWallToPlatformUpgrade()
         {
         }
 
@@ -34,7 +34,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
 
         public override void Apply(Entity ch)
         {
-            if (ch.prefabId == PrefabIds.ThinWoodenWall)
+            if (ch.prefabId == PrefabIds.StoneThinWall)
             {
                 var wall = ch as Wall;
 
@@ -42,7 +42,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
                 var rot = wall.transform.rotation;
                 
                 ch.DeleteMe();
-                var newGo = Gamesystem.CreateObject(Gamesystem.Instance.references.woodenWallPrefab, pos, rot, true);
+                var newGo = Gamesystem.CreateObject(Gamesystem.Instance.references.stoneWallPrefab, pos, rot, true);
             }
         }
 
@@ -63,7 +63,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
 
         public override ItemCost[] GetResourceCost()
         {
-            return new ItemCost[] { new ItemCost(GameResource.Wood, 2) };
+            return new ItemCost[] { new ItemCost(GameResource.Stone, 3) };
         }
     }
 }

@@ -87,12 +87,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public override string GetEntityUiTitle()
         {
-            return $"Crossbow Trap";
+            return $"Dual Crossbow Trap";
         }
 
         public override string GetUiBriefDescription()
         {
-            return "Shoots arrows in one direction.";
+            return "Deals damage to nearby enemies. Automatically reloads after some time.";
         }
 
         public override string GetUiStatsDescription()

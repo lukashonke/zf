@@ -47,7 +47,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     snapToTileCenter = true,
                 },
                 description = "Basic wall to guard against zombies. Very low strength.",
-                additionalDescription = new List<string>() { "cannot carry traps", "can be breached by zombies" },
+                additionalDescription = new List<string>() {},
                 buildOnGround = true
             };
             var woodenFence = new BuildMenuItem
@@ -64,7 +64,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     snapToTileCenter = true
                 },
                 description = "Basic wall to guard against zombies. Low strength.",
-                additionalDescription = new List<string>() {"cannot carry traps", "can be breached by zombies"},
+                additionalDescription = new List<string>() {},
                 buildOnGround = true
             };
             var woodenWall = new BuildMenuItem
@@ -81,7 +81,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     snapToTileCenter = true
                 },
                 description = "Basic wall to guard against monsters. Medium strength.",
-                additionalDescription = new List<string>() {"can carry traps", "can be breached by zombies"},
+                additionalDescription = new List<string>() {},
                 buildOnGround = true
             };
             var stoneFence = new BuildMenuItem
@@ -98,7 +98,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     snapToTileCenter = true
                 },
                 description = "Strong wall to guard against zombies.",
-                additionalDescription = new List<string>() {"cannot carry traps", "can be breached by zombies"},
+                additionalDescription = new List<string>() {},
                 buildOnGround = true
             };
             var stoneWall = new BuildMenuItem
@@ -114,8 +114,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     prefab = Gamesystem.References.stoneWallPrefab,
                     snapToTileCenter = true
                 },
-                description = "Advanced wall to guard against zombies. High strength.",
-                additionalDescription = new List<string>() { "can carry traps", "can be breached by zombies" },
+                description = "Storng wall to guard against zombies. High strength.",
+                additionalDescription = new List<string>() { "can carry traps" },
                 buildOnGround = true
                 //iconPath = ""
                 //materialPath = ""
@@ -218,7 +218,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         description = "Basic gate to guard against zombies.",
-                        additionalDescription = new List<string>() { "can be breached by zombies" },
+                        additionalDescription = new List<string>() { },
                         buildOnGround = true
                     },
                     new BuildMenuItem
@@ -233,7 +233,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         description = "Strong gate to guard against zombies.",
-                        additionalDescription = new List<string>() { "can be breached by zombies" },
+                        additionalDescription = new List<string>() { },
                         buildOnGround = true
                     },
                     new BuildMenuItem
@@ -550,7 +550,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.ResourceCollectorBasic,
-                        label = "Resource Collector",
+                        label = "Resource Collector I",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500), new ItemCost(GameResource.Wood, 50)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
@@ -574,7 +574,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
-                        description = "Required to buy workers.",
+                        description = "Allows you to hire workers.",
                         additionalDescription = new List<string>() { "" },
                     },
                     new BuildMenuItem
@@ -589,7 +589,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
-                        description = "Required to spawn soldiers.",
+                        description = "Allows you to hire soldiers.",
                         additionalDescription = new List<string>() { "" },
                     },
                     new BuildMenuItem
@@ -640,7 +640,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.ResourceCollectorAdvanced,
-                        label = "Advanced Resource Harvester",
+                        label = "Resource Collector II",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500), new ItemCost(GameResource.Wood, 50)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
@@ -877,23 +877,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         material = Gamesystem.References.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new SolarBurnerTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() { "every shot consumes stone ammo" },
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.CorpsePullTrap,
-                        label = "Corpse Pull Trap",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity
-                        {
-                            prefab = Gamesystem.References.corpsePullTrap,
-                            snapToTileCenter = true
-                        },
-                        material = Gamesystem.References.trapBlueUiMaterial,
-                        requiredStructures = new List<Type>() { typeof(Wall) },
-                        description = new CorpsePullTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() { "every shot consumes stone ammo" },
+                        additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform" },
                     },
                     new BuildMenuItem
                     {
@@ -908,8 +892,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         material = Gamesystem.References.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
-                        description = new ArrowTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() { "every shot consumes arrows", "30% crit rate" },
+                        description = new RotatingArrowTrap().GetUiBriefDescription(),
+                        additionalDescription = new List<string>() { "requires a worker", "can rotate in wide angle", "must be built on wall platform" },
                     },
                     new BuildMenuItem
                     {
@@ -925,7 +909,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         material = Gamesystem.References.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new ArrowTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() { "every shot consumes arrows", "30% crit rate" },
+                        additionalDescription = new List<string>() { "required a worker", "must be built on wall platform" },
                     },
                     new BuildMenuItem
                     {
@@ -940,8 +924,24 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         material = Gamesystem.References.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
-                        description = new ArrowTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() { "huge arrow!" },
+                        description = new BallistaTrap().GetUiBriefDescription(),
+                        additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform" },
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.CorpsePullTrap,
+                        label = "Soul Extractor Trap",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.corpsePullTrap,
+                            snapToTileCenter = true
+                        },
+                        material = Gamesystem.References.trapBlueUiMaterial,
+                        requiredStructures = new List<Type>() { typeof(Wall) },
+                        description = new CorpsePullTrap().GetUiBriefDescription(),
+                        additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform" },
                     },
                     new BuildMenuItem
                     {
@@ -956,8 +956,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         material = Gamesystem.References.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
-                        description = new GunTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() { "every shot consumes stone ammo", "30% crit rate" },
+                        description = new RotatingGunTrap().GetUiBriefDescription(),
+                        additionalDescription = new List<string>() { "requires a worker", "can rotate in wide angle", "must be built on wall platform", "loud" },
                     },
                     new BuildMenuItem
                     {
@@ -973,7 +973,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         material = Gamesystem.References.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new GunTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() { "every shot consumes stone ammo", "30% crit rate" },
+                        additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform", "loud" },
                     },
                     new BuildMenuItem
                     {
@@ -988,7 +988,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         material = Gamesystem.References.trapBlueUiMaterial,
                         description = new ShipCannonTrap().GetUiBriefDescription(),
-                        additionalDescription =  new List<string>() { "big boom cannon!", "consumes 10 stone ammo per shoot" },
+                        additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform", "very loud" },
                     },
                     new BuildMenuItem
                     {
@@ -1004,7 +1004,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         material = Gamesystem.References.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new StunTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() { "every shot consumes stone ammo" },
+                        additionalDescription = new List<string>() { "requires a worker", "can rotate in wide angle", "must be built on wall platform" },
                     },
                     new BuildMenuItem
                     {
@@ -1020,7 +1020,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         material = Gamesystem.References.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description =  new FlamethrowerTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() { "Grill on the Wall!" }
+                        additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform" },
                     },
                     /*new BuildMenuItem
                     {
@@ -1051,7 +1051,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new PushTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() { "TODO" },
+                        additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform" },
                     },
                     new BuildMenuItem
                     {
@@ -1066,7 +1066,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         description = new MudTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() { "slows down zombies and soldiers" },
+                        additionalDescription = new List<string>() { "must be built on ground" },
                     },
                     new BuildMenuItem
                     {
@@ -1081,7 +1081,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         description = new BearTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() { "traps enemies" },
+                        additionalDescription = new List<string>() { "requires worker to reload" },
                     },
                     new BuildMenuItem
                     {
@@ -1096,12 +1096,12 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnWallSide = true,
                         description = new WallSpikesTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() { "TODO" },
+                        additionalDescription = new List<string>() { "must be built on wall side" },
                     },
                     new BuildMenuItem
                     {
                         id = PrefabIds.RotateChainTrap,
-                        label = "Rotate chain trap",
+                        label = "Rotating chain trap",
                         priceItems = new ItemCost[] {new ItemCost(GameResource.Wood, 50), new ItemCost(GameResource.Stone, 50)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
@@ -1111,6 +1111,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         description = new RotateChainTrap().GetUiBriefDescription(),
+                        additionalDescription = new List<string>() { "genius mechanism automatically reloads this trap" },
                     },
                     new BuildMenuItem
                     {
@@ -1126,6 +1127,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         buildOnGround = true,
                         description = new DecoyTrap().GetUiBriefDescription(),
                         freeUnits = 1,
+                        additionalDescription = new List<string>() { "you get one for free!", "disappears when destroyed" },
                     },
                     new BuildMenuItem
                     {
@@ -1140,6 +1142,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         description = new BlowupManTrap().GetUiBriefDescription(),
+                        additionalDescription = new List<string>() { "disappears when destroyed" },
                     },
                     new BuildMenuItem
                     {
@@ -1155,7 +1158,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         material = Gamesystem.References.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new MachinegunTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() {  },
+                        additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform", "loud" },
                     },
                     new BuildMenuItem
                     {
@@ -1171,31 +1174,11 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         material = Gamesystem.References.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new ShotgunTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() {  },
+                        additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform", "loud" },
                     },
                 }},
                 new BuildMenuCategory { label = "Soldiers", setsWarriorWaypointOnRightClick = true, setsWorkerWaypointOnRightClick = true, items = new List<BuildMenuItem>()
                 {
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.Scientist,
-                        label = "Scientist",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.soldierMagePrefab,
-                        },
-                        buildOnGround = true,
-                        //requiredRooms = new List<RoomType> {RoomType.Barracks },
-                        spawnAtWarriorPortal = true,
-                        consumesPopulationLimit = false,
-                        limitUnits = 1,
-                        builtWithoutPosition = true,
-                        buildDuration = 10f,
-                        description = "TODO",
-                        additionalDescription = new List<string>() { "wields a spear" },
-                    },
                     new BuildMenuItem
                     {
                         id = PrefabIds.Spearman,
@@ -1214,8 +1197,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         consumesPopulationLimit = true,
                         builtWithoutPosition = true,
                         buildDuration = 30f,
-                        description = "Basic soldier which is trained to always hit the head of enemy resulting in 100% critical attack.",
-                        additionalDescription = new List<string>() { "wields a spear", "100% critical rate" }, 
+                        description = "Soldier wielding a spear and light armor.",
+                        additionalDescription = new List<string>() { "strong against weak enemies", "easily overwhelmed" }, 
                     },
                     new BuildMenuItem
                     {
@@ -1235,8 +1218,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         consumesPopulationLimit = true,
                         builtWithoutPosition = true,
                         buildDuration = 30,
-                        description = "Basic soldier wielding a bow. Excellent at taking down single zombies silently.",
-                        additionalDescription = new List<string>() { "60% critical rate" },
+                        description = "Soldier wielding a bow and light armor.",
+                        additionalDescription = new List<string>() { "strong versus single monsters", "silent shooting" },
                     },
                     new BuildMenuItem
                     {
@@ -1256,8 +1239,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         consumesPopulationLimit = true,
                         builtWithoutPosition = true,
                         buildDuration = 40f,
-                        description = "Perfect at tanking hordes of enemies.",
-                        additionalDescription = new List<string>() { "wields a sword" },
+                        description = "Heavily armored soldier with a hammer.",
+                        additionalDescription = new List<string>() { "strong versus multiple enemies", "slow" },
                     },
                     new BuildMenuItem
                     {
@@ -1277,8 +1260,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         consumesPopulationLimit = true,
                         builtWithoutPosition = true,
                         buildDuration = 40f,
-                        description = "Deals lots of damage but makes a lot of noise.",
-                        additionalDescription = new List<string>() { "60% crit rate" }, 
+                        description = "Soldier wielding blunderbuss and light armor.",
+                        additionalDescription = new List<string>() { "slow reload", "loud shooting" }, 
                     },
                     new BuildMenuItem
                     {
@@ -1298,30 +1281,29 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         consumesPopulationLimit = true,
                         builtWithoutPosition = true,
                         buildDuration = 40f,
-                        description = "Deals lots of damage but makes a lot of noise.",
-                        additionalDescription = new List<string>() { "60% crit rate" }, 
+                        description = "Soldier wielding a machinegun and light armor.",
+                        additionalDescription = new List<string>() { "loud shooting" }, 
                     },
-                    /*new BuildMenuItem
+                    new BuildMenuItem
                     {
-                        id = PrefabIds.Crossbowman,
-                        label = "Crossbowman",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500)},
-                        priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierCrossbowPrefab.GetPlayer().dailyWage)},
+                        id = PrefabIds.Scientist,
+                        label = "Scientist",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
-                            prefab = Gamesystem.References.soldierCrossbowPrefab,
-                            onSpawnAction = (go) => go.GetComponent<Soldier>().SetWeapon(SoldierWeapon.Crossbow)
+                            prefab = Gamesystem.References.soldierMagePrefab,
                         },
                         buildOnGround = true,
                         //requiredRooms = new List<RoomType> {RoomType.Barracks },
                         spawnAtWarriorPortal = true,
-                        consumesPopulationLimit = true,
+                        consumesPopulationLimit = false,
+                        limitUnits = 1,
                         builtWithoutPosition = true,
                         buildDuration = 10f,
-                        description = "Basic soldier wielding a crossbow. Excellent at taking down single zombies silently.",
-                        additionalDescription = new List<string>() { "wage is paid every day", "consumes arrow per shooting", "wields a knife" }, 
-                    },*/
+                        description = "Soldier wielding a special blaster gun shooting Monster Essence projectiles.",
+                        additionalDescription = new List<string>() { "medium-loud shooting" },
+                    },
                     new BuildMenuItem
                     {
                         id = PrefabIds.Worker,
@@ -1339,8 +1321,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         consumesPopulationLimit = true,
                         builtWithoutPosition = true,
                         buildDuration = 10f,
-                        description = "Basic worker that will do all that chores around the base, such as transporting resources, dead bodies, mining or crafting in workshop.",
-                        additionalDescription = new List<string>() { "can have different roles", "wields a knife" }, 
+                        description = "Worker is required for obtaining resources and handling traps.",
+                        additionalDescription = new List<string>() { "weak melee attack" }, 
                     },
                 }},
                 new BuildMenuCategory { label = "Admin", items = new List<BuildMenuItem>()

@@ -199,6 +199,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return $"Wall Spikes";
         }
 
+        public override string GetUiBriefDescription()
+        {
+            return "Increases damage received by physically smashing enemies into this wall. Also applies low damage to nearby passing monsters.";
+        }
+
         public override bool CollisionDamageHasReuse()
         {
             return false;
@@ -211,9 +216,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             float damage = velocityToDamageMultiplier * velocity;
             float effectivity = 1 - holdingEnemies / (float)maxHoldingEnemies;
 
-            Debug.Log("collision wall spike damage");
+            /*Debug.Log("collision wall spike damage");
 
-            Debug.Log("effectivity: " + effectivity);
+            Debug.Log("effectivity: " + effectivity);*/
 
             return (int) (damage * effectivity);
         }

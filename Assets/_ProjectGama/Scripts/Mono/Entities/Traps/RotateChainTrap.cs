@@ -233,12 +233,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public override string GetEntityUiTitle()
         {
-            return $"Rotate Chain Trap";
+            return $"Rotating Chain Trap";
         }
 
         public override string GetUiBriefDescription()
         {
-            return $"Zombie transporter/slasher";
+            return $"";
         }
 
         public override string GetUiStatsDescription()
