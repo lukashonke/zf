@@ -164,10 +164,10 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 new BuildMenuCategory { label = "Walls", items = new List<BuildMenuItem>()
                 {
                     woodenPathway, 
-                    stonePathway,
                     woodenBarricade, 
                     woodenFence, 
                     woodenWall,
+                    stonePathway,
                     stoneFence,
                     stoneWall,
                     
@@ -929,6 +929,37 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.MudTrap,
+                        label = "Mud trap",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 100)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.mudTrap,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = new MudTrap().GetUiBriefDescription(),
+                        additionalDescription = new List<string>() { "must be built on ground" },
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.DecoyTrap,
+                        label = "Decoy Trap",
+                        priceItems = new ItemCost[] {new ItemCost(GameResource.Wood, 50), new ItemCost(GameResource.DemonEssence, 50)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.decoyTrap,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = new DecoyTrap().GetUiBriefDescription(),
+                        freeUnits = 1,
+                        additionalDescription = new List<string>() { "you get one for free!", "disappears when destroyed" },
+                    },
+                    new BuildMenuItem
+                    {
                         id = PrefabIds.CorpsePullTrap,
                         label = "Soul Extractor Trap",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50)},
@@ -1055,21 +1086,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.MudTrap,
-                        label = "Mud trap",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 100)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity
-                        {
-                            prefab = Gamesystem.References.mudTrap,
-                            snapToTileCenter = true
-                        },
-                        buildOnGround = true,
-                        description = new MudTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() { "must be built on ground" },
-                    },
-                    new BuildMenuItem
-                    {
                         id = PrefabIds.BearTrap,
                         label = "Bear trap",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200)},
@@ -1112,22 +1128,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         buildOnGround = true,
                         description = new RotateChainTrap().GetUiBriefDescription(),
                         additionalDescription = new List<string>() { "genius mechanism automatically reloads this trap" },
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.DecoyTrap,
-                        label = "Decoy Trap",
-                        priceItems = new ItemCost[] {new ItemCost(GameResource.Wood, 50), new ItemCost(GameResource.DemonEssence, 50)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity
-                        {
-                            prefab = Gamesystem.References.decoyTrap,
-                            snapToTileCenter = true
-                        },
-                        buildOnGround = true,
-                        description = new DecoyTrap().GetUiBriefDescription(),
-                        freeUnits = 1,
-                        additionalDescription = new List<string>() { "you get one for free!", "disappears when destroyed" },
                     },
                     new BuildMenuItem
                     {

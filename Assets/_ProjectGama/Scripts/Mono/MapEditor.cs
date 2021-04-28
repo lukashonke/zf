@@ -1692,12 +1692,16 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 var upgradeEntity = menuItem.entity as UnlockBuildEntity;
 
-                if (Gamestatus.Instance.IsLocked(upgradeEntity.unlocked))
+                foreach (var unlock in upgradeEntity.unlocked)
                 {
-                    Gamestatus.Instance.Unlock(upgradeEntity.unlocked);
+                    if (Gamestatus.Instance.IsLocked(unlock))
+                    {
+                        Gamestatus.Instance.Unlock(unlock);
+                        return true;
+                    }
+                    
                     Gamesystem.Instance.GameobjectSelector.RedrawSelection();
                     Gamestatus.Instance.ApplyUpgradeId(menuItem.upgradeId);
-                    return true;
                 }
 
                 return false;

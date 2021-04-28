@@ -101,6 +101,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
 
     public class UnlockBuildEntity : BuildEntity
     {
-        public PrefabIds unlocked;
+        public List<PrefabIds> unlocked;
     }
 }

@@ -3,9 +3,19 @@
     public enum UpgradeIds
     {
         Unknown,
-        UnlockStoneWall,
-        UnlockStoneDoor,
-        TestUpgrade
+        TestUpgrade,
         
+        UnlockStoneWalls,
+        UnlockOutpost,
+        UnlockSecondAge,
+        UnlockThirdAge,
+        
+        UnlockStoneGuns,
+        UnlockIronGuns,
+        UnlockExplosions,
+        UnlockMonsterEssence,
+        UnlockPhysicalTraps,
+        
+        CentralStorageCapacity1,
     }
 }

@@ -48,13 +48,7 @@ namespace _ProjectGama.Scripts.Mono.Entities.Structures.Buildings
                     OrderBuilder.CreateBuildOrder(4, "Machinegunman", PrefabIds.Machinegunman),
                     OrderBuilder.CreateBuildOrder(5, "Scientist", PrefabIds.Scientist),
                     
-                    OrderBuilder.CreateUnlockOrder(6, "Unlock Stone Wall", "Unlocks strong stone walls.", null, UpgradeIds.UnlockStoneWall, PrefabIds.StoneWall, 5f, null, null),
-                    OrderBuilder.CreateUnlockOrder(6, "Unlock Stone Door", "Unlocks strong stone door.", null, UpgradeIds.UnlockStoneDoor, PrefabIds.StoneDoor, 5f, null, new List<PrefabIds>()
-                    {
-                            PrefabIds.StoneWall
-                    }),
-                    
-                    OrderBuilder.CreateBuyUpgradeOrder(7, "Test upgrade", null, Gamesystem.Instance.references.genericIcon, null, UpgradeIds.TestUpgrade, 5f, new WarriorPortalBuildCountUpgrade(), null, null),
+                    //OrderBuilder.CreateBuyUpgradeOrder(7, "Test upgrade", null, Gamesystem.Instance.references.genericIcon, null, UpgradeIds.TestUpgrade, new WarriorPortalBuildCountUpgrade(), null, null),
                 };
             }
 

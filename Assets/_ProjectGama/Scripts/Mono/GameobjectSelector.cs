@@ -135,6 +135,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             BuildActionPanel(typeof(Farm), Farm.GetActions());
             BuildActionPanel(typeof(WarriorPortal), WarriorPortal.GetActions());
             BuildActionPanel(typeof(WorkerPortal), WorkerPortal.GetActions());
+            BuildActionPanel(typeof(BaseCenter), BaseCenter.GetActions());
+            BuildActionPanel(typeof(Forge), Forge.GetActions());
+            BuildActionPanel(typeof(CentralStorage), CentralStorage.GetActions());
 
             Gamesystem.Instance.MapEditor.orderItem.SetActive(false);
             Gamesystem.Instance.MapEditor.ordersPanel.SetActive(false);

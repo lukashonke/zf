@@ -91,11 +91,15 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         public List<ItemCost> sellReceive;
 
         public bool isLocked = false;
+
+        public float buildDuration = 1f;
     }
     
     [Serializable]
     public class UpgradeCosts
     {
         public List<ItemCost> buyCosts;
+
+        public float buildDuration = 1;
     }
 }

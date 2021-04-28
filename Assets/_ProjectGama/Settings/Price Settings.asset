@@ -104,6 +104,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -171,7 +174,10 @@ MonoBehaviour:
       Data: 
     - Name: isLocked
       Entry: 5
-      Data: false
+      Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -240,6 +246,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -308,6 +317,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -376,6 +388,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -443,7 +458,10 @@ MonoBehaviour:
       Data: 
     - Name: isLocked
       Entry: 5
-      Data: false
+      Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -512,6 +530,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -568,6 +589,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -624,6 +648,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -679,7 +706,10 @@ MonoBehaviour:
       Data: 
     - Name: isLocked
       Entry: 5
-      Data: false
+      Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -736,6 +766,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -792,6 +825,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -848,6 +884,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -904,6 +943,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -960,6 +1002,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -1016,6 +1061,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -1072,6 +1120,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -1128,6 +1179,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -1196,6 +1250,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -1252,6 +1309,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -1320,6 +1380,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -1387,7 +1450,10 @@ MonoBehaviour:
       Data: 
     - Name: isLocked
       Entry: 5
-      Data: false
+      Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -1455,7 +1521,10 @@ MonoBehaviour:
       Data: 
     - Name: isLocked
       Entry: 5
-      Data: false
+      Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -1523,7 +1592,10 @@ MonoBehaviour:
       Data: 
     - Name: isLocked
       Entry: 5
-      Data: false
+      Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -1591,7 +1663,10 @@ MonoBehaviour:
       Data: 
     - Name: isLocked
       Entry: 5
-      Data: false
+      Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -1660,6 +1735,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -1704,6 +1782,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -1747,7 +1828,10 @@ MonoBehaviour:
       Data: 
     - Name: isLocked
       Entry: 5
-      Data: false
+      Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -1791,7 +1875,10 @@ MonoBehaviour:
       Data: 
     - Name: isLocked
       Entry: 5
-      Data: false
+      Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -1848,6 +1935,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -1904,6 +1994,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -1960,6 +2053,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -2016,6 +2112,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -2071,7 +2170,10 @@ MonoBehaviour:
       Data: 
     - Name: isLocked
       Entry: 5
-      Data: false
+      Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -2139,7 +2241,10 @@ MonoBehaviour:
       Data: 
     - Name: isLocked
       Entry: 5
-      Data: false
+      Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -2207,7 +2312,10 @@ MonoBehaviour:
       Data: 
     - Name: isLocked
       Entry: 5
-      Data: false
+      Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -2275,7 +2383,10 @@ MonoBehaviour:
       Data: 
     - Name: isLocked
       Entry: 5
-      Data: false
+      Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -2343,7 +2454,10 @@ MonoBehaviour:
       Data: 
     - Name: isLocked
       Entry: 5
-      Data: false
+      Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -2411,7 +2525,10 @@ MonoBehaviour:
       Data: 
     - Name: isLocked
       Entry: 5
-      Data: false
+      Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -2467,7 +2584,10 @@ MonoBehaviour:
       Data: 
     - Name: isLocked
       Entry: 5
-      Data: false
+      Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -2524,6 +2644,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -2579,7 +2702,10 @@ MonoBehaviour:
       Data: 
     - Name: isLocked
       Entry: 5
-      Data: false
+      Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -2636,6 +2762,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -2703,7 +2832,10 @@ MonoBehaviour:
       Data: 
     - Name: isLocked
       Entry: 5
-      Data: false
+      Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -2772,6 +2904,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -2851,7 +2986,10 @@ MonoBehaviour:
       Data: 
     - Name: isLocked
       Entry: 5
-      Data: false
+      Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -2919,7 +3057,10 @@ MonoBehaviour:
       Data: 
     - Name: isLocked
       Entry: 5
-      Data: false
+      Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -2987,7 +3128,10 @@ MonoBehaviour:
       Data: 
     - Name: isLocked
       Entry: 5
-      Data: false
+      Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -3056,6 +3200,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -3124,6 +3271,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -3191,7 +3341,10 @@ MonoBehaviour:
       Data: 
     - Name: isLocked
       Entry: 5
-      Data: false
+      Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -3259,7 +3412,10 @@ MonoBehaviour:
       Data: 
     - Name: isLocked
       Entry: 5
-      Data: false
+      Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -3339,7 +3495,10 @@ MonoBehaviour:
       Data: 
     - Name: isLocked
       Entry: 5
-      Data: false
+      Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -3395,7 +3554,10 @@ MonoBehaviour:
       Data: 
     - Name: isLocked
       Entry: 5
-      Data: false
+      Data: true
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -3452,6 +3614,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -3496,6 +3661,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -3540,6 +3708,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -3584,6 +3755,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -3628,6 +3802,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -3672,6 +3849,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -3716,6 +3896,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -3760,6 +3943,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -3804,6 +3990,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -3848,6 +4037,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -3892,6 +4084,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -3936,6 +4131,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -3980,6 +4178,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -4024,6 +4225,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -4068,6 +4272,9 @@ MonoBehaviour:
     - Name: isLocked
       Entry: 5
       Data: false
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -4100,7 +4307,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 12
-      Data: 1
+      Data: 6
     - Name: 
       Entry: 7
       Data: 
@@ -4135,6 +4342,114 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: buildDuration
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 0
+    - Name: $v
+      Entry: 7
+      Data: 297|Assets._ProjectGama.Scripts.Scriptable.UpgradeCosts, Assembly-CSharp
+    - Name: buyCosts
+      Entry: 6
+      Data: 
+    - Name: buildDuration
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 2
+    - Name: $v
+      Entry: 7
+      Data: 298|Assets._ProjectGama.Scripts.Scriptable.UpgradeCosts, Assembly-CSharp
+    - Name: buyCosts
+      Entry: 6
+      Data: 
+    - Name: buildDuration
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 3
+    - Name: $v
+      Entry: 7
+      Data: 299|Assets._ProjectGama.Scripts.Scriptable.UpgradeCosts, Assembly-CSharp
+    - Name: buyCosts
+      Entry: 6
+      Data: 
+    - Name: buildDuration
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 4
+    - Name: $v
+      Entry: 7
+      Data: 300|Assets._ProjectGama.Scripts.Scriptable.UpgradeCosts, Assembly-CSharp
+    - Name: buyCosts
+      Entry: 6
+      Data: 
+    - Name: buildDuration
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 5
+    - Name: $v
+      Entry: 7
+      Data: 301|Assets._ProjectGama.Scripts.Scriptable.UpgradeCosts, Assembly-CSharp
+    - Name: buyCosts
+      Entry: 6
+      Data: 
+    - Name: buildDuration
+      Entry: 4
+      Data: 1
     - Name: 
       Entry: 8
       Data: 
