@@ -1036,8 +1036,25 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     
                     Gamestatus.Instance.AddGlobalUpgrade(upgradeEntity.upgrade);
                 }
+                
+                Gamesystem.Instance.GameobjectSelector.RedrawSelection();
+                Gamestatus.Instance.ApplyUpgradeId(menuItem.upgradeId);
 
                 return BuyAndApplyUpgrade(upgradeEntity.upgrade, false);
+            }
+            else if(buildType == ScheduledBuildType.Unlock)
+            {
+                var upgradeEntity = menuItem.entity as UnlockBuildEntity;
+
+                if (Gamestatus.Instance.IsLocked(upgradeEntity.unlocked))
+                {
+                    Gamestatus.Instance.Unlock(upgradeEntity.unlocked);
+                    Gamesystem.Instance.GameobjectSelector.RedrawSelection();
+                    Gamestatus.Instance.ApplyUpgradeId(menuItem.upgradeId);
+                    return true;
+                }
+
+                return false;
             }
             else if (buildType == ScheduledBuildType.Warrior || buildType == ScheduledBuildType.Worker)
             {

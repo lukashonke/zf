@@ -81,7 +81,7 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
                         }
                         else
                         {
-                            Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enough recruit capacity", false);
+                            Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enough build capacity", false);
 
                             MasterAudio.PlaySoundAndForget(Gamesystem.References.cannotBuildHereSoundEffect);
                         }

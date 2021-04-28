@@ -695,6 +695,10 @@ namespace Assets._ProjectGama.Scripts.Mono
                     Gamesystem.Instance.LightingManager.GetComponent<LightingManager2D>().enabled = !Gamesystem.Instance.LightingManager.GetComponent<LightingManager2D>().enabled;
 
                     break;
+                case 8:
+
+                    Gamestatus.Instance.UnlockAll();
+                    break;
             }
 
             gameactionDropdown.value = 0;

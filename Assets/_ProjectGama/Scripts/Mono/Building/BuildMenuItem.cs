@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using UnityEngine;
@@ -13,6 +14,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         /// Id of prefab built by this item
         /// </summary>
         public PrefabIds id;
+
+        public UpgradeIds upgradeId;
 
         /// <summary>
         /// UI label
@@ -184,6 +187,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
 
                 this.go.transform.Find("Highlight").gameObject.GetComponent<Image>().enabled = isHighlighted;
             }
+        }
+
+        public void SetBuildLocked(bool b)
+        {
+            this.go.transform.Find("Lock").gameObject.SetActive(b);
         }
 
         public void SetBuildDisabled(bool b)

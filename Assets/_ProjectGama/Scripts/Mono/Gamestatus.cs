@@ -2,9 +2,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using _ProjectGama.Scripts.Common;
 using _ProjectGama.Scripts.Mono.Entities.Structures.Buildings;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
+using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
@@ -50,6 +52,9 @@ namespace Assets._ProjectGama.Scripts.Mono
         public Dictionary<(PrefabIds, ZombieCorpseDamage), int> storedZombies = new Dictionary<(PrefabIds, ZombieCorpseDamage), int>();
 
         public List<Incomes> incomes = new List<Incomes>();
+        
+        public Dictionary<PrefabIds, ItemCosts> currentCosts = new Dictionary<PrefabIds, ItemCosts>();
+        public Dictionary<UpgradeIds, UpgradeCosts> currentUpgradeCosts = new Dictionary<UpgradeIds, UpgradeCosts>();
 
         private GameObject openedZombieStorageItem;
 
@@ -96,6 +101,9 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             resourceMetadata[GameResource.PiercingIronBullet].tradeSettings.priceFor1WhenBoughtForMoney = 4;
             resourceMetadata[GameResource.PiercingIronBullet].tradeSettings.slotTaken = 1;
+            
+            currentCosts = Gamesystem.Instance.priceSettings.CopyCosts();
+            currentUpgradeCosts = Gamesystem.Instance.priceSettings.CopyUpgradeCosts();
         }
 
         public void Start()
@@ -730,6 +738,56 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
 
             return true;
+        }
+
+        public void Unlock(PrefabIds id)
+        {
+            if (currentCosts.ContainsKey(id))
+            {
+                currentCosts[id].isLocked = false;
+            }
+        }
+
+        private HashSet<UpgradeIds> appliedUpgradeIds = new HashSet<UpgradeIds>();
+        public void ApplyUpgradeId(UpgradeIds id)
+        {
+            appliedUpgradeIds.Add(id);
+        }
+
+        public bool HasAppliedUpgradeId(UpgradeIds id)
+        {
+            return appliedUpgradeIds.Contains(id);
+        }
+
+        public bool IsLocked(PrefabIds id)
+        {
+            if (currentCosts.ContainsKey(id))
+            {
+                return currentCosts[id].isLocked;
+            }
+
+            return false;
+        }
+
+        public void UnlockAll()
+        {
+            foreach (var kp in currentCosts)
+            {
+                if (kp.Value.isLocked)
+                {
+                    Unlock(kp.Key);
+                }
+            }
+        }
+
+        public ItemCost[] GetUpgradeCosts(UpgradeIds id)
+        {
+            if (currentUpgradeCosts.ContainsKey(id))
+            {
+                return currentUpgradeCosts[id].buyCosts?.ToArray();
+            }
+
+            return null;
         }
     }
 }

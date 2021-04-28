@@ -151,6 +151,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
     {
         Worker,
         Warrior,
-        Upgrade
+        Upgrade,
+        Unlock
     }
 }

@@ -26,18 +26,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 actions = new PlayerOrder[]
                 {
-                    new PlayerBuyOrder()
-                    {
-                        preferedSlotIndex = 1,
-                        defaultLabel = "Global Upgrade",
-                        menuItem = new BuildMenuItem
-                        {
-                            
-                        },
-                        //priceItems = new ItemCost[] { new ItemCost(GameResource.Wood, 1)},
-                        //onClick = OnSell,
-                        icon = Gamesystem.References.orderStopIcon
-                    },
                 };
             }
 
