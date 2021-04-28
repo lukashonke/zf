@@ -1051,14 +1051,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     if (Gamestatus.Instance.IsLocked(unlock))
                     {
                         Gamestatus.Instance.Unlock(unlock);
-                        return true;
                     }
-                    
-                    Gamesystem.Instance.GameobjectSelector.RedrawSelection();
-                    Gamestatus.Instance.ApplyUpgradeId(menuItem.upgradeId);
                 }
-
-                return false;
+                Gamesystem.Instance.GameobjectSelector.RedrawSelection();
+                Gamestatus.Instance.ApplyUpgradeId(menuItem.upgradeId);
+                
+                return true;
             }
             else if (buildType == ScheduledBuildType.Warrior || buildType == ScheduledBuildType.Worker)
             {

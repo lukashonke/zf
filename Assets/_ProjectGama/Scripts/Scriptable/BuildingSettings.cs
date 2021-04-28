@@ -23,7 +23,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
     [CreateAssetMenu(fileName = "Build Settings", menuName = "Gama/Configuration/Build Settings")]
     public class BuildingSettings : SerializedScriptableObject
     {
-        public float automaticConstructionSpeedMul = 0.25f;
+        public float automaticConstructionSpeedMul = 1f;
         
         [ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "label")]
         public BuildMenuCategory[] Items;
@@ -521,6 +521,22 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 {
                     new BuildMenuItem
                     {
+                        id = PrefabIds.ResourceCollectorBasic,
+                        label = "Resource Collector I",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.resourceCollectorBasic,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        freeUnits = 1,
+                        description = "Required for harvesting Wood and Stone.",
+                        additionalDescription = new List<string>() { "first one is free" },
+                    },
+                    new BuildMenuItem
+                    {
                         id = PrefabIds.SmallObelisk,
                         label = "Obelisk",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 100)},
@@ -537,7 +553,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.Cottage,
                         label = "Cottage",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 100)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50)}, // + gold
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -546,21 +562,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         description = "Extends population limit",
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.ResourceCollectorBasic,
-                        label = "Resource Collector I",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 500), new ItemCost(GameResource.Wood, 50)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.resourceCollectorBasic,
-                            snapToTileCenter = true
-                        },
-                        buildOnGround = true,
-                        description = "Required for harvesting Wood and Stone.",
-                        additionalDescription = new List<string>() { "" },
                     },
                     new BuildMenuItem
                     {

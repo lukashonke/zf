@@ -4307,7 +4307,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 12
-      Data: 6
+      Data: 12
     - Name: 
       Entry: 7
       Data: 
@@ -4382,7 +4382,29 @@ MonoBehaviour:
       Entry: 7
       Data: 298|Assets._ProjectGama.Scripts.Scriptable.UpgradeCosts, Assembly-CSharp
     - Name: buyCosts
-      Entry: 6
+      Entry: 7
+      Data: 299|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.ItemCost,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 300|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 0
+    - Name: ammount
+      Entry: 3
+      Data: 500
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
       Data: 
     - Name: buildDuration
       Entry: 4
@@ -4401,9 +4423,31 @@ MonoBehaviour:
       Data: 3
     - Name: $v
       Entry: 7
-      Data: 299|Assets._ProjectGama.Scripts.Scriptable.UpgradeCosts, Assembly-CSharp
+      Data: 301|Assets._ProjectGama.Scripts.Scriptable.UpgradeCosts, Assembly-CSharp
     - Name: buyCosts
-      Entry: 6
+      Entry: 7
+      Data: 302|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.ItemCost,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 303|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 0
+    - Name: ammount
+      Entry: 3
+      Data: 500
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
       Data: 
     - Name: buildDuration
       Entry: 4
@@ -4422,7 +4466,74 @@ MonoBehaviour:
       Data: 4
     - Name: $v
       Entry: 7
-      Data: 300|Assets._ProjectGama.Scripts.Scriptable.UpgradeCosts, Assembly-CSharp
+      Data: 304|Assets._ProjectGama.Scripts.Scriptable.UpgradeCosts, Assembly-CSharp
+    - Name: buyCosts
+      Entry: 7
+      Data: 305|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.ItemCost,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 3
+    - Name: 
+      Entry: 7
+      Data: 306|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 0
+    - Name: ammount
+      Entry: 3
+      Data: 2000
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 307|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 1
+    - Name: ammount
+      Entry: 3
+      Data: 100
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 308|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 2
+    - Name: ammount
+      Entry: 3
+      Data: 100
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: buildDuration
+      Entry: 4
+      Data: 60
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 5
+    - Name: $v
+      Entry: 7
+      Data: 309|Assets._ProjectGama.Scripts.Scriptable.UpgradeCosts, Assembly-CSharp
     - Name: buyCosts
       Entry: 6
       Data: 
@@ -4440,10 +4551,137 @@ MonoBehaviour:
       Data: 
     - Name: $k
       Entry: 3
-      Data: 5
+      Data: 6
     - Name: $v
       Entry: 7
-      Data: 301|Assets._ProjectGama.Scripts.Scriptable.UpgradeCosts, Assembly-CSharp
+      Data: 310|Assets._ProjectGama.Scripts.Scriptable.UpgradeCosts, Assembly-CSharp
+    - Name: buyCosts
+      Entry: 7
+      Data: 311|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.ItemCost,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 312|Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
+    - Name: resource
+      Entry: 3
+      Data: 0
+    - Name: ammount
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: buildDuration
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 7
+    - Name: $v
+      Entry: 7
+      Data: 313|Assets._ProjectGama.Scripts.Scriptable.UpgradeCosts, Assembly-CSharp
+    - Name: buyCosts
+      Entry: 6
+      Data: 
+    - Name: buildDuration
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 8
+    - Name: $v
+      Entry: 7
+      Data: 314|Assets._ProjectGama.Scripts.Scriptable.UpgradeCosts, Assembly-CSharp
+    - Name: buyCosts
+      Entry: 6
+      Data: 
+    - Name: buildDuration
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 9
+    - Name: $v
+      Entry: 7
+      Data: 315|Assets._ProjectGama.Scripts.Scriptable.UpgradeCosts, Assembly-CSharp
+    - Name: buyCosts
+      Entry: 6
+      Data: 
+    - Name: buildDuration
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 10
+    - Name: $v
+      Entry: 7
+      Data: 316|Assets._ProjectGama.Scripts.Scriptable.UpgradeCosts, Assembly-CSharp
+    - Name: buyCosts
+      Entry: 6
+      Data: 
+    - Name: buildDuration
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 11
+    - Name: $v
+      Entry: 7
+      Data: 317|Assets._ProjectGama.Scripts.Scriptable.UpgradeCosts, Assembly-CSharp
     - Name: buyCosts
       Entry: 6
       Data: 

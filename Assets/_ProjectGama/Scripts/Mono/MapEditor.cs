@@ -1697,13 +1697,13 @@ namespace Assets._ProjectGama.Scripts.Mono
                     if (Gamestatus.Instance.IsLocked(unlock))
                     {
                         Gamestatus.Instance.Unlock(unlock);
-                        return true;
                     }
-                    
-                    Gamesystem.Instance.GameobjectSelector.RedrawSelection();
-                    Gamestatus.Instance.ApplyUpgradeId(menuItem.upgradeId);
                 }
+                
+                Gamesystem.Instance.GameobjectSelector.RedrawSelection();
+                Gamestatus.Instance.ApplyUpgradeId(menuItem.upgradeId);
 
+                return true;
                 return false;
             }
             else
@@ -2131,7 +2131,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             if (item.freeUnits > 0)
             {
-                if (item.id == PrefabIds.StorageBox || item.id == PrefabIds.CorpseStorageBox || item.id == PrefabIds.LargeCorpseStorageBox || item.id == PrefabIds.LargeStorageBox)
+                if (item.id == PrefabIds.StorageBox || item.id == PrefabIds.CorpseStorageBox || item.id == PrefabIds.LargeCorpseStorageBox || item.id == PrefabIds.LargeStorageBox || item.id == PrefabIds.ResourceCollectorBasic || item.id == PrefabIds.ResourceCollectorAdvanced)
                 {
                     int count = GameobjectHolder.Instance.storages.Count(s => s.prefabId == item.id);
 
