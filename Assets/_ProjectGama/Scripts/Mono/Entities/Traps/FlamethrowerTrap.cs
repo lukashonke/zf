@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using _ProjectGama.Scripts.Common;
+using _ProjectGama.Scripts.Mono.ContinuousDamageEffect;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
@@ -94,6 +95,8 @@ public class FlamethrowerTrap : ShootingTrap
 
     private void StartBurning(Character target)
     {
+        if(target.activeContinuousDamageEffectTypes.Contains(ContinuousDamageType.Burning)) return;
+        
         var go = Instantiate(burningEffectPrefab, target.GetPosition(), Quaternion.identity, target.gameObject.transform);
         var burning = go.GetComponent<Burning>();
         burning.character = target;
