@@ -33,6 +33,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                         new WoodenWallToPlatformUpgrade(),
                     };
                 }
+                case PrefabIds.StoneThinWall:
+                {
+                    return new List<Upgrade>()
+                    {
+                        new StoneWallToPlatformUpgrade(),
+                    };
+                }
             }
             return null;
         }

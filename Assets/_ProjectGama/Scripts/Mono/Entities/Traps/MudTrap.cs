@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Newtonsoft.Json;
 using Pathfinding;
@@ -10,7 +11,7 @@ using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 {
-    public class MudTrap : StationaryTrap
+    public class MudTrap : StationaryTrap, ITileNotified
     {
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("How much are entities slowed down when walking over this trap. 0.25 represents slow down by 25%.")]
         public float slowDownMul = 0.25f;
@@ -28,6 +29,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override string GetEntityUiTitle()
         {
             return $"Mud Trap";
+        }
+
+        public override string GetUiBriefDescription()
+        {
+            return "Slows down passing enemies.";
         }
 
         public override List<Entity> GetAffectedList()
@@ -108,32 +114,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             return false;
         }
-
-        public override void OnTriggerEnter2D(Collider2D collider)
+        
+        public void NotifyCharacterTileEnter(Character character)
         {
-            base.OnTriggerEnter2D(collider);
-
-            var collisionChar = collider.gameObject.GetCharacter();
-            if (collisionChar != null && collisionChar.isAlive)
+            if (character.isAlive)
             {
-                ApplyAffectedBonuses(collisionChar, true);
+                ApplyAffectedBonuses(character, true);
 
-                affectedList.Add(collisionChar);
+                affectedList.Add(character);
                 StartCheckAffectedValidityCoroutine();
             }
         }
 
-        public override void OnTriggerExit2D(Collider2D collision)
+        public void NotifyCharacterTileLeave(Character character)
         {
-            base.OnTriggerExit2D(collision);
+            ApplyAffectedBonuses(character, false);
 
-            var collisionChar = collision.gameObject.GetCharacter();
-            if (collisionChar != null && collisionChar.isAlive)
-            {
-                ApplyAffectedBonuses(collisionChar, false);
-
-                affectedList.Remove(collisionChar);
-            }
+            affectedList.Remove(character);
         }
 
         /*public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
@@ -163,6 +160,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override StructureMaterial GetMaterial()
         {
             return StructureMaterial.Mud;
+        }
+
+        public override void RegisterObject(GameObject prefab)
+        {
+            base.RegisterObject(prefab);
+
+            Gamesystem.Instance.TileNotifier.RegisterTileNotified(GetTilePosition(Gamesystem.Instance.StructuresTilemap), this);
+        }
+
+        public override void UnregisterObject()
+        {
+            base.UnregisterObject();
+            
+            Gamesystem.Instance.TileNotifier.UnregisterTileNotified(GetTilePosition(Gamesystem.Instance.StructuresTilemap), this);
         }
     }
 }

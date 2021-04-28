@@ -260,7 +260,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public override string GetUiBriefDescription()
         {
-            return "TODO.";
+            return "Pushes nearby monsters forcefully in one direction.";
         }
 
         public override string GetUiStatsDescription()

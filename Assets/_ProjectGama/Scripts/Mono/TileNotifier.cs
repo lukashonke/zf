@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
 using Assets._ProjectGama.Scripts.Util;
@@ -20,6 +21,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public Dictionary<Vector3Int, HashSet<Cctv>> cctvs = new Dictionary<Vector3Int, HashSet<Cctv>>();
 
         public Dictionary<Vector3Int, HashSet<Cctv>> buildableTiles = new Dictionary<Vector3Int, HashSet<Cctv>>();
+        
+        public Dictionary<Vector3Int, List<ITileNotified>> tileNotified = new Dictionary<Vector3Int, List<ITileNotified>>();
 
         public List<PlaceholderUpdater> placeholderIndicators = new List<PlaceholderUpdater>();
 
@@ -35,6 +38,30 @@ namespace Assets._ProjectGama.Scripts.Mono
                     {
                         cctv.NotifyZombieOnTile(zombie, tile);
                     }
+                }
+            }
+        }
+
+        public void NotifyCharacterTileChange(Vector3Int oldTile, Vector3Int newTile, Character character)
+        {
+            if (character is Zombie zombie)
+            {
+                NotifyZombieOnTile(newTile, zombie);
+            }
+
+            if (tileNotified.TryGetValue(newTile, out var tileEnterNotifieds))
+            {
+                foreach (ITileNotified notified in tileEnterNotifieds)
+                {
+                    notified.NotifyCharacterTileEnter(character);
+                }
+            }
+            
+            if (tileNotified.TryGetValue(oldTile, out var tileLeaveNotifieds))
+            {
+                foreach (ITileNotified notified in tileLeaveNotifieds)
+                { // na zacatku se odregistruje proc?
+                    notified.NotifyCharacterTileLeave(character);
                 }
             }
         }
@@ -239,6 +266,31 @@ namespace Assets._ProjectGama.Scripts.Mono
                 if (cctvs[tile].Count == 0)
                 {
                     cctvs.Remove(tile);
+                }
+            }
+        }
+        
+        public void RegisterTileNotified(Vector3Int tile, ITileNotified entity)
+        {
+            if (!tileNotified.ContainsKey(tile))
+            {
+                tileNotified.Add(tile, new List<ITileNotified>() { entity });
+            }
+            else
+            {
+                tileNotified[tile].Add(entity);
+            }
+        }
+
+        public void UnregisterTileNotified(Vector3Int tile, ITileNotified entity)
+        {
+            if (tileNotified.ContainsKey(tile))
+            {
+                tileNotified[tile].Remove(entity);
+
+                if (tileNotified[tile].Count == 0)
+                {
+                    tileNotified.Remove(tile);
                 }
             }
         }

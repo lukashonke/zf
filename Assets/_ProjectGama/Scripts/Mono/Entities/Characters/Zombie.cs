@@ -283,8 +283,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Ai.Modules.Add(new DestroyStructuresOnPath(1f));
             
             Ai.Modules.Add(new HealthRegenerationModule(regenerateHpIntervalSec));
-
-            Ai.Modules.Add(new NotifyTileModule(.1f));
         }
         
         private static readonly List<BaseAmmoEffect> lycanSpreaderAmmoEffect = new List<BaseAmmoEffect>()

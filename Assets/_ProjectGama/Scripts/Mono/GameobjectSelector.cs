@@ -568,7 +568,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             return true;
         }
 
-        private void OnSelectionChange(List<Entity> selected, bool openContextMenu=true)
+        private void OnSelectionChange(List<Entity> selected, bool openContextMenu=true, bool force=false)
         {
             if (GetSingleSelectedEntity() != null)
             {
@@ -579,7 +579,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 var selection = new List<Entity>() {singleSelectedEntityRepresentant};
 
-                if (DidSelectionChange(selection))
+                if (force || DidSelectionChange(selection))
                 {
                     if (openContextMenu)
                     {
@@ -592,7 +592,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
             else
             {
-                if (DidSelectionChange(selected))
+                if (force || DidSelectionChange(selected))
                 {
                     if (openContextMenu && selected.Count == 1)
                     {
@@ -639,11 +639,11 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        private void DrawAction(List<Entity> selected, PlayerOrder action, Type type)
+        private bool DrawAction(List<Entity> selected, PlayerOrder action, Type type)
         {
             if (!action.IsVisible(selected))
             {
-                return;
+                return false;
             }
             
             var selectedChar = selected.First(t => t.GetType() == type);
@@ -746,6 +746,12 @@ namespace Assets._ProjectGama.Scripts.Mono
             } );
             trigger.triggers.Add(entry);
 
+            return true;
+        }
+        
+        public void RedrawSelection()
+        {
+            OnSelectionChange(GetSelectedEntities(), false, true);
         }
 
         private void OnSelectionChangeCharacters(List<Entity> selected)
@@ -777,8 +783,14 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     foreach (PlayerOrder action in a.Value)
                     {
-                        DrawAction(selected, action, type.Key);
-                        actions.Add(action);
+                        if (DrawAction(selected, action, type.Key))
+                        {
+                            actions.Add(action);
+                        }
+                        else
+                        {
+                            action.Deactivate();
+                        }
                     }
                 }
             }

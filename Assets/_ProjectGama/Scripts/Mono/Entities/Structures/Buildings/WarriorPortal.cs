@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data.Upgrades.WarriorPortal;
 using Assets._ProjectGama.Scripts.Mono;
@@ -40,102 +41,20 @@ namespace _ProjectGama.Scripts.Mono.Entities.Structures.Buildings
             {
                 actions = new PlayerOrder[]
                 {
-                    new PlayerBuyOrder()
+                    OrderBuilder.CreateBuildOrder(0, "Spearman", PrefabIds.Spearman),
+                    OrderBuilder.CreateBuildOrder(1, "Bowman", PrefabIds.Bowman),
+                    OrderBuilder.CreateBuildOrder(2, "Knight", PrefabIds.Knight),
+                    OrderBuilder.CreateBuildOrder(3, "Blunderbussman", PrefabIds.Blunderbussman),
+                    OrderBuilder.CreateBuildOrder(4, "Machinegunman", PrefabIds.Machinegunman),
+                    OrderBuilder.CreateBuildOrder(5, "Scientist", PrefabIds.Scientist),
+                    
+                    OrderBuilder.CreateUnlockOrder(6, "Unlock Stone Wall", "Unlocks strong stone walls.", null, UpgradeIds.UnlockStoneWall, PrefabIds.StoneWall, 5f, null, null),
+                    OrderBuilder.CreateUnlockOrder(6, "Unlock Stone Door", "Unlocks strong stone door.", null, UpgradeIds.UnlockStoneDoor, PrefabIds.StoneDoor, 5f, null, new List<PrefabIds>()
                     {
-                        preferedSlotIndex = 0,
-                        defaultLabel = "Spearman",
-                        menuItem = Gamesystem.Instance.buildingSettings.ItemsLookup[PrefabIds.Spearman].First(),
-                        icon = Gamesystem.Instance.visualSettings.prefabIcons[PrefabIds.Spearman]
-                    },
-                    new PlayerBuyOrder()
-                    {
-                        preferedSlotIndex = 1,
-                        defaultLabel = "Bowman",
-                        menuItem = Gamesystem.Instance.buildingSettings.ItemsLookup[PrefabIds.Bowman].First(),
-                        icon = Gamesystem.Instance.visualSettings.prefabIcons[PrefabIds.Bowman]
-                    },
-                    new PlayerBuyOrder()
-                    {
-                        preferedSlotIndex = 2,
-                        defaultLabel = "Knight",
-                        menuItem = Gamesystem.Instance.buildingSettings.ItemsLookup[PrefabIds.Knight].First(),
-                        icon = Gamesystem.Instance.visualSettings.prefabIcons[PrefabIds.Knight]
-                    },
-                    new PlayerBuyOrder()
-                    {
-                        preferedSlotIndex = 3,
-                        defaultLabel = "Blunderbussman",
-                        menuItem = Gamesystem.Instance.buildingSettings.ItemsLookup[PrefabIds.Blunderbussman].First(),
-                        icon = Gamesystem.Instance.visualSettings.prefabIcons[PrefabIds.Blunderbussman]
-                    },
-                    new PlayerBuyOrder()
-                    {
-                        preferedSlotIndex = 4,
-                        defaultLabel = "Machinegunman",
-                        menuItem = Gamesystem.Instance.buildingSettings.ItemsLookup[PrefabIds.Machinegunman].First(),
-                        icon = Gamesystem.Instance.visualSettings.prefabIcons[PrefabIds.Machinegunman]
-                    },
-                    new PlayerBuyOrder()
-                    {
-                        preferedSlotIndex = 5,
-                        defaultLabel = "TEST Build Speed Upgrade",
-                        menuItem = new BuildMenuItem
-                        {
-                            label = "TEST Build Speed Upgrade",
-                            priceItems = new ItemCost[] { new ItemCost(GameResource.Wood, 5) },
-                            sellItems = new ItemCost[] { new ItemCost(GameResource.Wood, 5) },
-                            entity = new UpgradeBuildEntity()
-                            {
-                                upgrade = new WarriorPortalBuildUpgrade()
-                            },
-                            description = "Increase build speed +50%",
-                            additionalDescription = new List<string>() { "huhu", "haha" },
-                            buildDuration = 5f,
-                            icon = Gamesystem.Instance.visualSettings.prefabIcons[PrefabIds.WarriorPortal] 
-                        },
-                        icon = Gamesystem.Instance.visualSettings.prefabIcons[PrefabIds.WarriorPortal]
-                    },
-                    new PlayerBuyOrder()
-                    {
-                        preferedSlotIndex = 6,
-                        defaultLabel = "TEST Build Count +1",
-                        menuItem = new BuildMenuItem
-                        {
-                            label = "TEST Build Count +1",
-                            priceItems = new ItemCost[] { new ItemCost(GameResource.Wood, 5) },
-                            sellItems = new ItemCost[] { new ItemCost(GameResource.Wood, 5) },
-                            entity = new UpgradeBuildEntity()
-                            {
-                                upgrade = new WarriorPortalBuildCountUpgrade()
-                            },
-                            description = "Build Count +1",
-                            additionalDescription = new List<string>() { "huhu", "haha" },
-                            buildDuration = 5f,
-                            icon = Gamesystem.Instance.visualSettings.prefabIcons[PrefabIds.WarriorPortal] 
-                        },
-                        icon = Gamesystem.Instance.visualSettings.prefabIcons[PrefabIds.WarriorPortal]
-                    },
-                    new PlayerBuyOrder()
-                    {
-                        preferedSlotIndex = 7,
-                        defaultLabel = "TEST Global Speed Upgrade",
-                        menuItem = new BuildMenuItem
-                        {
-                            label = "TEST Global Speed Upgrade",
-                            priceItems = new ItemCost[] { new ItemCost(GameResource.Wood, 5) },
-                            sellItems = new ItemCost[] { new ItemCost(GameResource.Wood, 5) },
-                            entity = new UpgradeBuildEntity()
-                            {
-                                upgrade = new WarriorPortalSoldierSpeedUpgrade()
-                                //TODO add condition
-                            },
-                            description = "Increase soldier speed +10%",
-                            additionalDescription = new List<string>() { "huhu", "haha" },
-                            buildDuration = 5f,
-                            icon = Gamesystem.Instance.visualSettings.prefabIcons[PrefabIds.WarriorPortal] 
-                        },
-                        icon = Gamesystem.Instance.visualSettings.prefabIcons[PrefabIds.WarriorPortal]
-                    },
+                            PrefabIds.StoneWall
+                    }),
+                    
+                    OrderBuilder.CreateBuyUpgradeOrder(7, "Test upgrade", null, Gamesystem.Instance.references.genericIcon, null, UpgradeIds.TestUpgrade, 5f, new WarriorPortalBuildCountUpgrade(), null, null),
                 };
             }
 

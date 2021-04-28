@@ -276,7 +276,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public override string GetUiBriefDescription()
         {
-            return "TODO.";
+            return "Burns corpses and deals burning damage to monsters.";
         }
         
         public override string GetContextMenuDropdownLabel(int dropdownIndex)

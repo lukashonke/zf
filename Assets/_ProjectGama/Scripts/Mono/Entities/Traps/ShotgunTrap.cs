@@ -87,7 +87,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public override string GetUiBriefDescription()
         {
-            return "TODO.";
+            return $"Has magazine for two strong bullets with low range.";
         }
 
         public override string GetUiStatsDescription()

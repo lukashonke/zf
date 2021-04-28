@@ -61,7 +61,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public override string GetUiBriefDescription()
         {
-            return "Shoots arrows in one direction.";
+            return "Single arrow shooting trap which can rotate towards enemies.";
         }
 
         public override string GetUiStatsDescription()

@@ -74,6 +74,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public GameObject damageView;
 
+        public Dropdown gameActionsDropdown;
+
         public BuildMenuCategory[] buildMenus;
 
         public float buildNoZombiesAreaRadius = 5f;
@@ -148,6 +150,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 dropdownLabel1 = this.entityClickInfo.GetChildByNameRecursively("ItemDropdown1Label"),
                 dropdownLabel2 = this.entityClickInfo.GetChildByNameRecursively("ItemDropdown2Label"),
             };
+            
+            gameActionsDropdown.onValueChanged.AddListener((i) => Gamesystem.Instance.GameAction(i));
         }
 
         private void Start()
@@ -1623,7 +1627,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                     else
                     {
-                        Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enough recruitment capacity", false);
+                        Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enough build capacity", false);
 
                         MasterAudio.PlaySoundAndForget(Gamesystem.References.cannotBuildHereSoundEffect);
                     }
@@ -1674,7 +1678,25 @@ namespace Assets._ProjectGama.Scripts.Mono
                     
                     Gamestatus.Instance.AddGlobalUpgrade(upgradeEntity.upgrade);
                     
+                    Gamestatus.Instance.ApplyUpgradeId(menuItem.upgradeId);
+                    
                     upgradeEntity.upgrade.Apply(null);
+                    Gamesystem.Instance.GameobjectSelector.RedrawSelection();
+                    return true;
+                }
+                
+                Gamesystem.Instance.GameobjectSelector.RedrawSelection();
+                return false;
+            }
+            else if (buildType == ScheduledBuildType.Unlock)
+            {
+                var upgradeEntity = menuItem.entity as UnlockBuildEntity;
+
+                if (Gamestatus.Instance.IsLocked(upgradeEntity.unlocked))
+                {
+                    Gamestatus.Instance.Unlock(upgradeEntity.unlocked);
+                    Gamesystem.Instance.GameobjectSelector.RedrawSelection();
+                    Gamestatus.Instance.ApplyUpgradeId(menuItem.upgradeId);
                     return true;
                 }
 
@@ -1806,6 +1828,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         public void CheckCanBuy(BuildMenuItem menuItem)
         {
             bool disableBuild = false;
+            bool buildLocked = false;
             var roomReq = menuItem.requiredRooms?.Any() ?? false;
             if (roomReq)
             {
@@ -1829,6 +1852,12 @@ namespace Assets._ProjectGama.Scripts.Mono
             if (!CanBuy(menuItem) && !noCostMode)
             {
                 disableBuild = true;
+            }
+
+            if (Gamestatus.Instance.IsLocked(menuItem.id))
+            {
+                disableBuild = true;
+                buildLocked = true;
             }
 
             if (menuItem.entity != null && menuItem.entity.canBuildFunc != null && !menuItem.entity.canBuildFunc(null))
@@ -1884,6 +1913,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
 
             menuItem.SetBuildDisabled(disableBuild);
+            
+            menuItem.SetBuildLocked(buildLocked);    
         }
 
         private bool CheckIsBuildableArea(Vector3 pos)
@@ -2283,7 +2314,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             if (additionalDescription != null)
             {
                 buildTooltip.GetChildByNameRecursively("ItemAdditionalDescription").SetActive(true);
-                buildTooltip.GetChildByNameRecursively("ItemAdditionalDescription").GetComponent<TextMeshProUGUI>().text = string.Join($"\\n", additionalDescription);
+                buildTooltip.GetChildByNameRecursively("ItemAdditionalDescription").GetComponent<TextMeshProUGUI>().text = string.Join($"\n", additionalDescription);
             }
             else
             {

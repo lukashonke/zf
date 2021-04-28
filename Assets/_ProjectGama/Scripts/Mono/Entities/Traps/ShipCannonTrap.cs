@@ -96,12 +96,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public override string GetEntityUiTitle()
         {
-            return $"Ship cannon Trap";
+            return $"Cannon Trap";
         }
 
         public override string GetUiBriefDescription()
         {
-            return "TODO.";
+            return "Shoots huge ball which wrecks crowds of monsters.";
         }
 
         public override string GetUiStatsDescription()

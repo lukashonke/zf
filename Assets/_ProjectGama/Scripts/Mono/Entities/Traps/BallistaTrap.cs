@@ -78,7 +78,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public override string GetUiBriefDescription()
         {
-            return "Shoots huge arrow in one direction.";
+            return "Shoots single huge arrow.";
         }
 
         public override string GetUiStatsDescription()

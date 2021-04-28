@@ -27,6 +27,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
                 {
                     MapEditorUpgradeBuild.Handle(menuItem, entityUpgrade, source.GetPosition(), structure, true);
                 }
+                else if (menuItem.entity is UnlockBuildEntity entityUnlock)
+                {
+                    MapEditorUnlockBuild.Handle(menuItem, entityUnlock, source.GetPosition(), structure, true);
+                }
             }
         }
 
@@ -63,6 +67,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
                 else if (menuItem.entity is UpgradeBuildEntity entityUpgrade)
                 {
                     return MapEditorUpgradeBuild.CanUse(menuItem, entityUpgrade, structure);
+                }
+                else if (menuItem.entity is UnlockBuildEntity entityUnlock)
+                {
+                    return MapEditorUnlockBuild.CanUse(menuItem, entityUnlock, structure);
                 }
             }
 

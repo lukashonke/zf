@@ -547,7 +547,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     ToggleColliderWithWalls(true);
                 }
             }
+            
+            Gamesystem.Instance.TileNotifier.NotifyCharacterTileChange(oldTile, newTile, this);
         }
+
+        private bool firstTilePositionSet = false;
 
         public override void Update()
         {
@@ -563,23 +567,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 return;
             }
 
-            /*if (forceWalkToTarget != null) {// TODO REMOVE!!! only for debug 
-                SetMoveTarget(() => forceWalkToTarget.transform.position);
-            }*/
-
             base.Update();
 
             if (Ai != null)
             {
                 Ai.OnUpdate();
             }
-            
-            var currentPositionInt = Gamesystem.Instance.StructuresTilemap.WorldToCell(GetPosition());
 
-            if (positionInt != currentPositionInt)
+            if (!(this is Trap))
             {
-                OnTileChanged(currentPositionInt, positionInt);            
-                positionInt = currentPositionInt;
+                var currentPositionInt = Gamesystem.Instance.StructuresTilemap.WorldToCell(GetPosition());
+
+                if (positionInt != currentPositionInt)
+                {
+                    if (firstTilePositionSet)
+                    {
+                        OnTileChanged(currentPositionInt, positionInt);            
+                    }
+                    
+                    positionInt = currentPositionInt;
+                    firstTilePositionSet = true;
+                }
             }
 
             combat.Update();

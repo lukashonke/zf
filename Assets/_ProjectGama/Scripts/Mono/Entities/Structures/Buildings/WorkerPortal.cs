@@ -38,13 +38,7 @@ namespace _ProjectGama.Scripts.Mono.Entities.Structures.Buildings
             {
                 actions = new PlayerOrder[]
                 {
-                    new PlayerBuyOrder()
-                    {
-                        preferedSlotIndex = 0,
-                        defaultLabel = "Worker",
-                        menuItem = Gamesystem.Instance.buildingSettings.ItemsLookup[PrefabIds.Worker].First(),
-                        icon = Gamesystem.Instance.visualSettings.prefabIcons[PrefabIds.Worker]
-                    },
+                    OrderBuilder.CreateBuildOrder(0, "Worker", PrefabIds.Worker),
                 };
             }
 

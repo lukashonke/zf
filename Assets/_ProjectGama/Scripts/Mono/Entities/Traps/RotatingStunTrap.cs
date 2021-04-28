@@ -60,12 +60,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public override string GetEntityUiTitle()
         {
-            return $"Stun Trap";
+            return $"Rotating Stun Trap";
         }
 
         public override string GetUiBriefDescription()
         {
-            return "TODO.";
+            return "Shoots stunning projectiles to slow down enemies, rotates towards enemies.";
         }
 
         public override string GetUiStatsDescription()

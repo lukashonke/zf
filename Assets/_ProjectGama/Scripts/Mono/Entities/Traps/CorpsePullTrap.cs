@@ -407,7 +407,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public override string GetUiBriefDescription()
         {
-            return "TODO.";
+            return "Extracts souls from dead monsters which can later be turned to Monster Essence.";
         }
     }
 }
