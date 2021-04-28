@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
 using _ProjectGama.Scripts.Common;
+using _ProjectGama.Scripts.Mono.ContinuousDamageEffect;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Common.DamageModifiers;
@@ -296,6 +297,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [HideInInspector]
         public bool transformationCoroutineRunning = false;
+
+        public List<ContinuousDamageType> activeContinuousDamageEffectTypes;
 
         #region privates
 

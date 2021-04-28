@@ -1,8 +1,7 @@
 ﻿using System.Collections;
-using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using UnityEngine;
 
-namespace Assets._ProjectGama.Scripts.Mono.DamageCustomEffects
+namespace _ProjectGama.Scripts.Mono.ContinuousDamageEffect
 {
     public abstract class ContinuousDamageEffect : MonoBehaviour
     {
