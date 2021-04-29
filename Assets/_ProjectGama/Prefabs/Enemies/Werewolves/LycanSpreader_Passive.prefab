@@ -597,10 +597,10 @@ MonoBehaviour:
   criticalHitChance: 0
   criticalDamageMultiplier: 5
   isInZombieStorage: 0
-  goldAwarded: 1
-  essenceAwarded: 1
-  extractEssenceDuration: 2
-  burnDuration: 1
+  goldAwarded: 120
+  essenceAwarded: 25
+  extractEssenceDuration: 5
+  burnDuration: 6
   predictTargetMovement: 1
   isZombieLeader: 0
   zombieLeadRange: 5

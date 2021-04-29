@@ -33,7 +33,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public GameObject laserEffect;
         
         [FoldoutGroup("BALANCE")]
-        public float burnSpeed = 4f;
+        public float burnSpeed = 1f;
         
         [FoldoutGroup("BALANCE")]
         public float damageInterval = 0.5f;
