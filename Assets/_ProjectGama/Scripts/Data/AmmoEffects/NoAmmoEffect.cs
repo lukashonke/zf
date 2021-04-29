@@ -9,6 +9,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 
 namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
 {
+    [Serializable]
     public class NoAmmoEffect : BaseAmmoEffect
     {
         public NoAmmoEffect(string uiAmmoTypeTitle, GameResource requiredResource, int requiredResourceAmount, BaseAmmoEffectClass effectClass) : base(uiAmmoTypeTitle, requiredResource, requiredResourceAmount, effectClass)

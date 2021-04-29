@@ -40,12 +40,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public int currentDeadBodies = 0;
 
-        public int deadBodiesCapacity = 20;
+        [FoldoutGroup("BALANCE")]
+        public int deadBodiesCapacity = 50;
 
+        [FoldoutGroup("BALANCE")]
         public bool teleportCorpsesToMainStorage = false;
 
         public long? markedToBeEmptiedBy = null;
         
+        [FoldoutGroup("BALANCE")]
         public float drainSpeed = 1f;
 
         public CorpsePullTrap()

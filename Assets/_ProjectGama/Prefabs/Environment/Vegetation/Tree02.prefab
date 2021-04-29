@@ -272,11 +272,15 @@ MonoBehaviour:
   team: 0
   activityPoints: 0
   physicalSize: 1
+  physicalWeight: 1
   hp: 6000
-  maxHp: 6000
   armor: 0
+  maxHp: 6000
   maxArmor: 0
   isAlive: 0
+  armorStrength: 0
+  armorType: 0
+  attackType: 0
   attackers: []
   attackersCount: 0
   carriedBy: {fileID: 0}
@@ -286,6 +290,15 @@ MonoBehaviour:
   buildDuration: 4
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
+  accessPoints:
+  - {x: 0, y: 0.6, z: 0}
+  - {x: 0, y: -0.6, z: 0}
+  - {x: 0.6, y: 0, z: 0}
+  - {x: -0.6, y: 0, z: 0}
+  - {x: 0.5, y: 0.5, z: 0}
+  - {x: -0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: -0.5, z: 0}
+  - {x: -0.5, y: 0.5, z: 0}
   renderer: {fileID: 0}
   droppedWhenKilled: 1
   droppedPerHit: 1

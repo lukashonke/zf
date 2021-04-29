@@ -15,7 +15,7 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
 
         public static bool CanUse(BuildMenuItem activeBuildingItem, UnlockBuildEntity upgrade, ICanQueueBuild buildQueue)
         {
-            if (!Gamestatus.Instance.IsLocked(upgrade.unlocked))
+            if (upgrade.unlocked.All(u => !Gamestatus.Instance.IsLocked(u)))
             {
                 return false;
             }

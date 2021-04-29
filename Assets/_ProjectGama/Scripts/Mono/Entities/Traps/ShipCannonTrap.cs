@@ -62,17 +62,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        private static readonly List<BaseAmmoEffect> availableAmmoEffects = new List<BaseAmmoEffect>()
-        {
-            new NoAmmoEffect("Hit Effect", GameResource.PiercingStoneBullet, 10, BaseAmmoEffectClass.Strong).SetCustomName("Increased Damage").SetCustomDescription("Deals more damage"),
-            new NoAmmoEffect("Hit Effect", GameResource.DefaultStoneBullet, 0, BaseAmmoEffectClass.Default),
-        };
-
-        public override List<BaseAmmoEffect> GetAvailableAmmoEffects()
-        {
-            return availableAmmoEffects;
-        }
-
         public override void Fire(Vector3 target)
         {
             base.Fire(target);

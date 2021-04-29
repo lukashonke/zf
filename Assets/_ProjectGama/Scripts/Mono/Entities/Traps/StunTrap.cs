@@ -39,27 +39,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             base.Update();
         }
 
-        private static BaseAmmoEffect defaultStunEffect = new StunAmmoEffect("Bullet Effect", GameResource.DefaultStoneBullet, 0, BaseAmmoEffectClass.Default, 90, 4);
-        private static BaseAmmoEffect weakenEffect = new WeakenAmmoEffect("Bullet Effect", GameResource.PiercingStoneBullet, 1, BaseAmmoEffectClass.Strong, 100, 60f, 0.25f);
-
-        private static readonly List<BaseAmmoEffect> availableAmmoEffects = new List<BaseAmmoEffect>()
-        {
-            new CombinedAmmoEffect("Bullet Effect", GameResource.PiercingStoneBullet, 1, BaseAmmoEffectClass.Strong, new List<BaseAmmoEffect>() { defaultStunEffect, weakenEffect })
-                .SetCustomName("Stun + Weaken")
-                .SetCustomDescription("Stunned enemies deal less damage"),
-            defaultStunEffect,
-        };
-
-        public override List<BaseAmmoEffect> GetAvailableAmmoEffects()
-        {
-            return availableAmmoEffects;
-        }
-
-        public override BaseAmmoEffect GetDefaultAmmoEffect()
-        {
-            return availableAmmoEffects[0];
-        }
-
         protected override bool CanAutoAttack(Entity target)
         {
             return target is Character character && !character.isStunned;

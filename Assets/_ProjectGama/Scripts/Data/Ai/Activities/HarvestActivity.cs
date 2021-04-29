@@ -18,6 +18,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
     public class HarvestActivity : Activity
     {
         private Entity target;
+        
+        private Vector3? targetAccessPoint;
 
         private float nextHarvestAttack = 0f;
 
@@ -51,6 +53,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                     if (target is Tree tree)
                     {
                         tree.assignedWorkerId = character.GetEntityId();
+                    }
+
+                    if (target is NaturalObject obj)
+                    {
+                        targetAccessPoint = obj.GetAccessPoint(worker.GetPosition(), worker);
                     }
                 }
 
@@ -86,6 +93,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 {
                     tree.assignedWorkerId = null;
                 }
+            }
+
+            if (target is NaturalObject obj)
+            {
+                obj.FreeAccessPoint(character);
             }
 
             target = null;
@@ -131,7 +143,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             }
             else
             {
-                if (Utils.Dist2(workerPosition, target.GetBoundsPosition(workerPosition)) > worker.harvestDistance * worker.harvestDistance)
+                var targetPosition = targetAccessPoint ?? target.GetBoundsPosition(workerPosition); 
+                
+                if (Utils.Dist2(workerPosition, targetPosition) > worker.harvestDistance * worker.harvestDistance)
                 {
                     worker.workBar.show = false;
                     worker.workBar.value = 0;
@@ -139,7 +153,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                     worker.statusbar.Recalculate(worker.workBar);
 
                     harvestProgress = 0;
-                    character.SetMoveTarget(() => target != null ? target.GetBoundsPosition(worker.GetPosition()) : worker.GetPosition(), false, 1f);
+                    character.SetMoveTarget(() => target != null ? targetPosition : worker.GetPosition(), false, 1f);
                 }
                 else
                 {

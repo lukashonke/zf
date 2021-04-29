@@ -277,7 +277,7 @@ MonoBehaviour:
   carriedById: 0
   currentlyVisibleDueToFow: 0
   builtByWorker: 1
-  buildDuration: 4
+  buildDuration: 30
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
   spawnUnitPosition: {fileID: 5535067514957306231}

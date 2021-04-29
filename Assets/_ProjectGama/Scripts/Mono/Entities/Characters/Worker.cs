@@ -153,8 +153,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("AI")][Tooltip("How often are AI modules updated. Lower value means more responsive AI.")]
         public float aiUpdateInterval = 0.5f;
 
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("Max distance in which other entities can be seen.")]
-        public float visibilityRange = 15f;
+        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("Max distance in which other entities can be seen.")]
+        public float visibilityRange = 7f;
         [JsonProperty][FoldoutGroup("AI")][Tooltip("All historically hated entities are continously 'forgotten' by decreasing their hatred value. This interval specifies how often is hatred reduced. Lower value means if forgets hated objects more quickly.")]
         public float aggressionReduceInterval = 2f;
 
@@ -170,9 +170,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public int avoidDangerousAreasLookAhead = 4;
 
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("Critical hit chance when attacking. Max is 1000.")]
-        public int criticalHitChance = 500;
+        public int criticalHitChance = 200;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("If critical hit, damage is multiplied by this value.")]
-        public float criticalDamageMultiplier = 10;
+        public float criticalDamageMultiplier = 5;
 
         [JsonProperty][FoldoutGroup("Worker")][Tooltip("Max distance in which this worker can still closely work. Eg. reload a trap.")] 
         public float workDistance = 0.75f;
@@ -181,13 +181,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [JsonProperty][FoldoutGroup("Worker")][Tooltip("Current focus (role) of the worker. Defines what kind of automatic work this worker is doing. Eg. woodcutting, transporting resources, reloading traps, etc.")]
         public WorkerFocus focus = WorkerFocus.None;
-        [JsonProperty][FoldoutGroup("Worker")][Tooltip("Max number of items that can be carried by this worker.")]
-        public int maximumCarry = 3;
+        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("Max number of items that can be carried by this worker.")]
+        public int maximumCarry = 50;
 
         [JsonProperty][FoldoutGroup("Worker")][Tooltip("How much is worker slowed down if it carries anything. 1 = by 0%, 0.3 = by 70%")]
         public float carrySlowDown = 1f;
 
-        [JsonProperty][FoldoutGroup("Worker")][Tooltip("How often is it hitting harvested resource (eg. hitting tree with axe).")]
+        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("How often is it hitting harvested resource (eg. hitting tree with axe).")]
         public float harvestHitInterval = 1f;
 
         [JsonProperty] [FoldoutGroup("Worker")] [Tooltip("How far can be to harvest resource.")]
@@ -1367,7 +1367,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (!Gamestatus.Instance.CanMine(GameResource.Wood))
             {
                 Message($"We have no {GameResource.Wood} resource collector!");
-                return false;
+                return true;
             }
             
             Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
@@ -1395,7 +1395,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (!Gamestatus.Instance.CanMine(rock.resource))
             {
                 Message($"We have no {rock.resource} resource collector!");
-                return false;
+                return true;
             }
             
             Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
@@ -1755,7 +1755,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     if (ForceChopDownTree(tree))
                     {
-                        Message("I'll chop it down.");
+                        //Message("I'll chop it down.");
                         return true;
                     }
                 }
@@ -1763,7 +1763,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     if (ForceMineRock(rock))
                     {
-                        Message("I'll mine it.");
+                        //Message("I'll mine it.");
                         return true;
                     }
                 }

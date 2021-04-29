@@ -14,16 +14,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
     {
         public static PlayerBuyOrder CreateBuildOrder(int slot, string label, PrefabIds id)
         {
+            var buildItem = Gamesystem.Instance.buildingSettings.ItemsLookup[id].First();
+
+            buildItem.buildDuration = Gamestatus.Instance.GetItemBuildDuration(id);
+            
             return new PlayerBuyOrder()
             {
                 preferedSlotIndex = slot,
                 defaultLabel = label,
-                menuItem = Gamesystem.Instance.buildingSettings.ItemsLookup[id].First(),
+                menuItem = buildItem,
                 icon = Gamesystem.Instance.visualSettings.prefabIcons[id]
             };
         }
 
-        public static PlayerBuyOrder CreateUnlockOrder(int slot, string label, string description, List<string> additionalDescription, UpgradeIds id, PrefabIds unlock, float buildDuration, List<UpgradeIds> requiredUpgrades=null, List<PrefabIds> requiredUnlocks=null)
+        public static PlayerBuyOrder CreateUnlockOrder(int slot, string label, string description, List<string> additionalDescription, UpgradeIds id, List<PrefabIds> unlock, List<UpgradeIds> requiredUpgrades=null, List<PrefabIds> requiredUnlocks=null, Sprite sprite=null)
         {
             return new PlayerBuyOrder()
             {
@@ -60,14 +64,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
                     },
                     description = description,
                     additionalDescription = additionalDescription,
-                    buildDuration = buildDuration,
-                    icon = Gamesystem.Instance.visualSettings.prefabIcons[unlock]
+                    buildDuration = Gamestatus.Instance.GetUpgradeBuildDuration(id),
+                    icon = sprite != null ? sprite : Gamesystem.Instance.visualSettings.prefabIcons[unlock.First()]
                 },
-                icon = Gamesystem.Instance.visualSettings.prefabIcons[unlock]
+                icon = sprite != null ? sprite : Gamesystem.Instance.visualSettings.prefabIcons[unlock.First()]
             };
         }
 
-        public static PlayerBuyOrder CreateBuyUpgradeOrder(int slot, string label, string description, Sprite icon, List<string> additionalDescription, UpgradeIds id, float buildDuration, Upgrade upgrade, List<UpgradeIds> requiredUpgrades=null, List<PrefabIds> requiredUnlocks=null)
+        public static PlayerBuyOrder CreateBuyUpgradeOrder(int slot, string label, string description, Sprite icon, List<string> additionalDescription, UpgradeIds id, Upgrade upgrade, List<UpgradeIds> requiredUpgrades=null, List<PrefabIds> requiredUnlocks=null)
         {
             return new PlayerBuyOrder()
             {
@@ -103,7 +107,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
                     },
                     description = description,
                     additionalDescription = additionalDescription,
-                    buildDuration = buildDuration,
+                    buildDuration = Gamestatus.Instance.GetUpgradeBuildDuration(id),
                     icon = icon
                 },
                 icon = icon

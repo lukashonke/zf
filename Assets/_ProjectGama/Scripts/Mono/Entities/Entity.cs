@@ -42,6 +42,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Entity : SerializedMonoBehaviour
     {
+        [DesignVariable][JsonProperty][FoldoutGroup("BALANCE")][HorizontalGroup("BALANCE/CurrentHp")][Tooltip("How much health points does the entity currently have")][ProgressBar(0, "maxHp", 1, 0, 0, Height = 20)]
+        public int hp;
+        [JsonProperty] [FoldoutGroup("BALANCE")] [HorizontalGroup("BALANCE/CurrentArmor")] [ProgressBar(0, "maxArmor", 1, 1, 0)][Tooltip("How much armor points does the entity currently have")]
+        public int armor;
+
+        [JsonProperty][FoldoutGroup("BALANCE")][HorizontalGroup("BALANCE/MaxHp")][MinValue(0)][MaxValue(1000000)][Tooltip("Max number of health points")]
+        public int maxHp;
+        [JsonProperty] [FoldoutGroup("BALANCE")] [HorizontalGroup("BALANCE/MaxHp")] [Tooltip("How much armor points does the entity currently have")]
+        public int maxArmor;
+        
+        
         [FoldoutGroup("References")][ReadOnly] public GameObject parentEntity;
         [HideInInspector][FoldoutGroup("References")] public Rigidbody2D rb;
         [HideInInspector][FoldoutGroup("References")] public Collider2D triggerCollider; // if entity has a trigger collider, its here. Otherwise any other collider is here
@@ -88,29 +99,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [JsonProperty][FoldoutGroup("Main")][Tooltip("Default 1. Affects accuracy of projectiles, etc. Bigger entities are easier to hit. Smaller are more difficult to hit.")]
         public float physicalSize = 1;
 
-        [JsonProperty][FoldoutGroup("Main")][Tooltip("Default 1. Affects physical pushing of this entity. This value affects RigidBody2D mass making this object physically heavier.")]
+        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("Default 1. Affects physical pushing of this entity. This value affects RigidBody2D mass making this object physically heavier.")]
         public float physicalWeight = 1;
-
-        [DesignVariable][JsonProperty][FoldoutGroup("Health")][HorizontalGroup("Health/CurrentHp")][Tooltip("How much health points does the entity currently have")][ProgressBar(0, "maxHp", 1, 0, 0, Height = 20)]
-        public int hp;
-        [JsonProperty] [FoldoutGroup("Health")] [HorizontalGroup("Health/CurrentArmor")] [ProgressBar(0, "maxArmor", 1, 1, 0)][Tooltip("How much armor points does the entity currently have")]
-        public int armor;
-
-        [JsonProperty][FoldoutGroup("Health")][HorizontalGroup("Health/MaxHp")][MinValue(0)][MaxValue(1000000)][Tooltip("Max number of health points")]
-        public int maxHp;
-        [JsonProperty] [FoldoutGroup("Health")] [HorizontalGroup("Health/MaxHp")] [Tooltip("How much armor points does the entity currently have")]
-        public int maxArmor;
-
 
         [JsonProperty] [FoldoutGroup("Health")] [ReadOnly] [Tooltip("Specifies if entity is alive or dead.")]
         public bool isAlive;
 
-        [FoldoutGroup("Combat")] public int armorStrength = 0;
+        [FoldoutGroup("BALANCE")] public int armorStrength = 0;
         
-        [FoldoutGroup("Combat")][Tooltip("TODO")]
+        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
         public ArmorType armorType;
         
-        [FoldoutGroup("Combat")][Tooltip("TODO")]
+        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
         public AttackType attackType;
 
         #if UNITY_EDITOR
@@ -143,10 +143,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [FoldoutGroup("Main")][Tooltip("Points towards which this entity is rotated ONLY if it has nothing to do.")][ReadOnly]
         public IdleRotationTarget? idleRotationTarget;
 
-        [FoldoutGroup("Main")][Tooltip("If true, this entity is not built instantly.")]
+        [FoldoutGroup("BALANCE")][Tooltip("If true, this entity is not built instantly.")]
         public bool builtByWorker;
 
-        [FoldoutGroup("Main")][Tooltip("How long does it take to build this entity by a worker (or automatically).")]
+        [FoldoutGroup("BALANCE")][ShowIf("builtByWorker")][Tooltip("How long does it take to build this entity by a worker (or automatically).")]
         public float buildDuration = 4f;
 
         /// <summary>
@@ -1067,7 +1067,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             {
                 var visible = new List<GameObject>();
 
-                if (!Constants.disableAmmoEffects)
+                /*if (!Constants.disableAmmoEffects)
                 {
                     var ammoEffectGo = panelGo.gameObject.transform.Find("EntityAmmo")?.gameObject;
                     var ammoTypes = GetAvailableAmmoEffects();
@@ -1129,7 +1129,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                             }
                         }
                     }
-                }
+                }*/
                 
                 var allUpgrades = GetAvailableUpgrades();
 
@@ -1564,15 +1564,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             return null;
         }
         
-        /// <summary>
-        /// First item in the list is preselected for every new entity
-        /// </summary>
-        /// <returns></returns>
-        public virtual List<BaseAmmoEffect> GetAvailableAmmoEffects()
-        {
-            return null;
-        }
-
         /// <summary>
         /// displays message above this entity as if the entity was saying it
         /// </summary>

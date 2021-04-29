@@ -345,6 +345,10 @@ MonoBehaviour:
     - Name: wasAttackedBy
       Entry: 6
       Data: 
+  hp: 101000
+  armor: 0
+  maxHp: 101000
+  maxArmor: 0
   parentEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
@@ -369,10 +373,6 @@ MonoBehaviour:
   activityPoints: 0
   physicalSize: 1
   physicalWeight: 1
-  hp: 101000
-  armor: 0
-  maxHp: 101000
-  maxArmor: 0
   isAlive: 0
   armorStrength: 0
   armorType: 0
@@ -469,8 +469,8 @@ MonoBehaviour:
   meleeAttackSchedulesEnd: 0
   structureStandingOn: {fileID: 0}
   transformationCoroutineRunning: 0
+  activeContinuousDamageEffectTypes: 
   onZombieRandomSound: '[None]'
-  meleeAttackInterval: 1
   aiUpdateInterval: 0.5
   visibilityRange: 5
   aggressionReduceInterval: 3
@@ -496,8 +496,8 @@ MonoBehaviour:
   isInZombieStorage: 0
   goldAwarded: 1
   essenceAwarded: 1
-  extractEssenceDuration: 2
-  burnDuration: 1
+  extractEssenceDuration: 3
+  burnDuration: 4
   predictTargetMovement: 0
   isZombieLeader: 0
   zombieLeadRange: 5

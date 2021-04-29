@@ -116,7 +116,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty] [FoldoutGroup("Main")][ReadOnly]
         public Vector3Int positionInt;
 
-        [JsonProperty] [FoldoutGroup("Health")] [Tooltip("If this character dies, how long until it disappears.")]
+        [JsonProperty] [FoldoutGroup("BALANCE")] [Tooltip("If this character dies, how long until it disappears.")]
         public float onDieIntervalTillDisappears = 60f;
 
         [FoldoutGroup("AI")][Tooltip("How much are other entities hated by this entity (measured in number of hate)")] 
@@ -176,23 +176,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("AI")][Tooltip("TODO")][ReadOnly]
         public float sedatedUntil = 0;
         
-        [FoldoutGroup("Health")][Tooltip("TODO")]
+        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
         public int regenerateHpAmount = 1;
         
-        [FoldoutGroup("Health")][Tooltip("In seconds.")]
+        [FoldoutGroup("BALANCE")][Tooltip("In seconds.")]
         public float regenerateHpIntervalSec = 1f;
         
-        [FoldoutGroup("Health")][Tooltip("How long (in seconds) since receiving damage until HP regen starts.")]
+        [FoldoutGroup("BALANCE")][Tooltip("How long (in seconds) since receiving damage until HP regen starts.")]
         public float regenerateHpDelaySinceReceivingDamage = 10f;
 
-        [JsonProperty][FoldoutGroup("Movement")][HorizontalGroup("Movement/Speeds")][Tooltip("How fast is entity moving. Default val is 1.")] 
+        [JsonProperty][FoldoutGroup("BALANCE")][HorizontalGroup("BALANCE/Speeds")][Tooltip("How fast is entity moving. Default val is 1.")] 
         public float moveSpeed;
         [JsonProperty][FoldoutGroup("Movement")][HorizontalGroup("Movement/Reseek")][Tooltip("How often to reseek a new path to the desired location. (min value)")] 
         public float minSeekPathPeriod = 0.3f;
         [JsonProperty][FoldoutGroup("Movement")][HorizontalGroup("Movement/Reseek")][Tooltip("How often to reseek a new path to the desired location. (max value)")]
         public float maxSeekPathPeriod = 1.5f;
-        [JsonProperty][FoldoutGroup("Movement")][HorizontalGroup("Movement/Speeds")][Tooltip("How fast is entity rotating")] 
-        public int rotationSpeed = 10;
+        [JsonProperty][FoldoutGroup("BALANCE")][HorizontalGroup("BALANCE/Speeds")][Tooltip("How fast is entity rotating")] 
+        public int rotationSpeed = 500;
         [JsonProperty][FoldoutGroup("Movement")][Tooltip("Movement speed is multiplied by this value. 1 means movement speed is not affected.")]
         public float currentMovementSpeedMultiplier = 1f;
         [JsonProperty][FoldoutGroup("Movement")][Tooltip("This value (positive or negative) is added to the movement speed. 0 means movement is not affected.")] 
@@ -207,7 +207,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("Contains logic of special combat behaviour specific to this character. Can be null.")][ReadOnly]
         public CharacterCombat combat;
         
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("How often can melee attack.")] 
+        [JsonProperty][FoldoutGroup("BALANCE")][BoxGroup("BALANCE/Melee")][Tooltip("How long he needs to wait after melee attack before attacking again.")] 
         public float meleeAttackReuse = 1f;
         
         [HideInInspector][Tooltip("Time when next melee attack will be possible.")] 
@@ -219,11 +219,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public float meleeDistance = 0.5f;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][ReadOnly][Tooltip("If true, entity is currently melee attacking (and thus cannot move, etc.)")] 
         public bool isCurrentlyMeleeAttacking = false;
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][HorizontalGroup("Combat/Melee/MeleeDamage")][Tooltip("Damage dealt to target in successful melee attack.")] 
+        [JsonProperty][FoldoutGroup("BALANCE")][BoxGroup("BALANCE/Melee")][HorizontalGroup("Combat/Melee/MeleeDamage")][Tooltip("Damage dealt to target in successful melee attack.")] 
         public int meleeDamage = 10;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][HorizontalGroup("Combat/Melee/MeleeDamage")][Tooltip("Random value added to the melee damage. Computed as random of interval <-value, +value>.")] 
         public int meleeDamageRandomAdd = 0;
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("How long does a melee attack take.")] 
+        [JsonProperty][FoldoutGroup("BALANCE")][BoxGroup("BALANCE/Melee")][Tooltip("How long does a melee attack take.")] 
         public float meleeAttackDuration = .5f;
         [JsonProperty] [FoldoutGroup("Combat")] [BoxGroup("Combat/Melee Advanced Settings")] [Tooltip("How long has fixed rotation after melee attacking")]
         public float meleeAttackFixedRotationDuration = 1f;
@@ -290,7 +290,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Combat")][Tooltip("TODO")]
         public bool meleeAttackSchedulesEnd = false;
 
-        [FoldoutGroup("Combat")][Tooltip("TODO")]
+        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
         public BaseAmmoEffect selectedAmmoEffect;
         
         [HideInInspector] public Structure structureStandingOn;
@@ -382,11 +382,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (upgrades == null)
             {
                 upgrades = new Dictionary<Type, Upgrade>();
-            }
-
-            if (GetAvailableAmmoEffects() != null)
-            {
-                selectedAmmoEffect = GetAvailableAmmoEffects().First();
             }
 
 #if GAMA_DEBUG_STATE
@@ -2404,11 +2399,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public virtual PathSmoothingType GetDefaultPathSmoothing()
         {
             return PathSmoothingType.Default;
-        }
-
-        public virtual BaseAmmoEffect GetDefaultAmmoEffect()
-        {
-            return null;
         }
 
         public void ResetPathSmoothing()

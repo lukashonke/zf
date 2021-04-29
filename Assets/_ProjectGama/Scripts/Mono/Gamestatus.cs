@@ -789,5 +789,25 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             return null;
         }
+        
+        public float GetUpgradeBuildDuration(UpgradeIds id)
+        {
+            if (currentUpgradeCosts.ContainsKey(id))
+            {
+                return currentUpgradeCosts[id].buildDuration;
+            }
+
+            return 1f;
+        }
+        
+        public float GetItemBuildDuration(PrefabIds id)
+        {
+            if (currentCosts.ContainsKey(id))
+            {
+                return currentCosts[id].buildDuration;
+            }
+
+            return 1f;
+        }
     }
 }

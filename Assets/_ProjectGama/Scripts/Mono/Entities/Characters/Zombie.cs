@@ -40,7 +40,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [JsonProperty][FoldoutGroup("AI")][Tooltip("How often are AI modules updated. Lower value means more responsive AI.")]
         public float aiUpdateInterval = 0.5f;
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("Max distance in which other entities can be seen.")]
+        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("Max distance in which other entities can be seen.")]
         public float visibilityRange = 5f;
         [JsonProperty][FoldoutGroup("AI")][Tooltip("All historically hated entities are continously 'forgotten' by decreasing their hatred value. This interval specifies how often is hatred reduced. Lower value means if forgets hated objects more quickly.")]
         public float aggressionReduceInterval = 3f;
@@ -53,7 +53,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
         public float maxWanderDistance = 5f;
 
-        [FoldoutGroup("Main")] [Tooltip("TODO")][DesignVariable]
+        [FoldoutGroup("BALANCE")] [Tooltip("TODO")]
         public int experienceAwarded = 0;
 
         [JsonProperty]
@@ -98,22 +98,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Rampage")][Tooltip("If true, when zombie goes rampage, he will attempt to climb nearest walls.")]
         public bool canRampageClimbWalls = false;
 
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("Critical change of melee attack. Max is 1000.")]
+        [JsonProperty][FoldoutGroup("BALANCE")][BoxGroup("BALANCE/Melee")][Tooltip("Critical change of melee attack. Max is 1000.")]
         public int criticalHitChance = 10;
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("If critical hit, damage is multiplied by this value.")]
+        [JsonProperty][FoldoutGroup("BALANCE")][BoxGroup("BALANCE/Melee")][Tooltip("If critical hit, damage is multiplied by this value.")]
         public float criticalDamageMultiplier = 10;
 
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("If true, this dead zombie was moved to zombie storage by workers.")][ReadOnly]
         public bool isInZombieStorage = false;
-        [JsonProperty][FoldoutGroup("Combat")][Tooltip("How much money is received if player kills this monster.")][DesignVariable]
+        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("How much money is received if player kills this monster.")][DesignVariable]
         public int goldAwarded = 0;
-        [JsonProperty][FoldoutGroup("Combat")][Tooltip("How much monster essence is received if player extracts this dead body.")][DesignVariable]
+        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("How much monster essence is received if player extracts this dead body.")][DesignVariable]
         public int essenceAwarded = 0;
         
-        [JsonProperty][FoldoutGroup("Combat")][Tooltip("TODO")][DesignVariable]
-        public float extractEssenceDuration = 0;
+        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("TODO")][DesignVariable]
+        public float extractEssenceDuration = 1;
         
-        [JsonProperty][FoldoutGroup("Combat")][Tooltip("TODO")][DesignVariable]
+        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("TODO")][DesignVariable]
         public float burnDuration = 1;
         
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("When zombie is idle and roams around randomly, this is the position his random movement 'sort of' aim to. In time, he will there.")][ReadOnly]
@@ -285,21 +285,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Ai.Modules.Add(new HealthRegenerationModule(regenerateHpIntervalSec));
         }
         
-        private static readonly List<BaseAmmoEffect> lycanSpreaderAmmoEffect = new List<BaseAmmoEffect>()
-        {
-            new TurnToAnotherEntityAmmoEffect("Turn to Werewolf", GameResource.InfiniteAmmo, 1, BaseAmmoEffectClass.Default, PrefabIds.Werewolf, 10f),
-        };
-
-        public override List<BaseAmmoEffect> GetAvailableAmmoEffects()
-        {
-            switch (this.prefabId)
-            {
-                case PrefabIds.LycanSpreader: return lycanSpreaderAmmoEffect;
-            }
-
-            return null;
-        }
-
         public override void FixedUpdate()
         {
             base.FixedUpdate();

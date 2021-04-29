@@ -23,7 +23,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             {
                 if (activeCombat != null)
                 {
-                    foreach (AiModule module in activeCombat.combatModules)
+                    foreach (AiModule module in activeCombat.GetCombatModules())
                     {
                         module.SetPaused(true);
                     }
@@ -33,7 +33,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
                 if (activeCombat != null)
                 {
-                    foreach (AiModule module in activeCombat.combatModules)
+                    foreach (AiModule module in activeCombat.GetCombatModules())
                     {
                         module.SetPaused(false);
                     }
@@ -52,7 +52,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                 combat.InitializeAiModules();
                 
                 // pause
-                foreach (AiModule module in combat.combatModules)
+                foreach (AiModule module in combat.GetCombatModules())
                 {
                     module.SetPaused(true);
                 }

@@ -14,11 +14,12 @@ using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
 {
+    [Serializable]
     public class WeakenAmmoEffect : BaseAmmoEffect
     {
-        public readonly int applyDamageWeaknessChance;
-        public readonly float applyDamageWeaknessDuration;
-        public readonly float applyDamageWeaknessStrength;
+        public int applyDamageWeaknessChance;
+        public float applyDamageWeaknessDuration;
+        public float applyDamageWeaknessStrength;
 
         public WeakenAmmoEffect(string uiAmmoTypeTitle, GameResource requiredResource, int requiredResourceAmount, BaseAmmoEffectClass effectClass, int applyDamageWeaknessChance, float applyDamageWeaknessDuration, float applyDamageWeaknessStrength) : base(uiAmmoTypeTitle, requiredResource, requiredResourceAmount, effectClass)
         {

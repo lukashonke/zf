@@ -38,6 +38,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             base.Awake();
             this.animator = GetComponent<Animator>();
+            
+            /*availableAmmoEffects = new List<BaseAmmoEffect>()
+            {
+                new NoAmmoEffect("Arrow Effect", GameResource.DefaultArrow, 0, BaseAmmoEffectClass.Default),
+                new PushbackAmmoEffect("Arrow Effect", GameResource.PiercingArrow, 1, BaseAmmoEffectClass.Strong, pushbackForceApply),
+                new BleedAmmoEffect("Arrow Effect", GameResource.PiercingArrow, 1, BaseAmmoEffectClass.Strong, 100, 1f, 5, 10),
+            };*/
         }
 
         public override void Fire(Vector3 target)
@@ -61,19 +68,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 }
             }
         }
-
-        private static readonly List<BaseAmmoEffect> availableAmmoEffects = new List<BaseAmmoEffect>()
-        {
-            new PushbackAmmoEffect("Arrow Effect", GameResource.PiercingArrow, 1, BaseAmmoEffectClass.Strong, 500),
-            new BleedAmmoEffect("Arrow Effect", GameResource.PiercingArrow, 1, BaseAmmoEffectClass.Strong, 100, 1f, 5, 10),
-            new NoAmmoEffect("Arrow Effect", GameResource.DefaultArrow, 0, BaseAmmoEffectClass.Default),
-        };
-
-        public override List<BaseAmmoEffect> GetAvailableAmmoEffects()
-        {
-            return availableAmmoEffects;
-        }
-
+        
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
             new ArrowTrapProjectiles1Upgrade(),

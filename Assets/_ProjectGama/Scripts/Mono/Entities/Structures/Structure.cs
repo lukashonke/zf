@@ -61,9 +61,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public int width = 1;
         public int height = 1;
 
-        [FoldoutGroup("Health")] 
+        [FoldoutGroup("BALANCE")] 
         public int regenerateHpAmount = 10;
-        [FoldoutGroup("Health")] 
+        [FoldoutGroup("BALANCE")] 
         public float regenerateHpIntervalSec = 1f;
 
         /// <summary>
@@ -1046,15 +1046,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 var upgradeEntity = menuItem.entity as UnlockBuildEntity;
 
-                if (Gamestatus.Instance.IsLocked(upgradeEntity.unlocked))
+                foreach (var unlock in upgradeEntity.unlocked)
                 {
-                    Gamestatus.Instance.Unlock(upgradeEntity.unlocked);
-                    Gamesystem.Instance.GameobjectSelector.RedrawSelection();
-                    Gamestatus.Instance.ApplyUpgradeId(menuItem.upgradeId);
-                    return true;
+                    if (Gamestatus.Instance.IsLocked(unlock))
+                    {
+                        Gamestatus.Instance.Unlock(unlock);
+                    }
                 }
-
-                return false;
+                Gamesystem.Instance.GameobjectSelector.RedrawSelection();
+                Gamestatus.Instance.ApplyUpgradeId(menuItem.upgradeId);
+                
+                return true;
             }
             else if (buildType == ScheduledBuildType.Warrior || buildType == ScheduledBuildType.Worker)
             {

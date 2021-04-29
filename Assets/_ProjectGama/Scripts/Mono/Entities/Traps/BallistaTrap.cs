@@ -50,16 +50,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             base.Update();
         }
 
-        private static readonly List<BaseAmmoEffect> availableAmmoEffects = new List<BaseAmmoEffect>()
-        {
-            new NoAmmoEffect("Arrow Effect", GameResource.DefaultArrow, 0, BaseAmmoEffectClass.Default),
-        };
-
-        public override List<BaseAmmoEffect> GetAvailableAmmoEffects()
-        {
-            return availableAmmoEffects;
-        }
-
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
             //new ArrowTrapProjectiles1Upgrade(),

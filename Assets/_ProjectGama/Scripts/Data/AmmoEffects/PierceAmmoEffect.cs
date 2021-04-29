@@ -15,10 +15,11 @@ using UnityEngine.UIElements;
 
 namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
 {
+    [Serializable]
     public class PierceAmmoEffect : BaseAmmoEffect
     {
-        public readonly int? pierceCountAdd;
-        public readonly int? pierceCountSet;
+        public int? pierceCountAdd;
+        public int? pierceCountSet;
 
         public PierceAmmoEffect(string uiAmmoTypeTitle, GameResource requiredResource, int requiredResourceAmount, BaseAmmoEffectClass effectClass, int? pierceCountAdd, int? pierceCountSet) : base(uiAmmoTypeTitle, requiredResource, requiredResourceAmount, effectClass)
         {

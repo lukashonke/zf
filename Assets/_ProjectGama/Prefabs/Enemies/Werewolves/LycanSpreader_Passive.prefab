@@ -388,7 +388,32 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: selectedAmmoEffect
+      Entry: 7
+      Data: 11|Assets._ProjectGama.Scripts.Data.AmmoEffects.TurnToAnotherEntityAmmoEffect,
+        Assembly-CSharp
+    - Name: uiAmmoTypeTitle
       Entry: 6
+      Data: 
+    - Name: requiredResource
+      Entry: 3
+      Data: 14
+    - Name: effectClass
+      Entry: 3
+      Data: 0
+    - Name: customName
+      Entry: 6
+      Data: 
+    - Name: customDescription
+      Entry: 6
+      Data: 
+    - Name: transformToType
+      Entry: 3
+      Data: 38
+    - Name: transformDelay
+      Entry: 4
+      Data: 10
+    - Name: 
+      Entry: 8
       Data: 
     - Name: zombieRageBar
       Entry: 6
@@ -423,6 +448,10 @@ MonoBehaviour:
     - Name: wasAttackedBy
       Entry: 6
       Data: 
+  hp: 600
+  armor: 0
+  maxHp: 600
+  maxArmor: 0
   parentEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
@@ -447,10 +476,6 @@ MonoBehaviour:
   activityPoints: 0
   physicalSize: 1
   physicalWeight: 1.5
-  hp: 600
-  armor: 0
-  maxHp: 600
-  maxArmor: 0
   isAlive: 0
   armorStrength: 0
   armorType: 0
@@ -547,8 +572,8 @@ MonoBehaviour:
   meleeAttackSchedulesEnd: 1
   structureStandingOn: {fileID: 0}
   transformationCoroutineRunning: 0
+  activeContinuousDamageEffectTypes: 
   onZombieRandomSound: 
-  meleeAttackInterval: 1
   aiUpdateInterval: 0.2
   visibilityRange: 5
   aggressionReduceInterval: 3
@@ -572,10 +597,10 @@ MonoBehaviour:
   criticalHitChance: 0
   criticalDamageMultiplier: 5
   isInZombieStorage: 0
-  goldAwarded: 1
-  essenceAwarded: 1
-  extractEssenceDuration: 2
-  burnDuration: 1
+  goldAwarded: 120
+  essenceAwarded: 25
+  extractEssenceDuration: 5
+  burnDuration: 6
   predictTargetMovement: 1
   isZombieLeader: 0
   zombieLeadRange: 5

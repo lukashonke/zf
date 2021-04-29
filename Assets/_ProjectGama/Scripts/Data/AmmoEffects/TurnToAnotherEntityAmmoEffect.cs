@@ -10,10 +10,11 @@ using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
 {
+    [Serializable]
     public class TurnToAnotherEntityAmmoEffect : BaseAmmoEffect
     {
-        private readonly PrefabIds transformToType;
-        private readonly float transformDelay;
+        public PrefabIds transformToType;
+        public float transformDelay;
 
         public TurnToAnotherEntityAmmoEffect(string uiAmmoTypeTitle, GameResource requiredResource, int requiredResourceAmount, BaseAmmoEffectClass effectClass, PrefabIds transformToType, float transformDelay) : base(uiAmmoTypeTitle, requiredResource, requiredResourceAmount, effectClass)
         {

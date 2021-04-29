@@ -58,17 +58,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             if(animator != null) this.animator.SetTrigger("shooting");
         }
 
-        private static readonly List<BaseAmmoEffect> availableAmmoEffects = new List<BaseAmmoEffect>()
-        {
-            //new PierceAmmoEffect("Bullet Effect", GameResource.PiercingStoneBullet, 1, BaseAmmoEffectClass.Strong, 1, null),
-            new NoAmmoEffect("Bullet Effect", GameResource.DefaultIronBullet, 0, BaseAmmoEffectClass.Default),
-        };
-
-        public override List<BaseAmmoEffect> GetAvailableAmmoEffects()
-        {
-            return availableAmmoEffects;
-        }
-
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
         {
             //new GunTrapProjectile1Upgrade(),

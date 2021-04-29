@@ -28,8 +28,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         [JsonProperty][Tooltip("How much sound is emited when worker hits this tree.")]
         public int harvestSoundEmited = 90;
 
+        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
         public int droppedWhenKilled = 1;
+        
+        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
         public int droppedPerHit = 1;
+        
+        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
         public int droppedEveryHpLoss = 60;
 
         private int resourcesToDrop;
