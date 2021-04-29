@@ -2028,23 +2028,38 @@ namespace Assets._ProjectGama.Scripts.Mono
                         return false;
                     }
 
-                    var tilePos = Gamesystem.Instance.StructuresTilemap.WorldToCell(pos);
-
-                    var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, tilePos);
-                      if (structure != null && structure.GetStructure() is Structure structureEntity && !structureEntity.AllowTriggerOnTiles() && !structureEntity.ActsAsGroundWhenBuilding())
-                    {
-                        return false;
-                    }
-
                     if (!Utils.IsAreaWalkable(pos))
                     {
                         return false;
                     }
 
-                    var constructionEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, tilePos);
-                    if (constructionEntity != null && constructionEntity.prefab.GetStructure() is Structure constructionStructureEntity && !constructionStructureEntity.AllowTriggerOnTiles())
+                    Collider2D collider = null;
+                    if (placeholder != null)
                     {
-                        return false;
+                        collider = placeholder.GetComponentInChildren<Collider2D>();
+                    }
+
+                    List<Vector3Int> toCheck = new List<Vector3Int>()
+                        {Gamesystem.Instance.StructuresTilemap.WorldToCell(pos)};
+
+                    if (collider != null)
+                    {
+                        toCheck.AddRange(TilemapUtils.GetTilePositionsFromBounds(collider.bounds, Gamesystem.Instance.StructuresTilemap));
+                    }
+
+                    foreach (var tilePos in toCheck)
+                    {
+                        var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, tilePos);
+                        if (structure != null && structure.GetStructure() is Structure structureEntity && !structureEntity.AllowTriggerOnTiles() && !structureEntity.ActsAsGroundWhenBuilding())
+                        {
+                            return false;
+                        }
+
+                        var constructionEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, tilePos);
+                        if (constructionEntity != null && constructionEntity.prefab.GetStructure() is Structure constructionStructureEntity && !constructionStructureEntity.AllowTriggerOnTiles())
+                        {
+                            return false;
+                        }
                     }
                 }
 
@@ -2091,16 +2106,31 @@ namespace Assets._ProjectGama.Scripts.Mono
                         return false;
                     }
 
-                    var tilePos = Gamesystem.Instance.StructuresTilemap.WorldToCell(pos);
-
-                    var structure = TilemapUtils.GetStructureAtTile(Gamesystem.Instance.GridInformation, tilePos);
-
-                    if (structure == null || !activeBuildingItem.requiredStructures.Contains(structure.GetType()))
+                    Collider2D collider = null;
+                    if (placeholder != null)
                     {
-                        var constructionEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, tilePos);
-                        if (constructionEntity == null || !activeBuildingItem.requiredStructures.Contains(constructionEntity.prefab.GetEntity().GetType()))
+                        collider = placeholder.GetComponentInChildren<Collider2D>();
+                    }
+
+                    List<Vector3Int> toCheck = new List<Vector3Int>()
+                        {Gamesystem.Instance.StructuresTilemap.WorldToCell(pos)};
+
+                    if (collider != null)
+                    {
+                        toCheck.AddRange(TilemapUtils.GetTilePositionsFromBounds(collider.bounds, Gamesystem.Instance.StructuresTilemap));
+                    }
+
+                    foreach (var tilePos in toCheck)
+                    {
+                        var structure = TilemapUtils.GetStructureAtTile(Gamesystem.Instance.GridInformation, tilePos);
+
+                        if (structure == null || !activeBuildingItem.requiredStructures.Contains(structure.GetType()))
                         {
-                            return false;
+                            var constructionEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, tilePos);
+                            if (constructionEntity == null || !activeBuildingItem.requiredStructures.Contains(constructionEntity.prefab.GetEntity().GetType()))
+                            {
+                                return false;
+                            }
                         }
                     }
                 }

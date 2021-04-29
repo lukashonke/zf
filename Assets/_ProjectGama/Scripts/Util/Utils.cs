@@ -836,7 +836,11 @@ namespace Assets._ProjectGama.Scripts.Util
             if (a != null) Object.Destroy(a);
 
             var c = newPlaceholder.GetComponentInChildren<Collider2D>();
-            if (c != null) Object.Destroy(c);
+            if (c != null)
+            {
+                c.enabled = false;
+                //Object.Destroy(c);
+            }
 
             var fow = newPlaceholder.GetComponentInChildren<FogOfWarUnit>();
             if (fow != null) Object.Destroy(fow);

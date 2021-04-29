@@ -38,13 +38,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
 
         private bool anySpotted = false;
 
+        public bool lightWithEnemiesNearby = false;
+
         public override void Start()
         {
             base.Start();
 
             StartCoroutine(RefreshVisibleTiles());
 
-            if (GetComponent<Light2D>() != null)
+            if (lightWithEnemiesNearby && GetComponent<Light2D>() != null)
             {
                 GetComponent<Light2D>().enabled = false;
             }
@@ -318,20 +320,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
 
         private void UpdateSpottedEnemies()
         {
-            var sr = GetComponent<SpriteRenderer>();
-
-            if (anySpotted)
+            if (lightWithEnemiesNearby)
             {
-                if (GetComponent<Light2D>() != null)
+                if (anySpotted)
                 {
-                    GetComponent<Light2D>().enabled = true;
+                    if (GetComponent<Light2D>() != null)
+                    {
+                        GetComponent<Light2D>().enabled = true;
+                    }
                 }
-            }
-            else
-            {
-                if (GetComponent<Light2D>() != null)
+                else
                 {
-                    GetComponent<Light2D>().enabled = false;
+                    if (GetComponent<Light2D>() != null)
+                    {
+                        GetComponent<Light2D>().enabled = false;
+                    }
                 }
             }
 

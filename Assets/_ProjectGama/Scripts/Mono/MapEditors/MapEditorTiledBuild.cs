@@ -38,8 +38,6 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
                         }
                         else
                         {
-                            
-
                             Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Not enough resources", false);
 
                             MasterAudio.PlaySoundAndForget(Gamesystem.References.cannotBuildHereSoundEffect);

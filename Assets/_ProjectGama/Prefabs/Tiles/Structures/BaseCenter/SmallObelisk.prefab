@@ -14,8 +14,8 @@ GameObject:
   - component: {fileID: 5340148927789869841}
   - component: {fileID: 8610602795590401432}
   - component: {fileID: 3268486299502640232}
-  - component: {fileID: 2829924461518884231}
   - component: {fileID: 6280835904394296920}
+  - component: {fileID: -1681604521331206802}
   m_Layer: 25
   m_Name: SmallObelisk
   m_TagString: Untagged
@@ -316,6 +316,7 @@ MonoBehaviour:
   isBuilding: 1
   visibilityRangeTiles: 8
   buildAreaIsBaseCenter: 0
+  lightWithEnemiesNearby: 0
 --- !u!61 &8610602795590401432
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -349,32 +350,32 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2306889248763664602}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 85a34663ca705a54eac3205e225a6d45, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   lightPresetId: 0
   nightLayer: 0
-  color: {r: 0.4811321, g: 0.015886446, b: 0.015886446, a: 1}
-  size: 1
-  coreSize: 1.45
+  color: {r: 0.90588236, g: 0.49803922, b: 0.2509804, a: 0.359}
+  size: 10
+  coreSize: 0.1
   spotAngle: 360
-  outerAngle: 17.6
+  outerAngle: 5
   litMode: 0
   applyRotation: 0
   textureSize: 5
   meshMode:
-    enable: 1
-    alpha: 0.36
+    enable: 0
+    alpha: 0.5
     shader: 0
     materials:
     - {fileID: 0}
     sortingLayer:
-      name: Terrain
-      Order: 1
+      name: Default
+      Order: 0
   bumpMap:
-    intensity: 1
+    intensity: 0.527
     depth: 1
   whenInsideCollider: 1
   lightSprite: 0
@@ -385,25 +386,6 @@ MonoBehaviour:
     enable: 0
     useColliders: 1
     useTilemapColliders: 0
---- !u!95 &2829924461518884231
-Animator:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2306889248763664602}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 9781bd1e7302f87489842faf75792e6c, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!114 &6280835904394296920
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -422,6 +404,21 @@ MonoBehaviour:
   curArmor: 0
   displayThresholdPercent: 0.99
   forceDraw: 0
+--- !u!114 &-1681604521331206802
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2306889248763664602}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 843af0ca5c03a2343885a7b28877582b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  flickersPerSecond: 15
+  flickerRangeMin: -0.03
+  flickerRangeMax: 0.03
 --- !u!1001 &1479974739705530491
 PrefabInstance:
   m_ObjectHideFlags: 0
