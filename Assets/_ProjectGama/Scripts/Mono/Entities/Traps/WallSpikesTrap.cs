@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using _ProjectGama.Scripts.Common;
+using _ProjectGama.Scripts.Mono.ContinuousDamageEffect;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
@@ -114,12 +115,29 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     nextHoldEnemy = Time.time + holdEnemyInterval;
                     holdingEnemies++;
                     entity.SetRooted(true, this, Time.time + holdDurationSeconds);
-                    entity.SetBleeding(true, bleedDuration, bleedDamage, bleedInterval);
+                    this.StartBleeding(entity);
+                    // obsolete method for bleeding bellow
+                    // entity.SetBleeding(true, bleedDuration, bleedDamage, bleedInterval);
                     entity.Message("Spiked!");
 
                     PlaySound(spikedSound);
                 }
             }
+        }
+
+        public GameObject bleedingEffectPrefab;
+        
+        private void StartBleeding(Character target)
+        {
+            if (target.activeContinuousDamageEffectTypes.Contains(ContinuousDamageType.Bleeding)) return;
+
+            var go = Instantiate(bleedingEffectPrefab, target.GetPosition(), Quaternion.identity, target.gameObject.transform);
+            var bleedingDamage = go.GetComponent<BleedingDamage>();
+
+            bleedingDamage.Character = target;
+            bleedingDamage.DamagePerTime = this.bleedDamage;
+            bleedingDamage.DamageDuration = this.bleedDuration;
+            StartCoroutine(bleedingDamage.CreateEffectWithDamage());
         }
 
         public override void OnTriggerEnter2D(Collider2D collider)
@@ -144,13 +162,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     if (nextDealDamage < Time.time)
                     {
                         nextDealDamage = Time.time + damageDealInterval;
-
                         int finalDamage = minDamageDealt;
-
                         Utils.CalculateFinalDamage(ref finalDamage, false, attackType, entity, this);
-
                         entity.ReceiveDamage(finalDamage, this, false, entity.GetPosition(), attackType);
-
                         PlaySound(dealDamageSound);
                     }
 
@@ -164,17 +178,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 }
 
                 spikeRootChance = Mathf.Clamp(spikeRootChance, 0, 100);
-
-                /*if (nextHoldEnemy < Time.time && Utils.ChanceCheck(spikeRootChance))
-                {
-                    nextHoldEnemy = Time.time + holdEnemyInterval;
-                    holdingEnemies++;
-                    entity.SetRooted(true, this, Time.time + holdDurationSeconds);
-                    entity.SetBleeding(true, bleedDuration, bleedDamage, bleedInterval);
-                    entity.Message("Spiked!");
-
-                    PlaySound(spikedSound);
-                }*/
             }
         }
     
@@ -215,11 +218,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             float damage = velocityToDamageMultiplier * velocity;
             float effectivity = 1 - holdingEnemies / (float)maxHoldingEnemies;
-
-            /*Debug.Log("collision wall spike damage");
-
-            Debug.Log("effectivity: " + effectivity);*/
-
             return (int) (damage * effectivity);
         }
 
@@ -249,22 +247,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                         objectAtTileStructure.AddChildObject(this);
                     }
                 }
-
-                /*GridInformation gridInformation = Gamesystem.Instance.GridInformation;
-                var tilemap = Gamesystem.Instance.StructuresTilemap;
-                var posInt = GetTilePosition(tilemap);
-
-                var objectAtTile = TilemapUtils.GetStructureGameobjectAtTile(gridInformation, posInt);
-                if (objectAtTile != null)
-                {
-                    this.parentEntity = objectAtTile;
-
-                    var objectAtTileStructure = objectAtTile.GetStructure();
-                    if (objectAtTileStructure != null)
-                    {
-                        objectAtTileStructure.AddChildObject(this);
-                    }
-                }*/
             }
 
             parentInitialized = true;
@@ -295,30 +277,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
         {
-            /*var update = new GraphUpdateObject(bounds);
 
-            if (!destroying)
-            {
-                update.modifyTag = true;
-                update.setTag = 5;
-            }
-            else
-            {
-                update.modifyTag = true;
-                update.setTag = 0;
-            }
-
-            AstarPath.active.UpdateGraphs(update, Single.MinValue);*/
         }
 
-        /*public override void OnCollisionEnter2D(Collision2D collision)
-        {
-            base.OnCollisionEnter2D(collision);
-        }
-
-        public override void OnCollisionExit2D(Collision2D collision)
-        {
-            base.OnCollisionExit2D(collision);
-        }*/
     }
 }

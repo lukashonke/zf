@@ -298,7 +298,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [HideInInspector]
         public bool transformationCoroutineRunning = false;
 
-        public List<ContinuousDamageType> activeContinuousDamageEffectTypes;
+        public HashSet<ContinuousDamageType> activeContinuousDamageEffectTypes;
 
         #region privates
 
@@ -339,7 +339,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override void Awake()
         {
             base.Awake();
-
+            this.activeContinuousDamageEffectTypes = new HashSet<ContinuousDamageType>();
             seeker = GetComponent<Seeker>();
             rvoController = GetComponent<RVOController>();
             renderer = GetComponent<SpriteRenderer>();
