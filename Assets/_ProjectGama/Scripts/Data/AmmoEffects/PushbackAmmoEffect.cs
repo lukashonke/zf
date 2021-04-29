@@ -10,9 +10,10 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 
 namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
 {
+    [Serializable]
     public class PushbackAmmoEffect : BaseAmmoEffect
     {
-        public readonly float forceApply;
+        public float forceApply;
 
         public PushbackAmmoEffect(string uiAmmoTypeTitle, GameResource requiredResource, int requiredResourceAmount, BaseAmmoEffectClass effectClass, float forceApply) : base(uiAmmoTypeTitle, requiredResource, requiredResourceAmount, effectClass)
         {

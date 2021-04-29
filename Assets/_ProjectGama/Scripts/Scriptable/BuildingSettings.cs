@@ -523,7 +523,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.ResourceCollectorBasic,
                         label = "Resource Collector I",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 100)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
@@ -539,7 +539,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.SmallObelisk,
                         label = "Obelisk",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 100)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 100), new ItemCost(GameResource.Money, 200)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {

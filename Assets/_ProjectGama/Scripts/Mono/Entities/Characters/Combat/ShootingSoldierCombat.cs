@@ -484,33 +484,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
             if (soldier.selectedAmmoEffect != null)
             {
-                //TODO vzit v potaz obsah zasobniku, pokud ma v sobe ammo effect a nemuze si dovolit dobít na plno - pak by totiz to spadlo do defaultu a on by o to prisel
-
-                var amount = soldier.selectedAmmoEffect.GetCostResourceAmount() * (soldier.magazineCapacity - soldier.magazineAmmo);
-
-                //TODO oddelit typy nabitych nabojů u vojaka
-
-                bool hasEmptyMagazine = soldier.magazineAmmo == 0;
-
-                var boughtRounds = soldier.usesAmmo ? Gamesystem.Instance.Status.GetAmmo(soldier.selectedAmmoEffect.GetCostResourceType(),
-                    amount, amount,
-                    out int price) : soldier.magazineCapacity;
-
-                if (boughtRounds > 0)
-                {
-                    soldier.loadedAmmo = soldier.selectedAmmoEffect.GetCostResourceType();
-                    soldier.loadedAmmoEffect = soldier.selectedAmmoEffect;
-                }
-                else
-                {
-                    soldier.loadedAmmo = soldier.GetDefaultAmmoResource();
-                    soldier.loadedAmmoEffect = soldier.GetDefaultAmmoEffect();
-                }
+                soldier.loadedAmmo = soldier.selectedAmmoEffect.GetCostResourceType();
+                soldier.loadedAmmoEffect = soldier.selectedAmmoEffect;
             }
             else
             {
                 soldier.loadedAmmo = soldier.GetDefaultAmmoResource();
-                soldier.loadedAmmoEffect = soldier.GetDefaultAmmoEffect();
+                soldier.loadedAmmoEffect = null;
             }
 
             soldier.PlaySound(soldier.reloadSound);

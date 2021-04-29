@@ -12,12 +12,13 @@ using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
 {
+    [Serializable]
     public class BleedAmmoEffect : BaseAmmoEffect
     {
-        public readonly int bleedChance;
-        public readonly float projectileBleedIntervalSec;
-        public readonly int projectileApplyBleedDamagePerTick;
-        public readonly float projectileBleedDuration;
+        public int bleedChance;
+        public float projectileBleedIntervalSec;
+        public int projectileApplyBleedDamagePerTick;
+        public float projectileBleedDuration;
 
         public BleedAmmoEffect(string uiAmmoTypeTitle, GameResource requiredResource, int requiredResourceAmount, BaseAmmoEffectClass effectClass, int bleedChance, float projectileBleedIntervalSec, int projectileApplyBleedDamagePerTick, float projectileBleedDuration) : base(uiAmmoTypeTitle, requiredResource, requiredResourceAmount, effectClass)
         {

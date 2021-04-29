@@ -16,6 +16,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using PathologicalGames;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
@@ -31,9 +32,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     {
         public GameObject laserEffect;
         
+        [FoldoutGroup("BALANCE")]
         public float burnSpeed = 4f;
         
+        [FoldoutGroup("BALANCE")]
         public float damageInterval = 0.5f;
+        
+        [FoldoutGroup("BALANCE")]
         public int damagePerInterval = 5;
 
         public float hitEffectInterval = .5f;
@@ -168,7 +173,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             float burnProgress = 0;
             float hitEffectProgress = 0;
             
-            float burnDuration = zombieAttackTarget.extractEssenceDuration;
+            float burnDuration = zombieAttackTarget.burnDuration;
 
             float nextBurnDamage = damageInterval;
             

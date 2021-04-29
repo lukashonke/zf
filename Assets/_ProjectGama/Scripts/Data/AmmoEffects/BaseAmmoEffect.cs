@@ -15,11 +15,12 @@ namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
     /// <summary>
     /// represents toggleable effect of ammo which user selects
     /// </summary>
+    [Serializable]
     public abstract class BaseAmmoEffect
     {
         public string uiAmmoTypeTitle;
         public GameResource requiredResource;
-        public int requiredResourceAmount;
+        //public int requiredResourceAmount;
         public BaseAmmoEffectClass effectClass;
 
         public string customName;
@@ -28,8 +29,8 @@ namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
         public BaseAmmoEffect(string uiAmmoTypeTitle, GameResource requiredResource, int requiredResourceAmount, BaseAmmoEffectClass effectClass)
         {
             this.uiAmmoTypeTitle = uiAmmoTypeTitle;
-            this.requiredResource = requiredResource;
-            this.requiredResourceAmount = requiredResourceAmount;
+            //this.requiredResource = requiredResource;
+            //this.requiredResourceAmount = requiredResourceAmount;
             this.effectClass = effectClass;
 
             this.customName = null;
@@ -38,7 +39,7 @@ namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
 
         public string GetTypeTitle() => uiAmmoTypeTitle;
         public GameResource GetCostResourceType() => requiredResource;
-        public int GetCostResourceAmount() => requiredResourceAmount;
+        //public int GetCostResourceAmount() => requiredResourceAmount;
         public string GetName() => customName ?? GetDefaultName();
         public string GetDescription() => customDescription ?? GetDefaultDescription();
         public BaseAmmoEffectClass GetBaseAmmoEffectClass() => effectClass;

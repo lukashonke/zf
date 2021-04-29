@@ -16,7 +16,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         
         public string combatName;
         
-        public List<AiModule> combatModules = new List<AiModule>();
+        protected List<AiModule> combatModules = new List<AiModule>();
 
         public CharacterCombat(Character character)
         {
@@ -124,6 +124,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         public string GetCombatName()
         {
             return combatName;
+        }
+        
+        public List<AiModule> GetCombatModules()
+        {
+            return combatModules;
         }
     }
 }

@@ -45,19 +45,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public bool hasSilencedSound = false;
 
+        [FoldoutGroup("Trap")]
         public bool canAutoAim = false;
 
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Max rate of fire of this trap (doesn't include reload duration).")]
+        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("Max rate of fire of this trap (doesn't include reload duration).")]
         public float fireInterval = 1f;
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Random degree number that is added or subtracted from the aiming direction. Higher value means higher random spread of fired projectiles.")]
         public float fireSpreadDegrees = 1;
 
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Max number of projectiles loaded into this trap.")]
+        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("Max number of projectiles loaded into this trap.")]
         public int maxAmmo = 1;
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Current number of projectiles loaded into this trap.")]
         public int ammo;
 
+        [FoldoutGroup("Trap")][ReadOnly]
         public GameResource loadedAmmoType;
+        
+        [FoldoutGroup("Trap")][ReadOnly]
         public BaseAmmoEffect loadedAmmoEffect;
 
         [JsonProperty] [FoldoutGroup("Trap")] [Tooltip("How much ammo is consumed when shot.")]
@@ -66,7 +70,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Per shot, how many projectiles are fired.")]
         public int projectilesShot = 1;
 
-        [JsonProperty] [FoldoutGroup("Trap")] [Tooltip("TODO")]
+        [JsonProperty] [FoldoutGroup("BALANCE")] [Tooltip("TODO")]
         public int projectileDamage = 30;
 
         [JsonProperty] [FoldoutGroup("Trap")] [Tooltip("If null = uses projectile's default")]
@@ -77,18 +81,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [JsonProperty] [FoldoutGroup("Trap")] [Tooltip("If null = uses projectile's default")]
         public int? projectileForceApply = null;
 
-        [JsonProperty] [FoldoutGroup("Trap")] [Tooltip("TODO")]
-        public int projectileCriticalRate = 300;
+        [JsonProperty] [FoldoutGroup("BALANCE")] [Tooltip("TODO")]
+        public int projectileCriticalRate = 0;
 
         public float chanceProjectileCollideWithDeadBodyMul = 1;
 
         public int shootEmitNoiseIntensity = 0;
 
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Chance that a projectile fired by this trap will pierce its target and continue.")]
+        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("Chance that a projectile fired by this trap will pierce its target and continue.")]
         public int projectilePierceChance = 0;
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Max number of enemies that can be hit by this projectile.")]
+        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("Max number of enemies that can be hit by this projectile.")]
         public int projectilePierceMaxCount = 1;
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("When an enemy is pierced by this projectile, how much is the chance of piercing decreased if it hits another enemy.")]
+        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("When an enemy is pierced by this projectile, how much is the chance of piercing decreased if it hits another enemy.")]
         public int projectilePierceChanceDecreaseWhenPenetrated = 0;
 
         public float maxAngleToAutoFire = 3f;
@@ -252,33 +256,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             if (selectedAmmoEffect != null)
             {
-                var amount = selectedAmmoEffect.GetCostResourceAmount() * maxAmmo;
-                var rounds = NeedsToBuyAmmo() ? Gamesystem.Instance.Status.GetAmmo(selectedAmmoEffect.GetCostResourceType(),
-                    amount, amount,
-                    out _) : maxAmmo;
-
-                if (rounds > 0) // can afford special ammo effect?
-                {
-                    ammo = maxAmmo;
-                    loadedAmmoType = selectedAmmoEffect.GetCostResourceType();
-                    loadedAmmoEffect = selectedAmmoEffect;
-                    reloaded = true;
-                }
-                else
-                {
-                    ammo = maxAmmo;
-
-                    loadedAmmoType = GetDefaultAmmoType();
-                    loadedAmmoEffect = GetDefaultAmmoEffect();
-                    reloaded = true;
-                }
+                ammo = maxAmmo;
+                loadedAmmoType = selectedAmmoEffect.GetCostResourceType();
+                loadedAmmoEffect = selectedAmmoEffect;
+                reloaded = true;
             }
             else
             {
                 ammo = maxAmmo;
 
                 loadedAmmoType = GetDefaultAmmoType();
-                loadedAmmoEffect = GetDefaultAmmoEffect();
+                loadedAmmoEffect = null;
                 reloaded = true;
                 isReloading = false;
             }

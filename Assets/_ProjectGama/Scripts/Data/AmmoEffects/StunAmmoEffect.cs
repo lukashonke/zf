@@ -14,10 +14,11 @@ using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
 {
+    [Serializable]
     public class StunAmmoEffect : BaseAmmoEffect
     {
-        public readonly int stunChance;
-        public readonly float stunDuration;
+        public int stunChance;
+        public float stunDuration;
 
         public StunAmmoEffect(string uiAmmoTypeTitle, GameResource requiredResource, int requiredResourceAmount, BaseAmmoEffectClass effectClass, int stunChance, float stunDuration) : base(uiAmmoTypeTitle, requiredResource, requiredResourceAmount, effectClass)
         {

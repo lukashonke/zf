@@ -13,9 +13,10 @@ namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
     /// <summary>
     /// use this to combine multiple ammo effects
     /// </summary>
+    [Serializable]
     public class CombinedAmmoEffect : BaseAmmoEffect
     {
-        public readonly List<BaseAmmoEffect> effects;
+        public List<BaseAmmoEffect> effects;
 
         public CombinedAmmoEffect(string uiAmmoTypeTitle, GameResource requiredResource, int requiredResourceAmount, BaseAmmoEffectClass effectClass, List<BaseAmmoEffect> effects) : base(uiAmmoTypeTitle, requiredResource, requiredResourceAmount, effectClass)
         {

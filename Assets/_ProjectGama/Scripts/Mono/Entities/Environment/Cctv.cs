@@ -22,6 +22,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
     [JsonObject(MemberSerialization.OptIn)]
     public class Cctv : Structure
     {
+        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
         public int visibilityRangeTiles = 10;
 
         private List<Vector3Int> circleTilesBuffer = new List<Vector3Int>();

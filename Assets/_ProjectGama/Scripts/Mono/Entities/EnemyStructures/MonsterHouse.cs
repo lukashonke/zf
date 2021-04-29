@@ -6,15 +6,20 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Util;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.EnemyStructures
 {
     public class MonsterHouse : Structure
     {
+        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
         public Dictionary<GameResource, int> resourcesReceivedWhenKilled = new Dictionary<GameResource, int>();
 
+        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
         public List<AttackSpawnGroup> spawnEntitySettings = new List<AttackSpawnGroup>();
+        
+        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
         public int instantAggressionForSpawnedZombiesDuringAttack = 5;
 
         private List<AttackSpawnGroup> spawnEntitySettingsInternal;

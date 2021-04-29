@@ -543,7 +543,7 @@ MonoBehaviour:
   carriedById: 0
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
-  buildDuration: 4
+  buildDuration: 5
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
   colliderWithWalls: {fileID: 0}
@@ -629,8 +629,8 @@ MonoBehaviour:
   meleeAttackSchedulesEnd: 1
   structureStandingOn: {fileID: 0}
   transformationCoroutineRunning: 0
+  activeContinuousDamageEffectTypes: 
   onZombieRandomSound: 
-  meleeAttackInterval: 1.5
   aiUpdateInterval: 0.5
   visibilityRange: 5
   aggressionReduceInterval: 3

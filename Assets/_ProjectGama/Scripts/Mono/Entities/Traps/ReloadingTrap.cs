@@ -21,6 +21,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [SoundGroup] [FoldoutGroup("Sounds")] [Tooltip("TODO")]
         public string reloadEndSound;
 
+        [FoldoutGroup("BALANCE")][Tooltip("0 = disabled. More than 0 - it automatically reloads and this is the duration in seconds.")]
         public float automaticReloadDuration = 0;
 
         //public abstract bool CanReload();

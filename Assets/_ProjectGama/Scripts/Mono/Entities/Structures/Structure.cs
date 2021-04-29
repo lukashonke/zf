@@ -61,9 +61,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public int width = 1;
         public int height = 1;
 
-        [FoldoutGroup("Health")] 
+        [FoldoutGroup("BALANCE")] 
         public int regenerateHpAmount = 10;
-        [FoldoutGroup("Health")] 
+        [FoldoutGroup("BALANCE")] 
         public float regenerateHpIntervalSec = 1f;
 
         /// <summary>

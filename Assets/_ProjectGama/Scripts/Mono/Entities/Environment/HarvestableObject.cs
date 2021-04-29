@@ -25,8 +25,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         private Color originalColor;
         private Color transparentColor;
         
+        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
         public int droppedWhenKilled = 1;
+        
+        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
         public int droppedPerHit = 1;
+        
+        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
         public int droppedEveryHpLoss = 60;
 
         protected int resourcesToDrop;

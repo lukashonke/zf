@@ -1,12 +1,15 @@
 ﻿using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Newtonsoft.Json;
+using Sirenix.OdinInspector;
+using UnityEngine;
 
 namespace _ProjectGama.Scripts.Mono.Entities.Structures.Buildings
 {
     [JsonObject(MemberSerialization.OptIn)]
     public class Cottage : Structure
     {
+        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
         public int populationLimitGenerate;
         
         public Cottage()
