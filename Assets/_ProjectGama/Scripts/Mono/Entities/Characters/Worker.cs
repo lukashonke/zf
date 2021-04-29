@@ -1367,7 +1367,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (!Gamestatus.Instance.CanMine(GameResource.Wood))
             {
                 Message($"We have no {GameResource.Wood} resource collector!");
-                return false;
+                return true;
             }
             
             Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
@@ -1395,7 +1395,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (!Gamestatus.Instance.CanMine(rock.resource))
             {
                 Message($"We have no {rock.resource} resource collector!");
-                return false;
+                return true;
             }
             
             Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
@@ -1755,7 +1755,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     if (ForceChopDownTree(tree))
                     {
-                        Message("I'll chop it down.");
+                        //Message("I'll chop it down.");
                         return true;
                     }
                 }
@@ -1763,7 +1763,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     if (ForceMineRock(rock))
                     {
-                        Message("I'll mine it.");
+                        //Message("I'll mine it.");
                         return true;
                     }
                 }
