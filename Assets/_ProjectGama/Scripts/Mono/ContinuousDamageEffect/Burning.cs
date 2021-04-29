@@ -27,7 +27,7 @@ namespace _ProjectGama.Scripts.Mono.ContinuousDamageEffect
                 while (currentBurningDuration < this.BurningDuration)
                 {
                     currentBurningDuration++;
-                    character.ReceiveDamage(BurningDamagePerTime, null, false, Vector3.zero, AttackType.Heat);
+                    character.ReceiveCalculateDamage(BurningDamagePerTime, null, false, Vector3.zero, AttackType.Heat);
                     yield return waiter;
                 }
 

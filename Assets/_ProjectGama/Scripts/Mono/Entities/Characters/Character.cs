@@ -1105,6 +1105,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         }
 
+        public ReceiveDamageResult ReceiveCalculateDamage(int damage, Entity dealer, bool isCritical,
+            Vector3 damageLocation, AttackType attackType)
+        {
+            Utils.CalculateFinalDamage(ref damage, isCritical, attackType, this, dealer);
+            var result = this.ReceiveDamage(damage, dealer, isCritical, damageLocation, attackType);
+            return result;
+        }
+
         public override ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation, AttackType attackType)
         {
             var result = base.ReceiveDamage(damage, dealer, isCritical, damageLocation, attackType);
