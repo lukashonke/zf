@@ -140,6 +140,7 @@ GameObject:
   - component: {fileID: 8836939977304326257}
   - component: {fileID: -3365947756846633404}
   - component: {fileID: 5990234960664337207}
+  - component: {fileID: 3892724365618406183}
   m_Layer: 8
   m_Name: ShipCannon
   m_TagString: Untagged
@@ -350,6 +351,26 @@ MonoBehaviour:
     - Name: Ai
       Entry: 6
       Data: 
+    - Name: animationReferences
+      Entry: 7
+      Data: 0|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[UnityEngine.AnimationClip,
+        UnityEngine.AnimationModule]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 1|System.Collections.Generic.GenericEqualityComparer`1[[System.String,
+        mscorlib]], mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: animator
       Entry: 6
       Data: 
@@ -358,11 +379,11 @@ MonoBehaviour:
       Data: 
     - Name: AggressionPoints
       Entry: 7
-      Data: 0|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
+      Data: 2|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
         Assembly-CSharp],[System.Int32, mscorlib]], mscorlib
     - Name: comparer
       Entry: 7
-      Data: 1|System.Collections.Generic.ObjectEqualityComparer`1[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
+      Data: 3|System.Collections.Generic.ObjectEqualityComparer`1[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 8
@@ -378,11 +399,11 @@ MonoBehaviour:
       Data: 
     - Name: AggressionPointsSave
       Entry: 7
-      Data: 2|System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Int32,
+      Data: 4|System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Int32,
         mscorlib]], mscorlib
     - Name: comparer
       Entry: 7
-      Data: 3|System.Collections.Generic.GenericEqualityComparer`1[[System.Int64,
+      Data: 5|System.Collections.Generic.GenericEqualityComparer`1[[System.Int64,
         mscorlib]], mscorlib
     - Name: 
       Entry: 8
@@ -416,11 +437,11 @@ MonoBehaviour:
       Data: 
     - Name: movementSpeedMultipliers
       Entry: 7
-      Data: 4|System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Single,
+      Data: 6|System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Single,
         mscorlib]], mscorlib
     - Name: comparer
       Entry: 9
-      Data: 3
+      Data: 5
     - Name: 
       Entry: 12
       Data: 0
@@ -435,11 +456,11 @@ MonoBehaviour:
       Data: 
     - Name: upgrades
       Entry: 7
-      Data: 5|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Data.Upgrade,
+      Data: 7|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Data.Upgrade,
         Assembly-CSharp]], mscorlib
     - Name: comparer
       Entry: 7
-      Data: 6|System.Collections.Generic.ObjectEqualityComparer`1[[System.Type, mscorlib]],
+      Data: 8|System.Collections.Generic.ObjectEqualityComparer`1[[System.Type, mscorlib]],
         mscorlib
     - Name: 
       Entry: 8
@@ -455,11 +476,11 @@ MonoBehaviour:
       Data: 
     - Name: damageModifiers
       Entry: 7
-      Data: 7|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Common.DamageModifiers.DamageModifier,
+      Data: 9|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Common.DamageModifiers.DamageModifier,
         Assembly-CSharp]], mscorlib
     - Name: comparer
       Entry: 9
-      Data: 6
+      Data: 8
     - Name: 
       Entry: 12
       Data: 0
@@ -470,6 +491,9 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: selectedAmmoEffect
+      Entry: 6
+      Data: 
+    - Name: activeContinuousDamageEffectTypes
       Entry: 6
       Data: 
     - Name: reloadBar
@@ -496,6 +520,10 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+  hp: 500
+  armor: 0
+  maxHp: 500
+  maxArmor: 0
   parentEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
@@ -520,10 +548,6 @@ MonoBehaviour:
   activityPoints: 0
   physicalSize: 1
   physicalWeight: 1
-  hp: 500
-  armor: 0
-  maxHp: 500
-  maxArmor: 0
   isAlive: 0
   armorStrength: 0
   armorType: 0
@@ -589,6 +613,8 @@ MonoBehaviour:
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
+  meleeAttackReuse: 1
+  nextMeleeAttackTime: 0
   distanceToSetEnemyAsAttackTarget: 0.5
   meleeDistance: 0.5
   isCurrentlyMeleeAttacking: 0
@@ -660,6 +686,7 @@ MonoBehaviour:
   maxAngleToHelpAim: 3
   nextFireTime: 0
   nextCanResetRotationTime: 0
+  IsReloaded: 0
   kaboomShotSound: 
 --- !u!114 &5990234960664337207
 MonoBehaviour:
@@ -679,6 +706,25 @@ MonoBehaviour:
   curArmor: 0
   displayThresholdPercent: 0.99
   forceDraw: 0
+--- !u!95 &3892724365618406183
+Animator:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8795879104090344160}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 3b636ae8eb5f1a64ab400710c577aca5, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!1001 &1243069793062011689
 PrefabInstance:
   m_ObjectHideFlags: 0

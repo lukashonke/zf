@@ -31,6 +31,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         private ParticleSystem reloadedFireEffect;
         private ParticleSystem kaboomShotEffect;
+        private Animator animator;
 
         public ShipCannonTrap()
         {
@@ -40,6 +41,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             base.Awake();
             var effects = GetComponentsInChildren<ParticleSystem>();
+            this.animator = GetComponent<Animator>();
 
             foreach (var ef in effects)
             {
@@ -60,12 +62,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             {
                 this.reloadedFireEffect.Stop(true);
             }
+
+            if (isReloading)
+            {
+                this.animator.SetTrigger("reloading");
+            }
         }
 
         public override void Fire(Vector3 target)
         {
             base.Fire(target);
-
+            this.animator.SetTrigger("shooting");
             this.kaboomShotEffect.Play(true);
             SoundManager.PlaySoundAtTransform(this.kaboomShotSound, this.transform);
         }
