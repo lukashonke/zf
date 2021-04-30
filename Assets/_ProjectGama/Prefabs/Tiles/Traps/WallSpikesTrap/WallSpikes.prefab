@@ -346,6 +346,7 @@ MonoBehaviour:
   buildDuration: 3
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
+  spawnUnitPosition: {fileID: 0}
   tile: {fileID: 0}
   damageOverlay: {fileID: 0}
   damageOverlayMask: {fileID: 0}
@@ -353,6 +354,8 @@ MonoBehaviour:
   leftOverWhenKilled: {fileID: 0}
   startPosition: {x: 0, y: 0, z: 0}
   tilesPositions: []
+  width: 1
+  height: 1
   regenerateHpAmount: 10
   regenerateHpIntervalSec: 1
   canBeAttackedWhenSeen: 0
@@ -362,6 +365,8 @@ MonoBehaviour:
   buildUnitsQueueSize: 5
   buildUnitsInProgressCount: 1
   buildDurationMul: 1
+  isWalkable: 1
+  isBuilding: 0
   spikedSound: 
   dealDamageSound: 
   onVelocityDamageSound: 
@@ -381,6 +386,8 @@ MonoBehaviour:
   holdDurationSeconds: 10
   minVelocityToBeSpiked: 2
   velocityToDamageMultiplier: 3
+  bleedingEffectPrefab: {fileID: 4820539300550631127, guid: 7f1652ba3810a2c44b707458e367778d,
+    type: 3}
 --- !u!114 &2668701420153700318
 MonoBehaviour:
   m_ObjectHideFlags: 0

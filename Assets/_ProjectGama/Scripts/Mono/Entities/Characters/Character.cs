@@ -298,7 +298,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [HideInInspector]
         public bool transformationCoroutineRunning = false;
 
-        public List<ContinuousDamageType> activeContinuousDamageEffectTypes;
+        public HashSet<ContinuousDamageType> activeContinuousDamageEffectTypes;
 
         #region privates
 
@@ -339,7 +339,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override void Awake()
         {
             base.Awake();
-
+            this.activeContinuousDamageEffectTypes = new HashSet<ContinuousDamageType>();
             seeker = GetComponent<Seeker>();
             rvoController = GetComponent<RVOController>();
             renderer = GetComponent<SpriteRenderer>();
@@ -1098,6 +1098,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public virtual void OnDeadBodyDisappear()
         {
 
+        }
+
+        public ReceiveDamageResult ReceiveCalculateDamage(int damage, Entity dealer, bool isCritical,
+            Vector3 damageLocation, AttackType attackType)
+        {
+            Utils.CalculateFinalDamage(ref damage, isCritical, attackType, this, dealer);
+            var result = this.ReceiveDamage(damage, dealer, isCritical, damageLocation, attackType);
+            return result;
         }
 
         public override ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation, AttackType attackType)

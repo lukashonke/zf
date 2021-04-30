@@ -8,7 +8,10 @@ using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Util;
+using Newtonsoft.Json;
+using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Serialization;
 using Utils = Assets._ProjectGama.Scripts.Util.Utils;
 
 public class FlamethrowerTrap : ShootingTrap
@@ -93,14 +96,22 @@ public class FlamethrowerTrap : ShootingTrap
         isFiring = false;
     }
 
+    [FormerlySerializedAs("DamagePerTime")] [JsonProperty][FoldoutGroup("Trap")]
+    public int BurningDamagePerTime = 4;
+
+    [JsonProperty] [FoldoutGroup("Trap")] public float BurningDuration = 15f;
+    
     private void StartBurning(Character target)
     {
         if(target.activeContinuousDamageEffectTypes.Contains(ContinuousDamageType.Burning)) return;
         
         var go = Instantiate(burningEffectPrefab, target.GetPosition(), Quaternion.identity, target.gameObject.transform);
-        var burning = go.GetComponent<Burning>();
-        burning.character = target;
-        StartCoroutine(burning.CreateEffectWithDamage());
+        var burningDamage = go.GetComponent<BurningDamage>();
+        
+        burningDamage.Character = target;
+        burningDamage.DamagePerTime = this.BurningDamagePerTime;
+        burningDamage.DamageDuration = this.BurningDuration;
+        StartCoroutine(burningDamage.CreateEffectWithDamage());
     }
     
     public override bool NeedsToBuyAmmo()
