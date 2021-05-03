@@ -26,17 +26,13 @@ public class BearTrap : ReloadingTrap
     [SerializeField] [FoldoutGroup("Trap")]
     public float bleedGiveInterval = 2;
 
-    [SerializeField][FoldoutGroup("Images")]
-    public Sprite reloadedSprite;
-
-    [SerializeField][FoldoutGroup("Images")]
-    public Sprite shootedSprite;
-
+    private Animator animator;
     private bool isReloaded = true;
 
     public override void Start()
     {
         base.Start();
+        this.animator = GetComponent<Animator>();
     }
 
     public override bool CanReload()
@@ -53,7 +49,7 @@ public class BearTrap : ReloadingTrap
     {
         base.Reload(sendMsg);
         this.isReloaded = true;
-        this.renderer.sprite = this.reloadedSprite;
+        this.animator.SetTrigger("reloading");
     }
 
     public override void OnTriggerEnter2D(Collider2D collider)
@@ -65,7 +61,7 @@ public class BearTrap : ReloadingTrap
         {
             if (!this.IsTriggered && entity is Zombie)
             {
-                this.renderer.sprite = this.shootedSprite;
+                this.animator.SetTrigger("shooting");
                 entity.SetRooted(true, this, Time.time + this.immobilizeDuration);
                 entity.SetBleeding(true, Time.time + this.bleedGiveDuration, this.bleedDamage, bleedInterval);
                 
