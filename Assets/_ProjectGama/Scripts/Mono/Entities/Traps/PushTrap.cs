@@ -320,6 +320,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                 character.TemporarilyChangeRigidBodyType(true);
 
+                character.SetPushedByTrap();
+
                 if (stunDuration > 0)
                 {
                     character.ReceiveStun(stunDuration, this);
@@ -327,6 +329,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                 DealDamage(character, collision.GetContact(0).point);
             }
+        }
+
+        public override int GetCollisionDamage(Entity collidedWith, float collisionVelocity)
+        {
+            /*if (collidedWith.rb != null)
+            {
+                // push trap can deal collision damage only if target is already being pushed
+                // otherwise push trap would deal damage even to pushed enemies
+                if (collidedWith.rb.velocity.magnitude <= 1)
+                {
+                    return 0;
+                }
+            }*/
+            
+            return base.GetCollisionDamage(collidedWith, collisionVelocity);
         }
 
         private void DealDamage(Character character, Vector3 position)

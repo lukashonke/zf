@@ -313,6 +313,9 @@ MonoBehaviour:
     - Name: selectedAmmoEffect
       Entry: 6
       Data: 
+    - Name: activeContinuousDamageEffectTypes
+      Entry: 6
+      Data: 
     - Name: zombieRageBar
       Entry: 6
       Data: 
@@ -470,7 +473,6 @@ MonoBehaviour:
   meleeAttackSchedulesEnd: 1
   structureStandingOn: {fileID: 0}
   transformationCoroutineRunning: 0
-  activeContinuousDamageEffectTypes: 
   onZombieRandomSound: '[None]'
   aiUpdateInterval: 0.5
   visibilityRange: 5
@@ -497,8 +499,8 @@ MonoBehaviour:
   isInZombieStorage: 0
   goldAwarded: 10
   essenceAwarded: 5
-  extractEssenceDuration: 3
-  burnDuration: 4
+  extractEssenceDuration: 1.5
+  burnDuration: 2
   predictTargetMovement: 1
   isZombieLeader: 0
   zombieLeadRange: 5

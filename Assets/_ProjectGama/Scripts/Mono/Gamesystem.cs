@@ -84,6 +84,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("References")] public TileNotifier TileNotifier;
         [FoldoutGroup("References")] public UltimateTextDamageManager TextManager;
         [FoldoutGroup("References")] public SkillSystem SkillSystem;
+        [FoldoutGroup("References")] public MapGenerator MapGenerator;
+
         //[FoldoutGroup("References")]public MMFeedback MMFeedback;
 
         [FoldoutGroup("References")]public Grid Grid;
@@ -138,6 +140,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             TileNotifier = GameObject.Find("TileNotifier").GetComponent<TileNotifier>();
             TextManager = GameObject.Find("TextDamageManager").GetComponent<UltimateTextDamageManager>();
             SkillSystem = new SkillSystem();
+            MapGenerator = GameObject.Find("MapGenerator").GetComponent<MapGenerator>();
             
             trapTriggersParent = GameObject.Find("TrapTriggers");
 

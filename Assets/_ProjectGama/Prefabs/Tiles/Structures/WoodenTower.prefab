@@ -214,6 +214,10 @@ MonoBehaviour:
     - Name: inProgressBuilds
       Entry: 6
       Data: 
+  hp: 1200
+  armor: 0
+  maxHp: 1200
+  maxArmor: 0
   parentEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
@@ -237,11 +241,11 @@ MonoBehaviour:
   team: 0
   activityPoints: 10
   physicalSize: 1
-  hp: 1200
-  maxHp: 1200
-  armor: 0
-  maxArmor: 0
+  physicalWeight: 1
   isAlive: 0
+  armorStrength: 0
+  armorType: 0
+  attackType: 0
   attackers: []
   attackersCount: 0
   carriedBy: {fileID: 0}
@@ -251,6 +255,7 @@ MonoBehaviour:
   buildDuration: 3
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
+  spawnUnitPosition: {fileID: 0}
   tile: {fileID: 11400000, guid: e20c6ffb3a2505b4495b8d6d3e34ca02, type: 2}
   damageOverlay: {fileID: 4445291071954892589}
   damageOverlayMask: {fileID: 0}
@@ -259,6 +264,8 @@ MonoBehaviour:
     type: 3}
   startPosition: {x: 0, y: 0, z: 0}
   tilesPositions: []
+  width: 1
+  height: 1
   regenerateHpAmount: 10
   regenerateHpIntervalSec: 1
   canBeAttackedWhenSeen: 0
@@ -268,10 +275,12 @@ MonoBehaviour:
   buildUnitsQueueSize: 5
   buildUnitsInProgressCount: 1
   buildDurationMul: 1
+  isWalkable: 1
+  material: 1
+  isBuilding: 0
   canSurroundRooms: 1
   pathfindingTag: 7
   pathfindingTagWhenAnyChildObject: 2
-  isWalkable: 1
   wallType: 0
   neighbourWalls: []
 --- !u!212 &6713588047526161907
@@ -543,6 +552,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
         type: 3}
+      propertyPath: m_RootOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.269
       objectReference: {fileID: 0}
@@ -558,6 +572,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
         type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
@@ -569,16 +588,6 @@ PrefabInstance:
     - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
-        type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
-        type: 3}
-      propertyPath: m_RootOrder
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,

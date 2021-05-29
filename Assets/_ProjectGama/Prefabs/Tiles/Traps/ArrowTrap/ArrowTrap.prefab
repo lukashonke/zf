@@ -1,5 +1,65 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &62234513016554983
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5464139989472394493}
+  m_Layer: 8
+  m_Name: Muzzle (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5464139989472394493
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 62234513016554983}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.049, y: -0.169, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 132071381038193966}
+  m_RootOrder: 7
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1164989574030943514
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8255543694845875229}
+  m_Layer: 8
+  m_Name: Muzzle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8255543694845875229
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1164989574030943514}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.071, y: -0.18, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 132071381038193966}
+  m_RootOrder: 6
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7192405959226596185
 GameObject:
   m_ObjectHideFlags: 0
@@ -111,7 +171,6 @@ GameObject:
   - component: {fileID: 4609867099861056740}
   - component: {fileID: -2338341818959282176}
   - component: {fileID: 4110361601857628116}
-  - component: {fileID: 5141004477105225392}
   m_Layer: 8
   m_Name: ArrowTrap
   m_TagString: Untagged
@@ -136,6 +195,8 @@ Transform:
   - {fileID: 4170124032091167095}
   - {fileID: 4490367624652911838}
   - {fileID: 6745175254651960711}
+  - {fileID: 8255543694845875229}
+  - {fileID: 5464139989472394493}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -430,111 +491,12 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-    - Name: availableAmmoEffects
-      Entry: 7
-      Data: 9|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.AmmoEffects.BaseAmmoEffect,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 3
-    - Name: 
-      Entry: 7
-      Data: 10|Assets._ProjectGama.Scripts.Data.AmmoEffects.PushbackAmmoEffect, Assembly-CSharp
-    - Name: uiAmmoTypeTitle
-      Entry: 1
-      Data: Arrow Effect
-    - Name: requiredResource
-      Entry: 3
-      Data: 3
-    - Name: requiredResourceAmount
-      Entry: 3
-      Data: 1
-    - Name: effectClass
-      Entry: 3
-      Data: 1
-    - Name: customName
-      Entry: 6
-      Data: 
-    - Name: customDescription
-      Entry: 6
-      Data: 
-    - Name: forceApply
-      Entry: 4
-      Data: 500
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 11|Assets._ProjectGama.Scripts.Data.AmmoEffects.BleedAmmoEffect, Assembly-CSharp
-    - Name: uiAmmoTypeTitle
-      Entry: 1
-      Data: Arrow Effect
-    - Name: requiredResource
-      Entry: 3
-      Data: 3
-    - Name: requiredResourceAmount
-      Entry: 3
-      Data: 1
-    - Name: effectClass
-      Entry: 3
-      Data: 1
-    - Name: customName
-      Entry: 6
-      Data: 
-    - Name: customDescription
-      Entry: 6
-      Data: 
-    - Name: bleedChance
-      Entry: 3
-      Data: 100
-    - Name: projectileBleedIntervalSec
-      Entry: 4
-      Data: 1
-    - Name: projectileApplyBleedDamagePerTick
-      Entry: 3
-      Data: 5
-    - Name: projectileBleedDuration
-      Entry: 4
-      Data: 10
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 12|Assets._ProjectGama.Scripts.Data.AmmoEffects.NoAmmoEffect, Assembly-CSharp
-    - Name: uiAmmoTypeTitle
-      Entry: 1
-      Data: Arrow Effect
-    - Name: requiredResource
-      Entry: 3
-      Data: 11
-    - Name: requiredResourceAmount
-      Entry: 3
-      Data: 0
-    - Name: effectClass
-      Entry: 3
-      Data: 0
-    - Name: customName
-      Entry: 6
-      Data: 
-    - Name: customDescription
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
   hp: 10
   armor: 0
   maxHp: 10
   maxArmor: 0
   parentEntity: {fileID: 0}
+  parentEntityEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
@@ -654,13 +616,12 @@ MonoBehaviour:
   meleeAttackSchedulesEnd: 0
   structureStandingOn: {fileID: 0}
   transformationCoroutineRunning: 0
-  activeContinuousDamageEffectTypes: 
   trapTrigger: {fileID: 0}
   workerAccessPoint: {fileID: 0}
   tiles: []
   reloadIndicator: {fileID: 0}
   triggerTiles: []
-  reloadTrapSpeed: 1.5
+  reloadTrapSpeed: 1.75
   assignedWorkers: []
   triggeredBy: []
   maxTriggerDistanceFromTrap: 7
@@ -678,7 +639,7 @@ MonoBehaviour:
   hasSilencedSound: 0
   canAutoAim: 0
   fireInterval: 1
-  fireSpreadDegrees: 3.5
+  fireSpreadDegrees: 0
   maxAmmo: 2
   ammo: 0
   loadedAmmoType: 11
@@ -697,6 +658,9 @@ MonoBehaviour:
   nextFireTime: 0
   nextCanResetRotationTime: 0
   IsReloaded: 0
+  muzzles:
+  - {fileID: 1164989574030943514}
+  - {fileID: 62234513016554983}
 --- !u!114 &4609867099861056740
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -758,25 +722,6 @@ MonoBehaviour:
   curArmor: 0
   displayThresholdPercent: 0.99
   forceDraw: 0
---- !u!95 &5141004477105225392
-Animator:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8795879104090344160}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: ac147ba9e5478b1488b72288a4670237, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!1001 &1021904394925004301
 PrefabInstance:
   m_ObjectHideFlags: 0

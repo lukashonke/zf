@@ -28,10 +28,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     public class ArrowTrap : ShootingTrap, ICanFire
     {
         private Animator animator;
+
+        public GameObject[] muzzles;
         
         public ArrowTrap()
         {
             
+        }
+
+        private int lastMuzzle = 0;
+        
+        public override Vector3 GetMuzzleForProjectilePosition()
+        {
+            if (muzzles == null || muzzles.Length == 0) return base.GetMuzzleForProjectilePosition();
+
+            lastMuzzle++;
+            if(lastMuzzle >= muzzles.Length) lastMuzzle = 0;
+            return muzzles[lastMuzzle].transform.position;
         }
 
         public override void Awake()

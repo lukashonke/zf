@@ -346,11 +346,12 @@ MonoBehaviour:
     - Name: wasAttackedBy
       Entry: 6
       Data: 
-  hp: 3000
+  hp: 2500
   armor: 0
-  maxHp: 3000
+  maxHp: 2500
   maxArmor: 0
   parentEntity: {fileID: 0}
+  parentEntityEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
@@ -470,7 +471,6 @@ MonoBehaviour:
   meleeAttackSchedulesEnd: 1
   structureStandingOn: {fileID: 0}
   transformationCoroutineRunning: 0
-  activeContinuousDamageEffectTypes: 
   onZombieRandomSound: '[None]'
   aiUpdateInterval: 0.5
   visibilityRange: 5

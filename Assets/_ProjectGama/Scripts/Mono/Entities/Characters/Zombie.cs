@@ -845,6 +845,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             base.OnDeadBodyDisappear();
         }
 
+        public override bool CanBurn()
+        {
+            return true;
+        }
+
         /// <summary>
         /// When zombie is idle and roams around randomly, this is the position his random movement 'sort of' aim to. In time, he will there.
         /// </summary>

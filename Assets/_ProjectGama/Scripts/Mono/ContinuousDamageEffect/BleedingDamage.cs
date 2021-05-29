@@ -27,7 +27,7 @@ namespace _ProjectGama.Scripts.Mono.ContinuousDamageEffect
                 while (currentBleedingDuration < this.DamageDuration)
                 {
                     currentBleedingDuration++;
-                    Character.ReceiveCalculateDamage(DamagePerTime, null, false, Vector3.zero, AttackType.Bleed);
+                    Entity.ReceiveCalculateDamage(DamagePerTime, null, false, Vector3.zero, AttackType.Bleed);
                     yield return waiter;
                 }
                 

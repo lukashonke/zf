@@ -900,7 +900,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.ArrowTrap,
                         label = "Dual Crossbow trap",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 150)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 125)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
                         {
@@ -1308,7 +1308,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.Worker,
                         label = "Worker",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 20), new ItemCost(GameResource.Wood, 50)},
                         //priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.workerPrefab.GetPlayer().dailyWage)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()

@@ -1354,6 +1354,15 @@ namespace Assets._ProjectGama.Scripts.Util
             return true;
         }
 
+        public static void CalculateFinalDamage(ref float damage, bool isCritical, AttackType attackType, Entity receiver, Entity dealer)
+        {
+            int damageInt = (int) (damage * 1000);
+
+            CalculateFinalDamage(ref damageInt, isCritical, attackType, receiver, dealer);
+
+            damage = damageInt / 1000f;
+        }
+
         public static void CalculateFinalDamage(ref int damage, bool isCritical, AttackType attackType, Entity receiver, Entity dealer)
         {
             if (receiver is Character receiverCharacter)

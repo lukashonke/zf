@@ -298,8 +298,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [HideInInspector]
         public bool transformationCoroutineRunning = false;
 
-        public HashSet<ContinuousDamageType> activeContinuousDamageEffectTypes;
-
         #region privates
 
         protected float rotationTargetDifference; // how many degrees are missing to be rotated against target
@@ -339,7 +337,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override void Awake()
         {
             base.Awake();
-            this.activeContinuousDamageEffectTypes = new HashSet<ContinuousDamageType>();
             seeker = GetComponent<Seeker>();
             rvoController = GetComponent<RVOController>();
             renderer = GetComponent<SpriteRenderer>();
@@ -1100,14 +1097,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         }
 
-        public ReceiveDamageResult ReceiveCalculateDamage(int damage, Entity dealer, bool isCritical,
-            Vector3 damageLocation, AttackType attackType)
-        {
-            Utils.CalculateFinalDamage(ref damage, isCritical, attackType, this, dealer);
-            var result = this.ReceiveDamage(damage, dealer, isCritical, damageLocation, attackType);
-            return result;
-        }
-
         public override ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation, AttackType attackType)
         {
             var result = base.ReceiveDamage(damage, dealer, isCritical, damageLocation, attackType);
@@ -1427,11 +1416,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             PathClaim(p);
         }
 
-        public override void ApplyCollisionDamage(Entity collidedWith, float velocity, Collision2D collision)
+        public override void ApplyCollisionDamage(Entity collidedWith, float collisionVelocity, Collision2D collision)
         {
-            base.ApplyCollisionDamage(collidedWith, velocity, collision);
+            base.ApplyCollisionDamage(collidedWith, collisionVelocity, collision);
 
-            if (velocity > 2)
+            if (collisionVelocity > 2)
             {
                 if (nextCollisionDamageTime < Time.time || !collidedWith.CollisionDamageHasReuse())
                 {
@@ -1439,13 +1428,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                     var angle = Utils.GetCollisionAngle(collision);
 
-                    var damage = collidedWith.GetCollisionDamage(velocity);
-                    
+                    var damage = collidedWith.GetCollisionDamage(this, collisionVelocity);
+
                     Utils.CalculateFinalDamage(ref damage, false, AttackType.PhysicalForce, this, collidedWith);
 
                     Debug.Log("collision damage " + damage + ", angle " + angle);
-
-                    Message("Collision damage!" + damage + " " + collidedWith.name);
 
                     if (damage > 0 && Math.Abs(angle) > 95)
                     {
@@ -1457,7 +1444,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     }
                 }
 
-                Debug.Log("velocity collision " + velocity);
+                Debug.Log("velocity collision " + collisionVelocity);
             }
 
         }
@@ -1478,6 +1465,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 var velocity = collision.relativeVelocity.magnitude;
 
                 ApplyCollisionDamage(collidedWith, velocity, collision);
+            }
+            else
+            {
+                //if (pushedByTrapTime + 1.5f > Time.time)
+                {
+                    var collisionBehaviour = collision.collider.gameObject.GetComponent<CollisionBehaviour>();
+
+                    if (collisionBehaviour != null && collisionBehaviour.GetParent() != null)
+                    {
+                        var velocity = collision.relativeVelocity.magnitude;
+
+                        Debug.Log($"Collision Enter: with: " + collision.gameObject.name + ", RELATIVE VEL: " + velocity + ", RB: " + collision.rigidbody?.velocity.magnitude + " (" + collision.rigidbody?.gameObject.name + "), Other RB: " + collision.otherRigidbody?.velocity.magnitude + "(" + collision.otherRigidbody?.gameObject.name + ")");
+                        ApplyCollisionDamage(collisionBehaviour.GetParent(), velocity, collision);
+                    }
+                }
             }
         }
 

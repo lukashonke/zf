@@ -19,6 +19,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
         public List<Transform> spawns = new List<Transform>();
 
+        public bool spawnOnAllSpawns;
+
         private Dictionary<ContinousAttacksEnemyClass, List<GameObject>> prefabs;
 
         public void OnStart()
@@ -124,7 +126,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                 {
                     kp.lastSpawnTime = Time.time;
                     kp.nextSpawnTime = kp.lastSpawnTime + (60 / kp.countPerMinute);
-                    SpawnSingle(spawns[Random.Range(0, spawns.Count)], kp, 1);
+
+                    if (spawnOnAllSpawns)
+                    {
+                        foreach (var spawn in spawns)
+                        {
+                            if (spawn.gameObject.GetEntity() is ZombieHole hole)
+                            {
+                                if (hole.enabled)
+                                {
+                                    SpawnSingle(spawn, kp, 1);
+                                }
+                            }
+                        }
+                    }
+                    else
+                    {
+                        SpawnSingle(spawns[Random.Range(0, spawns.Count)], kp, 1);
+                    }
                 }
             }
         }

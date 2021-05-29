@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.DamageModifiers;
 using Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap;
@@ -46,7 +47,12 @@ namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
                 {
                     var duration = this.stunDuration;
 
-                    character.ReceiveStun(duration);
+                    Utils.CalculateFinalDamage(ref duration, false, AttackType.Stun, targetEntity, projectile.owner);
+
+                    if (duration > 0.1f)
+                    {
+                        character.ReceiveStun(duration);
+                    }
 
                     /*if (Utils.ChanceCheck(applyDamageWeaknessChance))
                     {

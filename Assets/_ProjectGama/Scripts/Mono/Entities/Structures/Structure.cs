@@ -110,6 +110,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         
         public bool isWalkable = true;
 
+        public StructureMaterial material = StructureMaterial.Wood;
+
         public override void Awake()
         {
             base.Awake();
@@ -707,7 +709,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         public virtual StructureMaterial GetMaterial()
         {
-            return StructureMaterial.Wood;
+            return material;
         }
 
         /// <summary>
@@ -840,7 +842,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             return "TODO";
         }
-        
+
+        public override bool CanBurn()
+        {
+            return material == StructureMaterial.Wood;
+        }
+
         public override IEnumerable<ContextAction> GetContextMenuActions()
         {
             return base.GetContextMenuActions().Union(new List<ContextAction>());

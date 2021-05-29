@@ -85,5 +85,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             return GameResource.DefaultArrow;
         }
+
+        public override Vector3 GetPosition()
+        {
+            return this.transform.parent.transform.position;
+        }
     }
 }

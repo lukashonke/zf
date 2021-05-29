@@ -20,12 +20,12 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
 
         public override string GetName()
         {
-            return "5 Bullets";
+            return "3 Bullets";
         }
 
         public override string GetShortDescription()
         {
-            return "trap fires 5 bullets with spread at once";
+            return "trap fires 3 bullets with spread at once";
         }
 
         public override string GetLongDescription()
@@ -37,9 +37,9 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
         {
             var trap = (ShootingTrap) ch;
 
-            trap.projectilesShot = 5;
-            trap.maxAmmo = 5;
-            trap.ammo = 5;
+            trap.projectilesShot = 3;
+            trap.maxAmmo = 3;
+            trap.ammo = 3;
         }
 
         public override UpgradeBranch GetUpgradeBranch()
@@ -62,7 +62,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
             if (entity is Mono.Entities.Traps.StunTrap trap)
             {
                 var perpendicular = Utils.GetPerpendicularVector(trap.GetForwardVector()).normalized;
-                var projectilesShot = 5;
+                var projectilesShot = 3;
                 var from = entity.GetPosition();
 
                 var angle = -((trap.fireSpreadDegrees * projectilesShot) / 2f - (trap.fireSpreadDegrees / 2f));

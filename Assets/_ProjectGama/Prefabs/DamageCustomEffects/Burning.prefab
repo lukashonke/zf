@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8384633605708691598}
   - component: {fileID: 1026807868025853634}
+  - component: {fileID: 6154525570690226441}
   m_Layer: 0
   m_Name: Burning
   m_TagString: Untagged
@@ -41,10 +42,26 @@ MonoBehaviour:
   m_GameObject: {fileID: 4380206397460911831}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 14a757e497ca88b42898c759c8329127, type: 3}
+  m_Script: {fileID: 11500000, guid: a43dc17dbbd7fcc45b80267dd1c8d37b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   effect: {fileID: 2097192112607900788}
+--- !u!58 &6154525570690226441
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4380206397460911831}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  serializedVersion: 2
+  m_Radius: 0.59
 --- !u!1001 &2294754850617272542
 PrefabInstance:
   m_ObjectHideFlags: 0

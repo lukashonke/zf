@@ -24,7 +24,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     public enum CorpseDestroyPolicy
     {
         All,
-        OnlyExtracted
+        OnlyExtracted,
+        OnlyLiving
     }
     
     [JsonObject(MemberSerialization.OptIn)]
@@ -79,7 +80,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             
             if (!z.isAlive)
             {
+                if (corpseDestroyPolicy == CorpseDestroyPolicy.OnlyLiving)
+                {
+                    return -1;
+                }
+
                 priority = 100;
+
+                if (attackTarget == z)
+                {
+                    priority *= 50000;
+                }
+
                 if (z.linkedPathBlockId > 0)
                 {
                     priority += ((BlockedPath) Gamesystem.Instance.GetEntityById(z.linkedPathBlockId))?.corpsesCount ?? 0;
@@ -100,6 +112,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             else
             {
                 priority = 0;
+
+                if (attackTarget == z)
+                {
+                    priority = 5;
+                }
             }
 
             return priority;
@@ -316,6 +333,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                             name = "Burn Extracted corpses",
                             value = CorpseDestroyPolicy.OnlyExtracted,
                             selected = this.corpseDestroyPolicy == CorpseDestroyPolicy.OnlyExtracted
+                        },
+                        new DropdownItem
+                        {
+                            name = "Burn Alive",
+                            value = CorpseDestroyPolicy.OnlyLiving,
+                            selected = this.corpseDestroyPolicy == CorpseDestroyPolicy.OnlyLiving
                         }, 
                     };
                 }

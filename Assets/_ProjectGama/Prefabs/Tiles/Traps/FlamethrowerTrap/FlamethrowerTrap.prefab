@@ -521,7 +521,12 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+  hp: 150
+  armor: 0
+  maxHp: 150
+  maxArmor: 0
   parentEntity: {fileID: 0}
+  parentEntityEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
@@ -545,14 +550,10 @@ MonoBehaviour:
   activityPoints: 0
   physicalSize: 1
   physicalWeight: 1
-  hp: 150
-  armor: 0
-  maxHp: 150
-  maxArmor: 0
   isAlive: 0
   armorStrength: 0
   armorType: 0
-  attackType: 0
+  attackType: 14
   attackers: []
   attackersCount: 0
   carriedBy: {fileID: 0}
@@ -645,7 +646,6 @@ MonoBehaviour:
   meleeAttackSchedulesEnd: 0
   structureStandingOn: {fileID: 0}
   transformationCoroutineRunning: 0
-  activeContinuousDamageEffectTypes: 
   trapTrigger: {fileID: 0}
   workerAccessPoint: {fileID: 0}
   tiles: []
@@ -654,7 +654,7 @@ MonoBehaviour:
   reloadTrapSpeed: 2
   assignedWorkers: []
   triggeredBy: []
-  maxTriggerDistanceFromTrap: 10
+  maxTriggerDistanceFromTrap: 2
   isReloading: 0
   canBeActivatedByFriendly: 1
   triggerThickness: 0.5
@@ -691,8 +691,10 @@ MonoBehaviour:
   throwerWeight: 45
   burningEffectPrefab: {fileID: 4380206397460911831, guid: bb808b41205c2f4438c01fa48758545d,
     type: 3}
-  attackDistance: 2.5
+  attackDistance: 2
   FireDuration: 10
+  BurningDamagePerTime: 4
+  BurningDuration: 60
   raycastAngle: 2.5
   fireDamage: 10
 --- !u!1001 &1243069793062011689
@@ -964,6 +966,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1022635343767072896, guid: a69a71d17633b48409526f3b52df279d,
         type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+    - target: {fileID: 1022635343767072896, guid: a69a71d17633b48409526f3b52df279d,
+        type: 3}
       propertyPath: m_Materials.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -980,27 +987,22 @@ PrefabInstance:
     - target: {fileID: 1022635343767072898, guid: a69a71d17633b48409526f3b52df279d,
         type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1022635343767072898, guid: a69a71d17633b48409526f3b52df279d,
         type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.15
-      objectReference: {fileID: 0}
-    - target: {fileID: 1022635343767072898, guid: a69a71d17633b48409526f3b52df279d,
-        type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.5
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1022635343767072898, guid: a69a71d17633b48409526f3b52df279d,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.25
+      value: 1.35
       objectReference: {fileID: 0}
     - target: {fileID: 1022635343767072898, guid: a69a71d17633b48409526f3b52df279d,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.73
+      value: 2.34
       objectReference: {fileID: 0}
     - target: {fileID: 1022635343767072898, guid: a69a71d17633b48409526f3b52df279d,
         type: 3}
@@ -1010,16 +1012,11 @@ PrefabInstance:
     - target: {fileID: 1022635343767072898, guid: a69a71d17633b48409526f3b52df279d,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071068
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1022635343767072898, guid: a69a71d17633b48409526f3b52df279d,
         type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 1022635343767072898, guid: a69a71d17633b48409526f3b52df279d,
-        type: 3}
-      propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1022635343767072898, guid: a69a71d17633b48409526f3b52df279d,
@@ -1030,7 +1027,7 @@ PrefabInstance:
     - target: {fileID: 1022635343767072898, guid: a69a71d17633b48409526f3b52df279d,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: -90
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1022635343767072898, guid: a69a71d17633b48409526f3b52df279d,
         type: 3}
@@ -1040,11 +1037,56 @@ PrefabInstance:
     - target: {fileID: 1022635343767072898, guid: a69a71d17633b48409526f3b52df279d,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 1022635343767072899, guid: a69a71d17633b48409526f3b52df279d,
         type: 3}
       propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1022635343767072899, guid: a69a71d17633b48409526f3b52df279d,
+        type: 3}
+      propertyPath: ShapeModule.type
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1022635343767072899, guid: a69a71d17633b48409526f3b52df279d,
+        type: 3}
+      propertyPath: ShapeModule.m_Scale.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1022635343767072899, guid: a69a71d17633b48409526f3b52df279d,
+        type: 3}
+      propertyPath: ShapeModule.m_Scale.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1022635343767072899, guid: a69a71d17633b48409526f3b52df279d,
+        type: 3}
+      propertyPath: ShapeModule.m_Scale.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1022635343767072899, guid: a69a71d17633b48409526f3b52df279d,
+        type: 3}
+      propertyPath: InitialModule.rotation3D
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1022635343767072899, guid: a69a71d17633b48409526f3b52df279d,
+        type: 3}
+      propertyPath: ShapeModule.boxThickness.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1022635343767072899, guid: a69a71d17633b48409526f3b52df279d,
+        type: 3}
+      propertyPath: ShapeModule.radiusThickness
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1022635343767072899, guid: a69a71d17633b48409526f3b52df279d,
+        type: 3}
+      propertyPath: ShapeModule.alignToDirection
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1022635343767072899, guid: a69a71d17633b48409526f3b52df279d,
+        type: 3}
+      propertyPath: InitialModule.startRotation.scalar
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

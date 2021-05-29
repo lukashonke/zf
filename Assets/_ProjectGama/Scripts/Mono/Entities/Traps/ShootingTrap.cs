@@ -303,10 +303,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             Debug.DrawLine(GetPosition(), target, Color.blue, 2f);
             var angle = -((fireSpreadDegrees * projectilesShot) / 2f - (fireSpreadDegrees / 2f));
 
-            var muzzle = this.GetMuzzleForProjectilePosition();
-
             for (int i = 0; i < projectilesShot; i++)
             {
+                var muzzle = this.GetMuzzleForProjectilePosition();
+
                 if (ammo >= ammoConsumedOnShot)
                 {
                     FireOneProjectile(target, angle, muzzle);
@@ -553,8 +553,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             if (canAutoAim)
             {
                 var pos = this.gameObject.transform.position;
-                var headingLeft = pos + GetForwardVector(-45) * maxTriggerDistanceFromTrap;
-                var headingRight = pos + GetForwardVector(45) * maxTriggerDistanceFromTrap;
+                var headingLeft = pos + GetForwardVector(originalRotation, -maxAngleToAutoFire) * maxTriggerDistanceFromTrap;
+                var headingRight = pos + GetForwardVector(originalRotation, maxAngleToAutoFire) * maxTriggerDistanceFromTrap;
 
                 ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(pos, headingLeft, Color.gray), 0.1f, this.gameObject, false, NotificationConstants.VisualiseTrapAim.ToString());
                 ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(pos, headingRight, Color.gray), 0.1f, this.gameObject, false, NotificationConstants.VisualiseTrapAim2.ToString());

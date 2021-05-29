@@ -334,6 +334,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 if (objectAtTile != null)
                 {
                     this.parentEntity = objectAtTile;
+                    this.parentEntityEntity = objectAtTile.GetEntity();
 
                     var objectAtTileStructure = objectAtTile.GetStructure();
                     if (objectAtTileStructure != null)

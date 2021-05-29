@@ -129,12 +129,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         
         private void StartBleeding(Character target)
         {
-            if (target.activeContinuousDamageEffectTypes.Contains(ContinuousDamageType.Bleeding)) return;
+            if (target.ActiveContinuousDamageEffectTypes.Contains(ContinuousDamageType.Bleeding)) return;
 
             var go = Instantiate(bleedingEffectPrefab, target.GetPosition(), Quaternion.identity, target.gameObject.transform);
             var bleedingDamage = go.GetComponent<BleedingDamage>();
 
-            bleedingDamage.Character = target;
+            bleedingDamage.Entity = target;
             bleedingDamage.DamagePerTime = this.bleedDamage;
             bleedingDamage.DamageDuration = this.bleedDuration;
             StartCoroutine(bleedingDamage.CreateEffectWithDamage());
@@ -212,7 +212,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return false;
         }
 
-        public override int GetCollisionDamage(float velocity)
+        public override int GetCollisionDamage(Entity collidedWith, float velocity)
         {
             //TODO not applied because collider is trigger
 
@@ -240,6 +240,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 if (objectAtTile != null)
                 {
                     this.parentEntity = objectAtTile;
+                    this.parentEntityEntity = objectAtTile.GetEntity();
 
                     var objectAtTileStructure = objectAtTile.GetStructure();
                     if (objectAtTileStructure != null)

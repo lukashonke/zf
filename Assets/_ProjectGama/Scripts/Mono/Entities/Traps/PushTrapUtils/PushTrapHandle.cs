@@ -2,7 +2,7 @@
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps.PushTrapUtils
 {
-    public class PushTrapHandle : MonoBehaviour
+    public class PushTrapHandle : CollisionBehaviour
     {
         public Vector3 handleDefaultPos;
         public float handleDefaultRot;
@@ -55,6 +55,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps.PushTrapUtils
 
         public void OnTriggerStay2D(Collider2D collision)
         {
+        }
+
+        public override Entity GetParent()
+        {
+            return parent;
         }
     }
 }

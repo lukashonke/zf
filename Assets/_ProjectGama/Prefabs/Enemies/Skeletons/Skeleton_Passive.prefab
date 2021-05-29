@@ -368,6 +368,7 @@ MonoBehaviour:
   maxHp: 100
   maxArmor: 0
   parentEntity: {fileID: 0}
+  parentEntityEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
@@ -390,7 +391,7 @@ MonoBehaviour:
   team: 1
   activityPoints: 0
   physicalSize: 1
-  physicalWeight: 1
+  physicalWeight: 0.7
   isAlive: 0
   armorStrength: 0
   armorType: 8
@@ -487,7 +488,6 @@ MonoBehaviour:
   meleeAttackSchedulesEnd: 1
   structureStandingOn: {fileID: 0}
   transformationCoroutineRunning: 0
-  activeContinuousDamageEffectTypes: 
   onZombieRandomSound: 
   aiUpdateInterval: 0.5
   visibilityRange: 5

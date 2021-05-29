@@ -148,7 +148,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 0
+      selected: 1
       colorTag: 0
     - name: Tree01
       settings:
@@ -282,7 +282,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 1
+      selected: 0
       colorTag: 0
     - name: Tree02
       settings:
@@ -3998,7 +3998,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 0}
+        placeEulerAngles: {x: 0, y: 0, z: -180}
         placeScale: 1
         multibrushEnabled: 1
         multibrushSlots:
@@ -4104,7 +4104,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 2
-      selected: 0
+      selected: 1
       colorTag: 0
     - name: Weak
       settings:
@@ -4134,7 +4134,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 0}
+        placeEulerAngles: {x: 0, y: 0, z: -90}
         placeScale: 1
         multibrushEnabled: 1
         multibrushSlots:
@@ -4810,7 +4810,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 0}
+        placeEulerAngles: {x: 0, y: -180, z: 270}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -4944,7 +4944,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 0}
+        placeEulerAngles: {x: 0, y: 0, z: -90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -5182,7 +5182,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 1
+      selected: 0
       colorTag: 0
     - name: LycanSpreader_Passive
       settings:
@@ -6663,7 +6663,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 1
+      selected: 0
       colorTag: 0
     - name: WoodenTowerAndStairs
       settings:
@@ -7601,7 +7601,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 0
+      selected: 1
       colorTag: 0
     - name: BaseCenter
       settings:
@@ -8844,7 +8844,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: -90}
+        placeEulerAngles: {x: 0, y: 0, z: -270}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -8948,7 +8948,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 0
+      selected: 1
       colorTag: 0
     - name: CorpsePullTrap
       settings:
@@ -9112,7 +9112,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: -270}
+        placeEulerAngles: {x: 0, y: 0, z: -90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -9246,7 +9246,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 90}
+        placeEulerAngles: {x: 0, y: 0, z: -90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -9380,7 +9380,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: -270}
+        placeEulerAngles: {x: 0, y: 0, z: -90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -9514,7 +9514,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 90}
+        placeEulerAngles: {x: 0, y: 0, z: -90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -9648,7 +9648,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 90}
+        placeEulerAngles: {x: 0, y: 0, z: -90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -10184,7 +10184,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: -90}
+        placeEulerAngles: {x: 0, y: 0, z: -270}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -10452,7 +10452,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 0}
+        placeEulerAngles: {x: 0, y: 0, z: -90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -10586,7 +10586,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: -0}
+        placeEulerAngles: {x: 0, y: 0, z: -180}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -11360,7 +11360,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 1
+      selected: 0
       colorTag: 0
     - name: MachinegunTrap
       settings:
@@ -11390,7 +11390,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: -270}
+        placeEulerAngles: {x: 0, y: 0, z: -0}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -11524,7 +11524,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: -270}
+        placeEulerAngles: {x: 0, y: 0, z: -0}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -11799,7 +11799,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: -90}
+        placeEulerAngles: {x: 0, y: 0, z: -270}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -12878,7 +12878,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 0}
+        placeEulerAngles: {x: 0, y: 0, z: -270}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -12982,7 +12982,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 0
+      selected: 1
       colorTag: 0
     - name: ZombieHouse
       settings:
@@ -13384,14 +13384,14 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 1
+      selected: 0
       colorTag: 0
     levelsGamma: 1
     levelsInBlack: 0
     levelsInWhite: 255
     levelsOutBlack: 0
     levelsOutWhite: 255
-  activeTab: 7
+  activeTab: 5
   paintOnSelected: 0
   paintLayers:
     serializedVersion: 2

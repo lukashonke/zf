@@ -2027,7 +2027,7 @@ MonoBehaviour:
       Data: 1
     - Name: ammount
       Entry: 3
-      Data: 100
+      Data: 125
     - Name: 
       Entry: 8
       Data: 
@@ -2454,7 +2454,7 @@ MonoBehaviour:
       Data: 
     - Name: isLocked
       Entry: 5
-      Data: true
+      Data: false
     - Name: buildDuration
       Entry: 4
       Data: 0

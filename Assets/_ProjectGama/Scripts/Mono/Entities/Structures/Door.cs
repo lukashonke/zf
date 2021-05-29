@@ -120,7 +120,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
         }
 
-        public override int GetCollisionDamage(float velocity)
+        public override int GetCollisionDamage(Entity collidedWith, float velocity)
         {
             return 0;
         }

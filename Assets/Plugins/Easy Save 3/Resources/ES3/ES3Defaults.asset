@@ -30,19 +30,28 @@ MonoBehaviour:
     serializationDepthLimit: 32
     assemblyNames:
     - Assembly-CSharp
+    - ProceduralToolkit
     - AstarPathfindingProject
     - Assembly-CSharp-firstpass
+    - ProceduralToolkit.Samples
     - ShapesRuntime
+    - ProceduralToolkit.LibTessDotNet
     - DesignVariables
     - Sirenix.OdinInspector.CompatibilityLayer
     - CFXRRuntime
+    - ProceduralToolkit.FastNoiseLib
+    - ProceduralToolkit.ClipperLib
+    - ProceduralToolkit.Editor
     - AH_AssemblyDefinition
     - Heureka_GlobalAssemblyDefinition
     - DesignVariablesEditor
     - PsdPlugin
     - Sirenix.OdinInspector.CompatibilityLayer.Editor
     - AstarPathfindingProjectEditor
+    - ProceduralToolkit.Samples.Buildings.Editor
+    - ProceduralToolkit.Samples.LowPolyTerrain.Editor
     - ShapesEditor
+    - ProceduralToolkit.Samples.Chairs.Editor
     - CFXREditor
     - PackageToolsEditor
     - Sirenix.OdinInspector.Modules.UnityMathematics

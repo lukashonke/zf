@@ -481,7 +481,12 @@ MonoBehaviour:
     - Name: loadedAmmoEffect
       Entry: 6
       Data: 
+  hp: 400
+  armor: 0
+  maxHp: 400
+  maxArmor: 0
   parentEntity: {fileID: 0}
+  parentEntityEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
@@ -505,10 +510,6 @@ MonoBehaviour:
   activityPoints: 0
   physicalSize: 1
   physicalWeight: 1
-  hp: 400
-  armor: 0
-  maxHp: 400
-  maxArmor: 0
   isAlive: 0
   armorStrength: 0
   armorType: 1
@@ -579,7 +580,7 @@ MonoBehaviour:
   distanceToSetEnemyAsAttackTarget: 7
   meleeDistance: 1
   isCurrentlyMeleeAttacking: 0
-  meleeDamage: 25
+  meleeDamage: 35
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1
@@ -646,7 +647,7 @@ MonoBehaviour:
   guardTarget: {x: 0, y: 0, z: 0}
   hasRangedAttack: 1
   fullAutoShootInterval: 0
-  reloadDuration: 2.5
+  reloadDuration: 1.5
   canReloadWhileMoving: 0
   magazineCapacity: 1
   magazineAmmo: 1

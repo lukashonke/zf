@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using _ProjectGama.Scripts.Common;
+using _ProjectGama.Scripts.Mono.ContinuousDamageEffect;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
@@ -54,6 +55,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         
         
         [FoldoutGroup("References")][ReadOnly] public GameObject parentEntity;
+        [FoldoutGroup("References")][ReadOnly] public Entity parentEntityEntity;
         [HideInInspector][FoldoutGroup("References")] public Rigidbody2D rb;
         [HideInInspector][FoldoutGroup("References")] public Collider2D triggerCollider; // if entity has a trigger collider, its here. Otherwise any other collider is here
         [HideInInspector][FoldoutGroup("References")] public Collider2D physicsCollider; // if entity has a non-Trigger collider, its here. Otherwise any collider is here.
@@ -148,6 +150,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         [FoldoutGroup("BALANCE")][ShowIf("builtByWorker")][Tooltip("How long does it take to build this entity by a worker (or automatically).")]
         public float buildDuration = 4f;
+
+        [HideInInspector] private HashSet<ContinuousDamageType> activeContinuousDamageEffectTypes;
 
         /// <summary>
         /// saved material of this entity
@@ -455,6 +459,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         }
 
+        public ReceiveDamageResult ReceiveCalculateDamage(int damage, Entity dealer, bool isCritical,
+            Vector3 damageLocation, AttackType attackType)
+        {
+            Utils.CalculateFinalDamage(ref damage, isCritical, attackType, this, dealer);
+            var result = this.ReceiveDamage(damage, dealer, isCritical, damageLocation, attackType);
+            return result;
+        }
+
         /// <summary>
         /// apply damage to this entity
         /// </summary>
@@ -569,6 +581,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 return GetForwardVector();
 
             return Quaternion.Euler(new Vector3(0, 0, angle)) * GetForwardVector();
+        }
+
+        public Vector3 GetForwardVector(Quaternion fromRotation, float angle)
+        {
+            if (angle == 0)
+                return Utils.GetHeading(fromRotation);
+
+            return Quaternion.Euler(new Vector3(0, 0, angle)) * Utils.GetHeading(fromRotation);
         }
 
         public void SetRotation(Quaternion newRot)
@@ -736,6 +756,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 isSelectedByPlayer = value;
                 OnSelectedByPlayer(value);
             }
+        }
+
+        public HashSet<ContinuousDamageType> ActiveContinuousDamageEffectTypes
+        {
+            get => activeContinuousDamageEffectTypes;
+            set => activeContinuousDamageEffectTypes = value;
         }
 
         /// <summary>
@@ -1827,9 +1853,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// applies damage to this entity due to collision with another entity (such as wall)
         /// </summary>
         /// <param name="collidedWith">with what this entity collider</param>
-        /// <param name="velocity">velocity of collision</param>
+        /// <param name="collisionVelocity">velocity of collision</param>
         /// <param name="collision">position of contact</param>
-        public virtual void ApplyCollisionDamage(Entity collidedWith, float velocity, Collision2D collision)
+        public virtual void ApplyCollisionDamage(Entity collidedWith, float collisionVelocity, Collision2D collision)
         {
 
         }
@@ -1837,14 +1863,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// <summary>
         /// calculates velocity of collision into damage given by thsi entity
         /// </summary>
-        public virtual int GetCollisionDamage(float velocity)
+        public virtual int GetCollisionDamage(Entity collidedWith, float collisionVelocity)
         {
-            return (int) (velocity * Gamesystem.Instance.damageSettings.collisionDamageMultiplier);
+            return (int) (collisionVelocity * Gamesystem.Instance.damageSettings.collisionDamageMultiplier);
         }
 
         public virtual bool CollisionDamageHasReuse()
         {
-            return true;
+            return false;
         }
 
         public virtual string GetVelocityDamageSound()
@@ -2174,6 +2200,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             }
         }
 
+        protected float pushedByTrapTime;
+
+        public void SetPushedByTrap()
+        {
+            pushedByTrapTime = Time.time;
+        }
+
         private static WaitForSeconds twoSecondWaiter = new WaitForSeconds(2f);
         private bool temporarilyChangingRigidBodyType = false;
 
@@ -2191,6 +2224,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             yield return null;
 
             a();
+        }
+
+        public virtual bool CanBurn()
+        {
+            return false;
         }
 
         public virtual bool HasSpawnWaypoint()

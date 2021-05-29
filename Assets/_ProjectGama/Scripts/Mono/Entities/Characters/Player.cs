@@ -558,6 +558,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return attackTarget == null && mentalStatus == SoldierMentalStatus.None && !isRooted;
         }
 
+        public override bool CanBurn()
+        {
+            return true;
+        }
+
         public virtual void CheckHasRequirements()
         {
         }

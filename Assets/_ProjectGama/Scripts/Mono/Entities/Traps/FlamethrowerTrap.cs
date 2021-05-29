@@ -5,7 +5,9 @@ using _ProjectGama.Scripts.Common;
 using _ProjectGama.Scripts.Mono.ContinuousDamageEffect;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
@@ -19,7 +21,7 @@ public class FlamethrowerTrap : ShootingTrap
     public float throwerWeight = 45f;
     private ParticleSystem fireEffect;
     public GameObject burningEffectPrefab;
-    
+
     // Start is called before the first frame update
     public override void Awake()
     {
@@ -73,7 +75,7 @@ public class FlamethrowerTrap : ShootingTrap
 
     public float FireDuration = 10f;
     private bool isFiring = false;
-    private static WaitForSeconds waiter = new WaitForSeconds(.5f);
+    private static WaitForSeconds waiter = new WaitForSeconds(.2f);
 
     public IEnumerator FireFire()
     {
@@ -101,17 +103,24 @@ public class FlamethrowerTrap : ShootingTrap
 
     [JsonProperty] [FoldoutGroup("Trap")] public float BurningDuration = 15f;
     
-    private void StartBurning(Character target)
+    private void StartBurning(Entity target)
     {
-        if(target.activeContinuousDamageEffectTypes.Contains(ContinuousDamageType.Burning)) return;
+        if (target.ActiveContinuousDamageEffectTypes == null)
+        {
+            target.ActiveContinuousDamageEffectTypes = new HashSet<ContinuousDamageType>();
+        }
+        else if (target.ActiveContinuousDamageEffectTypes.Contains(ContinuousDamageType.Burning))
+        {
+            return;
+        }
         
         var go = Instantiate(burningEffectPrefab, target.GetPosition(), Quaternion.identity, target.gameObject.transform);
         var burningDamage = go.GetComponent<BurningDamage>();
         
-        burningDamage.Character = target;
+        burningDamage.Entity = target;
         burningDamage.DamagePerTime = this.BurningDamagePerTime;
         burningDamage.DamageDuration = this.BurningDuration;
-        StartCoroutine(burningDamage.CreateEffectWithDamage());
+        burningDamage.StartCoroutine(burningDamage.CreateEffectWithDamage());
     }
     
     public override bool NeedsToBuyAmmo()
@@ -124,16 +133,56 @@ public class FlamethrowerTrap : ShootingTrap
 
     public override void Fire(Vector3 target)
     {
-        RaycastAndDamage(transform.position, GetForwardVector(0));
-        RaycastAndDamage(transform.position, GetForwardVector(-raycastAngle));
-        RaycastAndDamage(transform.position, GetForwardVector(+raycastAngle));
+        //RaycastAndDamage(transform.position, GetForwardVector(0));
+        //RaycastAndDamage(transform.position, GetForwardVector(-raycastAngle));
+        //RaycastAndDamage(transform.position, GetForwardVector(+raycastAngle));
+
+        SquarecastAndDamage(transform.position, GetForwardVector());
     }
 
     public int fireDamage = 10;
 
+    private void SquarecastAndDamage(Vector3 position, Vector3 direction)
+    {
+        var hits = Physics2D.BoxCastNonAlloc(position, new Vector2(.8f, .8f), 0, direction, buffer, attackDistance, layerMask: Utils.seeLayerMask);
+
+        for (int i = 0; i < hits; i++)
+        {
+            var hit = buffer[i];
+
+            if (hit.collider != null)
+            {
+                Debug.DrawLine(position, hit.collider.transform.position, Color.red, 0.2f);
+
+                var entity = hit.transform.gameObject.GetEntity();
+                if (entity != null && entity.CanBurn())
+                {
+                    if (entity is Wall wall)
+                    {
+                        if (parentEntityEntity != null && parentEntityEntity is Wall parentWall)
+                        {
+                            if (wall == parentWall || parentWall.neighbourWalls.Contains(wall))
+                            {
+                                continue;
+                            }
+                        }
+                    }
+
+                    if (entity.isAlive)
+                    {
+                        var finalDamage = fireDamage;
+                        Utils.CalculateFinalDamage(ref finalDamage, false, this.attackType, entity, this);
+                        entity.ReceiveDamage(finalDamage, this, false, transform.position, this.attackType);
+                        this.StartBurning(entity);
+                    }
+                }
+            }
+        }
+    }
+
     private void RaycastAndDamage(Vector3 position, Vector3 direction)
     {
-        var hits = Physics2D.RaycastNonAlloc(transform.position, direction * attackDistance, buffer, attackDistance, layerMask: Utils.seeEntitesMask);
+        var hits = Physics2D.RaycastNonAlloc(transform.position, direction * attackDistance, buffer, attackDistance, layerMask: Utils.seeLayerMask);
         
         for (int i = 0; i < hits; i++)
         {
@@ -141,14 +190,30 @@ public class FlamethrowerTrap : ShootingTrap
 
             if (hit.collider != null)
             {
-                var entity = hit.transform.gameObject.GetEntity();
-                if (entity is Zombie zombie && zombie.isAlive && !zombie.IsFriendly(this))
+                Debug.DrawLine(position + new Vector3(.2f, .2f, 0), hit.collider.transform.position, Color.blue, 0.2f);
+
+                /*var entity = hit.transform.gameObject.GetEntity();
+                if (entity != null && entity.CanBurn())
                 {
-                    var finalDamage = fireDamage;
-                    Utils.CalculateFinalDamage(ref finalDamage, false, this.attackType, zombie, this);
-                    zombie.ReceiveDamage(finalDamage, this, false, transform.position, this.attackType);
-                    this.StartBurning(zombie);
-                }
+                    if (entity is Wall wall)
+                    {
+                        if (parentEntityEntity != null && parentEntityEntity is Wall parentWall)
+                        {
+                            if (wall == parentWall || parentWall.neighbourWalls.Contains(wall))
+                            {
+                                continue;
+                            }
+                        }
+                    }
+
+                    if (entity.isAlive)
+                    {
+                        var finalDamage = fireDamage;
+                        Utils.CalculateFinalDamage(ref finalDamage, false, this.attackType, entity, this);
+                        entity.ReceiveDamage(finalDamage, this, false, transform.position, this.attackType);
+                        this.StartBurning(entity);
+                    }
+                }*/
             }
         }
     }
@@ -160,7 +225,7 @@ public class FlamethrowerTrap : ShootingTrap
 
     public override string GetUiBriefDescription()
     {
-        return $"Trap that makes grilled zombies."; 
+        return $"Trap that grilles monsters and wooden stuff."; 
     }
 
     public override string GetUiStatsDescription()

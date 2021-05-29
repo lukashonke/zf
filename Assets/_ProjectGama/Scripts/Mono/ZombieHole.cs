@@ -162,5 +162,38 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             GameobjectHolder.Instance.RemoveGenericObject(this);
         }
+
+        public override IEnumerable<ContextAction> GetContextMenuActions()
+        {
+            return base.GetContextMenuActions().Union(
+                new List<ContextAction>()
+                {
+                    new ContextAction
+                    {
+                        Label = this.enabled ? "Disable" : "Enable",
+                        Action = (e) =>
+                        {
+                            this.enabled = !enabled;
+                        },
+                        Icon = Gamesystem.References.rotateLeftIcon
+                    },
+                });
+        }
+
+        public override void OnPlayerDoubleClick()
+        {
+            base.OnPlayerDoubleClick();
+
+            if (enabled)
+            {
+                Message("Disabled!");
+            }
+            else
+            {
+                Message("Enabled!");
+            }
+
+            this.enabled = !enabled;
+        }
     }
 }

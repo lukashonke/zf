@@ -24,7 +24,9 @@
         Reflected = 13, // damage was reflected by some shield
         
         Heat = 14,
-        Cold = 15
+        Cold = 15,
+
+        Stun = 16,
     }
 
     public static class AttackTypeExtensions
@@ -42,7 +44,8 @@
                    || attackType == AttackType.IronBullet
                    || attackType == AttackType.SiegeCrushing
                    || attackType == AttackType.SiegePiercing
-                   || attackType == AttackType.MonsterEssenceBlaster;
+                   || attackType == AttackType.MonsterEssenceBlaster
+                   || attackType == AttackType.Stun;
         }
         
         /// <summary>
