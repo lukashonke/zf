@@ -140,7 +140,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             TileNotifier = GameObject.Find("TileNotifier").GetComponent<TileNotifier>();
             TextManager = GameObject.Find("TextDamageManager").GetComponent<UltimateTextDamageManager>();
             SkillSystem = new SkillSystem();
-            MapGenerator = GameObject.Find("MapGenerator").GetComponent<MapGenerator>();
+            //MapGenerator = GameObject.Find("MapGenerator").GetComponent<MapGenerator>();
             
             trapTriggersParent = GameObject.Find("TrapTriggers");
 
