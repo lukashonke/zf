@@ -6,7 +6,7 @@ namespace Assets._ProjectGama.Scripts.Tiles
     /// <summary>
     /// custom Tile implementation which somehow sets correct rotation for the GameObject attached to the Tile
     /// </summary>
-    [CreateAssetMenu(fileName = "TileWithObject", menuName = "Zombie Farm/TileWithObject", order = 1)]
+    [CreateAssetMenu(fileName = "TileWithObject", menuName = "Gama/TileWithObject", order = 1)]
     public class TileWithObject : Tile
     {
         public override bool StartUp(Vector3Int position, ITilemap tilemap, GameObject go)

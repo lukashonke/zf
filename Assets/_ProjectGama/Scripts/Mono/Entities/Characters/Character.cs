@@ -24,7 +24,6 @@ using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
 using Assets._ProjectGama.Scripts.Util.Animation;
 using DarkTonic.MasterAudio;
-using EPOOutline;
 using FoW;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
@@ -32,7 +31,6 @@ using Pathfinding;
 using Pathfinding.RVO;
 using Pathfinding.Util;
 using PathologicalGames;
-using SawceGames.DesignVariables;
 using Sirenix.OdinInspector;
 using Sirenix.Utilities;
 using TMPro;
@@ -1047,12 +1045,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 statusbar.DeleteMe();
                 Destroy(statusbar);
-            }
-
-            var outline = GetComponent<Outlinable>();
-            if (outline != null)
-            {
-                Destroy(outline);
             }
 
             RegisterDeadBodyForBlockedPath();

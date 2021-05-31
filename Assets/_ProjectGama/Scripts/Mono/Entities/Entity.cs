@@ -25,7 +25,6 @@ using FoW;
 using Michsky.UI.ModernUIPack;
 using Newtonsoft.Json;
 using Pathfinding;
-using SawceGames.DesignVariables;
 using Shapes;
 using Sirenix.OdinInspector;
 using TMPro;
@@ -43,7 +42,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Entity : SerializedMonoBehaviour
     {
-        [DesignVariable][JsonProperty][FoldoutGroup("BALANCE")][HorizontalGroup("BALANCE/CurrentHp")][Tooltip("How much health points does the entity currently have")][ProgressBar(0, "maxHp", 1, 0, 0, Height = 20)]
+        [JsonProperty][FoldoutGroup("BALANCE")][HorizontalGroup("BALANCE/CurrentHp")][Tooltip("How much health points does the entity currently have")][ProgressBar(0, "maxHp", 1, 0, 0, Height = 20)]
         public int hp;
         [JsonProperty] [FoldoutGroup("BALANCE")] [HorizontalGroup("BALANCE/CurrentArmor")] [ProgressBar(0, "maxArmor", 1, 1, 0)][Tooltip("How much armor points does the entity currently have")]
         public int armor;

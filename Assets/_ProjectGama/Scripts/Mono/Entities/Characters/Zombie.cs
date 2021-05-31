@@ -22,7 +22,6 @@ using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using Pathfinding;
-using SawceGames.DesignVariables;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -105,15 +104,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("If true, this dead zombie was moved to zombie storage by workers.")][ReadOnly]
         public bool isInZombieStorage = false;
-        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("How much money is received if player kills this monster.")][DesignVariable]
+        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("How much money is received if player kills this monster.")]
         public int goldAwarded = 0;
-        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("How much monster essence is received if player extracts this dead body.")][DesignVariable]
+        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("How much monster essence is received if player extracts this dead body.")]
         public int essenceAwarded = 0;
         
-        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("TODO")][DesignVariable]
+        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("TODO")]
         public float extractEssenceDuration = 1;
         
-        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("TODO")][DesignVariable]
+        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("TODO")]
         public float burnDuration = 1;
         
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("When zombie is idle and roams around randomly, this is the position his random movement 'sort of' aim to. In time, he will there.")][ReadOnly]

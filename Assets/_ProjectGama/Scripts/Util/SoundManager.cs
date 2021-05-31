@@ -27,7 +27,7 @@ namespace Assets._ProjectGama.Scripts.Util
         /// </summary>
         public static bool PlaySound(string sound)
         {
-            if (sound.IsNullOrEmpty()) return false;
+            if (string.IsNullOrEmpty(sound)) return false;
             return MasterAudio.PlaySoundAndForget(sound);
         }
 
@@ -36,7 +36,7 @@ namespace Assets._ProjectGama.Scripts.Util
         /// </summary>
         public static bool PlaySoundAtTransform(string sound, Transform transform)
         {
-            if (sound.IsNullOrEmpty()) return false;
+            if (string.IsNullOrEmpty(sound)) return false;
             return playSoundAtTransform(sound, transform);
         }
 
@@ -45,7 +45,7 @@ namespace Assets._ProjectGama.Scripts.Util
         /// </summary>
         public static bool PlaySoundAtEntityTransform(string sound, IHaveTransform entity)
         {
-            if (sound.IsNullOrEmpty()) return false;
+            if (string.IsNullOrEmpty(sound)) return false;
             return playSoundAtTransform(sound, entity.Transform);
         }
 
@@ -54,7 +54,7 @@ namespace Assets._ProjectGama.Scripts.Util
         /// </summary>
         public static bool PlaySoundAtVector(string sound, Vector3 sourcePositionVector)
         {
-            if (sound.IsNullOrEmpty()) return false;
+            if (string.IsNullOrEmpty(sound)) return false;
             return playSoundAtVector(sound, sourcePositionVector);
         }
 
@@ -64,7 +64,7 @@ namespace Assets._ProjectGama.Scripts.Util
         public static bool PlaySoundAtTransformWithSettings(string sound, Transform transform, float volume,
             float? pitch, float delay, string soundVariationName)
         {
-            if (sound.IsNullOrEmpty()) return false;
+            if (string.IsNullOrEmpty(sound)) return false;
             return playSoundAtTransform(sound, transform, volume, pitch, delay, soundVariationName);
         }
 
@@ -74,7 +74,7 @@ namespace Assets._ProjectGama.Scripts.Util
         public static bool PlaySoundAtEntityWithSettings(string sound, IHaveTransform entity, float volume,
             float? pitch, float delay, string soundVariationName)
         {
-            if (sound.IsNullOrEmpty()) return false;
+            if (string.IsNullOrEmpty(sound)) return false;
             return playSoundAtTransform(sound, entity.Transform, volume, pitch, delay, soundVariationName);
         }
 
@@ -84,7 +84,7 @@ namespace Assets._ProjectGama.Scripts.Util
         public static bool PlaySoundAtVectorWithSettings(string sound, Vector3 vector, float volume,
             float? pitch, float delay, string soundVariationName)
         {
-            if (sound.IsNullOrEmpty()) return false;
+            if (string.IsNullOrEmpty(sound)) return false;
             return playSoundAtVector(sound, vector, volume, pitch, delay, soundVariationName);
         }
 

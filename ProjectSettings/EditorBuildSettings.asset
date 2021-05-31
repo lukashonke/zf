@@ -9,10 +9,10 @@ EditorBuildSettings:
     path: Assets/_ProjectGama/Scenes/Menu.unity
     guid: 0b90a55dc7be5f9479a38a6accbbffbf
   - enabled: 0
-    path: Assets/_ProjectGama/Scenes/PoC.unity
+    path: Assets/_ProjectGama/Scenes/Obsolete/PoC.unity
     guid: b7149cd9f009d004bab2b1a8fc986bac
   - enabled: 0
-    path: Assets/_ProjectGama/Scenes/Defense.unity
+    path: Assets/_ProjectGama/Scenes/Obsolete/Defense.unity
     guid: 22ea878a129545a42a340e12d42cdf85
   - enabled: 0
     path: Assets/_ProjectGama/Scenes/GraphicsAndAnimationsShowcase.unity
