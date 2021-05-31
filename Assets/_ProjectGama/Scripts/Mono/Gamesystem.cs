@@ -46,7 +46,10 @@ namespace Assets._ProjectGama.Scripts.Mono
         public static References References;
         
         [Required]
-        public Scenarios.LevelSettings currentLevelSettings;
+        public Scenarios.AttackSettings AttackSettings;
+        
+        [Required]
+        public Scenarios.StartSettings StartSettings;
 
         [Required]
         public BuildingSettings buildingSettings;
@@ -139,6 +142,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             TileNotifier = GameObject.Find("TileNotifier").GetComponent<TileNotifier>();
             TextManager = GameObject.Find("TextDamageManager").GetComponent<UltimateTextDamageManager>();
             SkillSystem = new SkillSystem();
+            AttackSettings = GameObject.Find("Level").GetComponent<AttackSettings>();
+            StartSettings = GameObject.Find("Level").GetComponent<StartSettings>();
             
             trapTriggersParent = GameObject.Find("TrapTriggers");
 
@@ -314,7 +319,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     damageView.gameObject.SetActive(false);
                 }
 
-                currentLevelSettings?.ApplyOnStart();
+                AttackSettings?.ApplyOnStart();
                 Invoke("ApplyLevelSettingsPostStart", 1f);
 
                 //TODO zprovoznit
@@ -334,7 +339,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void ApplyLevelSettingsPostStart()
         {
-            currentLevelSettings?.ApplyPostStart();
+            AttackSettings?.ApplyPostStart();
 
             //StructuresTilemap.gameObject.GetComponent<LightTilemapCollider2D>().Update();
         }

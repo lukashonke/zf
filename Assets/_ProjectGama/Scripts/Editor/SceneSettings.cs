@@ -2,6 +2,7 @@
 using Assets._ProjectGama.Scripts.Mono;
 using Sirenix.OdinInspector;
 using Sirenix.OdinInspector.Editor;
+using Sirenix.Utilities.Editor;
 using UnityEditor;
 using UnityEngine;
 
@@ -17,11 +18,20 @@ namespace _ProjectGama.Scripts.Editor
             window.Show();
         }
         
+        protected override void OnGUI()
+        {
+            SirenixEditorGUI.Title("Change scene-specific parameters.", null, TextAlignment.Center, true);
+
+            base.OnGUI();
+        }
+        
         protected override OdinMenuTree BuildMenuTree()
         {
             var tree = new OdinMenuTree();
+            tree.Config.DrawSearchToolbar = true;
             
-            tree.Add("Level Settings", Gamesystem.Instance.currentLevelSettings);
+            tree.Add("Attack Settings", Gamesystem.Instance.AttackSettings);
+            tree.Add("Start Settings", Gamesystem.Instance.StartSettings);
             
             return tree;
         }

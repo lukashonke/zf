@@ -1,6 +1,7 @@
 ﻿using System.Linq;
 using Sirenix.OdinInspector;
 using Sirenix.OdinInspector.Editor;
+using Sirenix.Utilities.Editor;
 using UnityEditor;
 using UnityEngine;
 
@@ -16,18 +17,20 @@ namespace _ProjectGama.Scripts.Editor
             window.Show();
         }
         
+        protected override void OnGUI()
+        {
+            SirenixEditorGUI.Title("Change game-wide parameters (not specific to current scene).", null, TextAlignment.Center, true);
+
+            base.OnGUI();
+        }
+        
         protected override OdinMenuTree BuildMenuTree()
         {
             var tree = new OdinMenuTree();
+            tree.Config.DrawSearchToolbar = true;
             tree.Selection.SupportsMultiSelect = false;
             
-            var allAssets = AssetDatabase.GetAllAssetPaths()
-                        .Where(x => x.StartsWith("Assets/"))
-                        .OrderBy(x => x)
-                        .ToList();
-
-            //tree.Add("Settings", GeneralDrawerConfig.Instance);
-            tree.AddAllAssetsAtPath("Settings", "Assets/_ProjectGama/Settings/", typeof(ScriptableObject), true, true);
+            tree.AddAllAssetsAtPath(null, "Assets/_ProjectGama/Settings/", typeof(ScriptableObject), true, false);
             
             return tree;
         }

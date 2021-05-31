@@ -2539,7 +2539,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             attacksPanelWindow.SetActive(false);
 
             attacksPanelWindowItem.SetActive(false);
-            var attacks = Gamesystem.Instance.currentLevelSettings.continousAttacks;
+            var attacks = Gamesystem.Instance.AttackSettings.continousAttacks;
             foreach (ContinousAttacksEnemyClass enemyClass in Enum.GetValues(typeof(ContinousAttacksEnemyClass)))
             {
                 var newItem = Instantiate(attacksPanelWindowItem, attacksPanelWindowItem.transform.parent);
@@ -2624,7 +2624,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             attackWawesButton.SetActive(false);
 
-            foreach (AttackWave wave in Gamesystem.Instance.currentLevelSettings.attackWaves.Where(w => w.isWaweTemplate))
+            foreach (AttackWave wave in Gamesystem.Instance.AttackSettings.attackWaves.Where(w => w.isWaweTemplate))
             {
                 var newItem = Object.Instantiate(attackWawesButton, attackWawesButton.transform.parent);
 

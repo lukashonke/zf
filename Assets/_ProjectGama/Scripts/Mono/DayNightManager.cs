@@ -71,7 +71,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 foreach (Entity entity in Gamesystem.Instance.GameobjectHolder.genericObjects.SelectMany(s => s.Value))
                     entity.OnNight();
 
-                Gamesystem.Instance.currentLevelSettings.OnNight();
+                Gamesystem.Instance.AttackSettings.OnNight();
             }
             else
             {
@@ -129,7 +129,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                     var secondsSinceStart = (int) ((totalGameSeconds - startAtSeconds) / secondsPerSecond);
 
-                    Gamesystem.Instance.currentLevelSettings.OnTimeTick(secondsSinceStart, Gamestatus.Instance.activityPointsNoKilling);
+                    Gamesystem.Instance.AttackSettings.OnTimeTick(secondsSinceStart, Gamestatus.Instance.activityPointsNoKilling);
 
                     if (GameobjectHolder.Instance.genericObjects.ContainsKey(typeof(ZombieHole)))
                     {

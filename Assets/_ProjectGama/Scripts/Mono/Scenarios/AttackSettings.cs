@@ -14,7 +14,7 @@ using Random = UnityEngine.Random;
 
 namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 {
-    public class LevelSettings : SerializedMonoBehaviour
+    public class AttackSettings : SerializedMonoBehaviour
     {
         public int currentTimeSeconds => (int) Gamesystem.Instance.DayNightManager.GetTimeInGameSeconds();
 
@@ -23,15 +23,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
         [JsonProperty][TabGroup("Attacks")] [Title("Prescriped waves of attacks.")] [ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "generatedWaveName")]
         public List<AttackWave> attackWaves = new List<AttackWave>();
-
-        [JsonProperty] [TabGroup("Start stuff")] [Title("Predefined rooms when this mission starts.")]
-        public List<PrebuiltRoom> rooms = new List<PrebuiltRoom>();
-
-        [JsonProperty] [TabGroup("Start stuff")] [Title("Predefined upgrades")]
-        public List<PrebuiltUpgrades> prebuiltTrapUpgrades = new List<PrebuiltUpgrades>();
-
-        [JsonProperty] [TabGroup("Start stuff")] [Title("Predefined orders to spawned workers.")]
-        public List<InitialWorkerOrder> workerOrders = new List<InitialWorkerOrder>();
 
         private List<AttackWave> attackWavesCopy;
 
@@ -321,45 +312,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         /// </summary>
         public void ApplyOnStart()
         {
-            foreach (var room in rooms)
-            {
-                Gamesystem.Instance.MapEditor.CreateNewRoom(room.roomType, room.tiles.ToArray());
-            }
-
-            foreach (var order in workerOrders)
-            {
-                if (order.worker != null && order.worker.GetEntity() is Worker worker && (worker.focus == WorkerFocus.None || worker.focus == WorkerFocus.TransportAndBuild))
-                {
-                    worker.SetWorkFocus(order.focus);
-
-                    if (worker.focus == WorkerFocus.ReloadTraps)
-                    {
-                        foreach (GameObject o in order.trapsToReload)
-                        {
-                            if (o.GetEntity() != null && o.GetEntity() is Trap trap)
-                            {
-                                worker.ForceReloadTrap(trap, false, true);
-                            }
-                        }
-                    }
-                }
-            }
-
-            foreach (PrebuiltUpgrades prebuiltTrapUpgrade in prebuiltTrapUpgrades)
-            {
-                var allUpgrades = prebuiltTrapUpgrade.trap.GetAvailableUpgrades();
-
-                foreach (string s in prebuiltTrapUpgrade.upgrades)
-                {
-                    var buyUpgrade = allUpgrades.FirstOrDefault(u => u.GetName() == s);
-
-                    if (buyUpgrade != null)
-                    {
-                        prebuiltTrapUpgrade.trap.BuyAndApplyUpgrade(buyUpgrade, payCost: false);
-                    }
-                }
-            }
-
             attackWavesCopy = attackWaves.OrderBy(t => t.durationSinceStart).ToList();
         }
 
