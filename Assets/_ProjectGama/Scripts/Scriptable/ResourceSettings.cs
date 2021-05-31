@@ -9,8 +9,9 @@ using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Scriptable
 {
-    [CreateAssetMenu(fileName = "Trade Settings", menuName = "Gama/Configuration/Trade Settings")]
-    public class TradeSettings : SerializedScriptableObject
+    [CreateAssetMenu(fileName = "Resource Settings", menuName = "Gama/Configuration/Resource Settings")]
+    [Title("Resource Settings [developer only]", "Specifies Resource parameters.")]
+    public class ResourceSettings : SerializedScriptableObject
     {
         [ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "resource")]
         public List<TradeItem> resources = new List<TradeItem>();

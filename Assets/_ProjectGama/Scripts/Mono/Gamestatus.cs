@@ -74,7 +74,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     uiPanelLimitText = go.transform.Find("Limit").GetComponent<TextMeshProUGUI>();
                 }
                 
-                TradeItem tradeSettings = Gamesystem.Instance.tradeSettings.resources.FirstOrDefault(t => t.resource == o);
+                TradeItem tradeSettings = Gamesystem.Instance.resourceSettings.resources.FirstOrDefault(t => t.resource == o);
                 
                 resources.Add(o, 0);
                 resourceLimits.Add(o, tradeSettings?.initialLimitInStorage ?? 0);
@@ -130,7 +130,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
             }
 
-            foreach (var resourceSettings in Gamesystem.Instance.tradeSettings.resources)
+            foreach (var resourceSettings in Gamesystem.Instance.resourceSettings.resources)
             {
                 resourceMetadata[resourceSettings.resource].tradeSettings = resourceSettings;
 
@@ -149,7 +149,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (count == 1) // on build first storage - transfer there initial resources for this level
                 {
-                    foreach (var resourceSettings in Gamesystem.Instance.tradeSettings.resources)
+                    foreach (var resourceSettings in Gamesystem.Instance.resourceSettings.resources)
                     {
                         AddResourceToStorage(resourceSettings.initialAmount, resourceSettings.resource);
 
@@ -400,7 +400,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             foreach (var kp in resources)
             {
-                TradeItem tradeSettings = Gamesystem.Instance.tradeSettings.resources.FirstOrDefault(t => t.resource == kp.Key);
+                TradeItem tradeSettings = Gamesystem.Instance.resourceSettings.resources.FirstOrDefault(t => t.resource == kp.Key);
 
                 bool enableTrade = true;
 

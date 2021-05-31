@@ -26,6 +26,7 @@ using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
+using UnityEngine.Serialization;
 using UnityEngine.Tilemaps;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
@@ -53,10 +54,10 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         [Required]
         public BuildingSettings buildingSettings;
-        [Required]
-        public CombatSettings combatSettings;
-        [Required]
-        public TradeSettings tradeSettings;
+        [FormerlySerializedAs("combatSettings")] [Required]
+        public CombatAnimationSettings combatAnimationSettings;
+        [FormerlySerializedAs("tradeSettings")] [Required]
+        public ResourceSettings resourceSettings;
         [Required]
         public VisualSettings visualSettings;
         [Required]

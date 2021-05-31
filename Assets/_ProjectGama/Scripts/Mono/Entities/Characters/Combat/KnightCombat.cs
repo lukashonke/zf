@@ -111,11 +111,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             AnimationCurve animationCurve;
             if (soldier.upgrades.ContainsKey(typeof(KnightFullSwingUpgrade)))
             {
-                animationCurve = Gamesystem.Instance.combatSettings.knightMeleeAnimationFullSwing;
+                animationCurve = Gamesystem.Instance.combatAnimationSettings.knightMeleeAnimationFullSwing;
             }
             else
             {
-                animationCurve = Gamesystem.Instance.combatSettings.knightMeleeAnimationHalfSwing;
+                animationCurve = Gamesystem.Instance.combatAnimationSettings.knightMeleeAnimationHalfSwing;
             }
 
             soldier.SetIsCurrentlyMeleeAttacking();

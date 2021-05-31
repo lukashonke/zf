@@ -123,7 +123,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             {
                 var weaponHeading = Utils.GetLocalHeading(weapon.transform);
 
-                var value = Gamesystem.Instance.combatSettings.spearmanAnimation.Evaluate(meleeAttackTime);
+                var value = Gamesystem.Instance.combatAnimationSettings.spearmanAnimation.Evaluate(meleeAttackTime);
 
                 meleeAttackTime += Time.fixedDeltaTime * soldier.attackSpeedBoost;
 
