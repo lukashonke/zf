@@ -13,7 +13,7 @@ namespace _ProjectGama.Scripts.Editor
 {
     public class PrefabSettingsWindow : OdinMenuEditorWindow
     {
-        [MenuItem("Gama/Prefab Settings")]
+        [MenuItem("Gama/Prefab Settings...")]
         private static void ShowWindow()
         {
             var window = GetWindow<PrefabSettingsWindow>();

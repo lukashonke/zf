@@ -21,6 +21,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
     /// Editable from ingame and automatically serialized into file.
     /// </summary>
     [CreateAssetMenu(fileName = "Build Settings", menuName = "Gama/Configuration/Build Settings")]
+    [Title("Building Settings [developer only]", "Specifies items that can be built or purchased.")]
     public class BuildingSettings : SerializedScriptableObject
     {
         public float automaticConstructionSpeedMul = 1f;

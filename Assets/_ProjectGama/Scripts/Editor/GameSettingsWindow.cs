@@ -9,7 +9,7 @@ namespace _ProjectGama.Scripts.Editor
 {
     public class GameSettingsWindow : OdinMenuEditorWindow
     {
-        [MenuItem("Gama/Game Settings")]
+        [MenuItem("Gama/Game Settings...")]
         private static void ShowWindow()
         {
             var window = GetWindow<GameSettingsWindow>();
