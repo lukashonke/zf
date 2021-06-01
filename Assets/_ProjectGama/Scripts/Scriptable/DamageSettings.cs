@@ -12,6 +12,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
     [CreateAssetMenu(fileName = "Damage Settings", menuName = "Gama/Configuration/Damage Settings")]
     public class DamageSettings : SerializedScriptableObject
     {
+        [InfoBox("DAMAGE = DAMAGE * DAMAGE MODIFIER * (1 - (Def Strength Constant * Target Armor Strength) / (1 + Def Strength Constant * ABS(Target Armor Strength)))")]
         [Tooltip("Affects Armor strength formula")]
         public float defStrengthConstant = 0.06f;
         
@@ -21,7 +22,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [TableList]
         public List<DamageMul> damageMultipliers;
         
-        [Button("Create Armor Modifier")]
+        /*[Button("Create Armor Modifier")]
         private void CreateDamageMultiplier(ArmorType armorType)
         {
             damageMultipliers = damageMultipliers.Where(d => d.armorType != armorType).ToList();
@@ -34,7 +35,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
             mul.Initialize();
             
             damageMultipliers.Add(mul);
-        }
+        }*/
 
         private Dictionary<Tuple<AttackType, ArmorType>, float> damageMultipliersDict =
             new Dictionary<Tuple<AttackType, ArmorType>, float>();
@@ -91,15 +92,18 @@ namespace Assets._ProjectGama.Scripts.Scriptable
     [Serializable]
     public class DamageMul
     {
-        [VerticalGroup("Left")]
+        [VerticalGroup("Armor Type")]
+        [TableColumnWidth(150, false)]
+        [HideLabel]
         public ArmorType armorType;
 
-        [VerticalGroup("Right")]
+        [VerticalGroup("Attack Type")]
         [TableList]
         public List<DamageMulValue> attackTypeMuls = new List<DamageMulValue>();
 
-        [VerticalGroup("Left")]
+        [VerticalGroup("Action")]
         [Button("Refresh")]
+        [TableColumnWidth(80, false)]
         public void Initialize()
         {
             foreach (AttackType type in Enum.GetValues(typeof(AttackType)))

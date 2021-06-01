@@ -297,7 +297,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 foreach (SkillInfoUnlock skillUnlock in skillInfo.skillUnlocks)
                 {
-                    if (skillUnlock.level == this.level)
+                    if (skillUnlock.levelRequired == this.level)
                     {
                         AddSkill(Gamesystem.Instance.SkillSystem.CreateEntitySkill(skillUnlock.skill, skillUnlock.actionGridIndex));
                         anyAdded = true;

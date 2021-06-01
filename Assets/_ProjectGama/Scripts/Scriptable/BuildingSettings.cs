@@ -126,6 +126,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
             {
                 id = PrefabIds.WoodenPassage,
                 label = "Passage - Wooden Wall",
+                hiddenInPriceSettings = true,
                 priceItems = new ItemCost[] {new ItemCost(GameResource.Wood, 2)},
                 sellItems = new ItemCost[] {new ItemCost(GameResource.Wood, 1)},
                 action = BuildAction.Buy,
@@ -145,6 +146,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
             {
                 id = PrefabIds.StonePassage,
                 label = "Passage - Stone Wall",
+                hiddenInPriceSettings = true,
                 priceItems = new ItemCost[] {new ItemCost(GameResource.Stone, 2)},
                 sellItems = new ItemCost[] {new ItemCost(GameResource.Stone, 1)},
                 action = BuildAction.Buy,
@@ -256,6 +258,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         label = "Destroy",
                         priceItems = new ItemCost[0],
+                        hiddenInPriceSettings = true,
                         action = BuildAction.DeleteStructure,
                         tool = BuildTool.Rect,
                         cursorType = CorsorType.Delete,
@@ -1332,6 +1335,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.ZombieCrippled,
                         label = "Crippled Zombie",
+                        hiddenInPriceSettings = true,
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
                         action = BuildAction.Buy,
@@ -1346,6 +1350,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.Zombie,
                         label = "Weak Zombie",
+                        hiddenInPriceSettings = true,
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
                         action = BuildAction.Buy,
@@ -1360,6 +1365,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.Zombie,
                         label = "Zombie",
+                        hiddenInPriceSettings = true,
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
                         action = BuildAction.Buy,
@@ -1374,6 +1380,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.Zombie,
                         label = "Enhanced Zombie",
+                        hiddenInPriceSettings = true,
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
                         action = BuildAction.Buy,
@@ -1388,6 +1395,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.ZombieBloater,
                         label = "Zombie Bloater",
+                        hiddenInPriceSettings = true,
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
                         action = BuildAction.Buy,
@@ -1402,6 +1410,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.BloaterZombieEnhanced,
                         label = "Enhanced Zombie Bloater",
+                        hiddenInPriceSettings = true,
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
                         action = BuildAction.Buy,
@@ -1416,6 +1425,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.Zombie,
                         label = "Zombie Corpse",
+                        hiddenInPriceSettings = true,
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
                         action = BuildAction.Buy,
@@ -1430,6 +1440,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.Skeleton,
                         label = "Skeleton",
+                        hiddenInPriceSettings = true,
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
                         action = BuildAction.Buy,
@@ -1444,6 +1455,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.ArmoredSkeleton,
                         label = "Armored Skeleton",
+                        hiddenInPriceSettings = true,
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
                         action = BuildAction.Buy,
@@ -1458,6 +1470,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.Wolf,
                         label = "Wolf",
+                        hiddenInPriceSettings = true,
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
                         action = BuildAction.Buy,
@@ -1472,6 +1485,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.Werewolf,
                         label = "Werewolf",
+                        hiddenInPriceSettings = true,
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
                         action = BuildAction.Buy,
@@ -1486,6 +1500,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.LycanSpreader,
                         label = "Lycan Spreader",
+                        hiddenInPriceSettings = true,
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
                         action = BuildAction.Buy,
@@ -1500,6 +1515,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.Dryad,
                         label = "Dryad",
+                        hiddenInPriceSettings = true,
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
                         action = BuildAction.Buy,
@@ -1514,6 +1530,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.Leshy,
                         label = "Leshy",
+                        hiddenInPriceSettings = true,
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
                         action = BuildAction.Buy,
@@ -1528,6 +1545,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.DemonicLeshy,
                         label = "Demonic Leshy",
+                        hiddenInPriceSettings = true,
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
                         action = BuildAction.Buy,
@@ -1542,6 +1560,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.Vampire,
                         label = "Vampire",
+                        hiddenInPriceSettings = true,
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
                         action = BuildAction.Buy,
@@ -1556,6 +1575,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.Vodyanoy,
                         label = "Vodyanoy (TODO)",
+                        hiddenInPriceSettings = true,
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
                         action = BuildAction.Buy,
@@ -1569,6 +1589,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem // TODO skeleton a werewolf nemaji utok
                     {
                         id = PrefabIds.Zombie,
+                        hiddenInPriceSettings = true,
                         label = "Dummy",
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
@@ -1580,6 +1601,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         label = "Delete",
+                        hiddenInPriceSettings = true,
                         action = BuildAction.DeleteLiving,
                         cursorType = CorsorType.Delete,
                     }
@@ -1590,6 +1612,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.Zombie,
                         label = "Crippled Zombies",
+                        hiddenInPriceSettings = true,
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
                         action = BuildAction.Buy,
@@ -1611,6 +1634,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.Zombie,
                         label = "Weak Zombies",
+                        hiddenInPriceSettings = true,
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
                         action = BuildAction.Buy,
@@ -1632,6 +1656,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.Zombie,
                         label = "Zombies",
+                        hiddenInPriceSettings = true,
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
                         action = BuildAction.Buy,
@@ -1655,6 +1680,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     {
                         id = PrefabIds.Zombie,
                         label = "Demonic Zombies",
+                        hiddenInPriceSettings = true,
                         priceItems = new ItemCost[0],
                         priceDaily = new ItemCost[0],
                         action = BuildAction.Buy,
@@ -1675,6 +1701,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         label = "Delete",
+                        hiddenInPriceSettings = true,
                         action = BuildAction.DeleteLiving,
                         cursorType = CorsorType.Delete,
                     }

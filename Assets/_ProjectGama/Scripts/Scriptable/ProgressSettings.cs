@@ -1,44 +1,91 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Mono;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Assets._ProjectGama.Scripts.Scriptable
 {
     [CreateAssetMenu(fileName = "Progress Settings", menuName = "Gama/Configuration/Progress Settings")]
     public class ProgressSettings : SerializedScriptableObject
     {
-        public Dictionary<PrefabIds, SkillInfo> skillInfoUnlocks = new Dictionary<PrefabIds, SkillInfo>();
+        [HideInInspector] public Dictionary<PrefabIds, ProgressInfo> progressInfoById { get; private set; }
 
+        [TableList]
+        public List<ProgressInfo> progressInfo = new List<ProgressInfo>();
+
+        [Title("How much EXP is required to level up per level.")]
+        [ListDrawerSettings(ShowIndexLabels = true)]
         public List<int> levelUpExperienceRequired = new List<int>();
 
-        public SkillInfo GetSkillInfo(PrefabIds prefabId)
+        public ProgressInfo GetSkillInfo(PrefabIds prefabId)
         {
-            if (skillInfoUnlocks.ContainsKey(prefabId))
+            if (progressInfoById.ContainsKey(prefabId))
             {
-                return skillInfoUnlocks[prefabId];
+                return progressInfoById[prefabId];
             }
 
             return null;
         }
-        
+
+        private void Awake()
+        {
+            progressInfoById = progressInfo.ToDictionary(p => p.prefabId, p => p);
+        }
     }
 
     [Serializable]
-    public class SkillInfo
+    public class ProgressInfo
     {
+        [PreviewField(ObjectFieldAlignment.Left)]
+        [TableColumnWidth(80, Resizable = false)]
+        [ReadOnly]
+        public Sprite preview;
+        
+        [TableColumnWidth(200, Resizable = false)]
+        [OnValueChanged("PrefabIdChange")]
+        public PrefabIds prefabId;
+        
+        [TableList(AlwaysExpanded = true)]
         public List<SkillInfoUnlock> skillUnlocks = new List<SkillInfoUnlock>();
+
+        private void PrefabIdChange()
+        {
+            preview = Gamesystem.Instance.visualSettings.GetPrefabIcon(prefabId);
+        }
     }
     
+    [Serializable]
     public class SkillInfoUnlock
     {
         public SkillTypeId skill;
-        public int level;
+        public int levelRequired;
+        
+        [Tooltip("Index (position) in the player grid where this skill will be.")]
+        [ValueDropdown("actionGridValue")]
         public int actionGridIndex;
+
+        private static IEnumerable actionGridValue = new ValueDropdownList<int>()
+        {
+            {"0 (top left)", 0},
+            {"1", 0},
+            {"2", 0},
+            {"3 (top right)", 0},
+            {"4", 0},
+            {"5", 0},
+            {"6", 0},
+            {"7", 0},
+            {"8 (bottom left)", 0},
+            {"9", 0},
+            {"10", 0},
+            {"11 (buttom right)", 0},
+        };
     }
 }

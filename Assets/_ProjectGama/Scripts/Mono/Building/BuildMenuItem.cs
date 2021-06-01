@@ -125,6 +125,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
 
         public int maxPerRoom;
 
+        public bool hiddenInPriceSettings;
+
         /// <summary>
         /// can only be built as attached to wall side (next to a wall)
         /// </summary>

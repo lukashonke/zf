@@ -15,10 +15,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         public GameObject prefab;
 
         [BoxGroup("Entity to spawn")][Tooltip("Minimum count of prefabs to spawn")]
+        [HorizontalGroup("Entity to spawn/GroupCounts")]
         public int minCount;
 
         [BoxGroup("Entity to spawn")]
         [Tooltip("Maximum count of prefabs to spawn")]
+        [HorizontalGroup("Entity to spawn/GroupCounts")]
         public int maxCount;
 
         [BoxGroup("Entity to spawn")]

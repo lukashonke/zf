@@ -15,10 +15,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
     [Serializable]
     public class ContinousAttackSettings
     {
+        [InfoBox("Control how much enemies will spawn")]
+        [TableList]
         public List<ContinousAttackSettingsType> settings = new List<ContinousAttackSettingsType>();
 
+        [InfoBox("Control where they will spawn")]
+        [SceneObjectsOnly]
         public List<Transform> spawns = new List<Transform>();
 
+        [InfoBox("If true, each spawned enemy will spawn on all these spawns. If false, one spawn will be chosen randomly.")]
         public bool spawnOnAllSpawns;
 
         private Dictionary<ContinousAttacksEnemyClass, List<GameObject>> prefabs;
@@ -172,23 +177,28 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
     [Serializable]
     public class ContinousAttackSettingsType
     {
+        [TableColumnWidth(200, resizable: false)]
         public ContinousAttacksEnemyClass monsterClass;
 
+        [TableColumnWidth(200, resizable: false)]
         public float countPerMinute;
 
         public float wanderTowardsPlayerTilesPerSecond = 0.016f;
 
+        [HideLabel]
         public AttackWaveGroupBehaviourStep ai;
 
+        [HorizontalGroup("Update Curve")][HideLabel]
         public bool hasUpdateCurve = false;
         
-        [ShowIf("hasUpdateCurve")]
+        [HorizontalGroup("Update Curve")]
+        [ShowIf("hasUpdateCurve")][HideLabel]
         public AnimationCurve curve;
 
-        [ReadOnly] public float nextSpawnTime;
+        [HideInInspector][ReadOnly] public float nextSpawnTime;
         [HideInInspector] public bool countPerMinuteFixed = false;
 
-        [ReadOnly] public float lastSpawnTime = 0;
+        [HideInInspector][ReadOnly] public float lastSpawnTime = 0;
 
         public void Recalculate()
         {

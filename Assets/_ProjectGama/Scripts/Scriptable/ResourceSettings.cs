@@ -42,7 +42,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         public bool canBeCrafted = false;
 
         [ShowIfGroup("canBeCrafted")] public int craftAmmount = 1;
-        [ShowIfGroup("canBeCrafted")] public List<CraftCost> costToCraft = new List<CraftCost>();
+        [ShowIfGroup("canBeCrafted")][TableList] public List<CraftCost> costToCraft = new List<CraftCost>();
         [ShowIfGroup("canBeCrafted")] public float craftDuration = 0f;
     }
 
