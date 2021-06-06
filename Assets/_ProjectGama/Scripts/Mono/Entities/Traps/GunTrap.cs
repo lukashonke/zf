@@ -30,14 +30,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             base.Update();
             if (isReloading)
             {
-                this.animator.SetTrigger("reloading");
+                if (animator != null)
+                {
+                    this.animator.SetTrigger("reloading");
+                }
             }
         }
 
         public override void Fire(Vector3 target)
         {
             base.Fire(target);
-            this.animator.SetTrigger("shooting");
+
+            if(animator != null) this.animator.SetTrigger("shooting");
         }
 
         private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
