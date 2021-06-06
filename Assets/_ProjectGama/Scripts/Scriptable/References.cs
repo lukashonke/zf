@@ -258,6 +258,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs Tiles")] public Tile sandPathFloorTile;
         [Required] [FoldoutGroup("Prefabs Tiles")] public Tile stonePathFloorTile;
         [Required] [FoldoutGroup("Prefabs Tiles")] public Tile stoneBricksFloorTile;
+        [Required] [FoldoutGroup("Prefabs Tiles")] public Tile unwalkableTile;
 
         [Required] [FoldoutGroup("Prefabs Tiles")] public GameObject passagePlaceholder;
 

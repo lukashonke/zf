@@ -97,6 +97,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("References")]public Tilemap GroundTilemap; // walkable (grass, path, etc.)
         [FoldoutGroup("References")]public Tilemap TerrainTilemap; // terrain elements that cannot be walked on - eg. rocks, tree
         [FoldoutGroup("References")]public Tilemap CustomFloorsTilemap;
+        [FoldoutGroup("References")]public Tilemap InvisibleObstaclesTilemap;
+
 
         [FoldoutGroup("References")] public DamageStateView damageView;
 
@@ -153,6 +155,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             //TrapsTilemap = GameObject.Find("Traps").GetComponent<Tilemap>();
             GroundTilemap = GameObject.Find("Ground").GetComponent<Tilemap>();
             TerrainTilemap = GameObject.Find("Terrain").GetComponent<Tilemap>();
+            InvisibleObstaclesTilemap = GameObject.Find("InvisibleObstacles").GetComponent<Tilemap>();
             CustomFloorsTilemap = GameObject.Find("CustomFloors").GetComponent<Tilemap>();
             GridInformation = GameObject.Find("Grid").GetComponent<GridInformation>();
             NotificationSystem = GameObject.Find("NotificationSystem").GetComponent<NotificationSystem>();
