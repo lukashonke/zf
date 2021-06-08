@@ -29,7 +29,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [HideInInspector]private Dictionary<PrefabIds, ItemCosts> costs = new Dictionary<PrefabIds, ItemCosts>();
         [HideInInspector]private Dictionary<UpgradeIds, UpgradeCosts> upgradeCosts = new Dictionary<UpgradeIds, UpgradeCosts>();
 
-        void Awake()
+        public void Initialize()
         {
             costs = costsData.ToDictionary(c => c.prefabId, c => c);
             upgradeCosts = upgradeCostsData.ToDictionary(c => c.upgradeId, c => c);
@@ -116,6 +116,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
 
         [TableColumnWidth(100, Resizable = false)]
         public float buildDuration = 1f;
+
+        //public List<GenericUpgrade> upgrades;
     }
     
     [Serializable]

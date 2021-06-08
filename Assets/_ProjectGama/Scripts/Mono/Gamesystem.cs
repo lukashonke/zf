@@ -336,6 +336,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 
                 damageSettings.Initialize();
                 projectileSettings.Initialize();
+                priceSettings.Initialize();
                 
                 SkillSystem.Initialize();
             }
