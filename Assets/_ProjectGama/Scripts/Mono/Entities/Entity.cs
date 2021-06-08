@@ -2267,6 +2267,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             return true;
         }
 
+        private string savePrefabId;
+        public string GetSavePrefabId()
+        {
+            // can this be used for save/load?
+            return savePrefabId;
+        }
+
+        public void SetSavePrefabId(string id)
+        {
+            savePrefabId = id;
+        }
+
         /// <summary>
         /// save references to objects to store it to save file
         /// </summary>

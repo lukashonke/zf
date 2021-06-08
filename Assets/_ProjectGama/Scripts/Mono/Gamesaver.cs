@@ -60,6 +60,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             //TODO SAVE resourceEntities collection
             //SaveTilemap(Gamesystem.Instance.TerrainTilemap, "terrain", settings);
             //SaveTilemap(Gamesystem.Instance.GroundTilemap, "ground", settings);
+            
+            //TODO vyuzit Object.GetInstanceId kde Object je prefab pro ulozeni presne reference na prefab?
 
             SaveObjects(settings, "structures", selector.structures.SelectMany(s => s.Value).ToList());
             SaveObjects(settings, "soldiers", selector.soldiers.Where(p => p is Soldier).ToList());
@@ -235,6 +237,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             foreach (long id in ids)
             {
                 var prefabId = ES3.Load<int>($"{id}-prefabId", settings);
+                
+                //TODO use GetPrefabByInstanceId?
                 var prefab = Gamesystem.Instance.GetPrefabById(prefabId);
 
                 var go = Gamesystem.CreateObject(prefab, true, id);

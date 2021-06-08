@@ -23,6 +23,7 @@ using FoW;
 using Guirao.UltimateTextDamage;
 using Shapes;
 using Sirenix.OdinInspector;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -126,7 +127,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             Instance = this;
             References = references;
-
+            
             ZombieTraversalProvider = new ZombieTraversalProvider();
             playerTraversalProvider = new PlayerTraversalProvider();
 
@@ -229,6 +230,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             ammoTypes.Add(GameResource.PiercingStoneBullet, new PiercingStoneBullet());
 
             prefabsById = new Dictionary<int, GameObject>();
+            prefabsByInstanceId = new Dictionary<string, GameObject>();
 
             foreach (GameObject prefab in allPrefabs)
             {
@@ -243,6 +245,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     Debug.LogError("duplicate prefab ID: " + prefab.name);
                 }
 
+                prefabsByInstanceId.Add(prefab.GetEntity() + prefab.name, prefab);
                 prefabsById.Add((int)prefab.GetEntity().prefabId, prefab);
             }
 
@@ -254,6 +257,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             tilesById.Add((int)TileIds.StonePathFloor, references.stonePathFloorTile);
             tilesById.Add((int)TileIds.ConcreteFloor, references.stoneBricksFloorTile);
         }
+        
+        
 
         public void Start()
         {
@@ -350,9 +355,17 @@ namespace Assets._ProjectGama.Scripts.Mono
         }
 
         private Dictionary<int, GameObject> prefabsById;
+        private Dictionary<string, GameObject> prefabsByInstanceId;
+        
         public GameObject GetPrefabById(int id)
         {
             prefabsById.TryGetValue(id, out var prefab);
+            return prefab;
+        }
+        
+        public GameObject GetPrefabByInstanceId(string id)
+        {
+            prefabsByInstanceId.TryGetValue(id, out var prefab);
             return prefab;
         }
 
@@ -482,6 +495,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 if (entity.CanRegisterObject())
                 {
+                    //entity.SetSavePrefabId(entity.prefabId + "_" + prefab.name);
+                    
                     if (entityId.HasValue)
                     {
                         entity.SetEntityId(entityId.Value);
