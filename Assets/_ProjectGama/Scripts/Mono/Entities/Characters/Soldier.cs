@@ -24,6 +24,8 @@ using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
+using NodeCanvas.BehaviourTrees;
+using NodeCanvas.Framework;
 using PathologicalGames;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -224,6 +226,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Initialize();
         }
 
+        public BehaviourTree btExample;
+
         public override void Start()
         {
             base.Start();
@@ -242,6 +246,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
             
             BuildSkills();
+            if (prefabId == PrefabIds.Spearman)
+            {
+                var agent = this.gameObject.AddComponent<BehaviourTreeOwner>();
+                agent.StartBehaviour(btExample, (v) => Debug.Log(v));
+                this.gameObject.GetComponent<BehaviourTreeOwner>().repeat = false;
+            }
         }
 
         private void Initialize()
