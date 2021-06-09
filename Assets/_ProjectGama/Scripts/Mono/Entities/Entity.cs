@@ -47,7 +47,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [JsonProperty] [FoldoutGroup("BALANCE")] [HorizontalGroup("BALANCE/CurrentArmor")] [ProgressBar(0, "maxArmor", 1, 1, 0)][Tooltip("How much armor points does the entity currently have")]
         public int armor;
 
-        [JsonProperty][FoldoutGroup("BALANCE")][HorizontalGroup("BALANCE/MaxHp")][MinValue(0)][MaxValue(1000000)][Tooltip("Max number of health points")]
+        [JsonProperty][FoldoutGroup("BALANCE")][HorizontalGroup("BALANCE/MaxHp")][MinValue(0)][MaxValue(1000000)][Tooltip("Max number of health points")][Upgradable]
         public int maxHp;
         [JsonProperty] [FoldoutGroup("BALANCE")] [HorizontalGroup("BALANCE/MaxHp")] [Tooltip("How much armor points does the entity currently have")]
         public int maxArmor;

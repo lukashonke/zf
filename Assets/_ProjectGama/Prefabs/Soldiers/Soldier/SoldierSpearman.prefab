@@ -451,7 +451,12 @@ MonoBehaviour:
     - Name: loadedAmmoEffect
       Entry: 6
       Data: 
+  hp: 100
+  armor: 0
+  maxHp: 100
+  maxArmor: 0
   parentEntity: {fileID: 0}
+  parentEntityEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
@@ -475,10 +480,6 @@ MonoBehaviour:
   activityPoints: 60
   physicalSize: 1
   physicalWeight: 1
-  hp: 100
-  armor: 0
-  maxHp: 100
-  maxArmor: 0
   isAlive: 0
   armorStrength: 0
   armorType: 2
@@ -588,7 +589,6 @@ MonoBehaviour:
   retreatDuration: 0
   interractionDistance: 0.5
   isAllowingRetreat: 0
-  meleeAttackInterval: 1.5
   activityUpdateInterval: 0.5
   isPausingActivities: 0
   meleeBarShown: 0
@@ -730,6 +730,7 @@ MonoBehaviour:
   canFullAutoFire: 0
   canBurstFire: 0
   isAiming: 0
+  btExample: {fileID: 11400000, guid: d374c8a2f48f00d4c9f040de4e893ad7, type: 2}
 --- !u!114 &7742578782498104350
 MonoBehaviour:
   m_ObjectHideFlags: 0

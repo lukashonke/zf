@@ -1,4 +1,5 @@
-﻿using System.Reflection;
+﻿using System;
+using System.Reflection;
 using NodeCanvas.Framework;
 using NodeCanvas.Framework.Internal;
 using ParadoxNotion;
@@ -38,7 +39,7 @@ namespace NodeCanvas.Tasks.Actions
         [SerializeField]
         protected BBObjectParameter setValue;
 
-        private FieldInfo targetField => field;
+        protected FieldInfo targetField => field;
 
         public override System.Type agentType {
             get
@@ -54,9 +55,11 @@ namespace NodeCanvas.Tasks.Actions
                 if ( field == null ) { return "No Field Selected"; }
                 if ( targetField == null ) { return field.AsString().FormatError(); }
                 var mInfo = targetField.IsStatic ? targetField.RTReflectedOrDeclaredType().FriendlyName() : agentInfo;
-                return string.Format("{0}.{1} = {2}", mInfo, targetField.Name, setValue);
+                return string.Format(formatInfo(), mInfo, targetField.Name, setValue);
             }
         }
+
+        protected virtual string formatInfo() => "{0}.{1} = {2}";
 
         ISerializedReflectedInfo IReflectedWrapper.GetSerializedInfo() { return field; }
 
@@ -89,14 +92,14 @@ namespace NodeCanvas.Tasks.Actions
                 var menu = new UnityEditor.GenericMenu();
                 if ( agent != null ) {
                     foreach ( var comp in agent.GetComponents(typeof(Component)).Where(c => c.hideFlags != HideFlags.HideInInspector) ) {
-                        menu = EditorUtils.GetInstanceFieldSelectionMenu(comp.GetType(), typeof(object), SetTargetField, menu);
+                        menu = EditorUtils.GetInstanceFieldSelectionMenu(comp.GetType(), typeof(object), SetTargetField, menu, null, canShow());
                     }
                     menu.AddSeparator("/");
                 }
                 foreach ( var t in TypePrefs.GetPreferedTypesList(typeof(object)) ) {
                     menu = EditorUtils.GetStaticFieldSelectionMenu(t, typeof(object), SetTargetField, menu);
                     if ( typeof(Component).IsAssignableFrom(t) ) {
-                        menu = EditorUtils.GetInstanceFieldSelectionMenu(t, typeof(object), SetTargetField, menu);
+                        menu = EditorUtils.GetInstanceFieldSelectionMenu(t, typeof(object), SetTargetField, menu, null, canShow());
                     }
                 }
                 menu.ShowAsBrowser("Select Field", this.GetType());
@@ -110,10 +113,16 @@ namespace NodeCanvas.Tasks.Actions
                 UnityEditor.EditorGUILayout.LabelField("Field Type", targetField.FieldType.FriendlyName());
                 UnityEditor.EditorGUILayout.HelpBox(DocsByReflection.GetMemberSummary(targetField), UnityEditor.MessageType.None);
                 GUILayout.EndVertical();
-                NodeCanvas.Editor.BBParameterEditor.ParameterField("Set Value", setValue);
+                NodeCanvas.Editor.BBParameterEditor.ParameterField(setLabel(), setValue);
             }
         }
+
 #endif
+
+        protected virtual string setLabel() => "Set Value";
+
+        protected virtual Func<FieldInfo, bool> canShow() => null;
+
 
     }
 }

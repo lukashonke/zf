@@ -246,12 +246,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
             
             BuildSkills();
-            if (prefabId == PrefabIds.Spearman)
-            {
-                var agent = this.gameObject.AddComponent<BehaviourTreeOwner>();
-                agent.StartBehaviour(btExample, (v) => Debug.Log(v));
-                this.gameObject.GetComponent<BehaviourTreeOwner>().repeat = false;
-            }
         }
 
         private void Initialize()

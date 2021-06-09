@@ -7,9 +7,11 @@ using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
 using Sirenix.OdinInspector;
 using Sirenix.Serialization;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Assets._ProjectGama.Scripts.Scriptable
 {
@@ -101,7 +103,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [ReadOnly]
         public Sprite preview;
         
-        [TableColumnWidth(200, Resizable = false)]
+        [TableColumnWidth(180, Resizable = false)]
         [ReadOnly]
         public PrefabIds prefabId;
         
@@ -117,7 +119,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [TableColumnWidth(100, Resizable = false)]
         public float buildDuration = 1f;
 
-        //public List<GenericUpgrade> upgrades;
+        [TableColumnWidth(300, Resizable = false)]
+        public List<ScriptableUpgrade> upgrades;
     }
     
     [Serializable]
