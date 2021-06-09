@@ -152,5 +152,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         {
             return true;
         }
+        
+        private void OnDrawGizmos()
+        {
+            DrawGizmos();
+        }
+
+        private void DrawGizmos()
+        {
+            Gizmos.color = new Color(.5f, .75f, .75f, 0.25f);
+            Gizmos.DrawCube(TilemapUtils.TileCenter(GetTilePosition(Gamesystem.Instance.StructuresTilemap), Gamesystem.Instance.StructuresTilemap), new Vector3(1, 1, 1));
+        }
     }
 }

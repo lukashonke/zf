@@ -30,6 +30,7 @@ MonoBehaviour:
     serializationDepthLimit: 32
     assemblyNames:
     - Assembly-CSharp
+    - ParadoxNotion
     - AstarPathfindingProject
     - Assembly-CSharp-firstpass
     - ShapesRuntime
