@@ -6,6 +6,7 @@ using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
+using Assets._ProjectGama.Scripts.Scriptable;
 using Random = UnityEngine.Random;
 
 namespace Assets._ProjectGama.Scripts.Util
@@ -33,31 +34,32 @@ namespace Assets._ProjectGama.Scripts.Util
         /// <summary>
         /// return list of upgrades that are available for purchase for the entity at THIS moment
         /// </summary>
-        public static List<Upgrade> GetAvailableUpgrades(Entity entity, List<Upgrade> availableUpgrades)
+        public static List<PurchasableWrapper> GetAvailableUpgrades(Entity entity, List<PurchasableWrapper> availableUpgrades)
         {
-            //TODO support for Structures
-            
             var character = entity as Character;
             if (character == null || availableUpgrades == null) return availableUpgrades;
 
-            var retValue = new List<Upgrade>();
+            var retValue = new List<PurchasableWrapper>();
 
-            foreach (Upgrade upgrade in availableUpgrades)
+            foreach (PurchasableWrapper upgrade in availableUpgrades)
             {
                 bool canAdd = true;
 
-                var conditionList = upgrade.GetConditionUpgrades();
+                var conditionList = upgrade.purchasable.requiresPurchased;
                 if (conditionList != null)
                 {
                     bool anyCanAdd = false;
 
-                    foreach (Type[] cond in conditionList)
+                    foreach (var cond in conditionList)
                     {
-                        // nema jeden upgrade ktery uz musi mit - pred tim novym upgradem
-                        if (!cond.Any(cu => character.upgrades.All(u => u.Key != cu)))
+                        if (character.upgrades.Any(u => u == cond))
                         {
                             anyCanAdd = true;
                         }
+                        /*if (!cond.Any(cu => character.upgrades.All(u => u.Key != cu)))
+                        {
+                            anyCanAdd = true;
+                        }*/
                     }
 
                     if (!anyCanAdd)
@@ -66,17 +68,20 @@ namespace Assets._ProjectGama.Scripts.Util
                     }
                 }
 
-                var disjunctive = upgrade.GetDisjunctiveUpgrades();
+                var disjunctive = upgrade.purchasable.disabledPurchases;
                 if (disjunctive != null)
                 {
-                    if (character.upgrades.Any(u => disjunctive.Contains(u.Key)))
+                    foreach (var disj in disjunctive)
                     {
-                        canAdd = false;
+                        if (character.upgrades.Any(u => u == disj))
+                        {
+                            canAdd = false;
+                        }
                     }
                 }
 
                 // uz ma tenhle upgrade
-                if (character.upgrades.Any(u => u.Key == upgrade.GetType()))
+                if (character.upgrades.Any(u => u == upgrade.purchasable))
                 {
                     canAdd = false;
                 }

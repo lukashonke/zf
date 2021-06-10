@@ -59,17 +59,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             if(animator != null) this.animator.SetTrigger("shooting");
         }
 
-        private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
-        {
-            new MachinegunCadence1Upgrade(),
-            new MachinegunMagazine1Upgrade()
-        };
-
-        public override List<Upgrade> GetAvailableUpgrades()
-        {
-            return availableUpgrades;
-        }
-
         public override string GetEntityUiTitle()
         {
             return $"Machinegun Trap";

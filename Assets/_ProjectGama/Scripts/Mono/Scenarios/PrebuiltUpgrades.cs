@@ -22,7 +22,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         {
             if (trap == null) return;
 
-            upgrades = trap.GetAvailableUpgrades().Select(u => u.GetName()).ToList();
+            upgrades = trap.GetAvailableUpgrades().Select(u => u.purchasable.name).ToList();
         }
 
         [JsonProperty]

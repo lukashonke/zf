@@ -77,19 +77,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             SoundManager.PlaySoundAtTransform(this.kaboomShotSound, this.transform);
         }
 
-        private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
-        {
-            new ShipCannonPowerUpgrade(),
-            new ShipCannonProjectileUpgrade(),
-            new ShipCannonTrapReloadSpeed1Upgrade(),
-            new ShipCannonTrapReloadSpeed2Upgrade(),
-        };
-
-        public override List<Upgrade> GetAvailableUpgrades()
-        {
-            return availableUpgrades;
-        }
-
         public override string GetEntityUiTitle()
         {
             return $"Cannon Trap";

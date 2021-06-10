@@ -96,19 +96,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
-        {
-            new RotateChainTrapHigherDamageUpgrade(),
-            new RotateChainTrapLongerDurationUpgrade(),
-            new RotateChainTrapMoreHitsUpgrade(),
-            new RotateChainTrapUltraDamageUpgrade()
-        };
-
-        public override List<Upgrade> GetAvailableUpgrades()
-        {
-            return availableUpgrades;
-        }
-
         public override Func<Vector3, Vector3, List<Vector3Int>> GetDefaultTriggerTilesFunc()
         {
             const int defaultColliderRange = 1;

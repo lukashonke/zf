@@ -44,17 +44,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             if(animator != null) this.animator.SetTrigger("shooting");
         }
 
-        private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
-        {
-            new GunTrapProjectile1Upgrade(),
-            new GunTrapProjectile2Upgrade(),
-        };
-
-        public override List<Upgrade> GetAvailableUpgrades()
-        {
-            return availableUpgrades;
-        }
-
         public override string GetEntityUiTitle()
         {
             return $"Dual Gun Trap";

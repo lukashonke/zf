@@ -82,18 +82,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
         
-        private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
-        {
-            new ArrowTrapProjectiles1Upgrade(),
-            new ArrowTrapProjectiles2Upgrade(),
-        };
-
-        public override List<Upgrade> GetAvailableUpgrades()
-        {
-            //TODO predelat na scriptable upgrades
-            return availableUpgrades;
-        }
-
         public override string GetEntityUiTitle()
         {
             return $"Dual Crossbow Trap";

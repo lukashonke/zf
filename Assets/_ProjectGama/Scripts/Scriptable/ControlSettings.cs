@@ -142,7 +142,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         
         bool HideSlot()
         {
-            if (purchasable is ScriptableTrapUpgrade)
+            if (purchasable is ScriptableEntityUpgrade)
             {
                 return true;
             }

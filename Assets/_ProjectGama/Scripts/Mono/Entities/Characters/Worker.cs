@@ -1859,15 +1859,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             isPausingActivities = true;
         }
 
-        private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
-        {
-        };
-
-        public override List<Upgrade> GetAvailableUpgrades()
-        {
-            return availableUpgrades;
-        }
-
         public override int GetCriticalHitChance(AttackType attackType)
         {
             return criticalHitChance;

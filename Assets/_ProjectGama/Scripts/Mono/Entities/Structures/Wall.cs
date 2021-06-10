@@ -22,28 +22,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         public WallType wallType;
         
-        public override List<Upgrade> GetAvailableUpgrades()
-        {
-            switch (prefabId)
-            {
-                case PrefabIds.ThinWoodenWall:
-                {
-                    return new List<Upgrade>()
-                    {
-                        new WoodenWallToPlatformUpgrade(),
-                    };
-                }
-                case PrefabIds.StoneThinWall:
-                {
-                    return new List<Upgrade>()
-                    {
-                        new StoneWallToPlatformUpgrade(),
-                    };
-                }
-            }
-            return null;
-        }
-
         public override void AddChildObject(Entity obj)
         {
             base.AddChildObject(obj);

@@ -601,17 +601,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             combat.SetAutoShootTarget(target);
         }
 
-        public override List<Upgrade> GetAvailableUpgrades()
-        {
-            switch (currentWeapon)
-            {
-                case SoldierWeapon.Sword:
-                    return knightUpgrades;
-                default:
-                    return genericUpgrades;
-            }
-        }
-
         /// <summary>
         /// sets weapon of the soldier.
         /// Does not upgrade visual appearance.
@@ -898,14 +887,5 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     break;
             }
         }
-
-        private static readonly List<Upgrade> genericUpgrades = new List<Upgrade>()
-        {
-        };
-
-        private static readonly List<Upgrade> knightUpgrades = new List<Upgrade>()
-        {
-            new KnightFullSwingUpgrade()
-        };
     }
 }

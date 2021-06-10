@@ -13,6 +13,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.MapEditors;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Scriptable;
+using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
@@ -100,7 +101,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public Vector3? spawnUnitWaypoint;
         
         [JsonProperty][FoldoutGroup("Upgrades")][Tooltip("List of upgrades owned by this entity.")][ReadOnly] 
-        public Dictionary<Type, Upgrade> upgrades = new Dictionary<Type, Upgrade>();
+        public HashSet<Purchasable> upgrades = new HashSet<Purchasable>();
 
         [FoldoutGroup("Structure")]
         public float buildDurationMul = 1.0f;
@@ -122,7 +123,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             
             if (upgrades == null)
             {
-                upgrades = new Dictionary<Type, Upgrade>();
+                upgrades = new HashSet<Purchasable>();
             }
         }
 
@@ -909,7 +910,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             if (item.entity is UpgradeBuildEntity upgradeItem)
             {
-                if (upgrades.ContainsKey(upgradeItem.upgrade.GetType()))
+                if (upgrades.Contains(upgradeItem.upgrade))
                 {
                     return false;
                 }
@@ -1004,21 +1005,25 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             spawnUnitWaypoint = waypoint;
         }
         
-        public override bool BuyAndApplyUpgrade(Upgrade upgrade, bool payCost=true)
+        public override bool BuyAndApplyUpgrade(PurchasableWrapper upgrade, bool payCost=true)
         {
             if (base.BuyAndApplyUpgrade(upgrade, payCost))
             {
-                if (!upgrade.IsGlobal())
+                if (upgrade.purchasable is ScriptableUpgrade scriptableUpgrade)
                 {
-                    upgrades.Add(upgrade.GetType(), upgrade.Clone());
+                    if (!scriptableUpgrade.canBuyOnlyOneGlobally)
+                    {
+                        upgrades.Add(upgrade.purchasable);
+                    }
                 }
+                
                 return true;
             }
 
             return false;
         }
         
-        public override Dictionary<Type, Upgrade> GetUpgrades()
+        public override HashSet<Purchasable> GetUpgrades()
         {
             return upgrades;
         }

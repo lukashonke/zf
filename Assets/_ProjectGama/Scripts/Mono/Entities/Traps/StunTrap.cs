@@ -44,17 +44,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return target is Character character && !character.isStunned;
         }
 
-        private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
-        {
-            new StunTrapProjectile1Upgrade(),
-            new StunTrapProjectile2Upgrade(),
-        };
-
-        public override List<Upgrade> GetAvailableUpgrades()
-        {
-            return availableUpgrades;
-        }
-
         public override string GetEntityUiTitle()
         {
             return $"Stun Trap";

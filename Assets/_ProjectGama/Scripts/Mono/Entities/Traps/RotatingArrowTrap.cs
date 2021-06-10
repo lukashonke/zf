@@ -41,19 +41,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             base.Update();
         }
 
-        private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
-        {
-            new ArrowTrapImprovedAimUpgrade(),
-            
-            new ArrowTrapReloadSpeed1Upgrade(),
-            new ArrowTrapReloadSpeed2Upgrade(),
-        };
-
-        public override List<Upgrade> GetAvailableUpgrades()
-        {
-            return availableUpgrades;
-        }
-
         public override string GetEntityUiTitle()
         {
             return $"Crossbow Trap";

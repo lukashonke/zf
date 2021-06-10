@@ -92,20 +92,6 @@ public class BlowupManTrap : DecoyTrap
         }
     }
 
-    private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
-    {
-        new KaboomHp2Upgrade(),
-        new KaboomHp4Upgrade(),
-
-        new KaboomPiercingUpgrade(),
-        new KaboomProjectileUpgrade(),
-    };
-
-    public override List<Upgrade> GetAvailableUpgrades()
-    {
-        return availableUpgrades;
-    }
-
     public override ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation, AttackType attackType)
     {
         var res = base.ReceiveDamage(damage, dealer, isCritical, damageLocation, attackType);

@@ -193,15 +193,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return isAlive && ammo > 0 && Time.time > nextFireTime;
         }
 
-        private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
-        {
-        };
-
-        public override List<Upgrade> GetAvailableUpgrades()
-        {
-            return availableUpgrades;
-        }
-
         public override string GetEntityUiTitle()
         {
             return $"Spread Crossbow Trap";

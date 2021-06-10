@@ -388,21 +388,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return GameResource.InfiniteAmmo;
         }
 
-        private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
-        {
-            new CorpsePullTrapCapacity1Upgrade(),
-            new CorpsePullTrapCapacity2Upgrade(),
-            //new CorpsePullTrapEmptingUpgrade(),
-            
-            new CorpsePullTrapSpeed1Upgrade(),
-            new CorpsePullTrapSpeed2Upgrade(),
-        };
-
-        public override List<Upgrade> GetAvailableUpgrades()
-        {
-            return availableUpgrades;
-        }
-
         public override string GetEntityUiTitle()
         {
             return $"Corpse Pull Trap";

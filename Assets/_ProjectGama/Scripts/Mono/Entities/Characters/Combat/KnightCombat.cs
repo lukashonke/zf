@@ -93,6 +93,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             }
         }
 
+        public bool hasFullSwing = false;
+
         public int firstTorque = -10;
         public float continousTorque = 2;
 
@@ -109,7 +111,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             var weapon = soldier.weapon;
 
             AnimationCurve animationCurve;
-            if (soldier.upgrades.ContainsKey(typeof(KnightFullSwingUpgrade)))
+            if (hasFullSwing)
             {
                 animationCurve = Gamesystem.Instance.combatAnimationSettings.knightMeleeAnimationFullSwing;
             }

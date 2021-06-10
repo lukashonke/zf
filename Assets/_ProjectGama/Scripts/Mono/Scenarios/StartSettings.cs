@@ -54,7 +54,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
                 foreach (string s in prebuiltTrapUpgrade.upgrades)
                 {
-                    var buyUpgrade = allUpgrades.FirstOrDefault(u => u.GetName() == s);
+                    var buyUpgrade = allUpgrades.FirstOrDefault(u => u.purchasable.name == s);
 
                     if (buyUpgrade != null)
                     {

@@ -280,17 +280,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return GameResource.InfiniteAmmo;
         }
 
-        private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
-        {
-            new SolarBurnerTrapRay1Upgrade(),
-            new SolarBurnerTrapRay2Upgrade(),
-        };
-
-        public override List<Upgrade> GetAvailableUpgrades()
-        {
-            return availableUpgrades;
-        }
-
         public override string GetEntityUiTitle()
         {
             return $"Solar Burner Trap";

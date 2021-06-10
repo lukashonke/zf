@@ -7,8 +7,8 @@ using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
 {
-    [CreateAssetMenu(fileName = "Trap Upgrade", menuName = "Gama/Upgrades/Trap Upgrade")]
-    public class ScriptableTrapUpgrade : Purchasable
+    [CreateAssetMenu(fileName = "Entity Upgrade", menuName = "Gama/Upgrades/Entity Upgrade")]
+    public class ScriptableEntityUpgrade : Purchasable
     {
         [Required]
         public BehaviourTree behaviourTree;
@@ -30,6 +30,18 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
             {
                 entity.gameObject.GetComponent<BehaviourTreeOwner>().repeat = false;
             }
+        }
+        
+        public void OnHoverEnter(Entity entity)
+        {
+        }
+        
+        public void OnHoverUpdate(Entity entity)
+        {
+        }
+
+        public void OnHoverEnd(Entity entity)
+        {
         }
         
         private static IEnumerable upgradeIndexValues = new ValueDropdownList<int>()

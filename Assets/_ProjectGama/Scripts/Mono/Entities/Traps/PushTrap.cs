@@ -211,20 +211,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return isAlive && !fired;
         }
 
-        private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
-        {
-            new PushTrapChainsawUpgrade(),
-            new PushTrapForceUpgrade(),
-
-            new PushTrapSpikesUpgrade(),
-            new PushTrapStunUpgrade()
-        };
-
-        public override List<Upgrade> GetAvailableUpgrades()
-        {
-            return availableUpgrades;
-        }
-
         public override IEnumerable<ContextAction> GetContextMenuActions()
         {
             return base.GetContextMenuActions().Union(

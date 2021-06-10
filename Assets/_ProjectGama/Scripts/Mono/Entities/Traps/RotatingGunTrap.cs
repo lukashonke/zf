@@ -27,19 +27,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             base.Update();
         }
 
-        private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
-        {
-            new GunTrapImprovedAimUpgrade(),
-            
-            new GunTrapReloadSpeed1Upgrade(),
-            new GunTrapReloadSpeed2Upgrade(),
-        };
-
-        public override List<Upgrade> GetAvailableUpgrades()
-        {
-            return availableUpgrades;
-        }
-
         public override string GetEntityUiTitle()
         {
             return $"Rotating Gun Trap";

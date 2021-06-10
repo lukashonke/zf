@@ -64,20 +64,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        private static readonly List<Upgrade> availableUpgrades = new List<Upgrade>()
-        {
-            new DecoyHp2Upgrade(),
-            new DecoyHp4Upgrade(),
-
-            new DecoySpikesUpgrade(),
-            new DecoyHappinessUpgrade(),
-        };
-
-        public override List<Upgrade> GetAvailableUpgrades()
-        {
-            return availableUpgrades;
-        }
-
         public override void OnDie(Entity killer)
         {
             base.OnDie(killer);
