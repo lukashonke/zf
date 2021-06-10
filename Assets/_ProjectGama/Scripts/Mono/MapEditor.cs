@@ -1669,7 +1669,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 var upgradeEntity = menuItem.entity as UpgradeBuildEntity;
 
-                if (upgradeEntity.upgrade.IsGlobal())
+                if (upgradeEntity.upgrade.canBuyOnlyOneGlobally)
                 {
                     if (!Gamestatus.Instance.CanAddGlobalUpgrade(upgradeEntity.upgrade))
                     {
@@ -1678,7 +1678,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     
                     Gamestatus.Instance.AddGlobalUpgrade(upgradeEntity.upgrade);
                     
-                    Gamestatus.Instance.ApplyUpgradeId(menuItem.upgradeId);
+                    Gamestatus.Instance.ApplyUpgradeId(menuItem.purchasable);
                     
                     upgradeEntity.upgrade.Apply(null);
                     Gamesystem.Instance.GameobjectSelector.RedrawSelection();
@@ -1701,7 +1701,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
                 
                 Gamesystem.Instance.GameobjectSelector.RedrawSelection();
-                Gamestatus.Instance.ApplyUpgradeId(menuItem.upgradeId);
+                Gamestatus.Instance.ApplyUpgradeId(menuItem.purchasable);
 
                 return true;
                 return false;
@@ -2723,7 +2723,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public bool CanScheduleBuild(BuildMenuItem item)
         {
-            if (item.entity is UpgradeBuildEntity upgradeItem && !upgradeItem.upgrade.IsGlobal())
+            if (item.entity is UpgradeBuildEntity upgradeItem && !upgradeItem.upgrade.canBuyOnlyOneGlobally)
             {
                 throw new Exception("cannot buy non-global upgrade from MapEditor");
             }

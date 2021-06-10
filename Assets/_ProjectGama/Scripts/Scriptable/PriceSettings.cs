@@ -23,22 +23,17 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [TableList(IsReadOnly = true)]
         public List<ItemCosts> costsData = new List<ItemCosts>();
         
-        [Title("Prices of upgrades")]
-        [InlineButton("RefreshUpgradeCosts", "Refresh")]
-        [TableList(IsReadOnly = true)]
-        public List<UpgradeCosts> upgradeCostsData = new List<UpgradeCosts>();
-        
         [HideInInspector]private Dictionary<PrefabIds, ItemCosts> costs = new Dictionary<PrefabIds, ItemCosts>();
-        [HideInInspector]private Dictionary<UpgradeIds, UpgradeCosts> upgradeCosts = new Dictionary<UpgradeIds, UpgradeCosts>();
 
         public void Initialize()
         {
             costs = costsData.ToDictionary(c => c.prefabId, c => c);
-            upgradeCosts = upgradeCostsData.ToDictionary(c => c.upgradeId, c => c);
         }
 
         public ItemCosts GetCosts(PrefabIds id)
         {
+            if(costs.Count == 0) Initialize();
+            
             if (costs.ContainsKey(id)) return costs[id];
             return null;
         }
@@ -63,35 +58,15 @@ namespace Assets._ProjectGama.Scripts.Scriptable
             }
         }
         
-        private void RefreshUpgradeCosts()
-        {
-            foreach (UpgradeIds id in Enum.GetValues(typeof(UpgradeIds)))
-            {
-                if (upgradeCostsData.All(c => c.upgradeId != id))
-                {
-                    upgradeCostsData.Add(new UpgradeCosts()
-                    {
-                        upgradeId = id
-                    });
-                }
-            }
-        }
-
         [Button("Remove All"), GUIColor(1, 0, 0)]
         public void Remove()
         {
             costsData.Clear();
-            upgradeCostsData.Clear();
         }
 
         public Dictionary<PrefabIds, ItemCosts> CopyCosts()
         {
             return (Dictionary<PrefabIds, ItemCosts>) SerializationUtility.CreateCopy(costs);
-        }
-        
-        public Dictionary<UpgradeIds, UpgradeCosts> CopyUpgradeCosts()
-        {
-            return (Dictionary<UpgradeIds, UpgradeCosts>) SerializationUtility.CreateCopy(upgradeCosts);
         }
     }
 
@@ -113,26 +88,10 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [TableList(AlwaysExpanded = true)]
         public List<ItemCost> sellReceive;
 
-        [TableColumnWidth(60, Resizable = false)]
-        public bool isLocked = false;
+        [TableColumnWidth(110, Resizable = false)]
+        public bool needsUnlocking = false;
 
         [TableColumnWidth(100, Resizable = false)]
         public float buildDuration = 1f;
-
-        [TableColumnWidth(300, Resizable = false)]
-        public List<ScriptableUpgrade> upgrades;
-    }
-    
-    [Serializable]
-    public class UpgradeCosts
-    {
-        [TableColumnWidth(200, Resizable = false)][ReadOnly]
-        public UpgradeIds upgradeId;
-        
-        [TableList(AlwaysExpanded = true)]
-        public List<ItemCost> buyCosts;
-
-        [TableColumnWidth(100, Resizable = false)]
-        public float buildDuration = 1;
     }
 }

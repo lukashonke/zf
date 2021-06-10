@@ -30,19 +30,5 @@ namespace _ProjectGama.Scripts.Mono.Entities.Structures.Buildings
         {
             return true;
         }
-        
-        private static PlayerOrder[] actions;
-        public static List<PlayerOrder> GetActions()
-        {
-            if (actions == null)
-            {
-                actions = new PlayerOrder[]
-                {
-                    OrderBuilder.CreateBuildOrder(0, "Worker", PrefabIds.Worker),
-                };
-            }
-
-            return actions.ToList();
-        }
     }
 }

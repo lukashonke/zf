@@ -4,6 +4,7 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
+using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
 using nTools.PrefabPainter;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -96,7 +97,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
 
     public class UpgradeBuildEntity : BuildEntity
     {
-        public Upgrade upgrade;
+        public ScriptableUpgrade upgrade;
     }
 
     public class UnlockBuildEntity : BuildEntity

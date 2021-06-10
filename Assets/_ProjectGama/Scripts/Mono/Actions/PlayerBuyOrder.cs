@@ -87,21 +87,4 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
             Gamesystem.Instance.MapEditor.CheckCanBuy(menuItem);
         }
     }
-
-    /*public class PlayerBuyUpgradeOrder : PlayerBuyOrder
-    {
-        public Upgrade upgrade;
-
-        public override void OnSelect(List<Entity> selectedEntities, int value)
-        {
-            if (upgrade.IsGlobal())
-            {
-                
-            }
-            else
-            {
-                
-            }
-        }
-    }*/
 }

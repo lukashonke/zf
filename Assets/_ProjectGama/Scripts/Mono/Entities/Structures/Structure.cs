@@ -1034,7 +1034,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 var upgradeEntity = menuItem.entity as UpgradeBuildEntity;
 
-                if (upgradeEntity.upgrade.IsGlobal())
+                if (upgradeEntity.upgrade.canBuyOnlyOneGlobally)
                 {
                     if (!Gamestatus.Instance.CanAddGlobalUpgrade(upgradeEntity.upgrade))
                     {
@@ -1045,9 +1045,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 }
                 
                 Gamesystem.Instance.GameobjectSelector.RedrawSelection();
-                Gamestatus.Instance.ApplyUpgradeId(menuItem.upgradeId);
+                Gamestatus.Instance.ApplyUpgradeId(menuItem.purchasable);
 
-                return BuyAndApplyUpgrade(upgradeEntity.upgrade, false);
+                upgradeEntity.upgrade.Apply(this);
+
+                return true;
             }
             else if(buildType == ScheduledBuildType.Unlock)
             {
@@ -1061,7 +1063,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     }
                 }
                 Gamesystem.Instance.GameobjectSelector.RedrawSelection();
-                Gamestatus.Instance.ApplyUpgradeId(menuItem.upgradeId);
+                Gamestatus.Instance.ApplyUpgradeId(menuItem.purchasable);
                 
                 return true;
             }

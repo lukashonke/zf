@@ -3,13 +3,16 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using _ProjectGama.Scripts.Mono.Entities.Structures.Buildings;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Actions;
+using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
+using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Sirenix.Utilities;
@@ -44,6 +47,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private List<UnitActionPlaceholder> actionPlaceholders;
         private Dictionary<Type, List<PlayerOrder>> actionsPerObjectType = new Dictionary<Type, List<PlayerOrder>>();
+        private Dictionary<PrefabIds, List<PlayerOrder>> actionsPerPrefab = new Dictionary<PrefabIds, List<PlayerOrder>>();
         private bool redrawSelected = false;
         private List<PlayerOrder> previousActions;
 
@@ -132,12 +136,14 @@ namespace Assets._ProjectGama.Scripts.Mono
             BuildActionPanel(typeof(Worker), Worker.GetActions());
             BuildActionPanel(typeof(Structure), Structure.GetActions());
             BuildActionPanel(typeof(Trap), Trap.GetActions());
-            BuildActionPanel(typeof(Farm), Farm.GetActions());
-            BuildActionPanel(typeof(WarriorPortal), WarriorPortal.GetActions());
-            BuildActionPanel(typeof(WorkerPortal), WorkerPortal.GetActions());
-            BuildActionPanel(typeof(BaseCenter), BaseCenter.GetActions());
-            BuildActionPanel(typeof(Forge), Forge.GetActions());
-            BuildActionPanel(typeof(CentralStorage), CentralStorage.GetActions());
+
+            foreach (PrefabSettings prefabSettings in Gamesystem.Instance.controlSettings.settingsData)
+            {
+                if (prefabSettings.purchasables.Any())
+                {
+                    BuildActionPanel(prefabSettings.prefabId, OrderBuilder.BuildOrders(prefabSettings.prefabId));
+                }
+            }
 
             Gamesystem.Instance.MapEditor.orderItem.SetActive(false);
             Gamesystem.Instance.MapEditor.ordersPanel.SetActive(false);
@@ -541,6 +547,18 @@ namespace Assets._ProjectGama.Scripts.Mono
             actionsPerObjectType.Add(t, actions);
         }
         
+        private void BuildActionPanel(PrefabIds prefabId, List<PlayerOrder> actions)
+        {
+            foreach (PlayerOrder action in actions)
+            {
+                var actionPlaceholder = actionPlaceholders[action.preferedSlotIndex];
+
+                action.actionPlaceholder = actionPlaceholder;
+            }
+
+            actionsPerPrefab.Add(prefabId, actions);
+        }
+        
         public List<long> lastSelectionChangeCharacters = new List<long>();
 
         private bool DidSelectionChange(List<Entity> selected)
@@ -793,6 +811,29 @@ namespace Assets._ProjectGama.Scripts.Mono
                         else
                         {
                             action.Deactivate();
+                        }
+                    }
+                }
+            }
+
+            if (selected.Any())
+            {
+                var firstSelectedPrefab = selected[0].prefabId;
+
+                if (selected.All(s => s.prefabId == firstSelectedPrefab))
+                {
+                    if (actionsPerPrefab.TryGetValue(firstSelectedPrefab, out var newActions))
+                    {
+                        foreach (var action in newActions)
+                        {
+                            if (DrawAction(selected, action, selected[0].GetType()))
+                            {
+                                actions.Add(action);
+                            }
+                            else
+                            {
+                                action.Deactivate();
+                            }
                         }
                     }
                 }

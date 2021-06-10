@@ -16,6 +16,7 @@ using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Mono.Storages;
 using Assets._ProjectGama.Scripts.Scriptable;
+using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Michsky.UI.ModernUIPack;
@@ -33,7 +34,7 @@ namespace Assets._ProjectGama.Scripts.Mono
     {
         public static Gamestatus Instance;
 
-        public Dictionary<Type, Upgrade> globalUpgrades = new Dictionary<Type, Upgrade>();
+        public List<ScriptableUpgrade> globalUpgrades = new List<ScriptableUpgrade>();
 
         public int activityPointsIncludingKilling;
         public int activityPointsNoKilling = 0;
@@ -54,7 +55,6 @@ namespace Assets._ProjectGama.Scripts.Mono
         public List<Incomes> incomes = new List<Incomes>();
         
         public Dictionary<PrefabIds, ItemCosts> currentCosts = new Dictionary<PrefabIds, ItemCosts>();
-        public Dictionary<UpgradeIds, UpgradeCosts> currentUpgradeCosts = new Dictionary<UpgradeIds, UpgradeCosts>();
 
         private GameObject openedZombieStorageItem;
 
@@ -101,9 +101,6 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             resourceMetadata[GameResource.PiercingIronBullet].tradeSettings.priceFor1WhenBoughtForMoney = 4;
             resourceMetadata[GameResource.PiercingIronBullet].tradeSettings.slotTaken = 1;
-            
-            currentCosts = Gamesystem.Instance.priceSettings.CopyCosts();
-            currentUpgradeCosts = Gamesystem.Instance.priceSettings.CopyUpgradeCosts();
         }
 
         public void Start()
@@ -113,6 +110,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             StartCoroutine(UpdateStatusTexts());
 
             UpdatePopulationLimit();
+            
+            currentCosts = Gamesystem.Instance.priceSettings.CopyCosts();
         }
 
         public void InitializeReferences()
@@ -685,9 +684,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             return populationLimit - playerPopulation;
         }
 
-        public void AddGlobalUpgrade(Upgrade upgrade, bool apply=true)
+        public void AddGlobalUpgrade(ScriptableUpgrade upgrade, bool apply=true)
         {
-            globalUpgrades.Add(upgrade.GetType(), upgrade);
+            globalUpgrades.Add(upgrade);
 
             if (apply)
             {
@@ -698,24 +697,24 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        public bool CanAddGlobalUpgrade(Upgrade upgrade)
+        public bool CanAddGlobalUpgrade(ScriptableUpgrade upgrade)
         {
-            return !globalUpgrades.ContainsKey(upgrade.GetType());
+            return !globalUpgrades.Contains(upgrade);
         }
 
         public void OnSpawn(Entity e)
         {
             if (e == null || !e.CanReceiveGlobalUpgrade()) return;
             
-            foreach (Upgrade upgrade in globalUpgrades.Values)
+            foreach (ScriptableUpgrade upgrade in globalUpgrades)
             {
                 ApplyGlobalUpgrade(e, upgrade);
             }
         }
 
-        public void ApplyGlobalUpgrade(Entity e, Upgrade upgrade)
+        public void ApplyGlobalUpgrade(Entity e, ScriptableUpgrade upgrade)
         {
-            e.BuyAndApplyUpgrade(upgrade, false);
+            upgrade.Apply(e);
         }
 
         public bool CanMine(GameResource resource)
@@ -744,17 +743,17 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             if (currentCosts.ContainsKey(id))
             {
-                currentCosts[id].isLocked = false;
+                currentCosts[id].needsUnlocking = false;
             }
         }
 
-        private HashSet<UpgradeIds> appliedUpgradeIds = new HashSet<UpgradeIds>();
-        public void ApplyUpgradeId(UpgradeIds id)
+        private HashSet<Purchasable> appliedUpgradeIds = new HashSet<Purchasable>();
+        public void ApplyUpgradeId(Purchasable purchasable)
         {
-            appliedUpgradeIds.Add(id);
+            appliedUpgradeIds.Add(purchasable);
         }
 
-        public bool HasAppliedUpgradeId(UpgradeIds id)
+        public bool HasAppliedUpgradeId(Purchasable id)
         {
             return appliedUpgradeIds.Contains(id);
         }
@@ -763,7 +762,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             if (currentCosts.ContainsKey(id))
             {
-                return currentCosts[id].isLocked;
+                return currentCosts[id].needsUnlocking;
             }
 
             return false;
@@ -773,33 +772,13 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             foreach (var kp in currentCosts)
             {
-                if (kp.Value.isLocked)
+                if (kp.Value.needsUnlocking)
                 {
                     Unlock(kp.Key);
                 }
             }
         }
 
-        public ItemCost[] GetUpgradeCosts(UpgradeIds id)
-        {
-            if (currentUpgradeCosts.ContainsKey(id))
-            {
-                return currentUpgradeCosts[id].buyCosts?.ToArray();
-            }
-
-            return null;
-        }
-        
-        public float GetUpgradeBuildDuration(UpgradeIds id)
-        {
-            if (currentUpgradeCosts.ContainsKey(id))
-            {
-                return currentUpgradeCosts[id].buildDuration;
-            }
-
-            return 1f;
-        }
-        
         public float GetItemBuildDuration(PrefabIds id)
         {
             if (currentCosts.ContainsKey(id))

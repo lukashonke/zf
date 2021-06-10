@@ -33,26 +33,5 @@ namespace _ProjectGama.Scripts.Mono.Entities.Structures.Buildings
         {
             return true;
         }
-        
-        private static PlayerOrder[] actions;
-        public static List<PlayerOrder> GetActions()
-        {
-            if (actions == null)
-            {
-                actions = new PlayerOrder[]
-                {
-                    OrderBuilder.CreateBuildOrder(0, "Spearman", PrefabIds.Spearman),
-                    OrderBuilder.CreateBuildOrder(1, "Bowman", PrefabIds.Bowman),
-                    OrderBuilder.CreateBuildOrder(2, "Knight", PrefabIds.Knight),
-                    OrderBuilder.CreateBuildOrder(3, "Blunderbussman", PrefabIds.Blunderbussman),
-                    OrderBuilder.CreateBuildOrder(4, "Machinegunman", PrefabIds.Machinegunman),
-                    OrderBuilder.CreateBuildOrder(5, "Scientist", PrefabIds.Scientist),
-                    
-                    //OrderBuilder.CreateBuyUpgradeOrder(7, "Test upgrade", null, Gamesystem.Instance.references.genericIcon, null, UpgradeIds.TestUpgrade, new WarriorPortalBuildCountUpgrade(), null, null),
-                };
-            }
-
-            return actions.ToList();
-        }
     }
 }

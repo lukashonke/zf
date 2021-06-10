@@ -9,8 +9,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 417e1dc68eec48518af02c0ab44b440a, type: 3}
-  m_Name: Upgrade
+  m_Script: {fileID: 11500000, guid: eb9fe028b7a6457dbfd382e660c602b7, type: 3}
+  m_Name: Unlock Iron Guns
   m_EditorClassIdentifier: 
   serializationData:
     SerializedFormat: 2
@@ -21,11 +21,7 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes: []
-  name: HP x2
-  shortDescription: Doubles HP
+  name: Unlock Iron Guns
+  shortDescription: Unlocks advanced iron ammo guns for traps and soldiers
   longDescription: 
-  buyCosts:
-  - resource: 0
-    ammount: 500
-  behaviourTree: {fileID: 11400000, guid: d374c8a2f48f00d4c9f040de4e893ad7, type: 2}
-  behaviourTreeRepeated: 0
+  unlocks: 3a0000008600000087000000

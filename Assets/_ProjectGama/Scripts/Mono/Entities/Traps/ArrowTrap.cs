@@ -90,6 +90,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public override List<Upgrade> GetAvailableUpgrades()
         {
+            //TODO predelat na scriptable upgrades
             return availableUpgrades;
         }
 

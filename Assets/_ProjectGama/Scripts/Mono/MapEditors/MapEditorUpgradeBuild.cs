@@ -15,7 +15,7 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
 
         public static bool CanUse(BuildMenuItem activeBuildingItem, UpgradeBuildEntity upgrade, ICanQueueBuild buildQueue)
         {
-            if (upgrade.upgrade.IsGlobal())
+            if (upgrade.upgrade.canBuyOnlyOneGlobally)
             {
                 if (!Gamestatus.Instance.CanAddGlobalUpgrade(upgrade.upgrade))
                 {
@@ -35,14 +35,6 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
             if (!buildQueue.CanScheduleBuild(activeBuildingItem))
             {
                 return false;
-            }
-
-            if (buildQueue is Entity entity)
-            {
-                if (!upgrade.upgrade.CanApply(entity))
-                {
-                    return false;
-                }
             }
 
             return true;

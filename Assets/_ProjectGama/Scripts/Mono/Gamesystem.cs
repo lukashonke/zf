@@ -70,6 +70,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required]
         public PriceSettings priceSettings;
         [Required]
+        public ControlSettings controlSettings;
+        [Required]
         public ProjectileSettings projectileSettings;
         
         // other
@@ -342,6 +344,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 damageSettings.Initialize();
                 projectileSettings.Initialize();
                 priceSettings.Initialize();
+                controlSettings.Initialize();
                 
                 SkillSystem.Initialize();
             }

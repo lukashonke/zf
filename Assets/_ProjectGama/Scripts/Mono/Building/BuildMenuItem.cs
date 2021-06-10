@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
+using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,7 +16,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         /// </summary>
         public PrefabIds id;
 
-        public UpgradeIds upgradeId;
+        public Purchasable purchasable;
 
         /// <summary>
         /// UI label

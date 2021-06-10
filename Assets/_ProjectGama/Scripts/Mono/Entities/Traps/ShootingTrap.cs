@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Common.DamageModifiers;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
@@ -53,9 +54,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Random degree number that is added or subtracted from the aiming direction. Higher value means higher random spread of fired projectiles.")]
         public float fireSpreadDegrees = 1;
 
-        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("Max number of projectiles loaded into this trap.")]
+        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("Max number of projectiles loaded into this trap.")][Upgradable]
         public int maxAmmo = 1;
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Current number of projectiles loaded into this trap.")]
+        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Current number of projectiles loaded into this trap.")][Upgradable]
         public int ammo;
 
         [FoldoutGroup("Trap")][ReadOnly]
@@ -67,10 +68,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [JsonProperty] [FoldoutGroup("Trap")] [Tooltip("How much ammo is consumed when shot.")]
         public int ammoConsumedOnShot = 1;
 
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Per shot, how many projectiles are fired.")]
+        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Per shot, how many projectiles are fired.")][Upgradable]
         public int projectilesShot = 1;
 
-        [JsonProperty] [FoldoutGroup("BALANCE")] [Tooltip("TODO")]
+        [JsonProperty] [FoldoutGroup("BALANCE")] [Tooltip("TODO")][Upgradable]
         public int projectileDamage = 30;
 
         [JsonProperty] [FoldoutGroup("Trap")] [Tooltip("If null = uses projectile's default")]

@@ -18,18 +18,5 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             cropFields = childStructures.OfType<CropField>().ToList();
             ovens = childStructures.OfType<Oven>().ToList();
         }
-        
-        private static PlayerOrder[] actions;
-        public static List<PlayerOrder> GetActions()
-        {
-            if (actions == null)
-            {
-                actions = new PlayerOrder[]
-                {
-                };
-            }
-
-            return actions.ToList();
-        }
     }
 }

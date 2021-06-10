@@ -68,24 +68,25 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         public SkillTypeId skill;
         public int levelRequired;
         
+        [FormerlySerializedAs("actionGridIndex")]
         [Tooltip("Index (position) in the player grid where this skill will be.")]
         [ValueDropdown("actionGridValue")]
-        public int actionGridIndex;
+        public int slot;
 
         private static IEnumerable actionGridValue = new ValueDropdownList<int>()
         {
             {"0 (top left)", 0},
-            {"1", 0},
-            {"2", 0},
-            {"3 (top right)", 0},
-            {"4", 0},
-            {"5", 0},
-            {"6", 0},
-            {"7", 0},
-            {"8 (bottom left)", 0},
-            {"9", 0},
-            {"10", 0},
-            {"11 (buttom right)", 0},
+            {"1", 1},
+            {"2", 2},
+            {"3 (top right)", 3},
+            {"4", 4},
+            {"5", 5},
+            {"6", 6},
+            {"7", 7},
+            {"8 (bottom left)", 8},
+            {"9", 9},
+            {"10", 10},
+            {"11 (buttom right)", 11},
         };
     }
 }

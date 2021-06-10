@@ -299,7 +299,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     if (skillUnlock.levelRequired == this.level)
                     {
-                        AddSkill(Gamesystem.Instance.SkillSystem.CreateEntitySkill(skillUnlock.skill, skillUnlock.actionGridIndex));
+                        AddSkill(Gamesystem.Instance.SkillSystem.CreateEntitySkill(skillUnlock.skill, skillUnlock.slot));
                         anyAdded = true;
                     }
                 }
