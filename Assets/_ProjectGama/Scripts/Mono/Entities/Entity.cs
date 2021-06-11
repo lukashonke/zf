@@ -1263,7 +1263,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                                 buyButton.onClick.RemoveAllListeners();
 
                                 bool isBought = purchasedUpgrades != null ? purchasedUpgrades.Contains(upgrade.purchasable) : false;
-                                bool canBeBought = purchasableUpgrades.Any(p => p.GetType() == upgrade.GetType());
+                                bool canBeBought = purchasableUpgrades.Contains(upgrade);
 
                                 name.GetComponent<TextMeshProUGUI>().text = scriptableUpgrade.name;
                                 classGo.GetComponent<TextMeshProUGUI>().text = $"[{((int)scriptableUpgrade.upgradeIndex + 1)}]";

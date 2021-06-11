@@ -48,23 +48,17 @@ namespace Assets._ProjectGama.Scripts.Util
                 var conditionList = upgrade.purchasable.requiresPurchased;
                 if (conditionList != null)
                 {
-                    bool anyCanAdd = false;
-
                     foreach (var cond in conditionList)
                     {
-                        if (character.upgrades.Any(u => u == cond))
+                        if (!character.upgrades.Contains(cond))
                         {
-                            anyCanAdd = true;
+                            canAdd = false;
+                            break;
                         }
                         /*if (!cond.Any(cu => character.upgrades.All(u => u.Key != cu)))
                         {
                             anyCanAdd = true;
                         }*/
-                    }
-
-                    if (!anyCanAdd)
-                    {
-                        canAdd = false;
                     }
                 }
 

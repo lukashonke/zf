@@ -1852,6 +1852,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         upgrades.Add(upgrade.purchasable);
                     }
                 }
+                else if (upgrade.purchasable is ScriptableEntityUpgrade scriptableEntityUpgrade)
+                { 
+                    upgrades.Add(upgrade.purchasable);
+                }
                 
                 return true;
             }
