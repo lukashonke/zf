@@ -22,16 +22,20 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
         [ValueDropdown("upgradeBranchValues")]
         public UpgradeBranch upgradeBranch;
 
-        [BoxGroup("A) ADD BEHAVIOUR TREE")]
+        [BoxGroup("A) ADD COMPLETELY CUSTOM BEHAVIOUR TREE")]
         public BehaviourTree behaviourTree;
 
-        [BoxGroup("A) ADD BEHAVIOUR TREE")]
+        [BoxGroup("A) ADD COMPLETELY CUSTOM BEHAVIOUR TREE")]
         [ShowIf("@behaviourTree != null")]
         public bool behaviourTreeRepeated = false;
 
         [BoxGroup("B) CHANGE STATS")]
         [TableList(AlwaysExpanded = true)]
         public List<StatChange> statChanges = new List<StatChange>();
+
+        [BoxGroup("C) PREBUILT EFFECTS")]
+        [TableList(AlwaysExpanded = true)]
+        public List<UpgradeEffect> upgradeEffects = new List<UpgradeEffect>();
         
         public override void Apply(Entity entity)
         {
@@ -51,6 +55,14 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
                 foreach (StatChange statChange in statChanges)
                 {
                     statChange.Apply(entity);
+                }
+            }
+
+            if (upgradeEffects != null)
+            {
+                foreach (var effect in upgradeEffects)
+                {
+                    effect.Apply(entity);
                 }
             }
         }

@@ -118,8 +118,6 @@ namespace Assets._ProjectGama.Scripts.Mono
         [HideInInspector]public ZombieTraversalProvider ZombieTraversalProvider;
         [HideInInspector]public PlayerTraversalProvider playerTraversalProvider;
 
-        private Dictionary<GameResource, BaseAmmo> ammoTypes = new Dictionary<GameResource, BaseAmmo>();
-
         private Dictionary<Vector3Int, BlockedPath> blockedPathsByPosition = new Dictionary<Vector3Int, BlockedPath>();
 
         private GameObject[] allPrefabs;
@@ -222,15 +220,6 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.shotgunTrap
             };
             
-            ammoTypes.Clear();
-
-            ammoTypes.Add(GameResource.InfiniteAmmo, new InfiniteAmmo());
-            ammoTypes.Add(GameResource.DefaultMagicBullet, new DefaultMagicBullet());
-            ammoTypes.Add(GameResource.DefaultArrow, new DefaultArrow());
-            ammoTypes.Add(GameResource.DefaultStoneBullet, new DefaultStoneBullet());
-            ammoTypes.Add(GameResource.PiercingArrow, new PiercingArrow());
-            ammoTypes.Add(GameResource.PiercingStoneBullet, new PiercingStoneBullet());
-
             prefabsById = new Dictionary<int, GameObject>();
             prefabsByInstanceId = new Dictionary<string, GameObject>();
 
@@ -731,13 +720,6 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
 
             gameactionDropdown.value = 0;
-        }
-
-        public BaseAmmo GetAmmo(GameResource resource)
-        {
-            if (!ammoTypes.ContainsKey(resource)) return null;
-
-            return ammoTypes[resource];
         }
 
         public void Animate(string name)

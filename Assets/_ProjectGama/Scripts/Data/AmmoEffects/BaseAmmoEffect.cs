@@ -26,6 +26,8 @@ namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
         public string customName;
         public string customDescription;
 
+        public Projectile projectilePrefab;
+
         public BaseAmmoEffect(string uiAmmoTypeTitle, GameResource requiredResource, int requiredResourceAmount, BaseAmmoEffectClass effectClass)
         {
             this.uiAmmoTypeTitle = uiAmmoTypeTitle;

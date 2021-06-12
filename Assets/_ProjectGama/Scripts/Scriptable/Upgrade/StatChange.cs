@@ -49,11 +49,6 @@ namespace Assets._ProjectGama.Scripts.Common
                 }
             }
 
-            /*foreach (var field in type.GetFields(flags).Where(field => field.GetCustomAttribute<UpgradableAttribute>() != null))
-            {
-                values.Add(new ValueDropdownItem(field.FriendlyName(), new SerializedFieldInfo(field)));
-            }*/
-
             return values;
         }
 

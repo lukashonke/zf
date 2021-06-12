@@ -1430,8 +1430,6 @@ namespace Assets._ProjectGama.Scripts.Util
             }
         }
 
-        public static BaseAmmo GetAmmo(this GameResource resource) => Gamesystem.Instance.GetAmmo(resource);
-
         public static float PingBetweenAngles(float angle, float speed)
         {
             var stage = (Time.time*speed) % (angle * 4) > (angle*2) ? -1 : 1;
