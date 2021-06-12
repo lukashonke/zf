@@ -1,4 +1,8 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using NodeCanvas.BehaviourTrees;
@@ -10,25 +14,44 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
     [CreateAssetMenu(fileName = "Entity Upgrade", menuName = "Gama/Upgrades/Entity Upgrade")]
     public class ScriptableEntityUpgrade : Purchasable
     {
-        [Required]
-        public BehaviourTree behaviourTree;
-
-        public bool behaviourTreeRepeated = false;
-
+        [BoxGroup("METADATA")]
         [ValueDropdown("upgradeIndexValues")]
         public int upgradeIndex;
         
+        [BoxGroup("METADATA")]
         [ValueDropdown("upgradeBranchValues")]
         public UpgradeBranch upgradeBranch;
+
+        [BoxGroup("A) ADD BEHAVIOUR TREE")]
+        public BehaviourTree behaviourTree;
+
+        [BoxGroup("A) ADD BEHAVIOUR TREE")]
+        [ShowIf("@behaviourTree != null")]
+        public bool behaviourTreeRepeated = false;
+
+        [BoxGroup("B) CHANGE STATS")]
+        [TableList(AlwaysExpanded = true)]
+        public List<StatChange> statChanges = new List<StatChange>();
         
         public override void Apply(Entity entity)
         {
-            var agent = entity.gameObject.AddComponent<BehaviourTreeOwner>();
-            agent.StartBehaviour(behaviourTree);
-
-            if (!behaviourTreeRepeated)
+            if (behaviourTree != null)
             {
-                entity.gameObject.GetComponent<BehaviourTreeOwner>().repeat = false;
+                var agent = entity.gameObject.AddComponent<BehaviourTreeOwner>();
+                agent.StartBehaviour(behaviourTree);
+
+                if (!behaviourTreeRepeated)
+                {
+                    entity.gameObject.GetComponent<BehaviourTreeOwner>().repeat = false;
+                }
+            }
+
+            if (statChanges != null)
+            {
+                foreach (StatChange statChange in statChanges)
+                {
+                    statChange.Apply(entity);
+                }
             }
         }
         

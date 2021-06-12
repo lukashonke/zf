@@ -24,8 +24,16 @@ MonoBehaviour:
   name: 3 Arrows
   shortDescription: Shoots 3 arrows
   longDescription: 
+  icon: {fileID: 0}
   requiresUnlocked: 
   requiresPurchased: []
-  icon: {fileID: 0}
-  behaviourTree: {fileID: 11400000, guid: e80a284b36494164fb6fe7f24ce86ec8, type: 2}
+  disabledPurchases: []
+  upgradeIndex: 0
+  upgradeBranch: 0
+  behaviourTree: {fileID: 0}
   behaviourTreeRepeated: 0
+  statChanges:
+  - field:
+      _baseInfo: Assets._ProjectGama.Scripts.Mono.Entities.Traps.ArrowTrap|maxAmmo
+    setType: 0
+    value: 4
