@@ -168,6 +168,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Combat")] [Tooltip("TODO")]
         public float pushBackSurroundingOnAttackForce = 50f;
 
+        [FoldoutGroup("Combat")] [Tooltip("TODO")]
+        public int meleePushNearbyCountObjects = 3;
+
         [FoldoutGroup("Sounds")] [Tooltip("TODO")] public float randomSoundMinInterval = 5f;
         [FoldoutGroup("Sounds")] [Tooltip("TODO")] public float randomSoundMaxInterval = 15f;
 
@@ -179,6 +182,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [FoldoutGroup("Combat")] [Tooltip("TODO")][ReadOnly]
         public HashSet<Entity> wasAttackedBy = new HashSet<Entity>();
+
 
         [FoldoutGroup("Main")] [Tooltip("TODO")]
         public bool hasDrainedSoul = false;
@@ -422,7 +426,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         }
 
         private Collider2D[] buffer = new Collider2D[255];
-        public int meleePushNearbyCountObjects = 3;
 
         public override void BeginMeleeAttack(GameObject target)
         {

@@ -34,7 +34,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
 
                 if (!behaviourTreeRepeated)
                 {
-                    entity.gameObject.GetComponent<BehaviourTreeOwner>().repeat = false;
+                    var bht = entity.gameObject.GetComponent<BehaviourTreeOwner>();
+                    bht.repeat = false;
                 }
             }
 
