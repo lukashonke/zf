@@ -26,7 +26,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
     {
         [Title("Purchasable Settings per Prefab")]
         [InlineButton("RefreshSettings", "Refresh")]
-        [TableList(IsReadOnly = true)]
+        [TableList(IsReadOnly = true, AlwaysExpanded = true)]
         public List<PrefabSettings> settingsData = new List<PrefabSettings>();
         
         
