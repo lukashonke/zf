@@ -396,44 +396,5 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
             }
         }
-
-        /*[Obsolete("saving tilemaps was replaced by saving and restoring gameobjects")]
-        private void SaveTilemap(Tilemap tilemap, string name, ES3Settings settings)
-        {
-            var mapEditor = Gamesystem.Instance.MapEditor;
-
-            List<SavedTile> tiles = new List<SavedTile>();
-
-            foreach (var pos in tilemap.cellBounds.allPositionsWithin)
-            {   
-                Vector3Int localPlace = new Vector3Int(pos.x, pos.y, pos.z);
-                var tilebase = tilemap.GetTile(localPlace);
-                if (tilebase != null)
-                {
-                    var buildType = mapEditor.tileTypes.FirstOrDefault(m => m.tile == tilebase);
-                    if (buildType != null) // can be built - save it
-                    {
-                        tiles.Add(new SavedTile
-                        {
-                            pos = localPlace, TileType = buildType, matrix = tilemap.GetTransformMatrix(pos)
-                        });
-                    }
-                }
-            }
-
-            ES3.Save($"tilemap-{name}", tiles, settings);
-        }
-
-        [Obsolete("saving tilemaps was replaced by saving and restoring gameobjects")]
-        private void LoadTilemap(Tilemap tilemap, string name, ES3Settings settings)
-        {
-            List<SavedTile> tiles = ES3.Load<List<SavedTile>>($"tilemap-{name}", settings);
-
-            foreach (SavedTile savedTile in tiles)
-            {
-                tilemap.SetTile(savedTile.pos, savedTile.TileType.tile);
-                tilemap.SetTransformMatrix(savedTile.pos, savedTile.matrix);
-            }
-        }*/
     }
 }
