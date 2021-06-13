@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Activities;
@@ -32,6 +33,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public class CorpsePullTrap : ShootingTrap, ICanFire, IStoreZombies
     {
+        [UpgradableReference]
         public GameObject laserEffect;
         
         [JsonProperty]

@@ -5,7 +5,6 @@ using System.Globalization;
 using System.Linq;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
-using Assets._ProjectGama.Scripts.Data.AmmoType;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Building;

@@ -318,8 +318,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
                 var dist = Utils.Dist1(soldier.GetPosition(), targetPosition);
 
-                var projectilePrefab =
-                    Gamesystem.Instance.projectileSettings.GetProjectile(soldier.loadedAmmo, soldier.prefabId);
+                var projectilePrefab = soldier.loadedAmmoEffect.projectilePrefab;
 
                 var bulletInstance = PoolManager.Pools[Pools.Projectiles].Spawn(projectilePrefab, soldier.muzzle.transform.position, soldier.transform.rotation, null).gameObject;
                 if (soldier.instantRotateTowardsTargetBeforeFiring)
@@ -348,7 +347,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
                 projectile.projectileAmmoEffect = soldier.loadedAmmoEffect;
 
-                soldier.loadedAmmoEffect?.ApplyProjectileProperties(projectile);
+                soldier.loadedAmmoEffect.ApplyProjectileProperties(projectile);
 
                 projectile.ResetIgnoredColliders();
                 
@@ -482,16 +481,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             //TODO this will not work properly for soldiers with magazine > 1
             // he will reload after some time and lose bought upgrades
 
-            if (soldier.selectedAmmoEffect != null)
-            {
-                soldier.loadedAmmo = soldier.selectedAmmoEffect.GetCostResourceType();
-                soldier.loadedAmmoEffect = soldier.selectedAmmoEffect;
-            }
-            else
-            {
-                soldier.loadedAmmo = soldier.GetDefaultAmmoResource();
-                soldier.loadedAmmoEffect = null;
-            }
+            soldier.loadedAmmoEffect = soldier.selectedAmmoEffect;
 
             soldier.PlaySound(soldier.reloadSound);
             Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "reloading!", 1f);

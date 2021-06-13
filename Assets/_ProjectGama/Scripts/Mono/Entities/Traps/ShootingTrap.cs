@@ -60,9 +60,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public int ammo;
 
         [FoldoutGroup("Trap")][ReadOnly]
-        public GameResource loadedAmmoType;
-        
-        [FoldoutGroup("Trap")][ReadOnly]
         public BaseAmmoEffect loadedAmmoEffect;
 
         [JsonProperty] [FoldoutGroup("Trap")] [Tooltip("How much ammo is consumed when shot.")]
@@ -119,6 +116,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             if (ammo < ammoConsumedOnShot)
             {
                 SetUnloaded();
+            }
+
+            if (loadedAmmoEffect == null)
+            {
+                loadedAmmoEffect = selectedAmmoEffect;
             }
         }
 
@@ -258,18 +260,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             if (selectedAmmoEffect != null)
             {
                 ammo = maxAmmo;
-                loadedAmmoType = selectedAmmoEffect.GetCostResourceType();
                 loadedAmmoEffect = selectedAmmoEffect;
                 reloaded = true;
-            }
-            else
-            {
-                ammo = maxAmmo;
-
-                loadedAmmoType = GetDefaultAmmoType();
-                loadedAmmoEffect = null;
-                reloaded = true;
-                isReloading = false;
             }
 
             this.IsReloaded = reloaded;
@@ -346,7 +338,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         private void FireOneProjectile(Vector3 target, float angle, Vector3 pos)
         {
-            var projectilePrefab = Gamesystem.Instance.projectileSettings.GetProjectile(loadedAmmoType, prefabId);
+            var projectilePrefab = loadedAmmoEffect.projectilePrefab;
             var projectileInstance = PoolManager.Pools[Pools.Projectiles].Spawn(projectilePrefab, pos, this.transform.rotation, null).gameObject;
             var rb = projectileInstance.GetComponent<Rigidbody2D>();
             var arrowCollider = projectileInstance.GetComponent<Collider2D>();
@@ -368,7 +360,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 projectile.forceApply = projectileForceApply.Value;
             }
 
-            loadedAmmoEffect?.ApplyProjectileProperties(projectile);
+            loadedAmmoEffect.ApplyProjectileProperties(projectile);
             ApplyProjectileProperties(projectile);
 
             projectile.onHitAction = (targetEntity, isCritical) =>

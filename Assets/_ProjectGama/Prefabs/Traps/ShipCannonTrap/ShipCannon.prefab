@@ -305,7 +305,8 @@ MonoBehaviour:
   serializationData:
     SerializedFormat: 2
     SerializedBytes: 
-    ReferencedUnityObjects: []
+    ReferencedUnityObjects:
+    - {fileID: 100000, guid: f3141e0f9bfb2b54a9358d8e254c7209, type: 3}
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -455,8 +456,11 @@ MonoBehaviour:
       Entry: 6
       Data: 
     - Name: upgrades
+      Entry: 6
+      Data: 
+    - Name: damageModifiers
       Entry: 7
-      Data: 7|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Data.Upgrade,
+      Data: 7|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Common.DamageModifiers.DamageModifier,
         Assembly-CSharp]], mscorlib
     - Name: comparer
       Entry: 7
@@ -474,27 +478,23 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-    - Name: damageModifiers
+    - Name: selectedAmmoEffect
       Entry: 7
-      Data: 9|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Common.DamageModifiers.DamageModifier,
-        Assembly-CSharp]], mscorlib
-    - Name: comparer
-      Entry: 9
-      Data: 8
-    - Name: 
-      Entry: 12
+      Data: 9|Assets._ProjectGama.Scripts.Data.AmmoEffects.NoAmmoEffect, Assembly-CSharp
+    - Name: effectClass
+      Entry: 3
+      Data: 0
+    - Name: ammoName
+      Entry: 1
+      Data: None
+    - Name: ammoDescription
+      Entry: 1
+      Data: No special effect
+    - Name: projectilePrefab
+      Entry: 10
       Data: 0
     - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
       Entry: 8
-      Data: 
-    - Name: selectedAmmoEffect
-      Entry: 6
-      Data: 
-    - Name: activeContinuousDamageEffectTypes
-      Entry: 6
       Data: 
     - Name: reloadBar
       Entry: 6
@@ -525,6 +525,7 @@ MonoBehaviour:
   maxHp: 500
   maxArmor: 0
   parentEntity: {fileID: 0}
+  parentEntityEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
@@ -671,7 +672,6 @@ MonoBehaviour:
   fireSpreadDegrees: 3.5
   maxAmmo: 1
   ammo: 0
-  loadedAmmoType: 12
   ammoConsumedOnShot: 1
   projectilesShot: 1
   projectileDamage: 300

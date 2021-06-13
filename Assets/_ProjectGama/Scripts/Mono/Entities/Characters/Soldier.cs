@@ -105,11 +105,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")] [BoxGroup("Combat/Ranged")][Tooltip("How many rounds are currently in magazine.")]
         public int magazineAmmo = 10;
 
-        [FoldoutGroup("Combat")] [Tooltip("TODO")]
-        public GameResource defaultAmmoType;
-
-        [FoldoutGroup("Combat")] [Tooltip("TODO")][Sirenix.OdinInspector.ReadOnly]
-        public GameResource loadedAmmo;
         [FoldoutGroup("Combat")] [Tooltip("TODO")][Sirenix.OdinInspector.ReadOnly]
         public BaseAmmoEffect loadedAmmoEffect;
 
@@ -224,9 +219,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             Initialize();
-        }
 
-        public BehaviourTree btExample;
+            if (loadedAmmoEffect == null)
+            {
+                loadedAmmoEffect = selectedAmmoEffect;
+            }
+        }
 
         public override void Start()
         {
@@ -850,11 +848,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override void UnregisterObject()
         {
             Gamesystem.Instance.GameobjectHolder.soldiers.Remove(this);
-        }
-
-        public virtual GameResource GetDefaultAmmoResource()
-        {
-            return defaultAmmoType;
         }
 
         public override void OnSetCombat(CharacterCombat characterCombat, string combatName)

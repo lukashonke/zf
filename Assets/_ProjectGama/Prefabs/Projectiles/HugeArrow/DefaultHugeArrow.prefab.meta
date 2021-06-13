@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: b7349b7ba2861624e9e6d682f26c9d88
+labels:
+- Projectile
 PrefabImporter:
   externalObjects: {}
   userData: 

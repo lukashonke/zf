@@ -16,20 +16,14 @@ namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
         public PrefabIds transformToType;
         public float transformDelay;
 
-        public TurnToAnotherEntityAmmoEffect(string uiAmmoTypeTitle, GameResource requiredResource, int requiredResourceAmount, BaseAmmoEffectClass effectClass, PrefabIds transformToType, float transformDelay) : base(uiAmmoTypeTitle, requiredResource, requiredResourceAmount, effectClass)
-        {
-            this.transformToType = transformToType;
-            this.transformDelay = transformDelay;
-        }
-
         public override string GetDefaultName()
         {
-            return "TODO";
+            return null;
         }
 
         public override string GetDefaultDescription()
         {
-            return "TODO";
+            return null;
         }
 
         public override void OnMeleeHit(Entity sourceEntity, Entity targetEntity, bool isCritical)

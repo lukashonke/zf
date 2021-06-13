@@ -15,11 +15,6 @@ namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
     {
         public float forceApply;
 
-        public PushbackAmmoEffect(string uiAmmoTypeTitle, GameResource requiredResource, int requiredResourceAmount, BaseAmmoEffectClass effectClass, float forceApply) : base(uiAmmoTypeTitle, requiredResource, requiredResourceAmount, effectClass)
-        {
-            this.forceApply = forceApply;
-        }
-
         public override string GetDefaultName()
         {
             return "Push";

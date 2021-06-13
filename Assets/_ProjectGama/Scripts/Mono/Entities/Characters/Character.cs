@@ -290,8 +290,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Combat")][Tooltip("TODO")]
         public bool meleeAttackSchedulesEnd = false;
 
-        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
-        public BaseAmmoEffect selectedAmmoEffect;
+        [FoldoutGroup("BALANCE")][Tooltip("TODO")][Required]
+        public BaseAmmoEffect selectedAmmoEffect; // TODO handle no ammo effect
         
         [HideInInspector] public Structure structureStandingOn;
 

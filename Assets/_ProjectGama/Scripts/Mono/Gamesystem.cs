@@ -5,7 +5,6 @@ using System.Linq;
 using System.Threading;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data.Ai.Orchestrator;
-using Assets._ProjectGama.Scripts.Data.AmmoType;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
@@ -71,8 +70,6 @@ namespace Assets._ProjectGama.Scripts.Mono
         public PriceSettings priceSettings;
         [Required]
         public ControlSettings controlSettings;
-        [Required]
-        public ProjectileSettings projectileSettings;
         
         // other
         [FoldoutGroup("References")]public GamespaceCanvas GamespaceCanvas;
@@ -170,7 +167,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.zombiePrefab, references.soldierBowPrefab, references.workerPrefab,
                 references.zombieBaitPrefab, references.rotatingStunTrap, references.woodenDoor, references.stoneDoor, references.treePrefab, references.lampPrefab, references.rotateChainTrap,
                 references.shootingTargetPrefab, references.ammoBox, references.storageBox, references.largeStorageBox, references.largeWoodStorageBox, references.largeCorpseStorageBox,
-                references.woodResource, references.cctv, references.blockedPathPrefab, references.spreadArrowTrap, references.mudTrap, references.wallSpikesTrap, references.pushTrap,
+                references.woodResource, references.cctv, references.blockedPathPrefab, references.mudTrap, references.wallSpikesTrap, references.pushTrap,
                 references.workshopBench, references.defaultArrowResource, references.thinWoodenWall, references.piercingArrowResource, references.piercingStoneBulletResource,
                 references.stoneRockPrefab, references.explosiumRockPrefab,
                 references.soldierMachinegunPrefab,
@@ -331,7 +328,6 @@ namespace Assets._ProjectGama.Scripts.Mono
                 StartCoroutine(RunHighPriorityChecks());
                 
                 damageSettings.Initialize();
-                projectileSettings.Initialize();
                 priceSettings.Initialize();
                 controlSettings.Initialize();
                 

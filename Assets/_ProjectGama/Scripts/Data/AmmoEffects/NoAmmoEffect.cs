@@ -12,10 +12,6 @@ namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
     [Serializable]
     public class NoAmmoEffect : BaseAmmoEffect
     {
-        public NoAmmoEffect(string uiAmmoTypeTitle, GameResource requiredResource, int requiredResourceAmount, BaseAmmoEffectClass effectClass) : base(uiAmmoTypeTitle, requiredResource, requiredResourceAmount, effectClass)
-        {
-        }
-
         public override string GetDefaultName()
         {
             return "None";
