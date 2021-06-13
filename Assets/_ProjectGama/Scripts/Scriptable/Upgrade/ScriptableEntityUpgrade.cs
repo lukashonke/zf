@@ -22,18 +22,18 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
         [ValueDropdown("upgradeBranchValues")]
         public UpgradeBranch upgradeBranch;
 
-        [BoxGroup("A) ADD COMPLETELY CUSTOM BEHAVIOUR TREE")]
+        [TabGroup("A) ADD COMPLETELY CUSTOM BEHAVIOUR TREE")]
         public BehaviourTree behaviourTree;
 
-        [BoxGroup("A) ADD COMPLETELY CUSTOM BEHAVIOUR TREE")]
+        [TabGroup("A) ADD COMPLETELY CUSTOM BEHAVIOUR TREE")]
         [ShowIf("@behaviourTree != null")]
         public bool behaviourTreeRepeated = false;
 
-        [BoxGroup("B) CHANGE STATS")]
+        [TabGroup("B) CHANGE STATS")]
         [TableList(AlwaysExpanded = true)]
         public List<StatChange> statChanges = new List<StatChange>();
 
-        [BoxGroup("C) PREBUILT EFFECTS")]
+        [TabGroup("C) PREBUILT EFFECTS")]
         [TableList(AlwaysExpanded = true)]
         public List<UpgradeEffect> upgradeEffects = new List<UpgradeEffect>();
         

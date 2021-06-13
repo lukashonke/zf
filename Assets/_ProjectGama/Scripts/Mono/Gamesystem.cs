@@ -739,6 +739,11 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
+        public GameObject[] GetAllPrefabs()
+        {
+            return allPrefabs;
+        }
+
         /*private void CheckCollection(Character[] chars, ref int index, int count)
         {
             if (index < chars.Length)

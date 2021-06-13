@@ -5,9 +5,11 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
+using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data.AmmoEffects;
+using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using ParadoxNotion;
@@ -32,6 +34,40 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
             if (e is Character ch)
             {
                 ch.selectedAmmoEffect = ammoEffect;
+            }
+        }
+    }
+
+    [Serializable]
+    public class AddSkillUpgradeEffect : UpgradeEffect
+    {
+        public SkillTypeId skill;
+
+        [Tooltip("Index (position) in the player grid where this skill will be.")]
+        [ValueDropdown("actionGridValue")]
+        public int slot;
+
+        private static IEnumerable actionGridValue = new ValueDropdownList<int>()
+        {
+            {"0 (top left)", 0},
+            {"1", 1},
+            {"2", 2},
+            {"3 (top right)", 3},
+            {"4", 4},
+            {"5", 5},
+            {"6", 6},
+            {"7", 7},
+            {"8 (bottom left)", 8},
+            {"9", 9},
+            {"10", 10},
+            {"11 (buttom right)", 11},
+        };
+
+        public override void Apply(Entity e)
+        {
+            if (e is Player p)
+            {
+                p.AddSkill(Gamesystem.Instance.SkillSystem.CreateEntitySkill(skill, slot));
             }
         }
     }

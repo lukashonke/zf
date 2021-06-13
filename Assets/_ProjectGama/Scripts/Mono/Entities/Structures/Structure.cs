@@ -1047,7 +1047,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                         return false;
                     }
                     
-                    Gamestatus.Instance.AddGlobalUpgrade(upgradeEntity.upgrade);
+                    Gamestatus.Instance.AddGlobalUpgrade(upgradeEntity.upgrade, true, this);
                 }
                 
                 Gamesystem.Instance.GameobjectSelector.RedrawSelection();
