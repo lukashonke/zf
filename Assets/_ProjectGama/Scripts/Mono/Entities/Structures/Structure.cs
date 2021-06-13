@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Actions;
@@ -62,9 +63,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public int width = 1;
         public int height = 1;
 
-        [FoldoutGroup("BALANCE")] 
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] 
         public int regenerateHpAmount = 10;
-        [FoldoutGroup("BALANCE")] 
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] 
         public float regenerateHpIntervalSec = 1f;
 
         /// <summary>

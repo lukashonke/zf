@@ -116,7 +116,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty] [FoldoutGroup("Main")][ReadOnly]
         public Vector3Int positionInt;
 
-        [JsonProperty] [FoldoutGroup("BALANCE")] [Tooltip("If this character dies, how long until it disappears.")]
+        [JsonProperty] [FoldoutGroup(Constants.balancePrefabTabName)][Tooltip("If this character dies, how long until it disappears.")][Upgradable]
         public float onDieIntervalTillDisappears = 60f;
 
         [FoldoutGroup("AI")][Tooltip("How much are other entities hated by this entity (measured in number of hate)")] 
@@ -176,22 +176,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("AI")][Tooltip("TODO")][ReadOnly]
         public float sedatedUntil = 0;
         
-        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
         public int regenerateHpAmount = 1;
         
-        [FoldoutGroup("BALANCE")][Tooltip("In seconds.")]
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("In seconds.")]
         public float regenerateHpIntervalSec = 1f;
         
-        [FoldoutGroup("BALANCE")][Tooltip("How long (in seconds) since receiving damage until HP regen starts.")]
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("How long (in seconds) since receiving damage until HP regen starts.")]
         public float regenerateHpDelaySinceReceivingDamage = 10f;
 
-        [JsonProperty][FoldoutGroup("BALANCE")][HorizontalGroup("BALANCE/Speeds")][Tooltip("How fast is entity moving. Default val is 1.")] 
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][HorizontalGroup("BALANCE/Speeds")][Tooltip("How fast is entity moving. Default val is 1.")] 
         public float moveSpeed;
         [JsonProperty][FoldoutGroup("Movement")][HorizontalGroup("Movement/Reseek")][Tooltip("How often to reseek a new path to the desired location. (min value)")] 
         public float minSeekPathPeriod = 0.3f;
         [JsonProperty][FoldoutGroup("Movement")][HorizontalGroup("Movement/Reseek")][Tooltip("How often to reseek a new path to the desired location. (max value)")]
         public float maxSeekPathPeriod = 1.5f;
-        [JsonProperty][FoldoutGroup("BALANCE")][HorizontalGroup("BALANCE/Speeds")][Tooltip("How fast is entity rotating")] 
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][HorizontalGroup("BALANCE/Speeds")][Tooltip("How fast is entity rotating")] 
         public int rotationSpeed = 500;
         [JsonProperty][FoldoutGroup("Movement")][Tooltip("Movement speed is multiplied by this value. 1 means movement speed is not affected.")]
         public float currentMovementSpeedMultiplier = 1f;
@@ -207,7 +207,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("Contains logic of special combat behaviour specific to this character. Can be null.")][ReadOnly]
         public CharacterCombat combat;
         
-        [JsonProperty][FoldoutGroup("BALANCE")][BoxGroup("BALANCE/Melee")][Tooltip("How long he needs to wait after melee attack before attacking again.")] 
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Melee")][Tooltip("How long he needs to wait after melee attack before attacking again.")] 
         public float meleeAttackReuse = 1f;
         
         [HideInInspector][Tooltip("Time when next melee attack will be possible.")] 
@@ -219,11 +219,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public float meleeDistance = 0.5f;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][ReadOnly][Tooltip("If true, entity is currently melee attacking (and thus cannot move, etc.)")] 
         public bool isCurrentlyMeleeAttacking = false;
-        [JsonProperty][FoldoutGroup("BALANCE")][BoxGroup("BALANCE/Melee")][HorizontalGroup("Combat/Melee/MeleeDamage")][Tooltip("Damage dealt to target in successful melee attack.")] 
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Melee")][HorizontalGroup("Combat/Melee/MeleeDamage")][Tooltip("Damage dealt to target in successful melee attack.")] 
         public int meleeDamage = 10;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][HorizontalGroup("Combat/Melee/MeleeDamage")][Tooltip("Random value added to the melee damage. Computed as random of interval <-value, +value>.")] 
         public int meleeDamageRandomAdd = 0;
-        [JsonProperty][FoldoutGroup("BALANCE")][BoxGroup("BALANCE/Melee")][Tooltip("How long does a melee attack take.")] 
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Melee")][Tooltip("How long does a melee attack take.")] 
         public float meleeAttackDuration = .5f;
         [JsonProperty] [FoldoutGroup("Combat")] [BoxGroup("Combat/Melee Advanced Settings")] [Tooltip("How long has fixed rotation after melee attacking")]
         public float meleeAttackFixedRotationDuration = 1f;
@@ -290,7 +290,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Combat")][Tooltip("TODO")]
         public bool meleeAttackSchedulesEnd = false;
 
-        [FoldoutGroup("BALANCE")][Tooltip("TODO")][Required]
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")][Required]
         public BaseAmmoEffect selectedAmmoEffect; // TODO handle no ammo effect
         
         [HideInInspector] public Structure structureStandingOn;

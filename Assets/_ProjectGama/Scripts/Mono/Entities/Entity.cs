@@ -43,14 +43,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Entity : SerializedMonoBehaviour
     {
-        [JsonProperty][FoldoutGroup("BALANCE")][HorizontalGroup("BALANCE/CurrentHp")][Tooltip("How much health points does the entity currently have")][ProgressBar(0, "maxHp", 1, 0, 0, Height = 20)]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][HorizontalGroup("BALANCE/CurrentHp")][Tooltip("How much health points does the entity currently have")][ProgressBar(0, "maxHp", 1, 0, 0, Height = 20)]
         public int hp;
-        [JsonProperty] [FoldoutGroup("BALANCE")] [HorizontalGroup("BALANCE/CurrentArmor")] [ProgressBar(0, "maxArmor", 1, 1, 0)][Tooltip("How much armor points does the entity currently have")]
+        [JsonProperty] [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [HorizontalGroup("BALANCE/CurrentArmor")] [ProgressBar(0, "maxArmor", 1, 1, 0)][Tooltip("How much armor points does the entity currently have")]
         public int armor;
 
-        [JsonProperty][FoldoutGroup("BALANCE")][HorizontalGroup("BALANCE/MaxHp")][MinValue(0)][MaxValue(1000000)][Tooltip("Max number of health points")][Upgradable]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][HorizontalGroup("BALANCE/MaxHp")][MinValue(0)][MaxValue(1000000)][Tooltip("Max number of health points")][Upgradable]
         public int maxHp;
-        [JsonProperty] [FoldoutGroup("BALANCE")] [HorizontalGroup("BALANCE/MaxHp")] [Tooltip("How much armor points does the entity currently have")]
+        [JsonProperty] [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [HorizontalGroup("BALANCE/MaxHp")] [Tooltip("How much armor points does the entity currently have")]
         public int maxArmor;
         
         
@@ -101,18 +101,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [JsonProperty][FoldoutGroup("Main")][Tooltip("Default 1. Affects accuracy of projectiles, etc. Bigger entities are easier to hit. Smaller are more difficult to hit.")]
         public float physicalSize = 1;
 
-        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("Default 1. Affects physical pushing of this entity. This value affects RigidBody2D mass making this object physically heavier.")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("Default 1. Affects physical pushing of this entity. This value affects RigidBody2D mass making this object physically heavier.")]
         public float physicalWeight = 1;
 
         [JsonProperty] [FoldoutGroup("Health")] [ReadOnly] [Tooltip("Specifies if entity is alive or dead.")]
         public bool isAlive;
 
-        [FoldoutGroup("BALANCE")] public int armorStrength = 0;
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] public int armorStrength = 0;
         
-        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
         public ArmorType armorType;
         
-        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
         public AttackType attackType;
 
         #if UNITY_EDITOR
@@ -145,10 +145,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [FoldoutGroup("Main")][Tooltip("Points towards which this entity is rotated ONLY if it has nothing to do.")][ReadOnly]
         public IdleRotationTarget? idleRotationTarget;
 
-        [FoldoutGroup("BALANCE")][Tooltip("If true, this entity is not built instantly.")]
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("If true, this entity is not built instantly.")]
         public bool builtByWorker;
 
-        [FoldoutGroup("BALANCE")][ShowIf("builtByWorker")][Tooltip("How long does it take to build this entity by a worker (or automatically).")]
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][ShowIf("builtByWorker")][Tooltip("How long does it take to build this entity by a worker (or automatically).")]
         public float buildDuration = 4f;
 
         [HideInInspector] private HashSet<ContinuousDamageType> activeContinuousDamageEffectTypes;

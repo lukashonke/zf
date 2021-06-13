@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Actions;
@@ -37,7 +38,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [FoldoutGroup("Trap")][Tooltip("List of tiles where this trap can be triggered.")]
         public List<Vector3Int> triggerTiles = new List<Vector3Int>();
 
-        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("How long it takes a worker to reload this trap.")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("How long it takes a worker to reload this trap.")]
         public float reloadTrapSpeed = 2f;
 
         [FoldoutGroup("Trap")][Tooltip("List of workers that are assigned to handle or reload this trap.")]
@@ -49,7 +50,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [FoldoutGroup("Trap")][Tooltip("List of 2D colliders that are currently triggering this trap.")]
         public List<Collider2D> triggeredBy = new List<Collider2D>();
 
-        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("Max distance from this trap in which player can still draw/specify a trigger. This is to not have triggers too far away from this trap.")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("Max distance from this trap in which player can still draw/specify a trigger. This is to not have triggers too far away from this trap.")]
         public int maxTriggerDistanceFromTrap = 10;
 
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("If true, this trap is being reloaded")]

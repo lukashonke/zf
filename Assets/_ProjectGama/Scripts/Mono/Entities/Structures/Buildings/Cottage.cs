@@ -1,4 +1,6 @@
-﻿using Assets._ProjectGama.Scripts.Mono;
+﻿using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Common.Attributes;
+using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Newtonsoft.Json;
 using Sirenix.OdinInspector;
@@ -9,7 +11,7 @@ namespace _ProjectGama.Scripts.Mono.Entities.Structures.Buildings
     [JsonObject(MemberSerialization.OptIn)]
     public class Cottage : Structure
     {
-        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
         public int populationLimitGenerate;
         
         public Cottage()

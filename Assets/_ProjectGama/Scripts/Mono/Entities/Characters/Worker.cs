@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Activities;
@@ -153,7 +154,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("AI")][Tooltip("How often are AI modules updated. Lower value means more responsive AI.")]
         public float aiUpdateInterval = 0.5f;
 
-        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("Max distance in which other entities can be seen.")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("Max distance in which other entities can be seen.")]
         public float visibilityRange = 7f;
         [JsonProperty][FoldoutGroup("AI")][Tooltip("All historically hated entities are continously 'forgotten' by decreasing their hatred value. This interval specifies how often is hatred reduced. Lower value means if forgets hated objects more quickly.")]
         public float aggressionReduceInterval = 2f;
@@ -181,13 +182,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [JsonProperty][FoldoutGroup("Worker")][Tooltip("Current focus (role) of the worker. Defines what kind of automatic work this worker is doing. Eg. woodcutting, transporting resources, reloading traps, etc.")]
         public WorkerFocus focus = WorkerFocus.None;
-        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("Max number of items that can be carried by this worker.")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("Max number of items that can be carried by this worker.")]
         public int maximumCarry = 50;
 
         [JsonProperty][FoldoutGroup("Worker")][Tooltip("How much is worker slowed down if it carries anything. 1 = by 0%, 0.3 = by 70%")]
         public float carrySlowDown = 1f;
 
-        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("How often is it hitting harvested resource (eg. hitting tree with axe).")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("How often is it hitting harvested resource (eg. hitting tree with axe).")]
         public float harvestHitInterval = 1f;
 
         [JsonProperty] [FoldoutGroup("Worker")] [Tooltip("How far can be to harvest resource.")]

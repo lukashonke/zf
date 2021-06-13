@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
@@ -33,13 +34,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     {
         public GameObject laserEffect;
         
-        [FoldoutGroup("BALANCE")]
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable]
         public float burnSpeed = 1f;
         
-        [FoldoutGroup("BALANCE")]
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable]
         public float damageInterval = 0.5f;
         
-        [FoldoutGroup("BALANCE")]
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable]
         public int damagePerInterval = 5;
 
         public float hitEffectInterval = .5f;

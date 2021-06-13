@@ -42,15 +42,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public int currentDeadBodies = 0;
 
-        [FoldoutGroup("BALANCE")]
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable]
         public int deadBodiesCapacity = 50;
 
-        [FoldoutGroup("BALANCE")]
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable]
         public bool teleportCorpsesToMainStorage = false;
 
         public long? markedToBeEmptiedBy = null;
         
-        [FoldoutGroup("BALANCE")]
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable]
         public float drainSpeed = 1f;
 
         public CorpsePullTrap()
