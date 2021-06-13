@@ -1587,7 +1587,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         public virtual List<PurchasableWrapper> GetAvailableUpgrades()
         {
-            var settings = Gamesystem.Instance.controlSettings.GetSettings(this.prefabId);
+            var settings = Gamesystem.Instance.purchasableSettings.GetSettings(this.prefabId);
             if (settings != null)
             {
                 return settings.purchasables.ToList();

@@ -69,7 +69,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required]
         public PriceSettings priceSettings;
         [Required]
-        public ControlSettings controlSettings;
+        public PurchasableSettings purchasableSettings;
         
         // other
         [FoldoutGroup("References")]public GamespaceCanvas GamespaceCanvas;
@@ -329,7 +329,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 
                 damageSettings.Initialize();
                 priceSettings.Initialize();
-                controlSettings.Initialize();
+                purchasableSettings.Initialize();
                 
                 SkillSystem.Initialize();
             }

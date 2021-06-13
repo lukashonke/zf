@@ -17,7 +17,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
     {
         public static List<PlayerOrder> BuildOrders(PrefabIds prefab)
         {
-            var settings = Gamesystem.Instance.controlSettings.GetSettings(prefab);
+            var settings = Gamesystem.Instance.purchasableSettings.GetSettings(prefab);
             return settings.purchasables.Select(OrderBuilder.CreateOrder).Where(su => su != null).ToList();
         }
         

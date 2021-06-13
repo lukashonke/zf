@@ -21,10 +21,10 @@ using UnityEngine.Serialization;
 
 namespace Assets._ProjectGama.Scripts.Scriptable
 {
-    [CreateAssetMenu(fileName = "Control Settings", menuName = "Gama/Configuration/Control Settings")]
-    public class ControlSettings : SerializedScriptableObject
+    [CreateAssetMenu(fileName = "Purchasable Settings", menuName = "Gama/Configuration/Purchasable Settings")]
+    public class PurchasableSettings : SerializedScriptableObject
     {
-        [Title("Control Settings per Prefab")]
+        [Title("Purchasable Settings per Prefab")]
         [InlineButton("RefreshSettings", "Refresh")]
         [TableList(IsReadOnly = true)]
         public List<PrefabSettings> settingsData = new List<PrefabSettings>();
