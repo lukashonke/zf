@@ -19,7 +19,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Tooltip("More = more damage from hitting walls")]
         public float collisionDamageMultiplier = 2f;
 
-        [TableList]
+        [TableList(AlwaysExpanded = true)]
         public List<DamageMul> damageMultipliers;
         
         /*[Button("Create Armor Modifier")]

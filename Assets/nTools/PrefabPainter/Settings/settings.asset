@@ -10958,7 +10958,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 0
+      selected: 1
       colorTag: 0
     - name: CorpsePullTrap
       settings:
@@ -11226,7 +11226,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 1
+      selected: 0
       colorTag: 0
     - name: RotatingGunTrap
       settings:
@@ -15401,7 +15401,7 @@ MonoBehaviour:
     levelsInWhite: 255
     levelsOutBlack: 0
     levelsOutWhite: 255
-  activeTab: 7
+  activeTab: 0
   paintOnSelected: 0
   paintLayers:
     serializedVersion: 2
