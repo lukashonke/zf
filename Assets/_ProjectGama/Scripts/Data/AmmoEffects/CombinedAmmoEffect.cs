@@ -7,6 +7,7 @@ using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
+using Sirenix.OdinInspector;
 
 namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
 {
@@ -16,21 +17,17 @@ namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
     [Serializable]
     public class CombinedAmmoEffect : BaseAmmoEffect
     {
+        [Required]
         public List<BaseAmmoEffect> effects;
-
-        public CombinedAmmoEffect(string uiAmmoTypeTitle, GameResource requiredResource, int requiredResourceAmount, BaseAmmoEffectClass effectClass, List<BaseAmmoEffect> effects) : base(uiAmmoTypeTitle, requiredResource, requiredResourceAmount, effectClass)
-        {
-            this.effects = effects;
-        }
 
         public override string GetDefaultName()
         {
-            return "USE CUSTOM NAME";
+            return null;
         }
 
         public override string GetDefaultDescription()
         {
-            return "USE CUSTOM DESCRIPTION";
+            return null;
         }
 
         public override void CalculateDamage(ref int damage, bool isCritical, AttackType attackType, Entity receiver, Entity dealer)

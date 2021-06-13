@@ -21,13 +21,6 @@ namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
         public float applyDamageWeaknessDuration;
         public float applyDamageWeaknessStrength;
 
-        public WeakenAmmoEffect(string uiAmmoTypeTitle, GameResource requiredResource, int requiredResourceAmount, BaseAmmoEffectClass effectClass, int applyDamageWeaknessChance, float applyDamageWeaknessDuration, float applyDamageWeaknessStrength) : base(uiAmmoTypeTitle, requiredResource, requiredResourceAmount, effectClass)
-        {
-            this.applyDamageWeaknessChance = applyDamageWeaknessChance;
-            this.applyDamageWeaknessDuration = applyDamageWeaknessDuration;
-            this.applyDamageWeaknessStrength = applyDamageWeaknessStrength;
-        }
-
         public override string GetDefaultName()
         {
             return "Weaken";

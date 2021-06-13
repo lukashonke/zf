@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Item;
@@ -25,13 +26,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         private Color originalColor;
         private Color transparentColor;
         
-        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
         public int droppedWhenKilled = 1;
         
-        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
         public int droppedPerHit = 1;
         
-        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
         public int droppedEveryHpLoss = 60;
 
         protected int resourcesToDrop;

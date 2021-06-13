@@ -447,13 +447,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 
                 var finalDamage = damage + Random.Range(-damageRandomAdd, damageRandomAdd);
 
-                var ammo = this.projectileType.GetAmmo();
-
                 // calculate base damage
                 Utils.CalculateFinalDamage(ref finalDamage, isCritical, attackType, hitEntity, ownerCharacter);
-
-                // apply Ammo modifier
-                ammo.CalculateDamage(ref finalDamage, isCritical, attackType, hitEntity, ownerCharacter);
 
                 // apply AmmoEffect modifier
                 projectileAmmoEffect?.CalculateDamage(ref finalDamage, isCritical, attackType, hitEntity, ownerCharacter);

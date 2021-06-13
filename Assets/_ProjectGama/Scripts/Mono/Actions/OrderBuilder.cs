@@ -17,8 +17,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
     {
         public static List<PlayerOrder> BuildOrders(PrefabIds prefab)
         {
-            var settings = Gamesystem.Instance.controlSettings.GetSettings(prefab);
-            return settings.purchasables.Select(OrderBuilder.CreateOrder).ToList();
+            var settings = Gamesystem.Instance.purchasableSettings.GetSettings(prefab);
+            return settings.purchasables.Select(OrderBuilder.CreateOrder).Where(su => su != null).ToList();
         }
         
         private static PlayerOrder CreateOrder(PurchasableWrapper purchasable)
@@ -45,6 +45,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
             else if (purchasable.purchasable is ScriptableUpgrade scriptableUpgrade)
             {
                 return CreateBuyUpgradeOrder(purchasable.slot, scriptableUpgrade.name, scriptableUpgrade.shortDescription, scriptableUpgrade.icon, null, scriptableUpgrade, purchasable.buyDuration, purchasable.buyCosts, scriptableUpgrade.requiresPurchased, scriptableUpgrade.requiresUnlocked);
+            }
+            else if (purchasable.purchasable is ScriptableEntityUpgrade scriptableEntityUpgrade)
+            {
+                // handled differently
+                return null;
             }
             else
             {

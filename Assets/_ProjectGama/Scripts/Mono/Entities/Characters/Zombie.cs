@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules.Other;
@@ -39,7 +40,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [JsonProperty][FoldoutGroup("AI")][Tooltip("How often are AI modules updated. Lower value means more responsive AI.")]
         public float aiUpdateInterval = 0.5f;
-        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("Max distance in which other entities can be seen.")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("Max distance in which other entities can be seen.")]
         public float visibilityRange = 5f;
         [JsonProperty][FoldoutGroup("AI")][Tooltip("All historically hated entities are continously 'forgotten' by decreasing their hatred value. This interval specifies how often is hatred reduced. Lower value means if forgets hated objects more quickly.")]
         public float aggressionReduceInterval = 3f;
@@ -52,7 +53,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
         public float maxWanderDistance = 5f;
 
-        [FoldoutGroup("BALANCE")] [Tooltip("TODO")]
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [Tooltip("TODO")]
         public int experienceAwarded = 0;
 
         [JsonProperty]
@@ -97,22 +98,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Rampage")][Tooltip("If true, when zombie goes rampage, he will attempt to climb nearest walls.")]
         public bool canRampageClimbWalls = false;
 
-        [JsonProperty][FoldoutGroup("BALANCE")][BoxGroup("BALANCE/Melee")][Tooltip("Critical change of melee attack. Max is 1000.")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Melee")][Tooltip("Critical change of melee attack. Max is 1000.")]
         public int criticalHitChance = 10;
-        [JsonProperty][FoldoutGroup("BALANCE")][BoxGroup("BALANCE/Melee")][Tooltip("If critical hit, damage is multiplied by this value.")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Melee")][Tooltip("If critical hit, damage is multiplied by this value.")]
         public float criticalDamageMultiplier = 10;
 
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("If true, this dead zombie was moved to zombie storage by workers.")][ReadOnly]
         public bool isInZombieStorage = false;
-        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("How much money is received if player kills this monster.")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("How much money is received if player kills this monster.")]
         public int goldAwarded = 0;
-        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("How much monster essence is received if player extracts this dead body.")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("How much monster essence is received if player extracts this dead body.")]
         public int essenceAwarded = 0;
         
-        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("TODO")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
         public float extractEssenceDuration = 1;
         
-        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("TODO")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
         public float burnDuration = 1;
         
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("When zombie is idle and roams around randomly, this is the position his random movement 'sort of' aim to. In time, he will there.")][ReadOnly]
@@ -168,6 +169,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Combat")] [Tooltip("TODO")]
         public float pushBackSurroundingOnAttackForce = 50f;
 
+        [FoldoutGroup("Combat")] [Tooltip("TODO")]
+        public int meleePushNearbyCountObjects = 3;
+
         [FoldoutGroup("Sounds")] [Tooltip("TODO")] public float randomSoundMinInterval = 5f;
         [FoldoutGroup("Sounds")] [Tooltip("TODO")] public float randomSoundMaxInterval = 15f;
 
@@ -179,6 +183,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [FoldoutGroup("Combat")] [Tooltip("TODO")][ReadOnly]
         public HashSet<Entity> wasAttackedBy = new HashSet<Entity>();
+
 
         [FoldoutGroup("Main")] [Tooltip("TODO")]
         public bool hasDrainedSoul = false;
@@ -422,7 +427,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         }
 
         private Collider2D[] buffer = new Collider2D[255];
-        public int meleePushNearbyCountObjects = 3;
 
         public override void BeginMeleeAttack(GameObject target)
         {

@@ -211,6 +211,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -973,6 +979,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -1294,6 +1306,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!1001 &40409625
@@ -1774,42 +1792,6 @@ Transform:
   m_Father: {fileID: 962828129}
   m_RootOrder: 20
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!84 &52697353
-RenderTexture:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_ImageContentsHash:
-    serializedVersion: 2
-    Hash: 00000000000000000000000000000000
-  m_ForcedFallbackFormat: 4
-  m_DownscaleFallback: 0
-  m_IsAlphaChannelOptional: 0
-  serializedVersion: 3
-  m_Width: 1011
-  m_Height: 445
-  m_AntiAliasing: 1
-  m_MipCount: -1
-  m_DepthFormat: 0
-  m_ColorFormat: 69
-  m_MipMap: 0
-  m_GenerateMips: 1
-  m_SRGB: 0
-  m_UseDynamicScale: 0
-  m_BindMS: 0
-  m_EnableCompatibleFormat: 1
-  m_TextureSettings:
-    serializedVersion: 2
-    m_FilterMode: 1
-    m_Aniso: 1
-    m_MipBias: 0
-    m_WrapU: 1
-    m_WrapV: 1
-    m_WrapW: 1
-  m_Dimension: 2
-  m_VolumeDepth: 1
 --- !u!114 &53114795 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3878785737890051219, guid: c2922f0e9892a624a831bec3843b547f,
@@ -2255,6 +2237,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -2336,6 +2324,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -2649,6 +2643,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!1001 &79843762
@@ -2818,6 +2818,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -2975,6 +2981,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!1001 &86733912
@@ -3645,6 +3657,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!4 &99281625 stripped
@@ -3972,6 +3990,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -4466,6 +4490,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -4673,6 +4703,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1097510026}
     m_Modifications:
+    - target: {fileID: 5829524269330570570, guid: 08d54afcff260ee4595eb5f510e57a95,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 5829524269330570570, guid: 08d54afcff260ee4595eb5f510e57a95,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 08d54afcff260ee4595eb5f510e57a95,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -4897,6 +4933,203 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 135073352}
   m_PrefabAsset: {fileID: 0}
+--- !u!21 &140078636
+Material:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: AllIn1SpriteShader/AllIn1SpriteShader
+  m_Shader: {fileID: 4800000, guid: a36b7719ff0465b42ab1407d67672c5f, type: 3}
+  m_ShaderKeywords: 
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _ColorRampTex:
+        m_Texture: {fileID: 2800000, guid: 279657edc397ece4b8029c727adf6ddc, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ColorSwapTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DistortTex:
+        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FadeBurnTex:
+        m_Texture: {fileID: 2800000, guid: 677cca399782dea41aedc1d292ecb67d, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FadeTex:
+        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GlowTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineDistortTex:
+        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 2800000, guid: 74087f6d03f233e4a8a142fa01f9e5cf, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ShineMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Floats:
+    - _Alpha: 1
+    - _AlphaCutoffValue: 0.25
+    - _BillboardY: 0
+    - _BlurHD: 0
+    - _BlurIntensity: 10
+    - _ChromAberrAlpha: 0.4
+    - _ChromAberrAmount: 1
+    - _ClipUvDown: 0
+    - _ClipUvLeft: 0
+    - _ClipUvRight: 0
+    - _ClipUvUp: 0
+    - _ColorChangeLuminosity: 0
+    - _ColorChangeTolerance: 0.25
+    - _ColorRampLuminosity: 0
+    - _ColorRampOutline: 0
+    - _ColorSwapBlueLuminosity: 0.5
+    - _ColorSwapGreenLuminosity: 0.5
+    - _ColorSwapRedLuminosity: 0.5
+    - _DistortAmount: 0.5
+    - _DistortTexXSpeed: 5
+    - _DistortTexYSpeed: 5
+    - _FadeAmount: -0.1
+    - _FadeBurnGlow: 2
+    - _FadeBurnTransition: 0.075
+    - _FadeBurnWidth: 0.025
+    - _FishEyeUvAmount: 0.35
+    - _FlickerAlpha: 0
+    - _FlickerFreq: 0.2
+    - _FlickerPercent: 0.05
+    - _GhostColorBoost: 1
+    - _GhostTransparency: 0
+    - _GlitchAmount: 3
+    - _GlitchSize: 1
+    - _Glow: 10
+    - _GlowTexUsed: 0
+    - _GradBlend: 1
+    - _GrassManualAnim: 1
+    - _GrassManualToggle: 0
+    - _GrassSpeed: 2
+    - _GrassWind: 20
+    - _GreyscaleLuminosity: 0
+    - _GreyscaleOutline: 0
+    - _HandDrawnAmount: 10
+    - _HandDrawnSpeed: 5
+    - _HitEffectBlend: 1
+    - _HitEffectGlow: 5
+    - _HologramMaxAlpha: 1
+    - _HologramMinAlpha: 0
+    - _HologramStripesAmount: 0.2
+    - _HologramStripesSpeed: 5
+    - _HologramUnmodAmount: 0.4
+    - _HsvBright: 1
+    - _HsvSaturation: 1
+    - _HsvShift: 180
+    - _InnerOutlineAlpha: 1
+    - _InnerOutlineGlow: 1
+    - _InnerOutlineThickness: 1
+    - _MaxXUV: 1
+    - _MaxYUV: 1
+    - _MinXUV: 0
+    - _MinYUV: 0
+    - _MotionBlurAngle: 0.1
+    - _MotionBlurDist: 1.25
+    - _MyDstMode: 10
+    - _MySrcMode: 5
+    - _NegativeAmount: 1
+    - _OffsetUvX: 0
+    - _OffsetUvY: 0
+    - _OnlyInnerOutline: 0
+    - _OnlyOutline: 0
+    - _Outline8Directions: 0
+    - _OutlineAlpha: 1
+    - _OutlineDistortAmount: 0.5
+    - _OutlineDistortTexXSpeed: 5
+    - _OutlineDistortTexYSpeed: 5
+    - _OutlineDistortToggle: 0
+    - _OutlineGlow: 1.5
+    - _OutlineIsPixel: 0
+    - _OutlinePixelWidth: 1
+    - _OutlineTexGrey: 0
+    - _OutlineTexToggle: 0
+    - _OutlineTexXSpeed: 10
+    - _OutlineTexYSpeed: 0
+    - _OutlineWidth: 0.004
+    - _PinchUvAmount: 0.35
+    - _PixelateSize: 32
+    - _PosterizeGamma: 0.75
+    - _PosterizeNumColors: 8
+    - _PosterizeOutline: 0
+    - _RandomSeed: 0
+    - _RectSize: 1
+    - _RotateUvAmount: 0
+    - _RoundWaveSpeed: 2
+    - _RoundWaveStrength: 0.7
+    - _ShadowAlpha: 0.5
+    - _ShadowX: 0.1
+    - _ShadowY: -0.05
+    - _ShakeUvSpeed: 2.5
+    - _ShakeUvX: 1.5
+    - _ShakeUvY: 1
+    - _ShineGlow: 1
+    - _ShineLocation: 0.5
+    - _ShineWidth: 0.1
+    - _TextureScrollXSpeed: 1
+    - _TextureScrollYSpeed: 0
+    - _TwistUvAmount: 1
+    - _TwistUvPosX: 0.5
+    - _TwistUvPosY: 0.5
+    - _TwistUvRadius: 0.75
+    - _WaveAmount: 7
+    - _WaveSpeed: 10
+    - _WaveStrength: 7.5
+    - _WaveX: 0
+    - _WaveY: 0.5
+    - _ZTestMode: 4
+    - _ZWrite: 0
+    - _ZoomUvAmount: 0.5
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _ColorChangeNewCol: {r: 1, g: 1, b: 0, a: 1}
+    - _ColorChangeTarget: {r: 1, g: 0, b: 0, a: 1}
+    - _ColorSwapBlue: {r: 1, g: 1, b: 1, a: 1}
+    - _ColorSwapGreen: {r: 1, g: 1, b: 1, a: 1}
+    - _ColorSwapRed: {r: 1, g: 1, b: 1, a: 1}
+    - _FadeBurnColor: {r: 1, g: 1, b: 0, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GradBotLeftCol: {r: 0, g: 0, b: 1, a: 1}
+    - _GradBotRightCol: {r: 0, g: 0, b: 1, a: 1}
+    - _GradTopLeftCol: {r: 1, g: 0, b: 0, a: 1}
+    - _GradTopRightCol: {r: 1, g: 0, b: 0, a: 1}
+    - _GreyscaleTintColor: {r: 1, g: 1, b: 1, a: 1}
+    - _HitEffectColor: {r: 1, g: 1, b: 1, a: 1}
+    - _InnerOutlineColor: {r: 1, g: 0, b: 0, a: 1}
+    - _OutlineColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ShadowColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ShineColor: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []
 --- !u!1001 &142365915
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6486,6 +6719,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -6637,6 +6876,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!4 &182729336 stripped
@@ -6779,6 +7024,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -7001,6 +7252,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!4 &201221750 stripped
@@ -7485,6 +7742,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!1001 &239643291
@@ -7676,6 +7939,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1097510026}
     m_Modifications:
+    - target: {fileID: 1612102902992374793, guid: 45cd662c307de79428da195b52937784,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 1612102902992374793, guid: 45cd662c307de79428da195b52937784,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 45cd662c307de79428da195b52937784,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -7842,6 +8111,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -8918,6 +9193,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!1001 &284053938
@@ -8927,6 +9208,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -9171,203 +9458,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 289669436}
   m_PrefabAsset: {fileID: 0}
---- !u!21 &294486199
-Material:
-  serializedVersion: 6
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: AllIn1SpriteShader/AllIn1SpriteShader
-  m_Shader: {fileID: 4800000, guid: a36b7719ff0465b42ab1407d67672c5f, type: 3}
-  m_ShaderKeywords: 
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - _ColorRampTex:
-        m_Texture: {fileID: 2800000, guid: 279657edc397ece4b8029c727adf6ddc, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ColorSwapTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _DistortTex:
-        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _FadeBurnTex:
-        m_Texture: {fileID: 2800000, guid: 677cca399782dea41aedc1d292ecb67d, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _FadeTex:
-        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _GlowTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _MainTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _OutlineDistortTex:
-        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _OutlineTex:
-        m_Texture: {fileID: 2800000, guid: 74087f6d03f233e4a8a142fa01f9e5cf, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ShineMask:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Floats:
-    - _Alpha: 1
-    - _AlphaCutoffValue: 0.25
-    - _BillboardY: 0
-    - _BlurHD: 0
-    - _BlurIntensity: 10
-    - _ChromAberrAlpha: 0.4
-    - _ChromAberrAmount: 1
-    - _ClipUvDown: 0
-    - _ClipUvLeft: 0
-    - _ClipUvRight: 0
-    - _ClipUvUp: 0
-    - _ColorChangeLuminosity: 0
-    - _ColorChangeTolerance: 0.25
-    - _ColorRampLuminosity: 0
-    - _ColorRampOutline: 0
-    - _ColorSwapBlueLuminosity: 0.5
-    - _ColorSwapGreenLuminosity: 0.5
-    - _ColorSwapRedLuminosity: 0.5
-    - _DistortAmount: 0.5
-    - _DistortTexXSpeed: 5
-    - _DistortTexYSpeed: 5
-    - _FadeAmount: -0.1
-    - _FadeBurnGlow: 2
-    - _FadeBurnTransition: 0.075
-    - _FadeBurnWidth: 0.025
-    - _FishEyeUvAmount: 0.35
-    - _FlickerAlpha: 0
-    - _FlickerFreq: 0.2
-    - _FlickerPercent: 0.05
-    - _GhostColorBoost: 1
-    - _GhostTransparency: 0
-    - _GlitchAmount: 3
-    - _GlitchSize: 1
-    - _Glow: 10
-    - _GlowTexUsed: 0
-    - _GradBlend: 1
-    - _GrassManualAnim: 1
-    - _GrassManualToggle: 0
-    - _GrassSpeed: 2
-    - _GrassWind: 20
-    - _GreyscaleLuminosity: 0
-    - _GreyscaleOutline: 0
-    - _HandDrawnAmount: 10
-    - _HandDrawnSpeed: 5
-    - _HitEffectBlend: 1
-    - _HitEffectGlow: 5
-    - _HologramMaxAlpha: 1
-    - _HologramMinAlpha: 0
-    - _HologramStripesAmount: 0.2
-    - _HologramStripesSpeed: 5
-    - _HologramUnmodAmount: 0.4
-    - _HsvBright: 1
-    - _HsvSaturation: 1
-    - _HsvShift: 180
-    - _InnerOutlineAlpha: 1
-    - _InnerOutlineGlow: 1
-    - _InnerOutlineThickness: 1
-    - _MaxXUV: 1
-    - _MaxYUV: 1
-    - _MinXUV: 0
-    - _MinYUV: 0
-    - _MotionBlurAngle: 0.1
-    - _MotionBlurDist: 1.25
-    - _MyDstMode: 10
-    - _MySrcMode: 5
-    - _NegativeAmount: 1
-    - _OffsetUvX: 0
-    - _OffsetUvY: 0
-    - _OnlyInnerOutline: 0
-    - _OnlyOutline: 0
-    - _Outline8Directions: 0
-    - _OutlineAlpha: 1
-    - _OutlineDistortAmount: 0.5
-    - _OutlineDistortTexXSpeed: 5
-    - _OutlineDistortTexYSpeed: 5
-    - _OutlineDistortToggle: 0
-    - _OutlineGlow: 1.5
-    - _OutlineIsPixel: 0
-    - _OutlinePixelWidth: 1
-    - _OutlineTexGrey: 0
-    - _OutlineTexToggle: 0
-    - _OutlineTexXSpeed: 10
-    - _OutlineTexYSpeed: 0
-    - _OutlineWidth: 0.004
-    - _PinchUvAmount: 0.35
-    - _PixelateSize: 32
-    - _PosterizeGamma: 0.75
-    - _PosterizeNumColors: 8
-    - _PosterizeOutline: 0
-    - _RandomSeed: 0
-    - _RectSize: 1
-    - _RotateUvAmount: 0
-    - _RoundWaveSpeed: 2
-    - _RoundWaveStrength: 0.7
-    - _ShadowAlpha: 0.5
-    - _ShadowX: 0.1
-    - _ShadowY: -0.05
-    - _ShakeUvSpeed: 2.5
-    - _ShakeUvX: 1.5
-    - _ShakeUvY: 1
-    - _ShineGlow: 1
-    - _ShineLocation: 0.5
-    - _ShineWidth: 0.1
-    - _TextureScrollXSpeed: 1
-    - _TextureScrollYSpeed: 0
-    - _TwistUvAmount: 1
-    - _TwistUvPosX: 0.5
-    - _TwistUvPosY: 0.5
-    - _TwistUvRadius: 0.75
-    - _WaveAmount: 7
-    - _WaveSpeed: 10
-    - _WaveStrength: 7.5
-    - _WaveX: 0
-    - _WaveY: 0.5
-    - _ZTestMode: 4
-    - _ZWrite: 0
-    - _ZoomUvAmount: 0.5
-    m_Colors:
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorChangeNewCol: {r: 1, g: 1, b: 0, a: 1}
-    - _ColorChangeTarget: {r: 1, g: 0, b: 0, a: 1}
-    - _ColorSwapBlue: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorSwapGreen: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorSwapRed: {r: 1, g: 1, b: 1, a: 1}
-    - _FadeBurnColor: {r: 1, g: 1, b: 0, a: 1}
-    - _GlowColor: {r: 1, g: 1, b: 1, a: 1}
-    - _GradBotLeftCol: {r: 0, g: 0, b: 1, a: 1}
-    - _GradBotRightCol: {r: 0, g: 0, b: 1, a: 1}
-    - _GradTopLeftCol: {r: 1, g: 0, b: 0, a: 1}
-    - _GradTopRightCol: {r: 1, g: 0, b: 0, a: 1}
-    - _GreyscaleTintColor: {r: 1, g: 1, b: 1, a: 1}
-    - _HitEffectColor: {r: 1, g: 1, b: 1, a: 1}
-    - _InnerOutlineColor: {r: 1, g: 0, b: 0, a: 1}
-    - _OutlineColor: {r: 1, g: 1, b: 1, a: 1}
-    - _ShadowColor: {r: 0, g: 0, b: 0, a: 1}
-    - _ShineColor: {r: 1, g: 1, b: 1, a: 1}
-  m_BuildTextureStacks: []
 --- !u!1001 &295300619
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9601,6 +9691,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!1001 &298254911
@@ -9851,6 +9947,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -10128,6 +10230,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -10616,6 +10724,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -11218,6 +11332,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -11309,6 +11429,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -11943,6 +12069,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!4 &396592458 stripped
@@ -12841,203 +12973,6 @@ MonoBehaviour:
     shadowType: 1
     maskType: 2
     eventsInit: 0
---- !u!21 &414432362
-Material:
-  serializedVersion: 6
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: AllIn1SpriteShader/AllIn1SpriteShader
-  m_Shader: {fileID: 4800000, guid: a36b7719ff0465b42ab1407d67672c5f, type: 3}
-  m_ShaderKeywords: 
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - _ColorRampTex:
-        m_Texture: {fileID: 2800000, guid: 279657edc397ece4b8029c727adf6ddc, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ColorSwapTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _DistortTex:
-        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _FadeBurnTex:
-        m_Texture: {fileID: 2800000, guid: 677cca399782dea41aedc1d292ecb67d, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _FadeTex:
-        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _GlowTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _MainTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _OutlineDistortTex:
-        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _OutlineTex:
-        m_Texture: {fileID: 2800000, guid: 74087f6d03f233e4a8a142fa01f9e5cf, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ShineMask:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Floats:
-    - _Alpha: 1
-    - _AlphaCutoffValue: 0.25
-    - _BillboardY: 0
-    - _BlurHD: 0
-    - _BlurIntensity: 10
-    - _ChromAberrAlpha: 0.4
-    - _ChromAberrAmount: 1
-    - _ClipUvDown: 0
-    - _ClipUvLeft: 0
-    - _ClipUvRight: 0
-    - _ClipUvUp: 0
-    - _ColorChangeLuminosity: 0
-    - _ColorChangeTolerance: 0.25
-    - _ColorRampLuminosity: 0
-    - _ColorRampOutline: 0
-    - _ColorSwapBlueLuminosity: 0.5
-    - _ColorSwapGreenLuminosity: 0.5
-    - _ColorSwapRedLuminosity: 0.5
-    - _DistortAmount: 0.5
-    - _DistortTexXSpeed: 5
-    - _DistortTexYSpeed: 5
-    - _FadeAmount: -0.1
-    - _FadeBurnGlow: 2
-    - _FadeBurnTransition: 0.075
-    - _FadeBurnWidth: 0.025
-    - _FishEyeUvAmount: 0.35
-    - _FlickerAlpha: 0
-    - _FlickerFreq: 0.2
-    - _FlickerPercent: 0.05
-    - _GhostColorBoost: 1
-    - _GhostTransparency: 0
-    - _GlitchAmount: 3
-    - _GlitchSize: 1
-    - _Glow: 10
-    - _GlowTexUsed: 0
-    - _GradBlend: 1
-    - _GrassManualAnim: 1
-    - _GrassManualToggle: 0
-    - _GrassSpeed: 2
-    - _GrassWind: 20
-    - _GreyscaleLuminosity: 0
-    - _GreyscaleOutline: 0
-    - _HandDrawnAmount: 10
-    - _HandDrawnSpeed: 5
-    - _HitEffectBlend: 1
-    - _HitEffectGlow: 5
-    - _HologramMaxAlpha: 1
-    - _HologramMinAlpha: 0
-    - _HologramStripesAmount: 0.2
-    - _HologramStripesSpeed: 5
-    - _HologramUnmodAmount: 0.4
-    - _HsvBright: 1
-    - _HsvSaturation: 1
-    - _HsvShift: 180
-    - _InnerOutlineAlpha: 1
-    - _InnerOutlineGlow: 1
-    - _InnerOutlineThickness: 1
-    - _MaxXUV: 1
-    - _MaxYUV: 1
-    - _MinXUV: 0
-    - _MinYUV: 0
-    - _MotionBlurAngle: 0.1
-    - _MotionBlurDist: 1.25
-    - _MyDstMode: 10
-    - _MySrcMode: 5
-    - _NegativeAmount: 1
-    - _OffsetUvX: 0
-    - _OffsetUvY: 0
-    - _OnlyInnerOutline: 0
-    - _OnlyOutline: 0
-    - _Outline8Directions: 0
-    - _OutlineAlpha: 1
-    - _OutlineDistortAmount: 0.5
-    - _OutlineDistortTexXSpeed: 5
-    - _OutlineDistortTexYSpeed: 5
-    - _OutlineDistortToggle: 0
-    - _OutlineGlow: 1.5
-    - _OutlineIsPixel: 0
-    - _OutlinePixelWidth: 1
-    - _OutlineTexGrey: 0
-    - _OutlineTexToggle: 0
-    - _OutlineTexXSpeed: 10
-    - _OutlineTexYSpeed: 0
-    - _OutlineWidth: 0.004
-    - _PinchUvAmount: 0.35
-    - _PixelateSize: 32
-    - _PosterizeGamma: 0.75
-    - _PosterizeNumColors: 8
-    - _PosterizeOutline: 0
-    - _RandomSeed: 0
-    - _RectSize: 1
-    - _RotateUvAmount: 0
-    - _RoundWaveSpeed: 2
-    - _RoundWaveStrength: 0.7
-    - _ShadowAlpha: 0.5
-    - _ShadowX: 0.1
-    - _ShadowY: -0.05
-    - _ShakeUvSpeed: 2.5
-    - _ShakeUvX: 1.5
-    - _ShakeUvY: 1
-    - _ShineGlow: 1
-    - _ShineLocation: 0.5
-    - _ShineWidth: 0.1
-    - _TextureScrollXSpeed: 1
-    - _TextureScrollYSpeed: 0
-    - _TwistUvAmount: 1
-    - _TwistUvPosX: 0.5
-    - _TwistUvPosY: 0.5
-    - _TwistUvRadius: 0.75
-    - _WaveAmount: 7
-    - _WaveSpeed: 10
-    - _WaveStrength: 7.5
-    - _WaveX: 0
-    - _WaveY: 0.5
-    - _ZTestMode: 4
-    - _ZWrite: 0
-    - _ZoomUvAmount: 0.5
-    m_Colors:
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorChangeNewCol: {r: 1, g: 1, b: 0, a: 1}
-    - _ColorChangeTarget: {r: 1, g: 0, b: 0, a: 1}
-    - _ColorSwapBlue: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorSwapGreen: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorSwapRed: {r: 1, g: 1, b: 1, a: 1}
-    - _FadeBurnColor: {r: 1, g: 1, b: 0, a: 1}
-    - _GlowColor: {r: 1, g: 1, b: 1, a: 1}
-    - _GradBotLeftCol: {r: 0, g: 0, b: 1, a: 1}
-    - _GradBotRightCol: {r: 0, g: 0, b: 1, a: 1}
-    - _GradTopLeftCol: {r: 1, g: 0, b: 0, a: 1}
-    - _GradTopRightCol: {r: 1, g: 0, b: 0, a: 1}
-    - _GreyscaleTintColor: {r: 1, g: 1, b: 1, a: 1}
-    - _HitEffectColor: {r: 1, g: 1, b: 1, a: 1}
-    - _InnerOutlineColor: {r: 1, g: 0, b: 0, a: 1}
-    - _OutlineColor: {r: 1, g: 1, b: 1, a: 1}
-    - _ShadowColor: {r: 0, g: 0, b: 0, a: 1}
-    - _ShineColor: {r: 1, g: 1, b: 1, a: 1}
-  m_BuildTextureStacks: []
 --- !u!1001 &416529517
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13211,6 +13146,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -13358,6 +13299,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!4 &426454187 stripped
@@ -13448,6 +13395,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -13923,203 +13876,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 445913612}
   m_PrefabAsset: {fileID: 0}
---- !u!21 &452229831
-Material:
-  serializedVersion: 6
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: AllIn1SpriteShader/AllIn1SpriteShader
-  m_Shader: {fileID: 4800000, guid: a36b7719ff0465b42ab1407d67672c5f, type: 3}
-  m_ShaderKeywords: 
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - _ColorRampTex:
-        m_Texture: {fileID: 2800000, guid: 279657edc397ece4b8029c727adf6ddc, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ColorSwapTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _DistortTex:
-        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _FadeBurnTex:
-        m_Texture: {fileID: 2800000, guid: 677cca399782dea41aedc1d292ecb67d, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _FadeTex:
-        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _GlowTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _MainTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _OutlineDistortTex:
-        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _OutlineTex:
-        m_Texture: {fileID: 2800000, guid: 74087f6d03f233e4a8a142fa01f9e5cf, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ShineMask:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Floats:
-    - _Alpha: 1
-    - _AlphaCutoffValue: 0.25
-    - _BillboardY: 0
-    - _BlurHD: 0
-    - _BlurIntensity: 10
-    - _ChromAberrAlpha: 0.4
-    - _ChromAberrAmount: 1
-    - _ClipUvDown: 0
-    - _ClipUvLeft: 0
-    - _ClipUvRight: 0
-    - _ClipUvUp: 0
-    - _ColorChangeLuminosity: 0
-    - _ColorChangeTolerance: 0.25
-    - _ColorRampLuminosity: 0
-    - _ColorRampOutline: 0
-    - _ColorSwapBlueLuminosity: 0.5
-    - _ColorSwapGreenLuminosity: 0.5
-    - _ColorSwapRedLuminosity: 0.5
-    - _DistortAmount: 0.5
-    - _DistortTexXSpeed: 5
-    - _DistortTexYSpeed: 5
-    - _FadeAmount: -0.1
-    - _FadeBurnGlow: 2
-    - _FadeBurnTransition: 0.075
-    - _FadeBurnWidth: 0.025
-    - _FishEyeUvAmount: 0.35
-    - _FlickerAlpha: 0
-    - _FlickerFreq: 0.2
-    - _FlickerPercent: 0.05
-    - _GhostColorBoost: 1
-    - _GhostTransparency: 0
-    - _GlitchAmount: 3
-    - _GlitchSize: 1
-    - _Glow: 10
-    - _GlowTexUsed: 0
-    - _GradBlend: 1
-    - _GrassManualAnim: 1
-    - _GrassManualToggle: 0
-    - _GrassSpeed: 2
-    - _GrassWind: 20
-    - _GreyscaleLuminosity: 0
-    - _GreyscaleOutline: 0
-    - _HandDrawnAmount: 10
-    - _HandDrawnSpeed: 5
-    - _HitEffectBlend: 1
-    - _HitEffectGlow: 5
-    - _HologramMaxAlpha: 1
-    - _HologramMinAlpha: 0
-    - _HologramStripesAmount: 0.2
-    - _HologramStripesSpeed: 5
-    - _HologramUnmodAmount: 0.4
-    - _HsvBright: 1
-    - _HsvSaturation: 1
-    - _HsvShift: 180
-    - _InnerOutlineAlpha: 1
-    - _InnerOutlineGlow: 1
-    - _InnerOutlineThickness: 1
-    - _MaxXUV: 1
-    - _MaxYUV: 1
-    - _MinXUV: 0
-    - _MinYUV: 0
-    - _MotionBlurAngle: 0.1
-    - _MotionBlurDist: 1.25
-    - _MyDstMode: 10
-    - _MySrcMode: 5
-    - _NegativeAmount: 1
-    - _OffsetUvX: 0
-    - _OffsetUvY: 0
-    - _OnlyInnerOutline: 0
-    - _OnlyOutline: 0
-    - _Outline8Directions: 0
-    - _OutlineAlpha: 1
-    - _OutlineDistortAmount: 0.5
-    - _OutlineDistortTexXSpeed: 5
-    - _OutlineDistortTexYSpeed: 5
-    - _OutlineDistortToggle: 0
-    - _OutlineGlow: 1.5
-    - _OutlineIsPixel: 0
-    - _OutlinePixelWidth: 1
-    - _OutlineTexGrey: 0
-    - _OutlineTexToggle: 0
-    - _OutlineTexXSpeed: 10
-    - _OutlineTexYSpeed: 0
-    - _OutlineWidth: 0.004
-    - _PinchUvAmount: 0.35
-    - _PixelateSize: 32
-    - _PosterizeGamma: 0.75
-    - _PosterizeNumColors: 8
-    - _PosterizeOutline: 0
-    - _RandomSeed: 0
-    - _RectSize: 1
-    - _RotateUvAmount: 0
-    - _RoundWaveSpeed: 2
-    - _RoundWaveStrength: 0.7
-    - _ShadowAlpha: 0.5
-    - _ShadowX: 0.1
-    - _ShadowY: -0.05
-    - _ShakeUvSpeed: 2.5
-    - _ShakeUvX: 1.5
-    - _ShakeUvY: 1
-    - _ShineGlow: 1
-    - _ShineLocation: 0.5
-    - _ShineWidth: 0.1
-    - _TextureScrollXSpeed: 1
-    - _TextureScrollYSpeed: 0
-    - _TwistUvAmount: 1
-    - _TwistUvPosX: 0.5
-    - _TwistUvPosY: 0.5
-    - _TwistUvRadius: 0.75
-    - _WaveAmount: 7
-    - _WaveSpeed: 10
-    - _WaveStrength: 7.5
-    - _WaveX: 0
-    - _WaveY: 0.5
-    - _ZTestMode: 4
-    - _ZWrite: 0
-    - _ZoomUvAmount: 0.5
-    m_Colors:
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorChangeNewCol: {r: 1, g: 1, b: 0, a: 1}
-    - _ColorChangeTarget: {r: 1, g: 0, b: 0, a: 1}
-    - _ColorSwapBlue: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorSwapGreen: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorSwapRed: {r: 1, g: 1, b: 1, a: 1}
-    - _FadeBurnColor: {r: 1, g: 1, b: 0, a: 1}
-    - _GlowColor: {r: 1, g: 1, b: 1, a: 1}
-    - _GradBotLeftCol: {r: 0, g: 0, b: 1, a: 1}
-    - _GradBotRightCol: {r: 0, g: 0, b: 1, a: 1}
-    - _GradTopLeftCol: {r: 1, g: 0, b: 0, a: 1}
-    - _GradTopRightCol: {r: 1, g: 0, b: 0, a: 1}
-    - _GreyscaleTintColor: {r: 1, g: 1, b: 1, a: 1}
-    - _HitEffectColor: {r: 1, g: 1, b: 1, a: 1}
-    - _InnerOutlineColor: {r: 1, g: 0, b: 0, a: 1}
-    - _OutlineColor: {r: 1, g: 1, b: 1, a: 1}
-    - _ShadowColor: {r: 0, g: 0, b: 0, a: 1}
-    - _ShineColor: {r: 1, g: 1, b: 1, a: 1}
-  m_BuildTextureStacks: []
 --- !u!1001 &457833277
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14428,6 +14184,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!1001 &463899941
@@ -14909,6 +14671,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -14987,6 +14755,137 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695, type: 3}
+--- !u!1001 &478403929
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 858682087}
+    m_Modifications:
+    - target: {fileID: 36464452756638106, guid: a182350df14b52c42b6dc35affdbe19a,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 36464452756638106, guid: a182350df14b52c42b6dc35affdbe19a,
+        type: 3}
+    - target: {fileID: 36464452756638106, guid: a182350df14b52c42b6dc35affdbe19a,
+        type: 3}
+      propertyPath: serializationData.PrefabModifications.Array.size
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 36464452756638106, guid: a182350df14b52c42b6dc35affdbe19a,
+        type: 3}
+      propertyPath: serializationData.PrefabModifications.Array.data[0]
+      value: '"path":"drawnById","value":null'
+      objectReference: {fileID: 0}
+    - target: {fileID: 36464452756638106, guid: a182350df14b52c42b6dc35affdbe19a,
+        type: 3}
+      propertyPath: serializationData.PrefabModifications.Array.data[1]
+      value: '"path":"idleRotationTarget","value":null'
+      objectReference: {fileID: 0}
+    - target: {fileID: 36464452756638106, guid: a182350df14b52c42b6dc35affdbe19a,
+        type: 3}
+      propertyPath: serializationData.PrefabModifications.Array.data[2]
+      value: '"path":"lastHeardSound","value":null'
+      objectReference: {fileID: 0}
+    - target: {fileID: 36464452756638106, guid: a182350df14b52c42b6dc35affdbe19a,
+        type: 3}
+      propertyPath: serializationData.PrefabModifications.Array.data[3]
+      value: '"path":"markedCarriedById","value":null'
+      objectReference: {fileID: 0}
+    - target: {fileID: 36464452756638106, guid: a182350df14b52c42b6dc35affdbe19a,
+        type: 3}
+      propertyPath: serializationData.PrefabModifications.Array.data[4]
+      value: '"path":"projectileForceApply","value":null'
+      objectReference: {fileID: 0}
+    - target: {fileID: 36464452756638106, guid: a182350df14b52c42b6dc35affdbe19a,
+        type: 3}
+      propertyPath: serializationData.PrefabModifications.Array.data[5]
+      value: '"path":"projectileVelocity","value":null'
+      objectReference: {fileID: 0}
+    - target: {fileID: 36464452756638106, guid: a182350df14b52c42b6dc35affdbe19a,
+        type: 3}
+      propertyPath: serializationData.PrefabModifications.Array.data[6]
+      value: '"path":"randomWanderTarget","value":null'
+      objectReference: {fileID: 0}
+    - target: {fileID: 36464452756638106, guid: a182350df14b52c42b6dc35affdbe19a,
+        type: 3}
+      propertyPath: serializationData.PrefabModifications.Array.data[7]
+      value: '"path":"rotationTarget","value":null'
+      objectReference: {fileID: 0}
+    - target: {fileID: 36464452756638106, guid: a182350df14b52c42b6dc35affdbe19a,
+        type: 3}
+      propertyPath: serializationData.PrefabModificationsReferencedUnityObjects.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 132071381038193966, guid: a182350df14b52c42b6dc35affdbe19a,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 132071381038193966, guid: a182350df14b52c42b6dc35affdbe19a,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -11.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 132071381038193966, guid: a182350df14b52c42b6dc35affdbe19a,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 132071381038193966, guid: a182350df14b52c42b6dc35affdbe19a,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 132071381038193966, guid: a182350df14b52c42b6dc35affdbe19a,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 132071381038193966, guid: a182350df14b52c42b6dc35affdbe19a,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 132071381038193966, guid: a182350df14b52c42b6dc35affdbe19a,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 132071381038193966, guid: a182350df14b52c42b6dc35affdbe19a,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 132071381038193966, guid: a182350df14b52c42b6dc35affdbe19a,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 132071381038193966, guid: a182350df14b52c42b6dc35affdbe19a,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 132071381038193966, guid: a182350df14b52c42b6dc35affdbe19a,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8795879104090344160, guid: a182350df14b52c42b6dc35affdbe19a,
+        type: 3}
+      propertyPath: m_Name
+      value: ArrowTrap
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a182350df14b52c42b6dc35affdbe19a, type: 3}
+--- !u!4 &478403930 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 132071381038193966, guid: a182350df14b52c42b6dc35affdbe19a,
+    type: 3}
+  m_PrefabInstance: {fileID: 478403929}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &479373445
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15153,6 +15052,203 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 481993720}
   m_PrefabAsset: {fileID: 0}
+--- !u!21 &485547100
+Material:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: AllIn1SpriteShader/AllIn1SpriteShader
+  m_Shader: {fileID: 4800000, guid: a36b7719ff0465b42ab1407d67672c5f, type: 3}
+  m_ShaderKeywords: 
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _ColorRampTex:
+        m_Texture: {fileID: 2800000, guid: 279657edc397ece4b8029c727adf6ddc, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ColorSwapTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DistortTex:
+        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FadeBurnTex:
+        m_Texture: {fileID: 2800000, guid: 677cca399782dea41aedc1d292ecb67d, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FadeTex:
+        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GlowTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineDistortTex:
+        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 2800000, guid: 74087f6d03f233e4a8a142fa01f9e5cf, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ShineMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Floats:
+    - _Alpha: 1
+    - _AlphaCutoffValue: 0.25
+    - _BillboardY: 0
+    - _BlurHD: 0
+    - _BlurIntensity: 10
+    - _ChromAberrAlpha: 0.4
+    - _ChromAberrAmount: 1
+    - _ClipUvDown: 0
+    - _ClipUvLeft: 0
+    - _ClipUvRight: 0
+    - _ClipUvUp: 0
+    - _ColorChangeLuminosity: 0
+    - _ColorChangeTolerance: 0.25
+    - _ColorRampLuminosity: 0
+    - _ColorRampOutline: 0
+    - _ColorSwapBlueLuminosity: 0.5
+    - _ColorSwapGreenLuminosity: 0.5
+    - _ColorSwapRedLuminosity: 0.5
+    - _DistortAmount: 0.5
+    - _DistortTexXSpeed: 5
+    - _DistortTexYSpeed: 5
+    - _FadeAmount: -0.1
+    - _FadeBurnGlow: 2
+    - _FadeBurnTransition: 0.075
+    - _FadeBurnWidth: 0.025
+    - _FishEyeUvAmount: 0.35
+    - _FlickerAlpha: 0
+    - _FlickerFreq: 0.2
+    - _FlickerPercent: 0.05
+    - _GhostColorBoost: 1
+    - _GhostTransparency: 0
+    - _GlitchAmount: 3
+    - _GlitchSize: 1
+    - _Glow: 10
+    - _GlowTexUsed: 0
+    - _GradBlend: 1
+    - _GrassManualAnim: 1
+    - _GrassManualToggle: 0
+    - _GrassSpeed: 2
+    - _GrassWind: 20
+    - _GreyscaleLuminosity: 0
+    - _GreyscaleOutline: 0
+    - _HandDrawnAmount: 10
+    - _HandDrawnSpeed: 5
+    - _HitEffectBlend: 1
+    - _HitEffectGlow: 5
+    - _HologramMaxAlpha: 1
+    - _HologramMinAlpha: 0
+    - _HologramStripesAmount: 0.2
+    - _HologramStripesSpeed: 5
+    - _HologramUnmodAmount: 0.4
+    - _HsvBright: 1
+    - _HsvSaturation: 1
+    - _HsvShift: 180
+    - _InnerOutlineAlpha: 1
+    - _InnerOutlineGlow: 1
+    - _InnerOutlineThickness: 1
+    - _MaxXUV: 1
+    - _MaxYUV: 1
+    - _MinXUV: 0
+    - _MinYUV: 0
+    - _MotionBlurAngle: 0.1
+    - _MotionBlurDist: 1.25
+    - _MyDstMode: 10
+    - _MySrcMode: 5
+    - _NegativeAmount: 1
+    - _OffsetUvX: 0
+    - _OffsetUvY: 0
+    - _OnlyInnerOutline: 0
+    - _OnlyOutline: 0
+    - _Outline8Directions: 0
+    - _OutlineAlpha: 1
+    - _OutlineDistortAmount: 0.5
+    - _OutlineDistortTexXSpeed: 5
+    - _OutlineDistortTexYSpeed: 5
+    - _OutlineDistortToggle: 0
+    - _OutlineGlow: 1.5
+    - _OutlineIsPixel: 0
+    - _OutlinePixelWidth: 1
+    - _OutlineTexGrey: 0
+    - _OutlineTexToggle: 0
+    - _OutlineTexXSpeed: 10
+    - _OutlineTexYSpeed: 0
+    - _OutlineWidth: 0.004
+    - _PinchUvAmount: 0.35
+    - _PixelateSize: 32
+    - _PosterizeGamma: 0.75
+    - _PosterizeNumColors: 8
+    - _PosterizeOutline: 0
+    - _RandomSeed: 0
+    - _RectSize: 1
+    - _RotateUvAmount: 0
+    - _RoundWaveSpeed: 2
+    - _RoundWaveStrength: 0.7
+    - _ShadowAlpha: 0.5
+    - _ShadowX: 0.1
+    - _ShadowY: -0.05
+    - _ShakeUvSpeed: 2.5
+    - _ShakeUvX: 1.5
+    - _ShakeUvY: 1
+    - _ShineGlow: 1
+    - _ShineLocation: 0.5
+    - _ShineWidth: 0.1
+    - _TextureScrollXSpeed: 1
+    - _TextureScrollYSpeed: 0
+    - _TwistUvAmount: 1
+    - _TwistUvPosX: 0.5
+    - _TwistUvPosY: 0.5
+    - _TwistUvRadius: 0.75
+    - _WaveAmount: 7
+    - _WaveSpeed: 10
+    - _WaveStrength: 7.5
+    - _WaveX: 0
+    - _WaveY: 0.5
+    - _ZTestMode: 4
+    - _ZWrite: 0
+    - _ZoomUvAmount: 0.5
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _ColorChangeNewCol: {r: 1, g: 1, b: 0, a: 1}
+    - _ColorChangeTarget: {r: 1, g: 0, b: 0, a: 1}
+    - _ColorSwapBlue: {r: 1, g: 1, b: 1, a: 1}
+    - _ColorSwapGreen: {r: 1, g: 1, b: 1, a: 1}
+    - _ColorSwapRed: {r: 1, g: 1, b: 1, a: 1}
+    - _FadeBurnColor: {r: 1, g: 1, b: 0, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GradBotLeftCol: {r: 0, g: 0, b: 1, a: 1}
+    - _GradBotRightCol: {r: 0, g: 0, b: 1, a: 1}
+    - _GradTopLeftCol: {r: 1, g: 0, b: 0, a: 1}
+    - _GradTopRightCol: {r: 1, g: 0, b: 0, a: 1}
+    - _GreyscaleTintColor: {r: 1, g: 1, b: 1, a: 1}
+    - _HitEffectColor: {r: 1, g: 1, b: 1, a: 1}
+    - _InnerOutlineColor: {r: 1, g: 0, b: 0, a: 1}
+    - _OutlineColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ShadowColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ShineColor: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []
 --- !u!1001 &488182950
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15160,6 +15256,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1097510026}
     m_Modifications:
+    - target: {fileID: 6399611289001678356, guid: 48b31e02b2e08884ba72afaa75e4e9d4,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 6399611289001678356, guid: 48b31e02b2e08884ba72afaa75e4e9d4,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 48b31e02b2e08884ba72afaa75e4e9d4,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -15234,170 +15336,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 488182950}
   m_PrefabAsset: {fileID: 0}
---- !u!43 &490690814
-Mesh:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 10
-  m_SubMeshes:
-  - serializedVersion: 2
-    firstByte: 0
-    indexCount: 6
-    topology: 0
-    baseVertex: 0
-    firstVertex: 0
-    vertexCount: 4
-    localAABB:
-      m_Center: {x: 0, y: 0, z: 0}
-      m_Extent: {x: 1, y: 1, z: 0}
-  m_Shapes:
-    vertices: []
-    shapes: []
-    channels: []
-    fullWeights: []
-  m_BindPose: []
-  m_BoneNameHashes: 
-  m_RootBoneNameHash: 0
-  m_BonesAABB: []
-  m_VariableBoneCountWeights:
-    m_Data: 
-  m_MeshCompression: 0
-  m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
-  m_IndexFormat: 0
-  m_IndexBuffer: 020001000000000003000200
-  m_VertexData:
-    serializedVersion: 3
-    m_VertexCount: 4
-    m_Channels:
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 3
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 12
-      format: 0
-      dimension: 2
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    m_DataSize: 80
-    _typelessdata: 000080bf000080bf0000000000000000000000000000803f000080bf000000000000803f000000000000803f0000803f000000000000803f0000803f000080bf0000803f00000000000000000000803f
-  m_CompressedMesh:
-    m_Vertices:
-      m_NumItems: 0
-      m_Range: 0
-      m_Start: 0
-      m_Data: 
-      m_BitSize: 0
-    m_UV:
-      m_NumItems: 0
-      m_Range: 0
-      m_Start: 0
-      m_Data: 
-      m_BitSize: 0
-    m_Normals:
-      m_NumItems: 0
-      m_Range: 0
-      m_Start: 0
-      m_Data: 
-      m_BitSize: 0
-    m_Tangents:
-      m_NumItems: 0
-      m_Range: 0
-      m_Start: 0
-      m_Data: 
-      m_BitSize: 0
-    m_Weights:
-      m_NumItems: 0
-      m_Data: 
-      m_BitSize: 0
-    m_NormalSigns:
-      m_NumItems: 0
-      m_Data: 
-      m_BitSize: 0
-    m_TangentSigns:
-      m_NumItems: 0
-      m_Data: 
-      m_BitSize: 0
-    m_FloatColors:
-      m_NumItems: 0
-      m_Range: 0
-      m_Start: 0
-      m_Data: 
-      m_BitSize: 0
-    m_BoneIndices:
-      m_NumItems: 0
-      m_Data: 
-      m_BitSize: 0
-    m_Triangles:
-      m_NumItems: 0
-      m_Data: 
-      m_BitSize: 0
-    m_UVInfo: 0
-  m_LocalAABB:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 1, y: 1, z: 0}
-  m_MeshUsageFlags: 0
-  m_BakedConvexCollisionMesh: 
-  m_BakedTriangleCollisionMesh: 
-  m_MeshMetrics[0]: 1
-  m_MeshMetrics[1]: 1
-  m_MeshOptimizationFlags: 1
-  m_StreamData:
-    serializedVersion: 2
-    offset: 0
-    size: 0
-    path: 
 --- !u!1001 &492178046
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15405,6 +15343,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1097510026}
     m_Modifications:
+    - target: {fileID: 5829524269330570570, guid: 08d54afcff260ee4595eb5f510e57a95,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 5829524269330570570, guid: 08d54afcff260ee4595eb5f510e57a95,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 08d54afcff260ee4595eb5f510e57a95,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -15486,6 +15430,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1097510026}
     m_Modifications:
+    - target: {fileID: 6399611289001678356, guid: 48b31e02b2e08884ba72afaa75e4e9d4,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 6399611289001678356, guid: 48b31e02b2e08884ba72afaa75e4e9d4,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 48b31e02b2e08884ba72afaa75e4e9d4,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -15812,6 +15762,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1097510026}
     m_Modifications:
+    - target: {fileID: 5829524269330570570, guid: 08d54afcff260ee4595eb5f510e57a95,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 5829524269330570570, guid: 08d54afcff260ee4595eb5f510e57a95,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 08d54afcff260ee4595eb5f510e57a95,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -17770,6 +17726,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -18283,6 +18245,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -19138,6 +19106,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!1001 &597502873
@@ -19783,6 +19757,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -20111,6 +20091,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -20271,6 +20257,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -21107,6 +21099,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -21267,6 +21265,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -239893,6 +239897,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -240309,6 +240319,170 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 701052542}
   m_PrefabAsset: {fileID: 0}
+--- !u!43 &706168651
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  serializedVersion: 10
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 6
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 4
+    localAABB:
+      m_Center: {x: 0, y: 0, z: 0}
+      m_Extent: {x: 1, y: 1, z: 0}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 1
+  m_KeepVertices: 1
+  m_KeepIndices: 1
+  m_IndexFormat: 0
+  m_IndexBuffer: 020001000000000003000200
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 4
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 80
+    _typelessdata: 000080bf000080bf0000000000000000000000000000803f000080bf000000000000803f000000000000803f0000803f000000000000803f0000803f000080bf0000803f00000000000000000000803f
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 1, y: 1, z: 0}
+  m_MeshUsageFlags: 0
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  m_MeshMetrics[0]: 1
+  m_MeshMetrics[1]: 1
+  m_MeshOptimizationFlags: 1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
 --- !u!1001 &706752265
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -240724,6 +240898,92 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9f8e7fb38f8b1a143b616330c92a218e, type: 3}
+--- !u!1001 &717999660
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 1865467554}
+    m_Modifications:
+    - target: {fileID: -4507696226585499712, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: -4507696226585499712, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+    - target: {fileID: 3494488319911573077, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_Name
+      value: StoneWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -10.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6994607526631511258, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: uniqueID
+      value: 912445238199756260
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 80e81acd4eca97340b04b3d50f2b0a41, type: 3}
+--- !u!4 &717999661 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+    type: 3}
+  m_PrefabInstance: {fileID: 717999660}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &722523369
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -240916,7 +241176,6 @@ MonoBehaviour:
   progressSettings: {fileID: 11400000, guid: ed9d6b02a9905574e8589a9fea830a55, type: 2}
   priceSettings: {fileID: 11400000, guid: a65a59363b8ce6d4bb04c36d648ff785, type: 2}
   controlSettings: {fileID: 11400000, guid: e9160bc8881cf4148bdb9ace17f46cff, type: 2}
-  projectileSettings: {fileID: 11400000, guid: d04d93de2a2919c4e9dc2d03a3696aef, type: 2}
   GamespaceCanvas: {fileID: 86733914}
   ContextMenuManager: {fileID: 633768677}
   GameobjectSelector: {fileID: 1813694855}
@@ -241631,6 +241890,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!1001 &771463123
@@ -241781,6 +242046,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!4 &772609513 stripped
@@ -242278,6 +242549,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -242375,6 +242652,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -242603,203 +242886,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 798601327}
   m_PrefabAsset: {fileID: 0}
---- !u!21 &803237034
-Material:
-  serializedVersion: 6
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: AllIn1SpriteShader/AllIn1SpriteShader
-  m_Shader: {fileID: 4800000, guid: a36b7719ff0465b42ab1407d67672c5f, type: 3}
-  m_ShaderKeywords: 
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - _ColorRampTex:
-        m_Texture: {fileID: 2800000, guid: 279657edc397ece4b8029c727adf6ddc, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ColorSwapTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _DistortTex:
-        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _FadeBurnTex:
-        m_Texture: {fileID: 2800000, guid: 677cca399782dea41aedc1d292ecb67d, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _FadeTex:
-        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _GlowTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _MainTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _OutlineDistortTex:
-        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _OutlineTex:
-        m_Texture: {fileID: 2800000, guid: 74087f6d03f233e4a8a142fa01f9e5cf, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ShineMask:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Floats:
-    - _Alpha: 1
-    - _AlphaCutoffValue: 0.25
-    - _BillboardY: 0
-    - _BlurHD: 0
-    - _BlurIntensity: 10
-    - _ChromAberrAlpha: 0.4
-    - _ChromAberrAmount: 1
-    - _ClipUvDown: 0
-    - _ClipUvLeft: 0
-    - _ClipUvRight: 0
-    - _ClipUvUp: 0
-    - _ColorChangeLuminosity: 0
-    - _ColorChangeTolerance: 0.25
-    - _ColorRampLuminosity: 0
-    - _ColorRampOutline: 0
-    - _ColorSwapBlueLuminosity: 0.5
-    - _ColorSwapGreenLuminosity: 0.5
-    - _ColorSwapRedLuminosity: 0.5
-    - _DistortAmount: 0.5
-    - _DistortTexXSpeed: 5
-    - _DistortTexYSpeed: 5
-    - _FadeAmount: -0.1
-    - _FadeBurnGlow: 2
-    - _FadeBurnTransition: 0.075
-    - _FadeBurnWidth: 0.025
-    - _FishEyeUvAmount: 0.35
-    - _FlickerAlpha: 0
-    - _FlickerFreq: 0.2
-    - _FlickerPercent: 0.05
-    - _GhostColorBoost: 1
-    - _GhostTransparency: 0
-    - _GlitchAmount: 3
-    - _GlitchSize: 1
-    - _Glow: 10
-    - _GlowTexUsed: 0
-    - _GradBlend: 1
-    - _GrassManualAnim: 1
-    - _GrassManualToggle: 0
-    - _GrassSpeed: 2
-    - _GrassWind: 20
-    - _GreyscaleLuminosity: 0
-    - _GreyscaleOutline: 0
-    - _HandDrawnAmount: 10
-    - _HandDrawnSpeed: 5
-    - _HitEffectBlend: 1
-    - _HitEffectGlow: 5
-    - _HologramMaxAlpha: 1
-    - _HologramMinAlpha: 0
-    - _HologramStripesAmount: 0.2
-    - _HologramStripesSpeed: 5
-    - _HologramUnmodAmount: 0.4
-    - _HsvBright: 1
-    - _HsvSaturation: 1
-    - _HsvShift: 180
-    - _InnerOutlineAlpha: 1
-    - _InnerOutlineGlow: 1
-    - _InnerOutlineThickness: 1
-    - _MaxXUV: 1
-    - _MaxYUV: 1
-    - _MinXUV: 0
-    - _MinYUV: 0
-    - _MotionBlurAngle: 0.1
-    - _MotionBlurDist: 1.25
-    - _MyDstMode: 10
-    - _MySrcMode: 5
-    - _NegativeAmount: 1
-    - _OffsetUvX: 0
-    - _OffsetUvY: 0
-    - _OnlyInnerOutline: 0
-    - _OnlyOutline: 0
-    - _Outline8Directions: 0
-    - _OutlineAlpha: 1
-    - _OutlineDistortAmount: 0.5
-    - _OutlineDistortTexXSpeed: 5
-    - _OutlineDistortTexYSpeed: 5
-    - _OutlineDistortToggle: 0
-    - _OutlineGlow: 1.5
-    - _OutlineIsPixel: 0
-    - _OutlinePixelWidth: 1
-    - _OutlineTexGrey: 0
-    - _OutlineTexToggle: 0
-    - _OutlineTexXSpeed: 10
-    - _OutlineTexYSpeed: 0
-    - _OutlineWidth: 0.004
-    - _PinchUvAmount: 0.35
-    - _PixelateSize: 32
-    - _PosterizeGamma: 0.75
-    - _PosterizeNumColors: 8
-    - _PosterizeOutline: 0
-    - _RandomSeed: 0
-    - _RectSize: 1
-    - _RotateUvAmount: 0
-    - _RoundWaveSpeed: 2
-    - _RoundWaveStrength: 0.7
-    - _ShadowAlpha: 0.5
-    - _ShadowX: 0.1
-    - _ShadowY: -0.05
-    - _ShakeUvSpeed: 2.5
-    - _ShakeUvX: 1.5
-    - _ShakeUvY: 1
-    - _ShineGlow: 1
-    - _ShineLocation: 0.5
-    - _ShineWidth: 0.1
-    - _TextureScrollXSpeed: 1
-    - _TextureScrollYSpeed: 0
-    - _TwistUvAmount: 1
-    - _TwistUvPosX: 0.5
-    - _TwistUvPosY: 0.5
-    - _TwistUvRadius: 0.75
-    - _WaveAmount: 7
-    - _WaveSpeed: 10
-    - _WaveStrength: 7.5
-    - _WaveX: 0
-    - _WaveY: 0.5
-    - _ZTestMode: 4
-    - _ZWrite: 0
-    - _ZoomUvAmount: 0.5
-    m_Colors:
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorChangeNewCol: {r: 1, g: 1, b: 0, a: 1}
-    - _ColorChangeTarget: {r: 1, g: 0, b: 0, a: 1}
-    - _ColorSwapBlue: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorSwapGreen: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorSwapRed: {r: 1, g: 1, b: 1, a: 1}
-    - _FadeBurnColor: {r: 1, g: 1, b: 0, a: 1}
-    - _GlowColor: {r: 1, g: 1, b: 1, a: 1}
-    - _GradBotLeftCol: {r: 0, g: 0, b: 1, a: 1}
-    - _GradBotRightCol: {r: 0, g: 0, b: 1, a: 1}
-    - _GradTopLeftCol: {r: 1, g: 0, b: 0, a: 1}
-    - _GradTopRightCol: {r: 1, g: 0, b: 0, a: 1}
-    - _GreyscaleTintColor: {r: 1, g: 1, b: 1, a: 1}
-    - _HitEffectColor: {r: 1, g: 1, b: 1, a: 1}
-    - _InnerOutlineColor: {r: 1, g: 0, b: 0, a: 1}
-    - _OutlineColor: {r: 1, g: 1, b: 1, a: 1}
-    - _ShadowColor: {r: 0, g: 0, b: 0, a: 1}
-    - _ShineColor: {r: 1, g: 1, b: 1, a: 1}
-  m_BuildTextureStacks: []
 --- !u!1001 &804583225
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -243054,6 +243140,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1097510026}
     m_Modifications:
+    - target: {fileID: 1612102902992374793, guid: 45cd662c307de79428da195b52937784,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 1612102902992374793, guid: 45cd662c307de79428da195b52937784,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 45cd662c307de79428da195b52937784,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -243360,6 +243452,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -244270,102 +244368,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 846702622}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &847600216
-GameObject:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 847600217}
-  - component: {fileID: 847600220}
-  - component: {fileID: 847600219}
-  - component: {fileID: 847600218}
-  m_Layer: 0
-  m_Name: 'On Render: Camera Buffer (Main, Id: 1, Camera: Main Camera )'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &847600217
-Transform:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 847600216}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 18.35, y: 1.44, z: -19.6}
-  m_LocalScale: {x: 18.18427, y: 8.008988, z: 1}
-  m_Children: []
-  m_Father: {fileID: 1660863865}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &847600218
-MeshFilter:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 847600216}
-  m_Mesh: {fileID: 490690814}
---- !u!23 &847600219
-MeshRenderer:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 847600216}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 0
-  m_ReflectionProbeUsage: 0
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 969247294}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 1
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &847600220
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 847600216}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b47c1ec6d2a33a409f80179aa609c94, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  meshRenderer: {fileID: 847600219}
-  meshFilter: {fileID: 847600218}
 --- !u!1001 &849002816
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -244666,6 +244668,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!4 &852818124 stripped
@@ -244749,6 +244757,37 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 858004751}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &858682086
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 858682087}
+  m_Layer: 5
+  m_Name: ArrowTrap_group
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &858682087
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 858682086}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 478403930}
+  m_Father: {fileID: 962828129}
+  m_RootOrder: 24
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &867765681
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -244937,6 +244976,203 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 872177131}
   m_PrefabAsset: {fileID: 0}
+--- !u!21 &875104725
+Material:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: AllIn1SpriteShader/AllIn1SpriteShader
+  m_Shader: {fileID: 4800000, guid: a36b7719ff0465b42ab1407d67672c5f, type: 3}
+  m_ShaderKeywords: 
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _ColorRampTex:
+        m_Texture: {fileID: 2800000, guid: 279657edc397ece4b8029c727adf6ddc, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ColorSwapTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DistortTex:
+        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FadeBurnTex:
+        m_Texture: {fileID: 2800000, guid: 677cca399782dea41aedc1d292ecb67d, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FadeTex:
+        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GlowTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineDistortTex:
+        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 2800000, guid: 74087f6d03f233e4a8a142fa01f9e5cf, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ShineMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Floats:
+    - _Alpha: 1
+    - _AlphaCutoffValue: 0.25
+    - _BillboardY: 0
+    - _BlurHD: 0
+    - _BlurIntensity: 10
+    - _ChromAberrAlpha: 0.4
+    - _ChromAberrAmount: 1
+    - _ClipUvDown: 0
+    - _ClipUvLeft: 0
+    - _ClipUvRight: 0
+    - _ClipUvUp: 0
+    - _ColorChangeLuminosity: 0
+    - _ColorChangeTolerance: 0.25
+    - _ColorRampLuminosity: 0
+    - _ColorRampOutline: 0
+    - _ColorSwapBlueLuminosity: 0.5
+    - _ColorSwapGreenLuminosity: 0.5
+    - _ColorSwapRedLuminosity: 0.5
+    - _DistortAmount: 0.5
+    - _DistortTexXSpeed: 5
+    - _DistortTexYSpeed: 5
+    - _FadeAmount: -0.1
+    - _FadeBurnGlow: 2
+    - _FadeBurnTransition: 0.075
+    - _FadeBurnWidth: 0.025
+    - _FishEyeUvAmount: 0.35
+    - _FlickerAlpha: 0
+    - _FlickerFreq: 0.2
+    - _FlickerPercent: 0.05
+    - _GhostColorBoost: 1
+    - _GhostTransparency: 0
+    - _GlitchAmount: 3
+    - _GlitchSize: 1
+    - _Glow: 10
+    - _GlowTexUsed: 0
+    - _GradBlend: 1
+    - _GrassManualAnim: 1
+    - _GrassManualToggle: 0
+    - _GrassSpeed: 2
+    - _GrassWind: 20
+    - _GreyscaleLuminosity: 0
+    - _GreyscaleOutline: 0
+    - _HandDrawnAmount: 10
+    - _HandDrawnSpeed: 5
+    - _HitEffectBlend: 1
+    - _HitEffectGlow: 5
+    - _HologramMaxAlpha: 1
+    - _HologramMinAlpha: 0
+    - _HologramStripesAmount: 0.2
+    - _HologramStripesSpeed: 5
+    - _HologramUnmodAmount: 0.4
+    - _HsvBright: 1
+    - _HsvSaturation: 1
+    - _HsvShift: 180
+    - _InnerOutlineAlpha: 1
+    - _InnerOutlineGlow: 1
+    - _InnerOutlineThickness: 1
+    - _MaxXUV: 1
+    - _MaxYUV: 1
+    - _MinXUV: 0
+    - _MinYUV: 0
+    - _MotionBlurAngle: 0.1
+    - _MotionBlurDist: 1.25
+    - _MyDstMode: 10
+    - _MySrcMode: 5
+    - _NegativeAmount: 1
+    - _OffsetUvX: 0
+    - _OffsetUvY: 0
+    - _OnlyInnerOutline: 0
+    - _OnlyOutline: 0
+    - _Outline8Directions: 0
+    - _OutlineAlpha: 1
+    - _OutlineDistortAmount: 0.5
+    - _OutlineDistortTexXSpeed: 5
+    - _OutlineDistortTexYSpeed: 5
+    - _OutlineDistortToggle: 0
+    - _OutlineGlow: 1.5
+    - _OutlineIsPixel: 0
+    - _OutlinePixelWidth: 1
+    - _OutlineTexGrey: 0
+    - _OutlineTexToggle: 0
+    - _OutlineTexXSpeed: 10
+    - _OutlineTexYSpeed: 0
+    - _OutlineWidth: 0.004
+    - _PinchUvAmount: 0.35
+    - _PixelateSize: 32
+    - _PosterizeGamma: 0.75
+    - _PosterizeNumColors: 8
+    - _PosterizeOutline: 0
+    - _RandomSeed: 0
+    - _RectSize: 1
+    - _RotateUvAmount: 0
+    - _RoundWaveSpeed: 2
+    - _RoundWaveStrength: 0.7
+    - _ShadowAlpha: 0.5
+    - _ShadowX: 0.1
+    - _ShadowY: -0.05
+    - _ShakeUvSpeed: 2.5
+    - _ShakeUvX: 1.5
+    - _ShakeUvY: 1
+    - _ShineGlow: 1
+    - _ShineLocation: 0.5
+    - _ShineWidth: 0.1
+    - _TextureScrollXSpeed: 1
+    - _TextureScrollYSpeed: 0
+    - _TwistUvAmount: 1
+    - _TwistUvPosX: 0.5
+    - _TwistUvPosY: 0.5
+    - _TwistUvRadius: 0.75
+    - _WaveAmount: 7
+    - _WaveSpeed: 10
+    - _WaveStrength: 7.5
+    - _WaveX: 0
+    - _WaveY: 0.5
+    - _ZTestMode: 4
+    - _ZWrite: 0
+    - _ZoomUvAmount: 0.5
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _ColorChangeNewCol: {r: 1, g: 1, b: 0, a: 1}
+    - _ColorChangeTarget: {r: 1, g: 0, b: 0, a: 1}
+    - _ColorSwapBlue: {r: 1, g: 1, b: 1, a: 1}
+    - _ColorSwapGreen: {r: 1, g: 1, b: 1, a: 1}
+    - _ColorSwapRed: {r: 1, g: 1, b: 1, a: 1}
+    - _FadeBurnColor: {r: 1, g: 1, b: 0, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GradBotLeftCol: {r: 0, g: 0, b: 1, a: 1}
+    - _GradBotRightCol: {r: 0, g: 0, b: 1, a: 1}
+    - _GradTopLeftCol: {r: 1, g: 0, b: 0, a: 1}
+    - _GradTopRightCol: {r: 1, g: 0, b: 0, a: 1}
+    - _GreyscaleTintColor: {r: 1, g: 1, b: 1, a: 1}
+    - _HitEffectColor: {r: 1, g: 1, b: 1, a: 1}
+    - _InnerOutlineColor: {r: 1, g: 0, b: 0, a: 1}
+    - _OutlineColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ShadowColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ShineColor: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []
 --- !u!1001 &881103970
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -244944,6 +245180,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -245673,6 +245915,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!4 &896151691 stripped
@@ -246271,8 +246519,45 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
+--- !u!1 &928687917
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 928687918}
+  m_Layer: 5
+  m_Name: RotatingArrowTrap_group
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &928687918
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 928687917}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 1547988116}
+  m_Father: {fileID: 962828129}
+  m_RootOrder: 25
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &930846486
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -246546,6 +246831,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -247639,6 +247930,9 @@ Transform:
   - {fileID: 50910047}
   - {fileID: 674567602}
   - {fileID: 528954126}
+  - {fileID: 1865467554}
+  - {fileID: 858682087}
+  - {fileID: 928687918}
   m_Father: {fileID: 0}
   m_RootOrder: 12
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -247899,32 +248193,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 968099138}
   m_PrefabAsset: {fileID: 0}
---- !u!21 &969247294
-Material:
-  serializedVersion: 6
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Light2D/Internal/Multiply HDR
-  m_Shader: {fileID: 4800000, guid: e787e142611e2a3489bf949e9d1dbda7, type: 3}
-  m_ShaderKeywords: 
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - _MainTex:
-        m_Texture: {fileID: 52697353}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Floats: []
-    m_Colors: []
-  m_BuildTextureStacks: []
 --- !u!4 &969707411 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7315946960774672197, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
@@ -248179,6 +248447,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -248260,6 +248534,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1097510026}
     m_Modifications:
+    - target: {fileID: 1612102902992374793, guid: 45cd662c307de79428da195b52937784,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 1612102902992374793, guid: 45cd662c307de79428da195b52937784,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 45cd662c307de79428da195b52937784,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -248732,6 +249012,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -248961,6 +249247,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -249196,6 +249488,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -249688,6 +249986,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1097510026}
     m_Modifications:
+    - target: {fileID: 5829524269330570570, guid: 08d54afcff260ee4595eb5f510e57a95,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 5829524269330570570, guid: 08d54afcff260ee4595eb5f510e57a95,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 08d54afcff260ee4595eb5f510e57a95,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -250270,6 +250574,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -250586,6 +250896,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -250993,6 +251309,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1097510026}
     m_Modifications:
+    - target: {fileID: 6399611289001678356, guid: 48b31e02b2e08884ba72afaa75e4e9d4,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 6399611289001678356, guid: 48b31e02b2e08884ba72afaa75e4e9d4,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 48b31e02b2e08884ba72afaa75e4e9d4,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -251165,6 +251487,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -251967,6 +252295,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!1001 &1126886791
@@ -252067,6 +252401,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -252709,6 +253049,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -253066,6 +253412,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -253756,203 +254108,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1163591249}
   m_PrefabAsset: {fileID: 0}
---- !u!21 &1165335047
-Material:
-  serializedVersion: 6
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: AllIn1SpriteShader/AllIn1SpriteShader
-  m_Shader: {fileID: 4800000, guid: a36b7719ff0465b42ab1407d67672c5f, type: 3}
-  m_ShaderKeywords: 
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - _ColorRampTex:
-        m_Texture: {fileID: 2800000, guid: 279657edc397ece4b8029c727adf6ddc, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ColorSwapTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _DistortTex:
-        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _FadeBurnTex:
-        m_Texture: {fileID: 2800000, guid: 677cca399782dea41aedc1d292ecb67d, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _FadeTex:
-        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _GlowTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _MainTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _OutlineDistortTex:
-        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _OutlineTex:
-        m_Texture: {fileID: 2800000, guid: 74087f6d03f233e4a8a142fa01f9e5cf, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ShineMask:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Floats:
-    - _Alpha: 1
-    - _AlphaCutoffValue: 0.25
-    - _BillboardY: 0
-    - _BlurHD: 0
-    - _BlurIntensity: 10
-    - _ChromAberrAlpha: 0.4
-    - _ChromAberrAmount: 1
-    - _ClipUvDown: 0
-    - _ClipUvLeft: 0
-    - _ClipUvRight: 0
-    - _ClipUvUp: 0
-    - _ColorChangeLuminosity: 0
-    - _ColorChangeTolerance: 0.25
-    - _ColorRampLuminosity: 0
-    - _ColorRampOutline: 0
-    - _ColorSwapBlueLuminosity: 0.5
-    - _ColorSwapGreenLuminosity: 0.5
-    - _ColorSwapRedLuminosity: 0.5
-    - _DistortAmount: 0.5
-    - _DistortTexXSpeed: 5
-    - _DistortTexYSpeed: 5
-    - _FadeAmount: -0.1
-    - _FadeBurnGlow: 2
-    - _FadeBurnTransition: 0.075
-    - _FadeBurnWidth: 0.025
-    - _FishEyeUvAmount: 0.35
-    - _FlickerAlpha: 0
-    - _FlickerFreq: 0.2
-    - _FlickerPercent: 0.05
-    - _GhostColorBoost: 1
-    - _GhostTransparency: 0
-    - _GlitchAmount: 3
-    - _GlitchSize: 1
-    - _Glow: 10
-    - _GlowTexUsed: 0
-    - _GradBlend: 1
-    - _GrassManualAnim: 1
-    - _GrassManualToggle: 0
-    - _GrassSpeed: 2
-    - _GrassWind: 20
-    - _GreyscaleLuminosity: 0
-    - _GreyscaleOutline: 0
-    - _HandDrawnAmount: 10
-    - _HandDrawnSpeed: 5
-    - _HitEffectBlend: 1
-    - _HitEffectGlow: 5
-    - _HologramMaxAlpha: 1
-    - _HologramMinAlpha: 0
-    - _HologramStripesAmount: 0.2
-    - _HologramStripesSpeed: 5
-    - _HologramUnmodAmount: 0.4
-    - _HsvBright: 1
-    - _HsvSaturation: 1
-    - _HsvShift: 180
-    - _InnerOutlineAlpha: 1
-    - _InnerOutlineGlow: 1
-    - _InnerOutlineThickness: 1
-    - _MaxXUV: 1
-    - _MaxYUV: 1
-    - _MinXUV: 0
-    - _MinYUV: 0
-    - _MotionBlurAngle: 0.1
-    - _MotionBlurDist: 1.25
-    - _MyDstMode: 10
-    - _MySrcMode: 5
-    - _NegativeAmount: 1
-    - _OffsetUvX: 0
-    - _OffsetUvY: 0
-    - _OnlyInnerOutline: 0
-    - _OnlyOutline: 0
-    - _Outline8Directions: 0
-    - _OutlineAlpha: 1
-    - _OutlineDistortAmount: 0.5
-    - _OutlineDistortTexXSpeed: 5
-    - _OutlineDistortTexYSpeed: 5
-    - _OutlineDistortToggle: 0
-    - _OutlineGlow: 1.5
-    - _OutlineIsPixel: 0
-    - _OutlinePixelWidth: 1
-    - _OutlineTexGrey: 0
-    - _OutlineTexToggle: 0
-    - _OutlineTexXSpeed: 10
-    - _OutlineTexYSpeed: 0
-    - _OutlineWidth: 0.004
-    - _PinchUvAmount: 0.35
-    - _PixelateSize: 32
-    - _PosterizeGamma: 0.75
-    - _PosterizeNumColors: 8
-    - _PosterizeOutline: 0
-    - _RandomSeed: 0
-    - _RectSize: 1
-    - _RotateUvAmount: 0
-    - _RoundWaveSpeed: 2
-    - _RoundWaveStrength: 0.7
-    - _ShadowAlpha: 0.5
-    - _ShadowX: 0.1
-    - _ShadowY: -0.05
-    - _ShakeUvSpeed: 2.5
-    - _ShakeUvX: 1.5
-    - _ShakeUvY: 1
-    - _ShineGlow: 1
-    - _ShineLocation: 0.5
-    - _ShineWidth: 0.1
-    - _TextureScrollXSpeed: 1
-    - _TextureScrollYSpeed: 0
-    - _TwistUvAmount: 1
-    - _TwistUvPosX: 0.5
-    - _TwistUvPosY: 0.5
-    - _TwistUvRadius: 0.75
-    - _WaveAmount: 7
-    - _WaveSpeed: 10
-    - _WaveStrength: 7.5
-    - _WaveX: 0
-    - _WaveY: 0.5
-    - _ZTestMode: 4
-    - _ZWrite: 0
-    - _ZoomUvAmount: 0.5
-    m_Colors:
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorChangeNewCol: {r: 1, g: 1, b: 0, a: 1}
-    - _ColorChangeTarget: {r: 1, g: 0, b: 0, a: 1}
-    - _ColorSwapBlue: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorSwapGreen: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorSwapRed: {r: 1, g: 1, b: 1, a: 1}
-    - _FadeBurnColor: {r: 1, g: 1, b: 0, a: 1}
-    - _GlowColor: {r: 1, g: 1, b: 1, a: 1}
-    - _GradBotLeftCol: {r: 0, g: 0, b: 1, a: 1}
-    - _GradBotRightCol: {r: 0, g: 0, b: 1, a: 1}
-    - _GradTopLeftCol: {r: 1, g: 0, b: 0, a: 1}
-    - _GradTopRightCol: {r: 1, g: 0, b: 0, a: 1}
-    - _GreyscaleTintColor: {r: 1, g: 1, b: 1, a: 1}
-    - _HitEffectColor: {r: 1, g: 1, b: 1, a: 1}
-    - _InnerOutlineColor: {r: 1, g: 0, b: 0, a: 1}
-    - _OutlineColor: {r: 1, g: 1, b: 1, a: 1}
-    - _ShadowColor: {r: 0, g: 0, b: 0, a: 1}
-    - _ShineColor: {r: 1, g: 1, b: 1, a: 1}
-  m_BuildTextureStacks: []
 --- !u!1001 &1168611291
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -255049,6 +255204,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!1001 &1197009794
@@ -255274,6 +255435,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!4 &1198085037 stripped
@@ -255645,6 +255812,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -255896,6 +256069,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -256230,6 +256409,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -256390,6 +256575,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -256474,6 +256665,203 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1051467099}
   m_PrefabAsset: {fileID: 0}
+--- !u!21 &1239861693
+Material:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: AllIn1SpriteShader/AllIn1SpriteShader
+  m_Shader: {fileID: 4800000, guid: a36b7719ff0465b42ab1407d67672c5f, type: 3}
+  m_ShaderKeywords: 
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _ColorRampTex:
+        m_Texture: {fileID: 2800000, guid: 279657edc397ece4b8029c727adf6ddc, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ColorSwapTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DistortTex:
+        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FadeBurnTex:
+        m_Texture: {fileID: 2800000, guid: 677cca399782dea41aedc1d292ecb67d, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FadeTex:
+        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GlowTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineDistortTex:
+        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 2800000, guid: 74087f6d03f233e4a8a142fa01f9e5cf, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ShineMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Floats:
+    - _Alpha: 1
+    - _AlphaCutoffValue: 0.25
+    - _BillboardY: 0
+    - _BlurHD: 0
+    - _BlurIntensity: 10
+    - _ChromAberrAlpha: 0.4
+    - _ChromAberrAmount: 1
+    - _ClipUvDown: 0
+    - _ClipUvLeft: 0
+    - _ClipUvRight: 0
+    - _ClipUvUp: 0
+    - _ColorChangeLuminosity: 0
+    - _ColorChangeTolerance: 0.25
+    - _ColorRampLuminosity: 0
+    - _ColorRampOutline: 0
+    - _ColorSwapBlueLuminosity: 0.5
+    - _ColorSwapGreenLuminosity: 0.5
+    - _ColorSwapRedLuminosity: 0.5
+    - _DistortAmount: 0.5
+    - _DistortTexXSpeed: 5
+    - _DistortTexYSpeed: 5
+    - _FadeAmount: -0.1
+    - _FadeBurnGlow: 2
+    - _FadeBurnTransition: 0.075
+    - _FadeBurnWidth: 0.025
+    - _FishEyeUvAmount: 0.35
+    - _FlickerAlpha: 0
+    - _FlickerFreq: 0.2
+    - _FlickerPercent: 0.05
+    - _GhostColorBoost: 1
+    - _GhostTransparency: 0
+    - _GlitchAmount: 3
+    - _GlitchSize: 1
+    - _Glow: 10
+    - _GlowTexUsed: 0
+    - _GradBlend: 1
+    - _GrassManualAnim: 1
+    - _GrassManualToggle: 0
+    - _GrassSpeed: 2
+    - _GrassWind: 20
+    - _GreyscaleLuminosity: 0
+    - _GreyscaleOutline: 0
+    - _HandDrawnAmount: 10
+    - _HandDrawnSpeed: 5
+    - _HitEffectBlend: 1
+    - _HitEffectGlow: 5
+    - _HologramMaxAlpha: 1
+    - _HologramMinAlpha: 0
+    - _HologramStripesAmount: 0.2
+    - _HologramStripesSpeed: 5
+    - _HologramUnmodAmount: 0.4
+    - _HsvBright: 1
+    - _HsvSaturation: 1
+    - _HsvShift: 180
+    - _InnerOutlineAlpha: 1
+    - _InnerOutlineGlow: 1
+    - _InnerOutlineThickness: 1
+    - _MaxXUV: 1
+    - _MaxYUV: 1
+    - _MinXUV: 0
+    - _MinYUV: 0
+    - _MotionBlurAngle: 0.1
+    - _MotionBlurDist: 1.25
+    - _MyDstMode: 10
+    - _MySrcMode: 5
+    - _NegativeAmount: 1
+    - _OffsetUvX: 0
+    - _OffsetUvY: 0
+    - _OnlyInnerOutline: 0
+    - _OnlyOutline: 0
+    - _Outline8Directions: 0
+    - _OutlineAlpha: 1
+    - _OutlineDistortAmount: 0.5
+    - _OutlineDistortTexXSpeed: 5
+    - _OutlineDistortTexYSpeed: 5
+    - _OutlineDistortToggle: 0
+    - _OutlineGlow: 1.5
+    - _OutlineIsPixel: 0
+    - _OutlinePixelWidth: 1
+    - _OutlineTexGrey: 0
+    - _OutlineTexToggle: 0
+    - _OutlineTexXSpeed: 10
+    - _OutlineTexYSpeed: 0
+    - _OutlineWidth: 0.004
+    - _PinchUvAmount: 0.35
+    - _PixelateSize: 32
+    - _PosterizeGamma: 0.75
+    - _PosterizeNumColors: 8
+    - _PosterizeOutline: 0
+    - _RandomSeed: 0
+    - _RectSize: 1
+    - _RotateUvAmount: 0
+    - _RoundWaveSpeed: 2
+    - _RoundWaveStrength: 0.7
+    - _ShadowAlpha: 0.5
+    - _ShadowX: 0.1
+    - _ShadowY: -0.05
+    - _ShakeUvSpeed: 2.5
+    - _ShakeUvX: 1.5
+    - _ShakeUvY: 1
+    - _ShineGlow: 1
+    - _ShineLocation: 0.5
+    - _ShineWidth: 0.1
+    - _TextureScrollXSpeed: 1
+    - _TextureScrollYSpeed: 0
+    - _TwistUvAmount: 1
+    - _TwistUvPosX: 0.5
+    - _TwistUvPosY: 0.5
+    - _TwistUvRadius: 0.75
+    - _WaveAmount: 7
+    - _WaveSpeed: 10
+    - _WaveStrength: 7.5
+    - _WaveX: 0
+    - _WaveY: 0.5
+    - _ZTestMode: 4
+    - _ZWrite: 0
+    - _ZoomUvAmount: 0.5
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _ColorChangeNewCol: {r: 1, g: 1, b: 0, a: 1}
+    - _ColorChangeTarget: {r: 1, g: 0, b: 0, a: 1}
+    - _ColorSwapBlue: {r: 1, g: 1, b: 1, a: 1}
+    - _ColorSwapGreen: {r: 1, g: 1, b: 1, a: 1}
+    - _ColorSwapRed: {r: 1, g: 1, b: 1, a: 1}
+    - _FadeBurnColor: {r: 1, g: 1, b: 0, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GradBotLeftCol: {r: 0, g: 0, b: 1, a: 1}
+    - _GradBotRightCol: {r: 0, g: 0, b: 1, a: 1}
+    - _GradTopLeftCol: {r: 1, g: 0, b: 0, a: 1}
+    - _GradTopRightCol: {r: 1, g: 0, b: 0, a: 1}
+    - _GreyscaleTintColor: {r: 1, g: 1, b: 1, a: 1}
+    - _HitEffectColor: {r: 1, g: 1, b: 1, a: 1}
+    - _InnerOutlineColor: {r: 1, g: 0, b: 0, a: 1}
+    - _OutlineColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ShadowColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ShineColor: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []
 --- !u!1001 &1241010727
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -256481,6 +256869,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -256641,6 +257035,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -256876,6 +257276,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -257603,6 +258009,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -257855,6 +258267,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!1001 &1289881930
@@ -258105,6 +258523,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -258337,6 +258761,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!4 &1316050994 stripped
@@ -258701,6 +259131,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -259113,6 +259549,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!1001 &1349024542
@@ -259203,6 +259645,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -259885,6 +260333,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -260459,6 +260913,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!4 &1413446961 stripped
@@ -260549,6 +261009,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -261022,6 +261488,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!4 &1434255649 stripped
@@ -261105,6 +261577,42 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1435953439}
   m_PrefabAsset: {fileID: 0}
+--- !u!84 &1435958604
+RenderTexture:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_ImageContentsHash:
+    serializedVersion: 2
+    Hash: 00000000000000000000000000000000
+  m_ForcedFallbackFormat: 4
+  m_DownscaleFallback: 0
+  m_IsAlphaChannelOptional: 0
+  serializedVersion: 3
+  m_Width: 590
+  m_Height: 317
+  m_AntiAliasing: 1
+  m_MipCount: -1
+  m_DepthFormat: 0
+  m_ColorFormat: 69
+  m_MipMap: 0
+  m_GenerateMips: 1
+  m_SRGB: 0
+  m_UseDynamicScale: 0
+  m_BindMS: 0
+  m_EnableCompatibleFormat: 1
+  m_TextureSettings:
+    serializedVersion: 2
+    m_FilterMode: 1
+    m_Aniso: 1
+    m_MipBias: 0
+    m_WrapU: 1
+    m_WrapV: 1
+    m_WrapW: 1
+  m_Dimension: 2
+  m_VolumeDepth: 1
 --- !u!1001 &1440879223
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -262371,6 +262879,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -262885,6 +263399,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -262970,6 +263490,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -263361,6 +263887,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -263452,6 +263984,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -263537,6 +264075,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -263788,6 +264332,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -264126,6 +264676,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1097510026}
     m_Modifications:
+    - target: {fileID: 5829524269330570570, guid: 08d54afcff260ee4595eb5f510e57a95,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 5829524269330570570, guid: 08d54afcff260ee4595eb5f510e57a95,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 08d54afcff260ee4595eb5f510e57a95,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -264348,6 +264904,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!4 &1541020017 stripped
@@ -264506,6 +265068,87 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1544665342}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1547988115
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 928687918}
+    m_Modifications:
+    - target: {fileID: -2455651275016610540, guid: 53e29e8ac49c1684181975bf2f326607,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: -2455651275016610540, guid: 53e29e8ac49c1684181975bf2f326607,
+        type: 3}
+    - target: {fileID: 132071381038193966, guid: 53e29e8ac49c1684181975bf2f326607,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 132071381038193966, guid: 53e29e8ac49c1684181975bf2f326607,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -10.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 132071381038193966, guid: 53e29e8ac49c1684181975bf2f326607,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 132071381038193966, guid: 53e29e8ac49c1684181975bf2f326607,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 132071381038193966, guid: 53e29e8ac49c1684181975bf2f326607,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 132071381038193966, guid: 53e29e8ac49c1684181975bf2f326607,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 132071381038193966, guid: 53e29e8ac49c1684181975bf2f326607,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 132071381038193966, guid: 53e29e8ac49c1684181975bf2f326607,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 132071381038193966, guid: 53e29e8ac49c1684181975bf2f326607,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 132071381038193966, guid: 53e29e8ac49c1684181975bf2f326607,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 132071381038193966, guid: 53e29e8ac49c1684181975bf2f326607,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8795879104090344160, guid: 53e29e8ac49c1684181975bf2f326607,
+        type: 3}
+      propertyPath: m_Name
+      value: RotatingArrowTrap
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 53e29e8ac49c1684181975bf2f326607, type: 3}
+--- !u!4 &1547988116 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 132071381038193966, guid: 53e29e8ac49c1684181975bf2f326607,
+    type: 3}
+  m_PrefabInstance: {fileID: 1547988115}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1554746461
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -264588,6 +265231,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -264673,6 +265322,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -265780,6 +266435,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!4 &1597103613 stripped
@@ -265870,6 +266531,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -266027,6 +266694,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!4 &1614258291 stripped
@@ -266615,6 +267288,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -266861,7 +267540,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
-  - {fileID: 847600217}
+  - {fileID: 1900472230}
   m_Father: {fileID: 1017054955}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -267018,6 +267697,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -267188,6 +267873,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -268030,6 +268721,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -268463,6 +269160,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -268714,6 +269417,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -269036,6 +269745,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -269433,6 +270148,203 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1759952725}
   m_PrefabAsset: {fileID: 0}
+--- !u!21 &1763907267
+Material:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: AllIn1SpriteShader/AllIn1SpriteShader
+  m_Shader: {fileID: 4800000, guid: a36b7719ff0465b42ab1407d67672c5f, type: 3}
+  m_ShaderKeywords: 
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _ColorRampTex:
+        m_Texture: {fileID: 2800000, guid: 279657edc397ece4b8029c727adf6ddc, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ColorSwapTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DistortTex:
+        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FadeBurnTex:
+        m_Texture: {fileID: 2800000, guid: 677cca399782dea41aedc1d292ecb67d, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FadeTex:
+        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GlowTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineDistortTex:
+        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 2800000, guid: 74087f6d03f233e4a8a142fa01f9e5cf, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ShineMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Floats:
+    - _Alpha: 1
+    - _AlphaCutoffValue: 0.25
+    - _BillboardY: 0
+    - _BlurHD: 0
+    - _BlurIntensity: 10
+    - _ChromAberrAlpha: 0.4
+    - _ChromAberrAmount: 1
+    - _ClipUvDown: 0
+    - _ClipUvLeft: 0
+    - _ClipUvRight: 0
+    - _ClipUvUp: 0
+    - _ColorChangeLuminosity: 0
+    - _ColorChangeTolerance: 0.25
+    - _ColorRampLuminosity: 0
+    - _ColorRampOutline: 0
+    - _ColorSwapBlueLuminosity: 0.5
+    - _ColorSwapGreenLuminosity: 0.5
+    - _ColorSwapRedLuminosity: 0.5
+    - _DistortAmount: 0.5
+    - _DistortTexXSpeed: 5
+    - _DistortTexYSpeed: 5
+    - _FadeAmount: -0.1
+    - _FadeBurnGlow: 2
+    - _FadeBurnTransition: 0.075
+    - _FadeBurnWidth: 0.025
+    - _FishEyeUvAmount: 0.35
+    - _FlickerAlpha: 0
+    - _FlickerFreq: 0.2
+    - _FlickerPercent: 0.05
+    - _GhostColorBoost: 1
+    - _GhostTransparency: 0
+    - _GlitchAmount: 3
+    - _GlitchSize: 1
+    - _Glow: 10
+    - _GlowTexUsed: 0
+    - _GradBlend: 1
+    - _GrassManualAnim: 1
+    - _GrassManualToggle: 0
+    - _GrassSpeed: 2
+    - _GrassWind: 20
+    - _GreyscaleLuminosity: 0
+    - _GreyscaleOutline: 0
+    - _HandDrawnAmount: 10
+    - _HandDrawnSpeed: 5
+    - _HitEffectBlend: 1
+    - _HitEffectGlow: 5
+    - _HologramMaxAlpha: 1
+    - _HologramMinAlpha: 0
+    - _HologramStripesAmount: 0.2
+    - _HologramStripesSpeed: 5
+    - _HologramUnmodAmount: 0.4
+    - _HsvBright: 1
+    - _HsvSaturation: 1
+    - _HsvShift: 180
+    - _InnerOutlineAlpha: 1
+    - _InnerOutlineGlow: 1
+    - _InnerOutlineThickness: 1
+    - _MaxXUV: 1
+    - _MaxYUV: 1
+    - _MinXUV: 0
+    - _MinYUV: 0
+    - _MotionBlurAngle: 0.1
+    - _MotionBlurDist: 1.25
+    - _MyDstMode: 10
+    - _MySrcMode: 5
+    - _NegativeAmount: 1
+    - _OffsetUvX: 0
+    - _OffsetUvY: 0
+    - _OnlyInnerOutline: 0
+    - _OnlyOutline: 0
+    - _Outline8Directions: 0
+    - _OutlineAlpha: 1
+    - _OutlineDistortAmount: 0.5
+    - _OutlineDistortTexXSpeed: 5
+    - _OutlineDistortTexYSpeed: 5
+    - _OutlineDistortToggle: 0
+    - _OutlineGlow: 1.5
+    - _OutlineIsPixel: 0
+    - _OutlinePixelWidth: 1
+    - _OutlineTexGrey: 0
+    - _OutlineTexToggle: 0
+    - _OutlineTexXSpeed: 10
+    - _OutlineTexYSpeed: 0
+    - _OutlineWidth: 0.004
+    - _PinchUvAmount: 0.35
+    - _PixelateSize: 32
+    - _PosterizeGamma: 0.75
+    - _PosterizeNumColors: 8
+    - _PosterizeOutline: 0
+    - _RandomSeed: 0
+    - _RectSize: 1
+    - _RotateUvAmount: 0
+    - _RoundWaveSpeed: 2
+    - _RoundWaveStrength: 0.7
+    - _ShadowAlpha: 0.5
+    - _ShadowX: 0.1
+    - _ShadowY: -0.05
+    - _ShakeUvSpeed: 2.5
+    - _ShakeUvX: 1.5
+    - _ShakeUvY: 1
+    - _ShineGlow: 1
+    - _ShineLocation: 0.5
+    - _ShineWidth: 0.1
+    - _TextureScrollXSpeed: 1
+    - _TextureScrollYSpeed: 0
+    - _TwistUvAmount: 1
+    - _TwistUvPosX: 0.5
+    - _TwistUvPosY: 0.5
+    - _TwistUvRadius: 0.75
+    - _WaveAmount: 7
+    - _WaveSpeed: 10
+    - _WaveStrength: 7.5
+    - _WaveX: 0
+    - _WaveY: 0.5
+    - _ZTestMode: 4
+    - _ZWrite: 0
+    - _ZoomUvAmount: 0.5
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _ColorChangeNewCol: {r: 1, g: 1, b: 0, a: 1}
+    - _ColorChangeTarget: {r: 1, g: 0, b: 0, a: 1}
+    - _ColorSwapBlue: {r: 1, g: 1, b: 1, a: 1}
+    - _ColorSwapGreen: {r: 1, g: 1, b: 1, a: 1}
+    - _ColorSwapRed: {r: 1, g: 1, b: 1, a: 1}
+    - _FadeBurnColor: {r: 1, g: 1, b: 0, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GradBotLeftCol: {r: 0, g: 0, b: 1, a: 1}
+    - _GradBotRightCol: {r: 0, g: 0, b: 1, a: 1}
+    - _GradTopLeftCol: {r: 1, g: 0, b: 0, a: 1}
+    - _GradTopRightCol: {r: 1, g: 0, b: 0, a: 1}
+    - _GreyscaleTintColor: {r: 1, g: 1, b: 1, a: 1}
+    - _HitEffectColor: {r: 1, g: 1, b: 1, a: 1}
+    - _InnerOutlineColor: {r: 1, g: 0, b: 0, a: 1}
+    - _OutlineColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ShadowColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ShineColor: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []
 --- !u!1001 &1765478402
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -269701,6 +270613,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -269857,6 +270775,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -270173,6 +271097,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -270405,6 +271335,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!1001 &1800779349
@@ -270642,6 +271578,203 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1803674860}
   m_PrefabAsset: {fileID: 0}
+--- !u!21 &1804371146
+Material:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: AllIn1SpriteShader/AllIn1SpriteShader
+  m_Shader: {fileID: 4800000, guid: a36b7719ff0465b42ab1407d67672c5f, type: 3}
+  m_ShaderKeywords: 
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _ColorRampTex:
+        m_Texture: {fileID: 2800000, guid: 279657edc397ece4b8029c727adf6ddc, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ColorSwapTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DistortTex:
+        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FadeBurnTex:
+        m_Texture: {fileID: 2800000, guid: 677cca399782dea41aedc1d292ecb67d, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FadeTex:
+        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GlowTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineDistortTex:
+        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 2800000, guid: 74087f6d03f233e4a8a142fa01f9e5cf, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ShineMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Floats:
+    - _Alpha: 1
+    - _AlphaCutoffValue: 0.25
+    - _BillboardY: 0
+    - _BlurHD: 0
+    - _BlurIntensity: 10
+    - _ChromAberrAlpha: 0.4
+    - _ChromAberrAmount: 1
+    - _ClipUvDown: 0
+    - _ClipUvLeft: 0
+    - _ClipUvRight: 0
+    - _ClipUvUp: 0
+    - _ColorChangeLuminosity: 0
+    - _ColorChangeTolerance: 0.25
+    - _ColorRampLuminosity: 0
+    - _ColorRampOutline: 0
+    - _ColorSwapBlueLuminosity: 0.5
+    - _ColorSwapGreenLuminosity: 0.5
+    - _ColorSwapRedLuminosity: 0.5
+    - _DistortAmount: 0.5
+    - _DistortTexXSpeed: 5
+    - _DistortTexYSpeed: 5
+    - _FadeAmount: -0.1
+    - _FadeBurnGlow: 2
+    - _FadeBurnTransition: 0.075
+    - _FadeBurnWidth: 0.025
+    - _FishEyeUvAmount: 0.35
+    - _FlickerAlpha: 0
+    - _FlickerFreq: 0.2
+    - _FlickerPercent: 0.05
+    - _GhostColorBoost: 1
+    - _GhostTransparency: 0
+    - _GlitchAmount: 3
+    - _GlitchSize: 1
+    - _Glow: 10
+    - _GlowTexUsed: 0
+    - _GradBlend: 1
+    - _GrassManualAnim: 1
+    - _GrassManualToggle: 0
+    - _GrassSpeed: 2
+    - _GrassWind: 20
+    - _GreyscaleLuminosity: 0
+    - _GreyscaleOutline: 0
+    - _HandDrawnAmount: 10
+    - _HandDrawnSpeed: 5
+    - _HitEffectBlend: 1
+    - _HitEffectGlow: 5
+    - _HologramMaxAlpha: 1
+    - _HologramMinAlpha: 0
+    - _HologramStripesAmount: 0.2
+    - _HologramStripesSpeed: 5
+    - _HologramUnmodAmount: 0.4
+    - _HsvBright: 1
+    - _HsvSaturation: 1
+    - _HsvShift: 180
+    - _InnerOutlineAlpha: 1
+    - _InnerOutlineGlow: 1
+    - _InnerOutlineThickness: 1
+    - _MaxXUV: 1
+    - _MaxYUV: 1
+    - _MinXUV: 0
+    - _MinYUV: 0
+    - _MotionBlurAngle: 0.1
+    - _MotionBlurDist: 1.25
+    - _MyDstMode: 10
+    - _MySrcMode: 5
+    - _NegativeAmount: 1
+    - _OffsetUvX: 0
+    - _OffsetUvY: 0
+    - _OnlyInnerOutline: 0
+    - _OnlyOutline: 0
+    - _Outline8Directions: 0
+    - _OutlineAlpha: 1
+    - _OutlineDistortAmount: 0.5
+    - _OutlineDistortTexXSpeed: 5
+    - _OutlineDistortTexYSpeed: 5
+    - _OutlineDistortToggle: 0
+    - _OutlineGlow: 1.5
+    - _OutlineIsPixel: 0
+    - _OutlinePixelWidth: 1
+    - _OutlineTexGrey: 0
+    - _OutlineTexToggle: 0
+    - _OutlineTexXSpeed: 10
+    - _OutlineTexYSpeed: 0
+    - _OutlineWidth: 0.004
+    - _PinchUvAmount: 0.35
+    - _PixelateSize: 32
+    - _PosterizeGamma: 0.75
+    - _PosterizeNumColors: 8
+    - _PosterizeOutline: 0
+    - _RandomSeed: 0
+    - _RectSize: 1
+    - _RotateUvAmount: 0
+    - _RoundWaveSpeed: 2
+    - _RoundWaveStrength: 0.7
+    - _ShadowAlpha: 0.5
+    - _ShadowX: 0.1
+    - _ShadowY: -0.05
+    - _ShakeUvSpeed: 2.5
+    - _ShakeUvX: 1.5
+    - _ShakeUvY: 1
+    - _ShineGlow: 1
+    - _ShineLocation: 0.5
+    - _ShineWidth: 0.1
+    - _TextureScrollXSpeed: 1
+    - _TextureScrollYSpeed: 0
+    - _TwistUvAmount: 1
+    - _TwistUvPosX: 0.5
+    - _TwistUvPosY: 0.5
+    - _TwistUvRadius: 0.75
+    - _WaveAmount: 7
+    - _WaveSpeed: 10
+    - _WaveStrength: 7.5
+    - _WaveX: 0
+    - _WaveY: 0.5
+    - _ZTestMode: 4
+    - _ZWrite: 0
+    - _ZoomUvAmount: 0.5
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _ColorChangeNewCol: {r: 1, g: 1, b: 0, a: 1}
+    - _ColorChangeTarget: {r: 1, g: 0, b: 0, a: 1}
+    - _ColorSwapBlue: {r: 1, g: 1, b: 1, a: 1}
+    - _ColorSwapGreen: {r: 1, g: 1, b: 1, a: 1}
+    - _ColorSwapRed: {r: 1, g: 1, b: 1, a: 1}
+    - _FadeBurnColor: {r: 1, g: 1, b: 0, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GradBotLeftCol: {r: 0, g: 0, b: 1, a: 1}
+    - _GradBotRightCol: {r: 0, g: 0, b: 1, a: 1}
+    - _GradTopLeftCol: {r: 1, g: 0, b: 0, a: 1}
+    - _GradTopRightCol: {r: 1, g: 0, b: 0, a: 1}
+    - _GreyscaleTintColor: {r: 1, g: 1, b: 1, a: 1}
+    - _HitEffectColor: {r: 1, g: 1, b: 1, a: 1}
+    - _InnerOutlineColor: {r: 1, g: 0, b: 0, a: 1}
+    - _OutlineColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ShadowColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ShineColor: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []
 --- !u!1001 &1805697841
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -270715,6 +271848,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!1001 &1806342044
@@ -271947,6 +273086,87 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1850784664}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1852275458
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 1865467554}
+    m_Modifications:
+    - target: {fileID: -4507696226585499712, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: -4507696226585499712, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+    - target: {fileID: 3494488319911573077, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_Name
+      value: StoneWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -12.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 80e81acd4eca97340b04b3d50f2b0a41, type: 3}
+--- !u!4 &1852275459 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+    type: 3}
+  m_PrefabInstance: {fileID: 1852275458}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1860791850
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -272212,6 +273432,39 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1864757680}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1865467553
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1865467554}
+  m_Layer: 5
+  m_Name: StoneWall_group
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1865467554
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1865467553}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 1852275459}
+  - {fileID: 1875851790}
+  - {fileID: 717999661}
+  m_Father: {fileID: 962828129}
+  m_RootOrder: 23
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1875398746
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -272286,6 +273539,92 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8928764063022973533, guid: ad7cc288c4feb2744817543b0fa6b4d8,
     type: 3}
   m_PrefabInstance: {fileID: 1875398746}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1875851789
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 1865467554}
+    m_Modifications:
+    - target: {fileID: -4507696226585499712, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: -4507696226585499712, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+    - target: {fileID: 3494488319911573077, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_Name
+      value: StoneWall
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -11.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6994607526631511258, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+        type: 3}
+      propertyPath: uniqueID
+      value: 1665894979739329363
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 80e81acd4eca97340b04b3d50f2b0a41, type: 3}
+--- !u!4 &1875851790 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5456922204216517019, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+    type: 3}
+  m_PrefabInstance: {fileID: 1875851789}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1875865517
 PrefabInstance:
@@ -272369,6 +273708,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -272454,6 +273799,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -272742,6 +274093,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!4 &1884580818 stripped
@@ -272823,6 +274180,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!4 &1886771494 stripped
@@ -273094,6 +274457,128 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1896792027}
   m_PrefabAsset: {fileID: 0}
+--- !u!21 &1900159443
+Material:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Light2D/Internal/Multiply HDR
+  m_Shader: {fileID: 4800000, guid: e787e142611e2a3489bf949e9d1dbda7, type: 3}
+  m_ShaderKeywords: 
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 1435958604}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Floats: []
+    m_Colors: []
+  m_BuildTextureStacks: []
+--- !u!1 &1900472229
+GameObject:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1900472230}
+  - component: {fileID: 1900472233}
+  - component: {fileID: 1900472232}
+  - component: {fileID: 1900472231}
+  m_Layer: 0
+  m_Name: 'On Render: Camera Buffer (Main, Id: 1, Camera: Main Camera )'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1900472230
+Transform:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900472229}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 18.35, y: 1.44, z: -19.6}
+  m_LocalScale: {x: 14.902208, y: 8.012618, z: 1}
+  m_Children: []
+  m_Father: {fileID: 1660863865}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &1900472231
+MeshFilter:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900472229}
+  m_Mesh: {fileID: 706168651}
+--- !u!23 &1900472232
+MeshRenderer:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900472229}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 1900159443}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 1
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1900472233
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900472229}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b47c1ec6d2a33a409f80179aa609c94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  meshRenderer: {fileID: 1900472232}
+  meshFilter: {fileID: 1900472231}
 --- !u!1001 &1901417803
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -273574,6 +275059,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!4 &1904657592 stripped
@@ -273670,6 +275161,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -273830,6 +275327,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1097510026}
     m_Modifications:
+    - target: {fileID: 6399611289001678356, guid: 48b31e02b2e08884ba72afaa75e4e9d4,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 6399611289001678356, guid: 48b31e02b2e08884ba72afaa75e4e9d4,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 48b31e02b2e08884ba72afaa75e4e9d4,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -274060,203 +275563,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1942927494}
   m_PrefabAsset: {fileID: 0}
---- !u!21 &1943131794
-Material:
-  serializedVersion: 6
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: AllIn1SpriteShader/AllIn1SpriteShader
-  m_Shader: {fileID: 4800000, guid: a36b7719ff0465b42ab1407d67672c5f, type: 3}
-  m_ShaderKeywords: 
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - _ColorRampTex:
-        m_Texture: {fileID: 2800000, guid: 279657edc397ece4b8029c727adf6ddc, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ColorSwapTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _DistortTex:
-        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _FadeBurnTex:
-        m_Texture: {fileID: 2800000, guid: 677cca399782dea41aedc1d292ecb67d, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _FadeTex:
-        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _GlowTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _MainTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _OutlineDistortTex:
-        m_Texture: {fileID: 2800000, guid: 7aad8c583ef292e48b06af0d1f2fab97, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _OutlineTex:
-        m_Texture: {fileID: 2800000, guid: 74087f6d03f233e4a8a142fa01f9e5cf, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ShineMask:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Floats:
-    - _Alpha: 1
-    - _AlphaCutoffValue: 0.25
-    - _BillboardY: 0
-    - _BlurHD: 0
-    - _BlurIntensity: 10
-    - _ChromAberrAlpha: 0.4
-    - _ChromAberrAmount: 1
-    - _ClipUvDown: 0
-    - _ClipUvLeft: 0
-    - _ClipUvRight: 0
-    - _ClipUvUp: 0
-    - _ColorChangeLuminosity: 0
-    - _ColorChangeTolerance: 0.25
-    - _ColorRampLuminosity: 0
-    - _ColorRampOutline: 0
-    - _ColorSwapBlueLuminosity: 0.5
-    - _ColorSwapGreenLuminosity: 0.5
-    - _ColorSwapRedLuminosity: 0.5
-    - _DistortAmount: 0.5
-    - _DistortTexXSpeed: 5
-    - _DistortTexYSpeed: 5
-    - _FadeAmount: -0.1
-    - _FadeBurnGlow: 2
-    - _FadeBurnTransition: 0.075
-    - _FadeBurnWidth: 0.025
-    - _FishEyeUvAmount: 0.35
-    - _FlickerAlpha: 0
-    - _FlickerFreq: 0.2
-    - _FlickerPercent: 0.05
-    - _GhostColorBoost: 1
-    - _GhostTransparency: 0
-    - _GlitchAmount: 3
-    - _GlitchSize: 1
-    - _Glow: 10
-    - _GlowTexUsed: 0
-    - _GradBlend: 1
-    - _GrassManualAnim: 1
-    - _GrassManualToggle: 0
-    - _GrassSpeed: 2
-    - _GrassWind: 20
-    - _GreyscaleLuminosity: 0
-    - _GreyscaleOutline: 0
-    - _HandDrawnAmount: 10
-    - _HandDrawnSpeed: 5
-    - _HitEffectBlend: 1
-    - _HitEffectGlow: 5
-    - _HologramMaxAlpha: 1
-    - _HologramMinAlpha: 0
-    - _HologramStripesAmount: 0.2
-    - _HologramStripesSpeed: 5
-    - _HologramUnmodAmount: 0.4
-    - _HsvBright: 1
-    - _HsvSaturation: 1
-    - _HsvShift: 180
-    - _InnerOutlineAlpha: 1
-    - _InnerOutlineGlow: 1
-    - _InnerOutlineThickness: 1
-    - _MaxXUV: 1
-    - _MaxYUV: 1
-    - _MinXUV: 0
-    - _MinYUV: 0
-    - _MotionBlurAngle: 0.1
-    - _MotionBlurDist: 1.25
-    - _MyDstMode: 10
-    - _MySrcMode: 5
-    - _NegativeAmount: 1
-    - _OffsetUvX: 0
-    - _OffsetUvY: 0
-    - _OnlyInnerOutline: 0
-    - _OnlyOutline: 0
-    - _Outline8Directions: 0
-    - _OutlineAlpha: 1
-    - _OutlineDistortAmount: 0.5
-    - _OutlineDistortTexXSpeed: 5
-    - _OutlineDistortTexYSpeed: 5
-    - _OutlineDistortToggle: 0
-    - _OutlineGlow: 1.5
-    - _OutlineIsPixel: 0
-    - _OutlinePixelWidth: 1
-    - _OutlineTexGrey: 0
-    - _OutlineTexToggle: 0
-    - _OutlineTexXSpeed: 10
-    - _OutlineTexYSpeed: 0
-    - _OutlineWidth: 0.004
-    - _PinchUvAmount: 0.35
-    - _PixelateSize: 32
-    - _PosterizeGamma: 0.75
-    - _PosterizeNumColors: 8
-    - _PosterizeOutline: 0
-    - _RandomSeed: 0
-    - _RectSize: 1
-    - _RotateUvAmount: 0
-    - _RoundWaveSpeed: 2
-    - _RoundWaveStrength: 0.7
-    - _ShadowAlpha: 0.5
-    - _ShadowX: 0.1
-    - _ShadowY: -0.05
-    - _ShakeUvSpeed: 2.5
-    - _ShakeUvX: 1.5
-    - _ShakeUvY: 1
-    - _ShineGlow: 1
-    - _ShineLocation: 0.5
-    - _ShineWidth: 0.1
-    - _TextureScrollXSpeed: 1
-    - _TextureScrollYSpeed: 0
-    - _TwistUvAmount: 1
-    - _TwistUvPosX: 0.5
-    - _TwistUvPosY: 0.5
-    - _TwistUvRadius: 0.75
-    - _WaveAmount: 7
-    - _WaveSpeed: 10
-    - _WaveStrength: 7.5
-    - _WaveX: 0
-    - _WaveY: 0.5
-    - _ZTestMode: 4
-    - _ZWrite: 0
-    - _ZoomUvAmount: 0.5
-    m_Colors:
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorChangeNewCol: {r: 1, g: 1, b: 0, a: 1}
-    - _ColorChangeTarget: {r: 1, g: 0, b: 0, a: 1}
-    - _ColorSwapBlue: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorSwapGreen: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorSwapRed: {r: 1, g: 1, b: 1, a: 1}
-    - _FadeBurnColor: {r: 1, g: 1, b: 0, a: 1}
-    - _GlowColor: {r: 1, g: 1, b: 1, a: 1}
-    - _GradBotLeftCol: {r: 0, g: 0, b: 1, a: 1}
-    - _GradBotRightCol: {r: 0, g: 0, b: 1, a: 1}
-    - _GradTopLeftCol: {r: 1, g: 0, b: 0, a: 1}
-    - _GradTopRightCol: {r: 1, g: 0, b: 0, a: 1}
-    - _GreyscaleTintColor: {r: 1, g: 1, b: 1, a: 1}
-    - _HitEffectColor: {r: 1, g: 1, b: 1, a: 1}
-    - _InnerOutlineColor: {r: 1, g: 0, b: 0, a: 1}
-    - _OutlineColor: {r: 1, g: 1, b: 1, a: 1}
-    - _ShadowColor: {r: 0, g: 0, b: 0, a: 1}
-    - _ShineColor: {r: 1, g: 1, b: 1, a: 1}
-  m_BuildTextureStacks: []
 --- !u!1001 &1943692354
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -274330,6 +275636,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8713134340829119276, guid: 7fed7ed78bdaa14409dcdd362dbd22f1,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
 --- !u!4 &1943692355 stripped
@@ -275193,6 +276505,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -276054,6 +277372,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -276862,6 +278186,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -277433,6 +278763,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1097510026}
     m_Modifications:
+    - target: {fileID: 5829524269330570570, guid: 08d54afcff260ee4595eb5f510e57a95,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 5829524269330570570, guid: 08d54afcff260ee4595eb5f510e57a95,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 08d54afcff260ee4595eb5f510e57a95,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -278081,6 +279417,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1097510026}
     m_Modifications:
+    - target: {fileID: 5829524269330570570, guid: 08d54afcff260ee4595eb5f510e57a95,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 5829524269330570570, guid: 08d54afcff260ee4595eb5f510e57a95,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 08d54afcff260ee4595eb5f510e57a95,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -278731,6 +280073,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4925592771765248536, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: 4a9344c8fa9ed4a4dbc0bd45319f5695,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -279199,6 +280547,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 961497968}
     m_Modifications:
+    - target: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3958900895441384315, guid: d461c08ef4e0f9a4d88431e115563c7e,
+        type: 3}
     - target: {fileID: 7315946960774672192, guid: d461c08ef4e0f9a4d88431e115563c7e,
         type: 3}
       propertyPath: serializationData.Prefab

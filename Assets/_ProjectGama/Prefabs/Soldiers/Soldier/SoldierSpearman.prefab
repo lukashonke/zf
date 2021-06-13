@@ -405,7 +405,22 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: selectedAmmoEffect
+      Entry: 7
+      Data: 9|Assets._ProjectGama.Scripts.Data.AmmoEffects.NoAmmoEffect, Assembly-CSharp
+    - Name: effectClass
+      Entry: 3
+      Data: 0
+    - Name: ammoName
+      Entry: 1
+      Data: None
+    - Name: ammoDescription
+      Entry: 1
+      Data: No special effect
+    - Name: projectilePrefab
       Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
       Data: 
     - Name: stressBar
       Entry: 6
@@ -415,7 +430,7 @@ MonoBehaviour:
       Data: 
     - Name: activities
       Entry: 7
-      Data: 9|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Ai.Activities.Activity,
+      Data: 10|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Ai.Activities.Activity,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
@@ -431,7 +446,7 @@ MonoBehaviour:
       Data: 
     - Name: skills
       Entry: 7
-      Data: 10|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.EntitySkill,
+      Data: 11|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.EntitySkill,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
@@ -621,8 +636,6 @@ MonoBehaviour:
   canReloadWhileMoving: 1
   magazineCapacity: 1
   magazineAmmo: 1
-  defaultAmmoType: 0
-  loadedAmmo: 0
   usesAmmo: 1
   isReloading: 0
   shootDamage: 25
@@ -730,7 +743,6 @@ MonoBehaviour:
   canFullAutoFire: 0
   canBurstFire: 0
   isAiming: 0
-  btExample: {fileID: 11400000, guid: d374c8a2f48f00d4c9f040de4e893ad7, type: 2}
 --- !u!114 &7742578782498104350
 MonoBehaviour:
   m_ObjectHideFlags: 0

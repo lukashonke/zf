@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
@@ -22,9 +23,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
     [JsonObject(MemberSerialization.OptIn)]
     public class Cctv : Structure
     {
-        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
         public int visibilityRangeTiles = 10;
-
+        
         private List<Vector3Int> circleTilesBuffer = new List<Vector3Int>();
         private List<Vector3Int> buildableTiles = new List<Vector3Int>();
 

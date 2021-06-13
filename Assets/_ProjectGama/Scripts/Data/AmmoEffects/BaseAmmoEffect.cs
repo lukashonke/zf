@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using _ProjectGama.Scripts.Common;
@@ -9,6 +10,8 @@ using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
+using Sirenix.OdinInspector;
+using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
 {
@@ -18,30 +21,23 @@ namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
     [Serializable]
     public abstract class BaseAmmoEffect
     {
-        public string uiAmmoTypeTitle;
-        public GameResource requiredResource;
-        //public int requiredResourceAmount;
         public BaseAmmoEffectClass effectClass;
 
-        public string customName;
-        public string customDescription;
+        [Required]
+        public string ammoName;
 
-        public BaseAmmoEffect(string uiAmmoTypeTitle, GameResource requiredResource, int requiredResourceAmount, BaseAmmoEffectClass effectClass)
+        [Required]
+        public string ammoDescription;
+
+        [AssetsOnly][AssetSelector(Filter = "l:Projectile")]
+        public GameObject projectilePrefab;
+
+        public BaseAmmoEffect()
         {
-            this.uiAmmoTypeTitle = uiAmmoTypeTitle;
-            //this.requiredResource = requiredResource;
-            //this.requiredResourceAmount = requiredResourceAmount;
-            this.effectClass = effectClass;
-
-            this.customName = null;
-            this.customDescription = null;
+            this.ammoName = GetDefaultName();
+            this.ammoDescription = GetDefaultDescription();
         }
 
-        public string GetTypeTitle() => uiAmmoTypeTitle;
-        public GameResource GetCostResourceType() => requiredResource;
-        //public int GetCostResourceAmount() => requiredResourceAmount;
-        public string GetName() => customName ?? GetDefaultName();
-        public string GetDescription() => customDescription ?? GetDefaultDescription();
         public BaseAmmoEffectClass GetBaseAmmoEffectClass() => effectClass;
 
         public abstract string GetDefaultName();
@@ -66,18 +62,6 @@ namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
 
         public virtual void ApplyProjectileProperties(Projectile projectile)
         {
-        }
-
-        public BaseAmmoEffect SetCustomName(string name)
-        {
-            customName = name;
-            return this;
-        }
-
-        public BaseAmmoEffect SetCustomDescription(string description)
-        {
-            customDescription = description;
-            return this;
         }
     }
 

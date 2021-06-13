@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
@@ -64,20 +65,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public float aggressionReduceInterval = 2f;
         [JsonProperty][FoldoutGroup("AI")][Tooltip("How often are AI modules updated. Lower value means more responsive AI.")]
         public float aiUpdateInterval = 0.5f;
-        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("Max distance in which other entities can be seen.")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("Max distance in which other entities can be seen.")]
         public float visibilityRange = 7f;
 
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("Specifies if soldier is automatically rotated towards its attack target when it fires.")]
         public bool instantRotateTowardsTargetBeforeFiring = false;
 
-        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("How many zombies can attack this soldier. If more zombies are attacking this player, other zombies will ignore him.")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("How many zombies can attack this soldier. If more zombies are attacking this player, other zombies will ignore him.")]
         public int maxAttackers = 10;
 
-        [JsonProperty][FoldoutGroup("BALANCE")][BoxGroup("BALANCE/Melee")][Tooltip("Critical change of melee attack. Max is 1000.")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Melee")][Tooltip("Critical change of melee attack. Max is 1000.")]
         public int meleeCriticalHitChance = 0;
-        [JsonProperty][FoldoutGroup("BALANCE")][BoxGroup("BALANCE/Melee")][Tooltip("If melee critical hit, damage is multiplied by this value.")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Melee")][Tooltip("If melee critical hit, damage is multiplied by this value.")]
         public float meleeCriticalDamageMultiplier = 4;
-        [JsonProperty][FoldoutGroup("BALANCE")][BoxGroup("BALANCE/Ranged")][Tooltip("If ranged critical hit, damage is multiplied by this value.")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Ranged")][Tooltip("If ranged critical hit, damage is multiplied by this value.")]
         public float rangedCriticalDamageMultiplier = 4;
 
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("Movement speed is decreased by this value when soldier is aiming at attack target.")]
@@ -92,24 +93,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("True if this soldier has ranged attack.")]
         public bool hasRangedAttack = true;
-        [JsonProperty][FoldoutGroup("BALANCE")][BoxGroup("BALANCE/Ranged")][Tooltip("When automatic fire (machine gun) is opened, how often will it fire. 0.2 means 5 rounds/sec.")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Ranged")][Tooltip("When automatic fire (machine gun) is opened, how often will it fire. 0.2 means 5 rounds/sec.")]
         public float fullAutoShootInterval = 0.2f;
-        [JsonProperty][FoldoutGroup("BALANCE")] [BoxGroup("BALANCE/Ranged")][Tooltip("How long it takes to reload gun (restore magazine to its max capacity).")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [BoxGroup("BALANCE/Ranged")][Tooltip("How long it takes to reload gun (restore magazine to its max capacity).")]
         public float reloadDuration = 5f;
 
         [FoldoutGroup("Combat")] [Tooltip("TODO")]
         public bool canReloadWhileMoving = true;
 
-        [JsonProperty][FoldoutGroup("BALANCE")] [BoxGroup("BALANCE/Ranged")][Tooltip("How many rounds can be in magazine.")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [BoxGroup("BALANCE/Ranged")][Tooltip("How many rounds can be in magazine.")]
         public int magazineCapacity = 10;
         [JsonProperty][FoldoutGroup("Combat")] [BoxGroup("Combat/Ranged")][Tooltip("How many rounds are currently in magazine.")]
         public int magazineAmmo = 10;
 
-        [FoldoutGroup("Combat")] [Tooltip("TODO")]
-        public GameResource defaultAmmoType;
-
-        [FoldoutGroup("Combat")] [Tooltip("TODO")][Sirenix.OdinInspector.ReadOnly]
-        public GameResource loadedAmmo;
         [FoldoutGroup("Combat")] [Tooltip("TODO")][Sirenix.OdinInspector.ReadOnly]
         public BaseAmmoEffect loadedAmmoEffect;
 
@@ -119,9 +115,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Combat")][HideInInspector][Tooltip("If true, the soldier is currently reloading and cannot fire.")]
         public bool isReloading = false;
         
-        [JsonProperty][FoldoutGroup("BALANCE")][BoxGroup("BALANCE/Ranged")][Tooltip("Base damage done by projectiles fired by this soldier.")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Ranged")][Tooltip("Base damage done by projectiles fired by this soldier.")]
         public int shootDamage = 10;
-        [JsonProperty][FoldoutGroup("BALANCE")][BoxGroup("BALANCE/Ranged")][Tooltip("How far can the soldier shoot.")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Ranged")][Tooltip("How far can the soldier shoot.")]
         public float maxShootDistance = 10f;
 
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("Soldier can shoot only if he's rotated toward its attack target. This is the maximum angle difference between soldier and its attack target. Lower value means the soldier takes more time to shoot as he needs to rotate more precisely.")]
@@ -129,19 +125,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("The soldier is ordered to hold fire and not shoot.")]
         public bool isHoldingFire = false;
 
-        [JsonProperty] [FoldoutGroup("BALANCE")] [BoxGroup("BALANCE/Ranged")] [Tooltip("How many enemies can the projectile pierce.")]
+        [JsonProperty] [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [BoxGroup("BALANCE/Ranged")] [Tooltip("How many enemies can the projectile pierce.")]
         public int projectilePierceCount = 1;
 
-        [JsonProperty] [FoldoutGroup("BALANCE")] [BoxGroup("BALANCE/Ranged")] [Tooltip("Chance that projectile pierces more than one enemy.")]
+        [JsonProperty] [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [BoxGroup("BALANCE/Ranged")] [Tooltip("Chance that projectile pierces more than one enemy.")]
         public int projectilePierceChance = 0;
 
-        [JsonProperty] [FoldoutGroup("BALANCE")] [BoxGroup("BALANCE/Ranged")] [Tooltip("How much the chance decreases to pierce another enemy if an enemy was already pierced.")]
+        [JsonProperty] [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [BoxGroup("BALANCE/Ranged")] [Tooltip("How much the chance decreases to pierce another enemy if an enemy was already pierced.")]
         public int pierceChanceDecreaseWhenPenetrated = 0;
 
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("Weapon of the soldier.")]
         public SoldierWeapon currentWeapon = SoldierWeapon.Handgun;
 
-        [JsonProperty][FoldoutGroup("BALANCE")][BoxGroup("BALANCE/Ranged")][Tooltip("How much noise is emited by this soldier when it shoots. The stronger is the noise, the further it travels.")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Ranged")][Tooltip("How much noise is emited by this soldier when it shoots. The stronger is the noise, the further it travels.")]
         public int shootEmitNoiseIntensity = 150;
 
         [FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("Curve which sais how long it takes to aim based on distance to attack target.")]
@@ -224,9 +220,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             Initialize();
-        }
 
-        public BehaviourTree btExample;
+            if (loadedAmmoEffect == null)
+            {
+                loadedAmmoEffect = selectedAmmoEffect;
+            }
+        }
 
         public override void Start()
         {
@@ -850,11 +849,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override void UnregisterObject()
         {
             Gamesystem.Instance.GameobjectHolder.soldiers.Remove(this);
-        }
-
-        public virtual GameResource GetDefaultAmmoResource()
-        {
-            return defaultAmmoType;
         }
 
         public override void OnSetCombat(CharacterCombat characterCombat, string combatName)

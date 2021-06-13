@@ -137,7 +137,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             BuildActionPanel(typeof(Structure), Structure.GetActions());
             BuildActionPanel(typeof(Trap), Trap.GetActions());
 
-            foreach (PrefabSettings prefabSettings in Gamesystem.Instance.controlSettings.settingsData)
+            foreach (PrefabSettings prefabSettings in Gamesystem.Instance.purchasableSettings.settingsData)
             {
                 if (prefabSettings.purchasables.Any())
                 {

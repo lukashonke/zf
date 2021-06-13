@@ -21,12 +21,6 @@ namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
         public int stunChance;
         public float stunDuration;
 
-        public StunAmmoEffect(string uiAmmoTypeTitle, GameResource requiredResource, int requiredResourceAmount, BaseAmmoEffectClass effectClass, int stunChance, float stunDuration) : base(uiAmmoTypeTitle, requiredResource, requiredResourceAmount, effectClass)
-        {
-            this.stunChance = stunChance;
-            this.stunDuration = stunDuration;
-        }
-
         public override string GetDefaultName()
         {
             return "Stun";

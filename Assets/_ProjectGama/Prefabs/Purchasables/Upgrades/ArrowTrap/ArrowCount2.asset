@@ -27,6 +27,9 @@ MonoBehaviour:
   requiresUnlocked: 
   requiresPurchased:
   - {fileID: 11400000, guid: 84fd54071d3f70d4dab0529f8030f4f9, type: 2}
+  disabledPurchases: []
   icon: {fileID: 0}
   behaviourTree: {fileID: 11400000, guid: db347d840efe00c45a338078a2a1dbdc, type: 2}
   behaviourTreeRepeated: 0
+  upgradeIndex: 1
+  upgradeBranch: 0

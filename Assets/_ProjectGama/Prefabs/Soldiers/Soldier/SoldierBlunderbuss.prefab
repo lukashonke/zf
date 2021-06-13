@@ -328,7 +328,8 @@ MonoBehaviour:
   serializationData:
     SerializedFormat: 2
     SerializedBytes: 
-    ReferencedUnityObjects: []
+    ReferencedUnityObjects:
+    - {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -501,7 +502,22 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: selectedAmmoEffect
-      Entry: 6
+      Entry: 7
+      Data: 9|Assets._ProjectGama.Scripts.Data.AmmoEffects.NoAmmoEffect, Assembly-CSharp
+    - Name: effectClass
+      Entry: 3
+      Data: 0
+    - Name: ammoName
+      Entry: 1
+      Data: None
+    - Name: ammoDescription
+      Entry: 1
+      Data: No special effect
+    - Name: projectilePrefab
+      Entry: 10
+      Data: 0
+    - Name: 
+      Entry: 8
       Data: 
     - Name: stressBar
       Entry: 6
@@ -511,7 +527,7 @@ MonoBehaviour:
       Data: 
     - Name: activities
       Entry: 7
-      Data: 9|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Ai.Activities.Activity,
+      Data: 10|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Ai.Activities.Activity,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
@@ -527,7 +543,7 @@ MonoBehaviour:
       Data: 
     - Name: skills
       Entry: 7
-      Data: 10|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.EntitySkill,
+      Data: 11|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.EntitySkill,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
@@ -717,8 +733,6 @@ MonoBehaviour:
   canReloadWhileMoving: 0
   magazineCapacity: 1
   magazineAmmo: 1
-  defaultAmmoType: 12
-  loadedAmmo: 12
   usesAmmo: 1
   isReloading: 0
   shootDamage: 90

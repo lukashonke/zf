@@ -587,7 +587,22 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: selectedAmmoEffect
+      Entry: 7
+      Data: 9|Assets._ProjectGama.Scripts.Data.AmmoEffects.NoAmmoEffect, Assembly-CSharp
+    - Name: effectClass
+      Entry: 3
+      Data: 0
+    - Name: ammoName
+      Entry: 1
+      Data: None
+    - Name: ammoDescription
+      Entry: 1
+      Data: No special effect
+    - Name: projectilePrefab
       Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
       Data: 
     - Name: reloadBar
       Entry: 6
