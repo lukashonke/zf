@@ -32,6 +32,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public class SolarBurnerTrap : ShootingTrap, ICanFire
     {
+        [UpgradableReference]
         public GameObject laserEffect;
         
         [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable]
@@ -46,6 +47,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public float hitEffectInterval = .5f;
         public float hitEffectLifetime = 1f;
 
+        [UpgradableReference]
         public GameObject hitEffectTemplate;
 
         public CorpseDestroyPolicy corpseDestroyPolicy = CorpseDestroyPolicy.All;

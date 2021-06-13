@@ -4,6 +4,7 @@ using System.Text;
 using _ProjectGama.Scripts.Common;
 using _ProjectGama.Scripts.Mono.ContinuousDamageEffect;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
@@ -20,6 +21,8 @@ public class FlamethrowerTrap : ShootingTrap
 {
     public float throwerWeight = 45f;
     private ParticleSystem fireEffect;
+
+    [UpgradableReference]
     public GameObject burningEffectPrefab;
 
     // Start is called before the first frame update

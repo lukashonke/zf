@@ -156,7 +156,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         static WaitForFixedUpdate fixedWaiter = new WaitForFixedUpdate();
         
+        [UpgradableReference]
         public GameObject hitEffectTemplate;
+
         public float hitEffectInterval = .5f;
         public float hitEffectLifetime = 1f;
 
