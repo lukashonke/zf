@@ -342,7 +342,8 @@ MonoBehaviour:
   serializationData:
     SerializedFormat: 2
     SerializedBytes: 
-    ReferencedUnityObjects: []
+    ReferencedUnityObjects:
+    - {fileID: 8996022978090475691, guid: f3376b9c7dae5ff4c8890e10856d02e6, type: 3}
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -492,8 +493,11 @@ MonoBehaviour:
       Entry: 6
       Data: 
     - Name: upgrades
+      Entry: 6
+      Data: 
+    - Name: damageModifiers
       Entry: 7
-      Data: 7|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Data.Upgrade,
+      Data: 7|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Common.DamageModifiers.DamageModifier,
         Assembly-CSharp]], mscorlib
     - Name: comparer
       Entry: 7
@@ -511,24 +515,23 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-    - Name: damageModifiers
+    - Name: selectedAmmoEffect
       Entry: 7
-      Data: 9|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Common.DamageModifiers.DamageModifier,
-        Assembly-CSharp]], mscorlib
-    - Name: comparer
-      Entry: 9
-      Data: 8
-    - Name: 
-      Entry: 12
+      Data: 9|Assets._ProjectGama.Scripts.Data.AmmoEffects.NoAmmoEffect, Assembly-CSharp
+    - Name: effectClass
+      Entry: 3
+      Data: 0
+    - Name: ammoName
+      Entry: 1
+      Data: None
+    - Name: ammoDescription
+      Entry: 1
+      Data: No special effect
+    - Name: projectilePrefab
+      Entry: 10
       Data: 0
     - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
       Entry: 8
-      Data: 
-    - Name: selectedAmmoEffect
-      Entry: 6
       Data: 
     - Name: reloadBar
       Entry: 6
@@ -705,7 +708,6 @@ MonoBehaviour:
   fireSpreadDegrees: 1
   maxAmmo: 1
   ammo: 0
-  loadedAmmoType: 11
   ammoConsumedOnShot: 1
   projectilesShot: 1
   projectileDamage: 30

@@ -20,14 +20,6 @@ namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
         public int projectileApplyBleedDamagePerTick;
         public float projectileBleedDuration;
 
-        public BleedAmmoEffect(string uiAmmoTypeTitle, GameResource requiredResource, int requiredResourceAmount, BaseAmmoEffectClass effectClass, int bleedChance, float projectileBleedIntervalSec, int projectileApplyBleedDamagePerTick, float projectileBleedDuration) : base(uiAmmoTypeTitle, requiredResource, requiredResourceAmount, effectClass)
-        {
-            this.bleedChance = bleedChance;
-            this.projectileBleedIntervalSec = projectileBleedIntervalSec;
-            this.projectileApplyBleedDamagePerTick = projectileApplyBleedDamagePerTick;
-            this.projectileBleedDuration = projectileBleedDuration;
-        }
-
         public override string GetDefaultName()
         {
             return "Bleed";

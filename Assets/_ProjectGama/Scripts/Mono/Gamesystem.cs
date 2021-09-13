@@ -5,7 +5,6 @@ using System.Linq;
 using System.Threading;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data.Ai.Orchestrator;
-using Assets._ProjectGama.Scripts.Data.AmmoType;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
@@ -70,9 +69,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required]
         public PriceSettings priceSettings;
         [Required]
-        public ControlSettings controlSettings;
-        [Required]
-        public ProjectileSettings projectileSettings;
+        public PurchasableSettings purchasableSettings;
         
         // other
         [FoldoutGroup("References")]public GamespaceCanvas GamespaceCanvas;
@@ -117,8 +114,6 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         [HideInInspector]public ZombieTraversalProvider ZombieTraversalProvider;
         [HideInInspector]public PlayerTraversalProvider playerTraversalProvider;
-
-        private Dictionary<GameResource, BaseAmmo> ammoTypes = new Dictionary<GameResource, BaseAmmo>();
 
         private Dictionary<Vector3Int, BlockedPath> blockedPathsByPosition = new Dictionary<Vector3Int, BlockedPath>();
 
@@ -172,7 +167,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.zombiePrefab, references.soldierBowPrefab, references.workerPrefab,
                 references.zombieBaitPrefab, references.rotatingStunTrap, references.woodenDoor, references.stoneDoor, references.treePrefab, references.lampPrefab, references.rotateChainTrap,
                 references.shootingTargetPrefab, references.ammoBox, references.storageBox, references.largeStorageBox, references.largeWoodStorageBox, references.largeCorpseStorageBox,
-                references.woodResource, references.cctv, references.blockedPathPrefab, references.spreadArrowTrap, references.mudTrap, references.wallSpikesTrap, references.pushTrap,
+                references.woodResource, references.cctv, references.blockedPathPrefab, references.mudTrap, references.wallSpikesTrap, references.pushTrap,
                 references.workshopBench, references.defaultArrowResource, references.thinWoodenWall, references.piercingArrowResource, references.piercingStoneBulletResource,
                 references.stoneRockPrefab, references.explosiumRockPrefab,
                 references.soldierMachinegunPrefab,
@@ -222,15 +217,6 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.shotgunTrap
             };
             
-            ammoTypes.Clear();
-
-            ammoTypes.Add(GameResource.InfiniteAmmo, new InfiniteAmmo());
-            ammoTypes.Add(GameResource.DefaultMagicBullet, new DefaultMagicBullet());
-            ammoTypes.Add(GameResource.DefaultArrow, new DefaultArrow());
-            ammoTypes.Add(GameResource.DefaultStoneBullet, new DefaultStoneBullet());
-            ammoTypes.Add(GameResource.PiercingArrow, new PiercingArrow());
-            ammoTypes.Add(GameResource.PiercingStoneBullet, new PiercingStoneBullet());
-
             prefabsById = new Dictionary<int, GameObject>();
             prefabsByInstanceId = new Dictionary<string, GameObject>();
 
@@ -342,9 +328,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 StartCoroutine(RunHighPriorityChecks());
                 
                 damageSettings.Initialize();
-                projectileSettings.Initialize();
                 priceSettings.Initialize();
-                controlSettings.Initialize();
+                purchasableSettings.Initialize();
                 
                 SkillSystem.Initialize();
             }
@@ -733,13 +718,6 @@ namespace Assets._ProjectGama.Scripts.Mono
             gameactionDropdown.value = 0;
         }
 
-        public BaseAmmo GetAmmo(GameResource resource)
-        {
-            if (!ammoTypes.ContainsKey(resource)) return null;
-
-            return ammoTypes[resource];
-        }
-
         public void Animate(string name)
         {
         }
@@ -759,6 +737,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                 this.callOnSceneLoaded();
                 this.callOnSceneLoaded = null;
             }
+        }
+
+        public GameObject[] GetAllPrefabs()
+        {
+            return allPrefabs;
         }
 
         /*private void CheckCollection(Character[] chars, ref int index, int count)

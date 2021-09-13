@@ -505,7 +505,22 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: selectedAmmoEffect
+      Entry: 7
+      Data: 9|Assets._ProjectGama.Scripts.Data.AmmoEffects.NoAmmoEffect, Assembly-CSharp
+    - Name: effectClass
+      Entry: 3
+      Data: 0
+    - Name: ammoName
+      Entry: 1
+      Data: None
+    - Name: ammoDescription
+      Entry: 1
+      Data: No special effect
+    - Name: projectilePrefab
       Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
       Data: 
     - Name: stressBar
       Entry: 6
@@ -515,7 +530,7 @@ MonoBehaviour:
       Data: 
     - Name: activities
       Entry: 7
-      Data: 9|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Ai.Activities.Activity,
+      Data: 10|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Ai.Activities.Activity,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
@@ -531,7 +546,7 @@ MonoBehaviour:
       Data: 
     - Name: skills
       Entry: 7
-      Data: 10|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.EntitySkill,
+      Data: 11|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.EntitySkill,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
@@ -551,7 +566,12 @@ MonoBehaviour:
     - Name: loadedAmmoEffect
       Entry: 6
       Data: 
+  hp: 100
+  armor: 0
+  maxHp: 100
+  maxArmor: 0
   parentEntity: {fileID: 0}
+  parentEntityEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
@@ -575,10 +595,6 @@ MonoBehaviour:
   activityPoints: 60
   physicalSize: 1
   physicalWeight: 1
-  hp: 100
-  armor: 0
-  maxHp: 100
-  maxArmor: 0
   isAlive: 0
   armorStrength: 0
   armorType: 3
@@ -688,7 +704,6 @@ MonoBehaviour:
   retreatDuration: 0
   interractionDistance: 0.5
   isAllowingRetreat: 0
-  meleeAttackInterval: 2.2
   activityUpdateInterval: 0.5
   isPausingActivities: 0
   meleeBarShown: 0
@@ -721,8 +736,6 @@ MonoBehaviour:
   canReloadWhileMoving: 1
   magazineCapacity: 1
   magazineAmmo: 1
-  defaultAmmoType: 0
-  loadedAmmo: 0
   usesAmmo: 1
   isReloading: 0
   shootDamage: 25

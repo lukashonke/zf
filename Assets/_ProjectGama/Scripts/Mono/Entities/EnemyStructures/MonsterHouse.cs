@@ -2,6 +2,7 @@
 using System.Linq;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
@@ -13,13 +14,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.EnemyStructures
 {
     public class MonsterHouse : Structure
     {
-        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
         public Dictionary<GameResource, int> resourcesReceivedWhenKilled = new Dictionary<GameResource, int>();
 
-        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
         public List<AttackSpawnGroup> spawnEntitySettings = new List<AttackSpawnGroup>();
         
-        [FoldoutGroup("BALANCE")][Tooltip("TODO")]
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
         public int instantAggressionForSpawnedZombiesDuringAttack = 5;
 
         private List<AttackSpawnGroup> spawnEntitySettingsInternal;

@@ -21,12 +21,6 @@ namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
         public int? pierceCountAdd;
         public int? pierceCountSet;
 
-        public PierceAmmoEffect(string uiAmmoTypeTitle, GameResource requiredResource, int requiredResourceAmount, BaseAmmoEffectClass effectClass, int? pierceCountAdd, int? pierceCountSet) : base(uiAmmoTypeTitle, requiredResource, requiredResourceAmount, effectClass)
-        {
-            this.pierceCountAdd = pierceCountAdd;
-            this.pierceCountSet = pierceCountSet;
-        }
-
         public override string GetDefaultName()
         {
             if (pierceCountAdd != null)

@@ -2,6 +2,7 @@
 using System.Collections;
 using _ProjectGama.Scripts.Common;
 using _ProjectGama.Scripts.Mono.ContinuousDamageEffect;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
@@ -125,6 +126,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
+        [UpgradableReference]
         public GameObject bleedingEffectPrefab;
         
         private void StartBleeding(Character target)

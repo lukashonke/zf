@@ -5,7 +5,6 @@ using System.Globalization;
 using System.Linq;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
-using Assets._ProjectGama.Scripts.Data.AmmoType;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Building;
@@ -1429,8 +1428,6 @@ namespace Assets._ProjectGama.Scripts.Util
                     return (int) zombieClass;
             }
         }
-
-        public static BaseAmmo GetAmmo(this GameResource resource) => Gamesystem.Instance.GetAmmo(resource);
 
         public static float PingBetweenAngles(float angle, float speed)
         {

@@ -42,6 +42,8 @@ namespace Assets._ProjectGama.Scripts.Common
         public const bool disableAmmoEffects = true;
 
         public const bool workerAutofindNearbytraps = true;
+
+        public const string balancePrefabTabName = "BALANCE";
         
         static Constants()
         {

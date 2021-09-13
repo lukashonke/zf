@@ -460,8 +460,11 @@ MonoBehaviour:
       Entry: 6
       Data: 
     - Name: upgrades
+      Entry: 6
+      Data: 
+    - Name: damageModifiers
       Entry: 7
-      Data: 7|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Data.Upgrade,
+      Data: 7|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Common.DamageModifiers.DamageModifier,
         Assembly-CSharp]], mscorlib
     - Name: comparer
       Entry: 7
@@ -479,24 +482,23 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-    - Name: damageModifiers
+    - Name: selectedAmmoEffect
       Entry: 7
-      Data: 9|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Common.DamageModifiers.DamageModifier,
-        Assembly-CSharp]], mscorlib
-    - Name: comparer
-      Entry: 9
-      Data: 8
-    - Name: 
-      Entry: 12
+      Data: 9|Assets._ProjectGama.Scripts.Data.AmmoEffects.NoAmmoEffect, Assembly-CSharp
+    - Name: effectClass
+      Entry: 3
       Data: 0
-    - Name: 
-      Entry: 13
+    - Name: ammoName
+      Entry: 1
+      Data: None
+    - Name: ammoDescription
+      Entry: 1
+      Data: No special effect
+    - Name: projectilePrefab
+      Entry: 6
       Data: 
     - Name: 
       Entry: 8
-      Data: 
-    - Name: selectedAmmoEffect
-      Entry: 6
       Data: 
     - Name: reloadBar
       Entry: 6
@@ -527,6 +529,7 @@ MonoBehaviour:
   maxHp: 100
   maxArmor: 0
   parentEntity: {fileID: 0}
+  parentEntityEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
@@ -646,7 +649,6 @@ MonoBehaviour:
   meleeAttackSchedulesEnd: 0
   structureStandingOn: {fileID: 0}
   transformationCoroutineRunning: 0
-  activeContinuousDamageEffectTypes: 
   trapTrigger: {fileID: 0}
   workerAccessPoint: {fileID: 0}
   tiles: []
@@ -673,7 +675,6 @@ MonoBehaviour:
   fireSpreadDegrees: 1
   maxAmmo: 1
   ammo: 0
-  loadedAmmoType: 14
   ammoConsumedOnShot: 1
   projectilesShot: 1
   projectileDamage: 30

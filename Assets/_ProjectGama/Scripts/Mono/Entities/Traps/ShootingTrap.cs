@@ -49,19 +49,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [FoldoutGroup("Trap")]
         public bool canAutoAim = false;
 
-        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("Max rate of fire of this trap (doesn't include reload duration).")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("Max rate of fire of this trap (doesn't include reload duration).")]
         public float fireInterval = 1f;
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Random degree number that is added or subtracted from the aiming direction. Higher value means higher random spread of fired projectiles.")]
         public float fireSpreadDegrees = 1;
 
-        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("Max number of projectiles loaded into this trap.")][Upgradable]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Tooltip("Max number of projectiles loaded into this trap.")][Upgradable]
         public int maxAmmo = 1;
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Current number of projectiles loaded into this trap.")][Upgradable]
         public int ammo;
 
-        [FoldoutGroup("Trap")][ReadOnly]
-        public GameResource loadedAmmoType;
-        
         [FoldoutGroup("Trap")][ReadOnly]
         public BaseAmmoEffect loadedAmmoEffect;
 
@@ -71,7 +68,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Per shot, how many projectiles are fired.")][Upgradable]
         public int projectilesShot = 1;
 
-        [JsonProperty] [FoldoutGroup("BALANCE")] [Tooltip("TODO")][Upgradable]
+        [JsonProperty] [FoldoutGroup(Constants.balancePrefabTabName)] [Tooltip("TODO")][Upgradable]
         public int projectileDamage = 30;
 
         [JsonProperty] [FoldoutGroup("Trap")] [Tooltip("If null = uses projectile's default")]
@@ -82,18 +79,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [JsonProperty] [FoldoutGroup("Trap")] [Tooltip("If null = uses projectile's default")]
         public int? projectileForceApply = null;
 
-        [JsonProperty] [FoldoutGroup("BALANCE")] [Tooltip("TODO")]
+        [JsonProperty] [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [Tooltip("TODO")]
         public int projectileCriticalRate = 0;
 
         public float chanceProjectileCollideWithDeadBodyMul = 1;
 
         public int shootEmitNoiseIntensity = 0;
 
-        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("Chance that a projectile fired by this trap will pierce its target and continue.")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("Chance that a projectile fired by this trap will pierce its target and continue.")]
         public int projectilePierceChance = 0;
-        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("Max number of enemies that can be hit by this projectile.")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("Max number of enemies that can be hit by this projectile.")]
         public int projectilePierceMaxCount = 1;
-        [JsonProperty][FoldoutGroup("BALANCE")][Tooltip("When an enemy is pierced by this projectile, how much is the chance of piercing decreased if it hits another enemy.")]
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("When an enemy is pierced by this projectile, how much is the chance of piercing decreased if it hits another enemy.")]
         public int projectilePierceChanceDecreaseWhenPenetrated = 0;
 
         public float maxAngleToAutoFire = 3f;
@@ -119,6 +116,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             if (ammo < ammoConsumedOnShot)
             {
                 SetUnloaded();
+            }
+
+            if (loadedAmmoEffect == null)
+            {
+                loadedAmmoEffect = selectedAmmoEffect;
             }
         }
 
@@ -258,18 +260,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             if (selectedAmmoEffect != null)
             {
                 ammo = maxAmmo;
-                loadedAmmoType = selectedAmmoEffect.GetCostResourceType();
                 loadedAmmoEffect = selectedAmmoEffect;
                 reloaded = true;
-            }
-            else
-            {
-                ammo = maxAmmo;
-
-                loadedAmmoType = GetDefaultAmmoType();
-                loadedAmmoEffect = null;
-                reloaded = true;
-                isReloading = false;
             }
 
             this.IsReloaded = reloaded;
@@ -346,7 +338,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         private void FireOneProjectile(Vector3 target, float angle, Vector3 pos)
         {
-            var projectilePrefab = Gamesystem.Instance.projectileSettings.GetProjectile(loadedAmmoType, prefabId);
+            var projectilePrefab = loadedAmmoEffect.projectilePrefab;
             var projectileInstance = PoolManager.Pools[Pools.Projectiles].Spawn(projectilePrefab, pos, this.transform.rotation, null).gameObject;
             var rb = projectileInstance.GetComponent<Rigidbody2D>();
             var arrowCollider = projectileInstance.GetComponent<Collider2D>();
@@ -368,7 +360,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 projectile.forceApply = projectileForceApply.Value;
             }
 
-            loadedAmmoEffect?.ApplyProjectileProperties(projectile);
+            loadedAmmoEffect.ApplyProjectileProperties(projectile);
             ApplyProjectileProperties(projectile);
 
             projectile.onHitAction = (targetEntity, isCritical) =>

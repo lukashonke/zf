@@ -684,15 +684,21 @@ namespace Assets._ProjectGama.Scripts.Mono
             return populationLimit - playerPopulation;
         }
 
-        public void AddGlobalUpgrade(ScriptableUpgrade upgrade, bool apply=true)
+        public void AddGlobalUpgrade(ScriptableUpgrade upgrade, bool apply=true, Entity noApply=null)
         {
             globalUpgrades.Add(upgrade);
 
-            if (apply)
+            if (apply 
+                && (upgrade.target == ScriptableUpgradeTarget.AllCurrentEntities || upgrade.target == ScriptableUpgradeTarget.AllCurrentAndFutureEntities))
             {
                 foreach (Entity entity in GameobjectHolder.Instance.references.Values)
                 {
-                    ApplyGlobalUpgrade(entity, upgrade);
+                    if (upgrade.filterTargetPrefabIds.Contains(entity.prefabId))
+                    {
+                        if (noApply == entity) continue;
+
+                        ApplyGlobalUpgrade(entity, upgrade);
+                    }
                 }
             }
         }
@@ -708,7 +714,13 @@ namespace Assets._ProjectGama.Scripts.Mono
             
             foreach (ScriptableUpgrade upgrade in globalUpgrades)
             {
-                ApplyGlobalUpgrade(e, upgrade);
+                if (upgrade.target == ScriptableUpgradeTarget.AllCurrentAndFutureEntities)
+                {
+                    if (upgrade.filterTargetPrefabIds.Contains(e.prefabId))
+                    {
+                        ApplyGlobalUpgrade(e, upgrade);
+                    }
+                }
             }
         }
 

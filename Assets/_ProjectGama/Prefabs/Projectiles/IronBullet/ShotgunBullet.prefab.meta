@@ -1,6 +1,9 @@
 fileFormatVersion: 2
 guid: 5194ed98b39641345a594be913595bc6
-NativeFormatImporter:
+labels:
+- Projectile
+PrefabImporter:
+  externalObjects: {}
   userData: 
   assetBundleName: 
   assetBundleVariant: 

@@ -347,8 +347,11 @@ MonoBehaviour:
       Entry: 6
       Data: 
     - Name: upgrades
+      Entry: 6
+      Data: 
+    - Name: damageModifiers
       Entry: 7
-      Data: 7|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Data.Upgrade,
+      Data: 7|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Common.DamageModifiers.DamageModifier,
         Assembly-CSharp]], mscorlib
     - Name: comparer
       Entry: 7
@@ -366,28 +369,23 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-    - Name: damageModifiers
-      Entry: 7
-      Data: 9|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Common.DamageModifiers.DamageModifier,
-        Assembly-CSharp]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 10|System.Collections.Generic.ObjectEqualityComparer`1[[System.Type,
-        mscorlib]], mscorlib
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
     - Name: selectedAmmoEffect
+      Entry: 7
+      Data: 9|Assets._ProjectGama.Scripts.Data.AmmoEffects.NoAmmoEffect, Assembly-CSharp
+    - Name: effectClass
+      Entry: 3
+      Data: 0
+    - Name: ammoName
+      Entry: 1
+      Data: None
+    - Name: ammoDescription
+      Entry: 1
+      Data: No special effect
+    - Name: projectilePrefab
       Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
       Data: 
     - Name: zombieRageBar
       Entry: 6
@@ -591,12 +589,12 @@ MonoBehaviour:
   climbDownDuration: 0.5
   minZombiesAroundToClimb: 6
   pushBackSurroundingOnAttackForce: 50
+  meleePushNearbyCountObjects: 3
   randomSoundMinInterval: 5
   randomSoundMaxInterval: 15
   sellOnDieAutomatically: 1
   activityPointsWhenKilled: 100
   hasDrainedSoul: 0
-  meleePushNearbyCountObjects: 3
 --- !u!114 &7315946960774672250
 MonoBehaviour:
   m_ObjectHideFlags: 0
