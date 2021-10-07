@@ -222,9 +222,9 @@ MonoBehaviour:
     - Name: inProgressBuilds
       Entry: 6
       Data: 
-  hp: 10
+  hp: 1500
   armor: 0
-  maxHp: 10
+  maxHp: 1500
   maxArmor: 0
   parentEntity: {fileID: 0}
   parentEntityEntity: {fileID: 0}
@@ -261,7 +261,7 @@ MonoBehaviour:
   carriedById: 0
   currentlyVisibleDueToFow: 0
   builtByWorker: 1
-  buildDuration: 30
+  buildDuration: 25
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
   spawnUnitPosition: {fileID: 5535067514957306231}

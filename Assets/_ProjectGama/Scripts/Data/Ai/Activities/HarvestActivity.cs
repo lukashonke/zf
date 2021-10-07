@@ -163,7 +163,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                     {
                         if (nextHarvestAttack < Time.time)
                         {
-                            nextHarvestAttack = Time.time + worker.harvestHitInterval;
+                            nextHarvestAttack = Time.time + Utils.GetHarvestHitInterval(worker, target);
                             
                             worker.BeginMeleeAttack(worker.harvestTarget.gameObject);
                         }

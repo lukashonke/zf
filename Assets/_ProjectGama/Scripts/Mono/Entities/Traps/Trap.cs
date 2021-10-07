@@ -392,6 +392,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
+        public override void OnDrawGizmos()
+        {
+            base.OnDrawGizmos();
+
+            if (tiles != null)
+            {
+                foreach (Vector3Int tile in tiles)
+                {
+                    Gizmos.color = new Color(.25f, .75f, .25f, 0.25f);
+                    Gizmos.DrawCube(TilemapUtils.TileCenter(tile, Gamesystem.Instance.StructuresTilemap), new Vector3(1, 1, 1));
+                }
+            }
+        }
+
         public override void RegisterObject(GameObject prefab)
         {
             GameobjectHolder.Instance.traps.Add(this);

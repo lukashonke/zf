@@ -15,7 +15,7 @@ namespace Assets._ProjectGama.Scripts.Mono
     /// </summary>
     public class DayNightManager : MonoBehaviour
     {
-        public TextMeshProUGUI timeLabel;
+        //public TextMeshProUGUI timeLabel;
         public bool isNight = false;
 
         public const int daySeconds = 3600 * 24;
@@ -120,7 +120,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 int hours = currentSeconds / 3600 % 24;
                 int days = currentSeconds / (86400) % 24;
 
-                timeLabel.text = $"{hours:D2}:{minutes:D2} D{days}";
+                //timeLabel.text = $"{hours:D2}:{minutes:D2} D{days}";
 
                 if (lastMinute != minutes)
                 {

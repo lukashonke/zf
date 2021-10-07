@@ -10,6 +10,7 @@ using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
@@ -912,7 +913,7 @@ namespace Assets._ProjectGama.Scripts.Util
 
             if (entity != null)
             {
-                construction.buildDuration = entity.buildDuration;
+                construction.buildDuration = Gamestatus.Instance.GetItemBuildDuration(entity.prefabId);
                 construction.canWalkOnThisEntity = entity.CanWalkOnThisEntity();
             }
 
@@ -1427,6 +1428,32 @@ namespace Assets._ProjectGama.Scripts.Util
                 default:
                     return (int) zombieClass;
             }
+        }
+
+        public static float GetHarvestHitInterval(Worker worker, Entity target)
+        {
+            float interval = worker.harvestHitInterval;
+            if (target is HarvestableObject ho && ho.resource == GameResource.Wood)
+            {
+                interval = worker.woodHarvestHitInterval;
+            }
+            else if (target is Rock rock)
+            {
+                switch (rock.resource)
+                {
+                    case GameResource.Explosium:
+                        interval = worker.explosiumHarvestHitInterval;
+                        break;
+                    case GameResource.Iron:
+                        interval = worker.ironHarvestHitInterval;
+                        break;
+                    case GameResource.Stone:
+                        interval = worker.stoneHarvestHitInterval;
+                        break;
+                }
+            }
+
+            return interval;
         }
 
         public static float PingBetweenAngles(float angle, float speed)

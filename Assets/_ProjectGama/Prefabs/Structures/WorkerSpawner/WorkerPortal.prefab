@@ -89,7 +89,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1961525441505700098}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1, y: -1, z: 0}
+  m_LocalPosition: {x: 1.5, y: -1.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 7842338077885314789}
@@ -167,14 +167,14 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2.875502, y: 2.947791}
+    oldSize: {x: 3.9777777, y: 4.077778}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 2.9, y: 2.9}
+  m_Size: {x: 3.9, y: 3.9}
   m_EdgeRadius: 0
 --- !u!114 &5328383507771366689
 MonoBehaviour:
@@ -244,24 +244,7 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: upgrades
-      Entry: 7
-      Data: 0|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Data.Upgrade,
-        Assembly-CSharp]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 1|System.Collections.Generic.ObjectEqualityComparer`1[[System.Type, mscorlib]],
-        mscorlib
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
+      Entry: 6
       Data: 
     - Name: scheduledBuilds
       Entry: 6
@@ -269,7 +252,12 @@ MonoBehaviour:
     - Name: inProgressBuilds
       Entry: 6
       Data: 
+  hp: 200
+  armor: 0
+  maxHp: 200
+  maxArmor: 0
   parentEntity: {fileID: 0}
+  parentEntityEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
@@ -293,10 +281,6 @@ MonoBehaviour:
   activityPoints: 0
   physicalSize: 1
   physicalWeight: 1
-  hp: 200
-  armor: 0
-  maxHp: 200
-  maxArmor: 0
   isAlive: 0
   armorStrength: 0
   armorType: 0
@@ -318,8 +302,8 @@ MonoBehaviour:
   leftOverWhenKilled: {fileID: 0}
   startPosition: {x: 0, y: 0, z: 0}
   tilesPositions: []
-  width: 3
-  height: 3
+  width: 4
+  height: 4
   regenerateHpAmount: 10
   regenerateHpIntervalSec: 1
   canBeAttackedWhenSeen: 0
@@ -330,6 +314,7 @@ MonoBehaviour:
   buildUnitsInProgressCount: 1
   buildDurationMul: 1
   isWalkable: 1
+  material: 0
   isBuilding: 1
 --- !u!114 &3791189862301932966
 MonoBehaviour:

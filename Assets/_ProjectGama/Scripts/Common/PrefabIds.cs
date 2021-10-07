@@ -2,6 +2,7 @@
 {
     public enum PrefabIds
     {
+        Unknown = 0,
         WoodenWall = 1,
         ArrowTrap = 2,
 

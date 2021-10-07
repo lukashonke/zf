@@ -111,6 +111,11 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
         
         public override void Apply(Entity entity)
         {
+            if (filterTargetPrefabIds != null && !filterTargetPrefabIds.Contains(entity.prefabId))
+            {
+                return;
+            }
+            
             if (behaviourTree != null)
             {
                 var agent = entity.gameObject.AddComponent<BehaviourTreeOwner>();

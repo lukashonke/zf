@@ -186,11 +186,7 @@ MonoBehaviour:
     purchasables: []
   - preview: {fileID: 21300000, guid: 3a4290b053de6504fba346b568f21890, type: 3}
     prefabId: 85
-    purchasables:
-    - slot: 0
-      buyCosts: []
-      buyDuration: 0
-      purchasable: {fileID: 11400000, guid: d8b30e4392742c144a91196e39dbb43c, type: 2}
+    purchasables: []
   - preview: {fileID: 21300000, guid: 35fd73cb004ef564ba8a66fab299d683, type: 3}
     prefabId: 90
     purchasables: []
@@ -206,15 +202,25 @@ MonoBehaviour:
     - slot: 0
       buyCosts: []
       buyDuration: 0
-      purchasable: {fileID: 11400000, guid: cf2afaf70271b6641af6f1121b7a9b51, type: 2}
-    - slot: 1
-      buyCosts: []
-      buyDuration: 0
-      purchasable: {fileID: 11400000, guid: 1efbcc71f9015914481a6d54774ccd50, type: 2}
-    - slot: 2
-      buyCosts: []
-      buyDuration: 0
-      purchasable: {fileID: 11400000, guid: 6f423d4bb5101804ab8c920cc3ddc919, type: 2}
+      purchasable: {fileID: 11400000, guid: d8b30e4392742c144a91196e39dbb43c, type: 2}
+    - slot: 4
+      buyCosts:
+      - resource: 0
+        ammount: 350
+      - resource: 1
+        ammount: 100
+      buyDuration: 20
+      purchasable: {fileID: 11400000, guid: dfeba069f80089049835a003682c4900, type: 2}
+    - slot: 11
+      buyCosts:
+      - resource: 0
+        ammount: 1000
+      - resource: 1
+        ammount: 400
+      - resource: 2
+        ammount: 400
+      buyDuration: 60
+      purchasable: {fileID: 11400000, guid: 523d22844d4b57443a4bea90799cf37d, type: 2}
   - preview: {fileID: 0}
     prefabId: 101
     purchasables: []
@@ -247,33 +253,17 @@ MonoBehaviour:
     purchasables: []
   - preview: {fileID: 21300000, guid: cdc56a87e29f06d478ed7f6dc15c8191, type: 3}
     prefabId: 127
-    purchasables:
-    - slot: 0
-      buyCosts: []
-      buyDuration: 0
-      purchasable: {fileID: 11400000, guid: 595bce8f036cb2b418f36db743ff3bdd, type: 2}
-    - slot: 1
-      buyCosts: []
-      buyDuration: 0
-      purchasable: {fileID: 11400000, guid: e25dcc507fbed9f489eeee7214b59648, type: 2}
-    - slot: 2
-      buyCosts: []
-      buyDuration: 0
-      purchasable: {fileID: 11400000, guid: 0e22e0525a56f8840a2d076c5427ef4a, type: 2}
-    - slot: 3
-      buyCosts: []
-      buyDuration: 0
-      purchasable: {fileID: 11400000, guid: d39568426a6d6dd4d8da2b41d766d916, type: 2}
-    - slot: 4
-      buyCosts: []
-      buyDuration: 0
-      purchasable: {fileID: 11400000, guid: c0e04178fb3ddb94a8a29a0fd3462659, type: 2}
+    purchasables: []
   - preview: {fileID: 21300000, guid: 6ade1591cf7d1ab42a2e4b440573c948, type: 3}
     prefabId: 128
     purchasables: []
   - preview: {fileID: 21300000, guid: e0d6a25a46afce64daeb9c9e0144b3c5, type: 3}
     prefabId: 129
-    purchasables: []
+    purchasables:
+    - slot: 0
+      buyCosts: []
+      buyDuration: 3
+      purchasable: {fileID: 11400000, guid: 18052cbe2ed160849bb35a9121abce57, type: 2}
   - preview: {fileID: 21300000, guid: 0efdc27e6a31a434fae1f21e842f2ebf, type: 3}
     prefabId: 130
     purchasables: []

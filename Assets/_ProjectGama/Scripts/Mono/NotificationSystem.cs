@@ -29,6 +29,9 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void Start()
         {
+            notificationWarningTemplate = GameObject.Find("NotificationWarningTemplate");
+            notificationTipTemplate = GameObject.Find("NotificationTipTemplate");
+            notificationBuildTemplate = GameObject.Find("NotificationBuildTemplate");
             notificationGenericTemplate = GameObject.Find("NotificationGenericTemplate");
             
             notificationWarningTemplate.SetActive(false);

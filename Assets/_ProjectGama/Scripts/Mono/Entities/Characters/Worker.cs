@@ -191,6 +191,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("How often is it hitting harvested resource (eg. hitting tree with axe).")]
         public float harvestHitInterval = 1f;
 
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable]
+        public float woodHarvestHitInterval = 1f;
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable]
+        public float stoneHarvestHitInterval = 1f;
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable]
+        public float ironHarvestHitInterval = 1f;
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable]
+        public float explosiumHarvestHitInterval = 1f;
+        
         [JsonProperty] [FoldoutGroup("Worker")] [Tooltip("How far can be to harvest resource.")]
         public float harvestDistance = 0.5f;
 

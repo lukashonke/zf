@@ -145,10 +145,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [FoldoutGroup("Main")][Tooltip("Points towards which this entity is rotated ONLY if it has nothing to do.")][ReadOnly]
         public IdleRotationTarget? idleRotationTarget;
 
-        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("If true, this entity is not built instantly.")]
+        [FoldoutGroup("Main")][Upgradable][Tooltip("If true, this entity is not built instantly.")]
         public bool builtByWorker;
 
-        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][ShowIf("builtByWorker")][Tooltip("How long does it take to build this entity by a worker (or automatically).")]
+        //TODO was replaced by PriceSettings, delete when confirmed as replaced
+        [HideInInspector][FoldoutGroup("Main")][Upgradable][ShowIf("builtByWorker")][Tooltip("How long does it take to build this entity by a worker (or automatically).")]
         public float buildDuration = 4f;
 
         [HideInInspector] private HashSet<ContinuousDamageType> activeContinuousDamageEffectTypes;

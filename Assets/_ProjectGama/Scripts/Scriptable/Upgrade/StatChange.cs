@@ -1,11 +1,14 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
+using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
+using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
 using ParadoxNotion;
@@ -39,7 +42,7 @@ namespace Assets._ProjectGama.Scripts.Common
             var types = typeof(Entity).Assembly.GetTypes()
                 .Where(x => !x.IsAbstract)
                 .Where(x => !x.IsGenericTypeDefinition)
-                .Where(x => typeof(Entity).IsAssignableFrom(x));
+                .Where(x => typeof(Entity).IsAssignableFrom(x) || x == typeof(UpgradableConstants));
 
             foreach (var type in types)
             {
@@ -54,19 +57,26 @@ namespace Assets._ProjectGama.Scripts.Common
 
         public void Apply(Entity entity)
         {
-            var currentValue = targetField.GetValue(entity);
+            object target = entity;
+            
+            if (targetField.DeclaringType == typeof(UpgradableConstants))
+            {
+                target = Gamesystem.Instance.upgradableConstants;
+            }
+            
+            var currentValue = targetField.GetValue(target);
             if (currentValue is int intValue)
             {
                 switch (setType)
                 {
                     case SetType.Set:
-                        targetField.SetValue(entity, int.Parse(value));    
+                        targetField.SetValue(target, int.Parse(value));    
                         break;
                     case SetType.Add:
-                        targetField.SetValue(entity, intValue + int.Parse(value));    
+                        targetField.SetValue(target, intValue + int.Parse(value));    
                         break;
                     case SetType.Multiply:
-                        targetField.SetValue(entity, intValue * int.Parse(value));    
+                        targetField.SetValue(target, intValue * int.Parse(value));    
                         break;
                 }
             }
@@ -75,13 +85,13 @@ namespace Assets._ProjectGama.Scripts.Common
                 switch (setType)
                 {
                     case SetType.Set:
-                        targetField.SetValue(entity, float.Parse(value));    
+                        targetField.SetValue(target, float.Parse(value, CultureInfo.InvariantCulture));    
                         break;
                     case SetType.Add:
-                        targetField.SetValue(entity, floatValue + float.Parse(value));    
+                        targetField.SetValue(target, floatValue + float.Parse(value, CultureInfo.InvariantCulture));    
                         break;
                     case SetType.Multiply:
-                        targetField.SetValue(entity, floatValue * float.Parse(value));    
+                        targetField.SetValue(target, floatValue * float.Parse(value, CultureInfo.InvariantCulture));    
                         break;
                 }
             }
@@ -90,13 +100,13 @@ namespace Assets._ProjectGama.Scripts.Common
                 switch (setType)
                 {
                     case SetType.Set:
-                        targetField.SetValue(entity, long.Parse(value));    
+                        targetField.SetValue(target, long.Parse(value));    
                         break;
                     case SetType.Add:
-                        targetField.SetValue(entity, longValue + long.Parse(value));    
+                        targetField.SetValue(target, longValue + long.Parse(value));    
                         break;
                     case SetType.Multiply:
-                        targetField.SetValue(entity, longValue * long.Parse(value));    
+                        targetField.SetValue(target, longValue * long.Parse(value));    
                         break;
                 }
             }
@@ -105,13 +115,13 @@ namespace Assets._ProjectGama.Scripts.Common
                 switch (setType)
                 {
                     case SetType.Set:
-                        targetField.SetValue(entity, double.Parse(value));    
+                        targetField.SetValue(target, double.Parse(value, CultureInfo.InvariantCulture));    
                         break;
                     case SetType.Add:
-                        targetField.SetValue(entity, doubleValue + double.Parse(value));    
+                        targetField.SetValue(target, doubleValue + double.Parse(value, CultureInfo.InvariantCulture));    
                         break;
                     case SetType.Multiply:
-                        targetField.SetValue(entity, doubleValue * double.Parse(value));    
+                        targetField.SetValue(target, doubleValue * double.Parse(value, CultureInfo.InvariantCulture));    
                         break;
                 }
             }

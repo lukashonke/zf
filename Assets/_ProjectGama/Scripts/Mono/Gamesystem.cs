@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data.Ai.Orchestrator;
 using Assets._ProjectGama.Scripts.Extensions;
@@ -73,6 +74,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public PriceSettings priceSettings;
         [Required]
         public PurchasableSettings purchasableSettings;
+
+        public UpgradableConstants upgradableConstants;
         
         // other
         [FoldoutGroup("References")]public GamespaceCanvas GamespaceCanvas;
@@ -248,8 +251,11 @@ namespace Assets._ProjectGama.Scripts.Mono
             tilesById.Add((int)TileIds.StonePathFloor, references.stonePathFloorTile);
             tilesById.Add((int)TileIds.ConcreteFloor, references.stoneBricksFloorTile);
         }
-        
-        
+
+        public void Awake()
+        {
+            upgradableConstants = new UpgradableConstants();
+        }
 
         public void Start()
         {

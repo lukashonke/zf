@@ -526,7 +526,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.ResourceCollectorBasic,
-                        label = "Resource Collector I",
+                        label = "Resource Collector",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 100)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
@@ -556,7 +556,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.Cottage,
-                        label = "Cottage",
+                        label = "House",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 100), new ItemCost(GameResource.Money, 50)}, // + gold
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
@@ -567,7 +567,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         buildOnGround = true,
                         description = "Extends population limit",
                     },
-                    new BuildMenuItem
+                    /*new BuildMenuItem
                     {
                         id = PrefabIds.WorkerPortal,
                         label = "Worker Quarters",
@@ -581,11 +581,11 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         buildOnGround = true,
                         description = "Allows you to hire workers.",
                         additionalDescription = new List<string>() { "" },
-                    },
+                    },*/
                     new BuildMenuItem
                     {
                         id = PrefabIds.WarriorPortal,
-                        label = "Warrior Quarters",
+                        label = "Barracks",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 200), new ItemCost(GameResource.Money, 200)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
@@ -657,7 +657,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         description = "Required for harvesting Iron, Explosium and Monster Essence.",
                         additionalDescription = new List<string>() { "" },
                     },
-                    new BuildMenuItem
+                    /*new BuildMenuItem
                     {
                         id = PrefabIds.Lamp,
                         label = "Torch",
@@ -669,7 +669,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         description = "Decorative lamp.",
-                    },
+                    },*/
                     /*new BuildMenuItem
                     {
                         id = PrefabIds.Cctv,
@@ -902,6 +902,22 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.RotatingGunTrap,
+                        label = "Rotating Gun trap",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 50), new ItemCost(GameResource.Explosium, 50)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.rotatingGunTrap,
+                            snapToTileCenter = true
+                        },
+                        material = Gamesystem.References.trapBlueUiMaterial,
+                        requiredStructures = new List<Type>() { typeof(Wall) },
+                        description = new RotatingGunTrap().GetUiBriefDescription(),
+                        additionalDescription = new List<string>() { "requires a worker", "can rotate in wide angle", "must be built on wall platform", "loud" },
+                    },
+                    new BuildMenuItem
+                    {
                         id = PrefabIds.ArrowTrap,
                         label = "Dual Crossbow trap",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 125)},
@@ -918,6 +934,36 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.MudTrap,
+                        label = "Mud trap",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.mudTrap,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = new MudTrap().GetUiBriefDescription(),
+                        additionalDescription = new List<string>() { "must be built on ground" },
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.WallSpikesTrap,
+                        label = "Wall Spike trap",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 30)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.wallSpikesTrap,
+                            snapToTileCenter = true
+                        },
+                        buildOnWallSide = true,
+                        description = new WallSpikesTrap().GetUiBriefDescription(),
+                        additionalDescription = new List<string>() { "must be built on wall side" },
+                    },
+                    new BuildMenuItem
+                    {
                         id = PrefabIds.BallistaTrap,
                         label = "Ballista",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 300)},
@@ -931,21 +977,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new BallistaTrap().GetUiBriefDescription(),
                         additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform" },
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.MudTrap,
-                        label = "Mud trap",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity
-                        {
-                            prefab = Gamesystem.References.mudTrap,
-                            snapToTileCenter = true
-                        },
-                        buildOnGround = true,
-                        description = new MudTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() { "must be built on ground" },
                     },
                     new BuildMenuItem
                     {
@@ -978,22 +1009,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new CorpsePullTrap().GetUiBriefDescription(),
                         additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform" },
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.RotatingGunTrap,
-                        label = "Rotating Gun trap",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 50), new ItemCost(GameResource.Explosium, 50)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity
-                        {
-                            prefab = Gamesystem.References.rotatingGunTrap,
-                            snapToTileCenter = true
-                        },
-                        material = Gamesystem.References.trapBlueUiMaterial,
-                        requiredStructures = new List<Type>() { typeof(Wall) },
-                        description = new RotatingGunTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() { "requires a worker", "can rotate in wide angle", "must be built on wall platform", "loud" },
                     },
                     new BuildMenuItem
                     {
@@ -1103,21 +1118,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         buildOnGround = true,
                         description = new BearTrap().GetUiBriefDescription(),
                         additionalDescription = new List<string>() { "requires worker to reload" },
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.WallSpikesTrap,
-                        label = "Wall Spike trap",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 30)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity
-                        {
-                            prefab = Gamesystem.References.wallSpikesTrap,
-                            snapToTileCenter = true
-                        },
-                        buildOnWallSide = true,
-                        description = new WallSpikesTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() { "must be built on wall side" },
                     },
                     new BuildMenuItem
                     {

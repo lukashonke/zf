@@ -37,6 +37,32 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
             }
         }
     }
+    
+    [Serializable]
+    public class HealEffect : UpgradeEffect
+    {
+        public int hpToAdd;
+        
+        public override void Apply(Entity e)
+        {
+            if (e is Character ch)
+            {
+                ch.hp = Math.Min(ch.maxHp, ch.hp + hpToAdd);
+            }
+        }
+    }
+    
+    [Serializable]
+    public class HealFullyEffect : UpgradeEffect
+    {
+        public override void Apply(Entity e)
+        {
+            if (e is Character ch)
+            {
+                ch.hp = ch.maxHp;
+            }
+        }
+    }
 
     [Serializable]
     public class AddSkillUpgradeEffect : UpgradeEffect

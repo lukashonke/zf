@@ -38,7 +38,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.WarriorPortal
             {
                 var portal = ch as global::_ProjectGama.Scripts.Mono.Entities.Structures.Buildings.WarriorPortal;
 
-                portal.buildDuration = .5f;
+                //portal.buildDuration = .5f;
             }
         }
 

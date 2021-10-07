@@ -606,22 +606,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 return new Bounds(center, new Vector3(width, height));
             }
         }
-
+        
         public override void OnDrawGizmos()
         {
             base.OnDrawGizmos();
-            /*if (HasBoundsBox())
+
+            foreach (Vector3Int tile in tilesPositions)
             {
-                try
-                {
-                    var b = GetBoundsBox();
-                    Gizmos.DrawWireCube(b.center, b.size);
-                }
-                catch (Exception)
-                {
-                    // ignore
-                }
-            }*/
+                Gizmos.color = new Color(.25f, .25f, .75f, 0.25f);
+                Gizmos.DrawCube(TilemapUtils.TileCenter(tile, Gamesystem.Instance.StructuresTilemap), new Vector3(1, 1, 1));
+            }
         }
 
         public override bool HasBoundsBox()
