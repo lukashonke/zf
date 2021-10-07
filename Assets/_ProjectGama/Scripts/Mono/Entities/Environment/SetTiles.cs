@@ -9,6 +9,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
     public class SetTiles : MonoBehaviour
     {
         public Tile tile;
+
+        public bool destroyOnSpawn = true;
         
         public void Start()
         {
@@ -21,7 +23,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
                 Gamesystem.Instance.InvisibleObstaclesTilemap.SetTile(t, tile);
             }
             
-            Destroy(this.gameObject);
+            if(destroyOnSpawn)
+            {
+                Destroy(this.gameObject);
+            }
         }
 
         private void OnDrawGizmos()

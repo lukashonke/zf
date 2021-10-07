@@ -1,8 +1,10 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.CanvasMessages;
 using Assets._ProjectGama.Scripts.Util;
+using ParadoxNotion.Design;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -17,7 +19,9 @@ namespace Assets._ProjectGama.Scripts.Mono
         public int resourceInfoMaxObjects = 5;
         public float resourceInfoInterval = 0.25f;
         public float resourceInfoLifetime = 1.5f;
+        
         public GameObject resourceInfoGo;
+        public GameObject screenMessageGo;
 
         private int activeMessagesCount;
         private List<ResourceInfoMessage> activeResourceInfoMessages = new List<ResourceInfoMessage>();
@@ -28,14 +32,18 @@ namespace Assets._ProjectGama.Scripts.Mono
         public GUIStyle style; // TODO different colors - different style objects
         public List<GamespaceCanvasMessage> messages = new List<GamespaceCanvasMessage>();
 
+        private TextMeshProUGUI screenMessageText;
+
         public void Awake()
         {
-
+            screenMessageGo = this.transform.Find("ScreenNotification").gameObject;
+            screenMessageText = screenMessageGo.GetComponentInChildren<TextMeshProUGUI>();
         }
 
         public void Start()
         {
             resourceInfoGo.SetActive(false);
+            screenMessageGo.SetActive(false);
         }
 
         public void Update()
@@ -96,29 +104,41 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
                 else 
                 {
-                    var position = Camera.main.WorldToScreenPoint(message.Location);
+                    if (message.MessageType == GamespaceCanvasMessageType.SingleScreenMessage)
+                    {
+                        ToggleScreenMessage(true, message.Message, message.TextColor);
+                    }
+                    else
+                    {
+                        var position = Camera.main.WorldToScreenPoint(message.Location);
 
-                    var maxMove = message.FloatUp ? 100f : 0f;
+                        var maxMove = message.FloatUp ? 100f : 0f;
 
-                    var lived = (Time.unscaledTime - message.Created) / message.Lifetime;
+                        var lived = (Time.unscaledTime - message.Created) / message.Lifetime;
 
-                    position += Vector3.up * lived * maxMove;
+                        position += Vector3.up * lived * maxMove;
 
-                    var textSize = GUI.skin.label.CalcSize(new GUIContent(message.Message));
-                    var rect = new Rect(position.x, Screen.height - position.y, textSize.x, textSize.y);
+                        var textSize = GUI.skin.label.CalcSize(new GUIContent(message.Message));
+                        var rect = new Rect(position.x, Screen.height - position.y, textSize.x, textSize.y);
 
-                    //TODO add fading
-                    //var style = new GUIStyle();
-                    //style.normal.textColor = new Color(style.normal.textColor.r, style.normal.textColor.g, style.normal.textColor.b, 256 - (256 * lived));
-                    //Debug.Log(256 - (256 * lived));
+                        //TODO add fading
+                        //var style = new GUIStyle();
+                        //style.normal.textColor = new Color(style.normal.textColor.r, style.normal.textColor.g, style.normal.textColor.b, 256 - (256 * lived));
+                        //Debug.Log(256 - (256 * lived));
 
-                    GUI.Label(rect, message.Message, style);
+                        GUI.Label(rect, message.Message, style);
+                    }
                 }
             }
 
             foreach (var msg in toRemove)
             {
                 messages.Remove(msg);
+                
+                if (msg.MessageType == GamespaceCanvasMessageType.SingleScreenMessage)
+                {
+                    ToggleScreenMessage(false);
+                }
             }
         }
 
@@ -139,8 +159,34 @@ namespace Assets._ProjectGama.Scripts.Mono
                 Message = msg,
                 Created = Time.unscaledTime + startTime,
                 FloatUp = floatUp,
-                Start = Time.unscaledTime + startTime
+                Start = Time.unscaledTime + startTime,
+                MessageType = GamespaceCanvasMessageType.GamespaceMessage,
             });
+        }
+        
+        public void AddSingleScreenMessage(Vector3 position, string msg, float lifetime, bool floatUp=false, float startTime=0f, Color textColor=default)
+        {
+            messages.Add(new GamespaceCanvasMessage
+            {
+                Lifetime = lifetime,
+                Location = position,
+                Message = msg,
+                Created = Time.unscaledTime + startTime,
+                FloatUp = floatUp,
+                Start = Time.unscaledTime + startTime,
+                MessageType = GamespaceCanvasMessageType.SingleScreenMessage,
+                TextColor = textColor
+            });
+        }
+        
+        private void ToggleScreenMessage(bool toggle, string message="", Color color=default)
+        {
+            screenMessageGo.SetActive(toggle);
+            if (toggle)
+            {
+                screenMessageText.text = message;
+                screenMessageText.color = color;
+            }
         }
 
         /// <summary>

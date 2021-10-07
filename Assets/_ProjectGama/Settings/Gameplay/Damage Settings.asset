@@ -101,19 +101,19 @@ MonoBehaviour:
     - attackType: 0
       multiplier: 1
     - attackType: 1
-      multiplier: 0.6
+      multiplier: 0.5
     - attackType: 2
-      multiplier: 0.6
+      multiplier: 0.5
     - attackType: 3
-      multiplier: 0.6
+      multiplier: 0.5
     - attackType: 4
       multiplier: 0.9
     - attackType: 5
-      multiplier: 0.6
+      multiplier: 0.5
     - attackType: 6
-      multiplier: 0.6
+      multiplier: 0.5
     - attackType: 7
-      multiplier: 0.6
+      multiplier: 0.5
     - attackType: 8
       multiplier: 0.9
     - attackType: 9

@@ -455,7 +455,7 @@ MonoBehaviour:
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
-  meleeAttackReuse: 0.5
+  meleeAttackReuse: 1
   nextMeleeAttackTime: 0
   distanceToSetEnemyAsAttackTarget: 0.5
   meleeDistance: 0.5

@@ -654,7 +654,7 @@ MonoBehaviour:
   tiles: []
   reloadIndicator: {fileID: 0}
   triggerTiles: []
-  reloadTrapSpeed: 2
+  reloadTrapSpeed: 1
   assignedWorkers: []
   triggeredBy: []
   maxTriggerDistanceFromTrap: 10

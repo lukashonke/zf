@@ -19,6 +19,7 @@ namespace Assets._ProjectGama.Scripts.Mono
     {
         public GameObject notificationWarningTemplate;
         public GameObject notificationTipTemplate;
+        public GameObject notificationGenericTemplate;
         public GameObject notificationBuildTemplate;
 
         [JsonProperty] // TODO save this
@@ -28,10 +29,13 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void Start()
         {
+            notificationGenericTemplate = GameObject.Find("NotificationGenericTemplate");
+            
             notificationWarningTemplate.SetActive(false);
             notificationTipTemplate.SetActive(false);
+            notificationGenericTemplate.SetActive(false);
             notificationBuildTemplate.SetActive(false);
-
+            
             StartCoroutine(UpdateCoroutine());
         }
 
@@ -84,6 +88,29 @@ namespace Assets._ProjectGama.Scripts.Mono
                                 }
                             });
                             break;
+                        case MessageType.Generic:
+                            go = Instantiate(notificationGenericTemplate, notificationGenericTemplate.transform.parent);
+
+                            go.GetComponent<Image>().color = message.bgColor;
+
+                            if (message.notificationHeight.HasValue)
+                            {
+                                var rt = go.GetComponent<RectTransform>();
+                                rt.sizeDelta = new Vector2(rt.sizeDelta.x, message.notificationHeight.Value);
+                            }
+
+                            if (message.abortable)
+                            {
+                                go.GetComponentInChildren<Button>().onClick.AddListener(() =>
+                                {
+                                    message.until = 0;
+                                });
+                            }
+                            else
+                            {
+                                go.transform.Find("CloseButton").gameObject.SetActive(false);
+                            }
+                            break;
                         default:
                             throw new ArgumentOutOfRangeException();
                     }
@@ -123,15 +150,28 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 if (child.gameObject.name == "Title")
                 {
-                    child.gameObject.GetComponent<TextMeshProUGUI>().text = message.title;
+                    var text = child.gameObject.GetComponent<TextMeshProUGUI>();
+                    text.text = message.title;
+
+                    if (message.type == MessageType.Generic)
+                    {
+                        text.color = message.titleColor;
+                    }
                 }
                 else if (child.gameObject.name == "Text")
                 {
-                    child.gameObject.GetComponent<TextMeshProUGUI>().text = message.content;
+                    var text = child.gameObject.GetComponent<TextMeshProUGUI>();
+                    text.text = message.content;
+
+                    if (message.type == MessageType.Generic)
+                    {
+                        text.color = message.textColor;
+                    }
                 }
                 else if (child.gameObject.name == "Icon")
                 {
-                    child.gameObject.GetComponent<UnityEngine.UI.Image>().overrideSprite = message.image;
+                    var img = child.gameObject.GetComponent<UnityEngine.UI.Image>();
+                    img.overrideSprite = message.image;
                 }
             }
 
@@ -148,7 +188,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        public void AddNotification(MessageType type, int id, string title, string content, float lifetime, Sprite image, bool canRepeatNotification=false, Action onAbort=null)
+        public void AddNotification(MessageType type, int id, string title, string content, float lifetime, Sprite image, bool canRepeatNotification=false, Action onAbort=null, float? notificationHeight=null, Color titleColor=default, Color textColor=default, Color bgColor=default, bool closable=false)
         {
             if (shownNotificationIds.Contains(id) && !canRepeatNotification)
             {
@@ -166,7 +206,12 @@ namespace Assets._ProjectGama.Scripts.Mono
                 until = Time.time + lifetime,
                 lifetime = lifetime,
                 image = image,
-                onAbort = onAbort
+                onAbort = onAbort,
+                notificationHeight = notificationHeight,
+                titleColor = titleColor,
+                textColor = textColor,
+                bgColor = bgColor,
+                abortable = closable
             };
 
             if (messages.Contains(msg))
@@ -206,6 +251,13 @@ namespace Assets._ProjectGama.Scripts.Mono
             public bool created;
             public GameObject go;
 
+            public bool abortable;
+
+            public Color titleColor = default;
+            public Color textColor = default;
+            public Color bgColor = default;
+            public float? notificationHeight = null;
+
             public Action onAbort;
 
             protected bool Equals(Message other)
@@ -231,7 +283,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             Warning,
             Info,
-            Build
+            Build,
+            Generic
         }
     }
 }

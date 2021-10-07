@@ -32,6 +32,7 @@ namespace _ProjectGama.Scripts.Editor
             
             tree.Add("Attack Settings", Gamesystem.Instance.AttackSettings);
             tree.Add("Start Settings", Gamesystem.Instance.StartSettings);
+            tree.Add("Message Settings", Gamesystem.Instance.MessageSettings);
             
             return tree;
         }

@@ -646,7 +646,7 @@ MonoBehaviour:
   isStunned: 0
   sedatedUntil: 0
   regenerateHpAmount: 1
-  regenerateHpIntervalSec: 1
+  regenerateHpIntervalSec: 2
   regenerateHpDelaySinceReceivingDamage: 10
   moveSpeed: 1.3
   minSeekPathPeriod: 0.5
@@ -728,7 +728,7 @@ MonoBehaviour:
   guardTarget: {x: 0, y: 0, z: 0}
   hasRangedAttack: 1
   fullAutoShootInterval: 0.2
-  reloadDuration: 1.25
+  reloadDuration: 1.5
   canReloadWhileMoving: 0
   magazineCapacity: 1
   magazineAmmo: 1
@@ -748,18 +748,18 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0.10076904
-      value: 0.305188
-      inSlope: 0.630402
-      outSlope: 0.630402
+      value: 0.5
+      inSlope: 0
+      outSlope: 0
       tangentMode: 34
       weightedMode: 0
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 1.2029419
-      value: 1
-      inSlope: 0.630402
-      outSlope: 0.630402
+      value: 0.5
+      inSlope: 0
+      outSlope: 0
       tangentMode: 34
       weightedMode: 0
       inWeight: 0.33333334

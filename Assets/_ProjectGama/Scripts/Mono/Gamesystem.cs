@@ -51,6 +51,9 @@ namespace Assets._ProjectGama.Scripts.Mono
         
         [Required]
         public Scenarios.StartSettings StartSettings;
+        
+        [Required]
+        public Scenarios.MessageSettings MessageSettings;
 
         [Required]
         public BuildingSettings buildingSettings;

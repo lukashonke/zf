@@ -410,7 +410,7 @@ MonoBehaviour:
   isAlive: 0
   armorStrength: 0
   armorType: 0
-  attackType: 0
+  attackType: 2
   attackers: []
   attackersCount: 0
   carriedBy: {fileID: 0}

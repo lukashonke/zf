@@ -676,7 +676,7 @@ MonoBehaviour:
   projectilesShot: 1
   projectileDamage: 300
   projectileVelocityAdd: 0
-  projectileCriticalRate: 300
+  projectileCriticalRate: 0
   chanceProjectileCollideWithDeadBodyMul: 1
   shootEmitNoiseIntensity: 140
   projectilePierceChance: 1000

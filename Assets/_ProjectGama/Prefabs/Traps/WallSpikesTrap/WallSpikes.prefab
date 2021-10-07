@@ -280,24 +280,7 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: upgrades
-      Entry: 7
-      Data: 0|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Data.Upgrade,
-        Assembly-CSharp]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 1|System.Collections.Generic.ObjectEqualityComparer`1[[System.Type, mscorlib]],
-        mscorlib
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
+      Entry: 6
       Data: 
     - Name: scheduledBuilds
       Entry: 6
@@ -380,7 +363,7 @@ MonoBehaviour:
   bleedDamage: 5
   baseChanceToHoldEnemy: 0
   holdingEnemies: 0
-  maxHoldingEnemies: 5
+  maxHoldingEnemies: 0
   holdChanceDecreasePerEnemy: 16
   holdChanceIncreasePerVelocityPoint: 16
   holdChanceDecreasePerEnemyFastVelocity: 16

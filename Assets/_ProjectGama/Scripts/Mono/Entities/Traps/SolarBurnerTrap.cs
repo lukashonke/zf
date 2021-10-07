@@ -174,7 +174,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 isFiring = true;
                 StartCoroutine(FireCoroutine());
 
-                ammo--;
+                //ammo--;
             }
         }
 
@@ -253,6 +253,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
 
             nextFireTime = Time.time + fireInterval;
+            ammo--;
             isFiring = false;
         }
 

@@ -1159,7 +1159,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 
                 var allUpgrades = GetAvailableUpgrades();
 
-                if(this is ICanQueueBuild buildQueue && allUpgrades == null)
+                if(this is ICanQueueBuild buildQueue/* && allUpgrades == null*/)
                 {
                     panelGo.SetActive(false);
                     buildingInfoGo.SetActive(true);

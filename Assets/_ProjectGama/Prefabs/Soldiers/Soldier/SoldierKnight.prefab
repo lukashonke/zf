@@ -594,7 +594,7 @@ MonoBehaviour:
   team: 0
   activityPoints: 60
   physicalSize: 1
-  physicalWeight: 1
+  physicalWeight: 2
   isAlive: 0
   armorStrength: 0
   armorType: 3
@@ -650,7 +650,7 @@ MonoBehaviour:
   isStunned: 0
   sedatedUntil: 0
   regenerateHpAmount: 1
-  regenerateHpIntervalSec: 1
+  regenerateHpIntervalSec: 2
   regenerateHpDelaySinceReceivingDamage: 10
   moveSpeed: 0.8
   minSeekPathPeriod: 0.5
@@ -665,7 +665,7 @@ MonoBehaviour:
   distanceToSetEnemyAsAttackTarget: 7
   meleeDistance: 0.9
   isCurrentlyMeleeAttacking: 0
-  meleeDamage: 50
+  meleeDamage: 60
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.75
   meleeAttackFixedRotationDuration: 1

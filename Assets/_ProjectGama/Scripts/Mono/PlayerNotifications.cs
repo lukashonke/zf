@@ -82,13 +82,13 @@ namespace Assets._ProjectGama.Scripts.Mono
                         adviceAboutFood = false;
                     }*/
 
-                    if (adviceAboutWood)
+                    /*if (adviceAboutWood)
                     {
                         Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info, "advice-getwood".GetHashCode(), $"Focus on collecting wood", "Wood is used to build basic traps and structures, like walls.", float.MaxValue, Gamesystem.References.resourceWoodIcon);
                         adviceAboutWood = false;
-                    }
+                    }*/
 
-                    if (notifyAboutWarriorQuarters)
+                    /*if (notifyAboutWarriorQuarters)
                     {
                         notificationId = "no-warrior-portal".GetHashCode();
                         if(!GameobjectHolder.Instance.structures.ContainsKey(typeof(WarriorPortal)))
@@ -100,9 +100,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                             Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
                             notifyAboutWarriorQuarters = false;
                         }
-                    }
+                    }*/
 
-                    if (notifyAboutWorkerQuarters)
+                    /*if (notifyAboutWorkerQuarters)
                     {
                         notificationId = "no-worker-portal".GetHashCode();
                         if(!GameobjectHolder.Instance.structures.ContainsKey(typeof(WorkerPortal)))
@@ -114,9 +114,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                             Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
                             notifyAboutWorkerQuarters = false;
                         }
-                    }
+                    }*/
 
-                    if (Gamestatus.Instance.GetFreePopulationLimit() == 0 && notifyAboutFarm)
+                    /*if (Gamestatus.Instance.GetFreePopulationLimit() == 0 && notifyAboutFarm)
                     {
                         Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info, "advice-getfarm".GetHashCode(), $"Build a Farm", "Farm increases your population limit.", float.MaxValue, Gamesystem.References.resourceWheatIcon);
                         notifyAboutFarm = false;
@@ -126,9 +126,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                     {
                         Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info, "advice-getstone".GetHashCode(), $"Focus on finding stone", "Stone allows you build more advanced traps and structures.", float.MaxValue, Gamesystem.References.resourceStoneIcon);
                         adviceAboutStone = false;
-                    }
+                    }*/
 
-                    if (notifyAboutWorkshop)
+                    /*if (notifyAboutWorkshop)
                     {
                         notificationId = "no-workshop".GetHashCode();
                         if(!GameobjectHolder.Instance.structures.ContainsKey(typeof(WorkshopBench)))
@@ -140,7 +140,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                             Gamesystem.Instance.NotificationSystem.RemoveNotification(notificationId);
                             notifyAboutWorkshop = false;
                         }
-                    }
+                    }*/
                 }
 
                 /*notificationId = "not-enough-food".GetHashCode();

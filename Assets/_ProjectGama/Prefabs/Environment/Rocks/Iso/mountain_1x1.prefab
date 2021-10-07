@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1182004999883027896}
   - component: {fileID: 1182004999883027899}
   - component: {fileID: 1182004999883027898}
-  m_Layer: 0
+  m_Layer: 21
   m_Name: mountain_1x1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -123,3 +123,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   tile: {fileID: 11400000, guid: e197ea0191d2d3e449dda34e08b75b98, type: 2}
+  destroyOnSpawn: 0
