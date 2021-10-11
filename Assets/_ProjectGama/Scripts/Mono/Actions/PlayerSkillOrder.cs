@@ -19,10 +19,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
             
             //TODO support for mass select
 
-            if (skill.CanUse(source))
+            var triggerData = new SkillTriggerData()
             {
-                skill.OnTrigger(source);
-                RefreshIn(skill.skill.ReuseDelay + 0.1f);
+
+            };
+
+            if (skill.CanUse(source, triggerData))
+            {
+                skill.OnTrigger(source, TriggerType.ClickOnSkill, triggerData);
+                RefreshIn(skill.skill.reuseDelay + 0.1f);
             }
         }
 
@@ -46,7 +51,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
             if (selectedEntities == null || selectedEntities.Count != 1) return false;
             var source = selectedEntities[0];
 
-            return skill.CanUse(source);
+            return skill.CanUse(source, new SkillTriggerData()
+            {
+                
+            });
         }
     }
 }

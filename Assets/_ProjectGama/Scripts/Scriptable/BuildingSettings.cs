@@ -1200,7 +1200,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         spawnAtWarriorPortal = true,
                         consumesPopulationLimit = true,
                         builtWithoutPosition = true,
-                        buildDuration = 30f,
                         description = "Soldier wielding a spear and light armor.",
                         additionalDescription = new List<string>() { "strong against weak enemies", "easily overwhelmed" }, 
                     },
@@ -1221,7 +1220,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         spawnAtWarriorPortal = true,
                         consumesPopulationLimit = true,
                         builtWithoutPosition = true,
-                        buildDuration = 30,
                         description = "Soldier wielding a bow and light armor.",
                         additionalDescription = new List<string>() { "strong versus single monsters", "silent shooting" },
                     },
@@ -1242,7 +1240,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         spawnAtWarriorPortal = true,
                         consumesPopulationLimit = true,
                         builtWithoutPosition = true,
-                        buildDuration = 40f,
                         description = "Heavily armored soldier with a hammer.",
                         additionalDescription = new List<string>() { "strong versus multiple enemies", "slow" },
                     },
@@ -1263,7 +1260,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         spawnAtWarriorPortal = true,
                         consumesPopulationLimit = true,
                         builtWithoutPosition = true,
-                        buildDuration = 40f,
                         description = "Soldier wielding blunderbuss and light armor.",
                         additionalDescription = new List<string>() { "slow reload", "loud shooting" }, 
                     },
@@ -1284,7 +1280,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         spawnAtWarriorPortal = true,
                         consumesPopulationLimit = true,
                         builtWithoutPosition = true,
-                        buildDuration = 40f,
                         description = "Soldier wielding a machinegun and light armor.",
                         additionalDescription = new List<string>() { "loud shooting" }, 
                     },
@@ -1304,7 +1299,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         consumesPopulationLimit = false,
                         limitUnits = 1,
                         builtWithoutPosition = true,
-                        buildDuration = 10f,
                         description = "Soldier wielding a special blaster gun shooting Monster Essence projectiles.",
                         additionalDescription = new List<string>() { "medium-loud shooting" },
                     },
@@ -1324,7 +1318,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         spawnAtWorkerPortal = true,
                         consumesPopulationLimit = true,
                         builtWithoutPosition = true,
-                        buildDuration = 10f,
                         description = "Worker is required for obtaining resources and handling traps.",
                         additionalDescription = new List<string>() { "weak melee attack" }, 
                     },
@@ -1717,6 +1710,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 {
                     item.priceItems = costs.buyCosts.ToArray();
                     item.sellItems = costs.sellReceive.ToArray();
+                    item.buildDuration = Gamestatus.Instance.GetItemBuildDuration(item.id);
                 }
             }
         }

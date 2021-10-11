@@ -1605,8 +1605,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                             canScheduleBuild = true;
                         }
                     }
-                    else if (activeBuildingItem.spawnAtWorkerPortal &&
-                             GameobjectHolder.Instance.structures.ContainsKey(typeof(WorkerPortal)))
+                    else if (activeBuildingItem.spawnAtWorkerPortal && GameobjectHolder.Instance.structures.ContainsKey(typeof(BaseCenter)))
                     {
                         if (GetLimitBuildsQueueCount(ScheduledBuildType.Worker) > GetScheduledBuildsCount())
                         {
@@ -1730,9 +1729,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
                 else if (menuItem.spawnAtWorkerPortal)
                 {
-                    if (GameobjectHolder.Instance.structures.ContainsKey(typeof(WorkerPortal)))
+                    if (GameobjectHolder.Instance.structures.ContainsKey(typeof(BaseCenter)))
                     {
-                        var spawners = GameobjectHolder.Instance.structures[typeof(WorkerPortal)];
+                        var spawners = GameobjectHolder.Instance.structures[typeof(BaseCenter)];
 
                         if (spawners.Any())
                         {
@@ -1975,9 +1974,9 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (activeBuildingItem.spawnAtWorkerPortal)
                 {
-                    if (GameobjectHolder.Instance.structures.ContainsKey(typeof(WorkerPortal)))
+                    if (GameobjectHolder.Instance.structures.ContainsKey(typeof(BaseCenter)))
                     {
-                        var spawners = GameobjectHolder.Instance.structures[typeof(WorkerPortal)];
+                        var spawners = GameobjectHolder.Instance.structures[typeof(BaseCenter)];
 
                         if (!spawners.Any())
                         {
@@ -2765,7 +2764,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 type = ScheduledBuildType.Warrior;
             }
             else if (item.spawnAtWorkerPortal &&
-                     GameobjectHolder.Instance.structures.ContainsKey(typeof(WorkerPortal)))
+                     GameobjectHolder.Instance.structures.ContainsKey(typeof(BaseCenter)))
             {
                 type = ScheduledBuildType.Worker;
             }
@@ -2782,8 +2781,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             switch (type)
             {
                 case ScheduledBuildType.Worker:
-                    if (!GameobjectHolder.Instance.structures.ContainsKey(typeof(WorkerPortal))) return 0;
-                    return GameobjectHolder.Instance.structures[typeof(WorkerPortal)].Sum(w => ((WorkerPortal)w).buildUnitsQueueSize);
+                    if (!GameobjectHolder.Instance.structures.ContainsKey(typeof(BaseCenter))) return 0;
+                    return GameobjectHolder.Instance.structures[typeof(BaseCenter)].Sum(w => ((BaseCenter)w).buildUnitsQueueSize);
                 case ScheduledBuildType.Warrior:
                     if (!GameobjectHolder.Instance.structures.ContainsKey(typeof(WarriorPortal))) return 0;
                     return GameobjectHolder.Instance.structures[typeof(WarriorPortal)].Sum(w => ((WarriorPortal)w).buildUnitsQueueSize);
@@ -2801,7 +2800,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 type = ScheduledBuildType.Warrior;
             }
             else if (item.spawnAtWorkerPortal &&
-                     GameobjectHolder.Instance.structures.ContainsKey(typeof(WorkerPortal)))
+                     GameobjectHolder.Instance.structures.ContainsKey(typeof(BaseCenter)))
             {
                 type = ScheduledBuildType.Worker;
             }
@@ -2818,8 +2817,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             switch (type)
             {
                 case ScheduledBuildType.Worker:
-                    if (!GameobjectHolder.Instance.structures.ContainsKey(typeof(WorkerPortal))) return 0;
-                    return GameobjectHolder.Instance.structures[typeof(WorkerPortal)].Count;
+                    if (!GameobjectHolder.Instance.structures.ContainsKey(typeof(BaseCenter))) return 0;
+                    return GameobjectHolder.Instance.structures[typeof(BaseCenter)].Count;
                 case ScheduledBuildType.Warrior:
                     if (!GameobjectHolder.Instance.structures.ContainsKey(typeof(WarriorPortal))) return 0;
                     return GameobjectHolder.Instance.structures[typeof(WarriorPortal)].Count;

@@ -49,12 +49,16 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
 
                         var spawnAtPos = targetPos;
                         Vector3? moveToPosition = null;
+
+                        var isBuiltByWorker = spawnEntity.prefab.GetEntity()?.builtByWorker ?? false;
                         
-                        if (activeBuildingItem.buildDuration > 0)
+                        if (activeBuildingItem.buildDuration > 0 && !isBuiltByWorker)
                         {
                             bool canScheduleBuild = false;
 
-                            if (buildQueue.GetLimitBuildsQueueCount(activeBuildingItem) > buildQueue.GetScheduledBuildsCount())
+                            var queueSize = buildQueue.GetLimitBuildsQueueCount(activeBuildingItem);
+
+                            if (queueSize == -1 || queueSize > buildQueue.GetScheduledBuildsCount())
                             {
                                 canScheduleBuild = true;
                             }
@@ -89,9 +93,9 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
                                 }
                             }
 
-                            if (activeBuildingItem.spawnAtWorkerPortal && GameobjectHolder.Instance.structures.ContainsKey(typeof(WorkerPortal)))
+                            if (activeBuildingItem.spawnAtWorkerPortal && GameobjectHolder.Instance.structures.ContainsKey(typeof(BaseCenter)))
                             {
-                                var spawners = GameobjectHolder.Instance.structures[typeof(WorkerPortal)];
+                                var spawners = GameobjectHolder.Instance.structures[typeof(BaseCenter)];
 
                                 if (spawners.Any())
                                 {

@@ -3,39 +3,28 @@ using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Skills;
 using Assets._ProjectGama.Scripts.Mono.Entities;
+using Sirenix.OdinInspector;
+using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono
 {
-    public class SkillSystem
+    [CreateAssetMenu(fileName = "Skill Settings", menuName = "Gama/Configuration/Skill Settings")]
+    public class SkillSystem : SerializedScriptableObject
     {
-        public Dictionary<SkillTypeId, Skill> skills = new Dictionary<SkillTypeId, Skill>();
-        
         public void Initialize()
         {
-            skills.Add(SkillTypeId.TestSkill, new TestSkill(2f, "Test skill", "Test skill name", SkillTypeId.TestSkill));
-            skills.Add(SkillTypeId.SwitchCombat, new SwitchCombatSkill(1f, "Toggles to next combat type", "Switch Combat", SkillTypeId.SwitchCombat));
         }
 
-        public Skill GetSkill(SkillTypeId typeId)
+        public EntitySkill CreateEntitySkill(Entity entity, Skill skill, int? actionGridIndex)
         {
-            if (skills.ContainsKey(typeId))
-            {
-                return skills[typeId];
-            }
-
-            return null;
-        }
-
-        public EntitySkill CreateEntitySkill(SkillTypeId typeId, int? actionGridIndex)
-        {
-            var skill = GetSkill(typeId);
             if (skill == null) return null;
 
-            return new EntitySkill
-            {
-                skill = skill,
-                actionGridIndex = actionGridIndex
-            };
+            var entitySkill = skill.CreateEntitySkill(entity);
+
+            entitySkill.skill = skill;
+            entitySkill.actionGridIndex = actionGridIndex;
+
+            return entitySkill;
         }
     }
 }

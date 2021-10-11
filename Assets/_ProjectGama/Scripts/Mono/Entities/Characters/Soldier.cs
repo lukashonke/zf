@@ -60,6 +60,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         
         [FoldoutGroup("References")][Sirenix.OdinInspector.ReadOnly]
         public GameObject attackTargetVisualiser;
+        
+        [FoldoutGroup(Constants.balancePrefabTabName)][Tooltip("List of skills this unit has")]
+        public List<SkillSlot> skills;
 
         [JsonProperty][FoldoutGroup("AI")][Tooltip("All historically hated entities are continously 'forgotten' by decreasing their hatred value. This interval specifies how often is hatred reduced. Lower value means if forgets hated objects more quickly.")]
         public float aggressionReduceInterval = 2f;
@@ -181,7 +184,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public bool isAiming;
 
         private bool fixedAttackTargetByPlayer = false;
-
+        
         public Soldier()
         {
             this.team = Team.Player;
@@ -237,13 +240,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 reloadBar = statusbar.LoadBar(StatusbarTypes.Reloadbar, false);
             }
 
-            switch (currentWeapon)
+            if (skills != null)
             {
-                case SoldierWeapon.VanDinci:
-                    AddSkill(Gamesystem.Instance.SkillSystem.CreateEntitySkill(SkillTypeId.SwitchCombat, 8));
-                    break;
+                foreach (SkillSlot skill in skills)
+                {
+                    AddSkill(Gamesystem.Instance.SkillSystem.CreateEntitySkill(this, skill.skill, skill.isVisibleInGrid ? skill.actionGridSlot : (int?)null));
+                }
             }
-            
+
             BuildSkills();
         }
 
@@ -674,6 +678,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     var entity = coll.gameObject.GetEntity();
                     if (entity != null && entity.isAlive)
                     {
+                        var skillTriggerData = new SkillTriggerData()
+                        {
+                            target = entity
+                        };
+                        
+                        foreach (EntitySkill skill in skillData.Values)
+                        {
+                            if (skill.CanUse(entity, skillTriggerData) && skill.OnTrigger(entity, TriggerType.GoToEntityClick, skillTriggerData))
+                            {
+                                return true;
+                            }
+                        }
+                        
                         if (!this.IsFriendly(entity))
                         {
                             OverriddeAttackTarget(entity);

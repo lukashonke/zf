@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Mono;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -65,7 +66,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
     [Serializable]
     public class SkillInfoUnlock
     {
-        public SkillTypeId skill;
+        public Skill skill;
         public int levelRequired;
         
         [FormerlySerializedAs("actionGridIndex")]

@@ -90,7 +90,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Movement")][Tooltip("TODO")]
         public float happinessMovementMul = 1f;
         
-        public List<EntitySkill> skills = new List<EntitySkill>();
+        [FoldoutGroup("Main")][Tooltip("Skill instances with their data")]
+        public Dictionary<Skill, EntitySkill> skillData = new Dictionary<Skill, EntitySkill>();
 
         private bool visualiseOrderCoroutineRunning = false;
         protected bool visualiseOrder;
@@ -227,14 +228,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public void AddSkill(EntitySkill skill, bool rebuildSkills=false)
         {
-            if (this.skills.Any(sk => sk.skill.SkillTypeId == skill.skill.SkillTypeId))
+            if (skillData.ContainsKey(skill.skill))
             {
                 // already has it 
                 return;
             }
             
-            this.skills.Add(skill);
-
+            skill.Initialize(this);
+            
+            skillData.Add(skill.skill, skill);
+            
             if (rebuildSkills)
             {
                 BuildSkills();
@@ -246,7 +249,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (skillActions == null) skillActions = new List<PlayerOrder>();
             else skillActions.Clear();
             
-            foreach (EntitySkill skill in skills)
+            foreach (EntitySkill skill in skillData.Values)
             {
                 if (!skill.actionGridIndex.HasValue) continue;
                 
@@ -254,11 +257,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     skill = skill,
                     preferedSlotIndex = skill.actionGridIndex.Value,
-                    icon = skill.skill.DefaultIcon,
-                    defaultLabel = skill.skill.Name,
-                    defaultDescription = skill.skill.Description
+                    icon = skill.skill.defaultIcon,
+                    defaultLabel = skill.skill.skillName,
+                    defaultDescription = skill.skill.description
                 });    
             }
+        }
+
+        public EntitySkill GetEntitySkill(Skill skill)
+        {
+            if (skillData.TryGetValue(skill, out var entitySkill))
+            {
+                return entitySkill;
+            }
+
+            return null;
         }
 
         public override void AddXp(int xp)
@@ -299,7 +312,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     if (skillUnlock.levelRequired == this.level)
                     {
-                        AddSkill(Gamesystem.Instance.SkillSystem.CreateEntitySkill(skillUnlock.skill, skillUnlock.slot));
+                        AddSkill(Gamesystem.Instance.SkillSystem.CreateEntitySkill(this, skillUnlock.skill, skillUnlock.slot));
                         anyAdded = true;
                     }
                 }

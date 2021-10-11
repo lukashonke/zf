@@ -6,15 +6,19 @@ using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Data.Skills
 {
+    [CreateAssetMenu(fileName = "NEW SKILL", menuName = "Gama/Skills/" + nameof(SwitchCombatSkill))]
     public class SwitchCombatSkill : Skill
     {
-        public SwitchCombatSkill(float reuseDelay, string description, string name, SkillTypeId skillTypeId) : base(reuseDelay, description, name, skillTypeId)
+        public SwitchCombatSkill() : base()
         {
             
         }
 
-        public override void Trigger(Entity entity)
+        public override bool Trigger(EntitySkill entitySkillData, Entity entity, TriggerType triggerType,
+            SkillTriggerData skillTriggerData)
         {
+            if (triggerType != TriggerType.ClickOnSkill) return false;
+            
             if (entity is Character character)
             {
                 if (character.combat is HybridCharacterCombat hybridCombat)
@@ -33,11 +37,18 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
             }
             
             entity.Message("skill triggered");
+
+            return true;
         }
 
-        public override bool CanTrigger(Entity entity)
+        public override bool CanTrigger(EntitySkill entitySkill, Entity entity, SkillTriggerData skillTriggerData)
         {
             return true;
+        }
+
+        public override EntitySkill CreateEntitySkill(Entity owner)
+        {
+            return new EntitySkill();
         }
     }
 }
