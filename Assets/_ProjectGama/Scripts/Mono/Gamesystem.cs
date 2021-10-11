@@ -77,6 +77,9 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public UpgradableConstants upgradableConstants;
         
+        [Required] 
+        public SkillSystem SkillSystem;
+        
         // other
         [FoldoutGroup("References")]public GamespaceCanvas GamespaceCanvas;
         [FoldoutGroup("References")]public ContextMenuManager ContextMenuManager;
@@ -93,7 +96,6 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("References")] public NotificationSystem NotificationSystem;
         [FoldoutGroup("References")] public TileNotifier TileNotifier;
         [FoldoutGroup("References")] public UltimateTextDamageManager TextManager;
-        [FoldoutGroup("References")] public SkillSystem SkillSystem;
 
         //[FoldoutGroup("References")]public MMFeedback MMFeedback;
 
@@ -148,7 +150,6 @@ namespace Assets._ProjectGama.Scripts.Mono
             LightingManager = GameObject.Find("Lighting Manager 2D").GetComponent<LightingManager2D>();
             TileNotifier = GameObject.Find("TileNotifier").GetComponent<TileNotifier>();
             TextManager = GameObject.Find("TextDamageManager").GetComponent<UltimateTextDamageManager>();
-            SkillSystem = new SkillSystem();
             AttackSettings = GameObject.Find("Level").GetComponent<AttackSettings>();
             StartSettings = GameObject.Find("Level").GetComponent<StartSettings>();
             

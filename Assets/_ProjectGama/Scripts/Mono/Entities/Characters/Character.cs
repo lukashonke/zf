@@ -952,10 +952,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             return true;
         }
+        
+        public delegate void PlayerMovementTargetChangeDelegate(Entity entity);
+        public event PlayerMovementTargetChangeDelegate PlayerMoveTargetChange;
 
         public virtual void OnPlayerMovementTargetChange()
         {
-
+            PlayerMoveTargetChange?.Invoke(this);
         }
 
         public override void OnKill(Entity target)

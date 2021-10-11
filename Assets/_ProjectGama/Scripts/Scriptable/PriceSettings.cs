@@ -66,6 +66,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
 
         public Dictionary<PrefabIds, ItemCosts> CopyCosts()
         {
+            Initialize();
             return (Dictionary<PrefabIds, ItemCosts>) SerializationUtility.CreateCopy(costs);
         }
     }

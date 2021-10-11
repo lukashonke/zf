@@ -103,6 +103,11 @@ namespace Assets._ProjectGama.Scripts.Mono
             resourceMetadata[GameResource.PiercingIronBullet].tradeSettings.slotTaken = 1;
         }
 
+        public void Awake()
+        {
+            currentCosts = Gamesystem.Instance.priceSettings.CopyCosts();
+        }
+
         public void Start()
         {
             InitializeReferences();
@@ -110,8 +115,6 @@ namespace Assets._ProjectGama.Scripts.Mono
             StartCoroutine(UpdateStatusTexts());
 
             UpdatePopulationLimit();
-            
-            currentCosts = Gamesystem.Instance.priceSettings.CopyCosts();
         }
 
         public void InitializeReferences()

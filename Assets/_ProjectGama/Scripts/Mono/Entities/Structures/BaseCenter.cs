@@ -23,5 +23,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public BaseCenter()
         {
         }
+        
+        public override bool HasSpawnWaypoint()
+        {
+            return true;
+        }
     }
 }

@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
+using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.AmmoEffects;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
@@ -67,7 +68,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
     [Serializable]
     public class AddSkillUpgradeEffect : UpgradeEffect
     {
-        public SkillTypeId skill;
+        public Skill skill;
 
         [Tooltip("Index (position) in the player grid where this skill will be.")]
         [ValueDropdown("actionGridValue")]
@@ -93,7 +94,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
         {
             if (e is Player p)
             {
-                p.AddSkill(Gamesystem.Instance.SkillSystem.CreateEntitySkill(skill, slot));
+                p.AddSkill(Gamesystem.Instance.SkillSystem.CreateEntitySkill(e, skill, slot));
             }
         }
     }
