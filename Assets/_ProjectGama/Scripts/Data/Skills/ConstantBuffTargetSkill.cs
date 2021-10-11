@@ -43,7 +43,7 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
 
         public override bool CanTrigger(EntitySkill entitySkill, Entity entity, SkillTriggerData skillTriggerData)
         {
-            if (entity.IsCastingSkill()) return false;
+            if (entity is Character ch && ch.IsCastingSkill()) return false;
 
             return true;
         }

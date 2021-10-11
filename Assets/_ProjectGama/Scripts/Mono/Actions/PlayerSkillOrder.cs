@@ -27,7 +27,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
             if (skill.CanUse(source, triggerData))
             {
                 skill.OnTrigger(source, TriggerType.ClickOnSkill, triggerData);
-                RefreshIn(skill.skill.reuseDelay + 0.1f);
+                RefreshIn(skill.skill.castDuration + skill.skill.reuseDelay + 0.1f);
             }
         }
 

@@ -176,8 +176,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         private Dictionary<LineRenderer, Func<Vector3[]>> lineRenderers;
 
-        private bool isCastingSkill;
-
         public Entity()
         {
             
@@ -2280,13 +2278,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         {
             return true;
         }
-
-        public virtual void SetIsCastingSkill(bool b)
-        {
-            isCastingSkill = b;
-        }
-
-        public virtual bool IsCastingSkill() => isCastingSkill;
 
         private string savePrefabId;
         public string GetSavePrefabId()

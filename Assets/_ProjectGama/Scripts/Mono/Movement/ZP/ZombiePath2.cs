@@ -45,7 +45,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
 
         public bool CanMoveByItself()
         {
-            return rb.velocity.sqrMagnitude < 0.05f && character.aiMovementBlockedUntil < Time.time;
+            return rb.velocity.sqrMagnitude < 0.05f && character.aiMovementBlockedUntil < Time.time && character.CanMoveByItself();
         }
 
         protected virtual void FixedUpdate() 

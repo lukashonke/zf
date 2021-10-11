@@ -20,7 +20,11 @@ namespace Assets._ProjectGama.Scripts.Data
         
         public float reuseDelay;
 
+        public float castDuration;
+
         public Sprite defaultIcon = Gamesystem.References.genericIcon;
+
+        public bool canMoveWhileCasting;
 
         public int defaultHotkey;
 
@@ -47,7 +51,17 @@ namespace Assets._ProjectGama.Scripts.Data
             }
 
             return default(T);
-        } 
+        }
+
+        protected bool CanCastActiveSkill(Entity entity)
+        {
+            if (entity is Character ch)
+            {
+                return !ch.IsCastingSkill();
+            }
+
+            return false;
+        }
     }
 
     public class EntitySkill

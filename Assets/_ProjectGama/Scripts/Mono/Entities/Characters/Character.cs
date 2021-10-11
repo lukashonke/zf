@@ -55,6 +55,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("References")][Tooltip("AI of this entity.")] [ReadOnly]
         public BaseAi Ai;
         
+        [HideInInspector][FoldoutGroup("References")][Tooltip("Shows progress of casting.")]
+        public StatusbarData castBar;
+        
         [HideInInspector][FoldoutGroup("References")] public Collider2D colliderWithWalls; // if entity has a collider with layer ColliderWithWalls, it will be here
 
         [FoldoutGroup("References")]
@@ -325,6 +328,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         private float deadBodyNotPickedUpTime = 0;
         private Color defaultSpriteColor;
+        
+        private bool isCastingSkill;
+        private Skill currentCastingSkill;
         #endregion
 
         public Character()
@@ -397,6 +403,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (renderer != null)
             {
                 renderer.sortingOrder = Random.Range(1, 1000);
+            }
+            
+            if (statusbar != null)
+            {
+                castBar = statusbar.LoadBar(StatusbarTypes.Castbar, false);
             }
             
             SetSpeed(moveSpeed);
@@ -2414,6 +2425,78 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 SetPathSmoothingType(GetDefaultPathSmoothing());
             }
+        }
+        
+        public virtual void SetIsCastingSkill(bool b, Skill skill=null, float? castDuration=null)
+        {
+            isCastingSkill = b;
+            currentCastingSkill = skill;
+
+            if (castDuration.HasValue)
+            {
+                StartCastProgressBar(castDuration.Value);
+            }
+        }
+
+        private bool updatingProgressBar = false;
+        
+        public virtual bool IsCastingSkill() => isCastingSkill;
+
+        public virtual Skill GetCurrentCastingSkill() => currentCastingSkill;
+
+        public void StartCastProgressBar(float duration)
+        {
+            if (castBar == null) return;
+            
+            StartCoroutine(CastProgressBar(duration));
+        }
+        
+        const float castBarReloadRefreshRate = .05f;
+        const int castbarReloadRefreshRateMs = (int) (castBarReloadRefreshRate * 1000);
+        static WaitForSeconds castBarWaiter = new WaitForSeconds(castBarReloadRefreshRate);
+
+        private IEnumerator CastProgressBar(float duration)
+        {
+            updatingProgressBar = true;
+            
+            castBar.show = true;
+            castBar.maxValue = (int) (duration*1000);
+            castBar.value = 0;
+            
+            statusbar.Recalculate(castBar);
+            
+            while (duration > 0 && updatingProgressBar)
+            {
+                duration -= castBarReloadRefreshRate;
+
+                castBar.value += castbarReloadRefreshRateMs;
+                statusbar.Recalculate(castBar);
+
+                yield return castBarWaiter;
+            }
+
+            castBar.show = false;
+            statusbar.Recalculate(castBar);
+
+            updatingProgressBar = false;
+        }
+
+        public void AbortCastProgressBar()
+        {
+            updatingProgressBar = false;
+        }
+
+        public bool CanMoveByItself()
+        {
+            if (IsCastingSkill())
+            {
+                if (!currentCastingSkill.canMoveWhileCasting)
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
 
 #if GAMA_DEBUG_STATE

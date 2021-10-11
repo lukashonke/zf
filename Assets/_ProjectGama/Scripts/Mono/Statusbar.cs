@@ -11,7 +11,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         Stress,
         ZombieRage, // TODO implement
         MeleeBar,
-        Work
+        Work,
+        Castbar
     }
 
     public class StatusbarData
@@ -78,6 +79,18 @@ namespace Assets._ProjectGama.Scripts.Mono
                     break;
                 case StatusbarTypes.Work:
                     go = this.gameObject.GetChildrenWithName("WorkBar")[0].gameObject;
+                    break;
+                case StatusbarTypes.Castbar:
+                    var children = this.gameObject.GetChildrenWithName("CastBar");
+
+                    if (children.Length > 0)
+                    {
+                        go = children[0].gameObject;
+                    }
+                    else
+                    {
+                        return null;
+                    }
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(typ), typ, null);
