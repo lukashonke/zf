@@ -93,5 +93,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
 
         [OdinSerialize]
         public Dictionary<string, bool> hideWeapon = new Dictionary<string, bool>();
+        
+        //TODO animation controller, propably
     }
 }

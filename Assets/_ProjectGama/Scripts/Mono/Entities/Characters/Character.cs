@@ -39,6 +39,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Serialization;
 using AttackType = _ProjectGama.Scripts.Common.AttackType;
+using Guid = System.Guid;
 using Random = UnityEngine.Random;
 using Tree = Assets._ProjectGama.Scripts.Mono.Entities.Environment.Tree;
 
@@ -297,6 +298,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public BaseAmmoEffect selectedAmmoEffect; // TODO handle no ammo effect
         
         [HideInInspector] public Structure structureStandingOn;
+        
+        [HideInInspector]
+        public string currentVisualsName;
 
         [HideInInspector]
         public bool transformationCoroutineRunning = false;
@@ -1219,6 +1223,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public virtual bool CanBeginMeleeAttack(GameObject target)
         {
+            if (IsCastingSkill()) return false;
+            
             return combat.CanBeginMeleeAttack(target);
         }
 
@@ -1290,6 +1296,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         
         public virtual void OnSetCombat(CharacterCombat characterCombat, string combatName)
         {
+        }
+
+        public virtual void SetVisuals(string name)
+        {
+            currentVisualsName = name;
+            
+            var settings = Gamesystem.Instance.visualSettings.prefabVisualSettings[this.prefabId];
+
+            var sprite = settings.visuals[name];
+            
+            this.spriteRenderer.sprite = sprite;
+        }
+
+        public virtual void ResetVisuals()
+        {
+            //nothing, has to be set manually here
         }
         
         public virtual void RegenerateHp()
@@ -2436,14 +2458,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return true;
         }
         
-        public virtual void SetIsCastingSkill(bool b, Skill skill=null, float? castDuration=null)
+        public virtual void SetIsCastingSkill(bool b, Skill skill=null, float? castDuration=null, float? castStartAt=null)
         {
             isCastingSkill = b;
             currentCastingSkill = skill;
 
             if (castDuration.HasValue)
             {
-                StartCastProgressBar(castDuration.Value);
+                StartCastProgressBar(castDuration.Value, castStartAt);
+            }
+
+            if (!b)
+            {
+                AbortCastProgressBar();
             }
         }
 
@@ -2453,24 +2480,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public virtual Skill GetCurrentCastingSkill() => currentCastingSkill;
 
-        public void StartCastProgressBar(float duration)
+        public void StartCastProgressBar(float duration, float? castStartAt)
         {
             if (castBar == null) return;
             
-            StartCoroutine(CastProgressBar(duration));
+            StartCoroutine(CastProgressBar(duration, castStartAt));
         }
         
         const float castBarReloadRefreshRate = .05f;
         const int castbarReloadRefreshRateMs = (int) (castBarReloadRefreshRate * 1000);
         static WaitForSeconds castBarWaiter = new WaitForSeconds(castBarReloadRefreshRate);
 
-        private IEnumerator CastProgressBar(float duration)
+        private IEnumerator CastProgressBar(float duration, float? castStartAt)
         {
+            string guid = Guid.NewGuid().ToString();
+            
             updatingProgressBar = true;
             
             castBar.show = true;
             castBar.maxValue = (int) (duration*1000);
-            castBar.value = 0;
+            castBar.value = castStartAt.HasValue ? (int) (castStartAt.Value * 1000) : 0;
+            castBar.handlerId = guid;
             
             statusbar.Recalculate(castBar);
             
@@ -2482,6 +2512,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 statusbar.Recalculate(castBar);
 
                 yield return castBarWaiter;
+                
+                if (castBar.handlerId != guid)
+                {
+                    yield break;
+                }
             }
 
             castBar.show = false;
@@ -2493,6 +2528,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public void AbortCastProgressBar()
         {
             updatingProgressBar = false;
+
+            if (castBar != null)
+            {
+                castBar.show = false;
+                statusbar.Recalculate(castBar);
+            }
         }
 
         public bool CanMoveByItself()

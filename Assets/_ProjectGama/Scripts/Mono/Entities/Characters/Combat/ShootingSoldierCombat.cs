@@ -275,6 +275,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                 return CanFireResult.AbortAim;
             }
 
+            if (soldier.IsCastingSkill())
+            {
+                return CanFireResult.AbortAim;
+            }
+
             if (target.GetEntity() is Entity e && !e.isAlive)
             {
                 return CanFireResult.AbortAim;

@@ -42,7 +42,7 @@ namespace Assets._ProjectGama.Scripts.Data
             
         }
 
-        public virtual bool Cancel(CancelType cancelType)
+        public virtual bool Cancel(Entity entity, CancelType cancelType)
         {
             return false;
         }
@@ -117,9 +117,9 @@ namespace Assets._ProjectGama.Scripts.Data
             return skill.Trigger(this, entity, triggerType, triggerData);
         }
 
-        public bool OnCancel(CancelType cancelType)
+        public bool OnCancel(Entity owner, CancelType cancelType)
         {
-            return skill.Cancel(cancelType);
+            return skill.Cancel(owner, cancelType);
         }
     }
 

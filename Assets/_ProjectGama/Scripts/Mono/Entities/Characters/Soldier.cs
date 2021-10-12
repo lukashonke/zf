@@ -873,8 +873,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             switch (currentWeapon)
             {
                 case SoldierWeapon.VanDinci:
+
                     var settings = Gamesystem.Instance.visualSettings.prefabVisualSettings[this.prefabId];
-                    var sprite = settings.visuals[combatName];
+                    
+                    SetVisuals(combatName);
 
                     if (settings.hideWeapon.TryGetValue(combatName, out bool hideWeapon))
                     {
@@ -884,8 +886,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         }    
                     }
 
-                    this.spriteRenderer.sprite = sprite;
-
                     if (characterCombat is ShootingSoldierCombat)
                     {
                         this.attackType = AttackType.StoneBullet;
@@ -893,6 +893,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     else if (characterCombat is AnimationMeleeCombat)
                     {
                         this.attackType = AttackType.MeleeSmashing;
+                    }
+                    
+                    break;
+            }
+        }
+
+        public override void ResetVisuals()
+        {
+            switch (currentWeapon)
+            {
+                case SoldierWeapon.VanDinci:
+                    if (combat is HybridCharacterCombat hybridCombat)
+                    {
+                        SetVisuals(hybridCombat.activeCombat.GetCombatName());
                     }
                     
                     break;

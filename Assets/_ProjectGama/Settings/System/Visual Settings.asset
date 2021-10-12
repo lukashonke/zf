@@ -104,6 +104,7 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 9279f9418af79eb4398f44063a39b62c, type: 3}
     - {fileID: 21300000, guid: 235c98045b9f1174eba1046d6af47f72, type: 3}
     - {fileID: 21300000, guid: ec68b72f1dc0ec24d82b1d3191b9849e, type: 3}
+    - {fileID: 21300000, guid: c2c71a7248ae59f48a35ed2f1ef99705, type: 3}
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -1773,7 +1774,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 12
-      Data: 2
+      Data: 3
     - Name: 
       Entry: 7
       Data: 
@@ -1795,6 +1796,18 @@ MonoBehaviour:
     - Name: $v
       Entry: 10
       Data: 87
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: painting
+    - Name: $v
+      Entry: 10
+      Data: 88
     - Name: 
       Entry: 8
       Data: 

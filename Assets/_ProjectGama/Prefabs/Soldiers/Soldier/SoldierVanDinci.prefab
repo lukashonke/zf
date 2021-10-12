@@ -653,6 +653,10 @@ MonoBehaviour:
     isVisibleInGrid: 0
     hotkey: 0
     actionGridSlot: 0
+  - skill: {fileID: 11400000, guid: f42b9dcfc99f10449b1cc92802837ae1, type: 2}
+    isVisibleInGrid: 1
+    hotkey: 101
+    actionGridSlot: 10
   aggressionReduceInterval: 3
   aiUpdateInterval: 0.5
   visibilityRange: 7

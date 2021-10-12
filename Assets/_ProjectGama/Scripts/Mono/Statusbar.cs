@@ -20,6 +20,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public int maxValue;
         public int value;
 
+        public string handlerId;
+
         /// <summary>
         /// if true, this statusbar is refreshed every game's frame, not manually via calling Recalculate()
         /// </summary>

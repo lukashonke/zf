@@ -33,7 +33,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                 return;
             }*/
 
-            if (character.attackTarget != null && character.attackTarget.isAlive)
+            if (character.attackTarget != null && character.attackTarget.isAlive && character.CanBeginMeleeAttack(character.attackTarget.gameObject))
             {
                 var dist = Utils.Dist1(character.attackTarget.GetBoundsPosition(character.GetPosition()), character.GetPosition());
 
