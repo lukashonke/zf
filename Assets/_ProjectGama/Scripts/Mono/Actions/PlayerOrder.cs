@@ -70,6 +70,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
         /// </summary>
         public Sprite icon;
 
+        public bool isBeingDisplayed;
+
         public GameobjectSelector.UnitActionPlaceholder actionPlaceholder;
 
         public virtual void OnSelect(List<Entity> selectedEntities, int value)
@@ -91,12 +93,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
         {
             actionPlaceholder.buttonGameobject.SetActive(true);
             actionPlaceholder.tooltip.SetActive(false);
+            actionPlaceholder.time.enabled = false;
+            isBeingDisplayed = true;
         }
 
         public virtual void Deactivate()
         {
             actionPlaceholder.buttonGameobject.SetActive(false);
             actionPlaceholder.tooltip.SetActive(false);
+            actionPlaceholder.time.enabled = false;
+            isBeingDisplayed = false;
         }
 
         public virtual bool IsVisible(List<Entity> selectedEntities)
@@ -111,7 +117,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
 
         public virtual void RefreshIn(float duration)
         {
-            Gamesystem.Instance.GameobjectSelector.ScheduleRefresh(this, duration);
         }
     }
 }

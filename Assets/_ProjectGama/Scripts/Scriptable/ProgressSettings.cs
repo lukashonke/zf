@@ -69,6 +69,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         public Skill skill;
         public int levelRequired;
         
+        public Hotkeys hotkey;
+        
         [FormerlySerializedAs("actionGridIndex")]
         [Tooltip("Index (position) in the player grid where this skill will be.")]
         [ValueDropdown("actionGridValue")]

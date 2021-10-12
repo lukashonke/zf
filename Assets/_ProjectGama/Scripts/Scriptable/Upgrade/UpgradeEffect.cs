@@ -73,6 +73,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
         [Tooltip("Index (position) in the player grid where this skill will be.")]
         [ValueDropdown("actionGridValue")]
         public int slot;
+        
+        public Hotkeys hotkey;
 
         private static IEnumerable actionGridValue = new ValueDropdownList<int>()
         {
@@ -94,7 +96,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
         {
             if (e is Player p)
             {
-                p.AddSkill(Gamesystem.Instance.SkillSystem.CreateEntitySkill(e, skill, slot));
+                p.AddSkill(Gamesystem.Instance.SkillSystem.CreateEntitySkill(e, skill, slot, hotkey));
             }
         }
     }

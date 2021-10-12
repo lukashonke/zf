@@ -59,6 +59,17 @@ namespace Assets._ProjectGama.Scripts.Util
         public static int seeLayerDeadBodyAndAliveMask = seeLayerMask | seeLayerDeadBodyMask;
 
         public static int livingLayerMask = 1 << Utils.SOLDIERS_LAYER | 1 << Utils.ENEMIES_LAYER | 1 << Utils.DEADBODY_LAYER;
+        
+        public static List<int> hotKeys;
+        static Utils()
+        {
+            hotKeys = new List<int>();
+            foreach (Hotkeys keys in Enum.GetValues(typeof(Hotkeys)))
+            {
+                hotKeys.Add((int)keys);
+            }
+        }
+
 
         /// <summary>
         /// Get a list of all colliders that fall within a circular area.
@@ -1461,6 +1472,39 @@ namespace Assets._ProjectGama.Scripts.Util
             var stage = (Time.time*speed) % (angle * 4) > (angle*2) ? -1 : 1;
 
             return ((Time.time * speed) % (angle*2) - angle) * stage;
+        }
+
+        public static bool IsAnyHotkeyButtonDown()
+        {
+            for (var index = 0; index < hotKeys.Count; index++)
+            {
+                var key = hotKeys[index];
+                if (Input.GetKeyDown((KeyCode) key))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        public static string GetHotkeyUiName(this Hotkeys hotkey)
+        {
+            switch (hotkey)
+            {
+                case Hotkeys.Key0: return "0";
+                case Hotkeys.Key1: return "1";
+                case Hotkeys.Key2: return "2";
+                case Hotkeys.Key3: return "3";
+                case Hotkeys.Key4: return "4";
+                case Hotkeys.Key5: return "5";
+                case Hotkeys.Key6: return "6";
+                case Hotkeys.Key7: return "7";
+                case Hotkeys.Key8: return "8";
+                case Hotkeys.Key9: return "9";
+            }
+
+            return hotkey.ToString();
         }
     }
 }

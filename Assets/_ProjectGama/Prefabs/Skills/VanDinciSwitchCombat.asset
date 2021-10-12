@@ -23,6 +23,7 @@ MonoBehaviour:
     SerializationNodes: []
   skillName: "Rychl\xE1 modifikace"
   description: Prepina mezi bojem na blizko a na dalku
-  reuseDelay: 0
+  reuseDelay: 3
+  castDuration: 1
   defaultIcon: {fileID: 21300000, guid: dcdaf444a473842488a2e70a3e4da341, type: 3}
-  defaultHotkey: 0
+  canMoveWhileCasting: 0

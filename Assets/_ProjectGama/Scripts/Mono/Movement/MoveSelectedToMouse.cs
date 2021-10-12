@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
@@ -47,11 +48,31 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
 
             if (Input.GetKeyDown(KeyCode.S))
             {
-                if (Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters().Count > 0)
+                var selected = Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters();
+                if (selected.Count > 0)
                 {
-                    foreach (Character character in Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters())
+                    foreach (Character character in selected)
                     {
                         character.StopMovement();
+                    }
+                }
+            }
+
+            if (Utils.IsAnyHotkeyButtonDown())
+            {
+                var selected = Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters();
+
+                foreach (int hotKey in Utils.hotKeys)
+                {
+                    if (Input.GetKeyDown((KeyCode) hotKey))
+                    {
+                        foreach (Character character in selected)
+                        {
+                            if (character is Player player)
+                            {
+                                player.OnHotkeyDown((Hotkeys) hotKey);
+                            }
+                        }
                     }
                 }
             }

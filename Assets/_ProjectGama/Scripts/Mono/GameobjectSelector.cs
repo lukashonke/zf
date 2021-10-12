@@ -35,6 +35,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         /// </summary>
         public Entity singleSelectedEntity;
 
+        public List<Entity> selectedEntities;
+
         public bool isSelectingZombies = false;
 
         public Canvas canvas;
@@ -68,6 +70,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             public GameObject tooltip;
             public TextMeshProUGUI tooltipTitle;
             public TextMeshProUGUI tooltipDescription;
+            public TextMeshProUGUI time;
+            public Image overlay;
             
             public GameObject buyTooltip;
         }
@@ -93,6 +97,10 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 var button = order.gameObject.GetComponent<Button>();
                 var icon = order.Find("Icon").GetComponent<Image>();
+
+                var progress = order.Find("Progress");
+                var time = progress.GetComponentInChildren<TextMeshProUGUI>();
+                var overlayImage = progress.GetComponent<Image>();
                 
                 var tooltip = Instantiate(Gamesystem.Instance.MapEditor.orderTooltip, Vector3.zero, Quaternion.identity, order);
                 var buyTooltip = Instantiate(Gamesystem.Instance.MapEditor.orderBuyTooltip, Vector3.zero, Quaternion.identity, order);
@@ -119,7 +127,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                     tooltip = tooltip,
                     tooltipTitle = tooltipTitle,
                     buyTooltip = buyTooltip,
-                    tooltipDescription = tooltipDescription
+                    tooltipDescription = tooltipDescription,
+                    overlay = overlayImage,
+                    time = time
                 };
                 
                 order.gameObject.SetActive(false);
@@ -431,6 +441,15 @@ namespace Assets._ProjectGama.Scripts.Mono
             if (s.IsSelectedByPlayer != value)
             {
                 s.IsSelectedByPlayer = value;
+
+                if (value)
+                {
+                    Gamesystem.Instance.GameobjectSelector.selectedEntities.Add(s);
+                }
+                else
+                {
+                    Gamesystem.Instance.GameobjectSelector.selectedEntities.Remove(s);
+                }
             }
         }
 
@@ -466,16 +485,9 @@ namespace Assets._ProjectGama.Scripts.Mono
         
         public List<Entity> GetSelectedEntities()
         {
-            if (isSelectingZombies)
-            {
-                return new List<Entity>(GameobjectHolder.Instance.zombies.Where(x => x.IsSelectedByPlayer));
-            }
-            else
-            {
-                return new List<Entity>(GameobjectHolder.Instance.players.Where(x => x.IsSelectedByPlayer));
-            }
+            return selectedEntities;
         }
-
+        
         public void SelectSingleEntity(Entity entity)
         {
             if (GetSelectedCharacters().Any())
@@ -517,6 +529,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 singleSelectedEntity.IsSelectedByPlayer = false;
                 singleSelectedEntity = null;
             }
+            
+            selectedEntities.Clear();
 
             OnSelectionChanged(false);
         }
@@ -628,15 +642,32 @@ namespace Assets._ProjectGama.Scripts.Mono
             Gamesystem.Instance.MapEditor.RefreshSpawnWaypointVisibility();
         }
 
-        public void ScheduleRefresh(PlayerOrder action, float duration)
+        /*public void ScheduleRefresh(PlayerSkillOrder action, float duration, float refreshInterval)
         {
-            StartCoroutine(RefreshCoroutine(action, duration));
-        }
-
-        private IEnumerator RefreshCoroutine(PlayerOrder action, float duration)
+            //StartCoroutine(RefreshSkillOrderCoroutine(action, duration, refreshInterval));
+        }*/
+        
+        /*private IEnumerator RefreshSkillOrderCoroutine(PlayerSkillOrder action, float duration, float refreshInterval)
         {
-            yield return new WaitForSeconds(duration);
+            var waiter = new WaitForSeconds(refreshInterval);
+            
+            while (duration > 0)
+            {
+                duration -= refreshInterval;
 
+                if (action.Refresh())
+                {
+                    yield break;
+                }
+
+                yield return waiter;
+            }
+
+            action.Refresh();
+        }*/
+
+        /*private bool RefreshOrder(PlayerOrder action)
+        {
             List<Entity> selected = null;
             
             if (GetSingleSelectedEntity() != null)
@@ -646,7 +677,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     ? singleSelectedEntity.parentCompositeStructure
                     : singleSelectedEntity; 
                 
-                selected = new List<Entity>() {singleSelectedEntityRepresentant};
+                selected = new List<Entity>(1) {singleSelectedEntityRepresentant};
             }
             else
             {
@@ -655,10 +686,11 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             if (selected != null && selected.Count > 0)
             {
-                var button = action.actionPlaceholder.button;
-                button.interactable = action.IsClickable(selected);    
+                return action.Refresh(selected);
             }
-        }
+
+            return false;
+        }*/
 
         private bool DrawAction(List<Entity> selected, PlayerOrder action, Type type)
         {

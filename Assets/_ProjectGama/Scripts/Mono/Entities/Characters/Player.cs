@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
@@ -10,6 +11,7 @@ using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Actions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Scriptable;
+using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using Sirenix.OdinInspector;
@@ -253,14 +255,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 if (!skill.actionGridIndex.HasValue) continue;
                 
-                skillActions.Add(new PlayerSkillOrder()
+                var order = new PlayerSkillOrder()
                 {
                     skill = skill,
                     preferedSlotIndex = skill.actionGridIndex.Value,
-                    icon = skill.skill.defaultIcon,
+                    icon = skill.skill.defaultIcon ? skill.skill.defaultIcon : Gamesystem.References.genericIcon,
                     defaultLabel = skill.skill.skillName,
-                    defaultDescription = skill.skill.description
-                });    
+                    defaultDescription = $"{skill.skill.description}{System.Environment.NewLine}{System.Environment.NewLine}Shortcut: [{skill.hotkey.GetHotkeyUiName()}]"
+                };
+
+                skillActions.Add(order);    
             }
         }
 
@@ -312,7 +316,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     if (skillUnlock.levelRequired == this.level)
                     {
-                        AddSkill(Gamesystem.Instance.SkillSystem.CreateEntitySkill(this, skillUnlock.skill, skillUnlock.slot));
+                        AddSkill(Gamesystem.Instance.SkillSystem.CreateEntitySkill(this, skillUnlock.skill, skillUnlock.slot, skillUnlock.hotkey));
                         anyAdded = true;
                     }
                 }
@@ -674,6 +678,29 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override bool CanWalkOnWalls()
         {
             return true;
+        }
+
+        public void OnHotkeyDown(Hotkeys hotkey)
+        {
+            if (skillData != null)
+            {
+                foreach (EntitySkill skill in skillData.Values)
+                {
+                    if (skill.hotkey == hotkey)
+                    {
+                        var triggerData = new SkillTriggerData()
+                        {
+
+                        };
+
+                        if (skill.CanUse(this, triggerData))
+                        {
+                            skill.OnTrigger(this, TriggerType.ClickOnSkill, triggerData);
+                            //skill.skillUiOrder.RefreshIn(skill.skill.castDuration + skill.skill.reuseDelay + 0.1f);
+                        }
+                    }
+                }
+            }
         }
         
         private static void OnStop(List<Entity> obj, int val)

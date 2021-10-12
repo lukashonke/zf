@@ -244,7 +244,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 foreach (SkillSlot skill in skills)
                 {
-                    AddSkill(Gamesystem.Instance.SkillSystem.CreateEntitySkill(this, skill.skill, skill.isVisibleInGrid ? skill.actionGridSlot : (int?)null));
+                    AddSkill(Gamesystem.Instance.SkillSystem.CreateEntitySkill(this, skill.skill, skill.isVisibleInGrid ? skill.actionGridSlot : (int?)null, skill.hotkey));
                 }
             }
 

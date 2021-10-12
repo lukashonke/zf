@@ -15,7 +15,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
         }
 
-        public EntitySkill CreateEntitySkill(Entity entity, Skill skill, int? actionGridIndex)
+        public EntitySkill CreateEntitySkill(Entity entity, Skill skill, int? actionGridIndex, Hotkeys hotkey)
         {
             if (skill == null) return null;
 
@@ -23,6 +23,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             entitySkill.skill = skill;
             entitySkill.actionGridIndex = actionGridIndex;
+            entitySkill.hotkey = hotkey;
 
             return entitySkill;
         }

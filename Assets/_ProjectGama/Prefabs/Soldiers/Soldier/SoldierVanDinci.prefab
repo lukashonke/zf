@@ -281,6 +281,9 @@ MonoBehaviour:
     - Name: Ai
       Entry: 6
       Data: 
+    - Name: castBar
+      Entry: 6
+      Data: 
     - Name: animationReferences
       Entry: 7
       Data: 0|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[UnityEngine.AnimationClip,
@@ -644,9 +647,11 @@ MonoBehaviour:
   skills:
   - skill: {fileID: 11400000, guid: d796a7135d185274794f8e20bdc3e055, type: 2}
     isVisibleInGrid: 1
+    hotkey: 113
     actionGridSlot: 8
   - skill: {fileID: 11400000, guid: 41c8c79a4579e9f40a9b82942486f337, type: 2}
     isVisibleInGrid: 0
+    hotkey: 0
     actionGridSlot: 0
   aggressionReduceInterval: 3
   aiUpdateInterval: 0.5

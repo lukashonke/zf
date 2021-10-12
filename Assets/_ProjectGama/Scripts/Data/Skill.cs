@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
+using Assets._ProjectGama.Scripts.Mono.Actions;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Sirenix.OdinInspector;
@@ -22,11 +23,9 @@ namespace Assets._ProjectGama.Scripts.Data
 
         public float castDuration;
 
-        public Sprite defaultIcon = Gamesystem.References.genericIcon;
+        public Sprite defaultIcon;
 
         public bool canMoveWhileCasting;
-
-        public int defaultHotkey;
 
         public virtual bool Trigger(EntitySkill entitySkillData, Entity entity, TriggerType triggerType,
             SkillTriggerData skillTriggerData)
@@ -43,6 +42,11 @@ namespace Assets._ProjectGama.Scripts.Data
             
         }
 
+        public virtual bool Cancel(CancelType cancelType)
+        {
+            return false;
+        }
+
         protected T GetEntityData<T>(Entity entity) where T : EntitySkill
         {
             if (entity is Player player)
@@ -55,12 +59,7 @@ namespace Assets._ProjectGama.Scripts.Data
 
         protected bool CanCastActiveSkill(Entity entity)
         {
-            if (entity is Character ch)
-            {
-                return !ch.IsCastingSkill();
-            }
-
-            return false;
+            return entity.CanCastActiveSkill(this);
         }
     }
 
@@ -69,9 +68,12 @@ namespace Assets._ProjectGama.Scripts.Data
         public Skill skill;
 
         public int? actionGridIndex;
+        
+        public Hotkeys hotkey;
 
-        public float lastUsed;
-
+        public float lastUsedTime;
+        public float nextUseTime;
+        
         public virtual void Initialize(Entity owner)
         {
             skill.Initialize(owner);
@@ -79,14 +81,45 @@ namespace Assets._ProjectGama.Scripts.Data
 
         public bool CanUse(Entity entity, SkillTriggerData triggerData)
         {
-            return Time.time > (lastUsed + skill.reuseDelay) && skill.CanTrigger(this, entity, triggerData);
+            return Time.time > (nextUseTime) && skill.CanTrigger(this, entity, triggerData);
+        }
+
+        public float GetReloadProgress()
+        {
+            if (nextUseTime > Time.time)
+            {
+                return Mathf.InverseLerp(lastUsedTime, nextUseTime, Time.time);
+            }
+
+            return 1;
+        }
+
+        public int GetReloadRemainingSeconds()
+        {
+            if (nextUseTime > Time.time)
+            {
+                return (int) Mathf.Ceil(nextUseTime - Time.time);
+            }
+
+            return 0;
+        }
+
+        public float GetCastProgress()
+        {
+            return Mathf.InverseLerp(lastUsedTime, lastUsedTime + skill.castDuration, Time.time);
         }
 
         public bool OnTrigger(Entity entity, TriggerType triggerType, SkillTriggerData triggerData)
         {
-            lastUsed = Time.time;
+            lastUsedTime = Time.time;
+            nextUseTime = Time.time + skill.reuseDelay;
 
             return skill.Trigger(this, entity, triggerType, triggerData);
+        }
+
+        public bool OnCancel(CancelType cancelType)
+        {
+            return skill.Cancel(cancelType);
         }
     }
 
@@ -101,12 +134,19 @@ namespace Assets._ProjectGama.Scripts.Data
         GoToEntityClick
     }
 
+    public enum CancelType
+    {
+        Manual
+    }
+
     [Serializable]
     public class SkillSlot
     {
         public Skill skill;
 
         public bool isVisibleInGrid = true;
+        
+        public Hotkeys hotkey;
 
         [ValueDropdown("actionGridValue")]
         [ShowIf("isVisibleInGrid")]

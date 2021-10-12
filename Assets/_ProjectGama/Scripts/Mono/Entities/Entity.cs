@@ -737,6 +737,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
             if (IsSelectedByPlayer)
             {
+                Gamesystem.Instance.GameobjectSelector.selectedEntities.Remove(this);
                 IsSelectedByPlayer = false;
             }
 
@@ -2277,6 +2278,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public virtual bool CanReceiveGlobalUpgrade()
         {
             return true;
+        }
+        
+        public virtual bool CanCastActiveSkill(Skill skill)
+        {
+            return false;
         }
 
         private string savePrefabId;

@@ -2426,6 +2426,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 SetPathSmoothingType(GetDefaultPathSmoothing());
             }
         }
+
+        public override bool CanCastActiveSkill(Skill skill)
+        {
+            if (IsCastingSkill()) return false;
+
+            if (isStunned) return false;
+
+            return true;
+        }
         
         public virtual void SetIsCastingSkill(bool b, Skill skill=null, float? castDuration=null)
         {
