@@ -58,6 +58,38 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
                 }
             }
 
+            bool handleSelection = true;
+
+            if (Input.GetMouseButtonDown(1))
+            {
+                var selected = Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters();
+                if (selected.Count > 0)
+                {
+                    foreach (Character character in selected)
+                    {
+                        if (character.OnRightClickWhileSelected())
+                        {
+                            handleSelection = false;
+                        }
+                    }
+                }
+            }
+            else if (Input.GetMouseButtonDown(0))
+            {
+                var selected = Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters();
+                if (selected.Count > 0)
+                {
+                    foreach (Character character in selected)
+                    {
+                        if (character.OnLeftClickWhileSelected())
+                        {
+                            handleSelection = false;
+                        }
+                    }
+                }
+            }
+
+
             if (Utils.IsAnyHotkeyButtonDown())
             {
                 var selected = Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters();
@@ -76,87 +108,92 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
                     }
                 }
             }
-
-            if (Input.GetMouseButtonDown(0) ||Input.GetKeyDown(KeyCode.Escape))
+            
+            if (handleSelection)
             {
-                if (isDragging)
-                {
-                    isDragging = false;
-                    dragStart = Utils.GetMousePosition();
-
-                    if (placeholders != null)
-                    {
-                        foreach (GameObject o in this.placeholders.ToArray())
-                        {
-                            Destroy(o);
-                        }
-
-                        this.placeholders = null;
-                    }
-                }
-            }
-            else
-            {
-                if (Input.GetMouseButtonDown(1) && Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters().Count > 0)
-                {
-                    if (!Gamesystem.Instance.MapEditor.IsEnabled() && !Gamesystem.Instance.MouseOverUi())
-                    {
-                        dragStart = Utils.GetMousePosition();
-                    }
-                }
-                else if (Input.GetMouseButtonUp(1))
-                {
-                    if (isDragging) // create formation
-                    {
-                        SetDragDropPositions(Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters(), true);
-                        isDragging = false;
-                    }
-                    else // single click order
-                    {
-                        var selected = Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters();
-
-                        bool controllingZombies = Gamesystem.Instance.GameobjectSelector.isSelectingZombies;
-
-                        // attack - zombies
-                        if (controllingZombies)
-                        {
-                            var worldPoint = Utils.GetMousePosition();
-                            var colliders = Physics2D.OverlapCircleAll(worldPoint, .5f);
-
-                            foreach (var character in selected)
-                            {
-                                foreach (Collider2D collider1 in colliders)
-                                {
-                                    var entity = collider1.gameObject.GetEntity();
-
-                                    if (entity != null && !entity.IsFriendly(character))
-                                    {
-                                        character.AddAggression(entity, 10, 10);
-                                        Gamesystem.Instance.GamespaceCanvas.AddMessage(character.GetPosition(), "Attaaaack!", 1f);
-                                    }
-                                }
-                            }
-                        }
-                        else // move
-                        {
-                            SetMoveTargets(selected, Utils.GetMousePosition());
-                        }
-                    }
-                }
-                else if (Input.GetMouseButton(1))
+                Gamesystem.Instance.GameobjectSelector.Tick();
+                
+                if (Input.GetMouseButtonDown(0) ||Input.GetKeyDown(KeyCode.Escape))
                 {
                     if (isDragging)
                     {
-                        SetDragDropPositions(Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters(), false);
-                    }
-                    else
-                    {
-                        if (Utils.Dist2(dragStart, Utils.GetMousePosition()) > .5f)
+                        isDragging = false;
+                        dragStart = Utils.GetMousePosition();
+
+                        if (placeholders != null)
                         {
-                            isDragging = true;
+                            foreach (GameObject o in this.placeholders.ToArray())
+                            {
+                                Destroy(o);
+                            }
+
+                            this.placeholders = null;
                         }
                     }
                 }
+                else
+                {
+                    if (Input.GetMouseButtonDown(1) && Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters().Count > 0)
+                    {
+                        if (!Gamesystem.Instance.MapEditor.IsEnabled() && !Gamesystem.Instance.MouseOverUi())
+                        {
+                            dragStart = Utils.GetMousePosition();
+                        }
+                    }
+                    else if (Input.GetMouseButtonUp(1))
+                    {
+                        if (isDragging) // create formation
+                        {
+                            SetDragDropPositions(Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters(), true);
+                            isDragging = false;
+                        }
+                        else // single click order
+                        {
+                            var selected = Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters();
+
+                            bool controllingZombies = Gamesystem.Instance.GameobjectSelector.isSelectingZombies;
+
+                            // attack - zombies
+                            if (controllingZombies)
+                            {
+                                var worldPoint = Utils.GetMousePosition();
+                                var colliders = Physics2D.OverlapCircleAll(worldPoint, .5f);
+
+                                foreach (var character in selected)
+                                {
+                                    foreach (Collider2D collider1 in colliders)
+                                    {
+                                        var entity = collider1.gameObject.GetEntity();
+
+                                        if (entity != null && !entity.IsFriendly(character))
+                                        {
+                                            character.AddAggression(entity, 10, 10);
+                                            Gamesystem.Instance.GamespaceCanvas.AddMessage(character.GetPosition(), "Attaaaack!", 1f);
+                                        }
+                                    }
+                                }
+                            }
+                            else // move
+                            {
+                                SetMoveTargets(selected, Utils.GetMousePosition());
+                            }
+                        }
+                    }
+                    else if (Input.GetMouseButton(1))
+                    {
+                        if (isDragging)
+                        {
+                            SetDragDropPositions(Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters(), false);
+                        }
+                        else
+                        {
+                            if (Utils.Dist2(dragStart, Utils.GetMousePosition()) > .5f)
+                            {
+                                isDragging = true;
+                            }
+                        }
+                    }
+                }    
             }
         }
 

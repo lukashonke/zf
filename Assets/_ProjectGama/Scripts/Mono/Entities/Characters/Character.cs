@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
 using _ProjectGama.Scripts.Common;
+using _ProjectGama.Scripts.Common.Aiming;
 using _ProjectGama.Scripts.Mono.ContinuousDamageEffect;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
@@ -295,7 +296,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public bool meleeAttackSchedulesEnd = false;
 
         [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")][Required]
-        public BaseAmmoEffect selectedAmmoEffect; // TODO handle no ammo effect
+        public BaseAmmoEffect selectedAmmoEffect;
         
         [HideInInspector] public Structure structureStandingOn;
         
@@ -2547,6 +2548,34 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             return true;
+        }
+
+        public virtual bool OnRightClickWhileSelected()
+        {
+            if (aiming != null)
+            {
+                if (aiming.OnRightClick(this) == ClickAimResult.StopAiming)
+                {
+                    StopAiming();
+                    return true;
+                }
+            }
+
+            return false;
+        }
+        
+        public virtual bool OnLeftClickWhileSelected()
+        {
+            if (aiming != null)
+            {
+                if (aiming.OnLeftClick(this) == ClickAimResult.StopAiming)
+                {
+                    StopAiming();
+                    return true;
+                }
+            }
+
+            return false;
         }
 
 #if GAMA_DEBUG_STATE

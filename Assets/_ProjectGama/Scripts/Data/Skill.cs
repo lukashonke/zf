@@ -27,13 +27,13 @@ namespace Assets._ProjectGama.Scripts.Data
 
         public bool canMoveWhileCasting;
 
-        public virtual bool Trigger(EntitySkill entitySkillData, Entity entity, TriggerType triggerType,
+        public virtual TriggerResult Trigger(EntitySkill entitySkillData, Entity entity, TriggerType triggerType,
             SkillTriggerData skillTriggerData)
         {
-            return true;
+            return TriggerResult.None;
         }
 
-        public virtual bool CanTrigger(EntitySkill entitySkill, Entity entity, SkillTriggerData skillTriggerData) => false;
+        public virtual bool CanTrigger(EntitySkill entitySkill, Entity entity, SkillTriggerData skillTriggerData) => true;
 
         public virtual EntitySkill CreateEntitySkill(Entity owner) => new EntitySkill();
 
@@ -109,18 +109,43 @@ namespace Assets._ProjectGama.Scripts.Data
             return Mathf.InverseLerp(lastUsedTime, lastUsedTime + skill.castDuration, Time.time);
         }
 
-        public bool OnTrigger(Entity entity, TriggerType triggerType, SkillTriggerData triggerData)
+        public TriggerResult OnTrigger(Entity entity, TriggerType triggerType, SkillTriggerData triggerData)
         {
-            lastUsedTime = Time.time;
-            nextUseTime = Time.time + skill.reuseDelay;
+            var triggerResult = skill.Trigger(this, entity, triggerType, triggerData);
+            
+            SetTriggerResult(triggerResult);
+            
+            return triggerResult;
+        }
 
-            return skill.Trigger(this, entity, triggerType, triggerData);
+        public void SetTriggerResult(TriggerResult triggerResult)
+        {
+            switch (triggerResult)
+            {
+                case TriggerResult.None:
+                    break;
+                case TriggerResult.Trigered:
+                    lastUsedTime = Time.time;
+                    nextUseTime = Time.time + skill.reuseDelay;
+                    break;
+                case TriggerResult.StartedAiming:
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
         }
 
         public bool OnCancel(Entity owner, CancelType cancelType)
         {
             return skill.Cancel(owner, cancelType);
         }
+    }
+
+    public enum TriggerResult
+    {
+        None,
+        Trigered,
+        StartedAiming
     }
 
     public struct SkillTriggerData
@@ -131,7 +156,7 @@ namespace Assets._ProjectGama.Scripts.Data
     public enum TriggerType
     {
         ClickOnSkill,
-        GoToEntityClick
+        GoToEntityClick,
     }
 
     public enum CancelType

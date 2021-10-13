@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
@@ -100,11 +99,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             sb.AppendLine($"Ammo: {ammo} / {maxAmmo}");
 
             return sb.ToString();
-        }
-
-        public override GameResource GetDefaultAmmoType()
-        {
-            return GameResource.DefaultArrow;
         }
     }
 }

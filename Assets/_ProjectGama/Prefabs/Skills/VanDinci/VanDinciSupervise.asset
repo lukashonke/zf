@@ -24,5 +24,11 @@ MonoBehaviour:
   skillName: Dohled Mistra
   description: Pravym tlacitkem buffuje budovu nebo past.
   reuseDelay: 0
+  castDuration: 0
   defaultIcon: {fileID: 21300000, guid: 03712835eade54b1e810aa96acbfc188, type: 3}
-  defaultHotkey: 0
+  canMoveWhileCasting: 0
+  minDistance: 3
+  buffType: 0
+  boostAmount: 0.5
+  boostLaserEffect: {fileID: 1962479828434100, guid: b478a3c4c8ae3bb42a5785ab95bcf6d3,
+    type: 3}

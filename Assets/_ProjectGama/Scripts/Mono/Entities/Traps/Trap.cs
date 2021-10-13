@@ -168,6 +168,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             return GetDefaultTriggerTilesFunc()(GetPosition(), Utils.GetHeading(GetTransform()));
         }
+        
+        public override Vector3Int[] GetMultipleTilePositions()
+        {
+            return tiles;
+        }
 
         /// <summary>
         /// true if this trap can be reloaded by worker or automatically

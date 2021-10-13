@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Text;
 using _ProjectGama.Scripts.Common;
 using _ProjectGama.Scripts.Mono.ContinuousDamageEffect;
-using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities;
@@ -238,6 +237,4 @@ public class FlamethrowerTrap : ShootingTrap
         sb.AppendLine($"Ammo: {ammo} / {maxAmmo}");
         return sb.ToString();
     }
-
-    public override GameResource GetDefaultAmmoType() => GameResource.Explosium;
 }

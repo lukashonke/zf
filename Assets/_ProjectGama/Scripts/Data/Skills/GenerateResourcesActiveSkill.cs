@@ -38,16 +38,16 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
             }
         }
 
-        public override bool Trigger(EntitySkill entitySkillData, Entity entity, TriggerType triggerType, SkillTriggerData skillTriggerData)
+        public override TriggerResult Trigger(EntitySkill entitySkillData, Entity entity, TriggerType triggerType, SkillTriggerData skillTriggerData)
         {
-            if (triggerType != TriggerType.ClickOnSkill) return false;
+            if (triggerType != TriggerType.ClickOnSkill) return TriggerResult.None;
 
             if (entity is Player player)
             {
                 entity.StartCoroutine(CastCoroutine(player, skillTriggerData));
             }
             
-            return true;
+            return TriggerResult.Trigered;
         }
 
         private IEnumerator CastCoroutine(Player player, SkillTriggerData skillTriggerData)

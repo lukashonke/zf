@@ -22,7 +22,7 @@ namespace Assets._ProjectGama.Scripts.Common
         public const float aiEntityWaitInOneSecond = 1000f / (float) aiEntityFps / 1000f;
 
         public const float hoverSelectorTickInterval = 0.3f;
-
+        
         public const int buildDiagonalPenalty = 2;
         public const int buildDistance2Penalty = 4;
 

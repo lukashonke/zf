@@ -95,6 +95,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             foreach (Transform order in Gamesystem.Instance.MapEditor.ordersPanel.transform)
             {
+                if(order.name == "TopView") continue;
+                
                 var button = order.gameObject.GetComponent<Button>();
                 var icon = order.Find("Icon").GetComponent<Image>();
 
@@ -178,7 +180,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             return 0;
         }
 
-        public void Update()
+        public void Tick()
         {
             if (Gamesystem.Instance.MouseOverUi() && !redrawSelected && !isSelecting)
             {

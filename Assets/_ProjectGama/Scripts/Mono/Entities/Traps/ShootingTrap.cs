@@ -494,8 +494,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return null;
         }
 
-        public abstract GameResource GetDefaultAmmoType();
-
         public override Func<Vector3, Vector3, List<Action>> GetPlaceholderVisualiseShapesDraws()
         {
             return (placeholderPos, placeholderHeading) =>

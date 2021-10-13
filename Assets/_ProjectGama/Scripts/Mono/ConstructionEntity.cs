@@ -120,10 +120,10 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void Update()
         {
-            foreach (Collider2D child in GetComponentsInChildren<Collider2D>())
+            /*foreach (Collider2D child in GetComponentsInChildren<Collider2D>())
             {
                 
-            }
+            }*/
         }
 
         public List<Vector3> GetPositionsFromWhichThisEntityCanBeBuiltByWorker(BuildDirectionType directionType, int distance)

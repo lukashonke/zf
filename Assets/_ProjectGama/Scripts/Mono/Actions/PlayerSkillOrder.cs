@@ -66,11 +66,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
             return skill.GetReloadProgress() >= 0.999f;
         }
         
-        public override void RefreshIn(float duration)
-        {
-            //Gamesystem.Instance.GameobjectSelector.ScheduleRefresh(this, duration, 0.05f);
-        }
-        
         public float GetCastProgress()
         {
             return 1;

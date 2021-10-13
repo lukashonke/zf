@@ -278,6 +278,36 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: aimingResult
+      Entry: 7
+      Data: _ProjectGama.Scripts.Common.Aiming.PlayerAimingResult, Assembly-CSharp
+    - Name: abort
+      Entry: 5
+      Data: false
+    - Name: confirmed
+      Entry: 5
+      Data: false
+    - Name: position
+      Entry: 7
+      Data: UnityEngine.Vector3, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: callback
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: Ai
       Entry: 6
       Data: 
@@ -616,6 +646,7 @@ MonoBehaviour:
   enableAnimator: 1
   meleeAttackSchedulesEnd: 0
   structureStandingOn: {fileID: 0}
+  currentVisualsName: 
   transformationCoroutineRunning: 0
   movementPathVisualiser: {fileID: 0}
   onSelectedSound: 
@@ -657,6 +688,10 @@ MonoBehaviour:
     isVisibleInGrid: 1
     hotkey: 101
     actionGridSlot: 10
+  - skill: {fileID: 11400000, guid: 174496b64d478e848a2ed9677fd40538, type: 2}
+    isVisibleInGrid: 1
+    hotkey: 119
+    actionGridSlot: 9
   aggressionReduceInterval: 3
   aiUpdateInterval: 0.5
   visibilityRange: 7

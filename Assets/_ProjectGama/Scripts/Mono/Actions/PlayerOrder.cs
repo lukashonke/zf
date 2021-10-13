@@ -114,9 +114,5 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
         {
             return true;
         }
-
-        public virtual void RefreshIn(float duration)
-        {
-        }
     }
 }

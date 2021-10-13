@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using _ProjectGama.Scripts.Common;
+using _ProjectGama.Scripts.Common.Aiming;
 using _ProjectGama.Scripts.Mono.ContinuousDamageEffect;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
@@ -151,14 +152,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         //TODO was replaced by PriceSettings, delete when confirmed as replaced
         [HideInInspector][FoldoutGroup("Main")][Upgradable][ShowIf("builtByWorker")][Tooltip("How long does it take to build this entity by a worker (or automatically).")]
         public float buildDuration = 4f;
+        
+        [FoldoutGroup("Main")][Upgradable][Tooltip("How much general effectivity of this building is boosted. 0 = none, 1 = +100%.")]
+        public float effectivityBoost = 0;
 
+        public HashSet<Entity> effectivityBoostedBy = null;
+
+        [HideInInspector]
+        public PlayerAimingState aimingState;
+        
         [HideInInspector] private HashSet<ContinuousDamageType> activeContinuousDamageEffectTypes;
 
         /// <summary>
         /// saved material of this entity
         /// </summary>
         protected Material defaultMaterial;
-
+        
+        protected PlayerAiming aiming;
+        
         protected bool affectedCoroutineCheckActive = false;
         protected float affectedValidityCheckInterval = .5f;
 
@@ -923,6 +934,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public Vector3Int GetTilePosition(Tilemap tilemap)
         {
             return tilemap.WorldToCell(this.GetPosition());
+        }
+
+        public virtual Vector3Int[] GetMultipleTilePositions()
+        {
+            return null;
         }
 
         public void SetEntityId(long entityId)
@@ -2102,6 +2118,44 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             return null;
         }
 
+        public virtual void StartAiming(PlayerAiming aiming, Action<AimingCallbackType> aimingCallback)
+        {
+            if (this.aiming != null) return;
+
+            this.aiming = aiming;
+            this.aimingState = new PlayerAimingState()
+            {
+                callback = aimingCallback,
+                id = Guid.NewGuid().ToString()
+            };
+
+            StartCoroutine(AimingCoroutine());
+        }
+
+        public virtual void StopAiming()
+        {
+            if (aiming != null)
+            {
+                aiming.OnCancel(this);
+                aiming = null;
+            }
+        }
+
+        protected virtual IEnumerator AimingCoroutine()
+        {
+            while (aiming != null)
+            {
+                yield return aiming.AimingTick(this);
+
+                if (aimingState.abort)
+                {
+                    aiming = null;
+                    aimingState = default;
+                    yield break;
+                }
+            }
+        }
+        
         /// <summary>
         /// removes a line renderer from rendering
         /// </summary>
@@ -2256,6 +2310,33 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public virtual void SetSpawnWaypoint(Vector3? waypoint)
         {
             
+        }
+
+        public virtual void BoostStat(BoostStatType statType, float toAdd, Entity boostedBy)
+        {
+            if (effectivityBoostedBy == null) effectivityBoostedBy = new HashSet<Entity>();
+
+            if (effectivityBoostedBy.Contains(boostedBy)) return;
+            
+            if (statType == BoostStatType.Effectivity)
+            {
+                effectivityBoostedBy.Add(boostedBy);
+                effectivityBoost += toAdd;
+            }
+        }
+
+        public virtual void ResetBoost(BoostStatType statType, float toAdd, Entity boostedBy)
+        {
+            if (effectivityBoostedBy == null) return;
+
+            if (effectivityBoostedBy.Contains(boostedBy))
+            {
+                if (statType == BoostStatType.Effectivity)
+                {
+                    effectivityBoost -= toAdd;
+                    effectivityBoostedBy.Remove(boostedBy);
+                }
+            }
         }
 
         /// <summary>

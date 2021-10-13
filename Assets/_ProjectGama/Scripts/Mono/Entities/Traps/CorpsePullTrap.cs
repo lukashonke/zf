@@ -387,11 +387,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return sb.ToString();
         }
 
-        public override GameResource GetDefaultAmmoType()
-        {
-            return GameResource.InfiniteAmmo;
-        }
-
         public override string GetEntityUiTitle()
         {
             return $"Corpse Pull Trap";

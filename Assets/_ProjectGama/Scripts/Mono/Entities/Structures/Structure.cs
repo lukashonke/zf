@@ -387,6 +387,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return true;
         }
 
+        public override Vector3Int[] GetMultipleTilePositions()
+        {
+            return tilesPositions;
+        }
+
         public override void DeleteMe()
         {
             var bounds = GetPathfindingBounds();

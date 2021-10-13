@@ -1,5 +1,4 @@
-﻿using Assets._ProjectGama.Scripts.Common;
-using Assets._ProjectGama.Scripts.Data;
+﻿using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Upgrades.GunTrap;
 using Assets._ProjectGama.Scripts.Interfaces;
 using Newtonsoft.Json;
@@ -76,11 +75,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             sb.AppendLine($"Ammo: {ammo} / {maxAmmo}");
 
             return sb.ToString();
-        }
-
-        public override GameResource GetDefaultAmmoType()
-        {
-            return GameResource.DefaultIronBullet;
         }
     }
 }

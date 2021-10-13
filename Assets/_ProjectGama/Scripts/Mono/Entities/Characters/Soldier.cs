@@ -685,7 +685,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         
                         foreach (EntitySkill skill in skillData.Values)
                         {
-                            if (skill.CanUse(entity, skillTriggerData) && skill.OnTrigger(entity, TriggerType.GoToEntityClick, skillTriggerData))
+                            if (skill.CanUse(entity, skillTriggerData) && skill.OnTrigger(this, TriggerType.GoToEntityClick, skillTriggerData) != TriggerResult.None)
                             {
                                 return true;
                             }

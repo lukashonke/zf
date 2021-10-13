@@ -1,0 +1,177 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd532739c8794e73b778c2f42497f37f, type: 3}
+  m_Name: TestProjectile
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects:
+    - {fileID: 8996022978090475691, guid: b7349b7ba2861624e9e6d682f26c9d88, type: 3}
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: ammoEffect
+      Entry: 7
+      Data: 0|Assets._ProjectGama.Scripts.Data.AmmoEffects.NoAmmoEffect, Assembly-CSharp
+    - Name: effectClass
+      Entry: 3
+      Data: 0
+    - Name: ammoName
+      Entry: 1
+      Data: None
+    - Name: ammoDescription
+      Entry: 1
+      Data: No special effect
+    - Name: projectilePrefab
+      Entry: 10
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: aiming
+      Entry: 7
+      Data: 1|_ProjectGama.Scripts.Common.Aiming.LineAiming, Assembly-CSharp
+    - Name: abortOnRightClick
+      Entry: 5
+      Data: true
+    - Name: maxLength
+      Entry: 4
+      Data: 5
+    - Name: fixedLength
+      Entry: 5
+      Data: false
+    - Name: lineStyle
+      Entry: 3
+      Data: 0
+    - Name: aimColor
+      Entry: 7
+      Data: UnityEngine.Color, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.5
+    - Name: 
+      Entry: 4
+      Data: 0.5
+    - Name: 
+      Entry: 4
+      Data: 0.5
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: dashLineStyle
+      Entry: 7
+      Data: 2|Shapes.DashStyle, ShapesRuntime
+    - Name: type
+      Entry: 3
+      Data: 0
+    - Name: space
+      Entry: 3
+      Data: 18446744073709551615
+    - Name: snap
+      Entry: 3
+      Data: 0
+    - Name: size
+      Entry: 4
+      Data: 1
+    - Name: offset
+      Entry: 4
+      Data: 0
+    - Name: spacing
+      Entry: 4
+      Data: 1
+    - Name: shapeModifier
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: dashRingStyle
+      Entry: 7
+      Data: 3|Shapes.DashStyle, ShapesRuntime
+    - Name: type
+      Entry: 3
+      Data: 0
+    - Name: space
+      Entry: 3
+      Data: 18446744073709551615
+    - Name: snap
+      Entry: 3
+      Data: 0
+    - Name: size
+      Entry: 4
+      Data: 1
+    - Name: offset
+      Entry: 4
+      Data: 0
+    - Name: spacing
+      Entry: 4
+      Data: 1
+    - Name: shapeModifier
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: showTargetRing
+      Entry: 5
+      Data: true
+    - Name: targetRingRadius
+      Entry: 4
+      Data: 0.3
+    - Name: lineThickness
+      Entry: 4
+      Data: 0.05
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: projectileVelocity
+      Entry: 7
+      Data: System.Nullable`1[[System.Int32, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: projectileForceApply
+      Entry: 7
+      Data: System.Nullable`1[[System.Int32, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+  skillName: Test Projectile
+  description: Test
+  reuseDelay: 3
+  castDuration: 0.5
+  defaultIcon: {fileID: 0}
+  canMoveWhileCasting: 0
+  noiseEmited: 0
+  shotSound: 
+  projectilesShot: 1
+  fireSpreadDegrees: 1
+  shootingEffect: {fileID: 0}
+  attackType: 3
+  projectileDamage: 100
+  projectileCriticalRate: 0
+  projectilePierceChance: 0
+  projectilePierceMaxCount: 1
+  projectilePierceChanceDecreaseWhenPenetrated: 0
+  projectileVelocityAdd: 0
