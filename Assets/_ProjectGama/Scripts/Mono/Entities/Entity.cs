@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Linq;
 using _ProjectGama.Scripts.Common;
 using _ProjectGama.Scripts.Common.Aiming;
-using _ProjectGama.Scripts.Mono.ContinuousDamageEffect;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
@@ -153,15 +152,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [HideInInspector][FoldoutGroup("Main")][Upgradable][ShowIf("builtByWorker")][Tooltip("How long does it take to build this entity by a worker (or automatically).")]
         public float buildDuration = 4f;
         
-        [FoldoutGroup("Main")][Upgradable][Tooltip("How much general effectivity of this building is boosted. 0 = none, 1 = +100%.")]
-        public float effectivityBoost = 0;
-
-        public HashSet<Entity> effectivityBoostedBy = null;
-
         [HideInInspector]
         public PlayerAimingState aimingState;
         
-        [HideInInspector] private HashSet<ContinuousDamageType> activeContinuousDamageEffectTypes;
+        public EntityEffects effects;
 
         /// <summary>
         /// saved material of this entity
@@ -769,12 +763,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 isSelectedByPlayer = value;
                 OnSelectedByPlayer(value);
             }
-        }
-
-        public HashSet<ContinuousDamageType> ActiveContinuousDamageEffectTypes
-        {
-            get => activeContinuousDamageEffectTypes;
-            set => activeContinuousDamageEffectTypes = value;
         }
 
         /// <summary>
@@ -2118,7 +2106,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             return null;
         }
 
-        public virtual void StartAiming(PlayerAiming aiming, Action<AimingCallbackType> aimingCallback)
+        public virtual EntityEffects GetEffects()
+        {
+            if (effects == null)
+            {
+                effects = new EntityEffects();
+            }
+
+            return effects;
+        }
+
+        public virtual float GetAttackAccuracy()
+        {
+            return 1f;
+        }
+
+        public virtual void StartAiming(PlayerAiming aiming, Action<AimingCallbackType> aimingCallback, Vector2[] polygonAimingPoints=null)
         {
             if (this.aiming != null) return;
 
@@ -2126,7 +2129,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             this.aimingState = new PlayerAimingState()
             {
                 callback = aimingCallback,
-                id = Guid.NewGuid().ToString()
+                id = Guid.NewGuid().ToString(),
+                polygonPositions = polygonAimingPoints
             };
 
             StartCoroutine(AimingCoroutine());
@@ -2310,33 +2314,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public virtual void SetSpawnWaypoint(Vector3? waypoint)
         {
             
-        }
-
-        public virtual void BoostStat(BoostStatType statType, float toAdd, Entity boostedBy)
-        {
-            if (effectivityBoostedBy == null) effectivityBoostedBy = new HashSet<Entity>();
-
-            if (effectivityBoostedBy.Contains(boostedBy)) return;
-            
-            if (statType == BoostStatType.Effectivity)
-            {
-                effectivityBoostedBy.Add(boostedBy);
-                effectivityBoost += toAdd;
-            }
-        }
-
-        public virtual void ResetBoost(BoostStatType statType, float toAdd, Entity boostedBy)
-        {
-            if (effectivityBoostedBy == null) return;
-
-            if (effectivityBoostedBy.Contains(boostedBy))
-            {
-                if (statType == BoostStatType.Effectivity)
-                {
-                    effectivityBoost -= toAdd;
-                    effectivityBoostedBy.Remove(boostedBy);
-                }
-            }
         }
 
         /// <summary>

@@ -1,21 +1,20 @@
-﻿using System;
-using System.Collections;
+﻿using System.Collections;
 using _ProjectGama.Scripts.Common;
 using UnityEngine;
 
-namespace _ProjectGama.Scripts.Mono.ContinuousDamageEffect
+namespace _ProjectGama.Scripts.Data.Effects.ContinuousMonoEffects
 {
-    public class BleedingDamage : ContinuousDamageEffect
+    public class BleedingDamageEffect : ContinuousDamageEffect
     {
         public ParticleSystem effect;
         private static WaitForSeconds waiter = new WaitForSeconds(.5f);
         
         private void Awake()
         {
-            DamageType = ContinuousDamageType.Bleeding;
+            EffectType = ContinuousEffectType.Bleeding;
         }
 
-        public override IEnumerator CreateEffectWithDamage()
+        public override IEnumerator CreateEffect()
         {
             if (!this.IsEffectActive)
             {

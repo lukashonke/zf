@@ -25,5 +25,6 @@ MonoBehaviour:
   description: Prepina mezi bojem na blizko a na dalku
   reuseDelay: 3
   castDuration: 1
-  defaultIcon: {fileID: 21300000, guid: dcdaf444a473842488a2e70a3e4da341, type: 3}
+  defaultIcon: {fileID: 21300000, guid: 1a17e01818ce8d2418d7147831679a59, type: 3}
   canMoveWhileCasting: 0
+  additionalSkillCalled: {fileID: 0}

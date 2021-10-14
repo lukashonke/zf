@@ -8,7 +8,7 @@ namespace _ProjectGama.Scripts.Common
         Q = KeyCode.Q,
         W = KeyCode.W,
         E = KeyCode.E,
-        R = KeyCode.E,
+        R = KeyCode.R,
         T = KeyCode.T,
         Key1 = KeyCode.Alpha1,
         Key2 = KeyCode.Alpha2,

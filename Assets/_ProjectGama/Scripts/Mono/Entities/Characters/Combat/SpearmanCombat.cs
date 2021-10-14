@@ -125,7 +125,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
                 var value = Gamesystem.Instance.combatAnimationSettings.spearmanAnimation.Evaluate(meleeAttackTime);
 
-                meleeAttackTime += Time.fixedDeltaTime * soldier.attackSpeedBoost;
+                meleeAttackTime += Time.fixedDeltaTime * soldier.meleeAttackSpeedMul;
 
                 weapon.transform.localPosition = origPosition + (weaponHeading * value);
 
@@ -157,21 +157,28 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                     {
                         if (meleeHitEntities.Count < maxHits)
                         {
-                            meleeHitEntities.Add(entity);
+                            if (!Utils.CalculateAttackMiss(entity, soldier, character.attackType))
+                            {
+                                meleeHitEntities.Add(entity);
 
-                            int damage = soldier.meleeDamage + Random.Range(-soldier.meleeDamageRandomAdd, soldier.meleeDamageRandomAdd);
-                            var isCritical = soldier.CalculateCritical(null, ref damage, character.attackType, entity);
+                                int damage = soldier.meleeDamage + Random.Range(-soldier.meleeDamageRandomAdd, soldier.meleeDamageRandomAdd);
+                                var isCritical = soldier.CalculateCritical(null, ref damage, character.attackType, entity);
 
-                            Utils.CalculateFinalDamage(ref damage, isCritical, character.attackType, entity, character);
+                                Utils.CalculateFinalDamage(ref damage, isCritical, character.attackType, entity, character);
 
-                            entity.ReceiveDamage(damage, soldier, isCritical, collision.ClosestPoint(notifyParentAboutCollisions.gameObject.transform.position), character.attackType);
+                                entity.ReceiveDamage(damage, soldier, isCritical, collision.ClosestPoint(notifyParentAboutCollisions.gameObject.transform.position), character.attackType);
 
-                            entity.PlaySound(soldier.GetMeleeHitEntitySound(entity, isCritical));
+                                entity.PlaySound(soldier.GetMeleeHitEntitySound(entity, isCritical));
 
-                            soldier.OnAttack(entity, damage);
+                                soldier.OnAttack(entity, damage);
 
-                            var spawned = PoolManager.Pools[Pools.Effects].Spawn(Gamesystem.References.hitEffect, collision.ClosestPoint(soldier.GetPosition()), Utils.RandomRotation());
-                            PoolManager.Pools[Pools.Effects].Despawn(spawned, 1f);
+                                var spawned = PoolManager.Pools[Pools.Effects].Spawn(Gamesystem.References.hitEffect, collision.ClosestPoint(soldier.GetPosition()), Utils.RandomRotation());
+                                PoolManager.Pools[Pools.Effects].Despawn(spawned, 1f);
+                            }
+                            else
+                            {
+                                entity.Message("Miss!");
+                            }
                         }
                     }
                 }

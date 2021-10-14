@@ -44,6 +44,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
         {
             Recalculate(character);
         }
+        
+        public override bool CanUpdate(Character character)
+        {
+            return base.CanUpdate(character) && character.IsDefaultAiState();
+        }
 
         private void Recalculate(Character character)
         {

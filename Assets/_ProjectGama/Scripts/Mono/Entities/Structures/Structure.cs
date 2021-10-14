@@ -67,6 +67,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public int regenerateHpAmount = 10;
         [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] 
         public float regenerateHpIntervalSec = 1f;
+        
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] 
+        public float delayToRegenerateHpSinceReceivedDamage = 10f;
 
         /// <summary>
         /// objects built on this structure, eg. traps built upon this structure 
@@ -111,6 +114,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         [ReadOnly]public List<ScheduledBuild> inProgressBuilds = null;
         
         public bool isWalkable = true;
+        
+        [FoldoutGroup("Main")][Upgradable][Tooltip("How much building speed is boosted. 0 = no boost, 0.5 = 50% boost.")]
+        public float buildingBoost = 0;
 
         public StructureMaterial material = StructureMaterial.Wood;
 
@@ -265,7 +271,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         }
 
         private float lastReceivedDamage;
-        private const float delayToRegenerateHpSinceReceivedDamage = 10f;
+        
 
         private bool regeneratingHp = false;
         protected virtual IEnumerator RegenerateHpCoroutine()
@@ -867,7 +873,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
             
             build.buildStart = Time.time;
-            build.buildEnd = Time.time + (build.menuItem.buildDuration * buildDurationMul);
+            build.buildEnd = Time.time + (build.menuItem.buildDuration * buildDurationMul * (1 - buildingBoost));
 
             scheduledBuilds.Add(build);
             

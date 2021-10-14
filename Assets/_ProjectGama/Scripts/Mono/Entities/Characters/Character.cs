@@ -6,10 +6,9 @@ using System.Linq;
 using System.Security.Cryptography;
 using _ProjectGama.Scripts.Common;
 using _ProjectGama.Scripts.Common.Aiming;
-using _ProjectGama.Scripts.Mono.ContinuousDamageEffect;
+using _ProjectGama.Scripts.Data.DamageModifiers;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
-using Assets._ProjectGama.Scripts.Common.DamageModifiers;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.AmmoEffects;
@@ -143,6 +142,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
         public bool canSeeThroughDoor = false;
+        
+        [JsonProperty] [FoldoutGroup("AI")] [Tooltip("State of the AI thinking")]
+        public AiStatus aiStatus;
 
         [FoldoutGroup("Movement")][Tooltip("If this has a value, this character will slowly walk to this position")][ReadOnly]
         public Vector3? randomWanderTarget = null;
@@ -208,6 +210,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public float nextPathAccessibleCheck = 0f;
         [JsonProperty][FoldoutGroup("Movement")][Tooltip("How often to check if the current move path is possible.")] 
         public float pathAccessibleCheckInterval = .5f;
+        
+        [FoldoutGroup("Movement")][Tooltip("How often to check if the current move path is possible.")]
+        public float moveSpeedEffectsMul = 1f;
+        
+        [FoldoutGroup("Movement")][Tooltip("How often to check if the current move path is possible.")]
+        public float moveSpeedEffectsAdd = 0f;
 
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("Contains logic of special combat behaviour specific to this character. Can be null.")][ReadOnly]
         public CharacterCombat combat;
@@ -237,8 +245,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][ReadOnly][Tooltip("If true, this entity cannot attack.")]
         public bool attackingDisabled = false;
 
+        [JsonProperty][FoldoutGroup("Combat")][Tooltip("If 1, attacks are 100% accurate, if 0 attacks never land.")]
+        public float attackAccuracy = 1f;
+        [JsonProperty][FoldoutGroup("Combat")][Tooltip("Value by which attackAccuracy is multiplied.")]
+        public float attackAccuracyMul = 1f;
+        [JsonProperty][FoldoutGroup("Combat")][Tooltip("Value which is added to attackAccuracy.")]
+        public float attackAccuracyAdd = 0;
+
         [JsonProperty] [FoldoutGroup("Combat")] [Tooltip("TODO - 1 = no boost, 1.1 = 10% boost")]
-        public float attackSpeedBoost = 1f;
+        public float meleeAttackSpeedMul = 1f;
 
         [JsonProperty] [FoldoutGroup("Combat")] [Tooltip("TODO - 0 = no reflect, 0.1 = 10% damage reflected")]
         public float meleeReflectDamageMul = 0f;
@@ -794,12 +809,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// </summary>
         /// <param name="pathFunc">function that returns the path to be set</param>
         /// <param name="forceChangePathNow">force path change ASAP - usually in the next game frame</param>
-        public void SetPath(Func<Path> pathFunc, bool forceChangePathNow=false, MovementPathType pathType=MovementPathType.Unknown)
+        public void SetPath(Func<Path> pathFunc, bool forceChangePathNow=false, MovementPathType pathType=MovementPathType.Unknown, bool? forceThisPathUntilComplete=null)
         {
             pathToFind = pathFunc;
             pathToFindType = pathType;
             resetPath = pathFunc == null;
             forceFindPathNow = forceChangePathNow;
+
+            if (forceThisPathUntilComplete.HasValue)
+            {
+                this.forceThisPathUntilComplete = forceThisPathUntilComplete.Value;
+            }
         }
 
         /// <summary>
@@ -1248,7 +1268,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 if (!combat.CombatHandlesMeleeAttackState())
                 {
                     SetIsCurrentlyMeleeAttacking();
-                    Invoke("ResetMeleeAttack", meleeAttackDuration);
+                    Invoke("ResetMeleeAttack", meleeAttackDuration * meleeAttackSpeedMul);
                 }
 
                 if (meleeAttackSchedulesEnd)
@@ -1365,6 +1385,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// </summary>
         public void SetSpeed(float maxSpeed)
         {
+            if (maxSpeed < 0) maxSpeed = 0;
+            
             if (zombiePath2 != null)
             {
                 zombiePath2.maxSpeed = maxSpeed;
@@ -1574,7 +1596,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// </summary>
         public virtual void RecalculateMovementSpeed()
         {
-            SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementSpeedAdd) * GetCarryMovementBonus() * GetHappinessMovementMul() * GetStunMovementMul());
+            SetSpeed((moveSpeed * (currentMovementSpeedMultiplier + currentMovementSpeedAdd) * GetCarryMovementBonus() * GetHappinessMovementMul() * GetStunMovementMul() * GetEffectsMovementMul()) + GetEffectsMovementAdd());
         }
 
         public virtual float GetHappinessMovementMul()
@@ -1590,6 +1612,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             return 1f;
+        }
+
+        
+
+        public virtual float GetEffectsMovementMul()
+        {
+            return moveSpeedEffectsMul;
+        }
+
+        public virtual float GetEffectsMovementAdd()
+        {
+            return moveSpeedEffectsAdd;
         }
 
         public enum AnimationEvents
@@ -1936,6 +1970,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             base.OnDropped();
 
             RegisterDeadBodyForBlockedPath();
+        }
+        
+        public override float GetAttackAccuracy()
+        {
+            return (attackAccuracy * attackAccuracyMul) + attackAccuracyAdd;
         }
 
         public virtual float GetRandomWanderDistanceDecreasePerSecond()
@@ -2322,7 +2361,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public virtual bool CanWork()
         {
-            return attackTarget == null && !isRooted;
+            return attackTarget == null && !isRooted && IsDefaultAiState();
         }
 
         private float nextModifierCheck = 0;
@@ -2537,6 +2576,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
+        public bool IsDefaultAiState()
+        {
+            return aiStatus == AiStatus.Default;
+        }
+
+        public void SetAiStatus(AiStatus status)
+        {
+            aiStatus = status;
+
+            if (this is Player player)
+            {
+                player.OnMentalStatusChange(player.mentalStatus);
+            }
+        }
+        
         public bool CanMoveByItself()
         {
             if (IsCastingSkill())

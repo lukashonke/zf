@@ -64,8 +64,9 @@ MonoBehaviour:
     -animace - vyt\xE1hne stojan, pl\xE1tno a za\u010Dne na m\xEDst\u011B malovat."
   reuseDelay: 1
   castDuration: 10
-  defaultIcon: {fileID: 21300000, guid: fa501e4757b9dc04fab1f0d91986de10, type: 3}
+  defaultIcon: {fileID: 21300000, guid: 88ca89629c6993449b7e8534c0522627, type: 3}
   canMoveWhileCasting: 0
+  additionalSkillCalled: {fileID: 0}
   canAbortByMoving: 1
   continueProgressOnAbort: 1
   restartWhenFinished: 1

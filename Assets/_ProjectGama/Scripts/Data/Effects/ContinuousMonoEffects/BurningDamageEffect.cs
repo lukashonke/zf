@@ -1,15 +1,12 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
-using Assets._ProjectGama.Scripts.Mono.Entities;
-using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using UnityEngine;
 
-namespace _ProjectGama.Scripts.Mono.ContinuousDamageEffect
+namespace _ProjectGama.Scripts.Data.Effects.ContinuousMonoEffects
 {
-    public class BurningDamage : ContinuousDamageEffect
+    public class BurningDamageEffect : ContinuousDamageEffect
     {
         public ParticleSystem effect;
         
@@ -17,13 +14,13 @@ namespace _ProjectGama.Scripts.Mono.ContinuousDamageEffect
 
         private void Awake()
         {
-            DamageType = ContinuousDamageType.Burning;
+            EffectType = ContinuousEffectType.Burning;
         }
 
         private float burnCorpseDuration = 3f;
         private float burnCorpseProgress = 0f;
 
-        public override IEnumerator CreateEffectWithDamage()
+        public override IEnumerator CreateEffect()
         {
             if (!this.IsEffectActive)
             {
@@ -88,22 +85,22 @@ namespace _ProjectGama.Scripts.Mono.ContinuousDamageEffect
 
                     if (entity != null && entity.CanBurn())
                     {
-                        if (entity.ActiveContinuousDamageEffectTypes == null)
+                        if (entity.GetEffects().activeContinuousEffectTypes == null)
                         {
-                            entity.ActiveContinuousDamageEffectTypes = new HashSet<ContinuousDamageType>();
+                            entity.GetEffects().activeContinuousEffectTypes = new HashSet<ContinuousEffectType>();
                         }
-                        else if (entity.ActiveContinuousDamageEffectTypes.Contains(ContinuousDamageType.Burning))
+                        else if (entity.GetEffects().activeContinuousEffectTypes.Contains(ContinuousEffectType.Burning))
                         {
                             return;
                         }
         
                         var go = Instantiate(this.gameObject, entity.GetPosition(), Quaternion.identity, entity.gameObject.transform);
-                        var burningDamage = go.GetComponent<BurningDamage>();
+                        var burningDamage = go.GetComponent<BurningDamageEffect>();
         
                         burningDamage.Entity = entity;
                         burningDamage.DamagePerTime = DamagePerTime;
                         burningDamage.DamageDuration = DamageDuration;
-                        burningDamage.StartCoroutine(burningDamage.CreateEffectWithDamage());
+                        burningDamage.StartCoroutine(burningDamage.CreateEffect());
 
                         spreadDurations[collision.gameObject] = 0;
                     }

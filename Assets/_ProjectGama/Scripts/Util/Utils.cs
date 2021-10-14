@@ -284,6 +284,34 @@ namespace Assets._ProjectGama.Scripts.Util
             return from - to;
         }
 
+        public static Quaternion LookRotation(Vector3 fromPosition, Vector3 toPosition)
+        {
+            Quaternion newRotation = Quaternion.LookRotation(fromPosition - toPosition, Vector3.forward);
+            newRotation.x = 0;
+            newRotation.y = 0;
+
+            return newRotation;
+        }
+        
+        public static Quaternion LookRotationAlternative(Vector3 target, Vector3 source)
+        {
+            var angle = LookRotationAngle(target, source);
+            return Quaternion.AngleAxis(angle, Vector3.forward);
+        }
+
+        public static float LookRotationAngle(Vector3 target, Vector3 source)
+        {
+            Vector3 vectorToTarget = target - source;
+            return Mathf.Atan2(vectorToTarget.y, vectorToTarget.x) * Mathf.Rad2Deg + -90;
+        }
+
+        public static Vector2[] TransformLocalToWorldPoint(Vector3 position, Quaternion rotation, Vector3 scale, Vector2[] localPoints)
+        {
+            Matrix4x4 m = Matrix4x4.TRS(position, rotation, scale);
+
+            return localPoints.Select(p => m.MultiplyPoint3x4(p)).Select(p => (Vector2)p).ToArray();
+        }
+
         /// <summary>
         /// returns true if two points in game can see one another. There must be no walls or door between them
         /// </summary>
@@ -1374,8 +1402,19 @@ namespace Assets._ProjectGama.Scripts.Util
             damage = damageInt / 1000f;
         }
 
+        public static bool CalculateAttackMiss(Entity receiver, Entity dealer, AttackType attackType)
+        {
+            return !Utils.ChanceCheck((int) (dealer.GetAttackAccuracy() * 100));
+        }
+
         public static void CalculateFinalDamage(ref int damage, bool isCritical, AttackType attackType, Entity receiver, Entity dealer)
         {
+            if (attackType == AttackType.PercentualDamage)
+            {
+                damage = (int) Math.Round((damage / 1000f) * receiver.maxHp);
+                return;
+            }
+            
             if (receiver is Character receiverCharacter)
             {
                 foreach (var damageModifier in receiverCharacter.damageModifiers)

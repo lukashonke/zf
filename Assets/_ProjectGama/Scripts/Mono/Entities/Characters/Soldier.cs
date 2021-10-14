@@ -101,6 +101,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [BoxGroup("BALANCE/Ranged")][Tooltip("How long it takes to reload gun (restore magazine to its max capacity).")]
         public float reloadDuration = 5f;
 
+        public float reloadDurationMul = 1f;
+
+        public float aimDurationMul = 1f;
+
         [FoldoutGroup("Combat")] [Tooltip("TODO")]
         public bool canReloadWhileMoving = true;
 
@@ -297,7 +301,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     case SmartAutoFireAttackModule _:
                     case AttackClosestModule _:
                     case KeepRotationAtAttackTargetModule _:
-                        module.RunUpdateNow(this);
+                        if (module.CanUpdate(this))
+                        {
+                            module.RunUpdateNow(this);
+                        }
                         break;
                 }
             }
@@ -328,11 +335,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 case SoldierMentalStatus.None:
                 case SoldierMentalStatus.Retreat:
-                    SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementSpeedAdd) * GetCarryMovementBonus() * (isAiming ? aimingMovementSpeedPenalty : 1f) * happinessMovementMul * GetStunMovementMul());
+                    SetSpeed((moveSpeed * (currentMovementSpeedMultiplier + currentMovementSpeedAdd) * GetCarryMovementBonus() * (isAiming ? aimingMovementSpeedPenalty : 1f) * happinessMovementMul * GetStunMovementMul() * GetEffectsMovementMul()) + GetEffectsMovementAdd());
                     break;
                 case SoldierMentalStatus.FastRetreat:
                 case SoldierMentalStatus.Panic:
-                    SetSpeed(moveSpeed * (currentMovementSpeedMultiplier + currentMovementSpeedAdd) * GetCarryMovementBonus() * happinessMovementMul * GetStunMovementMul());
+                    SetSpeed((moveSpeed * (currentMovementSpeedMultiplier + currentMovementSpeedAdd) * GetCarryMovementBonus() * happinessMovementMul * GetStunMovementMul() * GetEffectsMovementMul()) + GetEffectsMovementAdd());
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();
@@ -685,7 +692,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         
                         foreach (EntitySkill skill in skillData.Values)
                         {
-                            if (skill.CanUse(entity, skillTriggerData) && skill.OnTrigger(this, TriggerType.GoToEntityClick, skillTriggerData) != TriggerResult.None)
+                            if (skill.CanUse(this, skillTriggerData) && skill.OnTrigger(this, TriggerType.GoToEntityClick, skillTriggerData) != TriggerResult.None)
                             {
                                 return true;
                             }

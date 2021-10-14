@@ -101,7 +101,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                         dist = Utils.Dist1(soldier.GetPosition(), targetEntity != null ? targetEntity.GetPosition() : target.transform.position);
                         soldier.attackTargetDistance = dist;
                         
-                        aimDuration = Math.Max(soldier.minAimingDuration, soldier.aimingDurationCurve.Evaluate(dist / 10f));
+                        aimDuration = Math.Max(soldier.minAimingDuration, soldier.aimingDurationCurve.Evaluate(dist / 10f)) * soldier.aimDurationMul;
                         //Debug.Log($"{soldier.currentWeapon.ToString()} aim duration " + aimDuration);
 
                         aimingTime = 0;
@@ -295,7 +295,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             var canAim = (soldier.magazineAmmo > 0 && !soldier.isReloading) &&
                            soldier.mentalStatus != SoldierMentalStatus.Panic &&
                            soldier.mentalStatus != SoldierMentalStatus.FastRetreat &&
-                           angleToAttackTarget < soldier.maxAngleToShoot;
+                           angleToAttackTarget < soldier.maxAngleToShoot && soldier.IsDefaultAiState();
 
             if (!canAim) return CanFireResult.Wait;
             return CanFireResult.Yes;
@@ -510,11 +510,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             if (soldier.reloadBar != null)
             {
                 soldier.reloadBar.show = true;
-                soldier.reloadBar.maxValue = (int) (soldier.reloadDuration*1000); // as milliseconds
+                soldier.reloadBar.maxValue = (int) (soldier.reloadDuration*1000*soldier.reloadDurationMul); // as milliseconds
                 soldier.reloadBar.value = 0;
             }
 
-            var reloadDurationRemaining = soldier.reloadDuration;
+            var reloadDurationRemaining = soldier.reloadDuration*soldier.reloadDurationMul;
 
             const float reloadRefreshRate = .1f;
             var waiter = new WaitForSeconds(reloadRefreshRate);

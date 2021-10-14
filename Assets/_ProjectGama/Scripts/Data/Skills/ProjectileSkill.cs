@@ -27,6 +27,8 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
         [SoundGroup]
         public string shotSound;
         
+        public bool rotateTowardsTarget = true;
+        
         public int projectilesShot = 1;
         public float fireSpreadDegrees = 1;
         
@@ -70,12 +72,18 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
         private IEnumerator FireCoroutine(Character character, Vector3 target, EntitySkill entitySkillData)
         {
             character.SetIsCastingSkill(true, this, castDuration);
-            
-            character.SetRotationTarget(target);
+
+            if (rotateTowardsTarget)
+            {
+                character.SetRotationTarget(target);
+            }
 
             yield return new WaitForSeconds(castDuration);
-            
-            character.SetRotationTarget(null);
+
+            if (rotateTowardsTarget)
+            {
+                character.SetRotationTarget(null);
+            }
             
             Fire(character, target);
             entitySkillData.SetTriggerResult(TriggerResult.Trigered);
@@ -174,6 +182,11 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
 
             rb.transform.rotation *= projectileRotation;
             rb.velocity = direction * ((projectileVelocity ?? projectile.speed) + (projectileVelocityAdd));
+        }
+        
+        public override bool CanTrigger(EntitySkill entitySkill, Entity entity, SkillTriggerData skillTriggerData)
+        {
+            return CanCastActiveSkill(entity);
         }
 
         public override EntitySkill CreateEntitySkill(Entity owner)

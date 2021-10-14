@@ -105,32 +105,39 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
                     if (dist <= character.meleeDistance)
                     {
-                        var isCritical = character.CalculateCritical(null, ref damage, character.attackType, targetEntity);
-
-                        Utils.CalculateFinalDamage(ref damage, isCritical, character.attackType, targetEntity, character);
-
-                        targetEntity.ReceiveDamage(damage, character, isCritical, targetEntity.GetPosition(), character.attackType);
-
-                        var ammoEffect = character.selectedAmmoEffect;
-                        
-                        ammoEffect?.OnMeleeHit(character, targetEntity, isCritical);
-
-                        var spawned = PoolManager.Pools[Pools.Effects].Spawn(Gamesystem.References.hitEffect, targetEntity.physicsCollider.ClosestPoint(character.GetPosition()), Utils.RandomRotation());
-                        PoolManager.Pools[Pools.Effects].Despawn(spawned, 1f);
-
-                        if (character is Worker worker && worker.harvestTarget == targetEntity)
+                        if (!Utils.CalculateAttackMiss(targetEntity, character, character.attackType))
                         {
-                            worker.OnHarvestHit(targetEntity);
+                            var isCritical = character.CalculateCritical(null, ref damage, character.attackType, targetEntity);
 
-                            if (targetEntity is Tree tree)
+                            Utils.CalculateFinalDamage(ref damage, isCritical, character.attackType, targetEntity, character);
+
+                            targetEntity.ReceiveDamage(damage, character, isCritical, targetEntity.GetPosition(), character.attackType);
+
+                            var ammoEffect = character.selectedAmmoEffect;
+                        
+                            ammoEffect?.OnMeleeHit(character, targetEntity, isCritical);
+
+                            var spawned = PoolManager.Pools[Pools.Effects].Spawn(Gamesystem.References.hitEffect, targetEntity.physicsCollider.ClosestPoint(character.GetPosition()), Utils.RandomRotation());
+                            PoolManager.Pools[Pools.Effects].Despawn(spawned, 1f);
+
+                            if (character is Worker worker && worker.harvestTarget == targetEntity)
                             {
-                                targetEntity.PlaySound(tree.treeMeleeHitEffect);
-                                character.EmitSound(tree.harvestSoundEmited);
+                                worker.OnHarvestHit(targetEntity);
+
+                                if (targetEntity is Tree tree)
+                                {
+                                    targetEntity.PlaySound(tree.treeMeleeHitEffect);
+                                    character.EmitSound(tree.harvestSoundEmited);
+                                }
+                            }
+                            else
+                            {
+                                targetEntity.PlaySound(character.GetMeleeHitEntitySound(targetEntity, isCritical));
                             }
                         }
                         else
                         {
-                            targetEntity.PlaySound(character.GetMeleeHitEntitySound(targetEntity, isCritical));
+                            targetEntity.Message("Miss!");
                         }
                     }
 

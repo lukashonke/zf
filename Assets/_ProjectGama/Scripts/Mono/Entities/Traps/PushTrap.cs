@@ -139,7 +139,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                     if (status > 0)
                     {
-                        status -= Time.fixedDeltaTime / reloadTrapSpeed;
+                        status -= Time.fixedDeltaTime / GetTrapReloadSpeed();
                     }
                     else
                     {

@@ -4,12 +4,16 @@ using System.Collections.Generic;
 using System.Linq;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Util;
 using Pathfinding;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Data.Skills
@@ -19,12 +23,12 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
     {
         public float minDistance = 2;
 
-        public BoostStatType buffType;
+        public List<Effect> effects;
 
-        [Tooltip("0 = no boost, 1 = 100% boost")]
-        public float boostAmount;
-        
         public GameObject boostLaserEffect;
+
+        [EnumToggleButtons]
+        public SkillTargetFilter targetFilter;
         
         public override EntitySkill CreateEntitySkill(Entity owner)
         {
@@ -55,12 +59,11 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
         {
             if (entity is Character ch && ch.IsCastingSkill()) return false;
 
-            return true;
+            if (skillTriggerData.target == null || !skillTriggerData.target.isAlive) return false;
+            
+            return IsTargeted(skillTriggerData.target, targetFilter);
         }
         
-        //TODO odrzovat target pobliz?? nemely by se hybat, ale mohly by
-        //TODO pridat efekt
-
         public IEnumerator Target(Entity entity, Entity target)
         {
             var data = GetEntityData<ConstantBuffTargetSkillEntityData>(entity);
@@ -118,15 +121,6 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
             {
                 yield return Target(character, null);
             }
-            
-            /*ToggleBuff(false, character, target);
-            
-            data.currentTarget = null;
-
-            if (character.GetCurrentCastingSkill() == this)
-            {
-                character.SetIsCastingSkill(false);
-            }*/
         }
 
         private void ToggleBuff(bool enable, Character character, Entity target)
@@ -140,7 +134,13 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
             
             if (enable)
             {
-                target.BoostStat(buffType, boostAmount, character);
+                foreach (var effect in effects)
+                {
+                    if (Utils.ChanceCheck(effect.chance, 1000))
+                    {
+                        target.GetEffects().AddEffect(target, effect, effect.CreateStackId(character.GetEntityId()), character);
+                    }
+                }
                 
                 var muzzle = character.GetPosition();
                 if (character is Soldier soldier)
@@ -164,7 +164,10 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
             }
             else
             {
-                target.ResetBoost(buffType, boostAmount, character);
+                foreach (var effect in effects)
+                {
+                    target.GetEffects().RemoveEffect(effect.CreateStackId(character.GetEntityId()));
+                }
 
                 if (data.laser != null)
                 {

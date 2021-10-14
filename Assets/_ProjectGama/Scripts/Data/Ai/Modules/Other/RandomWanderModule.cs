@@ -55,6 +55,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
             nextRecalculatePathToPlayer = Time.time + UnityEngine.Random.Range(0, firstRecalculatePathToPlayerInterval);
         }
+        
+        public override bool CanUpdate(Character character)
+        {
+            return base.CanUpdate(character) && character.IsDefaultAiState();
+        }
 
         public override void OnStart(Character character)
         {

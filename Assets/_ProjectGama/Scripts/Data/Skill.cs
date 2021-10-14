@@ -2,10 +2,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using _ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Actions;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -26,6 +29,8 @@ namespace Assets._ProjectGama.Scripts.Data
         public Sprite defaultIcon;
 
         public bool canMoveWhileCasting;
+
+        public Skill additionalSkillCalled;
 
         public virtual TriggerResult Trigger(EntitySkill entitySkillData, Entity entity, TriggerType triggerType,
             SkillTriggerData skillTriggerData)
@@ -60,6 +65,23 @@ namespace Assets._ProjectGama.Scripts.Data
         protected bool CanCastActiveSkill(Entity entity)
         {
             return entity.CanCastActiveSkill(this);
+        }
+        
+        public bool IsTargeted(Entity entity, SkillTargetFilter filter)
+        {
+            if(filter.IsFlagSet(SkillTargetFilter.Enemies) && entity is Zombie) return true;
+            
+            if(filter.IsFlagSet(SkillTargetFilter.Soldiers) && entity is Soldier) return true;
+            
+            if(filter.IsFlagSet(SkillTargetFilter.Workers) && entity is Worker) return true;
+            
+            if(filter.IsFlagSet(SkillTargetFilter.Traps) && entity is Trap) return true;
+            
+            if(filter.IsFlagSet(SkillTargetFilter.Walls) && entity is Wall) return true;
+            
+            if(filter.IsFlagSet(SkillTargetFilter.Structures) && entity is Structure && !(entity is Wall)) return true;
+
+            return false;
         }
     }
 
@@ -112,6 +134,11 @@ namespace Assets._ProjectGama.Scripts.Data
         public TriggerResult OnTrigger(Entity entity, TriggerType triggerType, SkillTriggerData triggerData)
         {
             var triggerResult = skill.Trigger(this, entity, triggerType, triggerData);
+
+            if (skill.additionalSkillCalled != null)
+            {
+                skill.additionalSkillCalled.Trigger(this, entity, triggerType, triggerData);
+            }
             
             SetTriggerResult(triggerResult);
             
@@ -192,5 +219,16 @@ namespace Assets._ProjectGama.Scripts.Data
             {"10", 10},
             {"11 (buttom right)", 11},
         };
+    }
+
+    [Flags]
+    public enum SkillTargetFilter
+    {
+        Enemies = 1,
+        Soldiers = 2,
+        Traps = 4,
+        Walls = 8,
+        Structures = 16,
+        Workers = 32,
     }
 }

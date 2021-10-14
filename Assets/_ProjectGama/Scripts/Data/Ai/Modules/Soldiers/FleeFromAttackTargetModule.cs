@@ -60,6 +60,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
         public override void OnStart(Character character)
         {
         }
+        
+        public override bool CanUpdate(Character character)
+        {
+            return base.CanUpdate(character) && character.IsDefaultAiState();
+        }
 
         private bool CalcDoPanic(Player player, BaseAi characterAi)
         {

@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using _ProjectGama.Scripts.Common;
-using _ProjectGama.Scripts.Mono.ContinuousDamageEffect;
+using _ProjectGama.Scripts.Data.Effects.ContinuousMonoEffects;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities;
@@ -107,22 +107,22 @@ public class FlamethrowerTrap : ShootingTrap
     
     private void StartBurning(Entity target)
     {
-        if (target.ActiveContinuousDamageEffectTypes == null)
+        if (target.GetEffects().activeContinuousEffectTypes == null)
         {
-            target.ActiveContinuousDamageEffectTypes = new HashSet<ContinuousDamageType>();
+            target.GetEffects().activeContinuousEffectTypes = new HashSet<ContinuousEffectType>();
         }
-        else if (target.ActiveContinuousDamageEffectTypes.Contains(ContinuousDamageType.Burning))
+        else if (target.GetEffects().activeContinuousEffectTypes.Contains(ContinuousEffectType.Burning))
         {
             return;
         }
         
         var go = Instantiate(burningEffectPrefab, target.GetPosition(), Quaternion.identity, target.gameObject.transform);
-        var burningDamage = go.GetComponent<BurningDamage>();
+        var burningDamage = go.GetComponent<BurningDamageEffect>();
         
         burningDamage.Entity = target;
         burningDamage.DamagePerTime = this.BurningDamagePerTime;
         burningDamage.DamageDuration = this.BurningDuration;
-        burningDamage.StartCoroutine(burningDamage.CreateEffectWithDamage());
+        burningDamage.StartCoroutine(burningDamage.CreateEffect());
     }
     
     public override bool NeedsToBuyAmmo()

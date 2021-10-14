@@ -32,6 +32,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         {
             ResetRampage();
         }
+        
+        public override bool CanUpdate(Character character)
+        {
+            return base.CanUpdate(character) && character.IsDefaultAiState();
+        }
 
         private void ResetRampage()
         {

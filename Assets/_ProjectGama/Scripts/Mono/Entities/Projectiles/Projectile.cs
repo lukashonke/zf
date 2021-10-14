@@ -440,45 +440,52 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
                 var ownerCharacter = this.owner as Character;
                 bool isCritical = false;
 
-                if (ownerCharacter != null)
+                if (!Utils.CalculateAttackMiss(hitEntity, this, attackType))
                 {
-                    isCritical = ownerCharacter.CalculateCritical(this, ref damage, attackType, hitEntity);
-                }
-
-                var finalDamage = damage + Random.Range(-damageRandomAdd, damageRandomAdd);
-
-                // calculate base damage
-                Utils.CalculateFinalDamage(ref finalDamage, isCritical, attackType, hitEntity, ownerCharacter);
-
-                // apply AmmoEffect modifier
-                projectileAmmoEffect?.CalculateDamage(ref finalDamage, isCritical, attackType, hitEntity, ownerCharacter);
-
-                var result = hitEntity.ReceiveDamage(finalDamage, this, isCritical, collisionPosition, attackType);
-                
-                // run onhit triggers
-                onHitAction?.Invoke(hitEntity, isCritical);
-                projectileAmmoEffect?.OnProjectileHit(this, hitEntity, isCritical);
-
-                if (ownerCharacter != null)
-                {
-                    ownerCharacter.OnAttack(hitEntity, finalDamage);
-                }
-
-                if (result.canPlayAdditionalHitEffect || forceAlwaysSpawnObjectOnHit)
-                {
-                    if (spawnObjectOnHit != null)
+                    if (ownerCharacter != null)
                     {
-                        var position = this.gameObject.transform.position;
-                        if (owner != null)
-                        {
-                            position = hitEntity.GetBoundsPosition(owner.GetPosition());
-                        }
-                        var spawned = PoolManager.Pools[Pools.Effects].Spawn(spawnObjectOnHit, position, this.gameObject.transform.rotation);
-                        PoolManager.Pools[Pools.Effects].Despawn(spawned, spawnedObjectLifetime);
+                        isCritical = ownerCharacter.CalculateCritical(this, ref damage, attackType, hitEntity);
                     }
-                }
 
-                hitEntity.PlayOnProjectileHitSound(this.projectileType);
+                    var finalDamage = damage + Random.Range(-damageRandomAdd, damageRandomAdd);
+
+                    // calculate base damage
+                    Utils.CalculateFinalDamage(ref finalDamage, isCritical, attackType, hitEntity, ownerCharacter);
+
+                    // apply AmmoEffect modifier
+                    projectileAmmoEffect?.CalculateDamage(ref finalDamage, isCritical, attackType, hitEntity, ownerCharacter);
+
+                    var result = hitEntity.ReceiveDamage(finalDamage, this, isCritical, collisionPosition, attackType);
+                
+                    // run onhit triggers
+                    onHitAction?.Invoke(hitEntity, isCritical);
+                    projectileAmmoEffect?.OnProjectileHit(this, hitEntity, isCritical);
+                    
+                    if (ownerCharacter != null)
+                    {
+                        ownerCharacter.OnAttack(hitEntity, finalDamage);
+                    }
+                    
+                    if (result.canPlayAdditionalHitEffect || forceAlwaysSpawnObjectOnHit)
+                    {
+                        if (spawnObjectOnHit != null)
+                        {
+                            var position = this.gameObject.transform.position;
+                            if (owner != null)
+                            {
+                                position = hitEntity.GetBoundsPosition(owner.GetPosition());
+                            }
+                            var spawned = PoolManager.Pools[Pools.Effects].Spawn(spawnObjectOnHit, position, this.gameObject.transform.rotation);
+                            PoolManager.Pools[Pools.Effects].Despawn(spawned, spawnedObjectLifetime);
+                        }
+                    }
+                    
+                    hitEntity.PlayOnProjectileHitSound(this.projectileType);
+                }
+                else
+                {
+                    hitEntity.Message("Miss!");
+                }
 
                 bool projectileStop = true;
 

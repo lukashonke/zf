@@ -41,6 +41,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("How long it takes a worker to reload this trap.")]
         public float reloadTrapSpeed = 2f;
 
+        public float reloadTrapSpeedMul = 1f;
+        
+        public float reloadTrapSpeedAdd = 0f;
+        
         [FoldoutGroup("Trap")][Tooltip("List of workers that are assigned to handle or reload this trap.")]
         public List<Character> assignedWorkers = new List<Character>();
 
@@ -181,6 +185,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public virtual bool CanReload()
         {
             return false;
+        }
+        
+        public virtual float GetTrapReloadSpeed()
+        {
+            return (reloadTrapSpeed * reloadTrapSpeedMul) + reloadTrapSpeedAdd;
         }
 
         public virtual bool HasResourcesToReload(bool createNotification)

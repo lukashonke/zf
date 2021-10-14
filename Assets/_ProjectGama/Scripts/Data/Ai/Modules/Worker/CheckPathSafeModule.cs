@@ -21,6 +21,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Worker
         public override void OnStart(Character character)
         {
         }
+        
+        public override bool CanUpdate(Character character)
+        {
+            return base.CanUpdate(character) && character.IsDefaultAiState();
+        }
 
         private static NNConstraint safeNodeConstraint = new NNConstraint()
         {

@@ -1,29 +1,28 @@
 ﻿using System.Collections;
 using Assets._ProjectGama.Scripts.Mono.Entities;
-using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using UnityEngine;
 
-namespace _ProjectGama.Scripts.Mono.ContinuousDamageEffect
+namespace _ProjectGama.Scripts.Data.Effects.ContinuousMonoEffects
 {
-  public abstract class ContinuousDamageEffect : MonoBehaviour
+    public abstract class ContinuousMonoEffect : MonoBehaviour
     {
         public Entity Entity { get; set; }
-        public int DamagePerTime { get; set; } = 4;
-        public float DamageDuration { get; set; } = 15f;
-        public ContinuousDamageType DamageType { get; set; }
+        
+        public ContinuousEffectType EffectType { get; set; }
+        
         public bool IsEffectActive { get; internal set; } = false;
 
-        public abstract IEnumerator CreateEffectWithDamage();
+        public abstract IEnumerator CreateEffect();
 
         protected virtual void LockEffect()
         {
-            Entity.ActiveContinuousDamageEffectTypes.Add(DamageType);
+            Entity.GetEffects().activeContinuousEffectTypes.Add(EffectType);
             IsEffectActive = true;
         }
 
         protected virtual void UnlockEffect()
         {
-            Entity.ActiveContinuousDamageEffectTypes.Remove(DamageType);
+            Entity.GetEffects().activeContinuousEffectTypes.Remove(EffectType);
             IsEffectActive = false;
         }
 

@@ -397,9 +397,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
             Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "reloading", 1f);
 
-            trap.StartReloading(trap.reloadTrapSpeed * worker.reloadTrapSpeedMul);
+            trap.StartReloading(trap.GetTrapReloadSpeed() * worker.reloadTrapSpeedMul);
 
-            yield return new WaitForSeconds(trap.reloadTrapSpeed * worker.reloadTrapSpeedMul);
+            yield return new WaitForSeconds(trap.GetTrapReloadSpeed() * worker.reloadTrapSpeedMul);
 
             if (CanUpdate(worker) && !CanTerminate(worker))
             {

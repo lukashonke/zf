@@ -37,6 +37,8 @@ namespace _ProjectGama.Scripts.Common.Aiming
         public Vector3 position;
 
         public Action<AimingCallbackType> callback;
+
+        public Vector2[] polygonPositions;
     }
 
     public enum ClickAimResult

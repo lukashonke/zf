@@ -125,7 +125,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 if (!meleeBar.shown)
                 {
                     meleeBar.show = true;
-                    meleeBar.maxValue = (int) (meleeAttackDuration * 1000);
+                    meleeBar.maxValue = (int) (meleeAttackDuration * 1000 * meleeAttackSpeedMul);
                     meleeBar.value = 0;
                 }
 
@@ -367,7 +367,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// <summary>
         /// updates stats according to new mental status
         /// </summary>
-        protected virtual void OnMentalStatusChange(SoldierMentalStatus status)
+        public virtual void OnMentalStatusChange(SoldierMentalStatus status)
         {
             if (status == SoldierMentalStatus.Panic)
             {

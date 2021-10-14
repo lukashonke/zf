@@ -28,6 +28,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
             nextRandomSound = Random.Range(randomSoundIntervalMin, randomSoundIntervalMax);
         }
+        
+        public override bool CanUpdate(Character character)
+        {
+            return base.CanUpdate(character) && character.IsDefaultAiState();
+        }
 
         public override void OnStart(Character character)
         {

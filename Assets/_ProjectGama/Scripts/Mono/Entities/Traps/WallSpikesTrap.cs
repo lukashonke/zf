@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections;
 using _ProjectGama.Scripts.Common;
-using _ProjectGama.Scripts.Mono.ContinuousDamageEffect;
+using _ProjectGama.Scripts.Data.Effects.ContinuousMonoEffects;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
@@ -131,15 +131,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         
         private void StartBleeding(Character target)
         {
-            if (target.ActiveContinuousDamageEffectTypes.Contains(ContinuousDamageType.Bleeding)) return;
+            if (target.GetEffects().activeContinuousEffectTypes.Contains(ContinuousEffectType.Bleeding)) return;
 
             var go = Instantiate(bleedingEffectPrefab, target.GetPosition(), Quaternion.identity, target.gameObject.transform);
-            var bleedingDamage = go.GetComponent<BleedingDamage>();
+            var bleedingDamage = go.GetComponent<BleedingDamageEffect>();
 
             bleedingDamage.Entity = target;
             bleedingDamage.DamagePerTime = this.bleedDamage;
             bleedingDamage.DamageDuration = this.bleedDuration;
-            StartCoroutine(bleedingDamage.CreateEffectWithDamage());
+            StartCoroutine(bleedingDamage.CreateEffect());
         }
 
         public override void OnTriggerEnter2D(Collider2D collider)

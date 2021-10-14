@@ -300,8 +300,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             //Ai.Modules.Add(new WanderModule(aiUpdateInterval));
             Ai.Modules.Add(new FleeFromAttackTargetModule( aiUpdateInterval));
 
-            Ai.Modules.Add(new PickupDeadZombiesModule(aiUpdateInterval));
-
             if (combat.HasMeleeAttack())
             {
                 Ai.Modules.Add(new SoldierMeleeAttackModule(aiUpdateInterval));
@@ -738,11 +736,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return focus == WorkerFocus.None; // && activities.All(a => a.GetActivityType() != ActivityType.Work);
         }
 
-        protected override void OnMentalStatusChange(SoldierMentalStatus status)
+        public override void OnMentalStatusChange(SoldierMentalStatus status)
         {
             base.OnMentalStatusChange(status);
 
-            if (status == SoldierMentalStatus.Panic || status == SoldierMentalStatus.FastRetreat)
+            if (status == SoldierMentalStatus.Panic || status == SoldierMentalStatus.FastRetreat || !IsDefaultAiState())
             {
                 StopWorkActivities();
             }

@@ -13,6 +13,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
         public HealthRegenerationModule(float updateInterval) : base(updateInterval)
         {
         }
+        
+        public override bool CanUpdate(Character character)
+        {
+            return base.CanUpdate(character) && character.IsDefaultAiState();
+        }
 
         public override void OnStart(Character character)
         {

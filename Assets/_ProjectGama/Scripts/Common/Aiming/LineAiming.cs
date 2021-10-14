@@ -23,6 +23,8 @@ namespace _ProjectGama.Scripts.Common.Aiming
 
         public bool fixedLength;
 
+        public bool displayMaxDistanceRing = true;
+
         public LineAimingStyle lineStyle;
 
         public Color aimColor = Color.gray;
@@ -41,8 +43,11 @@ namespace _ProjectGama.Scripts.Common.Aiming
         {
             Vector3 from = entity.GetPosition();
             Vector3 to = GetTo(entity);
-            
-            ShapesDrawer.Draw(() => Shapes.Draw.RingDashed(from, Quaternion.Euler(0, 0, Time.time % 360), dashRingStyle, maxLength, lineThickness, aimColor), 0.1f, entity.gameObject, false, "radius" + entity.aimingState.id);
+
+            if (displayMaxDistanceRing)
+            {
+                ShapesDrawer.Draw(() => Shapes.Draw.RingDashed(from, Quaternion.Euler(0, 0, Time.time % 360), dashRingStyle, maxLength, lineThickness, aimColor), 0.1f, entity.gameObject, false, "radius" + entity.aimingState.id);
+            }
             
             switch (lineStyle)
             {
@@ -102,7 +107,9 @@ namespace _ProjectGama.Scripts.Common.Aiming
 
         public override void OnCancel(Entity entity)
         {
-            ShapesDrawer.Remove(entity.aimingState.id);
+            ShapesDrawer.Remove("radius" + entity.aimingState.id);
+            ShapesDrawer.Remove("line" + entity.aimingState.id);
+            ShapesDrawer.Remove("target" + entity.aimingState.id);
         }
     }
 

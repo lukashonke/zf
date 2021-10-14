@@ -1,7 +1,8 @@
 ﻿namespace _ProjectGama.Scripts.Common
 {
-    public enum BoostStatType
+    public enum AiStatus
     {
-        Effectivity
+        Default,
+        Fear
     }
 }

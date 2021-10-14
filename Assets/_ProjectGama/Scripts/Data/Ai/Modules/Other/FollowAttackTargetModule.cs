@@ -23,6 +23,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
         {
         }
 
+        public override bool CanUpdate(Character character)
+        {
+            return base.CanUpdate(character) && character.IsDefaultAiState();
+        }
+
         public override void OnUpdate(Character character)
         {
             var target = character.attackTarget;
