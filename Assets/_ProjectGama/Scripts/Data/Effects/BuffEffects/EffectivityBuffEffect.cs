@@ -11,7 +11,7 @@ namespace _ProjectGama.Scripts.Data.Effects.BuffEffects
     [Serializable]
     public class EffectivityBuffEffect : BuffEffect
     {
-        [Tooltip("0 = no change, 0.5 = add 50% boost, -0.5 = decrease reload duration by 50%")]
+        [Tooltip("0 = no change, -0.5 = add 50% boost, 0.5 = decrease reload duration by 50%")]
         public float reloadTrapMul = 0f;
 
         [Tooltip("0 = no change, 1 = add 1s duration to reloading, -2.5 = decrease reload duration by 2.5s")]

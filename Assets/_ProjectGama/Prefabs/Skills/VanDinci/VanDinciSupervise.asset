@@ -46,13 +46,13 @@ MonoBehaviour:
       Data: 1000
     - Name: reloadTrapMul
       Entry: 4
-      Data: 0.5
+      Data: -0.5
     - Name: reloadTrapAdd
       Entry: 4
       Data: 0
     - Name: buildingBoost
       Entry: 4
-      Data: 0.5
+      Data: -0.5
     - Name: 
       Entry: 8
       Data: 
@@ -72,4 +72,4 @@ MonoBehaviour:
   minDistance: 3
   boostLaserEffect: {fileID: 1962479828434100, guid: 4d806ccc5aa835747b27a9c5edc0f5e4,
     type: 3}
-  targetFilter: 0
+  targetFilter: 20
