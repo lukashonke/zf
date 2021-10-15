@@ -58,7 +58,7 @@ namespace nTools.PrefabPainter
 
                 public Mesh mesh;
                 public Renderer renderer;
-                public Collider collider;
+                public Collider2D collider;
                 public RectTransform rectTransform;
                 public Vector3[] cornerPoints = new Vector3[4];
                 public Bounds bounds;
@@ -229,7 +229,7 @@ namespace nTools.PrefabPainter
 
                 Renderer renderer = gameObject.GetComponent<Renderer>();
                 MeshFilter meshFilter = gameObject.GetComponent<MeshFilter>();
-                Collider collider;
+                Collider2D collider;
                 RectTransform rectTransform;
 
                 if(renderer != null && renderer.enabled && renderer is SkinnedMeshRenderer)
@@ -273,7 +273,7 @@ namespace nTools.PrefabPainter
 
                     return obj;
                 }
-                else if ((collider = gameObject.GetComponent<Collider>()) != null && collider.enabled)
+                else if ((collider = gameObject.GetComponent<Collider2D>()) != null && collider.enabled)
                 {
                     OctreeObject obj = new OctreeObject();
 
@@ -558,19 +558,20 @@ namespace nTools.PrefabPainter
                     }
                     else if (obj.collider != null)
                     {
-                        UnityEngine.RaycastHit unityRaycastHit;
+                        UnityEngine.RaycastHit2D[] unityRaycastHit = new RaycastHit2D[255];
+                        var hits = obj.collider.Raycast(raycastData.ray.direction, unityRaycastHit, 100000.0f);
 
                         // NOTE: do not use Mathf.Infinity, strange bug
-                        if (obj.collider.Raycast(raycastData.ray, out unityRaycastHit, 100000.0f))
+                        if (hits > 0)
                         {
-                            if (unityRaycastHit.distance < raycastData.raycastInfo.distance)
+                            if (unityRaycastHit[0].distance < raycastData.raycastInfo.distance)
                             {
                                 raycastInfo.ray = raycastData.ray;
                                 raycastInfo.isHitTargetLayer = true;
                                 raycastInfo.isHitMaskedLayer = false;
-                                raycastInfo.distance = unityRaycastHit.distance;
-                                raycastInfo.point = unityRaycastHit.point;
-                                raycastInfo.normal = unityRaycastHit.normal;
+                                raycastInfo.distance = unityRaycastHit[0].distance;
+                                raycastInfo.point = unityRaycastHit[0].point;
+                                raycastInfo.normal = unityRaycastHit[0].normal;
 
                                 raycastData.gameObject = obj.gameObject;
                                 raycastData.raycastInfo = raycastInfo;
@@ -954,14 +955,14 @@ namespace nTools.PrefabPainter
         {
             None = -1,
             Brush = 0,
-            Pin = 1,
-            Place = 2,
-            Erase = 3,
-            Select = 4,
-            Move = 5,
-            Modify = 6,
-            Orient = 7,
-            Settings = 8,
+            Pin = 1999,
+            Place = 1,
+            Erase = 2,
+            Select = 3,
+            Move = 5999,
+            Modify = 6999,
+            Orient = 7999,
+            Settings = 4,
 
             // Special Tools
             PickObject = 10,
@@ -3925,6 +3926,8 @@ namespace nTools.PrefabPainter
                     if (m_PlaceTool.placedObjectInfo != null)
                     {
                         m_PlaceTool.placedObjectInfo.raycastInfo = m_PlaceTool.raycastInfo;
+                        
+                        //Debug.Log(m_PlaceTool.raycastInfo.point);
 
                         if (brush.settings.placeScale <= 0f)
                             brush.settings.placeScale = 0.1f;

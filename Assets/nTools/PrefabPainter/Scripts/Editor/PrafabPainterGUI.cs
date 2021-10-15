@@ -914,13 +914,13 @@ namespace nTools.PrefabPainter
 
             m_ToolbarItems = new GUIContent[] {
                 new GUIContent("", LoadGUITexture("BrushTool" + HiDPI), "Brush Tool"),
-                new GUIContent("", LoadGUITexture("PinTool" + HiDPI), "Pin Tool"),
+                //new GUIContent("", LoadGUITexture("PinTool" + HiDPI), "Pin Tool"),
                 new GUIContent("", LoadGUITexture("PlaceTool" + HiDPI), "Place Tool"),
                 new GUIContent("", LoadGUITexture("EraseTool" + HiDPI), "Erase Tool"),
                 new GUIContent("", LoadGUITexture("SelectTool" + HiDPI), "Select Tool"),
-                new GUIContent("", LoadGUITexture("MoveTool" + HiDPI), "Move Tool"),
-                new GUIContent("", LoadGUITexture("ModifyTool" + HiDPI), "Modify Tool"),
-                new GUIContent("", LoadGUITexture("OrientTool" + HiDPI), "Orient Tool"),                
+                //new GUIContent("", LoadGUITexture("MoveTool" + HiDPI), "Move Tool"),
+                //new GUIContent("", LoadGUITexture("ModifyTool" + HiDPI), "Modify Tool"),
+                //new GUIContent("", LoadGUITexture("OrientTool" + HiDPI), "Orient Tool"),                
                 new GUIContent("", LoadGUITexture("SettingsTool" + HiDPI), "Settings"),
             };
 

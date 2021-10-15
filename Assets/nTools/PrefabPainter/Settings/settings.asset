@@ -29,7 +29,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -43,7 +43,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 0}
+        placeEulerAngles: {x: 0, y: 0, z: 90}
         placeScale: 1
         multibrushEnabled: 1
         multibrushSlots:
@@ -148,7 +148,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 0
+      selected: 1
       colorTag: 0
     - name: Tree01
       settings:
@@ -164,7 +164,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -178,7 +178,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 0}
+        placeEulerAngles: {x: 0, y: 0, z: 90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -282,7 +282,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 1
+      selected: 0
       colorTag: 0
     - name: Tree02
       settings:
@@ -298,7 +298,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -312,7 +312,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 0}
+        placeEulerAngles: {x: 0, y: 0, z: 90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -430,9 +430,9 @@ MonoBehaviour:
           m_Bits: 0
         surfaceOffset: 0
         orientationTransformMode: 0
-        orientationMode: 2
+        orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -446,7 +446,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 0}
+        placeEulerAngles: {x: 0, y: 0, z: 90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -535,7 +535,7 @@ MonoBehaviour:
         gridStep: {x: 1, y: 1}
         gridPlane: 0
         gridNormal: {x: 0, y: 1, z: 0}
-        gridAddRandomPos: {x: 0.2, y: 0.2}
+        gridAddRandomPos: {x: 0, y: 0}
         gridAngle: 0
       prefabSlots:
       - gameObject: {fileID: 8424574509163431537, guid: 631f0e97c421a194ba2e89859e70d986,
@@ -587,7 +587,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 0}
+        placeEulerAngles: {x: 0, y: 0, z: 90}
         placeScale: 1
         multibrushEnabled: 1
         multibrushSlots:
@@ -723,7 +723,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -857,7 +857,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -991,7 +991,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -1132,7 +1132,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -1275,7 +1275,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -1413,7 +1413,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -1550,7 +1550,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -1564,7 +1564,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 0}
+        placeEulerAngles: {x: 0, y: 0, z: -270}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -1684,7 +1684,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -1698,7 +1698,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 0}
+        placeEulerAngles: {x: 0, y: 0, z: -270}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -1818,7 +1818,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -1952,7 +1952,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -2086,7 +2086,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -2220,7 +2220,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -2354,7 +2354,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -2488,7 +2488,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -2622,7 +2622,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -2756,7 +2756,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -2770,7 +2770,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 90}
+        placeEulerAngles: {x: 0, y: 0, z: -270}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -2890,7 +2890,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -3024,7 +3024,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -3158,7 +3158,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -3292,7 +3292,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -3426,7 +3426,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -3560,7 +3560,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -3574,7 +3574,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 0}
+        placeEulerAngles: {x: 0, y: 0, z: -270}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -3694,7 +3694,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -4091,7 +4091,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 1
-      selected: 1
+      selected: 0
       colorTag: 0
     - name: Zombie
       settings:
@@ -4631,7 +4631,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 0
+      selected: 1
       colorTag: 0
     - name: Dryad
       settings:
@@ -8153,7 +8153,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -8167,7 +8167,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 0}
+        placeEulerAngles: {x: 0, y: 0, z: 90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -8287,7 +8287,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -8301,7 +8301,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 0}
+        placeEulerAngles: {x: 0, y: 0, z: 90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -8421,7 +8421,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -8555,7 +8555,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -8673,7 +8673,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 0
+      selected: 1
       colorTag: 0
     - name: WoodenTowerAndStairs
       settings:
@@ -8689,7 +8689,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -8703,7 +8703,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 0}
+        placeEulerAngles: {x: 0, y: 0, z: 90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -8823,7 +8823,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -8837,7 +8837,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 0}
+        placeEulerAngles: {x: 0, y: 0, z: 90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -8957,7 +8957,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -8971,7 +8971,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 0}
+        placeEulerAngles: {x: 0, y: 0, z: 90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -9091,7 +9091,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -9105,7 +9105,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 0}
+        placeEulerAngles: {x: 0, y: 0, z: 90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -9225,7 +9225,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -9239,7 +9239,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 0}
+        placeEulerAngles: {x: 0, y: 0, z: 90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -9359,7 +9359,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -9373,7 +9373,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: -180}
+        placeEulerAngles: {x: 0, y: 0, z: 90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -9483,7 +9483,7 @@ MonoBehaviour:
       settings:
         brushRadius: 1
         brushSpacing: 0.5
-        brushOverlapCheckMode: 0
+        brushOverlapCheckMode: 1
         brushOverlapDistance: 0.5
         brushOverlapCheckObjects: 1
         brushOverlapCheckLayers:
@@ -9493,7 +9493,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -9591,10 +9591,10 @@ MonoBehaviour:
         slopeVector: 1
         slopeVectorCustom: {x: 0, y: 1, z: 0}
         slopeVectorFlip: 0
-        gridEnabled: 0
-        gridOrigin: {x: 0, y: 0}
-        gridStep: {x: 5, y: 5}
-        gridPlane: 1
+        gridEnabled: 1
+        gridOrigin: {x: 0.5, y: 0.5}
+        gridStep: {x: 1, y: 1}
+        gridPlane: 0
         gridNormal: {x: 0, y: 1, z: 0}
         gridAddRandomPos: {x: 0, y: 0}
         gridAngle: 0
@@ -9627,7 +9627,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -9641,7 +9641,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: -270}
+        placeEulerAngles: {x: 0, y: 0, z: 90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -9761,7 +9761,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -9775,7 +9775,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: -270}
+        placeEulerAngles: {x: 0, y: 0, z: 90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -9895,7 +9895,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -9909,7 +9909,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: -270}
+        placeEulerAngles: {x: 0, y: 0, z: 90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -10029,7 +10029,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -10043,7 +10043,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: -270}
+        placeEulerAngles: {x: 0, y: 0, z: 90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -10163,7 +10163,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -10177,7 +10177,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: -270}
+        placeEulerAngles: {x: 0, y: 0, z: 90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -10297,7 +10297,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -10311,7 +10311,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: -270}
+        placeEulerAngles: {x: 0, y: 0, z: 90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -10431,7 +10431,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -10445,7 +10445,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: -270}
+        placeEulerAngles: {x: 0, y: 0, z: 90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -10565,7 +10565,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -10579,7 +10579,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: -270}
+        placeEulerAngles: {x: 0, y: 0, z: 90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -10699,7 +10699,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -10713,7 +10713,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: -270}
+        placeEulerAngles: {x: 0, y: 0, z: 90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -10817,7 +10817,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 1
+      selected: 0
       colorTag: 0
     levelsGamma: 1
     levelsInBlack: 0
@@ -10854,7 +10854,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: -270}
+        placeEulerAngles: {x: 0, y: 0, z: 90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -11092,7 +11092,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 1
+      selected: 0
       colorTag: 0
     - name: RotatingArrowTrap
       settings:
@@ -11226,7 +11226,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 0
+      selected: 1
       colorTag: 0
     - name: RotatingGunTrap
       settings:
@@ -14874,7 +14874,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -15008,7 +15008,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -15022,7 +15022,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 0}
+        placeEulerAngles: {x: 0, y: 0, z: 90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -15142,7 +15142,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -15156,7 +15156,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 0}
+        placeEulerAngles: {x: 0, y: 0, z: 90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -15276,7 +15276,7 @@ MonoBehaviour:
         orientationTransformMode: 0
         orientationMode: 1
         alongBrushStroke: 0
-        rotation: {x: 0, y: 0, z: 0}
+        rotation: {x: 0, y: 0, z: 90}
         randomizeOrientationX: 0
         randomizeOrientationY: 0
         randomizeOrientationZ: 0
@@ -15290,7 +15290,7 @@ MonoBehaviour:
         pinFixedRotationValue: {x: 0, y: 0, z: 0}
         pinFixedScale: 0
         pinFixedScaleValue: {x: 1, y: 1, z: 1}
-        placeEulerAngles: {x: 0, y: 0, z: 0}
+        placeEulerAngles: {x: 0, y: 0, z: 90}
         placeScale: 1
         multibrushEnabled: 0
         multibrushSlots:
@@ -15394,7 +15394,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 1
+      selected: 0
       colorTag: 0
     levelsGamma: 1
     levelsInBlack: 0
@@ -15405,10 +15405,10 @@ MonoBehaviour:
   paintOnSelected: 0
   paintLayers:
     serializedVersion: 2
-    m_Bits: 769
+    m_Bits: 67108663
   ignoreLayers:
     serializedVersion: 2
-    m_Bits: 32
+    m_Bits: 512
   placeUnder: 2
   overwritePrefabLayer: 0
   prefabPlaceLayer: 5
@@ -15418,7 +15418,7 @@ MonoBehaviour:
   pinSnapScale: 0
   placeAngleStep: 90
   placeScaleStep: 0.1
-  eraseBrushRadius: 5
+  eraseBrushRadius: 1.88
   eraseByLayer: 0
   eraseLayers:
     serializedVersion: 2

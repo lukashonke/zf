@@ -1,12 +1,19 @@
-﻿using System.Linq;
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net;
+using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Sirenix.OdinInspector;
 using Sirenix.OdinInspector.Editor;
+using Sirenix.Utilities;
 using Sirenix.Utilities.Editor;
 using UnityEditor;
 using UnityEngine;
+using Object = UnityEngine.Object;
 using ObjectFieldAlignment = Sirenix.Utilities.Editor.ObjectFieldAlignment;
 
 namespace _ProjectGama.Scripts.Editor
@@ -49,23 +56,62 @@ namespace _ProjectGama.Scripts.Editor
             
             var allAssets = AssetDatabase.GetAllAssetPaths()
                         .Where(x => x.StartsWith("Assets/_ProjectGama/Prefabs"))
+                        .Where(x => x.EndsWith(".prefab"))
                         .OrderBy(x => x)
                         .ToList();
-            
-            //TODO kategorie
 
-            //tree.Add("Settings", GeneralDrawerConfig.Instance);
-            
-            tree.AddAllAssetsAtPath("Enemies", "Assets/_ProjectGama/Prefabs/Enemies", typeof(Zombie), true, false);
-            tree.AddAllAssetsAtPath("Soldiers", "Assets/_ProjectGama/Prefabs/Soldiers", typeof(Soldier), true, false);
-            tree.AddAllAssetsAtPath("Structures", "Assets/_ProjectGama/Prefabs/Structures", typeof(SerializedMonoBehaviour), true, false);
-            tree.AddAllAssetsAtPath("Traps", "Assets/_ProjectGama/Prefabs/Traps", typeof(Trap), true, false);
-            tree.AddAllAssetsAtPath("Resources", "Assets/_ProjectGama/Prefabs/Environment/Resources", typeof(SerializedMonoBehaviour), true, false);
-            tree.AddAllAssetsAtPath("Projectiles", "Assets/_ProjectGama/Prefabs/Projectiles", typeof(SerializedMonoBehaviour), true, false);
+            foreach (string asset in allAssets)
+            {
+                if (asset.Contains("Obsolete")) continue;
+                
+                AddAssetAtPath(tree, asset.Substring("Assets/_ProjectGama/Prefabs".Length), asset, typeof(Entity));
+            }
             
             tree.EnumerateTree().AddThumbnailIcons();
             
             return tree;
+        }
+        
+        public static IEnumerable<OdinMenuItem> AddAssetAtPath(
+            OdinMenuTree tree,
+            string menuItemPath,
+            string assetPath,
+            System.Type type)
+        {
+            if (!assetPath.StartsWith("assets/", StringComparison.InvariantCultureIgnoreCase))
+                assetPath = "Assets/" + assetPath;
+            UnityEngine.Object @object = AssetDatabase.LoadAssetAtPath(assetPath, type);
+
+            if (@object == null)
+            {
+                GameObject go = (GameObject) AssetDatabase.LoadAssetAtPath(assetPath, typeof(GameObject));
+                @object = go.GetEntityIncludeParent();
+            }
+
+            if (@object != null)
+            {
+                string name;
+                SplitMenuPath(menuItemPath, out menuItemPath, out name);
+                return tree.AddMenuItemAtPath(menuItemPath, new OdinMenuItem(tree, name, (object) @object));
+            }
+
+            return null;
+        }
+        
+        private static void SplitMenuPath(string menuPath, out string path, out string name)
+        {
+            menuPath = menuPath.Trim('/');
+            int length = menuPath.LastIndexOf('/');
+            if (length == -1)
+            {
+                path = "";
+                name = menuPath;
+            }
+            else
+            {
+                path = menuPath.Substring(0, length);
+                name = menuPath.Substring(length + 1);
+            }
         }
     }
 }
