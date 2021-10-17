@@ -200,9 +200,12 @@ MonoBehaviour:
   defaultIcon: {fileID: 21300000, guid: 66a3783e7fe2f644898bcd4cb98395d5, type: 3}
   canMoveWhileCasting: 0
   additionalSkillCalled: {fileID: 0}
+  onCastBehaviourTree: {fileID: 0}
+  onCastBehaviourTreeRepeated: 0
   areaType: 0
-  hitEffectPrefab: {fileID: 0}
-  hitEffectLifetime: 0
+  hitEffectPrefab: {fileID: 31179728922446851, guid: 40f4ba8458bd8604c856f4ef584eef0b,
+    type: 3}
+  hitEffectLifetime: 5
   castEffectPrefab: {fileID: 0}
   castEffectLifetime: 0
   aimingHelperPrefab: {fileID: 2762501142584390747, guid: e2d4ae92a2168f245ba8d97d29a30395,

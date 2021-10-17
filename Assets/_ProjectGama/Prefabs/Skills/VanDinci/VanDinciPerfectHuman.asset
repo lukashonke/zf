@@ -69,6 +69,8 @@ MonoBehaviour:
   canMoveWhileCasting: 0
   additionalSkillCalled: {fileID: 11400000, guid: 02a5c5ef6948bfd43bd4c0adc390d421,
     type: 2}
+  onCastBehaviourTree: {fileID: 0}
+  onCastBehaviourTreeRepeated: 0
   areaType: 1
   hitEffectPrefab: {fileID: 0}
   hitEffectLifetime: 0

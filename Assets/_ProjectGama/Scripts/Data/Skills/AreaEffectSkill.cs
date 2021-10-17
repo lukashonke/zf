@@ -19,7 +19,7 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
     public class AreaEffectSkill : Skill
     {
         public AreaTargetType areaType;
-        
+
         public GameObject hitEffectPrefab;
         public float hitEffectLifetime;
         
