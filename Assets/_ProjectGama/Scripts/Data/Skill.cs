@@ -91,6 +91,15 @@ namespace Assets._ProjectGama.Scripts.Data
         
         public bool IsTargeted(Entity entity, SkillTargetFilter filter)
         {
+            if (filter.IsFlagSet(SkillTargetFilter.OnlyDead))
+            {
+                if (entity.isAlive) return false;
+            }
+            else
+            {
+                if (!entity.isAlive) return false;
+            }
+
             if(filter.IsFlagSet(SkillTargetFilter.Enemies) && entity is Zombie) return true;
             
             if(filter.IsFlagSet(SkillTargetFilter.Soldiers) && entity is Soldier) return true;
@@ -252,5 +261,6 @@ namespace Assets._ProjectGama.Scripts.Data
         Walls = 8,
         Structures = 16,
         Workers = 32,
+        OnlyDead = 64,
     }
 }

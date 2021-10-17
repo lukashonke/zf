@@ -235,6 +235,7 @@ MonoBehaviour:
     SerializedBytes: 
     ReferencedUnityObjects:
     - {fileID: 7400000, guid: 69d75d547b75ac44c8399e41b4c78343, type: 2}
+    - {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -470,8 +471,8 @@ MonoBehaviour:
       Entry: 1
       Data: No special effect
     - Name: projectilePrefab
-      Entry: 6
-      Data: 
+      Entry: 10
+      Data: 1
     - Name: 
       Entry: 8
       Data: 
@@ -599,6 +600,7 @@ MonoBehaviour:
   attackTargetDistance: 0
   lastHeardSoundIntensity: 0
   canSeeThroughDoor: 0
+  aiStatus: 0
   hearSoundMinIntensity: 50
   minHearSoundChance: 10
   hearSoundChanceIncreasePerIntensityPoint: 3
@@ -637,7 +639,7 @@ MonoBehaviour:
   attackAccuracy: 1
   attackAccuracyMul: 1
   attackAccuracyAdd: 0
-  attackSpeedBoost: 1
+  meleeAttackSpeedMul: 1
   meleeReflectDamageMul: 0
   projectileCollideWithDeadBodyAndStopChance: 0
   projectileColliderWithDeadBodyAndAlterDamageChance: 0
@@ -721,6 +723,8 @@ MonoBehaviour:
   hasRangedAttack: 1
   fullAutoShootInterval: 0
   reloadDuration: 1.5
+  reloadDurationMul: 1
+  aimDurationMul: 1
   canReloadWhileMoving: 0
   magazineCapacity: 1
   magazineAmmo: 1
