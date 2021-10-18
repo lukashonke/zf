@@ -232,6 +232,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public float meleeDistance = 0.5f;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][ReadOnly][Tooltip("If true, entity is currently melee attacking (and thus cannot move, etc.)")] 
         public bool isCurrentlyMeleeAttacking = false;
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][ReadOnly][Tooltip("")] 
+        public bool isMovementStoppedDueToMeleeAttack = false;
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][ReadOnly][Tooltip("")]
+        public float isMovementStoppedDueToMeleeAttackTime;
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Melee")][HorizontalGroup("Combat/Melee/MeleeDamage")][Tooltip("Damage dealt to target in successful melee attack.")] 
         public int meleeDamage = 10;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][HorizontalGroup("Combat/Melee/MeleeDamage")][Tooltip("Random value added to the melee damage. Computed as random of interval <-value, +value>.")] 
@@ -2601,7 +2605,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 }
             }
 
+            if (isMovementStoppedDueToMeleeAttack)
+            {
+                return false;
+            }
+
+            if (isMovementStoppedDueToMeleeAttackTime > Time.time)
+            {
+                return false;
+            }
+
             return true;
+        }
+
+        public void SetMovementStoppedDueToMeleeAttack(bool val)
+        {
+            isMovementStoppedDueToMeleeAttack = val;
+        }
+        
+        public void SetMovementStoppedDueToMeleeAttack(float blockedUntil)
+        {
+            isMovementStoppedDueToMeleeAttackTime = blockedUntil;
         }
 
         public virtual bool OnRightClickWhileSelected()

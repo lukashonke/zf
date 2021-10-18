@@ -1,6 +1,8 @@
 ﻿using System;
+using System.Linq;
 using System.Security.Cryptography;
 using Assets._ProjectGama.Scripts.Util;
+using Pathfinding;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -11,12 +13,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         public Tile tile;
 
         public bool destroyOnSpawn = true;
+
+        public bool setUnwalkable = true;
         
         public void Start()
         {
             var collider = gameObject.GetComponent<Collider2D>();
-            
+
             var newTiles = TilemapUtils.GetTilePositionsFromBounds(collider.bounds, Gamesystem.Instance.StructuresTilemap);
+
+            UpdatePathfindingGraph(newTiles, false);
 
             foreach (var t in newTiles)
             {
@@ -27,6 +33,36 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
             {
                 Destroy(this.gameObject);
             }
+        }
+
+        public void OnDestroy()
+        {
+            //TODO not working properly
+            
+            var collider = gameObject.GetComponent<Collider2D>();
+            
+            var newTiles = TilemapUtils.GetTilePositionsFromBounds(collider.bounds, Gamesystem.Instance.StructuresTilemap);
+
+            UpdatePathfindingGraph(newTiles, true);
+        }
+
+        public void UpdatePathfindingGraph(Vector3Int[] tiles, bool destroying)
+        {
+            if (!setUnwalkable) return;
+            
+            AstarPath.active.AddWorkItem(() =>
+            {
+                foreach (var vector3 in tiles)
+                {
+                    var graph = AstarPath.active.data.gridGraph;
+                    var node = graph.GetNearest(vector3).node as GridNode;
+
+                    if (node != null)
+                    {
+                        node.Walkable = destroying;
+                    }
+                }
+            });
         }
 
         private void OnDrawGizmos()

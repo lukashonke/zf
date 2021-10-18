@@ -11,7 +11,5 @@ namespace _ProjectGama.Scripts.Common
     {
         [Upgradable]
         public int age = 1;
-        
-        
     }
 }
