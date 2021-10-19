@@ -630,7 +630,9 @@ MonoBehaviour:
   distanceToSetEnemyAsAttackTarget: 7
   meleeDistance: 1
   isCurrentlyMeleeAttacking: 0
-  meleeDamage: 35
+  isMovementStoppedDueToMeleeAttack: 0
+  isMovementStoppedDueToMeleeAttackTime: 0
+  meleeDamage: 60
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1
@@ -835,6 +837,7 @@ MonoBehaviour:
   canFullAutoFire: 0
   canBurstFire: 0
   isAiming: 0
+  blockMovementOnMeleeAttackHitDuration: 0
 --- !u!114 &7742578782498104350
 MonoBehaviour:
   m_ObjectHideFlags: 0

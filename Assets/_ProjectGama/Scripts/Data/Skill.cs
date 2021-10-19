@@ -89,28 +89,28 @@ namespace Assets._ProjectGama.Scripts.Data
             return entity.CanCastActiveSkill(this);
         }
         
-        public bool IsTargeted(Entity entity, SkillTargetFilter filter)
+        public bool IsTargeted(Entity targetEntity, SkillTargetFilter filter, Entity sourceEntity)
         {
             if (filter.IsFlagSet(SkillTargetFilter.OnlyDead))
             {
-                if (entity.isAlive) return false;
+                if (targetEntity.isAlive) return false;
             }
             else
             {
-                if (!entity.isAlive) return false;
+                if (!targetEntity.isAlive) return false;
             }
 
-            if(filter.IsFlagSet(SkillTargetFilter.Enemies) && entity is Zombie) return true;
+            if(filter.IsFlagSet(SkillTargetFilter.Enemies) && targetEntity is Zombie) return true;
             
-            if(filter.IsFlagSet(SkillTargetFilter.Soldiers) && entity is Soldier) return true;
+            if(filter.IsFlagSet(SkillTargetFilter.Soldiers) && targetEntity is Soldier) return true;
             
-            if(filter.IsFlagSet(SkillTargetFilter.Workers) && entity is Worker) return true;
+            if(filter.IsFlagSet(SkillTargetFilter.Workers) && targetEntity is Worker) return true;
             
-            if(filter.IsFlagSet(SkillTargetFilter.Traps) && entity is Trap) return true;
+            if(filter.IsFlagSet(SkillTargetFilter.Traps) && targetEntity is Trap) return true;
             
-            if(filter.IsFlagSet(SkillTargetFilter.Walls) && entity is Wall) return true;
+            if(filter.IsFlagSet(SkillTargetFilter.Walls) && targetEntity is Wall) return true;
             
-            if(filter.IsFlagSet(SkillTargetFilter.Structures) && entity is Structure && !(entity is Wall)) return true;
+            if(filter.IsFlagSet(SkillTargetFilter.Structures) && targetEntity is Structure s && !(targetEntity is Wall) && targetEntity.IsFriendly(sourceEntity) && s.IsPlayersStructure()) return true;
 
             return false;
         }

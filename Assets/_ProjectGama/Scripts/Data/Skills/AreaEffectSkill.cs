@@ -144,7 +144,7 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
                 var entity = target.GetEntity();
                 if (entity != null)
                 {
-                    if (IsTargeted(entity, targetFilter))
+                    if (IsTargeted(entity, targetFilter, character))
                     {
                         if (entity == character && !canAffectSelf)
                         {

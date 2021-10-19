@@ -24,8 +24,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public TextMeshProUGUI unitInfoPanelTitle;
         public TextMeshProUGUI unitInfoPanelText;
 
-        private readonly WaitForSeconds hoverSelectorWait = new WaitForSeconds(.10f);
-        private readonly WaitForSeconds objectSelectorWait = new WaitForSeconds(.5f);
+        private readonly WaitForSecondsRealtime hoverSelectorWait = new WaitForSecondsRealtime(.10f);
+        private readonly WaitForSecondsRealtime objectSelectorWait = new WaitForSecondsRealtime(.5f);
 
         public void Start()
         {
@@ -46,6 +46,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (colliders.Length > 0)
                 {
+                    Debug.Log(colliders.Length);
                     Entity entity = null;
 
                     foreach (var collider1 in colliders)

@@ -1110,6 +1110,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return false;
         }
 
+        public virtual bool IsPlayersStructure()
+        {
+            return true;
+        }
+
         public virtual Type GetRepresentingTypeForGameobjectHolder()
         {
             return this.GetType();

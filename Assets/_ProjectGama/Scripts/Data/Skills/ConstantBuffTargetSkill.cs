@@ -61,7 +61,7 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
 
             if (skillTriggerData.target == null || !skillTriggerData.target.isAlive) return false;
             
-            return IsTargeted(skillTriggerData.target, targetFilter);
+            return IsTargeted(skillTriggerData.target, targetFilter, entity);
         }
         
         public IEnumerator Target(Entity entity, Entity target)
@@ -72,8 +72,6 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
             {
                 data.currentTarget = target;
                 
-                Debug.Log("Changed target to " + target);
-            
                 if (target != null)
                 {
                     var dist = Utils.Dist1(entity.GetPosition(), target.GetBoundsPosition(entity.GetPosition()));
