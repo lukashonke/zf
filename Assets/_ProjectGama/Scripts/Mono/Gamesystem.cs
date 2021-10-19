@@ -198,7 +198,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.shipCannonTrap,
                 references.blowupManTrap,
                 references.decoyTrap,
-                references.woodenBarricade,
+                //references.woodenBarricade,
                 references.soldierMagePrefab,
                 references.leshyPrefab, references.vodyanoyPrefab,
                 references.werewolfPrefab, references.armoredSkeleton, references.foodResource, references.demonEssenceResource,
