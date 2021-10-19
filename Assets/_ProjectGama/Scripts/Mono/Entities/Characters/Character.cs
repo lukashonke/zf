@@ -2088,6 +2088,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     kp.Value.progressSr.enabled = true;
                 }
             }
+            
+            if (healthbar != null)
+            {
+                healthbar.enabled = true;
+            }
         }
 
         public override void OnFogOfWarExit()
@@ -2107,6 +2112,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     kp.Value.mainSr.enabled = false;
                     kp.Value.progressSr.enabled = false;
                 }
+            }
+
+            if (healthbar != null)
+            {
+                healthbar.enabled = false;
             }
         }
 

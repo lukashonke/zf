@@ -93,7 +93,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             }
         }
 
-        public bool hasFullSwing = false;
+        public bool hasFullSwing = true;
 
         public int firstTorque = -10;
         public float continousTorque = 2;
@@ -144,6 +144,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             yield return new WaitForSeconds(0.1f);
 
             isHitting = true;
+            
+            character.SetMovementStoppedDueToMeleeAttack(Time.time + Gamesystem.Instance.combatAnimationSettings.knightMeleeStartBlockMovementTime);
 
             character.PlaySound(character.meleeStartSoundEffect);
 
