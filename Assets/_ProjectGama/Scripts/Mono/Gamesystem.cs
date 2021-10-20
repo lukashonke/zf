@@ -240,8 +240,16 @@ namespace Assets._ProjectGama.Scripts.Mono
                     Debug.LogError("duplicate prefab ID: " + prefab.name);
                 }
 
-                prefabsByInstanceId.Add(prefab.GetEntity() + prefab.name, prefab);
-                prefabsById.Add((int)prefab.GetEntity().prefabId, prefab);
+                try
+                {
+                    prefabsByInstanceId.Add(prefab.GetEntity() + prefab.name, prefab);
+                    prefabsById.Add((int)prefab.GetEntity().prefabId, prefab);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError($"Error adding prefab " + prefab.name);
+                    throw;
+                }
             }
 
             tilesById = new Dictionary<int, Tile>();
@@ -342,6 +350,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 purchasableSettings.Initialize();
                 
                 SkillSystem.Initialize();
+                progressSettings.Initialize();
             }
         }
 

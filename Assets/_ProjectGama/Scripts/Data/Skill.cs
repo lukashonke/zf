@@ -219,7 +219,8 @@ namespace Assets._ProjectGama.Scripts.Data
 
     public enum CancelType
     {
-        Manual
+        Manual,
+        Force
     }
 
     [Serializable]

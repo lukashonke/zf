@@ -56,6 +56,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [Tooltip("TODO")]
         public int experienceAwarded = 0;
 
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [Tooltip("If 0, experience is only awarded if the soldier deals any damage to this zombie. If > 0, experience is given to all soldiers near the zombie in this distance.")]
+        public float experienceAwardedRadius = 20f;
+
         [JsonProperty]
         [FoldoutGroup("AI")]
         [Tooltip("TODO")]
@@ -377,13 +380,32 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 //Gamestatus.Instance.SellZombie(zombieClass, ZombieCorpseDamage.Undamaged, 1, false);
             }
 
-            if (experienceAwarded > 0 && wasAttackedBy != null)
+            if (experienceAwarded > 0)
             {
-                foreach (Entity entity in wasAttackedBy)
+                if (experienceAwardedRadius > 0)
                 {
-                    if (entity is Character ch)
+                    Collider2D[] buffer = new Collider2D[512];
+
+                    var count = Utils.GetObjectsAtPosition(GetPosition(), buffer, experienceAwardedRadius, 1 << Utils.SOLDIERS_LAYER);
+                    for (int i = 0; i < count; i++)
                     {
-                        ch.AddXp(experienceAwarded);
+                        var collider = buffer[i];
+
+                        var entity = collider.gameObject.GetEntity();
+                        if (entity is Character ch && !ch.IsFriendly(this))
+                        {
+                            ch.AddXp(experienceAwarded);
+                        }
+                    }
+                }
+                else if (wasAttackedBy != null)
+                {
+                    foreach (Entity entity in wasAttackedBy)
+                    {
+                        if (entity is Character ch)
+                        {
+                            ch.AddXp(experienceAwarded);
+                        }
                     }
                 }
             }

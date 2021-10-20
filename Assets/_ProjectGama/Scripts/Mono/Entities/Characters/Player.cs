@@ -227,13 +227,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             return this.activities.Any(a => a.GetActivityType() == ActivityType.Work);
         }
-
+        
         public void AddSkill(EntitySkill skill, bool rebuildSkills=false)
         {
             if (skillData.ContainsKey(skill.skill))
             {
                 // already has it 
                 return;
+            }
+
+            foreach (EntitySkill existingSkill in skillData.Values)
+            {
+                if (existingSkill.actionGridIndex == skill.actionGridIndex)
+                {
+                    if (GetCurrentCastingSkill() == existingSkill.skill)
+                    {
+                        existingSkill.OnCancel(this, CancelType.Force);
+                    }
+                    
+                    skillData.Remove(existingSkill.skill);
+                    break;
+                }
             }
             
             skill.Initialize(this);
@@ -307,9 +321,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             
             Message("Level up!");
 
-            bool anyAdded = false;
+            bool anySkillAdded = false;
 
-            var skillInfo = Gamesystem.Instance.progressSettings.GetSkillInfo(this.prefabId);
+            var skillInfo = Gamesystem.Instance.progressSettings.GetProgressInfo(this.prefabId);
             if (skillInfo != null)
             {
                 foreach (SkillInfoUnlock skillUnlock in skillInfo.skillUnlocks)
@@ -317,12 +331,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     if (skillUnlock.levelRequired == this.level)
                     {
                         AddSkill(Gamesystem.Instance.SkillSystem.CreateEntitySkill(this, skillUnlock.skill, skillUnlock.slot, skillUnlock.hotkey));
-                        anyAdded = true;
+                        anySkillAdded = true;
+                    }
+                }
+                
+                foreach (var upgradeUnlock in skillInfo.upgradeUnlocks)
+                {
+                    if (upgradeUnlock.levelRequired == this.level)
+                    {
+                        //TODO save this somewhere?
+                        upgradeUnlock.upgrade.Apply(this);
                     }
                 }
             }
 
-            if (anyAdded)
+            if (anySkillAdded)
             {
                 BuildSkills();
             }

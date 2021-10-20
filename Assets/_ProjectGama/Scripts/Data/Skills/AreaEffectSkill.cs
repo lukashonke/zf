@@ -26,6 +26,8 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
         public GameObject castEffectPrefab;
         public float castEffectLifetime;
 
+        //TODO new level = new skill and replace previous skill, define that in UI?
+        
         public List<Effect> effects;
 
         [AssetsOnly][Sirenix.OdinInspector.ShowIf("areaType", AreaTargetType.Polygon)]
