@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c11342cdc24f43f694994dd4f5cc71d5, type: 3}
+  m_Name: Baits
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  prefabs:
+  - prefab: {fileID: 4221405765708741739, guid: 5584e6d05ef1b8943b8a51e5450bff4a,
+      type: 3}
+    settings:
+      snapToGrid: 2
+      enableRotation: 0
+      defaultRotation: 0
+      rotationStep: 45
+      customTitle: 
+      variations: []
+  - prefab: {fileID: 4221405765708741739, guid: b9350e63494623f469f187e3cfedcb1a,
+      type: 3}
+    settings:
+      snapToGrid: 2
+      enableRotation: 0
+      defaultRotation: 0
+      rotationStep: 45
+      customTitle: 
+      variations: []
+  - prefab: {fileID: 4221405765708741739, guid: 1d97a738f8183c24fae7f6c771e50d54,
+      type: 3}
+    settings:
+      snapToGrid: 2
+      enableRotation: 0
+      defaultRotation: 0
+      rotationStep: 45
+      customTitle: 
+      variations: []
+  - prefab: {fileID: 4221405765708741739, guid: 80eefd3a33c7ea14d9a34eff5a0baa28,
+      type: 3}
+    settings:
+      snapToGrid: 2
+      enableRotation: 0
+      defaultRotation: 0
+      rotationStep: 45
+      customTitle: 
+      variations: []
+  - prefab: {fileID: 4221405765708741739, guid: a597ef1229fd13b4a8cbf86c15add80c,
+      type: 3}
+    settings:
+      snapToGrid: 2
+      enableRotation: 0
+      defaultRotation: 0
+      rotationStep: 45
+      customTitle: 
+      variations: []

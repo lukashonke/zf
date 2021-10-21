@@ -1,0 +1,114 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c11342cdc24f43f694994dd4f5cc71d5, type: 3}
+  m_Name: Walls
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  prefabs:
+  - prefab: {fileID: 3494488319911573077, guid: 426acd5077dc472498f3b1f75e05f3e3,
+      type: 3}
+    settings:
+      snapToGrid: 2
+      enableRotation: 0
+      defaultRotation: 0
+      rotationStep: 45
+      customTitle: 
+      variations: []
+  - prefab: {fileID: 3494488319911573077, guid: 70fe2c95703ca2f4fb1682c07b2fd85f,
+      type: 3}
+    settings:
+      snapToGrid: 2
+      enableRotation: 0
+      defaultRotation: 0
+      rotationStep: 45
+      customTitle: 
+      variations: []
+  - prefab: {fileID: 3494488319911573077, guid: bab8ae7be019a144faf555caae92b661,
+      type: 3}
+    settings:
+      snapToGrid: 2
+      enableRotation: 0
+      defaultRotation: 0
+      rotationStep: 45
+      customTitle: 
+      variations: []
+  - prefab: {fileID: 3494488319911573077, guid: 80e81acd4eca97340b04b3d50f2b0a41,
+      type: 3}
+    settings:
+      snapToGrid: 0
+      enableRotation: 0
+      defaultRotation: 0
+      rotationStep: 90
+      customTitle: 
+      variations: []
+  - prefab: {fileID: 3494488319911573077, guid: 1fe5d13ffa7f5114d8f7c8fefb5ed600,
+      type: 3}
+    settings:
+      snapToGrid: 2
+      enableRotation: 1
+      defaultRotation: 0
+      rotationStep: 90
+      customTitle: 
+      variations: []
+  - prefab: {fileID: 4874623402725623362, guid: e8ec1139cf3dd664bbdb2f98c8c6ab68,
+      type: 3}
+    settings:
+      snapToGrid: 2
+      enableRotation: 1
+      defaultRotation: 0
+      rotationStep: 90
+      customTitle: 
+      variations: []
+  - prefab: {fileID: 3494488319911573077, guid: bb57a5eec15bd6846953cd103262b9e3,
+      type: 3}
+    settings:
+      snapToGrid: 2
+      enableRotation: 1
+      defaultRotation: 0
+      rotationStep: 90
+      customTitle: 
+      variations: []
+  - prefab: {fileID: 3494488319911573077, guid: ee3485f333e269949b5e41b6b88c6e06,
+      type: 3}
+    settings:
+      snapToGrid: 2
+      enableRotation: 1
+      defaultRotation: 0
+      rotationStep: 90
+      customTitle: 
+      variations: []
+  - prefab: {fileID: 2101307183541214743, guid: b8add7250685c2d4fa05f6488b60c3b0,
+      type: 3}
+    settings:
+      snapToGrid: 2
+      enableRotation: 0
+      defaultRotation: 0
+      rotationStep: 90
+      customTitle: 
+      variations: []
+  - prefab: {fileID: 2306889248763664602, guid: 32dd01f459b089f47895fadbee2b6ab8,
+      type: 3}
+    settings:
+      snapToGrid: 2
+      enableRotation: 0
+      defaultRotation: 0
+      rotationStep: 90
+      customTitle: 
+      variations: []
