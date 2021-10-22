@@ -141,5 +141,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
             Gizmos.color = new Color(.5f, .75f, .5f, 0.25f);
             Gizmos.DrawCube(TilemapUtils.TileCenter(GetTilePosition(Gamesystem.Instance.StructuresTilemap), Gamesystem.Instance.StructuresTilemap), new Vector3(1, 1, 1));
         }
+
+        public override bool EditorCheckCanExistHere(params GameObject[] ignore)
+        {
+            var thisTilePos = GetTilePosition(Gamesystem.Instance.StructuresTilemap);
+            
+            foreach (Collider2D around in Utils.GetObjectsAtPosition(GetPosition(), 3f))
+            {
+                var entity = around.gameObject.GetEntity();
+
+                if (entity == this || ignore.Contains(around.gameObject)) continue;
+                
+                if (entity != null && entity is Tree tree)
+                {
+                    if (entity.GetTilePosition(Gamesystem.Instance.StructuresTilemap) == thisTilePos)
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            return true;
+        }
     }
 }

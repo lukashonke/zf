@@ -81,6 +81,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable.PrefabSpawners
         private void SelectInternal()
         {
 #if UNITY_EDITOR
+            if(PrefabSpawnerWindow.Current == null) PrefabSpawnerWindow.ShowWindow();
             PrefabSpawnerWindow.Current.SelectPrefab(this);
 #endif
         }
@@ -88,6 +89,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable.PrefabSpawners
         public bool IsSelected()
         {
 #if UNITY_EDITOR
+            if(PrefabSpawnerWindow.Current == null) PrefabSpawnerWindow.ShowWindow();
             return PrefabSpawnerWindow.Current.item == this;
 #endif
             return false;

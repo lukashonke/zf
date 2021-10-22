@@ -2355,6 +2355,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             savePrefabId = id;
         }
 
+        public virtual bool EditorCheckCanExistHere(params GameObject[] ignore)
+        {
+            return true;
+        }
+
         /// <summary>
         /// save references to objects to store it to save file
         /// </summary>

@@ -63,7 +63,7 @@ namespace _ProjectGama.Scripts.Editor
             //tree.Config.DrawSearchToolbar = true;
             tree.Selection.SupportsMultiSelect = false;
             
-            tree.AddAllAssetsAtPath(null, "Assets/_ProjectGama/PrefabSpawners/", typeof(ScriptableObject), true, false);
+            tree.AddAllAssetsAtPathSorted(null, "Assets/_ProjectGama/PrefabSpawners/", typeof(ScriptableObject), true, false);
             
             tree.Add("Settings", this);
             
@@ -354,6 +354,19 @@ namespace _ProjectGama.Scripts.Editor
             }
             
             obj.transform.position = position;
+
+            if (createNewPrefab)
+            {
+                var entity = obj.GetEntity();
+                if (entity != null)
+                {
+                    if (!entity.EditorCheckCanExistHere(obj, placeholder))
+                    {
+                        DestroyImmediate(obj);
+                        return;
+                    }
+                }
+            }
 
             if (item.settings.enableRotation)
             {
