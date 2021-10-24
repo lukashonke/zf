@@ -157,6 +157,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         
         public EntityEffects effects;
 
+        public Entity healedBy = null;
+
         /// <summary>
         /// saved material of this entity
         /// </summary>

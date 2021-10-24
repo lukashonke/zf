@@ -599,6 +599,21 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.HealingWell,
+                        label = "Healing Well",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.healingWell,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = "healing powa!!!",
+                        additionalDescription = new List<string>() { "" },
+                    },
+                    new BuildMenuItem
+                    {
                         id = PrefabIds.Forge,
                         label = "Forge",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 400), new ItemCost(GameResource.Stone, 100)},

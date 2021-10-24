@@ -193,5 +193,6 @@
         
         MachinegunTrap = 134,
         ShotgunTrap = 135,
+        HealingWell = 136,
     } // pro lepsi mergovani, na konci radku vzdy carku
 }

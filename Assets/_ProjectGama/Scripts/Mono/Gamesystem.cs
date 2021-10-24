@@ -221,7 +221,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.cottage,
                 references.centralStorage, references.forge, references.heroPub, references.resourceCollectorBasic, references.resourceCollectorAdvanced,
                 references.machinegunTrap,
-                references.shotgunTrap
+                references.shotgunTrap,
+                references.healingWell,
             };
             
             prefabsById = new Dictionary<int, GameObject>();
