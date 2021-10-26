@@ -35,7 +35,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         {
             base.InitializeAiModules();
 
-            var attackClosestModule = new AttackClosestModule(0.1f, true, () => true, true);
+            var attackClosestModule = new AttackClosestModule(0.1f, true, () => true, true, character is Player);
             combatModules.Add(attackClosestModule);
             character.Ai.Modules.Add(attackClosestModule);
 

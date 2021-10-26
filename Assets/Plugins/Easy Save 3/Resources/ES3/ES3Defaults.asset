@@ -36,6 +36,9 @@ MonoBehaviour:
     - ShapesRuntime
     - Sirenix.OdinInspector.CompatibilityLayer
     - CFXRRuntime
+    - InsaneScatterbrain.MapGraph
+    - InsaneScatterbrain.ScriptGraph
+    - InsaneScatterbrain.Common
     - AH_AssemblyDefinition
     - Heureka_GlobalAssemblyDefinition
     - PsdPlugin
@@ -45,6 +48,9 @@ MonoBehaviour:
     - CFXREditor
     - PackageToolsEditor
     - Sirenix.OdinInspector.Modules.UnityMathematics
+    - InsaneScatterbrain.ScriptGraph.Editor
+    - InsaneScatterbrain.MapGraph.Editor
+    - InsaneScatterbrain.Common.Editor
     showAdvancedSettings: 0
   addMgrToSceneAutomatically: 0
   autoUpdateReferences: 1

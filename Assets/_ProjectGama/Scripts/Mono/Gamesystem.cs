@@ -170,7 +170,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             //TODO replace with a more robust solution
             allPrefabs = new GameObject[]
             {
-                references.woodenWallPrefab, references.arrowTrapPrefab, references.rotatingArrowTrapPrefab, references.rotatingGunTrap, references.zombieSpawnerPrefab,
+                references.woodenWallPrefab, references.woodenBarricadeSeeThroughPrefab, references.arrowTrapPrefab, references.rotatingArrowTrapPrefab, references.rotatingGunTrap, references.zombieSpawnerPrefab,
                 references.zombiePrefab, references.soldierBowPrefab, references.workerPrefab,
                 references.zombieBaitPrefab, references.rotatingStunTrap, references.woodenDoor, references.stoneDoor, references.treePrefab, references.lampPrefab, references.rotateChainTrap,
                 references.shootingTargetPrefab, references.ammoBox, references.storageBox, references.largeStorageBox, references.largeWoodStorageBox, references.largeCorpseStorageBox,
@@ -198,7 +198,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.shipCannonTrap,
                 references.blowupManTrap,
                 references.decoyTrap,
-                references.woodenBarricade,
+                //references.woodenBarricade,
                 references.soldierMagePrefab,
                 references.leshyPrefab, references.vodyanoyPrefab,
                 references.werewolfPrefab, references.armoredSkeleton, references.foodResource, references.demonEssenceResource,
@@ -241,8 +241,16 @@ namespace Assets._ProjectGama.Scripts.Mono
                     Debug.LogError("duplicate prefab ID: " + prefab.name);
                 }
 
-                prefabsByInstanceId.Add(prefab.GetEntity() + prefab.name, prefab);
-                prefabsById.Add((int)prefab.GetEntity().prefabId, prefab);
+                try
+                {
+                    prefabsByInstanceId.Add(prefab.GetEntity() + prefab.name, prefab);
+                    prefabsById.Add((int)prefab.GetEntity().prefabId, prefab);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError($"Error adding prefab " + prefab.name);
+                    throw;
+                }
             }
 
             tilesById = new Dictionary<int, Tile>();
@@ -343,6 +351,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 purchasableSettings.Initialize();
                 
                 SkillSystem.Initialize();
+                progressSettings.Initialize();
             }
         }
 

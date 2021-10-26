@@ -384,6 +384,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return true;
         }
 
+        public override bool IsPlayersStructure()
+        {
+            return false;
+        }
+
         public override bool RegisterStructureToTile(Vector3 position)
         {
             return false;

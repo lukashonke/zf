@@ -111,7 +111,7 @@ namespace Pathfinding {
 		}
 
         public ConcurrentDictionary<long, bool> claimed = new ConcurrentDictionary<long, bool>();
-        public ConcurrentDictionary<long, bool> deadBodies = new ConcurrentDictionary<long, bool>();
+        //public ConcurrentDictionary<long, bool> deadBodies = new ConcurrentDictionary<long, bool>();
 
         public int claimedCount;
         //public int deadBodyCount;

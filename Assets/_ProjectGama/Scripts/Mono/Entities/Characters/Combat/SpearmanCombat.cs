@@ -44,7 +44,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         {
             base.InitializeAiModules();
 
-            var attackClosestModule = new AttackClosestModule(0.1f, true, () => true, true);
+            var attackClosestModule = new AttackClosestModule(0.1f, true, () => true, true, true);
             combatModules.Add(attackClosestModule);
             character.Ai.Modules.Add(attackClosestModule);
 
@@ -133,10 +133,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                 {
                     soldier.stopAutoRotation = false;
                 }
-
+                
                 yield return new WaitForFixedUpdate();
             }
-
+            
             soldier.stopAutoRotation = false;
 
             weapon.transform.localPosition = origPosition;
@@ -171,7 +171,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                                 entity.PlaySound(soldier.GetMeleeHitEntitySound(entity, isCritical));
 
                                 soldier.OnAttack(entity, damage);
-
+                                
                                 var spawned = PoolManager.Pools[Pools.Effects].Spawn(Gamesystem.References.hitEffect, collision.ClosestPoint(soldier.GetPosition()), Utils.RandomRotation());
                                 PoolManager.Pools[Pools.Effects].Despawn(spawned, 1f);
                             }

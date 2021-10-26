@@ -41,6 +41,7 @@ namespace Assets._ProjectGama.Scripts.Util
         public const int groundLayerTags = 1 << 0 | 1 << 1;
 
         public const int UNWALKABLE_LAYER = 8;
+        public const int UNWALKABLE_SEE_THROUGH_LAYER = 26;
         public const int DOOR_LAYER = 13;
         public const int REPULSOR_LAYER = 24;
         public const int TRIGGER_TRAP_LAYER = 12;
@@ -358,7 +359,7 @@ namespace Assets._ProjectGama.Scripts.Util
         {
             var charPos = entity.GetPosition();
             var targetPos = target;
-            const int mask = 1 << Utils.UNWALKABLE_LAYER | 1 << Utils.DOOR_LAYER | 1 << Utils.REPULSOR_LAYER; // unwalkable or door only
+            const int mask = 1 << Utils.UNWALKABLE_LAYER | 1 << Utils.DOOR_LAYER | 1 << Utils.REPULSOR_LAYER | 1 << Utils.UNWALKABLE_SEE_THROUGH_LAYER; // unwalkable or door only
 
             var hit = Physics2D.CircleCast(charPos, .5f, targetPos - charPos, distance, mask);
 

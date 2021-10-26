@@ -30,7 +30,7 @@ MonoBehaviour:
     sellReceive:
     - resource: 1
       ammount: 0
-    needsUnlocking: 1
+    needsUnlocking: 0
     buildDuration: 10
   - preview: {fileID: 21300000, guid: c74b2c0316a506d4b8d9997618a7a066, type: 3}
     prefabId: 32

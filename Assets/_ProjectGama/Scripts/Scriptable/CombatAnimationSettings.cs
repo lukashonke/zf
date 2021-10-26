@@ -17,5 +17,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         public AnimationCurve knightMeleeAnimationFullSwing;
 
         public AnimationCurve spearmanAnimation;
+
+        public float knightMeleeStartBlockMovementTime = 0.8f;
     }
 }

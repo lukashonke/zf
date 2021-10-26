@@ -136,6 +136,8 @@ MonoBehaviour:
   deleteCursor: {fileID: 2800000, guid: c730485723dee4bcbad9d8a7593a8799, type: 3}
   woodenWallPrefab: {fileID: 3494488319911573077, guid: 70fe2c95703ca2f4fb1682c07b2fd85f,
     type: 3}
+  woodenBarricadeSeeThroughPrefab: {fileID: 3494488319911573077, guid: 1fe5d13ffa7f5114d8f7c8fefb5ed600,
+    type: 3}
   thinWoodenWall: {fileID: 3494488319911573077, guid: 426acd5077dc472498f3b1f75e05f3e3,
     type: 3}
   woodenBarricade: {fileID: 3494488319911573077, guid: fdda4a3aaaf552b4a8cb4b4f810e0fa2,

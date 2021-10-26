@@ -19,13 +19,15 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
     public class AreaEffectSkill : Skill
     {
         public AreaTargetType areaType;
-        
+
         public GameObject hitEffectPrefab;
         public float hitEffectLifetime;
         
         public GameObject castEffectPrefab;
         public float castEffectLifetime;
 
+        //TODO new level = new skill and replace previous skill, define that in UI?
+        
         public List<Effect> effects;
 
         [AssetsOnly][Sirenix.OdinInspector.ShowIf("areaType", AreaTargetType.Polygon)]
@@ -144,7 +146,7 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
                 var entity = target.GetEntity();
                 if (entity != null)
                 {
-                    if (IsTargeted(entity, targetFilter))
+                    if (IsTargeted(entity, targetFilter, character))
                     {
                         if (entity == character && !canAffectSelf)
                         {
