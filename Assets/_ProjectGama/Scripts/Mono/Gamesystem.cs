@@ -74,6 +74,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public PriceSettings priceSettings;
         [Required]
         public PurchasableSettings purchasableSettings;
+        [Required]
+        public MapGenSettings mapgenSettings;
 
         public UpgradableConstants upgradableConstants;
         
@@ -96,6 +98,12 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("References")] public NotificationSystem NotificationSystem;
         [FoldoutGroup("References")] public TileNotifier TileNotifier;
         [FoldoutGroup("References")] public UltimateTextDamageManager TextManager;
+        [FoldoutGroup("References")] public MapgenSceneSettings MapGenSceneSettings;
+        
+        [Required]
+        public GameObject World;
+        [Required]
+        public GameObject WorldGenerated;
 
         //[FoldoutGroup("References")]public MMFeedback MMFeedback;
 
@@ -106,6 +114,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("References")]public Tilemap TerrainTilemap; // terrain elements that cannot be walked on - eg. rocks, tree
         [FoldoutGroup("References")]public Tilemap CustomFloorsTilemap;
         [FoldoutGroup("References")]public Tilemap InvisibleObstaclesTilemap;
+        [FoldoutGroup("References")]public Tilemap MapGenTilemap;
 
 
         [FoldoutGroup("References")] public DamageStateView damageView;
@@ -152,6 +161,14 @@ namespace Assets._ProjectGama.Scripts.Mono
             TextManager = GameObject.Find("TextDamageManager").GetComponent<UltimateTextDamageManager>();
             AttackSettings = GameObject.Find("Level").GetComponent<AttackSettings>();
             StartSettings = GameObject.Find("Level").GetComponent<StartSettings>();
+            MapGenSceneSettings = GameObject.Find("Level").GetComponent<MapgenSceneSettings>();
+            World = GameObject.Find("World");
+            WorldGenerated = GameObject.Find("World_Generated");
+
+            if (MapGenSceneSettings == null)
+            {
+                GameObject.Find("Level").AddComponent<MapgenSceneSettings>();
+            }
             
             trapTriggersParent = GameObject.Find("TrapTriggers");
 
@@ -161,6 +178,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             GroundTilemap = GameObject.Find("Ground").GetComponent<Tilemap>();
             TerrainTilemap = GameObject.Find("Terrain").GetComponent<Tilemap>();
             InvisibleObstaclesTilemap = GameObject.Find("InvisibleObstacles").GetComponent<Tilemap>();
+            MapGenTilemap = GameObject.Find("MapGen").GetComponent<Tilemap>();
             CustomFloorsTilemap = GameObject.Find("CustomFloors").GetComponent<Tilemap>();
             GridInformation = GameObject.Find("Grid").GetComponent<GridInformation>();
             NotificationSystem = GameObject.Find("NotificationSystem").GetComponent<NotificationSystem>();

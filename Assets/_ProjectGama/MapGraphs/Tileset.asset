@@ -17,22 +17,27 @@ MonoBehaviour:
   openTileset:
     elements:
     - id: 2c6dcba4-6410-44bf-b996-fd486a7d7d91
-      name: Floor
+      name: Grass
       tiles:
       - tile: {fileID: 11400000, guid: b15a79b3fad0d924a8df423c1e9840e2, type: 2}
       - tile: {fileID: 11400000, guid: 794c21075e923da419b1b6029dced314, type: 2}
       - tile: {fileID: 11400000, guid: 64efebfe9be06f84cb229b63912fd5bb, type: 2}
       - tile: {fileID: 11400000, guid: 280a65bc3c9404a45bd128aa46de324a, type: 2}
     - id: 35ac8c4c-e5e8-4318-b51c-42bc14af15df
-      name: Wall
+      name: Rock
       tiles:
       - tile: {fileID: 11400000, guid: 214a85550a3ae9b4e87d90492ed249da, type: 2}
     - id: 4430530e-7883-4985-a7d1-c93aba3d442a
       name: Tree
       tiles:
       - tile: {fileID: 11400000, guid: 83f87eff5667a034694317aa6025e70f, type: 2}
+    - id: b5a57436-3974-4e0a-983a-3b015a5d3179
+      name: MapBorder
+      tiles:
+      - tile: {fileID: 11400000, guid: edf2db1e069fea345b07c2f8136c7cc8, type: 2}
     orderedIds:
     - 2c6dcba4-6410-44bf-b996-fd486a7d7d91
     - 35ac8c4c-e5e8-4318-b51c-42bc14af15df
     - 4430530e-7883-4985-a7d1-c93aba3d442a
+    - b5a57436-3974-4e0a-983a-3b015a5d3179
   tileTypes: []

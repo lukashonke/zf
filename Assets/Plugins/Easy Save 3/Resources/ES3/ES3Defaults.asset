@@ -34,23 +34,23 @@ MonoBehaviour:
     - AstarPathfindingProject
     - Assembly-CSharp-firstpass
     - ShapesRuntime
-    - Sirenix.OdinInspector.CompatibilityLayer
-    - CFXRRuntime
     - InsaneScatterbrain.MapGraph
     - InsaneScatterbrain.ScriptGraph
     - InsaneScatterbrain.Common
+    - Sirenix.OdinInspector.CompatibilityLayer
+    - CFXRRuntime
+    - InsaneScatterbrain.MapGraph.Editor
     - AH_AssemblyDefinition
+    - InsaneScatterbrain.ScriptGraph.Editor
     - Heureka_GlobalAssemblyDefinition
     - PsdPlugin
     - Sirenix.OdinInspector.CompatibilityLayer.Editor
     - AstarPathfindingProjectEditor
+    - InsaneScatterbrain.Common.Editor
     - ShapesEditor
     - CFXREditor
     - PackageToolsEditor
     - Sirenix.OdinInspector.Modules.UnityMathematics
-    - InsaneScatterbrain.ScriptGraph.Editor
-    - InsaneScatterbrain.MapGraph.Editor
-    - InsaneScatterbrain.Common.Editor
     showAdvancedSettings: 0
   addMgrToSceneAutomatically: 0
   autoUpdateReferences: 1
