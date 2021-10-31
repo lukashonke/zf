@@ -157,8 +157,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         
         public EntityEffects effects;
 
-        public Entity healedBy = null;
-
         /// <summary>
         /// saved material of this entity
         /// </summary>
@@ -558,6 +556,31 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             }
 
             return new ReceiveDamageResult() { canPlayAdditionalHitEffect = PlayAdditionalEffectWhenThisEntityIsHit() };
+        }
+        public virtual bool ReceiveHeal(int heal, Entity dealer, bool isCritical, Vector3 damageLocation)
+        {
+            var healBy = heal;
+            if (isAlive)
+            {
+                if(maxHp > hp)
+                {
+                    if(maxHp > (hp + healBy))
+                    {
+                        hp += healBy;
+                    } 
+                    else
+                    {
+                        hp = maxHp;
+                    }                    
+
+                    if (healthbar != null)
+                    {
+                        healthbar.SetArmor(armor);
+                        healthbar.SetHp(hp);
+                    }
+                }                
+            }
+            return true;
         }
 
         /// <summary>

@@ -113,14 +113,146 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   serializationData:
-    SerializedFormat: 0
-    SerializedBytes: 0301110000006d00610072006b0065006400430061007200720069006500640042007900490064002f000000000135000000530079007300740065006d002e004e0075006c006c00610062006c006500600031005b005b00530079007300740065006d002e0049006e007400360034002c0020006d00730063006f0072006c00690062005d005d002c0020006d00730063006f0072006c00690062002e0503010900000064007200610077006e00420079004900640030000000002e0503010e00000072006f0074006100740069006f006e005400610072006700650074002f01000000014a000000530079007300740065006d002e004e0075006c006c00610062006c006500600031005b005b0055006e0069007400790045006e00670069006e0065002e0056006500630074006f00720033002c00200055006e0069007400790045006e00670069006e0065002e0043006f00720065004d006f00640075006c0065005d005d002c0020006d00730063006f0072006c00690062002e05030112000000690064006c00650052006f0074006100740069006f006e005400610072006700650074002f020000000177000000530079007300740065006d002e004e0075006c006c00610062006c006500600031005b005b004100730073006500740073002e005f00500072006f006a00650063007400470061006d0061002e0053006300720069007000740073002e004d006f006e006f002e0045006e007400690074006900650073002e0043006800610072006100630074006500720073002e00490064006c00650052006f0074006100740069006f006e005400610072006700650074002c00200041007300730065006d0062006c0079002d004300530068006100720070005d005d002c0020006d00730063006f0072006c00690062002e0503010b000000610069006d0069006e006700530074006100740065002f0300000001450000005f00500072006f006a00650063007400470061006d0061002e0053006300720069007000740073002e0043006f006d006d006f006e002e00410069006d0069006e0067002e0050006c006100790065007200410069006d0069006e006700530074006100740065002c00200041007300730065006d0062006c0079002d004300530068006100720070002b0105000000610062006f0072007400002d0102000000690064002b010900000063006f006e006600690072006d00650064000003010800000070006f0073006900740069006f006e002f04000000012b00000055006e0069007400790045006e00670069006e0065002e0056006500630074006f00720033002c00200055006e0069007400790045006e00670069006e0065002e0043006f00720065004d006f00640075006c006500200000000020000000002000000000052d0108000000630061006c006c006200610063006b002d011000000070006f006c00790067006f006e0050006f0073006900740069006f006e0073000503011100000073007000610077006e0055006e006900740057006100790070006f0069006e00740030010000002e05010108000000750070006700720061006400650073002f050000000180000000530079007300740065006d002e0043006f006c006c0065006300740069006f006e0073002e00470065006e0065007200690063002e004800610073006800530065007400600031005b005b004100730073006500740073002e005f00500072006f006a00650063007400470061006d0061002e0053006300720069007000740073002e00530063007200690070007400610062006c0065002e0055007000670072006100640065002e005000750072006300680061007300610062006c0065002c00200041007300730065006d0062006c0079002d004300530068006100720070005d005d002c002000530079007300740065006d002e0043006f00720065000000000006000000000000000007052d010f0000007300630068006500640075006c00650064004200750069006c00640073002d011000000069006e00500072006f00670072006500730073004200750069006c0064007300
+    SerializedFormat: 2
+    SerializedBytes: 
     ReferencedUnityObjects: []
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
-    SerializationNodes: []
+    SerializationNodes:
+    - Name: markedCarriedById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: drawnById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: rotationTarget
+      Entry: 7
+      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: idleRotationTarget
+      Entry: 7
+      Data: System.Nullable`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.IdleRotationTarget,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: aimingState
+      Entry: 7
+      Data: _ProjectGama.Scripts.Common.Aiming.PlayerAimingState, Assembly-CSharp
+    - Name: abort
+      Entry: 5
+      Data: false
+    - Name: id
+      Entry: 6
+      Data: 
+    - Name: confirmed
+      Entry: 5
+      Data: false
+    - Name: position
+      Entry: 7
+      Data: UnityEngine.Vector3, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: callback
+      Entry: 6
+      Data: 
+    - Name: polygonPositions
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: spawnUnitWaypoint
+      Entry: 7
+      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: upgrades
+      Entry: 7
+      Data: 0|System.Collections.Generic.HashSet`1[[Assets._ProjectGama.Scripts.Scriptable.Upgrade.Purchasable,
+        Assembly-CSharp]], System.Core
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: scheduledBuilds
+      Entry: 6
+      Data: 
+    - Name: inProgressBuilds
+      Entry: 6
+      Data: 
+    - Name: buffEffect
+      Entry: 7
+      Data: 1|_ProjectGama.Scripts.Data.Effects.BuffEffects.HealOverTimeBuffEffect,
+        Assembly-CSharp
+    - Name: duration
+      Entry: 4
+      Data: 2
+    - Name: onlyOneEffectOfThisTypeOnEntity
+      Entry: 5
+      Data: true
+    - Name: refreshWhenEffectAdded
+      Entry: 5
+      Data: false
+    - Name: chance
+      Entry: 3
+      Data: 1000
+    - Name: firstIntervalIsImmediate
+      Entry: 5
+      Data: true
+    - Name: healIntervalDuration
+      Entry: 4
+      Data: 1
+    - Name: healPerInterval
+      Entry: 3
+      Data: 10
+    - Name: healIntervals
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
   hp: 10
   armor: 0
   maxHp: 10
@@ -190,4 +322,4 @@ MonoBehaviour:
   visibilityRangeTiles: 3
   maxHealingPotential: 10
   minHealingPotential: 1
-  testWithHarming: 1
+  testWithHarming: 0
