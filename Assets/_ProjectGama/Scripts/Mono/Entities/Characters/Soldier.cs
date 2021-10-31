@@ -187,6 +187,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("If true, soldier is currently aiming.")]
         public bool isAiming;
 
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("Upon hitting in melee attack, players movement will be blocked for this duration.")]
+        public float blockMovementOnMeleeAttackHitDuration;
+
         private bool fixedAttackTargetByPlayer = false;
         
         public Soldier()
@@ -903,6 +906,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     }
                     
                     break;
+            }
+        }
+
+        public override void OnAttack(Entity target, int damage)
+        {
+            base.OnAttack(target, damage);
+
+            if (blockMovementOnMeleeAttackHitDuration > 0)
+            {
+                SetMovementStoppedDueToMeleeAttack(Time.time + blockMovementOnMeleeAttackHitDuration);
             }
         }
 

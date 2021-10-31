@@ -27,17 +27,19 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
         public Func<bool> checkIfReachableFunc;
 
         private readonly bool rotateToAttackTarget;
+        private readonly bool rotateToAttackTargetOnlyWhenNotMoving;
 
         /// <summary>
         /// only attack enemies that dont have too many attackers already
         /// </summary>
         public bool onlyThoseWithLessThanMaxAttackers = true;
 
-        public AttackClosestModule(float updateInterval, bool distanceCheck, Func<bool> checkIfReachableFunc, bool rotateToAttackTarget) : base(updateInterval)
+        public AttackClosestModule(float updateInterval, bool distanceCheck, Func<bool> checkIfReachableFunc, bool rotateToAttackTarget, bool rotateToAttackTargetOnlyWhenNotMoving = false) : base(updateInterval)
         {
             this.distanceCheck = distanceCheck;
             this.checkIfReachableFunc = checkIfReachableFunc;
             this.rotateToAttackTarget = rotateToAttackTarget;
+            this.rotateToAttackTargetOnlyWhenNotMoving = rotateToAttackTargetOnlyWhenNotMoving;
         }
 
         public override void OnStart(Character character)
@@ -168,6 +170,16 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
             else
             {
                 canSetRotate = true;
+            }
+            
+            if (rotateToAttackTargetOnlyWhenNotMoving)
+            {
+                if (character.GetCurrentPathType() == MovementPathType.PlayerOrder)
+                {
+                    character.SetMovementAutorotation(true);
+                    character.SetRotationTarget(null);
+                    return;
+                }
             }
 
             if (canSetRotate)

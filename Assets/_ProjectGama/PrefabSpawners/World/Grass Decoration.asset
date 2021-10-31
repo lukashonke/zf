@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c11342cdc24f43f694994dd4f5cc71d5, type: 3}
+  m_Name: Grass Decoration
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  prefabs:
+  - prefab: {fileID: 81250052070789912, guid: 237383832c5b2fd4fabd36f82a66f7c0, type: 3}
+    settings:
+      snapToGrid: 0
+      enableRotation: 0
+      defaultRotation: 0
+      rotationStep: 45
+      customTitle: Random Grass Decoration
+      variations:
+      - {fileID: 81250052070789912, guid: 237383832c5b2fd4fabd36f82a66f7c0, type: 3}
+      - {fileID: 2202916494561405044, guid: b5f7925ddd62288468a5a0d9d5ab7845, type: 3}
+      - {fileID: 8111009778123380881, guid: 7540acd059f07764baaeac717dae7f62, type: 3}
+      - {fileID: 6033925570885733404, guid: ad7cc288c4feb2744817543b0fa6b4d8, type: 3}
+      - {fileID: 867492447151981441, guid: 94cb9a91155e0014581fcda9510f30fe, type: 3}
+      - {fileID: 2165233460068752077, guid: f06d9abcf737ab048b964194d49d93ff, type: 3}
+      - {fileID: 6839338102072895212, guid: b4f104cac781bee44b3447b63729208f, type: 3}
+      - {fileID: 5181479042672051677, guid: df1a453509ea03f41a05651b86312a9f, type: 3}
+      - {fileID: 802198640858544748, guid: 5abdc87651c0a874ab44a0c91a1d9556, type: 3}
+      - {fileID: 8148415703368473340, guid: ea028632be3b6cf4ba2720a8fb595e8b, type: 3}

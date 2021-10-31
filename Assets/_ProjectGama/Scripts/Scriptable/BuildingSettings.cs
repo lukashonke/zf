@@ -51,6 +51,23 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 additionalDescription = new List<string>() {},
                 buildOnGround = true
             };
+            var woodenBarricadeSeeThrough = new BuildMenuItem
+            {
+                id = PrefabIds.WoodenBarricade,
+                label = "Wooden Barricade",
+                priceItems = new ItemCost[] { new ItemCost(GameResource.Wood, 1) },
+                sellItems = new ItemCost[] { new ItemCost(GameResource.Wood, 0) },
+                action = BuildAction.Buy,
+                tool = BuildTool.Line,
+                entity = new TiledBuildEntity
+                {
+                    prefab = Gamesystem.References.woodenBarricadeSeeThroughPrefab,
+                    snapToTileCenter = true,
+                },
+                description = "Basic barricade to slow down monsters.",
+                additionalDescription = new List<string>() {},
+                buildOnGround = true
+            };
             var woodenFence = new BuildMenuItem
             {
                 id = PrefabIds.ThinWoodenWall,
@@ -85,6 +102,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 additionalDescription = new List<string>() {},
                 buildOnGround = true
             };
+            
             var stoneFence = new BuildMenuItem
             {
                 id = PrefabIds.StoneThinWall,
@@ -167,7 +185,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 new BuildMenuCategory { label = "Walls", items = new List<BuildMenuItem>()
                 {
                     woodenPathway, 
-                    woodenBarricade, 
+                    //woodenBarricade, 
+                    woodenBarricadeSeeThrough,
                     woodenFence, 
                     woodenWall,
                     stonePathway,

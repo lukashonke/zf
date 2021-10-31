@@ -8,6 +8,7 @@ using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Mono;
+using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -26,7 +27,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [ListDrawerSettings(ShowIndexLabels = true)]
         public List<int> levelUpExperienceRequired = new List<int>();
 
-        public ProgressInfo GetSkillInfo(PrefabIds prefabId)
+        public ProgressInfo GetProgressInfo(PrefabIds prefabId)
         {
             if (progressInfoById.ContainsKey(prefabId))
             {
@@ -36,7 +37,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
             return null;
         }
 
-        private void Awake()
+        public void Initialize()
         {
             progressInfoById = progressInfo.ToDictionary(p => p.prefabId, p => p);
         }
@@ -56,6 +57,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         
         [TableList(AlwaysExpanded = true)]
         public List<SkillInfoUnlock> skillUnlocks = new List<SkillInfoUnlock>();
+        
+        [TableList(AlwaysExpanded = true)]
+        public List<UpgradeUnlock> upgradeUnlocks = new List<UpgradeUnlock>();
 
         private void PrefabIdChange()
         {
@@ -67,13 +71,17 @@ namespace Assets._ProjectGama.Scripts.Scriptable
     public class SkillInfoUnlock
     {
         public Skill skill;
+        
+        [TableColumnWidth(100, Resizable = false)]
         public int levelRequired;
         
+        [TableColumnWidth(100, Resizable = false)]
         public Hotkeys hotkey;
         
         [FormerlySerializedAs("actionGridIndex")]
         [Tooltip("Index (position) in the player grid where this skill will be.")]
         [ValueDropdown("actionGridValue")]
+        [TableColumnWidth(130, Resizable = false)]
         public int slot;
 
         private static IEnumerable actionGridValue = new ValueDropdownList<int>()
@@ -91,5 +99,14 @@ namespace Assets._ProjectGama.Scripts.Scriptable
             {"10", 10},
             {"11 (buttom right)", 11},
         };
+    }
+
+    [Serializable]
+    public class UpgradeUnlock
+    {
+        public ScriptableEntityUpgrade upgrade;
+        
+        [TableColumnWidth(100, Resizable = false)]
+        public int levelRequired;
     }
 }

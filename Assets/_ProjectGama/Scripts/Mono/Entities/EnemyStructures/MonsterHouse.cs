@@ -100,6 +100,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.EnemyStructures
             
             return retValue;
         }
+        
+        public override bool IsPlayersStructure()
+        {
+            return false;
+        }
 
         private void SpawnGroup(Entity dealer, AttackSpawnGroup attackSpawnGroup)
         {

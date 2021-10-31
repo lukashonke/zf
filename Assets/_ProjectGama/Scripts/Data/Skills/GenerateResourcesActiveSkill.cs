@@ -110,8 +110,6 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
                 var data = GetEntityData<GenerateResourcesActiveSkillData>(player);
                 data.currentProgress = data.currentProgress + data.GetCastProgress();
                 
-                Debug.Log(data.currentProgress);
-                
                 player.SetIsCastingSkill(false);
                 
                 if (visualSettingsName != null)

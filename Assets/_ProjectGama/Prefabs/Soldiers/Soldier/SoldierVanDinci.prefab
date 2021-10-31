@@ -235,6 +235,7 @@ MonoBehaviour:
     SerializedBytes: 
     ReferencedUnityObjects:
     - {fileID: 7400000, guid: 69d75d547b75ac44c8399e41b4c78343, type: 2}
+    - {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -470,8 +471,8 @@ MonoBehaviour:
       Entry: 1
       Data: No special effect
     - Name: projectilePrefab
-      Entry: 6
-      Data: 
+      Entry: 10
+      Data: 1
     - Name: 
       Entry: 8
       Data: 
@@ -599,6 +600,7 @@ MonoBehaviour:
   attackTargetDistance: 0
   lastHeardSoundIntensity: 0
   canSeeThroughDoor: 0
+  aiStatus: 0
   hearSoundMinIntensity: 50
   minHearSoundChance: 10
   hearSoundChanceIncreasePerIntensityPoint: 3
@@ -628,7 +630,9 @@ MonoBehaviour:
   distanceToSetEnemyAsAttackTarget: 7
   meleeDistance: 1
   isCurrentlyMeleeAttacking: 0
-  meleeDamage: 35
+  isMovementStoppedDueToMeleeAttack: 0
+  isMovementStoppedDueToMeleeAttackTime: 0
+  meleeDamage: 60
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1
@@ -637,7 +641,7 @@ MonoBehaviour:
   attackAccuracy: 1
   attackAccuracyMul: 1
   attackAccuracyAdd: 0
-  attackSpeedBoost: 1
+  meleeAttackSpeedMul: 1
   meleeReflectDamageMul: 0
   projectileCollideWithDeadBodyAndStopChance: 0
   projectileColliderWithDeadBodyAndAlterDamageChance: 0
@@ -694,10 +698,6 @@ MonoBehaviour:
     isVisibleInGrid: 0
     hotkey: 0
     actionGridSlot: 0
-  - skill: {fileID: 11400000, guid: f42b9dcfc99f10449b1cc92802837ae1, type: 2}
-    isVisibleInGrid: 1
-    hotkey: 114
-    actionGridSlot: 11
   - skill: {fileID: 11400000, guid: b8a9f2f171da76146a48d5e2fed2add9, type: 2}
     isVisibleInGrid: 1
     hotkey: 119
@@ -721,6 +721,8 @@ MonoBehaviour:
   hasRangedAttack: 1
   fullAutoShootInterval: 0
   reloadDuration: 1.5
+  reloadDurationMul: 1
+  aimDurationMul: 1
   canReloadWhileMoving: 0
   magazineCapacity: 1
   magazineAmmo: 1
@@ -831,6 +833,7 @@ MonoBehaviour:
   canFullAutoFire: 0
   canBurstFire: 0
   isAiming: 0
+  blockMovementOnMeleeAttackHitDuration: 0
 --- !u!114 &7742578782498104350
 MonoBehaviour:
   m_ObjectHideFlags: 0

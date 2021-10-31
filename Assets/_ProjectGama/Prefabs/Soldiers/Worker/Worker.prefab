@@ -279,6 +279,7 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_renderer: {fileID: 759255483429153236}
   m_maskType: 0
+  _SortingLayer: 0
   _SortingLayerID: 0
   _SortingOrder: 0
 --- !u!1 &3938628922495055817
@@ -686,7 +687,46 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: aimingState
+      Entry: 7
+      Data: _ProjectGama.Scripts.Common.Aiming.PlayerAimingState, Assembly-CSharp
+    - Name: abort
+      Entry: 5
+      Data: false
+    - Name: id
+      Entry: 6
+      Data: 
+    - Name: confirmed
+      Entry: 5
+      Data: false
+    - Name: position
+      Entry: 7
+      Data: UnityEngine.Vector3, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: callback
+      Entry: 6
+      Data: 
+    - Name: polygonPositions
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: Ai
+      Entry: 6
+      Data: 
+    - Name: castBar
       Entry: 6
       Data: 
     - Name: animationReferences
@@ -797,7 +837,7 @@ MonoBehaviour:
       Data: 
     - Name: damageModifiers
       Entry: 7
-      Data: 7|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Common.DamageModifiers.DamageModifier,
+      Data: 7|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[_ProjectGama.Scripts.Data.DamageModifiers.DamageModifier,
         Assembly-CSharp]], mscorlib
     - Name: comparer
       Entry: 7
@@ -855,10 +895,18 @@ MonoBehaviour:
     - Name: skillActions
       Entry: 6
       Data: 
-    - Name: skills
+    - Name: skillData
       Entry: 7
-      Data: 11|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.EntitySkill,
+      Data: 11|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Data.Skill,
+        Assembly-CSharp],[Assets._ProjectGama.Scripts.Data.EntitySkill, Assembly-CSharp]],
+        mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 12|System.Collections.Generic.ObjectEqualityComparer`1[[Assets._ProjectGama.Scripts.Data.Skill,
         Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: 
       Entry: 12
       Data: 0
@@ -873,7 +921,7 @@ MonoBehaviour:
       Data: 
     - Name: orchestratorData
       Entry: 7
-      Data: 12|Assets._ProjectGama.Scripts.Data.Ai.Orchestrator.OrchestratorData,
+      Data: 13|Assets._ProjectGama.Scripts.Data.Ai.Orchestrator.OrchestratorData,
         Assembly-CSharp
     - Name: nextOrchestrationTime
       Entry: 4
@@ -898,7 +946,7 @@ MonoBehaviour:
       Data: 
     - Name: carryingInfo
       Entry: 7
-      Data: 13|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.Worker+CarryingInfo,
+      Data: 14|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.Worker+CarryingInfo,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
@@ -981,6 +1029,7 @@ MonoBehaviour:
   attackTargetDistance: 0
   lastHeardSoundIntensity: 0
   canSeeThroughDoor: 0
+  aiStatus: 0
   hearSoundMinIntensity: 50
   minHearSoundChance: 10
   hearSoundChanceIncreasePerIntensityPoint: 3
@@ -1003,18 +1052,25 @@ MonoBehaviour:
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
+  moveSpeedEffectsMul: 1
+  moveSpeedEffectsAdd: 0
   meleeAttackReuse: 1
   nextMeleeAttackTime: 0
   distanceToSetEnemyAsAttackTarget: 3
   meleeDistance: 0.75
   isCurrentlyMeleeAttacking: 0
+  isMovementStoppedDueToMeleeAttack: 0
+  isMovementStoppedDueToMeleeAttackTime: 0
   meleeDamage: 30
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1
   meleeAttackHitDuration: 0.4
   attackingDisabled: 0
-  attackSpeedBoost: 1
+  attackAccuracy: 1
+  attackAccuracyMul: 1
+  attackAccuracyAdd: 0
+  meleeAttackSpeedMul: 1
   meleeReflectDamageMul: 0
   projectileCollideWithDeadBodyAndStopChance: 0
   projectileColliderWithDeadBodyAndAlterDamageChance: 0
@@ -1033,6 +1089,7 @@ MonoBehaviour:
   enableAnimator: 0
   meleeAttackSchedulesEnd: 1
   structureStandingOn: {fileID: 0}
+  currentVisualsName: 
   transformationCoroutineRunning: 0
   movementPathVisualiser: {fileID: 0}
   onSelectedSound: 
@@ -1073,6 +1130,10 @@ MonoBehaviour:
   maximumCarry: 50
   carrySlowDown: 1
   harvestHitInterval: 1
+  woodHarvestHitInterval: 1
+  stoneHarvestHitInterval: 1
+  ironHarvestHitInterval: 1
+  explosiumHarvestHitInterval: 1
   harvestDistance: 0.5
   workerConstructionSpeed: 1.3
   woodcuttingPolicy: 0
