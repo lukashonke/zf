@@ -76,6 +76,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public PurchasableSettings purchasableSettings;
         [Required]
         public MapGenSettings mapgenSettings;
+        [Required]
+        public TileSettings tileSettings;
 
         public UpgradableConstants upgradableConstants;
         
@@ -366,6 +368,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 damageSettings.Initialize();
                 priceSettings.Initialize();
                 purchasableSettings.Initialize();
+                tileSettings.Initialize();
                 
                 SkillSystem.Initialize();
                 progressSettings.Initialize();
@@ -854,22 +857,26 @@ namespace Assets._ProjectGama.Scripts.Mono
             int count = 0;
             while (true)
             {
-                foreach (var treeEntity in GameobjectHolder.Instance.genericObjects[typeof(Tree)].ToArray())
+                if (GameobjectHolder.Instance.genericObjects.ContainsKey(typeof(Tree)))
                 {
-                    if (treeEntity == null || !treeEntity.isAlive) continue;
-
-                    if (treeEntity is Entities.Environment.Tree tree)
+                    foreach (var treeEntity in GameobjectHolder.Instance.genericObjects[typeof(Tree)].ToArray())
                     {
-                        tree.DoAnyBackgroundCheck();
-                        count++;
+                        if (treeEntity == null || !treeEntity.isAlive) continue;
 
-                        if (count >= numberOfLowPriorityBackgroundEntityChecksPerFrame)
+                        if (treeEntity is Entities.Environment.Tree tree)
                         {
-                            count = 0;
-                            yield return fixedUpdate;
+                            tree.DoAnyBackgroundCheck();
+                            count++;
+
+                            if (count >= numberOfLowPriorityBackgroundEntityChecksPerFrame)
+                            {
+                                count = 0;
+                                yield return fixedUpdate;
+                            }
                         }
                     }
                 }
+                
                 yield return fixedUpdate;
             }
         }

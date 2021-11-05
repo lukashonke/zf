@@ -151,7 +151,7 @@ MonoBehaviour:
       ammount: 100
     sellReceive: []
     needsUnlocking: 0
-    buildDuration: 15
+    buildDuration: 10
   - preview: {fileID: 21300000, guid: 8b4754e0243b2e14e8a368c61ae5b077, type: 3}
     prefabId: 125
     buyCosts:
@@ -161,7 +161,7 @@ MonoBehaviour:
       ammount: 50
     sellReceive: []
     needsUnlocking: 0
-    buildDuration: 15
+    buildDuration: 10
   - preview: {fileID: 21300000, guid: 78a862e77a172e14bb829bfd04590ba2, type: 3}
     prefabId: 124
     buyCosts:
@@ -171,7 +171,7 @@ MonoBehaviour:
       ammount: 50
     sellReceive: []
     needsUnlocking: 0
-    buildDuration: 20
+    buildDuration: 15
   - preview: {fileID: 21300000, guid: 3a4290b053de6504fba346b568f21890, type: 3}
     prefabId: 85
     buyCosts:

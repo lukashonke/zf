@@ -681,6 +681,7 @@ MonoBehaviour:
   delayToResurrectZombie: 5
   fleeTowardsSafeZone: 0
   isUnhappy: 0
+  notifyPlayerWhenLevelUp: 1
   happinessMovementMul: 1
   muzzle: {fileID: 3712731638593126599}
   shootEffect: {fileID: 3712731638608501159}
@@ -698,14 +699,6 @@ MonoBehaviour:
     isVisibleInGrid: 0
     hotkey: 0
     actionGridSlot: 0
-  - skill: {fileID: 11400000, guid: b8a9f2f171da76146a48d5e2fed2add9, type: 2}
-    isVisibleInGrid: 1
-    hotkey: 119
-    actionGridSlot: 9
-  - skill: {fileID: 11400000, guid: 3dc8659f5c2d56d46a9635edf68ab633, type: 2}
-    isVisibleInGrid: 1
-    hotkey: 101
-    actionGridSlot: 10
   aggressionReduceInterval: 3
   aiUpdateInterval: 0.5
   visibilityRange: 7

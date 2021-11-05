@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
+using Assets._ProjectGama.Scripts.Mono.PrefabVariants;
 using Assets._ProjectGama.Scripts.Scriptable.PrefabSpawners;
 using Assets._ProjectGama.Scripts.Util;
 using Sirenix.OdinInspector;
@@ -31,6 +32,7 @@ namespace _ProjectGama.Scripts.Editor
         private EditorAction action = EditorAction.None;
         private Vector3 normal2d = new Vector3(0, 0, 1);
         [HideInInspector] public PrefabSpawnerItem item;
+        [HideInInspector] public PrefabVariantItem variant;
         
         private int editorHash;
         private readonly string undoAction = "Instantiate Prefab";
@@ -68,6 +70,21 @@ namespace _ProjectGama.Scripts.Editor
             tree.Add("Settings", this);
             
             return tree;
+        }
+
+        public void SelectPrefabVariant(PrefabVariantItem item)
+        {
+            if (item == this.variant)
+            {
+                this.variant = null;
+            }
+            else
+            {
+                if (item != null)
+                {
+                    this.variant = item;
+                }
+            }
         }
 
         public void SelectPrefab(PrefabSpawnerItem item)
@@ -251,21 +268,46 @@ namespace _ProjectGama.Scripts.Editor
                             {
                                 if (collider.gameObject.transform.root != null && collider.gameObject.transform.root.gameObject.name == "World")
                                 {
-                                    var entity = collider.gameObject.GetEntityIncludeParent();
-
-                                    if (entity != null)
+                                    bool deleted = false;
+                                    
+                                    if (collider.gameObject.transform.parent != null)
                                     {
-                                        Undo.DestroyObjectImmediate(entity.gameObject);
-                                    }
-                                    else
-                                    {
-                                        if (collider.gameObject.transform.parent != worldObject.transform)
+                                        var prefabVariant = collider.gameObject.transform.parent.gameObject.GetComponent<PrefabVariant>();
+                                        if (prefabVariant != null)
                                         {
-                                            Undo.DestroyObjectImmediate(collider.gameObject.transform.parent.gameObject);
+                                            Undo.DestroyObjectImmediate(prefabVariant.gameObject);
+                                            deleted = true;
+                                        }
+
+                                        if (collider.gameObject.transform.parent.parent != null)
+                                        {
+                                            prefabVariant = collider.gameObject.transform.parent.parent.gameObject.GetComponent<PrefabVariant>();
+                                            if (prefabVariant != null)
+                                            {
+                                                Undo.DestroyObjectImmediate(prefabVariant.gameObject);
+                                                deleted = true;
+                                            }
+                                        }
+                                    }
+
+                                    if (!deleted)
+                                    {
+                                        var entity = collider.gameObject.GetEntityIncludeParent();
+
+                                        if (entity != null)
+                                        {
+                                            Undo.DestroyObjectImmediate(entity.gameObject);
                                         }
                                         else
                                         {
-                                            Undo.DestroyObjectImmediate(collider.gameObject);
+                                            if (collider.gameObject.transform.parent != worldObject.transform)
+                                            {
+                                                Undo.DestroyObjectImmediate(collider.gameObject.transform.parent.gameObject);
+                                            }
+                                            else
+                                            {
+                                                Undo.DestroyObjectImmediate(collider.gameObject);
+                                            }
                                         }
                                     }
                                 }
@@ -349,7 +391,17 @@ namespace _ProjectGama.Scripts.Editor
 
             if (createNewPrefab)
             {
-                obj = PrefabUtility.InstantiatePrefab(item.GetPrefabToSpawn().gameObject) as GameObject;
+                if (this.variant != null && this.variant.variant != null)
+                {
+                    obj = PrefabUtility.InstantiatePrefab(variant.variant.gameObject) as GameObject; // spawn variant GO
+                    obj.name = obj.name + item.GetPrefabToSpawn().gameObject.name;
+                    PrefabUtility.InstantiatePrefab(item.GetPrefabToSpawn().gameObject, obj.transform); // spawn object GO under the variant
+                }
+                else
+                {
+                    obj = PrefabUtility.InstantiatePrefab(item.GetPrefabToSpawn().gameObject) as GameObject;    
+                }
+                
                 obj.transform.parent = worldObject.transform;
             }
             

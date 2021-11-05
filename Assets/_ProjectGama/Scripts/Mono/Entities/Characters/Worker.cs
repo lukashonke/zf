@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using _ProjectGama.Scripts.Common;
+using _ProjectGama.Scripts.Mono.Entities.Structures.Buildings;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
@@ -1398,6 +1399,53 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return true;
         }
 
+        private bool ForceCollectNearestResource(ResourceCollector collector)
+        {
+            Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
+            {
+                UnpauseActivities();
+
+                var buffer = new Collider2D[1024];
+
+                var count = Utils.GetObjectsAtPosition(collector.GetPosition(), buffer, 15f, Utils.resourcesLayer);
+
+                List<Entity> entitiesToHarvest = new List<Entity>();
+
+                for (int i = 0; i < count; i++)
+                {
+                    var coll = buffer[i];
+
+                    var entity = coll.GetEntity();
+
+                    if (entity != null && collector.CanHarvest(entity))
+                    {
+                        entitiesToHarvest.Add(entity);
+                    }
+                }
+
+                StartCoroutine(Utils.FindEntityWithShortestPath(this, collector.GetPosition(), entitiesToHarvest.ToArray(), (target) =>
+                {
+                    if (target != null && this != null && isAlive)
+                    {
+                        if (target is Tree tree)
+                        {
+                            ForceChopDownTree(tree);
+                            OnManualOrder();
+                        }
+                        else if (target is Rock rock)
+                        {
+                            ForceMineRock(rock);
+                            OnManualOrder();
+                        }
+                    }
+                }));
+
+                return true;
+            });
+
+            return true;
+        }
+
         private bool ForceMineRock(Rock rock)
         {
             if (!Gamestatus.Instance.CanMine(rock.resource))
@@ -1770,6 +1818,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 else if (collider.GetEntity() is Rock rock)
                 {
                     if (ForceMineRock(rock))
+                    {
+                        //Message("I'll mine it.");
+                        return true;
+                    }
+                }
+                else if (collider.GetEntity() is ResourceCollector collector)
+                {
+                    if (ForceCollectNearestResource(collector))
                     {
                         //Message("I'll mine it.");
                         return true;

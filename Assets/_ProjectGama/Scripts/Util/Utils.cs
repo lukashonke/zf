@@ -51,13 +51,18 @@ namespace Assets._ProjectGama.Scripts.Util
         public const int DEFAULT_LAYER = 0;
         public const int GROUNDTRAP_LAYER = 16;
         public const int COLLIDER_WITH_WALLS_LAYER = 19;
+        public const int ROCKS_LAYER = 14;
+        public const int TREE_LAYER = 21;
+        public const int BUILDINGS_LAYER = 25;
 
         public const int pathfindingBuildingTag = 8;
 
         public static int seeLayerMask = 1 << Utils.SOLDIERS_LAYER | 1 << Utils.ENEMIES_LAYER | 1 << Utils.DOOR_LAYER | 1 << Utils.GROUNDTRAP_LAYER | 1 << Utils.UNWALKABLE_LAYER;
+        public static int seeLayerIncludingBuildingMask = 1 << Utils.SOLDIERS_LAYER | 1 << Utils.ENEMIES_LAYER | 1 << Utils.DOOR_LAYER | 1 << Utils.GROUNDTRAP_LAYER | 1 << Utils.UNWALKABLE_LAYER | 1 << BUILDINGS_LAYER;
         public static int seeEntitesMask = 1 << Utils.SOLDIERS_LAYER | 1 << Utils.ENEMIES_LAYER;
         public static int seeLayerDeadBodyMask = 1 << Utils.DEADBODY_LAYER;
         public static int seeLayerDeadBodyAndAliveMask = seeLayerMask | seeLayerDeadBodyMask;
+        public static int resourcesLayer = 1 << Utils.ROCKS_LAYER | 1 << Utils.TREE_LAYER;
 
         public static int livingLayerMask = 1 << Utils.SOLDIERS_LAYER | 1 << Utils.ENEMIES_LAYER | 1 << Utils.DEADBODY_LAYER;
         

@@ -189,8 +189,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
 
             var bottomLeft = posInt - new Vector3Int(visibilityRangeTiles, visibilityRangeTiles, 0);
             var topRight = posInt + new Vector3Int(visibilityRangeTiles, visibilityRangeTiles, 0);
+            
+            Debug.DrawLine(pos, pos + new Vector3(0.3f, 0.3f), Color.blue, 10f);
 
-            return TilemapUtils.GetTilePositionsFromCenter(posInt, buildAreaIsBaseCenter ? Constants.mapTilesCenter : Constants.cctvTiles);
+            return TilemapUtils.GetTilePositionsFromCenter(posInt, buildAreaIsBaseCenter ? Gamesystem.Instance.tileSettings.baseCenterTiles : Gamesystem.Instance.tileSettings.obeliskTiles);
         }
 
         private const int updatesPerFrame = 10;

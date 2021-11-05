@@ -42,8 +42,6 @@ namespace Assets._ProjectGama.Scripts.Mono
         public int playerPopulation;
         public int populationLimit;
 
-        public int initialPopulationLimitBoost = 20;
-
         public Dictionary<GameResource, ResourceMetadata> resourceMetadata = new Dictionary<GameResource, ResourceMetadata>();
         
         public Dictionary<GameResource, int> resources = new Dictionary<GameResource, int>();
@@ -672,11 +670,11 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             if (GameobjectHolder.Instance.structures.ContainsKey(typeof(Cottage)))
             {
-                populationLimit = GameobjectHolder.Instance.structures[typeof(Cottage)].Where(b => b != null && b.isAlive).Sum(c => ((Cottage)c).GetPopulationLimitGenerate()) + initialPopulationLimitBoost;
+                populationLimit = GameobjectHolder.Instance.structures[typeof(Cottage)].Where(b => b != null && b.isAlive).Sum(c => ((Cottage)c).GetPopulationLimitGenerate()) + Gamesystem.Instance.resourceSettings.initialPopulationLimitBoost;
             }
             else
             {
-                populationLimit = initialPopulationLimitBoost;
+                populationLimit =  + Gamesystem.Instance.resourceSettings.initialPopulationLimitBoost;
             }
 
             UpdatePopulationInfo();

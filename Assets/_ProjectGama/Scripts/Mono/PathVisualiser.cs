@@ -73,11 +73,21 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     this.GetComponent<RaycastModifier>().Apply(path);
                 }
+                
+                /*for (var index = 0; index < path.path.Count; index++)
+                {
+                    var node = path.path[index];
+                    var nodePos = (Vector3)node.position;
+
+                    var tile = TilemapUtils.TileCenter(Gamesystem.Instance.StructuresTilemap.WorldToCell(nodePos), Gamesystem.Instance.StructuresTilemap);
+                    
+                    ShapesDrawer.Draw(() => Shapes.Draw.Rectangle(new Rect(tile + new Vector3(0.5f, 0.5f), new Vector2(1f, 1f)), .1f, new Color(0.75f, 0.1f, 0.1f, 0.2f)), 3f, this.gameObject, false);
+                }*/
 
                 lookingForPath = false;
                 PolylinePath polylinePath = new PolylinePath();
                 polylinePath.AddPoints(path.vectorPath);
-                ShapesDrawer.Draw(() => Shapes.Draw.Polyline(polylinePath, new Color(.5f, .5f, .5f, .5f)), 3.5f, this.gameObject, false, NotificationConstants.VisualiseGlobalZombieBaitPath.ToString());
+                ShapesDrawer.Draw(() => Shapes.Draw.Polyline(polylinePath, new Color(.75f, .25f, .25f, .4f)), 3.5f, this.gameObject, false, NotificationConstants.VisualiseGlobalZombieBaitPath.ToString());
             }));
 
             //Destroy(newPlaceholder);
