@@ -1300,6 +1300,46 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             return true;
         }
+        
+        private bool ForceClickConstructionEntity(ConstructionEntity constructionEntity, bool makeOnlyTrap)
+        {
+            if (!Gamesystem.Instance.MapEditor.automaticContinousConstruction) return false;
+            
+            Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
+            {
+                UnpauseActivities();
+                
+                OnManualOrder();
+
+                var entity = constructionEntity.prefab.GetEntity();
+                if (entity is Trap)
+                {
+                    UnpauseActivities();
+
+                    if (focus != WorkerFocus.ReloadTraps)
+                    {
+                        Message("I will be reloading traps", 1f, .5f);
+                        SetWorkFocus(WorkerFocus.ReloadTraps);
+                    }
+
+                    OnManualOrder();
+
+                    if (GetActivity(typeof(ReloadTrapActivity)) is ReloadTrapActivity activity)
+                    {
+                        return activity.AddOrRemoveTrapBeingConstructed(constructionEntity, this, makeOnlyTrap);
+                    }
+                    else
+                    {
+                        SetMainWorkActivity(new ReloadTrapActivity(constructionEntity, this));
+                        return true;
+                    }
+                }
+
+                return false;
+            });
+
+            return true;
+        }
 
         public bool ForceReloadTrap(Trap trap, bool makeOnlyTrap, bool forceNow=false, bool onlyIfNotBeingReloadedAlready=false)
         {
@@ -1491,31 +1531,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 OnManualOrder();
 
                 SetMainWorkActivity(new HarvestActivity(this, bush));
-
-                return true;
-            });
-
-            return true;
-        }
-
-        private bool ForceBuildConstructionEntity(ConstructionEntity constructionEntity)
-        {
-            if (!Gamesystem.Instance.MapEditor.automaticContinousConstruction) return false;
-            
-            Gamesystem.Instance.ActivityOrchestrator.AddWorkerManualOrder(this, () =>
-            {
-                UnpauseActivities();
-                
-                OnManualOrder();
-
-                if (focus != WorkerFocus.TransportAndBuild)
-                {
-                    SetWorkFocus(WorkerFocus.TransportAndBuild);
-
-                    //Message("I will be gathering food.", 1f, .5f);
-                }
-
-                SetMainWorkActivity(new BuildActivity(this, constructionEntity, null, Guid.NewGuid()));
 
                 return true;
             });
@@ -1778,7 +1793,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             var colliders = Utils.GetObjectsAtPosition(goToPosition);
             foreach (Collider2D collider in colliders)
             {
-                if (collider.GetEntity() is Zombie zombie && !zombie.isAlive && zombie.carriedBy == null)
+                var colliderEntity = collider.GetEntity();
+                
+                if (colliderEntity is Zombie zombie && !zombie.isAlive && zombie.carriedBy == null)
                 {
                     if (ForceBringDeadZombie(zombie))
                     {
@@ -1786,7 +1803,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         return true;
                     }
                 }
-                else if (collider.GetEntity() is Trap trap && trap.isAlive)
+                else if (colliderEntity is Trap trap && trap.isAlive)
                 {
                     if (!trap.assignedWorkers.Any() || trap.assignedWorkers.Contains(this))
                     {
@@ -1799,7 +1816,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         }
                     }
                 }
-                else if (collider.GetEntity() is Resource resource && resource.carriedBy == null)
+                else if (colliderEntity is Resource resource && resource.carriedBy == null)
                 {
                     if (ForceCarryResource(resource))
                     {
@@ -1807,7 +1824,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         return true;
                     }
                 }
-                else if (collider.GetEntity() is Tree tree)
+                else if (colliderEntity is Tree tree)
                 {
                     if (ForceChopDownTree(tree))
                     {
@@ -1815,7 +1832,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         return true;
                     }
                 }
-                else if (collider.GetEntity() is Rock rock)
+                else if (colliderEntity is Rock rock)
                 {
                     if (ForceMineRock(rock))
                     {
@@ -1823,7 +1840,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         return true;
                     }
                 }
-                else if (collider.GetEntity() is ResourceCollector collector)
+                else if (colliderEntity is ResourceCollector collector)
                 {
                     if (ForceCollectNearestResource(collector))
                     {
@@ -1831,7 +1848,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         return true;
                     }
                 }
-                else if (collider.GetEntity() is FruitBush bush)
+                else if (colliderEntity is FruitBush bush)
                 {
                     if (ForceFruitBush(bush))
                     {
@@ -1839,7 +1856,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         return true;
                     }
                 }
-                else if (collider.GetEntity() is CorpseStorageBox corpseBox)
+                else if (colliderEntity is CorpseStorageBox corpseBox)
                 {
                     if (ForceCarryToStorageBox(corpseBox))
                     {
@@ -1847,7 +1864,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         return true;
                     }
                 }
-                else if (collider.GetEntity() is StorageBox box)
+                else if (colliderEntity is StorageBox box)
                 {
                     if (ForceCarryToStorageBox(box))
                     {
@@ -1857,13 +1874,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 }
                 else if (collider.GetConstructionEntity() is ConstructionEntity entity)
                 {
-                    if (ForceBuildConstructionEntity(entity))
+                    bool ctrl = Input.GetKey(KeyCode.LeftControl);
+
+                    if (ForceClickConstructionEntity(entity, !ctrl))
                     {
-                        Message("I'll build it.");
+                        //Message("I'll build it.");
                         return true;
                     }
                 }
-                else if (collider.GetEntity() is CropField field)
+                else if (colliderEntity is CropField field)
                 {
                     if (ForceWorkInFarmCropField(field))
                     {
@@ -1871,7 +1890,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         return true;
                     }
                 }
-                else if (collider.GetEntity() is Oven oven)
+                else if (colliderEntity is Oven oven)
                 {
                     if (ForceWorkInFarmOven(oven))
                     {
@@ -1879,7 +1898,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         return true;
                     }
                 }
-                else if (collider.GetEntity() is MonsterExtractor extractor)
+                else if (colliderEntity is MonsterExtractor extractor)
                 {
                     if (ForceWorkInMonsterExtractor(extractor))
                     {
@@ -1887,7 +1906,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         return true;
                     }
                 }
-                else if (collider.GetEntity() is WorkshopBench workshopBench)
+                else if (colliderEntity is WorkshopBench workshopBench)
                 {
                     if (ForceWorkInWorkshopBench(workshopBench))
                     {
