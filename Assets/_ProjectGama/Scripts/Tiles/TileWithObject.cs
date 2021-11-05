@@ -16,8 +16,10 @@ namespace Assets._ProjectGama.Scripts.Tiles
                 var m = tilemap.GetTransformMatrix(position);
                 go.transform.rotation = m.rotation;
             }
-
+            
             return base.StartUp(position, tilemap, go);
         }
+        
+        
     }
 }

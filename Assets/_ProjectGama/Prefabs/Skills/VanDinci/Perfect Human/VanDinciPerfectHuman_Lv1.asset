@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6b71a7c1b0544f3860240148ecdb437, type: 3}
+  m_Name: VanDinciPerfectHuman_Lv1
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: effects
+      Entry: 7
+      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Effect,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 1|_ProjectGama.Scripts.Data.Effects.DebuffEffects.FearEffect, Assembly-CSharp
+    - Name: duration
+      Entry: 4
+      Data: 10
+    - Name: onlyOneEffectOfThisTypeOnEntity
+      Entry: 5
+      Data: false
+    - Name: refreshWhenEffectAdded
+      Entry: 5
+      Data: false
+    - Name: chance
+      Entry: 3
+      Data: 1000
+    - Name: fearApplyInterval
+      Entry: 4
+      Data: 0.75
+    - Name: fearDistance
+      Entry: 4
+      Data: 6
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: aiming
+      Entry: 6
+      Data: 
+  skillName: Perfect Human
+  description: Perfect Human
+  reuseDelay: 3
+  castDuration: 0.8
+  defaultIcon: {fileID: 21300000, guid: be9dcb1dc9132ba42a88ab1adc5a9a23, type: 3}
+  canMoveWhileCasting: 0
+  additionalSkillCalled: {fileID: 11400000, guid: 02a5c5ef6948bfd43bd4c0adc390d421,
+    type: 2}
+  onCastBehaviourTree: {fileID: 0}
+  onCastBehaviourTreeRepeated: 0
+  areaType: 1
+  hitEffectPrefab: {fileID: 75147540361147898, guid: 2263f4f5a56d156409128072d5e2d008,
+    type: 3}
+  hitEffectLifetime: 5
+  castEffectPrefab: {fileID: 0}
+  castEffectLifetime: 0
+  aimingHelperPrefab: {fileID: 0}
+  circleRadius: 3
+  targetFilter: 1
+  requiresAiming: 0
+  rotateTowardsTarget: 0
+  canAffectSelf: 0
