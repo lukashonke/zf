@@ -751,6 +751,28 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return true;
         }
         
+        public override bool EditorCheckCanExistHere(params GameObject[] ignore)
+        {
+            var thisTilePos = GetTilePosition(Gamesystem.Instance.StructuresTilemap);
+            
+            foreach (Collider2D around in Utils.GetObjectsAtPosition(GetPosition(), 6f))
+            {
+                var entity = around.gameObject.GetEntity();
+
+                if (entity == this || ignore.Contains(around.gameObject)) continue;
+                
+                if (entity != null && entity is Trap)
+                {
+                    if (entity.GetTilePosition(Gamesystem.Instance.StructuresTilemap) == thisTilePos)
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            return true;
+        }
+        
         private static void OnSell(List<Entity> obj, int val)
         {
             foreach (Trap structure in obj.Where(o => o is Trap))

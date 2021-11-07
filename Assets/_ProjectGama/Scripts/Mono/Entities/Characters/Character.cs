@@ -2683,7 +2683,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
     public enum LineStyle
     {
-        Basic
+        Basic,
+        Dashed
     }
 
     public struct IdleRotationTarget

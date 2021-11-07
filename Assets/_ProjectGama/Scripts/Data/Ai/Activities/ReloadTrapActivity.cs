@@ -46,7 +46,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
         /// </summary>
         private List<Trap> roundLoadedTraps = new List<Trap>();
 
-        private HashSet<ConstructionEntity> toReloadQueue;
+        public HashSet<ConstructionEntity> toReloadQueue;
 
         public ReloadTrapActivity(Trap t)
         {

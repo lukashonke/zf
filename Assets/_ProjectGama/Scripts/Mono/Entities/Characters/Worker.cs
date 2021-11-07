@@ -2291,7 +2291,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                                 return new Vector3[0];
                             }, LineStyle.Basic);
                         }
+
+                        if (activity.toReloadQueue != null)
+                        {
+                            foreach (ConstructionEntity entity in activity.toReloadQueue)
+                            {
+                                AddLine(() =>
+                                {
+                                    if (entity != null)
+                                    {
+                                        return new Vector3[] {this.GetPosition(), entity.transform.position};
+                                    }
+                                    return new Vector3[0];
+                                }, LineStyle.Basic);
+                            }
+                        }
                     }
+                    
+                    //TODO scheduled reload - dashed line?
 
                     break;
                 }

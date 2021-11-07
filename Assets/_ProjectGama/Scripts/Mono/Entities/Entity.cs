@@ -2210,6 +2210,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                     line.shadowBias = 0;*/
                     break;
                 }
+                case LineStyle.Dashed:
+                {
+                    break;
+                }
             }
 
             return line;

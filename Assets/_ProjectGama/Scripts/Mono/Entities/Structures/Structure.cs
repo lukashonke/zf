@@ -1119,5 +1119,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             return this.GetType();
         }
+        
+        public override bool EditorCheckCanExistHere(params GameObject[] ignore)
+        {
+            var thisTilePos = GetTilePosition(Gamesystem.Instance.StructuresTilemap);
+            
+            foreach (Collider2D around in Utils.GetObjectsAtPosition(GetPosition(), 6f))
+            {
+                var entity = around.gameObject.GetEntity();
+
+                if (entity == this || ignore.Contains(around.gameObject)) continue;
+                
+                if (entity != null && entity is Structure)
+                {
+                    if (entity.GetTilePosition(Gamesystem.Instance.StructuresTilemap) == thisTilePos)
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            return true;
+        }
     }
 }
