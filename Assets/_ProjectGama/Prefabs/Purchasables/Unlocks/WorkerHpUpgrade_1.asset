@@ -75,7 +75,3 @@ MonoBehaviour:
       _baseInfo: Assets._ProjectGama.Scripts.Mono.Entities.Characters.Worker|maxHp
     setType: 1
     value: 50
-  - field:
-      _baseInfo: _ProjectGama.Scripts.Common.UpgradableConstants|test
-    setType: 0
-    value: 5

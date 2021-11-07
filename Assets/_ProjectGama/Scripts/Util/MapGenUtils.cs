@@ -3,7 +3,6 @@ using System.Linq;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Scriptable;
 using InsaneScatterbrain.Extensions;
-using nTools.PrefabPainter;
 using ParadoxNotion;
 using Sirenix.Utilities;
 using Unity.Mathematics;
