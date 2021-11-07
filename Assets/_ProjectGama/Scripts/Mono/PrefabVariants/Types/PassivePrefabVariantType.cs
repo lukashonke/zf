@@ -1,26 +1,23 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using UnityEngine;
 
-namespace Assets._ProjectGama.Scripts.Mono.PrefabVariants
+namespace Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types
 {
-    public class PassivePrefabVariant : PrefabVariant
+    [Serializable]
+    public class PassivePrefabVariantType : AbstractPrefabVariantType
     {
-        public override void ApplyOnStart(GameObject e)
+        public override void ApplyOnStart(GameObject variantGo, GameObject child)
         {
-            var entity = e.GetEntity();
+            var entity = child.GetEntity();
             if (entity != null)
             {
                 if (entity is Zombie z)
                 {
                     z.slowlyWanderCloserToPlayer = false;
                 }
-            }
+            }        
         }
     }
 }

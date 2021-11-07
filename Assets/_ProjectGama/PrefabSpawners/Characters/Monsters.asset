@@ -179,10 +179,13 @@ MonoBehaviour:
       customTitle: 
       variations: []
   variants:
-  - variant: {fileID: 7863142446291473816, guid: e3fe4b2c84551fb4b83736e9841af70d,
-      type: 3}
-    description: This monster will move closer to player twice as fast.
-  - variant: {fileID: -1666333955683872399, guid: 615e5fa278b550a4989a63cf3e6f185f,
+  - variant: {fileID: 6034484321771803711, guid: 615e5fa278b550a4989a63cf3e6f185f,
       type: 3}
     description: This monster will NOT move closer to player over time. It till stay
       on its position.
+  - variant: {fileID: 1466706999682367995, guid: e3fe4b2c84551fb4b83736e9841af70d,
+      type: 3}
+    description: 
+  - variant: {fileID: 1652015628783207928, guid: 87517d75a06e25348b491d3a62d560ff,
+      type: 3}
+    description: 

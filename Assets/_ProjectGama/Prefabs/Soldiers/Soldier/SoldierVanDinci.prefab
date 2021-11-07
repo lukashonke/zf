@@ -612,9 +612,9 @@ MonoBehaviour:
   stunnedUntil: 0
   isStunned: 0
   sedatedUntil: 0
-  regenerateHpAmount: 5
-  regenerateHpIntervalSec: 2
-  regenerateHpDelaySinceReceivingDamage: 10
+  regenerateHpAmount: 2
+  regenerateHpIntervalSec: 0.5
+  regenerateHpDelaySinceReceivingDamage: 5
   moveSpeed: 1.1
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
@@ -628,15 +628,15 @@ MonoBehaviour:
   meleeAttackReuse: 0
   nextMeleeAttackTime: 0
   distanceToSetEnemyAsAttackTarget: 7
-  meleeDistance: 1
+  meleeDistance: 0.7
   isCurrentlyMeleeAttacking: 0
   isMovementStoppedDueToMeleeAttack: 0
   isMovementStoppedDueToMeleeAttackTime: 0
   meleeDamage: 60
   meleeDamageRandomAdd: 0
-  meleeAttackDuration: 0.5
+  meleeAttackDuration: 0.33
   meleeAttackFixedRotationDuration: 1
-  meleeAttackHitDuration: 0.4
+  meleeAttackHitDuration: 0.33
   attackingDisabled: 0
   attackAccuracy: 1
   attackAccuracyMul: 1
@@ -691,14 +691,14 @@ MonoBehaviour:
   reloadFinishSound: '[None]'
   attackTargetVisualiser: {fileID: 0}
   skills:
-  - skill: {fileID: 11400000, guid: d796a7135d185274794f8e20bdc3e055, type: 2}
-    isVisibleInGrid: 1
-    hotkey: 113
-    actionGridSlot: 8
   - skill: {fileID: 11400000, guid: 41c8c79a4579e9f40a9b82942486f337, type: 2}
     isVisibleInGrid: 0
     hotkey: 0
     actionGridSlot: 0
+  - skill: {fileID: 11400000, guid: b8a9f2f171da76146a48d5e2fed2add9, type: 2}
+    isVisibleInGrid: 1
+    hotkey: 113
+    actionGridSlot: 8
   aggressionReduceInterval: 3
   aiUpdateInterval: 0.5
   visibilityRange: 7

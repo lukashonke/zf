@@ -25,7 +25,7 @@ MonoBehaviour:
   - preview: {fileID: 21300000, guid: fb4fb043590da694f93ffd19936a0497, type: 3}
     prefabId: 132
     skillUnlocks:
-    - skill: {fileID: 11400000, guid: b8a9f2f171da76146a48d5e2fed2add9, type: 2}
+    - skill: {fileID: 11400000, guid: d796a7135d185274794f8e20bdc3e055, type: 2}
       levelRequired: 2
       hotkey: 119
       slot: 9
@@ -33,11 +33,7 @@ MonoBehaviour:
       levelRequired: 3
       hotkey: 101
       slot: 10
-    - skill: {fileID: 11400000, guid: f42b9dcfc99f10449b1cc92802837ae1, type: 2}
-      levelRequired: 4
-      hotkey: 114
-      slot: 11
     upgradeUnlocks:
     - upgrade: {fileID: 11400000, guid: 7198f78fdd4d4a24197f7dfe0e60c1bc, type: 2}
-      levelRequired: 2
+      levelRequired: 10
   levelUpExperienceRequired: 000000000000000064000000f4010000e8030000b80b00001027000030750000a086010020a1070040420f0000ca9a3b

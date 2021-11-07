@@ -17,7 +17,10 @@ namespace Assets._ProjectGama.Scripts.Scriptable.PrefabSpawners
     {
         [TableList(AlwaysExpanded = true)]
         public List<PrefabSpawnerItem> prefabs = new List<PrefabSpawnerItem>();
+        
+        //TODO serializable class here so it can be combined
 
+        [FoldoutGroup("Special Variants - customize default behaviour")]
         [TableList(AlwaysExpanded = true)]
         public List<PrefabVariantItem> variants = new List<PrefabVariantItem>();
     }
