@@ -713,7 +713,7 @@ MonoBehaviour:
   guardTarget: {x: 0, y: 0, z: 0}
   hasRangedAttack: 1
   fullAutoShootInterval: 0
-  reloadDuration: 1.5
+  reloadDuration: 1
   reloadDurationMul: 1
   aimDurationMul: 1
   canReloadWhileMoving: 0
@@ -851,7 +851,7 @@ MonoBehaviour:
       serializedVersion: 2
       m_Bits: 4294967295
     useGraphRaycasting: 0
-  traversableTags: -357
+  traversableTags: -869
   tagPenalties: 000000000000000000000000204e0000a00f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1
@@ -953,7 +953,7 @@ MonoBehaviour:
   useRaycasting: 1
   mask:
     serializedVersion: 2
-    m_Bits: 35668736
+    m_Bits: 102777600
   thickRaycast: 1
   thickRaycastRadius: 0.5
   use2DPhysics: 1

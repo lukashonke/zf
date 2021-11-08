@@ -30,7 +30,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
         public virtual void InitializeAiModules()
         {
-            
+            if (combatModules == null) combatModules = new List<AiModule>();
         }
 
         public virtual void Update()

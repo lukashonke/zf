@@ -873,7 +873,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
             
             build.buildStart = Time.time;
-            build.buildEnd = Time.time + (build.menuItem.buildDuration * buildDurationMul * (1 - buildingBoost));
+            build.buildEnd = Time.time + (build.menuItem.GetBuildDuration() * buildDurationMul * (1 - buildingBoost));
 
             scheduledBuilds.Add(build);
             
@@ -962,7 +962,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 if (newBuildingItem != null)
                 {
                     newBuildingItem.buildStart = Time.time;
-                    newBuildingItem.buildEnd = Time.time + newBuildingItem.menuItem.buildDuration;
+                    newBuildingItem.buildEnd = Time.time + newBuildingItem.menuItem.GetBuildDuration();
 
                     inProgressBuilds.Add(newBuildingItem);
                     newBuildingItem.inProgress = true;

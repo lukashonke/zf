@@ -193,5 +193,7 @@
         
         MachinegunTrap = 134,
         ShotgunTrap = 135,
+        
+        AdminPlaceholder = 136,
     } // pro lepsi mergovani, na konci radku vzdy carku
 }

@@ -33,7 +33,11 @@ MonoBehaviour:
       levelRequired: 3
       hotkey: 101
       slot: 10
+    - skill: {fileID: 11400000, guid: f42b9dcfc99f10449b1cc92802837ae1, type: 2}
+      levelRequired: 4
+      hotkey: 114
+      slot: 11
     upgradeUnlocks:
     - upgrade: {fileID: 11400000, guid: 7198f78fdd4d4a24197f7dfe0e60c1bc, type: 2}
-      levelRequired: 10
+      levelRequired: 5
   levelUpExperienceRequired: 000000000000000064000000f4010000e8030000b80b00001027000030750000a086010020a1070040420f0000ca9a3b

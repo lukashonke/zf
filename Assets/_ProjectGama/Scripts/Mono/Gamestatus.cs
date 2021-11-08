@@ -794,6 +794,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public float GetItemBuildDuration(PrefabIds id)
         {
+            if (Constants.InstantBuild) return 0.5f;
+            
             if (currentCosts.ContainsKey(id))
             {
                 return currentCosts[id].buildDuration;

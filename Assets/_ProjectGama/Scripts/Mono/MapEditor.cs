@@ -2698,7 +2698,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         public void AddScheduledBuild(ScheduledBuild build)
         {
             build.buildStart = Time.time;
-            build.buildEnd = Time.time + build.menuItem.buildDuration;
+            build.buildEnd = Time.time + build.menuItem.GetBuildDuration();
 
             scheduledBuilds.Add(build);
 
@@ -2743,7 +2743,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     if (newBuildingItem != null)
                     {
                         newBuildingItem.buildStart = Time.time;
-                        newBuildingItem.buildEnd = Time.time + newBuildingItem.menuItem.buildDuration;
+                        newBuildingItem.buildEnd = Time.time + newBuildingItem.menuItem.GetBuildDuration();
 
                         inProgressBuilds.Add(newBuildingItem);
                         newBuildingItem.inProgress = true;

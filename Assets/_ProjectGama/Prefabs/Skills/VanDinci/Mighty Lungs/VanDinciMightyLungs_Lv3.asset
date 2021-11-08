@@ -34,7 +34,7 @@ MonoBehaviour:
         Assembly-CSharp
     - Name: duration
       Entry: 4
-      Data: 20
+      Data: 15
     - Name: onlyOneEffectOfThisTypeOnEntity
       Entry: 5
       Data: false
@@ -68,7 +68,7 @@ MonoBehaviour:
         Assembly-CSharp
     - Name: duration
       Entry: 4
-      Data: 20
+      Data: 15
     - Name: onlyOneEffectOfThisTypeOnEntity
       Entry: 5
       Data: false
@@ -93,7 +93,7 @@ MonoBehaviour:
         Assembly-CSharp
     - Name: duration
       Entry: 4
-      Data: 20
+      Data: 15
     - Name: onlyOneEffectOfThisTypeOnEntity
       Entry: 5
       Data: false
@@ -194,7 +194,7 @@ MonoBehaviour:
       Entry: 8
       Data: 
   skillName: Mighty Lungs Lv3
-  description: 'For 20 seconds, enemies will have 0% attack accuracy and will move
+  description: 'For 15 seconds, enemies will have 0% attack accuracy and will move
     40% slower. Applies damage over time. '
   reuseDelay: 45
   castDuration: 0.5

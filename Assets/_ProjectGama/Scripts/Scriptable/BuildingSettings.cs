@@ -1710,6 +1710,98 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         canBuildNearZombies = true
                     },
+                    
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.AdminPlaceholder,
+                        label = "Spearman",
+                        hiddenInPriceSettings = true,
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.soldierSpearmanPrefab,
+                        },
+                        canBuildNearZombies = false,
+                        description = "Admin spawn soldier",
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.AdminPlaceholder,
+                        label = "Bowman",
+                        hiddenInPriceSettings = true,
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.soldierBowPrefab,
+                        },
+                        canBuildNearZombies = false,
+                        description = "Admin spawn soldier",
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.AdminPlaceholder,
+                        label = "Knight",
+                        hiddenInPriceSettings = true,
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.soldierKnightPrefab,
+                        },
+                        canBuildNearZombies = false,
+                        description = "Admin spawn soldier",
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.AdminPlaceholder,
+                        label = "Gunman",
+                        hiddenInPriceSettings = true,
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.soldierBlunderbussPrefab,
+                        },
+                        canBuildNearZombies = false,
+                        description = "Admin spawn soldier",
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.AdminPlaceholder,
+                        label = "Machinegunman",
+                        hiddenInPriceSettings = true,
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.soldierMachinegunPrefab,
+                        },
+                        canBuildNearZombies = false,
+                        description = "Admin spawn soldier",
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.AdminPlaceholder,
+                        label = "Scientist",
+                        hiddenInPriceSettings = true,
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.soldierMagePrefab,
+                        },
+                        canBuildNearZombies = false,
+                        description = "Admin spawn soldier",
+                    },
+                    
                     new BuildMenuItem
                     {
                         label = "Delete",

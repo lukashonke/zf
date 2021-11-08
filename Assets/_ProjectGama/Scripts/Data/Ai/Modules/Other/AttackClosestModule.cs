@@ -185,7 +185,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
             if (canSetRotate)
             {
                 character.SetMovementAutorotation(false);
-                character.SetRotationTarget(character.attackTarget.GetPosition());
+                character.SetRotationTarget(target.GetPosition());
             }
         }
     }

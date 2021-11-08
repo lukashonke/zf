@@ -1110,6 +1110,7 @@ MonoBehaviour:
   delayToResurrectZombie: 5
   fleeTowardsSafeZone: 1
   isUnhappy: 0
+  notifyPlayerWhenLevelUp: 0
   happinessMovementMul: 1
   onCarrySound: 
   onDropSound: 
@@ -1194,7 +1195,7 @@ MonoBehaviour:
   useRaycasting: 1
   mask:
     serializedVersion: 2
-    m_Bits: 35668736
+    m_Bits: 102777600
   thickRaycast: 1
   thickRaycastRadius: 0.5
   use2DPhysics: 1

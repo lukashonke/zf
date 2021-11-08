@@ -171,6 +171,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
             }
         }
 
+        public float GetBuildDuration()
+        {
+            if (Constants.InstantBuild)
+            {
+                return 0.5f;
+            }
+
+            return buildDuration;
+        }
+
         private GameObject go;
         private bool buildDisabled = false;
         private bool isHighlighted = false;
