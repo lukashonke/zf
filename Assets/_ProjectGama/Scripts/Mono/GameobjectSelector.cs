@@ -169,7 +169,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private bool IsDoubleClick()
         {
-            return Time.time - lastClickTime < doubleClickDuration && Vector3.Distance(lastClickPos, Utils.GetMousePosition()) < doubleClickMaxDistance;
+            return Time.unscaledTime - lastClickTime < doubleClickDuration && Vector3.Distance(lastClickPos, Utils.GetMousePosition()) < doubleClickMaxDistance;
         }
 
         private int GetSelectPriority(Collider2D collider)
@@ -208,7 +208,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 doubleClick = IsDoubleClick();
 
-                lastClickTime = Time.time;
+                lastClickTime = Time.unscaledTime;
                 lastClickPos = Utils.GetMousePosition();
                 isSelecting = false;
 
@@ -416,9 +416,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 if (!redrawSelected)
                 {
-                    if (Time.time > nextSelectedUpdate)
+                    if (Time.unscaledTime > nextSelectedUpdate)
                     {
-                        nextSelectedUpdate = Time.time + selectedUpdateInterval;
+                        nextSelectedUpdate = Time.unscaledTime + selectedUpdateInterval;
                         redrawSelected = true;
                     }
                 }

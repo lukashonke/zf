@@ -44,7 +44,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private IEnumerator UpdateCoroutine()
         {
-            var waiter = new WaitForSeconds(.5f);
+            var waiter = new WaitForSecondsRealtime(.5f);
             while (true)
             {
                 UpdateMessages();

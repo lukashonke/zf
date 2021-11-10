@@ -153,8 +153,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 {
                     passagePrefab = null,
                     placeholder = Gamesystem.References.passagePlaceholder,
-                    tile = Gamesystem.References.stonePathFloorTile,
-                    tileType = TileType.CustomFloor,
+                    //tile = Gamesystem.References.stonePathFloorTile,
+                    //tileType = TileType.CustomFloor,
                     encloseWith = woodenFence
                 },
                 description = "Creates passage surrounded by Wooden Walls.",
@@ -184,12 +184,12 @@ namespace Assets._ProjectGama.Scripts.Scriptable
             {
                 new BuildMenuCategory { label = "Walls", items = new List<BuildMenuItem>()
                 {
-                    woodenPathway, 
+                    //woodenPathway, 
                     //woodenBarricade, 
                     woodenBarricadeSeeThrough,
                     woodenFence, 
                     woodenWall,
-                    stonePathway,
+                    //stonePathway,
                     stoneFence,
                     stoneWall,
                     
@@ -427,6 +427,21 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 }},
                 new BuildMenuCategory { label = "Baits", items = new List<BuildMenuItem>()
                 {
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.PathBaitTileTrap,
+                        label = "Monster-Friendly Floor",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 10)},
+                        action = BuildAction.Buy,
+                        tool = BuildTool.Line,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.pathBaitTileTrap,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = "Monsters prefer to walk on these tiles. Use this to control their movement.",
+                    },
                     new BuildMenuItem
                     {
                         id = PrefabIds.Zombiebait,
@@ -856,7 +871,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         description = "Decorative flooring.",
                     },
-                    new BuildMenuItem
+                    /*new BuildMenuItem
                     {
                         id = PrefabIds.StonePath,
                         label = "Stone Path",
@@ -883,7 +898,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             tileType = TileType.CustomFloor
                         },
                         description = "Decorative flooring.",
-                    },
+                    },*/
                 }},
                 new BuildMenuCategory { label = "Traps", items = new List<BuildMenuItem>()
                 {

@@ -72,6 +72,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public GameObject buildCategoriesContainer;
 
+        public GameObject buildingModeIndicator;
+
         public GameObject damageView;
 
         public Dropdown gameActionsDropdown;
@@ -152,6 +154,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             };
             
             gameActionsDropdown.onValueChanged.AddListener((i) => Gamesystem.Instance.GameAction(i));
+            
+            buildingModeIndicator.SetActive(false);
         }
 
         private void Start()
@@ -323,9 +327,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
 
-                if (this.placeholder != null && nextPlaceholdersBuildabilityUpdate < Time.time)
+                if (this.placeholder != null && nextPlaceholdersBuildabilityUpdate < Time.unscaledTime)
                 {
-                    nextPlaceholdersBuildabilityUpdate = Time.time + placeholdersBuildabilityUpdateInterval;
+                    nextPlaceholdersBuildabilityUpdate = Time.unscaledTime + placeholdersBuildabilityUpdateInterval;
 
                     if (CanBuildAtPosition(activeBuildingItem, mousePositionWorld, false))
                     {
@@ -337,9 +341,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
 
-                if (this.placeholders != null && nextPlaceholdersBuildabilityUpdate < Time.time)
+                if (this.placeholders != null && nextPlaceholdersBuildabilityUpdate < Time.unscaledTime)
                 {
-                    nextPlaceholdersBuildabilityUpdate = Time.time + placeholdersBuildabilityUpdateInterval;
+                    nextPlaceholdersBuildabilityUpdate = Time.unscaledTime + placeholdersBuildabilityUpdateInterval;
 
                     foreach (var kp in this.placeholders)
                     {
@@ -885,7 +889,22 @@ namespace Assets._ProjectGama.Scripts.Mono
             isChangingTrigger = false;
 
             UpdateCursor();
+            UpdateTimePause();
             UpdateOverlay();
+        }
+
+        public void UpdateTimePause()
+        {
+            if (activeBuildingItem == null)
+            {
+                ResumeTime();
+                buildingModeIndicator.SetActive(false);
+            }
+            else
+            {
+                StopTime();
+                buildingModeIndicator.SetActive(true);
+            }
         }
 
         private void UpdateCursor()
@@ -1365,6 +1384,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 isChangingTrigger = false;
                 UpdateCursor();
                 UpdateOverlay();
+                UpdateTimePause();
 
                 DeletePlaceholder();
 
@@ -1637,6 +1657,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 UpdateCursor();
                 UpdateOverlay();
+                UpdateTimePause();
             }
             else
             {
@@ -1653,6 +1674,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 UpdateCursor();
                 UpdateOverlay();
+                UpdateTimePause();
 
                 this.buildTooltip.SetActive(false);
 

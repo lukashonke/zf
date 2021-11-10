@@ -212,8 +212,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             return (placeholderPos, placeholderHeading) =>
             {
-                Action action = () => Shapes.Draw.RingDashed(placeholderPos, Quaternion.Euler(0, 0, Time.time % 360), innerRange, Color.gray);
-                Action action2 = () => Shapes.Draw.RingDashed(placeholderPos, Quaternion.Euler(0, 0, Time.time % 360), outerRange, Color.gray);
+                Action action = () => Shapes.Draw.RingDashed(placeholderPos, Quaternion.Euler(0, 0, Time.unscaledTime % 360), innerRange, Color.gray);
+                Action action2 = () => Shapes.Draw.RingDashed(placeholderPos, Quaternion.Euler(0, 0, Time.unscaledTime % 360), outerRange, Color.gray);
 
                 return new List<Action>() { action, action2 };
             };
@@ -225,8 +225,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             {
                 var pos = GetPosition();
 
-                ShapesDrawer.Draw(() => Shapes.Draw.RingDashed(pos, Quaternion.Euler(0, 0, Time.time % 360), innerRange, Color.gray),  0.1f, this.gameObject, false, NotificationConstants.VisualiseZombieBait.ToString());
-                ShapesDrawer.Draw(() => Shapes.Draw.RingDashed(pos, Quaternion.Euler(0, 0, Time.time % 360), outerRange, Color.gray),  0.1f, this.gameObject, false, NotificationConstants.VisualiseZombieBait.ToString() + "2");
+                ShapesDrawer.Draw(() => Shapes.Draw.RingDashed(pos, Quaternion.Euler(0, 0, Time.unscaledTime % 360), innerRange, Color.gray),  0.1f, this.gameObject, false, NotificationConstants.VisualiseZombieBait.ToString());
+                ShapesDrawer.Draw(() => Shapes.Draw.RingDashed(pos, Quaternion.Euler(0, 0, Time.unscaledTime % 360), outerRange, Color.gray),  0.1f, this.gameObject, false, NotificationConstants.VisualiseZombieBait.ToString() + "2");
             }
 
             return null;

@@ -43,17 +43,17 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private IEnumerator PlaceholderTilesUpdateCoroutine()
         {
-            yield return new WaitForSeconds(.1f);
+            yield return new WaitForSecondsRealtime(.1f);
 
-            var waiter = new WaitForSeconds(.1f);
+            var waiter = new WaitForSecondsRealtime(.1f);
 
             while (true)
             {
                 var position = Gamesystem.Instance.StructuresTilemap.WorldToCell(this.transform.position);
 
-                if (position != previousTile || Time.time > nextUpdate)
+                if (position != previousTile || Time.unscaledTime > nextUpdate)
                 {
-                    nextUpdate = Time.time + updateInterval;
+                    nextUpdate = Time.unscaledTime + updateInterval;
 
                     previousTile = position;
 
@@ -66,7 +66,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private IEnumerator PlaceholderShapesUpdateCoroutine()
         {
-            yield return new WaitForSeconds(.1f);
+            yield return new WaitForSecondsRealtime(.1f);
 
             while (true)
             {

@@ -1470,6 +1470,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public virtual void PathFindFinishedCallback(Path p)
         {
             PathUnclaim();
+            
+            //Message("" + p.GetTotalCost(), 5f);
+            
             PathClaim(p);
         }
 

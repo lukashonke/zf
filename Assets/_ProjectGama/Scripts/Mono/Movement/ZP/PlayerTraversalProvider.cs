@@ -1,4 +1,5 @@
-﻿using Assets._ProjectGama.Scripts.Common;
+﻿using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Pathfinding;
 
 namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
@@ -58,10 +59,35 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
         
         public uint GetTraversalCost (Path path, GraphNode node, GraphNode fromNode=null)
         {
-            return path.GetTagPenalty((int)node.Tag) 
+            //var negativePenalty = NegativeBasePenalty((GridNode) node);
+            
+            // 1 - zkusit vypnout optimalizaci
+            // 2 udelat single tiles s nulovou penalty, ostatni budou mit min 1000-2000
+            // 3 zkusit uint na int a pracovat i se zapornou delkou cesty (jen nizka zaporna hodnota aby se to nechovalo divne)
+
+            return path.GetTagPenalty((int) node.Tag)
                    + node.Penalty
                    + GetDeadBodyPenalty(((GridNode) node).corpseCount)
+                   //+ NegativeBasePenalty(path, (GridNode) node);
                 ;
+        }
+
+        private static uint NegativeBasePenalty(Path path, GridNode node)
+        {
+            if (node.monsterPathBait)
+            {
+                return 0;
+            }
+
+            return 2000;
+
+            //TODO filter only specific entity type
+            /*if (node.pathBaitEntityClasses != null && node.pathBaitEntityClasses.Any())
+            {
+                return 0;
+            }
+
+            return 100000;*/
         }
 
         private static uint GetDeadBodyPenalty(uint count)

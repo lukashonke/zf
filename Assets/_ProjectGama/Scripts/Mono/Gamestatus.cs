@@ -490,7 +490,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             return resourceLimits[resource] - resources[resource];
         }
 
-        private readonly WaitForSeconds updateStatusTextWait = new WaitForSeconds(1f);
+        private readonly WaitForSecondsRealtime updateStatusTextWait = new WaitForSecondsRealtime(1f);
 
         public IEnumerator UpdateStatusTexts()
         {

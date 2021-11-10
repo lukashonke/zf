@@ -129,9 +129,9 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void Update()
         {
-            if (Gamesystem.Instance.MapEditor.automaticContinousConstruction && displayingOverlay && Time.time > nextOverlayUpdate)
+            if (Gamesystem.Instance.MapEditor.automaticContinousConstruction && displayingOverlay && Time.unscaledTime > nextOverlayUpdate)
             {
-                nextOverlayUpdate = Time.time + 0.1f;
+                nextOverlayUpdate = Time.unscaledTime + 0.1f;
 
                 //TODO massively optimize !!! lowers FPS by 10
                 var allTiles = buildableTiles.Keys.Distinct().ToArray();

@@ -83,6 +83,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                        + GetDeadBodyPenalty(((GridNode) node).corpseCount)
                        + GetRepulsorPenalty(((GridNode)node), path.entityClass)
                        + ((uint)((GridNode) node).claimedCount * PathfindingConstants.PenaltyPerClaimedNode)
+                       + NegativeBasePenalty(path, (GridNode) node);
                     ;
             }
         }
@@ -95,8 +96,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                         + node.Penalty 
                         + GetDeadBodyPenalty(((GridNode) node).corpseCount)
                         + GetRepulsorPenalty(((GridNode)node), path.entityClass)
+                        + NegativeBasePenalty(path, (GridNode) node)
                     );
             }
+        }
+        
+        private static uint NegativeBasePenalty(Path path, GridNode node)
+        {
+            if (node.monsterPathBait)
+            {
+                return 0;
+            }
+
+            return PathfindingConstants.defaultTilePenalty;
+
+            //TODO filter only specific entity type
+            /*if (node.pathBaitEntityClasses != null && node.pathBaitEntityClasses.Any())
+            {
+                return 0;
+            }
+
+            return 100000;*/
         }
 
         private static uint GetRepulsorPenalty(GridNode node, int entityClass)

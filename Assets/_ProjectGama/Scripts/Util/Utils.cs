@@ -1513,11 +1513,13 @@ namespace Assets._ProjectGama.Scripts.Util
             return interval;
         }
 
-        public static float PingBetweenAngles(float angle, float speed)
+        public static float PingBetweenAngles(float angle, float speed, bool unscaledTime=true)
         {
-            var stage = (Time.time*speed) % (angle * 4) > (angle*2) ? -1 : 1;
+            var time = unscaledTime ? Time.unscaledTime : Time.time;
+            
+            var stage = (time*speed) % (angle * 4) > (angle*2) ? -1 : 1;
 
-            return ((Time.time * speed) % (angle*2) - angle) * stage;
+            return ((time * speed) % (angle*2) - angle) * stage;
         }
 
         public static bool IsAnyHotkeyButtonDown()

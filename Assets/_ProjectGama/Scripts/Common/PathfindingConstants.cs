@@ -16,5 +16,7 @@
         public const int stairsLayer = 8;
 
         public const int defaultWallPenalty = 20000;
+
+        public const int defaultTilePenalty = 2000;
     }
 }
