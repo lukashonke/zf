@@ -67,15 +67,6 @@ MonoBehaviour:
       rotationStep: 45
       customTitle: 
       variations: []
-  - prefab: {fileID: 1302649538763812383, guid: 68c5c76c0bb09fb40a8f0caf49142b37,
-      type: 3}
-    settings:
-      snapToGrid: 1
-      enableRotation: 0
-      defaultRotation: 0
-      rotationStep: 45
-      customTitle: 
-      variations: []
   - prefab: {fileID: 4951417741800214609, guid: c55d0eedcc7fcb64684de274e751c2d1,
       type: 3}
     settings:

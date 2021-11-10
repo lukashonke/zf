@@ -64,7 +64,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     prefab = Gamesystem.References.woodenBarricadeSeeThroughPrefab,
                     snapToTileCenter = true,
                 },
-                description = "Basic barricade to slow down monsters.",
+                description = "Basic barricade to slow down monsters. Soldiers and monsters can see and shoot through.",
                 additionalDescription = new List<string>() {},
                 buildOnGround = true
             };
@@ -81,7 +81,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     prefab = Gamesystem.References.thinWoodenWall,
                     snapToTileCenter = true
                 },
-                description = "Basic wall to guard against zombies. Low strength.",
+                description = "Thin basic wall to guard against zombies.",
                 additionalDescription = new List<string>() {},
                 buildOnGround = true
             };
@@ -98,8 +98,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     prefab = Gamesystem.References.woodenWallPrefab,
                     snapToTileCenter = true
                 },
-                description = "Basic wall to guard against monsters. Medium strength.",
-                additionalDescription = new List<string>() {},
+                description = "Wide basic wall to guard against monsters.",
+                additionalDescription = new List<string>() {"can carry traps"},
                 buildOnGround = true
             };
             
@@ -116,7 +116,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     prefab = Gamesystem.References.thinStoneWall,
                     snapToTileCenter = true
                 },
-                description = "Strong wall to guard against zombies.",
+                description = "Thin strong wall to guard against zombies.",
                 additionalDescription = new List<string>() {},
                 buildOnGround = true
             };
@@ -133,7 +133,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     prefab = Gamesystem.References.stoneWallPrefab,
                     snapToTileCenter = true
                 },
-                description = "Storng wall to guard against zombies. High strength.",
+                description = "Wide strong wall to guard against zombies.",
                 additionalDescription = new List<string>() { "can carry traps" },
                 buildOnGround = true
                 //iconPath = ""
