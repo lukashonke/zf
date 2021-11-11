@@ -39,7 +39,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             
             if (on)
             {
-                var newTiles = Utils.GetFloodedWalkableTiles(posInt, tilesFlooded, tilesFloodedMaxDistance, tilesFloodedOnlyLineOfSight);
+                var newTiles = Utils.GetFloodedWalkableTiles(posInt, tilesFlooded, tilesFloodedMaxDistance, GetFloodableIgnoreTiles(GetPosition()), tilesFloodedOnlyLineOfSight);
 
                 var toDelete = tilePositions.Except(newTiles).ToList();
                 foreach (Vector3Int tile in toDelete)
@@ -100,6 +100,47 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return GetDefaultTriggerTilesFunc();
         }
 
+        public override void DeleteMe()
+        {
+            base.DeleteMe();
+            
+            NotifyNearbyEntities(Utils.seeEntitesSoldiersMask);
+        }
+
+        private HashSet<Vector3Int> GetFloodableIgnoreTiles(Vector3 pos)
+        {
+            HashSet<Vector3Int> retValue = new HashSet<Vector3Int>();
+            
+            var buffer = new Collider2D[4096];
+            var count = Utils.GetObjectsAtPosition(pos, buffer, tilesFloodedMaxDistance * 2);
+            for (int i = 0; i < count; i++)
+            {
+                var coll = buffer[i];
+                if (coll != null)
+                {
+                    var entity = coll.GetEntity();
+                    if (entity != null && entity is PathBaitTileTrap tile && tile.parentPathBait != this)
+                    {
+                        retValue.Add(Gamesystem.Instance.StructuresTilemap.WorldToCell(tile.GetPosition()));
+                    }
+                }
+            }
+
+            return retValue;
+        }
+
+        /*private Func<Vector3Int, bool> GetFloodableFilterFunc()
+        {
+            return (tile) =>
+            {
+                var pos = Gamesystem.Instance.StructuresTilemap.CellToWorld(tile);
+                
+                
+                
+                return true;
+            };
+        }*/
+
         public override Color? GetPlaceholderVisualiseTilesColor()
         {
             return new Color(0.43f, 0.21f, 0.63f, 0.4039216f);
@@ -110,7 +151,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return (trapPosition, heading) =>
             {
                 var posInt = Gamesystem.Instance.StructuresTilemap.WorldToCell(trapPosition);
-                return Utils.GetFloodedWalkableTiles(posInt, tilesFlooded, tilesFloodedMaxDistance, tilesFloodedOnlyLineOfSight);
+                return Utils.GetFloodedWalkableTiles(posInt, tilesFlooded, tilesFloodedMaxDistance, GetFloodableIgnoreTiles(trapPosition), tilesFloodedOnlyLineOfSight);
             };
         }
     }

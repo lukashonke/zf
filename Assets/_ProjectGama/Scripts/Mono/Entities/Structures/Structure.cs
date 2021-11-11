@@ -317,25 +317,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             (GetNeighbourWall(new Vector3Int(tilePosition.x, tilePosition.y + 1, tilePosition.z)) as DynamicSpriteWall)?.UpdateCurrentSprite();
             (GetNeighbourWall(new Vector3Int(tilePosition.x, tilePosition.y - 1, tilePosition.z)) as DynamicSpriteWall)?.UpdateCurrentSprite();
 
-            NotifyNearbySoldiers();
-        }
-
-        private void NotifyNearbySoldiers()
-        {
-            var buffer = new Collider2D[4096];
-            int count = Utils.GetObjectsAtPosition(GetPosition(), buffer, 20f, Utils.seeEntitesSoldiersMask);
-            for (int i = 0; i < count; i++)
-            {
-                var collider = buffer[i];
-                if (collider.gameObject != null)
-                {
-                    var entity = collider.gameObject.GetEntity();
-                    if (entity != null)
-                    {
-                        entity.NotifyNearbyStructureChanged(this);
-                    }
-                }
-            }
+            NotifyNearbyEntities(Utils.seeEntitesSoldiersMask);
         }
 
         private void RefreshTrapTriggers()

@@ -1013,7 +1013,7 @@ namespace Assets._ProjectGama.Scripts.Util
             return newPlaceholder;
         }
 
-        public static List<Vector3Int> GetFloodedWalkableTiles(Vector3Int from, int tiles, int maxDistance, bool onlySeenTiles=true)
+        public static List<Vector3Int> GetFloodedWalkableTiles(Vector3Int from, int tiles, int maxDistance, HashSet<Vector3Int> filter, bool onlySeenTiles=true)
         {
             var retValue = new HashSet<Vector3Int>();
 
@@ -1048,6 +1048,7 @@ namespace Assets._ProjectGama.Scripts.Util
 
             return retValue.OrderBy(v => (v - from).sqrMagnitude)
                 .Take(tiles)
+                .Where(tile => !filter.Contains(tile))
                 .Where(tile => !onlySeenTiles || Utils.CanSee(fromWorld, TilemapUtils.TileCenter(tile, Gamesystem.Instance.StructuresTilemap))).ToList();
         }
 

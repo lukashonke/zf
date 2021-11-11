@@ -2165,6 +2165,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             }
         }
         
+        protected void NotifyNearbyEntities(int mask)
+        {
+            var buffer = new Collider2D[4096];
+            int count = Utils.GetObjectsAtPosition(GetPosition(), buffer, 20f, mask);
+            for (int i = 0; i < count; i++)
+            {
+                var collider = buffer[i];
+                if (collider.gameObject != null)
+                {
+                    var entity = collider.gameObject.GetEntity();
+                    if (entity != null)
+                    {
+                        entity.NotifyNearbyStructureChanged(this);
+                    }
+                }
+            }
+        }
+        
         /// <summary>
         /// removes a line renderer from rendering
         /// </summary>
