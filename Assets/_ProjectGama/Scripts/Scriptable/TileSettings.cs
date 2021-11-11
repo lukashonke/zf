@@ -14,6 +14,7 @@ using Newtonsoft.Json;
 using Sirenix.OdinInspector;
 using Sirenix.Serialization;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 namespace Assets._ProjectGama.Scripts.Scriptable
 {
@@ -31,6 +32,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         
         [ReadOnly]
         public Vector3Int[] obeliskTiles;
+
+        public Dictionary<TileBase, TileSettingsItem> tiles;
 
         [Button]
         public void Initialize()
@@ -96,5 +99,11 @@ namespace Assets._ProjectGama.Scripts.Scriptable
 
             return tiles.ToArray();
         }
+    }
+
+    [Serializable]
+    public class TileSettingsItem
+    {
+        public bool canBuildOn = true;
     }
 }

@@ -6,6 +6,7 @@ using _ProjectGama.Scripts.Mono.Entities.Structures.Buildings;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
@@ -17,6 +18,7 @@ using Assets._ProjectGama.Scripts.Mono.UI.Views;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Michsky.UI.ModernUIPack;
+using QFSW.QC;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -58,6 +60,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         
         public TextMeshProUGUI populationText;
         public TextMeshProUGUI zombieStatusText;
+        public TextMeshProUGUI buildCapacityText;
         
         public GameObject ordersPanel;
         public GameObject orderItem;
@@ -437,11 +440,23 @@ namespace Assets._ProjectGama.Scripts.Mono
             Gamesystem.Instance.GameobjectSelector.isSelectingZombies = val;
         }
 
+        [Command("nocost")]
+        public void NoCostModeToggle()
+        {
+            NoCostModeCHange(!noCostMode);
+        }
+
         public void NoCostModeCHange(bool val)
         {
             noCostMode = val;
         }
 
+        [Command("instantbuild")]
+        public void InstantBuildModeToggle()
+        {
+            InstantBuildModeChange(!Constants.InstantBuild);
+        }
+        
         public void InstantBuildModeChange(bool val)
         {
             Constants.InstantBuild = val;
@@ -869,8 +884,29 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     return false;
                 }
-
+                
+                if (!CheckIsBuildableTile(pos))
+                {
+                    return false;
+                }
+                
                 if (Gamesystem.Instance.TerrainTilemap.GetTile(tilePos) != null)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        public bool CheckIsBuildableTile(Vector3 worldPos)
+        {
+            var tilePos = Gamesystem.Instance.GroundTilemap.WorldToCell(worldPos);
+            var tile = Gamesystem.Instance.GroundTilemap.GetTile(tilePos);
+
+            if (Gamesystem.Instance.tileSettings.tiles.TryGetValue(tile, out var settings))
+            {
+                if (!settings.canBuildOn)
                 {
                     return false;
                 }
@@ -1975,6 +2011,32 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
 
+                Entity buildingPrefabEntity = null;
+
+                if (activeBuildingItem.entity != null)
+                {
+                    if (activeBuildingItem.entity is SpawnBuildEntity spawnEntity)
+                    {
+                        buildingPrefabEntity = spawnEntity.prefab.GetEntityIncludeParent();
+                    }
+                    else if (activeBuildingItem.entity is TiledBuildEntity tiledEntity)
+                    {
+                        buildingPrefabEntity = tiledEntity.prefab.GetEntityIncludeParent();
+                    }
+                }
+                
+                if (buildingPrefabEntity != null)
+                {
+                    if (buildingPrefabEntity.buildCapacityTokens > 0)
+                    {
+                        if (Gamestatus.Instance.GetFreeBuildCapacityTokens() < buildingPrefabEntity.buildCapacityTokens)
+                        {
+                            if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("No building capacity.", false);
+                            return false;
+                        }
+                    }
+                }
+
                 if (activeBuildingItem.spawnAtWarriorPortal)
                 {
                     if (GameobjectHolder.Instance.structures.ContainsKey(typeof(WarriorPortal)))
@@ -2019,6 +2081,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                     {
                         return false;
                     }
+                    
+                    if (!CheckIsBuildableTile(pos))
+                    {
+                        return false;
+                    }
 
                     var room = RoomUtils.GetRoomAtPosition(pos);
 
@@ -2045,6 +2112,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                 if (activeBuildingItem.buildOnGround && !activeBuildingItem.builtWithoutPosition) // check if there is no structure
                 {
                     if (!CheckIsBuildableArea(pos))
+                    {
+                        return false;
+                    }
+                    
+                    if (!CheckIsBuildableTile(pos))
                     {
                         return false;
                     }
@@ -2090,6 +2162,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                     {
                         return false;
                     }
+                    
+                    if (!CheckIsBuildableTile(pos))
+                    {
+                        return false;
+                    }
 
                     var tilemap = Gamesystem.Instance.StructuresTilemap;
 
@@ -2123,6 +2200,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                 if (activeBuildingItem.requiredStructures != null && !activeBuildingItem.builtWithoutPosition)
                 {
                     if (!CheckIsBuildableArea(pos))
+                    {
+                        return false;
+                    }
+                    
+                    if (!CheckIsBuildableTile(pos))
                     {
                         return false;
                     }
@@ -2661,9 +2743,22 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
+        [Command("attacks")]
         public void ToggleAttacksWindow()
         {
             attacksPanelWindow.SetActive(!attacksPanelWindow.activeInHierarchy);
+        }
+
+        [Command("unlockall")]
+        public void UnlockAll()
+        {
+            foreach (PrefabIds ids in Enum.GetValues(typeof(PrefabIds)))
+            {
+                if (Gamestatus.Instance.IsLocked(ids))
+                {
+                    Gamestatus.Instance.Unlock(ids);
+                }
+            }
         }
 
         public void CloseAttacksWindow()
@@ -2698,6 +2793,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             finishTrapTriggerButton.SetActive(true);
         }
 
+        [Command("fow")]
         public void FogOfWarButton()
         {
             Gamesystem.Instance.FogOfWar.SetFullyRevealed(!Gamesystem.Instance.FogOfWar.isFullyRevealed);

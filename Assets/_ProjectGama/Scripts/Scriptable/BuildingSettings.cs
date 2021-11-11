@@ -429,18 +429,18 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 {
                     new BuildMenuItem
                     {
-                        id = PrefabIds.PathBaitTileTrap,
-                        label = "Monster-Friendly Floor",
+                        id = PrefabIds.PathBait,
+                        label = "Path Bait",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 10)},
                         action = BuildAction.Buy,
                         tool = BuildTool.Line,
                         entity = new SpawnBuildEntity
                         {
-                            prefab = Gamesystem.References.pathBaitTileTrap,
+                            prefab = Gamesystem.References.pathBaitTrap,
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
-                        description = "Monsters prefer to walk on these tiles. Use this to control their movement.",
+                        description = "Monsters prefer to walk near this trap. Use this to control their movement.",
                     },
                     new BuildMenuItem
                     {

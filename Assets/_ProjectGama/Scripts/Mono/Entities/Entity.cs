@@ -148,6 +148,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [FoldoutGroup("Main")][Upgradable][Tooltip("If true, this entity is not built instantly.")]
         public bool builtByWorker;
 
+        [FoldoutGroup("Main")][Upgradable][Tooltip("How much build capacity tokens this entity consumes when built by player.")]
+        public int buildCapacityTokens = 0;
+
         //TODO was replaced by PriceSettings, delete when confirmed as replaced
         [HideInInspector][FoldoutGroup("Main")][Upgradable][ShowIf("builtByWorker")][Tooltip("How long does it take to build this entity by a worker (or automatically).")]
         public float buildDuration = 4f;
@@ -724,6 +727,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             {
                 statusbar.DeleteMe();
             }
+            
+            Gamestatus.Instance.OnEntityDestroyed(this);
 
             GameObject.Destroy(this.gameObject);
         }
@@ -2240,6 +2245,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             return null;
         }
 
+        public virtual Color? GetPlaceholderVisualiseTilesColor()
+        {
+            return null;
+        }
+
         public virtual Func<Vector3, Vector3, List<Action>> GetPlaceholderVisualiseShapesDraws()
         {
             return null;
@@ -2362,6 +2372,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public virtual bool EditorCheckCanExistHere(params GameObject[] ignore)
         {
             return true;
+        }
+
+        public virtual void NotifyNearbyStructureChanged(Entity e)
+        {
+            
         }
 
         /// <summary>

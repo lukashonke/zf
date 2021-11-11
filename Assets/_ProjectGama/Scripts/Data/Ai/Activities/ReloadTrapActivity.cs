@@ -161,6 +161,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
         public override bool OnStart(Character character)
         {
+            if (Gamesystem.Instance.upgradableConstants.automaticTrapReload)
+            {
+                return false;
+            }
+            
             if (assignedTraps != null)
             {
                 foreach (Trap trap in assignedTraps)
@@ -189,6 +194,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
         public override bool CanTerminate(Character character)
         {
+            if (Gamesystem.Instance.upgradableConstants.automaticTrapReload)
+            {
+                return true;
+            }
+            
             if (assignedTraps == null) return true;
 
             return false;

@@ -453,6 +453,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             combat.Start();
+            
+            Gamestatus.Instance.OnEntityCreated(this);
         }
 
         public override void SaveReferences()

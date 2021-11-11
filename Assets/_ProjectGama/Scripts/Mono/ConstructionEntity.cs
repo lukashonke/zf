@@ -83,6 +83,11 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
+        public void OnAfterCreated()
+        {
+            Gamestatus.Instance.OnConstructionEntityCreated(this);
+        }
+
         private static WaitForSeconds waiter = new WaitForSeconds(0.1f);
         private IEnumerator AutomaticConstructionCoroutine()
         {
@@ -245,6 +250,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
             
             onFinishCallback?.Invoke(this, go);
+            
+            Gamestatus.Instance.OnConstructionEntityDestroyed(this);
 
             if (prefabEntityHasParent)
             {
@@ -277,6 +284,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
 
             UnregisterObject();
+            
+            Gamestatus.Instance.OnConstructionEntityDestroyed(this);
 
             if (refund)
             {

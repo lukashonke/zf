@@ -65,6 +65,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Thickness of trigger")][OnValueChanged("RedrawTrigger")]
         public float triggerThickness = 0.5f;
+        
+        public Worker operatedBy;
 
         protected bool parentInitialized = false;
 
@@ -540,8 +542,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             return posFound;*/
         }
-
-        public Worker operatedBy;
 
         public void SetBeingOperatedBy(Worker worker)
         {

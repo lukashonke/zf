@@ -196,7 +196,7 @@
         
         AdminPlaceholder = 136,
         
-        GeneralPathBait = 137,
-        PathBaitTileTrap = 138,
+        PathBait = 137,
+        PathBaitTile = 138,
     } // pro lepsi mergovani, na konci radku vzdy carku
 }

@@ -316,6 +316,26 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             (GetNeighbourWall(new Vector3Int(tilePosition.x + 1, tilePosition.y, tilePosition.z)) as DynamicSpriteWall)?.UpdateCurrentSprite();
             (GetNeighbourWall(new Vector3Int(tilePosition.x, tilePosition.y + 1, tilePosition.z)) as DynamicSpriteWall)?.UpdateCurrentSprite();
             (GetNeighbourWall(new Vector3Int(tilePosition.x, tilePosition.y - 1, tilePosition.z)) as DynamicSpriteWall)?.UpdateCurrentSprite();
+
+            NotifyNearbySoldiers();
+        }
+
+        private void NotifyNearbySoldiers()
+        {
+            var buffer = new Collider2D[4096];
+            int count = Utils.GetObjectsAtPosition(GetPosition(), buffer, 20f, Utils.seeEntitesSoldiersMask);
+            for (int i = 0; i < count; i++)
+            {
+                var collider = buffer[i];
+                if (collider.gameObject != null)
+                {
+                    var entity = collider.gameObject.GetEntity();
+                    if (entity != null)
+                    {
+                        entity.NotifyNearbyStructureChanged(this);
+                    }
+                }
+            }
         }
 
         private void RefreshTrapTriggers()
@@ -1129,6 +1149,28 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 var entity = around.gameObject.GetEntity();
 
                 if (entity == this || ignore.Contains(around.gameObject)) continue;
+
+                if (ignore.Any())
+                {
+                    bool ignoreThis = false;
+                    
+                    foreach (GameObject o in ignore)
+                    {
+                        if (around.gameObject.transform.IsChildOf(o.transform))
+                        {
+                            ignoreThis = true;
+                            continue;
+                        }
+
+                        if (o.transform.IsChildOf(around.gameObject.transform))
+                        {
+                            ignoreThis = true;
+                            continue;
+                        }
+                    }
+
+                    if (ignoreThis) continue;
+                }
                 
                 if (entity != null && entity is Structure)
                 {

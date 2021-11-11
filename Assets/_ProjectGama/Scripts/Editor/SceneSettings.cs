@@ -34,6 +34,7 @@ namespace _ProjectGama.Scripts.Editor
             tree.Add("Start Settings", Gamesystem.Instance.StartSettings);
             tree.Add("Message Settings", Gamesystem.Instance.MessageSettings);
             tree.Add("Scene MapGen Settings", Gamesystem.Instance.MapGenSceneSettings);
+            tree.Add("Constants", Gamesystem.Instance.upgradableConstants);
             
             return tree;
         }

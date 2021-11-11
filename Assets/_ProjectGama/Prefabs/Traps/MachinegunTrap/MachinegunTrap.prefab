@@ -588,8 +588,7 @@ MonoBehaviour:
   serializationData:
     SerializedFormat: 2
     SerializedBytes: 
-    ReferencedUnityObjects:
-    - {fileID: 100000, guid: 0cb495c5f0cce5044a15d974bcd47e85, type: 3}
+    ReferencedUnityObjects: []
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -813,8 +812,8 @@ MonoBehaviour:
       Entry: 1
       Data: No special effect
     - Name: projectilePrefab
-      Entry: 10
-      Data: 0
+      Entry: 6
+      Data: 
     - Name: 
       Entry: 8
       Data: 
@@ -881,6 +880,7 @@ MonoBehaviour:
   carriedById: 0
   currentlyVisibleDueToFow: 0
   builtByWorker: 1
+  buildCapacityTokens: 1
   buildDuration: 4
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0

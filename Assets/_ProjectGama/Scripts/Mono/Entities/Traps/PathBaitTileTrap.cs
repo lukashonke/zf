@@ -1,4 +1,6 @@
 ﻿using System;
+using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Newtonsoft.Json;
 using Pathfinding;
 using UnityEngine;
@@ -6,8 +8,10 @@ using UnityEngine;
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 {
     [JsonObject(MemberSerialization.OptIn)]
-    public class PathBaitTileTrap : StationaryTrap
+    public class PathBaitTileTrap : NaturalObject
     {
+        public PathBait parentPathBait;
+        
         public override void Start()
         {
             base.Start();

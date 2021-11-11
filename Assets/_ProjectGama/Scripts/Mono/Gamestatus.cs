@@ -6,6 +6,7 @@ using _ProjectGama.Scripts.Common;
 using _ProjectGama.Scripts.Mono.Entities.Structures.Buildings;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
+using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
@@ -41,6 +42,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public int playerPopulation;
         public int populationLimit;
+
+        public int currentBuildCapacityTokens;
 
         public Dictionary<GameResource, ResourceMetadata> resourceMetadata = new Dictionary<GameResource, ResourceMetadata>();
         
@@ -387,7 +390,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             //moneyText.text = $"{Utils.FormatMoney(resources[GameResource.Money])}g";
             Gamesystem.Instance.MapEditor.zombieStatusText.text = $"{activityPointsNoKilling} AP";
 
-            if (playerPopulation > populationLimit)
+            if (playerPopulation >= populationLimit)
             {
                 Gamesystem.Instance.MapEditor.populationText.color = Color.red;
                 Gamesystem.Instance.MapEditor.populationText.text = $"{playerPopulation}/{populationLimit}";
@@ -396,6 +399,18 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 Gamesystem.Instance.MapEditor.populationText.color = Color.white;
                 Gamesystem.Instance.MapEditor.populationText.text = $"{playerPopulation}/{populationLimit}";
+            }
+
+            var buildCapacityLimit = Gamesystem.Instance.upgradableConstants.buildCapacityTokens;
+            if (currentBuildCapacityTokens >= buildCapacityLimit)
+            {
+                Gamesystem.Instance.MapEditor.buildCapacityText.color = Color.red;
+                Gamesystem.Instance.MapEditor.buildCapacityText.text = $"{currentBuildCapacityTokens}/{buildCapacityLimit}";
+            }
+            else
+            {
+                Gamesystem.Instance.MapEditor.buildCapacityText.color = Color.white;
+                Gamesystem.Instance.MapEditor.buildCapacityText.text = $"{currentBuildCapacityTokens}/{buildCapacityLimit}";
             }
 
             foreach (var kp in resources)
@@ -642,6 +657,35 @@ namespace Assets._ProjectGama.Scripts.Mono
             playerPopulation = GameobjectHolder.Instance.players.Count(p => p != null && p.isAlive);
 
             UpdatePopulationInfo();
+        }
+
+        public void OnEntityCreated(Entity entity)
+        {
+            currentBuildCapacityTokens += entity.buildCapacityTokens;
+        }
+
+        public void OnEntityDestroyed(Entity entity)
+        {
+            currentBuildCapacityTokens -= entity.buildCapacityTokens;
+        }
+        
+        public void OnConstructionEntityCreated(ConstructionEntity cEntity)
+        {
+            var entity = cEntity.prefab.GetEntityIncludeParent();
+            
+            currentBuildCapacityTokens += entity.buildCapacityTokens;
+        }
+
+        public void OnConstructionEntityDestroyed(ConstructionEntity cEntity)
+        {
+            var entity = cEntity.prefab.GetEntityIncludeParent();
+            
+            currentBuildCapacityTokens -= entity.buildCapacityTokens;
+        }
+
+        public int GetFreeBuildCapacityTokens()
+        {
+            return Gamesystem.Instance.upgradableConstants.buildCapacityTokens - currentBuildCapacityTokens;
         }
 
         public int GetResourceStorageCapacity()

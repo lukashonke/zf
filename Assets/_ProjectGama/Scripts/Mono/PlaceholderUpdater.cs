@@ -13,6 +13,7 @@ namespace Assets._ProjectGama.Scripts.Mono
     public class PlaceholderUpdater : MonoBehaviour
     {
         public Func<Vector3, Vector3, List<Vector3Int>> visualiseTilesFunc;
+        public Color? visualiseTilesColor;
         public Func<Vector3, Vector3, List<Action>> visualiseShapesFunc;
 
         public Action onStart;
@@ -60,7 +61,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                     VisualiseTiles();
                 }
 
-                yield return waiter;
+                yield return null;
+                //yield return waiter;
             }
         }
 
@@ -151,7 +153,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             var tilemap = Gamesystem.Instance.StructuresTilemap;
 
             var size = new Vector3(0.3f, 0.3f);
-            var color = new Color(0.1509879f, 0.3007129f, 0.8207547f, 0.4039216f);
+            var color = visualiseTilesColor ?? new Color(0.1509879f, 0.3007129f, 0.8207547f, 0.4039216f);
 
             foreach (Vector3Int tile in tiles)
             {

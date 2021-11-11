@@ -243,6 +243,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.machinegunTrap,
                 references.shotgunTrap,
                 references.pathBaitTileTrap,
+                references.pathBaitTrap,
             };
             
             prefabsById = new Dictionary<int, GameObject>();

@@ -138,6 +138,7 @@ namespace _ProjectGama.Scripts.Editor
 
         private void SceneViewOnduringSceneGui(SceneView view)
         {
+            
             // Convert to world space
             Vector2 mousePosition = MouseHelper.Position;
             if (OutsideSceneView(view, mousePosition))
@@ -169,7 +170,7 @@ namespace _ProjectGama.Scripts.Editor
                 Repaint();
                 Event.current.Use();
             }
-            
+
             Vector3 offset = new Vector3((mousePosition.x - view.position.x) / view.position.width, ((view.position.height + view.position.y) - mousePosition.y) / view.position.height, 0);
             spawner.position = view.camera.ViewportToWorldPoint(offset);
             spawner.position.z = 0;
@@ -247,16 +248,54 @@ namespace _ProjectGama.Scripts.Editor
 
             Handles.color = origColor;
         }
+
+        private Vector3Int? lastMouseTile;
+
+        private bool IsMouseDownOrMoved()
+        {
+            bool mouseDown = Event.current.type == EventType.MouseDown && Event.current.button == 0;
+            bool mouseMoved = Event.current.type == EventType.MouseMove;
+            bool mouseUp = Event.current.type == EventType.MouseUp && Event.current.button == 0;
+            bool mouseDrag = Event.current.type == EventType.MouseDrag;
+            
+            if (mouseDown)
+            {
+                lastMouseTile = Gamesystem.Instance.StructuresTilemap.WorldToCell(spawner.position);
+                return true;
+            }
+
+            if (mouseUp)
+            {
+                lastMouseTile = null;
+                return false;
+            }
+
+            if (mouseDrag || mouseMoved)
+            {
+                //Debug.Log("moved, tile " + lastMouseTile);
+                
+                if (lastMouseTile == null) return false;
+
+                var newTile = Gamesystem.Instance.StructuresTilemap.WorldToCell(spawner.position);
+                if (newTile != lastMouseTile.Value)
+                {
+                    lastMouseTile = newTile;
+                    return true;
+                }
+            }
+
+            return false;
+        }
         
         private void HandleDeleterInput()
         {
             if (Event.current.button == 0)
             {
                 Selection.activeGameObject = null;
-
+                
                 if (Event.current.button == 0)
                 {
-                    if (Event.current.type == EventType.MouseDown)
+                    if (IsMouseDownOrMoved())
                     {
                         var buffer = new Collider2D[1024];
                         var count = Utils.GetObjectsAtPosition(spawner.position, buffer, deleteRadius);
@@ -296,7 +335,15 @@ namespace _ProjectGama.Scripts.Editor
 
                                         if (entity != null)
                                         {
-                                            Undo.DestroyObjectImmediate(entity.gameObject);
+                                            if (entity.gameObject.transform.parent != worldObject.transform)
+                                            {
+                                                Undo.DestroyObjectImmediate(entity.gameObject.transform.parent.gameObject);
+                                            }
+                                            else
+                                            {
+                                                Undo.DestroyObjectImmediate(entity.gameObject);
+                                            }
+                                            //Undo.DestroyObjectImmediate(entity.gameObject);
                                         }
                                         else
                                         {
@@ -352,17 +399,10 @@ namespace _ProjectGama.Scripts.Editor
             
             if (item != null)
             {
-                if (Event.current.button == 0)
+                if (IsMouseDownOrMoved())
                 {
                     Selection.activeGameObject = null;
-
-                    if (Event.current.button == 0)
-                    {
-                        if (Event.current.type == EventType.MouseDown)
-                        {
-                            PlaceOrUpdatePrefab(null, true);
-                        }
-                    }
+                    PlaceOrUpdatePrefab(null, true);
                 }
             
                 PreventDefaultUi();

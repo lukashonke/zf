@@ -61,6 +61,7 @@ namespace Assets._ProjectGama.Scripts.Util
         public static int seeLayerMask = 1 << Utils.SOLDIERS_LAYER | 1 << Utils.ENEMIES_LAYER | 1 << Utils.DOOR_LAYER | 1 << Utils.GROUNDTRAP_LAYER | 1 << Utils.UNWALKABLE_LAYER;
         public static int seeLayerIncludingBuildingMask = 1 << Utils.SOLDIERS_LAYER | 1 << Utils.ENEMIES_LAYER | 1 << Utils.DOOR_LAYER | 1 << Utils.GROUNDTRAP_LAYER | 1 << Utils.UNWALKABLE_LAYER | 1 << BUILDINGS_LAYER;
         public static int seeEntitesMask = 1 << Utils.SOLDIERS_LAYER | 1 << Utils.ENEMIES_LAYER;
+        public static int seeEntitesSoldiersMask = 1 << Utils.SOLDIERS_LAYER;
         public static int seeLayerDeadBodyMask = 1 << Utils.DEADBODY_LAYER;
         public static int seeLayerDeadBodyAndAliveMask = seeLayerMask | seeLayerDeadBodyMask;
         public static int resourcesLayer = 1 << Utils.ROCKS_LAYER | 1 << Utils.TREE_LAYER;
@@ -859,6 +860,7 @@ namespace Assets._ProjectGama.Scripts.Util
                 placeholderUpdater.onStart = e.OnPlaceholderStart;
                 placeholderUpdater.onEnd = e.OnPlaceholderEnd;
                 placeholderUpdater.onUpdate = e.OnPlaceholderUpdate;
+                placeholderUpdater.visualiseTilesColor = e.GetPlaceholderVisualiseTilesColor();
 
                 e.UpdatePlaceholderUpdater(placeholderUpdater);
 
@@ -962,6 +964,8 @@ namespace Assets._ProjectGama.Scripts.Util
                 construction.buildDuration = Gamestatus.Instance.GetItemBuildDuration(entity.prefabId);
                 construction.canWalkOnThisEntity = entity.CanWalkOnThisEntity();
             }
+            
+            construction.OnAfterCreated();
 
             var shadow = newPlaceholder.transform.Find("Shadow");
             if (shadow != null)
@@ -1007,6 +1011,44 @@ namespace Assets._ProjectGama.Scripts.Util
             }
 
             return newPlaceholder;
+        }
+
+        public static List<Vector3Int> GetFloodedWalkableTiles(Vector3Int from, int tiles, int maxDistance, bool onlySeenTiles=true)
+        {
+            var retValue = new HashSet<Vector3Int>();
+
+            var fromWorld = TilemapUtils.TileCenter(from, Gamesystem.Instance.StructuresTilemap);
+            
+            Stack<Vector3Int> stack = new Stack<Vector3Int>();
+            stack.Push(from);
+            
+            while (stack.Any())
+            {
+                var tile = stack.Pop();
+
+                if (retValue.Contains(tile)) continue;
+                
+                if (CanStepOn(tile, true))
+                {
+                    if ((from - tile).magnitude <= maxDistance)
+                    {
+                        if (retValue.Add(tile))
+                        {
+                            //tiles--;
+                            //if (tiles <= 0) break;
+                            
+                            stack.Push(new Vector3Int(tile.x + 1, tile.y, tile.z));
+                            stack.Push(new Vector3Int(tile.x - 1, tile.y, tile.z));
+                            stack.Push(new Vector3Int(tile.x, tile.y + 1, tile.z));
+                            stack.Push(new Vector3Int(tile.x, tile.y - 1, tile.z));
+                        }
+                    }
+                }
+            }
+
+            return retValue.OrderBy(v => (v - from).sqrMagnitude)
+                .Take(tiles)
+                .Where(tile => !onlySeenTiles || Utils.CanSee(fromWorld, TilemapUtils.TileCenter(tile, Gamesystem.Instance.StructuresTilemap))).ToList();
         }
 
         /// <summary>

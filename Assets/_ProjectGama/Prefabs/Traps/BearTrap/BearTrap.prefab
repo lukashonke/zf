@@ -417,40 +417,6 @@ MonoBehaviour:
     - Name: reloadBar
       Entry: 6
       Data: 
-    - Name: healingEffect
-      Entry: 7
-      Data: 10|_ProjectGama.Scripts.Data.Effects.BuffEffects.HealOverTimeBuffEffect,
-        Assembly-CSharp
-    - Name: duration
-      Entry: 4
-      Data: 0
-    - Name: onlyOneEffectOfThisTypeOnEntity
-      Entry: 5
-      Data: true
-    - Name: refreshWhenEffectAdded
-      Entry: 5
-      Data: false
-    - Name: chance
-      Entry: 3
-      Data: 1000
-    - Name: firstIntervalIsImmediate
-      Entry: 5
-      Data: true
-    - Name: damageIntervalDuration
-      Entry: 4
-      Data: 0
-    - Name: damagePerInterval
-      Entry: 3
-      Data: 0
-    - Name: damageIntervals
-      Entry: 3
-      Data: 0
-    - Name: damageAttackType
-      Entry: 3
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
   hp: 50
   armor: 0
   maxHp: 50
@@ -490,6 +456,7 @@ MonoBehaviour:
   carriedById: 0
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
+  buildCapacityTokens: 1
   buildDuration: 4
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
