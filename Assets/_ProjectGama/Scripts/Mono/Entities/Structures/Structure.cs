@@ -182,6 +182,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
         }
 
+        public override void FixedUpdate()
+        {
+            base.FixedUpdate();
+
+            if (this is BaseCenter)
+            {
+                
+            }
+        }
+
         public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
         {
             if (isBuilding)
@@ -404,7 +414,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             var bounds = GetPathfindingBounds();
 
-            base.DeleteMe();
+            if (isBuilding)
+            {
+                bounds = physicsCollider.bounds;
+            }
 
             DespawnAttachedPooledObjects();
 
@@ -457,6 +470,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             UpdatePathfindingGraph(bounds, true);
 
             RefreshTrapTriggers();
+            
+            base.DeleteMe();
         }
 
         protected Structure GetNeighbourWall(Vector3Int pos)

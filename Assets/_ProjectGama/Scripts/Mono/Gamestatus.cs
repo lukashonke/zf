@@ -445,6 +445,17 @@ namespace Assets._ProjectGama.Scripts.Mono
                     else
                     {
                         metadata.uiPanelLimitInfo.text = $"/{limit}";
+
+                        if (limit <= kp.Value)
+                        {
+                            metadata.uiPanelAmountInfo.color = Color.red;
+                            metadata.uiPanelLimitInfo.color = Color.red;
+                        }
+                        else
+                        {
+                            metadata.uiPanelAmountInfo.color = Color.white;
+                            metadata.uiPanelLimitInfo.color = Color.white;
+                        }
                     }
                 }
 

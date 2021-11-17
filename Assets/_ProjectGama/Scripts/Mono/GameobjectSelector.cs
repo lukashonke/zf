@@ -159,6 +159,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             Gamesystem.Instance.MapEditor.orderItem.SetActive(false);
             Gamesystem.Instance.MapEditor.ordersPanel.SetActive(false);
+
+            StartCoroutine(RedrawSelectionCoroutine());
         }
 
         private bool IsDragNDropSelecting()
@@ -804,6 +806,17 @@ namespace Assets._ProjectGama.Scripts.Mono
             return true;
         }
         
+        private WaitForSecondsRealtime redrawSelectionWaiter = new WaitForSecondsRealtime(.5f);
+
+        private IEnumerator RedrawSelectionCoroutine()
+        {
+            while (true)
+            {
+                yield return redrawSelectionWaiter;
+                RedrawSelection();
+            }
+        }
+        
         public void RedrawSelection()
         {
             OnSelectionChange(GetSelectedEntities(), false, true);
@@ -812,7 +825,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         private void OnSelectionChangeCharacters(List<Entity> selected)
         {
             var actions = new List<PlayerOrder>();
-
+            
             if (selected.Count == 1 && selected[0] is Player player)
             {
                 var skillActions = player.skillActions;

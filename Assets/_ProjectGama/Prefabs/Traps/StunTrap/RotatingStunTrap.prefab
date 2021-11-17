@@ -374,7 +374,8 @@ MonoBehaviour:
   serializationData:
     SerializedFormat: 2
     SerializedBytes: 
-    ReferencedUnityObjects: []
+    ReferencedUnityObjects:
+    - {fileID: 100000, guid: 9f67fb48a8974684db8f3e13ec9f76db, type: 3}
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -598,8 +599,8 @@ MonoBehaviour:
       Entry: 1
       Data: Stuns enemy
     - Name: projectilePrefab
-      Entry: 6
-      Data: 
+      Entry: 10
+      Data: 0
     - Name: stunChance
       Entry: 3
       Data: 100

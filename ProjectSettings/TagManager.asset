@@ -5,11 +5,24 @@ TagManager:
   serializedVersion: 2
   tags:
   - FxTemporaire
+  - spark
+  - MainThruster
+  - Space Rock
+  - Enemy
+  - Life
+  - Dummy
+  - SolidObject
+  - Friendly
+  - ShipPivot
+  - Planet
+  - star
+  - Planet A
+  - Planet B
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Radar
   - Water
   - UI
   - 
