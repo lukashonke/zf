@@ -1990,7 +1990,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public bool CanBuildAtPosition(BuildMenuItem activeBuildingItem, Vector3 pos, bool isDeleting, bool sendMsg=false)
         {
-            if (activeBuildingItem != null && activeBuildingItem.canBuildNearZombies) return true;
+            if (activeBuildingItem != null && activeBuildingItem.ignoreBuildChecks) return true;
 
             /*if (Gamesystem.Instance.FogOfWar.GetFogValue(pos) == 255) // TODO nechat takto? 
             {
@@ -2239,19 +2239,26 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
             }
 
-            /*var colliders = Utils.GetObjectsAtPosition(pos, buildNoZombiesAreaRadius);
-            foreach (var collider1 in colliders)
+            if (!activeBuildingItem.ignoreNearbyMonstersChecks)
             {
-                var entity = collider1.GetEntity();
-                if (entity is Zombie zombie && zombie.isAlive && Utils.CanSee(zombie.GetPosition(), pos))
+                var count = Utils.GetObjectsAtPosition(pos, canBuildCheckBuffer, buildNoZombiesAreaRadius, 1 << Utils.ENEMIES_LAYER);
+                for (int i = 0; i < count; i++)
                 {
-                    if(sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Enemies are nearby.", false);
-                    return false;
+                    var coll = canBuildCheckBuffer[i];
+                
+                    var entity = coll.GetEntity();
+                    if (entity is Zombie zombie && zombie.isAlive && Utils.CanSee(zombie.GetPosition(), pos))
+                    {
+                        if(sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Enemies are nearby.", false);
+                        return false;
+                    }
                 }
-            }*/
+            }
 
             return true;
         }
+        
+        Collider2D[] canBuildCheckBuffer = new Collider2D[4096];
 
         public bool CanBuy(int price, GameResource resource)
         {

@@ -34,23 +34,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Button("Initialize building settings from code")][GUIColor(0, 1, 0)]
         public void InitDefault()
         {
-            var woodenBarricade = new BuildMenuItem
-            {
-                id = PrefabIds.WoodenBarricade,
-                label = "Wooden Barricade",
-                priceItems = new ItemCost[] { new ItemCost(GameResource.Wood, 1) },
-                sellItems = new ItemCost[] { new ItemCost(GameResource.Wood, 0) },
-                action = BuildAction.Buy,
-                tool = BuildTool.Line,
-                entity = new TiledBuildEntity
-                {
-                    prefab = Gamesystem.References.woodenBarricade,
-                    snapToTileCenter = true,
-                },
-                description = "Basic wall to guard against zombies. Very low strength.",
-                additionalDescription = new List<string>() {},
-                buildOnGround = true
-            };
             var woodenBarricadeSeeThrough = new BuildMenuItem
             {
                 id = PrefabIds.WoodenBarricade,
@@ -140,94 +123,15 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 //materialPath = ""
             };
 
-            var woodenPathway = new BuildMenuItem
-            {
-                id = PrefabIds.WoodenPassage,
-                label = "Passage - Wooden Wall",
-                hiddenInPriceSettings = true,
-                priceItems = new ItemCost[] {new ItemCost(GameResource.Wood, 2)},
-                sellItems = new ItemCost[] {new ItemCost(GameResource.Wood, 1)},
-                action = BuildAction.Buy,
-                tool = BuildTool.Rect,
-                entity = new PassageBuildEntity()
-                {
-                    passagePrefab = null,
-                    placeholder = Gamesystem.References.passagePlaceholder,
-                    //tile = Gamesystem.References.stonePathFloorTile,
-                    //tileType = TileType.CustomFloor,
-                    encloseWith = woodenFence
-                },
-                description = "Creates passage surrounded by Wooden Walls.",
-            };
-
-            var stonePathway = new BuildMenuItem
-            {
-                id = PrefabIds.StonePassage,
-                label = "Passage - Stone Wall",
-                hiddenInPriceSettings = true,
-                priceItems = new ItemCost[] {new ItemCost(GameResource.Stone, 2)},
-                sellItems = new ItemCost[] {new ItemCost(GameResource.Stone, 1)},
-                action = BuildAction.Buy,
-                tool = BuildTool.Rect,
-                entity = new PassageBuildEntity()
-                {
-                    passagePrefab = null,
-                    placeholder = Gamesystem.References.passagePlaceholder,
-                    tile = Gamesystem.References.stonePathFloorTile,
-                    tileType = TileType.CustomFloor,
-                    encloseWith = stoneWall
-                },
-                description = "Creates passage surrounded by Stone Walls.",
-            };
-
             Items = new BuildMenuCategory[]
             {
                 new BuildMenuCategory { label = "Walls", items = new List<BuildMenuItem>()
                 {
-                    //woodenPathway, 
-                    //woodenBarricade, 
                     woodenBarricadeSeeThrough,
                     woodenFence, 
                     woodenWall,
-                    //stonePathway,
                     stoneFence,
                     stoneWall,
-                    
-                    /*new BuildMenuItem
-                    {
-                        id = PrefabIds.WoodenWall,
-                        label = "Wooden Wall room",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 5)},
-                        action = BuildAction.Buy,
-                        tool = BuildTool.RectWalls,
-                        entity = new TiledBuildEntity
-                        {
-                            prefab = Gamesystem.Instance.woodenWallPrefab,
-                            snapToTileCenter = true
-                        },
-                        description = "Basic wall to guard against zombies.",
-                        additionalDescription = new List<string>() { "can be breached by zombies" },
-                    },*/
-                   
-                    /*new BuildMenuItem
-                    {
-                        id = PrefabIds.WoodenWall,
-                        label = "Wooden Fence room",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 2)},
-                        sellItems = new ItemCost[] { new ItemCost(GameResource.Wood, 1) },
-                        action = BuildAction.Buy,
-                        tool = BuildTool.RectWalls,
-                        entity = new TiledBuildEntity
-                        {
-                            prefab = Gamesystem.Instance.thinWoodenWall,
-                            snapToTileCenter = true
-                        },
-                        description = "Basic wall to guard against zombies.",
-                        additionalDescription = new List<string>() { "can be breached by zombies" },
-                        //iconPath = ""
-                        //materialPath = ""
-                    },*/
-
                     new BuildMenuItem
                     {
                         id = PrefabIds.WoodenDoor,
@@ -271,6 +175,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         description = "Soldiers can get into this building and fire through walls.",
                         additionalDescription = new List<string>() { "" },
+                        ignoreNearbyMonstersChecks = true,
                         buildOnGround = true
                     },
                     new BuildMenuItem
@@ -288,142 +193,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 }},
                 new BuildMenuCategory { label = "Rooms", items = new List<BuildMenuItem>()
                 {
-                    /*new BuildMenuItem
-                    {
-                        label = "Storage",
-                        action = BuildAction.Buy,
-                        tool = BuildTool.Rect,
-                        entity = new RoomDefineEntity()
-                        {
-                            roomType = RoomType.Storage,
-                            placeholder = Gamesystem.References.roomPlaceholder,
-                            deletePlaceholder = Gamesystem.References.roomDeletePlaceholder
-                        },
-                        description = "Defined place for storing resources into storage boxes.",
-                        additionalDescription = new List<string>() { "3x3", "only 1 can be defined" },
-                        limitUnits = 1
-                    },*/
-                    /*new BuildMenuItem
-                    {
-                        label = "Woodcutters Hut",
-                        action = BuildAction.Buy,
-                        tool = BuildTool.Rect,
-                        entity = new RoomDefineEntity()
-                        {
-                            roomType = RoomType.WoodcuttersHut,
-                            placeholder = Gamesystem.References.roomPlaceholder,
-                            deletePlaceholder = Gamesystem.References.roomDeletePlaceholder,
-                            encloseWith = woodenWall
-                        },
-                        description = "Woodcutters can carry wood here.",
-                        additionalDescription = new List<string>() { "2x2 + walls" },
-                    },
-                    new BuildMenuItem
-                    {
-                        label = "Mining Hut",
-                        action = BuildAction.Buy,
-                        tool = BuildTool.Rect,
-                        entity = new RoomDefineEntity()
-                        {
-                            roomType = RoomType.MinersHut,
-                            placeholder = Gamesystem.References.roomPlaceholder,
-                            deletePlaceholder = Gamesystem.References.roomDeletePlaceholder,
-                            encloseWith = woodenWall
-                        },
-                        description = "Miners can carry ores and stores here.",
-                        additionalDescription = new List<string>() { "2x2 + walls" },
-                    },*/
-                    /*new BuildMenuItem
-                    {
-                        label = "Workshop",
-                        action = BuildAction.Buy,
-                        tool = BuildTool.Rect,
-                        entity = new RoomDefineEntity()
-                        {
-                            roomType = RoomType.Workshop,
-                            placeholder = Gamesystem.References.roomPlaceholder,
-                            deletePlaceholder = Gamesystem.References.roomDeletePlaceholder,
-                            encloseWith = woodenWall
-                        },
-                        description = "Defined place for crafting basic items such as ammo.",
-                        additionalDescription = new List<string>() { "3x3 + walls" },
-                    },*/
-                    /*new BuildMenuItem
-                    {
-                        label = "Worker Quarters",
-                        action = BuildAction.Buy,
-                        tool = BuildTool.Rect,
-                        entity = new RoomDefineEntity()
-                        {
-                            roomType = RoomType.WorkerQuarters,
-                            placeholder = Gamesystem.References.roomPlaceholder,
-                            deletePlaceholder = Gamesystem.References.roomDeletePlaceholder,
-                            encloseWith = woodenWall
-                        },
-                        description = "Defined space where workers will be summoned.",
-                        additionalDescription = new List<string>() { "3x3 + walls" },
-                    },*/
-                    /*new BuildMenuItem
-                    {
-                        label = "Warrior Quarters",
-                        action = BuildAction.Buy,
-                        tool = BuildTool.Rect,
-                        entity = new RoomDefineEntity()
-                        {
-                            roomType = RoomType.WarriorQuarters,
-                            placeholder = Gamesystem.References.roomPlaceholder,
-                            deletePlaceholder = Gamesystem.References.roomDeletePlaceholder,
-                            encloseWith = woodenWall
-                        },
-                        description = "Defined space where soldiers will be summoned.",
-                        additionalDescription = new List<string>() { "3x3 + walls" },
-                    },*/
-                    /*new BuildMenuItem
-                    {
-                        label = "Monster Extractor",
-                        action = BuildAction.Buy,
-                        tool = BuildTool.Rect,
-                        entity = new RoomDefineEntity()
-                        {
-                            roomType = RoomType.ZombieExtractor,
-                            placeholder = Gamesystem.References.roomPlaceholder,
-                            deletePlaceholder = Gamesystem.References.roomDeletePlaceholder,
-                            encloseWith = woodenWall
-                        },
-                        description = "Defined space for extracting dead monsters.",
-                        additionalDescription = new List<string>() { "3x3 + walls" },
-                        limitUnits = 1
-                    },*/
-                    /*new BuildMenuItem
-                    {
-                        label = "Hero Lounge",
-                        action = BuildAction.Buy,
-                        tool = BuildTool.Rect,
-                        entity = new RoomDefineEntity()
-                        {
-                            roomType = RoomType.HeroLounge,
-                            placeholder = Gamesystem.References.roomPlaceholder,
-                            deletePlaceholder = Gamesystem.References.roomDeletePlaceholder,
-                            encloseWith = woodenWall
-                        },
-                        description = "Defined space for your heroes to rest and get stronger.",
-                        additionalDescription = new List<string>() { "3x3 + walls" },
-                    },*/
-                    /*new BuildMenuItem
-                    {
-                        label = "Farm",
-                        action = BuildAction.Buy,
-                        tool = BuildTool.Rect,
-                        entity = new RoomDefineEntity()
-                        {
-                            roomType = RoomType.Farm,
-                            placeholder = Gamesystem.References.roomPlaceholder,
-                            deletePlaceholder = Gamesystem.References.roomDeletePlaceholder,
-                            encloseWith = woodenWall
-                        },
-                        description = "Defined space for increasing your population limit.",
-                        additionalDescription = new List<string>() { "4x3 + walls" },
-                    },*/
                 }},
                 new BuildMenuCategory { label = "Baits", items = new List<BuildMenuItem>()
                 {
@@ -440,6 +209,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
+                        ignoreNearbyMonstersChecks = true,
                         description = "Monsters prefer to walk near this trap. Use this to control their movement.",
                     },
                     new BuildMenuItem
@@ -454,6 +224,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
+                        ignoreNearbyMonstersChecks = true,
                         description = new ZombieBait().GetUiBriefDescription(),
                     },
                     new BuildMenuItem
@@ -468,6 +239,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
+                        ignoreNearbyMonstersChecks = true,
                         description = new ZombieBait().GetUiBriefDescription(),
                     },
                     new BuildMenuItem
@@ -482,6 +254,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
+                        ignoreNearbyMonstersChecks = true,
                         description = new ZombieBait().GetUiBriefDescription(),
                     },
                     new BuildMenuItem
@@ -496,6 +269,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
+                        ignoreNearbyMonstersChecks = true,
                         description = new ZombieBait().GetUiBriefDescription(),
                     },
                     new BuildMenuItem
@@ -510,6 +284,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
+                        ignoreNearbyMonstersChecks = true,
                         description = new ZombieBait().GetUiBriefDescription(),
                     },
                     new BuildMenuItem
@@ -524,6 +299,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
+                        ignoreNearbyMonstersChecks = true,
                         description = "Zombies will do their best to not step on this object",
                     },
                     new BuildMenuItem
@@ -538,6 +314,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
+                        ignoreNearbyMonstersChecks = true,
                         description = "Werewolves will do their best to not step on this object",
                     },
                     new BuildMenuItem
@@ -552,6 +329,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
+                        ignoreNearbyMonstersChecks = true,
                         description = "Skeletons will do their best to not step on this object",
                     },
                 }},
@@ -704,159 +482,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         buildOnGround = true,
                         description = "Decorative lamp.",
                     },*/
-                    /*new BuildMenuItem
-                    {
-                        id = PrefabIds.Cctv,
-                        label = "Eye of Vision",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 100)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.cctv,
-                            snapToTileCenter = true
-                        },
-                        buildOnGround = true,
-                        description = "Enables vision over large area.",
-                    },*/
-                    /*new BuildMenuItem
-                    {
-                        id = PrefabIds.CctvSmall,
-                        label = "Little Eye of Vision",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 100)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.cctvSmall,
-                            snapToTileCenter = false
-                        },
-                        buildOnGround = true,
-                        description = "Enables vision over small area.",
-                    },*/
-                    /*new BuildMenuItem
-                    {
-                        id = PrefabIds.Bed,
-                        label = "Bed",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 10)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.bed,
-                            snapToTileCenter = true
-                        },
-                        requiredRooms = new List<RoomType> {RoomType.HeroLounge },
-                        buildOnGround = true,
-                        description = "-currently unused-",
-                        additionalDescription = new List<string>() { "must be built in Barracks room" },
-                    },*/
-                    /*new BuildMenuItem
-                    {
-                        id = PrefabIds.Farm,
-                        label = "Farm",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 50), new ItemCost(GameResource.Money, 500)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.farm,
-                            snapToTileCenter = true
-                        },
-                        buildOnGround = true,
-                        description = "Increases population limit.",
-                        additionalDescription = new List<string>() { "TODO" },
-                    },*/
-                    /*new BuildMenuItem
-                    {
-                        id = PrefabIds.MonsterExtractor,
-                        label = "Monster Extractor",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 50), new ItemCost(GameResource.Money, 500)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.monsterExtractor,
-                            snapToTileCenter = true
-                        },
-                        buildOnGround = true,
-                        description = "Required to extract essence from monsters.",
-                        additionalDescription = new List<string>() { "" },
-                    },*/
-                    /*new BuildMenuItem
-                    {
-                        id = PrefabIds.LargeStorageBox,
-                        label = "Storage Box",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 20)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.largeStorageBox,
-                            snapToTileCenter = true
-                        },
-                        buildOnGround = true,
-                        description = "Large Box for storing resources.",
-                        additionalDescription = new List<string>() { "must be built in Storage room" },
-                        freeUnits = 1,
-                    },*/
-                    /*new BuildMenuItem
-                    {
-                        id = PrefabIds.CorpseStorageBox,
-                        label = "Corpse Box",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 5), new ItemCost(GameResource.Stone, 5)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.corpseStorageBox,
-                            snapToTileCenter = true
-                        },
-                        requiredRooms = new List<RoomType> {RoomType.ZombieExtractor },
-                        buildOnGround = true,
-                        description = "Small Box for storing dead zombies.",
-                        additionalDescription = new List<string>() { "must be built in zombie morgue", "first one is free" },
-                        freeUnits = 1,
-                    },*/
-                    /*new BuildMenuItem
-                    {
-                        id = PrefabIds.LargeCorpseStorageBox,
-                        label = "Corpse Box",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 10), new ItemCost(GameResource.Stone, 10)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.largeCorpseStorageBox,
-                            snapToTileCenter = true
-                        },
-                        buildOnGround = true,
-                        description = "Large Box for storing dead zombies.",
-                        additionalDescription = new List<string>() { "must be built in storage room" },
-                        freeUnits = 1,
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.StorageBox,
-                        label = "Mining Storage Box",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50), new ItemCost(GameResource.Money, 200)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.storageBox,
-                            snapToTileCenter = true
-                        },
-                        buildOnGround = true,
-                        description = "Box which can be placed anywhere for storing resources so that workers do not have to carry it all the way to the main base.",
-                        additionalDescription = new List<string>() { "" },
-                    },*/
-                    /*new BuildMenuItem
-                    {
-                        id = PrefabIds.WorkshopBench,
-                        label = "Workshop Bench",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50), new ItemCost(GameResource.Money, 200)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.workshopBench,
-                            snapToTileCenter = true
-                        },
-                        buildOnGround = true,
-                        description = "Bench which can be used to craft simple items, such as ammo.",
-                        additionalDescription = new List<string>() { "" },
-                    },*/
                     new BuildMenuItem
                     {
                         id = PrefabIds.WoodenFloor,
@@ -870,6 +495,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             tileType = TileType.CustomFloor
                         },
                         description = "Decorative flooring.",
+                        ignoreNearbyMonstersChecks = true,
                     },
                     /*new BuildMenuItem
                     {
@@ -916,6 +542,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         material = Gamesystem.References.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new SolarBurnerTrap().GetUiBriefDescription(),
+                        ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform" },
                     },
                     new BuildMenuItem
@@ -932,6 +559,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         material = Gamesystem.References.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new RotatingArrowTrap().GetUiBriefDescription(),
+                        ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "requires a worker", "can rotate in wide angle", "must be built on wall platform" },
                     },
                     new BuildMenuItem
@@ -948,6 +576,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         material = Gamesystem.References.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new RotatingGunTrap().GetUiBriefDescription(),
+                        ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "requires a worker", "can rotate in wide angle", "must be built on wall platform", "loud" },
                     },
                     new BuildMenuItem
@@ -964,6 +593,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         material = Gamesystem.References.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new ArrowTrap().GetUiBriefDescription(),
+                        ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "required a worker", "must be built on wall platform" },
                     },
                     new BuildMenuItem
@@ -979,6 +609,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         description = new MudTrap().GetUiBriefDescription(),
+                        ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "must be built on ground" },
                     },
                     new BuildMenuItem
@@ -994,6 +625,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnWallSide = true,
                         description = new WallSpikesTrap().GetUiBriefDescription(),
+                        ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "must be built on wall side" },
                     },
                     new BuildMenuItem
@@ -1010,6 +642,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         material = Gamesystem.References.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new BallistaTrap().GetUiBriefDescription(),
+                        ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform" },
                     },
                     new BuildMenuItem
@@ -1025,6 +658,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         description = new DecoyTrap().GetUiBriefDescription(),
+                        ignoreNearbyMonstersChecks = true,
                         freeUnits = 1,
                         additionalDescription = new List<string>() { "you get one for free!", "disappears when destroyed" },
                     },
@@ -1042,6 +676,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         material = Gamesystem.References.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new CorpsePullTrap().GetUiBriefDescription(),
+                        ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform" },
                     },
                     new BuildMenuItem
@@ -1058,6 +693,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         material = Gamesystem.References.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new GunTrap().GetUiBriefDescription(),
+                        ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform", "loud" },
                     },
                     new BuildMenuItem
@@ -1073,6 +709,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         material = Gamesystem.References.trapBlueUiMaterial,
                         description = new ShipCannonTrap().GetUiBriefDescription(),
+                        ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform", "very loud" },
                     },
                     new BuildMenuItem
@@ -1089,6 +726,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         material = Gamesystem.References.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new StunTrap().GetUiBriefDescription(),
+                        ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "requires a worker", "can rotate in wide angle", "must be built on wall platform" },
                     },
                     new BuildMenuItem
@@ -1105,24 +743,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         material = Gamesystem.References.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description =  new FlamethrowerTrap().GetUiBriefDescription(),
+                        ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform" },
                     },
-                    /*new BuildMenuItem
-                    {
-                        id = PrefabIds.StunTrap,
-                        label = "Stun trap",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 100), new ItemCost(GameResource.Stone, 100)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity
-                        {
-                            prefab = Gamesystem.References.stunTrap,
-                            snapToTileCenter = true
-                        },
-                        material = Gamesystem.References.trapBlueUiMaterial,
-                        requiredStructures = new List<Type>() { typeof(Wall) },
-                        description = new StunTrap().GetUiBriefDescription(),
-                        additionalDescription = new List<string>() { "every shot consumes stone ammo" },
-                    },*/
                     new BuildMenuItem
                     {
                         id = PrefabIds.PushTrap,
@@ -1136,6 +759,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new PushTrap().GetUiBriefDescription(),
+                        ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform" },
                     },
                     new BuildMenuItem
@@ -1151,6 +775,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         description = new BearTrap().GetUiBriefDescription(),
+                        ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "requires worker to reload" },
                     },
                     new BuildMenuItem
@@ -1166,6 +791,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         description = new RotateChainTrap().GetUiBriefDescription(),
+                        ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "genius mechanism automatically reloads this trap" },
                     },
                     new BuildMenuItem
@@ -1181,6 +807,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         buildOnGround = true,
                         description = new BlowupManTrap().GetUiBriefDescription(),
+                        ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "disappears when destroyed" },
                     },
                     new BuildMenuItem
@@ -1197,6 +824,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         material = Gamesystem.References.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new MachinegunTrap().GetUiBriefDescription(),
+                        ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform", "loud" },
                     },
                     new BuildMenuItem
@@ -1213,6 +841,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         material = Gamesystem.References.trapBlueUiMaterial,
                         requiredStructures = new List<Type>() { typeof(Wall) },
                         description = new ShotgunTrap().GetUiBriefDescription(),
+                        ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform", "loud" },
                     },
                 }},
@@ -1235,6 +864,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         consumesPopulationLimit = true,
                         builtWithoutPosition = true,
                         description = "Soldier wielding a spear and light armor.",
+                        ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "strong against weak enemies", "easily overwhelmed" }, 
                     },
                     new BuildMenuItem
@@ -1255,6 +885,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         consumesPopulationLimit = true,
                         builtWithoutPosition = true,
                         description = "Soldier wielding a bow and light armor.",
+                        ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "strong versus single monsters", "silent shooting" },
                     },
                     new BuildMenuItem
@@ -1275,6 +906,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         consumesPopulationLimit = true,
                         builtWithoutPosition = true,
                         description = "Heavily armored soldier with a hammer.",
+                        ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "strong versus multiple enemies", "slow" },
                     },
                     new BuildMenuItem
@@ -1295,6 +927,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         consumesPopulationLimit = true,
                         builtWithoutPosition = true,
                         description = "Soldier wielding blunderbuss and light armor.",
+                        ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "slow reload", "loud shooting" }, 
                     },
                     new BuildMenuItem
@@ -1315,6 +948,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         consumesPopulationLimit = true,
                         builtWithoutPosition = true,
                         description = "Soldier wielding a machinegun and light armor.",
+                        ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "loud shooting" }, 
                     },
                     new BuildMenuItem
@@ -1334,6 +968,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         limitUnits = 1,
                         builtWithoutPosition = true,
                         description = "Soldier wielding a special blaster gun shooting Monster Essence projectiles.",
+                        ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "medium-loud shooting" },
                     },
                     new BuildMenuItem
@@ -1353,6 +988,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         consumesPopulationLimit = true,
                         builtWithoutPosition = true,
                         description = "Worker is required for obtaining resources and handling traps.",
+                        ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "weak melee attack" }, 
                     },
                 }},
@@ -1371,7 +1007,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.References.zombieCrippledPrefab,
                         },
                         description = "Extremely slow zombie. More like annoyance for player than challenge.",
-                        canBuildNearZombies = true
+                        ignoreBuildChecks = true
                     },
                     new BuildMenuItem
                     {
@@ -1385,7 +1021,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.zombieWeakPrefab,
                         },
-                        canBuildNearZombies = true,
+                        ignoreBuildChecks = true,
                         description = "Slow zombie.",
                     },
                     new BuildMenuItem
@@ -1400,7 +1036,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.zombiePrefab,
                         },
-                        canBuildNearZombies = true,
+                        ignoreBuildChecks = true,
                         description = "Regular zombie.",
                     },
                     new BuildMenuItem
@@ -1415,7 +1051,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.zombieEnhancedPrefab,
                         },
-                        canBuildNearZombies = true,
+                        ignoreBuildChecks = true,
                         description = "Demon-essence-enhanced zombie.",
                     },
                     new BuildMenuItem
@@ -1430,7 +1066,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.bloaterZombie,
                         },
-                        canBuildNearZombies = true,
+                        ignoreBuildChecks = true,
                         description = "TODO",
                     },
                     new BuildMenuItem
@@ -1445,7 +1081,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.bloaterZombieEnhanced,
                         },
-                        canBuildNearZombies = true,
+                        ignoreBuildChecks = true,
                         description = "TODO",
                     },
                     new BuildMenuItem
@@ -1460,7 +1096,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.zombieCorpsePrefab,
                         },
-                        canBuildNearZombies = true,
+                        ignoreBuildChecks = true,
                         description = "A corpse.",
                     },
                     new BuildMenuItem
@@ -1475,7 +1111,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.skeleton,
                         },
-                        canBuildNearZombies = true,
+                        ignoreBuildChecks = true,
                         description = "TODO",
                     },
                     new BuildMenuItem
@@ -1490,7 +1126,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.armoredSkeleton,
                         },
-                        canBuildNearZombies = true,
+                        ignoreBuildChecks = true,
                         description = "TODO",
                     },
                     new BuildMenuItem
@@ -1505,7 +1141,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.wolf,
                         },
-                        canBuildNearZombies = true,
+                        ignoreBuildChecks = true,
                         description = "TODO",
                     },
                     new BuildMenuItem
@@ -1520,7 +1156,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.werewolfPrefab,
                         },
-                        canBuildNearZombies = true,
+                        ignoreBuildChecks = true,
                         description = "TODO",
                     },
                     new BuildMenuItem
@@ -1535,7 +1171,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.lycanSpreader,
                         },
-                        canBuildNearZombies = true,
+                        ignoreBuildChecks = true,
                         description = "TODO",
                     },
                     new BuildMenuItem
@@ -1550,7 +1186,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.dryad,
                         },
-                        canBuildNearZombies = true,
+                        ignoreBuildChecks = true,
                         description = "A wood demon",
                     },
                     new BuildMenuItem
@@ -1565,7 +1201,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.leshyPrefab,
                         },
-                        canBuildNearZombies = true,
+                        ignoreBuildChecks = true,
                         description = "A wood demon",
                     },
                     new BuildMenuItem
@@ -1580,7 +1216,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.demonicLeshyPrefab,
                         },
-                        canBuildNearZombies = true,
+                        ignoreBuildChecks = true,
                         description = "A wood demon",
                     },
                     new BuildMenuItem
@@ -1595,7 +1231,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.vampire,
                         },
-                        canBuildNearZombies = true,
+                        ignoreBuildChecks = true,
                         description = "A vampire",
                     },
                     new BuildMenuItem
@@ -1610,7 +1246,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.vodyanoyPrefab,
                         },
-                        canBuildNearZombies = true,
+                        ignoreBuildChecks = true,
                         description = "A demon",
                     },
                     new BuildMenuItem // TODO skeleton a werewolf nemaji utok
@@ -1623,7 +1259,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.shootingTargetPrefab,
                         },
-                        canBuildNearZombies = true
+                        ignoreBuildChecks = true
                     },
                     new BuildMenuItem
                     {
@@ -1655,7 +1291,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                                 }
                             }
                         },
-                        canBuildNearZombies = true
+                        ignoreBuildChecks = true
                     },
                     new BuildMenuItem
                     {
@@ -1677,7 +1313,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                                 }
                             }
                         },
-                        canBuildNearZombies = true
+                        ignoreBuildChecks = true
                     },
                     new BuildMenuItem
                     {
@@ -1701,7 +1337,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                                 }
                             }
                         },
-                        canBuildNearZombies = true
+                        ignoreBuildChecks = true
                     },
                     new BuildMenuItem
                     {
@@ -1723,7 +1359,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                                 }
                             }
                         },
-                        canBuildNearZombies = true
+                        ignoreBuildChecks = true
                     },
                     
                     new BuildMenuItem
@@ -1738,7 +1374,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.soldierSpearmanPrefab,
                         },
-                        canBuildNearZombies = false,
+                        ignoreBuildChecks = false,
                         description = "Admin spawn soldier",
                     },
                     new BuildMenuItem
@@ -1753,7 +1389,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.soldierBowPrefab,
                         },
-                        canBuildNearZombies = false,
+                        ignoreBuildChecks = false,
                         description = "Admin spawn soldier",
                     },
                     new BuildMenuItem
@@ -1768,7 +1404,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.soldierKnightPrefab,
                         },
-                        canBuildNearZombies = false,
+                        ignoreBuildChecks = false,
                         description = "Admin spawn soldier",
                     },
                     new BuildMenuItem
@@ -1783,7 +1419,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.soldierBlunderbussPrefab,
                         },
-                        canBuildNearZombies = false,
+                        ignoreBuildChecks = false,
                         description = "Admin spawn soldier",
                     },
                     new BuildMenuItem
@@ -1798,7 +1434,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.soldierMachinegunPrefab,
                         },
-                        canBuildNearZombies = false,
+                        ignoreBuildChecks = false,
                         description = "Admin spawn soldier",
                     },
                     new BuildMenuItem
@@ -1813,7 +1449,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.soldierMagePrefab,
                         },
-                        canBuildNearZombies = false,
+                        ignoreBuildChecks = false,
                         description = "Admin spawn soldier",
                     },
                     

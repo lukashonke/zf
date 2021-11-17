@@ -33,33 +33,33 @@ MonoBehaviour:
     - ParadoxNotion
     - AstarPathfindingProject
     - Assembly-CSharp-firstpass
+    - QFSW.QC.Grammar
     - ShapesRuntime
     - InsaneScatterbrain.MapGraph
+    - QFSW.QC
     - InsaneScatterbrain.ScriptGraph
     - InsaneScatterbrain.Common
-    - Sirenix.OdinInspector.CompatibilityLayer
-    - CFXRRuntime
-    - QFSW.QC
-    - QFSW.QC.Serializers
-    - QFSW.QC.Extras
-    - QFSW.QC.Grammar
-    - QFSW.QC.UI
     - QFSW.QC.Parsers
+    - QFSW.QC.Extras
+    - QFSW.QC.Serializers
+    - Sirenix.OdinInspector.CompatibilityLayer
+    - QFSW.QC.UI
+    - CFXRRuntime
     - InsaneScatterbrain.MapGraph.Editor
     - AH_AssemblyDefinition
     - InsaneScatterbrain.ScriptGraph.Editor
     - Heureka_GlobalAssemblyDefinition
     - PsdPlugin
     - Sirenix.OdinInspector.CompatibilityLayer.Editor
+    - QFSW.QC.QGUI
+    - QFSW.QC.Editor
     - AstarPathfindingProjectEditor
     - InsaneScatterbrain.Common.Editor
     - ShapesEditor
     - CFXREditor
     - PackageToolsEditor
-    - Sirenix.OdinInspector.Modules.UnityMathematics
-    - QFSW.QC.Editor
     - QFSW.QC.Editor.Tools
-    - QFSW.QC.QGUI
+    - Sirenix.OdinInspector.Modules.UnityMathematics
     showAdvancedSettings: 0
   addMgrToSceneAutomatically: 0
   autoUpdateReferences: 1
