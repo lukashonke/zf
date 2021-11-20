@@ -552,6 +552,7 @@ MonoBehaviour:
   carriedById: 0
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
+  buildCapacityTokens: 0
   buildDuration: 4
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
@@ -610,6 +611,7 @@ MonoBehaviour:
   pathAccessibleCheckInterval: 0.5
   moveSpeedEffectsMul: 1
   moveSpeedEffectsAdd: 0
+  hasMeleeAttack: 0
   meleeAttackReuse: 1
   nextMeleeAttackTime: 0
   distanceToSetEnemyAsAttackTarget: 7
@@ -705,25 +707,25 @@ MonoBehaviour:
   projectilePierceCount: 1
   projectilePierceChance: 0
   pierceChanceDecreaseWhenPenetrated: 0
-  currentWeapon: 1
+  soldierType: 1
   shootEmitNoiseIntensity: 125
   aimingDurationCurve:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
       time: 0.10076904
-      value: 0.305188
-      inSlope: 1.2174981
-      outSlope: 1.2174981
+      value: 0.5
+      inSlope: 0
+      outSlope: 0
       tangentMode: 34
       weightedMode: 0
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 1
-      value: 1.4
-      inSlope: 1.2174981
-      outSlope: 1.2174981
+      time: 1.2029419
+      value: 0.5
+      inSlope: 0
+      outSlope: 0
       tangentMode: 34
       weightedMode: 0
       inWeight: 0.33333334

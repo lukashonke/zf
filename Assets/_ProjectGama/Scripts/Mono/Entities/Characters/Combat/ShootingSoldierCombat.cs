@@ -307,6 +307,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         public void Fire(GameObject targetGo)
         {
             var soldier = (Soldier) character;
+            
+            Debug.Log("Firing at " + Time.time);
 
             if (targetGo != null)
             {
@@ -387,8 +389,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                         var aimReductionPerDistance = (1 - soldier.aimEffectivityReductionPerRange.Evaluate(dist / 10f));
                         var critReduction = (1 - soldier.critRateEffectivityReductionPerRange.Evaluate(dist / 10f));
 
-                        hitChance = (int)Mathf.Clamp(1 * aimReductionPerDistance * singleFireAccuracyChanceBonusMul * 1000, soldier.minAccuracy, 1000);
-                        critChance = (int)Mathf.Clamp(1 * critReduction * singleFireCritChanceBonusMul * 1000, soldier.minCritRate, 1000);
+                        hitChance = (int)Mathf.Clamp(1 * aimReductionPerDistance * singleFireAccuracyChanceBonusMul * 1000, soldier.minRangedAccuracy, 1000);
+                        critChance = (int)Mathf.Clamp(1 * critReduction * singleFireCritChanceBonusMul * 1000, soldier.minRangedCritRate, 1000);
 
                         //Debug.Log($"{soldier.currentWeapon.ToString()} accuracy reduced {aimReductionPerDistance}%      hit chance {hitChance / 1000f}");
                         //Debug.Log($"{soldier.currentWeapon.ToString()} crit rate reduction {critReduction}%    crit chance {critChance / 1000f}");
@@ -404,13 +406,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                         var burstFireAimReductionPerDistance = (1 - soldier.aimEffectivityReductionPerRange.Evaluate(dist / 10f));
                         var burstFireCritReduction = (1 - soldier.critRateEffectivityReductionPerRange.Evaluate(dist / 10f));
 
-                        hitChance = (int)Mathf.Clamp(1 * burstFireAimReductionPerDistance * burstFireAccuracyChanceBonusMul * 1000, soldier.minAccuracy, 1000);
-                        critChance = (int)Mathf.Clamp(1 * burstFireCritReduction * burstFireCritChanceBonusMul * 1000, soldier.minCritRate, 1000);    
+                        hitChance = (int)Mathf.Clamp(1 * burstFireAimReductionPerDistance * burstFireAccuracyChanceBonusMul * 1000, soldier.minRangedAccuracy, 1000);
+                        critChance = (int)Mathf.Clamp(1 * burstFireCritReduction * burstFireCritChanceBonusMul * 1000, soldier.minRangedCritRate, 1000);    
 
                         if (semiautoRoundIndex > 0)
                         {
-                            hitChance = Mathf.Clamp(hitChance - soldier.burstFireReduceChancePerNextShot * semiautoRoundIndex, soldier.minAccuracy, 1000);
-                            critChance = Mathf.Clamp(critChance - soldier.burstFireReduceChancePerNextShot * semiautoRoundIndex, soldier.minCritRate, 1000);
+                            hitChance = Mathf.Clamp(hitChance - soldier.burstFireReduceChancePerNextShot * semiautoRoundIndex, soldier.minRangedAccuracy, 1000);
+                            critChance = Mathf.Clamp(critChance - soldier.burstFireReduceChancePerNextShot * semiautoRoundIndex, soldier.minRangedCritRate, 1000);
                         }
 
                         //Debug.Log($"{soldier.currentWeapon.ToString()} accuracy reduced {burstFireAimReductionPerDistance}%      hit chance {hitChance / 1000f}");
@@ -425,8 +427,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                         var fullAutoAimReductionPerDistance = (1 - soldier.fullAutoAimEffectivityReductionPerRange.Evaluate(dist / 10f));
                         var fullAutoCritReduction = (1 - soldier.fullAutoCritRateEffectivityReductionPerRange.Evaluate(dist / 10f));
 
-                        hitChance = (int)Mathf.Clamp(1 * fullAutoAimReductionPerDistance * fullAutoFireAccuracyChanceBonusMul * 1000, soldier.minAccuracy, 1000);
-                        critChance = (int)Mathf.Clamp(1 * fullAutoCritReduction * fullAutoFireCritChanceBonusMul * 1000, soldier.minCritRate, 1000);
+                        hitChance = (int)Mathf.Clamp(1 * fullAutoAimReductionPerDistance * fullAutoFireAccuracyChanceBonusMul * 1000, soldier.minRangedAccuracy, 1000);
+                        critChance = (int)Mathf.Clamp(1 * fullAutoCritReduction * fullAutoFireCritChanceBonusMul * 1000, soldier.minRangedCritRate, 1000);
 
                         //Debug.Log($"{soldier.currentWeapon.ToString()} accuracy reduced {fullAutoAimReductionPerDistance}%      hit chance {hitChance / 1000f}");
                         //Debug.Log($"{soldier.currentWeapon.ToString()} crit rate reduction {fullAutoCritReduction}%    crit chance {critChance / 1000f}");

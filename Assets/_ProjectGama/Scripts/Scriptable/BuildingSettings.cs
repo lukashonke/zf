@@ -856,7 +856,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.References.soldierSpearmanPrefab,
-                            onSpawnAction = (go) => go.GetComponent<Soldier>().SetWeapon(SoldierWeapon.Spear)
+                            onSpawnAction = (go) => go.GetComponent<Soldier>().SetSoldierType(SoldierType.Spearman)
                         },
                         buildOnGround = true,
                         //requiredRooms = new List<RoomType> {RoomType.Barracks },
@@ -877,7 +877,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.References.soldierBowPrefab,
-                            onSpawnAction = (go) => go.GetComponent<Soldier>().SetWeapon(SoldierWeapon.Bow)
+                            onSpawnAction = (go) => go.GetComponent<Soldier>().SetSoldierType(SoldierType.Bowman)
                         },
                         buildOnGround = true,
                         //requiredRooms = new List<RoomType> {RoomType.Barracks },
@@ -898,7 +898,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.References.soldierKnightPrefab,
-                            onSpawnAction = (go) => go.GetComponent<Soldier>().SetWeapon(SoldierWeapon.Sword)
+                            onSpawnAction = (go) => go.GetComponent<Soldier>().SetSoldierType(SoldierType.Knight)
                         },
                         buildOnGround = true,
                         //requiredRooms = new List<RoomType> {RoomType.Barracks },
@@ -919,7 +919,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.References.soldierBlunderbussPrefab,
-                            onSpawnAction = (go) => go.GetComponent<Soldier>().SetWeapon(SoldierWeapon.Blunderbuss)
+                            onSpawnAction = (go) => go.GetComponent<Soldier>().SetSoldierType(SoldierType.Blunderbussman)
                         },
                         buildOnGround = true,
                         //requiredRooms = new List<RoomType> {RoomType.Barracks },
@@ -940,7 +940,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.References.soldierMachinegunPrefab,
-                            onSpawnAction = (go) => go.GetComponent<Soldier>().SetWeapon(SoldierWeapon.Smg)
+                            onSpawnAction = (go) => go.GetComponent<Soldier>().SetSoldierType(SoldierType.Machinegunman)
                         },
                         buildOnGround = true,
                         //requiredRooms = new List<RoomType> {RoomType.Barracks },

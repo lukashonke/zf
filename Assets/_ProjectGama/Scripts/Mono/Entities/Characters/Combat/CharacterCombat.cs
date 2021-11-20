@@ -45,7 +45,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
         public virtual void BeginMeleeAttack(GameObject target)
         {
-
+        
         }
 
         public virtual bool CanBeginMeleeAttack(GameObject target)

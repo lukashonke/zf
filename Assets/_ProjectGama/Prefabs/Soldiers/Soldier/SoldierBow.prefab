@@ -649,6 +649,7 @@ MonoBehaviour:
   carriedById: 0
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
+  buildCapacityTokens: 0
   buildDuration: 4
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
@@ -707,6 +708,7 @@ MonoBehaviour:
   pathAccessibleCheckInterval: 0.5
   moveSpeedEffectsMul: 1
   moveSpeedEffectsAdd: 0
+  hasMeleeAttack: 0
   meleeAttackReuse: 1
   nextMeleeAttackTime: 0
   distanceToSetEnemyAsAttackTarget: 7
@@ -802,7 +804,7 @@ MonoBehaviour:
   projectilePierceCount: 1
   projectilePierceChance: 0
   pierceChanceDecreaseWhenPenetrated: 0
-  currentWeapon: 5
+  soldierType: 5
   shootEmitNoiseIntensity: 115
   aimingDurationCurve:
     serializedVersion: 2
@@ -891,7 +893,7 @@ MonoBehaviour:
   minAccuracy: 10
   minCritRate: 0
   minAimingDuration: 0.1
-  forcedFireMode: 3
+  forcedFireMode: 0
   currentFireMode: 0
   semiautoFireRounds: 3
   burstFireReduceChancePerNextShot: 100
