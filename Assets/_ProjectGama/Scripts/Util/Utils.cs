@@ -1101,13 +1101,13 @@ namespace Assets._ProjectGama.Scripts.Util
                     return Gamesystem.References.resourceCorpseIcon;
                 case GameResource.DefaultArrow:
                     return Gamesystem.References.resourceArrowsIcon;
-                case GameResource.PiercingArrow:
+                case GameResource.ImprovedArrow:
                     return Gamesystem.References.resourcePiercingArrowsIcon;
                 case GameResource.DefaultStoneBullet:
                     return Gamesystem.References.resourceStoneBulletIcon;
-                case GameResource.PiercingStoneBullet:
+                case GameResource.ImprovedStoneBullet:
                     return Gamesystem.References.resourcePiercingStoneBulletIcon;
-                case GameResource.PiercingIronBullet:
+                case GameResource.ImprovedIronBullet:
                     return Gamesystem.References.resourceStoneBulletIcon;
                 case GameResource.DefaultMagicBullet:
                 case GameResource.InfiniteAmmo:
@@ -1188,11 +1188,11 @@ namespace Assets._ProjectGama.Scripts.Util
                     return Gamesystem.References.corpseResource;
                 case GameResource.DefaultArrow:
                     return Gamesystem.References.defaultArrowResource;
-                case GameResource.PiercingArrow:
+                case GameResource.ImprovedArrow:
                     return Gamesystem.References.piercingArrowResource;
                 case GameResource.DefaultStoneBullet:
                     return Gamesystem.References.defaultStoneBulletResource;
-                case GameResource.PiercingStoneBullet:
+                case GameResource.ImprovedStoneBullet:
                     return Gamesystem.References.piercingStoneBulletResource;
                 case GameResource.Iron:
                     return Gamesystem.References.ironResource;
@@ -1224,10 +1224,10 @@ namespace Assets._ProjectGama.Scripts.Util
                     return "Wheat";
                 case GameResource.Corpse:
                     return "Corpse";
-                case GameResource.PiercingArrow:
-                    return "Piercing Arrow";
-                case GameResource.PiercingStoneBullet:
-                    return "Piercing Stone Bullet";
+                case GameResource.ImprovedArrow:
+                    return "Improved Arrow";
+                case GameResource.ImprovedStoneBullet:
+                    return "Improved Stone Bullet";
                 case GameResource.DefaultArrow:
                     return "Arrow";
                 case GameResource.DefaultStoneBullet:
@@ -1236,7 +1236,7 @@ namespace Assets._ProjectGama.Scripts.Util
                     return "Magic Bullet";
                 case GameResource.InfiniteAmmo:
                     return "Infinite Ammo";
-                case GameResource.PiercingIronBullet:
+                case GameResource.ImprovedIronBullet:
                     return "Iron Bullet";
                 case GameResource.Iron:
                     return "Iron";

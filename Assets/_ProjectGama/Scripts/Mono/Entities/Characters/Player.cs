@@ -569,9 +569,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public void AbortPlayerMoveOrderIfAny()
         {
-            if (GetCurrentPath() != null && GetCurrentPathType() == MovementPathType.PlayerOrder)
+            if (GetCurrentPath() != null)
             {
-                StopMovement();
+                var pathType = GetCurrentPathType();
+                if (pathType == MovementPathType.PlayerOrder || pathType == MovementPathType.AutoMoveCloser)
+                {
+                    StopMovement();
+                }
             }
         }
 

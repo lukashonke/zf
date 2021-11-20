@@ -126,6 +126,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [FoldoutGroup("Combat")][HideInInspector][Tooltip("If true, the soldier is currently reloading and cannot fire.")][ShowIf("hasRangedAttack")][Sirenix.OdinInspector.ReadOnly]
         public bool isReloading = false;
+
+        [JsonProperty] [FoldoutGroup("Combat")] [BoxGroup("Combat/Ranged")] [Tooltip("When received attack order, what range to keep from the target, if distance is higher, soldier moves closer")] [ShowIf("hasRangedAttack")]
+        public float maxShootDistanceReductionInAttackOrder = 0.5f;
         
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Ranged")][Tooltip("Base damage done by projectiles fired by this soldier.")][ShowIf("hasRangedAttack")]
         public int shootDamage = 10;
@@ -475,17 +478,35 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     new PlayerOrder
                     {
                         preferedSlotIndex = 4,
-                        defaultLabel = "Guard here",
+                        defaultLabel = "Hold Position",
                         onClick = OnGuard,
-                        getLabelFunc = (ch) => (((Soldier) ch).hasGuardTarget ? "Stop guarding" : "Guard here"),
-                        getValue = (ch) => (((Soldier) ch).hasGuardTarget ? 1 : 0),
+                        getLabelFunc = (ch) =>
+                        {
+                            if (((Soldier) ch).soldierGuardingFocus == SoldierFocus.GuardCurrentPosition)
+                            {
+                                return "Do Not Hold Position";
+                            }
+                            return "Hold Position";
+                        },
+                        getValue = (ch) =>
+                        {
+                            if (((Soldier) ch).soldierGuardingFocus == SoldierFocus.GuardCurrentPosition)
+                            {
+                                return 1;
+                            }
+                            return 0;
+                        },
                         icon = Gamesystem.References.orderGuardIcon,
                         iconFunc = (ch) =>
-                            (((Soldier) ch).hasGuardTarget
-                                ? Gamesystem.References.orderStopGuardIcon
-                                : Gamesystem.References.orderGuardIcon),
+                        {
+                            if (((Soldier) ch).soldierGuardingFocus == SoldierFocus.GuardCurrentPosition)
+                            {
+                                return Gamesystem.References.orderStopGuardIcon;
+                            }
+                            return Gamesystem.References.orderGuardIcon;
+                        }
                     },
-                    new PlayerOrder
+                    /*new PlayerOrder
                     {
                         preferedSlotIndex = 6,
                         defaultLabel = "Allow Retreat",
@@ -497,7 +518,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             (((Soldier) ch).isAllowingRetreat
                                 ? Gamesystem.References.genericIcon // TODO better icon
                                 : Gamesystem.References.genericIcon),
-                    },
+                    },*/
                     new PlayerOrder
                     {
                         preferedSlotIndex = 5,
@@ -580,20 +601,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             foreach (Soldier soldier in obj.Where(o => o is Soldier))
             {
                 //TODO this doesnt work with many selected
-                if (val == 1 && soldier.soldierGuardingFocus == SoldierFocus.Guard)
+                if (val == 1 && soldier.soldierGuardingFocus == SoldierFocus.GuardCurrentPosition)
                 {
                     soldier.soldierGuardingFocus = SoldierFocus.None;
 
-                    soldier.hasGuardTarget = false;
-                    soldier.guardTarget = soldier.GetPosition();
-                    Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "I will stop guarding this position", 1f);
+                    //soldier.hasGuardTarget = false;
+                    //soldier.guardTarget = soldier.GetPosition();
+                    Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "I will not guard position", 1f);
                 }
-                else if(soldier.soldierGuardingFocus != SoldierFocus.Guard && val == 0)
+                else if(soldier.soldierGuardingFocus != SoldierFocus.GuardCurrentPosition && val == 0)
                 {
-                    soldier.soldierGuardingFocus = SoldierFocus.Guard;
+                    soldier.soldierGuardingFocus = SoldierFocus.GuardCurrentPosition;
 
-                    soldier.hasGuardTarget = true;
-                    soldier.guardTarget = soldier.GetPosition();
+                    //soldier.hasGuardTarget = true;
+                    //soldier.guardTarget = soldier.GetPosition();
                     Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "I will guard this position", 1f);
                 }
             }
@@ -830,21 +851,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return fixedAttackTargetByPlayer;
         }
 
-        public float GetMinDistanceToAttack()
+        public float GetMinDistanceToMoveCloserToAttack()
         {
             if (combat.HasAutoShootAttack())
             {
-                return maxShootDistance - 0.5f;
+                return maxShootDistance - maxShootDistanceReductionInAttackOrder;
             }
             
             if (combat.HasMeleeAttack())
             {
-                return meleeDistance - 0.3f;
+                return meleeDistance - meleeDistanceReductionInAttackOrder;
             }
-
+                
             return .5f;
         }
-
+        
         public override bool ShowInfoOnMouseHover()
         {
             return true;

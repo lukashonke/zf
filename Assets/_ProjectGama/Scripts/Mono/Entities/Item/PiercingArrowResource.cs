@@ -8,7 +8,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Item
     {
         public override GameResource GetResourceType()
         {
-            return GameResource.PiercingArrow;
+            return GameResource.ImprovedArrow;
         }
     }
 }

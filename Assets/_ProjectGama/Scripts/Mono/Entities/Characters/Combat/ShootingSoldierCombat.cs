@@ -61,6 +61,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         {
             autoShootTarget = target;
         }
+        
+        public override bool IsWithinAttackRange(float attackTargetDistance, bool useDist2=false)
+        {
+            var soldier = (Soldier) character;
+
+            if (useDist2)
+            {
+                return attackTargetDistance < soldier.maxShootDistance * soldier.maxShootDistance;
+            }
+            
+            return attackTargetDistance < soldier.maxShootDistance;
+        }
 
         public override void Update()
         {
@@ -73,7 +85,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                 StartReloading();
             }
 
-            if (autoShootTarget != null && !soldier.isCurrentlyMeleeAttacking && soldier.attackTargetDistance < soldier.maxShootDistance && !soldier.isReloading && !soldier.attackingDisabled)
+            if (autoShootTarget != null && !soldier.isCurrentlyMeleeAttacking && IsWithinAttackRange(soldier.attackTargetDistance) && !soldier.isReloading && !soldier.attackingDisabled)
             {
                 //TODO update based on stress level and nearby enemies
 
@@ -98,7 +110,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                             targetSize = targetEntity.physicalSize;
                         }
 
-                        dist = Utils.Dist1(soldier.GetPosition(), targetEntity != null ? targetEntity.GetPosition() : target.transform.position);
+                        dist = Utils.Dist1(soldier.GetPosition(), targetEntity != null ? targetEntity.GetBoundsPosition(soldier.GetPosition()) : target.transform.position);
                         soldier.attackTargetDistance = dist;
                         
                         aimDuration = Math.Max(soldier.minAimingDuration, soldier.aimingDurationCurve.Evaluate(dist / 10f)) * soldier.aimDurationMul;
@@ -248,7 +260,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
                     if (targetEntity != null)
                     {
-                        var dist = Utils.Dist1(soldier.GetPosition(), targetEntity.GetPosition());
+                        var dist = Utils.Dist1(soldier.GetPosition(), targetEntity.GetBoundsPosition(soldier.GetPosition()));
                         soldier.attackTargetDistance = dist;    
                     }
                 }

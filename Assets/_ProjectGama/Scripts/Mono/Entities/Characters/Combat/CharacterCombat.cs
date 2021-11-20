@@ -112,6 +112,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         {
             return false;
         }
+
+        public abstract bool IsWithinAttackRange(float attackTargetDistance, bool useDist2 = false);
         
         public virtual void SetAutoShootTarget(Func<GameObject> target)
         {

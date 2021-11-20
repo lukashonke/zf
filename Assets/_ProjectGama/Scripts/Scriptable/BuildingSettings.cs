@@ -1374,7 +1374,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.soldierSpearmanPrefab,
                         },
-                        ignoreBuildChecks = false,
+                        ignoreBuildChecks = true,
                         description = "Admin spawn soldier",
                     },
                     new BuildMenuItem
@@ -1389,7 +1389,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.soldierBowPrefab,
                         },
-                        ignoreBuildChecks = false,
+                        ignoreBuildChecks = true,
                         description = "Admin spawn soldier",
                     },
                     new BuildMenuItem
@@ -1404,7 +1404,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.soldierKnightPrefab,
                         },
-                        ignoreBuildChecks = false,
+                        ignoreBuildChecks = true,
                         description = "Admin spawn soldier",
                     },
                     new BuildMenuItem
@@ -1419,7 +1419,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.soldierBlunderbussPrefab,
                         },
-                        ignoreBuildChecks = false,
+                        ignoreBuildChecks = true,
                         description = "Admin spawn soldier",
                     },
                     new BuildMenuItem
@@ -1434,7 +1434,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.soldierMachinegunPrefab,
                         },
-                        ignoreBuildChecks = false,
+                        ignoreBuildChecks = true,
                         description = "Admin spawn soldier",
                     },
                     new BuildMenuItem
@@ -1449,7 +1449,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         {
                             prefab = Gamesystem.References.soldierMagePrefab,
                         },
-                        ignoreBuildChecks = false,
+                        ignoreBuildChecks = true,
                         description = "Admin spawn soldier",
                     },
                     

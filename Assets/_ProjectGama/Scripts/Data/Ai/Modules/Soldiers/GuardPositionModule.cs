@@ -33,8 +33,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
         public override void OnUpdate(Character character)
         {
             var soldier = (Soldier) character;
-
-            if (soldier.soldierGuardingFocus == SoldierFocus.Guard && soldier.hasGuardTarget && soldier.attackTarget == null && !soldier.isCurrentlyMeleeAttacking && !soldier.HasCombatActivity())
+            
+            if (soldier.soldierGuardingFocus == SoldierFocus.GuardSpecificPosition && soldier.hasGuardTarget && soldier.attackTarget == null && !soldier.isCurrentlyMeleeAttacking && !soldier.HasCombatActivity())
             {
                 if (Utils.Dist2(soldier.GetPosition(), soldier.guardTarget) > maxDistToReturn)
                 {

@@ -40,9 +40,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
 
             if (character.attackTarget != null && character.attackTarget.isAlive && character.CanBeginMeleeAttack(character.attackTarget.gameObject))
             {
-                var dist = Utils.Dist1(character.attackTarget.GetBoundsPosition(character.GetPosition()), character.GetPosition());
+                var dist = Utils.Dist2(character.attackTarget.GetBoundsPosition(character.GetPosition()), character.GetPosition());
 
-                if (dist <= character.meleeDistance)
+                if (character.combat.IsWithinAttackRange(dist, true))
                 {
                     if (character.nextMeleeAttackTime < Time.time)
                     {

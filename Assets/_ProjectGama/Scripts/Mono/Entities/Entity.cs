@@ -1696,11 +1696,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         public virtual void PlayOnProjectileHitSound(GameResource ammoType)
         {
-            if (ammoType == GameResource.PiercingArrow || ammoType == GameResource.DefaultArrow)
+            if (ammoType == GameResource.ImprovedArrow || ammoType == GameResource.DefaultArrow)
             {
                 PlaySound(onArrowHitSound);
             }
-            else if (ammoType == GameResource.PiercingStoneBullet || ammoType == GameResource.PiercingIronBullet || ammoType == GameResource.DefaultStoneBullet || ammoType == GameResource.DefaultIronBullet)
+            else if (ammoType == GameResource.ImprovedStoneBullet || ammoType == GameResource.ImprovedIronBullet || ammoType == GameResource.DefaultStoneBullet || ammoType == GameResource.DefaultIronBullet)
             {
                 PlaySound(onGunHitSound);
             }

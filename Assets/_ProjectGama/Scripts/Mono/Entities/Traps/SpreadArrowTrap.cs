@@ -106,7 +106,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             base.Reload(sendMsg);
 
-            var boughtRounds = Gamesystem.Instance.Status.GetAmmo(GameResource.PiercingArrow, maxAmmo, maxAmmo, out int price);
+            var boughtRounds = Gamesystem.Instance.Status.GetAmmo(GameResource.ImprovedArrow, maxAmmo, maxAmmo, out int price);
 
             if (boughtRounds > 0)
             {

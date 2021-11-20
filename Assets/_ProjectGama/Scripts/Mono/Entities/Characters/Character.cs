@@ -233,6 +233,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public float distanceToSetEnemyAsAttackTarget = 0.5f;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("How far can attack in melee")] [ShowIf("hasMeleeAttack")]
         public float meleeDistance = 0.5f;
+
+        [JsonProperty] [FoldoutGroup("Combat")] [BoxGroup("Combat/Melee")] [Tooltip("When received attack order, what range to keep from the target, if distance is higher, soldier moves closer")] [ShowIf("hasMeleeAttack")]
+        public float meleeDistanceReductionInAttackOrder = 0.3f;
+        
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][ReadOnly][Tooltip("If true, entity is currently melee attacking (and thus cannot move, etc.)")][ShowIf("hasMeleeAttack")]
         public bool isCurrentlyMeleeAttacking = false;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][ReadOnly][Tooltip("")][ShowIf("hasMeleeAttack")]
@@ -1698,7 +1702,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (target != null)
             {
-                this.attackTargetDistance = Utils.Dist1(target.GetPosition(), GetPosition());
+                this.attackTargetDistance = Utils.Dist1(target.GetBoundsPosition(GetPosition()), GetPosition());
 
                 if (wandering)
                 {
@@ -1721,7 +1725,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (target != null)
             {
-                this.attackTargetDistance = Utils.Dist1(target.GetPosition(), GetPosition());
+                this.attackTargetDistance = Utils.Dist1(target.GetBoundsPosition(GetPosition()), GetPosition());
             }
 
             if (this.attackTarget != null)
