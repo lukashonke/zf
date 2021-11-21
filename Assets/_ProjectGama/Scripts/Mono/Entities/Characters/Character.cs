@@ -1189,6 +1189,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return result;
         }
 
+        public virtual bool HasAnyAggressionPoints()
+        {
+            return AggressionPoints.Any();
+        }
+
         /// <summary>
         /// Method that will block Character's movement for 'stunDuration'
         /// </summary>
