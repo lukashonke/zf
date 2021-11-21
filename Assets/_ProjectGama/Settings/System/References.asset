@@ -211,6 +211,8 @@ MonoBehaviour:
     type: 3}
   treasureChest: {fileID: 8100728291685034358, guid: dd06e38437c013e458366c43f1b152f7,
     type: 3}
+  healingWell: {fileID: 5094739368462863260, guid: 76938d9e2cf09e94a9adc773ea8b7f09,
+    type: 3}
   centralStorage: {fileID: 1302649538763812383, guid: 2e94db4b2e3da27448cbd3918e4b8cb5,
     type: 3}
   cottage: {fileID: 1302649538763812383, guid: da82fd1a76c845f48a60936950d25885, type: 3}

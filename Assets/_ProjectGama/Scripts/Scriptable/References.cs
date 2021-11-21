@@ -113,6 +113,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [FoldoutGroup("Prefabs Structures")] public GameObject woodenBunker;
         [FoldoutGroup("Prefabs Structures")] public GameObject thinStoneWall;
         [FoldoutGroup("Prefabs Structures")] public GameObject treasureChest;
+        [FoldoutGroup("Prefabs Structures")] public GameObject healingWell;
         
         [FoldoutGroup("Prefabs Structures")] public GameObject centralStorage;
         [FoldoutGroup("Prefabs Structures")] public GameObject cottage;
