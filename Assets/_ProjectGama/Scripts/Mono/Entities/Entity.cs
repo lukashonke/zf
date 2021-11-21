@@ -29,6 +29,7 @@ using Pathfinding;
 using Shapes;
 using Sirenix.OdinInspector;
 using TMPro;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Rendering;
@@ -68,6 +69,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [HideInInspector][FoldoutGroup("References")] public SpriteRenderer spriteRenderer;
         
         [HideInInspector][FoldoutGroup("References")] public CompositeStructure parentCompositeStructure;
+        
+        [FoldoutGroup("References")]
+        public GameObject minimapBlipPrefab;
 
         [SoundGroup] [FoldoutGroup("Sounds")] public string onBuiltSound;
         [SoundGroup] [FoldoutGroup("Sounds")] public string onDieSound;
@@ -287,6 +291,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             if (activityPoints > 0)
             {
                 Gamestatus.Instance.AddActivityPoints(activityPoints, false);
+            }
+            
+            if (minimapBlipPrefab != null)
+            {
+                var go = Instantiate(minimapBlipPrefab, Vector3.zero, quaternion.identity, this.transform);
+                go.transform.parent = this.transform;
+                go.transform.localPosition = Vector3.zero;
             }
         }
 

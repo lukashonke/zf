@@ -33,7 +33,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         public Dictionary<DamageOverlayType, List<Sprite>> damageOverlay = new Dictionary<DamageOverlayType, List<Sprite>>();
 
         public Dictionary<PrefabIds, PrefabVisualSettings> prefabVisualSettings = new Dictionary<PrefabIds, PrefabVisualSettings>();
-
+        
         [Button("Recalculate shadows")]
         public void UpdateShadows()
         {
