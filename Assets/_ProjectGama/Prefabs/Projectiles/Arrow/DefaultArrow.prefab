@@ -224,6 +224,7 @@ MonoBehaviour:
   statusbar: {fileID: 0}
   spriteRenderer: {fileID: 0}
   parentCompositeStructure: {fileID: 0}
+  minimapBlipPrefab: {fileID: 0}
   onBuiltSound: 
   onDieSound: 
   onArrowHitSound: 
@@ -271,7 +272,7 @@ MonoBehaviour:
   projectileLifetime: 1
   damage: 10
   damageRandomAdd: 0
-  forceApply: 50
+  forceApply: 0
   pierceChance: 0
   pierceMaxCount: 1
   pierceChanceDecreaseWhenPenetrated: 0

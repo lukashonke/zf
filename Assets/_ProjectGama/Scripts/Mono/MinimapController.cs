@@ -42,7 +42,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             return positionRay;
         }
 
-        public void OnGUI()
+        /*public void OnGUI()
         {
             //TODO posunout dolu do minimapy nejak
             
@@ -64,7 +64,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             texture.Apply();
             GUI.skin.box.normal.background = texture;
             GUI.Box(position, GUIContent.none);
-        }
+        }*/
 
         public void OnPostRender()
         {

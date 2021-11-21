@@ -939,7 +939,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.OnAttack(target, damage);
             
-            Debug.Log("on attack at " + Time.time);
+            //Debug.Log("on attack at " + Time.time);
 
             if (blockMovementOnMeleeAttackHitDuration > 0)
             {
