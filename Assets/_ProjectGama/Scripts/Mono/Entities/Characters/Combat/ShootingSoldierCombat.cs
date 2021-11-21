@@ -320,8 +320,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         {
             var soldier = (Soldier) character;
             
-            Debug.Log("Firing at " + Time.time);
-
             if (targetGo != null)
             {
                 if (soldier.aimBar.shown)

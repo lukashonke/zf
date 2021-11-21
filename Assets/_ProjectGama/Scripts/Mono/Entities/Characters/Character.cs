@@ -1270,7 +1270,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             if (!isCurrentlyMeleeAttacking)
             {
-                Debug.Log("begin melee attack at " + Time.time);
+                //Debug.Log("begin melee attack at " + Time.time);
                 combat.BeginMeleeAttack(target);
 
                 if (combat.HasMeleeAttackAnimation())

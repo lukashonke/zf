@@ -625,6 +625,7 @@ MonoBehaviour:
   statusbar: {fileID: 0}
   spriteRenderer: {fileID: 0}
   parentCompositeStructure: {fileID: 0}
+  minimapBlipPrefab: {fileID: 0}
   onBuiltSound: 
   onDieSound: 
   onArrowHitSound: ArrowFleshHit
@@ -714,6 +715,7 @@ MonoBehaviour:
   nextMeleeAttackTime: 0
   distanceToSetEnemyAsAttackTarget: 7
   meleeDistance: 0.75
+  meleeDistanceReductionInAttackOrder: 0.3
   isCurrentlyMeleeAttacking: 0
   isMovementStoppedDueToMeleeAttack: 0
   isMovementStoppedDueToMeleeAttackTime: 0
@@ -798,6 +800,7 @@ MonoBehaviour:
   magazineAmmo: 1
   usesAmmo: 1
   isReloading: 0
+  maxShootDistanceReductionInAttackOrder: 0.5
   shootDamage: 90
   maxShootDistance: 5
   maxAngleToShoot: 8
@@ -891,8 +894,8 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  minAccuracy: 10
-  minCritRate: 0
+  minRangedAccuracy: 1000
+  minRangedCritRate: 0
   minAimingDuration: 0.25
   forcedFireMode: 0
   currentFireMode: 0
@@ -990,8 +993,8 @@ MonoBehaviour:
   agentTimeHorizon: 2
   obstacleTimeHorizon: 2
   maxNeighbours: 10
-  layer: 2049
-  collidesWith: -1
+  layer: 2048
+  collidesWith: 2048
   wallAvoidForce: 1
   wallAvoidFalloff: 1
   priority: 0.5

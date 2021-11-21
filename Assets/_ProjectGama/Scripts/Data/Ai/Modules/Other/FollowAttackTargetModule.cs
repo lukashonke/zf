@@ -1,4 +1,5 @@
 ﻿using System;
+using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Util;
@@ -28,12 +29,28 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
             return base.CanUpdate(character) && character.IsDefaultAiState();
         }
 
+        private static Func<Character, Entity, Vector3> targetSelector = (source, target) =>
+        {
+            if (target == null) return source.GetPosition();
+            return target.GetBoundsPosition(source.GetPosition());
+        };
+
         public override void OnUpdate(Character character)
         {
             var target = character.attackTarget;
             if (target != null)
             {
                 Func<Vector3> pos;
+                
+                var dist = Utils.Dist2(target.GetBoundsPosition(character.GetPosition()), character.GetPosition());
+
+                const float minDistToMoveCloser = 0.2f;
+                if (dist < minDistToMoveCloser)
+                {
+                    character.SetMoveTarget(null);
+                    return;
+                }
+
                 if (target is Player player)
                 {
                     if (predictTargetMovement)
@@ -41,28 +58,40 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                         pos = () =>
                         {
                             if (player == null) return character.GetPosition();
-                            
-                            var targetPos = player.GetPosition() + (Utils.GetDirectionVector(player.GetPosition(), player.PathTarget()).normalized * player.moveSpeed);
-                            
-                            var angleToTarget = Math.Abs(Utils.AngleToTarget(character.transform.rotation, character.GetPosition(), player.GetPosition()));
-                            var angleToTargetWithVelocity = Math.Abs(Utils.AngleToTarget(character.transform.rotation, character.GetPosition(), targetPos));
-                            
-                            Debug.Log("---");
-                            Debug.Log("angleToTarget: " + angleToTarget);
-                            Debug.Log("angleToTargetWithVelocity: " + angleToTargetWithVelocity);
 
-                            Debug.DrawLine(character.GetPosition(), targetPos, Color.red, 0.5f);
-                            Debug.DrawLine(player.GetPosition(), targetPos, Color.magenta, 0.5f);
+                            const float maxDistForTargetPrediction = 10f * 10f;
 
-                            return targetPos;
+                            if (dist < maxDistForTargetPrediction)
+                            {
+                                float distanceEstimation;
+                                
+                                var targetToMonsterAngle = Math.Abs(Utils.AngleToTarget(player.transform.rotation, player.GetPosition(), character.GetPosition()));
+                                
+                                const float minAngleForMax = 45f; // vic jak tohle -> 1 (monster nadbíha hracovi)
+                                const float angleToIgnoreEstimation = 30f; // min jak tohle, 0 (monster jde primo na hrace); vic -> 0-1 (monster trochu nadbiha)
+
+                                distanceEstimation = Math.Min(1, targetToMonsterAngle / (minAngleForMax - angleToIgnoreEstimation));
+                                if (targetToMonsterAngle < angleToIgnoreEstimation)
+                                {
+                                    return targetSelector(character, player);
+                                }
+
+                                var targetPos = player.GetPosition() + player.Velocity().normalized * distanceEstimation;
+                                return targetPos;
+                            }
+
+                            return targetSelector(character, player);
+                            /*if (player == null) return character.GetPosition();
+                            return player.GetPosition();*/
                         };
                     }
                     else
                     {
                         pos = () =>
                         {
-                            if (player == null) return character.GetPosition();
-                            return player.GetPosition();
+                            return targetSelector(character, player);
+                            /*if (player == null) return character.GetPosition();
+                            return player.GetPosition();*/
                         };
                     }
                 }
