@@ -194,9 +194,11 @@
         MachinegunTrap = 134,
         ShotgunTrap = 135,
         
+        
         AdminPlaceholder = 136,
         
         PathBait = 137,
         PathBaitTile = 138,
+        HealingWell = 139,
     } // pro lepsi mergovani, na konci radku vzdy carku
 }
