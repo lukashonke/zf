@@ -2,6 +2,7 @@
 using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
+using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
 {
@@ -28,10 +29,25 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
         {
             var soldier = (Soldier) character;
 
-            if (soldier.HasFixedAttackTargetByPlayer() && soldier.attackTarget != null)
+            bool canMoveToAttackTarget = soldier.HasFixedAttackTargetByPlayer() ||
+                                         soldier.soldierGuardingFocus == SoldierFocus.None;
+
+            if (canMoveToAttackTarget && soldier.attackTarget != null)
             {
-                var dist2 = Utils.Dist2(soldier.GetPosition(), soldier.attackTarget.GetPosition());
-                var minDist = soldier.GetMinDistanceToAttack() * soldier.GetMinDistanceToAttack(); 
+                var dist2 = Utils.Dist2(soldier.GetPosition(), soldier.attackTarget.GetBoundsPosition(soldier.GetPosition()));
+                
+                if (soldier.combat.IsWithinAttackRange(dist2, true))
+                {
+                    if (soldier.GetCurrentPathType() == MovementPathType.AutoMoveCloser)
+                    {
+                        soldier.StopMovement();
+                    }
+                    
+                    // no need to move closer, attack target is already within attack distance
+                    return;
+                }
+                
+                var minDist = soldier.GetMinDistanceToMoveCloserToAttack() * soldier.GetMinDistanceToMoveCloserToAttack(); 
 
                 if (dist2 < minDist)
                 {
@@ -42,6 +58,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
                 }
                 else
                 {
+                    Debug.DrawLine(soldier.GetPosition(), soldier.attackTarget.GetPosition(), Color.yellow, 0.1f);
+                    
                     soldier.SetMoveTarget(() => soldier.attackTarget != null
                         ? soldier.attackTarget.GetPosition()
                         : soldier.GetPosition(), pathType: MovementPathType.AutoMoveCloser);

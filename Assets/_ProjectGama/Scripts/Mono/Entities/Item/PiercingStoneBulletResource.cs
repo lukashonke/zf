@@ -8,7 +8,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Item
     {
         public override GameResource GetResourceType()
         {
-            return GameResource.PiercingStoneBullet;
+            return GameResource.ImprovedStoneBullet;
         }
     }
 }

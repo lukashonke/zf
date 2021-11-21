@@ -238,7 +238,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                     }
                                     else if (entity is Soldier soldier)
                                     {
-                                        toSelect = GameobjectHolder.Instance.soldiers.Where(s => ((Soldier)s).currentWeapon == soldier.currentWeapon);
+                                        toSelect = GameobjectHolder.Instance.soldiers.Where(s => ((Soldier)s).soldierType == soldier.soldierType);
                                     }
 
                                     if (toSelect != null)

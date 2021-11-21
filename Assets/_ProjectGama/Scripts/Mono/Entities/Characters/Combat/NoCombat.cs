@@ -21,5 +21,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             combatModules.Add(attackClosestModule);
             character.Ai.Modules.Add(attackClosestModule);
         }
+        
+        public override bool IsWithinAttackRange(float attackTargetDistance, bool useDist2=false)
+        {
+            if (useDist2)
+            {
+                return attackTargetDistance <= character.meleeDistance * character.meleeDistance;
+            }
+            
+            return attackTargetDistance <= character.meleeDistance;
+        }
     }
 }

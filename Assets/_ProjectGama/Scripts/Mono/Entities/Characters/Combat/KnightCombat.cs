@@ -55,6 +55,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
             character.StartCoroutine(SwordAttackCoroutine());
         }
+        
+        public override bool IsWithinAttackRange(float attackTargetDistance, bool useDist2=false)
+        {
+            if (useDist2)
+            {
+                return attackTargetDistance <= character.meleeDistance * character.meleeDistance;
+            }
+            
+            return attackTargetDistance <= character.meleeDistance;
+        }
 
         private IEnumerator RandomSwordMovement()
         {

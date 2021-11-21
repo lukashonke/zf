@@ -94,14 +94,14 @@ namespace Assets._ProjectGama.Scripts.Mono
             
             resourceMetadata[GameResource.Iron].tradeSettings.priceFor1WhenBoughtForMoney = 100;
 
-            resourceMetadata[GameResource.PiercingArrow].tradeSettings.priceFor1WhenBoughtForMoney = 1;
-            resourceMetadata[GameResource.PiercingArrow].tradeSettings.slotTaken = 1;
+            resourceMetadata[GameResource.ImprovedArrow].tradeSettings.priceFor1WhenBoughtForMoney = 1;
+            resourceMetadata[GameResource.ImprovedArrow].tradeSettings.slotTaken = 1;
 
-            resourceMetadata[GameResource.PiercingStoneBullet].tradeSettings.priceFor1WhenBoughtForMoney = 2;
-            resourceMetadata[GameResource.PiercingStoneBullet].tradeSettings.slotTaken = 1;
+            resourceMetadata[GameResource.ImprovedStoneBullet].tradeSettings.priceFor1WhenBoughtForMoney = 2;
+            resourceMetadata[GameResource.ImprovedStoneBullet].tradeSettings.slotTaken = 1;
 
-            resourceMetadata[GameResource.PiercingIronBullet].tradeSettings.priceFor1WhenBoughtForMoney = 4;
-            resourceMetadata[GameResource.PiercingIronBullet].tradeSettings.slotTaken = 1;
+            resourceMetadata[GameResource.ImprovedIronBullet].tradeSettings.priceFor1WhenBoughtForMoney = 4;
+            resourceMetadata[GameResource.ImprovedIronBullet].tradeSettings.slotTaken = 1;
         }
 
         public void Awake()
@@ -564,9 +564,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        public void OnPistolAmmoAutobuy(bool b) => OnAutobuy(b, GameResource.PiercingStoneBullet);
-        public void OnRifleAmmoAutobuy(bool b) => OnAutobuy(b, GameResource.PiercingIronBullet);
-        public void OnArrowAutobuy(bool b) => OnAutobuy(b, GameResource.PiercingArrow);
+        public void OnPistolAmmoAutobuy(bool b) => OnAutobuy(b, GameResource.ImprovedStoneBullet);
+        public void OnRifleAmmoAutobuy(bool b) => OnAutobuy(b, GameResource.ImprovedIronBullet);
+        public void OnArrowAutobuy(bool b) => OnAutobuy(b, GameResource.ImprovedArrow);
 
         private void OnAutobuy(bool b, GameResource resource)
         {

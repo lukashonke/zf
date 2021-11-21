@@ -220,7 +220,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("Contains logic of special combat behaviour specific to this character. Can be null.")][ReadOnly]
         public CharacterCombat combat;
         
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Melee")][Tooltip("How long he needs to wait after melee attack before attacking again.")] 
+        [FoldoutGroup("Combat")] [BoxGroup("Combat/Melee")]
+        public bool hasMeleeAttack = true;
+        
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Melee")][Tooltip("How long he needs to wait after melee attack before attacking again.")][ShowIf("hasMeleeAttack")]
         public float meleeAttackReuse = 1f;
         
         [HideInInspector][Tooltip("Time when next melee attack will be possible.")] 
@@ -228,23 +231,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [FormerlySerializedAs("primaryAttackDistance")] [JsonProperty][FoldoutGroup("Combat")][Tooltip("Max distance in which seen enemies are considered as potential attack targets.")] 
         public float distanceToSetEnemyAsAttackTarget = 0.5f;
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("How far can attack in melee")] 
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("How far can attack in melee")] [ShowIf("hasMeleeAttack")]
         public float meleeDistance = 0.5f;
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][ReadOnly][Tooltip("If true, entity is currently melee attacking (and thus cannot move, etc.)")] 
+
+        [JsonProperty] [FoldoutGroup("Combat")] [BoxGroup("Combat/Melee")] [Tooltip("When received attack order, what range to keep from the target, if distance is higher, soldier moves closer")] [ShowIf("hasMeleeAttack")]
+        public float meleeDistanceReductionInAttackOrder = 0.3f;
+        
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][ReadOnly][Tooltip("If true, entity is currently melee attacking (and thus cannot move, etc.)")][ShowIf("hasMeleeAttack")]
         public bool isCurrentlyMeleeAttacking = false;
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][ReadOnly][Tooltip("")] 
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][ReadOnly][Tooltip("")][ShowIf("hasMeleeAttack")]
         public bool isMovementStoppedDueToMeleeAttack = false;
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][ReadOnly][Tooltip("")]
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][ReadOnly][Tooltip("")][ShowIf("hasMeleeAttack")]
         public float isMovementStoppedDueToMeleeAttackTime;
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Melee")][HorizontalGroup("Combat/Melee/MeleeDamage")][Tooltip("Damage dealt to target in successful melee attack.")] 
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Melee")][HorizontalGroup("BALANCE/Melee/MeleeDamage")][Tooltip("Damage dealt to target in successful melee attack.")][ShowIf("hasMeleeAttack")]
         public int meleeDamage = 10;
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][HorizontalGroup("Combat/Melee/MeleeDamage")][Tooltip("Random value added to the melee damage. Computed as random of interval <-value, +value>.")] 
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("BALANCE/Melee")][HorizontalGroup("BALANCE/Melee/MeleeDamage")][Tooltip("Random value added to the melee damage. Computed as random of interval <-value, +value>.")][ShowIf("hasMeleeAttack")]
         public int meleeDamageRandomAdd = 0;
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Melee")][Tooltip("How long does a melee attack take.")] 
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Melee")][Tooltip("How long does a melee attack take.")][ShowIf("hasMeleeAttack")]
         public float meleeAttackDuration = .5f;
-        [JsonProperty] [FoldoutGroup("Combat")] [BoxGroup("Combat/Melee Advanced Settings")] [Tooltip("How long has fixed rotation after melee attacking")]
+        [JsonProperty] [FoldoutGroup("Combat")] [BoxGroup("Combat/Melee Advanced Settings")] [Tooltip("How long has fixed rotation after melee attacking")][ShowIf("hasMeleeAttack")]
         public float meleeAttackFixedRotationDuration = 1f;
-        [JsonProperty] [FoldoutGroup("Combat")] [BoxGroup("Combat/Melee Advanced Settings")] [Tooltip("From the total meleeAttackDuration, how long since a 'hit is made'. Only applies to some melee attack styles.")]
+        [JsonProperty] [FoldoutGroup("Combat")] [BoxGroup("Combat/Melee Advanced Settings")] [Tooltip("From the total meleeAttackDuration, how long since a 'hit is made'. Only applies to some melee attack styles.")][ShowIf("hasMeleeAttack")]
         public float meleeAttackHitDuration = .4f;
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][ReadOnly][Tooltip("If true, this entity cannot attack.")]
         public bool attackingDisabled = false;
@@ -256,10 +263,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("Value which is added to attackAccuracy.")]
         public float attackAccuracyAdd = 0;
 
-        [JsonProperty] [FoldoutGroup("Combat")] [Tooltip("TODO - 1 = no boost, 1.1 = 10% boost")]
+        [JsonProperty] [FoldoutGroup("Combat")] [Tooltip("TODO - 1 = no boost, 1.1 = 10% boost")][ShowIf("hasMeleeAttack")]
         public float meleeAttackSpeedMul = 1f;
 
-        [JsonProperty] [FoldoutGroup("Combat")] [Tooltip("TODO - 0 = no reflect, 0.1 = 10% damage reflected")]
+        [JsonProperty] [FoldoutGroup("Combat")] [Tooltip("TODO - 0 = no reflect, 0.1 = 10% damage reflected")][ShowIf("hasMeleeAttack")]
         public float meleeReflectDamageMul = 0f;
 
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("Chance that a dead body of this entity will stop a projectile if it passes thru")][PropertySpace(10, 0)]
@@ -1263,7 +1270,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             if (!isCurrentlyMeleeAttacking)
             {
-                Debug.Log("begin melee attack");
+                Debug.Log("begin melee attack at " + Time.time);
                 combat.BeginMeleeAttack(target);
 
                 if (combat.HasMeleeAttackAnimation())
@@ -1695,7 +1702,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (target != null)
             {
-                this.attackTargetDistance = Utils.Dist1(target.GetPosition(), GetPosition());
+                this.attackTargetDistance = Utils.Dist1(target.GetBoundsPosition(GetPosition()), GetPosition());
 
                 if (wandering)
                 {
@@ -1718,7 +1725,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (target != null)
             {
-                this.attackTargetDistance = Utils.Dist1(target.GetPosition(), GetPosition());
+                this.attackTargetDistance = Utils.Dist1(target.GetBoundsPosition(GetPosition()), GetPosition());
             }
 
             if (this.attackTarget != null)
@@ -2169,6 +2176,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return zombiePath2?.velocity ?? Vector3.zero;
         }
 
+        public virtual Vector3 PathTarget()
+        {
+            return moveTargetPosition ?? Vector3.zero;
+        }
+
         /// <summary>
         /// called when this entity hears a sound
         /// </summary>
@@ -2275,7 +2287,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             if (e is Soldier soldier)
             {
-                if (soldier.currentWeapon == SoldierWeapon.Sword)
+                if (soldier.soldierType == SoldierType.Knight)
                 {
                     return meleeHitArmorSoundEffect;
                 }
