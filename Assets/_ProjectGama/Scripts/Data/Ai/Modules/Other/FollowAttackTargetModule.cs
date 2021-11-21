@@ -41,7 +41,20 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                         pos = () =>
                         {
                             if (player == null) return character.GetPosition();
-                            return player.GetPosition() + (player.Velocity());
+                            
+                            var targetPos = player.GetPosition() + (Utils.GetDirectionVector(player.GetPosition(), player.PathTarget()).normalized * player.moveSpeed);
+                            
+                            var angleToTarget = Math.Abs(Utils.AngleToTarget(character.transform.rotation, character.GetPosition(), player.GetPosition()));
+                            var angleToTargetWithVelocity = Math.Abs(Utils.AngleToTarget(character.transform.rotation, character.GetPosition(), targetPos));
+                            
+                            Debug.Log("---");
+                            Debug.Log("angleToTarget: " + angleToTarget);
+                            Debug.Log("angleToTargetWithVelocity: " + angleToTargetWithVelocity);
+
+                            Debug.DrawLine(character.GetPosition(), targetPos, Color.red, 0.5f);
+                            Debug.DrawLine(player.GetPosition(), targetPos, Color.magenta, 0.5f);
+
+                            return targetPos;
                         };
                     }
                     else
@@ -65,11 +78,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                 //Debug.DrawLine(character.GetPosition(), pos, Color.magenta, 1f);
                 //Debug.DrawLine(character.GetPosition(), target.GetPosition(), Color.red, 1f);
 
-                bool updatePathSmoothing = false;
+                /*bool updatePathSmoothing = false;
                 if (character is Zombie zombie)
                 {
                     updatePathSmoothing = Utils.Dist2(character.GetPosition(), target.GetPosition()) < zombie.visibilityRange * zombie.visibilityRange;
-                }
+                }*/
 
                 character.SetMoveTarget(pos, false, Random.Range(0, 1f), updatePathSmoothing: true);
             }

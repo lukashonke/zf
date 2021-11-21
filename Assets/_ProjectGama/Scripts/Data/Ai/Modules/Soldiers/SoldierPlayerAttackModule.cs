@@ -2,6 +2,7 @@
 using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
+using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
 {
@@ -57,6 +58,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
                 }
                 else
                 {
+                    Debug.DrawLine(soldier.GetPosition(), soldier.attackTarget.GetPosition(), Color.yellow, 0.1f);
+                    
                     soldier.SetMoveTarget(() => soldier.attackTarget != null
                         ? soldier.attackTarget.GetPosition()
                         : soldier.GetPosition(), pathType: MovementPathType.AutoMoveCloser);

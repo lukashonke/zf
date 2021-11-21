@@ -2176,6 +2176,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return zombiePath2?.velocity ?? Vector3.zero;
         }
 
+        public virtual Vector3 PathTarget()
+        {
+            return moveTargetPosition ?? Vector3.zero;
+        }
+
         /// <summary>
         /// called when this entity hears a sound
         /// </summary>
