@@ -49,6 +49,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
 
             if (zombie.rootedBy || zombie.isStunned || zombie.HasPathOfType(MovementPathType.ScriptedAiPath)) return;
 
+            if (zombie.HasAnyAggressionPoints()) return;
+            
             if (zombie.damagedByUnknownTarget && Time.time > nextRandomRageMovementTime)
             {
                 nextRandomRageMovementTime = Time.time + randomRageMovementTimeInterval;
