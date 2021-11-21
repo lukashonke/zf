@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
 using _ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;

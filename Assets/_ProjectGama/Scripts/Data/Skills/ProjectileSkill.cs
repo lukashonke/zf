@@ -89,7 +89,7 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
             entitySkillData.SetTriggerResult(TriggerResult.Trigered);
             
             character.SetIsCastingSkill(false);
-            character.Message("skill triggered");
+            //character.Message("skill triggered");
         }
         
         public virtual void Fire(Entity entity, Vector3 target)

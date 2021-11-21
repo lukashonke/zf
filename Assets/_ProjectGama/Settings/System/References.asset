@@ -270,6 +270,10 @@ MonoBehaviour:
     type: 3}
   woodDemonBaitPrefab: {fileID: 4221405765708741739, guid: a597ef1229fd13b4a8cbf86c15add80c,
     type: 3}
+  pathBaitTileTrap: {fileID: 4951417741800214609, guid: c55d0eedcc7fcb64684de274e751c2d1,
+    type: 3}
+  pathBaitTrap: {fileID: 1302649538763812383, guid: 68c5c76c0bb09fb40a8f0caf49142b37,
+    type: 3}
   soldierSpearmanPrefab: {fileID: 7742578782498104342, guid: 605c89c8867214d4e8480183a37a3243,
     type: 3}
   soldierKnightPrefab: {fileID: 7742578782498104342, guid: c31d7dfb6e6629647adc7675cc85fbd4,

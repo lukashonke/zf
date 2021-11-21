@@ -45,6 +45,13 @@ namespace Assets._ProjectGama.Scripts.Mono
         private Vector3Int[] tilePositions;
         public ItemCost[] priceItems;
 
+        public OnFinishDelegate onFinishCallback;
+        public OnAbortDelegate onAbortCallback;
+        
+        public delegate void OnFinishDelegate (ConstructionEntity constructionEntity, GameObject entityGo);
+        
+        public delegate void OnAbortDelegate (ConstructionEntity constructionEntity);
+
         //TODO refund cost when aborted
 
         public void Awake()
@@ -74,6 +81,11 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 StartCoroutine(AutomaticConstructionCoroutine());
             }
+        }
+
+        public void OnAfterCreated()
+        {
+            Gamestatus.Instance.OnConstructionEntityCreated(this);
         }
 
         private static WaitForSeconds waiter = new WaitForSeconds(0.1f);
@@ -236,6 +248,10 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 healthbar.DeleteMe();
             }
+            
+            onFinishCallback?.Invoke(this, go);
+            
+            Gamestatus.Instance.OnConstructionEntityDestroyed(this);
 
             if (prefabEntityHasParent)
             {
@@ -268,6 +284,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
 
             UnregisterObject();
+            
+            Gamestatus.Instance.OnConstructionEntityDestroyed(this);
 
             if (refund)
             {
@@ -276,6 +294,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                     Gamesystem.Instance.Status.AddResource(cost.ammount, cost.resource, true, true);
                 }
             }
+            
+            onAbortCallback?.Invoke(this);
 
             Destroy(this.gameObject);
         }
@@ -332,6 +352,11 @@ namespace Assets._ProjectGama.Scripts.Mono
         public void UnregisterObject()
         {
             GameobjectHolder.Instance.constructionEntities.Remove(this);
+        }
+
+        public Vector3Int GetTilePosition(Tilemap tilemap)
+        {
+            return tilemap.WorldToCell(this.transform.position);
         }
 
         public bool CanWalkOnThisEntity()

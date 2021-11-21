@@ -11,5 +11,11 @@ namespace _ProjectGama.Scripts.Common
     {
         [Upgradable]
         public int age = 1;
+
+        [Upgradable] 
+        public bool automaticTrapReload = true;
+
+        [Upgradable]
+        public int buildCapacityTokens = 20;
     }
 }

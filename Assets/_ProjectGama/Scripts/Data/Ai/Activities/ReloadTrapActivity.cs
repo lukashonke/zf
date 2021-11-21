@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
@@ -45,12 +46,23 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
         /// </summary>
         private List<Trap> roundLoadedTraps = new List<Trap>();
 
+        public HashSet<ConstructionEntity> toReloadQueue;
+
         public ReloadTrapActivity(Trap t)
         {
             this.assignedTraps = new List<Trap>();
             if (t != null && t.isAlive)
             {
                 this.assignedTraps.Add(t);
+            }
+        }
+        
+        public ReloadTrapActivity(ConstructionEntity t, Character character)
+        {
+            this.assignedTraps = new List<Trap>();
+            if (t != null && !t.isFinished && !t.isAborted)
+            {
+                AddOrRemoveTrapBeingConstructed(t, character, true);
             }
         }
 
@@ -105,8 +117,55 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             return false;
         }
 
+        public bool AddOrRemoveTrapBeingConstructed(ConstructionEntity t, Character character, bool makeOnlyTrap)
+        {
+            if (t != null && !t.isFinished && !t.isAborted)
+            {
+                if (toReloadQueue == null)
+                {
+                    toReloadQueue = new HashSet<ConstructionEntity>();
+                }
+
+                t.onAbortCallback += entity =>
+                {
+                    if (toReloadQueue != null)
+                    {
+                        toReloadQueue.Remove(entity);
+                    }
+                };
+
+                t.onFinishCallback += (entity, go) =>
+                {
+                    if (go != null)
+                    {
+                        var trap = go.GetEntity() as Trap;
+                        if (trap != null)
+                        {
+                            AddOrRemoveTrap(trap, character, makeOnlyTrap);
+                        }
+                    }
+                    
+                    if (toReloadQueue != null)
+                    {
+                        toReloadQueue.Remove(entity);
+                    }
+                };
+                
+                toReloadQueue.Add(t);
+                
+                return true;
+            }
+
+            return false;
+        }
+
         public override bool OnStart(Character character)
         {
+            if (Gamesystem.Instance.upgradableConstants.automaticTrapReload)
+            {
+                return false;
+            }
+            
             if (assignedTraps != null)
             {
                 foreach (Trap trap in assignedTraps)
@@ -135,6 +194,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
         public override bool CanTerminate(Character character)
         {
+            if (Gamesystem.Instance.upgradableConstants.automaticTrapReload)
+            {
+                return true;
+            }
+            
             if (assignedTraps == null) return true;
 
             return false;
@@ -223,9 +287,61 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             var worker = (Worker) character;
             if (!HasAnyTrap(worker))
             {
-                worker.SetOperatingTrap(null);
-                FindTrap(worker);
-                return SUCCESS;
+                if (toReloadQueue != null && toReloadQueue.Any())
+                {
+                    //TODO go there in the meantime
+                    
+                    var closest = toReloadQueue.Where(tr => tr != null)
+                        .Select(t =>
+                        {
+                            var trap = t.prefab.GetEntity() as Trap;
+                            if (trap != null)
+                            {
+                                var rotation = t.transform.rotation;
+                                var position = t.GetTilePosition(Gamesystem.Instance.StructuresTilemap);
+
+                                var posInt = Trap.GetWorkerAccessPoint(rotation, position);
+
+                                if (posInt == null) return null;
+                                
+                                return new {trap = t, pos = TilemapUtils.TileCenter(posInt.Value, Gamesystem.Instance.StructuresTilemap)};
+                            }
+
+                            return null;
+                            
+                        })
+                        .Where(t => t != null)
+                        .Where(t => Utils.PathExists(worker.GetPosition(), t.pos))
+                        .OrderBy(t => Utils.Dist2(worker.GetPosition(), t.pos))
+                        .ToArray();
+
+                    if (closest.Any())
+                    {
+                        var closestTrap = closest.First();
+
+                        if (Utils.Dist1(worker.GetPosition(), closestTrap.trap.GetBoundsPosition(worker.GetPosition())) < worker.workDistance)
+                        {
+                            return 200;
+                        }
+                        else
+                        {
+                            worker.SetMoveTarget(() => (closestTrap != null) ? closestTrap.pos : worker.GetPosition(), false, null, () => PathNotAccessibleAction(character), true, false, false, () => new IdleRotationTarget()
+                            {
+                                target = closestTrap.pos,
+                                resetOnceRotated = false
+                            });
+                        }
+                    }
+                    
+                    // waiting for a trap to be built
+                    return 200;
+                }
+                else
+                {
+                    worker.SetOperatingTrap(null);
+                    FindTrap(worker);
+                    return SUCCESS;
+                }
             }
 
             if (worker.currentOperatingTrap != null && !worker.currentOperatingTrap.isAlive)
@@ -423,6 +539,12 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             this.currentLoadingTrap = null;
 
             isReloading = false;
+        }
+        
+        struct QueuedTrapUnderConstruction
+        {
+            public ConstructionEntity entity;
+            public bool makeOnlyTrap;
         }
     }
 }

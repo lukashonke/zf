@@ -628,6 +628,7 @@ MonoBehaviour:
   statusbar: {fileID: 0}
   spriteRenderer: {fileID: 0}
   parentCompositeStructure: {fileID: 0}
+  minimapBlipPrefab: {fileID: 0}
   onBuiltSound: 
   onDieSound: 
   onArrowHitSound: ArrowFleshHit
@@ -653,6 +654,7 @@ MonoBehaviour:
   carriedById: 0
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
+  buildCapacityTokens: 0
   buildDuration: 4
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
@@ -711,10 +713,12 @@ MonoBehaviour:
   pathAccessibleCheckInterval: 0.5
   moveSpeedEffectsMul: 1
   moveSpeedEffectsAdd: 0
+  hasMeleeAttack: 1
   meleeAttackReuse: 1.5
   nextMeleeAttackTime: 0
   distanceToSetEnemyAsAttackTarget: 7
-  meleeDistance: 0.9
+  meleeDistance: 0.6
+  meleeDistanceReductionInAttackOrder: 0.3
   isCurrentlyMeleeAttacking: 0
   isMovementStoppedDueToMeleeAttack: 0
   isMovementStoppedDueToMeleeAttackTime: 0
@@ -767,6 +771,7 @@ MonoBehaviour:
   delayToResurrectZombie: 5
   fleeTowardsSafeZone: 0
   isUnhappy: 0
+  notifyPlayerWhenLevelUp: 0
   happinessMovementMul: 1
   muzzle: {fileID: 3712731638593126599}
   shootEffect: {fileID: 3712731638608501159}
@@ -798,6 +803,7 @@ MonoBehaviour:
   magazineAmmo: 1
   usesAmmo: 1
   isReloading: 0
+  maxShootDistanceReductionInAttackOrder: 0.5
   shootDamage: 25
   maxShootDistance: 10
   maxAngleToShoot: 8
@@ -805,7 +811,7 @@ MonoBehaviour:
   projectilePierceCount: 1
   projectilePierceChance: 0
   pierceChanceDecreaseWhenPenetrated: 0
-  currentWeapon: 7
+  soldierType: 7
   shootEmitNoiseIntensity: 150
   aimingDurationCurve:
     serializedVersion: 2
@@ -891,8 +897,8 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  minAccuracy: 10
-  minCritRate: 10
+  minRangedAccuracy: 1000
+  minRangedCritRate: 0
   minAimingDuration: 0.25
   forcedFireMode: 3
   currentFireMode: 0
@@ -928,7 +934,7 @@ MonoBehaviour:
       serializedVersion: 2
       m_Bits: 4294967295
     useGraphRaycasting: 0
-  traversableTags: -357
+  traversableTags: -869
   tagPenalties: 000000000000000000000000204e0000a00f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1
@@ -990,8 +996,8 @@ MonoBehaviour:
   agentTimeHorizon: 2
   obstacleTimeHorizon: 2
   maxNeighbours: 10
-  layer: 2049
-  collidesWith: -1
+  layer: 2048
+  collidesWith: 2048
   wallAvoidForce: 1
   wallAvoidFalloff: 1
   priority: 0.5
@@ -1030,7 +1036,7 @@ MonoBehaviour:
   useRaycasting: 1
   mask:
     serializedVersion: 2
-    m_Bits: 35668736
+    m_Bits: 102777600
   thickRaycast: 1
   thickRaycastRadius: 0.5
   use2DPhysics: 1

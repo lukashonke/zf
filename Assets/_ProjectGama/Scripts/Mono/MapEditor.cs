@@ -6,6 +6,7 @@ using _ProjectGama.Scripts.Mono.Entities.Structures.Buildings;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
@@ -17,6 +18,7 @@ using Assets._ProjectGama.Scripts.Mono.UI.Views;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Michsky.UI.ModernUIPack;
+using QFSW.QC;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -58,6 +60,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         
         public TextMeshProUGUI populationText;
         public TextMeshProUGUI zombieStatusText;
+        public TextMeshProUGUI buildCapacityText;
         
         public GameObject ordersPanel;
         public GameObject orderItem;
@@ -71,6 +74,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public GameObject finishTrapTriggerButton;
 
         public GameObject buildCategoriesContainer;
+
+        public GameObject buildingModeIndicator;
 
         public GameObject damageView;
 
@@ -152,6 +157,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             };
             
             gameActionsDropdown.onValueChanged.AddListener((i) => Gamesystem.Instance.GameAction(i));
+            
+            buildingModeIndicator.SetActive(false);
         }
 
         private void Start()
@@ -323,9 +330,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
 
-                if (this.placeholder != null && nextPlaceholdersBuildabilityUpdate < Time.time)
+                if (this.placeholder != null && nextPlaceholdersBuildabilityUpdate < Time.unscaledTime)
                 {
-                    nextPlaceholdersBuildabilityUpdate = Time.time + placeholdersBuildabilityUpdateInterval;
+                    nextPlaceholdersBuildabilityUpdate = Time.unscaledTime + placeholdersBuildabilityUpdateInterval;
 
                     if (CanBuildAtPosition(activeBuildingItem, mousePositionWorld, false))
                     {
@@ -337,9 +344,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
 
-                if (this.placeholders != null && nextPlaceholdersBuildabilityUpdate < Time.time)
+                if (this.placeholders != null && nextPlaceholdersBuildabilityUpdate < Time.unscaledTime)
                 {
-                    nextPlaceholdersBuildabilityUpdate = Time.time + placeholdersBuildabilityUpdateInterval;
+                    nextPlaceholdersBuildabilityUpdate = Time.unscaledTime + placeholdersBuildabilityUpdateInterval;
 
                     foreach (var kp in this.placeholders)
                     {
@@ -433,11 +440,23 @@ namespace Assets._ProjectGama.Scripts.Mono
             Gamesystem.Instance.GameobjectSelector.isSelectingZombies = val;
         }
 
+        [Command("nocost")]
+        public void NoCostModeToggle()
+        {
+            NoCostModeCHange(!noCostMode);
+        }
+
         public void NoCostModeCHange(bool val)
         {
             noCostMode = val;
         }
 
+        [Command("instantbuild")]
+        public void InstantBuildModeToggle()
+        {
+            InstantBuildModeChange(!Constants.InstantBuild);
+        }
+        
         public void InstantBuildModeChange(bool val)
         {
             Constants.InstantBuild = val;
@@ -865,8 +884,29 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     return false;
                 }
-
+                
+                if (!CheckIsBuildableTile(pos))
+                {
+                    return false;
+                }
+                
                 if (Gamesystem.Instance.TerrainTilemap.GetTile(tilePos) != null)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        public bool CheckIsBuildableTile(Vector3 worldPos)
+        {
+            var tilePos = Gamesystem.Instance.GroundTilemap.WorldToCell(worldPos);
+            var tile = Gamesystem.Instance.GroundTilemap.GetTile(tilePos);
+
+            if (Gamesystem.Instance.tileSettings.tiles.TryGetValue(tile, out var settings))
+            {
+                if (!settings.canBuildOn)
                 {
                     return false;
                 }
@@ -885,7 +925,22 @@ namespace Assets._ProjectGama.Scripts.Mono
             isChangingTrigger = false;
 
             UpdateCursor();
+            UpdateTimePause();
             UpdateOverlay();
+        }
+
+        public void UpdateTimePause()
+        {
+            if (activeBuildingItem == null)
+            {
+                ResumeTime();
+                buildingModeIndicator.SetActive(false);
+            }
+            else
+            {
+                StopTime();
+                buildingModeIndicator.SetActive(true);
+            }
         }
 
         private void UpdateCursor()
@@ -1365,6 +1420,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 isChangingTrigger = false;
                 UpdateCursor();
                 UpdateOverlay();
+                UpdateTimePause();
 
                 DeletePlaceholder();
 
@@ -1637,6 +1693,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 UpdateCursor();
                 UpdateOverlay();
+                UpdateTimePause();
             }
             else
             {
@@ -1653,6 +1710,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 UpdateCursor();
                 UpdateOverlay();
+                UpdateTimePause();
 
                 this.buildTooltip.SetActive(false);
 
@@ -1932,7 +1990,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public bool CanBuildAtPosition(BuildMenuItem activeBuildingItem, Vector3 pos, bool isDeleting, bool sendMsg=false)
         {
-            if (activeBuildingItem != null && activeBuildingItem.canBuildNearZombies) return true;
+            if (activeBuildingItem != null && activeBuildingItem.ignoreBuildChecks) return true;
 
             /*if (Gamesystem.Instance.FogOfWar.GetFogValue(pos) == 255) // TODO nechat takto? 
             {
@@ -1950,6 +2008,32 @@ namespace Assets._ProjectGama.Scripts.Mono
                     {
                         if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("No population limit.", false);
                         return false;
+                    }
+                }
+
+                Entity buildingPrefabEntity = null;
+
+                if (activeBuildingItem.entity != null)
+                {
+                    if (activeBuildingItem.entity is SpawnBuildEntity spawnEntity)
+                    {
+                        buildingPrefabEntity = spawnEntity.prefab.GetEntityIncludeParent();
+                    }
+                    else if (activeBuildingItem.entity is TiledBuildEntity tiledEntity)
+                    {
+                        buildingPrefabEntity = tiledEntity.prefab.GetEntityIncludeParent();
+                    }
+                }
+                
+                if (buildingPrefabEntity != null)
+                {
+                    if (buildingPrefabEntity.buildCapacityTokens > 0)
+                    {
+                        if (Gamestatus.Instance.GetFreeBuildCapacityTokens() < buildingPrefabEntity.buildCapacityTokens)
+                        {
+                            if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("No building capacity.", false);
+                            return false;
+                        }
                     }
                 }
 
@@ -1997,6 +2081,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                     {
                         return false;
                     }
+                    
+                    if (!CheckIsBuildableTile(pos))
+                    {
+                        return false;
+                    }
 
                     var room = RoomUtils.GetRoomAtPosition(pos);
 
@@ -2023,6 +2112,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                 if (activeBuildingItem.buildOnGround && !activeBuildingItem.builtWithoutPosition) // check if there is no structure
                 {
                     if (!CheckIsBuildableArea(pos))
+                    {
+                        return false;
+                    }
+                    
+                    if (!CheckIsBuildableTile(pos))
                     {
                         return false;
                     }
@@ -2068,6 +2162,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                     {
                         return false;
                     }
+                    
+                    if (!CheckIsBuildableTile(pos))
+                    {
+                        return false;
+                    }
 
                     var tilemap = Gamesystem.Instance.StructuresTilemap;
 
@@ -2104,6 +2203,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                     {
                         return false;
                     }
+                    
+                    if (!CheckIsBuildableTile(pos))
+                    {
+                        return false;
+                    }
 
                     Collider2D collider = null;
                     if (placeholder != null)
@@ -2135,19 +2239,26 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
             }
 
-            /*var colliders = Utils.GetObjectsAtPosition(pos, buildNoZombiesAreaRadius);
-            foreach (var collider1 in colliders)
+            if (!activeBuildingItem.ignoreNearbyMonstersChecks)
             {
-                var entity = collider1.GetEntity();
-                if (entity is Zombie zombie && zombie.isAlive && Utils.CanSee(zombie.GetPosition(), pos))
+                var count = Utils.GetObjectsAtPosition(pos, canBuildCheckBuffer, buildNoZombiesAreaRadius, 1 << Utils.ENEMIES_LAYER);
+                for (int i = 0; i < count; i++)
                 {
-                    if(sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Enemies are nearby.", false);
-                    return false;
+                    var coll = canBuildCheckBuffer[i];
+                
+                    var entity = coll.GetEntity();
+                    if (entity is Zombie zombie && zombie.isAlive && Utils.CanSee(zombie.GetPosition(), pos))
+                    {
+                        if(sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Enemies are nearby.", false);
+                        return false;
+                    }
                 }
-            }*/
+            }
 
             return true;
         }
+        
+        Collider2D[] canBuildCheckBuffer = new Collider2D[4096];
 
         public bool CanBuy(int price, GameResource resource)
         {
@@ -2639,9 +2750,22 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
+        [Command("attacks")]
         public void ToggleAttacksWindow()
         {
             attacksPanelWindow.SetActive(!attacksPanelWindow.activeInHierarchy);
+        }
+
+        [Command("unlockall")]
+        public void UnlockAll()
+        {
+            foreach (PrefabIds ids in Enum.GetValues(typeof(PrefabIds)))
+            {
+                if (Gamestatus.Instance.IsLocked(ids))
+                {
+                    Gamestatus.Instance.Unlock(ids);
+                }
+            }
         }
 
         public void CloseAttacksWindow()
@@ -2676,6 +2800,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             finishTrapTriggerButton.SetActive(true);
         }
 
+        [Command("fow")]
         public void FogOfWarButton()
         {
             Gamesystem.Instance.FogOfWar.SetFullyRevealed(!Gamesystem.Instance.FogOfWar.isFullyRevealed);
@@ -2698,7 +2823,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         public void AddScheduledBuild(ScheduledBuild build)
         {
             build.buildStart = Time.time;
-            build.buildEnd = Time.time + build.menuItem.buildDuration;
+            build.buildEnd = Time.time + build.menuItem.GetBuildDuration();
 
             scheduledBuilds.Add(build);
 
@@ -2743,7 +2868,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     if (newBuildingItem != null)
                     {
                         newBuildingItem.buildStart = Time.time;
-                        newBuildingItem.buildEnd = Time.time + newBuildingItem.menuItem.buildDuration;
+                        newBuildingItem.buildEnd = Time.time + newBuildingItem.menuItem.GetBuildDuration();
 
                         inProgressBuilds.Add(newBuildingItem);
                         newBuildingItem.inProgress = true;

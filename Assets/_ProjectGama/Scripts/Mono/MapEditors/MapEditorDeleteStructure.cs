@@ -118,7 +118,7 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
 
                     if (hoverSelected != null)
                     {
-                        if (hoverSelected is PlayerObject)
+                        if (hoverSelected is PlayerObject po)
                         {
                             hoverSelected.OnPlayerDestroy();
                             hoverSelected.DeleteMe();

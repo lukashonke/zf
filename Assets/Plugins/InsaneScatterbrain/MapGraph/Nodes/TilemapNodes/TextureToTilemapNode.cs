@@ -15,7 +15,6 @@ namespace InsaneScatterbrain.MapGraph
          
         [InPort("Tileset", typeof(Tileset), true), SerializeReference]
         private InPort tilesetIn = null;
-         
         
         [OutPort("Tilemap", typeof(TilemapData)), SerializeReference]
         private OutPort tilemapOut = null;

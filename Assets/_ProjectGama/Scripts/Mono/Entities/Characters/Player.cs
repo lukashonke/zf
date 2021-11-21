@@ -88,6 +88,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Obsolete")][Tooltip("TODO")]
         public bool isUnhappy;
         
+        [FoldoutGroup("Main")][Tooltip("Sends a notification whenever this player is leveled up.")]
+        public bool notifyPlayerWhenLevelUp = false;
 
         [FoldoutGroup("Movement")][Tooltip("TODO")]
         public float happinessMovementMul = 1f;
@@ -318,6 +320,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (!canLevelUp) return;
             
             level ++;
+
+            if (notifyPlayerWhenLevelUp)
+            {
+                Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info, Guid.NewGuid().GetHashCode(), $"{GetEntityUiTitle()} leveled up!", $"{GetEntityUiTitle()}'s level is now {level}", 10f, Gamesystem.Instance.visualSettings.GetPrefabIcon(prefabId));
+            }
             
             Message("Level up!");
 
@@ -562,9 +569,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public void AbortPlayerMoveOrderIfAny()
         {
-            if (GetCurrentPath() != null && GetCurrentPathType() == MovementPathType.PlayerOrder)
+            if (GetCurrentPath() != null)
             {
-                StopMovement();
+                var pathType = GetCurrentPathType();
+                if (pathType == MovementPathType.PlayerOrder || pathType == MovementPathType.AutoMoveCloser)
+                {
+                    StopMovement();
+                }
             }
         }
 

@@ -36,8 +36,8 @@ namespace Assets._ProjectGama.Scripts.Common
 
         public const bool soldiersGenerateAggressionWhenOnWalls = false;
 
-        public static Vector3Int[] cctvTiles;
-        public static Vector3Int[] mapTilesCenter;
+        //public static Vector3Int[] cctvTiles;
+        //public static Vector3Int[] mapTilesCenter;
         
         public const bool disableAmmoEffects = true;
 
@@ -47,7 +47,7 @@ namespace Assets._ProjectGama.Scripts.Common
         
         static Constants()
         {
-            string[] map = new string[]
+            /*string[] map = new string[]
             {
                 "00001111111110000",
                 "00011111111111000",
@@ -70,6 +70,16 @@ namespace Assets._ProjectGama.Scripts.Common
             
             string[] mapBaseCenter = new string[]
             {
+                "111111111111111111111", // TODO vpravo min
+                "111111111111111111111",
+                "111111111111111111111",
+                "111111111111111111111",
+                "111111111111111111111",
+                "111111111111111111111",
+                "111111111111111111111",
+                "111111111111111111111",
+                "111111111111111111111",
+                "111111111C11111111111",
                 "111111111111111111111",
                 "111111111111111111111",
                 "111111111111111111111",
@@ -79,25 +89,13 @@ namespace Assets._ProjectGama.Scripts.Common
                 "111111111111111111111",
                 "111111111111111111111",
                 "111111111111111111111",
-                "111111111111111111111",
-                "1111111111C1111111111",
-                "111111111111111111111",
-                "111111111111111111111",
-                "111111111111111111111",
-                "111111111111111111111",
-                "111111111111111111111",
-                "111111111111111111111",
-                "111111111111111111111",
-                "111111111111111111111",
-                "111111111111111111111",
-                "111111111111111111111",
-            };
+            };*/
 
-            cctvTiles = MapToTileArray(map);
-            mapTilesCenter = MapToTileArray(mapBaseCenter);
+            //cctvTiles = MapToTileArray(map);
+            //mapTilesCenter = MapToTileArray(mapBaseCenter);
         }
 
-        private static Vector3Int[] MapToTileArray(string[] map)
+        /*private static Vector3Int[] MapToTileArray(string[] map)
         {
             var tiles = new List<Vector3Int>();
 
@@ -143,6 +141,6 @@ namespace Assets._ProjectGama.Scripts.Common
             }
 
             return tiles.ToArray();
-        }
+        }*/
     }
 }

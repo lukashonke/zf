@@ -9,7 +9,6 @@ using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
-using nTools.PrefabPainter;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Actions

@@ -92,19 +92,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 reloadIndicator.UpdateState(ReloadIndicator.ReloadState.NotLoaded);
             }
 
-            if (automaticReloadDuration > 0)
+            if (Gamesystem.Instance.upgradableConstants.automaticTrapReload)
             {
-                StartCoroutine(AutomaticReloadCoroutine());
+                StartCoroutine(AutomaticReloadCoroutine(GetTrapReloadSpeed()));
+            }
+            else if (automaticReloadDuration > 0)
+            {
+                StartCoroutine(AutomaticReloadCoroutine(automaticReloadDuration));
             }
         }
 
-        private static WaitForSeconds waiter = new WaitForSeconds(.1f);
-
-        private IEnumerator AutomaticReloadCoroutine()
+        private IEnumerator AutomaticReloadCoroutine(float reloadDuration)
         {
-            StartReloading(automaticReloadDuration);
+            StartReloading(reloadDuration);
 
-            yield return new WaitForSeconds(automaticReloadDuration);
+            yield return new WaitForSeconds(reloadDuration);
             
             StopReloading();
             Reload(true);

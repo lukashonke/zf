@@ -47,7 +47,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
             Gamesystem.Instance.StartCoroutine(RefreshCoroutine());
         }
 
-        private static WaitForSeconds refreshCoroutineWaiter = new WaitForSeconds(0.05f);
+        private static WaitForSecondsRealtime refreshCoroutineWaiter = new WaitForSecondsRealtime(0.05f);
 
         private IEnumerator RefreshCoroutine()
         {

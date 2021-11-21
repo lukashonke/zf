@@ -481,6 +481,7 @@ MonoBehaviour:
   statusbar: {fileID: 0}
   spriteRenderer: {fileID: 0}
   parentCompositeStructure: {fileID: 0}
+  minimapBlipPrefab: {fileID: 0}
   onBuiltSound: 
   onDieSound: ZombieDead
   onArrowHitSound: ArrowFleshHit
@@ -506,6 +507,7 @@ MonoBehaviour:
   carriedById: 0
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
+  buildCapacityTokens: 0
   buildDuration: 4
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
@@ -564,10 +566,12 @@ MonoBehaviour:
   pathAccessibleCheckInterval: 0.5
   moveSpeedEffectsMul: 1
   moveSpeedEffectsAdd: 0
+  hasMeleeAttack: 1
   meleeAttackReuse: 0.5
   nextMeleeAttackTime: 0
   distanceToSetEnemyAsAttackTarget: 0.5
   meleeDistance: 0.5
+  meleeDistanceReductionInAttackOrder: 0.3
   isCurrentlyMeleeAttacking: 0
   isMovementStoppedDueToMeleeAttack: 0
   isMovementStoppedDueToMeleeAttackTime: 0
@@ -607,6 +611,7 @@ MonoBehaviour:
   aggressionReduceInterval: 3
   maxWanderDistance: 5.5
   experienceAwarded: 10
+  experienceAwardedRadius: 20
   slowlyWanderCloserToPlayer: 1
   wanderCloserToPlayerDistancePerSecond: 0.016
   attackWaveGroupBehaviourIndex: 0
@@ -737,8 +742,8 @@ MonoBehaviour:
   agentTimeHorizon: 2
   obstacleTimeHorizon: 2
   maxNeighbours: 10
-  layer: 1
-  collidesWith: -1
+  layer: 1024
+  collidesWith: 1024
   wallAvoidForce: 1
   wallAvoidFalloff: 1
   priority: 0.5
@@ -920,7 +925,7 @@ MonoBehaviour:
   useRaycasting: 1
   mask:
     serializedVersion: 2
-    m_Bits: 52445952
+    m_Bits: 119554816
   thickRaycast: 1
   thickRaycastRadius: 0.5
   use2DPhysics: 1

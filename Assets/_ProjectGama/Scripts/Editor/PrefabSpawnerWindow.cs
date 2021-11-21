@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
+using Assets._ProjectGama.Scripts.Mono.PrefabVariants;
 using Assets._ProjectGama.Scripts.Scriptable.PrefabSpawners;
 using Assets._ProjectGama.Scripts.Util;
 using Sirenix.OdinInspector;
@@ -31,6 +32,7 @@ namespace _ProjectGama.Scripts.Editor
         private EditorAction action = EditorAction.None;
         private Vector3 normal2d = new Vector3(0, 0, 1);
         [HideInInspector] public PrefabSpawnerItem item;
+        [HideInInspector] public PrefabVariantItem variant;
         
         private int editorHash;
         private readonly string undoAction = "Instantiate Prefab";
@@ -68,6 +70,21 @@ namespace _ProjectGama.Scripts.Editor
             tree.Add("Settings", this);
             
             return tree;
+        }
+
+        public void SelectPrefabVariant(PrefabVariantItem item)
+        {
+            if (item == this.variant)
+            {
+                this.variant = null;
+            }
+            else
+            {
+                if (item != null)
+                {
+                    this.variant = item;
+                }
+            }
         }
 
         public void SelectPrefab(PrefabSpawnerItem item)
@@ -121,6 +138,7 @@ namespace _ProjectGama.Scripts.Editor
 
         private void SceneViewOnduringSceneGui(SceneView view)
         {
+            
             // Convert to world space
             Vector2 mousePosition = MouseHelper.Position;
             if (OutsideSceneView(view, mousePosition))
@@ -152,7 +170,7 @@ namespace _ProjectGama.Scripts.Editor
                 Repaint();
                 Event.current.Use();
             }
-            
+
             Vector3 offset = new Vector3((mousePosition.x - view.position.x) / view.position.width, ((view.position.height + view.position.y) - mousePosition.y) / view.position.height, 0);
             spawner.position = view.camera.ViewportToWorldPoint(offset);
             spawner.position.z = 0;
@@ -230,16 +248,54 @@ namespace _ProjectGama.Scripts.Editor
 
             Handles.color = origColor;
         }
+
+        private Vector3Int? lastMouseTile;
+
+        private bool IsMouseDownOrMoved()
+        {
+            bool mouseDown = Event.current.type == EventType.MouseDown && Event.current.button == 0;
+            bool mouseMoved = Event.current.type == EventType.MouseMove;
+            bool mouseUp = Event.current.type == EventType.MouseUp && Event.current.button == 0;
+            bool mouseDrag = Event.current.type == EventType.MouseDrag;
+            
+            if (mouseDown)
+            {
+                lastMouseTile = Gamesystem.Instance.StructuresTilemap.WorldToCell(spawner.position);
+                return true;
+            }
+
+            if (mouseUp)
+            {
+                lastMouseTile = null;
+                return false;
+            }
+
+            if (mouseDrag || mouseMoved)
+            {
+                //Debug.Log("moved, tile " + lastMouseTile);
+                
+                if (lastMouseTile == null) return false;
+
+                var newTile = Gamesystem.Instance.StructuresTilemap.WorldToCell(spawner.position);
+                if (newTile != lastMouseTile.Value)
+                {
+                    lastMouseTile = newTile;
+                    return true;
+                }
+            }
+
+            return false;
+        }
         
         private void HandleDeleterInput()
         {
             if (Event.current.button == 0)
             {
                 Selection.activeGameObject = null;
-
+                
                 if (Event.current.button == 0)
                 {
-                    if (Event.current.type == EventType.MouseDown)
+                    if (IsMouseDownOrMoved())
                     {
                         var buffer = new Collider2D[1024];
                         var count = Utils.GetObjectsAtPosition(spawner.position, buffer, deleteRadius);
@@ -251,21 +307,54 @@ namespace _ProjectGama.Scripts.Editor
                             {
                                 if (collider.gameObject.transform.root != null && collider.gameObject.transform.root.gameObject.name == "World")
                                 {
-                                    var entity = collider.gameObject.GetEntityIncludeParent();
-
-                                    if (entity != null)
+                                    bool deleted = false;
+                                    
+                                    if (collider.gameObject.transform.parent != null)
                                     {
-                                        Undo.DestroyObjectImmediate(entity.gameObject);
-                                    }
-                                    else
-                                    {
-                                        if (collider.gameObject.transform.parent != worldObject.transform)
+                                        var prefabVariant = collider.gameObject.transform.parent.gameObject.GetComponent<PrefabVariant>();
+                                        if (prefabVariant != null)
                                         {
-                                            Undo.DestroyObjectImmediate(collider.gameObject.transform.parent.gameObject);
+                                            Undo.DestroyObjectImmediate(prefabVariant.gameObject);
+                                            deleted = true;
+                                        }
+
+                                        if (collider.gameObject.transform.parent.parent != null)
+                                        {
+                                            prefabVariant = collider.gameObject.transform.parent.parent.gameObject.GetComponent<PrefabVariant>();
+                                            if (prefabVariant != null)
+                                            {
+                                                Undo.DestroyObjectImmediate(prefabVariant.gameObject);
+                                                deleted = true;
+                                            }
+                                        }
+                                    }
+
+                                    if (!deleted)
+                                    {
+                                        var entity = collider.gameObject.GetEntityIncludeParent();
+
+                                        if (entity != null)
+                                        {
+                                            if (entity.gameObject.transform.parent != worldObject.transform)
+                                            {
+                                                Undo.DestroyObjectImmediate(entity.gameObject.transform.parent.gameObject);
+                                            }
+                                            else
+                                            {
+                                                Undo.DestroyObjectImmediate(entity.gameObject);
+                                            }
+                                            //Undo.DestroyObjectImmediate(entity.gameObject);
                                         }
                                         else
                                         {
-                                            Undo.DestroyObjectImmediate(collider.gameObject);
+                                            if (collider.gameObject.transform.parent != worldObject.transform)
+                                            {
+                                                Undo.DestroyObjectImmediate(collider.gameObject.transform.parent.gameObject);
+                                            }
+                                            else
+                                            {
+                                                Undo.DestroyObjectImmediate(collider.gameObject);
+                                            }
                                         }
                                     }
                                 }
@@ -310,17 +399,10 @@ namespace _ProjectGama.Scripts.Editor
             
             if (item != null)
             {
-                if (Event.current.button == 0)
+                if (IsMouseDownOrMoved())
                 {
                     Selection.activeGameObject = null;
-
-                    if (Event.current.button == 0)
-                    {
-                        if (Event.current.type == EventType.MouseDown)
-                        {
-                            PlaceOrUpdatePrefab(null, true);
-                        }
-                    }
+                    PlaceOrUpdatePrefab(null, true);
                 }
             
                 PreventDefaultUi();
@@ -349,7 +431,17 @@ namespace _ProjectGama.Scripts.Editor
 
             if (createNewPrefab)
             {
-                obj = PrefabUtility.InstantiatePrefab(item.GetPrefabToSpawn().gameObject) as GameObject;
+                if (this.variant != null && this.variant.variant != null)
+                {
+                    obj = PrefabUtility.InstantiatePrefab(variant.variant.gameObject) as GameObject; // spawn variant GO
+                    obj.name = obj.name + item.GetPrefabToSpawn().gameObject.name;
+                    PrefabUtility.InstantiatePrefab(item.GetPrefabToSpawn().gameObject, obj.transform); // spawn object GO under the variant
+                }
+                else
+                {
+                    obj = PrefabUtility.InstantiatePrefab(item.GetPrefabToSpawn().gameObject) as GameObject;    
+                }
+                
                 obj.transform.parent = worldObject.transform;
             }
             

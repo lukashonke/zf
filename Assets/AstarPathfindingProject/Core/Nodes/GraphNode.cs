@@ -223,6 +223,10 @@ namespace Pathfinding {
         public uint corpseCount;
 
         public ConcurrentDictionary<int, uint> repulsorEntityClasses;
+        
+        //public ConcurrentDictionary<int, uint> pathBaitEntityClasses;
+
+        public bool monsterPathBait;
 
 		/// <summary>
 		/// Penalty cost for walking on this node.

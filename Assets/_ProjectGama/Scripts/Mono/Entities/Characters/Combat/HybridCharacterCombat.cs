@@ -85,6 +85,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         {
             return activeCombat.CanBeginMeleeAttack(target);;
         }
+        
+        public override bool IsWithinAttackRange(float attackTargetDistance, bool useDist2=false)
+        {
+            if (useDist2)
+            {
+                return attackTargetDistance <= character.meleeDistance * character.meleeDistance;
+            }
+            
+            return attackTargetDistance <= character.meleeDistance;
+        }
 
         public override void MeleeAttackAnimationHit()
         {

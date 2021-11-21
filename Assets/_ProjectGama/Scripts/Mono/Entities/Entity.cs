@@ -29,6 +29,7 @@ using Pathfinding;
 using Shapes;
 using Sirenix.OdinInspector;
 using TMPro;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Rendering;
@@ -68,6 +69,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [HideInInspector][FoldoutGroup("References")] public SpriteRenderer spriteRenderer;
         
         [HideInInspector][FoldoutGroup("References")] public CompositeStructure parentCompositeStructure;
+        
+        [FoldoutGroup("References")]
+        public GameObject minimapBlipPrefab;
 
         [SoundGroup] [FoldoutGroup("Sounds")] public string onBuiltSound;
         [SoundGroup] [FoldoutGroup("Sounds")] public string onDieSound;
@@ -147,6 +151,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         [FoldoutGroup("Main")][Upgradable][Tooltip("If true, this entity is not built instantly.")]
         public bool builtByWorker;
+
+        [FoldoutGroup("Main")][Upgradable][Tooltip("How much build capacity tokens this entity consumes when built by player.")]
+        public int buildCapacityTokens = 0;
 
         //TODO was replaced by PriceSettings, delete when confirmed as replaced
         [HideInInspector][FoldoutGroup("Main")][Upgradable][ShowIf("builtByWorker")][Tooltip("How long does it take to build this entity by a worker (or automatically).")]
@@ -284,6 +291,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             if (activityPoints > 0)
             {
                 Gamestatus.Instance.AddActivityPoints(activityPoints, false);
+            }
+            
+            if (minimapBlipPrefab != null)
+            {
+                var go = Instantiate(minimapBlipPrefab, Vector3.zero, quaternion.identity, this.transform);
+                go.transform.parent = this.transform;
+                go.transform.localPosition = Vector3.zero;
             }
         }
 
@@ -749,6 +763,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             {
                 statusbar.DeleteMe();
             }
+            
+            Gamestatus.Instance.OnEntityDestroyed(this);
 
             GameObject.Destroy(this.gameObject);
         }
@@ -1716,11 +1732,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         public virtual void PlayOnProjectileHitSound(GameResource ammoType)
         {
-            if (ammoType == GameResource.PiercingArrow || ammoType == GameResource.DefaultArrow)
+            if (ammoType == GameResource.ImprovedArrow || ammoType == GameResource.DefaultArrow)
             {
                 PlaySound(onArrowHitSound);
             }
-            else if (ammoType == GameResource.PiercingStoneBullet || ammoType == GameResource.PiercingIronBullet || ammoType == GameResource.DefaultStoneBullet || ammoType == GameResource.DefaultIronBullet)
+            else if (ammoType == GameResource.ImprovedStoneBullet || ammoType == GameResource.ImprovedIronBullet || ammoType == GameResource.DefaultStoneBullet || ammoType == GameResource.DefaultIronBullet)
             {
                 PlaySound(onGunHitSound);
             }
@@ -2185,6 +2201,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             }
         }
         
+        protected void NotifyNearbyEntities(int mask)
+        {
+            var buffer = new Collider2D[4096];
+            int count = Utils.GetObjectsAtPosition(GetPosition(), buffer, 20f, mask);
+            for (int i = 0; i < count; i++)
+            {
+                var collider = buffer[i];
+                if (collider.gameObject != null)
+                {
+                    var entity = collider.gameObject.GetEntity();
+                    if (entity != null)
+                    {
+                        entity.NotifyNearbyStructureChanged(this);
+                    }
+                }
+            }
+        }
+        
         /// <summary>
         /// removes a line renderer from rendering
         /// </summary>
@@ -2235,6 +2269,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                     line.shadowBias = 0;*/
                     break;
                 }
+                case LineStyle.Dashed:
+                {
+                    break;
+                }
             }
 
             return line;
@@ -2257,6 +2295,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         }
 
         public virtual Func<Vector3, Vector3, List<Vector3Int>> GetPlaceholderVisualiseTilesArea()
+        {
+            return null;
+        }
+
+        public virtual Color? GetPlaceholderVisualiseTilesColor()
         {
             return null;
         }
@@ -2383,6 +2426,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public virtual bool EditorCheckCanExistHere(params GameObject[] ignore)
         {
             return true;
+        }
+
+        public virtual void NotifyNearbyStructureChanged(Entity e)
+        {
+            
         }
 
         /// <summary>

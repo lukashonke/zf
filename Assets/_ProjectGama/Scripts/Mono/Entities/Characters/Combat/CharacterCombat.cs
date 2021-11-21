@@ -30,7 +30,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
         public virtual void InitializeAiModules()
         {
-            
+            if (combatModules == null) combatModules = new List<AiModule>();
         }
 
         public virtual void Update()
@@ -45,7 +45,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
         public virtual void BeginMeleeAttack(GameObject target)
         {
-
+        
         }
 
         public virtual bool CanBeginMeleeAttack(GameObject target)
@@ -112,6 +112,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         {
             return false;
         }
+
+        public abstract bool IsWithinAttackRange(float attackTargetDistance, bool useDist2 = false);
         
         public virtual void SetAutoShootTarget(Func<GameObject> target)
         {
