@@ -11,6 +11,7 @@ using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 {
+    [JsonObject(MemberSerialization.OptIn)]
     public class MudTrap : StationaryTrap, ITileNotified
     {
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("How much are entities slowed down when walking over this trap. 0.25 represents slow down by 25%.")]

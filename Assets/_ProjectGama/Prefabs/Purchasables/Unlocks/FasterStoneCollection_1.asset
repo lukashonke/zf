@@ -53,7 +53,7 @@ MonoBehaviour:
   name: Train Stone Miners
   shortDescription: Increases speed of stone mining.
   longDescription: 
-  icon: {fileID: 21300000, guid: ed2f43c58f405e5448d3c7fd1eb07c5f, type: 3}
+  icon: {fileID: 21300000, guid: 051c5441200d26f4ba9572f6b59ea7f7, type: 3}
   requiresUnlocked: 
   requiresPurchased: []
   disabledPurchases: []

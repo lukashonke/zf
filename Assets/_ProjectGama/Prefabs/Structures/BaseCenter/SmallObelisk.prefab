@@ -178,6 +178,42 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: aimingState
+      Entry: 7
+      Data: _ProjectGama.Scripts.Common.Aiming.PlayerAimingState, Assembly-CSharp
+    - Name: abort
+      Entry: 5
+      Data: false
+    - Name: id
+      Entry: 6
+      Data: 
+    - Name: confirmed
+      Entry: 5
+      Data: false
+    - Name: position
+      Entry: 7
+      Data: UnityEngine.Vector3, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: callback
+      Entry: 6
+      Data: 
+    - Name: polygonPositions
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: spawnUnitWaypoint
       Entry: 7
       Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
@@ -289,7 +325,8 @@ MonoBehaviour:
   height: 1
   regenerateHpAmount: 10
   regenerateHpIntervalSec: 1
-  canBeAttackedWhenSeen: 0
+  delayToRegenerateHpSinceReceivedDamage: 10
+  canBeAttackedWhenSeen: 1
   unmaskFow: 0
   unmaskFowSize: {x: 0, y: 0}
   parentStructure: {fileID: 0}
@@ -297,6 +334,7 @@ MonoBehaviour:
   buildUnitsInProgressCount: 1
   buildDurationMul: 1
   isWalkable: 1
+  buildingBoost: 0
   material: 0
   isBuilding: 1
   visibilityRangeTiles: 8

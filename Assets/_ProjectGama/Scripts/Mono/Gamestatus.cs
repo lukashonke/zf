@@ -6,6 +6,7 @@ using _ProjectGama.Scripts.Common;
 using _ProjectGama.Scripts.Mono.Entities.Structures.Buildings;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
+using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
@@ -42,7 +43,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         public int playerPopulation;
         public int populationLimit;
 
-        public int initialPopulationLimitBoost = 20;
+        public int currentBuildCapacityTokens;
 
         public Dictionary<GameResource, ResourceMetadata> resourceMetadata = new Dictionary<GameResource, ResourceMetadata>();
         
@@ -93,14 +94,14 @@ namespace Assets._ProjectGama.Scripts.Mono
             
             resourceMetadata[GameResource.Iron].tradeSettings.priceFor1WhenBoughtForMoney = 100;
 
-            resourceMetadata[GameResource.PiercingArrow].tradeSettings.priceFor1WhenBoughtForMoney = 1;
-            resourceMetadata[GameResource.PiercingArrow].tradeSettings.slotTaken = 1;
+            resourceMetadata[GameResource.ImprovedArrow].tradeSettings.priceFor1WhenBoughtForMoney = 1;
+            resourceMetadata[GameResource.ImprovedArrow].tradeSettings.slotTaken = 1;
 
-            resourceMetadata[GameResource.PiercingStoneBullet].tradeSettings.priceFor1WhenBoughtForMoney = 2;
-            resourceMetadata[GameResource.PiercingStoneBullet].tradeSettings.slotTaken = 1;
+            resourceMetadata[GameResource.ImprovedStoneBullet].tradeSettings.priceFor1WhenBoughtForMoney = 2;
+            resourceMetadata[GameResource.ImprovedStoneBullet].tradeSettings.slotTaken = 1;
 
-            resourceMetadata[GameResource.PiercingIronBullet].tradeSettings.priceFor1WhenBoughtForMoney = 4;
-            resourceMetadata[GameResource.PiercingIronBullet].tradeSettings.slotTaken = 1;
+            resourceMetadata[GameResource.ImprovedIronBullet].tradeSettings.priceFor1WhenBoughtForMoney = 4;
+            resourceMetadata[GameResource.ImprovedIronBullet].tradeSettings.slotTaken = 1;
         }
 
         public void Awake()
@@ -389,7 +390,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             //moneyText.text = $"{Utils.FormatMoney(resources[GameResource.Money])}g";
             Gamesystem.Instance.MapEditor.zombieStatusText.text = $"{activityPointsNoKilling} AP";
 
-            if (playerPopulation > populationLimit)
+            if (playerPopulation >= populationLimit)
             {
                 Gamesystem.Instance.MapEditor.populationText.color = Color.red;
                 Gamesystem.Instance.MapEditor.populationText.text = $"{playerPopulation}/{populationLimit}";
@@ -398,6 +399,18 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 Gamesystem.Instance.MapEditor.populationText.color = Color.white;
                 Gamesystem.Instance.MapEditor.populationText.text = $"{playerPopulation}/{populationLimit}";
+            }
+
+            var buildCapacityLimit = Gamesystem.Instance.upgradableConstants.buildCapacityTokens;
+            if (currentBuildCapacityTokens >= buildCapacityLimit)
+            {
+                Gamesystem.Instance.MapEditor.buildCapacityText.color = Color.red;
+                Gamesystem.Instance.MapEditor.buildCapacityText.text = $"{currentBuildCapacityTokens}/{buildCapacityLimit}";
+            }
+            else
+            {
+                Gamesystem.Instance.MapEditor.buildCapacityText.color = Color.white;
+                Gamesystem.Instance.MapEditor.buildCapacityText.text = $"{currentBuildCapacityTokens}/{buildCapacityLimit}";
             }
 
             foreach (var kp in resources)
@@ -432,6 +445,17 @@ namespace Assets._ProjectGama.Scripts.Mono
                     else
                     {
                         metadata.uiPanelLimitInfo.text = $"/{limit}";
+
+                        if (limit <= kp.Value)
+                        {
+                            metadata.uiPanelAmountInfo.color = Color.red;
+                            metadata.uiPanelLimitInfo.color = Color.red;
+                        }
+                        else
+                        {
+                            metadata.uiPanelAmountInfo.color = Color.white;
+                            metadata.uiPanelLimitInfo.color = Color.white;
+                        }
                     }
                 }
 
@@ -492,7 +516,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             return resourceLimits[resource] - resources[resource];
         }
 
-        private readonly WaitForSeconds updateStatusTextWait = new WaitForSeconds(1f);
+        private readonly WaitForSecondsRealtime updateStatusTextWait = new WaitForSecondsRealtime(1f);
 
         public IEnumerator UpdateStatusTexts()
         {
@@ -540,9 +564,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        public void OnPistolAmmoAutobuy(bool b) => OnAutobuy(b, GameResource.PiercingStoneBullet);
-        public void OnRifleAmmoAutobuy(bool b) => OnAutobuy(b, GameResource.PiercingIronBullet);
-        public void OnArrowAutobuy(bool b) => OnAutobuy(b, GameResource.PiercingArrow);
+        public void OnPistolAmmoAutobuy(bool b) => OnAutobuy(b, GameResource.ImprovedStoneBullet);
+        public void OnRifleAmmoAutobuy(bool b) => OnAutobuy(b, GameResource.ImprovedIronBullet);
+        public void OnArrowAutobuy(bool b) => OnAutobuy(b, GameResource.ImprovedArrow);
 
         private void OnAutobuy(bool b, GameResource resource)
         {
@@ -646,6 +670,35 @@ namespace Assets._ProjectGama.Scripts.Mono
             UpdatePopulationInfo();
         }
 
+        public void OnEntityCreated(Entity entity)
+        {
+            currentBuildCapacityTokens += entity.buildCapacityTokens;
+        }
+
+        public void OnEntityDestroyed(Entity entity)
+        {
+            currentBuildCapacityTokens -= entity.buildCapacityTokens;
+        }
+        
+        public void OnConstructionEntityCreated(ConstructionEntity cEntity)
+        {
+            var entity = cEntity.prefab.GetEntityIncludeParent();
+            
+            currentBuildCapacityTokens += entity.buildCapacityTokens;
+        }
+
+        public void OnConstructionEntityDestroyed(ConstructionEntity cEntity)
+        {
+            var entity = cEntity.prefab.GetEntityIncludeParent();
+            
+            currentBuildCapacityTokens -= entity.buildCapacityTokens;
+        }
+
+        public int GetFreeBuildCapacityTokens()
+        {
+            return Gamesystem.Instance.upgradableConstants.buildCapacityTokens - currentBuildCapacityTokens;
+        }
+
         public int GetResourceStorageCapacity()
         {
             if (GameobjectHolder.Instance.structures.ContainsKey(typeof(StorageBox)))
@@ -672,11 +725,11 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             if (GameobjectHolder.Instance.structures.ContainsKey(typeof(Cottage)))
             {
-                populationLimit = GameobjectHolder.Instance.structures[typeof(Cottage)].Where(b => b != null && b.isAlive).Sum(c => ((Cottage)c).GetPopulationLimitGenerate()) + initialPopulationLimitBoost;
+                populationLimit = GameobjectHolder.Instance.structures[typeof(Cottage)].Where(b => b != null && b.isAlive).Sum(c => ((Cottage)c).GetPopulationLimitGenerate()) + Gamesystem.Instance.resourceSettings.initialPopulationLimitBoost;
             }
             else
             {
-                populationLimit = initialPopulationLimitBoost;
+                populationLimit =  + Gamesystem.Instance.resourceSettings.initialPopulationLimitBoost;
             }
 
             UpdatePopulationInfo();
@@ -796,6 +849,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public float GetItemBuildDuration(PrefabIds id)
         {
+            if (Constants.InstantBuild) return 0.5f;
+            
             if (currentCosts.ContainsKey(id))
             {
                 return currentCosts[id].buildDuration;

@@ -266,10 +266,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         public override void DeleteMe()
         {
-            foreach (var kp in resources)
+            /*foreach (var kp in resources)
             {
                 Gamesystem.Instance.Status.RemoveResource(kp.Value, kp.Key, false);
-            }
+            }*/
 
             base.DeleteMe();
         }

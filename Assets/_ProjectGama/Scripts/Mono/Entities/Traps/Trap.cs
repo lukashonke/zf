@@ -65,6 +65,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Thickness of trigger")][OnValueChanged("RedrawTrigger")]
         public float triggerThickness = 0.5f;
+        
+        public Worker operatedBy;
 
         protected bool parentInitialized = false;
 
@@ -429,21 +431,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             GameobjectHolder.Instance.traps.Remove(this);
         }
-
-        /// <summary>
-        /// return tile position near this trap.
-        /// This position is the 'access' point to working with this trap - if someone wants to do something with this trap - eg. reload it, this is the position he must go to.
-        /// </summary>
-        public Vector3Int? GetWorkerAccessPoint()
+        
+        public static Vector3Int? GetWorkerAccessPoint(Quaternion originalRotation, Vector3Int tilePosition)
         {
             const bool onlyFromBehind = false;
 
-            if (this.workerAccessPoint != null)
-            {
-                return Gamesystem.Instance.GroundTilemap.WorldToCell(this.workerAccessPoint.transform.position);
-            }
-
-            var tilePosition = GetTilePosition(Gamesystem.Instance.GroundTilemap);
             var direction = Utils.GetHeading(originalRotation);
             var directionInt = TilemapUtils.Cast(direction);
 
@@ -489,7 +481,67 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return posFound;
         }
 
-        public Worker operatedBy;
+        /// <summary>
+        /// return tile position near this trap.
+        /// This position is the 'access' point to working with this trap - if someone wants to do something with this trap - eg. reload it, this is the position he must go to.
+        /// </summary>
+        public Vector3Int? GetWorkerAccessPoint()
+        {
+            const bool onlyFromBehind = false;
+
+            if (this.workerAccessPoint != null)
+            {
+                return Gamesystem.Instance.GroundTilemap.WorldToCell(this.workerAccessPoint.transform.position);
+            }
+
+            var tilePosition = GetTilePosition(Gamesystem.Instance.GroundTilemap);
+
+            return GetWorkerAccessPoint(originalRotation, tilePosition);
+            
+            /*var direction = Utils.GetHeading(originalRotation);
+            var directionInt = TilemapUtils.Cast(direction);
+
+            Vector3Int? posFound = null;
+            while (!posFound.HasValue)
+            {
+                var tilemaps = new Tilemap[] {Gamesystem.Instance.StructuresTilemap, Gamesystem.Instance.TerrainTilemap};
+
+                // behind heading
+                var positionToSeek = tilePosition - directionInt;
+
+                TileBase[] tiles = TilemapUtils.GetTilesAtPosition(positionToSeek, tilemaps);
+                if (!tiles.Any())
+                {
+                    posFound = positionToSeek;
+                    break;
+                }
+
+                if (!onlyFromBehind)
+                {
+                    // next to heading from left
+                    positionToSeek = tilePosition + new Vector3Int(1, 0, 0);
+                    tiles = TilemapUtils.GetTilesAtPosition(positionToSeek, tilemaps);
+                    if (!tiles.Any())
+                    {
+                        posFound = positionToSeek;
+                        break;
+                    }
+
+                    // next to heading from right
+                    positionToSeek = tilePosition + new Vector3Int(-1, 0, 0);
+                    tiles = TilemapUtils.GetTilesAtPosition(positionToSeek, tilemaps);
+                    if (!tiles.Any())
+                    {
+                        posFound = positionToSeek;
+                        break;
+                    }
+                }
+
+                break;
+            }
+
+            return posFound;*/
+        }
 
         public void SetBeingOperatedBy(Worker worker)
         {
@@ -696,6 +748,28 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         
         public override bool WhenBuiltOnWallOccupiesFullWall()
         {
+            return true;
+        }
+        
+        public override bool EditorCheckCanExistHere(params GameObject[] ignore)
+        {
+            var thisTilePos = GetTilePosition(Gamesystem.Instance.StructuresTilemap);
+            
+            foreach (Collider2D around in Utils.GetObjectsAtPosition(GetPosition(), 6f))
+            {
+                var entity = around.gameObject.GetEntity();
+
+                if (entity == this || ignore.Contains(around.gameObject)) continue;
+                
+                if (entity != null && entity is Trap)
+                {
+                    if (entity.GetTilePosition(Gamesystem.Instance.StructuresTilemap) == thisTilePos)
+                    {
+                        return false;
+                    }
+                }
+            }
+
             return true;
         }
         

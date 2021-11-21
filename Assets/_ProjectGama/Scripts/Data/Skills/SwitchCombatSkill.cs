@@ -48,7 +48,7 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
             }
             
             character.SetIsCastingSkill(false);
-            character.Message("skill triggered");
+            //character.Message("skill triggered");
         }
 
         public override bool CanTrigger(EntitySkill entitySkill, Entity entity, SkillTriggerData skillTriggerData)

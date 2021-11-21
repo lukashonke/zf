@@ -635,6 +635,7 @@ MonoBehaviour:
   carriedById: 0
   currentlyVisibleDueToFow: 0
   builtByWorker: 1
+  buildCapacityTokens: 1
   buildDuration: 12
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
@@ -698,6 +699,8 @@ MonoBehaviour:
   distanceToSetEnemyAsAttackTarget: 0.5
   meleeDistance: 0.5
   isCurrentlyMeleeAttacking: 0
+  isMovementStoppedDueToMeleeAttack: 0
+  isMovementStoppedDueToMeleeAttackTime: 0
   meleeDamage: 10
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5

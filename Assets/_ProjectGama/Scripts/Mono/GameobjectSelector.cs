@@ -159,6 +159,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             Gamesystem.Instance.MapEditor.orderItem.SetActive(false);
             Gamesystem.Instance.MapEditor.ordersPanel.SetActive(false);
+
+            StartCoroutine(RedrawSelectionCoroutine());
         }
 
         private bool IsDragNDropSelecting()
@@ -169,7 +171,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private bool IsDoubleClick()
         {
-            return Time.time - lastClickTime < doubleClickDuration && Vector3.Distance(lastClickPos, Utils.GetMousePosition()) < doubleClickMaxDistance;
+            return Time.unscaledTime - lastClickTime < doubleClickDuration && Vector3.Distance(lastClickPos, Utils.GetMousePosition()) < doubleClickMaxDistance;
         }
 
         private int GetSelectPriority(Collider2D collider)
@@ -208,7 +210,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 doubleClick = IsDoubleClick();
 
-                lastClickTime = Time.time;
+                lastClickTime = Time.unscaledTime;
                 lastClickPos = Utils.GetMousePosition();
                 isSelecting = false;
 
@@ -236,7 +238,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                     }
                                     else if (entity is Soldier soldier)
                                     {
-                                        toSelect = GameobjectHolder.Instance.soldiers.Where(s => ((Soldier)s).currentWeapon == soldier.currentWeapon);
+                                        toSelect = GameobjectHolder.Instance.soldiers.Where(s => ((Soldier)s).soldierType == soldier.soldierType);
                                     }
 
                                     if (toSelect != null)
@@ -416,9 +418,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 if (!redrawSelected)
                 {
-                    if (Time.time > nextSelectedUpdate)
+                    if (Time.unscaledTime > nextSelectedUpdate)
                     {
-                        nextSelectedUpdate = Time.time + selectedUpdateInterval;
+                        nextSelectedUpdate = Time.unscaledTime + selectedUpdateInterval;
                         redrawSelected = true;
                     }
                 }
@@ -804,6 +806,17 @@ namespace Assets._ProjectGama.Scripts.Mono
             return true;
         }
         
+        private WaitForSecondsRealtime redrawSelectionWaiter = new WaitForSecondsRealtime(.5f);
+
+        private IEnumerator RedrawSelectionCoroutine()
+        {
+            while (true)
+            {
+                yield return redrawSelectionWaiter;
+                RedrawSelection();
+            }
+        }
+        
         public void RedrawSelection()
         {
             OnSelectionChange(GetSelectedEntities(), false, true);
@@ -812,7 +825,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         private void OnSelectionChangeCharacters(List<Entity> selected)
         {
             var actions = new List<PlayerOrder>();
-
+            
             if (selected.Count == 1 && selected[0] is Player player)
             {
                 var skillActions = player.skillActions;

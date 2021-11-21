@@ -13,6 +13,7 @@ namespace Assets._ProjectGama.Scripts.Mono
     public class PlaceholderUpdater : MonoBehaviour
     {
         public Func<Vector3, Vector3, List<Vector3Int>> visualiseTilesFunc;
+        public Color? visualiseTilesColor;
         public Func<Vector3, Vector3, List<Action>> visualiseShapesFunc;
 
         public Action onStart;
@@ -43,30 +44,31 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private IEnumerator PlaceholderTilesUpdateCoroutine()
         {
-            yield return new WaitForSeconds(.1f);
+            yield return new WaitForSecondsRealtime(.1f);
 
-            var waiter = new WaitForSeconds(.1f);
+            var waiter = new WaitForSecondsRealtime(.1f);
 
             while (true)
             {
                 var position = Gamesystem.Instance.StructuresTilemap.WorldToCell(this.transform.position);
 
-                if (position != previousTile || Time.time > nextUpdate)
+                if (position != previousTile || Time.unscaledTime > nextUpdate)
                 {
-                    nextUpdate = Time.time + updateInterval;
+                    nextUpdate = Time.unscaledTime + updateInterval;
 
                     previousTile = position;
 
                     VisualiseTiles();
                 }
 
-                yield return waiter;
+                yield return null;
+                //yield return waiter;
             }
         }
 
         private IEnumerator PlaceholderShapesUpdateCoroutine()
         {
-            yield return new WaitForSeconds(.1f);
+            yield return new WaitForSecondsRealtime(.1f);
 
             while (true)
             {
@@ -151,7 +153,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             var tilemap = Gamesystem.Instance.StructuresTilemap;
 
             var size = new Vector3(0.3f, 0.3f);
-            var color = new Color(0.1509879f, 0.3007129f, 0.8207547f, 0.4039216f);
+            var color = visualiseTilesColor ?? new Color(0.1509879f, 0.3007129f, 0.8207547f, 0.4039216f);
 
             foreach (Vector3Int tile in tiles)
             {

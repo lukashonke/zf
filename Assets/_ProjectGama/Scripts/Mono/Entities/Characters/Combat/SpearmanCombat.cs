@@ -52,6 +52,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             combatModules.Add(meleeAttackModule);
             character.Ai.Modules.Add(meleeAttackModule);
         }
+        
+        public override bool IsWithinAttackRange(float attackTargetDistance, bool useDist2=false)
+        {
+            if (useDist2)
+            {
+                return attackTargetDistance <= character.meleeDistance * character.meleeDistance;
+            }
+            
+            return attackTargetDistance <= character.meleeDistance;
+        }
 
         private IEnumerator RandomSpearMovement()
         {
@@ -199,8 +209,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
             //TODO nový panic rezim - bude random strilet
             var retValue = angleToAttackTarget < 6f;
-
-            Debug.Log("can attack? " + retValue + "(" + angleToAttackTarget + ")");
 
             return retValue;
         }

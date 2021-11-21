@@ -4,7 +4,8 @@
     {
         None,
         Automatic,
-        Guard,
-        Patrol
+        GuardSpecificPosition,
+        Patrol,
+        GuardCurrentPosition
     }
 }

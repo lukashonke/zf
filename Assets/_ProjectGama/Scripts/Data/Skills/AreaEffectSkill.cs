@@ -66,7 +66,7 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
                     {
                         if (result == AimingCallbackType.Confirm)
                         {
-                            entity.StartCoroutine(CastCoroutine(character, character.aimingState.position));
+                            entity.StartCoroutine(CastCoroutine(character, character.aimingState.position, entitySkillData));
                         }
                     }, polygonAimingPoints);
                 
@@ -74,16 +74,18 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
                 }
                 else
                 {
-                    entity.StartCoroutine(CastCoroutine(character, null));
+                    entity.StartCoroutine(CastCoroutine(character, null, entitySkillData));
                 }
             }
 
             return TriggerResult.Trigered;
         }
         
-        private IEnumerator CastCoroutine(Character character, Vector3? aimPosition)
+        private IEnumerator CastCoroutine(Character character, Vector3? aimPosition, EntitySkill entitySkillData)
         {
             character.SetIsCastingSkill(true, this, castDuration);
+            
+            entitySkillData.SetTriggerResult(TriggerResult.Trigered);
             
             Quaternion rotation = character.transform.rotation;
 

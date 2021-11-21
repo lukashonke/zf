@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Reflection;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
@@ -51,13 +52,19 @@ namespace Assets._ProjectGama.Scripts.Util
         public const int DEFAULT_LAYER = 0;
         public const int GROUNDTRAP_LAYER = 16;
         public const int COLLIDER_WITH_WALLS_LAYER = 19;
+        public const int ROCKS_LAYER = 14;
+        public const int TREE_LAYER = 21;
+        public const int BUILDINGS_LAYER = 25;
 
         public const int pathfindingBuildingTag = 8;
 
         public static int seeLayerMask = 1 << Utils.SOLDIERS_LAYER | 1 << Utils.ENEMIES_LAYER | 1 << Utils.DOOR_LAYER | 1 << Utils.GROUNDTRAP_LAYER | 1 << Utils.UNWALKABLE_LAYER;
+        public static int seeLayerIncludingBuildingMask = 1 << Utils.SOLDIERS_LAYER | 1 << Utils.ENEMIES_LAYER | 1 << Utils.DOOR_LAYER | 1 << Utils.GROUNDTRAP_LAYER | 1 << Utils.UNWALKABLE_LAYER | 1 << BUILDINGS_LAYER;
         public static int seeEntitesMask = 1 << Utils.SOLDIERS_LAYER | 1 << Utils.ENEMIES_LAYER;
+        public static int seeEntitesSoldiersMask = 1 << Utils.SOLDIERS_LAYER;
         public static int seeLayerDeadBodyMask = 1 << Utils.DEADBODY_LAYER;
         public static int seeLayerDeadBodyAndAliveMask = seeLayerMask | seeLayerDeadBodyMask;
+        public static int resourcesLayer = 1 << Utils.ROCKS_LAYER | 1 << Utils.TREE_LAYER;
 
         public static int livingLayerMask = 1 << Utils.SOLDIERS_LAYER | 1 << Utils.ENEMIES_LAYER | 1 << Utils.DEADBODY_LAYER;
         
@@ -853,6 +860,7 @@ namespace Assets._ProjectGama.Scripts.Util
                 placeholderUpdater.onStart = e.OnPlaceholderStart;
                 placeholderUpdater.onEnd = e.OnPlaceholderEnd;
                 placeholderUpdater.onUpdate = e.OnPlaceholderUpdate;
+                placeholderUpdater.visualiseTilesColor = e.GetPlaceholderVisualiseTilesColor();
 
                 e.UpdatePlaceholderUpdater(placeholderUpdater);
 
@@ -956,6 +964,8 @@ namespace Assets._ProjectGama.Scripts.Util
                 construction.buildDuration = Gamestatus.Instance.GetItemBuildDuration(entity.prefabId);
                 construction.canWalkOnThisEntity = entity.CanWalkOnThisEntity();
             }
+            
+            construction.OnAfterCreated();
 
             var shadow = newPlaceholder.transform.Find("Shadow");
             if (shadow != null)
@@ -1001,6 +1011,45 @@ namespace Assets._ProjectGama.Scripts.Util
             }
 
             return newPlaceholder;
+        }
+
+        public static List<Vector3Int> GetFloodedWalkableTiles(Vector3Int from, int tiles, int maxDistance, HashSet<Vector3Int> filter, bool onlySeenTiles=true)
+        {
+            var retValue = new HashSet<Vector3Int>();
+
+            var fromWorld = TilemapUtils.TileCenter(from, Gamesystem.Instance.StructuresTilemap);
+            
+            Stack<Vector3Int> stack = new Stack<Vector3Int>();
+            stack.Push(from);
+            
+            while (stack.Any())
+            {
+                var tile = stack.Pop();
+
+                if (retValue.Contains(tile)) continue;
+                
+                if (CanStepOn(tile, true))
+                {
+                    if ((from - tile).magnitude <= maxDistance)
+                    {
+                        if (retValue.Add(tile))
+                        {
+                            //tiles--;
+                            //if (tiles <= 0) break;
+                            
+                            stack.Push(new Vector3Int(tile.x + 1, tile.y, tile.z));
+                            stack.Push(new Vector3Int(tile.x - 1, tile.y, tile.z));
+                            stack.Push(new Vector3Int(tile.x, tile.y + 1, tile.z));
+                            stack.Push(new Vector3Int(tile.x, tile.y - 1, tile.z));
+                        }
+                    }
+                }
+            }
+
+            return retValue.OrderBy(v => (v - from).sqrMagnitude)
+                .Take(tiles)
+                .Where(tile => !filter.Contains(tile))
+                .Where(tile => !onlySeenTiles || Utils.CanSee(fromWorld, TilemapUtils.TileCenter(tile, Gamesystem.Instance.StructuresTilemap))).ToList();
         }
 
         /// <summary>
@@ -1052,13 +1101,13 @@ namespace Assets._ProjectGama.Scripts.Util
                     return Gamesystem.References.resourceCorpseIcon;
                 case GameResource.DefaultArrow:
                     return Gamesystem.References.resourceArrowsIcon;
-                case GameResource.PiercingArrow:
+                case GameResource.ImprovedArrow:
                     return Gamesystem.References.resourcePiercingArrowsIcon;
                 case GameResource.DefaultStoneBullet:
                     return Gamesystem.References.resourceStoneBulletIcon;
-                case GameResource.PiercingStoneBullet:
+                case GameResource.ImprovedStoneBullet:
                     return Gamesystem.References.resourcePiercingStoneBulletIcon;
-                case GameResource.PiercingIronBullet:
+                case GameResource.ImprovedIronBullet:
                     return Gamesystem.References.resourceStoneBulletIcon;
                 case GameResource.DefaultMagicBullet:
                 case GameResource.InfiniteAmmo:
@@ -1139,11 +1188,11 @@ namespace Assets._ProjectGama.Scripts.Util
                     return Gamesystem.References.corpseResource;
                 case GameResource.DefaultArrow:
                     return Gamesystem.References.defaultArrowResource;
-                case GameResource.PiercingArrow:
+                case GameResource.ImprovedArrow:
                     return Gamesystem.References.piercingArrowResource;
                 case GameResource.DefaultStoneBullet:
                     return Gamesystem.References.defaultStoneBulletResource;
-                case GameResource.PiercingStoneBullet:
+                case GameResource.ImprovedStoneBullet:
                     return Gamesystem.References.piercingStoneBulletResource;
                 case GameResource.Iron:
                     return Gamesystem.References.ironResource;
@@ -1175,10 +1224,10 @@ namespace Assets._ProjectGama.Scripts.Util
                     return "Wheat";
                 case GameResource.Corpse:
                     return "Corpse";
-                case GameResource.PiercingArrow:
-                    return "Piercing Arrow";
-                case GameResource.PiercingStoneBullet:
-                    return "Piercing Stone Bullet";
+                case GameResource.ImprovedArrow:
+                    return "Improved Arrow";
+                case GameResource.ImprovedStoneBullet:
+                    return "Improved Stone Bullet";
                 case GameResource.DefaultArrow:
                     return "Arrow";
                 case GameResource.DefaultStoneBullet:
@@ -1187,7 +1236,7 @@ namespace Assets._ProjectGama.Scripts.Util
                     return "Magic Bullet";
                 case GameResource.InfiniteAmmo:
                     return "Infinite Ammo";
-                case GameResource.PiercingIronBullet:
+                case GameResource.ImprovedIronBullet:
                     return "Iron Bullet";
                 case GameResource.Iron:
                     return "Iron";
@@ -1507,11 +1556,13 @@ namespace Assets._ProjectGama.Scripts.Util
             return interval;
         }
 
-        public static float PingBetweenAngles(float angle, float speed)
+        public static float PingBetweenAngles(float angle, float speed, bool unscaledTime=true)
         {
-            var stage = (Time.time*speed) % (angle * 4) > (angle*2) ? -1 : 1;
+            var time = unscaledTime ? Time.unscaledTime : Time.time;
+            
+            var stage = (time*speed) % (angle * 4) > (angle*2) ? -1 : 1;
 
-            return ((Time.time * speed) % (angle*2) - angle) * stage;
+            return ((time * speed) % (angle*2) - angle) * stage;
         }
 
         public static bool IsAnyHotkeyButtonDown()
@@ -1545,6 +1596,32 @@ namespace Assets._ProjectGama.Scripts.Util
             }
 
             return hotkey.ToString();
+        }
+        
+        public static T GetCopyOf<T>(this Component comp, T other) where T : Component
+        {
+            Type type = comp.GetType();
+            if (type != other.GetType()) return null; // type mis-match
+            BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Default | BindingFlags.DeclaredOnly;
+            PropertyInfo[] pinfos = type.GetProperties(flags);
+            foreach (var pinfo in pinfos) {
+                if (pinfo.CanWrite) {
+                    try {
+                        pinfo.SetValue(comp, pinfo.GetValue(other, null), null);
+                    }
+                    catch { } // In case of NotImplementedException being thrown. For some reason specifying that exception didn't seem to catch it, so I didn't catch anything specific.
+                }
+            }
+            FieldInfo[] finfos = type.GetFields(flags);
+            foreach (var finfo in finfos) {
+                finfo.SetValue(comp, finfo.GetValue(other));
+            }
+            return comp as T;
+        }
+        
+        public static T AddCopyComponent<T>(this GameObject go, T toAdd) where T : Component
+        {
+            return go.AddComponent<T>().GetCopyOf(toAdd) as T;
         }
     }
 }

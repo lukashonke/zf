@@ -48,7 +48,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
         public override void OnUpdate(Character character)
         {
-            if (character.attackTarget != null && !character.attackTarget.isAlive)
+            if (character.attackTarget != null && !character.attackTarget.isAlive) // attack target is dead
             {
                 character.SetAttackTarget(null, true);
 
@@ -114,6 +114,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                 if (!hated.isAlive)
                 {
                     continue;
+                }
+
+                if (character is Soldier soldier && soldier.HasFixedAttackTargetByPlayer())
+                {
+                    if (soldier.attackTarget != hated)
+                    {
+                        continue;
+                    }
                 }
 
                 if (onlyThoseWithLessThanMaxAttackers && (hated.GetMaxAttackers() != -1 && hated.attackersCount >= hated.GetMaxAttackers()))
@@ -185,7 +193,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
             if (canSetRotate)
             {
                 character.SetMovementAutorotation(false);
-                character.SetRotationTarget(character.attackTarget.GetPosition());
+                character.SetRotationTarget(target.GetPosition());
             }
         }
     }

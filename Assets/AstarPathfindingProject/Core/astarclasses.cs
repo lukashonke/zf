@@ -550,6 +550,13 @@ namespace Pathfinding {
         public bool repulsorAdd;
         public uint repulsorStrength;
 
+        public bool setPathBait;
+        public bool pathBaitUpdateMonsters;
+        public bool pathBaitUpdateMonstersValue;
+        //public List<int> pathBaitEntityClasses; // TODO
+        //public bool pathBaitAdd;
+        //public uint pathBaitStrength;
+
 		/// <summary>If true, all nodes' walkable variable will be set to <see cref="setWalkability"/></summary>
 		public bool modifyWalkability;
 
@@ -691,6 +698,38 @@ namespace Pathfinding {
                             }
 						}
 					}
+                }
+                
+                if (setPathBait)
+                {
+	                if (pathBaitUpdateMonsters)
+	                {
+		                node.monsterPathBait = pathBaitUpdateMonstersValue;
+	                }
+	                
+	                /*if (pathBaitAdd)
+	                {
+		                if(node.pathBaitEntityClasses == null) node.pathBaitEntityClasses = new ConcurrentDictionary<int, uint>();
+
+		                foreach (int repulsorZombieClass in pathBaitEntityClasses)
+		                {
+			                if (!node.pathBaitEntityClasses.ContainsKey(repulsorZombieClass))
+			                {
+				                node.pathBaitEntityClasses.TryAdd(repulsorZombieClass, (uint) pathBaitStrength);
+			                }
+		                }
+	                }
+	                else
+	                {
+		                
+		                if (pathBaitEntityClasses != null)
+		                {
+			                foreach (int repulsorZombieClass in pathBaitEntityClasses)
+			                {
+				                node.pathBaitEntityClasses.TryRemove(repulsorZombieClass, out _);
+			                }
+		                }
+	                }*/
                 }
 
 				//Update tags

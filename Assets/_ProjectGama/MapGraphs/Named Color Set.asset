@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a01c4f686400ae2a2a6aae7f55d65835, type: 3}
+  m_Name: Named Color Set
+  m_EditorClassIdentifier: 
+  serializedObjectVersion:
+    version: 1.12.1
+  serializedLinkedSets: []
+  namedColorDataSet:
+    elements:
+    - id: 8d9270f9-87c2-4f6d-889c-e474a360f03d
+      name: Grass
+      color:
+        serializedVersion: 2
+        rgba: 4284389467
+    - id: 037e58ed-e6a6-4b65-b3fb-3a4f8610a1f8
+      name: Rock
+      color:
+        serializedVersion: 2
+        rgba: 4281677123
+    - id: 05dd6788-f7ac-4e92-8248-bc6f84332ae5
+      name: MapBorder
+      color:
+        serializedVersion: 2
+        rgba: 4278190080
+    - id: 27b82019-ef50-4b61-9c24-28315f41d330
+      name: Empty
+      color:
+        serializedVersion: 2
+        rgba: 4294967295
+    orderedIds:
+    - 8d9270f9-87c2-4f6d-889c-e474a360f03d
+    - 037e58ed-e6a6-4b65-b3fb-3a4f8610a1f8
+    - 05dd6788-f7ac-4e92-8248-bc6f84332ae5
+    - 27b82019-ef50-4b61-9c24-28315f41d330
+  serializedNames: []
+  serializedColors: []

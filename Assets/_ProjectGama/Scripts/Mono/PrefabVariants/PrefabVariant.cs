@@ -3,12 +3,16 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.PrefabVariants
 {
-    public abstract class PrefabVariant : MonoBehaviour
+    public class PrefabVariant : SerializedMonoBehaviour
     {
+        public List<AbstractPrefabVariantType> variantTypes = new List<AbstractPrefabVariantType>();
+        
         public void Start()
         {
             var child = this.transform.GetChild(0);
@@ -17,9 +21,24 @@ namespace Assets._ProjectGama.Scripts.Mono.PrefabVariants
 
             ApplyOnStart(child.gameObject);
 
+            var light = this.gameObject.GetComponent<Light2D>();
+            if (light != null) // workaround - light not being disabled when object is destroyed
+            {
+                light.enabled = false;
+            }
+
             Destroy(this);
         }
 
-        public abstract void ApplyOnStart(GameObject e);
+        public void ApplyOnStart(GameObject e)
+        {
+            if (variantTypes != null)
+            {
+                foreach (var variantType in variantTypes)
+                {
+                    variantType.ApplyOnStart(this.gameObject, e);
+                }
+            }   
+        }
     }
 }

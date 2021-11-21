@@ -247,13 +247,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             laser.DisablePrepare();
             Destroy(laserGo, 1f);
 
+            ammo--;
+            
             if (ammo < ammoConsumedOnShot)
             {
                 SetUnloaded();
             }
 
             nextFireTime = Time.time + fireInterval;
-            ammo--;
             isFiring = false;
         }
 

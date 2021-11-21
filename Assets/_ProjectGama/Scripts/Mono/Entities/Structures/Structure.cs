@@ -182,6 +182,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
         }
 
+        public override void FixedUpdate()
+        {
+            base.FixedUpdate();
+
+            if (this is BaseCenter)
+            {
+                
+            }
+        }
+
         public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
         {
             if (isBuilding)
@@ -316,6 +326,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             (GetNeighbourWall(new Vector3Int(tilePosition.x + 1, tilePosition.y, tilePosition.z)) as DynamicSpriteWall)?.UpdateCurrentSprite();
             (GetNeighbourWall(new Vector3Int(tilePosition.x, tilePosition.y + 1, tilePosition.z)) as DynamicSpriteWall)?.UpdateCurrentSprite();
             (GetNeighbourWall(new Vector3Int(tilePosition.x, tilePosition.y - 1, tilePosition.z)) as DynamicSpriteWall)?.UpdateCurrentSprite();
+
+            NotifyNearbyEntities(Utils.seeEntitesSoldiersMask);
         }
 
         private void RefreshTrapTriggers()
@@ -402,7 +414,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             var bounds = GetPathfindingBounds();
 
-            base.DeleteMe();
+            if (isBuilding)
+            {
+                bounds = physicsCollider.bounds;
+            }
 
             DespawnAttachedPooledObjects();
 
@@ -455,6 +470,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             UpdatePathfindingGraph(bounds, true);
 
             RefreshTrapTriggers();
+            
+            base.DeleteMe();
         }
 
         protected Structure GetNeighbourWall(Vector3Int pos)
@@ -873,7 +890,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
             
             build.buildStart = Time.time;
-            build.buildEnd = Time.time + (build.menuItem.buildDuration * buildDurationMul * (1 - buildingBoost));
+            build.buildEnd = Time.time + (build.menuItem.GetBuildDuration() * buildDurationMul * (1 - buildingBoost));
 
             scheduledBuilds.Add(build);
             
@@ -962,7 +979,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 if (newBuildingItem != null)
                 {
                     newBuildingItem.buildStart = Time.time;
-                    newBuildingItem.buildEnd = Time.time + newBuildingItem.menuItem.buildDuration;
+                    newBuildingItem.buildEnd = Time.time + newBuildingItem.menuItem.GetBuildDuration();
 
                     inProgressBuilds.Add(newBuildingItem);
                     newBuildingItem.inProgress = true;
@@ -1118,6 +1135,50 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public virtual Type GetRepresentingTypeForGameobjectHolder()
         {
             return this.GetType();
+        }
+        
+        public override bool EditorCheckCanExistHere(params GameObject[] ignore)
+        {
+            var thisTilePos = GetTilePosition(Gamesystem.Instance.StructuresTilemap);
+            
+            foreach (Collider2D around in Utils.GetObjectsAtPosition(GetPosition(), 6f))
+            {
+                var entity = around.gameObject.GetEntity();
+
+                if (entity == this || ignore.Contains(around.gameObject)) continue;
+
+                if (ignore.Any())
+                {
+                    bool ignoreThis = false;
+                    
+                    foreach (GameObject o in ignore)
+                    {
+                        if (around.gameObject.transform.IsChildOf(o.transform))
+                        {
+                            ignoreThis = true;
+                            continue;
+                        }
+
+                        if (o.transform.IsChildOf(around.gameObject.transform))
+                        {
+                            ignoreThis = true;
+                            continue;
+                        }
+                    }
+
+                    if (ignoreThis) continue;
+                }
+                
+                if (entity != null && entity is Structure)
+                {
+                    if (entity.GetTilePosition(Gamesystem.Instance.StructuresTilemap) == thisTilePos)
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            return true;
         }
     }
 }

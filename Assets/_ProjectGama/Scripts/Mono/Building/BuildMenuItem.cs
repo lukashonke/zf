@@ -57,7 +57,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         /// <summary>
         /// true if this can be built even if zombies are nearby the building position
         /// </summary>
-        public bool canBuildNearZombies;
+        public bool ignoreBuildChecks;
+
+        public bool ignoreNearbyMonstersChecks;
 
         /// <summary>
         /// UI icon
@@ -169,6 +171,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
             {
                 previousBgMaterial = this.go.GetComponent<Image>().material;
             }
+        }
+
+        public float GetBuildDuration()
+        {
+            if (Constants.InstantBuild)
+            {
+                return 0.5f;
+            }
+
+            return buildDuration;
         }
 
         private GameObject go;

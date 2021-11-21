@@ -206,8 +206,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             Initialize();
-
-            currentWanderCloserToPlayerDistancePerSecond = wanderCloserToPlayerDistancePerSecond;
+            
+            SetRandomWanderDistanceDecreasePerSecond(wanderCloserToPlayerDistancePerSecond);
         }
 
         public override void Start()
@@ -276,7 +276,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             Ai.Modules.Add(new LeadZombieModule(aiUpdateInterval));
 
-            Ai.Modules.Add(new RandomWanderModule(aiUpdateInterval, true, maxWanderDistance, slowlyWanderCloserToPlayer));
+            Ai.Modules.Add(new RandomWanderModule(aiUpdateInterval, true));
 
             Ai.Modules.Add(new FollowNoiseModule(aiUpdateInterval));
 

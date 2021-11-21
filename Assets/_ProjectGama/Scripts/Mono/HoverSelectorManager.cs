@@ -46,7 +46,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (colliders.Length > 0)
                 {
-                    Debug.Log(colliders.Length);
+                    //Debug.Log(colliders.Length);
                     Entity entity = null;
 
                     foreach (var collider1 in colliders)

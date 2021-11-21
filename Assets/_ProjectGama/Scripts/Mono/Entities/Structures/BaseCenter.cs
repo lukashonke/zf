@@ -28,5 +28,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             return true;
         }
+
+        public override void OnDie(Entity killer)
+        {
+            base.OnDie(killer);
+            
+            Gamesystem.Instance.GamespaceCanvas.AddSingleScreenMessage(Vector3.zero, "This is a temporary solution to tell you that you lost!", 20f, false, 0f, Color.red);
+        }
     }
 }

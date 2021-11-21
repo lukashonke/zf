@@ -46,7 +46,7 @@ namespace _ProjectGama.Scripts.Common.Aiming
 
             if (displayMaxDistanceRing)
             {
-                ShapesDrawer.Draw(() => Shapes.Draw.RingDashed(from, Quaternion.Euler(0, 0, Time.time % 360), dashRingStyle, maxLength, lineThickness, aimColor), 0.1f, entity.gameObject, false, "radius" + entity.aimingState.id);
+                ShapesDrawer.Draw(() => Shapes.Draw.RingDashed(from, Quaternion.Euler(0, 0, Time.unscaledTime % 360), dashRingStyle, maxLength, lineThickness, aimColor), 0.1f, entity.gameObject, false, "radius" + entity.aimingState.id);
             }
             
             switch (lineStyle)

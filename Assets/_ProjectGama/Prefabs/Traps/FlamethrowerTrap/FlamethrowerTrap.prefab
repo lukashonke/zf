@@ -352,7 +352,46 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: aimingState
+      Entry: 7
+      Data: _ProjectGama.Scripts.Common.Aiming.PlayerAimingState, Assembly-CSharp
+    - Name: abort
+      Entry: 5
+      Data: false
+    - Name: id
+      Entry: 6
+      Data: 
+    - Name: confirmed
+      Entry: 5
+      Data: false
+    - Name: position
+      Entry: 7
+      Data: UnityEngine.Vector3, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: callback
+      Entry: 6
+      Data: 
+    - Name: polygonPositions
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: Ai
+      Entry: 6
+      Data: 
+    - Name: castBar
       Entry: 6
       Data: 
     - Name: animationReferences
@@ -463,7 +502,7 @@ MonoBehaviour:
       Data: 
     - Name: damageModifiers
       Entry: 7
-      Data: 7|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[Assets._ProjectGama.Scripts.Common.DamageModifiers.DamageModifier,
+      Data: 7|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[_ProjectGama.Scripts.Data.DamageModifiers.DamageModifier,
         Assembly-CSharp]], mscorlib
     - Name: comparer
       Entry: 7
@@ -562,6 +601,7 @@ MonoBehaviour:
   carriedById: 0
   currentlyVisibleDueToFow: 0
   builtByWorker: 1
+  buildCapacityTokens: 1
   buildDuration: 4
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
@@ -595,6 +635,7 @@ MonoBehaviour:
   attackTargetDistance: 0
   lastHeardSoundIntensity: 0
   canSeeThroughDoor: 0
+  aiStatus: 0
   hearSoundMinIntensity: 50
   minHearSoundChance: 5
   hearSoundChanceIncreasePerIntensityPoint: 1
@@ -617,18 +658,25 @@ MonoBehaviour:
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
   pathAccessibleCheckInterval: 0.5
+  moveSpeedEffectsMul: 1
+  moveSpeedEffectsAdd: 0
   meleeAttackReuse: 1
   nextMeleeAttackTime: 0
   distanceToSetEnemyAsAttackTarget: 0.5
   meleeDistance: 0.5
   isCurrentlyMeleeAttacking: 0
+  isMovementStoppedDueToMeleeAttack: 0
+  isMovementStoppedDueToMeleeAttackTime: 0
   meleeDamage: 10
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1
   meleeAttackHitDuration: 0.4
   attackingDisabled: 0
-  attackSpeedBoost: 1
+  attackAccuracy: 1
+  attackAccuracyMul: 1
+  attackAccuracyAdd: 0
+  meleeAttackSpeedMul: 1
   meleeReflectDamageMul: 0
   projectileCollideWithDeadBodyAndStopChance: 20
   projectileColliderWithDeadBodyAndAlterDamageChance: 100
@@ -647,6 +695,7 @@ MonoBehaviour:
   enableAnimator: 1
   meleeAttackSchedulesEnd: 0
   structureStandingOn: {fileID: 0}
+  currentVisualsName: 
   transformationCoroutineRunning: 0
   trapTrigger: {fileID: 0}
   workerAccessPoint: {fileID: 0}
@@ -654,6 +703,8 @@ MonoBehaviour:
   reloadIndicator: {fileID: 0}
   triggerTiles: []
   reloadTrapSpeed: 2
+  reloadTrapSpeedMul: 1
+  reloadTrapSpeedAdd: 0
   assignedWorkers: []
   triggeredBy: []
   maxTriggerDistanceFromTrap: 2

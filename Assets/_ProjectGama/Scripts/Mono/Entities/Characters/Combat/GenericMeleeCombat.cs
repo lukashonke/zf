@@ -82,6 +82,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             }
         }
 
+        public override bool IsWithinAttackRange(float attackTargetDistance, bool useDist2=false)
+        {
+            if (useDist2)
+            {
+                return attackTargetDistance <= character.meleeDistance * character.meleeDistance;
+            }
+            
+            return attackTargetDistance <= character.meleeDistance;
+        }
+
         public override void MeleeAttackAnimationHit()
         {
             base.MeleeAttackAnimationHit();
@@ -99,11 +109,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                 var targetEntity = meleeAttackTarget.GetEntity();
                 if (targetEntity != null)
                 {
-                    var dist = Utils.Dist1(character.GetPosition(), targetEntity.GetBoundsPosition(character.GetPosition()));
+                    var dist = Utils.Dist2(character.GetPosition(), targetEntity.GetBoundsPosition(character.GetPosition()));
 
                     int damage = character.meleeDamage + Random.Range(-character.meleeDamageRandomAdd, character.meleeDamageRandomAdd);
 
-                    if (dist <= character.meleeDistance)
+                    if (IsWithinAttackRange(dist, true))
                     {
                         if (!Utils.CalculateAttackMiss(targetEntity, character, character.attackType))
                         {

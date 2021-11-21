@@ -40,9 +40,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
                 {
                     //Debug.Log("CAN see");
 
-                    var dist = Utils.Dist1(player.attackTarget.GetBoundsPosition(player.GetPosition()), player.GetPosition());
+                    var dist = Utils.Dist2(player.attackTarget.GetBoundsPosition(player.GetPosition()), player.GetPosition());
 
-                    if (dist <= player.meleeDistance && player.CanBeginMeleeAttack(player.attackTarget.gameObject))
+                    if (player.combat.IsWithinAttackRange(dist, true) && player.CanBeginMeleeAttack(player.attackTarget.gameObject))
                     {
                         if (player.nextMeleeAttackTime < Time.time)
                         {

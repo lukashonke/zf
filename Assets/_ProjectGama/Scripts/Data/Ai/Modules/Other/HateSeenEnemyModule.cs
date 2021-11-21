@@ -66,7 +66,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
         public override void OnUpdate(Character character)
         {
-            var collidersCount = Physics2D.OverlapCircleNonAlloc(character.GetPosition(), visibilityRange, buffer, Utils.seeLayerMask);
+            var collidersCount = Physics2D.OverlapCircleNonAlloc(character.GetPosition(), visibilityRange, buffer, Utils.seeLayerIncludingBuildingMask);
             
             int visibleEnemies = 0;
 

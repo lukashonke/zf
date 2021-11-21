@@ -9,9 +9,9 @@
         Stone,
 
         // ammo
-        PiercingArrow,
-        PiercingStoneBullet,
-        PiercingIronBullet,
+        ImprovedArrow,
+        ImprovedStoneBullet,
+        ImprovedIronBullet,
 
         Explosium,
 

@@ -25,13 +25,13 @@ namespace Assets._ProjectGama.Scripts.Util.Animation
 
         public override void SetTrigger(string name)
         {
-            if (!enabled) return;
+            if (!enabled || animator == null) return;
             animator.SetTrigger(name);
         }
         
         public override void SetBool(string name, bool val)
         {
-            if (!enabled) return;
+            if (!enabled || animator == null) return;
 
             if (animator.GetBool(name) != val)
             {
@@ -41,19 +41,19 @@ namespace Assets._ProjectGama.Scripts.Util.Animation
 
         public override void ResetTrigger(string name)
         {
-            if (!enabled) return;
+            if (!enabled || animator == null) return;
             animator.ResetTrigger(name);
         }
 
         public override void SetSpeed(float speed)
         {
-            if (!enabled) return;
+            if (!enabled || animator == null) return;
             animator.speed = speed;
         }
 
         public override void SetFloat(string name, float val)
         {
-            if (!enabled) return;
+            if (!enabled || animator == null) return;
             animator.SetFloat(name, val);
         }
 
@@ -67,7 +67,10 @@ namespace Assets._ProjectGama.Scripts.Util.Animation
 
         public override void Destroy()
         {
-            GameObject.Destroy(animator);
+            if (animator != null)
+            {
+                GameObject.Destroy(animator);
+            }
         }
     }
 }
