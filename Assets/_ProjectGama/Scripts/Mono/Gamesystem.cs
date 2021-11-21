@@ -101,6 +101,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("References")] public TileNotifier TileNotifier;
         [FoldoutGroup("References")] public UltimateTextDamageManager TextManager;
         [FoldoutGroup("References")] public MapgenSceneSettings MapGenSceneSettings;
+        [FoldoutGroup("References")] public MinimapController MinimapController;
+        [FoldoutGroup("References")] public GameObject CameraHolder;
         
         [Required]
         public GameObject World;
@@ -166,6 +168,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             MapGenSceneSettings = GameObject.Find("Level").GetComponent<MapgenSceneSettings>();
             World = GameObject.Find("World");
             WorldGenerated = GameObject.Find("World_Generated");
+            MinimapController = GameObject.Find("MinimapCamera").GetComponent<MinimapController>();
+            CameraHolder = GameObject.Find("CameraHolder");
 
             if (MapGenSceneSettings == null)
             {

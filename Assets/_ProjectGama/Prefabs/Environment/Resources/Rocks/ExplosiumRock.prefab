@@ -239,7 +239,48 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: aimingState
+      Entry: 7
+      Data: _ProjectGama.Scripts.Common.Aiming.PlayerAimingState, Assembly-CSharp
+    - Name: abort
+      Entry: 5
+      Data: false
+    - Name: id
+      Entry: 6
+      Data: 
+    - Name: confirmed
+      Entry: 5
+      Data: false
+    - Name: position
+      Entry: 7
+      Data: UnityEngine.Vector3, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: callback
+      Entry: 6
+      Data: 
+    - Name: polygonPositions
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+  hp: 6000
+  armor: 0
+  maxHp: 6000
+  maxArmor: 0
   parentEntity: {fileID: 0}
+  parentEntityEntity: {fileID: 0}
   rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
@@ -248,6 +289,8 @@ MonoBehaviour:
   statusbar: {fileID: 0}
   spriteRenderer: {fileID: 0}
   parentCompositeStructure: {fileID: 0}
+  minimapBlipPrefab: {fileID: 683858672802971051, guid: e6a5ed9f4a1380c4495931e7fbe9bb45,
+    type: 3}
   onBuiltSound: 
   onDieSound: 
   onArrowHitSound: 
@@ -263,10 +306,6 @@ MonoBehaviour:
   activityPoints: 0
   physicalSize: 1
   physicalWeight: 1
-  hp: 6000
-  armor: 0
-  maxHp: 6000
-  maxArmor: 0
   isAlive: 0
   armorStrength: 0
   armorType: 0
@@ -277,6 +316,7 @@ MonoBehaviour:
   carriedById: 0
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
+  buildCapacityTokens: 0
   buildDuration: 4
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0

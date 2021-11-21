@@ -560,6 +560,8 @@ MonoBehaviour:
   statusbar: {fileID: 0}
   spriteRenderer: {fileID: 0}
   parentCompositeStructure: {fileID: 0}
+  minimapBlipPrefab: {fileID: 683858672802971051, guid: 408bc66b3ecd6cf43ac15e7a093555a5,
+    type: 3}
   onBuiltSound: 
   onDieSound: 
   onArrowHitSound: 
@@ -644,10 +646,12 @@ MonoBehaviour:
   pathAccessibleCheckInterval: 0.5
   moveSpeedEffectsMul: 1
   moveSpeedEffectsAdd: 0
+  hasMeleeAttack: 1
   meleeAttackReuse: 1
   nextMeleeAttackTime: 0
   distanceToSetEnemyAsAttackTarget: 0.5
   meleeDistance: 0.5
+  meleeDistanceReductionInAttackOrder: 0.3
   isCurrentlyMeleeAttacking: 0
   isMovementStoppedDueToMeleeAttack: 0
   isMovementStoppedDueToMeleeAttackTime: 0

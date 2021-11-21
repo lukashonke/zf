@@ -68000,6 +68000,7 @@ MonoBehaviour:
   buildingModeIndicator: {fileID: 2084226981345254029}
   damageView: {fileID: 0}
   gameActionsDropdown: {fileID: 7035442424202338643}
+  minimapImageObject: {fileID: 7525058145577594337}
   buildNoZombiesAreaRadius: 5
   isChangingTrigger: 0
   changingTriggerTrap: {fileID: 0}
@@ -79337,7 +79338,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 186.75, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7035442425707066388
@@ -90182,7 +90183,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 14, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &7035442426165119318
@@ -96419,8 +96420,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.0004272461, y: 1.1773987}
-  m_SizeDelta: {x: 0.8200073, y: -2.6799927}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5914112722141571433
 CanvasRenderer:

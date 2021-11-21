@@ -81,6 +81,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public Dropdown gameActionsDropdown;
 
+        public GameObject minimapImageObject;
+
         public BuildMenuCategory[] buildMenus;
 
         public float buildNoZombiesAreaRadius = 5f;
@@ -2969,5 +2971,15 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public List<ScheduledBuild> scheduledBuilds = new List<ScheduledBuild>();
         public List<ScheduledBuild> inProgressBuilds = new List<ScheduledBuild>();
+
+        public void OnMinimapPointerEnter()
+        {
+            Debug.Log("enter");
+        }
+
+        public void OnMinimapPointerExit()
+        {
+            Debug.Log("exit");
+        }
     }
 }

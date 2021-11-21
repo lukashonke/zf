@@ -289,6 +289,8 @@ MonoBehaviour:
   statusbar: {fileID: 0}
   spriteRenderer: {fileID: 0}
   parentCompositeStructure: {fileID: 0}
+  minimapBlipPrefab: {fileID: 683858672802971051, guid: b4dba1ec1e648fa44aeb2e538a4cbd40,
+    type: 3}
   onBuiltSound: 
   onDieSound: 
   onArrowHitSound: 
