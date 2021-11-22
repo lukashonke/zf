@@ -78,6 +78,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("How many zombies can attack this soldier. If more zombies are attacking this player, other zombies will ignore him.")]
         public int maxAttackers = 10;
 
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("When enemies are closer than this distance, the soldier will auto attack them (go to them and fight them).")]
+        public float maxDistanceToAutoAttackEnemy = 5f;
+
         
 
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Melee")][Tooltip("Critical change of melee attack. Max is 1000.")][ShowIf("hasMeleeAttack")]
@@ -226,8 +229,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         combat = new HybridCharacterCombat(this, new List<CharacterCombat>()
                         {
+                            new ShootingSoldierCombat(this) { combatName = "ranged"},
                             new AnimationMeleeCombat(this) { combatName = "melee"},
-                            new ShootingSoldierCombat(this) { combatName = "ranged"}
                         });
                         break;
                     }

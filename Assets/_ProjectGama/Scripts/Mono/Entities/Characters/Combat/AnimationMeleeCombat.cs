@@ -40,14 +40,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         public override void Start()
         {
             base.Start();
-
-            // TOOD unhardcode
-            clip = this.character.animationReferences["melee"];
         }
         
         public override void InitializeAiModules()
         {
             base.InitializeAiModules();
+            
+            clip = this.character.animationReferences["melee"];
+
 
             var attackClosestModule = new AttackClosestModule(0.1f, true, () => true, true, true);
             combatModules.Add(attackClosestModule);
@@ -61,6 +61,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         public override void BeginMeleeAttack(GameObject target)
         {
             base.BeginMeleeAttack(target);
+
+            if (meleeHitEntities == null)
+            {
+                meleeHitEntities = new HashSet<Entity>();
+            }
 
             character.StartCoroutine(AttackCoroutine());
         }
@@ -117,7 +122,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                 if (notifyParentAboutCollisions.gameObject.name == "Weapon")
                 {
                     var entity = collision.gameObject.GetEntity();
-                    if (entity != null && entity.isAlive && !entity.IsFriendly(soldier) && !meleeHitEntities.Contains(entity))
+                    if (entity != null && entity.isAlive && !entity.IsFriendly(soldier) && (!meleeHitEntities?.Contains(entity) ?? true))
                     {
                         if (!Utils.CalculateAttackMiss(entity, soldier, character.attackType))
                         {

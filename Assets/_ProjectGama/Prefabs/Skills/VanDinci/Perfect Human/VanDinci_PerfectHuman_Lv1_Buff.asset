@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e6b71a7c1b0544f3860240148ecdb437, type: 3}
-  m_Name: VanDinciPerfectHuman_Lv1_Buff
+  m_Name: VanDinci_PerfectHuman_Lv1_Buff
   m_EditorClassIdentifier: 
   serializationData:
     SerializedFormat: 2
@@ -102,13 +102,15 @@ MonoBehaviour:
     - Name: aiming
       Entry: 6
       Data: 
-  skillName: Perfect Human
+  skillName: Perfect Human Helper Skill
   description: Perfect Human
   reuseDelay: 3
   castDuration: 0.8
   defaultIcon: {fileID: 21300000, guid: a85e399c9d0fad142bd213e6d41ab573, type: 3}
   canMoveWhileCasting: 0
   additionalSkillCalled: {fileID: 11400000}
+  onCastBehaviourTree: {fileID: 0}
+  onCastBehaviourTreeRepeated: 0
   areaType: 1
   hitEffectPrefab: {fileID: 0}
   hitEffectLifetime: 0

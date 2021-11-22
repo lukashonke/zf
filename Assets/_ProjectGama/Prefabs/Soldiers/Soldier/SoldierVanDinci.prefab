@@ -528,9 +528,9 @@ MonoBehaviour:
     - Name: loadedAmmoEffect
       Entry: 6
       Data: 
-  hp: 400
+  hp: 200
   armor: 0
-  maxHp: 400
+  maxHp: 200
   maxArmor: 0
   parentEntity: {fileID: 0}
   parentEntityEntity: {fileID: 0}
@@ -617,8 +617,8 @@ MonoBehaviour:
   sedatedUntil: 0
   regenerateHpAmount: 2
   regenerateHpIntervalSec: 0.5
-  regenerateHpDelaySinceReceivingDamage: 5
-  moveSpeed: 1.1
+  regenerateHpDelaySinceReceivingDamage: 10
+  moveSpeed: 1
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
   rotationSpeed: 1000
@@ -632,12 +632,12 @@ MonoBehaviour:
   meleeAttackReuse: 0
   nextMeleeAttackTime: 0
   distanceToSetEnemyAsAttackTarget: 7
-  meleeDistance: 0.7
+  meleeDistance: 0.6
   meleeDistanceReductionInAttackOrder: 0.3
   isCurrentlyMeleeAttacking: 0
   isMovementStoppedDueToMeleeAttack: 0
   isMovementStoppedDueToMeleeAttackTime: 0
-  meleeDamage: 60
+  meleeDamage: 40
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.33
   meleeAttackFixedRotationDuration: 1
@@ -709,6 +709,7 @@ MonoBehaviour:
   visibilityRange: 7
   instantRotateTowardsTargetBeforeFiring: 0
   maxAttackers: 10
+  maxDistanceToAutoAttackEnemy: 5
   meleeCriticalHitChance: 0
   meleeCriticalDamageMultiplier: 4
   rangedCriticalDamageMultiplier: 4
@@ -727,7 +728,7 @@ MonoBehaviour:
   usesAmmo: 0
   isReloading: 0
   maxShootDistanceReductionInAttackOrder: 0.5
-  shootDamage: 90
+  shootDamage: 70
   maxShootDistance: 5
   maxAngleToShoot: 8
   isHoldingFire: 0

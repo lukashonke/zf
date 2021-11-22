@@ -225,6 +225,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             UpdateBuildItemHovers();
 
+            bool consoleOpened = QuantumConsole.Instance.IsActive;
+
             if (scheduledBuilds.Count > 0)
             {
                 foreach (ScheduledBuild build in scheduledBuilds)
@@ -241,6 +243,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
 
             if (Gamesystem.Instance.MouseOverUi()) return;
+
+            if (consoleOpened) return;
 
             if (Input.GetKeyDown(KeyCode.Space))
             {

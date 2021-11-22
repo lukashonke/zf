@@ -48,6 +48,10 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
         [Sirenix.OdinInspector.ShowIf("requiresAiming")]
         public PlayerAiming aiming;
 
+        public GameObject prefabToSpawnOnTargets;
+
+        public float prefabToSpawnOnTargetsLifetime;
+
         public override TriggerResult Trigger(EntitySkill entitySkillData, Entity entity, TriggerType triggerType, SkillTriggerData skillTriggerData)
         {
             if (triggerType != TriggerType.ClickOnSkill) return TriggerResult.None;
@@ -160,6 +164,15 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
                             if (Utils.ChanceCheck(effect.chance, 1000))
                             {
                                 entity.GetEffects().AddEffect(entity, effect, effect.CreateStackId(character.GetEntityId()), character);
+                            }
+                        }
+
+                        if (prefabToSpawnOnTargets != null)
+                        {
+                            var effect = Instantiate(prefabToSpawnOnTargets, entity.GetPosition(), Quaternion.identity, entity.transform);
+                            if (prefabToSpawnOnTargetsLifetime > 0)
+                            {
+                                Object.Destroy(effect, prefabToSpawnOnTargetsLifetime);
                             }
                         }
                         

@@ -604,7 +604,7 @@ MonoBehaviour:
   regenerateHpAmount: 1
   regenerateHpIntervalSec: 2
   regenerateHpDelaySinceReceivingDamage: 10
-  moveSpeed: 1.1
+  moveSpeed: 1
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
   rotationSpeed: 1000
@@ -687,6 +687,7 @@ MonoBehaviour:
   visibilityRange: 7
   instantRotateTowardsTargetBeforeFiring: 0
   maxAttackers: 10
+  maxDistanceToAutoAttackEnemy: 5
   meleeCriticalHitChance: 0
   meleeCriticalDamageMultiplier: 4
   rangedCriticalDamageMultiplier: 4

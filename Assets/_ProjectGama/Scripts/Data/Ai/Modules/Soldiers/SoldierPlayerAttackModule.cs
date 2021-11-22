@@ -35,6 +35,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
             if (canMoveToAttackTarget && soldier.attackTarget != null)
             {
                 var dist2 = Utils.Dist2(soldier.GetPosition(), soldier.attackTarget.GetBoundsPosition(soldier.GetPosition()));
+
+                if (!soldier.HasFixedAttackTargetByPlayer()) // attack target not fixed by player so it was automatic, check distance
+                {
+                    if (dist2 > soldier.maxDistanceToAutoAttackEnemy * soldier.maxDistanceToAutoAttackEnemy)
+                    {
+                        return;
+                    }
+                }
                 
                 if (soldier.combat.IsWithinAttackRange(dist2, true))
                 {

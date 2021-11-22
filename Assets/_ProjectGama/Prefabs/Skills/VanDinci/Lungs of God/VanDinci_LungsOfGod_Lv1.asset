@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e6b71a7c1b0544f3860240148ecdb437, type: 3}
-  m_Name: VanDinciMightyLungs_Lv1
+  m_Name: VanDinci_LungsOfGod_Lv1
   m_EditorClassIdentifier: 
   serializationData:
     SerializedFormat: 2
@@ -159,10 +159,10 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-  skillName: Mighty Lungs Lv1
+  skillName: Lungs of God Lv1
   description: 'For 10 seconds, enemies will have 0% attack accuracy and will move
     40% slower. '
-  reuseDelay: 45
+  reuseDelay: 30
   castDuration: 0.5
   defaultIcon: {fileID: 21300000, guid: 66a3783e7fe2f644898bcd4cb98395d5, type: 3}
   canMoveWhileCasting: 0
@@ -182,3 +182,6 @@ MonoBehaviour:
   requiresAiming: 1
   rotateTowardsTarget: 1
   canAffectSelf: 0
+  prefabToSpawnOnTargets: {fileID: 4820539300550631127, guid: 6b7d9a0b34f896e47abe0830696ac9c9,
+    type: 3}
+  prefabToSpawnOnTargetsLifetime: 10

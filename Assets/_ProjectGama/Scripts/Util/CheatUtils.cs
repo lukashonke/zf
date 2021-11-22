@@ -18,7 +18,7 @@ namespace Assets._ProjectGama.Scripts.Util
                 {
                     if (character.level < level)
                     {
-                        for (int i = character.level; i <= level; i++)
+                        for (int i = character.level; i < level; i++)
                         {
                             character.LevelUp();
                         }

@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e6b71a7c1b0544f3860240148ecdb437, type: 3}
-  m_Name: VanDinciMightyLungs_Lv2
+  m_Name: VanDinci_LungsOfGod_Lv2
   m_EditorClassIdentifier: 
   serializationData:
     SerializedFormat: 2
@@ -34,7 +34,7 @@ MonoBehaviour:
         Assembly-CSharp
     - Name: duration
       Entry: 4
-      Data: 10
+      Data: 15
     - Name: onlyOneEffectOfThisTypeOnEntity
       Entry: 5
       Data: false
@@ -52,10 +52,10 @@ MonoBehaviour:
       Data: 1
     - Name: damagePerInterval
       Entry: 3
-      Data: 5
+      Data: 10
     - Name: damageIntervals
       Entry: 3
-      Data: 10
+      Data: 15
     - Name: damageAttackType
       Entry: 3
       Data: 0
@@ -68,7 +68,7 @@ MonoBehaviour:
         Assembly-CSharp
     - Name: duration
       Entry: 4
-      Data: 10
+      Data: 15
     - Name: onlyOneEffectOfThisTypeOnEntity
       Entry: 5
       Data: false
@@ -93,7 +93,7 @@ MonoBehaviour:
         Assembly-CSharp
     - Name: duration
       Entry: 4
-      Data: 10
+      Data: 15
     - Name: onlyOneEffectOfThisTypeOnEntity
       Entry: 5
       Data: false
@@ -193,8 +193,8 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-  skillName: Mighty Lungs Lv2
-  description: 'For 10 seconds, enemies will have 0% attack accuracy and will move
+  skillName: Lungs of God Lv2
+  description: 'For 15 seconds, enemies will have 0% attack accuracy and will move
     40% slower. Applies damage over time. '
   reuseDelay: 45
   castDuration: 0.5
@@ -216,3 +216,6 @@ MonoBehaviour:
   requiresAiming: 1
   rotateTowardsTarget: 1
   canAffectSelf: 0
+  prefabToSpawnOnTargets: {fileID: 4820539300550631127, guid: 6b7d9a0b34f896e47abe0830696ac9c9,
+    type: 3}
+  prefabToSpawnOnTargetsLifetime: 15

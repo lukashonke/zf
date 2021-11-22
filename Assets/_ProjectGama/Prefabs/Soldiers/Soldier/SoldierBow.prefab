@@ -783,6 +783,7 @@ MonoBehaviour:
   visibilityRange: 7
   instantRotateTowardsTargetBeforeFiring: 0
   maxAttackers: 10
+  maxDistanceToAutoAttackEnemy: 5
   meleeCriticalHitChance: 750
   meleeCriticalDamageMultiplier: 4
   rangedCriticalDamageMultiplier: 4
@@ -792,7 +793,7 @@ MonoBehaviour:
   guardTarget: {x: 0, y: 0, z: 0}
   hasRangedAttack: 1
   fullAutoShootInterval: 0.2
-  reloadDuration: 1.15
+  reloadDuration: 1.5
   reloadDurationMul: 1
   aimDurationMul: 1
   canReloadWhileMoving: 0

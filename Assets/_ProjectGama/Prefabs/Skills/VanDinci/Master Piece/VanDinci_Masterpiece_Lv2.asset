@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d8c7efd3087748f0ac4ad2008e9fd342, type: 3}
-  m_Name: VanDinciMasterpiece_Lv1
+  m_Name: VanDinci_Masterpiece_Lv2
   m_EditorClassIdentifier: 
   serializationData:
     SerializedFormat: 2
@@ -49,7 +49,7 @@ MonoBehaviour:
       Data: 0
     - Name: $v
       Entry: 3
-      Data: 100
+      Data: 1000
     - Name: 
       Entry: 8
       Data: 
@@ -59,14 +59,17 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-  skillName: "Mistrovsk\xE9 D\xEDlo"
-  description: "Van Dinci zapo\u010Dne pr\xE1ci na jednom z jeho dokonal\xFDch obraz\u016F.
-    -animace - vyt\xE1hne stojan, pl\xE1tno a za\u010Dne na m\xEDst\u011B malovat."
+  skillName: Masterpiece Lv2
+  description: Van Dinci begins working on one of his masterpiece paintings. When
+    painting is finished, gold will be received. Painting can be interrupted and
+    resumed later.
   reuseDelay: 1
-  castDuration: 10
+  castDuration: 60
   defaultIcon: {fileID: 21300000, guid: 88ca89629c6993449b7e8534c0522627, type: 3}
   canMoveWhileCasting: 0
   additionalSkillCalled: {fileID: 0}
+  onCastBehaviourTree: {fileID: 0}
+  onCastBehaviourTreeRepeated: 0
   canAbortByMoving: 1
   continueProgressOnAbort: 1
   restartWhenFinished: 1

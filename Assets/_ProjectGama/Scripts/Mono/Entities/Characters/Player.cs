@@ -321,11 +321,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             
             level ++;
 
-            if (notifyPlayerWhenLevelUp)
-            {
-                Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info, Guid.NewGuid().GetHashCode(), $"{GetEntityUiTitle()} leveled up!", $"{GetEntityUiTitle()}'s level is now {level}", 10f, Gamesystem.Instance.visualSettings.GetPrefabIcon(prefabId));
-            }
-            
             Message("Level up!");
 
             bool anySkillAdded = false;
@@ -355,6 +350,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (anySkillAdded)
             {
                 BuildSkills();
+                
+                if (notifyPlayerWhenLevelUp)
+                {
+                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info, Guid.NewGuid().GetHashCode(), $"{GetEntityUiTitle()} leveled up and gained new skill!", $"{GetEntityUiTitle()}'s level is now {level}", 10f, Gamesystem.Instance.visualSettings.GetPrefabIcon(prefabId));
+                }
+            }
+            else
+            {
+                if (notifyPlayerWhenLevelUp)
+                {
+                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info, Guid.NewGuid().GetHashCode(), $"{GetEntityUiTitle()} leveled up!", $"{GetEntityUiTitle()}'s level is now {level}", 10f, Gamesystem.Instance.visualSettings.GetPrefabIcon(prefabId));
+                }
             }
         }
 

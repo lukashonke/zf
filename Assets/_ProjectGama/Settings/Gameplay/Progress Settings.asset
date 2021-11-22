@@ -30,14 +30,42 @@ MonoBehaviour:
       hotkey: 119
       slot: 9
     - skill: {fileID: 11400000, guid: 3dc8659f5c2d56d46a9635edf68ab633, type: 2}
-      levelRequired: 3
+      levelRequired: 4
       hotkey: 101
       slot: 10
     - skill: {fileID: 11400000, guid: f42b9dcfc99f10449b1cc92802837ae1, type: 2}
-      levelRequired: 4
+      levelRequired: 6
+      hotkey: 114
+      slot: 11
+    - skill: {fileID: 11400000, guid: da864f16b99181a4b9c8ad9a6b521a97, type: 2}
+      levelRequired: 8
+      hotkey: 113
+      slot: 8
+    - skill: {fileID: 11400000, guid: 6abb59f64689c3447b663fc5efb9fc17, type: 2}
+      levelRequired: 10
+      hotkey: 119
+      slot: 9
+    - skill: {fileID: 11400000, guid: 299a3f4c9ce58a547810c972f632c8e7, type: 2}
+      levelRequired: 12
+      hotkey: 101
+      slot: 10
+    - skill: {fileID: 11400000, guid: 264dea77653a208488a0766a9b16125f, type: 2}
+      levelRequired: 14
       hotkey: 114
       slot: 11
     upgradeUnlocks:
     - upgrade: {fileID: 11400000, guid: 7198f78fdd4d4a24197f7dfe0e60c1bc, type: 2}
+      levelRequired: 3
+    - upgrade: {fileID: 11400000, guid: 14244916f086b5941a24d893aafb6650, type: 2}
       levelRequired: 5
-  levelUpExperienceRequired: 000000000000000064000000f4010000e8030000b80b00001027000030750000a086010020a1070040420f0000ca9a3b
+    - upgrade: {fileID: 11400000, guid: 637be9880b2d23545a8992b5befc0bca, type: 2}
+      levelRequired: 7
+    - upgrade: {fileID: 11400000, guid: b1937f330bdf89846b4cc1ba12a4c642, type: 2}
+      levelRequired: 9
+    - upgrade: {fileID: 11400000, guid: d9c76e833e276b14991a40786a5a5d1d, type: 2}
+      levelRequired: 10
+    - upgrade: {fileID: 11400000, guid: 51b07f4fd96eb3247b14897b3b836475, type: 2}
+      levelRequired: 11
+    - upgrade: {fileID: 11400000, guid: 9821558f1447d6741baaf79da933e188, type: 2}
+      levelRequired: 13
+  levelUpExperienceRequired: 0000000000000000c8000000f4010000e8030000b80b00001027000030750000a086010020a1070040420f0080841e00c0c62d0000093d00404b4c0000ca9a3b

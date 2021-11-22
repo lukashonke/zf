@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62462fb950cd4dd3bff38e051d9a01ce, type: 3}
-  m_Name: VanDinciLevel_ReloadUpgrade
+  m_Name: VanDinci_Level7
   m_EditorClassIdentifier: 
   serializationData:
     SerializedFormat: 2
@@ -53,6 +53,14 @@ MonoBehaviour:
   behaviourTreeRepeated: 0
   statChanges:
   - field:
+      _baseInfo: Assets._ProjectGama.Scripts.Mono.Entities.Characters.Soldier|shootDamage
+    setType: 1
+    value: 20
+  - field:
       _baseInfo: Assets._ProjectGama.Scripts.Mono.Entities.Characters.Soldier|reloadDuration
     setType: 1
-    value: -0.5
+    value: -0.1
+  - field:
+      _baseInfo: Assets._ProjectGama.Scripts.Mono.Entities.Characters.Soldier|meleeDamage
+    setType: 1
+    value: 10
