@@ -610,7 +610,7 @@ MonoBehaviour:
     - Name: loadedAmmoEffect
       Entry: 6
       Data: 
-  hp: 100
+  hp: 10000
   armor: 0
   maxHp: 100
   maxArmor: 0
@@ -792,7 +792,7 @@ MonoBehaviour:
   guardTarget: {x: 0, y: 0, z: 0}
   hasRangedAttack: 1
   fullAutoShootInterval: 0.2
-  reloadDuration: 1.5
+  reloadDuration: 1.15
   reloadDurationMul: 1
   aimDurationMul: 1
   canReloadWhileMoving: 0

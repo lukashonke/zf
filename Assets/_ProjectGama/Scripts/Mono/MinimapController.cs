@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using Assets._ProjectGama.Scripts.Util;
+using Shapes;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -73,76 +74,6 @@ namespace Assets._ProjectGama.Scripts.Mono
                 localCursor.y * minimap.pixelHeight));
 
             Gamesystem.Instance.CameraHolder.transform.position = new Vector3(miniMapRay.x, miniMapRay.y, Gamesystem.Instance.CameraHolder.transform.position.z); 
-        }
-
-        public void OnGUI()
-        {
-            Vector3 minViewportPoint = (minimap.WorldToScreenPoint(Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f))));
-            Vector3 maxViewportPoint = (minimap.WorldToScreenPoint(Camera.main.ScreenToWorldPoint(new Vector3(Screen.width, Screen.height))));
-            
-            float minX = minViewportPoint.x;
-            float minY = Screen.height - minViewportPoint.y;
-
-            float maxX = maxViewportPoint.x;
-            float maxY = Screen.height - maxViewportPoint.y;
-            
-            //DrawQuad(new Rect((minX), minY, 10, 10), Color.blue);
-            //DrawQuad(new Rect((maxX), maxY, 10, 10), Color.red);
-        }
-        
-        void DrawQuad(Rect position, Color color) 
-        {
-            Texture2D texture = new Texture2D(1, 1);
-            texture.SetPixel(0,0,color);
-            texture.Apply();
-            GUI.skin.box.normal.background = texture;
-            GUI.Box(position, GUIContent.none);
-        }
-
-        public void OnPostRender()
-        {
-            Vector3 minViewportPoint = minimap.WorldToViewportPoint(Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f)));
-            Vector3 maxViewportPoint = minimap.WorldToViewportPoint(Camera.main.ScreenToWorldPoint(new Vector3(Screen.width, Screen.height)));
-
-            float minX = minViewportPoint.x;
-            float minY = minViewportPoint.y;
-
-            float maxX = maxViewportPoint.x;
-            float maxY = maxViewportPoint.y;
-
-            GL.PushMatrix();
-            {
-                cameraBoxMaterial.SetPass(0);
-                GL.LoadOrtho();
-
-                GL.Begin(GL.QUADS);
-                GL.Color(borderColor);
-                {
-                    GL.Vertex(new Vector3(minX, minY + lineWidth, borderZCoord));
-                    GL.Vertex(new Vector3(minX, minY - lineWidth, borderZCoord));
-                    GL.Vertex(new Vector3(maxX, minY - lineWidth, borderZCoord));
-                    GL.Vertex(new Vector3(maxX, minY + lineWidth, borderZCoord));
-
-
-                    GL.Vertex(new Vector3(minX + lineWidth, minY, borderZCoord));
-                    GL.Vertex(new Vector3(minX - lineWidth, minY, borderZCoord));
-                    GL.Vertex(new Vector3(minX - lineWidth, maxY, borderZCoord));
-                    GL.Vertex(new Vector3(minX + lineWidth, maxY, borderZCoord));
-
-                    GL.Vertex(new Vector3(minX, maxY + lineWidth,  borderZCoord));
-                    GL.Vertex(new Vector3(minX, maxY - lineWidth, borderZCoord));
-                    GL.Vertex(new Vector3(maxX, maxY - lineWidth, borderZCoord));
-                    GL.Vertex(new Vector3(maxX, maxY + lineWidth, borderZCoord));
-
-                    GL.Vertex(new Vector3(maxX + lineWidth, minY, borderZCoord));
-                    GL.Vertex(new Vector3(maxX - lineWidth, minY, borderZCoord));
-                    GL.Vertex(new Vector3(maxX - lineWidth, maxY, borderZCoord));
-                    GL.Vertex(new Vector3(maxX + lineWidth, maxY, borderZCoord));
-
-                }
-                GL.End();
-            }
-            GL.PopMatrix();
         }
     }
 }

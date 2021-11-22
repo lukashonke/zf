@@ -173,6 +173,7 @@ MonoBehaviour:
   statusbar: {fileID: 0}
   spriteRenderer: {fileID: 0}
   parentCompositeStructure: {fileID: 0}
+  minimapBlipPrefab: {fileID: 0}
   onBuiltSound: 
   onDieSound: 
   onArrowHitSound: 
@@ -296,7 +297,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: -0.01}
   serializedVersion: 2
-  m_Radius: 0.34
+  m_Radius: 0.4
 --- !u!96 &-1308754299466369974
 TrailRenderer:
   serializedVersion: 2

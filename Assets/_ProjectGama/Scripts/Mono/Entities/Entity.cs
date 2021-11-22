@@ -187,6 +187,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public bool builtByPlayer = false;
 
         private Dictionary<LineRenderer, Func<Vector3[]>> lineRenderers;
+        
+        private GameObject minimapBlipInstance;
 
         public Entity()
         {
@@ -298,6 +300,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 var go = Instantiate(minimapBlipPrefab, Vector3.zero, quaternion.identity, this.transform);
                 go.transform.parent = this.transform;
                 go.transform.localPosition = Vector3.zero;
+
+                minimapBlipInstance = go;
             }
         }
 
@@ -606,6 +610,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             if (statusbar != null)
             {
                 statusbar.HideAll();
+            }
+
+            if (minimapBlipInstance != null)
+            {
+                Destroy(minimapBlipInstance);
             }
         }
 
