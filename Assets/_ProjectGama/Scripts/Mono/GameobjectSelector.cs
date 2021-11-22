@@ -607,7 +607,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             return true;
         }
 
-        private void OnSelectionChange(List<Entity> selected, bool openContextMenu=true, bool force=false)
+        private void OnSelectionChange(List<Entity> selected, bool openContextMenu=true, bool force=false, bool disableGridItems = true)
         {
             if (GetSingleSelectedEntity() != null)
             {
@@ -626,7 +626,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 
                     OnSelectionChanged(true);
-                    OnSelectionChangeCharacters(selection);
+                    OnSelectionChangeCharacters(selection, disableGridItems);
                 }
             }
             else
@@ -639,7 +639,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 
                     OnSelectionChanged(selected.Count > 0);
-                    OnSelectionChangeCharacters(selected);
+                    OnSelectionChangeCharacters(selected, disableGridItems);
                 }
             }
 
@@ -813,16 +813,16 @@ namespace Assets._ProjectGama.Scripts.Mono
             while (true)
             {
                 yield return redrawSelectionWaiter;
-                RedrawSelection();
+                RedrawSelection(false);
             }
         }
         
-        public void RedrawSelection()
+        public void RedrawSelection(bool disableGridItems = true)
         {
-            OnSelectionChange(GetSelectedEntities(), false, true);
+            OnSelectionChange(GetSelectedEntities(), false, true, disableGridItems);
         }
 
-        private void OnSelectionChangeCharacters(List<Entity> selected)
+        private void OnSelectionChangeCharacters(List<Entity> selected, bool disableGridItem = true)
         {
             var actions = new List<PlayerOrder>();
             
@@ -888,19 +888,28 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             if (actions.Any())
             {
-                if (previousActions != null)
+                bool disable = true;
+                if (previousActions != null && previousActions.SequenceEqual(actions))
                 {
-                    foreach (PlayerOrder action in previousActions)
-                    {
-                        action.Deactivate();
-                    }
+                    disable = false;
                 }
 
-                previousActions = actions;
-
-                foreach (PlayerOrder action in actions)
+                if (disable)
                 {
-                    action.Activate();
+                    if (previousActions != null)
+                    {
+                        foreach (PlayerOrder action in previousActions)
+                        {
+                            action.Deactivate();
+                        }
+                    }
+
+                    previousActions = actions;
+
+                    foreach (PlayerOrder action in actions)
+                    {
+                        action.Activate();
+                    }
                 }
 
                 Gamesystem.Instance.MapEditor.ordersPanel.SetActive(true);
