@@ -28,6 +28,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         
         public override bool CanUpdate(Character character)
         {
+            if (character is Zombie z && !z.IsScriptedAiModuleAllowed()) return false;
+            
             return base.CanUpdate(character) && character.IsDefaultAiState();
         }
 
@@ -214,7 +216,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                     break;
                 }
                 case AttackWaveGroupBehaviour.RandomWander:
-                case AttackWaveGroupBehaviour.None:
+                case AttackWaveGroupBehaviour.Default:
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();

@@ -1897,3 +1897,98 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: environmentStateSettings
+      Entry: 7
+      Data: 19|System.Collections.Generic.Dictionary`2[[_ProjectGama.Scripts.Common.EnvironmentState,
+        Assembly-CSharp],[Assets._ProjectGama.Scripts.Scriptable.EnvironmentStateVisualSettings,
+        Assembly-CSharp]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 20|System.Collections.Generic.EnumEqualityComparer`1[[_ProjectGama.Scripts.Common.EnvironmentState,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 0
+    - Name: $v
+      Entry: 7
+      Data: 21|Assets._ProjectGama.Scripts.Scriptable.EnvironmentStateVisualSettings,
+        Assembly-CSharp
+    - Name: lightColor
+      Entry: 7
+      Data: UnityEngine.Color, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.435294122
+    - Name: 
+      Entry: 4
+      Data: 0.435294122
+    - Name: 
+      Entry: 4
+      Data: 0.435294122
+    - Name: 
+      Entry: 4
+      Data: 0.8509804
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 1
+    - Name: $v
+      Entry: 7
+      Data: 22|Assets._ProjectGama.Scripts.Scriptable.EnvironmentStateVisualSettings,
+        Assembly-CSharp
+    - Name: lightColor
+      Entry: 7
+      Data: UnityEngine.Color, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.7169812
+    - Name: 
+      Entry: 4
+      Data: 0.7169812
+    - Name: 
+      Entry: 4
+      Data: 0.7169812
+    - Name: 
+      Entry: 4
+      Data: 0.8509804
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 

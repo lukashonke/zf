@@ -56,8 +56,14 @@ namespace Assets._ProjectGama.Scripts.Mono
         public List<Incomes> incomes = new List<Incomes>();
         
         public Dictionary<PrefabIds, ItemCosts> currentCosts = new Dictionary<PrefabIds, ItemCosts>();
-
+        
         private GameObject openedZombieStorageItem;
+
+        public EnvironmentState environmentState;
+
+        public string displayEnvironmentStateName;
+        public int displayEnvironmentStateCountdown;
+        public Color displayEnvironmentStateColor;
 
         void OnEnable()
         {
@@ -385,7 +391,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             UpdateCurrentResources(false);
         }
 
-        private void UpdateCurrentResources(bool updateRatios)
+        public void UpdateCurrentResources(bool updateRatios)
         {
             //moneyText.text = $"{Utils.FormatMoney(resources[GameResource.Money])}g";
             Gamesystem.Instance.MapEditor.zombieStatusText.text = $"{activityPointsNoKilling} AP";
@@ -524,6 +530,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             while (true)
             {
                 UpdateCurrentResources(false);
+
+                UpdateEnvironmentStateTexts();
 
                 yield return updateStatusTextWait;
             }
@@ -857,6 +865,66 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
 
             return 1f;
+        }
+
+        public void SetEnvironmentState(EnvironmentState state, string displayName, int displayCountdown, Color color)
+        {
+            var prev = this.environmentState;
+
+            StartCoroutine(SetDarknessColor(Gamesystem.Instance.visualSettings.environmentStateSettings[prev].lightColor, Gamesystem.Instance.visualSettings.environmentStateSettings[state].lightColor, 1f));
+                
+            this.environmentState = state;
+            this.displayEnvironmentStateName = displayName;
+            this.displayEnvironmentStateCountdown = displayCountdown;
+            this.displayEnvironmentStateColor = color;
+
+            OnEnvironmentStateChange(state, prev);
+        }
+
+        private IEnumerator SetDarknessColor(Color fromColor, Color newColor, float duration)
+        {
+            float dur = 0;
+            
+            while (dur < duration)
+            {
+                dur += Time.deltaTime;
+
+                Lighting2D.DarknessColor = Color.Lerp(fromColor, newColor, Mathf.Clamp(dur / duration, 0f, 1f));
+
+                yield return null;
+            }
+        }
+
+        private void OnEnvironmentStateChange(EnvironmentState state, EnvironmentState prevState)
+        {
+            foreach (Zombie zombie in Gamesystem.Instance.GameobjectHolder.zombies)
+                zombie.OnEnvironmentStateChange(state, prevState);
+
+            foreach (Player player in Gamesystem.Instance.GameobjectHolder.players)
+                player.OnEnvironmentStateChange(state, prevState);
+
+            foreach (Structure structure in Gamesystem.Instance.GameobjectHolder.structures.SelectMany(s => s.Value))
+                structure.OnEnvironmentStateChange(state, prevState);
+
+            foreach (var trap in Gamesystem.Instance.GameobjectHolder.traps)
+                trap.OnEnvironmentStateChange(state, prevState);
+
+            foreach (Entity entity in Gamesystem.Instance.GameobjectHolder.genericObjects.SelectMany(s => s.Value))
+                entity.OnEnvironmentStateChange(state, prevState);
+        }
+        
+        private void UpdateEnvironmentStateTexts()
+        {
+            Gamesystem.Instance.MapEditor.environmentStatusName.text = string.IsNullOrEmpty(displayEnvironmentStateName) ? "" : displayEnvironmentStateName;
+            Gamesystem.Instance.MapEditor.environmentStatusCountdown.text = displayEnvironmentStateCountdown > 0 ? displayEnvironmentStateCountdown.ToString() : "";
+            Gamesystem.Instance.MapEditor.environmentStatusName.color = displayEnvironmentStateColor;
+
+            displayEnvironmentStateCountdown--;
+        }
+
+        public bool CanSpawnNewMonsters()
+        {
+            return environmentState == EnvironmentState.Night;
         }
     }
 }

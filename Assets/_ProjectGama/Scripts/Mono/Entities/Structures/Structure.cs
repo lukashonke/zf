@@ -673,28 +673,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
         }
 
-        public override void OnDay()
-        {
-            base.OnDay();
-
-            /*if(GetComponent<LightCollider2D>() != null)
-                GetComponent<LightCollider2D>().enabled = false;
-
-            if(GetComponent<DayLightCollider2D>())
-                GetComponent<DayLightCollider2D>().enabled = true;*/
-        }
-
-        public override void OnNight()
-        {
-            base.OnNight();
-
-            /*if (GetComponent<LightCollider2D>() != null)
-                GetComponent<LightCollider2D>().enabled = true;
-
-            if (GetComponent<DayLightCollider2D>())
-                GetComponent<DayLightCollider2D>().enabled = false;*/
-        }
-
         public virtual string GetPermanentTextInfo()
         {
             return null;

@@ -11,15 +11,10 @@ using UnityEngine;
 namespace Assets._ProjectGama.Scripts.Mono
 {
     /// <summary>
-    /// handles day-night cycle
+    /// TODO rename to TimeManager
     /// </summary>
-    public class DayNightManager : MonoBehaviour
+    public class TimeManager : MonoBehaviour
     {
-        //public TextMeshProUGUI timeLabel;
-        public bool isNight = false;
-
-        public const int daySeconds = 3600 * 24;
-
         public const double secondsPerSecond = 144;
 
         private double startAtSeconds = 21600; // 6:00 in the morning 
@@ -28,8 +23,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         private int lastSecond;
         private int lastMinute;
 
-        private int daylightStartMinutes = 60 * 6;
-        private int daylightEndMinutes = 60 * 18;
+        //private int daylightStartMinutes = 60 * 6;
+        //private int daylightEndMinutes = 60 * 18;
 
         public void Start()
         {
@@ -48,7 +43,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             return totalGameSeconds;
         }
 
-        public void ToggleNight(bool setNight)
+        /*public void ToggleNight(bool setNight)
         {
             isNight = setNight;
 
@@ -96,7 +91,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 foreach (Entity entity in Gamesystem.Instance.GameobjectHolder.genericObjects.SelectMany(s => s.Value))
                     entity.OnDay();
             }
-        }
+        }*/
 
         private float nextAddActivityPoints;
 
@@ -149,19 +144,19 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             int dayMinutes = (int)totalGameSeconds / 60 % 1440;
 
-            float diff = 360 * (dayMinutes / (float)(daylightStartMinutes + daylightEndMinutes));
+            //float diff = 360 * (dayMinutes / (float)(daylightStartMinutes + daylightEndMinutes));
 
             //int diffInt = (int) diff;
             //Lighting2D.DayLightingSettings.direction = diffInt;
 
-            if (dayMinutes <= daylightStartMinutes || dayMinutes >= daylightEndMinutes)
+            /*if (dayMinutes <= daylightStartMinutes || dayMinutes >= daylightEndMinutes)
             {
                 if(!isNight) ToggleNight(true);
             }
             else
             {
                 if(isNight) ToggleNight(false);
-            }
+            }*/
 
             /*if (dayMinutes > daylightEndMinutes)
             {

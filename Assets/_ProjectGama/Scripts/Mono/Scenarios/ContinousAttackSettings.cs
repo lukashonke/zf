@@ -26,72 +26,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [InfoBox("If true, each spawned enemy will spawn on all these spawns. If false, one spawn will be chosen randomly.")]
         public bool spawnOnAllSpawns;
 
-        private Dictionary<ContinousAttacksEnemyClass, List<GameObject>> prefabs;
-
         public void OnStart()
         {
-            prefabs = new Dictionary<ContinousAttacksEnemyClass, List<GameObject>>();
-            
-            prefabs.Add(ContinousAttacksEnemyClass.WeakZombie, new List<GameObject>()
-            {
-                Gamesystem.Instance.references.zombieWeakPrefab, 
-                Gamesystem.Instance.references.zombieWeakFatPrefab,
-                Gamesystem.Instance.references.zombieWeakSkinnyPrefab
-            });
-
-            prefabs.Add(ContinousAttacksEnemyClass.Zombie, new List<GameObject>()
-            {
-                Gamesystem.Instance.references.zombiePrefab, 
-                Gamesystem.Instance.references.zombieFatPrefab,
-                Gamesystem.Instance.references.zombieSkinnyPrefab
-            });
-
-            prefabs.Add(ContinousAttacksEnemyClass.EnhancedZombie, new List<GameObject>()
-            {
-                Gamesystem.Instance.references.zombieEnhancedPrefab, 
-                Gamesystem.Instance.references.zombieEnhancedFatPrefab,
-                Gamesystem.Instance.references.zombieEnhancedSkinnyPrefab
-            });
-
-            prefabs.Add(ContinousAttacksEnemyClass.Werewolf, new List<GameObject>()
-            {
-                Gamesystem.Instance.references.werewolfPrefab,
-                Gamesystem.Instance.references.werewolfPrefab,
-                Gamesystem.Instance.references.werewolfPrefab,
-                Gamesystem.Instance.references.werewolfPrefab,
-                Gamesystem.Instance.references.lycanSpreader,
-            });
-
-            prefabs.Add(ContinousAttacksEnemyClass.Skeleton, new List<GameObject>()
-            {
-                Gamesystem.Instance.references.armoredSkeleton,
-                Gamesystem.Instance.references.skeleton, 
-            });
-            
-            prefabs.Add(ContinousAttacksEnemyClass.Wolf, new List<GameObject>()
-            {
-                Gamesystem.Instance.references.wolf, 
-            });
-            
-            prefabs.Add(ContinousAttacksEnemyClass.WoodDemons, new List<GameObject>()
-            {
-                Gamesystem.Instance.references.leshyPrefab, 
-            });
-            
-            prefabs.Add(ContinousAttacksEnemyClass.Dryads, new List<GameObject>()
-            {
-                Gamesystem.Instance.references.dryad, 
-            });
-            
-            prefabs.Add(ContinousAttacksEnemyClass.Vampires, new List<GameObject>()
-            {
-                Gamesystem.Instance.references.vampire, 
-            });
-            
-            prefabs.Add(ContinousAttacksEnemyClass.BloaterZombie, new List<GameObject>()
-            {
-                Gamesystem.Instance.references.bloaterZombie, 
-            });
+            ContinousAttacksPrefabSettings.Initialize();    
 
             foreach (var settings in settings)
             {
@@ -112,18 +49,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         {
             if (spawns.Count == 0) return;
 
+
             bool updateCurves = false;
             if (Time.time > nextCurvesUpdate)
             {
                 nextCurvesUpdate = Time.time + 1f;
                 updateCurves = true;
             }
-
+            
             foreach (var kp in settings)
             {
                 if (updateCurves && kp.hasUpdateCurve && !kp.countPerMinuteFixed)
                 {
-                    kp.countPerMinute = kp.curve.Evaluate(Gamesystem.Instance.Status.activityPointsNoKilling);
+                    kp.countPerMinute = kp.curve.Evaluate(Time.time);
                     kp.Recalculate();
                 }
                 
@@ -132,22 +70,25 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                     kp.lastSpawnTime = Time.time;
                     kp.nextSpawnTime = kp.lastSpawnTime + (60 / kp.countPerMinute);
 
-                    if (spawnOnAllSpawns)
+                    if (Gamesystem.Instance.Status.CanSpawnNewMonsters())
                     {
-                        foreach (var spawn in spawns)
+                        if (spawnOnAllSpawns)
                         {
-                            if (spawn.gameObject.GetEntity() is ZombieHole hole)
+                            foreach (var spawn in spawns)
                             {
-                                if (hole.enabled)
+                                if (spawn.gameObject.GetEntity() is ZombieHole hole)
                                 {
-                                    SpawnSingle(spawn, kp, 1);
+                                    if (hole.enabled)
+                                    {
+                                        SpawnSingle(spawn, kp, 1);
+                                    }
                                 }
                             }
                         }
-                    }
-                    else
-                    {
-                        SpawnSingle(spawns[Random.Range(0, spawns.Count)], kp, 1);
+                        else
+                        {
+                            SpawnSingle(spawns[Random.Range(0, spawns.Count)], kp, 1);
+                        }
                     }
                 }
             }
@@ -155,7 +96,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
         private void SpawnSingle(Transform transform, ContinousAttackSettingsType spawnSettings, int count)
         {
-            var available = prefabs[spawnSettings.monsterClass];
+            var available = ContinousAttacksPrefabSettings.prefabs[spawnSettings.monsterClass];
             for (int i = 0; i < count; i++)
             {
                 var toSpawn = available[Random.Range(0, available.Count)];
@@ -163,7 +104,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                 var pos = Utils.GenerateRandomPositionAround(transform.transform.position, 1f, 0.1f);
                 var go = Gamesystem.CreateObject(toSpawn, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
 
-                if (spawnSettings.ai != null && spawnSettings.ai.behaviour != AttackWaveGroupBehaviour.None)
+                if (spawnSettings.ai != null && spawnSettings.ai.behaviour != AttackWaveGroupBehaviour.Default)
                 {
                     go.GetZombie().SetScriptedBehaviour(spawnSettings.ai);
                 }
@@ -193,30 +134,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         
         [HorizontalGroup("Update Curve")]
         [ShowIf("hasUpdateCurve")][HideLabel]
+        [InfoBox("Define curve of countPerMinute (axis y) and time in seconds (axis x).")]
         public AnimationCurve curve;
 
-        [HideInInspector][ReadOnly] public float nextSpawnTime;
-        [HideInInspector] public bool countPerMinuteFixed = false;
-
-        [HideInInspector][ReadOnly] public float lastSpawnTime = 0;
+        [HideInInspector][ReadOnly][NonSerialized] public float nextSpawnTime;
+        [HideInInspector][NonSerialized] public bool countPerMinuteFixed = false;
+        [HideInInspector][ReadOnly][NonSerialized] public float lastSpawnTime = 0;
 
         public void Recalculate()
         {
             nextSpawnTime = lastSpawnTime + (60 / countPerMinute);
         }
-    }
-
-    public enum ContinousAttacksEnemyClass
-    {
-        WeakZombie,
-        Zombie,
-        EnhancedZombie,
-        BloaterZombie,
-        Werewolf,
-        Wolf,
-        Skeleton,
-        Vampires,
-        Dryads,
-        WoodDemons
     }
 }

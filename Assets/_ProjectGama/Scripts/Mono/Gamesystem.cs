@@ -53,8 +53,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required]
         public Scenarios.StartSettings StartSettings;
         
-        [Required]
-        public Scenarios.MessageSettings MessageSettings;
+        [FormerlySerializedAs("MessageSettings")] [Required]
+        public Scenarios.ScenarioSettings scenarioSettings;
 
         [Required]
         public BuildingSettings buildingSettings;
@@ -93,7 +93,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("References")]public Gamesaver Gamesaver;
         [FoldoutGroup("References")]public ActivityOrchestrator ActivityOrchestrator;
         [FoldoutGroup("References")]public FogOfWarTeam FogOfWar;
-        [FoldoutGroup("References")]public DayNightManager DayNightManager;
+        [FormerlySerializedAs("DayNightManager")] [FoldoutGroup("References")]public TimeManager timeManager;
         [FoldoutGroup("References")]public HoverSelectorManager HoverSelectorManager;
         [FoldoutGroup("References")]public GameobjectHolder GameobjectHolder;
         [FoldoutGroup("References")] public LightingManager2D LightingManager;
@@ -157,7 +157,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             Gamesaver = GameObject.Find("Gamesaver").GetComponent<Gamesaver>();
             ActivityOrchestrator = GameObject.Find("ActivityOrchestrator").GetComponent<ActivityOrchestrator>();
             FogOfWar = GameObject.Find("FogOfWar").GetComponent<FogOfWarTeam>();
-            DayNightManager = GameObject.Find("DayNightManager").GetComponent<DayNightManager>();
+            timeManager = GameObject.Find("TimeManager").GetComponent<TimeManager>();
             HoverSelectorManager = GameObject.Find("HoverSelectorManager").GetComponent<HoverSelectorManager>();
             GameobjectHolder = GameObject.Find("GameobjectHolder").GetComponent<GameobjectHolder>();
             LightingManager = GameObject.Find("Lighting Manager 2D").GetComponent<LightingManager2D>();

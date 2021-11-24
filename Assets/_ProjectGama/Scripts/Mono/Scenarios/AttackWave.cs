@@ -23,12 +23,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [TableList()]
         [LabelText("Spawned")]
         public List<AttackWaveGroup> spawnedGroups = new List<AttackWaveGroup>();
+        
+        [VerticalGroup("Trigger")]
+        [TableColumnWidth(200, false)]
+        public bool doTrigger;
 
+        [ShowIf("doTrigger")]
         [VerticalGroup("Trigger")]
         [LabelWidth(140)]
         [TableColumnWidth(200, false)]
         public int durationSinceStart;
 
+        [ShowIf("doTrigger")]
         [VerticalGroup("Trigger")]
         [LabelWidth(140)]
         public bool durationIsTimeSeconds;

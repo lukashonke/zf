@@ -9,6 +9,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Scriptable;
 using Newtonsoft.Json;
 using Sirenix.OdinInspector;
+using Sirenix.Serialization;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -22,7 +23,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [JsonProperty] [TabGroup("Start stuff")] [Title("Predefined orders to spawned workers.")]
         public List<InitialWorkerOrder> workerOrders = new List<InitialWorkerOrder>();
 
+        public ScenarioAddResources startingResources;
+
         private List<AttackWave> attackWavesCopy;
+
+        public void Start()
+        {
+            startingResources?.Trigger();
+            
+            ApplyOnStart();
+        }
 
         /// <summary>
         /// Creates predefined rooms in this level

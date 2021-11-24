@@ -16,7 +16,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 {
     public class AttackSettings : SerializedMonoBehaviour
     {
-        public int currentTimeSeconds => (int) Gamesystem.Instance.DayNightManager.GetTimeInGameSeconds();
+        public int currentTimeSeconds => (int) Gamesystem.Instance.timeManager.GetTimeInGameSeconds();
 
         [JsonProperty][TabGroup("Attacks")] [Title("Continous attack.")]
         public ContinousAttackSettings continousAttacks;
@@ -98,7 +98,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         /// </summary>
         public void ApplyOnStart()
         {
-            attackWavesCopy = attackWaves.OrderBy(t => t.durationSinceStart).ToList();
+            attackWavesCopy = attackWaves
+                .Where(a => a.doTrigger)
+                .OrderBy(t => t.durationSinceStart).ToList();
         }
 
         public void ApplyPostStart()
@@ -141,11 +143,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
                 break;
             }
-        }
-
-        public void OnNight()
-        {
-
         }
     }
 }

@@ -1,0 +1,544 @@
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using _ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
+using Assets._ProjectGama.Scripts.Scriptable;
+using Assets._ProjectGama.Scripts.Util;
+using Newtonsoft.Json;
+using ParadoxNotion.Design;
+using Sirenix.OdinInspector;
+using Sirenix.Serialization;
+using UnityEngine;
+using UnityEngine.Serialization;
+using UnityEngine.UI;
+using Random = UnityEngine.Random;
+
+namespace Assets._ProjectGama.Scripts.Mono.Scenarios
+{
+    public class ScenarioSettings : SerializedMonoBehaviour
+    {
+        [TableList]
+        public List<Event> events = new List<Event>();
+
+        private ScenarioContinuousAttacks currentContinuousAttacks;
+        private List<Event> eventsCopy;
+        private int index = 0;
+        
+        public void Start()
+        {
+            eventsCopy = events.Where(e => e.triggerType == TriggerType.Time || e.triggerType == TriggerType.TimeRepeated).OrderBy(m => m.showAfterSec).ToList();
+        }
+
+        public void Update()
+        {
+            UpdateEvents();
+            
+            UpdateContinuousAttacks();
+        }
+
+        private void UpdateEvents()
+        {
+            if (index >= eventsCopy.Count) return;
+            
+            if (eventsCopy[index].showAfterSec <= Time.time)
+            {
+                var ev = eventsCopy[index];
+                if (ev.enabled)
+                {
+                    ev.Start();
+                }
+                index++;
+            }
+        }
+        
+        private void UpdateContinuousAttacks()
+        {
+            if (currentContinuousAttacks == null) return;
+            
+            currentContinuousAttacks.OnUpdate();
+        }
+
+        public void SetContinuousSettings(ScenarioContinuousAttacks settings)
+        {
+            settings?.OnStart();
+
+            this.currentContinuousAttacks = settings;
+        }
+
+        [FoldoutGroup("Actions")]
+        [Button]
+        public void Reorder()
+        {
+            events = events.OrderBy(t => t.showAfterSec).ToList();
+        }
+    }
+
+    [Serializable]
+    public class Event
+    {
+        [VerticalGroup("Main")]
+        [TableColumnWidth(125, false)][HideLabel]
+        public EventType type;
+        
+        [VerticalGroup("Main")]
+        [TableColumnWidth(125, false)][HideLabel][SuffixLabel("Note")]
+        [Multiline(2)]
+        public string description;
+        
+        [VerticalGroup("Trigger")]
+        [TableColumnWidth(150, false)][HideLabel]
+        public TriggerType triggerType;
+        
+        [VerticalGroup("Trigger")]
+        //[HideIf("triggerType", TriggerType.Time)]
+        [TableColumnWidth(150, false)][SuffixLabel("@showAfterMinutes")][HideLabel]
+        public float showAfterSec;
+        
+        [VerticalGroup("Trigger")]
+        [Sirenix.OdinInspector.ShowIf("triggerType", TriggerType.TimeRepeated)]
+        [TableColumnWidth(150, false)][Title("Repeat interval:")][LabelText("From:")][SuffixLabel("@intervalMinMinutes")]
+        public float repeatIntervalSecMin;
+
+        [VerticalGroup("Trigger")]
+        [Sirenix.OdinInspector.ShowIf("triggerType", TriggerType.TimeRepeated)]
+        [TableColumnWidth(150, false)][LabelText("To:")][SuffixLabel("@intervalMaxMinutes")]
+        public float repeatIntervalSecMax;
+
+        [VerticalGroup("Trigger")]
+        [Sirenix.OdinInspector.ShowIf("triggerType", TriggerType.TimeRepeated)]
+        [TableColumnWidth(150, false)][SuffixLabel("times")]
+        public int repeatCount;
+        [HideInEditorMode] private int repeatedCount = 0;
+
+        [VerticalGroup("Trigger")] [TableColumnWidth(150, false)][InlineButton("Trigger")]
+        public bool enabled = true;
+
+        [VerticalGroup("Event")]
+        [Sirenix.OdinInspector.ShowIf("type", EventType.Message)]
+        public Message message;
+        
+        [VerticalGroup("Event")]
+        [Sirenix.OdinInspector.ShowIf("type", EventType.AttackWave)]
+        public ScenarioAttackWave attackWave;
+        
+        [VerticalGroup("Event")]
+        [Sirenix.OdinInspector.ShowIf("type", EventType.EnvironmentState)]
+        public EnvironmentStateSettings environmentState;
+        
+        [VerticalGroup("Event")]
+        [Sirenix.OdinInspector.ShowIf("type", EventType.SetContinousAttacks)]
+        public ScenarioContinuousAttacks continuousAttacks;
+        
+        [VerticalGroup("Event")]
+        [Sirenix.OdinInspector.ShowIf("type", EventType.AddResources)]
+        public ScenarioAddResources resources;
+        
+        public string showAfterMinutes => string.Format("{0:F1}", showAfterSec / 60f) + "min";
+        public string intervalMinMinutes => string.Format("{0:F1}", repeatIntervalSecMin / 60f) + "min";
+        public string intervalMaxMinutes => string.Format("{0:F1}", repeatIntervalSecMax / 60f) + "min";
+
+        // trigger once
+        public void Trigger()
+        {
+            if (!Application.isPlaying) return;
+            
+            switch (type)
+            {
+                case EventType.Message:
+                {
+                    if (message == null) return;
+                    message.guid = Guid.NewGuid();
+
+                    switch (message.type)
+                    {
+                        case MessageType.ScreenMessage:
+                            Gamesystem.Instance.GamespaceCanvas.AddSingleScreenMessage(Vector3.zero, message.text,
+                                message.showDuration, false, 0f, message.textColor);
+                            break;
+                        case MessageType.Notification:
+                            Gamesystem.Instance.NotificationSystem.AddNotification(
+                                NotificationSystem.MessageType.Generic, message.guid.ToString().GetHashCode(),
+                                message.title, message.text, message.showDuration, message.icon, false, null,
+                                message.notificationHeight, message.titleColor, message.textColor, message.bgColor,
+                                message.closable);
+                            break;
+                        case MessageType.NotificationBuild:
+                            Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Build,
+                                message.guid.ToString().GetHashCode(), message.title, message.text,
+                                message.showDuration, message.icon);
+                            break;
+                        case MessageType.NotificationInfo:
+                            Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info,
+                                message.guid.ToString().GetHashCode(), message.title, message.text,
+                                message.showDuration, message.icon);
+                            break;
+                        case MessageType.NotificationWarning:
+                            Gamesystem.Instance.NotificationSystem.AddNotification(
+                                NotificationSystem.MessageType.Warning, message.guid.ToString().GetHashCode(),
+                                message.title, message.text, message.showDuration, message.icon);
+                            break;
+                        default:
+                            throw new ArgumentOutOfRangeException();
+                    }
+
+                    break;
+                }
+                case EventType.AttackWave:
+                {
+                    if (attackWave != null)
+                    {
+                        attackWave.Spawn(repeatedCount);
+                    }
+                    break;
+                }
+                case EventType.EnvironmentState:
+                    environmentState.Trigger();
+                    break;
+                case EventType.SetContinousAttacks:
+                    Gamesystem.Instance.scenarioSettings.SetContinuousSettings(continuousAttacks);
+                    break;
+                case EventType.StopContinuosAttacks:
+                    Gamesystem.Instance.scenarioSettings.SetContinuousSettings(null);
+                    break;
+                case EventType.AddResources:
+                    resources.Trigger();
+                    break;
+            }
+        }
+
+        public void Start()
+        {
+            Trigger();
+
+            if (triggerType == TriggerType.TimeRepeated)
+            {
+                Gamesystem.Instance.StartCoroutine(RepeatCoroutine());
+            }
+        }
+        
+        private IEnumerator RepeatCoroutine()
+        {
+            while (repeatedCount < repeatCount)
+            {
+                yield return new WaitForSeconds(Random.Range(repeatIntervalSecMin, repeatIntervalSecMax));
+
+                repeatedCount++;
+
+                Trigger();
+            }
+        }
+    }
+
+    public enum EventType
+    {
+        Message,
+        AttackWave,
+        SetContinousAttacks,
+        EnvironmentState,
+        StopContinuosAttacks,
+        AddResources
+    }
+    
+    public enum TriggerType
+    {
+        Time,
+        TimeRepeated
+    }
+
+    [Serializable]
+    public class Message
+    {
+        [HideIf("type", MessageType.ScreenMessage)]
+        public string title;
+        
+        [Multiline(3)]
+        public string text;
+        
+        [Sirenix.OdinInspector.MinValue(0)]
+        public float showDuration;
+
+        public MessageType type;
+        
+        [Sirenix.OdinInspector.ShowIf("type", MessageType.Notification)]
+        public Color titleColor = new Color(0.8392157f, 0.8392157f, 0.8392157f, 1f);
+
+        public Color textColor = new Color(0.8392157f, 0.8392157f, 0.8392157f, 1f);
+
+        [Sirenix.OdinInspector.ShowIf("type", MessageType.Notification)]
+        public Color bgColor = new Color(0.1415094f, 0.1415094f, 0.1415094f, 1f);
+
+        [Sirenix.OdinInspector.ShowIf("type", MessageType.Notification)]
+        public float notificationHeight = 64f;
+
+        [HideIf("type", MessageType.ScreenMessage)]
+        public Sprite icon;
+
+        [Sirenix.OdinInspector.ShowIf("type", MessageType.Notification)]
+        public bool closable;
+
+        [HideInInspector] public Guid guid;
+    }
+
+    public enum MessageType
+    {
+        ScreenMessage,
+        Notification,
+        NotificationBuild,
+        NotificationWarning,
+        NotificationInfo,
+    }
+    
+    [Serializable]
+    public class ScenarioAttackWave
+    {
+        [TableList()]
+        [LabelText("Spawned monsters")]
+        public List<AttackWaveGroup> spawnedGroups = new List<AttackWaveGroup>();
+        
+        public void Spawn(int repeatedCount = 0)
+        {
+            foreach (AttackWaveGroup @group in spawnedGroups)
+            {
+                @group.Spawn(repeatedCount);
+            }
+        }
+    }
+    
+    [Serializable]
+    public class EnvironmentStateSettings
+    {
+        public EnvironmentState newState;
+
+        public string displayName;
+        public int displayCountdownSeconds;
+        public Color displayNameColor = Color.white;
+
+        public bool resetBackAfterTime;
+
+        [Sirenix.OdinInspector.ShowIf("resetBackAfterTime")] [SuffixLabel("@resetBackAfterMinutes")]
+        public float resetBackAfterSeconds;
+        
+        public string resetBackAfterMinutes => string.Format("{0:F1}", resetBackAfterSeconds / 60f) + "min";
+
+        public void Trigger()
+        {
+            var current = Gamestatus.Instance.environmentState;
+            var currentName = Gamestatus.Instance.displayEnvironmentStateName;
+            var prevColor = Gamestatus.Instance.displayEnvironmentStateColor;
+            
+            Gamestatus.Instance.SetEnvironmentState(newState, displayName, displayCountdownSeconds, displayNameColor);
+
+            if (resetBackAfterTime)
+            {
+                Gamesystem.Instance.StartCoroutine(ResetCoroutine(current, currentName, 0, prevColor));
+            }
+        }
+
+        private IEnumerator ResetCoroutine(EnvironmentState value, string displayName, int countdown, Color color)
+        {
+            yield return new WaitForSeconds(resetBackAfterSeconds);
+            
+            Gamestatus.Instance.SetEnvironmentState(value, displayName, countdown, color);
+        }
+    }
+
+    [Serializable]
+    public class ScenarioContinuousAttacks
+    {
+        [Tooltip("Control how much enemies will spawn")]
+        [TableList]
+        public List<ScenarioContinousAttackSettingsType> settings = new List<ScenarioContinousAttackSettingsType>();
+
+        [FormerlySerializedAs("spawns")]
+        [Tooltip("Control where they will spawn")]
+        [SceneObjectsOnly]
+        [Title("Default spawns")]
+        public List<Transform> defaultSpawns = new List<Transform>();
+
+        [Tooltip("If true, each spawned enemy will spawn on all these spawns. If false, one spawn will be chosen randomly.")]
+        [Sirenix.OdinInspector.ShowIf("@defaultSpawns.Count > 0")]
+        public bool spawnOnAllSpawns;
+
+        public void OnStart()
+        {
+            ContinousAttacksPrefabSettings.Initialize();    
+
+            foreach (var settings in settings)
+            {
+                if (settings.countPerMinute > 0)
+                {
+                    settings.nextSpawnTime = Time.time + (60 / settings.countPerMinute);
+                }
+                else
+                {
+                    settings.nextSpawnTime = -1;
+                }
+            }
+        }
+
+        private float nextCurvesUpdate;
+
+        public void OnUpdate()
+        {
+            bool updateCurves = false;
+            if (Time.time > nextCurvesUpdate)
+            {
+                nextCurvesUpdate = Time.time + 1f;
+                updateCurves = true;
+            }
+
+            foreach (var kp in settings)
+            {
+                if (updateCurves && kp.hasUpdateCurve && !kp.countPerMinuteFixed)
+                {
+                    kp.countPerMinute = kp.curve.Evaluate(Time.time);
+                    kp.Recalculate();
+                }
+                
+                if (kp.nextSpawnTime > 0 && kp.nextSpawnTime < Time.time)
+                {
+                    kp.lastSpawnTime = Time.time;
+                    kp.nextSpawnTime = kp.lastSpawnTime + (60 / kp.countPerMinute);
+
+                    List<Transform> spawnPositions;
+                    bool doSpawnOnAllSpawns;
+
+                    if (kp.spawns != null && kp.spawns.Any())
+                    {
+                        spawnPositions = kp.spawns;
+                        doSpawnOnAllSpawns = kp.spawnOnAllSpawns;
+                    }
+                    else
+                    {
+                        spawnPositions = defaultSpawns;
+                        doSpawnOnAllSpawns = spawnOnAllSpawns;
+                    }
+
+                    if (Gamesystem.Instance.Status.CanSpawnNewMonsters())
+                    {
+                        if (doSpawnOnAllSpawns)
+                        {
+                            foreach (var spawn in spawnPositions)
+                            {
+                                if (spawn.gameObject.GetEntity() is ZombieHole hole)
+                                {
+                                    if (hole.enabled)
+                                    {
+                                        SpawnSingle(spawn, kp, 1);
+                                    }
+                                }
+                            }
+                        }
+                        else
+                        {
+                            SpawnSingle(spawnPositions[Random.Range(0, spawnPositions.Count)], kp, 1);
+                        }
+                    }
+                }
+            }
+        }
+
+        private void SpawnSingle(Transform transform, ScenarioContinousAttackSettingsType spawnSettings, int count)
+        {
+            var available = ContinousAttacksPrefabSettings.prefabs[spawnSettings.monsterClass];
+            for (int i = 0; i < count; i++)
+            {
+                var toSpawn = available[Random.Range(0, available.Count)];
+                    
+                var pos = Utils.GenerateRandomPositionAround(transform.transform.position, 1f, 0.1f);
+                var go = Gamesystem.CreateObject(toSpawn, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
+
+                if (spawnSettings.ai != null && spawnSettings.ai.behaviour != AttackWaveGroupBehaviour.Default)
+                {
+                    go.GetZombie().SetScriptedBehaviour(spawnSettings.ai);
+                }
+
+                go.GetZombie().wanderCloserToPlayerDistancePerSecond = spawnSettings.wanderTowardsPlayerTilesPerSecond;
+                go.GetZombie().SetRandomWanderDistanceDecreasePerSecond(spawnSettings.wanderTowardsPlayerTilesPerSecond);
+            }
+        }
+    }
+
+    [Serializable]
+    public class ScenarioContinousAttackSettingsType
+    {
+        [TableColumnWidth(175, resizable: false)]
+        public ContinousAttacksEnemyClass monsterClass;
+
+        [TableColumnWidth(200, resizable: false)]
+        [HideLabel]
+        [VerticalGroup("Count per minute")]
+        public float countPerMinute;
+
+        [VerticalGroup("Count per minute")][LabelText("Update over time")][LabelWidth(150)][TableColumnWidth(200, resizable: false)]
+        public bool hasUpdateCurve = false;
+        
+        [VerticalGroup("Count per minute")]
+        [Sirenix.OdinInspector.ShowIf("hasUpdateCurve")][HideLabel][TableColumnWidth(200, resizable: false)]
+        [InfoBox("Define curve of countPerMinute (axis y) and time in seconds (axis x).")]
+        public AnimationCurve curve;
+        
+        [VerticalGroup("AI")]
+        [TableColumnWidth(300, resizable: false)]
+        [LabelWidth(230)]
+        public float wanderTowardsPlayerTilesPerSecond = 0.016f;
+
+        [VerticalGroup("AI")]
+        [HideLabel]
+        [TableColumnWidth(300, resizable: false)]
+        public AttackWaveGroupBehaviourStep ai;
+
+        [VerticalGroup("Spawns")]
+        [SceneObjectsOnly]
+        [TableColumnWidth(250, resizable: false)]
+        public List<Transform> spawns = new List<Transform>();
+        
+        [VerticalGroup("Spawns")]
+        [Sirenix.OdinInspector.ShowIf("@spawns.Count > 0")]
+        [LabelWidth(200)]
+        [TableColumnWidth(250, resizable: false)]
+        public bool spawnOnAllSpawns;
+        
+        [HideInInspector][ReadOnly] public float nextSpawnTime;
+        [HideInInspector] public bool countPerMinuteFixed = false;
+
+        [HideInInspector][ReadOnly] public float lastSpawnTime = 0;
+
+        public void Recalculate()
+        {
+            
+            nextSpawnTime = lastSpawnTime + (60 / countPerMinute);
+        }
+    }
+
+    [Serializable]
+    public class ScenarioAddResources
+    {
+        public List<ScenarioAddResourcesItem> resources = new List<ScenarioAddResourcesItem>();
+
+        public void Trigger()
+        {
+            foreach (var income in resources)
+            {
+                Gamestatus.Instance.AddResource(income.amount, income.resource, false, true);
+            }
+            Gamestatus.Instance.UpdateCurrentResources(false);
+        }
+    }
+    
+    [Serializable]
+    public class ScenarioAddResourcesItem
+    {
+        [HorizontalGroup("resource")]
+        public GameResource resource;
+        [HorizontalGroup("resource")]
+        public int amount;
+    }
+}

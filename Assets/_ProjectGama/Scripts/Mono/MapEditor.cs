@@ -83,6 +83,9 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public GameObject minimapImageObject;
 
+        public TextMeshProUGUI environmentStatusName;
+        public TextMeshProUGUI environmentStatusCountdown;
+
         public BuildMenuCategory[] buildMenus;
 
         public float buildNoZombiesAreaRadius = 5f;

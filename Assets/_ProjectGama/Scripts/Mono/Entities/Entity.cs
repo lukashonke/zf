@@ -272,18 +272,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             statusbar = this.gameObject.GetComponent<Statusbar>();
 
             fowEvents = this.gameObject.GetComponent<FogOfWarEvents>();
-
-            //if (isPlaceholder)
-            {
-                if (Gamesystem.Instance.DayNightManager.isNight)
-                {
-                    OnNight();
-                }
-                else
-                {
-                    OnDay();
-                }
-            }
+            
+            OnEnvironmentStateChange(Gamestatus.Instance.environmentState);
 
             if (!isAlive)
             {
@@ -997,28 +987,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             return !isBuildingPlaceholder;
         }
 
-        /// <summary>
-        /// called when day starts
-        /// </summary>
-        public virtual void OnDay()
+        public virtual void OnEnvironmentStateChange(EnvironmentState newState, EnvironmentState? previousState = null)
         {
-            /*if (GetComponent<LightCollider2D>() != null)
-                GetComponent<LightCollider2D>().enabled = false;
-
-            if (GetComponent<DayLightCollider2D>())
-                GetComponent<DayLightCollider2D>().enabled = true;*/
-        }
-
-        /// <summary>
-        /// called when Night starts
-        /// </summary>
-        public virtual void OnNight()
-        {
-            /*if(GetComponent<LightCollider2D>() != null)
-                GetComponent<LightCollider2D>().enabled = true;
-
-            if(GetComponent<DayLightCollider2D>())
-                GetComponent<DayLightCollider2D>().enabled = false;*/
+            
         }
 
         /// <summary>
@@ -1796,6 +1767,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public virtual void OnFogOfWarEnter()
         {
             currentlyVisibleDueToFow = true;
+
+            if (minimapBlipInstance != null)
+            {
+                minimapBlipInstance.SetActive(true);
+            }
         }
 
         /// <summary>
@@ -1805,6 +1781,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public virtual void OnFogOfWarExit()
         {
             currentlyVisibleDueToFow = false;
+            
+            if (minimapBlipInstance != null)
+            {
+                minimapBlipInstance.SetActive(false);
+            }
         }
 
         /// <summary>

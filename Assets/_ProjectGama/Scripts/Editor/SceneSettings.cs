@@ -30,9 +30,9 @@ namespace _ProjectGama.Scripts.Editor
             var tree = new OdinMenuTree();
             tree.Config.DrawSearchToolbar = true;
             
-            tree.Add("Attack Settings", Gamesystem.Instance.AttackSettings);
+            tree.Add("Scenario Settings", Gamesystem.Instance.scenarioSettings);
             tree.Add("Start Settings", Gamesystem.Instance.StartSettings);
-            tree.Add("Message Settings", Gamesystem.Instance.MessageSettings);
+            tree.Add("Attack Settings", Gamesystem.Instance.AttackSettings);
             tree.Add("Scene MapGen Settings", Gamesystem.Instance.MapGenSceneSettings);
             tree.Add("Constants", Gamesystem.Instance.upgradableConstants);
             

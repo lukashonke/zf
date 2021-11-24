@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
@@ -33,6 +34,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         public Dictionary<DamageOverlayType, List<Sprite>> damageOverlay = new Dictionary<DamageOverlayType, List<Sprite>>();
 
         public Dictionary<PrefabIds, PrefabVisualSettings> prefabVisualSettings = new Dictionary<PrefabIds, PrefabVisualSettings>();
+        
+        public Dictionary<EnvironmentState, EnvironmentStateVisualSettings> environmentStateSettings = new Dictionary<EnvironmentState, EnvironmentStateVisualSettings>();
         
         [Button("Recalculate shadows")]
         public void UpdateShadows()
@@ -95,5 +98,11 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         public Dictionary<string, bool> hideWeapon = new Dictionary<string, bool>();
         
         //TODO animation controller, propably
+    }
+
+    
+    public class EnvironmentStateVisualSettings
+    {
+        public Color lightColor;
     }
 }

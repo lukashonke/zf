@@ -501,24 +501,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return true;
         }
 
-        public override void OnDay()
-        {
-            base.OnDay();
-
-            /*if (GetComponent<LightCollider2D>() != null)
-                GetComponent<LightCollider2D>().enabled = false;*/
-            //SetFlashlightEnabled(false);
-        }
-
-        public override void OnNight()
-        {
-            base.OnNight();
-
-            /*if (GetComponent<LightCollider2D>() != null)
-                GetComponent<LightCollider2D>().enabled = true;*/
-            //SetFlashlightEnabled(true);
-        }
-
         public override void SaveReferences()
         {
             base.SaveReferences();

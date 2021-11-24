@@ -60,7 +60,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 yield return new WaitForSeconds(zombieSpawnInterval + Random.Range(-zombieSpawnIntervalRandomAdd, zombieSpawnIntervalRandomAdd));
 
-                if (enabled && Gamesystem.Instance.DayNightManager.isNight)
+                if (enabled && Gamesystem.Instance.Status.CanSpawnNewMonsters())
                 {
                     Spawn();
                 }

@@ -487,22 +487,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public override void OnDay()
-        {
-            base.OnDay();
-
-            /*if(GetComponent<LightCollider2D>() != null) 
-                GetComponent<LightCollider2D>().enabled = false;*/
-        }
-
-        public override void OnNight()
-        {
-            base.OnNight();
-
-            /*if (GetComponent<LightCollider2D>() != null)
-                GetComponent<LightCollider2D>().enabled = true;*/
-        }
-
         public override void OnDropped()
         {
             base.OnDropped();
@@ -794,6 +778,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public override float GetRandomWanderDistanceDecreasePerSecond()
         {
+            if (Gamestatus.Instance.environmentState == EnvironmentState.Day) return 0;
+            
             return currentWanderCloserToPlayerDistancePerSecond;
         }
 
@@ -955,6 +941,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     renderer.material = Gamesystem.References.entityDrainedSoulMaterial;
                 }
             }
+        }
+
+        public override void OnEnvironmentStateChange(EnvironmentState newState, EnvironmentState? previousState = null)
+        {
+            base.OnEnvironmentStateChange(newState, previousState);
+
+            if (GetCurrentPathType() == MovementPathType.ScriptedAiPath)
+            {
+                StopMovement();
+            }
+        }
+
+        public bool IsScriptedAiModuleAllowed()
+        {
+            return Gamestatus.Instance.environmentState != EnvironmentState.Day;
         }
     }
 }

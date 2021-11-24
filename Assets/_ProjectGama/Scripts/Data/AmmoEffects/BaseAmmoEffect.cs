@@ -29,7 +29,6 @@ namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
         [Required]
         public string ammoDescription;
 
-        [AssetsOnly]//[AssetSelector(Filter = "l:Projectile")]
         public GameObject projectilePrefab;
 
         public BaseAmmoEffect()

@@ -146,6 +146,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return new Color(0.43f, 0.21f, 0.63f, 0.4039216f);
         }
 
+        public override bool AllowTriggerOnTiles()
+        {
+            return true;
+        }
+
         private Func<Vector3, Vector3, List<Vector3Int>> GetDefaultTriggerTilesFunc()
         {
             return (trapPosition, heading) =>
