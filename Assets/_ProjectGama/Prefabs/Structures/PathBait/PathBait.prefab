@@ -143,7 +143,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 4, y: 4}
+  m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
 --- !u!114 &1017577412705911999
 MonoBehaviour:
@@ -299,6 +299,7 @@ MonoBehaviour:
   statusbar: {fileID: 0}
   spriteRenderer: {fileID: 0}
   parentCompositeStructure: {fileID: 0}
+  minimapBlipPrefab: {fileID: 0}
   onBuiltSound: 
   onDieSound: 
   onArrowHitSound: 
@@ -323,7 +324,7 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
-  builtByWorker: 0
+  builtByWorker: 1
   buildCapacityTokens: 0
   buildDuration: 4
   hasColliderWithWallsDisabled: 0

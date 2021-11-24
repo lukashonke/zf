@@ -709,7 +709,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public override bool OnGoToOrder(Vector3 goToPosition)
         {
-            var objectsAt = Utils.GetObjectsAtPosition(goToPosition);
+            var objectsAt = Utils.GetObjectsAtPosition(goToPosition, 0.1f);
             foreach (Collider2D coll in objectsAt)
             {
                 if (coll != null && coll.gameObject != null)
