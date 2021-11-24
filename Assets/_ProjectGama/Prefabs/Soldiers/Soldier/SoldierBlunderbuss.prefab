@@ -803,7 +803,7 @@ MonoBehaviour:
   usesAmmo: 1
   isReloading: 0
   maxShootDistanceReductionInAttackOrder: 0.5
-  shootDamage: 90
+  shootDamage: 60
   maxShootDistance: 5
   maxAngleToShoot: 8
   isHoldingFire: 0

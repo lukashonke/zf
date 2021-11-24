@@ -728,7 +728,7 @@ MonoBehaviour:
   usesAmmo: 0
   isReloading: 0
   maxShootDistanceReductionInAttackOrder: 0.5
-  shootDamage: 70
+  shootDamage: 60
   maxShootDistance: 5
   maxAngleToShoot: 8
   isHoldingFire: 0
