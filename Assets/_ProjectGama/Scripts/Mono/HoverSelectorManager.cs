@@ -42,7 +42,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             while (true)
             {
                 var pos = Utils.GetMousePosition();
-                var colliders = Physics2D.OverlapCircleAll(pos, 0.1f, ~(1 << Utils.TRIGGER_TRAP_LAYER));
+                var colliders = Physics2D.OverlapCircleAll(pos, 0.15f, ~(1 << Utils.TRIGGER_TRAP_LAYER));
 
                 if (colliders.Length > 0)
                 {
@@ -53,7 +53,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     {
                         var e = collider1.gameObject.GetEntity();
 
-                        if (!(e is Wall))
+                        if (!(e is Wall) && e != null && Utils.CheckPosOnSameTileAsMouse(e, pos))
                         {
                             entity = e;
                             break;
@@ -107,14 +107,15 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (!Gamesystem.Instance.MouseOverUi())
                 {
-                    var hitInfoCount = Utils.GetObjectsAtPosition(Camera.main.ScreenToWorldPoint(Input.mousePosition), hoverSelectorBuffer, .2f);
+                    var mousePos = Utils.GetMousePosition();
+                    var hitInfoCount = Utils.GetObjectsAtPosition(mousePos, hoverSelectorBuffer, .15f);
                     if (hitInfoCount > 0)
                     {
                         for (int i = 0; i < hitInfoCount; i++)
                         {
                             var entity = hoverSelectorBuffer[i].gameObject.GetEntity();
 
-                            if (entity != null && entity.GetEntityUiTitle() != null)
+                            if (entity != null && entity.GetEntityUiTitle() != null && Utils.CheckPosOnSameTileAsMouse(entity, mousePos))
                             {
                                 DisplayInfoPanel(entity);
                                 break;

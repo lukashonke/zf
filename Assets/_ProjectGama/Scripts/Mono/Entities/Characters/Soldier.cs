@@ -21,6 +21,8 @@ using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Actions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
@@ -709,7 +711,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public override bool OnGoToOrder(Vector3 goToPosition)
         {
-            var objectsAt = Utils.GetObjectsAtPosition(goToPosition, 0.1f);
+            var mousePos = Utils.GetMousePosition();
+            var objectsAt = Utils.GetObjectsAtPosition(goToPosition, 0.15f);
             foreach (Collider2D coll in objectsAt)
             {
                 if (coll != null && coll.gameObject != null)
@@ -721,6 +724,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         {
                             target = entity
                         };
+
+                        if (entity is Structure || entity is Trap)
+                        {
+                            if (!Utils.CheckPosOnSameTileAsMouse(entity, mousePos))
+                            {
+                                continue;
+                            }
+                        }
                         
                         foreach (EntitySkill skill in skillData.Values)
                         {

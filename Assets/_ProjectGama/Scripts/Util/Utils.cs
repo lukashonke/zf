@@ -1623,5 +1623,21 @@ namespace Assets._ProjectGama.Scripts.Util
         {
             return go.AddComponent<T>().GetCopyOf(toAdd) as T;
         }
+
+        public static bool CheckPosOnSameTileAsMouse(Entity entity, Vector3 mousePos)
+        {
+            var tiles = entity.GetMultipleTilePositions();
+
+            var mouseTile = Gamesystem.Instance.StructuresTilemap.WorldToCell(mousePos);
+            if (tiles != null)
+            {
+                return tiles.Any(t => mouseTile == t);
+            }
+            else
+            {
+                return mouseTile == Gamesystem.Instance.StructuresTilemap.WorldToCell(entity.GetPosition());
+            }
+
+        }
     }
 }
