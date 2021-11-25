@@ -32,7 +32,7 @@ namespace _ProjectGama.Scripts.Editor
             
             tree.Add("Scenario Settings", Gamesystem.Instance.scenarioSettings);
             tree.Add("Start Settings", Gamesystem.Instance.StartSettings);
-            tree.Add("Attack Settings", Gamesystem.Instance.AttackSettings);
+            tree.Add("Attack Settings [OBSOLETE]", Gamesystem.Instance.AttackSettings);
             tree.Add("Scene MapGen Settings", Gamesystem.Instance.MapGenSceneSettings);
             tree.Add("Constants", Gamesystem.Instance.upgradableConstants);
             

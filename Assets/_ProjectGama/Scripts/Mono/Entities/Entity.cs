@@ -1772,6 +1772,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             {
                 minimapBlipInstance.SetActive(true);
             }
+            
+            UpdateAiWhenEnteredFow(false);
         }
 
         /// <summary>
@@ -1786,6 +1788,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             {
                 minimapBlipInstance.SetActive(false);
             }
+            
+            UpdateAiWhenEnteredFow(true);
         }
 
         /// <summary>
@@ -2422,6 +2426,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         {
             
         }
+
+        public virtual void UpdateAiWhenEnteredFow(bool insideFow)
+        {
+            
+        }
+
+        public virtual bool IsAiFullyEnabled() => true;
 
         /// <summary>
         /// save references to objects to store it to save file

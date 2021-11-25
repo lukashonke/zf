@@ -25,6 +25,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
         public ScenarioAddResources startingResources;
 
+        [Title("Use custom population limit boost - free pop limit you have without building any houses")]
+        public bool useCustomPopulationLimitBoost = false;
+
+        [ShowIf("useCustomPopulationLimitBoost")]
+        public int customPopulationLimitBoostValue = 10;
+
         private List<AttackWave> attackWavesCopy;
 
         public void Start()

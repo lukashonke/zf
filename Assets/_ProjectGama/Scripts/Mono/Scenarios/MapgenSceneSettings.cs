@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
 using InsaneScatterbrain.ScriptGraph;
 using ParadoxNotion.Design;
@@ -96,6 +98,40 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         public void ClearMapGenTilemap()
         {
             Gamesystem.Instance.MapGenTilemap.ClearAllTiles();
+        }
+        
+        [BoxGroup("Utilities")]
+        [ButtonGroup("Utilities/Buttons")]
+        [Button(ButtonSizes.Large)]
+        public void RandomRotateObjects()
+        {
+            if (spawnedObjects == null) return;
+            
+            foreach (Transform child in Gamesystem.Instance.WorldGenerated.transform)
+            {
+                if (child.gameObject.GetEntity() is Zombie zombie)
+                {
+                    zombie.transform.rotation = Utils.RandomRotation();
+                }
+                
+                if (child.gameObject.GetEntity() is Player player)
+                {
+                    player.transform.rotation = Utils.RandomRotation();
+                }
+            }
+            
+            foreach (Transform child in Gamesystem.Instance.World.transform)
+            {
+                if (child.gameObject.GetEntity() is Zombie zombie)
+                {
+                    zombie.transform.rotation = Utils.RandomRotation();
+                }
+                
+                if (child.gameObject.GetEntity() is Player player)
+                {
+                    player.transform.rotation = Utils.RandomRotation();
+                }
+            }
         }
     }
 }

@@ -151,7 +151,7 @@ MonoBehaviour:
       ammount: 100
     sellReceive: []
     needsUnlocking: 0
-    buildDuration: 10
+    buildDuration: 7
   - preview: {fileID: 21300000, guid: 8b4754e0243b2e14e8a368c61ae5b077, type: 3}
     prefabId: 125
     buyCosts:

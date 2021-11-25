@@ -46,6 +46,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
         {
         }
 
+        public override bool CanUpdate(Character character)
+        {
+            return base.CanUpdate(character) && character.IsAiFullyEnabled();
+        }
+
         public override void OnUpdate(Character character)
         {
             if (character.attackTarget != null && !character.attackTarget.isAlive) // attack target is dead

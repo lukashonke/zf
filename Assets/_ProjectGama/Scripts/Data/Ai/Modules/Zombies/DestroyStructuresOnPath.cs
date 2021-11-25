@@ -19,6 +19,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
     {
         private float nextCheckNearby = 0;
         private float nextCheckNearbyInterval = 2f;
+        
+        private const float nextCheckNearbyIntervalAdd = 1f;
 
         private const int aggroGenerated = 3;
 
@@ -70,7 +72,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
 
             if (Time.time > nextCheckNearby)
             {
-                nextCheckNearby = Time.time + nextCheckNearbyInterval;
+                nextCheckNearby = Time.time + (nextCheckNearbyInterval + Random.Range(-nextCheckNearbyIntervalAdd, nextCheckNearbyIntervalAdd));
 
                 GetNearestStructures(zombie);
             }

@@ -133,3 +133,15 @@ MonoBehaviour:
   - keyType: dmgLowResistance
     poolCount: 40
     prefab: {fileID: 114685088414384168, guid: 00ee3a44c6c8cdc4394475d368dd8769, type: 3}
+  - keyType: resourceStone
+    poolCount: 7
+    prefab: {fileID: 114685088414384168, guid: c03686b75f50dec45ad48a99429887ec, type: 3}
+  - keyType: resourceWood
+    poolCount: 7
+    prefab: {fileID: 114685088414384168, guid: ea49940feb2195e419d0429f8e0248b5, type: 3}
+  - keyType: resourceIron
+    poolCount: 7
+    prefab: {fileID: 114685088414384168, guid: 05316d050af31ec498fe8b41c02a93d8, type: 3}
+  - keyType: resourceExplosium
+    poolCount: 7
+    prefab: {fileID: 114685088414384168, guid: 425dc52bc265e674d87a3de8723fe7f2, type: 3}

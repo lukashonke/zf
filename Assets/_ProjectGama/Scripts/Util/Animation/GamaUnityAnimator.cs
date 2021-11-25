@@ -4,6 +4,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
+using Sirenix.Utilities;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Util.Animation
@@ -11,6 +12,8 @@ namespace Assets._ProjectGama.Scripts.Util.Animation
     public class GamaUnityAnimator : GamaAnimator
     {
         private readonly Animator animator;
+
+        private readonly HashSet<string> parameters;
 
         public GamaUnityAnimator(Animator animator, bool enabled=true)
         {
@@ -21,17 +24,27 @@ namespace Assets._ProjectGama.Scripts.Util.Animation
             {
                 animator.enabled = false;
             }
+
+            if (animator != null)
+            {
+                parameters = animator.parameters.Select(p => p.name).ToHashSet();
+            }
         }
 
         public override void SetTrigger(string name)
         {
             if (!enabled || animator == null) return;
+
+            if (!parameters.Contains(name)) return;
+            
             animator.SetTrigger(name);
         }
         
         public override void SetBool(string name, bool val)
         {
             if (!enabled || animator == null) return;
+            
+            if (!parameters.Contains(name)) return;
 
             if (animator.GetBool(name) != val)
             {
@@ -42,6 +55,9 @@ namespace Assets._ProjectGama.Scripts.Util.Animation
         public override void ResetTrigger(string name)
         {
             if (!enabled || animator == null) return;
+            
+            if (!parameters.Contains(name)) return;
+            
             animator.ResetTrigger(name);
         }
 
@@ -54,6 +70,9 @@ namespace Assets._ProjectGama.Scripts.Util.Animation
         public override void SetFloat(string name, float val)
         {
             if (!enabled || animator == null) return;
+            
+            if (!parameters.Contains(name)) return;
+            
             animator.SetFloat(name, val);
         }
 

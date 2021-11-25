@@ -583,7 +583,7 @@ namespace Assets._ProjectGama.Scripts.Util
         {
             return Random.Range(0, 2) == 0;
         }
-
+        
         /// <summary>
         /// copies Seeker objects settings from an entity (path preferences, penalties, etc) to a generic Pathfinding path that is not linked with any Entity yet
         /// </summary>

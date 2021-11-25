@@ -280,7 +280,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             Ai.Modules.Add(new FollowNoiseModule(aiUpdateInterval));
 
-            Ai.Modules.Add(new RandomSoundModule(aiUpdateInterval, randomSoundMinInterval, randomSoundMaxInterval));
+            //Ai.Modules.Add(new RandomSoundModule(aiUpdateInterval, randomSoundMinInterval, randomSoundMaxInterval));
 
             Ai.Modules.Add(new RandomRageMovementWhenDamagedModule(aiUpdateInterval));
 
@@ -951,6 +951,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 StopMovement();
             }
+        }
+
+        public override void UpdateAiWhenEnteredFow(bool insideFow)
+        {
+            base.UpdateAiWhenEnteredFow(insideFow);
+
+            
+        }
+
+        public override bool IsAiFullyEnabled()
+        {
+            if (!currentlyVisibleDueToFow)
+            {
+                
+            }
+
+            return true;
         }
 
         public bool IsScriptedAiModuleAllowed()

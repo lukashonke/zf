@@ -733,14 +733,24 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             if (GameobjectHolder.Instance.structures.ContainsKey(typeof(Cottage)))
             {
-                populationLimit = GameobjectHolder.Instance.structures[typeof(Cottage)].Where(b => b != null && b.isAlive).Sum(c => ((Cottage)c).GetPopulationLimitGenerate()) + Gamesystem.Instance.resourceSettings.initialPopulationLimitBoost;
+                populationLimit = GameobjectHolder.Instance.structures[typeof(Cottage)].Where(b => b != null && b.isAlive).Sum(c => ((Cottage)c).GetPopulationLimitGenerate()) + GetInitialPopulationLimit();
             }
             else
             {
-                populationLimit =  + Gamesystem.Instance.resourceSettings.initialPopulationLimitBoost;
+                populationLimit = GetInitialPopulationLimit();
             }
 
             UpdatePopulationInfo();
+        }
+
+        public int GetInitialPopulationLimit()
+        {
+            if (Gamesystem.Instance.StartSettings.useCustomPopulationLimitBoost)
+            {
+                return Gamesystem.Instance.StartSettings.customPopulationLimitBoostValue;
+            }
+
+            return Gamesystem.Instance.resourceSettings.initialPopulationLimitBoost;
         }
 
         public int GetFreePopulationLimit()
