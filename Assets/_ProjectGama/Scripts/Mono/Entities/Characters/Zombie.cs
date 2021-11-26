@@ -255,7 +255,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             Ai = new ZombieAi(this, aggressionReduceInterval);
             Ai.Modules = new List<AiModule>();
-            Ai.Modules.Add(new HateSeenEnemyModule(1f, visibilityRange));
+            Ai.Modules.Add(new HateSeenEnemyModule(1f, visibilityRange, Utils.zombiesSeeLayerIncludingBuildingMask));
             //Ai.Modules.Add(new FollowMostHatedModule(ref aiUpdateInterval));
             Ai.Modules.Add(new AttackClosestModule(aiUpdateInterval, false, 
                 () => this.isRampaging // check if reachable only if rampaging to destroy nearby reachable wall

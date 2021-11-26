@@ -44,7 +44,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 go = go,
                 duration = duration,
                 gizmos = gizmos,
-                until = Time.time + duration,
+                until = Time.unscaledTime + duration,
                 id = id ?? Guid.NewGuid().ToString()
             };
 
@@ -75,7 +75,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 bool deleteAny = false;
                 foreach (var request in drawnRequests)
                 {
-                    if (request.go != null && request.until > Time.time)
+                    if (request.go != null && request.until > Time.unscaledTime)
                     {
                         try
                         {
@@ -93,7 +93,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (deleteAny)
                 {
-                    drawnRequests = drawnRequests.Where(r => r.until > Time.time && r.go != null).ToHashSet();
+                    drawnRequests = drawnRequests.Where(r => r.until > Time.unscaledTime && r.go != null).ToHashSet();
                 }
             }
 

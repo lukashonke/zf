@@ -89,9 +89,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cameraBoxMaterial: {fileID: 2100000, guid: d12c56119998b0e4b8f22d0c0b749233, type: 2}
   minimap: {fileID: 7182727208164139361}
-  lineWidth: 0.006
-  borderColor: {r: 0.9716981, g: 0.96995467, b: 0.56376827, a: 1}
+  lineWidth: 0.003
+  borderColor: {r: 1, g: 1, b: 1, a: 0.5019608}
   borderZCoord: 0
+  lastCameraPosition: {x: 0, y: 0, z: 0}
 --- !u!1 &7182727208164139367
 GameObject:
   m_ObjectHideFlags: 0

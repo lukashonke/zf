@@ -275,7 +275,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             Ai = new PlayerAi(this, aggressionReduceInterval, activityUpdateInterval);
             Ai.Modules = new List<AiModule>();
-            Ai.Modules.Add(new HateSeenEnemyModule(aiUpdateInterval, visibilityRange));
+            Ai.Modules.Add(new HateSeenEnemyModule(aiUpdateInterval, visibilityRange, Utils.playerSeeLayerIncludingBuildingMask));
 
             Ai.Modules.Add(new ReloadWhenIdleModule(aiUpdateInterval));
             Ai.Modules.Add(new FleeFromAttackTargetModule(aiUpdateInterval));

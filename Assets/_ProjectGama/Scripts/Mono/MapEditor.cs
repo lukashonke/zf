@@ -2251,6 +2251,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             if (!activeBuildingItem.ignoreNearbyMonstersChecks)
             {
                 var count = Utils.GetObjectsAtPosition(pos, canBuildCheckBuffer, buildNoZombiesAreaRadius, 1 << Utils.ENEMIES_LAYER);
+
+                bool monstersNearby = false;
                 for (int i = 0; i < count; i++)
                 {
                     var coll = canBuildCheckBuffer[i];
@@ -2259,13 +2261,24 @@ namespace Assets._ProjectGama.Scripts.Mono
                     if (entity is Zombie zombie && zombie.isAlive && Utils.CanSee(zombie.GetPosition(), pos))
                     {
                         if(sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Enemies are nearby.", false);
-                        return false;
+
+                        //if (Time.time > nextVisualiseHoverMonstersNearbyTime)
+                        {
+                            //nextVisualiseHoverMonstersNearbyTime = Time.time + nextVisualiseHoverMonstersNearbyTime;
+                            ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(pos, zombie.GetPosition(), new Color(1, 0, 0, 0.01f), new Color(1, 0, 0, 0.3f)), 0.1f, zombie.gameObject, false, nearbyMonstersLineVisualise + i);
+                        }
+
+                        monstersNearby = true;
                     }
                 }
+                
+                if(monstersNearby) return false;
             }
 
             return true;
         }
+
+        private string nearbyMonstersLineVisualise = "nearbymonsterslinevisualise";
         
         Collider2D[] canBuildCheckBuffer = new Collider2D[4096];
 

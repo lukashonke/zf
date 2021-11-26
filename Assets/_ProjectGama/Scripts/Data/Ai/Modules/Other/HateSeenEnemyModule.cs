@@ -19,6 +19,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
         /// </summary>
         public float visibilityRange;
 
+        private readonly int hateVisibilityLayer;
+
         /// <summary>
         /// structures seen are also added to the aggression list. Means zombie might attack structures.
         /// </summary>
@@ -46,9 +48,10 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
         //public bool onlyInFrontOfEnemy = false; // TODO program using CircleCast in front of character
 
-        public HateSeenEnemyModule(float updateInterval, float visibilityRange) : base(updateInterval)
+        public HateSeenEnemyModule(float updateInterval, float visibilityRange, int hateVisibilityLayer) : base(updateInterval)
         {
             this.visibilityRange = visibilityRange;
+            this.hateVisibilityLayer = hateVisibilityLayer;
         }
 
         public override void OnStart(Character character)
@@ -67,7 +70,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
         public override void OnUpdate(Character character)
         {
             //TODO zoptimalizovat - udelat nejspis nejakou centralni databazi pozic, aby se nemusela volal Physics2D
-            var collidersCount = Utils.GetObjectsAtPosition(character.GetPosition(), buffer, visibilityRange, Utils.seeLayerIncludingBuildingMask);
+            var collidersCount = Utils.GetObjectsAtPosition(character.GetPosition(), buffer, visibilityRange, hateVisibilityLayer);
             
             int visibleEnemies = 0;
 
