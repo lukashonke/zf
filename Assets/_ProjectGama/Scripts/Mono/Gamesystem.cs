@@ -78,6 +78,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public MapGenSettings mapgenSettings;
         [Required]
         public TileSettings tileSettings;
+        [Required]
+        public PathfindingSettings pathfindingSettings;
 
         public UpgradableConstants upgradableConstants;
         

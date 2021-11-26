@@ -64,6 +64,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         public string displayEnvironmentStateName;
         public int displayEnvironmentStateCountdown;
         public Color displayEnvironmentStateColor;
+        public Sprite displayEnvironmentStateIcon;
 
         void OnEnable()
         {
@@ -877,7 +878,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             return 1f;
         }
 
-        public void SetEnvironmentState(EnvironmentState state, string displayName, int displayCountdown, Color color)
+        public void SetEnvironmentState(EnvironmentState state, string displayName, int displayCountdown, Color color, Sprite icon)
         {
             var prev = this.environmentState;
 
@@ -887,6 +888,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             this.displayEnvironmentStateName = displayName;
             this.displayEnvironmentStateCountdown = displayCountdown;
             this.displayEnvironmentStateColor = color;
+            this.displayEnvironmentStateIcon = icon;
 
             OnEnvironmentStateChange(state, prev);
         }
@@ -928,6 +930,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             Gamesystem.Instance.MapEditor.environmentStatusName.text = string.IsNullOrEmpty(displayEnvironmentStateName) ? "" : displayEnvironmentStateName;
             Gamesystem.Instance.MapEditor.environmentStatusCountdown.text = displayEnvironmentStateCountdown > 0 ? displayEnvironmentStateCountdown.ToString() : "";
             Gamesystem.Instance.MapEditor.environmentStatusName.color = displayEnvironmentStateColor;
+            Gamesystem.Instance.MapEditor.environmentStatusIcon.sprite = displayEnvironmentStateIcon;
+
+            Gamesystem.Instance.MapEditor.environmentStatusIcon.enabled = displayEnvironmentStateIcon != null;
 
             displayEnvironmentStateCountdown--;
         }

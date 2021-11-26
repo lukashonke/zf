@@ -85,6 +85,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public TextMeshProUGUI environmentStatusName;
         public TextMeshProUGUI environmentStatusCountdown;
+        public Image environmentStatusIcon;
 
         public BuildMenuCategory[] buildMenus;
 

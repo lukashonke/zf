@@ -319,6 +319,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         public string displayName;
         public int displayCountdownSeconds;
         public Color displayNameColor = Color.white;
+        public Sprite displayIcon;
 
         public bool resetBackAfterTime;
 
@@ -332,20 +333,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             var current = Gamestatus.Instance.environmentState;
             var currentName = Gamestatus.Instance.displayEnvironmentStateName;
             var prevColor = Gamestatus.Instance.displayEnvironmentStateColor;
+            var prevIcon = Gamestatus.Instance.displayEnvironmentStateIcon;
             
-            Gamestatus.Instance.SetEnvironmentState(newState, displayName, displayCountdownSeconds, displayNameColor);
+            Gamestatus.Instance.SetEnvironmentState(newState, displayName, displayCountdownSeconds, displayNameColor, displayIcon);
 
             if (resetBackAfterTime)
             {
-                Gamesystem.Instance.StartCoroutine(ResetCoroutine(current, currentName, 0, prevColor));
+                Gamesystem.Instance.StartCoroutine(ResetCoroutine(current, currentName, 0, prevColor, prevIcon));
             }
         }
 
-        private IEnumerator ResetCoroutine(EnvironmentState value, string displayName, int countdown, Color color)
+        private IEnumerator ResetCoroutine(EnvironmentState value, string displayName, int countdown, Color color, Sprite sprite)
         {
             yield return new WaitForSeconds(resetBackAfterSeconds);
             
-            Gamestatus.Instance.SetEnvironmentState(value, displayName, countdown, color);
+            Gamestatus.Instance.SetEnvironmentState(value, displayName, countdown, color, sprite);
         }
     }
 

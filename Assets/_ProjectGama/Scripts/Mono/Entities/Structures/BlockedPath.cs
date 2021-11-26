@@ -137,13 +137,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             else
             {
                 sr.enabled = true;
-                if (corpsesCount < PathfindingConstants.corpsesCountBeforeUnwalkable)
+                if (corpsesCount < Gamesystem.Instance.pathfindingSettings.corpsesCountBeforeUnwalkable)
                 {
-                    sr.color = new Color(1, 0.2117f, 0.2392f, corpsesCount / (float)PathfindingConstants.corpsesCountBeforeUnwalkable);
+                    sr.color = new Color(1, 0.2117f, 0.2392f, corpsesCount / (float)Gamesystem.Instance.pathfindingSettings.corpsesCountBeforeUnwalkable);
                 }
                 else
                 {
-                    sr.color = new Color(1, 0.2117f, 0.2392f, corpsesCount / (float)PathfindingConstants.corpsesCountBeforeUnwalkable);
+                    sr.color = new Color(1, 0.2117f, 0.2392f, corpsesCount / (float)Gamesystem.Instance.pathfindingSettings.corpsesCountBeforeUnwalkable);
                 }
             }
         }
@@ -343,7 +343,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             //TODO do not update if there is wall yet
             // rozsirit o moznost - change tag if 0
 
-            if (corpsesCount >= PathfindingConstants.corpsesCountBeforeUnwalkable && !destroying)
+            if (corpsesCount >= Gamesystem.Instance.pathfindingSettings.corpsesCountBeforeUnwalkable && !destroying)
             {
                 update.modifyTag = true;
                 update.setTag = 3;

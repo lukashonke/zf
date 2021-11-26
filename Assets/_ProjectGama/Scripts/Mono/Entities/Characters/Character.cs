@@ -567,8 +567,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 var newNode = AstarPath.active.GetNearest(newWorldPos, NNConstraint.None).node;
                 //var oldNode = AstarPath.active.GetNearest(oldWorldPos, NNConstraint.None).node;
 
-                bool isOnStairs = newNode.Tag == PathfindingConstants.stairsLayer;
-                bool isOnWalkableWall = newNode.Tag == PathfindingConstants.walkableWallLayer;
+                bool isOnStairs = newNode.Tag == Gamesystem.Instance.pathfindingSettings.stairsLayer;
+                bool isOnWalkableWall = newNode.Tag == Gamesystem.Instance.pathfindingSettings.walkableWallLayer;
                 //bool wasOnStairs = oldNode.Tag == PathfindingConstants.stairsLayer;
                 //bool wasOnWalkableWall = oldNode.Tag == PathfindingConstants.walkableWallLayer;
 
@@ -1877,13 +1877,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 var node = p.path[index];
 
-                if (Utils.Dist2(position, (Vector3) node.position) > PathfindingConstants.maxDistanceToClaimNode2)
+                if (Utils.Dist2(position, (Vector3) node.position) > Gamesystem.Instance.pathfindingSettings.maxDistanceToClaimNode2)
                 {
                     // other nodes are too far to be claimed
                     break;
                 }
 
-                ((GridNode) node).AddClaimed(this.GetEntityId(), PathfindingConstants.PenaltyPerClaimedNode);
+                ((GridNode) node).AddClaimed(this.GetEntityId(), Gamesystem.Instance.pathfindingSettings.PenaltyPerClaimedNode);
                 claimedPathfindingNodes.Add(node);
             }
 
@@ -1891,13 +1891,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 var node = p.path[index];
 
-                if (Utils.Dist2(position, (Vector3) node.position) > PathfindingConstants.maxDistanceToClaimNode2)
+                if (Utils.Dist2(position, (Vector3) node.position) > Gamesystem.Instance.pathfindingSettings.maxDistanceToClaimNode2)
                 {
                     // other nodes are too far to be claimed
                     break;
                 }
 
-                ((GridNode) node).AddClaimed(this.GetEntityId(), PathfindingConstants.PenaltyPerClaimedNode);
+                ((GridNode) node).AddClaimed(this.GetEntityId(), Gamesystem.Instance.pathfindingSettings.PenaltyPerClaimedNode);
                 claimedPathfindingNodes.Add(node);
             }
 
@@ -1914,7 +1914,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             for (var index = 0; index < claimedPathfindingNodes.Count; index++)
             {
                 var node = claimedPathfindingNodes[index];
-                ((GridNode) node).RemoveClaimed(this.GetEntityId(), PathfindingConstants.PenaltyPerClaimedNode);
+                ((GridNode) node).RemoveClaimed(this.GetEntityId(), Gamesystem.Instance.pathfindingSettings.PenaltyPerClaimedNode);
             }
 
             claimedPathfindingNodes.Clear();
