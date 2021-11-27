@@ -1,4 +1,5 @@
 ﻿using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Scriptable;
 using Pathfinding;
 
 namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
@@ -82,7 +83,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                        + node.Penalty 
                        + GetDeadBodyPenalty(((GridNode) node).corpseCount)
                        + GetRepulsorPenalty(((GridNode)node), path.entityClass)
-                       + ((uint)((GridNode) node).claimedCount * Gamesystem.Instance.pathfindingSettings.PenaltyPerClaimedNode)
+                       + ((uint)((GridNode) node).claimedCount * PathfindingSettings.penaltyPerClaimedNodeStatic)
                        + NegativeBasePenalty(path, (GridNode) node);
                     ;
             }
@@ -108,7 +109,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                 return 0;
             }
 
-            return Gamesystem.Instance.pathfindingSettings.defaultTilePenalty;
+            return PathfindingSettings.defaultTilePenaltyStatic;
 
             //TODO filter only specific entity type
             /*if (node.pathBaitEntityClasses != null && node.pathBaitEntityClasses.Any())
@@ -133,7 +134,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
 
         private uint GetDeadBodyPenalty(uint count)
         {
-            return count * Gamesystem.Instance.pathfindingSettings.penaltyPerDeadBody;
+            return count * PathfindingSettings.penaltyPerDeadBodyStatic;
 
             // 1x250 (1-1)
             // 1x250 + 2x250 = 750 (2-3)

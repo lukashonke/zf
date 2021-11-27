@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Scriptable;
 using Pathfinding;
 
 namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
@@ -15,11 +16,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
         {
             const bool canTravelBetweenWalkableWalls = false;
             
-            if (node.Tag == Gamesystem.Instance.pathfindingSettings.walkableWallLayer) // 7 = walkable wall
+            if (node.Tag == PathfindingSettings.walkableWallLayer) // 7 = walkable wall
             {
                 if (fromNode is GridNode fromGridNode)
                 {
-                    if (((canTravelBetweenWalkableWalls && fromGridNode.Tag == Gamesystem.Instance.pathfindingSettings.walkableWallLayer) || fromGridNode.Tag == Gamesystem.Instance.pathfindingSettings.stairsLayer)) // must be going from stairs or other walkable wall
+                    if (((canTravelBetweenWalkableWalls && fromGridNode.Tag == PathfindingSettings.walkableWallLayer) || fromGridNode.Tag == PathfindingSettings.stairsLayer)) // must be going from stairs or other walkable wall
                     {
                         return node.Walkable && (path.enabledTags >> (int)node.Tag & 0x1) != 0;
                     }
@@ -33,9 +34,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
             {
                 if (fromNode is GridNode fromGridNode)
                 {
-                    if (fromGridNode.Tag == Gamesystem.Instance.pathfindingSettings.walkableWallLayer) // going from walkable wall
+                    if (fromGridNode.Tag == PathfindingSettings.walkableWallLayer) // going from walkable wall
                     {
-                        if ((canTravelBetweenWalkableWalls && node.Tag == Gamesystem.Instance.pathfindingSettings.walkableWallLayer) || node.Tag == Gamesystem.Instance.pathfindingSettings.stairsLayer) // can only go to other walkable wall or stairs
+                        if ((canTravelBetweenWalkableWalls && node.Tag == PathfindingSettings.walkableWallLayer) || node.Tag == PathfindingSettings.stairsLayer) // can only go to other walkable wall or stairs
                         {
                             return node.Walkable && (path.enabledTags >> (int)node.Tag & 0x1) != 0;
                         }
@@ -92,7 +93,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
 
         private uint GetDeadBodyPenalty(uint count)
         {
-            return count * Gamesystem.Instance.pathfindingSettings.penaltyPerDeadBody;
+            return count * PathfindingSettings.penaltyPerDeadBodyStatic;
 
             /*int mul = (int) ((1 + count) * (count/2f));
             return (uint) (mul * GridNode.penaltyPerDeadBody);*/

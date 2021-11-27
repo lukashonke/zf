@@ -21,21 +21,39 @@ namespace Assets._ProjectGama.Scripts.Scriptable
     [CreateAssetMenu(fileName = "Pathfinding Settings", menuName = "Gama/Configuration/Pathfinding Settings")]
     public class PathfindingSettings : SerializedScriptableObject
     {
-        public uint PenaltyPerClaimedNode = 100;
-        public uint PenaltyReducePerClaimed = 100 * 10;
+        public static uint penaltyPerClaimedNodeStatic;
+        public static uint penaltyPerDeadBodyStatic;
+        public static uint defaultTilePenaltyStatic;
+        public static int corpsesCountBeforeUnwalkableStatic;
+        public static float maxDistanceToClaimNodeStatic;
 
+        public void Init()
+        {
+            penaltyPerClaimedNodeStatic = penaltyPerClaimedNode;
+            penaltyPerDeadBodyStatic = penaltyPerDeadBody;
+            defaultTilePenaltyStatic = defaultTilePenalty;
+            corpsesCountBeforeUnwalkableStatic = corpsesCountBeforeUnwalkable;
+            maxDistanceToClaimNodeStatic = maxDistanceToClaimNode2;
+        }
+        
+        [Title("The higher value")]
+        public uint penaltyPerClaimedNode = 100;
+        
+        [Title("The higher the value, the more will monsters avoid tiles with dead bodies")]
         public uint penaltyPerDeadBody = 300;
-
-        public int corpsesCountBeforeUnwalkable = 10;
-
-        public float maxDistanceToClaimNode2 = 6 * 6f;
-
-        public int unwalkableWallLayer = 2;
-        public int walkableWallLayer = 7;
-        public int stairsLayer = 8;
-
-        public int defaultWallPenalty = 20000;
-
+        
         public uint defaultTilePenalty = 2000;
+        
+        [Title("How many corpses must be on one tile before it becomes unwallkable.")]
+        public int corpsesCountBeforeUnwalkable = 10;
+        
+        public float maxDistanceToClaimNode2 = 6 * 6f;
+        
+        public const int walkableWallLayer = 7;
+        public const int stairsLayer = 8;
+        
+        //public uint PenaltyReducePerClaimed = 100 * 10;
+        //public int unwalkableWallLayer = 2;
+        //public int defaultWallPenalty = 20000;
     }
 }

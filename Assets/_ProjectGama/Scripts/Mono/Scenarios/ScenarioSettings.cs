@@ -398,16 +398,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
             foreach (var kp in settings)
             {
-                if (updateCurves && kp.hasUpdateCurve && !kp.countPerMinuteFixed)
+                if (updateCurves)
                 {
-                    kp.countPerMinute = kp.curve.Evaluate(Time.time);
-                    kp.Recalculate();
+                    if (kp.hasUpdateCurve)
+                    {
+                        kp.countPerMinute = kp.curve.Evaluate(Time.time);
+                    }
+                    kp.Recalculate(Time.time);
                 }
                 
                 if (kp.nextSpawnTime > 0 && kp.nextSpawnTime < Time.time)
                 {
                     kp.lastSpawnTime = Time.time;
-                    kp.nextSpawnTime = kp.lastSpawnTime + (60 / kp.countPerMinute);
+                    kp.nextSpawnTime = kp.lastSpawnTime + (60 / kp.GetCountPerMinute(Time.time));
 
                     List<Transform> spawnPositions;
                     bool doSpawnOnAllSpawns;
@@ -482,6 +485,31 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [VerticalGroup("Count per minute")][LabelText("Update over time")][LabelWidth(150)][TableColumnWidth(200, resizable: false)]
         public bool hasUpdateCurve = false;
         
+        [VerticalGroup("Count per minute")][LabelText("Randomize over time")][LabelWidth(150)][TableColumnWidth(200, resizable: false)]
+        public bool randomizeCount = false;
+
+        [Sirenix.OdinInspector.ShowIf("randomizeCount")]
+        [VerticalGroup("Count per minute")]
+        [FoldoutGroup("Count per minute/Randomize")]
+        [TableColumnWidth(200, resizable: false)]
+        [LabelText("Mul")]
+        [Title("Formula: COUNT/minute *= SIN(PI * TIME) / (Period / 2)) * Mul + Add")]
+        public float randomizeMul = 0.5f;
+
+        [Sirenix.OdinInspector.ShowIf("randomizeCount")]
+        [VerticalGroup("Count per minute")]
+        [FoldoutGroup("Count per minute/Randomize")]
+        [TableColumnWidth(200, resizable: false)]
+        [LabelText("Period")]
+        public float randomizePeriod = 10f;
+
+        [Sirenix.OdinInspector.ShowIf("randomizeCount")]
+        [VerticalGroup("Count per minute")]
+        [FoldoutGroup("Count per minute/Randomize")]
+        [TableColumnWidth(200, resizable: false)]
+        [LabelText("Add")]
+        public float randomizeAdd = 0;
+        
         [VerticalGroup("Count per minute")]
         [Sirenix.OdinInspector.ShowIf("hasUpdateCurve")][HideLabel][TableColumnWidth(200, resizable: false)]
         [InfoBox("Define curve of countPerMinute (axis y) and time in seconds (axis x).")]
@@ -509,15 +537,57 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         public bool spawnOnAllSpawns;
         
         [HideInInspector][ReadOnly] public float nextSpawnTime;
-        [HideInInspector] public bool countPerMinuteFixed = false;
 
         [HideInInspector][ReadOnly] public float lastSpawnTime = 0;
 
-        public void Recalculate()
+        public void Recalculate(float time)
         {
-            
-            nextSpawnTime = lastSpawnTime + (60 / countPerMinute);
+            nextSpawnTime = lastSpawnTime + (60 / GetCountPerMinute(time));
+            Debug.Log(GetCountPerMinute(time));
         }
+
+        public float CalcRandomMul(float time)
+        {
+            return Math.Max(0.00001f, Mathf.Sin(time * Mathf.PI / (randomizePeriod / 2f)) * randomizeMul + randomizeAdd);
+        }
+
+        public float GetCountPerMinute(float time)
+        {
+            if(randomizeCount) return countPerMinute * CalcRandomMul(time);
+
+            return countPerMinute;
+        }
+
+        [Button]
+        [Sirenix.OdinInspector.ShowIf("randomizeCount")]
+        [VerticalGroup("Count per minute")]
+        [FoldoutGroup("Count per minute/Randomize")]
+        [TableColumnWidth(200, resizable: false)]
+        public void PreviewRandomizeGraph()
+        {
+            List<Keyframe> points = new List<Keyframe>();
+            for (int i = 0; i < 300; i++)
+            {
+                points.Add(new Keyframe(i, CalcRandomMul(i)));
+            }
+            randomizePreview = new AnimationCurve(points.ToArray());
+        }
+
+        [Button]
+        [Sirenix.OdinInspector.ShowIf("randomizeCount")]
+        [VerticalGroup("Count per minute")]
+        [FoldoutGroup("Count per minute/Randomize")]
+        [TableColumnWidth(200, resizable: false)]
+        public void ClearPreview()
+        {
+            randomizePreview = new AnimationCurve();
+        }
+
+        [Sirenix.OdinInspector.ShowIf("randomizeCount")]
+        [VerticalGroup("Count per minute")]
+        [FoldoutGroup("Count per minute/Randomize")]
+        [TableColumnWidth(200, resizable: false)]
+        public AnimationCurve randomizePreview;
     }
 
     [Serializable]
