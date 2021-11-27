@@ -13,7 +13,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public class Stairs : Structure
     {
-        public int pathfindingTag = PathfindingConstants.stairsLayer;
+        public int pathfindingTag;
 
         public override bool CanWalkOnThisEntity()
         {

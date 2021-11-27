@@ -567,8 +567,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 var newNode = AstarPath.active.GetNearest(newWorldPos, NNConstraint.None).node;
                 //var oldNode = AstarPath.active.GetNearest(oldWorldPos, NNConstraint.None).node;
 
-                bool isOnStairs = newNode.Tag == PathfindingConstants.stairsLayer;
-                bool isOnWalkableWall = newNode.Tag == PathfindingConstants.walkableWallLayer;
+                bool isOnStairs = newNode.Tag == PathfindingSettings.stairsLayer;
+                bool isOnWalkableWall = newNode.Tag == PathfindingSettings.walkableWallLayer;
                 //bool wasOnStairs = oldNode.Tag == PathfindingConstants.stairsLayer;
                 //bool wasOnWalkableWall = oldNode.Tag == PathfindingConstants.walkableWallLayer;
 
@@ -1877,13 +1877,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 var node = p.path[index];
 
-                if (Utils.Dist2(position, (Vector3) node.position) > PathfindingConstants.maxDistanceToClaimNode2)
+                if (Utils.Dist2(position, (Vector3) node.position) > PathfindingSettings.maxDistanceToClaimNodeStatic)
                 {
                     // other nodes are too far to be claimed
                     break;
                 }
 
-                ((GridNode) node).AddClaimed(this.GetEntityId(), PathfindingConstants.PenaltyPerClaimedNode);
+                ((GridNode) node).AddClaimed(this.GetEntityId(), PathfindingSettings.penaltyPerClaimedNodeStatic);
                 claimedPathfindingNodes.Add(node);
             }
 
@@ -1891,13 +1891,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 var node = p.path[index];
 
-                if (Utils.Dist2(position, (Vector3) node.position) > PathfindingConstants.maxDistanceToClaimNode2)
+                if (Utils.Dist2(position, (Vector3) node.position) > PathfindingSettings.maxDistanceToClaimNodeStatic)
                 {
                     // other nodes are too far to be claimed
                     break;
                 }
 
-                ((GridNode) node).AddClaimed(this.GetEntityId(), PathfindingConstants.PenaltyPerClaimedNode);
+                ((GridNode) node).AddClaimed(this.GetEntityId(), PathfindingSettings.penaltyPerClaimedNodeStatic);
                 claimedPathfindingNodes.Add(node);
             }
 
@@ -1914,7 +1914,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             for (var index = 0; index < claimedPathfindingNodes.Count; index++)
             {
                 var node = claimedPathfindingNodes[index];
-                ((GridNode) node).RemoveClaimed(this.GetEntityId(), PathfindingConstants.PenaltyPerClaimedNode);
+                ((GridNode) node).RemoveClaimed(this.GetEntityId(), PathfindingSettings.penaltyPerClaimedNodeStatic);
             }
 
             claimedPathfindingNodes.Clear();

@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Scriptable;
 using Pathfinding;
 
 namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
@@ -15,11 +16,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
         {
             const bool canTravelBetweenWalkableWalls = false;
             
-            if (node.Tag == PathfindingConstants.walkableWallLayer) // 7 = walkable wall
+            if (node.Tag == PathfindingSettings.walkableWallLayer) // 7 = walkable wall
             {
                 if (fromNode is GridNode fromGridNode)
                 {
-                    if (((canTravelBetweenWalkableWalls && fromGridNode.Tag == PathfindingConstants.walkableWallLayer) || fromGridNode.Tag == PathfindingConstants.stairsLayer)) // must be going from stairs or other walkable wall
+                    if (((canTravelBetweenWalkableWalls && fromGridNode.Tag == PathfindingSettings.walkableWallLayer) || fromGridNode.Tag == PathfindingSettings.stairsLayer)) // must be going from stairs or other walkable wall
                     {
                         return node.Walkable && (path.enabledTags >> (int)node.Tag & 0x1) != 0;
                     }
@@ -33,9 +34,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
             {
                 if (fromNode is GridNode fromGridNode)
                 {
-                    if (fromGridNode.Tag == PathfindingConstants.walkableWallLayer) // going from walkable wall
+                    if (fromGridNode.Tag == PathfindingSettings.walkableWallLayer) // going from walkable wall
                     {
-                        if ((canTravelBetweenWalkableWalls && node.Tag == PathfindingConstants.walkableWallLayer) || node.Tag == PathfindingConstants.stairsLayer) // can only go to other walkable wall or stairs
+                        if ((canTravelBetweenWalkableWalls && node.Tag == PathfindingSettings.walkableWallLayer) || node.Tag == PathfindingSettings.stairsLayer) // can only go to other walkable wall or stairs
                         {
                             return node.Walkable && (path.enabledTags >> (int)node.Tag & 0x1) != 0;
                         }
@@ -90,9 +91,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
             return 100000;*/
         }
 
-        private static uint GetDeadBodyPenalty(uint count)
+        private uint GetDeadBodyPenalty(uint count)
         {
-            return count * PathfindingConstants.penaltyPerDeadBody;
+            return count * PathfindingSettings.penaltyPerDeadBodyStatic;
 
             /*int mul = (int) ((1 + count) * (count/2f));
             return (uint) (mul * GridNode.penaltyPerDeadBody);*/

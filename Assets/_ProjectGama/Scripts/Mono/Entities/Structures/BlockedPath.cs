@@ -5,6 +5,7 @@ using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
@@ -137,13 +138,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             else
             {
                 sr.enabled = true;
-                if (corpsesCount < PathfindingConstants.corpsesCountBeforeUnwalkable)
+                if (corpsesCount < PathfindingSettings.corpsesCountBeforeUnwalkableStatic)
                 {
-                    sr.color = new Color(1, 0.2117f, 0.2392f, corpsesCount / (float)PathfindingConstants.corpsesCountBeforeUnwalkable);
+                    sr.color = new Color(1, 0.2117f, 0.2392f, corpsesCount / (float)PathfindingSettings.corpsesCountBeforeUnwalkableStatic);
                 }
                 else
                 {
-                    sr.color = new Color(1, 0.2117f, 0.2392f, corpsesCount / (float)PathfindingConstants.corpsesCountBeforeUnwalkable);
+                    sr.color = new Color(1, 0.2117f, 0.2392f, corpsesCount / (float)PathfindingSettings.corpsesCountBeforeUnwalkableStatic);
                 }
             }
         }
@@ -343,7 +344,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             //TODO do not update if there is wall yet
             // rozsirit o moznost - change tag if 0
 
-            if (corpsesCount >= PathfindingConstants.corpsesCountBeforeUnwalkable && !destroying)
+            if (corpsesCount >= PathfindingSettings.corpsesCountBeforeUnwalkableStatic && !destroying)
             {
                 update.modifyTag = true;
                 update.setTag = 3;

@@ -78,6 +78,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public MapGenSettings mapgenSettings;
         [Required]
         public TileSettings tileSettings;
+        [Required]
+        public PathfindingSettings pathfindingSettings;
 
         public UpgradableConstants upgradableConstants;
         
@@ -290,6 +292,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public void Awake()
         {
             upgradableConstants = new UpgradableConstants();
+            
+            pathfindingSettings.Init();
         }
 
         public void Start()
