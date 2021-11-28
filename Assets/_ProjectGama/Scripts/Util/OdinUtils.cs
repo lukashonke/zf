@@ -2,11 +2,16 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+
+#if UNITY_EDITOR
 using Sirenix.OdinInspector.Editor;
+#endif
+
 using UnityEditor;
 
 namespace Assets._ProjectGama.Scripts.Util
 {
+#if UNITY_EDITOR
     public static class OdinUtils
     {
         public static IEnumerable<OdinMenuItem> AddAllAssetsAtPathSorted(
@@ -72,4 +77,5 @@ namespace Assets._ProjectGama.Scripts.Util
           }
         }
     }
+#endif
 }
