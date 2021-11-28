@@ -21,6 +21,7 @@ using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
+using Mono.CSharp;
 using Newtonsoft.Json;
 using Pathfinding;
 using Sirenix.OdinInspector;
@@ -109,7 +110,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("If true, this dead zombie was moved to zombie storage by workers.")][ReadOnly]
         public bool isInZombieStorage = false;
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("How much money is received if player kills this monster.")]
-        public int goldAwarded = 0;
+        public int MinGoldReward = 8;
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("How much money is received if player kills this monster.")]
+        public int MaxGoldReward = 12;
+        private int goldAwarded => Random.Range(this.MinGoldReward, this.MaxGoldReward);
+
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("How much monster essence is received if player extracts this dead body.")]
         public int essenceAwarded = 0;
         
