@@ -568,7 +568,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             List<Keyframe> points = new List<Keyframe>();
             for (int i = 0; i < 300; i++)
             {
-                points.Add(new Keyframe(i, CalcRandomMul(i)));
+                points.Add(new Keyframe(i, countPerMinute * CalcRandomMul(i)));
             }
             randomizePreview = new AnimationCurve(points.ToArray());
         }

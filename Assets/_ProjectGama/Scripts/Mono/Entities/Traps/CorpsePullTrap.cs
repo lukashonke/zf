@@ -162,6 +162,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public float hitEffectInterval = .5f;
         public float hitEffectLifetime = 1f;
 
+        private GameObject laserEffectGo;
+
         private IEnumerator FireCoroutine() // tady odsud si muzes vzit priklad
         {
             var zombieAttackTarget = attackTarget as Zombie;
@@ -180,6 +182,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             var laser = laserGo.GetComponent<ILaser>();
             laser.Target = attackTarget.gameObject;
             laser.TargetPos = attackTarget.GetPosition();
+            laserEffectGo = laserGo;
 
             while (attackTarget != null && zombieAttackTarget.GetEntityId() == attackTarget.GetEntityId() && attackTarget.markedCarriedById == GetEntityId())
             {
@@ -395,6 +398,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override string GetUiBriefDescription()
         {
             return "Extracts souls from dead monsters which can later be turned to Monster Essence.";
+        }
+        
+        public override void DeleteMe()
+        {
+            base.DeleteMe();
+
+            if (laserEffectGo != null)
+            {
+                Destroy(laserEffectGo);
+            }
         }
     }
 }
