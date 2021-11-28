@@ -778,7 +778,7 @@ MonoBehaviour:
   reloadTrapSpeedAdd: 0
   assignedWorkers: []
   triggeredBy: []
-  maxTriggerDistanceFromTrap: 10
+  maxTriggerDistanceFromTrap: 7
   isReloading: 0
   canBeActivatedByFriendly: 1
   triggerThickness: 0.5

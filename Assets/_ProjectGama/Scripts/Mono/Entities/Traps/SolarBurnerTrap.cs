@@ -179,6 +179,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         }
 
         static WaitForFixedUpdate fixedWaiter = new WaitForFixedUpdate();
+        private GameObject laserEffectGo;
 
         private IEnumerator FireCoroutine()
         {
@@ -201,6 +202,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             var laser = laserGo.GetComponent<ILaser>();
             laser.Target = attackTarget.gameObject;
             laser.TargetPos = attackTarget.GetPosition();
+            laserEffectGo = laserGo;
             
             while (attackTarget != null && zombieAttackTarget.GetEntityId() == attackTarget.GetEntityId() && attackTarget.markedCarriedById == GetEntityId())
             {
@@ -345,6 +347,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     this.corpseDestroyPolicy = ((CorpseDestroyPolicy) item.value);
                     break;
                 }
+            }
+        }
+
+        public override void DeleteMe()
+        {
+            base.DeleteMe();
+
+            if (laserEffectGo != null)
+            {
+                Destroy(laserEffectGo);
             }
         }
     }
