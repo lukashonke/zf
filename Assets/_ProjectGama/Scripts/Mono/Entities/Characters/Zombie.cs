@@ -533,7 +533,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (isOnWall)
             {
                 triggerCollider.enabled = false; // set collision layer instead
-                rvoController.enabled = false;
+
+                if (rvoController != null)
+                {
+                    rvoController.enabled = false;
+                }
 
                 if (usePenalties)
                 {
@@ -549,7 +553,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             else
             {
                 triggerCollider.enabled = true;
-                rvoController.enabled = true;
+
+                if (rvoController != null)
+                {
+                    rvoController.enabled = true;
+                }
 
                 if (usePenalties)
                 {

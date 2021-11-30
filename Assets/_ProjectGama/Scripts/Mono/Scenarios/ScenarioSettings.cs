@@ -607,15 +607,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             return countPerMinute;
         }
 
-        [Button]
+        [Button("Preview")]
         [Sirenix.OdinInspector.ShowIf("randomizeCount")]
         [VerticalGroup("Count per minute")]
         [FoldoutGroup("Count per minute/Randomize")]
         [TableColumnWidth(200, resizable: false)]
-        public void PreviewRandomizeGraph()
+        public void PreviewRandomizeGraph(int frames=300)
         {
             List<Keyframe> points = new List<Keyframe>();
-            for (int i = 0; i < 300; i++)
+            for (int i = 0; i < frames; i++)
             {
                 points.Add(new Keyframe(i, countPerMinute * CalcRandomMul(i) + (i * randomizeIncreasePerSecond)));
             }

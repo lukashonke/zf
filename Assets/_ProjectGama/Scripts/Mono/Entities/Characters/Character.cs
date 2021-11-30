@@ -36,6 +36,7 @@ using PathologicalGames;
 using Sirenix.OdinInspector;
 using Sirenix.Utilities;
 using TMPro;
+using Unity.Collections;
 using UnityEngine;
 using UnityEngine.Serialization;
 using AttackType = _ProjectGama.Scripts.Common.AttackType;
@@ -53,7 +54,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     {
         #region references 
 
-        [FoldoutGroup("References")][Tooltip("AI of this entity.")] [ReadOnly]
+        [FoldoutGroup("References")][Tooltip("AI of this entity.")] [Sirenix.OdinInspector.ReadOnly]
         public BaseAi Ai;
         
         [HideInInspector][FoldoutGroup("References")][Tooltip("Shows progress of casting.")]
@@ -69,7 +70,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [Tooltip("VFX effect when character dies.")]
         public ParticleSystem onDieEffect;
 
-        [HideInInspector][FoldoutGroup("References")][ReadOnly]
+        [HideInInspector][FoldoutGroup("References")][Sirenix.OdinInspector.ReadOnly]
         public FogOfWarUnit fowUnit;
 
         [FoldoutGroup("References")]
@@ -117,7 +118,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Main")][Tooltip("Current experience used for leveling")]
         public bool canLevelUp = false;
 
-        [JsonProperty] [FoldoutGroup("Main")][ReadOnly]
+        [JsonProperty] [FoldoutGroup("Main")][Sirenix.OdinInspector.ReadOnly]
         public Vector3Int positionInt;
 
         [JsonProperty] [FoldoutGroup(Constants.balancePrefabTabName)][Tooltip("If this character dies, how long until it disappears.")][Upgradable]
@@ -128,16 +129,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][HideInInspector] 
         public Dictionary<long, int> AggressionPointsSave = new Dictionary<long, int>();
 
-        [FoldoutGroup("AI")][Tooltip("Current attack target of this entity")][ReadOnly] 
+        [FoldoutGroup("AI")][Tooltip("Current attack target of this entity")][Sirenix.OdinInspector.ReadOnly] 
         public Entity attackTarget;
         [JsonProperty][HideInInspector] 
         public long attackTargetId;
-        [JsonProperty][FoldoutGroup("AI")][ReadOnly][Tooltip("Distance between this entity and its attack target.")] 
+        [JsonProperty][FoldoutGroup("AI")][Sirenix.OdinInspector.ReadOnly][Tooltip("Distance between this entity and its attack target.")] 
         public float attackTargetDistance;
 
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("Position where a sound was last heard.")][ReadOnly] 
+        [JsonProperty][FoldoutGroup("AI")][Tooltip("Position where a sound was last heard.")][Sirenix.OdinInspector.ReadOnly] 
         public Vector3? lastHeardSound;
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("How loud (in Db) was the last heard heard. See SoundConstants for value reference.")][ReadOnly] 
+        [JsonProperty][FoldoutGroup("AI")][Tooltip("How loud (in Db) was the last heard heard. See SoundConstants for value reference.")][Sirenix.OdinInspector.ReadOnly] 
         public int lastHeardSoundIntensity;
 
         [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
@@ -146,7 +147,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty] [FoldoutGroup("AI")] [Tooltip("State of the AI thinking")]
         public AiStatus aiStatus;
 
-        [FoldoutGroup("Movement")][Tooltip("If this has a value, this character will slowly walk to this position")][ReadOnly]
+        [FoldoutGroup("Movement")][Tooltip("If this has a value, this character will slowly walk to this position")][Sirenix.OdinInspector.ReadOnly]
         public Vector3? randomWanderTarget = null;
 
         /// <summary>
@@ -161,26 +162,26 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty] [FoldoutGroup("AI")] [Tooltip("For every 1 intensity above 'hearSoundMinIntensity', how much is the hearing chance increased.")]
         public float hearSoundChanceIncreasePerIntensityPoint = 1;
 
-        [JsonProperty][FoldoutGroup("AI")][ReadOnly][Tooltip("If true, this entity is currently following the noise it last heard.")] 
+        [JsonProperty][FoldoutGroup("AI")][Sirenix.OdinInspector.ReadOnly][Tooltip("If true, this entity is currently following the noise it last heard.")] 
         public bool followingNoise = false;
-        [JsonProperty][FoldoutGroup("AI")][ReadOnly][Tooltip("If true, this entity is currently moving to some random near point.")] 
+        [JsonProperty][FoldoutGroup("AI")][Sirenix.OdinInspector.ReadOnly][Tooltip("If true, this entity is currently moving to some random near point.")] 
         public bool wandering = false;
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("If true, this entity is currently moving 'in rage' because it was recently hit by something and it doesn't see any enemy.")][ReadOnly] 
+        [JsonProperty][FoldoutGroup("AI")][Tooltip("If true, this entity is currently moving 'in rage' because it was recently hit by something and it doesn't see any enemy.")][Sirenix.OdinInspector.ReadOnly] 
         public bool isRandomRageMoving = false;
 
-        [JsonProperty][FoldoutGroup("AI")][ReadOnly][Tooltip("How many enemies this entity is currently seeing.")] 
+        [JsonProperty][FoldoutGroup("AI")][Sirenix.OdinInspector.ReadOnly][Tooltip("How many enemies this entity is currently seeing.")] 
         public int enemiesSeenCount = 0; // TODO pridat ukazatel pres StatusBar
 
-        [FoldoutGroup("AI")][ReadOnly][Tooltip("Time until when this entity cannot move (from its own will).")] 
+        [FoldoutGroup("AI")][Sirenix.OdinInspector.ReadOnly][Tooltip("Time until when this entity cannot move (from its own will).")] 
         public float aiMovementBlockedUntil;
 
-        [FoldoutGroup("AI")] [ReadOnly] [Tooltip("TODO")]
+        [FoldoutGroup("AI")] [Sirenix.OdinInspector.ReadOnly] [Tooltip("TODO")]
         public float stunnedUntil;
 
-        [FoldoutGroup("AI")][Tooltip("If true, character is stunned")][ReadOnly]
+        [FoldoutGroup("AI")][Tooltip("If true, character is stunned")][Sirenix.OdinInspector.ReadOnly]
         public bool isStunned;
 
-        [FoldoutGroup("AI")][Tooltip("TODO")][ReadOnly]
+        [FoldoutGroup("AI")][Tooltip("TODO")][Sirenix.OdinInspector.ReadOnly]
         public float sedatedUntil = 0;
         
         [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
@@ -206,7 +207,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public float currentMovementSpeedAdd = 0f;
         [JsonProperty][FoldoutGroup("Movement")][Tooltip("Entities affecting movement speed of this entity and their multipliers.")] 
         public Dictionary<long, float> movementSpeedMultipliers = new Dictionary<long, float>();
-        [FoldoutGroup("Movement")][ReadOnly][Tooltip("Time when next check if the current move path is possible will be performed.")] 
+        [FoldoutGroup("Movement")][Sirenix.OdinInspector.ReadOnly][Tooltip("Time when next check if the current move path is possible will be performed.")] 
         public float nextPathAccessibleCheck = 0f;
         [JsonProperty][FoldoutGroup("Movement")][Tooltip("How often to check if the current move path is possible.")] 
         public float pathAccessibleCheckInterval = .5f;
@@ -217,7 +218,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Movement")][Tooltip("How often to check if the current move path is possible.")]
         public float moveSpeedEffectsAdd = 0f;
 
-        [JsonProperty][FoldoutGroup("Combat")][Tooltip("Contains logic of special combat behaviour specific to this character. Can be null.")][ReadOnly]
+        [JsonProperty][FoldoutGroup("Combat")][Tooltip("Contains logic of special combat behaviour specific to this character. Can be null.")][Sirenix.OdinInspector.ReadOnly]
         public CharacterCombat combat;
         
         [FoldoutGroup("Combat")] [BoxGroup("Combat/Melee")]
@@ -237,11 +238,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty] [FoldoutGroup("Combat")] [BoxGroup("Combat/Melee")] [Tooltip("When received attack order, what range to keep from the target, if distance is higher, soldier moves closer")] [ShowIf("hasMeleeAttack")]
         public float meleeDistanceReductionInAttackOrder = 0.3f;
         
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][ReadOnly][Tooltip("If true, entity is currently melee attacking (and thus cannot move, etc.)")][ShowIf("hasMeleeAttack")]
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Sirenix.OdinInspector.ReadOnly][Tooltip("If true, entity is currently melee attacking (and thus cannot move, etc.)")][ShowIf("hasMeleeAttack")]
         public bool isCurrentlyMeleeAttacking = false;
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][ReadOnly][Tooltip("")][ShowIf("hasMeleeAttack")]
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Sirenix.OdinInspector.ReadOnly][Tooltip("")][ShowIf("hasMeleeAttack")]
         public bool isMovementStoppedDueToMeleeAttack = false;
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][ReadOnly][Tooltip("")][ShowIf("hasMeleeAttack")]
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Sirenix.OdinInspector.ReadOnly][Tooltip("")][ShowIf("hasMeleeAttack")]
         public float isMovementStoppedDueToMeleeAttackTime;
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Melee")][HorizontalGroup("BALANCE/Melee/MeleeDamage")][Tooltip("Damage dealt to target in successful melee attack.")][ShowIf("hasMeleeAttack")]
         public int meleeDamage = 10;
@@ -253,7 +254,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public float meleeAttackFixedRotationDuration = 1f;
         [JsonProperty] [FoldoutGroup("Combat")] [BoxGroup("Combat/Melee Advanced Settings")] [Tooltip("From the total meleeAttackDuration, how long since a 'hit is made'. Only applies to some melee attack styles.")][ShowIf("hasMeleeAttack")]
         public float meleeAttackHitDuration = .4f;
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][ReadOnly][Tooltip("If true, this entity cannot attack.")]
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Sirenix.OdinInspector.ReadOnly][Tooltip("If true, this entity cannot attack.")]
         public bool attackingDisabled = false;
 
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("If 1, attacks are 100% accurate, if 0 attacks never land.")]
@@ -279,23 +280,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Upgrades")][Tooltip("List of upgrades owned by this entity.")] 
         public HashSet<Purchasable> upgrades = new HashSet<Purchasable>();
 
-        [JsonProperty][FoldoutGroup("Movement")][Tooltip("BlockedPath is a special object spawned in positions with multiple dead bodies. This is the entityId of the BlockedPath object which contains this dead body. Can be 0.")][ReadOnly] 
+        [JsonProperty][FoldoutGroup("Movement")][Tooltip("BlockedPath is a special object spawned in positions with multiple dead bodies. This is the entityId of the BlockedPath object which contains this dead body. Can be 0.")][Sirenix.OdinInspector.ReadOnly] 
         public long linkedPathBlockId;
 
         [JsonProperty][FoldoutGroup("Movement")][Tooltip("If true, entity cannot rotate on its own")] 
         public bool stopAutoRotation;
 
-        [JsonProperty][FoldoutGroup("Movement")][Tooltip("If true, this entity is rooted and cannot move or rotate.")][ReadOnly]
+        [JsonProperty][FoldoutGroup("Movement")][Tooltip("If true, this entity is rooted and cannot move or rotate.")][Sirenix.OdinInspector.ReadOnly]
         public bool isRooted = false;
 
         private float isRootedUntil = 0;
 
-        [FoldoutGroup("Movement")][StoreEntityReferenceUsing(nameof(rootedById))][Tooltip("Entity that has rooted this entity.")][ReadOnly]
+        [FoldoutGroup("Movement")][StoreEntityReferenceUsing(nameof(rootedById))][Tooltip("Entity that has rooted this entity.")][Sirenix.OdinInspector.ReadOnly]
         public Entity rootedBy = null;
         [JsonProperty][HideInInspector] 
         public long rootedById;
 
-        [JsonProperty][FoldoutGroup("Combat")][Tooltip("If true, this entity is bleeding and taking damage from it.")][ReadOnly]
+        [JsonProperty][FoldoutGroup("Combat")][Tooltip("If true, this entity is bleeding and taking damage from it.")][Sirenix.OdinInspector.ReadOnly]
         public bool isBleeding = false;
 
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("Amount of damage received every 'bleedInterval'")]
@@ -304,10 +305,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("How often is bleed damage received.")]
         public float bleedInterval = 2f;
 
-        [JsonProperty][FoldoutGroup("Combat")][Tooltip("TODO")][ReadOnly]
+        [JsonProperty][FoldoutGroup("Combat")][Tooltip("TODO")][Sirenix.OdinInspector.ReadOnly]
         public float bleedUntil = 0;
 
-        [FoldoutGroup("Combat")][ReadOnly][Tooltip("Time when next collision damage can occur.")]
+        [FoldoutGroup("Combat")][Sirenix.OdinInspector.ReadOnly][Tooltip("Time when next collision damage can occur.")]
         public float nextCollisionDamageTime;
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("How often can collision damage be received.")]
         public float collisionDamageInterval = 1f;
@@ -2625,6 +2626,30 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 player.OnMentalStatusChange(player.mentalStatus);
             }
+        }
+
+        [NonSerialized] public OptimizationStatus currentOptimizationStatus;
+
+        public void SetOptimizationStatus(OptimizationStatus status)
+        {
+            switch (currentOptimizationStatus)
+            {
+                case OptimizationStatus.Default:
+                    if (rvoController != null)
+                    {
+                        rvoController.enabled = true;
+                    }
+                    break;
+                case OptimizationStatus.Wandering:
+                    if (rvoController != null)
+                    {
+                        rvoController.enabled = false;
+                    }
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
+            currentOptimizationStatus = status;
         }
         
         public bool CanMoveByItself()

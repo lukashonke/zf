@@ -235,7 +235,7 @@ MonoBehaviour:
     SerializedBytes: 
     ReferencedUnityObjects:
     - {fileID: 7400000, guid: 69d75d547b75ac44c8399e41b4c78343, type: 2}
-    - {fileID: 100000, guid: be76f0ec0ff957145bbc182a9bcf8789, type: 3}
+    - {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []

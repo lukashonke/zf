@@ -16,7 +16,9 @@ namespace Assets._ProjectGama.Scripts.Mono
         Skeleton,
         Vampires,
         Dryads,
-        WoodDemons
+        WoodDemons,
+        BloaterZombieWeak,
+        BloaterZombieEnhanced
     }
     
     public class ContinousAttacksPrefabSettings
@@ -78,6 +80,16 @@ namespace Assets._ProjectGama.Scripts.Mono
             prefabs.Add(ContinousAttacksEnemyClass.WoodDemons, new List<GameObject>()
             {
                 Gamesystem.Instance.references.leshyPrefab, 
+            });
+            
+            prefabs.Add(ContinousAttacksEnemyClass.BloaterZombieEnhanced, new List<GameObject>()
+            {
+                Gamesystem.Instance.references.bloaterZombieEnhanced, 
+            });
+            
+            prefabs.Add(ContinousAttacksEnemyClass.BloaterZombieWeak, new List<GameObject>()
+            {
+                Gamesystem.Instance.references.bloaterZombieWeak, 
             });
             
             prefabs.Add(ContinousAttacksEnemyClass.Dryads, new List<GameObject>()
