@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Data;
+using Assets._ProjectGama.Scripts.Data.Skills;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
@@ -43,18 +44,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
         public override void Activate()
         {
             base.Activate();
-
+            
             Gamesystem.Instance.StartCoroutine(RefreshCoroutine());
         }
 
-        private static WaitForSecondsRealtime refreshCoroutineWaiter = new WaitForSecondsRealtime(0.05f);
+        private WaitForSecondsRealtime refreshCoroutineWaiter = new WaitForSecondsRealtime(0.05f);
 
         private IEnumerator RefreshCoroutine()
         {
             while (isBeingDisplayed)
             {
                 yield return refreshCoroutineWaiter;
-
+                
                 Refresh();
             }
         }

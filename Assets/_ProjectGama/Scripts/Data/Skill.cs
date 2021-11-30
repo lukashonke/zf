@@ -183,8 +183,11 @@ namespace Assets._ProjectGama.Scripts.Data
                 case TriggerResult.None:
                     break;
                 case TriggerResult.Trigered:
-                    lastUsedTime = Time.time;
-                    nextUseTime = Time.time + skill.reuseDelay;
+                    if (skill.reuseDelay >= 0)
+                    {
+                        lastUsedTime = Time.time;
+                        nextUseTime = Time.time + skill.reuseDelay;    
+                    }
                     break;
                 case TriggerResult.StartedAiming:
                     break;

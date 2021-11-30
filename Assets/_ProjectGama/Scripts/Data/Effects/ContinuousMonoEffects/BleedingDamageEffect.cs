@@ -7,7 +7,7 @@ namespace _ProjectGama.Scripts.Data.Effects.ContinuousMonoEffects
     public class BleedingDamageEffect : ContinuousDamageEffect
     {
         public ParticleSystem effect;
-        private static WaitForSeconds waiter = new WaitForSeconds(.5f);
+        private WaitForSeconds waiter = new WaitForSeconds(.5f);
         
         private void Awake()
         {

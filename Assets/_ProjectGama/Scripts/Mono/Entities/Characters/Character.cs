@@ -2565,7 +2565,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         
         const float castBarReloadRefreshRate = .05f;
         const int castbarReloadRefreshRateMs = (int) (castBarReloadRefreshRate * 1000);
-        static WaitForSeconds castBarWaiter = new WaitForSeconds(castBarReloadRefreshRate);
+        WaitForSeconds castBarWaiter = new WaitForSeconds(castBarReloadRefreshRate);
 
         private IEnumerator CastProgressBar(float duration, float? castStartAt)
         {

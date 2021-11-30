@@ -46,6 +46,15 @@ MonoBehaviour:
       - {fileID: 7315946960774672195, guid: 0fa25ab208a255348a9b67bc4e69603f, type: 3}
       - {fileID: 7315946960774672195, guid: a2d38fb5658392744bcda76864783378, type: 3}
       - {fileID: 7315946960774672195, guid: 4e78e3d9e9f85e440a11717cd4384c66, type: 3}
+  - prefab: {fileID: 7315946960774672195, guid: 775e14450c236ef43b93accc320a429a,
+      type: 3}
+    settings:
+      snapToGrid: 0
+      enableRotation: 0
+      defaultRotation: 0
+      rotationStep: 45
+      customTitle: 
+      variations: []
   - prefab: {fileID: 7315946960774672195, guid: 3d64177c212136f4eaa5046a20862aa5,
       type: 3}
     settings:

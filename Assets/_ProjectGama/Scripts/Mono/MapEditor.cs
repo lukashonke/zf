@@ -1896,6 +1896,12 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
+        public void ResetBuildVisual(BuildMenuItem menuItem)
+        {
+            menuItem.SetBuildLocked(false);
+            menuItem.SetBuildDisabled(false);
+        }
+
         public void CheckCanBuy(BuildMenuItem menuItem)
         {
             bool disableBuild = false;

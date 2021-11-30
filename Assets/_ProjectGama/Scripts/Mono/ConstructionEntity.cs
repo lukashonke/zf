@@ -88,7 +88,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             Gamestatus.Instance.OnConstructionEntityCreated(this);
         }
 
-        private static WaitForSeconds waiter = new WaitForSeconds(0.1f);
+        private WaitForSeconds waiter = new WaitForSeconds(0.1f);
         private IEnumerator AutomaticConstructionCoroutine()
         {
             while (!isFinished && !isAborted)

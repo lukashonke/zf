@@ -111,7 +111,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 14.1, y: -3.8}
-  m_SizeDelta: {x: 171.2045, y: 31.401855}
+  m_SizeDelta: {x: 734.4, y: 43.1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7729199345336702283
 CanvasRenderer:
@@ -168,14 +168,14 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 34.37
-  m_fontSizeBase: 34.37
+  m_fontSize: 41.43
+  m_fontSizeBase: 41.43
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
+  m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0

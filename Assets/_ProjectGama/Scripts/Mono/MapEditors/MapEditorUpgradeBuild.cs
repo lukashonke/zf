@@ -19,7 +19,7 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
             {
                 if (!Gamestatus.Instance.CanAddGlobalUpgrade(upgrade.upgrade))
                 {
-                    Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Upgrade already purchased.", false);
+                    //Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("Upgrade already purchased.", false);
                     return false;
                 }
             }

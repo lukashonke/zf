@@ -1071,6 +1071,21 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
+                        id = PrefabIds.ZombieBloaterWeak,
+                        label = "Weak Zombie Bloater",
+                        hiddenInPriceSettings = true,
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.bloaterZombieWeak,
+                        },
+                        ignoreBuildChecks = true,
+                        description = "TODO",
+                    },
+                    new BuildMenuItem
+                    {
                         id = PrefabIds.ZombieBloater,
                         label = "Zombie Bloater",
                         hiddenInPriceSettings = true,

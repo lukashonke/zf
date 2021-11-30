@@ -98,7 +98,7 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
             }
         }
 
-        private static WaitForSeconds waiter = new WaitForSeconds(0.25f);
+        private WaitForSeconds waiter = new WaitForSeconds(0.25f);
         
         private IEnumerator BuffTarget(Character character, Entity target)
         {

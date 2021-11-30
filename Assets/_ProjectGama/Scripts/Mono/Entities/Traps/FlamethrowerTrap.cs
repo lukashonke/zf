@@ -77,7 +77,7 @@ public class FlamethrowerTrap : ShootingTrap
 
     public float FireDuration = 10f;
     private bool isFiring = false;
-    private static WaitForSeconds waiter = new WaitForSeconds(.2f);
+    private WaitForSeconds waiter = new WaitForSeconds(.2f);
 
     public IEnumerator FireFire()
     {

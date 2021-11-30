@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
@@ -111,7 +112,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
         
         public override void Apply(Entity entity)
         {
-            if (filterTargetPrefabIds != null && !filterTargetPrefabIds.Contains(entity.prefabId))
+            if (filterTargetPrefabIds != null && filterTargetPrefabIds.Any() && !filterTargetPrefabIds.Contains(entity.prefabId))
             {
                 return;
             }

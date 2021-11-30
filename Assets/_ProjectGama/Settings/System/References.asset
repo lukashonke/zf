@@ -332,6 +332,8 @@ MonoBehaviour:
     type: 3}
   bloaterZombieEnhanced: {fileID: 7315946960774672195, guid: b526a4d1ef5890b49b695ee351bc84c1,
     type: 3}
+  bloaterZombieWeak: {fileID: 7315946960774672195, guid: 775e14450c236ef43b93accc320a429a,
+    type: 3}
   wolf: {fileID: 7315946960774672195, guid: 71eda6f8d8415c94a8e7f43f75bfbafe, type: 3}
   vampire: {fileID: 7315946960774672195, guid: a3d3c728c08145045b977566c4d6c598, type: 3}
   dryad: {fileID: 7315946960774672195, guid: 128c738d10d3dd24aa67dfd969e00c6e, type: 3}

@@ -380,8 +380,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
         }
 
         protected bool keepCheckingRequirements = true;
-        static WaitForSecondsRealtime waiter = new WaitForSecondsRealtime(1f);
-        static WaitForSecondsRealtime waiterLong = new WaitForSecondsRealtime(5f);
+        WaitForSecondsRealtime waiter = new WaitForSecondsRealtime(1f);
+        WaitForSecondsRealtime waiterLong = new WaitForSecondsRealtime(5f);
         private bool coroutineRunning = false;
 
         private bool beingBuiltInWizard;

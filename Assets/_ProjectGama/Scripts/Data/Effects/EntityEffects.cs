@@ -31,7 +31,7 @@ namespace Assets._ProjectGama.Scripts.Data
         {
         }
 
-        private static WaitForSeconds waiter = new WaitForSeconds(0.05f);
+        private WaitForSeconds waiter = new WaitForSeconds(0.05f);
 
         protected void StartEffectLoop(Entity entity)
         {

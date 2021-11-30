@@ -244,6 +244,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.deadTreePrefab,
                 references.ironResource,
                 references.bloaterZombie, references.wolf, references.vampire, references.skeleton, references.dryad, references.ironRockPrefab, references.lycanSpreader,
+                references.bloaterZombieWeak,
                 references.cottage,
                 references.centralStorage, references.forge, references.heroPub, references.resourceCollectorBasic, references.resourceCollectorAdvanced,
                 references.machinegunTrap,

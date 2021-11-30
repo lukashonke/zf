@@ -86,5 +86,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
 
             Gamesystem.Instance.MapEditor.CheckCanBuy(menuItem);
         }
+
+        public override void Deactivate()
+        {
+            base.Deactivate();
+            
+            Gamesystem.Instance.MapEditor.ResetBuildVisual(menuItem);
+        }
     }
 }

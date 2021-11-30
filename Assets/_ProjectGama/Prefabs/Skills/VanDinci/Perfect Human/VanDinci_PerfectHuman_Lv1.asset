@@ -61,7 +61,7 @@ MonoBehaviour:
     - Name: aiming
       Entry: 6
       Data: 
-  skillName: Perfect Human Lv2
+  skillName: Perfect Human Lv1
   description: Van Dinci becomes so perfect that nearby enemies will begin to flee
     and nearby soldiers will temporarily receive buffs.
   reuseDelay: 45
@@ -84,3 +84,5 @@ MonoBehaviour:
   requiresAiming: 0
   rotateTowardsTarget: 0
   canAffectSelf: 0
+  prefabToSpawnOnTargets: {fileID: 0}
+  prefabToSpawnOnTargetsLifetime: 0

@@ -95,6 +95,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
             actionPlaceholder.tooltip.SetActive(false);
             actionPlaceholder.time.enabled = false;
             isBeingDisplayed = true;
+
+            /*if (!(this is PlayerBuyOrder))
+            {
+                actionPlaceholder.lockGameobject.SetActive(false);
+                actionPlaceholder.button.enabled = true;
+            }*/
         }
 
         public virtual void Deactivate()
@@ -103,6 +109,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
             actionPlaceholder.tooltip.SetActive(false);
             actionPlaceholder.time.enabled = false;
             isBeingDisplayed = false;
+            
+            /*if (!(this is PlayerBuyOrder))
+            {
+                actionPlaceholder.lockGameobject.SetActive(false);
+                actionPlaceholder.button.enabled = true;
+            } */       
         }
 
         public virtual bool IsVisible(List<Entity> selectedEntities)

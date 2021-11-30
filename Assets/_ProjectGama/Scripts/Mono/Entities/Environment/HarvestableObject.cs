@@ -84,7 +84,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         private float transparentUntil;
         private bool transparentUntilRunning = false;
 
-        private static WaitForSeconds waiter = new WaitForSeconds(.5f);
+        private WaitForSeconds waiter = new WaitForSeconds(.5f);
 
         private IEnumerator BeingHitMakeTransparent()
         {

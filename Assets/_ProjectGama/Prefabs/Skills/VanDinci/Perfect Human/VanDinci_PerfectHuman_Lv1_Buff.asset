@@ -104,11 +104,11 @@ MonoBehaviour:
       Data: 
   skillName: Perfect Human Helper Skill
   description: Perfect Human
-  reuseDelay: 3
+  reuseDelay: -1
   castDuration: 0.8
   defaultIcon: {fileID: 21300000, guid: a85e399c9d0fad142bd213e6d41ab573, type: 3}
   canMoveWhileCasting: 0
-  additionalSkillCalled: {fileID: 11400000}
+  additionalSkillCalled: {fileID: 0}
   onCastBehaviourTree: {fileID: 0}
   onCastBehaviourTreeRepeated: 0
   areaType: 1
@@ -122,3 +122,5 @@ MonoBehaviour:
   requiresAiming: 0
   rotateTowardsTarget: 0
   canAffectSelf: 0
+  prefabToSpawnOnTargets: {fileID: 0}
+  prefabToSpawnOnTargetsLifetime: 0

@@ -632,7 +632,7 @@ MonoBehaviour:
   regenerateHpAmount: 1
   regenerateHpIntervalSec: 1
   regenerateHpDelaySinceReceivingDamage: 10
-  moveSpeed: 0.55
+  moveSpeed: 0.45
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
   rotationSpeed: 400
@@ -706,7 +706,8 @@ MonoBehaviour:
   criticalHitChance: 0
   criticalDamageMultiplier: 5
   isInZombieStorage: 0
-  goldAwarded: 2
+  MinGoldReward: 4
+  MaxGoldReward: 6
   essenceAwarded: 1
   extractEssenceDuration: 1.5
   burnDuration: 2

@@ -16,6 +16,7 @@ namespace Assets._ProjectGama.Scripts.Mono.PrefabVariants
         public void Start()
         {
             if (this.transform == null) return;
+            if (this.transform.childCount == 0) return;
             
             var child = this.transform.GetChild(0);
 

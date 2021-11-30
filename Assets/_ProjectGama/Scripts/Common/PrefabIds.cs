@@ -200,5 +200,7 @@
         PathBait = 137,
         PathBaitTile = 138,
         HealingWell = 139,
+        
+        ZombieBloaterWeak = 140,       
     } // pro lepsi mergovani, na konci radku vzdy carku
 }

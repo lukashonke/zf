@@ -3,6 +3,7 @@ using System.Linq;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
@@ -55,6 +56,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
                     {
                         character.StopMovement();
                     }
+                }
+            }
+            
+            if (Input.GetKeyDown(KeyCode.H))
+            {
+                var selected = Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters();
+                if (selected.Count > 0)
+                {
+                    var soldiers = selected.OfType<Soldier>().ToList();
+                    Soldier.OnGuard(soldiers, soldiers.Any(s => s.soldierGuardingFocus != SoldierFocus.GuardCurrentPosition) ? 0 : 1);
                 }
             }
 

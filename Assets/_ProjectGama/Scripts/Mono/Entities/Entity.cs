@@ -2339,7 +2339,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             pushedByTrapTime = Time.time;
         }
 
-        private static WaitForSeconds twoSecondWaiter = new WaitForSeconds(2f);
+        private WaitForSeconds twoSecondWaiter = new WaitForSeconds(2f);
         private bool temporarilyChangingRigidBodyType = false;
 
         private IEnumerator ScheduleRigidBodyChange(bool continous)

@@ -286,8 +286,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Ai.Modules.Add(new HealthRegenerationModule(regenerateHpIntervalSec));
             
             Ai.Modules.Add(new SoldierPlayerAttackModule(0.1f));
-            
-            combat.InitializeAiModules();
+
+            if (!isBuildingPlaceholder)
+            {
+                combat.InitializeAiModules();    
+            }
 
             this.HandleSpawnEffect();
         }
@@ -485,15 +488,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     new PlayerOrder
                     {
                         preferedSlotIndex = 4,
-                        defaultLabel = "Hold Position",
+                        defaultLabel = "Hold Position [H]",
                         onClick = OnGuard,
                         getLabelFunc = (ch) =>
                         {
                             if (((Soldier) ch).soldierGuardingFocus == SoldierFocus.GuardCurrentPosition)
                             {
-                                return "Do Not Hold Position";
+                                return "Do Not Hold Position [H]";
                             }
-                            return "Hold Position";
+                            return "Hold Position [H]";
                         },
                         getValue = (ch) =>
                         {
@@ -603,7 +606,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        private static void OnGuard(List<Entity> obj, int val)
+        public static void OnGuard(IEnumerable<Entity> obj, int val)
         {
             foreach (Soldier soldier in obj.Where(o => o is Soldier))
             {

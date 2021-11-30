@@ -24,12 +24,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 {
     public class ScenarioSettings : SerializedMonoBehaviour
     {
+        [Title("@time")]
         [TableList]
         public List<Event> events = new List<Event>();
 
         private ScenarioContinuousAttacks currentContinuousAttacks;
         private List<Event> eventsCopy;
         private int index = 0;
+        
+        public string time => Application.isPlaying ? "Seconds passed: " + Time.time : ""; 
         
         public void Start()
         {
@@ -67,7 +70,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
         public void SetContinuousSettings(ScenarioContinuousAttacks settings)
         {
-            settings?.OnStart();
+            if (settings != null)
+            {
+                settings.OnStart();
+                foreach (var setting in settings.settings)
+                {
+                    setting.startAtTime = Time.time;
+                }
+            }
 
             this.currentContinuousAttacks = settings;
         }
@@ -321,6 +331,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         public Color displayNameColor = Color.white;
         public Sprite displayIcon;
 
+        public string displayScreenMessage;
+        public Color displayScreenMessageColor = Color.white;
+
         public bool resetBackAfterTime;
 
         [Sirenix.OdinInspector.ShowIf("resetBackAfterTime")] [SuffixLabel("@resetBackAfterMinutes")]
@@ -340,6 +353,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             if (resetBackAfterTime)
             {
                 Gamesystem.Instance.StartCoroutine(ResetCoroutine(current, currentName, 0, prevColor, prevIcon));
+            }
+
+            if (!string.IsNullOrEmpty(displayScreenMessage))
+            {
+                Gamesystem.Instance.GamespaceCanvas.AddSingleScreenMessage(Vector3.zero, displayScreenMessage, 6f, false, 0f, displayScreenMessageColor);
             }
         }
 
@@ -510,6 +528,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [LabelText("Add")]
         public float randomizeAdd = 0;
         
+        [Sirenix.OdinInspector.ShowIf("randomizeCount")]
+        [VerticalGroup("Count per minute")]
+        [FoldoutGroup("Count per minute/Randomize")]
+        [TableColumnWidth(200, resizable: false)]
+        [LabelText("Shift")]
+        public float randomizeShift = 0;
+        
+        [Sirenix.OdinInspector.ShowIf("randomizeCount")]
+        [VerticalGroup("Count per minute")]
+        [FoldoutGroup("Count per minute/Randomize")]
+        [TableColumnWidth(200, resizable: false)]
+        [LabelText("AddPerSecond")]
+        public float randomizeIncreasePerSecond = 0;
+        
+        [Sirenix.OdinInspector.ShowIf("randomizeCount")]
+        [VerticalGroup("Count per minute")]
+        [FoldoutGroup("Count per minute/Randomize")]
+        [TableColumnWidth(200, resizable: false)]
+        [LabelText("Use ABS")]
+        public bool randomizeAbs = false;
+        
         [VerticalGroup("Count per minute")]
         [Sirenix.OdinInspector.ShowIf("hasUpdateCurve")][HideLabel][TableColumnWidth(200, resizable: false)]
         [InfoBox("Define curve of countPerMinute (axis y) and time in seconds (axis x).")]
@@ -539,21 +578,31 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [HideInInspector][ReadOnly] public float nextSpawnTime;
 
         [HideInInspector][ReadOnly] public float lastSpawnTime = 0;
+        
+        [HideInInspector][ReadOnly] public float startAtTime = 0;
 
         public void Recalculate(float time)
         {
             nextSpawnTime = lastSpawnTime + (60 / GetCountPerMinute(time));
-            Debug.Log(GetCountPerMinute(time));
+            //Debug.Log(GetCountPerMinute(time));
         }
 
         public float CalcRandomMul(float time)
         {
-            return Math.Max(0.00001f, Mathf.Sin(time * Mathf.PI / (randomizePeriod / 2f)) * randomizeMul + randomizeAdd);
+            var val = Mathf.Sin((time - startAtTime) * Mathf.PI / (randomizePeriod / 2f) +
+                                (randomizeShift * Mathf.PI / 2)) * randomizeMul + randomizeAdd;
+
+            if (randomizeAbs)
+            {
+                val = Mathf.Abs(val);
+            }
+            
+            return Math.Max(0.00001f, val);
         }
 
         public float GetCountPerMinute(float time)
         {
-            if(randomizeCount) return countPerMinute * CalcRandomMul(time);
+            if(randomizeCount) return countPerMinute * CalcRandomMul(time) + (time-startAtTime) * randomizeIncreasePerSecond;
 
             return countPerMinute;
         }
@@ -568,7 +617,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             List<Keyframe> points = new List<Keyframe>();
             for (int i = 0; i < 300; i++)
             {
-                points.Add(new Keyframe(i, countPerMinute * CalcRandomMul(i)));
+                points.Add(new Keyframe(i, countPerMinute * CalcRandomMul(i) + (i * randomizeIncreasePerSecond)));
             }
             randomizePreview = new AnimationCurve(points.ToArray());
         }

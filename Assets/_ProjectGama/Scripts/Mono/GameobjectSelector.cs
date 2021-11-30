@@ -64,6 +64,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         public class UnitActionPlaceholder
         {
             public GameObject buttonGameobject;
+            public GameObject lockGameobject;
             public Button button;
             public Image icon;
             
@@ -104,6 +105,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 var time = progress.GetComponentInChildren<TextMeshProUGUI>();
                 var overlayImage = progress.GetComponent<Image>();
                 
+                var lockGo = order.Find("Lock").gameObject;
+                
                 var tooltip = Instantiate(Gamesystem.Instance.MapEditor.orderTooltip, Vector3.zero, Quaternion.identity, order);
                 var buyTooltip = Instantiate(Gamesystem.Instance.MapEditor.orderBuyTooltip, Vector3.zero, Quaternion.identity, order);
                 
@@ -131,7 +134,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                     buyTooltip = buyTooltip,
                     tooltipDescription = tooltipDescription,
                     overlay = overlayImage,
-                    time = time
+                    time = time,
+                    lockGameobject = lockGo
                 };
                 
                 order.gameObject.SetActive(false);
