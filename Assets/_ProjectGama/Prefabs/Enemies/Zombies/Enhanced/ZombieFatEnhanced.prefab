@@ -564,8 +564,8 @@ MonoBehaviour:
   criticalHitChance: 0
   criticalDamageMultiplier: 5
   isInZombieStorage: 0
-  MinGoldReward: 8
-  MaxGoldReward: 12
+  MinGoldReward: 10
+  MaxGoldReward: 14
   essenceAwarded: 5
   extractEssenceDuration: 1.5
   burnDuration: 2
