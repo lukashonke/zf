@@ -459,9 +459,9 @@ MonoBehaviour:
     - Name: wasAttackedBy
       Entry: 6
       Data: 
-  hp: 80
+  hp: 160
   armor: 0
-  maxHp: 80
+  maxHp: 100
   maxArmor: 0
   parentEntity: {fileID: 0}
   parentEntityEntity: {fileID: 0}
@@ -549,7 +549,7 @@ MonoBehaviour:
   regenerateHpAmount: 1
   regenerateHpIntervalSec: 1
   regenerateHpDelaySinceReceivingDamage: 10
-  moveSpeed: 2.5
+  moveSpeed: 1.8
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
   rotationSpeed: 1200
@@ -623,10 +623,12 @@ MonoBehaviour:
   criticalHitChance: 25
   criticalDamageMultiplier: 5
   isInZombieStorage: 0
-  goldAwarded: 4
+  MinGoldReward: 8
+  MaxGoldReward: 12
   essenceAwarded: 1
   extractEssenceDuration: 3
   burnDuration: 4
+  burnGoldAwarded: 0
   predictTargetMovement: 1
   isZombieLeader: 0
   zombieLeadRange: 5

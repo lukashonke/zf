@@ -170,7 +170,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public bool isRandomRageMoving = false;
 
         [JsonProperty][FoldoutGroup("AI")][Sirenix.OdinInspector.ReadOnly][Tooltip("How many enemies this entity is currently seeing.")] 
-        public int enemiesSeenCount = 0; // TODO pridat ukazatel pres StatusBar
+        public int enemiesSeenCount = 0;
 
         [FoldoutGroup("AI")][Sirenix.OdinInspector.ReadOnly][Tooltip("Time until when this entity cannot move (from its own will).")] 
         public float aiMovementBlockedUntil;
@@ -183,6 +183,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [FoldoutGroup("AI")][Tooltip("TODO")][Sirenix.OdinInspector.ReadOnly]
         public float sedatedUntil = 0;
+        
+        [FoldoutGroup("AI")][Tooltip("State of AI in terms of optimizations")]
+        [NonSerialized] public AiOptimizationStatus currentAiOptimizationStatus;
+        
+        [FoldoutGroup("AI")][Tooltip("State of Physics in terms of optimizations")]
+        [NonSerialized] public PhysicsOptimizationStatus currentPhysicsOptimizationStatus;
         
         [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
         public int regenerateHpAmount = 1;
@@ -2627,20 +2633,52 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 player.OnMentalStatusChange(player.mentalStatus);
             }
         }
-
-        [NonSerialized] public OptimizationStatus currentOptimizationStatus;
-
-        public void SetOptimizationStatus(OptimizationStatus status)
+        
+        public override void OnSeenByEnemy(Entity seenBy)
         {
-            switch (currentOptimizationStatus)
+            base.OnSeenByEnemy(seenBy);
+            
+            SetOptimizationStatus(AiOptimizationStatus.TopPriority);
+            SetOptimizationStatus(PhysicsOptimizationStatus.Default);
+        }
+        
+        public void SetOptimizationStatus(AiOptimizationStatus status)
+        {
+            if (status == currentAiOptimizationStatus) return;
+            
+            switch (status)
             {
-                case OptimizationStatus.Default:
+                case AiOptimizationStatus.TopPriority:
+                    break;
+                case AiOptimizationStatus.MediumPriority:
+                    break;
+                case AiOptimizationStatus.LowPriority:
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
+            currentAiOptimizationStatus = status;
+        }
+
+        public void SetOptimizationStatus(PhysicsOptimizationStatus status)
+        {
+            if (status == currentPhysicsOptimizationStatus) return;
+            
+            switch (status)
+            {
+                case PhysicsOptimizationStatus.Default:
                     if (rvoController != null)
                     {
                         rvoController.enabled = true;
                     }
                     break;
-                case OptimizationStatus.Wandering:
+                case PhysicsOptimizationStatus.AwayAndMoving:
+                    if (rvoController != null)
+                    {
+                        rvoController.enabled = true;
+                    }
+                    break;
+                case PhysicsOptimizationStatus.AwayAndNotMoving:
                     if (rvoController != null)
                     {
                         rvoController.enabled = false;
@@ -2649,9 +2687,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 default:
                     throw new ArgumentOutOfRangeException();
             }
-            currentOptimizationStatus = status;
+            currentPhysicsOptimizationStatus = status;
         }
-        
+
+        public override Queues GetAiQueue()
+        {
+            switch (currentAiOptimizationStatus)
+            {
+                case AiOptimizationStatus.TopPriority:
+                    return Queues.MonsterAiHighPriority;
+                case AiOptimizationStatus.MediumPriority:
+                    return Queues.MonsterAiMediumPriority;
+                case AiOptimizationStatus.LowPriority:
+                    return Queues.MonsterAiLowPriority;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
+        }
+
         public bool CanMoveByItself()
         {
             if (IsCastingSkill())

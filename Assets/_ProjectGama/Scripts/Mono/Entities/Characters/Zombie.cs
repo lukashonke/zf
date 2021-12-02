@@ -123,6 +123,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
         public float burnDuration = 1;
+
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
+        public int burnGoldAwarded = 0;
         
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("When zombie is idle and roams around randomly, this is the position his random movement 'sort of' aim to. In time, he will there.")][ReadOnly]
         public Vector3? randomPathAim;
@@ -969,17 +972,43 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override void UpdateAiWhenEnteredFow(bool insideFow)
         {
             base.UpdateAiWhenEnteredFow(insideFow);
+        }
 
-            
+        public override void DoAnyBackgroundCheck()
+        {
+            base.DoAnyBackgroundCheck();
+
+            AiOptimizationStatus aiStatus;
+            PhysicsOptimizationStatus physicsStatus;
+
+            // monster is actively attacking some player
+            if (AggressionPoints.Any() || attackTarget != null)
+            {
+                aiStatus = AiOptimizationStatus.TopPriority;
+                physicsStatus = PhysicsOptimizationStatus.Default;
+            }
+            // monster is moving towards player, but is not seen by player
+            else if((scriptedWaveGroup != null && scriptedWaveGroup.behaviour.behaviour != AttackWaveGroupBehaviour.Idle && scriptedWaveGroup.behaviour.behaviour != AttackWaveGroupBehaviour.Guard)
+                    || (scriptedBehaviour != null && scriptedBehaviour.behaviour != AttackWaveGroupBehaviour.Idle && scriptedBehaviour.behaviour != AttackWaveGroupBehaviour.Guard) 
+                    || slowlyWanderCloserToPlayer
+                    || HasMoveTarget())
+            {
+                aiStatus = AiOptimizationStatus.MediumPriority;
+                physicsStatus = PhysicsOptimizationStatus.AwayAndMoving;
+            }
+            // monster is passively standing on the map somewhere
+            else
+            {
+                aiStatus = AiOptimizationStatus.LowPriority;
+                physicsStatus = PhysicsOptimizationStatus.AwayAndNotMoving;
+            }
+
+            SetOptimizationStatus(aiStatus);
+            SetOptimizationStatus(physicsStatus);
         }
 
         public override bool IsAiFullyEnabled()
         {
-            if (!currentlyVisibleDueToFow)
-            {
-                
-            }
-
             return true;
         }
 

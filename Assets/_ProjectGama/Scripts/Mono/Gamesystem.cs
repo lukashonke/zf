@@ -80,6 +80,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public TileSettings tileSettings;
         [Required]
         public PathfindingSettings pathfindingSettings;
+        [Required]
+        public PerformanceSettings performanceSettings;
 
         public UpgradableConstants upgradableConstants;
         
@@ -383,6 +385,14 @@ namespace Assets._ProjectGama.Scripts.Mono
                 
                 SkillSystem.Initialize();
                 progressSettings.Initialize();
+
+                if (PerformanceSettings.useQueuesForAi)
+                {
+                    foreach (Queues queue in Enum.GetValues(typeof(Queues)))
+                    {
+                        QueueHub.CreateQueue((int) queue, performanceSettings.queueSettings.First(q => q.queue == queue).jobsPerFrame, false);
+                    }
+                }
             }
         }
 

@@ -28,10 +28,10 @@ public class QueueHub : MonoBehaviour
     /// <summary>
     /// The list of queues
     /// </summary>
-    public Dictionary<string, Scheduler> Queues = new Dictionary<string, Scheduler>();
+    public Dictionary<int, Scheduler> Queues = new Dictionary<int, Scheduler>();
 
 
-    public static bool HasQueue(string queueName)
+    public static bool HasQueue(int queueName)
     {
         if (Instance.Queues.ContainsKey(queueName))
         {
@@ -46,7 +46,7 @@ public class QueueHub : MonoBehaviour
     /// <param name="jobsPerFrame">number of jobs per frame</param>
     /// <param name="bIsLooping">does queue loop or remove jobs after execution ?</param>
     /// <returns>true on success, false if queue already exists</returns>
-    public static bool CreateQueue(string queueName, int jobsPerFrame, bool bIsLooping)
+    public static bool CreateQueue(int queueName, int jobsPerFrame, bool bIsLooping)
     {
         if (Instance.Queues.ContainsKey(queueName))
         {
@@ -69,7 +69,7 @@ public class QueueHub : MonoBehaviour
     /// <param name="bIsLooping">does queue loop or remove jobs after execution ?</param>
     /// <param name="maxFrames">number frames for the queue to execute all jobs</param>
     /// <returns>true on success, false if queue already exists</returns>
-    public static bool CreateQueue(string queueName, bool bIsLooping, int maxFrames)
+    public static bool CreateQueue(int queueName, bool bIsLooping, int maxFrames)
     {
         if (Instance.Queues.ContainsKey(queueName))
         {
@@ -90,7 +90,7 @@ public class QueueHub : MonoBehaviour
     /// </summary>
     /// <param name="queueName"></param>
     /// <param name="newSize"></param>
-    public static void SetJobBatchSize(string queueName, int newSize)
+    public static void SetJobBatchSize(int queueName, int newSize)
     {
         Scheduler OutTmpQueue = null;
 
@@ -105,7 +105,7 @@ public class QueueHub : MonoBehaviour
     /// </summary>
     /// <param name="queueName"></param>
     /// <param name="maxFrames"></param>
-    public static void SetMaxFrames(string queueName, int maxFrames)
+    public static void SetMaxFrames(int queueName, int maxFrames)
     {
         Scheduler OutTmpQueue = null;
 
@@ -122,7 +122,7 @@ public class QueueHub : MonoBehaviour
     /// <param name="Instigator">object responsible for the fob</param>
     /// <param name="newDelegate"></param>
     /// <returns>true on success, false if queue doesn't exist</returns>
-    public static bool AddJobToQueue(string queueName, GameObject Instigator, QueueSpotDelegate newDelegate)
+    public static bool AddJobToQueue(int queueName, GameObject Instigator, QueueSpotDelegate newDelegate)
     {
         Scheduler OutTmpQueue = null;
 
@@ -143,7 +143,7 @@ public class QueueHub : MonoBehaviour
     /// </summary>
     /// <param name="queueName">name of the queue</param>
     /// <param name="Instigator"></param>
-    public static void RemoveJobFromQueue(string queueName, GameObject Instigator)
+    public static void RemoveJobFromQueue(int queueName, GameObject Instigator)
     {
         Scheduler OutTmpQueue = null;
 
@@ -165,7 +165,7 @@ public class QueueHub : MonoBehaviour
     /// <param name="JobName">name of the job</param>
     /// <param name="bRemoveAll">if true, all jobs of given gameObject will be removed, otherwise, only the first job will be.</param>
     /// <returns>returns true if at least one job was removed. False otherwise.</returns>
-    public static bool RemoveJobByName(string queueName, GameObject Inst, string JobName, bool bRemoveAll)
+    public static bool RemoveJobByName(int queueName, GameObject Inst, string JobName, bool bRemoveAll)
     {
         Scheduler OutTmpQueue = null;
 
@@ -182,7 +182,7 @@ public class QueueHub : MonoBehaviour
     /// </summary>
     /// <param name="queueName">The name of the queue</param>
     /// <param name="UpdateRate">will update everyframe if <= 0.</param>
-    public static void SetQueueUpdateRate(string queueName, float UpdateRate)
+    public static void SetQueueUpdateRate(int queueName, float UpdateRate)
     {
         Scheduler OutTmpQueue = null;
 
@@ -202,7 +202,7 @@ public class QueueHub : MonoBehaviour
     /// </summary>
     /// <param name="queueName">the name of the queue</param>
     /// <param name="bImmediate">if false, the queue will run all its jobs and then destroy itself, otherwise the destruction is immediate</param>
-    public static void DestroyQueue(string queueName, bool bImmediate)
+    public static void DestroyQueue(int queueName, bool bImmediate)
     {
         Scheduler OutTmpQueue = null;
 
@@ -217,7 +217,7 @@ public class QueueHub : MonoBehaviour
     /// </summary>
     /// <param name="queueName"></param>
     /// <returns>true if queue exists, false otherwise</returns>
-    public static bool DoesQueueExist(string queueName)
+    public static bool DoesQueueExist(int queueName)
     {
         return Instance.Queues.ContainsKey(queueName);
     }

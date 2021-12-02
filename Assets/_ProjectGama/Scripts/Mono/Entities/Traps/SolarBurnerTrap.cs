@@ -236,7 +236,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     if (burnProgress >= burnDuration)
                     {
                         zombieAttackTarget.markedCarriedById = null;
-                    
+
+                        if (zombieAttackTarget.burnGoldAwarded > 0)
+                        {
+                            Gamestatus.Instance.AddResource(zombieAttackTarget.burnGoldAwarded, GameResource.Money, true, true);
+                        }
+                        
                         zombieAttackTarget.Burn();
                     
                         attackTarget = null;

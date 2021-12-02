@@ -6,6 +6,7 @@ using System.Runtime.CompilerServices;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
 using UnityEngine;
 
@@ -122,7 +123,18 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
                 {
                     try
                     {
-                        module.OnUpdate(owner);
+                        if (PerformanceSettings.useOptimizations)
+                        {
+                            
+                        }
+                        else if (PerformanceSettings.useQueuesForAi)
+                        {
+                            QueueHub.AddJobToQueue((int) owner.GetAiQueue(), owner.gameObject, () => module.OnUpdate(owner));
+                        }
+                        else
+                        {
+                            module.OnUpdate(owner);
+                        }
                     }
                     catch (Exception e)
                     {
@@ -149,7 +161,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
                     {
                         try
                         {
-                            module.OnUpdate(owner);
+                            if (PerformanceSettings.useQueuesForAi)
+                            {
+                                QueueHub.AddJobToQueue((int) owner.GetAiQueue(), owner.gameObject, () => module.OnUpdate(owner));
+                            }
+                            else
+                            {
+                                module.OnUpdate(owner);
+                            }
                         }
                         catch (Exception e)
                         {
@@ -198,6 +217,10 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
 
         public virtual void OnDie(Entity killer)
         {
+            if (PerformanceSettings.useQueuesForAi)
+            {
+                QueueHub.RemoveJobFromQueue((int) owner.GetAiQueue(), owner.gameObject);
+            }
         }
 
         public virtual void OnAttackTargetDied(Entity attackTarget)

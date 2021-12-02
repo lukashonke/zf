@@ -229,6 +229,14 @@ MonoBehaviour:
         ammount: 100
       buyDuration: 30
       purchasable: {fileID: 11400000, guid: 1e40f964e0e342e4ea2ee2ebecd9cca5, type: 2}
+    - slot: 6
+      buyCosts:
+      - resource: 0
+        ammount: 400
+      - resource: 1
+        ammount: 200
+      buyDuration: 30
+      purchasable: {fileID: 11400000, guid: 0a678958a5dc71e42982615941e628e0, type: 2}
   - preview: {fileID: 0}
     prefabId: 101
     purchasables: []

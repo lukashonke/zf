@@ -47,7 +47,7 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-  name: Increase Traps Limit
+  name: Increase Traps Limit I
   shortDescription: 'Add 10 more capacity tokens to trap limit. '
   longDescription: 
   icon: {fileID: 21300000, guid: 939f47275e0ddec48b17853c663eb875, type: 3}

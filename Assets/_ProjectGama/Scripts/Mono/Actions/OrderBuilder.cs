@@ -109,6 +109,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
                 defaultLabel = label,
                 menuItem = new BuildMenuItem
                 {
+                    purchasable = upgrade,
                     label = label,
                     priceItems = cost.ToArray(),
                     entity = new UpgradeBuildEntity()

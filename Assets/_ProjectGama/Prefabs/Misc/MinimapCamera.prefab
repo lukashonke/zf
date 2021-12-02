@@ -187,6 +187,7 @@ MonoBehaviour:
   lineWidth: 0.006
   borderColor: {r: 0.6886792, g: 0.6886792, b: 0.6886792, a: 1}
   borderZCoord: 0
+  minimapRefreshDelaySec: 0.2
 --- !u!114 &7182727208164139363
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -106,13 +106,13 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                 {
                     if (!Utils.CanSee(targetEntity.GetPosition(), character.GetPosition(), !character.canSeeThroughDoor, colllider.gameObject))
                     {
-                        //TODO past zde nevidi pres zed asi
                         continue;
                     }
                 }
 
-
                 visibleEnemies++;
+                
+                targetEntity.OnSeenByEnemy(character);
 
                 character.Ai.AddAggression(targetEntity, aggressionAddPerTick, firstAggressionAddPerTick);
 

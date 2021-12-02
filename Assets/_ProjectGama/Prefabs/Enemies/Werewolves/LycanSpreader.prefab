@@ -467,9 +467,9 @@ MonoBehaviour:
     - Name: wasAttackedBy
       Entry: 6
       Data: 
-  hp: 600
+  hp: 800
   armor: 0
-  maxHp: 600
+  maxHp: 800
   maxArmor: 0
   parentEntity: {fileID: 0}
   parentEntityEntity: {fileID: 0}
@@ -631,10 +631,12 @@ MonoBehaviour:
   criticalHitChance: 0
   criticalDamageMultiplier: 5
   isInZombieStorage: 0
-  goldAwarded: 120
+  MinGoldReward: 8
+  MaxGoldReward: 12
   essenceAwarded: 25
   extractEssenceDuration: 5
   burnDuration: 6
+  burnGoldAwarded: 0
   predictTargetMovement: 1
   isZombieLeader: 0
   zombieLeadRange: 5

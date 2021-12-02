@@ -206,11 +206,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
 
         public void SetBuildLocked(bool b)
         {
+            if (go == null) return;
+            
             this.go.transform.Find("Lock").gameObject.SetActive(b);
         }
 
         public void SetBuildDisabled(bool b)
         {
+            if (go == null) return;
+            
             //if (b != buildDisabled)
             {
                 this.buildDisabled = b;

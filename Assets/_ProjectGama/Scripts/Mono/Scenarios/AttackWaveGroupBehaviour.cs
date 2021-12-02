@@ -2,7 +2,7 @@
 {
     public enum AttackWaveGroupBehaviour
     {
-        Default,
+        Idle,
         MoveToPlayer,
         WanderToPlayer,
         AttackPlayer,

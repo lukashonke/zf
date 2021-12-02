@@ -104,7 +104,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                 var pos = Utils.GenerateRandomPositionAround(transform.transform.position, 1f, 0.1f);
                 var go = Gamesystem.CreateObject(toSpawn, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
 
-                if (spawnSettings.ai != null && spawnSettings.ai.behaviour != AttackWaveGroupBehaviour.Default)
+                if (spawnSettings.ai != null && spawnSettings.ai.behaviour != AttackWaveGroupBehaviour.Idle)
                 {
                     go.GetZombie().SetScriptedBehaviour(spawnSettings.ai);
                 }

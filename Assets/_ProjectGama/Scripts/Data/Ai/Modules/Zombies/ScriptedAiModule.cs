@@ -216,7 +216,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                     break;
                 }
                 case AttackWaveGroupBehaviour.RandomWander:
-                case AttackWaveGroupBehaviour.Default:
+                case AttackWaveGroupBehaviour.Idle:
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();

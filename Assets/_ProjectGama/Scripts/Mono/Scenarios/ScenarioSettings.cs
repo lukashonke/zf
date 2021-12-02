@@ -28,6 +28,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [TableList]
         public List<Event> events = new List<Event>();
 
+        private bool continuousAttacksPaused;
         private ScenarioContinuousAttacks currentContinuousAttacks;
         private List<Event> eventsCopy;
         private int index = 0;
@@ -36,7 +37,32 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         
         public void Start()
         {
-            eventsCopy = events.Where(e => e.triggerType == TriggerType.Time || e.triggerType == TriggerType.TimeRepeated).OrderBy(m => m.showAfterSec).ToList();
+            var tempEvents = events
+                .Where(e => e.triggerType == TriggerType.Time || e.triggerType == TriggerType.TimeRepeated).ToList();
+
+            foreach (Event ev in tempEvents.ToArray())
+            {
+                if (ev.attackWave != null && ev.attackWave.pauseContinuousAttacks)
+                {
+                    tempEvents.Add(new Event()
+                    {
+                        type = EventType.PauseContinuousAttacks,
+                        enabled = true,
+                        showAfterSec = ev.showAfterSec - ev.attackWave.pauseBeforeSeconds,
+                        triggerType = TriggerType.Time,
+                    });
+                    
+                    tempEvents.Add(new Event()
+                    {
+                        type = EventType.UnpauseContinuousAttacks,
+                        enabled = true,
+                        showAfterSec = ev.showAfterSec + ev.attackWave.unpauseAfterSeconds,
+                        triggerType = TriggerType.Time,
+                    });
+                }
+            }
+
+            eventsCopy = tempEvents.OrderBy(m => m.showAfterSec).ToList();
         }
 
         public void Update()
@@ -65,7 +91,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         {
             if (currentContinuousAttacks == null) return;
             
-            currentContinuousAttacks.OnUpdate();
+            currentContinuousAttacks.OnUpdate(continuousAttacksPaused);
         }
 
         public void SetContinuousSettings(ScenarioContinuousAttacks settings)
@@ -82,6 +108,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             this.currentContinuousAttacks = settings;
         }
 
+        public void SetContinuousAttacksPaused(bool val)
+        {
+            continuousAttacksPaused = val;
+        }
+
         [FoldoutGroup("Actions")]
         [Button]
         public void Reorder()
@@ -94,11 +125,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
     public class Event
     {
         [VerticalGroup("Main")]
-        [TableColumnWidth(125, false)][HideLabel]
+        [TableColumnWidth(175, false)][HideLabel]
         public EventType type;
         
         [VerticalGroup("Main")]
-        [TableColumnWidth(125, false)][HideLabel][SuffixLabel("Note")]
+        [TableColumnWidth(175, false)][HideLabel][SuffixLabel("Note")]
         [Multiline(2)]
         public string description;
         
@@ -127,7 +158,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         public int repeatCount;
         [HideInEditorMode] private int repeatedCount = 0;
 
-        [VerticalGroup("Trigger")] [TableColumnWidth(150, false)][InlineButton("Trigger")]
+        [VerticalGroup("Trigger")] [TableColumnWidth(150, false)][InlineButton("Trigger")][FoldoutGroup("Trigger/Settings")]
         public bool enabled = true;
 
         [VerticalGroup("Event")]
@@ -143,7 +174,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         public EnvironmentStateSettings environmentState;
         
         [VerticalGroup("Event")]
-        [Sirenix.OdinInspector.ShowIf("type", EventType.SetContinousAttacks)]
+        [Sirenix.OdinInspector.ShowIf("type", EventType.SetContinuousAttacks)]
         public ScenarioContinuousAttacks continuousAttacks;
         
         [VerticalGroup("Event")]
@@ -164,40 +195,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                 case EventType.Message:
                 {
                     if (message == null) return;
-                    message.guid = Guid.NewGuid();
-
-                    switch (message.type)
-                    {
-                        case MessageType.ScreenMessage:
-                            Gamesystem.Instance.GamespaceCanvas.AddSingleScreenMessage(Vector3.zero, message.text,
-                                message.showDuration, false, 0f, message.textColor);
-                            break;
-                        case MessageType.Notification:
-                            Gamesystem.Instance.NotificationSystem.AddNotification(
-                                NotificationSystem.MessageType.Generic, message.guid.ToString().GetHashCode(),
-                                message.title, message.text, message.showDuration, message.icon, false, null,
-                                message.notificationHeight, message.titleColor, message.textColor, message.bgColor,
-                                message.closable);
-                            break;
-                        case MessageType.NotificationBuild:
-                            Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Build,
-                                message.guid.ToString().GetHashCode(), message.title, message.text,
-                                message.showDuration, message.icon);
-                            break;
-                        case MessageType.NotificationInfo:
-                            Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info,
-                                message.guid.ToString().GetHashCode(), message.title, message.text,
-                                message.showDuration, message.icon);
-                            break;
-                        case MessageType.NotificationWarning:
-                            Gamesystem.Instance.NotificationSystem.AddNotification(
-                                NotificationSystem.MessageType.Warning, message.guid.ToString().GetHashCode(),
-                                message.title, message.text, message.showDuration, message.icon);
-                            break;
-                        default:
-                            throw new ArgumentOutOfRangeException();
-                    }
-
+                    message.Trigger();
                     break;
                 }
                 case EventType.AttackWave:
@@ -211,11 +209,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                 case EventType.EnvironmentState:
                     environmentState.Trigger();
                     break;
-                case EventType.SetContinousAttacks:
+                case EventType.SetContinuousAttacks:
                     Gamesystem.Instance.scenarioSettings.SetContinuousSettings(continuousAttacks);
                     break;
-                case EventType.StopContinuosAttacks:
+                case EventType.StopContinuousAttacks:
                     Gamesystem.Instance.scenarioSettings.SetContinuousSettings(null);
+                    break;
+                case EventType.PauseContinuousAttacks:
+                    Gamesystem.Instance.scenarioSettings.SetContinuousAttacksPaused(true);
+                    break;
+                case EventType.UnpauseContinuousAttacks:
+                    Gamesystem.Instance.scenarioSettings.SetContinuousAttacksPaused(false);
                     break;
                 case EventType.AddResources:
                     resources.Trigger();
@@ -244,16 +248,39 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                 Trigger();
             }
         }
+
+        [VerticalGroup("Trigger")]
+        [FoldoutGroup("Trigger/Settings")]
+        [TableColumnWidth(150, false)]
+        [Button("Delay")]
+        public void PostponeNext(int sec)
+        {
+            var events = Gamesystem.Instance.scenarioSettings.events;
+            var thisIndex = events.IndexOf(this);
+
+            if (thisIndex == -1) return;
+
+            for (int i = thisIndex; i < events.Count; i++)
+            {
+                var ev = events[i];
+                if (ev.triggerType == TriggerType.Time || ev.triggerType == TriggerType.TimeRepeated)
+                {
+                    ev.showAfterSec += sec;
+                }
+            }
+        }
     }
 
     public enum EventType
     {
         Message,
         AttackWave,
-        SetContinousAttacks,
+        SetContinuousAttacks,
         EnvironmentState,
-        StopContinuosAttacks,
-        AddResources
+        StopContinuousAttacks,
+        AddResources,
+        PauseContinuousAttacks,
+        UnpauseContinuousAttacks
     }
     
     public enum TriggerType
@@ -294,6 +321,45 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         public bool closable;
 
         [HideInInspector] public Guid guid;
+
+        public void Trigger()
+        {
+            if (string.IsNullOrEmpty(title) && string.IsNullOrEmpty(text)) return;
+            
+            guid = Guid.NewGuid();
+
+            switch (type)
+            {
+                case MessageType.ScreenMessage:
+                    Gamesystem.Instance.GamespaceCanvas.AddSingleScreenMessage(Vector3.zero, text,
+                        showDuration, false, 0f, textColor);
+                    break;
+                case MessageType.Notification:
+                    Gamesystem.Instance.NotificationSystem.AddNotification(
+                        NotificationSystem.MessageType.Generic, guid.ToString().GetHashCode(),
+                        title, text, showDuration, icon, false, null,
+                        notificationHeight, titleColor, textColor, bgColor,
+                        closable);
+                    break;
+                case MessageType.NotificationBuild:
+                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Build,
+                        guid.ToString().GetHashCode(), title, text,
+                        showDuration, icon);
+                    break;
+                case MessageType.NotificationInfo:
+                    Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info,
+                        guid.ToString().GetHashCode(), title, text,
+                        showDuration, icon);
+                    break;
+                case MessageType.NotificationWarning:
+                    Gamesystem.Instance.NotificationSystem.AddNotification(
+                        NotificationSystem.MessageType.Warning, guid.ToString().GetHashCode(),
+                        title, text, showDuration, icon);
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
+        }
     }
 
     public enum MessageType
@@ -308,12 +374,29 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
     [Serializable]
     public class ScenarioAttackWave
     {
+        [LabelText("Notification message")]
+        public Message message;
+        
         [TableList()]
         [LabelText("Spawned monsters")]
         public List<AttackWaveGroup> spawnedGroups = new List<AttackWaveGroup>();
+
+        [Title("Before the wave, stops continuous attacks so that the player can focus on the attack wave only.")]
+        public bool pauseContinuousAttacks = false;
+
+        [Sirenix.OdinInspector.ShowIf("pauseContinuousAttacks")]
+        public int pauseBeforeSeconds = 60;
+        
+        [Sirenix.OdinInspector.ShowIf("pauseContinuousAttacks")]
+        public int unpauseAfterSeconds = 120;
         
         public void Spawn(int repeatedCount = 0)
         {
+            if (message != null)
+            {
+                message.Trigger();
+            }
+            
             foreach (AttackWaveGroup @group in spawnedGroups)
             {
                 @group.Spawn(repeatedCount);
@@ -405,7 +488,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
         private float nextCurvesUpdate;
 
-        public void OnUpdate()
+        public void OnUpdate(bool isPaused)
         {
             bool updateCurves = false;
             if (Time.time > nextCurvesUpdate)
@@ -444,7 +527,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                         doSpawnOnAllSpawns = spawnOnAllSpawns;
                     }
 
-                    if (Gamesystem.Instance.Status.CanSpawnNewMonsters())
+                    if (Gamesystem.Instance.Status.CanSpawnNewMonsters() && !isPaused)
                     {
                         if (doSpawnOnAllSpawns)
                         {
@@ -478,7 +561,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                 var pos = Utils.GenerateRandomPositionAround(transform.transform.position, 1f, 0.1f);
                 var go = Gamesystem.CreateObject(toSpawn, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
 
-                if (spawnSettings.ai != null && spawnSettings.ai.behaviour != AttackWaveGroupBehaviour.Default)
+                if (spawnSettings.ai != null && spawnSettings.ai.behaviour != AttackWaveGroupBehaviour.Idle)
                 {
                     go.GetZombie().SetScriptedBehaviour(spawnSettings.ai);
                 }
@@ -617,7 +700,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             List<Keyframe> points = new List<Keyframe>();
             for (int i = 0; i < frames; i++)
             {
-                points.Add(new Keyframe(i, countPerMinute * CalcRandomMul(i) + (i * randomizeIncreasePerSecond)));
+                if (i % ((int)(frames / 300)) == 0)
+                {
+                    points.Add(new Keyframe(i, countPerMinute * CalcRandomMul(i) + (i * randomizeIncreasePerSecond)));
+                }
+                
             }
             randomizePreview = new AnimationCurve(points.ToArray());
         }

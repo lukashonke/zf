@@ -160,7 +160,7 @@ public class Scheduler : MonoBehaviour
         QueueSpot newSpot = new QueueSpot();
         newSpot.Execute = newDelgate;
         newSpot.Instigator = Instigator;
-        newSpot.JobName = newDelgate.Method.Name;
+        //newSpot.JobName = newDelgate.Method.Name;
 
         Queue.Add(newSpot);
 
@@ -234,10 +234,11 @@ public class Scheduler : MonoBehaviour
 
     IEnumerator ProcessQueueRoutine()
     {
+        var waiter = new WaitForSecondsRealtime(UpdateRate);
         while (true)
         {
             ProcessQueue();
-            yield return new WaitForSecondsRealtime(UpdateRate);
+            yield return waiter;
         }
     }
 

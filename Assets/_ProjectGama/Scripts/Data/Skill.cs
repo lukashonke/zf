@@ -110,7 +110,7 @@ namespace Assets._ProjectGama.Scripts.Data
             
             if(filter.IsFlagSet(SkillTargetFilter.Walls) && targetEntity is Wall) return true;
             
-            if(filter.IsFlagSet(SkillTargetFilter.Structures) && targetEntity is Structure s && !(targetEntity is Wall) && !(targetEntity is StationaryTrap) && targetEntity.IsFriendly(sourceEntity) && s.IsPlayersStructure()) return true;
+            if(filter.IsFlagSet(SkillTargetFilter.Structures) && targetEntity is Structure s && !(targetEntity is PathBait) && !(targetEntity is Wall) && !(targetEntity is StationaryTrap) && targetEntity.IsFriendly(sourceEntity) && s.IsPlayersStructure()) return true;
 
             return false;
         }

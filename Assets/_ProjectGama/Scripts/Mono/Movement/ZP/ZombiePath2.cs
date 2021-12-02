@@ -345,16 +345,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
             lastDeltaTime = 0;
         }
 
-        public virtual void FindComponents () {
+        public virtual void FindComponents () 
+        {
             tr = transform;
             seeker = GetComponent<Seeker>();
             rvoController = GetComponent<RVOController>();
             // Find attached movement components
             rb = GetComponent<Rigidbody2D>();
             character = GetComponent<Character>();
-
-            if (!rvoController.enabled)
-                rvoController = null;
         }
 
         public virtual void Teleport (Vector3 newPosition, bool clearPath = true) 
@@ -368,7 +366,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
             prevPosition1 = prevPosition2 = newPosition;
             tr.position = newPosition;
 
-            if (rvoController != null)
+            if (rvoController != null && rvoController.enabled)
             {
                 rvoController.Move(Vector3.zero);
             }

@@ -158,4 +158,4 @@ MonoBehaviour:
     - resource: 10
       ammount: 1
     craftDuration: 4
-  initialPopulationLimitBoost: 10
+  initialPopulationLimitBoost: 5

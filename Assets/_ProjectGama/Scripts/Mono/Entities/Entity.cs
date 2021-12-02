@@ -2427,6 +2427,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             
         }
 
+        public virtual Queues GetAiQueue()
+        {
+            return Queues.HighPriorityAi;
+        }
+        
+        public virtual void OnSeenByEnemy(Entity seenBy)
+        {
+            
+        }
+
         public virtual void UpdateAiWhenEnteredFow(bool insideFow)
         {
             

@@ -2272,7 +2272,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         //if (Time.time > nextVisualiseHoverMonstersNearbyTime)
                         {
                             //nextVisualiseHoverMonstersNearbyTime = Time.time + nextVisualiseHoverMonstersNearbyTime;
-                            ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(pos, zombie.GetPosition(), new Color(1, 0, 0, 0.01f), new Color(1, 0, 0, 0.3f)), 0.1f, zombie.gameObject, false, nearbyMonstersLineVisualise + i);
+                            ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(pos, zombie.GetPosition(), new Color(1, 0, 0, 0.2f), new Color(1, 0, 0, 0.5f)), 0.1f, zombie.gameObject, false, nearbyMonstersLineVisualise + i);
                         }
 
                         monstersNearby = true;

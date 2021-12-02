@@ -20,6 +20,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public int borderZCoord = 0;
 
         private RawImage minicameraRawImage;
+
+        public float minimapRefreshDelaySec = 0.1f;
         
         public void Start()
         {
@@ -29,10 +31,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             StartCoroutine(UpdateCoroutine());
         }
 
-        private WaitForSecondsRealtime update = new WaitForSecondsRealtime(0.1f);
-
         private IEnumerator UpdateCoroutine()
         {
+            var update = new WaitForSecondsRealtime(minimapRefreshDelaySec);
             while (true)
             {
                 minimap.Render();
