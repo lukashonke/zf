@@ -1,5 +1,6 @@
 ﻿using System;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
 using Pathfinding;
 using Pathfinding.RVO;
@@ -43,6 +44,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
 
         private int currentWaypoint = 0;
 
+        private float nextRunTime;
+
         public bool CanMoveByItself()
         {
             return rb.velocity.sqrMagnitude < 0.05f && character.aiMovementBlockedUntil < Time.time && character.CanMoveByItself();
@@ -50,6 +53,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
 
         protected virtual void FixedUpdate() 
         {
+            //TODO swarming movement?
+            /*if (PerformanceSettings.throttleMovement)
+            {
+                if (Time.time < nextRunTime)
+                {
+                    return;
+                }
+                else
+                {
+                    nextRunTime = Time.time + PerformanceSettings.throttleMovementInterval;
+                }
+            }*/
+            
             if (canMove && path != null/*interpolator.valid*/ && CanMoveByItself()) 
             {
                 var pos = rb.position;
