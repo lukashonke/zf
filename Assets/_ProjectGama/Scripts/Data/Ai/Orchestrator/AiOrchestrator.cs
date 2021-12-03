@@ -4,6 +4,7 @@ using System.Linq;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Scriptable;
 
 namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
@@ -25,6 +26,44 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                 system.StartCoroutine(MonsterCoroutine(Queues.MonsterAiHighPriority));
                 system.StartCoroutine(MonsterCoroutine(Queues.MonsterAiMediumPriority));
                 system.StartCoroutine(PlayerCoroutine(Queues.HighPriorityAi));
+                system.StartCoroutine(TrapCoroutine(Queues.Traps));
+            }
+        }
+        
+        private IEnumerator TrapCoroutine(Queues queue)
+        {
+            var settings = system.performanceSettings.queueSettings.FirstOrDefault(q => q.queue == queue);
+
+            List<Trap> buffer = new List<Trap>();
+
+            var gameobjects = GameobjectHolder.Instance;
+
+            while (true)
+            {
+                yield return null;
+                
+                buffer.AddRange(gameobjects.traps);
+                
+                var remainingJobs = settings.jobsPerFrame;
+
+                for (var index = 0; index < buffer.Count; index++)
+                {
+                    Trap trap = buffer[index];
+                    if (trap == null) continue;
+
+                    if (trap.DoAITick())
+                    {
+                        remainingJobs--;
+                    }
+
+                    if (remainingJobs <= 0)
+                    {
+                        remainingJobs = settings.jobsPerFrame;
+                        yield return null;
+                    }
+                }
+
+                buffer.Clear();
             }
         }
         
@@ -46,15 +85,15 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
 
                 for (var index = 0; index < buffer.Count; index++)
                 {
-                    Player zombie = buffer[index];
-                    if (zombie == null) continue;
+                    Player player = buffer[index];
+                    if (player == null) continue;
 
-                    if (zombie.DoAITick())
+                    if (player.DoAITick())
                     {
                         remainingJobs--;
                     }
 
-                    if (remainingJobs == 0)
+                    if (remainingJobs <= 0)
                     {
                         remainingJobs = settings.jobsPerFrame;
                         yield return null;
@@ -91,7 +130,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                         remainingJobs--;
                     }
 
-                    if (remainingJobs == 0)
+                    if (remainingJobs <= 0)
                     {
                         remainingJobs = settings.jobsPerFrame;
                         yield return null;

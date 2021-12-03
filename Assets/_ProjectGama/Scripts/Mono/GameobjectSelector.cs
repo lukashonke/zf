@@ -540,7 +540,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             
             selectedEntities.Clear();
 
-            OnSelectionChanged(false);
+            //OnSelectionChanged(false);
+            
+            OnSelectionChange(GetSelectedEntities());
         }
 
         public void OnSelectionChanged(bool anySelected)
@@ -554,6 +556,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 Gamesystem.Instance.MapEditor.unitSelectorPanel.SetActive(false);
                 Gamesystem.Instance.MapEditor.buildCategoriesContainer.SetActive(true);
+                
+                Gamesystem.Instance.ContextMenuManager.CloseOpenObjectContextMenu();
             }
         }
 

@@ -5,6 +5,7 @@
         MonsterAiHighPriority = 1,
         MonsterAiMediumPriority = 2,
         MonsterAiLowPriority = 3,
-        HighPriorityAi = 4
+        HighPriorityAi = 4,
+        Traps = 5
     }
 }

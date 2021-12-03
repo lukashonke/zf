@@ -137,6 +137,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Ranged")][Tooltip("Base damage done by projectiles fired by this soldier.")][ShowIf("hasRangedAttack")]
         public int shootDamage = 10;
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Ranged")][Tooltip("Random add or subtract from damage.")][ShowIf("hasRangedAttack")]
+        public int shootDamageRandomAdd = 0;
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Ranged")][Tooltip("How far can the soldier shoot.")][ShowIf("hasRangedAttack")]
         public float maxShootDistance = 10f;
 
@@ -715,7 +717,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override bool OnGoToOrder(Vector3 goToPosition)
         {
             var mousePos = Utils.GetMousePosition();
-            var objectsAt = Utils.GetObjectsAtPosition(goToPosition, 0.15f);
+            var objectsAt = Utils.GetObjectsAtPosition(goToPosition, 0.2f);
             foreach (Collider2D coll in objectsAt)
             {
                 if (coll != null && coll.gameObject != null)
@@ -747,7 +749,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         if (!this.IsFriendly(entity))
                         {
                             OverriddeAttackTarget(entity);
-                            Gamesystem.Instance.GamespaceCanvas.AddMessage(this.GetPosition(), "I'll kill him!", 1f);
+                            //Gamesystem.Instance.GamespaceCanvas.AddMessage(this.GetPosition(), "I'll kill him!", 1f);
                             return true;
                         }
                         /*else if (entity is AmmoBox)

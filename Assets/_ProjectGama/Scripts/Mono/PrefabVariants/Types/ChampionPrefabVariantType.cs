@@ -11,7 +11,7 @@ namespace Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types
     {
         public float hpMul = 2.0f;
 
-        public bool copyComponentsFromPrefab;
+        public float goldAwardMul = 2.0f;
 
         public override void ApplyOnStart(GameObject variantGo, GameObject child)
         {
@@ -22,6 +22,9 @@ namespace Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types
                 {
                     z.maxHp = (int) (z.maxHp * hpMul);
                     z.hp = z.maxHp;
+
+                    z.MinGoldReward = (int) (z.MinGoldReward * goldAwardMul);
+                    z.MaxGoldReward = (int) (z.MaxGoldReward * goldAwardMul);
                 }
                 
                 child.AddCopyComponent(variantGo.GetComponent<Light2D>());

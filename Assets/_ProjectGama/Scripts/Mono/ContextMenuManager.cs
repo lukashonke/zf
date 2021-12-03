@@ -84,13 +84,13 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
             }
 
-            if (menuShown && Input.GetMouseButtonDown(0))
+            /*if (menuShown && Input.GetMouseButtonDown(0))
             {
                 if (!Gamesystem.Instance.MouseOverUi()) // TODo filter this rect only
                 {
                     CloseOpenObjectContextMenu();
                 }
-            }
+            }*/
         }
 
         public void OpenContextMenu(Entity entity, bool setAsSelected)

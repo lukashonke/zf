@@ -120,7 +120,7 @@ namespace _ProjectGama.Scripts.Editor
         {
             SceneView.duringSceneGui -= SceneViewOnduringSceneGui;
         }
-
+        
         private void OnItemChange()
         {
             if (spawner != null)
@@ -150,6 +150,7 @@ namespace _ProjectGama.Scripts.Editor
             if (Event.current.keyCode == KeyCode.Escape)
             {
                 item = null;
+                variant = null;
                 HidePlaceholder();
                 action = EditorAction.None;
                 Repaint();

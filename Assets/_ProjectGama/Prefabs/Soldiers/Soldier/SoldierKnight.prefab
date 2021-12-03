@@ -614,9 +614,9 @@ MonoBehaviour:
     - Name: loadedAmmoEffect
       Entry: 6
       Data: 
-  hp: 100
+  hp: 150
   armor: 0
-  maxHp: 100
+  maxHp: 150
   maxArmor: 0
   parentEntity: {fileID: 0}
   parentEntityEntity: {fileID: 0}
@@ -702,7 +702,7 @@ MonoBehaviour:
   isStunned: 0
   sedatedUntil: 0
   regenerateHpAmount: 1
-  regenerateHpIntervalSec: 2
+  regenerateHpIntervalSec: 0.5
   regenerateHpDelaySinceReceivingDamage: 10
   moveSpeed: 0.8
   minSeekPathPeriod: 0.5
@@ -807,6 +807,7 @@ MonoBehaviour:
   isReloading: 0
   maxShootDistanceReductionInAttackOrder: 0.5
   shootDamage: 25
+  shootDamageRandomAdd: 0
   maxShootDistance: 10
   maxAngleToShoot: 8
   isHoldingFire: 0

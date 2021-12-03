@@ -547,7 +547,9 @@ MonoBehaviour:
   experienceAwarded: 10
   experienceAwardedRadius: 20
   slowlyWanderCloserToPlayer: 1
-  wanderCloserToPlayerDistancePerSecond: 0.016
+  slowlyWanderToAnyStructure: 1
+  slowlyWanderToAnyStructureRadius: 0
+  wanderCloserToPlayerDistancePerSecond: 0.032
   attackWaveGroupBehaviourIndex: 0
   rampageAttackTargets: []
   rampageAttackTargetsSave: 

@@ -12,7 +12,8 @@ namespace Assets._ProjectGama.Scripts.Common
         Line,
         Turn,
         ThreeSection,
-        FourSection
+        FourSection,
+        TrapOnTop
     }
 
     [Serializable]

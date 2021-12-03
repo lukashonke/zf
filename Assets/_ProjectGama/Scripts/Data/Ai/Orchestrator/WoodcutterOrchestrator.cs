@@ -22,11 +22,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
     {
         public IEnumerator FindAndChopTree(Worker worker)
         {
-            if (!Gamestatus.Instance.CanMine(GameResource.Wood))
+            /*if (!Gamestatus.Instance.CanMine(GameResource.Wood))
             {
                 worker.orchestratorData.nextOrchestrationTime = Time.time + 1f;
                 yield break;
-            }
+            }*/
             
             if (Gamesystem.Instance.GameobjectHolder.genericObjects.TryGetValue(typeof(Tree), out var trees))
             {
@@ -62,8 +62,25 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
             }
         }
 
+        private bool noResourceCollectorNotificationActive;
+        private const string resourceCollectorNotificationId = "woodcutter-resourcecollector";
+
         public IEnumerator FindClosestBoxToCarryResourcesTo(Worker worker)
         {
+            if (!Gamestatus.Instance.CanMine(GameResource.Wood))
+            {
+                Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, resourceCollectorNotificationId.GetHashCode(), $"Build a Resource Collector.", "Your workers have no place to bring resources to.", float.MaxValue, Gamesystem.References.resourceWoodIcon);
+                noResourceCollectorNotificationActive = true;
+                
+                worker.orchestratorData.nextOrchestrationTime = Time.time + 1f;
+                yield break;
+            }
+
+            if (noResourceCollectorNotificationActive)
+            {
+                Gamesystem.Instance.NotificationSystem.RemoveNotification(resourceCollectorNotificationId.GetHashCode());
+            }
+            
             switch (worker.woodcuttingPolicy)
             {
                 case WoodcuttingPolicy.CarryToClosestStorageBox:

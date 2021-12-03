@@ -43,5 +43,16 @@ namespace Assets._ProjectGama.Scripts.Mono.PrefabVariants
                 }
             }   
         }
+
+        public void OnDrawGizmosSelected()
+        {
+            if (variantTypes != null)
+            {
+                foreach (var variantType in variantTypes)
+                {
+                    variantType.DrawGizmos(this.gameObject);
+                }
+            }
+        }
     }
 }
