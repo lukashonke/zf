@@ -29,10 +29,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return true;
         }
 
+        public IEnumerator ReviveHero()
+        {
+            
+            float duration = 60f; 
+            float totalTime = 0;
+            while(totalTime <= duration)
+            {
+                totalTime += Time.deltaTime;
+                Debug.Log($"reviving hero time: {totalTime}");
+                yield return null;
+            }
+            // TODO Create Van Dinci
+        }
+
         public override void OnDie(Entity killer)
         {
             base.OnDie(killer);
-            
             Gamesystem.Instance.GamespaceCanvas.AddSingleScreenMessage(Vector3.zero, "This is a temporary solution to tell you that you lost!", 20f, false, 0f, Color.red);
         }
     }

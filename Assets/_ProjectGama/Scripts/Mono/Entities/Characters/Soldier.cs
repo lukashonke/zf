@@ -26,6 +26,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
+using EventHandling;
 using Newtonsoft.Json;
 using NodeCanvas.BehaviourTrees;
 using NodeCanvas.Framework;
@@ -799,7 +800,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             UpdateOrderVisualization();
         }
-        
+
+        public override void OnDie(Entity killer)
+        {
+            if (soldierType == SoldierType.VanDinci)
+            {
+                StartCoroutine(FindObjectOfType<BaseCenter>().ReviveHero());
+            }
+            base.OnDie(killer);
+        }
+
         public override void OnKill(Entity target)
         {
             base.OnKill(target);
