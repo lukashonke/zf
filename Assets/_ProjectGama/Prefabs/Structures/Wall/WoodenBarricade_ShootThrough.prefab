@@ -127,7 +127,6 @@ GameObject:
   - component: {fileID: 4841370737447854544}
   - component: {fileID: 5951466577213967966}
   - component: {fileID: 2789446455793026543}
-  - component: {fileID: 5200114212472592773}
   m_Layer: 26
   m_Name: Sprite
   m_TagString: Untagged
@@ -327,6 +326,7 @@ MonoBehaviour:
   statusbar: {fileID: 0}
   spriteRenderer: {fileID: 0}
   parentCompositeStructure: {fileID: 0}
+  minimapBlipPrefab: {fileID: 0}
   onBuiltSound: 
   onDieSound: 
   onArrowHitSound: 
@@ -352,6 +352,7 @@ MonoBehaviour:
   carriedById: 0
   currentlyVisibleDueToFow: 0
   builtByWorker: 1
+  buildCapacityTokens: 0
   buildDuration: 3
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
@@ -429,45 +430,6 @@ MonoBehaviour:
   curArmor: 0
   displayThresholdPercent: 0.5
   forceDraw: 0
---- !u!114 &5200114212472592773
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6382595962929755651}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5783dbbad6a59184fa58aa75d79bcc02, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  shadowType: 2
-  shadowLayer: 0
-  shadowEffectLayer: 0
-  shadowDistance: 0
-  shadowTranslucency: 0
-  maskType: 1
-  maskLayer: 0
-  maskEffect: 1
-  mainShape:
-    shadowType: 2
-    maskType: 1
-    shadowDistance: 0
-    shadowTranslucency: 0
-    transform: {fileID: 5226784082527332321}
-  shapes:
-  - shadowType: 2
-    maskType: 1
-    shadowDistance: 0
-    shadowTranslucency: 0
-    transform: {fileID: 5226784082527332321}
-  bumpMapMode:
-    type: 0
-    textureType: 0
-    texture: {fileID: 0}
-    sprite: {fileID: 0}
-  applyToChildren: 0
-  usingEvents: 0
 --- !u!1001 &6103917477301493910
 PrefabInstance:
   m_ObjectHideFlags: 0

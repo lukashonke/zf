@@ -2,6 +2,7 @@
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
+using FunkyCode;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types

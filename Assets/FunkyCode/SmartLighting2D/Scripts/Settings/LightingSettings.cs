@@ -1,44 +1,88 @@
 ﻿using UnityEngine;
-using UnityEngine.Events;
-using LightSettings;
+using FunkyCode.LightSettings;
 
-namespace LightingSettings {
-
+namespace FunkyCode.LightingSettings
+{
 	[System.Serializable]
-	public class QualitySettings {
-		public static string[] LightingSourceTextureSizeArray = new string[]{"Custom", "2048", "1024", "512", "256", "128"};
+	public class QualitySettings
+	{
+		public static string[] LightingSourceTextureSizeArray = new string[]{"Custom", "2048", "1024", "512", "256", "128",  "PixelPerfect"};
 
-		public bool HDR = true;
+		public HDR HDR = HDR.Half;
 	
 		public LightingSourceTextureSize lightTextureSize = LightingSourceTextureSize.px2048;
+		public LightingSourceTextureSize lightEffectTextureSize = LightingSourceTextureSize.px2048;
+		
 		public FilterMode lightFilterMode = FilterMode.Bilinear;
 		public UpdateMethod updateMethod = UpdateMethod.LateUpdate;
+		public CoreAxis coreAxis = CoreAxis.XY;
+	
+		public Projection projection = Projection.Orthographic;
+	}
+
+	public enum HDR
+	{
+		Off,
+		Half,
+		Float
 	}
 
 	[System.Serializable]
-	public class Layers {
+	public class Layers
+	{
+		public LayersList colliderLayers = new LayersList();
 		public LayersList lightLayers = new LayersList();
-		public LayersList nightLayers = new LayersList();
 		public LayersList dayLayers = new LayersList();
 
-		public Layers() {
-			lightLayers.names[0] = "Default";
+		public Layers()
+		{
+			colliderLayers.names[0] = "Default";
 
-			nightLayers.names[0] = "Default";
+			lightLayers.names[0] = "Default";
 
 			dayLayers.names[0] = "Default";
 		}
 	}
 
 	[System.Serializable]
-	public class LayersList {
+	public class LayersList
+	{
 		public string[] names = new string[1];
 
 		public string[] GetNames() {
 			string[] layers = new string[names.Length];
 
-			for(int i = 0; i < names.Length; i++) {
+			for(int i = 0; i < names.Length; i++)
+			{
 				layers[i] = names[i];
+			}
+
+			return(layers);
+		}
+
+		public string[] GetOcclusionNames()
+		{
+			string[] layers = new string[names.Length + 1];
+
+			layers[0] = "Disabled";
+
+			for(int i = 0; i < names.Length; i++) {
+				layers[i + 1] = names[i];
+			}
+
+			return(layers);
+		}
+
+		public string[] GetTranslucencyNames()
+		{
+			string[] layers = new string[names.Length + 2];
+
+			layers[0] = "Disabled";
+
+			layers[1] = "Enabled";
+
+			for(int i = 0; i < names.Length; i++) {
+				layers[i + 2] = names[i];
 			}
 
 			return(layers);
@@ -46,27 +90,8 @@ namespace LightingSettings {
 	}
 
 	[System.Serializable]
-	public class FogOfWar {
-		public FilterMode filterMode = FilterMode.Bilinear;
-		
-		public bool enabled = false;
-
-		public bool useOnlyInPlay = false;
-
-		public int bufferID = 0;
-
-		public FogOfWarSorting sorting = FogOfWarSorting.None;
-
-		[Range(0, 1)]
-		public float resolution = 1;
-
-		public SortingLayer sortingLayer = new SortingLayer();
-	}
-
-	[System.Serializable]
-	public class DayLightingSettings {
-		public bool enable = false;
-
+	public class DayLightingSettings
+	{
 		[Range(0, 1)]
 		public float alpha = 1;
 
@@ -76,19 +101,12 @@ namespace LightingSettings {
 		[Range(0, 10)]
 		public float height = 1;
 
-		public Softness softness = new Softness();
-
 		public BumpMap bumpMap = new BumpMap();
-
-		[System.Serializable]
-		public class Softness {
-			public bool enable = true;
-			public float intensity = 0.5f;
-		}
 
 		// Is this only bumpmap settings?
 		[System.Serializable]
-		public class BumpMap {
+		public class BumpMap
+		{
 			[Range(0, 5)]
 			public float height = 1;
 
@@ -98,13 +116,16 @@ namespace LightingSettings {
 	}
 
 	[System.Serializable]
-	public class SortingLayer {
+	public class SortingLayer
+	{
 		[SerializeField]
 		private string name = "Default";
-		public string Name {
-			get {
-
-				if (name.Length < 1) {
+		public string Name
+		{
+			get
+			{
+				if (name.Length < 1)
+				{
 					name = "Default";
 				}
 
@@ -116,38 +137,59 @@ namespace LightingSettings {
 
 		public int Order = 0;
 
-		public void ApplyToMeshRenderer(MeshRenderer meshRenderer) {
-			if (meshRenderer == null) {
+		public void ApplyToMeshRenderer(MeshRenderer meshRenderer)
+		{
+			if (meshRenderer == null)
+			{
 				return;
 			}
 			
-			if (meshRenderer.sortingLayerName != Name) {
+			if (meshRenderer.sortingLayerName != Name)
+			{
 				meshRenderer.sortingLayerName = Name;
 			}
 
-			if (meshRenderer.sortingOrder != Order) {
+			if (meshRenderer.sortingOrder != Order)
+			{
 				meshRenderer.sortingOrder = Order;
 			}
 		}
 	}
 
 	[System.Serializable]
-	public class EditorView {
-		public EditorDrawGizmos drawGizmos = EditorDrawGizmos.Selected;
-		public EditorGizmosBounds drawGizmosBounds = EditorGizmosBounds.None; 
-		
-		public int layer = 0;
+	public class EditorView
+	{
+		public int sceneViewLayer = 0;
+
+		public int gameViewLayer = 0;
 	}
 
 	[System.Serializable]
-	public class Chunks {
-		public bool enabled = false;
+	public class Gizmos
+	{
+		public EditorDrawGizmos drawGizmos = EditorDrawGizmos.Selected;
+		public EditorGizmosBounds drawGizmosBounds = EditorGizmosBounds.Disabled;
+		public EditorChunks drawGizmosChunks = EditorChunks.Disabled;
+		public EditorShadowCasters drawGizmosShadowCasters = EditorShadowCasters.Disabled;
+
+		public EditorIcons drawIcons = EditorIcons.Disabled;
+	
+		public int sceneViewLayer = 0;
+
+		public int gameViewLayer = 0;
+	}
+
+	[System.Serializable]
+	public class Chunks
+	{
+		public bool enabled = true;
 
 		public int chunkSize = 10;
 	}
 
 	[System.Serializable]
-	public class MeshMode {
+	public class MeshMode
+	{
 		public bool enable = false;
 
 		[Range(0, 1)]
@@ -158,10 +200,10 @@ namespace LightingSettings {
 
 		public LightingSettings.SortingLayer sortingLayer = new LightingSettings.SortingLayer();
 	}
-
 	
 	[System.Serializable]
-	public class BumpMapMode {
+	public class BumpMapMode
+	{
 		public NormalMapType type = NormalMapType.PixelToLight;
 		
 		public NormalMapTextureType textureType = NormalMapTextureType.Texture;
@@ -169,26 +211,55 @@ namespace LightingSettings {
 		public Texture texture;
 		public Sprite sprite;
 
-		public Texture GetBumpTexture() {
-			switch(textureType) {
+		public bool invertX = false;
+		public bool invertY = false;
+
+		[Range(0, 1)]
+		public float depth = 1;
+
+		public SpriteRenderer spriteRenderer;
+
+		public void SetSpriteRenderer(SpriteRenderer spriteRenderer)
+		{
+			this.spriteRenderer = spriteRenderer;
+		}
+
+		public Texture GetBumpTexture()
+		{
+			switch(textureType)
+			{
 				case NormalMapTextureType.Sprite:
-					if (sprite == null) {
+
+					if (sprite == null)
+					{
 						return(null);
 					}
 
 					return(sprite.texture);
 
 				case NormalMapTextureType.Texture:
+
 					return(texture);
+
+				case NormalMapTextureType.SecondaryTexture:
+
+					MaterialPropertyBlock matBlock = new MaterialPropertyBlock();
+					spriteRenderer.GetPropertyBlock(matBlock);
+
+					Texture secondaryTexture = matBlock.GetTexture("_SecondaryTex");
+
+					return(null);
 			}
 			
 			return(null);
 		}
 
-		public Material SelectMaterial(Material pixel, Material direction) {
+		public Material SelectMaterial(Material pixel, Material direction)
+		{
 			Material material = pixel;
 
-			if (type == NormalMapType.ObjectToLight) {
+			if (type == NormalMapType.ObjectToLight)
+			{
 				material = direction;
 			}
 
@@ -197,22 +268,28 @@ namespace LightingSettings {
 	}
 
 	[System.Serializable]
-	public class DayNormalMapMode {
+	public class DayNormalMapMode
+	{
 		public NormalMapTextureType textureType = NormalMapTextureType.Texture;
 		
 		public Texture texture;
 		public Sprite sprite;
 
-		public Texture GetBumpTexture() {
-			switch(textureType) {
+		public Texture GetBumpTexture()
+		{
+			switch(textureType)
+			{
 				case NormalMapTextureType.Sprite:
-					if (sprite == null) {
+
+					if (sprite == null)
+					{
 						return(null);
 					}
 
 					return(sprite.texture);
 
 				case NormalMapTextureType.Texture:
+
 					return(texture);
 			}
 			
@@ -221,94 +298,67 @@ namespace LightingSettings {
 	}
 
 	[System.Serializable]
-	public class GlowMode {
+	public class GlowMode
+	{
 		public bool enable = false;
 
-		[Range(1, 10)]
-		public int glowSize = 1;
-
-		[Range(1, 10)]
-		public int glowIterations = 1;
+		[Range(0.1f, 20)]
+		public float glowRadius = 1;
 	}
 
-		public enum MeshModeShader {
+	public enum MeshModeShader
+	{
 		Additive, 
 		Alpha, 
-		FogOfWar, 
 		Custom
 	}
 
-	public enum FogOfWarSorting {
-		None, 
-		ZAxisLower, 
-		YAxisLower, 
-		SortingOrder, 
-		SortingOrderAndLayer
-	}
-
-	public enum EditorDrawGizmos {
+	public enum EditorDrawGizmos
+	{
 		Disabled, 
 		Selected, 
 		Always
 	}
 
-	public enum EditorGizmosBounds {
-		None, 
-		Rectangle, 
-		Radius
+	public enum EditorChunks
+	{
+		Disabled,
+		Enabled
 	}
 
-	public enum ManagerInternal {
+	public enum EditorShadowCasters
+	{
+		Disabled,
+		Enabled
+	}
+
+	public enum EditorIcons
+	{
+		Disabled,
+		Enabled
+	}
+
+	public enum EditorGizmosBounds
+	{
+		Disabled, 
+		Enabled
+	}
+
+	public enum ManagerInternal
+	{
 		HideInHierarchy,
 		ShowInHierarchy
 	}
-	public enum ManagerInstance {
+	public enum ManagerInstance
+	{
 		Static,
 		DontDestroyOnLoad,
 		Dynamic
 	}
 
-	public enum UpdateMethod {
+	public enum UpdateMethod
+	{
 		LateUpdate,
-		OnPreCull,
-		OnRenderObject,
+		Custom
 	}
-	
-}
-
-namespace LightSettings {
-		
-	// Light 2D
-	public class LightEvent : UnityEvent <Light2D> {}
-
-	public enum MaskEffect {Lit, Unlit}
-
-	public enum LightLayerType {ShadowAndMask, ShadowOnly, MaskOnly}
-
-	public enum LightLayerSorting {None, DistanceToLight, YAxisLower, YAxisHigher, ZAxisLower, ZAxisHigher};
-	public enum LightLayerSortingIgnore {None, IgnoreAbove};
-
-	public enum LightLayerShadowEffect {Default, Projected, SoftObjects, SoftVertex};
-	public enum LightLayerMaskEffect {AlwaysLit, AboveLit, NeverLit};
-
-	public enum LayerSorting {None, ZAxisLower, ZAxisHigher, YAxisLower, YAxisHigher};
-	public enum LayerType {ShadowsAndMask, ShadowsOnly, MaskOnly}
-
-	public enum NormalMapTextureType {
-		Texture,
-		Sprite
-	}
-
-	public enum NormalMapType {
-		PixelToLight,
-		ObjectToLight
-	}
-
-	public enum LightEventState {
-		OnCollision, 
-		OnCollisionEnter, 
-		OnCollisionExit, 
-		None
-	}
-
 }

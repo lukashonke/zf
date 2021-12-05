@@ -210,7 +210,6 @@ GameObject:
   - component: {fileID: 437457824081706992}
   - component: {fileID: 376360248444996035}
   - component: {fileID: 4760270669870375528}
-  - component: {fileID: 1992453048970015576}
   m_Layer: 11
   m_Name: SoldierKnight
   m_TagString: Untagged
@@ -664,6 +663,7 @@ MonoBehaviour:
   onDieEffect: {fileID: 0}
   fowUnit: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 1338233678297731759}
+  gamaPath: {fileID: 0}
   seeker: {fileID: 0}
   renderer: {fileID: 0}
   shadowRenderer: {fileID: 0}
@@ -1115,45 +1115,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.45614815, y: 0.35160685}
   m_EdgeRadius: 0
---- !u!114 &1992453048970015576
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7742578782498104342}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5783dbbad6a59184fa58aa75d79bcc02, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  shadowType: 2
-  shadowLayer: 0
-  shadowEffectLayer: 0
-  shadowDistance: 0
-  shadowTranslucency: 0
-  maskType: 0
-  maskLayer: 0
-  maskEffect: 1
-  mainShape:
-    shadowType: 2
-    maskType: 0
-    shadowDistance: 0
-    shadowTranslucency: 0
-    transform: {fileID: 7742578782498104338}
-  shapes:
-  - shadowType: 2
-    maskType: 0
-    shadowDistance: 0
-    shadowTranslucency: 0
-    transform: {fileID: 7742578782498104338}
-  bumpMapMode:
-    type: 0
-    textureType: 0
-    texture: {fileID: 0}
-    sprite: {fileID: 0}
-  applyToChildren: 0
-  usingEvents: 0
 --- !u!1001 &76987979057747772
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1223,15 +1184,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 75cb5336dd57c6140bf8ea9b352a9fa2, type: 3}
---- !u!4 &4476862601430698192 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4553287630450876396, guid: 75cb5336dd57c6140bf8ea9b352a9fa2,
-    type: 3}
-  m_PrefabInstance: {fileID: 76987979057747772}
-  m_PrefabAsset: {fileID: 0}
 --- !u!198 &4476862601430698207 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 4553287630450876387, guid: 75cb5336dd57c6140bf8ea9b352a9fa2,
+    type: 3}
+  m_PrefabInstance: {fileID: 76987979057747772}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4476862601430698192 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4553287630450876396, guid: 75cb5336dd57c6140bf8ea9b352a9fa2,
     type: 3}
   m_PrefabInstance: {fileID: 76987979057747772}
   m_PrefabAsset: {fileID: 0}
@@ -1848,15 +1809,15 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 3712731638593160803}
   m_PrefabAsset: {fileID: 0}
---- !u!198 &3712731638608501159 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 19800004, guid: 5b3b6337d372a444e82d7da3a83990dd,
-    type: 3}
-  m_PrefabInstance: {fileID: 3712731638593160803}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &3712731638593297639 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400004, guid: 5b3b6337d372a444e82d7da3a83990dd,
+    type: 3}
+  m_PrefabInstance: {fileID: 3712731638593160803}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &3712731638608501159 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 19800004, guid: 5b3b6337d372a444e82d7da3a83990dd,
     type: 3}
   m_PrefabInstance: {fileID: 3712731638593160803}
   m_PrefabAsset: {fileID: 0}

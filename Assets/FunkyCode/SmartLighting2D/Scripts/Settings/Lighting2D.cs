@@ -1,126 +1,111 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using LightingSettings;
+﻿using UnityEngine;
+using FunkyCode.LightingSettings;
 
-public class Lighting2D {
-	public const int VERSION = 122;
-	public const string VERSION_STRING = "1.2.2";
+namespace FunkyCode
+{
+	public static class Lighting2D
+	{
+		public const int VERSION = 20211200;
+		public const string VERSION_STRING = "2021.12.0";
 
-	static public Lighting2DMaterials materials = new Lighting2DMaterials();
+		static public Lighting2DMaterials materials = new Lighting2DMaterials();
 
-	// Disable
-	static public bool disable {
-		set => Profile.disable = value;
-		get => Profile.disable;
-	}
+		// disable
+		static public bool disable => false;
 
-	// Buffer Settings
-	static public BufferPreset[] BufferPresets {
-		get => Profile.bufferPresets.list;
-	}
+		// lightmaps
+		static public LightmapPreset[] LightmapPresets => Profile.lightmapPresets.list;
 
-	// Common Settings
-	static public LightingSettings.QualitySettings QualitySettings {
-		get => Profile.qualitySettings;
-	}
-	// Day Settings
-	static public DayLightingSettings DayLightingSettings {
-		get => Profile.dayLightingSettings;
-	}
-
-	// Fog of War
-	static public LightingSettings.FogOfWar FogOfWar {
-		get => Profile.fogOfWar;
-	}
-
-	static public RenderingMode RenderingMode {
-		get {
-			if (projectSettings == null) {
-				return(RenderingMode.OnPostRender); // ?
-			}
-			return(ProjectSettings.renderingMode);
-		}
-	}
-
-	static public CoreAxis CoreAxis {
-		get {
-			return(ProjectSettings.coreAxis);
-		}
-	}
-
-	// Set & Get API
-	static public Color DarknessColor {
-		get { return BufferPresets[0].darknessColor; }
-		set { BufferPresets[0].darknessColor = value; }
-	}
-
-	static public float lightingResulution {
-		get { return BufferPresets[0].lightingResolution; }
-		set { BufferPresets[0].lightingResolution = value; }
-	}
-
-	// Methods
-	static public void UpdateByProfile(Profile setProfile) {
-		if (setProfile == null) {
-			Debug.Log("Light 2D: Update Profile is Missing");
-			return;
-		}
+		// quality
+		static public LightingSettings.QualitySettings QualitySettings => Profile.qualitySettings;
 		
-		// Set profile also
-		profile = setProfile;
-	}
+		// day lighting
+		static public DayLightingSettings DayLightingSettings => Profile.dayLightingSettings;
 
-	static public void RemoveProfile() {
-		profile = null;
-	}
+		static public RenderingMode RenderingMode => ProjectSettings.renderingMode;
 
-	// Profile
-	static private Profile profile = null;
-	static public Profile Profile {
-		get {
-			if (profile != null) {
+		static public CoreAxis CoreAxis => Profile.qualitySettings.coreAxis;
+
+		// set & get
+		static public Color DarknessColor => LightmapPresets[0].darknessColor;
+
+		static public float Resolution => LightmapPresets[0].resolution;
+
+		// methods
+		static public void UpdateByProfile(Profile setProfile)
+		{
+			if (setProfile == null)
+			{
+				Debug.Log("Light 2D: Update Profile is Missing");
+				return;
+			}
+			
+			// set profile also
+			profile = setProfile;
+		}
+
+		static public void RemoveProfile()
+		{
+			profile = null;
+		}
+
+		// profile
+		static private Profile profile = null;
+		static public Profile Profile
+		{
+			get
+			{
+				if (profile != null)
+				{
+					return(profile);
+				}
+
+				if (ProjectSettings != null)
+				{
+					profile = ProjectSettings.Profile;
+				}
+
+				if (profile == null)
+				{
+					profile = Resources.Load("Profiles/Default Profile") as Profile;
+
+					if (profile == null)
+					{
+						Debug.LogError("Light 2D: Default Profile not found");
+					}
+				}
+
 				return(profile);
 			}
-
-			if (ProjectSettings != null) {
-				profile = ProjectSettings.Profile;
-			}
-
-			if (profile == null) {
-				profile = Resources.Load("Profiles/Default Profile") as Profile;
-
-				if (profile == null) {
-					Debug.LogError("Light 2D: Default Profile not found");
-				}
-			}
-
-			return(profile);
 		}
-	}
 
-	static private ProjectSettings projectSettings;
-	static public ProjectSettings ProjectSettings {
-		get {
-			if (projectSettings != null) {
+		static private ProjectSettings projectSettings = null;
+		static public ProjectSettings ProjectSettings
+		{
+			get
+			{
+				if (projectSettings != null)
+				{
+					return(projectSettings);
+				}
+
+				projectSettings = Resources.Load("Settings/Project Settings") as ProjectSettings;
+
+				if (projectSettings == null)
+				{
+					Debug.LogError("Light 2D: Project Settings not found");
+					return(null);
+				}
+			
 				return(projectSettings);
 			}
-
-			//MyScriptableObjectClass asset = ScriptableObject.CreateInstance<MyScriptableObjectClass>();
-
-			//AssetDatabase.CreateAsset(asset, "Assets/NewScripableObject.asset");
-			//AssetDatabase.SaveAssets();
-
-			//EditorUtility.FocusProjectWindow();
-
-			projectSettings = Resources.Load("Settings/Project Settings") as ProjectSettings;
-
-			if (projectSettings == null) {
-				Debug.LogError("Light 2D: Project Settings not found");
-				return(null);
-			}
-		
-			return(projectSettings);
 		}
 	}
 }
+
+//MyScriptableObjectClass asset = ScriptableObject.CreateInstance<MyScriptableObjectClass>();
+
+//AssetDatabase.CreateAsset(asset, "Assets/NewScripableObject.asset");
+//AssetDatabase.SaveAssets();
+
+//EditorUtility.FocusProjectWindow();

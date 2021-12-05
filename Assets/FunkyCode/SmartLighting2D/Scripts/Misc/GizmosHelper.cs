@@ -1,71 +1,124 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
+using FunkyCode.LightingSettings;
+using FunkyCode.Utilities;
 
-public static class GizmosHelper {
+namespace FunkyCode
+{
+	public static class GizmosHelper
+	{
+		static public void DrawRect(Vector3 position, Rect rect)
+		{
+			Vector3 p0 = LightingPosition.GetPosition3DWorld(new Vector2(rect.x, rect.y), position);
+			Vector3 p1 = LightingPosition.GetPosition3DWorld(new Vector2(rect.x + rect.width, rect.y), position);
+			Vector3 p2 = LightingPosition.GetPosition3DWorld(new Vector2(rect.x + rect.width, rect.y + rect.height), position);
+			Vector3 p3 = LightingPosition.GetPosition3DWorld(new Vector2(rect.x, rect.y + rect.height), position);
 
-	static public void DrawRect(Vector3 position, Rect rect) {
-		Vector3 p0 = new Vector3(rect.x, rect.y, position.z);
-		Vector3 p1 = new Vector3(rect.x + rect.width, rect.y, position.z);
-		Vector3 p2 = new Vector3(rect.x + rect.width, rect.y + rect.height, position.z);
-		Vector3 p3 = new Vector3(rect.x, rect.y + rect.height, position.z);
+			UnityEngine.Gizmos.DrawLine(p0, p1);
+			UnityEngine.Gizmos.DrawLine(p1, p2);
+			UnityEngine.Gizmos.DrawLine(p2, p3);
+			UnityEngine.Gizmos.DrawLine(p3, p0);
+		}
 
-        Gizmos.DrawLine(p0, p1);
-		Gizmos.DrawLine(p1, p2);
-		Gizmos.DrawLine(p2, p3);
-		Gizmos.DrawLine(p3, p0);
-    }
+		static public Vector3 IsoConvert(Vector3 vector)
+		{
+			Vector3 org = Vector3.zero;
+			org.z = vector.z;
 
-    static public void DrawCircle(Vector3 position, float rotation, float angle, float size) {
-        Vector3 center = position;
-		int step = 10;
+			org.x = vector.x - vector.y;
+			org.y = vector.x / 2 + vector.y / 2;
 
-		int start = -(int)(angle / 2);
-		int end = (int)(angle / 2);
+			return(org);
+		}
 
-		for(int i = start; i < end; i += step) {
-			float rot = i + 90 + rotation;
+		static public void DrawIsoRect(Vector3 position, Rect rect)
+		{
+			Vector3 p0 = LightingPosition.GetPosition3DWorld(new Vector2(rect.x, rect.y), position);
+			Vector3 p1 = LightingPosition.GetPosition3DWorld(new Vector2(rect.x + rect.width, rect.y), position);
+			Vector3 p2 = LightingPosition.GetPosition3DWorld(new Vector2(rect.x + rect.width, rect.y + rect.height), position);
+			Vector3 p3 = LightingPosition.GetPosition3DWorld(new Vector2(rect.x, rect.y + rect.height), position);
 
-			Vector3 pointA = center;
-			float rotA = rot * Mathf.Deg2Rad;
-			pointA.x += Mathf.Cos(rotA) * size;
-			pointA.y += Mathf.Sin(rotA) * size;
+			p0 = IsoConvert(p0);
+			p1 = IsoConvert(p1);
+			p2 = IsoConvert(p2);
+			p3 = IsoConvert(p3);
 
 
-			Vector3 pointB = center;
-			float rotB = (rot + step) * Mathf.Deg2Rad;
-			pointB.x += Mathf.Cos(rotB) * size;
-			pointB.y += Mathf.Sin(rotB) * size;
+			UnityEngine.Gizmos.DrawLine(p0, p1);
+			UnityEngine.Gizmos.DrawLine(p1, p2);
+			UnityEngine.Gizmos.DrawLine(p2, p3);
+			UnityEngine.Gizmos.DrawLine(p3, p0);
+		}
 
-			Gizmos.DrawLine(pointA, pointB);
+		static public void DrawCircle(Vector3 position, float rotation, float angle, float size)
+		{
+			Vector3 center = position;
+			int step = 10;
 
-			if (angle < 360 && angle > 0) {
-				if (i == start) {
-					Gizmos.DrawLine(pointA, center);
-				}
+			int start = -(int)(angle / 2);
+			int end = (int)(angle / 2);
 
-				if (i + step > end) {
-					Gizmos.DrawLine(pointB, center);
+			for(int i = start; i < end; i += step)
+			{
+				float rot = i + 90 + rotation;
+
+				float rotA = rot * Mathf.Deg2Rad;
+				float rotB = (rot + step) * Mathf.Deg2Rad;
+
+				Vector3 pointA = LightingPosition.GetPosition3D(new Vector2(Mathf.Cos(rotA) * size, Mathf.Sin(rotA) * size), center);
+				Vector3 pointB = LightingPosition.GetPosition3D(new Vector2(Mathf.Cos(rotB) * size, Mathf.Sin(rotB) * size), center);
+
+				UnityEngine.Gizmos.DrawLine(pointA, pointB);
+
+				if (angle < 360 && angle > 0)
+				{
+					if (i == start)
+					{
+						UnityEngine.Gizmos.DrawLine(pointA, center);
+					}
+
+					if (i + step > end)
+					{
+						UnityEngine.Gizmos.DrawLine(pointB, center);
+					}
 				}
 			}
 		}
-    }
 
-    static public void DrawPolygons(List<Polygon2D> polygons, Vector3 position) {
-        foreach(Polygon2D polygon in polygons) {
-            DrawPolygon(polygon, position);
-        }
-    }
-
-	static public void DrawPolygon(Polygon2D polygon, Vector3 position) {
-		for(int i = 0; i < polygon.pointsList.Count; i++) {
-			Vector2D p0 = polygon.pointsList[i];
-			Vector2D p1 = polygon.pointsList[(i + 1) % polygon.pointsList.Count];
-
-			Vector3 a = new Vector3((float)p0.x, (float)p0.y, position.z);
-			Vector3 b = new Vector3((float)p1.x, (float)p1.y, position.z);
-
-			Gizmos.DrawLine(a, b);
+		static public void DrawPolygons(List<Polygon2> polygons, Vector3 position)
+		{
+			if (polygons == null)
+			{
+				return;
+			}
+			
+			foreach(Polygon2 polygon in polygons)
+			{
+				DrawPolygon(polygon, position);
+			}
 		}
-    }
+
+		static public void DrawPolygon(Polygon2 polygon, Vector3 position)
+		{
+			if (polygon == null)
+			{
+				return;
+			}
+			
+			Vector3 a = Vector3.zero;
+			Vector3 b = Vector3.zero;
+
+			for(int i = 0; i < polygon.points.Length; i++)
+			{
+
+				Vector2 p0 = polygon.points[i];
+				Vector2 p1 = polygon.points[(i + 1) % polygon.points.Length];
+
+				a = LightingPosition.GetPosition3DWorld(p0, position);
+				b = LightingPosition.GetPosition3DWorld(p1, position);
+
+				UnityEngine.Gizmos.DrawLine(a, b);
+			}
+		}
+	}
 }

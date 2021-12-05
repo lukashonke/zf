@@ -79,7 +79,6 @@ GameObject:
   - component: {fileID: 5383816409906433385}
   - component: {fileID: -358468426250257413}
   - component: {fileID: -1290059459987421290}
-  - component: {fileID: 5480140752840275794}
   - component: {fileID: -1278892875212504729}
   - component: {fileID: 1952071279036597396}
   m_Layer: 10
@@ -854,45 +853,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.45614815, y: 0.35160685}
   m_EdgeRadius: 0
---- !u!114 &5480140752840275794
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7315946960774672195}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5783dbbad6a59184fa58aa75d79bcc02, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  shadowType: 2
-  shadowLayer: 0
-  shadowEffectLayer: 0
-  shadowDistance: 0
-  shadowTranslucency: 0
-  maskType: 0
-  maskLayer: 0
-  maskEffect: 1
-  mainShape:
-    shadowType: 2
-    maskType: 0
-    shadowDistance: 0
-    shadowTranslucency: 0
-    transform: {fileID: 0}
-  shapes:
-  - shadowType: 2
-    maskType: 0
-    shadowDistance: 0
-    shadowTranslucency: 0
-    transform: {fileID: 0}
-  bumpMapMode:
-    type: 0
-    textureType: 0
-    texture: {fileID: 0}
-    sprite: {fileID: 0}
-  applyToChildren: 0
-  usingEvents: 0
 --- !u!114 &-1278892875212504729
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -928,14 +888,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85a34663ca705a54eac3205e225a6d45, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  lightType: 1
   lightPresetId: 0
-  nightLayer: 0
+  eventPresetId: 0
+  lightLayer: 0
+  occlusionLayer: 0
+  translucentLayer: 0
+  translucentPresetId: 0
   color: {r: 1, g: 0, b: 0, a: 1}
   size: 1
+  spotAngleInner: 360
+  spotAngleOuter: 360
   coreSize: 0.5
-  spotAngle: 360
+  falloff: 0
+  lightStrength: 0
   outerAngle: 15
-  litMode: 0
+  lightRadius: 1
+  shadowDistanceClose: 0
+  shadowDistanceFar: 5
+  maskTranslucencyQuality: 1
+  maskTranslucencyStrength: 0.5
   applyRotation: 0
   textureSize: 5
   meshMode:
@@ -955,10 +927,16 @@ MonoBehaviour:
   sprite: {fileID: 21300000, guid: 6592d6be03fd808449716a11558d506f, type: 3}
   spriteFlipX: 0
   spriteFlipY: 0
-  eventHandling:
-    enable: 0
-    useColliders: 1
-    useTilemapColliders: 0
+  freeFormFalloff: 1
+  freeFormPoint: 1
+  freeFormFalloffStrength: 1
+  freeFormPoints:
+    points:
+    - {x: 1, y: 0}
+    - {x: -0.50000006, y: 0.8660254}
+    - {x: -0.4999999, y: -0.86602545}
+  drawingEnabled: 0
+  drawingTranslucencyEnabled: 0
 --- !u!1001 &1027269538319634916
 PrefabInstance:
   m_ObjectHideFlags: 0

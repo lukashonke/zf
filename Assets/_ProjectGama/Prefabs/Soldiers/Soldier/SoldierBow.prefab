@@ -206,7 +206,6 @@ GameObject:
   - component: {fileID: 6059500271320615579}
   - component: {fileID: 4847224476293618832}
   - component: {fileID: -8053589333625980933}
-  - component: {fileID: -4882075747983068126}
   m_Layer: 11
   m_Name: SoldierBow
   m_TagString: Untagged
@@ -660,6 +659,7 @@ MonoBehaviour:
   onDieEffect: {fileID: 0}
   fowUnit: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 8612772123816884213}
+  gamaPath: {fileID: 0}
   seeker: {fileID: 0}
   renderer: {fileID: 0}
   shadowRenderer: {fileID: 0}
@@ -1111,45 +1111,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.45614815, y: 0.35160685}
   m_EdgeRadius: 0
---- !u!114 &-4882075747983068126
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7742578782498104342}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5783dbbad6a59184fa58aa75d79bcc02, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  shadowType: 2
-  shadowLayer: 0
-  shadowEffectLayer: 0
-  shadowDistance: 0
-  shadowTranslucency: 0
-  maskType: 0
-  maskLayer: 0
-  maskEffect: 1
-  mainShape:
-    shadowType: 2
-    maskType: 0
-    shadowDistance: 0
-    shadowTranslucency: 0
-    transform: {fileID: 7742578782498104338}
-  shapes:
-  - shadowType: 2
-    maskType: 0
-    shadowDistance: 0
-    shadowTranslucency: 0
-    transform: {fileID: 7742578782498104338}
-  bumpMapMode:
-    type: 0
-    textureType: 0
-    texture: {fileID: 0}
-    sprite: {fileID: 0}
-  applyToChildren: 0
-  usingEvents: 0
 --- !u!1001 &1400763613768397329
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1483,15 +1444,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5b3b6337d372a444e82d7da3a83990dd, type: 3}
---- !u!1 &3712731638593126599 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 100004, guid: 5b3b6337d372a444e82d7da3a83990dd,
-    type: 3}
-  m_PrefabInstance: {fileID: 3712731638593160803}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &3712731638593297639 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400004, guid: 5b3b6337d372a444e82d7da3a83990dd,
+    type: 3}
+  m_PrefabInstance: {fileID: 3712731638593160803}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3712731638593126599 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 100004, guid: 5b3b6337d372a444e82d7da3a83990dd,
     type: 3}
   m_PrefabInstance: {fileID: 3712731638593160803}
   m_PrefabAsset: {fileID: 0}

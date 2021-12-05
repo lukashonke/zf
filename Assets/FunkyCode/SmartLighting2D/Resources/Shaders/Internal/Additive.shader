@@ -1,10 +1,7 @@
-﻿// Upgrade NOTE: replaced 'mul(UNITY_MATRIX_MVP,*)' with 'UnityObjectToClipPos(*)'
-
-Shader "Light2D/Internal/Additive"
+﻿Shader "Light2D/Internal/Additive"
 {
     Properties
     {
-        _TintColor("Tint Color", Color) = (0.5, 0.5, 0.5, 0.5)
         _MainTex("Particle Texture", 2D) = "white" {}
     }
 
@@ -14,7 +11,6 @@ Shader "Light2D/Internal/Additive"
 
     sampler2D _MainTex;
     float4 _MainTex_ST;
-    fixed4 _TintColor;
 
     struct appdata_t
     {
@@ -43,7 +39,7 @@ Shader "Light2D/Internal/Additive"
 
     fixed4 frag(v2f i) : SV_Target
     {
-        fixed4 col = 2.0f * i.color * _TintColor * tex2D(_MainTex, i.texcoord);
+        fixed4 col = 2.0f * i.color * tex2D(_MainTex, i.texcoord);
 
         return col;
     }
@@ -52,10 +48,22 @@ Shader "Light2D/Internal/Additive"
 
     SubShader
     {
-        Tags { "Queue"="Transparent" "IgnoreProjector"="True" "RenderType"="Transparent" }
+        Tags
+        {
+            "Queue" = "Transparent"
+            "IgnoreProjector" = "True"
+            "RenderType" = "Transparent"
+        }
 
         Blend SrcAlpha One
-        Cull Off Lighting Off ZWrite Off Fog { Mode Off }
+        Cull Off
+        Lighting Off
+        ZWrite Off
+
+        Fog
+        {
+            Mode Off
+        }
 
         Pass
         {

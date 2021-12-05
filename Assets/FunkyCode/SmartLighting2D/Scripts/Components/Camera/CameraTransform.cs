@@ -1,175 +1,171 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
+using FunkyCode.Utilities;
 
-public class CameraTransform
+namespace FunkyCode
 {
-    // List Maybe?
-    //public static Dictionary<Camera, CameraTransform> dictionary = new Dictionary<Camera, CameraTransform>();
+    public class CameraTransform
+    {
+        public static List<CameraTransform> List = new List<CameraTransform>();
 
-    public static List<CameraTransform> list = new List<CameraTransform>();
+        private Camera camera = null;
+        private Transform transform = null;
 
+        private Polygon2 worldPolygon = null;
+        private Rect worldRect = new Rect();
 
-    private Camera camera = null;
-    private Polygon2D worldPolygon = null;
-    private Rect worldRect = new Rect();
-    private Polygon2D polygon = null;
+        private Polygon2 polygon = null;
 
-    private Vector2 position = Vector2.zero;
-    private float rotation = 0;
-    private Vector2 scale = Vector2.one;
-    private float size = 0;
+        private Vector2 position = Vector2.zero;
+        private float rotation = 0;
+        private Vector2 scale = Vector2.one;
+        private float size = 0;
 
-    // Change
-    public static float GetRadius(Camera camera) {
-        float cameraRadius = camera.orthographicSize;
-        if (camera.pixelWidth > camera.pixelHeight) {
-            cameraRadius *= (float)camera.pixelWidth / camera.pixelHeight;
-        }
-        cameraRadius = Mathf.Sqrt(cameraRadius * cameraRadius + cameraRadius * cameraRadius);
+        public Camera Camera => camera;
 
-        return(cameraRadius);
-    }
+        public static void Update()
+        {
+            for(int id = 0; id < List.Count; id++)
+			{
+                CameraTransform transform = List[id];
 
-
-
-
-
-    public static Rect GetWorldRect(Camera camera) {
-        CameraTransform cameraTransform = GetCamera(camera);
-
-        return(cameraTransform.WorldRect());
-    }
-
-    public static CameraTransform GetCamera(Camera camera) {
-        if (camera == null) {
-            Debug.LogError("Camera == Null");
+                if (transform.Camera != null)
+                {
+                    transform.Update();
+                }
+                    else
+                {
+                    List.Remove(transform);
+                }				
+			}
         }
 
-        foreach(CameraTransform transform in list) {
-            if (transform.camera == camera) {
-                return(transform);
+        // Change
+        public static float GetRadius(Camera camera)
+        {
+            float cameraRadius = camera.orthographicSize;
+
+            if (camera.pixelWidth > camera.pixelHeight)
+            {
+                cameraRadius *= (float)camera.pixelWidth / camera.pixelHeight;
+            }
+
+            cameraRadius = Mathf.Sqrt(cameraRadius * cameraRadius + cameraRadius * cameraRadius);
+
+            return(cameraRadius);
+        }
+
+        public static Rect GetWorldRect(Camera camera)
+        {
+            CameraTransform cameraTransform = GetCamera(camera);
+
+            return(cameraTransform.WorldRect());
+        }
+
+        public static CameraTransform GetCamera(Camera camera)
+        {
+            if (camera == null)
+            {
+                Debug.LogError("Camera == Null");
+            }
+
+            foreach(CameraTransform transform in List)
+            {
+                if (transform.camera == camera)
+                {
+                    return(transform);
+                }
+            }
+
+            CameraTransform cameraTransform = new CameraTransform();
+            cameraTransform.camera = camera;
+            cameraTransform.transform = camera.transform;
+
+            cameraTransform.Update(true);
+
+            List.Add(cameraTransform);
+
+            return(cameraTransform);
+        }
+
+        public void Update(bool force = false)
+        {
+            if (camera == null)
+            {
+                return;
+            }
+            
+            Transform transform = camera.transform;
+
+            if (transform.hasChanged || force)
+            {
+                transform.hasChanged = false;
+
+                position = LightingPosition.GetPosition2D(transform.position);
+                scale = transform.lossyScale;
+                rotation = LightingPosition.GetRotation2D(transform);
+                size = camera.orthographicSize;
+
+                worldPolygon = null;
             }
         }
 
-        CameraTransform cameraTransform = null;
+        public Rect WorldRect()
+        {
+            if (worldPolygon != null)
+            {
+                return(worldRect);
+            }
 
-        cameraTransform = new CameraTransform();
+            return(WorldRectGenerate());
+        }
 
-        cameraTransform.camera = camera;
+        private Rect WorldRectGenerate()
+        {
+            float cameraSizeY = camera.orthographicSize;
+            float cameraSizeX = cameraSizeY * (float)camera.pixelWidth / camera.pixelHeight;
 
-        list.Add(cameraTransform);
+            float sizeX = cameraSizeX * 2;
+            float sizeY = cameraSizeY * 2;
 
-        return(cameraTransform);
-    }
+            float x = -sizeX / 2;
+            float y = -sizeY / 2;
 
+            worldPolygon = Polygon();
 
+            worldPolygon.points[0].x = x;
+            worldPolygon.points[0].y = y;
 
+            worldPolygon.points[1].x = x + sizeX;
+            worldPolygon.points[1].y = y;
 
+            worldPolygon.points[2].x = x + sizeX;
+            worldPolygon.points[2].y = y + sizeY;
 
+            worldPolygon.points[3].x = x;
+            worldPolygon.points[3].y = y + sizeY;
 
+            worldPolygon.ToRotationSelf(rotation * Mathf.Deg2Rad);
+            worldPolygon.ToOffsetSelf(position);
 
+            worldRect = worldPolygon.GetRect();
 
-
-    public void Update() {
-        if (camera == null) {
-            return;
+            return(worldRect);
         }
         
-        Transform transform = camera.transform;
+        private Polygon2 Polygon()
+        {
+            if (polygon == null)
+            {
+                polygon = new Polygon2(4);
+                
+                polygon.points[0] = Vector2.zero;
+                polygon.points[1] = Vector2.zero;
+                polygon.points[2] = Vector2.zero;
+                polygon.points[3] = Vector2.zero;
+            }
 
-        Vector2 position2D = transform.position;
-        Vector2 scale2D = transform.lossyScale;
-        float rotation2D = transform.eulerAngles.z;
-        float size2D = camera.orthographicSize;
-
-        bool update = false;
-
-        if (position != position2D) {
-            position = position2D;
-
-            update = true;
-        }
-
-        if (scale != scale2D) {
-            scale = scale2D;
-
-            update = true;
-        }
-
-        if (rotation != rotation2D) {
-            rotation = rotation2D;
-
-            update = true;
-        }
-
-        if (size != size2D) {
-            size = size2D;
-
-            update = true;
-        }
-
-        if (update) {
-            worldPolygon = null;
+            return(polygon);
         }
     }
-
-
-
-
-
-    private Polygon2D WorldPolyon() {
-        if (worldPolygon != null) {
-            return(worldPolygon);
-        }
-
-        float cameraSizeY = camera.orthographicSize;
-        float cameraSizeX = cameraSizeY * (float)camera.pixelWidth / camera.pixelHeight;
-
-        float sizeX = cameraSizeX * 2;
-        float sizeY = cameraSizeY * 2;
-
-        float x = -sizeX / 2;
-        float y = -sizeY / 2;
-
-        worldPolygon = Polygon();
-
-        worldPolygon.pointsList[0].x = x;
-        worldPolygon.pointsList[0].y = y;
-
-        worldPolygon.pointsList[1].x = x + sizeX;
-        worldPolygon.pointsList[1].y = y;
-
-        worldPolygon.pointsList[2].x = x + sizeX;
-        worldPolygon.pointsList[2].y = y + sizeY;
-
-        worldPolygon.pointsList[3].x = x;
-        worldPolygon.pointsList[3].y = y + sizeY;
-
-        worldPolygon.ToRotationItself(camera.transform.rotation.eulerAngles.z * Mathf.Deg2Rad);
-        worldPolygon.ToOffsetItself(camera.transform.position);
-
-        worldRect = worldPolygon.GetRect();
-
-        return(worldPolygon);
-    }
-
-    private Rect WorldRect() {
-        WorldPolyon();
-
-        return(worldRect);
-    }
-    
-    private Polygon2D Polygon() {
-        if (polygon == null) {
-            polygon = new Polygon2D();
-            polygon.AddPoint(0, 0);
-            polygon.AddPoint(0, 0);
-            polygon.AddPoint(0, 0);
-            polygon.AddPoint(0, 0);
-        }
-
-        return(polygon);
-    }
-  
 }

@@ -12,6 +12,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Util;
 using FoW;
+using FunkyCode;
 using Newtonsoft.Json;
 using Pathfinding;
 using Sirenix.OdinInspector;

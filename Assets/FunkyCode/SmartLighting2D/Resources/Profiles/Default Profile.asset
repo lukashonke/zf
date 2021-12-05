@@ -12,22 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b19cefa3bf552f94390d1c272b19ea6e, type: 3}
   m_Name: Default Profile
   m_EditorClassIdentifier: 
-  bufferPresets:
+  lightmapPresets:
     list:
-    - name: Main
-      sortingLayer:
-        name: Default
-        Order: 1
-      darknessColor: {r: 0.4339623, g: 0.4339623, b: 0.4339623, a: 0.85}
-      lightingResolution: 0.5
+    - name: Default
+      type: 0
+      darknessColor: {r: 0.43529412, g: 0.43529412, b: 0.43529412, a: 0.708}
+      depth: -100
+      resolution: 1
       dayLayers:
+        list: []
+      lightLayers:
         list:
-        - layer: 0
-          type: 0
-          sorting: 1
-      nightLayers:
-        list:
-        - layer: 0
+        - id: 0
           type: 0
           sorting: 0
   lightPresets:
@@ -41,44 +37,40 @@ MonoBehaviour:
           sortingIgnore: 0
           shadowEffect: 0
           shadowEffectLayer: 0
-          maskEffect: 0
-          maskEffectDistance: 1
+          maskLit: 0
+          maskLitDistance: 1
+  eventPresets:
+    list:
+    - name: Disabled
+      layerSetting:
+        list:
+        - layerID: 0
+    - name: 'Preset (Id: 1)'
+      layerSetting:
+        list:
+        - layerID: 0
   qualitySettings:
     HDR: 0
     lightTextureSize: 5
+    lightEffectTextureSize: 5
     lightFilterMode: 1
     updateMethod: 0
+    coreAxis: 0
+    projection: 0
   dayLightingSettings:
-    enable: 0
-    alpha: 0.376
-    direction: 91
-    height: 0.81
-    softness:
-      enable: 1
-      intensity: 0.2
+    alpha: 1
+    direction: 322
+    height: 2.84
     bumpMap:
-      height: 1
-      strength: 1
-  fogOfWar:
-    filterMode: 1
-    enabled: 0
-    useOnlyInPlay: 0
-    bufferID: 0
-    sorting: 0
-    resolution: 1
-    sortingLayer:
-      name: Default
-      Order: 0
+      height: 0.89
+      strength: 1.55
   layers:
+    colliderLayers:
+      names:
+      - Default
     lightLayers:
       names:
       - Default
-    nightLayers:
-      names:
-      - Default
-      - Night Layer 1
     dayLayers:
       names:
       - Default
-      - Day Layer 1
-  disable: 0

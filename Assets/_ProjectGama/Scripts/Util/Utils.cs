@@ -19,6 +19,7 @@ using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Scriptable;
 using FoW;
+using FunkyCode;
 using Pathfinding;
 using UnityEngine;
 using Object = UnityEngine.Object;

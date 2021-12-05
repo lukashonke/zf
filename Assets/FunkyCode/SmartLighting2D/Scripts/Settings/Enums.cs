@@ -1,31 +1,32 @@
 ﻿
-namespace LightingSettings {
-
-	public enum RenderingMode {
+namespace FunkyCode.LightingSettings
+{
+	public enum RenderingMode
+	{
 		OnRender = 2,
 		OnPostRender = 1,
 		OnPreRender = 0	
 	}
 
-	public enum SpriteAtlasSize {
-		px2048,
-		px1024,
-		px512,
-		px256
-	}
-
 	public enum CoreAxis {
 		XY,
-		XZ
+		XYFLIPPED,
+		XZ,
+		XZFLIPPED
+	}
+
+	public enum Projection {
+		Orthographic
 	}
 
 	public enum LightingSourceTextureSize {
-		Custom, 
+		Custom,
 		px2048, 
 		px1024, 
 		px512, 
 		px256, 
-		px128
+		px128,
+		PixelPerfect
 	}
 
 	public enum ColorSpace {

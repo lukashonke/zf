@@ -4,6 +4,7 @@ using System.Runtime.CompilerServices;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
+using FunkyCode;
 using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.Tilemaps;

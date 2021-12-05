@@ -18,7 +18,6 @@ GameObject:
   - component: {fileID: -4877229314817423213}
   - component: {fileID: -5975263202345834924}
   - component: {fileID: 5153963985612059641}
-  - component: {fileID: -5201941410474436133}
   - component: {fileID: 3045322812578575524}
   - component: {fileID: -6505396288517158347}
   m_Layer: 10
@@ -739,45 +738,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &-5201941410474436133
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7315946960774672195}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5783dbbad6a59184fa58aa75d79bcc02, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  shadowType: 2
-  shadowLayer: 0
-  shadowEffectLayer: 0
-  shadowDistance: 0
-  shadowTranslucency: 0
-  maskType: 0
-  maskLayer: 0
-  maskEffect: 1
-  mainShape:
-    shadowType: 2
-    maskType: 0
-    shadowDistance: 0
-    shadowTranslucency: 0
-    transform: {fileID: 0}
-  shapes:
-  - shadowType: 2
-    maskType: 0
-    shadowDistance: 0
-    shadowTranslucency: 0
-    transform: {fileID: 0}
-  bumpMapMode:
-    type: 0
-    textureType: 0
-    texture: {fileID: 0}
-    sprite: {fileID: 0}
-  applyToChildren: 0
-  usingEvents: 0
 --- !u!61 &3045322812578575524
 BoxCollider2D:
   m_ObjectHideFlags: 0

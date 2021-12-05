@@ -2,19 +2,27 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace LightingSettings {
-
+namespace FunkyCode.LightingSettings
+{
 	[System.Serializable]
-	public class LightPresetList {
+	public class LightPresetList
+	{
 		public LightPreset[] list = new LightPreset[1];
 
-		public string[] GetBufferLayers() {
+		public LightPreset this[int i] => list[i];
+
+		public string[] GetPresetNames()
+		{
 			string[] layers = new string[list.Length];
 
-			for(int i = 0; i < list.Length; i++) {
-				if (list[i].name.Length > 0) {
+			for(int i = 0; i < list.Length; i++)
+			{
+				if (list[i].name.Length > 0)
+				{
 					layers[i] = list[i].name;
-				} else {
+				}
+					else
+				{
 					layers[i] = "Preset (Id: " + (i + 1) + ")";
 				}
 				
@@ -23,9 +31,12 @@ namespace LightingSettings {
 			return(layers);
 		}
 
-		public LightPreset[] Get() {
-			for(int i = 0; i < list.Length; i++) {
-				if (list[i] == null) {
+		public LightPreset[] Get()
+		{
+			for(int i = 0; i < list.Length; i++)
+			{
+				if (list[i] == null)
+				{
 					list[i] = new LightPreset(i);
 				}
 			}
@@ -34,32 +45,43 @@ namespace LightingSettings {
 	}
 
 	[System.Serializable]
-	public class LightPreset {
+	public class LightPreset
+	{
 		public string name = "Default";
 
 		public LightPresetLayers layerSetting = new LightPresetLayers();
 
-		public LightPreset (int id) {
-			if (id == 0) {
+		public LightPreset (int id)
+		{
+			if (id == 0)
+			{
 				name = "Default";
-			} else {
+			}
+				else
+			{
 				name = "Preset (Id: " + (id + 1) + ")";
 			}
-			
 		}
 	}
 
 	[System.Serializable]
-	public class LightPresetLayers {
+	public class LightPresetLayers
+	{
 		public LayerSetting[] list = new LayerSetting[1];
 
-		public void SetArray(LayerSetting[] array) {
+		public LayerSetting this[int i] => list[i];
+
+		public void SetArray(LayerSetting[] array)
+		{
 			list = array;
 		}
 
-		public LayerSetting[] Get() {
-			for(int i = 0; i < list.Length; i++) {
-				if (list[i] == null) {
+		public LayerSetting[] Get()
+		{
+			for(int i = 0; i < list.Length; i++)
+			{
+				if (list[i] == null)
+				{
 					list[i] = new LayerSetting();
 				}
 			}

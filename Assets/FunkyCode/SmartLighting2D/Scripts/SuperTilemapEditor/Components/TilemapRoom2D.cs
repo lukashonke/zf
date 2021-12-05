@@ -4,9 +4,10 @@ using UnityEngine;
 
 #if (SUPER_TILEMAP_EDITOR)
 
-    namespace SuperTilemapEditorSupport {
-
-        public class TilemapRoom2D : TilemapCollider {
+    namespace FunkyCode.SuperTilemapEditorSupport
+    {
+        public class TilemapRoom2D : TilemapCollider
+        {
             // public enum MaskType {None, Grid, Sprite};
             // public MaskType maskType = MaskType.Sprite;
             // No Enums?
@@ -15,9 +16,10 @@ using UnityEngine;
 
 #else
 
-    namespace SuperTilemapEditorSupport {
-        public class TilemapRoom2D : LightingTilemapCollider.Base {
-            
+    namespace FunkyCode.SuperTilemapEditorSupport
+    {
+        public class TilemapRoom2D : LightTilemapCollider.Base
+        {
             public override void Initialize() {}
         }
     }

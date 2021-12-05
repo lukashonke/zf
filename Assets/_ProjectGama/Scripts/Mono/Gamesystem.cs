@@ -20,6 +20,7 @@ using Assets._ProjectGama.Scripts.Util.Animation;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using FoW;
+using FunkyCode;
 using Guirao.UltimateTextDamage;
 using Shapes;
 using Sirenix.OdinInspector;
