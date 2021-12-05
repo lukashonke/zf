@@ -29,18 +29,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return true;
         }
 
-        public IEnumerator ReviveHero()
+        public IEnumerator ReviveHero(PrefabIds prefabId, float duration = 60f)
         {
-            
-            float duration = 60f; 
             float totalTime = 0;
-            while(totalTime <= duration)
-            {
-                totalTime += Time.deltaTime;
-                Debug.Log($"reviving hero time: {totalTime}");
-                yield return null;
-            }
-            // TODO Create Van Dinci
+            Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info, Guid.NewGuid().GetHashCode(), $"Hero revive!", $"Your hero will be revived in {duration} seconds.", 10f, Gamesystem.Instance.visualSettings.GetPrefabIcon(prefabId));
+            yield return new WaitForSeconds(duration);
+            Gamesystem.CreateObject(Gamesystem.Instance.GetPrefabById((int)prefabId), spawnUnitPosition.transform.position, spawnUnitPosition.transform.rotation, true);
         }
 
         public override void OnDie(Entity killer)

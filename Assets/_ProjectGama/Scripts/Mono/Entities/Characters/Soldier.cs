@@ -805,7 +805,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             if (soldierType == SoldierType.VanDinci)
             {
-                StartCoroutine(FindObjectOfType<BaseCenter>().ReviveHero());
+                // It's possible, because there will be only one BaseCenter in scene at the time.
+                StartCoroutine(FindObjectOfType<BaseCenter>().ReviveHero(PrefabIds.VanDinci, 10f));
             }
             base.OnDie(killer);
         }
