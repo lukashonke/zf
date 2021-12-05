@@ -277,9 +277,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 var slowdownMul = Math.Min((corpsesCount-minCorpsesForVelocitySlowdown) * velocitySlowdownPerCorpse, 0.5f);
 
-                if (character.rb.velocity.sqrMagnitude > 0.05f)
+                if (character.rb != null)
                 {
-                    StartCoroutine(SlowDown(character, 1 - slowdownMul, 5));
+                    if (character.rb.velocity.sqrMagnitude > 0.05f)
+                    {
+                        StartCoroutine(SlowDown(character, 1 - slowdownMul, 5));
+                    }
                 }
             }
         }

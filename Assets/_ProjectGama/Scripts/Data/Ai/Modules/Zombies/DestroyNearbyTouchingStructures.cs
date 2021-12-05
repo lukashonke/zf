@@ -100,7 +100,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
             if (nearestTouchingStructure != null)
             {
                 Debug.DrawLine(zombie.GetPosition(), nearestTouchingStructure.GetPosition(), Color.blue, 0.5f);
-                touchingTime += updateInterval;
+                touchingTime += character.GetAiModuleUpdateInterval(this);
 
                 if (touchingTime >= touchingToAttackTimeThreshold)
                 {

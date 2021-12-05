@@ -151,7 +151,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7315946960774672197}
   - component: {fileID: 7315946960774672196}
-  - component: {fileID: 7315946960774672199}
   - component: {fileID: 7315946960774672192}
   - component: {fileID: 7315946960774672250}
   - component: {fileID: 8702750734133715455}
@@ -244,27 +243,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!50 &7315946960774672199
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7315946960774672195}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 2
-  m_LinearDrag: 5
-  m_AngularDrag: 5
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
 --- !u!114 &7315946960774672192
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -592,6 +570,7 @@ MonoBehaviour:
   onDieEffect: {fileID: 7317003695852775577}
   fowUnit: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 7515063037958490647}
+  gamaPath: {fileID: 0}
   seeker: {fileID: 0}
   renderer: {fileID: 0}
   shadowRenderer: {fileID: 0}
@@ -689,6 +668,8 @@ MonoBehaviour:
   experienceAwarded: 10
   experienceAwardedRadius: 20
   slowlyWanderCloserToPlayer: 1
+  slowlyWanderToAnyBuildings: 0
+  slowlyWanderToAnyStructureRadius: 0
   wanderCloserToPlayerDistancePerSecond: 0.032
   attackWaveGroupBehaviourIndex: 0
   rampageAttackTargets: []
@@ -1385,15 +1366,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2162bd438196be04bab5fb0670e7c7e2, type: 3}
---- !u!198 &7317003695852775577 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 745864697251991861, guid: 2162bd438196be04bab5fb0670e7c7e2,
-    type: 3}
-  m_PrefabInstance: {fileID: 8057766452657387948}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7317003695852775576 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 745864697251991860, guid: 2162bd438196be04bab5fb0670e7c7e2,
+    type: 3}
+  m_PrefabInstance: {fileID: 8057766452657387948}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &7317003695852775577 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 745864697251991861, guid: 2162bd438196be04bab5fb0670e7c7e2,
     type: 3}
   m_PrefabInstance: {fileID: 8057766452657387948}
   m_PrefabAsset: {fileID: 0}

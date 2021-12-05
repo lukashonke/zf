@@ -167,7 +167,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             if ((attackTarget == null || !CanAutoAim()) && Time.time > nextCanResetRotationTime)
             {
                 Quaternion nextRotation;
-                if (rb != null)
+                nextRotation = Quaternion.RotateTowards(this.transform.rotation, originalRotation, rotationSpeed * Time.fixedDeltaTime);
+                SetTransformRotation(nextRotation);
+                
+                /*if (rb != null)
                 {
                     nextRotation = Quaternion.RotateTowards(this.rb.transform.rotation, originalRotation, rotationSpeed * Time.fixedDeltaTime);
                     SetRotation(nextRotation);
@@ -176,7 +179,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 {
                     nextRotation = Quaternion.RotateTowards(this.transform.rotation, originalRotation, rotationSpeed * Time.fixedDeltaTime);
                     SetTransformRotation(nextRotation);
-                }
+                }*/
             }
         }
         

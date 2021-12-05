@@ -13,12 +13,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
     /// Main movement script for all game entities
     /// Complex and took a long time to get it right. 
     /// </summary>
-    public class ZombiePath2 : MonoBehaviour
+    public class GamaPath : MonoBehaviour
     {
         // references
         private Transform tr;
         private Seeker seeker;
         private Rigidbody2D rb;
+        private bool hasRb;
         private Character character;
         private RVOController rvoController;
 
@@ -48,42 +49,26 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
 
         public bool CanMoveByItself()
         {
-            return rb.velocity.sqrMagnitude < 0.05f && character.aiMovementBlockedUntil < Time.time && character.CanMoveByItself();
+            if (hasRb)
+            {
+                if (rb.velocity.sqrMagnitude > 0.05f)
+                {
+                    return false;
+                }
+            }
+            
+            return character.aiMovementBlockedUntil < Time.time && character.CanMoveByItself();
         }
 
         //private float lastTime;
 
-        protected virtual void FixedUpdate() 
+        public void OnUpdate() 
         {
-            //TODO swarming movement?
-            /*if (PerformanceSettings.throttleMovement)
-            {
-                if (Time.time < nextRunTime)
-                {
-                    return;
-                }
-                else
-                {
-                    nextRunTime = Time.time + PerformanceSettings.throttleMovementInterval;
-                }
-            }*/
-
-            
-            
             if (canMove && path != null/*interpolator.valid*/ && CanMoveByItself()) 
             {
-                var pos = rb.position;
+                var pos = tr.position;
 
-                //float delta;
-
-                /*if (PerformanceSettings.throttleMovement)
-                {
-                    delta = Time.time - lastTime;
-                }
-                else
-                {*/
-                    float delta = Time.fixedDeltaTime;
-                //}
+                float delta = Time.fixedDeltaTime;
                 
                 lastDeltaTime = delta;
 
@@ -151,7 +136,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                         character.SetRotationTarget(desiredPosition);
                     }
 
-                    rb.MovePosition(pos + ToPlane(moveDelta));
+                    tr.position = pos + moveDelta;
                 }
                 else
                 {
@@ -189,14 +174,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                             moveDelta = desiredVelocity * delta;
                         }
 
-                        ClampToNavmesh(desiredPosition);
+                        //ClampToNavmesh(desiredPosition);
 
                         if (enableRotation)
                         {
                             character.SetRotationTarget(desiredPosition);
                         }
 
-                        rb.MovePosition(pos + ToPlane(moveDelta));
+                        tr.position = pos + moveDelta;
                     }
                     else
                     {
@@ -384,6 +369,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
             rvoController = GetComponent<RVOController>();
             // Find attached movement components
             rb = GetComponent<Rigidbody2D>();
+            hasRb = rb != null;
             character = GetComponent<Character>();
         }
 
@@ -404,41 +390,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
             }
         }
 
-        static NNConstraint cachedNNConstraint = NNConstraint.Default;
-        protected Vector3 ClampToNavmesh (Vector3 position) 
-        {
-            if (constrainInsideGraph) 
-            {
-                cachedNNConstraint.tags = seeker.traversableTags;
-                cachedNNConstraint.graphMask = seeker.graphMask;
-                cachedNNConstraint.distanceXZ = true;
-                var clampedPosition = AstarPath.active.GetNearest(position, cachedNNConstraint).position;
-
-                // We cannot simply check for equality because some precision may be lost
-                // if any coordinate transformations are used.
-                var difference = ToPlane(clampedPosition - position);
-                float sqrDifference = difference.sqrMagnitude;
-                if (sqrDifference > 0.001f*0.001f) {
-                    // The agent was outside the navmesh. Remove that component of the velocity
-                    // so that the velocity only goes along the direction of the wall, not into it
-                    //velocity2D -= difference * Vector2.Dot(difference, velocity2D) / sqrDifference; TODO
-
-                    // Make sure the RVO system knows that there was a collision here
-                    // Otherwise other agents may think this agent continued
-                    // to move forwards and avoidance quality may suffer
-                    if (rvoController != null && rvoController.enabled) 
-                    {
-                        rvoController.SetCollisionNormal(difference);
-                    }
-                    // Return the new position, but ignore any changes in the y coordinate from the ClampToNavmesh method as the y coordinates in the navmesh are rarely very accurate
-                    return position + ToWorld(difference);
-                }
-            }
-
-            return position;
-        }
-
-        public Vector3 position { get { return rb.position; } }
+        public Vector3 position { get { return tr.position; } }
 
         public Vector3 velocity 
         {

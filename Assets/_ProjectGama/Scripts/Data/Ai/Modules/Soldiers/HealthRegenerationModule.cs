@@ -32,5 +32,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
                 player.RegenerateHp();
             }
         }
+
+        public override bool HasFixedDuration() => true;
     }
 }

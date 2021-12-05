@@ -107,7 +107,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     spikeRootChance = baseChanceToHoldEnemy + (holdChanceIncreasePerVelocityPoint * Math.Min(holdChanceMaxVelocityToBoostChance, collisionVelocity)) - (holdingEnemies * holdChanceDecreasePerEnemyFastVelocity);
                 }
 
-                Debug.Log("X velocity on impact " + entity.rb.velocity + ", chance " + spikeRootChance);
+                //Debug.Log("X velocity on impact " + entity.rb.velocity + ", chance " + spikeRootChance);
 
                 spikeRootChance = Mathf.Clamp(spikeRootChance, 0, 100);
 
@@ -154,6 +154,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     // too many enemies spiked on the trap. The trap is no more doing anything.
                     return;
                 }
+                
+                //TODO support zombies without rb
 
                 var collisionVelocity = (int) entity.rb.velocity.magnitude;
                 bool isHighVelocity = collisionVelocity >= minVelocityToBeSpiked;

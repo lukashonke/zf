@@ -1,5 +1,7 @@
-﻿using Assets._ProjectGama.Scripts.Mono.Entities;
+﻿using System;
+using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Random = Unity.Mathematics.Random;
 
 namespace Assets._ProjectGama.Scripts.Data.Ai.Modules
 {
@@ -22,6 +24,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules
         protected AiModule(float updateInterval)
         {
             this.updateInterval = updateInterval;
+
+            this.nextRunTime = UnityEngine.Random.Range(0, updateInterval);
 
             this.isPaused = false;
         }
@@ -89,5 +93,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules
         {
             isPaused = b;
         }
+
+        public virtual bool HasFixedDuration() => false;
     }
 }

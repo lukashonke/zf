@@ -223,6 +223,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             if (rb != null)
             {
                 rb.mass *= physicalWeight;
+
+                if (this is Character)
+                {
+                    rb.Sleep();
+                }
             }
 
             triggerCollider = GetComponents<Collider2D>().FirstOrDefault(t => t.isTrigger);
@@ -293,6 +298,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
                 minimapBlipInstance = go;
             }
+            
+            if (CanRegisterObject())
+            {
+                OnEntityCreated();
+            }
         }
 
         public virtual void FixedUpdate()
@@ -330,7 +340,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         public virtual Vector3 GetPosition()
         {
-            if (rb != null) return this.rb.position;
+            //if (rb != null) return this.rb.position;
 
             try
             {
@@ -639,7 +649,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         {
             //TODO what if this entity does not have RB
 
-            this.rb.transform.rotation = newRot;
+            this.transform.rotation = newRot;
+            //this.rb.transform.rotation = newRot;
         }
 
         public void SetTransformRotation(Quaternion newRot)
@@ -776,6 +787,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             if (CanRegisterObject())
             {
                 UnregisterObject();
+                OnEntityDestroyed();
             }
 
             Clear();
@@ -2308,10 +2320,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         }
 
-        public void TemporarilyChangeRigidBodyType(bool continous)
+        public void ActivateRigidBody(bool continous)
         {
             if (rb != null)
             {
+                rb.WakeUp();
+                
                 if (continous && rb.collisionDetectionMode == CollisionDetectionMode2D.Continuous)
                 {
                     return;
@@ -2460,5 +2474,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         public abstract void RegisterObject(GameObject prefab);
         public abstract void UnregisterObject();
+
+        public virtual void OnEntityCreated() {}
+        public virtual void OnEntityDestroyed() {}
     }
 }

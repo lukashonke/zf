@@ -11,6 +11,7 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
+using Assets._ProjectGama.Scripts.Data.Ai.Modules;
 using Assets._ProjectGama.Scripts.Data.AmmoEffects;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Actions;
@@ -82,7 +83,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public Dictionary<string, AnimationClip> animationReferences = new Dictionary<string, AnimationClip>();
 
         [HideInInspector]public GamaAnimator animator;
-        [HideInInspector]protected ZombiePath2 zombiePath2;
+        [HideInInspector]public GamaPath gamaPath;
         [HideInInspector]public Seeker seeker;
         [HideInInspector] protected SimpleSmoothModifier simpleSmoothModifier;
         [HideInInspector] protected RaycastModifier raycastModifier;
@@ -412,7 +413,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 animator = new GamaUnityAnimator(unityAnimator, enableAnimator);
             }
 
-            zombiePath2 = GetComponent<ZombiePath2>();
+            gamaPath = GetComponent<GamaPath>();
             bloodPrefabs = Gamesystem.References.bloodPrefabs;
 
             if (seeker != null)
@@ -501,7 +502,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 RegisterDeadBodyForBlockedPath();
             }
         }
-
+        
         public override void FixedUpdate()
         {
             base.FixedUpdate();
@@ -523,7 +524,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     newRotation.y = 0;
 
                     Quaternion nextRotation;
-                    if (rb != null)
+                    nextRotation = Quaternion.RotateTowards(this.transform.rotation, newRotation, rotationSpeed * Time.fixedDeltaTime);
+                    SetTransformRotation(nextRotation);
+                    
+                    /*if (rb != null)
                     {
                         nextRotation = Quaternion.RotateTowards(this.rb.transform.rotation, newRotation, rotationSpeed * Time.fixedDeltaTime);
                         SetRotation(nextRotation);
@@ -532,7 +536,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         nextRotation = Quaternion.RotateTowards(this.transform.rotation, newRotation, rotationSpeed * Time.fixedDeltaTime);
                         SetTransformRotation(nextRotation);
-                    }
+                    }*/
                 }
                 else if (idleRotationTarget != null && idleRotationTarget.Value.target != null && currentPath == null && !isRooted)
                 {
@@ -546,9 +550,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         idleRotationTarget = null;
                     }*/
-
+                    
                     Quaternion nextRotation;
-                    if (rb != null)
+                    nextRotation = Quaternion.RotateTowards(this.transform.rotation, newRotation, rotationSpeed * Time.fixedDeltaTime);
+                    SetTransformRotation(nextRotation);
+
+                    /*if (rb != null)
                     {
                         nextRotation = Quaternion.RotateTowards(this.rb.transform.rotation, newRotation, rotationSpeed * Time.fixedDeltaTime);
                         SetRotation(nextRotation);
@@ -557,7 +564,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         nextRotation = Quaternion.RotateTowards(this.transform.rotation, newRotation, rotationSpeed * Time.fixedDeltaTime);
                         SetTransformRotation(nextRotation);
-                    }
+                    }*/
 
                 }
             }
@@ -646,9 +653,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                     if (resetPath) // we want to reset the path
                     {
-                        if (zombiePath2 != null)
+                        if (gamaPath != null)
                         {
-                            zombiePath2.SetPath(null);
+                            gamaPath.SetPath(null);
                         }
                         currentPath = null;
                         resetPath = false;
@@ -668,9 +675,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                         currentPath = pathToFind();
 
-                        if (zombiePath2 != null)
+                        if (gamaPath != null)
                         {
-                            zombiePath2.SetPath(currentPath);
+                            gamaPath.SetPath(currentPath);
                         }
                         pathToFind = null;
                         currentPathType = pathToFindType;
@@ -711,9 +718,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     if (HasMoveTarget())
                     {
-                        if (zombiePath2 != null)
+                        if (gamaPath != null)
                         {
-                            if (zombiePath2.velocity.sqrMagnitude <= 0.01)
+                            if (gamaPath.velocity.sqrMagnitude <= 0.01)
                             {
                                 animator.SetFloat("MovementSpeed", 0);
                                 animator.SetSpeed(0);
@@ -723,7 +730,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             else
                             {
                                 animator.SetFloat("MovementSpeed", GetMoveSpeed());
-                                animator.SetSpeed(Mathf.Max(0.6f, zombiePath2.velocity.magnitude));
+                                animator.SetSpeed(Mathf.Max(0.6f, gamaPath.velocity.magnitude));
 
                                 HandleFootesteps(true);
                             }
@@ -821,7 +828,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public PathInterpolator GetCurrentPathInterpolator()
         {
-            return zombiePath2.interpolator;
+            return gamaPath.interpolator;
         }
 
         /// <summary>
@@ -865,9 +872,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             bool alreadyAtDestination = false;
 
-            if (zombiePath2 != null)
+            if (gamaPath != null)
             {
-                if (target != null && Utils.Dist2(GetPosition(), target()) < zombiePath2.endReachedDistance)
+                if (target != null && Utils.Dist2(GetPosition(), target()) < gamaPath.endReachedDistance)
                 {
                     alreadyAtDestination = true;
                 }
@@ -1090,10 +1097,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             PathUnclaim();
 
-            if (zombiePath2 != null)
+            if (gamaPath != null)
             {
-                zombiePath2.canMove = false;
-                Destroy(zombiePath2);
+                gamaPath.canMove = false;
+                Destroy(gamaPath);
             }
 
             if (seeker != null)
@@ -1412,9 +1419,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             if (maxSpeed < 0) maxSpeed = 0;
             
-            if (zombiePath2 != null)
+            if (gamaPath != null)
             {
-                zombiePath2.maxSpeed = maxSpeed;
+                gamaPath.maxSpeed = maxSpeed;
             }
 
             stepTimeInterval = 0.4f * maxSpeed;
@@ -1456,10 +1463,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// </summary>
         public void DisableMovement()
         {
-            if (zombiePath2 != null)
+            if (gamaPath != null)
             {
-                zombiePath2.maxSpeed = 0;
-                zombiePath2.canMove = false;
+                gamaPath.maxSpeed = 0;
+                gamaPath.canMove = false;
             }
         }
 
@@ -1468,18 +1475,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// </summary>
         public void EnableMovement()
         {
-            if (zombiePath2 != null)
+            if (gamaPath != null)
             {
-                zombiePath2.maxSpeed = moveSpeed;
-                zombiePath2.canMove = true;
+                gamaPath.maxSpeed = moveSpeed;
+                gamaPath.canMove = true;
             }
         }
 
         public float GetMoveSpeed()
         {
-            if (zombiePath2 != null)
+            if (gamaPath != null)
             {
-                return zombiePath2.maxSpeed;
+                return gamaPath.maxSpeed;
             }
 
             return 0f;
@@ -1774,9 +1781,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// </summary>
         public void SetMovementAutorotation(bool value)
         {
-            if (zombiePath2 != null)
+            if (gamaPath != null)
             {
-                this.zombiePath2.enableRotation = value;
+                this.gamaPath.enableRotation = value;
             }
         }
 
@@ -2181,11 +2188,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 rb.AddForce(velocity);
             }
+            else
+            {
+                //TODO support simulated push
+            }
         }
 
         public virtual Vector3 Velocity()
         {
-            return zombiePath2?.velocity ?? Vector3.zero;
+            return gamaPath?.velocity ?? Vector3.zero;
         }
 
         public virtual Vector3 PathTarget()
@@ -2492,14 +2503,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             var point = AstarPath.active.GetNearest(GetPosition(), cachedNNConstraint);
             var nodePos = (Vector3) point.node.position;
 
-            if (this.rb != null)
+            /*if (this.rb != null)
             {
                 this.rb.position = nodePos;
             }
             else
             {
                 this.transform.position = nodePos;
-            }
+            }*/
+            this.transform.position = nodePos;
         }
 
         private PathSmoothingType currentPathSmoothing = PathSmoothingType.Default;
@@ -2712,6 +2724,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
+        public float GetAiModuleUpdateInterval(AiModule module)
+        {
+            if (module.HasFixedDuration()) return module.updateInterval;
+            
+            switch (currentAiOptimizationStatus)
+            {
+                case AiOptimizationStatus.TopPriority:
+                    return module.updateInterval;
+                case AiOptimizationStatus.MediumPriority:
+                    return module.updateInterval * 2;
+                case AiOptimizationStatus.LowPriority:
+                    return module.updateInterval * 10;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
+        }
+
         public bool CanMoveByItself()
         {
             if (IsCastingSkill())
@@ -2772,6 +2801,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             return false;
         }
+
+        public override void OnEntityCreated()
+        {
+            base.OnEntityCreated();
+
+            if (gamaPath != null)
+            {
+                GameobjectHolder.Instance.movables.Add(this);
+            }
+        }
+
+        public override void OnEntityDestroyed()
+        {
+            base.OnEntityDestroyed();
+            
+            GameobjectHolder.Instance.movables.Remove(this);
+        }
+
 
 #if GAMA_DEBUG_STATE
 

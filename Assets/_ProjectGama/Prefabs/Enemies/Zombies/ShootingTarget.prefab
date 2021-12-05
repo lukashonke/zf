@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7315946960774672197}
   - component: {fileID: 7315946960774672196}
-  - component: {fileID: 7315946960774672199}
   - component: {fileID: 7315946960774672192}
   - component: {fileID: 7315946960774672250}
   - component: {fileID: 8702750734133715455}
@@ -100,27 +99,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!50 &7315946960774672199
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7315946960774672195}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 5
-  m_LinearDrag: 5
-  m_AngularDrag: 5
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
 --- !u!114 &7315946960774672192
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -448,6 +426,7 @@ MonoBehaviour:
   onDieEffect: {fileID: 5267273719304130785}
   fowUnit: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 1934169506257394260}
+  gamaPath: {fileID: 0}
   seeker: {fileID: 0}
   renderer: {fileID: 0}
   shadowRenderer: {fileID: 0}
@@ -545,6 +524,8 @@ MonoBehaviour:
   experienceAwarded: 10
   experienceAwardedRadius: 20
   slowlyWanderCloserToPlayer: 1
+  slowlyWanderToAnyBuildings: 0
+  slowlyWanderToAnyStructureRadius: 0
   wanderCloserToPlayerDistancePerSecond: 0.016
   attackWaveGroupBehaviourIndex: 0
   rampageAttackTargets: []
@@ -562,10 +543,12 @@ MonoBehaviour:
   criticalHitChance: 10
   criticalDamageMultiplier: 10
   isInZombieStorage: 0
-  goldAwarded: 1
+  MinGoldReward: 8
+  MaxGoldReward: 12
   essenceAwarded: 1
   extractEssenceDuration: 3
   burnDuration: 4
+  burnGoldAwarded: 0
   predictTargetMovement: 0
   isZombieLeader: 0
   zombieLeadRange: 5

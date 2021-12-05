@@ -34,12 +34,22 @@ namespace Assets._ProjectGama.Scripts.Mono
         public List<Room> rooms = new List<Room>();
         public Dictionary<Vector3Int, int> customFloors = new Dictionary<Vector3Int, int>();
 
+        public List<Character> movables = new List<Character>();
 
         public List<ConstructionEntity> constructionEntities = new List<ConstructionEntity>();
         
         public void Awake()
         {
             Instance = this;
+        }
+
+        public void Update()
+        {
+            for (var index = 0; index < movables.Count; index++)
+            {
+                Character character = movables[index];
+                character.gamaPath.OnUpdate();
+            }
         }
 
         public void AddStructure(Structure s)
