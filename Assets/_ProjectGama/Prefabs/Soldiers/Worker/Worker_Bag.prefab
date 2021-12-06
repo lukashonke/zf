@@ -422,7 +422,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5436768287058948175}
   - component: {fileID: 5436768287058948172}
-  - component: {fileID: 5436768287058948165}
   - component: {fileID: 5436768287058948163}
   - component: {fileID: 5436768287058948170}
   - component: {fileID: 2305963486926598166}
@@ -515,27 +514,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!50 &5436768287058948165
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5436768287058948171}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDrag: 3
-  m_AngularDrag: 5
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
 --- !u!114 &5436768287058948163
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -962,7 +940,6 @@ MonoBehaviour:
   maxArmor: 0
   parentEntity: {fileID: 0}
   parentEntityEntity: {fileID: 0}
-  rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
   fowEvents: {fileID: 0}

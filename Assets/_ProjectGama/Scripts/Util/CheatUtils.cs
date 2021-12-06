@@ -46,7 +46,7 @@ namespace Assets._ProjectGama.Scripts.Util
 
             var objs = GameobjectHolder.Instance;
 
-            int awake = 0;
+            /*int awake = 0;
             int sleeping = 0;
             List<string> awakes = new List<string>();
             foreach (var entity in objs.references.Values)
@@ -66,7 +66,7 @@ namespace Assets._ProjectGama.Scripts.Util
             }
             
             Debug.Log("RBs Awake: " + string.Join(", ", awakes));
-            Debug.Log("RBs Awake / Sleeping: " + awake + " / " + sleeping);
+            Debug.Log("RBs Awake / Sleeping: " + awake + " / " + sleeping);*/
         }
     }
 }

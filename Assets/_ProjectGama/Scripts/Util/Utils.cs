@@ -1506,10 +1506,10 @@ namespace Assets._ProjectGama.Scripts.Util
             return Vector3.Angle(collision.relativeVelocity, -normal);
         }
 
-        public static bool CheckPositionSafe(Vector3 pos)
+        /*public static bool CheckPositionSafe(Vector3 pos)
         {
             return Gamesystem.Instance.TileNotifier.IsTileSafe(Gamesystem.Instance.StructuresTilemap.WorldToCell(pos));
-        }
+        }*/
 
         public static int GetZombieClassPriority(ZombieClass zombieClass)
         {

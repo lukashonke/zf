@@ -261,7 +261,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             if (collisionChar != null && collisionChar.isAlive)
             {
                 ApplyAffectedBonuses(collisionChar, true);
-                SlowDownEntityWithVelocity(collisionChar);
+                //SlowDownEntityWithVelocity(collisionChar);
 
                 AddAffected(collisionChar);
                 StartCheckAffectedValidityCoroutine();
@@ -271,7 +271,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public float velocitySlowdownPerCorpse = 0.05f;
         public int minCorpsesForVelocitySlowdown = 1;
 
-        public void SlowDownEntityWithVelocity(Character character)
+        /*public void SlowDownEntityWithVelocity(Character character)
         {
             if (corpsesCount > minCorpsesForVelocitySlowdown)
             {
@@ -285,9 +285,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     }
                 }
             }
-        }
+        }*/
 
-        private WaitForFixedUpdate waitForFixedUpdate;
+        /*private WaitForFixedUpdate waitForFixedUpdate;
 
         private IEnumerator SlowDown(Character character, float slowDown, int frames)
         {
@@ -302,7 +302,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
                 yield return waitForFixedUpdate;
             }
-        }
+        }*/
 
         public override bool IsStillAffectedByThis(Entity entity)
         {

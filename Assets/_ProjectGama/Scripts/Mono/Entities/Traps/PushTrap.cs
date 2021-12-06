@@ -304,7 +304,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             {
                 character.SetMovementBlockedUntil(Time.time + .5f);
 
-                character.ActivateRigidBody(true);
+                //character.ActivateRigidBody(true);
 
                 character.SetPushedByTrap();
 

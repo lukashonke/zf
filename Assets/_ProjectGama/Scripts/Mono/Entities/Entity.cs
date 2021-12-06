@@ -57,7 +57,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         
         [FoldoutGroup("References")][ReadOnly] public GameObject parentEntity;
         [FoldoutGroup("References")][ReadOnly] public Entity parentEntityEntity;
-        [HideInInspector][FoldoutGroup("References")] public Rigidbody2D rb;
         [HideInInspector][FoldoutGroup("References")] public Collider2D triggerCollider; // if entity has a trigger collider, its here. Otherwise any other collider is here
         [HideInInspector][FoldoutGroup("References")] public Collider2D physicsCollider; // if entity has a non-Trigger collider, its here. Otherwise any collider is here.
         [HideInInspector][FoldoutGroup("References")] public FogOfWarEvents fowEvents; // fog of war event subscriberCh
@@ -218,17 +217,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 isRegistered = true;
             }
 
-            rb = GetComponent<Rigidbody2D>();
-
-            if (rb != null)
-            {
-                rb.mass *= physicalWeight;
-
-                if (this is Character)
-                {
-                    rb.Sleep();
-                }
-            }
+            
 
             triggerCollider = GetComponents<Collider2D>().FirstOrDefault(t => t.isTrigger);
             if (triggerCollider == null)
@@ -2004,11 +1993,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             return Gamesystem.Instance.FogOfWar.GetFogValue(GetPosition()) < 255;
         }
 
-        public virtual bool IsPositionSafeForPlayer()
-        {
-            return Gamesystem.Instance.TileNotifier.IsTileSafe(Gamesystem.Instance.StructuresTilemap.WorldToCell(GetPosition()));
-        }
-
         public virtual bool CanWalkOnThisEntity()
         {
             return true;
@@ -2320,7 +2304,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         }
 
-        public void ActivateRigidBody(bool continous)
+        /*public void ActivateRigidBody(bool continous)
         {
             if (rb != null)
             {
@@ -2344,7 +2328,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
                 StartCoroutine(ScheduleRigidBodyChange(!continous));
             }
-        }
+        }*/
 
         protected float pushedByTrapTime;
 
@@ -2353,17 +2337,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             pushedByTrapTime = Time.time;
         }
 
-        private WaitForSeconds twoSecondWaiter = new WaitForSeconds(2f);
-        private bool temporarilyChangingRigidBodyType = false;
+        //private WaitForSeconds twoSecondWaiter = new WaitForSeconds(2f);
+        //private bool temporarilyChangingRigidBodyType = false;
 
-        private IEnumerator ScheduleRigidBodyChange(bool continous)
+        /*private IEnumerator ScheduleRigidBodyChange(bool continous)
         {
             yield return twoSecondWaiter;
 
             rb.collisionDetectionMode = continous ? CollisionDetectionMode2D.Continuous : CollisionDetectionMode2D.Discrete;
 
             temporarilyChangingRigidBodyType = false;
-        }
+        }*/
 
         protected IEnumerator RunNextFrame(Action a)
         {

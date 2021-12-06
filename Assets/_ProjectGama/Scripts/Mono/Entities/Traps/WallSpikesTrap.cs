@@ -157,7 +157,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 
                 //TODO support zombies without rb
 
-                var collisionVelocity = (int) entity.rb.velocity.magnitude;
+                var collisionVelocity = (int) entity.currentForce.magnitude;
                 bool isHighVelocity = collisionVelocity >= minVelocityToBeSpiked;
 
                 int spikeRootChance;

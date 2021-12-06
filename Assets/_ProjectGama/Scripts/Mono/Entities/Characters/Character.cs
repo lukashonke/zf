@@ -150,6 +150,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [FoldoutGroup("Movement")][Tooltip("If this has a value, this character will slowly walk to this position")][Sirenix.OdinInspector.ReadOnly]
         public Vector3? randomWanderTarget = null;
+        
+        [NonSerialized] public Vector3 currentForce;
 
         /// <summary>
         /// jake zvuky je schopen jeste slyset
@@ -2178,16 +2180,28 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return true;
         }
 
+        public virtual void StopTorque()
+        {
+            
+        }
+
+        public virtual void ApplyTorque(float torque)
+        {
+            
+        }
+
         public override void ApplyForce(Vector3 velocity)
         {
-            if (this.rb != null)
+            currentForce += velocity;
+            
+            /*if (this.rb != null)
             {
                 rb.AddForce(velocity);
             }
             else
             {
                 //TODO support simulated push
-            }
+            }*/
         }
 
         public virtual Vector3 Velocity()
@@ -2235,10 +2249,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 isRootedUntil = until;
 
-                if (this.rb != null)
+                /*if (this.rb != null)
                 {
                     this.rb.velocity = Vector2.zero;
-                }
+                }*/
 
                 DisableMovement();
                 rootedBy = affector;

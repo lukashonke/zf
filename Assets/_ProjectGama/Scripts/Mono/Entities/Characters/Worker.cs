@@ -792,7 +792,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public override void FixedUpdate()
+        /*public override void FixedUpdate()
         {
             base.FixedUpdate();
 
@@ -896,9 +896,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     SetIsDrawingNear(drawingAny);
                 }
             }
-        }
+        }*/
 
-        private void MoveTowardsOrPickup(float dist, Vector3 sourcePosition, Entity e)
+        /*private void MoveTowardsOrPickup(float dist, Vector3 sourcePosition, Entity e)
         {
             if (dist < pickupDistance*pickupDistance)
             {
@@ -908,9 +908,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             else
             {
                 Vector3 direction = (e.GetPosition() - sourcePosition).normalized;
+                
                 e.rb.AddForce(direction * -1 * drawNearForce);
             }
-        }
+        }*/
 
         public override void OnDie(Entity killer)
         {

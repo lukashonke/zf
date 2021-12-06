@@ -99,7 +99,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7742578782498104338}
   - component: {fileID: 7742578782498104337}
-  - component: {fileID: 7742578782498104344}
   - component: {fileID: 7742578782498104348}
   - component: {fileID: 7742578782498104350}
   - component: {fileID: 7742578782498104343}
@@ -194,27 +193,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!50 &7742578782498104344
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7742578782498104342}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDrag: 5
-  m_AngularDrag: 5
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
 --- !u!114 &7742578782498104348
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -518,7 +496,6 @@ MonoBehaviour:
   maxArmor: 0
   parentEntity: {fileID: 0}
   parentEntityEntity: {fileID: 0}
-  rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
   fowEvents: {fileID: 0}
@@ -1793,12 +1770,6 @@ PrefabInstance:
     - {fileID: 2147349491090910162, guid: 648fadc303a338e4d98709034318503b, type: 3}
     - {fileID: 2147349491090910161, guid: 648fadc303a338e4d98709034318503b, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 648fadc303a338e4d98709034318503b, type: 3}
---- !u!4 &7731448838329812586 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2147349491090910160, guid: 648fadc303a338e4d98709034318503b,
-    type: 3}
-  m_PrefabInstance: {fileID: 8540924124507647418}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &7731448838329812585 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2147349491090910163, guid: 648fadc303a338e4d98709034318503b,
@@ -1808,6 +1779,12 @@ GameObject:
 --- !u!198 &8934930521798205427 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 970607930376483401, guid: 648fadc303a338e4d98709034318503b,
+    type: 3}
+  m_PrefabInstance: {fileID: 8540924124507647418}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7731448838329812586 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2147349491090910160, guid: 648fadc303a338e4d98709034318503b,
     type: 3}
   m_PrefabInstance: {fileID: 8540924124507647418}
   m_PrefabAsset: {fileID: 0}

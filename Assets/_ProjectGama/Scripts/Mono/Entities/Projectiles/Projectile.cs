@@ -11,6 +11,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Util;
 using PathologicalGames;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
@@ -23,6 +24,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
     /// </summary>
     public class Projectile : Entity
     {
+        [HideInInspector][FoldoutGroup("References")] public Rigidbody2D rb;
+        
         public Collider2D collider;
         public TrailRenderer trailRenderer;
 
@@ -157,6 +160,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         public override void Awake()
         {
             base.Awake();
+            
+            rb = GetComponent<Rigidbody2D>();
+            if (rb != null)
+            {
+                rb.mass *= physicalWeight;
+            }
 
             collider = GetComponent<Collider2D>();
 
