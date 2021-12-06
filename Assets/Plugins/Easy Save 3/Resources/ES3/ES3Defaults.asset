@@ -44,8 +44,10 @@ MonoBehaviour:
     - QFSW.QC.Serializers
     - Sirenix.OdinInspector.CompatibilityLayer
     - QFSW.QC.UI
+    - PackageTools
     - CFXRRuntime
     - CodeStage.AFPSCounter.Runtime
+    - Drawing
     - InsaneScatterbrain.MapGraph.Editor
     - AH_AssemblyDefinition
     - InsaneScatterbrain.ScriptGraph.Editor
@@ -59,9 +61,11 @@ MonoBehaviour:
     - ShapesEditor
     - CFXREditor
     - CodeStage.AFPSCounter.Editor
-    - PackageToolsEditor
+    - AstarPackageToolsEditor
     - QFSW.QC.Editor.Tools
+    - DrawingEditor
     - Sirenix.OdinInspector.Modules.UnityMathematics
+    - DrawingPackageToolsEditor
     showAdvancedSettings: 0
   addMgrToSceneAutomatically: 0
   autoUpdateReferences: 1

@@ -612,10 +612,6 @@ namespace Assets._ProjectGama.Scripts.Util
                 if (owner is Player)
                 {
                     path.traversalProvider = Gamesystem.Instance.playerTraversalProvider;
-                    if (owner is Worker worker)
-                    {
-                        path.avoidDangerousAreas = worker.CanCurrentlyAvoidPathToDangerousAreas();
-                    }
                 }
             }
 

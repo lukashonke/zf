@@ -31,7 +31,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         private List<Vector3Int> buildableTiles = new List<Vector3Int>();
 
         [ReadOnly]public HashSet<Vector3Int> circleTiles = new HashSet<Vector3Int>();
-        [ReadOnly]public List<GridNode> circleNodes = new List<GridNode>();
+        //[ReadOnly]public List<GridNode> circleNodes = new List<GridNode>();
         [ReadOnly]public HashSet<Entity> spotted = new HashSet<Entity>();
         
         private List<GridNode> circleNodesBuffer = new List<GridNode>();
@@ -248,17 +248,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
                 }
 
                 circleTiles.Clear();
-                circleNodes.Clear();
+                //circleNodes.Clear();
 
                 foreach (var circleTile in circleTilesBuffer)
                 {
                     circleTiles.Add(circleTile);
                 }
 
-                foreach (var circleNode in circleNodes)
+                /*foreach (var circleNode in circleNodes)
                 {
                     circleNodes.Add(circleNode);
-                }
+                }*/
 
                 yield return waiter;
             }
@@ -343,10 +343,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
                 }
             }
 
-            foreach (GridNode node in circleNodes)
+            /*foreach (GridNode node in circleNodes)
             {
                 node.SetIsDangerous(anySpotted);
-            }
+            }*/
         }
     }
 }

@@ -83,7 +83,7 @@
       "hash": "7bac29caf2db04323260d437581e1cc5f22df2c7"
     },
     "com.unity.burst": {
-      "version": "1.5.6",
+      "version": "1.6.3",
       "depth": 0,
       "source": "registry",
       "dependencies": {

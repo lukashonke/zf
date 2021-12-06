@@ -14,9 +14,12 @@ namespace Pathfinding {
 	using Thread = System.Threading.Thread;
 #endif
 
-	class GraphUpdateProcessor {
-		public event System.Action OnGraphsUpdated;
+	public interface GraphUpdatePromise {
+		bool IsCompleted { get; }
+		void Complete();
+	}
 
+	class GraphUpdateProcessor {
 		/// <summary>Holds graphs that can be updated</summary>
 		readonly AstarPath astar;
 
@@ -64,16 +67,17 @@ namespace Pathfinding {
 		public bool IsAnyGraphUpdateInProgress { get { return anyGraphUpdateInProgress; } }
 
 		/// <summary>Order type for updating graphs</summary>
-		enum GraphUpdateOrder {
-			GraphUpdate,
-			// FloodFill
+		enum GraphUpdateStage {
+			Init,
+			Main,
 		}
 
 		/// <summary>Holds a single update that needs to be performed on a graph</summary>
-		struct GUOSingle {
-			public GraphUpdateOrder order;
+		class GUOSingle {
+			public GraphUpdateStage stage;
 			public IUpdatableGraph graph;
 			public GraphUpdateObject obj;
+			public GraphUpdatePromise graphUpdateInitPromise;
 		}
 
 		public GraphUpdateProcessor (AstarPath astar) {
@@ -133,23 +137,30 @@ namespace Pathfinding {
 		}
 
 		/// <summary>Schedules graph updates internally</summary>
-		void QueueGraphUpdatesInternal () {
+		void QueueGraphUpdatesInternal (IWorkItemContext context) {
 			while (graphUpdateQueue.Count > 0) {
 				GraphUpdateObject ob = graphUpdateQueue.Dequeue();
+				if (ob.internalStage != GraphUpdateObject.STAGE_PENDING) {
+					Debug.LogError("Expected remaining graph updates to be pending");
+					continue;
+				}
+				ob.internalStage = 0;
 
 				foreach (IUpdatableGraph g in astar.data.GetUpdateableGraphs()) {
 					NavGraph gr = g as NavGraph;
 					if (ob.nnConstraint == null || ob.nnConstraint.SuitableGraph(astar.data.GetGraphIndex(gr), gr)) {
 						var guo = new GUOSingle();
-						guo.order = GraphUpdateOrder.GraphUpdate;
+						guo.stage = GraphUpdateStage.Init;
 						guo.obj = ob;
 						guo.graph = g;
+						ob.internalStage += 1;
 						graphUpdateQueueRegular.Enqueue(guo);
+						context.SetGraphDirty(gr);
 					}
 				}
 			}
 
-			GraphModifier.TriggerEvent(GraphModifier.EventType.PreUpdate);
+			context.PreUpdate();
 			anyGraphUpdateInProgress = true;
 		}
 
@@ -163,7 +174,7 @@ namespace Pathfinding {
 		/// </summary>
 		/// <param name="force">If true, all graph updates will be processed before this function returns. The return value
 		/// will be True.</param>
-		bool ProcessGraphUpdates (bool force) {
+		bool ProcessGraphUpdates (IWorkItemContext context, bool force) {
 			Assert.IsTrue(anyGraphUpdateInProgress);
 
 			if (force) {
@@ -183,9 +194,6 @@ namespace Pathfinding {
 				return false;
 			}
 
-			GraphModifier.TriggerEvent(GraphModifier.EventType.PostUpdate);
-			if (OnGraphsUpdated != null) OnGraphsUpdated();
-
 			Assert.AreEqual(graphUpdateQueueRegular.Count, 0, "QueueRegular should be empty at this stage");
 			Assert.AreEqual(graphUpdateQueueAsync.Count, 0, "QueueAsync should be empty at this stage");
 			Assert.AreEqual(graphUpdateQueuePost.Count, 0, "QueuePost should be empty at this stage");
@@ -198,8 +206,17 @@ namespace Pathfinding {
 			while (graphUpdateQueueRegular.Count > 0) {
 				GUOSingle s = graphUpdateQueueRegular.Peek();
 
-				GraphUpdateThreading threading = s.graph.CanUpdateAsync(s.obj);
+				// This graph update may be in progress already
+				if (s.graphUpdateInitPromise != null) {
+					if (force) {
+						s.graphUpdateInitPromise.Complete();
+					} else if (!s.graphUpdateInitPromise.IsCompleted) {
+						return false;
+					}
+					s.graphUpdateInitPromise = null;
+				}
 
+				GraphUpdateThreading threading = s.graph.CanUpdateAsync(s.obj);
 #if UNITY_WEBGL
 				// Never use multithreading in WebGL
 				threading &= ~GraphUpdateThreading.SeparateThread;
@@ -211,46 +228,63 @@ namespace Pathfinding {
 				}
 #endif
 
-				if ((threading & GraphUpdateThreading.UnityInit) != 0) {
+				if (s.stage == GraphUpdateStage.Init) {
 					// Process async graph updates first.
 					// Next call to this function will process this object so it is not dequeued now
 					if (StartAsyncUpdatesIfQueued()) {
 						return false;
 					}
 
-					s.graph.UpdateAreaInit(s.obj);
+					s.stage = GraphUpdateStage.Main;
+
+					if ((threading & GraphUpdateThreading.UnityInit) != 0) {
+						s.graphUpdateInitPromise = s.graph.UpdateAreaInit(s.obj);
+						if (s.graphUpdateInitPromise != null && !s.graphUpdateInitPromise.IsCompleted) {
+							if (force) {
+								s.graphUpdateInitPromise.Complete();
+								s.graphUpdateInitPromise = null;
+							} else {
+								return false;
+							}
+						}
+					}
 				}
 
-				if ((threading & GraphUpdateThreading.SeparateThread) != 0) {
-					// Move GUO to async queue to be updated by another thread
-					graphUpdateQueueRegular.Dequeue();
-					graphUpdateQueueAsync.Enqueue(s);
+				if (s.stage == GraphUpdateStage.Main) {
+					if ((threading & GraphUpdateThreading.SeparateThread) != 0) {
+						// Move GUO to async queue to be updated by another thread
+						graphUpdateQueueRegular.Dequeue();
+						graphUpdateQueueAsync.Enqueue(s);
 
-					// Don't start any more async graph updates because this update
-					// requires a Unity thread function to run after it has been completed
-					// but before the next update is started
-					if ((threading & GraphUpdateThreading.UnityPost) != 0) {
+						// Don't start any more async graph updates because this update
+						// requires a Unity thread function to run after it has been completed
+						// but before the next update is started
+						if ((threading & GraphUpdateThreading.UnityPost) != 0) {
+							if (StartAsyncUpdatesIfQueued()) {
+								return false;
+							}
+						}
+					} else {
+						// Unity Thread
+
 						if (StartAsyncUpdatesIfQueued()) {
 							return false;
 						}
-					}
-				} else {
-					// Unity Thread
 
-					if (StartAsyncUpdatesIfQueued()) {
-						return false;
-					}
+						graphUpdateQueueRegular.Dequeue();
 
-					graphUpdateQueueRegular.Dequeue();
+						try {
+							s.graph.UpdateArea(s.obj);
+						} catch (System.Exception e) {
+							Debug.LogError("Error while updating graphs\n"+e);
+						}
 
-					try {
-						s.graph.UpdateArea(s.obj);
-					} catch (System.Exception e) {
-						Debug.LogError("Error while updating graphs\n"+e);
-					}
+						if ((threading & GraphUpdateThreading.UnityPost) != 0) {
+							s.graph.UpdateAreaPost(s.obj);
+						}
 
-					if ((threading & GraphUpdateThreading.UnityPost) != 0) {
-						s.graph.UpdateAreaPost(s.obj);
+						s.obj.internalStage -= 1;
+						UnityEngine.Assertions.Assert.IsTrue(s.obj.internalStage >= 0);
 					}
 				}
 			}
@@ -292,6 +326,9 @@ namespace Pathfinding {
 						Debug.LogError("Error while updating graphs (post step)\n"+e);
 					}
 				}
+
+				s.obj.internalStage -= 1;
+				UnityEngine.Assertions.Assert.IsTrue(s.obj.internalStage >= 0);
 			}
 		}
 
@@ -314,7 +351,10 @@ namespace Pathfinding {
 				if (handleIndex == 1) {
 					// Exit even was fired
 					// Abort thread and clear queue
-					graphUpdateQueueAsync.Clear();
+					while (graphUpdateQueueAsync.Count > 0) {
+						var s = graphUpdateQueueAsync.Dequeue();
+						s.obj.internalStage = GraphUpdateObject.STAGE_ABORTED;
+					}
 					asyncGraphUpdatesComplete.Set();
 #if UNITY_2017_3_OR_NEWER
 					Profiler.EndThreadProfiling();
@@ -331,12 +371,8 @@ namespace Pathfinding {
 					GUOSingle aguo = graphUpdateQueueAsync.Dequeue();
 
 					try {
-						if (aguo.order == GraphUpdateOrder.GraphUpdate) {
-							aguo.graph.UpdateArea(aguo.obj);
-							graphUpdateQueuePost.Enqueue(aguo);
-						} else {
-							throw new System.NotSupportedException("" + aguo.order);
-						}
+						aguo.graph.UpdateArea(aguo.obj);
+						graphUpdateQueuePost.Enqueue(aguo);
 					} catch (System.Exception e) {
 						Debug.LogError("Exception while updating graphs:\n"+e);
 					}
