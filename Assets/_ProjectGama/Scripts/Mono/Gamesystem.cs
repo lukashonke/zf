@@ -107,6 +107,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         [FoldoutGroup("References")] public MapgenSceneSettings MapGenSceneSettings;
         [FoldoutGroup("References")] public MinimapController MinimapController;
         [FoldoutGroup("References")] public GameObject CameraHolder;
+
+        [HideInInspector] public AiOrchestrator aiOrchestrator;
         
         [Required]
         public GameObject World;
@@ -298,6 +300,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             upgradableConstants = new UpgradableConstants();
             
             pathfindingSettings.Init();
+            
+            aiOrchestrator = new AiOrchestrator(this);
         }
 
         public void Start()
@@ -394,6 +398,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                         QueueHub.CreateQueue((int) queue, performanceSettings.queueSettings.First(q => q.queue == queue).jobsPerFrame, false);
                     }
                 }
+
+                aiOrchestrator.Start();
             }
         }
 

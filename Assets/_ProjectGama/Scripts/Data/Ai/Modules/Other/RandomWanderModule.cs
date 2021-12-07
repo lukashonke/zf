@@ -1,12 +1,16 @@
 ﻿using System;
 using System.Security.AccessControl;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
 using Pathfinding;
 using Pathfinding.Util;
+using Unity.Mathematics;
 using UnityEngine;
+using Guid = System.Guid;
 using Random = UnityEngine.Random;
 
 namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
@@ -43,6 +47,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
         private float nextRecalculatePathToPlayer;
 
+        private float nextScanForStructuresTime;
+
+        private const float scanForStructuresInterval = 30f;
+        private const float scanForStructuresIntervalRnd = 10f;
+
         private PathInterpolator pathInterpolator;
 
         public RandomWanderModule(float updateInterval, bool keepPositionAroundSpawn) : base(updateInterval)
@@ -50,6 +59,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
             this.keepPositionAroundSpawn = keepPositionAroundSpawn;
 
             nextRecalculatePathToPlayer = Time.time + UnityEngine.Random.Range(0, firstRecalculatePathToPlayerInterval);
+
+            nextScanForStructuresTime = Time.time + scanForStructuresInterval + Random.Range(-scanForStructuresIntervalRnd, scanForStructuresIntervalRnd);
         }
         
         public override bool CanUpdate(Character character)
@@ -103,6 +114,22 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
             if (character is Zombie zombie)
             {
+                if (zombie.slowlyWanderToAnyBuildings && zombie.slowlyWanderToAnyStructureRadius > 0)
+                {
+                    if (Time.time > nextScanForStructuresTime)
+                    {
+                        nextScanForStructuresTime = Time.time + scanForStructuresInterval + Random.Range(-scanForStructuresIntervalRnd, scanForStructuresIntervalRnd);
+                        var structure = GetNearbyPlayerBuilding(character, zombie.slowlyWanderToAnyStructureRadius);
+                        
+                        //ShapesDrawer.Draw(() => Shapes.Draw.Ring(zombie.GetPosition(), quaternion.identity, zombie.slowlyWanderToAnyStructureRadius), 2f, zombie.gameObject, false, Guid.NewGuid().ToString());
+
+                        if (structure != null)
+                        {
+                            character.randomWanderTarget = structure.GetPosition();
+                        }
+                    }
+                }
+                
                 if ((zombie.slowlyWanderCloserToPlayer || character.randomWanderTarget.HasValue) && Time.time > nextMoveWanderTime)
                 {
                     var fromPosition = character.GetPosition();
@@ -172,6 +199,32 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
             character.SetMoveTarget(pathTarget);
 
             return true;
+        }
+
+        private static Collider2D[] nearbyPlayerStructureBuffer = new Collider2D[4096];
+        private Structure GetNearbyPlayerBuilding(Character source, float radius)
+        {
+            var fromPosition = source.GetPosition();
+            var count = Utils.GetObjectsAtPosition(fromPosition, nearbyPlayerStructureBuffer, radius, 1 << Utils.BUILDINGS_LAYER);
+
+            float lowestDist = float.MaxValue;
+            Structure retValue = null;
+            
+            for (int i = 0; i < count; i++)
+            {
+                var coll = nearbyPlayerStructureBuffer[i];
+                if (coll != null && coll.GetEntity() is Structure structure && structure.isAlive && !source.IsFriendly(structure))
+                {
+                    var dist = Utils.Dist2(fromPosition, structure.GetPosition());
+                    if (dist < lowestDist)
+                    {
+                        retValue = structure;
+                        lowestDist = dist;
+                    }
+                }
+            }
+
+            return retValue;
         }
 
         private bool TrySetRandomWanderTarget(Character character)

@@ -68,6 +68,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty]
         [FoldoutGroup("AI")]
         [Tooltip("TODO")]
+        public bool slowlyWanderToAnyBuildings = false;
+
+        [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
+        public float slowlyWanderToAnyStructureRadius = 0f;
+
+        [JsonProperty]
+        [FoldoutGroup("AI")]
+        [Tooltip("TODO")]
         public float wanderCloserToPlayerDistancePerSecond = 0.016f;
 
         [FoldoutGroup("AI")] [Tooltip("TODO")]
@@ -991,6 +999,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             else if((scriptedWaveGroup != null && scriptedWaveGroup.behaviour.behaviour != AttackWaveGroupBehaviour.Idle && scriptedWaveGroup.behaviour.behaviour != AttackWaveGroupBehaviour.Guard)
                     || (scriptedBehaviour != null && scriptedBehaviour.behaviour != AttackWaveGroupBehaviour.Idle && scriptedBehaviour.behaviour != AttackWaveGroupBehaviour.Guard) 
                     || slowlyWanderCloserToPlayer
+                    || (slowlyWanderToAnyBuildings && randomWanderTarget.HasValue)
                     || HasMoveTarget())
             {
                 aiStatus = AiOptimizationStatus.MediumPriority;

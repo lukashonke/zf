@@ -275,9 +275,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-  hp: 6000
+  hp: 12000
   armor: 0
-  maxHp: 6000
+  maxHp: 12000
   maxArmor: 0
   parentEntity: {fileID: 0}
   parentEntityEntity: {fileID: 0}
@@ -333,7 +333,7 @@ MonoBehaviour:
   harvestSoundEmited: 0
   droppedWhenKilled: 1
   droppedPerHit: 1
-  droppedEveryHpLoss: 60
+  droppedEveryHpLoss: 90
   resource: 6
   sprites: []
   spriteIndex: 0

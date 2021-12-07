@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Scriptable;
@@ -24,6 +25,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
             this.originalPosition = this.transform.position;
 
+            UpdateCurrentSprite();
+        }
+
+        public override void AddChildObject(Entity obj)
+        {
+            base.AddChildObject(obj);
+            
+            UpdateCurrentSprite();
+        }
+
+        public override void RemoveChildObject(Entity obj)
+        {
+            base.RemoveChildObject(obj);
+            
             UpdateCurrentSprite();
         }
 
@@ -69,6 +84,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         public StructureSpriteType GetCurrentSprite(out float? rotation, out Vector3 move)
         {
+            if (childObjects != null && childObjects.Any())
+            {
+                rotation = 0;
+                move = Vector3.zero;
+                return StructureSpriteType.TrapOnTop;
+            }
+            
             var tilemap = Gamesystem.Instance.StructuresTilemap;
             var tilePosition = tilemap.WorldToCell(GetPosition());
 

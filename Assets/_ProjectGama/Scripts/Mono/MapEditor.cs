@@ -245,6 +245,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                     build.OnUpdateInProgress();
                 }
             }
+            
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                MapEditorEscapeButton.OnClick();
+            }
 
             if (Gamesystem.Instance.MouseOverUi()) return;
 
@@ -321,6 +326,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                     RefreshSpawnWaypointVisibility();
                 }
             }
+            
+            
 
             if (isChangingTrigger)
             {
@@ -371,13 +378,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
 
-                // RIGHT CLICK - CLOSE MENU
-                if (Input.GetKeyDown(KeyCode.Escape))
-                {
-                    MapEditorEscapeButton.OnClick();
-                }
+                
                 // DELETE STRUCTURES
-                else if (activeBuildingItem.action == BuildAction.DeleteStructure)
+                if (activeBuildingItem.action == BuildAction.DeleteStructure)
                 {
                     MapEditorDeleteStructure.Handle(activeBuildingItem, mousePositionWorld, mouseClickFrom);
                 }
@@ -2272,7 +2275,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         //if (Time.time > nextVisualiseHoverMonstersNearbyTime)
                         {
                             //nextVisualiseHoverMonstersNearbyTime = Time.time + nextVisualiseHoverMonstersNearbyTime;
-                            ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(pos, zombie.GetPosition(), new Color(1, 0, 0, 0.2f), new Color(1, 0, 0, 0.5f)), 0.1f, zombie.gameObject, false, nearbyMonstersLineVisualise + i);
+                            ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(pos, zombie.GetPosition(), new Color(1, 0, 0, 0.2f), new Color(1, 0, 0, 0.75f)), 0.1f, zombie.gameObject, false, nearbyMonstersLineVisualise + i);
                         }
 
                         monstersNearby = true;

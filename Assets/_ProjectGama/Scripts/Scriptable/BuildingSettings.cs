@@ -127,11 +127,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
             {
                 new BuildMenuCategory { label = "Walls", items = new List<BuildMenuItem>()
                 {
-                    woodenBarricadeSeeThrough,
                     woodenFence, 
-                    woodenWall,
-                    stoneFence,
-                    stoneWall,
+                    //woodenWall,
                     new BuildMenuItem
                     {
                         id = PrefabIds.WoodenDoor,
@@ -147,6 +144,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         additionalDescription = new List<string>() { },
                         buildOnGround = true
                     },
+                    woodenBarricadeSeeThrough,
+                    stoneFence,
+                    //stoneWall,
                     new BuildMenuItem
                     {
                         id = PrefabIds.StoneDoor,
@@ -411,21 +411,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.HealingWell,
-                        label = "Healing Well",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.healingWell,
-                            snapToTileCenter = true
-                        },
-                        buildOnGround = true,
-                        description = "healing powa!!!",
-                        additionalDescription = new List<string>() { "" },
-                    },
-                    new BuildMenuItem
-                    {
                         id = PrefabIds.Forge,
                         label = "Forge",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 400), new ItemCost(GameResource.Stone, 100)},
@@ -555,7 +540,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         material = Gamesystem.References.trapBlueUiMaterial,
-                        requiredStructures = new List<Type>() { typeof(Wall) },
+                        requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new SolarBurnerTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform" },
@@ -572,27 +557,10 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         material = Gamesystem.References.trapBlueUiMaterial,
-                        requiredStructures = new List<Type>() { typeof(Wall) },
+                        requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new RotatingArrowTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "requires a worker", "can rotate in wide angle", "must be built on wall platform" },
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.RotatingGunTrap,
-                        label = "Rotating Gun trap",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 50), new ItemCost(GameResource.Explosium, 50)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity
-                        {
-                            prefab = Gamesystem.References.rotatingGunTrap,
-                            snapToTileCenter = true
-                        },
-                        material = Gamesystem.References.trapBlueUiMaterial,
-                        requiredStructures = new List<Type>() { typeof(Wall) },
-                        description = new RotatingGunTrap().GetUiBriefDescription(),
-                        ignoreNearbyMonstersChecks = true,
-                        additionalDescription = new List<string>() { "requires a worker", "can rotate in wide angle", "must be built on wall platform", "loud" },
                     },
                     new BuildMenuItem
                     {
@@ -606,10 +574,27 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         material = Gamesystem.References.trapBlueUiMaterial,
-                        requiredStructures = new List<Type>() { typeof(Wall) },
+                        requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new ArrowTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "required a worker", "must be built on wall platform" },
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.RotatingStunTrap,
+                        label = "Rotating Stun trap",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 100), new ItemCost(GameResource.Stone, 100)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.rotatingStunTrap,
+                            snapToTileCenter = true
+                        },
+                        material = Gamesystem.References.trapBlueUiMaterial,
+                        requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
+                        description = new StunTrap().GetUiBriefDescription(),
+                        ignoreNearbyMonstersChecks = true,
+                        additionalDescription = new List<string>() { "requires a worker", "can rotate in wide angle", "must be built on wall platform" },
                     },
                     new BuildMenuItem
                     {
@@ -655,7 +640,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         material = Gamesystem.References.trapBlueUiMaterial,
-                        requiredStructures = new List<Type>() { typeof(Wall) },
+                        requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new BallistaTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform" },
@@ -689,10 +674,42 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         material = Gamesystem.References.trapBlueUiMaterial,
-                        requiredStructures = new List<Type>() { typeof(Wall) },
+                        requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new CorpsePullTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform" },
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.HealingWell,
+                        label = "Healing Well",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.healingWell,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = "healing powa!!!",
+                        additionalDescription = new List<string>() { "" },
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.RotatingGunTrap,
+                        label = "Rotating Gun trap",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 50), new ItemCost(GameResource.Explosium, 50)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.rotatingGunTrap,
+                            snapToTileCenter = true
+                        },
+                        material = Gamesystem.References.trapBlueUiMaterial,
+                        requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
+                        description = new RotatingGunTrap().GetUiBriefDescription(),
+                        ignoreNearbyMonstersChecks = true,
+                        additionalDescription = new List<string>() { "requires a worker", "can rotate in wide angle", "must be built on wall platform", "loud" },
                     },
                     new BuildMenuItem
                     {
@@ -706,7 +723,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         material = Gamesystem.References.trapBlueUiMaterial,
-                        requiredStructures = new List<Type>() { typeof(Wall) },
+                        requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new GunTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform", "loud" },
@@ -729,23 +746,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.RotatingStunTrap,
-                        label = "Rotating Stun trap",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 100), new ItemCost(GameResource.Stone, 100)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity
-                        {
-                            prefab = Gamesystem.References.rotatingStunTrap,
-                            snapToTileCenter = true
-                        },
-                        material = Gamesystem.References.trapBlueUiMaterial,
-                        requiredStructures = new List<Type>() { typeof(Wall) },
-                        description = new StunTrap().GetUiBriefDescription(),
-                        ignoreNearbyMonstersChecks = true,
-                        additionalDescription = new List<string>() { "requires a worker", "can rotate in wide angle", "must be built on wall platform" },
-                    },
-                    new BuildMenuItem
-                    {
                         id = PrefabIds.FlamethrowerTrap,
                         label = "Flamethrower Trap",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 100), new ItemCost(GameResource.Explosium, 200), new ItemCost(GameResource.Iron, 50)},
@@ -756,7 +756,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         material = Gamesystem.References.trapBlueUiMaterial,
-                        requiredStructures = new List<Type>() { typeof(Wall) },
+                        requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description =  new FlamethrowerTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform" },
@@ -772,7 +772,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.References.pushTrap,
                             snapToTileCenter = true
                         },
-                        requiredStructures = new List<Type>() { typeof(Wall) },
+                        requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new PushTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform" },
@@ -837,7 +837,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         material = Gamesystem.References.trapBlueUiMaterial,
-                        requiredStructures = new List<Type>() { typeof(Wall) },
+                        requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new MachinegunTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform", "loud" },
@@ -854,7 +854,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         material = Gamesystem.References.trapBlueUiMaterial,
-                        requiredStructures = new List<Type>() { typeof(Wall) },
+                        requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new ShotgunTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform", "loud" },

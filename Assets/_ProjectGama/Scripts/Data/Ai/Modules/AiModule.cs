@@ -11,6 +11,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules
     public abstract class AiModule
     {
         public bool isPaused;
+
+        public float nextRunTime;
         
         /// <summary>
         /// how often is Update() method called for this module

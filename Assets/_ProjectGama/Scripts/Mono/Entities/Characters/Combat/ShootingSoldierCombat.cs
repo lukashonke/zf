@@ -356,7 +356,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                 projectile.team = soldier.team;
                 projectile.owner = soldier;
                 projectile.attackType = soldier.attackType;
-                projectile.damage = soldier.shootDamage;
+                projectile.damage = soldier.shootDamage + Random.Range(-soldier.shootDamageRandomAdd, soldier.shootDamageRandomAdd);
 
                 projectile.pierceChance = soldier.projectilePierceChance;
                 projectile.pierceMaxCount = soldier.projectilePierceCount;
@@ -501,7 +501,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             soldier.loadedAmmoEffect = soldier.selectedAmmoEffect;
 
             soldier.PlaySound(soldier.reloadSound);
-            Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "reloading!", 1f);
+            //Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "reloading!", 1f);
 
             soldier.StartCoroutine(ReloadCoroutine(soldier, soldier.magazineCapacity));
         }

@@ -235,7 +235,7 @@ MonoBehaviour:
     SerializedBytes: 
     ReferencedUnityObjects:
     - {fileID: 7400000, guid: 69d75d547b75ac44c8399e41b4c78343, type: 2}
-    - {fileID: 100000, guid: be76f0ec0ff957145bbc182a9bcf8789, type: 3}
+    - {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -638,7 +638,7 @@ MonoBehaviour:
   isMovementStoppedDueToMeleeAttack: 0
   isMovementStoppedDueToMeleeAttackTime: 0
   meleeDamage: 50
-  meleeDamageRandomAdd: 0
+  meleeDamageRandomAdd: 10
   meleeAttackDuration: 0.3
   meleeAttackFixedRotationDuration: 1
   meleeAttackHitDuration: 0.33
@@ -710,9 +710,9 @@ MonoBehaviour:
   instantRotateTowardsTargetBeforeFiring: 0
   maxAttackers: 10
   maxDistanceToAutoAttackEnemy: 5
-  meleeCriticalHitChance: 0
-  meleeCriticalDamageMultiplier: 4
-  rangedCriticalDamageMultiplier: 4
+  meleeCriticalHitChance: 100
+  meleeCriticalDamageMultiplier: 2
+  rangedCriticalDamageMultiplier: 2
   aimingMovementSpeedPenalty: 1
   soldierGuardingFocus: 0
   hasGuardTarget: 0
@@ -729,6 +729,7 @@ MonoBehaviour:
   isReloading: 0
   maxShootDistanceReductionInAttackOrder: 0.5
   shootDamage: 60
+  shootDamageRandomAdd: 12
   maxShootDistance: 5
   maxAngleToShoot: 8
   isHoldingFire: 0
@@ -822,7 +823,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   minRangedAccuracy: 1000
-  minRangedCritRate: 0
+  minRangedCritRate: 100
   minAimingDuration: 0.25
   forcedFireMode: 0
   currentFireMode: 0

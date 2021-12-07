@@ -2445,6 +2445,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 }
             }
         }
+
+        public bool DoAITick()
+        {
+            Ai.OnAITick();
+            
+            return true;
+        }
         
         public virtual void AddXp(int xp)
         {

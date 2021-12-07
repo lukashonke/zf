@@ -511,7 +511,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
         {
             isReloading = true;
 
-            Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "reloading", 1f);
+            //Gamesystem.Instance.GamespaceCanvas.AddMessage(worker.GetPosition(), "reloading", 1f);
 
             trap.StartReloading(trap.GetTrapReloadSpeed() * worker.reloadTrapSpeedMul);
 

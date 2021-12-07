@@ -73,7 +73,34 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
                 module.OnStart(owner);
             }
 
-            owner.StartCoroutine(StartCoroutinesCoroutine());
+            if (!PerformanceSettings.throttleAi)
+            {
+                owner.StartCoroutine(StartCoroutinesCoroutine());
+            }
+        }
+
+        public void OnAITick()
+        {
+            for (var index = 0; index < Modules.Count; index++)
+            {
+                AiModule module = Modules[index];
+                if (Time.time > module.nextRunTime)
+                {
+                    if (!module.isPaused && module.CanUpdate(owner))
+                    {
+                        try
+                        {
+                            module.OnUpdate(owner);
+                        }
+                        catch (Exception e)
+                        {
+                            Debug.LogError(e);
+                        }
+                    }
+                    
+                    module.nextRunTime = Time.time + module.updateInterval;
+                }
+            }
         }
 
         private IEnumerator StartCoroutinesCoroutine()
@@ -123,11 +150,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
                 {
                     try
                     {
-                        if (PerformanceSettings.useOptimizations)
-                        {
-                            
-                        }
-                        else if (PerformanceSettings.useQueuesForAi)
+                        if (PerformanceSettings.useQueuesForAi)
                         {
                             QueueHub.AddJobToQueue((int) owner.GetAiQueue(), owner.gameObject, () => module.OnUpdate(owner));
                         }

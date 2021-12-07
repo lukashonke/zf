@@ -56,10 +56,28 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Orchestrator
                 }
             }
         }
+        
+        private bool noResourceCollectorNotificationActive;
+        private const string resourceCollectorNotificationId = "miner-resourcecollector";
 
         public IEnumerator FindClosestBoxToCarryResourcesTo(Worker worker)
         {
             var resource = worker.carrying.OfType<Resource>().FirstOrDefault()?.GetResourceType() ?? GameResource.Money;
+            
+            if (!Gamestatus.Instance.CanMine(resource))
+            {
+                Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Warning, resourceCollectorNotificationId.GetHashCode(), $"Build a Resource Collector.", "Your workers have no place to bring resources to.", float.MaxValue, resource.GetResourceIcon());
+                noResourceCollectorNotificationActive = true;
+                
+                worker.orchestratorData.nextOrchestrationTime = Time.time + 1f;
+                yield break;
+            }
+
+            if (noResourceCollectorNotificationActive)
+            {
+                Gamesystem.Instance.NotificationSystem.RemoveNotification(resourceCollectorNotificationId.GetHashCode());
+            }
+            
             if (Gamestatus.Instance.GetFreeCapacityForResource(resource) <= 0)
             {
                 worker.orchestratorData.nextOrchestrationTime = Time.time + 1f;

@@ -1,5 +1,6 @@
 ﻿using System;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
 using Pathfinding;
 using Pathfinding.RVO;
@@ -43,18 +44,47 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
 
         private int currentWaypoint = 0;
 
+        private float nextRunTime;
+
         public bool CanMoveByItself()
         {
             return rb.velocity.sqrMagnitude < 0.05f && character.aiMovementBlockedUntil < Time.time && character.CanMoveByItself();
         }
 
+        //private float lastTime;
+
         protected virtual void FixedUpdate() 
         {
+            //TODO swarming movement?
+            /*if (PerformanceSettings.throttleMovement)
+            {
+                if (Time.time < nextRunTime)
+                {
+                    return;
+                }
+                else
+                {
+                    nextRunTime = Time.time + PerformanceSettings.throttleMovementInterval;
+                }
+            }*/
+
+            
+            
             if (canMove && path != null/*interpolator.valid*/ && CanMoveByItself()) 
             {
                 var pos = rb.position;
 
-                var delta = Time.fixedDeltaTime;
+                //float delta;
+
+                /*if (PerformanceSettings.throttleMovement)
+                {
+                    delta = Time.time - lastTime;
+                }
+                else
+                {*/
+                    float delta = Time.fixedDeltaTime;
+                //}
+                
                 lastDeltaTime = delta;
 
                 //MovementUpdate(delta, out nextPosition, out nextRotation);
@@ -114,7 +144,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                         moveDelta = desiredVelocity * delta;
                     }
 
-                    ClampToNavmesh(desiredPosition);
+                    //ClampToNavmesh(desiredPosition);
 
                     if (enableRotation)
                     {
@@ -175,6 +205,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                     }
                 }
             }
+            
+            //lastTime = Time.time;
 
             UpdateVelocity();
         }
