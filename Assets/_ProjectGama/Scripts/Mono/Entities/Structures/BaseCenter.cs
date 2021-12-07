@@ -31,10 +31,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         public IEnumerator ReviveHero(PrefabIds prefabId, float duration = 60f)
         {
-            float totalTime = 0;
-            Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info, Guid.NewGuid().GetHashCode(), $"Hero revive!", $"Your hero will be revived in {duration} seconds.", 10f, Gamesystem.Instance.visualSettings.GetPrefabIcon(prefabId));
-            yield return new WaitForSeconds(duration);
-            Gamesystem.CreateObject(Gamesystem.Instance.GetPrefabById((int)prefabId), spawnUnitPosition.transform.position, spawnUnitPosition.transform.rotation, true);
+            while (duration > 0)
+            {
+                Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info, Guid.NewGuid().GetHashCode(), $"Hero revive!", $"Your hero will be revived in {duration} seconds.", 1f, Gamesystem.Instance.visualSettings.GetPrefabIcon(prefabId));
+                yield return new WaitForSeconds(1);
+                duration--;
+            }
+
+            var heroPrefab = Gamesystem.Instance.GetPrefabById((int)prefabId);
+            Gamesystem.CreateObject(heroPrefab, spawnUnitPosition.transform.position, spawnUnitPosition.transform.rotation, true);
+            Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info, Guid.NewGuid().GetHashCode(), $"Hero revive!", $"Your hero was revived.", 10f, Gamesystem.Instance.visualSettings.GetPrefabIcon(prefabId));
+
         }
 
         public override void OnDie(Entity killer)

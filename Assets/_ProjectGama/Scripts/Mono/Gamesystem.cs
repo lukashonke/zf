@@ -212,6 +212,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.soldierBlunderbussPrefab,
                 references.soldierKnightPrefab,
                 references.soldierSpearmanPrefab,
+                references.heroVanDinci,
                 references.stoneWallPrefab,
                 references.corpseStorageBox,
                 references.werewolfBaitPrefab,
