@@ -288,6 +288,8 @@ MonoBehaviour:
     type: 3}
   workerPrefab: {fileID: 5436768287058948171, guid: c69b7a4516cdc8a47a680e57c64c5bbd,
     type: 3}
+  heroVanDinci: {fileID: 7742578782498104342, guid: e3310b5ceaa8aea4c926ed00a5d7be57,
+    type: 3}
   zombieCrippledPrefab: {fileID: 7315946960774672195, guid: 0a52960a07f5e1d439da78c8d507ad92,
     type: 3}
   zombieCrippledFatPrefab: {fileID: 7315946960774672195, guid: 0015345e4ecaa274ba1fe6580fdb9111,

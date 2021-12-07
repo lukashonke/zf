@@ -26,6 +26,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
+using EventHandling;
 using Newtonsoft.Json;
 using NodeCanvas.BehaviourTrees;
 using NodeCanvas.Framework;
@@ -83,6 +84,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("When enemies are closer than this distance, the soldier will auto attack them (go to them and fight them).")]
         public float maxDistanceToAutoAttackEnemy = 5f;
 
+        [JsonProperty] [FoldoutGroup(Constants.balancePrefabTabName)] [Upgradable] [Tooltip("Revive time for hero.")]
+        public float heroReviveTime = 60f;
         
 
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Melee")][Tooltip("Critical change of melee attack. Max is 1000.")][ShowIf("hasMeleeAttack")]
@@ -801,7 +804,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             UpdateOrderVisualization();
         }
-        
+
+        public override void OnDie(Entity killer)
+        {
+            base.OnDie(killer);
+            
+            if (soldierType == SoldierType.VanDinci)
+            {
+                // It's possible, because there will be only one BaseCenter in scene at the time.
+                StartCoroutine(FindObjectOfType<BaseCenter>().ReviveHero(PrefabIds.VanDinci, this.heroReviveTime));
+            }
+        }
+
         public override void OnKill(Entity target)
         {
             base.OnKill(target);
