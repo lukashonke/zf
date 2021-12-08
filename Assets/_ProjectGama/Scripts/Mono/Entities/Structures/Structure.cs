@@ -511,6 +511,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
         }
 
+        public virtual List<Entity> GetChildObjects()
+        {
+            return childObjects;
+        }
+
         /// <summary>
         /// returns Bounds that represent rectangle which is slightly wider and longer than this structure
         /// </summary>
