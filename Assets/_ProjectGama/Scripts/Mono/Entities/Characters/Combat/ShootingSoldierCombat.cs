@@ -42,7 +42,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         {
             base.InitializeAiModules();
 
-            var smartFireAutoAttack = new SmartAutoFireAttackModule(.1f, false);
+            var smartFireAutoAttack = new SmartAutoFireAttackModule(.1f, true);
             combatModules.Add(smartFireAutoAttack);
             character.Ai.Modules.Add(smartFireAutoAttack);
         }

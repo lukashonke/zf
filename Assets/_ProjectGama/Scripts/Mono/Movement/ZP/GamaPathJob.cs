@@ -74,7 +74,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                     rvoCalculatedSpeed = hasRvo ? character.rvoController.rvoAgent.CalculatedSpeed : 0,
                     rvoCalculatedTargetPoint = hasRvo ? (float3) character.rvoController.rvoAgent.CalculatedTargetPoint : float3.zero,
                     
-                    outputPositions = new NativeArray<float3>(2, Allocator.TempJob),
+                    outputPositions = new NativeArray<float3>(3, Allocator.TempJob),
                     outputs = new NativeArray<bool>(5, Allocator.TempJob),
                     outputWaypoints = new NativeArray<int>(1, Allocator.TempJob),
                     outputRotation = new NativeArray<quaternion>(1, Allocator.TempJob),
@@ -126,7 +126,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
 
                     if (data.outputs[4])
                     {
-                        character.rvoController.SetTarget(data.outputPositions[1], character.gamaPath.maxSpeed, character.gamaPath.maxSpeed * 1.2f);
+                        character.rvoController.SetTarget(data.outputPositions[2], character.gamaPath.maxSpeed, character.gamaPath.maxSpeed * 1.2f);
                     }
                 }
 
@@ -251,6 +251,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                         
                         outputPositions[0] = position + moveDelta;
                         outputPositions[1] = desiredPosition;
+                        outputPositions[2] = desiredPosition;
                         outputs[3] = true;
                         outputs[4] = true; // set use rvo
                     }
@@ -289,8 +290,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                                 moveDelta = desiredVelocity * deltaTime;
                             }
                             
+                            /*var remainingDistance = math.length((waypoint - translation.Value)) + math.length((waypoint - p2));
+                            for (int i = pathfinder.wp; i < vectorPath.Length - 1; i++) pathfinder.remainingDistance +=
+                                math.length(To2DIn3D(vectorPath[i + 1].Value - vectorPath[i].Value));*/
+
+                            var rvoTarget = position + ClampMagnitude(desiredVelocity, math.sqrt(distanceToWaypoint));
+                            
                             outputPositions[0] = position + moveDelta;
                             outputPositions[1] = desiredPosition;
+                            outputPositions[2] = rvoTarget;
                             outputs[3] = true;
                             outputs[4] = true; // set use rvo
                         }
