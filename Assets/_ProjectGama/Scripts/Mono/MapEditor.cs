@@ -2246,6 +2246,15 @@ namespace Assets._ProjectGama.Scripts.Mono
                     {
                         var structure = TilemapUtils.GetStructureAtTile(Gamesystem.Instance.GridInformation, tilePos);
 
+                        if (structure != null)
+                        {
+                            var childObjects = structure.GetChildObjects();
+                            if (childObjects != null && childObjects.OfType<Trap>().Any())
+                            {
+                                return false;
+                            }
+                        }
+
                         if (structure == null || !activeBuildingItem.requiredStructures.Contains(structure.GetType()))
                         {
                             var constructionEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, tilePos);
