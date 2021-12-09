@@ -98,7 +98,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             {
                 if (CanFire(Vector3.zero))
                 {
-                    Fire(Vector3.zero);
+                    Fire(Vector3.zero, null);
                 }
             }
         }
@@ -184,7 +184,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return fired && minReloadTime < Time.time;
         }
 
-        public void Fire(Vector3 target)
+        public void Fire(Vector3 target, Entity targetEntity)
         {
             PlaySound(shotSound);
 
@@ -304,7 +304,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             {
                 character.SetMovementBlockedUntil(Time.time + .5f);
 
-                //character.ActivateRigidBody(true);
+                character.ActivateRigidBody(true);
 
                 character.SetPushedByTrap();
 

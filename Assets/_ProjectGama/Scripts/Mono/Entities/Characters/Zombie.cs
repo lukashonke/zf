@@ -308,22 +308,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Ai.Modules.Add(new HealthRegenerationModule(regenerateHpIntervalSec));
         }
         
-        public override void FixedUpdate()
-        {
-            base.FixedUpdate();
-        }
-
-        // Update is called once per frame
-        public override void Update()
-        {
-            base.Update();
-
-            /*if (Ai.AttackTarget != null)
-            {
-                Ai.AttackTarget.GetBoundsPosition(this.GetPosition());
-            }*/
-        }
-
         public override void OnTargetReached()
         {
             base.OnTargetReached();

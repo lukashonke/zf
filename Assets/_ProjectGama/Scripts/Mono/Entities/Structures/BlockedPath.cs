@@ -261,7 +261,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             if (collisionChar != null && collisionChar.isAlive)
             {
                 ApplyAffectedBonuses(collisionChar, true);
-                //SlowDownEntityWithVelocity(collisionChar);
+                SlowDownEntityWithVelocity(collisionChar);
 
                 AddAffected(collisionChar);
                 StartCheckAffectedValidityCoroutine();
@@ -271,13 +271,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public float velocitySlowdownPerCorpse = 0.05f;
         public int minCorpsesForVelocitySlowdown = 1;
 
-        /*public void SlowDownEntityWithVelocity(Character character)
+        public void SlowDownEntityWithVelocity(Character character)
         {
             if (corpsesCount > minCorpsesForVelocitySlowdown)
             {
                 var slowdownMul = Math.Min((corpsesCount-minCorpsesForVelocitySlowdown) * velocitySlowdownPerCorpse, 0.5f);
 
-                if (character.rb != null)
+                if (character.hasRb)
                 {
                     if (character.rb.velocity.sqrMagnitude > 0.05f)
                     {
@@ -285,9 +285,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     }
                 }
             }
-        }*/
+        }
 
-        /*private WaitForFixedUpdate waitForFixedUpdate;
+        private WaitForFixedUpdate waitForFixedUpdate;
 
         private IEnumerator SlowDown(Character character, float slowDown, int frames)
         {
@@ -302,7 +302,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
                 yield return waitForFixedUpdate;
             }
-        }*/
+        }
 
         public override bool IsStillAffectedByThis(Entity entity)
         {
@@ -342,11 +342,28 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
         {
-            var update = new GraphUpdateObject(bounds);
-            
-            //TODO do not update if there is wall yet
-            // rozsirit o moznost - change tag if 0
+            Utils.UpdatePathfindingGraph(bounds, (node) =>
+            {
+                if (corpsesCount >= PathfindingSettings.corpsesCountBeforeUnwalkableStatic && !destroying)
+                {
+                    if (node.Tag == 0)
+                    {
+                        node.Tag = 3;
+                    }
+                }
+                else
+                {
+                    if (node.Tag == 3)
+                    {
+                        node.Tag = 0;
+                    }
+                }
 
+                node.corpseCount = destroying ? 0 : (uint) corpsesCount;
+            });
+            
+            /*var update = new GraphUpdateObject(bounds);
+            
             if (corpsesCount >= PathfindingSettings.corpsesCountBeforeUnwalkableStatic && !destroying)
             {
                 update.modifyTag = true;
@@ -367,7 +384,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             update.setCorpseCount = true;
             update.corpseCount = destroying ? 0 : (uint) corpsesCount;
 
-            AstarPath.active.UpdateGraphs(update, Single.MinValue);
+            AstarPath.active.UpdateGraphs(update, Single.MinValue);*/
         }
 
         public float blockChancePerDeadBody = 2f;

@@ -1,6 +1,7 @@
 ﻿using System;
 using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
 using UnityEngine;
@@ -28,7 +29,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public void UpdatePathfindingGraph(Bounds bounds, bool destroying)
         {
-            var update = new GraphUpdateObject(bounds);
+            Utils.UpdatePathfindingGraph(bounds, (node) =>
+            {
+                if (!destroying)
+                {
+                    node.monsterPathBait = true;
+                }
+                else
+                {
+                    node.monsterPathBait = false;
+                }
+            });
+
+            /*var update = new GraphUpdateObject(bounds);
             
             if (!destroying)
             {
@@ -43,7 +56,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 update.pathBaitUpdateMonstersValue = false;
             }
 
-            AstarPath.active.UpdateGraphs(update, Single.MinValue);
+            AstarPath.active.UpdateGraphs(update, Single.MinValue);*/
         }
     }
 }

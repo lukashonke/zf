@@ -55,6 +55,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public int maxArmor;
         
         
+        [HideInInspector][FoldoutGroup("References")] public Rigidbody2D rb;
+        [HideInInspector] public bool hasRb;
         [FoldoutGroup("References")][ReadOnly] public GameObject parentEntity;
         [FoldoutGroup("References")][ReadOnly] public Entity parentEntityEntity;
         [HideInInspector][FoldoutGroup("References")] public Collider2D triggerCollider; // if entity has a trigger collider, its here. Otherwise any other collider is here
@@ -217,7 +219,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 isRegistered = true;
             }
 
-            
+            rb = GetComponent<Rigidbody2D>();
+            if (rb != null)
+            {
+                hasRb = true;
+                rb.mass *= physicalWeight;
+                if (this is Character)
+                {
+                    rb.Sleep();
+                }
+            }
 
             triggerCollider = GetComponents<Collider2D>().FirstOrDefault(t => t.isTrigger);
             if (triggerCollider == null)
@@ -329,7 +340,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         public virtual Vector3 GetPosition()
         {
-            //if (rb != null) return this.rb.position;
+            if (hasRb) return this.rb.position;
 
             try
             {
@@ -636,10 +647,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         public void SetRotation(Quaternion newRot)
         {
-            //TODO what if this entity does not have RB
-
-            this.transform.rotation = newRot;
-            //this.rb.transform.rotation = newRot;
+            if (hasRb)
+            {
+                this.rb.transform.rotation = newRot;
+            }
+            else
+            {
+                this.transform.rotation = newRot;
+            }
         }
 
         public void SetTransformRotation(Quaternion newRot)
@@ -2304,7 +2319,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         }
 
-        /*public void ActivateRigidBody(bool continous)
+        public void ActivateRigidBody(bool continous)
         {
             if (rb != null)
             {
@@ -2328,7 +2343,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
                 StartCoroutine(ScheduleRigidBodyChange(!continous));
             }
-        }*/
+        }
 
         protected float pushedByTrapTime;
 
@@ -2337,17 +2352,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             pushedByTrapTime = Time.time;
         }
 
-        //private WaitForSeconds twoSecondWaiter = new WaitForSeconds(2f);
-        //private bool temporarilyChangingRigidBodyType = false;
+        private WaitForSeconds twoSecondWaiter = new WaitForSeconds(2f);
+        private bool temporarilyChangingRigidBodyType = false;
 
-        /*private IEnumerator ScheduleRigidBodyChange(bool continous)
+        private IEnumerator ScheduleRigidBodyChange(bool continous)
         {
             yield return twoSecondWaiter;
 
             rb.collisionDetectionMode = continous ? CollisionDetectionMode2D.Continuous : CollisionDetectionMode2D.Discrete;
 
             temporarilyChangingRigidBodyType = false;
-        }*/
+        }
 
         protected IEnumerator RunNextFrame(Action a)
         {

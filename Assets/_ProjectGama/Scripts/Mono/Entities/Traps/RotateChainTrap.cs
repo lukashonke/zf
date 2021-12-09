@@ -287,7 +287,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        public void Fire(Vector3 target)
+        public void Fire(Vector3 target, Entity targetEntity)
         {
             throw new NotImplementedException();
         }

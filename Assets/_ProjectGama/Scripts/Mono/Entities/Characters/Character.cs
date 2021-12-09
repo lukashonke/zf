@@ -84,10 +84,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [HideInInspector]public GamaAnimator animator;
         [HideInInspector]public GamaPath gamaPath;
+        [HideInInspector]public bool hasGamaPath;
         [HideInInspector]public Seeker seeker;
         [HideInInspector] protected SimpleSmoothModifier simpleSmoothModifier;
         [HideInInspector] protected RaycastModifier raycastModifier;
-        [HideInInspector]protected RVOController rvoController;
+        [HideInInspector]public RVOController rvoController;
         [HideInInspector]public new SpriteRenderer renderer;
         [HideInInspector] public SpriteRenderer shadowRenderer;
         [HideInInspector][Tooltip("Objects spawned when this entity receives damage")] 
@@ -150,8 +151,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [FoldoutGroup("Movement")][Tooltip("If this has a value, this character will slowly walk to this position")][Sirenix.OdinInspector.ReadOnly]
         public Vector3? randomWanderTarget = null;
-        
-        [NonSerialized] public Vector3 currentForce;
 
         /// <summary>
         /// jake zvuky je schopen jeste slyset
@@ -358,7 +357,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         private Func<Path> pathToFind = null;
         private bool forceFindPathNow;
         private bool resetPath;
-        protected Path currentPath;
+        public Path currentPath;
 
         private MovementPathType pathToFindType;
         private MovementPathType currentPathType;
@@ -416,6 +415,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             gamaPath = GetComponent<GamaPath>();
+            hasGamaPath = gamaPath != null;
             bloodPrefabs = Gamesystem.References.bloodPrefabs;
 
             if (seeker != null)
@@ -516,6 +516,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             combat.FixedUpdate();
 
+            /*
             if (!stopAutoRotation)
             {
                 //TODO call only for needed characters
@@ -538,7 +539,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         nextRotation = Quaternion.RotateTowards(this.transform.rotation, newRotation, rotationSpeed * Time.fixedDeltaTime);
                         SetTransformRotation(nextRotation);
-                    }*/
+                    }#1#
                 }
                 else if (idleRotationTarget != null && idleRotationTarget.Value.target != null && currentPath == null && !isRooted)
                 {
@@ -551,7 +552,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     if (rotationTargetDifference < .5f && idleRotationTarget.Value.resetOnceRotated)
                     {
                         idleRotationTarget = null;
-                    }*/
+                    }#1#
                     
                     Quaternion nextRotation;
                     nextRotation = Quaternion.RotateTowards(this.transform.rotation, newRotation, rotationSpeed * Time.fixedDeltaTime);
@@ -566,10 +567,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         nextRotation = Quaternion.RotateTowards(this.transform.rotation, newRotation, rotationSpeed * Time.fixedDeltaTime);
                         SetTransformRotation(nextRotation);
-                    }*/
+                    }#1#
 
                 }
-            }
+            }*/
         }
 
         public virtual void OnTileChanged(Vector3Int newTile, Vector3Int oldTile)
@@ -1098,6 +1099,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (gamaPath != null)
             {
                 gamaPath.canMove = false;
+                gamaPath.ClearPath();
                 Destroy(gamaPath);
             }
 
@@ -1691,6 +1693,26 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
+        public Vector3? GetRotationTarget()
+        {
+            if (!stopAutoRotation)
+            {
+                if (rotationTarget != null && !isRooted &&
+                    CanRotateToRotationTarget())
+                {
+                    return rotationTarget.Value;
+                }
+                else if (idleRotationTarget != null &&
+                         idleRotationTarget.Value.target != null && currentPath == null &&
+                         !isRooted)
+                {
+                    return idleRotationTarget.Value.target.Value;
+                }
+            }
+
+            return null;
+        }
+
         /// <summary>
         /// returns true if this entity has a move target to move to
         /// </summary>
@@ -2182,26 +2204,26 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public virtual void StopTorque()
         {
-            
+            if (hasRb)
+            {
+                rb.angularVelocity = 0;
+            }
         }
 
         public virtual void ApplyTorque(float torque)
         {
-            
+            if (hasRb)
+            {
+                rb.AddTorque(torque);
+            }
         }
 
         public override void ApplyForce(Vector3 velocity)
         {
-            currentForce += velocity;
-            
-            /*if (this.rb != null)
+            if (hasRb)
             {
                 rb.AddForce(velocity);
             }
-            else
-            {
-                //TODO support simulated push
-            }*/
         }
 
         public virtual Vector3 Velocity()
@@ -2249,11 +2271,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 isRootedUntil = until;
 
-                /*if (this.rb != null)
+                if (hasRb)
                 {
                     this.rb.velocity = Vector2.zero;
-                }*/
-
+                }
+                
                 DisableMovement();
                 rootedBy = affector;
             }
@@ -2513,15 +2535,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             var point = AstarPath.active.GetNearest(GetPosition(), cachedNNConstraint);
             var nodePos = (Vector3) point.node.position;
 
-            /*if (this.rb != null)
+            if (hasRb)
             {
                 this.rb.position = nodePos;
             }
             else
             {
                 this.transform.position = nodePos;
-            }*/
-            this.transform.position = nodePos;
+            }
         }
 
         private PathSmoothingType currentPathSmoothing = PathSmoothingType.Default;
@@ -2816,9 +2837,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.OnEntityCreated();
 
-            if (gamaPath != null)
+            if (gamaPath != null || this is Trap)
             {
-                GameobjectHolder.Instance.movables.Add(this);
+                GameobjectHolder.Instance.AddMovable(this);
             }
         }
 
@@ -2826,7 +2847,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.OnEntityDestroyed();
             
-            GameobjectHolder.Instance.movables.Remove(this);
+            GameobjectHolder.Instance.RemoveMovable(this);
         }
 
 

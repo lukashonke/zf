@@ -1304,6 +1304,28 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.Zombie,
+                        label = "100 Zombies",
+                        hiddenInPriceSettings = true,
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.zombieCrippledPrefab,
+                            onSpawnAction = go =>
+                            {
+                                for (int i = 0; i < 100; i++)
+                                {
+                                    var pos = Utils.GenerateRandomPositionAround(go.transform.position, 1f, 0.1f);
+                                    Gamesystem.CreateObject(Gamesystem.References.zombieCrippledPrefab, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
+                                }
+                            }
+                        },
+                        ignoreBuildChecks = true
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Zombie,
                         label = "Crippled Zombies",
                         hiddenInPriceSettings = true,
                         priceItems = new ItemCost[0],

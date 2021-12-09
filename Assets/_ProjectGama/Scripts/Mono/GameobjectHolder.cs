@@ -4,10 +4,20 @@ using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
+using Assets._ProjectGama.Scripts.Mono.Movement.ZP;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
+using Assets._ProjectGama.Scripts.Util;
+using Pathfinding.RVO;
+using QFSW.QC.Editor.Tools;
+using Unity.Burst;
+using Unity.Collections;
+using Unity.Jobs;
+using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.Jobs;
 using Random = UnityEngine.Random;
 
 namespace Assets._ProjectGama.Scripts.Mono
@@ -33,23 +43,35 @@ namespace Assets._ProjectGama.Scripts.Mono
         public Dictionary<Type, List<Entity>> genericObjects = new Dictionary<Type, List<Entity>>();
         public List<Room> rooms = new List<Room>();
         public Dictionary<Vector3Int, int> customFloors = new Dictionary<Vector3Int, int>();
+        public List<ConstructionEntity> constructionEntities = new List<ConstructionEntity>();
 
         public List<Character> movables = new List<Character>();
 
-        public List<ConstructionEntity> constructionEntities = new List<ConstructionEntity>();
-        
+        private GamaPathJob gamaPathJob;
+        private ProjectilesJob projectilesJob;
+
+        private List<Projectile> interpolatedProjectiles = new List<Projectile>();
+
         public void Awake()
         {
             Instance = this;
         }
 
+        public void Start()
+        {
+            gamaPathJob = new GamaPathJob(this, RVOSimulator.active);
+            projectilesJob = new ProjectilesJob();
+        }
+
         public void Update()
         {
-            for (var index = 0; index < movables.Count; index++)
-            {
-                Character character = movables[index];
-                character.gamaPath.OnUpdate();
-            }
+            projectilesJob.Update(interpolatedProjectiles);
+        }
+
+        public void FixedUpdate()
+        {
+            gamaPathJob.FixedUpdate();
+            projectilesJob.FixedUpdate(interpolatedProjectiles);
         }
 
         public void AddStructure(Structure s)
@@ -97,6 +119,26 @@ namespace Assets._ProjectGama.Scripts.Mono
             var alivePlayers = players.Where(p => p.isAlive).ToArray();
 
             return alivePlayers[Random.Range(0, alivePlayers.Count())];
+        }
+
+        public void AddMovable(Character character)
+        {
+            movables.Add(character);
+        }
+
+        public void RemoveMovable(Character character)
+        {
+            movables.Remove(character);
+        }
+        
+        public void AddInterpolatedProjectile(Projectile projectile)
+        {
+            interpolatedProjectiles.Add(projectile);
+        }
+
+        public void RemoveInterpolatedProjectile(Projectile projectile)
+        {
+            interpolatedProjectiles.Remove(projectile);
         }
     }
 }

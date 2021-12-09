@@ -95,9 +95,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         
         public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
         {
-            var update = new GraphUpdateObject(GetPathfindingBounds());
+            //var update = new GraphUpdateObject(GetPathfindingBounds());
+            
+            Utils.UpdatePathfindingGraph(GetPathfindingBounds(), (node) => node.Walkable = destroying);
 
-            if (!destroying)
+            /*if (!destroying)
             {
                 update.modifyWalkability = true;
                 update.setWalkability = false;
@@ -108,7 +110,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
                 update.setWalkability = true;
             }
 
-            AstarPath.active.UpdateGraphs(update, Single.MinValue);
+            AstarPath.active.UpdateGraphs(update, Single.MinValue);*/
         }
 
         public override List<Entity> DropOnKill()

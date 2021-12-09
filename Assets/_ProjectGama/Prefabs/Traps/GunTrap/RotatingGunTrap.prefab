@@ -376,7 +376,7 @@ MonoBehaviour:
     SerializedFormat: 2
     SerializedBytes: 
     ReferencedUnityObjects:
-    - {fileID: 100000, guid: 9f67fb48a8974684db8f3e13ec9f76db, type: 3}
+    - {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -605,6 +605,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: currentPath
+      Entry: 6
+      Data: 
     - Name: reloadBar
       Entry: 6
       Data: 
@@ -633,9 +636,10 @@ MonoBehaviour:
   armor: 0
   maxHp: 10
   maxArmor: 0
+  rb: {fileID: 0}
+  hasRb: 0
   parentEntity: {fileID: 0}
   parentEntityEntity: {fileID: 0}
-  rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
   fowEvents: {fileID: 0}
@@ -679,6 +683,7 @@ MonoBehaviour:
   onDieEffect: {fileID: 0}
   fowUnit: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 0}
+  gamaPath: {fileID: 0}
   seeker: {fileID: 0}
   renderer: {fileID: 0}
   shadowRenderer: {fileID: 0}

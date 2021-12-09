@@ -20,6 +20,7 @@ GameObject:
   - component: {fileID: 5153963985612059641}
   - component: {fileID: 3045322812578575524}
   - component: {fileID: -6505396288517158347}
+  - component: {fileID: -1690125012158374699}
   m_Layer: 10
   m_Name: ShootingTarget
   m_TagString: Untagged
@@ -342,6 +343,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: currentPath
+      Entry: 6
+      Data: 
     - Name: zombieRageBar
       Entry: 6
       Data: 
@@ -379,9 +383,10 @@ MonoBehaviour:
   armor: 0
   maxHp: 101000
   maxArmor: 0
+  rb: {fileID: 0}
+  hasRb: 0
   parentEntity: {fileID: 0}
   parentEntityEntity: {fileID: 0}
-  rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
   fowEvents: {fileID: 0}
@@ -427,6 +432,7 @@ MonoBehaviour:
   receiveCriticalDamageEffect: {fileID: 1934169506257394260}
   gamaPath: {fileID: 0}
   seeker: {fileID: 0}
+  rvoController: {fileID: 0}
   renderer: {fileID: 0}
   shadowRenderer: {fileID: 0}
   bloodPrefabs: []
@@ -469,7 +475,7 @@ MonoBehaviour:
   moveSpeed: 1
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
-  rotationSpeed: 800
+  rotationSpeed: 12
   currentMovementSpeedMultiplier: 1
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
@@ -674,12 +680,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41a6c6c2d7b271e4cb88308f5f10bfbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  startHasRun: 0
+  waitingForPathCalculation: 0
+  reachedEndOfPath: 0
+  prevPosition1: {x: 0, y: 0, z: 0}
+  prevPosition2: {x: 0, y: 0, z: 0}
+  lastDeltaTime: 0
+  prevFrame: 0
   maxSpeed: 1
   endReachedDistance: 0.04
   pickNextWaypointDist: 0.04
   enableRotation: 1
   canMove: 0
   constrainInsideGraph: 0
+  currentWaypoint: 0
 --- !u!114 &-5975263202345834924
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -787,6 +801,27 @@ MonoBehaviour:
   raycastOffset: {x: 0, y: 0, z: 0}
   useGraphRaycasting: 0
   quality: 0
+--- !u!50 &-1690125012158374699
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7315946960774672195}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 2
+  m_LinearDrag: 5
+  m_AngularDrag: 5
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1001 &2731162774383691191
 PrefabInstance:
   m_ObjectHideFlags: 0

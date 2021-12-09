@@ -331,13 +331,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public override void FixedUpdate()
-        {
-            base.FixedUpdate();
-            
-            Debug.DrawRay(GetPosition(), Velocity(), Color.gray);
-        }
-
         // Update is called once per frame
         public override void Update()
         {

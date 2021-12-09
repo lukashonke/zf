@@ -300,7 +300,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             if (nextAngleToAttackTargetTime < Time.time && soldier.attackTarget != null)
             {
                 nextAngleToAttackTargetTime = Time.time + angleToAttackTimeInterval;
-                angleToAttackTarget = Math.Abs(Utils.AngleToTarget(soldier.transform.rotation, soldier.GetPosition(), soldier.attackTarget.GetPosition()));
+                angleToAttackTarget = Math.Abs(Utils.AngleToTarget(soldier.rb.transform.rotation, soldier.GetPosition(), soldier.attackTarget.GetPosition()));
             }
 
             //TODO nový panic rezim - bude random strilet
@@ -470,7 +470,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                 //Debug.DrawRay(position, heading * 10f, Color.green, 1f);
 
                 var heading = Quaternion.Euler(new Vector3(0, 0, missDegrees)) * (targetPosition - position).normalized;
-                rb.velocity = heading * projectile.speed;
+
+                if (projectile.usePhysics)
+                {
+                    projectile.ShootPhysics(heading * projectile.speed);
+                }
+                else
+                {
+                    projectile.ShootInterpolate(projectile.speed, heading, targetEntity);
+                }
 
                 if (soldier.shootEffect != null)
                 {

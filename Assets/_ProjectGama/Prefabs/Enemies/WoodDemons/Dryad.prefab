@@ -80,6 +80,7 @@ GameObject:
   - component: {fileID: -358468426250257413}
   - component: {fileID: -1290059459987421290}
   - component: {fileID: -1278892875212504729}
+  - component: {fileID: 8899294584601524919}
   m_Layer: 10
   m_Name: Dryad
   m_TagString: Untagged
@@ -403,6 +404,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: currentPath
+      Entry: 6
+      Data: 
     - Name: zombieRageBar
       Entry: 6
       Data: 
@@ -440,9 +444,10 @@ MonoBehaviour:
   armor: 0
   maxHp: 200
   maxArmor: 0
+  rb: {fileID: 0}
+  hasRb: 0
   parentEntity: {fileID: 0}
   parentEntityEntity: {fileID: 0}
-  rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
   fowEvents: {fileID: 0}
@@ -488,6 +493,7 @@ MonoBehaviour:
   receiveCriticalDamageEffect: {fileID: 7515063037958490647}
   gamaPath: {fileID: 0}
   seeker: {fileID: 0}
+  rvoController: {fileID: 0}
   renderer: {fileID: 0}
   shadowRenderer: {fileID: 0}
   bloodPrefabs: []
@@ -530,7 +536,7 @@ MonoBehaviour:
   moveSpeed: 0.9
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
-  rotationSpeed: 800
+  rotationSpeed: 12
   currentMovementSpeedMultiplier: 1
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
@@ -735,12 +741,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41a6c6c2d7b271e4cb88308f5f10bfbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  startHasRun: 0
+  waitingForPathCalculation: 0
+  reachedEndOfPath: 0
+  prevPosition1: {x: 0, y: 0, z: 0}
+  prevPosition2: {x: 0, y: 0, z: 0}
+  lastDeltaTime: 0
+  prevFrame: 0
   maxSpeed: 1
   endReachedDistance: 0.04
   pickNextWaypointDist: 0.04
   enableRotation: 1
   canMove: 1
   constrainInsideGraph: 0
+  currentWaypoint: 0
 --- !u!114 &301210100777349799
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -868,6 +882,27 @@ MonoBehaviour:
   raycastOffset: {x: 0, y: 0, z: 0}
   useGraphRaycasting: 0
   quality: 0
+--- !u!50 &8899294584601524919
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7315946960774672195}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 2
+  m_LinearDrag: 5
+  m_AngularDrag: 5
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1001 &1027269538319634916
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1324,15 +1359,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 75cb5336dd57c6140bf8ea9b352a9fa2, type: 3}
---- !u!4 &5005996726316167891 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4553287630450876396, guid: 75cb5336dd57c6140bf8ea9b352a9fa2,
-    type: 3}
-  m_PrefabInstance: {fileID: 8811391104485403967}
-  m_PrefabAsset: {fileID: 0}
 --- !u!198 &5005996726316167900 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 4553287630450876387, guid: 75cb5336dd57c6140bf8ea9b352a9fa2,
+    type: 3}
+  m_PrefabInstance: {fileID: 8811391104485403967}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5005996726316167891 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4553287630450876396, guid: 75cb5336dd57c6140bf8ea9b352a9fa2,
     type: 3}
   m_PrefabInstance: {fileID: 8811391104485403967}
   m_PrefabAsset: {fileID: 0}

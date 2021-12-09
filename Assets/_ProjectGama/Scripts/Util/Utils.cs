@@ -1639,7 +1639,18 @@ namespace Assets._ProjectGama.Scripts.Util
             {
                 return mouseTile == Gamesystem.Instance.StructuresTilemap.WorldToCell(entity.GetPosition());
             }
+        }
 
+        public static void UpdatePathfindingGraph(Bounds bounds, Action<GridNode> func)
+        {
+            AstarPath.active.AddWorkItem(new AstarWorkItem(ctx =>
+            {
+                var gridGraph = AstarPath.active.data.gridGraph;
+                foreach (var node in gridGraph.GetNodesInRegion(bounds))
+                {
+                    func((GridNode) node);
+                }
+            }));
         }
     }
 }

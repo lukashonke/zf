@@ -895,7 +895,7 @@ namespace Pathfinding {
 	}
 
 	/// <summary>
-	/// Integer Rectangle.
+	/// Integer Rectangle.	
 	/// Uses an inclusive coordinate range.
 	///
 	/// Works almost like UnityEngine.Rect but with integer coordinates

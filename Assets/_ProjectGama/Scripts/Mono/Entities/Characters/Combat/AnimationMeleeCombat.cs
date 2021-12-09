@@ -163,7 +163,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             //if (nextAngleToAttackTargetTime < Time.time && soldier.attackTarget != null)
             {
                 nextAngleToAttackTargetTime = Time.time + angleToAttackTimeInterval;
-                angleToAttackTarget = Math.Abs(Utils.AngleToTarget(soldier.transform.rotation, soldier.GetPosition(), soldier.attackTarget.GetPosition()));
+                angleToAttackTarget = Math.Abs(Utils.AngleToTarget(soldier.rb.transform.rotation, soldier.GetPosition(), soldier.attackTarget.GetPosition()));
             }
 
             var retValue = angleToAttackTarget < this.maxAngleToAttack;

@@ -85,7 +85,7 @@ public class FlamethrowerTrap : ShootingTrap
         ammo--;
         while (currentFireDuration < this.FireDuration)
         {
-            this.Fire(Vector3.zero);
+            this.Fire(Vector3.zero, null);
             currentFireDuration += .5f;
             yield return waiter;
         }
@@ -133,7 +133,7 @@ public class FlamethrowerTrap : ShootingTrap
     public float raycastAngle = 2.5f;
     private RaycastHit2D[] buffer = new RaycastHit2D[1024];
 
-    public override void Fire(Vector3 target)
+    public override void Fire(Vector3 target, Entity targetEntity)
     {
         //RaycastAndDamage(transform.position, GetForwardVector(0));
         //RaycastAndDamage(transform.position, GetForwardVector(-raycastAngle));

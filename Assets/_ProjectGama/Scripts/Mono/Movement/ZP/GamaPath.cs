@@ -5,6 +5,8 @@ using Assets._ProjectGama.Scripts.Util;
 using Pathfinding;
 using Pathfinding.RVO;
 using Pathfinding.Util;
+using Unity.Collections;
+using Unity.Mathematics;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
@@ -24,16 +26,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
         private RVOController rvoController;
 
         // private fields
-        private Path path;
-        private bool startHasRun = false;
-        private bool waitingForPathCalculation = false;
-        private bool reachedEndOfPath;
+        public Path path;
+        public NativeArray<float3> pathWaypoints;
+        public bool startHasRun = false;
+        public bool waitingForPathCalculation = false;
+        public bool reachedEndOfPath;
         public PathInterpolator interpolator = new PathInterpolator();
 
-        private Vector3 prevPosition1;
-        private Vector3 prevPosition2;
-        protected float lastDeltaTime;
-        protected int prevFrame;
+        public Vector3 prevPosition1;
+        public Vector3 prevPosition2;
+        public float lastDeltaTime;
+        public int prevFrame;
 
         // configs
         public float maxSpeed = 1f;
@@ -43,7 +46,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
         public bool canMove = true;
         public bool constrainInsideGraph = false;
 
-        private int currentWaypoint = 0;
+        public int currentWaypoint = 0;
 
         private float nextRunTime;
 
@@ -60,13 +63,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
             return character.aiMovementBlockedUntil < Time.time && character.CanMoveByItself();
         }
 
+        public bool DoMove()
+        {
+            return path != null && canMove /*interpolator.valid*/ && CanMoveByItself();
+        }
+
         //private float lastTime;
 
         public void OnUpdate() 
         {
-            if (canMove && path != null/*interpolator.valid*/ && CanMoveByItself()) 
+            if (DoMove()) 
             {
-                var pos = tr.position;
+                var pos = rb.position;
 
                 float delta = Time.fixedDeltaTime;
                 
@@ -136,7 +144,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                         character.SetRotationTarget(desiredPosition);
                     }
 
-                    tr.position = pos + moveDelta;
+                    rb.MovePosition(pos + ToPlane(moveDelta));;
                 }
                 else
                 {
@@ -144,6 +152,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                     {
                         path.Release(this);
                         path = null;
+                        pathWaypoints.Dispose();
                         return;
                     }
 
@@ -174,19 +183,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                             moveDelta = desiredVelocity * delta;
                         }
 
-                        //ClampToNavmesh(desiredPosition);
-
                         if (enableRotation)
                         {
                             character.SetRotationTarget(desiredPosition);
                         }
 
-                        tr.position = pos + moveDelta;
+                        rb.MovePosition(pos + ToPlane(moveDelta));
                     }
                     else
                     {
                         path.Release(this);
                         path = null;
+                        pathWaypoints.Dispose();
                     }
                 }
             }
@@ -280,10 +288,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
 			}
 
 			// Release the previous path.
-			if (path != null) path.Release(this);
+            if (path != null)
+            {
+                path.Release(this);
+                pathWaypoints.Dispose();
+            }
 
 			// Replace the old path
 			path = p;
+            
+            pathWaypoints = new NativeArray<float3>(path.vectorPath.Count, Allocator.Persistent);
+            for (int i = 0; i < path.vectorPath.Count; i++)
+                pathWaypoints[i] = path.vectorPath[i];
 
 			// Make sure the path contains at least 2 points
 			if (path.vectorPath.Count == 1) path.vectorPath.Add(path.vectorPath[0]);
@@ -330,7 +346,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
         public void ClearPath()
         {
             interpolator.SetPath(null);
-            path = null;
+
+            if (path != null)
+            {
+                path = null;
+                pathWaypoints.Dispose();
+            }
             reachedEndOfPath = false;
         }
 
@@ -356,6 +377,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
             // Make sure we no longer receive callbacks when paths complete
             seeker.pathCallback -= OnPathComplete;
 
+            if (path != null)
+            {
+                path = null;
+                pathWaypoints.Dispose();
+            }
+            
             //TODO
             //velocity2D = Vector3.zero;
 
@@ -390,7 +417,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
             }
         }
 
-        public Vector3 position { get { return tr.position; } }
+        public Vector3 position { get { return rb.position; } }
 
         public Vector3 velocity 
         {

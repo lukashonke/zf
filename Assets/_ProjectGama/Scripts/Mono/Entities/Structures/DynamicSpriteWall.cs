@@ -46,7 +46,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public void UpdateCurrentSprite()
         {
             var renderer = GetComponent<SpriteRenderer>();
-            var collider = GetComponent<BoxCollider2D>();
 
             var shadow = gameObject.transform.parent.Find("Shadow");
             var shadowRenderer = shadow.GetComponent<SpriteRenderer>();
@@ -65,9 +64,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             this.transform.position = originalPosition + move;
             shadow.transform.position = this.transform.position + Gamesystem.Instance.visualSettings.shadowPosition[ShadowType.Wall];
 
-            Vector2 size = renderer.sprite.bounds.size;
-            collider.size = size;
-            collider.offset = renderer.sprite.bounds.center;
+            //Vector2 size = renderer.sprite.bounds.size;
+            //collider.size = size;
+            //collider.offset = renderer.sprite.bounds.center;
 
             var lightCollider = GetComponent<LightCollider2D>();
             if (lightCollider != null)

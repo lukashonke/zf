@@ -24,6 +24,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Object = UnityEngine.Object;
+using Random = UnityEngine.Random;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 {
@@ -179,16 +180,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 Gamesystem.Instance.FogOfWar.SetFog(GetPosition(), 0);
 
                 UpdateNeighbours();
-            }
-        }
-
-        public override void FixedUpdate()
-        {
-            base.FixedUpdate();
-
-            if (this is BaseCenter)
-            {
                 
+                StartCoroutine(RegenerateHpCoroutine());
             }
         }
 
@@ -196,7 +189,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             if (isBuilding)
             {
-                var update = new GraphUpdateObject(physicsCollider.bounds);
+                Utils.UpdatePathfindingGraph(physicsCollider.bounds, (node) => node.Tag = (uint) (destroying ? 0 : Utils.pathfindingBuildingTag));
+                
+                /*var update = new GraphUpdateObject(physicsCollider.bounds);
                 
                 if (!destroying)
                 {
@@ -209,7 +204,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     update.setTag = 0;
                 }
 
-                AstarPath.active.UpdateGraphs(update, Single.MinValue);
+                AstarPath.active.UpdateGraphs(update, Single.MinValue);*/
             }
             else
             {
@@ -219,19 +214,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         public bool isBuilding = false;
         
-        public override void Update()
-        {
-            base.Update();
-
-            if (hp < maxHp && !regeneratingHp)
-            {
-                StartCoroutine(RegenerateHpCoroutine());
-            }
-
-            //Gamesystem.Instance.FogOfWar.SetFog(GetPosition(), 0);
-            //this works but might not be needed
-        }
-
         public override ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation, AttackType attackType)
         {
             lastReceivedDamage = Time.time;
@@ -283,38 +265,38 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         private float lastReceivedDamage;
         
 
-        private bool regeneratingHp = false;
         protected virtual IEnumerator RegenerateHpCoroutine()
         {
-            regeneratingHp = true;
-
-            var waiter = new WaitForSeconds(regenerateHpIntervalSec);
-
+            var waiter = new WaitForSeconds(Random.Range(0, regenerateHpIntervalSec));
+            
             yield return waiter;
+            
+            waiter = new WaitForSeconds(regenerateHpIntervalSec);
 
-            while (isAlive && hp < maxHp)
+            while (isAlive)
             {
-                if (lastReceivedDamage + delayToRegenerateHpSinceReceivedDamage < Time.time)
+                if (hp < maxHp)
                 {
-                    hp += regenerateHpAmount;
-                    if (hp > maxHp)
+                    if (lastReceivedDamage + delayToRegenerateHpSinceReceivedDamage < Time.time)
                     {
-                        hp = maxHp;
-                    }
+                        hp += regenerateHpAmount;
+                        if (hp > maxHp)
+                        {
+                            hp = maxHp;
+                        }
 
-                    if (healthbar != null)
-                    {
-                        healthbar.SetHp(hp);
-                        healthbar.SetArmor(armor);
-                    }
+                        if (healthbar != null)
+                        {
+                            healthbar.SetHp(hp);
+                            healthbar.SetArmor(armor);
+                        }
 
-                    UpdateDamageOverlay();
+                        UpdateDamageOverlay();
+                    }
                 }
 
                 yield return waiter;
             }
-
-            regeneratingHp = false;
         }
 
         protected void UpdateNeighbours()
