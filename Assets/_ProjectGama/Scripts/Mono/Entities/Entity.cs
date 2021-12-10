@@ -161,9 +161,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         
         [HideInInspector]
         public PlayerAimingState aimingState;
-        
         public EntityEffects effects;
-
+        public bool HasKillIndicator = false;
+        
         /// <summary>
         /// saved material of this entity
         /// </summary>

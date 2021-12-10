@@ -835,7 +835,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 if (attackTargetVisualiser == null)
                 {
-                    attackTargetVisualiser = Instantiate(Gamesystem.References.markKillIndicator, attackTarget.GetPosition(), Quaternion.identity);
+                    if (!attackTarget.HasKillIndicator)
+                    {
+                        attackTargetVisualiser = Instantiate(Gamesystem.References.markKillIndicator, attackTarget.GetPosition(), Quaternion.identity);
+                        attackTarget.HasKillIndicator = true;
+                    }
                 }
                 else
                 {
@@ -845,6 +849,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             else if (attackTargetVisualiser != null)
             {
                 Destroy(attackTargetVisualiser);
+                attackTarget.HasKillIndicator = false;
             }
         }
 
