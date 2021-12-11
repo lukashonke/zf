@@ -976,7 +976,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 2
-  radiusBackingField: 0.09
+  radiusBackingField: 0.14
   heightBackingField: 2
   centerBackingField: 1
   locked: 0
@@ -1051,6 +1051,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  anyDirty: 0
 --- !u!114 &4847224476293618832
 MonoBehaviour:
   m_ObjectHideFlags: 0

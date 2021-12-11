@@ -238,7 +238,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
                     this.placeholders = selected.Select(s => Utils.CreatePlaceholder(s.gameObject, Quaternion.LookRotation(this.transform.position - (this.transform.position + rotateTargetVector3), Vector3.forward))).ToList();
             }
 
-            var step = dist / (selected.Count-1);
+            const float minStep = 0.65f;
+            var step = Mathf.Max(minStep, dist / (selected.Count-1));
 
             List<Vector3> targets = null;
 
