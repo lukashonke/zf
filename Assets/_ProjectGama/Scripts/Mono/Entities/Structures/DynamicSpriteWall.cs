@@ -58,11 +58,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             if (rotation != null)
             {
                 this.transform.rotation = Quaternion.Euler(0, 0, rotation.Value);
-                shadow.transform.rotation = this.transform.rotation;
+                //shadow.transform.rotation = this.transform.rotation;
             }
-
+            
             this.transform.position = originalPosition + move;
-            shadow.transform.position = this.transform.position + Gamesystem.Instance.visualSettings.shadowPosition[ShadowType.Wall];
+            shadow.transform.localPosition = Vector3.zero;
+            //shadow.transform.position = this.transform.position + Gamesystem.Instance.visualSettings.shadowPosition[ShadowType.Wall];
 
             //Vector2 size = renderer.sprite.bounds.size;
             //collider.size = size;
