@@ -32,3 +32,4 @@ MonoBehaviour:
     jobsPerFrame: 30
   - queue: 5
     jobsPerFrame: 30
+  statusbarUpdatePerFrame: 30

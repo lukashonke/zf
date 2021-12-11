@@ -1111,6 +1111,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (statusbar != null)
             {
+                GameobjectHolder.Instance.RemoveStatusBar(statusbar);
+
                 statusbar.DeleteMe();
                 Destroy(statusbar);
             }
@@ -1377,11 +1379,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     hp = maxHp;
                 }
 
-                if (healthbar != null)
-                {
-                    healthbar.SetHp(hp);
-                    healthbar.SetArmor(armor);
-                }
+                UpdateHealthBar();
             }
         }
 
@@ -2139,11 +2137,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     kp.Value.progressSr.enabled = true;
                 }
             }
-            
-            if (healthbar != null)
-            {
-                healthbar.enabled = true;
-            }
         }
 
         public override void OnFogOfWarExit()
@@ -2163,11 +2156,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     kp.Value.mainSr.enabled = false;
                     kp.Value.progressSr.enabled = false;
                 }
-            }
-
-            if (healthbar != null)
-            {
-                healthbar.enabled = false;
             }
         }
 

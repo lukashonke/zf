@@ -63,8 +63,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [HideInInspector][FoldoutGroup("References")] public Collider2D physicsCollider; // if entity has a non-Trigger collider, its here. Otherwise any collider is here.
         [HideInInspector][FoldoutGroup("References")] public FogOfWarEvents fowEvents; // fog of war event subscriberCh
 
-        [HideInInspector][FoldoutGroup("References")] public Healthbar healthbar; // TODO healthbar should be replaced by more generic statusbar
         [HideInInspector][FoldoutGroup("References")] public Statusbar statusbar;
+        
+        [HideInInspector][FoldoutGroup("References")]public StatusbarData healthBar;
+        
         [HideInInspector][FoldoutGroup("References")] protected GameObject selectedIndicator;
         
         [HideInInspector][FoldoutGroup("References")] public SpriteRenderer spriteRenderer;
@@ -265,16 +267,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         public virtual void Start()
         {
-            healthbar = this.gameObject.GetComponent<Healthbar>();
-            if (healthbar != null)
-            {
-                healthbar.SetMaxHp(maxHp);
-                healthbar.SetMaxArmor(maxArmor);
-                healthbar.SetHp(hp);
-                healthbar.SetArmor(armor);
-            }
-
             statusbar = this.gameObject.GetComponent<Statusbar>();
+            if (statusbar != null)
+            {
+                GameobjectHolder.Instance.AddStatusBar(statusbar);
+                
+                healthBar = statusbar.LoadBar(StatusbarTypes.Health, false);
+                healthBar.maxValue = maxHp;
+                healthBar.value = hp;
+            }
 
             fowEvents = this.gameObject.GetComponent<FogOfWarEvents>();
             
@@ -518,11 +519,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
                 hp -= toDamage;
 
-                if (healthbar != null)
-                {
-                    healthbar.SetArmor(armor);
-                    healthbar.SetHp(hp);
-                }
+                UpdateHealthBar();
                 
                 if (isCritical)
                 {
@@ -591,11 +588,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                         hp = maxHp;
                     }                    
 
-                    if (healthbar != null)
-                    {
-                        healthbar.SetArmor(armor);
-                        healthbar.SetHp(hp);
-                    }
+                    UpdateHealthBar();
                 }                
             }
             return true;
@@ -768,13 +761,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         public virtual void DeleteMe()
         {
-            if (healthbar != null)
-            {
-                healthbar.DeleteMe();
-            }
-
             if (statusbar != null)
             {
+                GameobjectHolder.Instance.RemoveStatusBar(statusbar);
+
                 statusbar.DeleteMe();
             }
             
@@ -2220,6 +2210,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                     {
                         entity.NotifyNearbyStructureChanged(this);
                     }
+                }
+            }
+        }
+
+        public void UpdateHealthBar()
+        {
+            if (healthBar != null)
+            {
+                bool doRecalc = healthBar.value != hp || healthBar.maxValue != maxHp;
+                
+                healthBar.value = hp;
+                healthBar.maxValue = maxHp;
+
+                healthBar.show = hp < maxHp;
+
+                if (doRecalc)
+                {
+                    statusbar.Recalculate(healthBar);
                 }
             }
         }

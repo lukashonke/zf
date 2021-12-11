@@ -284,12 +284,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                         {
                             hp = maxHp;
                         }
-
-                        if (healthbar != null)
-                        {
-                            healthbar.SetHp(hp);
-                            healthbar.SetArmor(armor);
-                        }
+                        
+                        UpdateHealthBar();
 
                         UpdateDamageOverlay();
                     }

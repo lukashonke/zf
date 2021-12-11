@@ -69,15 +69,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
             if (meleeAttacking)
             {
-                if (character.meleeAttackBar != null && character.meleeAttackBar.shown)
+                if (character.meleeAttackBar != null)
                 {
-                    character.meleeAttackBar.value += (int)(Time.deltaTime * 1000);
-
-                    if (nextUpdateStatusbar < Time.time)
+                    if (character.meleeAttackBar.shown)
                     {
-                        character.statusbar.Recalculate(character.meleeAttackBar);
-                        this.nextUpdateStatusbar = Time.time + updateStatusbarInterval;
+                        character.meleeAttackBar.value += (int)(Time.deltaTime * 1000);
+
+                        if (nextUpdateStatusbar < Time.time)
+                        {
+                            character.statusbar.Recalculate(character.meleeAttackBar);
+                            this.nextUpdateStatusbar = Time.time + updateStatusbarInterval;
+                        }
                     }
+                    
+                    
                 }
             }
         }

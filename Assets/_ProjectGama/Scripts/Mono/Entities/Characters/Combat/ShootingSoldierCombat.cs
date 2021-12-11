@@ -130,8 +130,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                             aimingTime += Time.deltaTime;
                             if (soldier.aimBar.show)
                             {
+                                var prevValue = soldier.aimBar.value;
+                                
                                 soldier.aimBar.value = (int)(aimingTime * 1000); // to ms
-                                soldier.statusbar.Recalculate(soldier.aimBar);
+
+                                if (soldier.aimBar.value - prevValue > 49)
+                                {
+                                    soldier.statusbar.Recalculate(soldier.aimBar);
+                                }
                             }
 
                             SetAimAnimation(soldier, true);

@@ -15,6 +15,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         public const bool useQueuesForAi = false;
 
         public const bool throttleAi = true;
+
+        public int statusbarUpdatePerFrame = 30;
     }
 
     [Serializable]

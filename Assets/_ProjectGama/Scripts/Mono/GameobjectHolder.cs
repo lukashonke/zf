@@ -48,8 +48,11 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private GamaPathJob gamaPathJob;
         private ProjectilesJob projectilesJob;
+        private StatusbarJob statusbarJob;
 
         private List<Projectile> interpolatedProjectiles = new List<Projectile>();
+
+        private List<Statusbar> statusBars = new List<Statusbar>();
 
         public void Awake()
         {
@@ -60,6 +63,9 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             gamaPathJob = new GamaPathJob(this, RVOSimulator.active);
             projectilesJob = new ProjectilesJob();
+            
+            statusbarJob = new StatusbarJob();
+            statusbarJob.Start(this, statusBars);
         }
 
         public void Update()
@@ -71,6 +77,11 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             gamaPathJob.FixedUpdate();
             projectilesJob.FixedUpdate(interpolatedProjectiles);
+        }
+
+        public void LateUpdate()
+        {
+            statusbarJob.LateUpdate(statusBars);
         }
 
         public void AddStructure(Structure s)
@@ -138,6 +149,16 @@ namespace Assets._ProjectGama.Scripts.Mono
         public void RemoveInterpolatedProjectile(Projectile projectile)
         {
             interpolatedProjectiles.Remove(projectile);
+        }
+        
+        public void AddStatusBar(Statusbar sb)
+        {
+            statusBars.Add(sb);
+        }
+
+        public void RemoveStatusBar(Statusbar sb)
+        {
+            statusBars.Remove(sb);
         }
     }
 }

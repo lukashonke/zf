@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 7315946960774672192}
   - component: {fileID: 7315946960774672250}
   - component: {fileID: 8702750734133715455}
-  - component: {fileID: 7315946960774672254}
   - component: {fileID: -4260504730755098326}
   - component: {fileID: -4877229314817423213}
   - component: {fileID: 3470297156089684736}
@@ -122,6 +121,9 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: healthBar
+      Entry: 6
+      Data: 
     - Name: markedCarriedById
       Entry: 7
       Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
@@ -392,7 +394,6 @@ MonoBehaviour:
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
   fowEvents: {fileID: 0}
-  healthbar: {fileID: 0}
   statusbar: {fileID: 0}
   spriteRenderer: {fileID: 0}
   parentCompositeStructure: {fileID: 0}
@@ -433,6 +434,7 @@ MonoBehaviour:
   fowUnit: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 7070663151039179887}
   gamaPath: {fileID: 0}
+  hasGamaPath: 0
   seeker: {fileID: 0}
   rvoController: {fileID: 0}
   renderer: {fileID: 0}
@@ -625,24 +627,6 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
---- !u!114 &7315946960774672254
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7315946960774672195}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e7b8d4c0bc037543a8e4354a362ccad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealth: 100
-  curHealth: 100
-  maxArmor: 0
-  curArmor: 0
-  displayThresholdPercent: 0.9
-  forceDraw: 0
 --- !u!114 &-4260504730755098326
 MonoBehaviour:
   m_ObjectHideFlags: 0
