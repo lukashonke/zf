@@ -1,78 +1,148 @@
 ﻿
 using UnityEngine;
-using LightSettings;
+using FunkyCode.LightSettings;
 
-[System.Serializable]
-public class LayerSetting {
-	public int layerID = 0;
-	public LightLayerType type = LightLayerType.ShadowAndMask;
+namespace FunkyCode
+{
+	[System.Serializable]
+	public class LayerSetting
+	{
+		public int layerID = 0;
+		public LightLayerType type = LightLayerType.ShadowAndMask;
 
-	public LightLayerSorting sorting = LightLayerSorting.None;
-	public LightLayerSortingIgnore sortingIgnore = LightLayerSortingIgnore.None;
+		public LightLayerSorting sorting = LightLayerSorting.None;
+		public LightLayerSortingIgnore sortingIgnore = LightLayerSortingIgnore.None;
 
-	public LightLayerShadowEffect shadowEffect = LightLayerShadowEffect.Default;
-	public int shadowEffectLayer = 0;
+		public LightLayerShadowEffect shadowEffect = LightLayerShadowEffect.LegacyCPU;
+		public int shadowEffectLayer = 0;
 
-	public LightLayerMaskEffect maskEffect = LightLayerMaskEffect.AlwaysLit;
-	public float maskEffectDistance = 1;
+		public LightLayerMaskLit maskLit = LightLayerMaskLit.AlwaysLit;
+		public float maskLitDistance = 1;
 
-	public int GetLayerID() {
-		int layer = (int)layerID;
+		public int GetLayerID()
+		{
+			int layer = (int)layerID;
 
-		if (layer < 0) {
-			return(-1);
+			if (layer < 0)
+			{
+				return(-1);
+			}
+
+			return(layer);
+		}
+	}
+
+	public class DayMaskColor
+	{
+		public static Color Get(DayLightCollider2D id)
+		{
+			if (id.maskLit == DayLightCollider2D.MaskLit.LitAbove)
+			{
+				return(LitAbove());
+			}
+
+			return(new Color(1, 1, 1, 1));
 		}
 
-		return(layer);
-	}
-}
+		public static Color LitAbove()
+		{
+			float q = Mathf.Cos((Lighting2D.DayLightingSettings.direction + 90) * Mathf.Deg2Rad) * 2;
 
-public class LayerSettingColor {
-    public static Color Get(Vector2 position, LayerSetting layerSetting, MaskEffect maskEffect) {
-		if (maskEffect == MaskEffect.Unlit) {
-			return(Color.black);
+			q = Mathf.Min(q, 1);
+			q = Mathf.Max(q, 0);
+
+			return(new Color(q, q, q, 1));
 		}
-		
-		if (layerSetting.maskEffect == LightLayerMaskEffect.AboveLit) {
-            return(LayerSettingsColorEffects.GetColor(position, layerSetting));
-        } else if (layerSetting.maskEffect == LightLayerMaskEffect.NeverLit) {
-			return(Color.black);
-		} else {
-            return(Color.white);
-        }
 	}
-}
 
-public class LayerSettingsColorEffects {
-	public static Color GetColor(Vector2 position, LayerSetting layerSetting) {
-		float distance = layerSetting.maskEffectDistance;
+	public class LayerSettingColor
+	{
+		public static Color Get(LightColliderShape lightShape, Vector2 position, LayerSetting layerSetting, MaskLit maskLit, float maskTranslucency, float maskLitCustom)
+		{
+			switch(maskLit)
+			{
+				case MaskLit.Unlit:
 
-		float pos, c;
-		
-		if (distance > 0) {
-			pos = (position.y - distance / 2) / distance;
+					return(Color.black);
 
-			c = (pos  + 1);
-		} else {
-			pos = position.y;
+				case MaskLit.Isometric:
 
-			if (pos < 0) {
-				c = 0;
-			} else {
-				c = 1;
+					Rect rect = lightShape.GetIsoWorldRect();
+
+					if (rect.width < rect.height)
+					{
+						float x = position.y + position.x / 2;
+
+						return(LitAbove(x, layerSetting));
+					}
+						else
+					{
+						float y = position.y - position.x / 2;	
+
+						return(LitAbove(y, layerSetting));
+					}
+				
+				case MaskLit.Custom:
+
+					return(new Color(maskLitCustom, maskLitCustom, maskLitCustom, 1));
+				
+				case MaskLit.LitAbove:
+
+					return(LitAbove(position.y, layerSetting));
+			}
+
+			switch(layerSetting.maskLit)
+			{
+				case LightLayerMaskLit.AboveLit:
+
+					return(LitAbove(position.y, layerSetting));
+
+				case LightLayerMaskLit.NeverLit:
+
+					return(Color.black);
+
+				default:
+				
+					return(new Color(1, 1, 1, maskTranslucency));	
 			}
 		}
-		
 
+		// Light Tilemap
+		public static Color Get(Vector2 position, LayerSetting layerSetting, MaskLit maskLit, float maskTranslucency, float maskLitCustom)
+		{
+			if (maskLit == MaskLit.Unlit)
+			{
+				return(Color.black);
+			}
 
-		if (c < 0) {
-			c = 0;
+			if (maskLit == MaskLit.Custom)
+			{
+				return(new Color(maskLitCustom, maskLitCustom, maskLitCustom, 1));
+			}
+			
+			if (layerSetting.maskLit == LightLayerMaskLit.AboveLit)
+			{
+				return(LitAbove(position.y, layerSetting));
+			}
+				else if (layerSetting.maskLit == LightLayerMaskLit.NeverLit)
+			{
+				return(Color.black);
+			} 
+				else
+			{
+				return(new Color(1, 1, 1, maskTranslucency));
+			}
 		}
 
-		if (c > 1) {
-			c = 1;
-		}
+		public static Color LitAbove(float positionDistance, LayerSetting layerSetting)
+		{
+			float effectDistance = layerSetting.maskLitDistance;
+			float q = (positionDistance + effectDistance / 1.5f) / effectDistance;
 
-		return(new Color(c, c, c, 1));
+			q = Mathf.Min(q, 1);
+			q = Mathf.Max(q, 0);
+			
+			return(new Color(q, q, q, 1));
+		}
 	}
 }

@@ -1,55 +1,55 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEditor;
+﻿using UnityEditor;
 using UnityEngine;
 using UnityEditor.SceneManagement;
 using UnityEngine.SceneManagement;
-using LightingTilemapCollider;
+using FunkyCode.LightTilemapCollider;
 
-#if UNITY_2017_4_OR_NEWER
+namespace FunkyCode
+{
+	[CustomEditor(typeof(LightTilemapRoom2D))]
+	public class LightTilemapRoom2DEditor : Editor
+	{
+		override public void OnInspectorGUI()
+		{
+			LightTilemapRoom2D script = target as LightTilemapRoom2D;
 
-[CustomEditor(typeof(LightTilemapRoom2D))]
-public class LightTilemapRoom2DEditor : Editor {
+			script.lightLayer = EditorGUILayout.Popup("Layer (Light)", script.lightLayer, Lighting2D.Profile.layers.lightLayers.GetNames());
 
-	override public void OnInspectorGUI() {
-		LightTilemapRoom2D script = target as LightTilemapRoom2D;
+			EditorGUILayout.Space();
 
-		script.nightLayer = EditorGUILayout.Popup("Night Layer", script.nightLayer, Lighting2D.Profile.layers.nightLayers.GetNames());
+			script.mapType = (MapType)EditorGUILayout.EnumPopup("Map Type", script.mapType);
 
-		EditorGUILayout.Space();
+			EditorGUILayout.Space();
 
-		script.mapType = (MapType)EditorGUILayout.EnumPopup("Map Type", script.mapType);
+			script.maskType = (LightTilemapRoom2D.MaskType)EditorGUILayout.EnumPopup("Mask Type", script.maskType);
+			
+			EditorGUILayout.Space();
 
-		EditorGUILayout.Space();
+			script.shaderType = (LightTilemapRoom2D.ShaderType)EditorGUILayout.EnumPopup("Shader Type", script.shaderType);
 
-		script.maskType = (LightTilemapRoom2D.MaskType)EditorGUILayout.EnumPopup("Mask Type", script.maskType);
+			script.color = EditorGUILayout.ColorField("Shader Color", script.color);
+
+			EditorGUILayout.Space();
 		
-		EditorGUILayout.Space();
+			if (GUILayout.Button("Update"))
+			{
+				SpriteExtension.PhysicsShapeManager.Clear();
+				
+				script.Initialize();
+				LightingManager2D.ForceUpdate();
+			}
 
-		script.shaderType = (LightTilemapRoom2D.ShaderType)EditorGUILayout.EnumPopup("Shader Type", script.shaderType);
+			if (GUI.changed) {
+				// script.Initialize();
 
-		script.color = EditorGUILayout.ColorField("Shader Color", script.color);
-
-		EditorGUILayout.Space();
-	
-		if (GUILayout.Button("Update")) {
-			CustomPhysicsShapeManager.Clear();
-			
-			script.Initialize();
-			LightingManager2D.ForceUpdate();
-		}
-
-		if (GUI.changed) {
-			// script.Initialize();
-
-			LightingManager2D.ForceUpdate();
-			
-			if (EditorApplication.isPlaying == false) {
-				EditorUtility.SetDirty(script);
-				EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+				LightingManager2D.ForceUpdate();
+				
+				if (!EditorApplication.isPlaying)
+				{
+					EditorUtility.SetDirty(script);
+					EditorSceneManager.MarkSceneDirty(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
+				}
 			}
 		}
 	}
 }
-
-#endif

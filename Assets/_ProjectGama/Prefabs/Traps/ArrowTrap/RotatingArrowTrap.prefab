@@ -572,6 +572,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: currentPath
+      Entry: 6
+      Data: 
     - Name: reloadBar
       Entry: 6
       Data: 
@@ -600,9 +603,10 @@ MonoBehaviour:
   armor: 0
   maxHp: 10
   maxArmor: 0
+  rb: {fileID: 0}
+  hasRb: 0
   parentEntity: {fileID: 0}
   parentEntityEntity: {fileID: 0}
-  rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
   fowEvents: {fileID: 0}
@@ -646,7 +650,10 @@ MonoBehaviour:
   onDieEffect: {fileID: 0}
   fowUnit: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 0}
+  gamaPath: {fileID: 0}
+  hasGamaPath: 0
   seeker: {fileID: 0}
+  rvoController: {fileID: 0}
   renderer: {fileID: 0}
   shadowRenderer: {fileID: 0}
   bloodPrefabs: []
@@ -689,7 +696,7 @@ MonoBehaviour:
   moveSpeed: 0
   minSeekPathPeriod: 0.3
   maxSeekPathPeriod: 1.5
-  rotationSpeed: 1000
+  rotationSpeed: 10
   currentMovementSpeedMultiplier: 1
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0

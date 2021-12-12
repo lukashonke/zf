@@ -277,9 +277,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 var slowdownMul = Math.Min((corpsesCount-minCorpsesForVelocitySlowdown) * velocitySlowdownPerCorpse, 0.5f);
 
-                if (character.rb.velocity.sqrMagnitude > 0.05f)
+                if (character.hasRb)
                 {
-                    StartCoroutine(SlowDown(character, 1 - slowdownMul, 5));
+                    if (character.rb.velocity.sqrMagnitude > 0.05f)
+                    {
+                        StartCoroutine(SlowDown(character, 1 - slowdownMul, 5));
+                    }
                 }
             }
         }
@@ -339,11 +342,28 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
         {
-            var update = new GraphUpdateObject(bounds);
-            
-            //TODO do not update if there is wall yet
-            // rozsirit o moznost - change tag if 0
+            Utils.UpdatePathfindingGraph(bounds, (node) =>
+            {
+                if (corpsesCount >= PathfindingSettings.corpsesCountBeforeUnwalkableStatic && !destroying)
+                {
+                    if (node.Tag == 0)
+                    {
+                        node.Tag = 3;
+                    }
+                }
+                else
+                {
+                    if (node.Tag == 3)
+                    {
+                        node.Tag = 0;
+                    }
+                }
 
+                node.corpseCount = destroying ? 0 : (uint) corpsesCount;
+            });
+            
+            /*var update = new GraphUpdateObject(bounds);
+            
             if (corpsesCount >= PathfindingSettings.corpsesCountBeforeUnwalkableStatic && !destroying)
             {
                 update.modifyTag = true;
@@ -364,7 +384,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             update.setCorpseCount = true;
             update.corpseCount = destroying ? 0 : (uint) corpsesCount;
 
-            AstarPath.active.UpdateGraphs(update, Single.MinValue);
+            AstarPath.active.UpdateGraphs(update, Single.MinValue);*/
         }
 
         public float blockChancePerDeadBody = 2f;

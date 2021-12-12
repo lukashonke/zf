@@ -118,31 +118,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Gamestatus.Instance.OnPlayersChange();
         }
 
-        public override void Update()
-        {
-            base.Update();
-
-            if (meleeBarShown)
-            {
-                if (!meleeBar.shown)
-                {
-                    meleeBar.show = true;
-                    meleeBar.maxValue = (int) (meleeAttackDuration * 1000 * meleeAttackSpeedMul);
-                    meleeBar.value = 0;
-                }
-
-                meleeBar.value += (int) (Time.deltaTime * 1000);
-
-                if (meleeBar.value >= meleeBar.maxValue)
-                {
-                    meleeBar.show = false;
-                    meleeBarShown = false;
-                }
-
-                statusbar.Recalculate(meleeBar);
-            }
-        }
-
         /// <summary>
         /// stop All activities of type Work
         /// </summary>

@@ -1,12 +1,11 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
-using LightSettings;
+using FunkyCode.LightSettings;
 
-namespace Rendering.Light {
-
-    public class Pass {
-
+namespace FunkyCode.Rendering.Light
+{
+    public class Pass
+    {
         public Light2D light;
         public LayerSetting layer;
         public int layerID;
@@ -14,26 +13,29 @@ namespace Rendering.Light {
         public float lightSizeSquared;
 
         public List<LightCollider2D> colliderList;
-        public List<LightCollider2D> layerCollisionList;
+        public List<LightCollider2D> layerShadowList;
         public List<LightCollider2D> layerMaskList;
 
-        #if UNITY_2017_4_OR_NEWER
-            public List<LightTilemapCollider2D> tilemapList;
-        #endif
+        public List<LightTilemapCollider2D> tilemapShadowList;
+        public List<LightTilemapCollider2D> tilemapMaskList;
+        public List<LightTilemapCollider2D> tilemapList;
 
         public bool drawMask = false;
         public bool drawShadows = false;
 
-        public Material materialWhite;
+        public Material materialMask;
         public Material materialNormalMap_PixelToLight;
         public Material materialNormalMap_ObjectToLight;
 
         public Sorting.SortPass sortPass = new Sorting.SortPass();
 
-        public bool Setup(Light2D light, LayerSetting setLayer) {
+        public bool Setup(Light2D light, LayerSetting setLayer)
+        {
             // Layer ID
             layerID = setLayer.GetLayerID();
-            if (layerID < 0) {
+
+            if (layerID < 0)
+            {
                 return(false);
             }
 
@@ -45,22 +47,65 @@ namespace Rendering.Light {
         
             colliderList = LightCollider2D.List;
 
-            layerCollisionList = LightCollider2D.GetCollisionList(layerID);
+            layerShadowList = LightCollider2D.GetShadowList(layerID);
             layerMaskList = LightCollider2D.GetMaskList(layerID);
 
-            #if UNITY_2017_4_OR_NEWER
-                tilemapList = LightTilemapCollider2D.GetList();
-            #endif
+            tilemapList = LightTilemapCollider2D.List;
 
+            tilemapShadowList = LightTilemapCollider2D.GetShadowList(layerID);
+            tilemapMaskList = LightTilemapCollider2D.GetMaskList(layerID);
+    
             // Draw Mask & Shadows?
             drawMask = (layer.type != LightLayerType.ShadowOnly);
             drawShadows = (layer.type != LightLayerType.MaskOnly);
 
             // Materials
-            materialWhite = Lighting2D.materials.GetMask();
-    
-            materialNormalMap_PixelToLight = Lighting2D.materials.GetNormalMapSpritePixelToLight();
-            materialNormalMap_ObjectToLight = Lighting2D.materials.GetNormalMapSpriteObjectToLight();
+
+            if (light.translucentLayer > 0)
+            {
+                materialMask = Lighting2D.materials.mask.GetMaskTranslucency();
+
+                if (light.Buffer.translucencyTexture != null)
+                {
+                    materialMask?.SetTexture("_SecTex", light.Buffer.translucencyTexture.renderTexture);
+
+                    materialMask?.SetFloat("_TextureSize", light.GetTextureSize().x);
+                }
+            }
+                else
+            {
+                materialMask = Lighting2D.materials.mask.GetMask();
+            }
+           
+            materialNormalMap_PixelToLight = Lighting2D.materials.bumpMask.GetNormalMapSpritePixelToLight();
+
+            if (materialNormalMap_PixelToLight != null)
+            {
+                if (light.translucentLayer > 0 && light.Buffer.translucencyTexture != null)
+                {
+                    materialNormalMap_PixelToLight.SetTexture("_SecTex", light.Buffer.translucencyTexture.renderTexture);
+                    materialNormalMap_PixelToLight.SetFloat("_TextureSize", light.GetTextureSize().x);
+                }
+                    else
+                {
+                    materialNormalMap_PixelToLight.SetTexture("_SecTex", null);
+                }
+            }
+
+            materialNormalMap_ObjectToLight = Lighting2D.materials.bumpMask.GetNormalMapSpriteObjectToLight();
+
+            if (materialNormalMap_ObjectToLight != null)
+            {
+                if (light.translucentLayer > 0 && light.Buffer.translucencyTexture != null)
+                {
+                    materialNormalMap_ObjectToLight.SetTexture("_SecTex", light.Buffer.translucencyTexture.renderTexture);
+                    materialNormalMap_ObjectToLight.SetFloat("_TextureSize", light.GetTextureSize().x);
+                }
+                    else
+                {
+                    materialNormalMap_ObjectToLight.SetTexture("_SecTex", null); 
+                }
+            }
 
             materialNormalMap_PixelToLight.SetFloat("_LightSize", light.size);
             materialNormalMap_PixelToLight.SetFloat("_LightIntensity", light.bumpMap.intensity);
@@ -72,7 +117,7 @@ namespace Rendering.Light {
 
             sortPass.pass = this;
             
-            // Sort
+            // sort
             sortPass.Clear();
 
             return(true);

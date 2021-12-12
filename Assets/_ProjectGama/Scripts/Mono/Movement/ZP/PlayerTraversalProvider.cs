@@ -12,17 +12,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
     /// </summary>
     public class PlayerTraversalProvider : ITraversalProvider 
     {
-        public bool CanTraverse (Path path, GraphNode node, GraphNode fromNode=null)
+        public bool CanTraverse(Path path, GraphNode node)
+        {
+            return true;
+        }
+
+        public bool CanTraverse (Path path, GraphNode from, GraphNode to)
         {
             const bool canTravelBetweenWalkableWalls = false;
             
-            if (node.Tag == PathfindingSettings.walkableWallLayer) // 7 = walkable wall
+            if (to.Tag == PathfindingSettings.walkableWallLayer) // 7 = walkable wall
             {
-                if (fromNode is GridNode fromGridNode)
+                if (from is GridNode fromGridNode)
                 {
                     if (((canTravelBetweenWalkableWalls && fromGridNode.Tag == PathfindingSettings.walkableWallLayer) || fromGridNode.Tag == PathfindingSettings.stairsLayer)) // must be going from stairs or other walkable wall
                     {
-                        return node.Walkable && (path.enabledTags >> (int)node.Tag & 0x1) != 0;
+                        return to.Walkable && (path.enabledTags >> (int)to.Tag & 0x1) != 0;
                     }
                     else
                     {
@@ -32,13 +37,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
             }
             else
             {
-                if (fromNode is GridNode fromGridNode)
+                if (from is GridNode fromGridNode)
                 {
                     if (fromGridNode.Tag == PathfindingSettings.walkableWallLayer) // going from walkable wall
                     {
-                        if ((canTravelBetweenWalkableWalls && node.Tag == PathfindingSettings.walkableWallLayer) || node.Tag == PathfindingSettings.stairsLayer) // can only go to other walkable wall or stairs
+                        if ((canTravelBetweenWalkableWalls && to.Tag == PathfindingSettings.walkableWallLayer) || to.Tag == PathfindingSettings.stairsLayer) // can only go to other walkable wall or stairs
                         {
-                            return node.Walkable && (path.enabledTags >> (int)node.Tag & 0x1) != 0;
+                            return to.Walkable && (path.enabledTags >> (int)to.Tag & 0x1) != 0;
                         }
                         else
                         {
@@ -48,17 +53,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                 }
             }
             
-            if (path.avoidDangerousAreas)
-            {
-                return node.Walkable && (path.enabledTags >> (int)node.Tag & 0x1) != 0 && !((GridNode) node).isDangerous;
-            }
-            else
-            {
-                return node.Walkable && (path.enabledTags >> (int)node.Tag & 0x1) != 0;
-            }
+            return to.Walkable && (path.enabledTags >> (int)to.Tag & 0x1) != 0;
         }
-        
-        public uint GetTraversalCost (Path path, GraphNode node, GraphNode fromNode=null)
+
+        public uint GetTraversalCost (Path path, GraphNode node)
         {
             //var negativePenalty = NegativeBasePenalty((GridNode) node);
             

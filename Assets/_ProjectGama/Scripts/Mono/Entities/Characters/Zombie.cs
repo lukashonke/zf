@@ -308,22 +308,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Ai.Modules.Add(new HealthRegenerationModule(regenerateHpIntervalSec));
         }
         
-        public override void FixedUpdate()
-        {
-            base.FixedUpdate();
-        }
-
-        // Update is called once per frame
-        public override void Update()
-        {
-            base.Update();
-
-            /*if (Ai.AttackTarget != null)
-            {
-                Ai.AttackTarget.GetBoundsPosition(this.GetPosition());
-            }*/
-        }
-
         public override void OnTargetReached()
         {
             base.OnTargetReached();
@@ -545,7 +529,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 triggerCollider.enabled = false; // set collision layer instead
 
-                if (rvoController != null)
+                if (hasRvoController)
                 {
                     rvoController.enabled = false;
                 }
@@ -565,7 +549,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 triggerCollider.enabled = true;
 
-                if (rvoController != null)
+                if (hasRvoController)
                 {
                     rvoController.enabled = true;
                 }
@@ -870,7 +854,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             if (isRooted) sb.AppendLine($"Rooted");
-            if (isStunned) sb.AppendLine($"Stunned");
+            if (IsStunned()) sb.AppendLine($"Stunned");
 
             return sb.ToString();
         }

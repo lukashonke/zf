@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Polygon2DTriangulation
+namespace FunkyCode.Utilities.Polygon2DTriangulation
 {
 	public struct FixedBitArray3 : IEnumerable<bool>
 	{
@@ -247,7 +247,7 @@ namespace Polygon2DTriangulation
 			return base.GetHashCode();
 		}
 
-		public override bool Equals(Object obj)
+		public override bool Equals(System.Object obj)
 		{
 			Point2D p = obj as Point2D;
 			if (p != null)
@@ -377,7 +377,7 @@ namespace Polygon2DTriangulation
 
 		void IDisposable.Dispose() { }
 
-		Object IEnumerator.Current { get { return Current; } }
+		System.Object IEnumerator.Current { get { return Current; } }
 
 		public Point2D Current
 		{
@@ -1067,7 +1067,7 @@ namespace Polygon2DTriangulation
 			return base.GetHashCode();
 		}
 
-		public override bool Equals(Object obj)
+		public override bool Equals(System.Object obj)
 		{
 			Rect2D r = obj as Rect2D;
 			if( r != null)

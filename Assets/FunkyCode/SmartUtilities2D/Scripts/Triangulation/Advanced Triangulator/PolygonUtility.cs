@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Linq;
 
-namespace Polygon2DTriangulation
+namespace FunkyCode.Utilities.Polygon2DTriangulation
 {
 	public class PolygonUtil
 	{
@@ -976,7 +976,7 @@ namespace Polygon2DTriangulation
 	}
 
 
-	public override bool Equals(Object obj)
+	public override bool Equals(System.Object obj)
 	{
 	SplitComplexPolygonNode pn = obj as SplitComplexPolygonNode;
 	if (pn == null)
@@ -990,7 +990,7 @@ namespace Polygon2DTriangulation
 
 	public bool Equals(SplitComplexPolygonNode pn)
 	{
-	if ((Object)pn == null)
+	if ((System.Object)pn == null)
 	{
 	return false;
 	}
@@ -1008,8 +1008,8 @@ namespace Polygon2DTriangulation
 	return base.GetHashCode();
 	}
 
-	public static bool operator ==(SplitComplexPolygonNode lhs, SplitComplexPolygonNode rhs) { if ((object)lhs != null) { return lhs.Equals(rhs); } if ((Object)rhs == null) { return true; } else { return false; } }
-	public static bool operator !=(SplitComplexPolygonNode lhs, SplitComplexPolygonNode rhs) { if ((object)lhs != null) { return !lhs.Equals(rhs); } if ((Object)rhs == null) { return false; } else { return true; } }
+	public static bool operator ==(SplitComplexPolygonNode lhs, SplitComplexPolygonNode rhs) { if ((object)lhs != null) { return lhs.Equals(rhs); } if ((System.Object)rhs == null) { return true; } else { return false; } }
+	public static bool operator !=(SplitComplexPolygonNode lhs, SplitComplexPolygonNode rhs) { if ((object)lhs != null) { return !lhs.Equals(rhs); } if ((System.Object)rhs == null) { return false; } else { return true; } }
 
 	public override string ToString()
 	{

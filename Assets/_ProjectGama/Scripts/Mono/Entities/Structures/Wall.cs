@@ -44,8 +44,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
         {
-            var update = new GraphUpdateObject(GetPathfindingBounds());
+            uint value = 0;
+            if (!destroying)
+            {
+                value = (uint) (childObjects != null && childObjects.Count > 0 && childObjects.Any(e => e.WhenBuiltOnWallOccupiesFullWall()) ? pathfindingTagWhenAnyChildObject : pathfindingTag);
+            }
+            else
+            {
+                value = 0;
+            }
 
+            Utils.UpdatePathfindingGraph(GetPathfindingBounds(), (node) => node.Tag = value);
+
+            /*var update = new GraphUpdateObject(GetPathfindingBounds());
             if (!destroying)
             {
                 update.modifyTag = true;
@@ -56,8 +67,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 update.modifyTag = true;
                 update.setTag = 0;
             }
-
-            AstarPath.active.UpdateGraphs(update, Single.MinValue);
+            
+            AstarPath.active.UpdateGraphs(update);*/
 
             /*if (isWalkable)
             {

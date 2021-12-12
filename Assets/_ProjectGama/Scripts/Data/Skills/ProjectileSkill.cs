@@ -123,7 +123,7 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
         {
             var projectilePrefab = ammoEffect.projectilePrefab;
             var projectileInstance = PoolManager.Pools[Pools.Projectiles].Spawn(projectilePrefab, pos, entity.transform.rotation, null).gameObject;
-            var rb = projectileInstance.GetComponent<Rigidbody2D>();
+            //var rb = projectileInstance.GetComponent<Rigidbody2D>();
             var arrowCollider = projectileInstance.GetComponent<Collider2D>();
             var projectile = projectileInstance.GetComponent<Projectile>();
 
@@ -176,12 +176,22 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
                 Quaternion newRotation = Quaternion.LookRotation(pos - target, Vector3.forward);
                 newRotation.x = 0;
                 newRotation.y = 0;
-                rb.transform.rotation = newRotation;
+                projectile.transform.rotation = newRotation;
                 direction = (projectileRotation * (target - pos).normalized);
             }
 
-            rb.transform.rotation *= projectileRotation;
-            rb.velocity = direction * ((projectileVelocity ?? projectile.speed) + (projectileVelocityAdd));
+            projectile.transform.rotation *= projectileRotation;
+
+            var projectileSpeed = ((projectileVelocity ?? projectile.speed) + (projectileVelocityAdd));
+            var projectileDirection = direction * projectileSpeed;
+            if (projectile.usePhysics)
+            {
+                projectile.ShootPhysics(projectileDirection);
+            }
+            else
+            {
+                projectile.ShootInterpolate(projectileSpeed, direction);
+            }
         }
         
         public override bool CanTrigger(EntitySkill entitySkill, Entity entity, SkillTriggerData skillTriggerData)

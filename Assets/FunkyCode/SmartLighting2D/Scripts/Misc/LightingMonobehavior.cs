@@ -1,17 +1,22 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
-public class LightingMonoBehaviour : MonoBehaviour
+namespace FunkyCode
 {
-   	public void DestroySelf() {
-		if (Application.isPlaying) {
-			Destroy(this.gameObject);
-		} else {
-			if (this != null && this.gameObject != null) {
-				DestroyImmediate(this.gameObject);
+	public class LightingMonoBehaviour : MonoBehaviour
+	{
+		public void DestroySelf()
+		{
+			if (Application.isPlaying)
+			{
+				Destroy(this.gameObject);
 			}
-			
+				else
+			{
+				if (this != null && this.gameObject != null)
+				{
+					DestroyImmediate(this.gameObject);
+				}
+			}
 		}
 	}
 }

@@ -2,62 +2,67 @@
 using System.Linq;
 using UnityEngine;
 
-public class DoublePair2D {
+namespace FunkyCode.Utilities
+{
+	public class DoublePair2 {
 
-	public Vector2D A;
-	public Vector2D B;
-	public Vector2D C;
+		public Vector2 A;
+		public Vector2 B;
+		public Vector2 C;
 
-	public DoublePair2D(Vector2D pointA, Vector2D pointB, Vector2D pointC)
-	{
-		A = pointA;
-		B = pointB;
-		C = pointC;
-	}
-
-	static public List<DoublePair2D> GetList(List<Vector2D> list, bool connect = true)
-	{
-		List<DoublePair2D> pairsList = new List<DoublePair2D>();
-		if (list.Count > 0) {
-			foreach (Vector2D pB in list) {
-				int indexB = list.IndexOf (pB);
-
-				int indexA = (indexB - 1);
-				if (indexA < 0) {
-					indexA += list.Count;
-				}
-
-				int indexC = (indexB + 1);
-				if (indexC >= list.Count) {
-					indexC -= list.Count;
-				}
-
-				pairsList.Add (new DoublePair2D (list[indexA], pB, list[indexC]));
-			}
+		public DoublePair2(Vector2 pointA, Vector2 pointB, Vector2 pointC)
+		{
+			A = pointA;
+			B = pointB;
+			C = pointC;
 		}
-		return(pairsList);
-	}
 
-	static public List<DoublePair2D> GetListCopy(List<Vector2D> list, bool connect = true)
-	{
-		List<DoublePair2D> pairsList = new List<DoublePair2D>();
-		if (list.Count > 0) {
-			foreach (Vector2D pB in list) {
-				int indexB = list.IndexOf (pB);
+		static public List<DoublePair2> GetList(Vector2[] list, bool connect = true)
+		{
+			List<DoublePair2> pairsList = new List<DoublePair2>();
+			if (list.Length > 0) {
+				for(int i = 0; i < list.Length; i++) {
+					Vector2 pB = list[i];
 
-				int indexA = (indexB - 1);
-				if (indexA < 0) {
-					indexA += list.Count;
+					int indexB = i;
+
+					int indexA = (indexB - 1);
+					if (indexA < 0) {
+						indexA += list.Length;
+					}
+
+					int indexC = (indexB + 1);
+					if (indexC >= list.Length) {
+						indexC -= list.Length;
+					}
+
+					pairsList.Add (new DoublePair2 (list[indexA], pB, list[indexC]));
 				}
-
-				int indexC = (indexB + 1);
-				if (indexC >= list.Count) {
-					indexC -= list.Count;
-				}
-
-				pairsList.Add (new DoublePair2D (list[indexA].Copy(), pB.Copy(), list[indexC].Copy()));
 			}
+			return(pairsList);
 		}
-		return(pairsList);
+
+		static public List<DoublePair2> GetListCopy(List<Vector2> list, bool connect = true)
+		{
+			List<DoublePair2> pairsList = new List<DoublePair2>();
+			if (list.Count > 0) {
+				foreach (Vector2 pB in list) {
+					int indexB = list.IndexOf (pB);
+
+					int indexA = (indexB - 1);
+					if (indexA < 0) {
+						indexA += list.Count;
+					}
+
+					int indexC = (indexB + 1);
+					if (indexC >= list.Count) {
+						indexC -= list.Count;
+					}
+
+					pairsList.Add (new DoublePair2 (list[indexA], pB, list[indexC]));
+				}
+			}
+			return(pairsList);
+		}
 	}
 }

@@ -1,119 +1,295 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEditor;
-using UnityEngine;
+﻿using UnityEditor;
 using UnityEditor.SceneManagement;
+using UnityEngine;
 using UnityEngine.SceneManagement;
-using LightingSettings;
+using FunkyCode.LightingSettings;
+using FunkyCode.LightSettings;
 
-[CanEditMultipleObjects]
-[CustomEditor(typeof(DayLightCollider2D))]
-public class DayLightCollider2DEditor : Editor {
-	DayLightCollider2D dayLightCollider2D;
+namespace FunkyCode
+{
+	[CanEditMultipleObjects]
+	[CustomEditor(typeof(DayLightCollider2D))]
+	public class DayLightCollider2DEditor : Editor
+	{
+		private DayLightCollider2D dayLightCollider2D;
 
-	SerializedProperty shadowType;
-	SerializedProperty shadowLayer;
-	SerializedProperty shadowDistance;
+		private SerializedProperty shadowType;
+		private SerializedProperty shadowLayer;
 
-	SerializedProperty maskType;
-	SerializedProperty maskLayer;
+		private SerializedProperty shadowDistance;
+		private SerializedProperty shadowThickness;
+		private SerializedProperty shadowEffect;
+		private SerializedProperty shadowSoftness;
+		private SerializedProperty shadowTranslucency;
 
-	SerializedProperty applyToChildren;
-	
-	private void InitProperties() {
-		shadowType = serializedObject.FindProperty("shadowType");
-		shadowLayer = serializedObject.FindProperty("shadowLayer");
-		shadowDistance = serializedObject.FindProperty("shadowDistance");
+		private SerializedProperty maskType;
+		private SerializedProperty maskLit;
+		private SerializedProperty maskLayer;
 
-		maskType = serializedObject.FindProperty("maskType");
-		maskLayer = serializedObject.FindProperty("maskLayer");
+		private SerializedProperty depth;
 
-		applyToChildren = serializedObject.FindProperty("applyToChildren");
-	}
+		private SerializedProperty depthFalloff;
 
-	private void OnEnable(){
-		dayLightCollider2D = target as DayLightCollider2D;
-
-		InitProperties();
+		private SerializedProperty depthCustomValue;
 		
-		Undo.undoRedoPerformed += RefreshAll;
-	}
+		private void InitProperties()
+		{
+			shadowType = serializedObject.FindProperty("shadowType");
+			shadowLayer = serializedObject.FindProperty("shadowLayer");
+			shadowDistance = serializedObject.FindProperty("shadowDistance");
+			shadowTranslucency = serializedObject.FindProperty("shadowTranslucency");
 
-	internal void OnDisable(){
-		Undo.undoRedoPerformed -= RefreshAll;
-	}
+			shadowEffect = serializedObject.FindProperty("shadowEffect");
+			shadowSoftness = serializedObject.FindProperty("shadowSoftness");
 
-	void RefreshAll(){
-		DayLightCollider2D.ForceUpdateAll();
-	}
+			shadowThickness = serializedObject.FindProperty("shadowThickness");
 
-	static public bool foldoutbumpedSprite = false;
+			maskType = serializedObject.FindProperty("maskType");
+			maskLayer = serializedObject.FindProperty("maskLayer");
+			maskLit = serializedObject.FindProperty("maskLit");
 
-	override public void OnInspectorGUI() {
-		DayLightCollider2D script = target as DayLightCollider2D;
+			depth = serializedObject.FindProperty("depth");
+			depthFalloff = serializedObject.FindProperty("depthFalloff");
 
-		// Shadow Properties
-		EditorGUILayout.PropertyField(shadowType, new GUIContent ("Shadow Type"));
-
-		EditorGUI.BeginDisabledGroup(script.mainShape.shadowType == DayLightCollider2D.ShadowType.None);
-		
-			shadowLayer.intValue = EditorGUILayout.Popup("Shadow Layer (Day)", shadowLayer.intValue, Lighting2D.Profile.layers.dayLayers.GetNames());
-			
-			EditorGUILayout.PropertyField(shadowDistance, new GUIContent ("Shadow Distance"));
-
-		EditorGUI.EndDisabledGroup();
-
-		EditorGUILayout.Space();
-
-		// Mask Properties
-
-		EditorGUILayout.PropertyField(maskType, new GUIContent ("Mask Type"));
-		
-		EditorGUI.BeginDisabledGroup(script.mainShape.maskType == DayLightCollider2D.MaskType.None);
-
-			maskLayer.intValue = EditorGUILayout.Popup("Mask Layer (Day)", maskLayer.intValue, Lighting2D.Profile.layers.dayLayers.GetNames());
-			
-			if (script.mainShape.maskType == DayLightCollider2D.MaskType.BumpedSprite) {
-				GUIBumpMapMode.DrawDay(script.normalMapMode);
-			}
-
-		EditorGUI.EndDisabledGroup();
-
-		EditorGUILayout.Space();
-
-		// Other Properties
-
-		EditorGUILayout.PropertyField(applyToChildren, new GUIContent ("Apply To Children"));
-
-		EditorGUILayout.Space();
-
-		serializedObject.ApplyModifiedProperties();
-		
-		if (GUILayout.Button("Update")) {
-			CustomPhysicsShapeManager.Clear();
-
-			foreach(Object target in targets) {
-				DayLightCollider2D daylightCollider2D = target as DayLightCollider2D;
-				
-				daylightCollider2D.mainShape.ResetLocal();
-
-				daylightCollider2D.Initialize();
-			}
+			depthCustomValue = serializedObject.FindProperty("depthCustomValue");
 		}
 
-		if (GUI.changed) {
-			foreach(Object target in targets) {
-				DayLightCollider2D daylightCollider2D = target as DayLightCollider2D;
-				daylightCollider2D.Initialize();
+		private void OnEnable(){
+			dayLightCollider2D = target as DayLightCollider2D;
 
-				if (EditorApplication.isPlaying == false) {
-					EditorUtility.SetDirty(target);
+			InitProperties();
+			
+			Undo.undoRedoPerformed += RefreshAll;
+		}
+
+		internal void OnDisable(){
+			Undo.undoRedoPerformed -= RefreshAll;
+		}
+
+		void RefreshAll(){
+			DayLightCollider2D.ForceUpdateAll();
+		}
+
+		static public bool foldoutbumpedSprite = false;
+
+		override public void OnInspectorGUI()
+		{
+			DayLightCollider2D script = target as DayLightCollider2D;
+
+			if (!UsesShadows() && !UsesMask() && !UsesDepth())
+			{
+				EditorGUILayout.HelpBox("Day Layers are not included in Lightmap Presets \n", MessageType.Warning);
+				
+				return;
+			}
+
+			if (UsesShadows())
+			{
+				// Shadow Properties
+				EditorGUILayout.PropertyField(shadowType, new GUIContent ("Shadow Type"));
+
+				if (script.mainShape.shadowType != DayLightCollider2D.ShadowType.None)
+				{
+					shadowLayer.intValue = EditorGUILayout.Popup("Shadow Layer (Day)", shadowLayer.intValue, Lighting2D.Profile.layers.dayLayers.GetNames());
+
+					if (script.mainShape.shadowType == DayLightCollider2D.ShadowType.SpritePhysicsShape || script.mainShape.shadowType == DayLightCollider2D.ShadowType.Collider2D)
+					{
+						EditorGUILayout.PropertyField(shadowEffect, new GUIContent ("Shadow Effect"));
+
+						if (dayLightCollider2D.shadowEffect == DayLightCollider2D.ShadowEffect.Softness)
+						{
+							EditorGUILayout.PropertyField(shadowSoftness, new GUIContent ("Shadow Softness"));
+						}
+
+						EditorGUILayout.PropertyField(shadowDistance, new GUIContent ("Shadow Distance"));
+					}
+						else if (script.mainShape.shadowType != DayLightCollider2D.ShadowType.FillCollider2D && script.mainShape.shadowType != DayLightCollider2D.ShadowType.FillSpritePhysicsShape)
+					{
+						EditorGUILayout.PropertyField(shadowDistance, new GUIContent ("Shadow Distance"));
+					}
+
+					if (script.mainShape.shadowType == DayLightCollider2D.ShadowType.SpriteProjection)
+					{
+						EditorGUILayout.PropertyField(shadowThickness, new GUIContent ("Shadow Thickness"));
+					}
+
+					EditorGUILayout.PropertyField(shadowTranslucency, new GUIContent ("Shadow Translucency"));
+				}
+
+				EditorGUILayout.Space();
+			}
+
+			if (UsesMask())
+			{
+				EditorGUILayout.PropertyField(maskType, new GUIContent ("Mask Type"));
+				
+				if (script.mainShape.maskType != DayLightCollider2D.MaskType.None)
+				{
+					maskLayer.intValue = EditorGUILayout.Popup("Mask Layer (Day)", maskLayer.intValue, Lighting2D.Profile.layers.dayLayers.GetNames());
+					
+					if (script.mainShape.maskType == DayLightCollider2D.MaskType.BumpedSprite)
+					{
+						GUIBumpMapMode.DrawDay(script.normalMapMode);
+					}
+
+					EditorGUILayout.PropertyField(maskLit, new GUIContent ("Mask Lit"));
+				}
+
+				EditorGUILayout.Space();
+			}
+
+			if (UsesDepth())
+			{
+				EditorGUILayout.PropertyField(depth, new GUIContent ("Depth"));
+
+				if (script.depth != DayLightCollider2D.Depth.None)
+				{
+					if (dayLightCollider2D.shadowType != DayLightCollider2D.ShadowType.FillCollider2D && dayLightCollider2D.shadowType != DayLightCollider2D.ShadowType.FillSpritePhysicsShape && dayLightCollider2D.shadowType != DayLightCollider2D.ShadowType.SpriteOffset)
+					{
+						EditorGUILayout.PropertyField(depthFalloff, new GUIContent ("Depth Falloff"));
+					}
+						else
+					{
+						EditorGUI.BeginDisabledGroup(true);
+
+						EditorGUILayout.EnumPopup("Depth Falloff", (DayLightCollider2D.DepthFalloff.Disabled));
+
+						EditorGUI.EndDisabledGroup();
+					}
+
+					switch(script.depth)
+					{
+						case DayLightCollider2D.Depth.Custom:
+
+							depthCustomValue.intValue = EditorGUILayout.IntSlider("Depth Value", depthCustomValue.intValue, -100, 100);
+
+						break;
+
+						case DayLightCollider2D.Depth.SortingOrder:
+						case DayLightCollider2D.Depth.ZPosition:
+
+							EditorGUI.BeginDisabledGroup(true);
+
+							EditorGUILayout.Slider("Depth Value", dayLightCollider2D.GetDepth(), -100, 100);
+
+							EditorGUI.EndDisabledGroup();
+
+						break;
+					}
+				}
+
+				EditorGUILayout.Space();
+			}
+
+			serializedObject.ApplyModifiedProperties();
+			
+			if (GUILayout.Button("Update"))
+			{
+				SpriteExtension.PhysicsShapeManager.Clear();
+
+				foreach(UnityEngine.Object target in targets)
+				{
+					DayLightCollider2D daylightCollider2D = target as DayLightCollider2D;
+					
+					daylightCollider2D.mainShape.ResetLocal();
+
+					daylightCollider2D.Initialize();
 				}
 			}
 
-			if (EditorApplication.isPlaying == false) {
-           		EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+			if (GUI.changed)
+			{
+				foreach(UnityEngine.Object target in targets)
+				{
+					DayLightCollider2D daylightCollider2D = target as DayLightCollider2D;
+					daylightCollider2D.Initialize();
+
+					if (!EditorApplication.isPlaying)
+					{
+						EditorUtility.SetDirty(target);
+					}
+				}
+
+				if (!EditorApplication.isPlaying)
+				{
+					EditorSceneManager.MarkSceneDirty(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
+				}
 			}
+		}
+
+		public bool UsesDepth()
+		{
+			LightmapPresetList presetList = Lighting2D.Profile.lightmapPresets;
+
+			for(int i = 0; i < presetList.list.Length; i++)
+			{
+				LightmapPreset preset = presetList[i];
+
+				if (preset.type == LightmapPreset.Type.Depth8)
+				{
+					if (preset.dayLayers.list.Length > 0)
+					{
+						return(true);
+					}
+				}
+			}
+
+			return(false);
+		}
+
+		public bool UsesMask()
+		{
+			LightmapPresetList presetList = Lighting2D.Profile.lightmapPresets;
+
+			for(int i = 0; i < presetList.list.Length; i++)
+			{
+				LightmapPreset preset = presetList[i];
+
+				if (preset.type != LightmapPreset.Type.Depth8)
+				{
+					for(int x = 0; x < preset.dayLayers.list.Length; x++)
+					{
+						LightmapLayer layer = preset.dayLayers[x];
+
+						if (layer.type != LayerType.ShadowsOnly)
+						{
+							return(true);
+						}
+					}
+				}
+			}
+
+			return(false);
+		}
+
+		public bool UsesShadows()
+		{
+			LightmapPresetList presetList = Lighting2D.Profile.lightmapPresets;
+
+			for(int i = 0; i < presetList.list.Length; i++)
+			{
+				LightmapPreset preset = presetList[i];
+
+				if (preset.type != LightmapPreset.Type.Depth8)
+				{
+					for(int x = 0; x < preset.dayLayers.list.Length; x++)
+					{
+						LightmapLayer layer = preset.dayLayers[x];
+
+						if (layer.type != LayerType.MaskOnly)
+						{
+							return(true);
+						}
+					}
+				}
+			}
+
+			if (UsesDepth())
+			{
+				return(true);
+			}
+
+			return(false);
 		}
 	}
 }

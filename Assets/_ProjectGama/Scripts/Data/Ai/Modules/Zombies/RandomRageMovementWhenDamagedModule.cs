@@ -47,7 +47,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         {
             var zombie = (Zombie)character;
 
-            if (zombie.rootedBy || zombie.isStunned || zombie.HasPathOfType(MovementPathType.ScriptedAiPath)) return;
+            if (zombie.rootedBy || zombie.IsStunned() || zombie.HasPathOfType(MovementPathType.ScriptedAiPath)) return;
 
             if (zombie.HasAnyAggressionPoints()) return;
             

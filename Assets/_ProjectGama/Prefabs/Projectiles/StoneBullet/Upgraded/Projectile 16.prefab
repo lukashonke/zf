@@ -4999,6 +4999,42 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: aimingState
+      Entry: 7
+      Data: _ProjectGama.Scripts.Common.Aiming.PlayerAimingState, Assembly-CSharp
+    - Name: abort
+      Entry: 5
+      Data: false
+    - Name: id
+      Entry: 6
+      Data: 
+    - Name: confirmed
+      Entry: 5
+      Data: false
+    - Name: position
+      Entry: 7
+      Data: UnityEngine.Vector3, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: callback
+      Entry: 6
+      Data: 
+    - Name: polygonPositions
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: projectileAmmoEffect
       Entry: 6
       Data: 
@@ -5008,8 +5044,72 @@ MonoBehaviour:
     - Name: ignoredColliders
       Entry: 6
       Data: 
-  parentEntity: {fileID: 0}
+    - Name: interpolateParams
+      Entry: 7
+      Data: Assets._ProjectGama.Scripts.Mono.Entities.Projectiles.Projectile+InterpolatePositionParams,
+        Assembly-CSharp
+    - Name: targetPos
+      Entry: 7
+      Data: UnityEngine.Vector3, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: direction
+      Entry: 7
+      Data: UnityEngine.Vector3, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: speed
+      Entry: 4
+      Data: 0
+    - Name: shotFrom
+      Entry: 7
+      Data: UnityEngine.Vector3, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: targetEntity
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+  hp: 0
+  armor: 0
+  maxHp: 0
+  maxArmor: 0
   rb: {fileID: 0}
+  hasRb: 0
+  parentEntity: {fileID: 0}
+  parentEntityEntity: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
   fowEvents: {fileID: 0}
@@ -5017,6 +5117,7 @@ MonoBehaviour:
   statusbar: {fileID: 0}
   spriteRenderer: {fileID: 0}
   parentCompositeStructure: {fileID: 0}
+  minimapBlipPrefab: {fileID: 0}
   onBuiltSound: 
   onDieSound: 
   onArrowHitSound: 
@@ -5032,10 +5133,6 @@ MonoBehaviour:
   activityPoints: 0
   physicalSize: 1
   physicalWeight: 1
-  hp: 0
-  armor: 0
-  maxHp: 0
-  maxArmor: 0
   isAlive: 0
   armorStrength: 0
   armorType: 0
@@ -5046,6 +5143,7 @@ MonoBehaviour:
   carriedById: 0
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
+  buildCapacityTokens: 0
   buildDuration: 4
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
@@ -5065,7 +5163,7 @@ MonoBehaviour:
   critRate: 0
   entitiesDealtDamageTo: 0
   speed: 30
-  range: 0
+  range: 10
   projectileLifetime: 0.5
   damage: 60
   damageRandomAdd: 0
@@ -5078,6 +5176,7 @@ MonoBehaviour:
   destroyOnContact: 1
   lifetimeUntilDespawned: 5
   ignores: []
+  usePhysics: 0
 --- !u!50 &2249434437496207677
 Rigidbody2D:
   serializedVersion: 4

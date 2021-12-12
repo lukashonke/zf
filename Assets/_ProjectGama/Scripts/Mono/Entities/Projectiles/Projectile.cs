@@ -11,7 +11,9 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Util;
 using PathologicalGames;
+using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Android;
 using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
 
@@ -132,6 +134,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 
         public HashSet<Collider2D> ignoredColliders;
 
+        public bool usePhysics = false;
+
         private ParticleSystem[] particleSystems;
 
         private bool despawned = false;
@@ -157,7 +161,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         public override void Awake()
         {
             base.Awake();
-
+            
             collider = GetComponent<Collider2D>();
 
             trailRenderer = GetComponent<TrailRenderer>();
@@ -202,6 +206,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 
         public void IgnoreCollider(Collider2D otherCollider)
         {
+            if (!usePhysics) return;
+            
             if (otherCollider != null)
             {
                 Physics2D.IgnoreCollision(this.collider, otherCollider);
@@ -253,7 +259,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             despawned = false;
 
             AddPhysics();
-            PoolManager.Pools[Pools.Projectiles].Despawn(this.transform, GetProjectileLifetimeFromRange(range));
+            
+            PoolManager.Pools[Pools.Projectiles].Despawn(this.transform, GetProjectileLifetimeFromRange(range));    
+            /*if (usePhysics)
+            {
+            }*/
 
             if (spawnObjectOnFire != null)
             {
@@ -287,6 +297,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 
         public void ResetIgnoredColliders()
         {
+            if (!usePhysics) return;
+            
             foreach (var otherCollider in ignoredColliders)
             {
                 if (otherCollider != null)
@@ -310,9 +322,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 
         public override void RemovePhysics()
         {
-            rb.velocity = new Vector2();
-            rb.isKinematic = true;
-            triggerCollider.enabled = false;
+            if (usePhysics)
+            {
+                rb.velocity = new Vector2();
+                rb.isKinematic = true;
+                triggerCollider.enabled = false;
+            }
             
             if (trailRenderer != null)
             {
@@ -323,8 +338,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 
         public override void AddPhysics()
         {
-            rb.isKinematic = false;
-            triggerCollider.enabled = true;
+            if (usePhysics)
+            {
+                rb.isKinematic = false;
+                triggerCollider.enabled = true;
+            }
 
             if (trailRenderer != null)
             {
@@ -332,10 +350,212 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             }
         }
 
+        public InterpolatePositionParams interpolateParams;
+        public struct InterpolatePositionParams
+        {
+            public Vector3 targetPos;
+            public Vector3 direction;
+            public float speed;
+            public Vector3 shotFrom;
+            public Entity targetEntity;
+        }
+
+        public float projectileWidth = 0.1f;
+
+        public void ShootInterpolate(float speed, Vector3 direction, Entity target = null)
+        {
+            var position = GetPosition();
+            Vector3 projectileTargetPos;
+            
+            if (target == null)
+            {
+                var layer = 1 << Utils.ENEMIES_LAYER; // TODO unhardcode to enable monsters to fire too
+
+                var hit = Physics2D.Raycast(position, direction, range, layer);
+                if (hit)
+                {
+                    target = hit.collider.GetEntity();
+                }
+                else
+                {
+                    var perpendicular = Utils.GetPerpendicularVector(direction).normalized;
+                    
+                    var hit2 = Physics2D.Raycast(position + (perpendicular * projectileWidth), direction, range, layer);
+                    Debug.DrawRay(position + (perpendicular * projectileWidth), direction, Color.blue, 2f);
+                    if (hit2)
+                    {
+                        target = hit.collider.GetEntity();
+                    }
+                    else
+                    {
+                        var hit3 = Physics2D.Raycast(position - (perpendicular * projectileWidth), direction, range, layer);
+                        Debug.DrawRay(position - (perpendicular * projectileWidth), direction, Color.blue, 2f);
+                        if (hit3)
+                        {
+                            target = hit.collider.GetEntity();
+                        }
+                    }
+                }
+            }
+
+            if (target != null)
+            {
+                projectileTargetPos = target.GetPosition();
+            }
+            else
+            {
+                projectileTargetPos = target.GetPosition() + (direction * range);
+            }
+
+            interpolateParams = new InterpolatePositionParams()
+            {
+                speed = speed,
+                shotFrom = position,
+                direction = Utils.GetDirectionVector(projectileTargetPos, GetPosition()).normalized,
+                targetPos = projectileTargetPos,
+                targetEntity = target
+            };
+
+            GameobjectHolder.Instance.AddInterpolatedProjectile(this);
+        }
+        
+        public void ShootPhysics(Vector3 velocity, Entity target=null)
+        {
+            rb.velocity = velocity;
+        }
+
+        public enum HitResult
+        {
+            None,
+            DestroyProjectile,
+            Miss
+        }
+
+        /// <summary>
+        /// Hit not triggered by physics, but simulated, with 100% accuracy
+        /// </summary>
+        /// <returns></returns>
+        public bool SimulatedHit()
+        {
+            var res = SimulatedHitInternal();
+
+            if (res == HitResult.Miss)
+            {
+                interpolateParams.targetEntity = null;
+            }
+            
+            return res != HitResult.Miss;
+        }
+        
+        private HitResult SimulatedHitInternal()
+        {
+            var currentTarget = interpolateParams.targetEntity;
+            
+            if (currentTarget == null) return HitResult.DestroyProjectile;
+            
+            if (entitiesDealtDamageTo >= pierceMaxCount) return HitResult.DestroyProjectile;
+            
+            //TODO simulate shooting through corpses? Lower chance of accurracy
+            
+            if (!currentTarget.isAlive)
+            {
+                return HitResult.DestroyProjectile;;
+            }
+
+            if (currentTarget is Character ch && forceApply > 0)
+            {
+                var armorTypeMul = Utils.GetAttackToArmorDamageMultiplier(attackType, ch.armorType);
+                
+                ch.ApplyForce(interpolateParams.direction * forceApply * armorTypeMul);
+            }
+
+            entitiesDealtDamageTo ++;
+
+            var ownerCharacter = this.owner as Character;
+            bool isCritical = false;
+
+            if (!Utils.CalculateAttackMiss(currentTarget, this, attackType))
+            {
+                if (ownerCharacter != null)
+                {
+                    isCritical = ownerCharacter.CalculateCritical(this, ref damage, attackType, currentTarget);
+                }
+
+                var finalDamage = damage + Random.Range(-damageRandomAdd, damageRandomAdd);
+
+                // calculate base damage
+                Utils.CalculateFinalDamage(ref finalDamage, isCritical, attackType, currentTarget, ownerCharacter);
+
+                // apply AmmoEffect modifier
+                projectileAmmoEffect?.CalculateDamage(ref finalDamage, isCritical, attackType, currentTarget, ownerCharacter);
+
+                var collisionPosition = currentTarget.physicsCollider.ClosestPoint(interpolateParams.shotFrom);
+
+                var result = currentTarget.ReceiveDamage(finalDamage, this, isCritical, collisionPosition, attackType);
+            
+                // run onhit triggers
+                onHitAction?.Invoke(currentTarget, isCritical);
+                projectileAmmoEffect?.OnProjectileHit(this, currentTarget, isCritical);
+                
+                if (ownerCharacter != null)
+                {
+                    ownerCharacter.OnAttack(currentTarget, finalDamage);
+                }
+                
+                if (result.canPlayAdditionalHitEffect || forceAlwaysSpawnObjectOnHit)
+                {
+                    if (spawnObjectOnHit != null)
+                    {
+                        var position = this.gameObject.transform.position;
+                        if (owner != null)
+                        {
+                            position = currentTarget.GetBoundsPosition(owner.GetPosition());
+                        }
+                        var spawned = PoolManager.Pools[Pools.Effects].Spawn(spawnObjectOnHit, position, this.gameObject.transform.rotation);
+                        PoolManager.Pools[Pools.Effects].Despawn(spawned, spawnedObjectLifetime);
+                    }
+                }
+                
+                currentTarget.PlayOnProjectileHitSound(this.projectileType);
+            }
+            else
+            {
+                currentTarget.Message("Miss!");
+            }
+
+            bool projectileStop = true;
+
+            //TODO recalculate projectile continuing further as it pierces multiple targets
+            /*if (pierceChance > 0)
+            {
+                if (Utils.ChanceCheck(pierceChance, 1000))
+                {
+                    projectileStop = false;
+                    pierceChance -= pierceChanceDecreaseWhenPenetrated;
+                    piercedCount++;
+                }
+            }*/
+
+            if (projectileStop)
+            {
+                //this.gameObject.transform.SetParent(currentTarget.transform);
+                this.gameObject.transform.parent = currentTarget.transform;    
+                if (destroyOnContact)
+                {
+                    this.DeleteMe();                    
+                }
+                else
+                {
+                    this.RemovePhysics();
+                    StartCoroutine(DespawnAfterSomeTime(lifetimeUntilDespawned));
+                }
+            }
+
+            return HitResult.None;
+        }
+
         public void OnCollisionOrTriggerEnter(GameObject colliding, bool isFromTriggerMethod, bool isCollidingViaTriggerCollider, Vector3 collisionPosition)
         {
-            //Debug.Log(colliding); // TODO kdyz je zombik u zdi, sepne jen Collider uvnitr a ten nema Entity. Proc?
-
             if (entitiesDealtDamageTo >= pierceMaxCount) return;
 
             if (colliding != null)
@@ -534,6 +754,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         {
             base.OnCollisionEnter2D(collision);
             
+            if (!usePhysics) return;
+            
             if (ignoredColliders.Contains(collision.collider))
             {
                 return;
@@ -546,6 +768,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         {
             base.OnTriggerEnter2D(collider);
 
+            if (!usePhysics) return;
+
             if (ignoredColliders.Contains(collider))
             {
                 return;
@@ -554,7 +778,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             OnCollisionOrTriggerEnter(collider.gameObject, true, collider.isTrigger, collider.ClosestPoint(owner?.GetPosition() ?? gameObject.transform.position));
         }
 
-        public override void OnCollisionExit2D(Collision2D collision)
+        /*public override void OnCollisionExit2D(Collision2D collision)
         {
             base.OnCollisionExit2D(collision);
         }
@@ -572,7 +796,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         public override void OnTriggerStay2D(Collider2D collision)
         {
             base.OnTriggerStay2D(collision);
-        }
+        }*/
 
         public float GetProjectileLifetimeFromRange(float range)
         {

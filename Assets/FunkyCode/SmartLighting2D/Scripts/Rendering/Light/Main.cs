@@ -1,50 +1,93 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using FunkyCode.LightSettings;
 using UnityEngine;
-using LightSettings;
 
-namespace Rendering.Light {
-	
-	public static class Main {
+namespace FunkyCode.Rendering.Light
+{
+	public static class Main
+	{
 		private static Pass pass = new Pass();
 
-		public static void Draw(Light2D light) {
+		public static void Draw(Light2D light)
+		{
 			ShadowEngine.Prepare(light);
 
-            LayerSetting[] layerSettings = light.GetLayerSettings();
+            LayerSetting[] layerSettings = light.GetLightPresetLayers();
 
-			if (layerSettings == null) {
+			if (layerSettings == null)
+			{
 				return;
 			}
 
-			if (layerSettings.Length < 1) {
+			if (layerSettings.Length < 1)
+			{
 				return;
 			}
 
-			for (int layerID = 0; layerID < layerSettings.Length; layerID++) {
+			for (int layerID = 0; layerID < layerSettings.Length; layerID++)
+			{
 				LayerSetting layerSetting = layerSettings[layerID];
 
-				if (layerSetting == null) {
+				if (layerSetting == null)
+				{
 					continue;
 				}
 
-				if (pass.Setup(light, layerSetting) == false) {
+				if (!pass.Setup(light, layerSetting))
+				{
 					continue;
 				}
 
 				ShadowEngine.SetPass(light, layerSetting);
 
-				if (layerSetting.sorting == LightLayerSorting.None) {
+				if (layerSetting.sorting == LightLayerSorting.None)
+				{
 					NoSort.Draw(pass);
-					
-				} else {
+				}
+					else
+				{
 					pass.sortPass.SortObjects();
 
 					Sorted.Draw(pass);
 				}
 			}
-	
-			LightSource.Main.Draw(light);
+
+			// LightSource.Angle.Draw(light, 0);
+		}
+		
+		public static void DrawTranslucency(Light2D light)
+		{
+			ShadowEngine.Prepare(light);
+
+            LayerSetting[] layerSettings = light.GetTranslucencyPresetLayers();
+
+			if (layerSettings == null)
+			{
+				return;
+			}
+
+			if (layerSettings.Length < 1)
+			{
+				return;
+			}
+
+			for (int layerID = 0; layerID < layerSettings.Length; layerID++)
+			{
+				LayerSetting layerSetting = layerSettings[layerID];
+
+				if (layerSetting == null)
+				{
+					continue;
+				}
+
+				if (!pass.Setup(light, layerSetting))
+				{
+					continue;
+				}
+
+				ShadowEngine.SetPass(light, layerSetting);
+
+				NoSort.Shadows.Draw(pass);
+			}
 		}
 	}
 }

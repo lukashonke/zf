@@ -145,11 +145,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             var origRotation = soldier.transform.rotation;
             var origWeaponRotation = weapon.transform.localRotation;
 
-            soldier.rb.AddTorque(firstTorque * rotationDirection);
+            soldier.ApplyTorque(firstTorque * rotationDirection);
 
             yield return new WaitForSeconds(0.2f);
 
-            soldier.rb.angularVelocity = 0;
+            soldier.StopTorque();
 
             yield return new WaitForSeconds(0.1f);
 
@@ -163,7 +163,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                 weapon.transform.localPosition.z);
             while (meleeAttackTime < meleeAttackEnd)
             {
-                soldier.rb.AddTorque(animationCurve.Evaluate(meleeAttackTime) * rotationDirection);
+                soldier.ApplyTorque(animationCurve.Evaluate(meleeAttackTime) * rotationDirection);
 
                 meleeAttackTime += Time.fixedDeltaTime * soldier.meleeAttackSpeedMul;
 

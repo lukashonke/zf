@@ -167,7 +167,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return baseValue && !isFiring;
         }
 
-        public override void Fire(Vector3 target)
+        public override void Fire(Vector3 target, Entity targetEntity)
         {
             if (attackTarget != null)
             {

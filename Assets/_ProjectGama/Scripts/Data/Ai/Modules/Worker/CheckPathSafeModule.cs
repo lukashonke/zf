@@ -12,7 +12,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Worker
     /// <summary>
     /// if a targeted resource is nearby, harvest it
     /// </summary>
-    public class CheckPathSafeModule : AiModule
+    /*public class CheckPathSafeModule : AiModule
     {
         public CheckPathSafeModule(float updateInterval) : base(updateInterval)
         {
@@ -29,8 +29,6 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Worker
 
         private static NNConstraint safeNodeConstraint = new NNConstraint()
         {
-            constrainDanger = true,
-            constrainDangerValue = false,
             constrainTags = true,
             tags = 1 << 0
         };
@@ -65,5 +63,5 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Worker
 
             worker.CheckCurrentPathIsSafe();
         }
-    }
+    }*/
 }

@@ -5,23 +5,26 @@ namespace Pathfinding {
 	/// <summary>Interface for something that holds a triangle based navmesh</summary>
 	public interface INavmeshHolder : ITransformedGraph, INavmesh {
 		/// <summary>Position of vertex number i in the world</summary>
-		Int3 GetVertex (int i);
+		Int3 GetVertex(int i);
 
 		/// <summary>
 		/// Position of vertex number i in coordinates local to the graph.
 		/// The up direction is always the +Y axis for these coordinates.
 		/// </summary>
-		Int3 GetVertexInGraphSpace (int i);
+		Int3 GetVertexInGraphSpace(int i);
 
-		int GetVertexArrayIndex (int index);
+		int GetVertexArrayIndex(int index);
 
 		/// <summary>Transforms coordinates from graph space to world space</summary>
-		void GetTileCoordinates (int tileIndex, out int x, out int z);
+		void GetTileCoordinates(int tileIndex, out int x, out int z);
 	}
 
 	/// <summary>Node represented by a triangle</summary>
 	public class TriangleMeshNode : MeshNode {
-		public TriangleMeshNode (AstarPath astar) : base(astar) {}
+		public TriangleMeshNode () { }
+		public TriangleMeshNode (AstarPath astar) {
+			astar.InitializeNode(this);
+		}
 
 		/// <summary>Internal vertex index for the first vertex</summary>
 		public int v0;
@@ -215,8 +218,8 @@ namespace Pathfinding {
 			//return Polygon.ContainsPoint(g.GetVertex(v0),g.GetVertex(v1),g.GetVertex(v2),p);
 		}
 
-		public override void UpdateRecursiveG (Path path, PathNode pathNode, PathHandler handler, GraphNode fromNode) {
-			pathNode.UpdateG(path, fromNode);
+		public override void UpdateRecursiveG (Path path, PathNode pathNode, PathHandler handler) {
+			pathNode.UpdateG(path);
 
 			handler.heap.Add(pathNode);
 
@@ -225,7 +228,7 @@ namespace Pathfinding {
 			for (int i = 0; i < connections.Length; i++) {
 				GraphNode other = connections[i].node;
 				PathNode otherPN = handler.GetPathNode(other);
-				if (otherPN.parent == pathNode && otherPN.pathID == handler.PathID) other.UpdateRecursiveG(path, otherPN, handler, pathNode.node);
+				if (otherPN.parent == pathNode && otherPN.pathID == handler.PathID) other.UpdateRecursiveG(path, otherPN, handler);
 			}
 		}
 
@@ -242,7 +245,7 @@ namespace Pathfinding {
 				var other = conn.node;
 
 				// Make sure we can traverse the neighbour
-				if (path.CanTraverse(conn.node, pathNode.node)) {
+				if (path.CanTraverse(this, conn.node)) {
 					PathNode pathOther = handler.GetPathNode(conn.node);
 
 					// Fast path out, worth it for triangle mesh nodes since they usually have degree 2 or 3
@@ -273,16 +276,16 @@ namespace Pathfinding {
 						pathOther.cost = cost;
 
 						pathOther.H = path.CalculateHScore(other);
-						pathOther.UpdateG(path, pathNode.node);
+						pathOther.UpdateG(path);
 
 						handler.heap.Add(pathOther);
 					} else {
 						// If not we can test if the path from this node to the other one is a better one than the one already used
-						if (pathNode.G + cost + path.GetTraversalCost(other, pathNode.node) < pathOther.G) {
+						if (pathNode.G + cost + path.GetTraversalCost(other) < pathOther.G) {
 							pathOther.cost = cost;
 							pathOther.parent = pathNode;
 
-							other.UpdateRecursiveG(path, pathOther, handler, pathNode.node);
+							other.UpdateRecursiveG(path, pathOther, handler);
 						}
 					}
 				}

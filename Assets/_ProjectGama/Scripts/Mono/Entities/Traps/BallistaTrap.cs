@@ -39,9 +39,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             base.Awake();
         }
 
-        public override void Fire(Vector3 target)
+        public override void Fire(Vector3 target, Entity targetEntity)
         {
-            base.Fire(target);
+            base.Fire(target, targetEntity);
         }
 
         public override void Update()

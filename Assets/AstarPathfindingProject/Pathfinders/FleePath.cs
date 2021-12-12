@@ -54,8 +54,6 @@ namespace Pathfinding {
 			// TODO: Why is this multiplication by 10 here?
 			// Might want to remove it
 			aim = start - (avoid-start)*10;
-
-            Debug.DrawRay(start, aim, Color.blue, 1f);
 		}
 	}
 }

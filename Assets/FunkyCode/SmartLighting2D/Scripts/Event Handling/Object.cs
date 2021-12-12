@@ -1,81 +1,83 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using LightSettings;
+﻿using System.Collections.Generic;
+using FunkyCode.LightingSettings;
 
-namespace EventHandling {
+namespace FunkyCode.EventHandling
+{
+    public class Object
+	{
+        public List<LightCollider2D> listenersCache = new List<LightCollider2D>();
+		
+		public List<LightCollision2D> listenersInLight = new List<LightCollision2D>();
+		public List<LightCollider2D> listenersInLightColliders = new List<LightCollider2D>();
 
-    public class Object {
-        public List<LightCollider2D> lightignEventCache = new List<LightCollider2D>();
-		public List<LightCollision2D> collisions = new List<LightCollision2D>();
+		public void Update(Light2D light, EventPreset eventPreset)
+		{
+			listenersInLight.Clear();
 
-		public void Update(Light2D lightingSource, bool useColliders, bool useTilemapColliders) {
-			if (lightingSource == null) {
-				return;
-			}
-			
-			collisions.Clear();
+			// Get Event Receivers
+			LightCollider.GetCollisions(listenersInLight, light);
 
-			EventHandling.Collider.GetCollisions(collisions, lightingSource);
-			
-			if (useColliders) {
-				EventHandling.Collider.RemoveHiddenCollisions(collisions, lightingSource);
-			}
+			// Remove Event Receiver Vertices with Shadows
+			LightCollider.RemoveHiddenPoints(listenersInLight, light, eventPreset);
+			LightTilemap.RemoveHiddenPoints(listenersInLight, light, eventPreset);
 
-			if (useTilemapColliders) {
-				EventHandling.Tilemap2D.RemoveHiddenCollisions(collisions, lightingSource);
-			}
-			
-			
-
-			if (collisions.Count < 1) {
-				for(int i = 0; i < lightignEventCache.Count; i++) {
-					LightCollider2D collider = lightignEventCache[i];
+			if (listenersInLight.Count < 1)
+			{
+				for(int i = 0; i < listenersCache.Count; i++)
+				{
+					LightCollider2D collider = listenersCache[i];
 					
 					LightCollision2D collision = new LightCollision2D();
-					collision.light = lightingSource;
+					collision.light = light;
 					collision.collider = collider;
 					collision.points = null;
-					collision.state = LightEventState.OnCollisionExit;
+					collision.state = LightCollision2D.State.OnCollisionExit;
 
 					collider.CollisionEvent(collision);
 				}
 
-				lightignEventCache.Clear();
+				listenersCache.Clear();
 
 				return;
 			}
 				
-			List<LightCollider2D> eventColliders = new List<LightCollider2D>();
+			listenersInLightColliders.Clear();
 
-			foreach(LightCollision2D collision in collisions) {
-				eventColliders.Add(collision.collider);
+			foreach(LightCollision2D collision in listenersInLight)
+			{
+				listenersInLightColliders.Add(collision.collider);
 			}
 
-			for(int i = 0; i < lightignEventCache.Count; i++) {
-				LightCollider2D collider = lightignEventCache[i];
-				if (eventColliders.Contains(collider) == false) {
-					
+			for(int i = 0; i < listenersCache.Count; i++)
+			{
+				LightCollider2D collider = listenersCache[i];
+
+				if (!listenersInLightColliders.Contains(collider))
+				{
 					LightCollision2D collision = new LightCollision2D();
-					collision.light = lightingSource;
+					collision.light = light;
 					collision.collider = collider;
 					collision.points = null;
-					collision.state = LightEventState.OnCollisionExit;
+					collision.state = LightCollision2D.State.OnCollisionExit;
 
 					collider.CollisionEvent(collision);
 					
-					lightignEventCache.Remove(collider);
+					listenersCache.Remove(collider);
 				}
 			}
-			
-			for(int i = 0; i < collisions.Count; i++) {
-				LightCollision2D collision = collisions[i];
+
+			for(int i = 0; i < listenersInLight.Count; i++)
+			{
+				LightCollision2D collision = listenersInLight[i];
 				
-				if (lightignEventCache.Contains(collision.collider)) {
-					collision.state = LightEventState.OnCollision;
-				} else {
-					collision.state = LightEventState.OnCollisionEnter;
-					lightignEventCache.Add(collision.collider);
+				if (listenersCache.Contains(collision.collider))
+				{
+					collision.state = LightCollision2D.State.OnCollision;
+				}
+					else
+				{
+					collision.state = LightCollision2D.State.OnCollisionEnter;
+					listenersCache.Add(collision.collider);
 				}
 			
 				collision.collider.CollisionEvent(collision);

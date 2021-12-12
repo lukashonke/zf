@@ -20,6 +20,7 @@ using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
+using FunkyCode;
 using Michsky.UI.ModernUIPack;
 using Sirenix.OdinInspector;
 using TMPro;
@@ -901,7 +902,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 dur += Time.deltaTime;
 
-                Lighting2D.DarknessColor = Color.Lerp(fromColor, newColor, Mathf.Clamp(dur / duration, 0f, 1f));
+                Lighting2D.LightmapPresets[0].darknessColor = Color.Lerp(fromColor, newColor, Mathf.Clamp(dur / duration, 0f, 1f));
 
                 yield return null;
             }

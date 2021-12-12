@@ -98,7 +98,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
                         }
                     }
                     
-                    module.nextRunTime = Time.time + module.updateInterval;
+                    module.nextRunTime = Time.time + owner.GetAiModuleUpdateInterval(module);
                 }
             }
         }
@@ -111,7 +111,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
             {
                 moduleCoroutinesStarted = true;
 
-                foreach (var kp in Modules.GroupBy(m => m.updateInterval))
+                foreach (var kp in Modules.GroupBy(m => owner.GetAiModuleUpdateInterval(m)))
                 {
                     var interval = kp.Key;
 

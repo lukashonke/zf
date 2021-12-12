@@ -195,18 +195,16 @@ GameObject:
   m_Component:
   - component: {fileID: 7742578782498104338}
   - component: {fileID: 7742578782498104337}
-  - component: {fileID: 7742578782498104344}
+  - component: {fileID: -3962032878467098272}
   - component: {fileID: 7742578782498104348}
   - component: {fileID: 7742578782498104350}
   - component: {fileID: 7742578782498104343}
-  - component: {fileID: 859874379}
   - component: {fileID: 1814384862}
   - component: {fileID: 1435209577}
   - component: {fileID: 4993296788680839910}
   - component: {fileID: 437457824081706992}
   - component: {fileID: 376360248444996035}
   - component: {fileID: 4760270669870375528}
-  - component: {fileID: 3975028205981097222}
   m_Layer: 11
   m_Name: SoldierBlunderbuss
   m_TagString: Untagged
@@ -293,7 +291,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!50 &7742578782498104344
+--- !u!50 &-3962032878467098272
 Rigidbody2D:
   serializedVersion: 4
   m_ObjectHideFlags: 0
@@ -336,6 +334,9 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: healthBar
+      Entry: 6
+      Data: 
     - Name: markedCarriedById
       Entry: 7
       Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
@@ -559,6 +560,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: currentPath
+      Entry: 6
+      Data: 
     - Name: stressBar
       Entry: 6
       Data: 
@@ -615,13 +619,13 @@ MonoBehaviour:
   armor: 0
   maxHp: 150
   maxArmor: 0
+  rb: {fileID: 0}
+  hasRb: 0
   parentEntity: {fileID: 0}
   parentEntityEntity: {fileID: 0}
-  rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
   fowEvents: {fileID: 0}
-  healthbar: {fileID: 0}
   statusbar: {fileID: 0}
   spriteRenderer: {fileID: 0}
   parentCompositeStructure: {fileID: 0}
@@ -661,7 +665,11 @@ MonoBehaviour:
   onDieEffect: {fileID: 0}
   fowUnit: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 5806249603855602820}
+  gamaPath: {fileID: 0}
+  hasGamaPath: 0
   seeker: {fileID: 0}
+  rvoController: {fileID: 0}
+  hasRvoController: 0
   renderer: {fileID: 0}
   shadowRenderer: {fileID: 0}
   bloodPrefabs: []
@@ -687,6 +695,7 @@ MonoBehaviour:
   lastHeardSoundIntensity: 0
   canSeeThroughDoor: 0
   aiStatus: 0
+  disableRvoOnIdle: 1
   hearSoundMinIntensity: 50
   minHearSoundChance: 10
   hearSoundChanceIncreasePerIntensityPoint: 3
@@ -695,7 +704,6 @@ MonoBehaviour:
   isRandomRageMoving: 0
   enemiesSeenCount: 0
   aiMovementBlockedUntil: 0
-  stunnedUntil: 0
   isStunned: 0
   sedatedUntil: 0
   regenerateHpAmount: 1
@@ -704,7 +712,7 @@ MonoBehaviour:
   moveSpeed: 1
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
-  rotationSpeed: 1500
+  rotationSpeed: 15
   currentMovementSpeedMultiplier: 1
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
@@ -750,6 +758,7 @@ MonoBehaviour:
   structureStandingOn: {fileID: 0}
   currentVisualsName: 
   transformationCoroutineRunning: 0
+  defaultSpriteColor: {r: 0, g: 0, b: 0, a: 0}
   movementPathVisualiser: {fileID: 0}
   onSelectedSound: 
   onOrderSound: GenericOrder
@@ -957,24 +966,6 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
---- !u!114 &859874379
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7742578782498104342}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e7b8d4c0bc037543a8e4354a362ccad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealth: 10
-  curHealth: 10
-  maxArmor: 0
-  curArmor: 0
-  displayThresholdPercent: 0.99
-  forceDraw: 0
 --- !u!114 &1814384862
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -988,7 +979,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 2
-  radiusBackingField: 0.09
+  radiusBackingField: 0.14
   heightBackingField: 2
   centerBackingField: 1
   locked: 0
@@ -1014,12 +1005,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41a6c6c2d7b271e4cb88308f5f10bfbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  startHasRun: 0
+  waitingForPathCalculation: 0
+  reachedEndOfPath: 0
+  prevPosition1: {x: 0, y: 0, z: 0}
+  prevPosition2: {x: 0, y: 0, z: 0}
+  lastDeltaTime: 0
+  prevFrame: 0
   maxSpeed: 1
   endReachedDistance: 0.04
   pickNextWaypointDist: 0.04
   enableRotation: 1
   canMove: 1
   constrainInsideGraph: 0
+  currentWaypoint: 0
 --- !u!114 &4993296788680839910
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1086,6 +1085,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  anyDirty: 0
 --- !u!61 &4760270669870375528
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1112,45 +1112,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.45614815, y: 0.35160685}
   m_EdgeRadius: 0
---- !u!114 &3975028205981097222
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7742578782498104342}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5783dbbad6a59184fa58aa75d79bcc02, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  shadowType: 2
-  shadowLayer: 0
-  shadowEffectLayer: 0
-  shadowDistance: 0
-  shadowTranslucency: 0
-  maskType: 0
-  maskLayer: 0
-  maskEffect: 1
-  mainShape:
-    shadowType: 2
-    maskType: 1
-    shadowDistance: 0
-    shadowTranslucency: 0
-    transform: {fileID: 7742578782498104338}
-  shapes:
-  - shadowType: 2
-    maskType: 1
-    shadowDistance: 0
-    shadowTranslucency: 0
-    transform: {fileID: 7742578782498104338}
-  bumpMapMode:
-    type: 0
-    textureType: 0
-    texture: {fileID: 0}
-    sprite: {fileID: 0}
-  applyToChildren: 0
-  usingEvents: 0
 --- !u!1001 &2513202191105113179
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1582,6 +1543,12 @@ PrefabInstance:
     - {fileID: 2147349491090910162, guid: 648fadc303a338e4d98709034318503b, type: 3}
     - {fileID: 2147349491090910161, guid: 648fadc303a338e4d98709034318503b, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 648fadc303a338e4d98709034318503b, type: 3}
+--- !u!1 &4768105878287737047 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2147349491090910163, guid: 648fadc303a338e4d98709034318503b,
+    type: 3}
+  m_PrefabInstance: {fileID: 6910595458190281476}
+  m_PrefabAsset: {fileID: 0}
 --- !u!198 &5953502734406154573 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 970607930376483401, guid: 648fadc303a338e4d98709034318503b,
@@ -1591,12 +1558,6 @@ ParticleSystem:
 --- !u!4 &4768105878287737044 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2147349491090910160, guid: 648fadc303a338e4d98709034318503b,
-    type: 3}
-  m_PrefabInstance: {fileID: 6910595458190281476}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &4768105878287737047 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2147349491090910163, guid: 648fadc303a338e4d98709034318503b,
     type: 3}
   m_PrefabInstance: {fileID: 6910595458190281476}
   m_PrefabAsset: {fileID: 0}
@@ -1825,15 +1786,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c334acc8dae8842459b0df14daf333e6, type: 3}
---- !u!198 &5806249603855602820 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 4553287630450876387, guid: c334acc8dae8842459b0df14daf333e6,
-    type: 3}
-  m_PrefabInstance: {fileID: 8044404999190776679}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &5806249603855602827 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4553287630450876396, guid: c334acc8dae8842459b0df14daf333e6,
+    type: 3}
+  m_PrefabInstance: {fileID: 8044404999190776679}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &5806249603855602820 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 4553287630450876387, guid: c334acc8dae8842459b0df14daf333e6,
     type: 3}
   m_PrefabInstance: {fileID: 8044404999190776679}
   m_PrefabAsset: {fileID: 0}

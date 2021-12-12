@@ -19,6 +19,7 @@ using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Scriptable;
 using FoW;
+using FunkyCode;
 using Pathfinding;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -611,10 +612,6 @@ namespace Assets._ProjectGama.Scripts.Util
                 if (owner is Player)
                 {
                     path.traversalProvider = Gamesystem.Instance.playerTraversalProvider;
-                    if (owner is Worker worker)
-                    {
-                        path.avoidDangerousAreas = worker.CanCurrentlyAvoidPathToDangerousAreas();
-                    }
                 }
             }
 
@@ -1509,10 +1506,10 @@ namespace Assets._ProjectGama.Scripts.Util
             return Vector3.Angle(collision.relativeVelocity, -normal);
         }
 
-        public static bool CheckPositionSafe(Vector3 pos)
+        /*public static bool CheckPositionSafe(Vector3 pos)
         {
             return Gamesystem.Instance.TileNotifier.IsTileSafe(Gamesystem.Instance.StructuresTilemap.WorldToCell(pos));
-        }
+        }*/
 
         public static int GetZombieClassPriority(ZombieClass zombieClass)
         {
@@ -1642,7 +1639,26 @@ namespace Assets._ProjectGama.Scripts.Util
             {
                 return mouseTile == Gamesystem.Instance.StructuresTilemap.WorldToCell(entity.GetPosition());
             }
+        }
 
+        public static void UpdatePathfindingGraph(Bounds bounds, Action<GridNode> func)
+        {
+            AstarPath.active.AddWorkItem(new AstarWorkItem(ctx =>
+            {
+                var gridGraph = AstarPath.active.data.gridGraph;
+                foreach (var node in gridGraph.GetNodesInRegion(bounds))
+                {
+                    func((GridNode) node);
+                }
+            }));
+        }
+
+        public static Transform GetFirstChildOrNull(this GameObject parent, string name)
+        {
+            var children = parent.GetChildrenWithName(name);
+            if (children.Length == 0) return null;
+
+            return children[0];
         }
     }
 }

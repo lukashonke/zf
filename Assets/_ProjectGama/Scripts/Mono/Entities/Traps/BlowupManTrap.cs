@@ -237,7 +237,14 @@ public class BlowupManTrap : DecoyTrap
         
         projectile.IgnoreCollider(this.GetComponent<Collider2D>());
 
-        rb.velocity = heading * projectile.speed;
+        if (projectile.usePhysics)
+        {
+            projectile.ShootPhysics(heading * projectile.speed);
+        }
+        else
+        {
+            projectile.ShootInterpolate(projectile.speed, heading);
+        }
     }
 
     public override string GetEntityUiTitle()

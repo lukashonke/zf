@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Assets._ProjectGama.Scripts.Mono.Entities;
+using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Interfaces
 {
@@ -7,7 +8,7 @@ namespace Assets._ProjectGama.Scripts.Interfaces
     /// </summary>
     public interface ICanFire
     {
-        void Fire(Vector3 target);
+        void Fire(Vector3 target, Entity targetEntity);
 
         bool CanFire(Vector3 target);
     }

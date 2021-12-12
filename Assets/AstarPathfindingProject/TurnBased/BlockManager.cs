@@ -54,7 +54,7 @@ namespace Pathfinding {
 
 			#region ITraversalProvider implementation
 
-			public bool CanTraverse (Path path, GraphNode node, GraphNode fromNode=null) {
+			public bool CanTraverse (Path path, GraphNode node) {
 				// This first IF is the default implementation that is used when no traversal provider is used
 				if (!node.Walkable || (path.enabledTags >> (int)node.Tag & 0x1) == 0) {
 					return false;
@@ -66,7 +66,11 @@ namespace Pathfinding {
 				}
 			}
 
-			public uint GetTraversalCost (Path path, GraphNode node, GraphNode fromNode=null) {
+			public bool CanTraverse (Path path, GraphNode from, GraphNode to) {
+				return CanTraverse(path, to);
+			}
+
+			public uint GetTraversalCost (Path path, GraphNode node) {
 				// Same as default implementation
 				return path.GetTagPenalty((int)node.Tag) + node.Penalty;
 			}

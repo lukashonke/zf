@@ -94,17 +94,17 @@ namespace Pathfinding.Voxels {
 		/// If heightfield region ID has the following bit set, the region is on border area
 		/// and excluded from many calculations.
 		/// </summary>
-		const ushort BorderReg = 0x8000;
+		const ushort BorderReg = 1 << 15;
 
 		/// <summary>
 		/// If contour region ID has the following bit set, the vertex will be later
 		/// removed in order to match the segments and vertices at tile boundaries.
 		/// </summary>
-		const int RC_BORDER_VERTEX = 0x10000;
+		const int RC_BORDER_VERTEX = 1 << 16;
 
-		const int RC_AREA_BORDER = 0x20000;
+		const int RC_AREA_BORDER = 1 << 17;
 
-		const int VERTEX_BUCKET_COUNT = 1<<12;
+		const int VERTEX_BUCKET_COUNT = 1 << 12;
 
 		/// <summary>Tessellate wall edges</summary>
 		public const int RC_CONTOUR_TESS_WALL_EDGES = 1 << 0;

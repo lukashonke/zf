@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Rendering.Universal {
-
-	public class Base {
-
+namespace FunkyCode.Rendering.Universal
+{
+	public class Base
+	{
 		public static Vector2[] meshUV = null;
 		public static Mesh preRenderMesh = null;
 

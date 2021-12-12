@@ -128,7 +128,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             {
                 if (CanFire(Vector3.zero))
                 {
-                    Fire(Vector3.zero);
+                    Fire(Vector3.zero, null);
                 }
             }
         }
@@ -138,7 +138,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return ammo == 0;
         }
 
-        public void Fire(Vector3 target)
+        public void Fire(Vector3 target, Entity targetEntity)
         {
             int anglePerShot = 360 / arrowsShot;
 
@@ -184,7 +184,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 projectile.IgnoreCollider(this.parentEntity.GetComponent<Collider2D>());
             }
 
-            rb.velocity = heading * projectile.speed;
+            if (projectile.usePhysics)
+            {
+                projectile.ShootPhysics(heading * projectile.speed);
+            }
+            else
+            {
+                projectile.ShootInterpolate(projectile.speed, heading);
+            }
+            
             rb.SetRotation(angle);
         }
 

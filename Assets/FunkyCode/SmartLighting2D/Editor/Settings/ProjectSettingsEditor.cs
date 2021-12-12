@@ -1,106 +1,144 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEditor;
-using LightingSettings;
+using FunkyCode.LightingSettings;
 
-public class ProjectSettingsEditor {
+namespace FunkyCode
+{
+    public class ProjectSettingsEditor
+    {
+        static public void Draw()
+        {
+            EditorGUI.BeginChangeCheck ();
 
-    static public void Draw() {
-        EditorGUI.BeginChangeCheck ();
+            LightingSettings.ProjectSettings mainProfile = Lighting2D.ProjectSettings;
 
-        LightingSettings.ProjectSettings mainProfile = Lighting2D.ProjectSettings;
-
-        mainProfile.Profile = (LightingSettings.Profile)EditorGUILayout.ObjectField("Default Profile", mainProfile.Profile, typeof(LightingSettings.Profile), true);
-
-        EditorGUILayout.Space();
-
-        mainProfile.renderingMode = (RenderingMode)EditorGUILayout.EnumPopup("Rendering Mode", mainProfile.renderingMode);   
-            
-        EditorGUILayout.Space();
-
-        mainProfile.colorSpace = (LightingSettings.ColorSpace)EditorGUILayout.EnumPopup("Color Space", mainProfile.colorSpace);
-        
-        mainProfile.coreAxis = (CoreAxis)EditorGUILayout.EnumPopup("Core Axis", mainProfile.coreAxis);
-
-        EditorGUILayout.Space();
-
-        mainProfile.managerInstance = (LightingSettings.ManagerInstance)EditorGUILayout.EnumPopup("Manager Instance", mainProfile.managerInstance);
-
-        mainProfile.managerInternal = (LightingSettings.ManagerInternal)EditorGUILayout.EnumPopup("Manager Internal", mainProfile.managerInternal);
-
-
-        EditorGUILayout.Space();
-
-        EditorView.Draw(mainProfile);
-
-        EditorGUILayout.Space();
-
-        Chunks.Draw(mainProfile);
-
-        EditorGUI.EndChangeCheck ();
-
-        if (GUI.changed) {
-            LightingManager2D.ForceUpdate();
-            Lighting2D.UpdateByProfile(mainProfile.Profile);
-
-            EditorUtility.SetDirty(mainProfile);
-        }
-    }
-
-
-    public class Chunks {
-        public static void Draw(LightingSettings.ProjectSettings mainProfile) {
-            bool foldout = GUIFoldoutHeader.Begin("Chunks", mainProfile.chunks);
-
-            if (foldout == false) {
-                GUIFoldoutHeader.End();
-                return;
-            }
-
-            EditorGUI.indentLevel++;   
+            mainProfile.Profile = (LightingSettings.Profile)EditorGUILayout.ObjectField("Default Profile", mainProfile.Profile, typeof(LightingSettings.Profile), true);
 
             EditorGUILayout.Space();
 
+            mainProfile.renderingMode = (RenderingMode)EditorGUILayout.EnumPopup("Rendering Mode", mainProfile.renderingMode);   
+                
+            EditorGUILayout.Space();
 
-            
-            mainProfile.chunks.enabled = EditorGUILayout.Toggle("Enable", mainProfile.chunks.enabled);
+            mainProfile.colorSpace = (LightingSettings.ColorSpace)EditorGUILayout.EnumPopup("Color Space", mainProfile.colorSpace);
 
-            mainProfile.chunks.chunkSize = EditorGUILayout.IntSlider("Chunk Size", mainProfile.chunks.chunkSize, 10, 100);
+            EditorGUILayout.Space();
 
+            mainProfile.managerInstance = (LightingSettings.ManagerInstance)EditorGUILayout.EnumPopup("Manager Instance", mainProfile.managerInstance);
 
-            EditorGUI.indentLevel--;
+            mainProfile.managerInternal = (LightingSettings.ManagerInternal)EditorGUILayout.EnumPopup("Manager Internal", mainProfile.managerInternal);
 
-            GUIFoldoutHeader.End();
+            EditorGUILayout.Space();
+
+            mainProfile.MaxLightSize = EditorGUILayout.IntSlider("Max Light Size", mainProfile.MaxLightSize, 10, 1000);
+
+            EditorGUILayout.Space();
+
+            GizmosView.Draw(mainProfile);
+
+            EditorGUILayout.Space();
+
+            EditorView.Draw(mainProfile);
+
+            EditorGUILayout.Space();
+
+            Chunks.Draw(mainProfile);
+
+            EditorGUI.EndChangeCheck ();
+
+            if (GUI.changed) {
+                LightingManager2D.ForceUpdate();
+                Lighting2D.UpdateByProfile(mainProfile.Profile);
+
+                EditorUtility.SetDirty(mainProfile);
+            }
         }
-    }
 
+
+        public class Chunks {
+            public static void Draw(LightingSettings.ProjectSettings mainProfile) {
+                bool foldout = GUIFoldoutHeader.Begin("Chunks", mainProfile.chunks);
+
+                if (foldout == false) {
+                    GUIFoldoutHeader.End();
+                    return;
+                }
+
+                EditorGUI.indentLevel++;   
+
+                EditorGUILayout.Space();
+
+
+                
+                mainProfile.chunks.enabled = EditorGUILayout.Toggle("Enable", mainProfile.chunks.enabled);
+
+                mainProfile.chunks.chunkSize = EditorGUILayout.IntSlider("Chunk Size", mainProfile.chunks.chunkSize, 10, 100);
+
+
+                EditorGUI.indentLevel--;
+
+                GUIFoldoutHeader.End();
+            }
+        }
+
+        public class GizmosView
+        {
+            public static void Draw(LightingSettings.ProjectSettings mainProfile)
+            {
+                bool foldout = GUIFoldoutHeader.Begin("Gizmos", mainProfile.gizmos);
+
+                if (!foldout)
+                {
+                    GUIFoldoutHeader.End();
+                    return;
+                }
+
+                EditorGUI.indentLevel++;   
+
+                EditorGUILayout.Space();
     
+                mainProfile.gizmos.drawGizmos = (EditorDrawGizmos)EditorGUILayout.EnumPopup("Draw Gizmos", mainProfile.gizmos.drawGizmos);
 
-    public class EditorView {
-        public static void Draw(LightingSettings.ProjectSettings mainProfile) {
-            bool foldout = GUIFoldoutHeader.Begin("Scene View", mainProfile.sceneView);
+                mainProfile.gizmos.drawGizmosShadowCasters = (EditorShadowCasters)EditorGUILayout.EnumPopup("Gizmos Shadow Casters", mainProfile.gizmos.drawGizmosShadowCasters);
 
-            if (foldout == false) {
+                mainProfile.gizmos.drawGizmosBounds = (EditorGizmosBounds)EditorGUILayout.EnumPopup("Gizmos Bounds", mainProfile.gizmos.drawGizmosBounds);
+
+                mainProfile.gizmos.drawGizmosChunks = (EditorChunks)EditorGUILayout.EnumPopup("Gizmos Chunks", mainProfile.gizmos.drawGizmosChunks);
+
+                mainProfile.gizmos.drawIcons = (EditorIcons)EditorGUILayout.EnumPopup("Gizmos Icons", mainProfile.gizmos.drawIcons);
+
+                EditorGUI.indentLevel--;
+
                 GUIFoldoutHeader.End();
-                return;
             }
+        }
 
-            EditorGUI.indentLevel++;   
+        
 
-            EditorGUILayout.Space();
-  
-            mainProfile.sceneView.drawGizmos = (EditorDrawGizmos)EditorGUILayout.EnumPopup("Draw Gizmos", mainProfile.sceneView.drawGizmos);
+        public class EditorView
+        {
+            public static void Draw(LightingSettings.ProjectSettings mainProfile)
+            {
+                bool foldout = GUIFoldoutHeader.Begin("Editor View (Overlay)", mainProfile.editorView);
 
-            mainProfile.sceneView.drawGizmosBounds = (EditorGizmosBounds)EditorGUILayout.EnumPopup("Gizmos Bounds", mainProfile.sceneView.drawGizmosBounds);
+                if (!foldout)
+                {
+                    GUIFoldoutHeader.End();
+                    return;
+                }
 
-            mainProfile.sceneView.layer =  EditorGUILayout.LayerField("Editor Layer", mainProfile.sceneView.layer);
+                EditorGUI.indentLevel++;   
 
-            EditorGUI.indentLevel--;
+                EditorGUILayout.Space();
 
-            GUIFoldoutHeader.End();
+                mainProfile.editorView.gameViewLayer = EditorGUILayout.LayerField("Game Layer (Default)", mainProfile.editorView.gameViewLayer);
+
+                mainProfile.editorView.sceneViewLayer = EditorGUILayout.LayerField("Scene Layer (Default)", mainProfile.editorView.sceneViewLayer);
+
+                EditorGUI.indentLevel--;
+
+                GUIFoldoutHeader.End();
+            }
         }
     }
-
-   
 }

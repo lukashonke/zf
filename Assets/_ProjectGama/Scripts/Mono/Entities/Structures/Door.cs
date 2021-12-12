@@ -7,6 +7,7 @@ using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Actions;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
 using Sirenix.OdinInspector;
@@ -241,7 +242,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
             if (drawingDebugInfo)
             {
-                if (update != null)
+                /*if (update != null)
                 {
                     if (update.changedNodes != null)
                     {
@@ -271,13 +272,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
                 AstarPath.active.UpdateGraphs(update, Single.MinValue);
 
-                AstarPath.active.FlushGraphUpdates();
+                AstarPath.active.FlushGraphUpdates();*/
             }
         }
 
         private void UpdatePathfinding()
         {
-            var update = new GraphUpdateObject(GetPathfindingBounds());
+            Utils.UpdatePathfindingGraph(GetPathfindingBounds(), (node) => node.Tag = (uint) (opened ? 0 : 1));
+            
+            
+            /*var update = new GraphUpdateObject(GetPathfindingBounds());
             if (opened)
             {
                 update.modifyTag = true;
@@ -287,7 +291,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 update.modifyTag = true;
                 update.setTag = 1;
-            }
+            }*/
 
             AstarPath.active.UpdateGraphs(update, Single.MinValue);
             

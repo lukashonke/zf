@@ -2,7 +2,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Polygon2DTriangulation
+namespace FunkyCode.Utilities.Polygon2DTriangulation
 {
 	public static class DTSweep
 	{
@@ -444,7 +444,7 @@ namespace Polygon2DTriangulation
 					throw new PointOnEdgeException("EdgeEvent - Point on constrained edge not supported yet", ep, eq, p1);
 				}
 				if (tcx.IsDebugEnabled)
-					Console.WriteLine("EdgeEvent - Point on constrained edge");
+					UnityEngine.Debug.Log("EdgeEvent - Point on constrained edge");
 
 				return;
 			}
@@ -467,7 +467,7 @@ namespace Polygon2DTriangulation
 				}
 				if (tcx.IsDebugEnabled)
 				{
-					Console.WriteLine("EdgeEvent - Point on constrained edge");
+					UnityEngine.Debug.Log("EdgeEvent - Point on constrained edge");
 				}
 
 				return;
@@ -521,7 +521,7 @@ namespace Polygon2DTriangulation
 					{
 						if (tcx.IsDebugEnabled)
 						{
-							Console.WriteLine("[FLIP] - constrained edge done");
+							UnityEngine.Debug.Log("[FLIP] - constrained edge done");
 						}
 						t.MarkConstrainedEdge(ep, eq);
 						ot.MarkConstrainedEdge(ep, eq);
@@ -532,7 +532,7 @@ namespace Polygon2DTriangulation
 					{
 						if (tcx.IsDebugEnabled)
 						{
-							Console.WriteLine("[FLIP] - subedge done");
+							UnityEngine.Debug.Log("[FLIP] - subedge done");
 						}
 					}
 				}
@@ -607,7 +607,7 @@ namespace Polygon2DTriangulation
 
 			if (tcx.IsDebugEnabled)
 			{
-				Console.WriteLine("scan next point");
+				UnityEngine.Debug.Log("scan next point");
 				tcx.DTDebugContext.PrimaryTriangle = t;
 				tcx.DTDebugContext.SecondaryTriangle = ot;
 			}

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Assets._ProjectGama.Scripts.Util;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono
@@ -12,7 +13,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         ZombieRage, // TODO implement
         MeleeBar,
         Work,
-        Castbar
+        Castbar,
+        Health
     }
 
     public class StatusbarData
@@ -45,6 +47,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public float offsetY;
         public float offsetX;
+
+        public bool dirty;
     }
 
     /// <summary>
@@ -54,6 +58,8 @@ namespace Assets._ProjectGama.Scripts.Mono
     public class Statusbar : MonoBehaviour
     {
         public Dictionary<StatusbarTypes, StatusbarData> statusBars = new Dictionary<StatusbarTypes, StatusbarData>();
+
+        public bool anyDirty;
 
         private int countShownStatusbars;
 
@@ -65,22 +71,25 @@ namespace Assets._ProjectGama.Scripts.Mono
             switch (typ)
             {
                 case StatusbarTypes.Aimbar:
-                    go = this.gameObject.GetChildrenWithName("AimBar")[0].gameObject;
+                    go = this.gameObject.GetFirstChildOrNull("AimBar")?.gameObject;
                     break;
                 case StatusbarTypes.Reloadbar:
-                    go = this.gameObject.GetChildrenWithName("ReloadingBar")[0].gameObject;
+                    go = this.gameObject.GetFirstChildOrNull("ReloadingBar")?.gameObject;
                     break;
                 case StatusbarTypes.Stress:
-                    go = this.gameObject.GetChildrenWithName("StressBar")[0].gameObject;
+                    go = this.gameObject.GetFirstChildOrNull("StressBar")?.gameObject;
                     break;
                 case StatusbarTypes.ZombieRage:
-                    go = this.gameObject.GetChildrenWithName("ZombieRageBar")[0].gameObject;
+                    go = this.gameObject.GetFirstChildOrNull("ZombieRageBar")?.gameObject;
                     break;
                 case StatusbarTypes.MeleeBar:
-                    go = this.gameObject.GetChildrenWithName("MeleeBar")[0].gameObject;
+                    go = this.gameObject.GetFirstChildOrNull("MeleeBar")?.gameObject;
                     break;
                 case StatusbarTypes.Work:
-                    go = this.gameObject.GetChildrenWithName("WorkBar")[0].gameObject;
+                    go = this.gameObject.GetFirstChildOrNull("WorkBar")?.gameObject;
+                    break;
+                case StatusbarTypes.Health:
+                    go = this.gameObject.GetFirstChildOrNull("Healthbar")?.gameObject;
                     break;
                 case StatusbarTypes.Castbar:
                     var children = this.gameObject.GetChildrenWithName("CastBar");
@@ -98,6 +107,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                     throw new ArgumentOutOfRangeException(nameof(typ), typ, null);
             }
 
+            if (go == null)
+            {
+                return null;
+            }
+
             go.transform.parent = this.gameObject.transform.parent;
             go.transform.rotation = Quaternion.identity;
 
@@ -107,7 +121,15 @@ namespace Assets._ProjectGama.Scripts.Mono
             d.offsetX = -go.transform.localScale.x;
             d.offsetY = Math.Abs((go.transform.position - this.gameObject.transform.position).magnitude);
             d.mainObject = go;
-            d.progressObject = go.GetChildrenWithName("Progress")[0].gameObject;
+
+            if (typ == StatusbarTypes.Health)
+            {
+                d.progressObject = go.GetChildrenWithName("Health")[0].gameObject;
+            }
+            else
+            {
+                d.progressObject = go.GetChildrenWithName("Progress")[0].gameObject;
+            }
             d.refreshAutomatically = refreshAutomatically;
 
             d.mainSr = go.GetComponent<SpriteRenderer>();
@@ -117,8 +139,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             return d;
         }
-   
-        void LateUpdate()
+        
+        public void DoLateUpdate()
         {
             if (countShownStatusbars > 0)
             {
@@ -137,6 +159,26 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
+        public bool RecalculateIfNeeded()
+        {
+            if (!anyDirty) return false;
+            
+            //if (countShownStatusbars > 0)
+            {
+                foreach (var kp in statusBars)
+                {
+                    if (kp.Value.dirty)
+                    {
+                        DoRecalculate(kp.Value);
+                    }
+                }
+            }
+
+            anyDirty = false; 
+
+            return true;
+        }
+        
         public void DeleteMe()
         {
             foreach (var kp in statusBars)
@@ -145,10 +187,12 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        public void Recalculate(StatusbarData data)
+        public void DoRecalculate(StatusbarData data)
         {
-            if (data.mainObject == null) return;
+            data.dirty = false;
 
+            if (data.mainObject == null) return;
+            
             if (!data.show && data.shown)
             {
                 data.mainObject.SetActive(false);
@@ -164,7 +208,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 countShownStatusbars++;
             }
-
+            
             if (data.shown)
             {
                 //if (data.value > data.maxValue) data.value = data.maxValue;
@@ -173,6 +217,12 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 data.progressObject.transform.localScale = new Vector3(scale, 1, 1);
             }
+        }
+
+        public void Recalculate(StatusbarData data)
+        {
+            data.dirty = true;
+            anyDirty = true;
         }
 
         public void HideAll()

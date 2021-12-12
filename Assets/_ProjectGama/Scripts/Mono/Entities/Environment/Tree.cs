@@ -74,7 +74,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
 
         public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
         {
-            var update = new GraphUpdateObject(GetPathfindingBounds());
+            Utils.UpdatePathfindingGraph(GetPathfindingBounds(), (node) => node.Tag = (uint) (destroying ? 0 : 6));
+            
+            /*var update = new GraphUpdateObject(GetPathfindingBounds());
 
             if (!destroying)
             {
@@ -87,7 +89,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
                 update.setTag = 0;
             }
 
-            AstarPath.active.UpdateGraphs(update, Single.MinValue);
+            AstarPath.active.UpdateGraphs(update, Single.MinValue);*/
         }
         
         //TODO finish somehow

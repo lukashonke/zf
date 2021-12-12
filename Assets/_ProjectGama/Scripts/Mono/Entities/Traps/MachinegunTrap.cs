@@ -52,9 +52,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return muzzlesForEffects[lastMuzzle].transform.position;
         }
 
-        public override void Fire(Vector3 target)
+        public override void Fire(Vector3 target, Entity targetEntity)
         {
-            base.Fire(target);
+            base.Fire(target, targetEntity);
             if(animator != null) this.animator.SetTrigger("shooting");
         }
 

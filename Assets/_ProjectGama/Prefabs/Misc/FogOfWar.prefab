@@ -62,4 +62,5 @@ MonoBehaviour:
   renderType: 0
   multithreaded: 1
   threads: 4
-  maxMillisecondsPerFrame: 3
+  maxMillisecondsPerFrame: 1
+  isFullyRevealed: 0

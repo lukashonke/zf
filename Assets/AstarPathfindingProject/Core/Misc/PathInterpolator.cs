@@ -33,8 +33,6 @@ namespace Pathfinding.Util {
 			}
 		}
 
-        public int count => path.Count;
-
 		/// <summary>Remaining distance until the end of the path</summary>
 		public float remainingDistance {
 			get {
@@ -172,7 +170,7 @@ namespace Pathfinding.Util {
 			else MoveToSegment(segmentIndex, factor2);
 		}
 
-		public void MoveToCircleIntersection2D (Vector3 circleCenter3D, float radius, IMovementPlane transform) {
+		public void MoveToCircleIntersection2D<T>(Vector3 circleCenter3D, float radius, T transform) where T : IMovementPlane {
 			if (path == null) return;
 
 			// Move forwards as long as we are getting closer to circleCenter3D
@@ -192,32 +190,6 @@ namespace Pathfinding.Util {
 			// Move to the intersection point
 			MoveToSegment(segmentIndex, factor);
 		}
-
-        public void MoveToCircleIntersection2D (Vector3 circleCenter3D, float radius) {
-            if (path == null) return;
-
-            // Move forwards as long as we are getting closer to circleCenter3D
-            while (segmentIndex < path.Count - 2 && VectorMath.ClosestPointOnLineFactor(path[segmentIndex], path[segmentIndex+1], circleCenter3D) > 1) {
-                NextSegment();
-            }
-
-            var circleCenter = ToPlane(circleCenter3D);
-
-            // Move forwards as long as the current segment endpoint is within the circle
-            while (segmentIndex < path.Count - 2 && (ToPlane(path[segmentIndex+1]) - circleCenter).sqrMagnitude <= radius*radius) {
-                NextSegment();
-            }
-
-            // Calculate the intersection with the circle. This involves some math.
-            var factor = VectorMath.LineCircleIntersectionFactor(circleCenter, ToPlane(path[segmentIndex]), ToPlane(path[segmentIndex+1]), radius);
-            // Move to the intersection point
-            MoveToSegment(segmentIndex, factor);
-        }
-
-        Vector2 ToPlane(Vector3 point)
-        {
-            return new Vector2(point.x, point.y);
-        }
 
 		protected virtual void PrevSegment () {
 			segmentIndex--;

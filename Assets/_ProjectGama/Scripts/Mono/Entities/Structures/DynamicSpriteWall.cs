@@ -4,6 +4,7 @@ using System.Runtime.CompilerServices;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
+using FunkyCode;
 using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -45,7 +46,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public void UpdateCurrentSprite()
         {
             var renderer = GetComponent<SpriteRenderer>();
-            var collider = GetComponent<BoxCollider2D>();
 
             var shadow = gameObject.transform.parent.Find("Shadow");
             var shadowRenderer = shadow.GetComponent<SpriteRenderer>();
@@ -58,15 +58,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             if (rotation != null)
             {
                 this.transform.rotation = Quaternion.Euler(0, 0, rotation.Value);
-                shadow.transform.rotation = this.transform.rotation;
+                //shadow.transform.rotation = this.transform.rotation;
             }
-
+            
             this.transform.position = originalPosition + move;
-            shadow.transform.position = this.transform.position + Gamesystem.Instance.visualSettings.shadowPosition[ShadowType.Wall];
+            shadow.transform.localPosition = Vector3.zero;
+            //shadow.transform.position = this.transform.position + Gamesystem.Instance.visualSettings.shadowPosition[ShadowType.Wall];
 
-            Vector2 size = renderer.sprite.bounds.size;
-            collider.size = size;
-            collider.offset = renderer.sprite.bounds.center;
+            //Vector2 size = renderer.sprite.bounds.size;
+            //collider.size = size;
+            //collider.offset = renderer.sprite.bounds.center;
 
             var lightCollider = GetComponent<LightCollider2D>();
             if (lightCollider != null)

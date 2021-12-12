@@ -295,7 +295,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        public bool IsTileSafe(Vector3Int tile)
+        /*public bool IsTileSafe(Vector3Int tile)
         {
             if (!cctvs.ContainsKey(tile))
             {
@@ -319,6 +319,6 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
 
             return true;
-        }
+        }*/
     }
 }

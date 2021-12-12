@@ -11,71 +11,37 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
     /// </summary>
     public class ZombieTraversalProvider : ITraversalProvider
     {
-        public bool CanTraverse (Path path, GraphNode node, GraphNode fromNode=null) 
+        public bool CanTraverse (Path path, GraphNode node) 
         {
             return node.Walkable && (path.enabledTags >> (int)node.Tag & 0x1) != 0;
         }
-        
-        static long entity = -1;
 
-        public uint GetTraversalCost (Path path, GraphNode node, GraphNode fromNode=null)
+        public bool CanTraverse(Path path, GraphNode @from, GraphNode to)
+        {
+            return CanTraverse(path, to);
+        }
+
+        public uint GetTraversalCost (Path path, GraphNode node)
         {
             int tag = (int) node.Tag;
 
-            // TODO finish following code to allow zombies run on walls?
-            /*if (node.Tag == PathfindingConstants.walkableWallLayer) // 7 = walkable wall
-            {
-                if (fromNode is GridNode fromGridNode)
-                {
-                    if ((fromGridNode.Tag == PathfindingConstants.walkableWallLayer || fromGridNode.Tag == PathfindingConstants.stairsLayer)) // must be going from stairs or other walkable wall
-                    {
-                        // no change
-                    }
-                    else
-                    {
-                        tag = PathfindingConstants.unwalkableWallLayer;
-                    }
-                }
-                else
-                {
-                    tag = PathfindingConstants.unwalkableWallLayer;
-                }
-            }
-            else
-            {
-                if (fromNode is GridNode fromGridNode)
-                {
-                    if (fromGridNode.Tag == PathfindingConstants.walkableWallLayer) // going from walkable wall
-                    {
-                        if (node.Tag == PathfindingConstants.walkableWallLayer || node.Tag == PathfindingConstants.stairsLayer) // can only go to other walkable wall or stairs
-                        {
-                            // no change
-                        }
-                        else
-                        {
-                            tag = PathfindingConstants.unwalkableWallLayer;
-                        }
-                    }
-                }
-            }*/
-            
             if (path.claimedObject > 0)
             {
                 var claimed = ((GridNode) node).HasClaimed(path.claimedObject);
                 if (claimed)
                 {
-                    return SumPenaltyWhenPathClaimed(path, node, tag, fromNode);
+                    return SumPenaltyWhenPathClaimed(path, node, tag);
                 }
                 else
                 {
-                    return SumPenaltyWhenPathUnclaimed(path, node, tag, fromNode);
+                    return SumPenaltyWhenPathUnclaimed(path, node, tag);
                 }
             }
 
-            return SumPenaltyWhenPathUnclaimed(path, node, tag, fromNode);
+            return SumPenaltyWhenPathUnclaimed(path, node, tag);
         }
 
-        private uint SumPenaltyWhenPathUnclaimed(Path path, GraphNode node, int tag, GraphNode fromNode=null)
+        private uint SumPenaltyWhenPathUnclaimed(Path path, GraphNode node, int tag)
         {
             unchecked
             {
@@ -89,7 +55,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
             }
         }
         
-        private uint SumPenaltyWhenPathClaimed(Path path, GraphNode node, int tag, GraphNode fromNode=null)
+        private uint SumPenaltyWhenPathClaimed(Path path, GraphNode node, int tag)
         {
             unchecked
             {

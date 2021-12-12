@@ -309,7 +309,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Ai.Modules.Add(new PlayerRequirementModule(5f));
             Ai.Modules.Add(new HealthRegenerationModule(regenerateHpIntervalSec));
 
-            Ai.Modules.Add(new CheckPathSafeModule(.5f));
+            //Ai.Modules.Add(new CheckPathSafeModule(.5f));
             //Ai.Modules.Add(new FindWorkModule( aiUpdateInterval));
         }
 
@@ -491,44 +491,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             RecalculateMovementSpeed();
         }
 
-        public void AbortPathAsUnsafe()
+        /*public void AbortPathAsUnsafe()
         {
             StopMovement();
 
             Message("It's dangerous!");
-        }
+        }*/
 
-        public override bool SetMoveTarget(Func<Vector3> target, bool forceChangePathNow = false, float? pathStartTime = null,
-            Action pathNotAccessibleAction = null, bool resetWhenNotAccessible = false, bool onlyWhenPathPossible = false,
-            bool forceThisPathUntilComplete = false, Func<IdleRotationTarget> idleRotationTarget = null,
-            MovementPathType pathType = MovementPathType.Unknown, bool updatePathSmoothing = false)
-        {
-            if (target != null && pathType != MovementPathType.PlayerOrder && CanCurrentlyAvoidPathToDangerousAreas()) // manual order does no checks
-            {
-                var targetPos = target();
-
-                var targetPosInt = Gamesystem.Instance.StructuresTilemap.WorldToCell(targetPos);
-
-                if (!Gamesystem.Instance.TileNotifier.IsTileSafe(targetPosInt))
-                {
-                    return false;
-                }
-            }
-
-            return base.SetMoveTarget(target, forceChangePathNow, pathStartTime, pathNotAccessibleAction, resetWhenNotAccessible, onlyWhenPathPossible, forceThisPathUntilComplete, idleRotationTarget, pathType, updatePathSmoothing);
-        }
-
-        public override void PathFindFinishedCallback(Path p)
-        {
-            base.PathFindFinishedCallback(p);
-
-            if (CanCurrentlyAvoidPathToDangerousAreas() && !CheckCurrentPathIsSafe())
-            {
-                AbortPathAsUnsafe();
-            }
-        }
-
-        public bool CheckCurrentPathIsSafe()
+        /*public bool CheckCurrentPathIsSafe()
         {
             var maxDistanceToLookAhead2 = avoidDangerousAreasLookAhead * avoidDangerousAreasLookAhead;
             var position = GetPosition();
@@ -571,9 +541,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             return true;
-        }
+        }*/
 
-        public bool IsTryingToAvoidPathsToDangerousAreas()
+        /*public bool IsTryingToAvoidPathsToDangerousAreas()
         {
             return (avoidPathsToDangerousAreas && GetCurrentPathType() != MovementPathType.PlayerOrder) && CanWork();
         }
@@ -581,9 +551,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public bool IsTryingToAvoidWorkInDangerousAreas()
         {
             return (avoidWorkInDangerousAreas && GetCurrentPathType() != MovementPathType.PlayerOrder) && CanWork();
-        }
+        }*/
 
-        public bool CanCurrentlyAvoidWorkInDangerousAreas()
+        /*public bool CanCurrentlyAvoidWorkInDangerousAreas()
         {
             if (!IsTryingToAvoidWorkInDangerousAreas()) return false;
 
@@ -592,9 +562,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (isCurrentlyGettingAwayFromDangerousArea) return false;
 
             return true;
-        }
+        }*/
 
-        public bool CanCurrentlyAvoidPathToDangerousAreas()
+        /*public bool CanCurrentlyAvoidPathToDangerousAreas()
         {
             if(!IsTryingToAvoidPathsToDangerousAreas()) return false;
 
@@ -603,16 +573,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (isCurrentlyGettingAwayFromDangerousArea) return false;
 
             return true;
-        }
+        }*/
 
         public bool CheckIfSafeToWorkAtPosition(Vector3 position)
         {
-            if (!CanCurrentlyAvoidWorkInDangerousAreas()) return true;
+            /*if (!CanCurrentlyAvoidWorkInDangerousAreas()) return true;
 
-            return Utils.CheckPositionSafe(position);
+            return Utils.CheckPositionSafe(position);*/
+
+            return true;
         }
 
-        public bool IsInDangerousPosition()
+        /*public bool IsInDangerousPosition()
         {
             var node = AstarPath.active.GetNearest(GetPosition());
             if (node.node is GridNode n)
@@ -624,7 +596,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             return false;
-        }
+        }*/
 
         public virtual int GetCarryingResourceAmount(GameResource resource)
         {
@@ -820,7 +792,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public override void FixedUpdate()
+        /*public override void FixedUpdate()
         {
             base.FixedUpdate();
 
@@ -924,9 +896,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     SetIsDrawingNear(drawingAny);
                 }
             }
-        }
+        }*/
 
-        private void MoveTowardsOrPickup(float dist, Vector3 sourcePosition, Entity e)
+        /*private void MoveTowardsOrPickup(float dist, Vector3 sourcePosition, Entity e)
         {
             if (dist < pickupDistance*pickupDistance)
             {
@@ -936,9 +908,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             else
             {
                 Vector3 direction = (e.GetPosition() - sourcePosition).normalized;
+                
                 e.rb.AddForce(direction * -1 * drawNearForce);
             }
-        }
+        }*/
 
         public override void OnDie(Entity killer)
         {

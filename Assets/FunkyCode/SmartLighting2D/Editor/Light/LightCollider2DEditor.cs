@@ -1,142 +1,249 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEditor;
+﻿using UnityEditor;
 using UnityEngine;
 using UnityEditor.SceneManagement;
 using UnityEngine.SceneManagement;
+using FunkyCode.LightingSettings;
+using FunkyCode.LightSettings;
 
-[CanEditMultipleObjects]
-[CustomEditor(typeof(LightCollider2D))]
-public class LightCollider2DEditor : Editor {
-	LightCollider2D lightCollider2D;
+namespace FunkyCode
+{
+	[CanEditMultipleObjects]
+	[CustomEditor(typeof(LightCollider2D))]
+	public class LightCollider2DEditor : Editor
+	{
+		private LightCollider2D lightCollider2D;
 
-	SerializedProperty shadowType;
-	SerializedProperty shadowLayer;
-	SerializedProperty shadowEffectLayer;
-	SerializedProperty shadowDistance;
-	SerializedProperty shadowTranslucency;
-	
-	SerializedProperty maskType;
-	SerializedProperty maskLayer;
-	SerializedProperty maskEffect;
-
-	SerializedProperty applyToChildren;
-
-	private void InitProperties() {
-		shadowType = serializedObject.FindProperty("shadowType");
-		shadowLayer = serializedObject.FindProperty("shadowLayer");
-		shadowEffectLayer = serializedObject.FindProperty("shadowEffectLayer");
-		shadowDistance = serializedObject.FindProperty("shadowDistance");
-		shadowTranslucency = serializedObject.FindProperty("shadowTranslucency");
+		private SerializedProperty shadowType;
+		private SerializedProperty shadowLayer;
+		private SerializedProperty shadowDistance;
+		private SerializedProperty shadowDistanceMin;
+		private SerializedProperty shadowDistanceMax;
+		private SerializedProperty shadowTranslucency;
 		
-		maskType = serializedObject.FindProperty("maskType");
-		maskLayer = serializedObject.FindProperty("maskLayer");
-		maskEffect = serializedObject.FindProperty("maskEffect");
+		private SerializedProperty maskType;
+		private SerializedProperty maskLayer;
+		private SerializedProperty maskLit;
+		private SerializedProperty maskLitCustom;
+		private SerializedProperty maskPivot;
 
-		applyToChildren = serializedObject.FindProperty("applyToChildren");
-	}
+		private SerializedProperty depthType;
+		private SerializedProperty depthOrder;
 
-	private void OnEnable(){
-		lightCollider2D = target as LightCollider2D;
+		public bool UsesShadows()
+		{
+			LightPreset[] presets = Lighting2D.Profile.lightPresets.Get();
 
-		InitProperties();
-		
-		Undo.undoRedoPerformed += RefreshAll;
-	}
+			for(int i = 0; i < presets.Length; i++)
+			{
+				LightPreset lightPreset = presets[i];
 
-	internal void OnDisable(){
-		Undo.undoRedoPerformed -= RefreshAll;
-	}
+				LayerSetting[] layerSettings = lightPreset.layerSetting.Get();
 
-	void RefreshAll(){
-		LightCollider2D.ForceUpdateAll();
-	}
+				for(int x = 0; x < layerSettings.Length; x++)
+				{
+					LayerSetting setting = layerSettings[x];
 
-	override public void OnInspectorGUI() {
-		if (lightCollider2D == null) {
-			return;
-		}
-		
-		// Shadow Properties
-
-		EditorGUILayout.PropertyField(shadowType, new GUIContent ("Shadow Type"));
-
-		EditorGUI.BeginDisabledGroup(shadowType.intValue == (int)LightCollider2D.ShadowType.None);
-
-		shadowLayer.intValue = EditorGUILayout.Popup("Shadow Layer (Light)", shadowLayer.intValue, Lighting2D.Profile.layers.lightLayers.GetNames());
-
-		shadowEffectLayer.intValue = EditorGUILayout.Popup("Shadow Effect Layer (Light)", shadowEffectLayer.intValue, Lighting2D.Profile.layers.lightLayers.GetNames());
-
-		string shadowDistanceName = "Shadow Distance";
-
-		if (shadowDistance.floatValue == 0) {
-			shadowDistanceName = "Shadow Distance (infinite)";
-		}
-
-		EditorGUILayout.PropertyField(shadowDistance, new GUIContent (shadowDistanceName));
-
-		EditorGUILayout.PropertyField(shadowTranslucency, new GUIContent ("Shadow Translucency"));
-
-		EditorGUI.EndDisabledGroup();
-
-		EditorGUILayout.Space();
-
-		// Mask Properties
-
-		EditorGUILayout.PropertyField(maskType, new GUIContent ("Mask Type"));
-
-		EditorGUI.BeginDisabledGroup(maskType.intValue == (int)LightCollider2D.MaskType.None);
-
-		maskLayer.intValue = EditorGUILayout.Popup("Mask Layer (Light)", maskLayer.intValue, Lighting2D.Profile.layers.lightLayers.GetNames());
-
-		EditorGUILayout.PropertyField(maskEffect, new GUIContent ("Mask Effect"));
-
-		EditorGUI.EndDisabledGroup();
-
-		if (lightCollider2D.maskType == LightCollider2D.MaskType.BumpedSprite) {
-			GUIBumpMapMode.Draw(serializedObject, lightCollider2D);
-		}
-
-		EditorGUILayout.Space();
-
-		// Apply to Children
-		
-		EditorGUILayout.PropertyField(applyToChildren, new GUIContent ("Apply to Children"));
-
-		serializedObject.ApplyModifiedProperties();
-
-
-		EditorGUILayout.Space();
-
-		// Update
-
-		if (GUILayout.Button("Update")) {
-			CustomPhysicsShapeManager.Clear();
-
-			foreach(Object target in targets) {
-				LightCollider2D lightCollider2D = target as LightCollider2D;
-				lightCollider2D.Initialize();
-			}
-
-			LightingManager2D.ForceUpdate();
-		}
-
-		if (GUI.changed) {
-			foreach(Object target in targets) {
-				LightCollider2D lightCollider2D = target as LightCollider2D;
-				lightCollider2D.Initialize();
-				lightCollider2D.UpdateNearbyLights();
-
-				if (EditorApplication.isPlaying == false) {
-					EditorUtility.SetDirty(target);
+					if (setting.type != LightLayerType.MaskOnly)
+					{
+						return(true);
+					}
 				}
 			}
 
-			if (EditorApplication.isPlaying == false) {
-				EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+			return(false);
+		}
+
+		public bool UsesMasks()
+		{
+			LightPreset[] presets = Lighting2D.Profile.lightPresets.Get();
+
+			for(int i = 0; i < presets.Length; i++)
+			{
+				LightPreset lightPreset = presets[i];
+
+				LayerSetting[] layerSettings = lightPreset.layerSetting.Get();
+
+				for(int x = 0; x < layerSettings.Length; x++)
+				{
+					LayerSetting setting = layerSettings[x];
+
+					if (setting.type != LightLayerType.ShadowOnly)
+					{
+						return(true);
+					}
+				}
 			}
 
-			LightingManager2D.ForceUpdate();
+			return(false);
+		}
+
+		private void InitProperties()
+		{
+			shadowType = serializedObject.FindProperty("shadowType");
+			shadowLayer = serializedObject.FindProperty("shadowLayer");
+			shadowDistance = serializedObject.FindProperty("shadowDistance");
+			shadowDistanceMin = serializedObject.FindProperty("shadowDistanceMin");
+			shadowDistanceMax = serializedObject.FindProperty("shadowDistanceMax");
+			shadowTranslucency = serializedObject.FindProperty("shadowTranslucency");
+			
+			maskType = serializedObject.FindProperty("maskType");
+			maskLayer = serializedObject.FindProperty("maskLayer");
+			maskLit = serializedObject.FindProperty("maskLit");
+			maskLitCustom = serializedObject.FindProperty("maskLitCustom");
+			maskPivot = serializedObject.FindProperty("maskPivot");
+
+			depthType = serializedObject.FindProperty("depthType");
+			depthOrder = serializedObject.FindProperty("depthOrder");
+		}
+
+		private void OnEnable()
+		{
+			lightCollider2D = target as LightCollider2D;
+
+			InitProperties();
+			
+			Undo.undoRedoPerformed += RefreshAll;
+		}
+
+		internal void OnDisable()
+		{
+			Undo.undoRedoPerformed -= RefreshAll;
+		}
+
+		void RefreshAll()
+		{
+			LightCollider2D.ForceUpdateAll();
+		}
+
+		override public void OnInspectorGUI()
+		{
+			if (lightCollider2D == null)
+			{
+				return;
+			}
+
+			// Warning
+			// Debug.Log(lightCollider2D.mainShape.spriteShape.GetOriginalSprite().packingMode);
+			
+			// Shadow Properties
+
+			if (UsesShadows())
+			{
+				EditorGUILayout.PropertyField(shadowType, new GUIContent ("Shadow Type"));
+
+				if (shadowType.intValue != (int)LightCollider2D.ShadowType.None)
+				{
+					EditorGUI.BeginDisabledGroup(shadowType.intValue == (int)LightCollider2D.ShadowType.None);
+
+					shadowLayer.intValue = EditorGUILayout.Popup("Shadow Layer (Collider)", shadowLayer.intValue, Lighting2D.Profile.layers.colliderLayers.GetNames());
+
+					EditorGUILayout.PropertyField(shadowDistance, new GUIContent ("Shadow Distance"));
+
+					if (shadowDistance.intValue > 0)
+					{
+						float minV = shadowDistanceMin.floatValue;
+						float maxV = shadowDistanceMax.floatValue;
+
+						float min = (float)Mathf.Round(minV * 100f) / 100f;
+						float max = (float)Mathf.Round(maxV * 100f) / 100f;
+
+						EditorGUILayout.MinMaxSlider("Shadow Length (" + min + ", " + max +")", ref minV, ref maxV, 0, 10);
+
+						shadowDistanceMin.floatValue = minV;
+						shadowDistanceMax.floatValue = maxV;
+					}
+
+					//EditorGUILayout.PropertyField(shadowDistanceMin, new GUIContent ("Shadow Distance (Min)"));
+
+					//EditorGUILayout.PropertyField(shadowDistanceMax, new GUIContent ("Shadow Distance (Max)"));
+
+					EditorGUILayout.PropertyField(shadowTranslucency, new GUIContent ("Shadow Translucency"));
+
+					EditorGUI.EndDisabledGroup();
+				}
+			}
+
+			EditorGUILayout.Space();
+
+			// Mask Properties
+
+			if (UsesMasks())
+			{
+				EditorGUILayout.PropertyField(maskType, new GUIContent ("Mask Type"));
+
+				if (maskType.intValue != (int)LightCollider2D.MaskType.None)
+				{
+					EditorGUI.BeginDisabledGroup(maskType.intValue == (int)LightCollider2D.MaskType.None);
+
+					maskLayer.intValue = EditorGUILayout.Popup("Mask Layer (Collider)", maskLayer.intValue, Lighting2D.Profile.layers.colliderLayers.GetNames());
+					
+					if (lightCollider2D.maskLit == LightSettings.MaskLit.Custom)
+					{
+						EditorGUILayout.Space();
+
+						EditorGUILayout.PropertyField(maskLit, new GUIContent ("Mask Lit"));
+
+						EditorGUILayout.PropertyField(maskLitCustom, new GUIContent ("Mask Lit Custom"));
+
+						EditorGUILayout.Space();
+					}
+						else
+					{
+						EditorGUILayout.PropertyField(maskLit, new GUIContent ("Mask Lit"));
+					}
+					
+					EditorGUILayout.PropertyField(maskPivot, new GUIContent ("Mask Pivot"));
+
+					EditorGUI.EndDisabledGroup();
+
+					if (lightCollider2D.maskType == LightCollider2D.MaskType.BumpedSprite || lightCollider2D.maskType == LightCollider2D.MaskType.BumpedMeshRenderer)
+					{
+						GUIBumpMapMode.Draw(serializedObject, lightCollider2D);
+					}
+				}
+	
+				EditorGUILayout.Space();
+			}
+	
+			serializedObject.ApplyModifiedProperties();
+
+			// Update
+
+			if (GUILayout.Button("Update"))
+			{
+				SpriteExtension.PhysicsShapeManager.Clear();
+
+				foreach(UnityEngine.Object target in targets)
+				{
+					LightCollider2D lightCollider2D = target as LightCollider2D;
+
+					lightCollider2D.Initialize();
+				}
+
+				LightingManager2D.ForceUpdate();
+			}
+
+			if (GUI.changed) 
+			{
+				foreach(UnityEngine.Object target in targets)
+				{
+					LightCollider2D lightCollider2D = target as LightCollider2D;
+					lightCollider2D.Initialize();
+					lightCollider2D.UpdateNearbyLights();
+
+					if (!EditorApplication.isPlaying)
+					{
+						EditorUtility.SetDirty(target);
+					}
+				}
+
+				if (!EditorApplication.isPlaying)
+				{
+					EditorSceneManager.MarkSceneDirty(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
+				}
+
+				LightingManager2D.ForceUpdate();
+			}
 		}
 	}
 }

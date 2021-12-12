@@ -68,9 +68,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        public override void Fire(Vector3 target)
+        public override void Fire(Vector3 target, Entity targetEntity)
         {
-            base.Fire(target);
+            base.Fire(target, targetEntity);
             this.animator.SetTrigger("shooting");
             this.kaboomShotEffect.Play(true);
             SoundManager.PlaySoundAtTransform(this.kaboomShotSound, this.transform);
