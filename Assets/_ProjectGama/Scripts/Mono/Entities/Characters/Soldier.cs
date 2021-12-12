@@ -26,7 +26,6 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
-using EventHandling;
 using Newtonsoft.Json;
 using NodeCanvas.BehaviourTrees;
 using NodeCanvas.Framework;
