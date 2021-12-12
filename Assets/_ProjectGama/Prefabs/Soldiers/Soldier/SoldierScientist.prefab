@@ -572,6 +572,7 @@ MonoBehaviour:
   hasGamaPath: 0
   seeker: {fileID: 0}
   rvoController: {fileID: 0}
+  hasRvoController: 0
   renderer: {fileID: 0}
   shadowRenderer: {fileID: 0}
   bloodPrefabs: []
@@ -597,6 +598,7 @@ MonoBehaviour:
   lastHeardSoundIntensity: 0
   canSeeThroughDoor: 0
   aiStatus: 0
+  disableRvoOnIdle: 1
   hearSoundMinIntensity: 50
   minHearSoundChance: 10
   hearSoundChanceIncreasePerIntensityPoint: 3
@@ -605,7 +607,6 @@ MonoBehaviour:
   isRandomRageMoving: 0
   enemiesSeenCount: 0
   aiMovementBlockedUntil: 0
-  stunnedUntil: 0
   isStunned: 0
   sedatedUntil: 0
   regenerateHpAmount: 1
@@ -660,6 +661,7 @@ MonoBehaviour:
   structureStandingOn: {fileID: 0}
   currentVisualsName: 
   transformationCoroutineRunning: 0
+  defaultSpriteColor: {r: 0, g: 0, b: 0, a: 0}
   movementPathVisualiser: {fileID: 0}
   onSelectedSound: 
   onOrderSound: GenericOrder

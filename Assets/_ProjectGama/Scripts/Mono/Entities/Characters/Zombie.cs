@@ -529,7 +529,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 triggerCollider.enabled = false; // set collision layer instead
 
-                if (rvoController != null)
+                if (hasRvoController)
                 {
                     rvoController.enabled = false;
                 }
@@ -549,7 +549,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 triggerCollider.enabled = true;
 
-                if (rvoController != null)
+                if (hasRvoController)
                 {
                     rvoController.enabled = true;
                 }

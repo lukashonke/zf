@@ -52,7 +52,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                     rotateTarget = rotateTargetVector.Value;
                 }
 
-                var hasRvo = character.rvoController != null && character.rvoController.enabled;
+                var hasRvo = character.hasRvoController && character.rvoController.enabled;
                 
                 var data = new MoveToTargetJob()
                 {
@@ -107,6 +107,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                         gamaPath.path.Release(gamaPath);
                         gamaPath.path = null;
                         gamaPath.pathWaypoints.Dispose();
+                        gamaPath.OnPathSetToNull();
                     }
 
                     if (data.outputs[3] && gamaPath.enableRotation)
@@ -126,7 +127,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
 
                     if (data.outputs[4])
                     {
-                        character.rvoController.SetTarget(data.outputPositions[2], character.gamaPath.maxSpeed, character.gamaPath.maxSpeed * 1.2f);
+                        if (character.hasRvoController)
+                        {
+                            character.rvoController.SetTarget(data.outputPositions[2], character.gamaPath.maxSpeed, character.gamaPath.maxSpeed * 1.2f);
+                        }
                     }
                 }
 

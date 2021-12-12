@@ -90,6 +90,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [HideInInspector] protected SimpleSmoothModifier simpleSmoothModifier;
         [HideInInspector] protected RaycastModifier raycastModifier;
         [HideInInspector]public RVOController rvoController;
+        [HideInInspector]public bool hasRvoController;
         [HideInInspector]public new SpriteRenderer renderer;
         [HideInInspector] public SpriteRenderer shadowRenderer;
         [HideInInspector][Tooltip("Objects spawned when this entity receives damage")] 
@@ -149,6 +150,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         
         [JsonProperty] [FoldoutGroup("AI")] [Tooltip("State of the AI thinking")]
         public AiStatus aiStatus;
+        
+        [FoldoutGroup("AI")] [Tooltip("")]
+        public bool disableRvoOnIdle;
 
         [FoldoutGroup("Movement")][Tooltip("If this has a value, this character will slowly walk to this position")][Sirenix.OdinInspector.ReadOnly]
         public Vector3? randomWanderTarget = null;
@@ -383,6 +387,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             base.Awake();
             seeker = GetComponent<Seeker>();
             rvoController = GetComponent<RVOController>();
+            hasRvoController = rvoController != null;
             renderer = GetComponent<SpriteRenderer>();
 
             fowUnit = GetComponent<FogOfWarUnit>();
@@ -1074,9 +1079,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 renderer.sortingOrder = -renderer.sortingOrder;
             }
 
-            if (rvoController != null)
+            if (hasRvoController)
             {
                 rvoController.enabled = false;
+                hasRvoController = false;
                 Destroy(rvoController);
             }
 
@@ -2681,19 +2687,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             switch (status)
             {
                 case PhysicsOptimizationStatus.Default:
-                    if (rvoController != null)
+                    if (hasRvoController)
                     {
                         rvoController.enabled = true;
                     }
                     break;
                 case PhysicsOptimizationStatus.AwayAndMoving:
-                    if (rvoController != null)
+                    if (hasRvoController)
                     {
                         rvoController.enabled = true;
                     }
                     break;
                 case PhysicsOptimizationStatus.AwayAndNotMoving:
-                    if (rvoController != null)
+                    if (hasRvoController)
                     {
                         rvoController.enabled = false;
                     }

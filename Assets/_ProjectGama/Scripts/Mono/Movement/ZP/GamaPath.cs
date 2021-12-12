@@ -153,6 +153,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                         path.Release(this);
                         path = null;
                         pathWaypoints.Dispose();
+                        OnPathSetToNull();
                         return;
                     }
 
@@ -195,6 +196,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                         path.Release(this);
                         path = null;
                         pathWaypoints.Dispose();
+                        OnPathSetToNull();
                     }
                 }
             }
@@ -224,6 +226,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
         {
             startHasRun = true;
             Init();
+        }
+
+        public void OnPathSetToNull()
+        {
+            if (character.disableRvoOnIdle && character.hasRvoController)
+            {
+                character.rvoController.enabled = false;
+            }
+        }
+
+        public void OnPathSet()
+        {
+            if (character.disableRvoOnIdle && character.hasRvoController)
+            {
+                character.rvoController.enabled = true;
+            }
         }
 
         public void SetPath (Path path) 
@@ -297,6 +315,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
 			// Replace the old path
 			path = p;
             
+            OnPathSet();
+            
             pathWaypoints = new NativeArray<float3>(path.vectorPath.Count, Allocator.Persistent);
             for (int i = 0; i < path.vectorPath.Count; i++)
                 pathWaypoints[i] = path.vectorPath[i];
@@ -328,6 +348,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
             {
 				reachedEndOfPath = true;
 				OnTargetReached();
+                OnPathSetToNull();
 			}
 		}
 
@@ -353,6 +374,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                 pathWaypoints.Dispose();
             }
             reachedEndOfPath = false;
+            OnPathSetToNull();
         }
 
         public void Init()
