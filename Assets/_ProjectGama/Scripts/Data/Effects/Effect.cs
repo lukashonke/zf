@@ -49,6 +49,11 @@ namespace Assets._ProjectGama.Scripts.Data
         {
             return new EffectData(this, Time.time + duration);
         }
+
+        public virtual float CalculateDuration(Entity entity, Entity source=null)
+        {
+            return duration;
+        }
     }
 
     public class EffectData
@@ -56,7 +61,13 @@ namespace Assets._ProjectGama.Scripts.Data
         public EffectData(Effect effect, float validUntil)
         {
             this.effect = effect;
-            this.validUntil = validUntil;
+            SetDuration(validUntil);
+        }
+
+        public void SetDuration(float validUntilTime)
+        {
+            this.validUntil = validUntilTime;
+            this.duration = validUntilTime - Time.time;
         }
         
         public readonly Effect effect;
@@ -65,5 +76,7 @@ namespace Assets._ProjectGama.Scripts.Data
         public bool markToBeRemoved;
 
         public string stackId;
+
+        public float duration;
     }
 }

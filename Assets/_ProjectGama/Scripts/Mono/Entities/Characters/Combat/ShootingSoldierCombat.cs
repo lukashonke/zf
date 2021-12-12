@@ -526,7 +526,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
             if (soldier.GetCurrentPath() != null) return false;
 
-            if (soldier.isStunned) return false;
+            if (soldier.IsStunned()) return false;
 
             return true;
         }

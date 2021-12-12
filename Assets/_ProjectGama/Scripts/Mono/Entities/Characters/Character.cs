@@ -7,6 +7,7 @@ using System.Security.Cryptography;
 using _ProjectGama.Scripts.Common;
 using _ProjectGama.Scripts.Common.Aiming;
 using _ProjectGama.Scripts.Data.DamageModifiers;
+using _ProjectGama.Scripts.Data.Effects.BuffEffects;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
@@ -176,9 +177,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [FoldoutGroup("AI")][Sirenix.OdinInspector.ReadOnly][Tooltip("Time until when this entity cannot move (from its own will).")] 
         public float aiMovementBlockedUntil;
-
-        [FoldoutGroup("AI")] [Sirenix.OdinInspector.ReadOnly] [Tooltip("TODO")]
-        public float stunnedUntil;
 
         [FoldoutGroup("AI")][Tooltip("If true, character is stunned")][Sirenix.OdinInspector.ReadOnly]
         public bool isStunned;
@@ -367,7 +365,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         private List<GraphNode> claimedPathfindingNodes = new List<GraphNode>();
 
         private float deadBodyNotPickedUpTime = 0;
-        private Color defaultSpriteColor;
+        public Color defaultSpriteColor;
         
         private bool isCastingSkill;
         private Skill currentCastingSkill;
@@ -1210,23 +1208,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return AggressionPoints.Any();
         }
 
-        /// <summary>
-        /// Method that will block Character's movement for 'stunDuration'
-        /// </summary>
-        public virtual void ReceiveStun(float stunDuration, Entity dealer = null)
+        public bool IsStunned()
         {
-            if (isAlive)
-            {
-                this.isStunned = true;
-                this.stunnedUntil = Time.time + stunDuration;
-                this.Message("I'a stunned!");
-
-                if (renderer != null)
-                {
-                    StartCoroutine(EffectUtils.Flicker(renderer, this.defaultSpriteColor, Color.cyan, 1f,
-                        stunDuration));
-                }
-            }
+            return isStunned;
         }
 
         /// <summary>
@@ -1639,15 +1623,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public virtual float GetStunMovementMul()
         {
-            if (stunnedUntil > Time.time)
+            if (isStunned)
             {
                 return 0.25f;
             }
 
             return 1f;
         }
-
-        
 
         public virtual float GetEffectsMovementMul()
         {
@@ -2461,12 +2443,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 SetRooted(false, null, 0);
             }
 
-            if (isStunned && stunnedUntil < Time.time)
-            {
-                isStunned = false;
-                RecalculateMovementSpeed();
-            }
-
             if (hasColliderWithWallsDisabled)
             {
                 if (structureStandingOn == null || !structureStandingOn.isAlive)
@@ -2574,7 +2550,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             if (IsCastingSkill()) return false;
 
-            if (isStunned) return false;
+            if (IsStunned()) return false;
 
             return true;
         }
@@ -2671,7 +2647,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 player.OnMentalStatusChange(player.mentalStatus);
             }
         }
-        
+
         public override void OnSeenByEnemy(Entity seenBy)
         {
             base.OnSeenByEnemy(seenBy);

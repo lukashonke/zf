@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Assets._ProjectGama.Scripts.Util;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono
@@ -70,25 +71,25 @@ namespace Assets._ProjectGama.Scripts.Mono
             switch (typ)
             {
                 case StatusbarTypes.Aimbar:
-                    go = this.gameObject.GetChildrenWithName("AimBar")[0].gameObject;
+                    go = this.gameObject.GetFirstChildOrNull("AimBar")?.gameObject;
                     break;
                 case StatusbarTypes.Reloadbar:
-                    go = this.gameObject.GetChildrenWithName("ReloadingBar")[0].gameObject;
+                    go = this.gameObject.GetFirstChildOrNull("ReloadingBar")?.gameObject;
                     break;
                 case StatusbarTypes.Stress:
-                    go = this.gameObject.GetChildrenWithName("StressBar")[0].gameObject;
+                    go = this.gameObject.GetFirstChildOrNull("StressBar")?.gameObject;
                     break;
                 case StatusbarTypes.ZombieRage:
-                    go = this.gameObject.GetChildrenWithName("ZombieRageBar")[0].gameObject;
+                    go = this.gameObject.GetFirstChildOrNull("ZombieRageBar")?.gameObject;
                     break;
                 case StatusbarTypes.MeleeBar:
-                    go = this.gameObject.GetChildrenWithName("MeleeBar")[0].gameObject;
+                    go = this.gameObject.GetFirstChildOrNull("MeleeBar")?.gameObject;
                     break;
                 case StatusbarTypes.Work:
-                    go = this.gameObject.GetChildrenWithName("WorkBar")[0].gameObject;
+                    go = this.gameObject.GetFirstChildOrNull("WorkBar")?.gameObject;
                     break;
                 case StatusbarTypes.Health:
-                    go = this.gameObject.GetChildrenWithName("Healthbar")[0].gameObject;
+                    go = this.gameObject.GetFirstChildOrNull("Healthbar")?.gameObject;
                     break;
                 case StatusbarTypes.Castbar:
                     var children = this.gameObject.GetChildrenWithName("CastBar");
@@ -104,6 +105,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(typ), typ, null);
+            }
+
+            if (go == null)
+            {
+                return null;
             }
 
             go.transform.parent = this.gameObject.transform.parent;

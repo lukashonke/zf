@@ -854,7 +854,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             if (isRooted) sb.AppendLine($"Rooted");
-            if (isStunned) sb.AppendLine($"Stunned");
+            if (IsStunned()) sb.AppendLine($"Stunned");
 
             return sb.ToString();
         }

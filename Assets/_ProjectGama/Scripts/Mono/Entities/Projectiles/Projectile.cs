@@ -466,7 +466,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             {
                 var armorTypeMul = Utils.GetAttackToArmorDamageMultiplier(attackType, ch.armorType);
                 
-                ch.ApplyForce(this.rb.velocity.normalized * forceApply * armorTypeMul);
+                ch.ApplyForce(interpolateParams.direction * forceApply * armorTypeMul);
             }
 
             entitiesDealtDamageTo ++;

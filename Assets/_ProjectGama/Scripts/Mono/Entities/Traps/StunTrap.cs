@@ -16,6 +16,7 @@ using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using PathologicalGames;
 using Sirenix.OdinInspector;
+using UnityEditor.Rendering;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -40,7 +41,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         protected override bool CanAutoAttack(Entity target)
         {
-            return target is Character character && !character.isStunned;
+            return target is Character character && !character.IsStunned();
         }
 
         public override string GetEntityUiTitle()

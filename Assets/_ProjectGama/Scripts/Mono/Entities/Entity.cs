@@ -273,8 +273,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 GameobjectHolder.Instance.AddStatusBar(statusbar);
                 
                 healthBar = statusbar.LoadBar(StatusbarTypes.Health, false);
-                healthBar.maxValue = maxHp;
-                healthBar.value = hp;
+                if (healthBar != null)
+                {
+                    healthBar.maxValue = maxHp;
+                    healthBar.value = hp;
+                }
             }
 
             fowEvents = this.gameObject.GetComponent<FogOfWarEvents>();

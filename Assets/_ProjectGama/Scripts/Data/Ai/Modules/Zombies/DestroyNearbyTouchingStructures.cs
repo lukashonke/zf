@@ -67,7 +67,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         {
             var zombie = (Zombie) character;
 
-            if (zombie.isStunned || zombie.isRooted)
+            if (zombie.IsStunned() || zombie.isRooted)
             {
                 touchingTime = 0;
                 return;

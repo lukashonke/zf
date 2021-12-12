@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using _ProjectGama.Scripts.Common;
+using _ProjectGama.Scripts.Data.Effects.BuffEffects;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap;
 using Assets._ProjectGama.Scripts.Mono.Entities;
@@ -17,9 +18,8 @@ namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
     [Serializable]
     public class StunAmmoEffect : BaseAmmoEffect
     {
-        public int stunChance;
-        public float stunDuration;
-
+        public StunEffect effect = new StunEffect();
+        
         public override string GetDefaultName()
         {
             return "Stun";
@@ -36,22 +36,12 @@ namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
 
             if (targetEntity is Character character)
             {
-                if (Utils.ChanceCheck(stunChance))
+                character.GetEffects().AddEffect(character, effect);
+
+                /*if (Utils.ChanceCheck(applyDamageWeaknessChance))
                 {
-                    var duration = this.stunDuration;
-
-                    Utils.CalculateFinalDamage(ref duration, false, AttackType.Stun, targetEntity, projectile.owner);
-
-                    if (duration > 0.1f)
-                    {
-                        character.ReceiveStun(duration);
-                    }
-
-                    /*if (Utils.ChanceCheck(applyDamageWeaknessChance))
-                    {
-                        character.AddDamageModifier(new DamageResistance(Time.time + applyDamageWeaknessDuration, -applyDamageWeaknessStrength));
-                    }*/
-                }
+                    character.AddDamageModifier(new DamageResistance(Time.time + applyDamageWeaknessDuration, -applyDamageWeaknessStrength));
+                }*/
             }
         }
     }

@@ -1652,5 +1652,13 @@ namespace Assets._ProjectGama.Scripts.Util
                 }
             }));
         }
+
+        public static Transform GetFirstChildOrNull(this GameObject parent, string name)
+        {
+            var children = parent.GetChildrenWithName(name);
+            if (children.Length == 0) return null;
+
+            return children[0];
+        }
     }
 }

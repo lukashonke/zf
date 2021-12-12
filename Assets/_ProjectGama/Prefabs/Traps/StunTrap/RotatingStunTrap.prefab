@@ -327,6 +327,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  anyDirty: 0
 --- !u!114 &8836939977304326257
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -380,6 +381,9 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: healthBar
+      Entry: 6
+      Data: 
     - Name: markedCarriedById
       Entry: 7
       Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
@@ -600,12 +604,24 @@ MonoBehaviour:
     - Name: projectilePrefab
       Entry: 10
       Data: 0
-    - Name: stunChance
-      Entry: 3
-      Data: 100
-    - Name: stunDuration
+    - Name: effect
+      Entry: 7
+      Data: 10|_ProjectGama.Scripts.Data.Effects.BuffEffects.StunEffect, Assembly-CSharp
+    - Name: duration
       Entry: 4
       Data: 4
+    - Name: onlyOneEffectOfThisTypeOnEntity
+      Entry: 5
+      Data: false
+    - Name: refreshWhenEffectAdded
+      Entry: 5
+      Data: true
+    - Name: chance
+      Entry: 3
+      Data: 1000
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: 
       Entry: 8
       Data: 
@@ -647,7 +663,6 @@ MonoBehaviour:
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
   fowEvents: {fileID: 0}
-  healthbar: {fileID: 0}
   statusbar: {fileID: 0}
   spriteRenderer: {fileID: 0}
   parentCompositeStructure: {fileID: 0}
@@ -724,7 +739,6 @@ MonoBehaviour:
   isRandomRageMoving: 0
   enemiesSeenCount: 0
   aiMovementBlockedUntil: 0
-  stunnedUntil: 0
   isStunned: 0
   sedatedUntil: 0
   regenerateHpAmount: 1
@@ -779,6 +793,7 @@ MonoBehaviour:
   structureStandingOn: {fileID: 0}
   currentVisualsName: 
   transformationCoroutineRunning: 0
+  defaultSpriteColor: {r: 0, g: 0, b: 0, a: 0}
   trapTrigger: {fileID: 0}
   workerAccessPoint: {fileID: 0}
   tiles: []

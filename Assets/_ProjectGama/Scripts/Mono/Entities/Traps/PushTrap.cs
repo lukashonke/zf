@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using _ProjectGama.Scripts.Common;
+using _ProjectGama.Scripts.Data.Effects.BuffEffects;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
@@ -47,8 +48,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         private bool isRetracting = false;
 
         private float status = 0f;
-
-        public float stunDuration = 0f;
+        
+        public StunEffect stunEffect;
 
         public int dealDamageOnContact = 0;
         public bool dealDamageOnTriggerCollider = false;
@@ -308,9 +309,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                 character.SetPushedByTrap();
 
-                if (stunDuration > 0)
+                if (stunEffect != null && stunEffect.duration > 0)
                 {
-                    character.ReceiveStun(stunDuration, this);
+                    character.GetEffects().AddEffect(character, stunEffect);
                 }
 
                 DealDamage(character, collision.GetContact(0).point);
