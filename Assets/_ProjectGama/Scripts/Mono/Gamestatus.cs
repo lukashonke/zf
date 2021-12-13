@@ -784,6 +784,11 @@ namespace Assets._ProjectGama.Scripts.Mono
             return !globalUpgrades.Contains(upgrade);
         }
 
+        public bool IsGlobalUpgradeResearched(ScriptableUpgrade upgrade)
+        {
+            return globalUpgrades.Contains(upgrade);
+        }
+
         public void OnSpawn(Entity e)
         {
             if (e == null || !e.CanReceiveGlobalUpgrade()) return;

@@ -672,7 +672,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 StartCoroutine(VisualiseOrderCoroutine());
             }
         }
-        
+
+        public override bool CanRegenerateAtCurrentPosition()
+        {
+            // player regenerates HP only when near Obelisks
+            return Gamesystem.Instance.TileNotifier.CanBuildOn(Gamesystem.Instance.StructuresTilemap.WorldToCell(GetPosition()));
+        }
+
         public override bool CanWalkOnWalls()
         {
             return true;

@@ -110,9 +110,13 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
         [TableList(AlwaysExpanded = true)]
         public List<UpgradeEffect> upgradeEffects = new List<UpgradeEffect>();
         
+        [TabGroup("D) UNLOCK")]
+        [TableList(AlwaysExpanded = true)]
+        public List<PrefabIds> unlocks = new List<PrefabIds>();
+        
         public override void Apply(Entity entity)
         {
-            if (filterTargetPrefabIds != null && filterTargetPrefabIds.Any() && !filterTargetPrefabIds.Contains(entity.prefabId))
+            if (entity != null && filterTargetPrefabIds != null && filterTargetPrefabIds.Any() && !filterTargetPrefabIds.Contains(entity.prefabId))
             {
                 return;
             }
@@ -142,6 +146,19 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
                 {
                     effect.Apply(entity);
                 }
+            }
+
+            if (unlocks != null && unlocks.Any())
+            {
+                foreach (var unlock in unlocks)
+                {
+                    if (Gamestatus.Instance.IsLocked(unlock))
+                    {
+                        Gamestatus.Instance.Unlock(unlock);
+                    }
+                }
+                
+                Gamesystem.Instance.GameobjectSelector.RedrawSelection();
             }
         }
     }

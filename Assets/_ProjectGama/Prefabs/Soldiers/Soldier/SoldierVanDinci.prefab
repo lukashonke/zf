@@ -575,6 +575,7 @@ MonoBehaviour:
   builtByWorker: 0
   buildCapacityTokens: 0
   buildDuration: 4
+  HasKillIndicator: 0
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
   colliderWithWalls: {fileID: 0}
@@ -719,6 +720,7 @@ MonoBehaviour:
   instantRotateTowardsTargetBeforeFiring: 0
   maxAttackers: 10
   maxDistanceToAutoAttackEnemy: 5
+  heroReviveTime: 60
   meleeCriticalHitChance: 100
   meleeCriticalDamageMultiplier: 2
   rangedCriticalDamageMultiplier: 2

@@ -14,6 +14,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.MapEditors;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
+using Assets._ProjectGama.Scripts.Mono.UI;
 using Assets._ProjectGama.Scripts.Mono.UI.Views;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
@@ -124,6 +125,10 @@ namespace Assets._ProjectGama.Scripts.Mono
         public GameObject spawnWaypoint;
 
         public RoomBuildWizard roomBuildWizard = null;
+
+        public GameObject researchItemPrefab;
+
+        public ResearchManager researchManager;
         
         public class EntityClickInfoCache
         {
@@ -165,6 +170,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             gameActionsDropdown.onValueChanged.AddListener((i) => Gamesystem.Instance.GameAction(i));
             
             buildingModeIndicator.SetActive(false);
+
+            researchManager = new ResearchManager();
         }
 
         private void Start()
@@ -222,12 +229,16 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             PrepareAttacksWindow();
 
+            InitializeResearchWindow();
+            
             StartCoroutine(CanBuildCheckCoroutine());
         }
 
         public void Update()
         {
             UpdateBuildItemHovers();
+            
+            researchManager.Update();
 
             bool consoleOpened = QuantumConsole.Instance.IsActive;
 
@@ -2684,6 +2695,9 @@ namespace Assets._ProjectGama.Scripts.Mono
         public GameObject attacksPanelWindow;
         public GameObject attacksPanelWindowItem;
         public GameObject attackWawesButton;
+        
+        public GameObject researchPanelWindow;
+        public GameObject researchPanelWindowContent;
 
         public void PrepareAttacksWindow()
         {
@@ -2791,10 +2805,32 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
+        public void InitializeResearchWindow()
+        {
+            researchPanelWindow.SetActive(false);
+
+            foreach (Transform child in researchPanelWindowContent.transform)
+            {
+                if (child.name == "ResearchItem")
+                {
+                    var item = child.gameObject.GetComponent<ResearchItem>();
+                    researchManager.items.Add(item);
+                    item.Initialize();
+                }
+            }
+            
+            researchManager.UpdateAllVisuals();
+        }
+
         [Command("attacks")]
         public void ToggleAttacksWindow()
         {
             attacksPanelWindow.SetActive(!attacksPanelWindow.activeInHierarchy);
+        }
+        
+        public void ToggleResearchWindow()
+        {
+            researchPanelWindow.SetActive(!researchPanelWindow.activeInHierarchy);
         }
 
         [Command("unlockall")]

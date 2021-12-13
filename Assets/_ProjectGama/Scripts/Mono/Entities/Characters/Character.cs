@@ -1338,6 +1338,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             return nextRegenerateHp < Time.time;
         }
+
+        public virtual bool CanRegenerateAtCurrentPosition()
+        {
+            return true;
+        }
         
         public virtual void OnSetCombat(CharacterCombat characterCombat, string combatName)
         {

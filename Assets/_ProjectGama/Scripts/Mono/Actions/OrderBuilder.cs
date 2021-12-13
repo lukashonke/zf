@@ -101,7 +101,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
             };
         }
 
-        public static PlayerBuyOrder CreateBuyUpgradeOrder(int slot, string label, string description, Sprite icon, List<string> additionalDescription, ScriptableUpgrade upgrade, float buildDuration, List<ItemCost> cost, List<Purchasable> requiredUpgrades=null, List<PrefabIds> requiredUnlocks=null)
+        public static PlayerBuyOrder CreateBuyUpgradeOrder(int slot, string label, string description, Sprite icon, List<string> additionalDescription, ScriptableUpgrade upgrade, float buildDuration, List<ItemCost> cost, List<Purchasable> requiredUpgrades=null, List<PrefabIds> requiredUnlocks=null, List<PrefabIds> unlocks=null)
         {
             return new PlayerBuyOrder()
             {

@@ -29,7 +29,10 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
 
             if (player.isAlive && player.CanRegenerateHp())
             {
-                player.RegenerateHp();
+                if (player.CanRegenerateAtCurrentPosition())
+                {
+                    player.RegenerateHp();
+                }
             }
         }
 
