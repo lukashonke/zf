@@ -1097,7 +1097,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             return this.GetType();
         }
-        
+
+        public override void OnEntityCreated()
+        {
+            base.OnEntityCreated();
+            
+            GameobjectHolder.Instance.AddEntity(this);
+        }
+
+        public override void OnEntityDestroyed()
+        {
+            base.OnEntityDestroyed();
+            
+            GameobjectHolder.Instance.RemoveEntity(this);
+        }
+
         public override bool EditorCheckCanExistHere(params GameObject[] ignore)
         {
             var thisTilePos = GetTilePosition(Gamesystem.Instance.StructuresTilemap);

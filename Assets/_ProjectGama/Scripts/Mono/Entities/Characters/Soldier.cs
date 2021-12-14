@@ -664,8 +664,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 case SoldierType.Crossbowman:
                     return "Crossbowman";
-                case SoldierType.Blunderbussman:
-                    return "Blunderbussman";
+                case SoldierType.Gunman:
+                    return "Gunman";
                 case SoldierType.Bowman:
                     return "Archer";
                 case SoldierType.Spearman:

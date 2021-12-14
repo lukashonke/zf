@@ -40,7 +40,10 @@ namespace Assets._ProjectGama.Scripts.Mono.PrefabVariants
             {
                 foreach (var variantType in variantTypes)
                 {
-                    variantType.ApplyOnStart(this.gameObject, e);
+                    if (variantType != null)
+                    {
+                        variantType.ApplyOnStart(this.gameObject, e);
+                    }
                 }
             }   
         }

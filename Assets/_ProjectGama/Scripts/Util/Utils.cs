@@ -1295,9 +1295,9 @@ namespace Assets._ProjectGama.Scripts.Util
             return true;
         }
 
-        public static Vector3 GetAttackPlayerDestination(Vector3 fromPosition)
+        public static Vector3 GetAttackPlayerDestination(Vector3 fromPosition, PrefabIds? sourcePrefab=null, ZombieClass? sourceClass=null)
         {
-            var obj = GetAttackPlayerEntity(fromPosition);
+            var obj = GetAttackPlayerEntity(fromPosition, sourcePrefab, sourceClass);
             if (obj != null)
             {
                 return obj.GetPosition();
@@ -1320,8 +1320,36 @@ namespace Assets._ProjectGama.Scripts.Util
             return null;
         }
 
-        public static Entity GetAttackPlayerEntity(Vector3 fromPosition)
+        public static Entity GetAttackPlayerEntity(Vector3 fromPosition, PrefabIds? sourcePrefab=null, ZombieClass? sourceClass=null)
         {
+            if (sourcePrefab.HasValue)
+            {
+                if (GameobjectHolder.Instance.genericObjects.TryGetValue(typeof(ZombieBait), out var baits))
+                {
+                    ZombieBait chosenBait = null;
+                    float chosenBaitDistance = float.MaxValue;
+                    
+                    foreach (var entity in baits)
+                    {
+                        var bait = entity as ZombieBait;
+                        if (bait != null && bait.isAlive && bait.AttractsMonster(sourcePrefab.Value))
+                        {
+                            var dist = Dist2(fromPosition, bait.GetPosition());
+                            if (dist < chosenBaitDistance)
+                            {
+                                chosenBaitDistance = dist;
+                                chosenBait = bait;
+                            }
+                        }
+                    }
+
+                    if (chosenBait != null)
+                    {
+                        return chosenBait;
+                    }
+                }
+            }
+            
             if (GameobjectHolder.Instance.structures.ContainsKey(typeof(BaseCenter)))
             {
                 var center = GameobjectHolder.Instance.structures[typeof(BaseCenter)].FirstOrDefault();

@@ -15,6 +15,9 @@ namespace Assets._ProjectGama.Scripts.Mono
 {
     public class PathVisualiser : Entity
     {
+        public PrefabIds? simulatedPrefabId;
+        public ZombieClass? simulatedMonsterClass;
+        
         public void Start()
         {
             StartCoroutine(ShowPathCoroutine());
@@ -41,7 +44,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private Entity GetTarget()
         {
-            return Utils.GetAttackPlayerEntity(transform.position);
+            return Utils.GetAttackPlayerEntity(transform.position, simulatedPrefabId, simulatedMonsterClass);
         }
 
         private bool lookingForPath = false;

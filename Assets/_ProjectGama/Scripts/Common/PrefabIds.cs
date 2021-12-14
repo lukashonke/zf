@@ -81,7 +81,7 @@
         Spearman = 53,
         Bowman = 54,
         Crossbowman = 55,
-        Blunderbussman = 56,
+        Gunman = 56,
         Knight = 57,
         Machinegunman = 58,
         BlowupManTrap = 59,
@@ -109,7 +109,7 @@
         WerewolfRepulsor = 74,
         SkeletonRepulsor = 75,
         ShipCannonTrap = 76,
-        CorpsePullTrap = 77,
+        SoulExtractorTrap = 77,
 
         ZombieFatWeak = 78,
         ZombieSkinnyWeak = 79,

@@ -7,7 +7,7 @@
         Rifleman,
         Crossbowman,
 
-        Blunderbussman,
+        Gunman,
         Bowman,
         Spearman,
         Knight,

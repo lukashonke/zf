@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 417e1dc68eec48518af02c0ab44b440a, type: 3}
-  m_Name: AdvanceToSecondAge
+  m_Name: IncreaseTrapCapacity_4
   m_EditorClassIdentifier: 
   serializationData:
     SerializedFormat: 2
@@ -27,10 +27,7 @@ MonoBehaviour:
         Assembly-CSharp]], System.Core
     - Name: 
       Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 3
-      Data: 7
+      Data: 0
     - Name: 
       Entry: 13
       Data: 
@@ -50,19 +47,23 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-  name: Advance to Second Age
-  shortDescription: TODO not finished yet
+  name: Increase Traps Limit IV
+  shortDescription: 'Add 20 more capacity tokens to trap limit. '
   longDescription: 
-  icon: {fileID: 21300000, guid: 5d4a6471a6fbb0f4d99de4e5bf295c31, type: 3}
+  icon: {fileID: 21300000, guid: 939f47275e0ddec48b17853c663eb875, type: 3}
   requiresUnlocked: 
-  requiresPurchased: []
+  requiresPurchased:
+  - {fileID: 11400000, guid: be75530a63e2d914c86938fe3051f892, type: 2}
+  - {fileID: 11400000, guid: ecf3a8da223e14243b18089774cbb121, type: 2}
   disabledPurchases: []
+  requiresBuiltBuildings: 
   canBuyOnlyOneGlobally: 1
   target: 0
   behaviourTree: {fileID: 0}
   behaviourTreeRepeated: 0
   statChanges:
   - field:
-      _baseInfo: _ProjectGama.Scripts.Common.UpgradableConstants|age
-    setType: 0
-    value: 2
+      _baseInfo: _ProjectGama.Scripts.Common.UpgradableConstants|buildCapacityTokens
+    setType: 1
+    value: 20
+  unlocks: 

@@ -44,6 +44,10 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
         [Tooltip("If player owns one of disabled purchases, this purchasable will be locked.")]
         public List<Purchasable> disabledPurchases = new List<Purchasable>();
         
+        [BoxGroup("REQUIREMENTS")]
+        [Tooltip("Player needs to build all of these builds or this purchasable will be locked.")]
+        public List<PrefabIds> requiresBuiltBuildings = new List<PrefabIds>();
+        
         public virtual void Apply(Entity entity)
         {
             

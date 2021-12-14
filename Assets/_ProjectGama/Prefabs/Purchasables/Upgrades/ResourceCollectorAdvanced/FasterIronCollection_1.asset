@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 417e1dc68eec48518af02c0ab44b440a, type: 3}
-  m_Name: AdvanceToSecondAge_2
+  m_Name: FasterIronCollection_1
   m_EditorClassIdentifier: 
   serializationData:
     SerializedFormat: 2
@@ -50,21 +50,21 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-  name: Advance to Second Age
-  shortDescription: TODO not finished yet
+  name: Train Iron Miners
+  shortDescription: Increases speed of iron mining by 20%.
   longDescription: 
-  icon: {fileID: 21300000, guid: 5d4a6471a6fbb0f4d99de4e5bf295c31, type: 3}
+  icon: {fileID: 21300000, guid: 0fcf319a4d043a84f9e5223868c5c6b2, type: 3}
   requiresUnlocked: 
-  requiresPurchased:
-  - {fileID: 11400000, guid: 523d22844d4b57443a4bea90799cf37d, type: 2}
+  requiresPurchased: []
   disabledPurchases: []
+  requiresBuiltBuildings: 
   canBuyOnlyOneGlobally: 1
-  target: 0
+  target: 1
   behaviourTree: {fileID: 0}
   behaviourTreeRepeated: 0
   statChanges:
   - field:
-      _baseInfo: _ProjectGama.Scripts.Common.UpgradableConstants|age
-    setType: 0
-    value: 2
+      _baseInfo: Assets._ProjectGama.Scripts.Mono.Entities.Characters.Worker|ironHarvestHitInterval
+    setType: 1
+    value: -0.2
   unlocks: 

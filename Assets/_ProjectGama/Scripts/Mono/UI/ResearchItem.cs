@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
 using Assets._ProjectGama.Scripts.Util;
@@ -161,6 +162,19 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
                     if (item.requiresUnlocked.Any(u => Gamestatus.Instance.IsLocked(u)))
                     {
                         canBePurchased = false;
+                    }
+                }
+                
+                if (item.requiresBuiltBuildings != null && item.requiresBuiltBuildings.Any())
+                {
+                    foreach (PrefabIds prefabIds in item.requiresBuiltBuildings)
+                    {
+                        var entities = GameobjectHolder.Instance.GetEntitiesByPrefabId(prefabIds);
+                        if (entities == null || !entities.Any() || entities.All(e => e == null || !e.isAlive))
+                        {
+                            canBePurchased = false;
+                            break;
+                        }    
                     }
                 }
 

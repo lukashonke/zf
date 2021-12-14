@@ -129,7 +129,7 @@ GameObject:
   - component: {fileID: 4993066272179039856}
   - component: {fileID: 8143563392463249994}
   m_Layer: 8
-  m_Name: CorpsePullTrap
+  m_Name: SoulExtractorTrap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

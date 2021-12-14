@@ -253,7 +253,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void AddResource(int ammount, GameResource resourceToAdd=GameResource.Money, bool updateResources=true, bool addToStorageBoxes=false)
         {
-            var limit = resourceLimits[resourceToAdd];
+            var limit = GetResourceCapacityLimit(resourceToAdd);
 
             var toAdd = ammount;
             if (limit > 0)
@@ -441,7 +441,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
 
                 var metadata = resourceMetadata[kp.Key];
-                var limit = resourceLimits[kp.Key];
+                var limit = GetResourceCapacityLimit(kp.Key);
 
                 if (metadata.uiPanelAmountInfo != null)
                 {
@@ -517,11 +517,30 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
+        public int GetResourceCapacityLimit(GameResource resource)
+        {
+            switch (resource)
+            {
+                case GameResource.Wood:
+                    return resourceLimits[resource] + Gamesystem.Instance.upgradableConstants.woodCapacityAdd;
+                case GameResource.Stone:
+                    return resourceLimits[resource] + Gamesystem.Instance.upgradableConstants.stoneCapacityAdd;
+                case GameResource.Explosium:
+                    return resourceLimits[resource] + Gamesystem.Instance.upgradableConstants.explosiumCapacityAdd;
+                case GameResource.DemonEssence:
+                    return resourceLimits[resource] + Gamesystem.Instance.upgradableConstants.monsterEssenceCapacityAdd;
+                case GameResource.Iron:
+                    return resourceLimits[resource] + Gamesystem.Instance.upgradableConstants.ironCapacityAdd;
+                default:
+                    return resourceLimits[resource];
+            }
+        }
+
         public int GetFreeCapacityForResource(GameResource resource)
         {
-            if (resourceLimits[resource] <= 0) return int.MaxValue;
+            if (GetResourceCapacityLimit(resource) <= 0) return int.MaxValue;
             
-            return resourceLimits[resource] - resources[resource];
+            return GetResourceCapacityLimit(resource) - resources[resource];
         }
 
         private readonly WaitForSecondsRealtime updateStatusTextWait = new WaitForSecondsRealtime(1f);
@@ -765,7 +784,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             globalUpgrades.Add(upgrade);
 
             if (apply 
-                && (upgrade.target == ScriptableUpgradeTarget.AllCurrentEntities || upgrade.target == ScriptableUpgradeTarget.AllCurrentAndFutureEntities))
+                && (upgrade.target == ScriptableUpgradeTarget.AllCurrentEntities || upgrade.target == ScriptableUpgradeTarget.AllCurrentAndFutureEntities) && upgrade.filterTargetPrefabIds.Any())
             {
                 foreach (Entity entity in GameobjectHolder.Instance.references.Values)
                 {

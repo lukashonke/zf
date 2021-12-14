@@ -43,6 +43,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public List<Room> rooms = new List<Room>();
         public Dictionary<Vector3Int, int> customFloors = new Dictionary<Vector3Int, int>();
         public List<ConstructionEntity> constructionEntities = new List<ConstructionEntity>();
+        
+        public Dictionary<PrefabIds, List<Entity>> entitiesByPrefabId = new Dictionary<PrefabIds, List<Entity>>();
 
         public List<Character> movables = new List<Character>();
 
@@ -82,6 +84,33 @@ namespace Assets._ProjectGama.Scripts.Mono
         public void LateUpdate()
         {
             statusbarJob.LateUpdate(statusBars);
+        }
+
+        public void AddEntity(Entity e)
+        {
+            if (!entitiesByPrefabId.ContainsKey(e.prefabId))
+            {
+                entitiesByPrefabId.Add(e.prefabId, new List<Entity>());
+            }
+
+            entitiesByPrefabId[e.prefabId].Add(e);
+        }
+
+        public void RemoveEntity(Entity e)
+        {
+            if (!entitiesByPrefabId.ContainsKey(e.prefabId))
+            {
+                entitiesByPrefabId.Add(e.prefabId, new List<Entity>());
+            }
+
+            entitiesByPrefabId[e.prefabId].Remove(e);
+        }
+
+        //TODO - this method does not contain all entities (yet), for performance reasons, only those that call AddEntity
+        public List<Entity> GetEntitiesByPrefabId(PrefabIds id)
+        {
+            if (entitiesByPrefabId.TryGetValue(id, out var entities)) return entities;
+            return null;
         }
 
         public void AddStructure(Structure s)

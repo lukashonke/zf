@@ -13,7 +13,7 @@ using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
 {
-    [CreateAssetMenu(fileName = "Upgrade", menuName = "Gama/Upgrades/Action Grid Upgrade")]
+    [CreateAssetMenu(fileName = "Upgrade", menuName = "Gama/Upgrades/Upgrade")]
     public class ScriptableUpgrade : Purchasable
     {
         [BoxGroup("REQUIREMENTS")]
@@ -111,7 +111,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
         public List<UpgradeEffect> upgradeEffects = new List<UpgradeEffect>();
         
         [TabGroup("D) UNLOCK")]
-        [TableList(AlwaysExpanded = true)]
         public List<PrefabIds> unlocks = new List<PrefabIds>();
         
         public override void Apply(Entity entity)

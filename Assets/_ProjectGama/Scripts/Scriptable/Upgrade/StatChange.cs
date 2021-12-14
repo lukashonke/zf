@@ -40,7 +40,7 @@ namespace Assets._ProjectGama.Scripts.Common
             var flags = BindingFlags.Public | BindingFlags.Instance;
 
             var types = typeof(Entity).Assembly.GetTypes()
-                .Where(x => !x.IsAbstract)
+                //.Where(x => !x.IsAbstract)
                 .Where(x => !x.IsGenericTypeDefinition)
                 .Where(x => typeof(Entity).IsAssignableFrom(x) || x == typeof(UpgradableConstants));
 

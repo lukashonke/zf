@@ -11,7 +11,7 @@ using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
 {
-    [CreateAssetMenu(fileName = "Entity Upgrade", menuName = "Gama/Upgrades/Entity Upgrade")]
+    [CreateAssetMenu(fileName = "Entity Upgrade", menuName = "Gama/Upgrades/Entity (Trap) Upgrade")]
     public class ScriptableEntityUpgrade : Purchasable
     {
         [BoxGroup("METADATA")]

@@ -14,6 +14,7 @@ using Newtonsoft.Json;
 using Pathfinding;
 using Shapes;
 using Sirenix.OdinInspector;
+using Sirenix.Utilities;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -27,13 +28,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     public class ZombieBait : Character
     {
         public List<PrefabIds> attractedMonsters = new List<PrefabIds>();
+        private HashSet<PrefabIds> attractedMonstersHash;
 
         public ZombieClass zombieClass = ZombieClass.Zombie;
 
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("How often this bait sends pulses to enemies around to attract them to attack this bait.")]
         public float baitSendInterval = 5f;
-
-        public float baitSendIntervalLongRange = 10f;
 
         public float wanderToTrapDistancePerSecond = 0.064f;
 
@@ -44,7 +44,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Enemies within this range will have aggression towards this bait.")]
         public float innerRange = 15;
 
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Enemies within this range will slowly move towards this bait.")]
+        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Enemies within this range will slowly move towards this bait. 0 to disable.")]
         public float outerRange = 50;
 
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("If false, this trap is disabled and not generating hate.")]
@@ -55,6 +55,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             base.Awake();
 
             combat = new NoCombat(this);
+
+            if (attractedMonsters != null)
+            {
+                attractedMonstersHash = attractedMonsters.ToHashSet();
+            }
         }
 
         public override void Start()
@@ -63,7 +68,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             StartCoroutine(SignalAggressionInnerRange());
             StartCoroutine(SignalAggressionOuterRange());
-
         }
 
         private Collider2D[] buffer = new Collider2D[1024];
@@ -87,7 +91,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     var collider = buffer[i];
 
                     var zombie = collider.gameObject.GetZombie();
-                    if (zombie != null && zombie.isAlive && (attractedMonsters == null || attractedMonsters.Contains(zombie.prefabId)))
+                    if (zombie != null && zombie.isAlive && AttractsMonster(zombie.prefabId))
                     {
                         if (Utils.PathExists(zombie.GetPosition(), node))
                         {
@@ -116,7 +120,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     var collider = buffer[i];
 
                     var zombie = collider.gameObject.GetZombie();
-                    if (zombie != null && zombie.isAlive)
+                    if (zombie != null && zombie.isAlive && AttractsMonster(zombie.prefabId))
                     {
                         zombie.randomWanderTarget = this.GetPosition();
                         zombie.SetRandomWanderDistanceDecreasePerSecond(wanderToTrapDistancePerSecond);
@@ -241,6 +245,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             ShapesDrawer.Remove(NotificationConstants.VisualiseZombieBait.ToString(), false);
             ShapesDrawer.Remove(NotificationConstants.VisualiseZombieBaitPath.ToString(), false);
+        }
+
+        public bool AttractsMonster(PrefabIds prefabId)
+        {
+            if (attractedMonstersHash == null) return true;
+            return attractedMonstersHash.Contains(prefabId);
         }
     }
 }

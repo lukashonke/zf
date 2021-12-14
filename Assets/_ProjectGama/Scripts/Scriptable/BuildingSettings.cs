@@ -436,7 +436,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
-                        description = "Required for purchasing and upgrading Heroes.",
+                        description = "DOES NOT DO ANYTHING YET! Required for purchasing and upgrading Heroes.",
                         additionalDescription = new List<string>() { "" },
                     },
                     new BuildMenuItem
@@ -543,7 +543,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new SolarBurnerTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
-                        additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform" },
+                        additionalDescription = new List<string>() { "must be built on wall platform" },
                     },
                     new BuildMenuItem
                     {
@@ -560,7 +560,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new RotatingArrowTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
-                        additionalDescription = new List<string>() { "requires a worker", "can rotate in wide angle", "must be built on wall platform" },
+                        additionalDescription = new List<string>() { "can rotate in wide angle", "must be built on wall platform" },
                     },
                     new BuildMenuItem
                     {
@@ -594,7 +594,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new StunTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
-                        additionalDescription = new List<string>() { "requires a worker", "can rotate in wide angle", "must be built on wall platform" },
+                        additionalDescription = new List<string>() { "can rotate in wide angle", "must be built on wall platform" },
                     },
                     new BuildMenuItem
                     {
@@ -643,7 +643,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new BallistaTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
-                        additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform" },
+                        additionalDescription = new List<string>() { "must be built on wall platform" },
                     },
                     new BuildMenuItem
                     {
@@ -664,7 +664,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.CorpsePullTrap,
+                        id = PrefabIds.SoulExtractorTrap,
                         label = "Soul Extractor Trap",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50), new ItemCost(GameResource.Stone, 50)},
                         action = BuildAction.Buy,
@@ -677,7 +677,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new CorpsePullTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
-                        additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform" },
+                        additionalDescription = new List<string>() { "must be built on wall platform" },
                     },
                     new BuildMenuItem
                     {
@@ -709,7 +709,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new RotatingGunTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
-                        additionalDescription = new List<string>() { "requires a worker", "can rotate in wide angle", "must be built on wall platform", "loud" },
+                        additionalDescription = new List<string>() { "can rotate in wide angle", "must be built on wall platform", "loud" },
                     },
                     new BuildMenuItem
                     {
@@ -726,7 +726,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new GunTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
-                        additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform", "loud" },
+                        additionalDescription = new List<string>() { "must be built on wall platform", "loud" },
                     },
                     new BuildMenuItem
                     {
@@ -742,7 +742,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         material = Gamesystem.References.trapBlueUiMaterial,
                         description = new ShipCannonTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
-                        additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform", "very loud" },
+                        additionalDescription = new List<string>() { "must be built on wall platform", "very loud" },
                     },
                     new BuildMenuItem
                     {
@@ -759,7 +759,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description =  new FlamethrowerTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
-                        additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform" },
+                        additionalDescription = new List<string>() { "must be built on wall platform" },
                     },
                     new BuildMenuItem
                     {
@@ -775,7 +775,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new PushTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
-                        additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform" },
+                        additionalDescription = new List<string>() { "must be built on wall platform" },
                     },
                     new BuildMenuItem
                     {
@@ -840,7 +840,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new MachinegunTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
-                        additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform", "loud" },
+                        additionalDescription = new List<string>() { "must be built on wall platform", "loud" },
                     },
                     new BuildMenuItem
                     {
@@ -857,7 +857,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new ShotgunTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
-                        additionalDescription = new List<string>() { "requires a worker", "must be built on wall platform", "loud" },
+                        additionalDescription = new List<string>() { "must be built on wall platform", "loud" },
                     },
                 }},
                 new BuildMenuCategory { label = "Soldiers", setsWarriorWaypointOnRightClick = true, setsWorkerWaypointOnRightClick = true, items = new List<BuildMenuItem>()
@@ -926,15 +926,15 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.Blunderbussman,
-                        label = "Blunderbussman",
+                        id = PrefabIds.Gunman,
+                        label = "Gunman",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 700), new ItemCost(GameResource.Explosium, 50)},
                         //priceDaily = new ItemCost[]{new ItemCost(GameResource.Money, Gamesystem.References.soldierBlunderbussPrefab.GetPlayer().dailyWage)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity()
                         {
                             prefab = Gamesystem.References.soldierBlunderbussPrefab,
-                            onSpawnAction = (go) => go.GetComponent<Soldier>().SetSoldierType(SoldierType.Blunderbussman)
+                            onSpawnAction = (go) => go.GetComponent<Soldier>().SetSoldierType(SoldierType.Gunman)
                         },
                         buildOnGround = true,
                         //requiredRooms = new List<RoomType> {RoomType.Barracks },

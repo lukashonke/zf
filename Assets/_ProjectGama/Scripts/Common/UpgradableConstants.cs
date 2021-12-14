@@ -17,5 +17,11 @@ namespace _ProjectGama.Scripts.Common
 
         [Upgradable]
         public int buildCapacityTokens = 20;
+
+        [Upgradable] public int woodCapacityAdd = 0;
+        [Upgradable] public int stoneCapacityAdd = 0;
+        [Upgradable] public int ironCapacityAdd = 0;
+        [Upgradable] public int explosiumCapacityAdd = 0;
+        [Upgradable] public int monsterEssenceCapacityAdd = 0;
     }
 }

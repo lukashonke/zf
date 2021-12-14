@@ -109,7 +109,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     resources.Add(resourceType, 0);
                 }
                 
-                var limit = Gamestatus.Instance.resourceLimits[resourceType];
+                var limit = Gamestatus.Instance.GetResourceCapacityLimit(resourceType);
 
                 var toAdd = entity.amount;
                 if (limit > 0)

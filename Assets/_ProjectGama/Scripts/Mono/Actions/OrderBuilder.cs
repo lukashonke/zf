@@ -40,11 +40,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
             }
             else if (purchasable.purchasable is UnlockUpgrade unlockBuild)
             {
-                return CreateUnlockOrder(purchasable.slot, unlockBuild.name, unlockBuild.shortDescription, null, unlockBuild, unlockBuild.unlocks, purchasable.buyCosts, purchasable.buyDuration, unlockBuild.requiresPurchased, unlockBuild.requiresUnlocked, unlockBuild.icon);
+                return CreateUnlockOrder(purchasable.slot, unlockBuild.name, unlockBuild.shortDescription, null, unlockBuild, unlockBuild.unlocks, purchasable.buyCosts, purchasable.buyDuration, unlockBuild.requiresPurchased, unlockBuild.requiresUnlocked, unlockBuild.icon, unlockBuild.requiresBuiltBuildings);
             }
             else if (purchasable.purchasable is ScriptableUpgrade scriptableUpgrade)
             {
-                return CreateBuyUpgradeOrder(purchasable.slot, scriptableUpgrade.name, scriptableUpgrade.shortDescription, scriptableUpgrade.icon, null, scriptableUpgrade, purchasable.buyDuration, purchasable.buyCosts, scriptableUpgrade.requiresPurchased, scriptableUpgrade.requiresUnlocked);
+                return CreateBuyUpgradeOrder(purchasable.slot, scriptableUpgrade.name, scriptableUpgrade.shortDescription, scriptableUpgrade.icon, null, scriptableUpgrade, purchasable.buyDuration, purchasable.buyCosts, scriptableUpgrade.requiresPurchased, scriptableUpgrade.requiresUnlocked, null, scriptableUpgrade.requiresBuiltBuildings);
             }
             else if (purchasable.purchasable is ScriptableEntityUpgrade scriptableEntityUpgrade)
             {
@@ -57,7 +57,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
             }
         }
         
-        private static PlayerBuyOrder CreateUnlockOrder(int slot, string label, string description, List<string> additionalDescription, Purchasable purchasable, List<PrefabIds> unlock, List<ItemCost> cost, float buyDuration, List<Purchasable> requiredUpgrades, List<PrefabIds> requiredUnlocks, Sprite sprite)
+        private static PlayerBuyOrder CreateUnlockOrder(int slot, string label, string description,
+            List<string> additionalDescription, Purchasable purchasable, List<PrefabIds> unlock, List<ItemCost> cost,
+            float buyDuration, List<Purchasable> requiredUpgrades, List<PrefabIds> requiredUnlocks, Sprite sprite,
+            List<PrefabIds> requiresBuiltBuildings)
         {
             return new PlayerBuyOrder()
             {
@@ -88,6 +91,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
                                     return false;
                                 }
                             }
+                            
+                            if (requiresBuiltBuildings != null && requiresBuiltBuildings.Any())
+                            {
+                                foreach (PrefabIds prefabIds in requiresBuiltBuildings)
+                                {
+                                    var entities = GameobjectHolder.Instance.GetEntitiesByPrefabId(prefabIds);
+                                    if (entities == null || !entities.Any() || entities.All(e => e == null || !e.isAlive))
+                                    {
+                                        return false;
+                                    }    
+                                }
+                            }
 
                             return true;
                         } 
@@ -101,7 +116,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
             };
         }
 
-        public static PlayerBuyOrder CreateBuyUpgradeOrder(int slot, string label, string description, Sprite icon, List<string> additionalDescription, ScriptableUpgrade upgrade, float buildDuration, List<ItemCost> cost, List<Purchasable> requiredUpgrades=null, List<PrefabIds> requiredUnlocks=null, List<PrefabIds> unlocks=null)
+        public static PlayerBuyOrder CreateBuyUpgradeOrder(int slot, string label, string description, Sprite icon,
+            List<string> additionalDescription, ScriptableUpgrade upgrade, float buildDuration, List<ItemCost> cost,
+            List<Purchasable> requiredUpgrades = null, List<PrefabIds> requiredUnlocks = null,
+            List<PrefabIds> unlocks = null, List<PrefabIds> requiresBuiltBuildings = null)
         {
             return new PlayerBuyOrder()
             {
@@ -130,6 +148,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
                                 if (requiredUnlocks.Any(u => Gamestatus.Instance.IsLocked(u)))
                                 {
                                     return false;
+                                }
+                            }
+                            
+                            if (requiresBuiltBuildings != null && requiresBuiltBuildings.Any())
+                            {
+                                foreach (PrefabIds prefabIds in requiresBuiltBuildings)
+                                {
+                                    var entities = GameobjectHolder.Instance.GetEntitiesByPrefabId(prefabIds);
+                                    if (entities == null || !entities.Any() || entities.All(e => e == null || !e.isAlive))
+                                    {
+                                        return false;
+                                    }    
                                 }
                             }
 
