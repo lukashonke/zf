@@ -44,6 +44,10 @@ namespace Assets._ProjectGama.Scripts.Mono.PrefabVariants
                     {
                         variantType.ApplyOnStart(this.gameObject, e);
                     }
+                    else
+                    {
+                        Debug.LogError("PrefabVariant:ApplyOnStart:43-variantType is null");
+                    }
                 }
             }   
         }
