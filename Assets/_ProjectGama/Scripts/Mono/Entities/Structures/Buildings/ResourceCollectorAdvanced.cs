@@ -35,7 +35,7 @@ namespace _ProjectGama.Scripts.Mono.Entities.Structures.Buildings
         
                 var limit = Gamestatus.Instance.GetResourceCapacityLimit(resourceType);
 
-                var toAdd = entity.amount * Gamesystem.Instance.GetZombiePrefab(entity.zombieId).essenceAwarded;;
+                var toAdd = entity.amount * Gamesystem.Instance.GetZombiePrefab(entity.zombieId).essenceAwardedValue;
                 if (limit > 0)
                 {
                     if (resources[resourceType] + toAdd > limit)

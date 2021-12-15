@@ -108,6 +108,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [FoldoutGroup("Prefabs Structures")] public GameObject miniObelisk;
         [FoldoutGroup("Prefabs Structures")] public GameObject zombieHouse;
         [FoldoutGroup("Prefabs Structures")] public GameObject zombieHouseStrong;
+        [FoldoutGroup("Prefabs Structures")] public GameObject zombieHouseVeryStrong;
         [FoldoutGroup("Prefabs Structures")] public GameObject farm;
         [FoldoutGroup("Prefabs Structures")] public GameObject stairs;
         [FoldoutGroup("Prefabs Structures")] public GameObject woodenBunker;

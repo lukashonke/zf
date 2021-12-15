@@ -28,7 +28,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
                 var id = purchasableBuild.prefab;
                 var buildItem = Gamesystem.Instance.buildingSettings.ItemsLookup[id].First();
 
-                buildItem.buildDuration = Gamestatus.Instance.GetItemBuildDuration(id);
+                buildItem.buildDuration = Gamestatus.Instance.GetBaseItemBuildDuration(id);
 
                 return new PlayerBuyOrder()
                 {

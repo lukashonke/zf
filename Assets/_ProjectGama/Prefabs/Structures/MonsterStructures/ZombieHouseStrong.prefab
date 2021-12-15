@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4506401718768188719}
   - component: {fileID: 3584083877841636977}
   - component: {fileID: 5573105562508495716}
-  m_Layer: 10
+  m_Layer: 25
   m_Name: ZombieHouseStrong
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28,10 +28,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4301589151745487146}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -43.28, y: -46.2, z: 0}
-  m_LocalScale: {x: 1.4190582, y: 1.4190582, z: 1.4190582}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 1298181121964337356}
+  - {fileID: 6413434364161714249}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -72,10 +73,10 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 1303845237
-  m_SortingLayer: -9
+  m_SortingLayerID: 96351001
+  m_SortingLayer: -7
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 909515b81d30d164fb8e2abf5bdc00ce, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 3338ad0867bd5144f8432519889bb463, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -107,6 +108,9 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: healthBar
+      Entry: 6
+      Data: 
     - Name: markedCarriedById
       Entry: 7
       Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
@@ -144,13 +148,77 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: aimingState
+      Entry: 7
+      Data: _ProjectGama.Scripts.Common.Aiming.PlayerAimingState, Assembly-CSharp
+    - Name: abort
+      Entry: 5
+      Data: false
+    - Name: id
+      Entry: 6
+      Data: 
+    - Name: confirmed
+      Entry: 5
+      Data: false
+    - Name: position
+      Entry: 7
+      Data: UnityEngine.Vector3, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: callback
+      Entry: 6
+      Data: 
+    - Name: polygonPositions
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: spawnUnitWaypoint
+      Entry: 7
+      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: upgrades
+      Entry: 7
+      Data: 0|System.Collections.Generic.HashSet`1[[Assets._ProjectGama.Scripts.Scriptable.Upgrade.Purchasable,
+        Assembly-CSharp]], System.Core
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: scheduledBuilds
+      Entry: 6
+      Data: 
+    - Name: inProgressBuilds
+      Entry: 6
+      Data: 
     - Name: resourcesReceivedWhenKilled
       Entry: 7
-      Data: 0|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.GameResource,
+      Data: 1|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.GameResource,
         Assembly-CSharp],[System.Int32, mscorlib]], mscorlib
     - Name: comparer
       Entry: 7
-      Data: 1|System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Common.GameResource,
+      Data: 2|System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Common.GameResource,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
@@ -182,13 +250,21 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-  parentEntity: {fileID: 0}
+  hp: 6000
+  armor: 0
+  maxHp: 6000
+  maxArmor: 0
   rb: {fileID: 0}
+  hasRb: 0
+  parentEntity: {fileID: 0}
+  parentEntityEntity: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
   fowEvents: {fileID: 0}
-  healthbar: {fileID: 0}
   statusbar: {fileID: 0}
+  spriteRenderer: {fileID: 0}
+  parentCompositeStructure: {fileID: 0}
+  minimapBlipPrefab: {fileID: 0}
   onBuiltSound: 
   onDieSound: 
   onArrowHitSound: 
@@ -203,20 +279,23 @@ MonoBehaviour:
   team: 1
   activityPoints: 0
   physicalSize: 1
-  hp: 1000
-  maxHp: 1000
-  armor: 0
-  maxArmor: 0
+  physicalWeight: 1
   isAlive: 0
+  armorStrength: 0
+  armorType: 0
+  attackType: 0
   attackers: []
   attackersCount: 0
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
+  buildCapacityTokens: 0
   buildDuration: 4
-  SpriteRenderer: {fileID: 0}
+  HasKillIndicator: 0
+  hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
+  spawnUnitPosition: {fileID: 0}
   tile: {fileID: 0}
   damageOverlay: {fileID: 0}
   damageOverlayMask: {fileID: 0}
@@ -224,11 +303,22 @@ MonoBehaviour:
   leftOverWhenKilled: {fileID: 0}
   startPosition: {x: 0, y: 0, z: 0}
   tilesPositions: []
+  width: 4
+  height: 4
   regenerateHpAmount: 10
   regenerateHpIntervalSec: 1
+  delayToRegenerateHpSinceReceivedDamage: 10
   canBeAttackedWhenSeen: 1
   unmaskFow: 0
   unmaskFowSize: {x: 0, y: 0}
+  parentStructure: {fileID: 0}
+  buildUnitsQueueSize: 5
+  buildUnitsInProgressCount: 1
+  buildDurationMul: 1
+  isWalkable: 1
+  buildingBoost: 0
+  material: 0
+  isBuilding: 1
   spawnEntitySettings:
   - entitiesToSpawn:
     - prefab: {fileID: 7315946960774672195, guid: 3d64177c212136f4eaa5046a20862aa5,
@@ -255,18 +345,18 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: -0.041650653}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2.5803921, y: 2.7529411}
+    oldSize: {x: 4.0401607, y: 4.550201}
     newSize: {x: 2.5803921, y: 2.7529411}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 2.1686275, y: 1.8521492}
+  m_Size: {x: 3.9, y: 3.9}
   m_EdgeRadius: 0
 --- !u!114 &5573105562508495716
 MonoBehaviour:
@@ -286,6 +376,88 @@ MonoBehaviour:
   curArmor: 0
   displayThresholdPercent: 0.99
   forceDraw: 0
+--- !u!1 &6031346367584352770
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6413434364161714249}
+  - component: {fileID: 4933081757049422878}
+  m_Layer: 25
+  m_Name: Shadow
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6413434364161714249
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6031346367584352770}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.008, y: -0.326, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 4301589151745487144}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &4933081757049422878
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6031346367584352770}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 540008877
+  m_SortingLayer: -8
+  m_SortingOrder: 0
+  m_Sprite: {fileID: 21300000, guid: c8f780144176a654b9e537aa10f4378b, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.42745098}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1.0240964, y: 0.6626506}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
 --- !u!1001 &4733623301735170886
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -296,12 +468,17 @@ PrefabInstance:
     - target: {fileID: 4677423898623671318, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
         type: 3}
       propertyPath: m_Layer
-      value: 10
+      value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 6031768551048784776, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
         type: 3}
       propertyPath: m_Layer
-      value: 10
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
         type: 3}
@@ -320,6 +497,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
         type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
+        type: 3}
       propertyPath: m_LocalRotation.x
       value: -0
       objectReference: {fileID: 0}
@@ -332,16 +514,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalRotation.z
       value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
-        type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
-        type: 3}
-      propertyPath: m_RootOrder
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
         type: 3}
@@ -366,7 +538,7 @@ PrefabInstance:
     - target: {fileID: 6031768551048784782, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
         type: 3}
       propertyPath: m_Layer
-      value: 10
+      value: 25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7a17c69f5366f1641b5da4d59c1b50f5, type: 3}

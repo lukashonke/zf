@@ -13,6 +13,7 @@ using Assets._ProjectGama.Scripts.Data.AmmoEffects;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using ParadoxNotion;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -137,6 +138,24 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
         public override void Apply(Entity e)
         {
             targetField.SetValue(e, value);
+        }
+    }
+    
+    [Serializable]
+    public class ChangeRayEffect : UpgradeEffect
+    {
+        public GameObject rayEffect;
+        
+        public override void Apply(Entity e)
+        {
+            if (e is SolarBurnerTrap sb)
+            {
+                sb.laserEffect = rayEffect;
+            }
+            else if (e is CorpsePullTrap cp)
+            {
+                cp.laserEffect = rayEffect;
+            }
         }
     }
 }

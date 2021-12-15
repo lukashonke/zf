@@ -404,7 +404,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             }
             else
             {
-                projectileTargetPos = target.GetPosition() + (direction * range);
+                projectileTargetPos = GetPosition() + (direction * range);
             }
 
             interpolateParams = new InterpolatePositionParams()

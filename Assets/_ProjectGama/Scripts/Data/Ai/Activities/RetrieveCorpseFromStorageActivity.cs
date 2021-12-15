@@ -182,7 +182,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                 }
                 else
                 {
-                    foreach (var kp in storageFromSource.GetStoredZombies().ToList().OrderByDescending(zs => Gamesystem.Instance.GetZombiePrefab(zs.Key.Item1).essenceAwarded))
+                    foreach (var kp in storageFromSource.GetStoredZombies().ToList().OrderByDescending(zs => Gamesystem.Instance.GetZombiePrefab(zs.Key.Item1).essenceAwardedValue))
                     {
                         if (kp.Value > 0)
                         {

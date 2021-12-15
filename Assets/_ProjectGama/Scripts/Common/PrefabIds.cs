@@ -14,7 +14,7 @@
         Soldier = 6,
         Worker = 7,
 
-        Zombiebait = 8,
+        ZombieBait = 8,
         WoodenDoor = 9,
 
         Tree = 10,
@@ -64,7 +64,7 @@
         DemonEssenceResource = 41,
 
         Bed = 42,
-        WarriorPortal = 43,
+        Barracks = 43,
         FruitBush = 44,
         CropField = 45,
 
@@ -202,5 +202,93 @@
         HealingWell = 139,
         
         ZombieBloaterWeak = 140,       
+        VeryStrongZombieHouse = 141,
     } // pro lepsi mergovani, na konci radku vzdy carku
+
+    public enum PrefabIdType
+    {
+        Unknown,
+        Worker,
+        Soldier,
+        Trap,
+        Wall,
+        Building,
+        Monster,
+        Bait
+    }
+
+    public static class PrefabIdsUtils
+    {
+        public static PrefabIdType GetPrefabIdType(this PrefabIds id)
+        {
+            switch (id)
+            {
+                case PrefabIds.Worker:
+                    return PrefabIdType.Worker;
+                case PrefabIds.Bowman:
+                case PrefabIds.Spearman:
+                case PrefabIds.Knight:
+                case PrefabIds.Gunman:
+                case PrefabIds.Machinegunman:
+                case PrefabIds.Scientist:
+                case PrefabIds.VanDinci:
+                    return PrefabIdType.Soldier;
+                case PrefabIds.StoneBunker:
+                case PrefabIds.StoneDoor:
+                case PrefabIds.StonePassage:
+                case PrefabIds.StoneWall:
+                case PrefabIds.StoneThinWall:
+                case PrefabIds.WoodenBarricade:
+                case PrefabIds.WoodenBunker:
+                case PrefabIds.WoodenDoor:
+                case PrefabIds.WoodenWall:
+                case PrefabIds.ThinWoodenWall:
+                case PrefabIds.WoodenPassage:
+                    return PrefabIdType.Wall;
+                case PrefabIds.Cottage:
+                case PrefabIds.ResourceCollectorBasic:
+                case PrefabIds.ResourceCollectorAdvanced:
+                case PrefabIds.Forge:
+                case PrefabIds.CentralStorage:
+                case PrefabIds.BaseCenter:
+                case PrefabIds.Tavern:
+                case PrefabIds.HealingWell:
+                case PrefabIds.SmallObelisk:
+                case PrefabIds.Barracks:
+                case PrefabIds.WorkerPortal:
+                    return PrefabIdType.Building;
+                case PrefabIds.ArrowTrap:
+                case PrefabIds.BallistaTrap:
+                case PrefabIds.BearTrap:
+                case PrefabIds.DecoyTrap:
+                case PrefabIds.FlamethrowerTrap:
+                case PrefabIds.GunTrap:
+                case PrefabIds.MachinegunTrap:
+                case PrefabIds.MudTrap:
+                case PrefabIds.PushTrap:
+                case PrefabIds.ShotgunTrap:
+                case PrefabIds.StunTrap:
+                case PrefabIds.BlowupManTrap:
+                case PrefabIds.RotateChainTrap:
+                case PrefabIds.RotatingArrowTrap:
+                case PrefabIds.RotatingGunTrap:
+                case PrefabIds.RotatingStunTrap:
+                case PrefabIds.ShipCannonTrap:
+                case PrefabIds.SpreadArrowTrap:
+                case PrefabIds.WallSpikesTrap:
+                case PrefabIds.SoulExtractorTrap:
+                    return PrefabIdType.Trap;
+                case PrefabIds.PathBait:
+                case PrefabIds.SkeletonBait:
+                case PrefabIds.VampireBait:
+                case PrefabIds.WerewolfBait:
+                case PrefabIds.WoodDemonBait:
+                case PrefabIds.PathBaitTile:
+                case PrefabIds.ZombieBait:
+                    return PrefabIdType.Bait;
+            }
+
+            return PrefabIdType.Unknown;
+        }
+    }
 }

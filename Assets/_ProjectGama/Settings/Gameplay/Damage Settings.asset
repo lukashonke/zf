@@ -60,6 +60,10 @@ MonoBehaviour:
       multiplier: 0.5
     - attackType: 16
       multiplier: 0
+    - attackType: 17
+      multiplier: 1
+    - attackType: 18
+      multiplier: 1
   - armorType: 1
     attackTypeMuls:
     - attackType: 0
@@ -95,6 +99,10 @@ MonoBehaviour:
     - attackType: 15
       multiplier: 1
     - attackType: 16
+      multiplier: 1
+    - attackType: 17
+      multiplier: 1
+    - attackType: 18
       multiplier: 1
   - armorType: 2
     attackTypeMuls:
@@ -132,6 +140,10 @@ MonoBehaviour:
       multiplier: 1
     - attackType: 16
       multiplier: 1
+    - attackType: 17
+      multiplier: 1
+    - attackType: 18
+      multiplier: 1
   - armorType: 3
     attackTypeMuls:
     - attackType: 0
@@ -168,6 +180,10 @@ MonoBehaviour:
       multiplier: 1
     - attackType: 16
       multiplier: 0.25
+    - attackType: 17
+      multiplier: 1
+    - attackType: 18
+      multiplier: 1
   - armorType: 5
     attackTypeMuls:
     - attackType: 0
@@ -204,6 +220,10 @@ MonoBehaviour:
       multiplier: 0.05
     - attackType: 16
       multiplier: 0.25
+    - attackType: 17
+      multiplier: 1
+    - attackType: 18
+      multiplier: 0.1
   - armorType: 8
     attackTypeMuls:
     - attackType: 0
@@ -240,6 +260,10 @@ MonoBehaviour:
       multiplier: 1
     - attackType: 16
       multiplier: 0.25
+    - attackType: 17
+      multiplier: 1
+    - attackType: 18
+      multiplier: 0.1
   - armorType: 9
     attackTypeMuls:
     - attackType: 0
@@ -276,3 +300,87 @@ MonoBehaviour:
       multiplier: 1
     - attackType: 16
       multiplier: 0.25
+    - attackType: 17
+      multiplier: 1
+    - attackType: 18
+      multiplier: 0.1
+  - armorType: 10
+    attackTypeMuls:
+    - attackType: 0
+      multiplier: 1
+    - attackType: 1
+      multiplier: 1
+    - attackType: 2
+      multiplier: 1
+    - attackType: 3
+      multiplier: 1
+    - attackType: 4
+      multiplier: 1
+    - attackType: 5
+      multiplier: 1
+    - attackType: 6
+      multiplier: 1
+    - attackType: 7
+      multiplier: 1
+    - attackType: 8
+      multiplier: 1
+    - attackType: 9
+      multiplier: 1
+    - attackType: 10
+      multiplier: 1
+    - attackType: 11
+      multiplier: 1
+    - attackType: 12
+      multiplier: 1
+    - attackType: 13
+      multiplier: 1
+    - attackType: 14
+      multiplier: 1
+    - attackType: 15
+      multiplier: 1
+    - attackType: 16
+      multiplier: 1
+    - attackType: 17
+      multiplier: 1
+    - attackType: 18
+      multiplier: 1
+  - armorType: 11
+    attackTypeMuls:
+    - attackType: 0
+      multiplier: 1
+    - attackType: 1
+      multiplier: 1
+    - attackType: 2
+      multiplier: 1
+    - attackType: 3
+      multiplier: 1
+    - attackType: 4
+      multiplier: 1
+    - attackType: 5
+      multiplier: 1
+    - attackType: 6
+      multiplier: 1
+    - attackType: 7
+      multiplier: 1
+    - attackType: 8
+      multiplier: 1
+    - attackType: 9
+      multiplier: 1
+    - attackType: 10
+      multiplier: 1
+    - attackType: 11
+      multiplier: 1
+    - attackType: 12
+      multiplier: 1
+    - attackType: 13
+      multiplier: 1
+    - attackType: 14
+      multiplier: 1
+    - attackType: 15
+      multiplier: 1
+    - attackType: 16
+      multiplier: 1
+    - attackType: 17
+      multiplier: 1
+    - attackType: 18
+      multiplier: 1

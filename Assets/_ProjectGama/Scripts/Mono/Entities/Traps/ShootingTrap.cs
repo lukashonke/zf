@@ -50,7 +50,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("Max rate of fire of this trap (doesn't include reload duration).")]
         public float fireInterval = 1f;
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Random degree number that is added or subtracted from the aiming direction. Higher value means higher random spread of fired projectiles.")]
+        [Upgradable][JsonProperty][FoldoutGroup("Trap")][Tooltip("Random degree number that is added or subtracted from the aiming direction. Higher value means higher random spread of fired projectiles.")]
         public float fireSpreadDegrees = 1;
 
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Tooltip("Max number of projectiles loaded into this trap.")][Upgradable]
@@ -276,12 +276,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return true;
         }
 
-        public virtual Vector3 GetMuzzleForProjectilePosition()
+        public virtual Vector3 GetMuzzleForProjectilePosition(int index)
         {
             return muzzle != null ? muzzle.position : GetPosition();
         }
         
-        public virtual Vector3 GetMuzzleForEffectPosition()
+        public virtual Vector3 GetMuzzleForEffectPosition(int index)
         {
             return muzzle != null ? muzzle.position : GetPosition();
         }
@@ -292,10 +292,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public virtual void Fire(Vector3 target, Entity targetEntity)
         {
             var angle = -((fireSpreadDegrees * projectilesShot) / 2f - (fireSpreadDegrees / 2f));
-
+            
             for (int i = 0; i < projectilesShot; i++)
             {
-                var muzzle = this.GetMuzzleForProjectilePosition();
+                var muzzle = this.GetMuzzleForProjectilePosition(i);
 
                 if (ammo >= ammoConsumedOnShot)
                 {
@@ -303,6 +303,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     FireOneProjectile(target, angle, muzzle, angle < 0.1f ? targetEntity : null);
                     ammo -= ammoConsumedOnShot;
                 }
+                
+                Debug.Log("angle " + angle);
 
                 angle += fireSpreadDegrees;
             }
@@ -311,7 +313,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             if(shootingEffect != null)
             {
-                shootingEffect.transform.position = GetMuzzleForEffectPosition();
+                shootingEffect.transform.position = GetMuzzleForEffectPosition(0);
                 shootingEffect.Play();
             }
 

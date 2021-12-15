@@ -51,7 +51,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 additionalDescription = new List<string>() {},
                 buildOnGround = true
             };
-            var woodenFence = new BuildMenuItem
+            var woodenWall = new BuildMenuItem
             {
                 id = PrefabIds.ThinWoodenWall,
                 label = "Wooden Wall",
@@ -64,11 +64,11 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     prefab = Gamesystem.References.thinWoodenWall,
                     snapToTileCenter = true
                 },
-                description = "Thin basic wall to guard against zombies.",
+                description = "Basic wall to protect against monsters.",
                 additionalDescription = new List<string>() {},
                 buildOnGround = true
             };
-            var woodenWall = new BuildMenuItem
+            /*var woodenWall = new BuildMenuItem
             {
                 id = PrefabIds.WoodenWall,
                 label = "Wooden Platform",
@@ -84,9 +84,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 description = "Wide basic wall to guard against monsters.",
                 additionalDescription = new List<string>() {"can carry traps"},
                 buildOnGround = true
-            };
+            };*/
             
-            var stoneFence = new BuildMenuItem
+            var stoneWall = new BuildMenuItem
             {
                 id = PrefabIds.StoneThinWall,
                 label = "Stone Wall",
@@ -99,11 +99,11 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     prefab = Gamesystem.References.thinStoneWall,
                     snapToTileCenter = true
                 },
-                description = "Thin strong wall to guard against zombies.",
+                description = "More durable wall which also makes monsters less likely to decide to claw their way through it.",
                 additionalDescription = new List<string>() {},
                 buildOnGround = true
             };
-            var stoneWall = new BuildMenuItem
+            /*var stoneWall = new BuildMenuItem
             {
                 id = PrefabIds.StoneWall,
                 label = "Stone Platform",
@@ -121,13 +121,13 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 buildOnGround = true
                 //iconPath = ""
                 //materialPath = ""
-            };
+            };*/
 
             Items = new BuildMenuCategory[]
             {
                 new BuildMenuCategory { label = "Walls", items = new List<BuildMenuItem>()
                 {
-                    woodenFence, 
+                    woodenWall, 
                     //woodenWall,
                     new BuildMenuItem
                     {
@@ -140,12 +140,12 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.References.woodenDoor,
                             snapToTileCenter = true
                         },
-                        description = "Basic gate to guard against zombies.",
+                        description = "Basic gate to guard against monsters.",
                         additionalDescription = new List<string>() { },
                         buildOnGround = true
                     },
                     woodenBarricadeSeeThrough,
-                    stoneFence,
+                    stoneWall,
                     //stoneWall,
                     new BuildMenuItem
                     {
@@ -158,7 +158,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                             prefab = Gamesystem.References.stoneDoor,
                             snapToTileCenter = true
                         },
-                        description = "Strong gate to guard against zombies.",
+                        description = "Strong gate to guard against monsters.",
                         additionalDescription = new List<string>() { },
                         buildOnGround = true
                     },
@@ -214,7 +214,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.Zombiebait,
+                        id = PrefabIds.ZombieBait,
                         label = "Zombie bait",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 100)},
                         action = BuildAction.Buy,
@@ -396,7 +396,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },*/
                     new BuildMenuItem
                     {
-                        id = PrefabIds.WarriorPortal,
+                        id = PrefabIds.Barracks,
                         label = "Barracks",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 200), new ItemCost(GameResource.Money, 200)},
                         action = BuildAction.Buy,
@@ -1524,7 +1524,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 {
                     item.priceItems = costs.buyCosts.ToArray();
                     item.sellItems = costs.sellReceive.ToArray();
-                    item.buildDuration = Gamestatus.Instance.GetItemBuildDuration(item.id);
+                    item.buildDuration = Gamestatus.Instance.GetBaseItemBuildDuration(item.id);
                 }
             }
         }

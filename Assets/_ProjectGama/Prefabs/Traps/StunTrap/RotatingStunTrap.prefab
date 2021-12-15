@@ -612,7 +612,7 @@ MonoBehaviour:
       Data: 4
     - Name: onlyOneEffectOfThisTypeOnEntity
       Entry: 5
-      Data: false
+      Data: true
     - Name: refreshWhenEffectAdded
       Entry: 5
       Data: true
@@ -767,6 +767,7 @@ MonoBehaviour:
   isMovementStoppedDueToMeleeAttack: 0
   isMovementStoppedDueToMeleeAttackTime: 0
   meleeDamage: 10
+  meleeDamageMul: 1
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1

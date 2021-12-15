@@ -121,10 +121,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public int MinGoldReward = 8;
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("How much money is received if player kills this monster.")]
         public int MaxGoldReward = 12;
-        private int goldAwarded => Random.Range(this.MinGoldReward, this.MaxGoldReward);
+        
+        public float goldAwardedBoostPercent = 0;
 
+        
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("How much monster essence is received if player extracts this dead body.")]
         public int essenceAwarded = 0;
+
+        [HideInInspector]
+        public int essenceAwardedValue => (int) (essenceAwarded * (1 + essenceAwardedBoostPercent/100f));
+        public float essenceAwardedBoostPercent = 0;
         
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
         public float extractEssenceDuration = 1;
@@ -365,6 +371,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             //Gamesystem.Instance.GameobjectSelector.zombies.Remove(this);
         }
 
+        public int GetGoldAwarded(bool rnd=true)
+        {
+            if(rnd) return (int) (Random.Range(MinGoldReward, MaxGoldReward) * (1 + goldAwardedBoostPercent/100f));
+            return (int) ((MinGoldReward + MaxGoldReward) / 2f * (1 + goldAwardedBoostPercent/100f));
+        }
+
         public override void OnDie(Entity killer)
         {
             base.OnDie(killer);
@@ -376,7 +388,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (sellOnDieAutomatically)
             {
-                Gamestatus.Instance.AddResource(goldAwarded, GameResource.Money, true, true);
+                Gamestatus.Instance.AddResource(GetGoldAwarded(), GameResource.Money, true, true);
                 //Gamestatus.Instance.SellZombie(zombieClass, ZombieCorpseDamage.Undamaged, 1, false);
             }
 
@@ -841,9 +853,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             sb.AppendLine($"HP: {hp} / {maxHp}");
             if (armor > 0) sb.AppendLine($"Armor: {armor} / {maxArmor}");
             
-            sb.AppendLine($"XP reward: {essenceAwarded}");
-            sb.AppendLine($"Gold reward: {goldAwarded}");
-            sb.AppendLine($"Extraction: {essenceAwarded} essence");
+            sb.AppendLine($"XP reward: {experienceAwarded}");
+            sb.AppendLine($"Gold reward: {GetGoldAwarded(false)}");
+            sb.AppendLine($"Extraction: {essenceAwardedValue} essence");
             
             sb.AppendLine($"Attack type: {attackType.ToString()}");
             sb.AppendLine($"Armor type: {armorType.ToString()}");

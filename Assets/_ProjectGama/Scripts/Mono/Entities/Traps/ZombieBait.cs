@@ -154,7 +154,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     return $"Skeleton Bait";
                 case PrefabIds.WerewolfBait:
                     return $"Werewolf Bait";
-                case PrefabIds.Zombiebait:
+                case PrefabIds.ZombieBait:
                     return $"Zombie Bait";
 
             }

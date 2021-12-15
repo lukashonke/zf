@@ -37,13 +37,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         private int lastMuzzle = 0;
         
-        public override Vector3 GetMuzzleForProjectilePosition()
+        public override Vector3 GetMuzzleForProjectilePosition(int index)
         {
-            if (muzzles == null || muzzles.Length == 0) return base.GetMuzzleForProjectilePosition();
+            if (muzzles == null || muzzles.Length == 0) return base.GetMuzzleForProjectilePosition(index);
 
-            lastMuzzle++;
-            if(lastMuzzle >= muzzles.Length) lastMuzzle = 0;
-            return muzzles[lastMuzzle].transform.position;
+            if(index >= muzzles.Length) index = 0;
+            return muzzles[index].transform.position;
         }
 
         public override void Awake()

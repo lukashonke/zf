@@ -28,7 +28,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.EnemyStructures
 
         public MonsterHouse()
         {
-            width = 2;
+            //width = 2;
         }
 
         public override void Awake()

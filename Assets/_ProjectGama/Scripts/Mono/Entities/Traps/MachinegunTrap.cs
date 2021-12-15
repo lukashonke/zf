@@ -40,14 +40,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         private int lastMuzzle = 0;
 
-        public override Vector3 GetMuzzleForProjectilePosition()
+        public override Vector3 GetMuzzleForProjectilePosition(int index)
         {
             lastMuzzle++;
             if(lastMuzzle >= muzzles.Length) lastMuzzle = 0;
             return muzzles[lastMuzzle].transform.position;
         }
         
-        public override Vector3 GetMuzzleForEffectPosition()
+        public override Vector3 GetMuzzleForEffectPosition(int index)
         {
             return muzzlesForEffects[lastMuzzle].transform.position;
         }

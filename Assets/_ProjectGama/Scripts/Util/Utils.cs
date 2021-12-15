@@ -963,7 +963,7 @@ namespace Assets._ProjectGama.Scripts.Util
 
             if (entity != null)
             {
-                construction.buildDuration = Gamestatus.Instance.GetItemBuildDuration(entity.prefabId);
+                construction.buildDuration = Gamestatus.Instance.GetBaseItemBuildDuration(entity.prefabId);
                 construction.canWalkOnThisEntity = entity.CanWalkOnThisEntity();
             }
             

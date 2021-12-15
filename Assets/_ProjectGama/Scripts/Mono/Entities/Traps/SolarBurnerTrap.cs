@@ -47,6 +47,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public float hitEffectInterval = .5f;
         public float hitEffectLifetime = 1f;
 
+        [Upgradable]public float burnAwardMul = 1.0f;
+
         [UpgradableReference]
         public GameObject hitEffectTemplate;
 
@@ -198,7 +200,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             float nextBurnDamage = damageInterval;
             
-            var laserGo = Instantiate(laserEffect.gameObject, GetMuzzleForProjectilePosition(), this.transform.rotation);
+            var laserGo = Instantiate(laserEffect.gameObject, GetMuzzleForProjectilePosition(0), this.transform.rotation);
             var laser = laserGo.GetComponent<ILaser>();
             laser.Target = attackTarget.gameObject;
             laser.TargetPos = attackTarget.GetPosition();
@@ -239,7 +241,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                         if (zombieAttackTarget.burnGoldAwarded > 0)
                         {
-                            Gamestatus.Instance.AddResource(zombieAttackTarget.burnGoldAwarded, GameResource.Money, true, true);
+                            Gamestatus.Instance.AddResource((int) (zombieAttackTarget.burnGoldAwarded * burnAwardMul), GameResource.Money, true, true);
                         }
                         
                         zombieAttackTarget.Burn();

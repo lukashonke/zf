@@ -15,5 +15,8 @@
         StoneStructure = 7,
         Skeleton = 8,
         Zombie = 9,
+        
+        DemonSkin = 10,
+        WerewolfSkin = 11
     }
 }

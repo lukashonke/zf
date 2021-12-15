@@ -34,7 +34,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.WarriorPortal
 
         public override void Apply(Entity ch)
         {
-            if (ch.prefabId == PrefabIds.WarriorPortal)
+            if (ch.prefabId == PrefabIds.Barracks)
             {
                 var portal = ch as global::_ProjectGama.Scripts.Mono.Entities.Structures.Buildings.WarriorPortal;
 

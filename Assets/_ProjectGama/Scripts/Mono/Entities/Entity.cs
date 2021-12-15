@@ -1306,9 +1306,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
                                 //eventTrigger.OnPointerEnter();
 
+                                var desc = scriptableUpgrade.shortDescription;
+                                if (string.IsNullOrWhiteSpace(desc)) desc = scriptableUpgrade.longDescription;
+
                                 if (isBought)
                                 {
-                                    tooltipText.text = scriptableUpgrade.longDescription + System.Environment.NewLine + "(purchased)";
+                                    tooltipText.text = desc + System.Environment.NewLine + "(purchased)";
 
                                     costItem1.SetActive(false);
                                     costItem2.SetActive(false);
@@ -1317,7 +1320,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                                 }
                                 else if (canBeBought)
                                 {
-                                    tooltipText.text = scriptableUpgrade.longDescription;
+                                    tooltipText.text = desc;
 
                                     var costs = upgrade.buyCosts;
                                     int index = 0;
@@ -1400,7 +1403,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                                 }
                                 else
                                 {
-                                    tooltipText.text = scriptableUpgrade.longDescription + System.Environment.NewLine + "(locked)";
+                                    tooltipText.text = desc + System.Environment.NewLine + "(locked)";
 
                                     material = Gamesystem.Instance.references.actionButtonLockedMaterial;
                                     costItem1.SetActive(false);

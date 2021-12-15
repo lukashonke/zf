@@ -891,13 +891,37 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        public float GetItemBuildDuration(PrefabIds id)
+        public float GetBaseItemBuildDuration(PrefabIds id)
         {
             if (Constants.InstantBuild) return 0.5f;
             
             if (currentCosts.ContainsKey(id))
             {
-                return currentCosts[id].buildDuration;
+                var baseDuration = currentCosts[id].buildDuration;
+                
+                switch (id.GetPrefabIdType())
+                {
+                    case PrefabIdType.Worker:
+                        baseDuration *= Gamesystem.Instance.upgradableConstants.workerBuildSpeedMul;
+                        break;
+                    case PrefabIdType.Soldier:
+                        baseDuration *= Gamesystem.Instance.upgradableConstants.soldierBuildSpeedMul;
+                        break;
+                    case PrefabIdType.Trap:
+                        baseDuration *= Gamesystem.Instance.upgradableConstants.trapBuildSpeedMul;
+                        break;
+                    case PrefabIdType.Wall:
+                        baseDuration *= Gamesystem.Instance.upgradableConstants.wallBuildSpeedMul;
+                        break;
+                    case PrefabIdType.Building:
+                        baseDuration *= Gamesystem.Instance.upgradableConstants.buildingBuildSpeedMul;
+                        break;
+                    case PrefabIdType.Bait:
+                        baseDuration *= Gamesystem.Instance.upgradableConstants.baitBuildSpeedMul;
+                        break;
+                }
+
+                return baseDuration * Gamesystem.Instance.upgradableConstants.allBuildSpeedMul;
             }
 
             return 1f;

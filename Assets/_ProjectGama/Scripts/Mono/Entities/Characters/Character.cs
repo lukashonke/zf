@@ -256,6 +256,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public float isMovementStoppedDueToMeleeAttackTime;
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Melee")][HorizontalGroup("BALANCE/Melee/MeleeDamage")][Tooltip("Damage dealt to target in successful melee attack.")][ShowIf("hasMeleeAttack")]
         public int meleeDamage = 10;
+
+        public float meleeDamageMul = 1.0f;
+        
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("BALANCE/Melee")][HorizontalGroup("BALANCE/Melee/MeleeDamage")][Tooltip("Random value added to the melee damage. Computed as random of interval <-value, +value>.")][ShowIf("hasMeleeAttack")]
         public int meleeDamageRandomAdd = 0;
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Melee")][Tooltip("How long does a melee attack take.")][ShowIf("hasMeleeAttack")]
@@ -1657,6 +1660,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             AttackHit = 1,
             AttackFinished = 2,
             Shoot = 3
+        }
+
+        public int GetMeleeDamage()
+        {
+            return (int)(meleeDamage * meleeDamageMul) + Random.Range(-meleeDamageRandomAdd, meleeDamageRandomAdd);
         }
 
         /// <summary>

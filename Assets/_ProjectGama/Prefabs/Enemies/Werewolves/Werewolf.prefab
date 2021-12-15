@@ -475,7 +475,7 @@ MonoBehaviour:
   physicalWeight: 1.5
   isAlive: 0
   armorStrength: 0
-  armorType: 0
+  armorType: 11
   attackType: 1
   attackers: []
   attackersCount: 0

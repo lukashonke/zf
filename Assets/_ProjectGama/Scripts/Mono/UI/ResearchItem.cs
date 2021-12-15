@@ -326,7 +326,10 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
 
         public void UpdateProgress()
         {
+            if (Constants.InstantBuild) researchProgress = researchDuration;
+            
             researchProgress += Time.deltaTime;
+                
             if (researchProgress >= researchDuration)
             {
                 FinishResearch();

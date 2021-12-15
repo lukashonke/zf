@@ -116,7 +116,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                 {
                     var dist = Utils.Dist2(character.GetPosition(), targetEntity.GetBoundsPosition(character.GetPosition()));
 
-                    int damage = character.meleeDamage + Random.Range(-character.meleeDamageRandomAdd, character.meleeDamageRandomAdd);
+                    int damage = character.GetMeleeDamage();
 
                     if (IsWithinAttackRange(dist, true))
                     {
