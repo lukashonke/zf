@@ -327,8 +327,7 @@ MonoBehaviour:
   serializationData:
     SerializedFormat: 2
     SerializedBytes: 
-    ReferencedUnityObjects:
-    - {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
+    ReferencedUnityObjects: []
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -555,8 +554,8 @@ MonoBehaviour:
       Entry: 1
       Data: No special effect
     - Name: projectilePrefab
-      Entry: 10
-      Data: 0
+      Entry: 6
+      Data: 
     - Name: 
       Entry: 8
       Data: 
@@ -730,6 +729,7 @@ MonoBehaviour:
   isMovementStoppedDueToMeleeAttack: 0
   isMovementStoppedDueToMeleeAttackTime: 0
   meleeDamage: 60
+  meleeDamageMul: 1
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1
@@ -814,7 +814,7 @@ MonoBehaviour:
   usesAmmo: 1
   isReloading: 0
   maxShootDistanceReductionInAttackOrder: 0.5
-  shootDamage: 60
+  shootDamage: 70
   shootDamageRandomAdd: 0
   maxShootDistance: 5
   maxAngleToShoot: 8

@@ -184,6 +184,9 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: healthBar
+      Entry: 6
+      Data: 
     - Name: markedCarriedById
       Entry: 7
       Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
@@ -275,17 +278,17 @@ MonoBehaviour:
     - Name: inProgressBuilds
       Entry: 6
       Data: 
-  hp: 500
+  hp: 1000
   armor: 0
-  maxHp: 500
+  maxHp: 1000
   maxArmor: 0
+  rb: {fileID: 0}
+  hasRb: 0
   parentEntity: {fileID: 0}
   parentEntityEntity: {fileID: 0}
-  rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
   fowEvents: {fileID: 0}
-  healthbar: {fileID: 0}
   statusbar: {fileID: 0}
   spriteRenderer: {fileID: 0}
   parentCompositeStructure: {fileID: 0}
@@ -318,6 +321,7 @@ MonoBehaviour:
   builtByWorker: 1
   buildCapacityTokens: 0
   buildDuration: 15
+  HasKillIndicator: 0
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
   spawnUnitPosition: {fileID: 0}
