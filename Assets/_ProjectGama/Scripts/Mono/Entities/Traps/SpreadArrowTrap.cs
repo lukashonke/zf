@@ -201,16 +201,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return isAlive && ammo > 0 && Time.time > nextFireTime;
         }
 
-        public override string GetEntityUiTitle()
-        {
-            return $"Spread Crossbow Trap";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "Shoots arrows around itself.";
-        }
-
         public override string GetUiStatsDescription()
         {
             StringBuilder sb = new StringBuilder();

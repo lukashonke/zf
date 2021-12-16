@@ -1216,11 +1216,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public override string GetEntityUiTitle()
-        {
-            return $"Worker";
-        }
-
         public override string GetUiStatsDescription()
         {
             StringBuilder sb = new StringBuilder();

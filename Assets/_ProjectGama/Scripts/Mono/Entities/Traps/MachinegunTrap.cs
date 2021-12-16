@@ -58,16 +58,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             if(animator != null) this.animator.SetTrigger("shooting");
         }
 
-        public override string GetEntityUiTitle()
-        {
-            return $"Machinegun Trap";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return $"Shoots {1/fireInterval}/s iron bullets.";
-        }
-
         public override string GetUiStatsDescription()
         {
             StringBuilder sb = new StringBuilder();

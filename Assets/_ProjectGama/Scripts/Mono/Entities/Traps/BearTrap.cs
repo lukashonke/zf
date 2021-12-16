@@ -73,16 +73,6 @@ public class BearTrap : ReloadingTrap
         }
     }
 
-    public override string GetEntityUiTitle()
-    {
-        return "Bear Trap";
-    }
-
-    public override string GetUiBriefDescription()
-    {
-        return "Traps single enemy for " + immobilizeDuration + " seconds and makes them bleed. Needs to be reloaded by worker.";
-    }
-
     public override string GetUiStatsDescription()
     {
         StringBuilder sb = new StringBuilder();

@@ -44,16 +44,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return target is Character character && !character.IsStunned();
         }
 
-        public override string GetEntityUiTitle()
-        {
-            return $"Stun Trap";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "Shoots stunning projectiles to slow down enemies.";
-        }
-
         public override string GetUiStatsDescription()
         {
             StringBuilder sb = new StringBuilder();

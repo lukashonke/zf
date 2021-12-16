@@ -345,16 +345,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             //this.transform.position = basePosition + (openDirection * (openStatus));
         }
 
-        public override string GetEntityUiTitle()
-        {
-            return $"Door";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "TODO";
-        }
-
         public override string GetUiStatsDescription()
         {
             StringBuilder sb = new StringBuilder();

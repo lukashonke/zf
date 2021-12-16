@@ -49,16 +49,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             base.Update();
         }
 
-        public override string GetEntityUiTitle()
-        {
-            return $"Ballista Trap";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "Shoots single huge arrow.";
-        }
-
         public override string GetUiStatsDescription()
         {
             StringBuilder sb = new StringBuilder();

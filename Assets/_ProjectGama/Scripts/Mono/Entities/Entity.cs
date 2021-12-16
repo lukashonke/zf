@@ -1073,7 +1073,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         public virtual string GetEntityUiTitle()
         {
-            return null;
+            var nameData = Gamesystem.Instance.nameSettings.GetName(prefabId);
+            return nameData?.name;
         }
 
         /// <summary>
@@ -1090,7 +1091,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         public virtual string GetUiBriefDescription()
         {
-            return null;
+            var nameData = Gamesystem.Instance.nameSettings.GetName(prefabId);
+            return nameData?.description;
         }
 
         /// <summary>

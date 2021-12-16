@@ -44,10 +44,5 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             return true;
         }
-
-        public override string GetEntityUiTitle()
-        {
-            return "Stairs";
-        }
     }
 }

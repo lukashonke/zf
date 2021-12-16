@@ -203,6 +203,8 @@ MonoBehaviour:
     type: 3}
   zombieHouseStrong: {fileID: 4301589151745487146, guid: f9ddde49e4d6730429741b0c5027bacf,
     type: 3}
+  zombieHouseVeryStrong: {fileID: 4301589151745487146, guid: 6e80f060042165c4f83e4ba155ea23f6,
+    type: 3}
   farm: {fileID: 7408188350029805069, guid: 3f1f9a86a39d4c442a460248876c8b1a, type: 3}
   stairs: {fileID: 3494488319911573077, guid: 3ddb39f6eb6ed3046bd4bd1ba362b21c, type: 3}
   woodenBunker: {fileID: 4874623402725623362, guid: e8ec1139cf3dd664bbdb2f98c8c6ab68,

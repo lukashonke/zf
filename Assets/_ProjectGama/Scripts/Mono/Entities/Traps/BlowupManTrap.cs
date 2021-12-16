@@ -247,16 +247,6 @@ public class BlowupManTrap : DecoyTrap
         }
     }
 
-    public override string GetEntityUiTitle()
-    {
-        return $"Kaboom Trap";
-    }
-
-    public override string GetUiBriefDescription()
-    {
-        return "Monsters attack this trap if they see it. Then this trap explodes.";
-    }
-
     public override string GetUiStatsDescription()
     {
         StringBuilder sb = new StringBuilder();

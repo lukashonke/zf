@@ -8,6 +8,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
+using QFSW.QC;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Movement
@@ -29,6 +30,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
 
         private Structure s;
 
+        private Dictionary<KeyCode, QuickSelection> quickSelections = new Dictionary<KeyCode, QuickSelection>();
+
+        public class QuickSelection
+        {
+            public KeyCode hotkey;
+            public List<Character> selected;
+        }
+
         // Update is called once per frame
         void Update()
         {
@@ -47,25 +56,70 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
                 s.GetComponent<SpriteRenderer>().enabled = false;
             }*/
 
-            if (Input.GetKeyDown(KeyCode.S))
+            bool consoleOpened = QuantumConsole.Instance.IsActive; 
+
+            if (!consoleOpened)
             {
-                var selected = Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters();
-                if (selected.Count > 0)
+                if (Input.GetKeyDown(KeyCode.S))
                 {
-                    foreach (Character character in selected)
+                    var selected = Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters();
+                    if (selected.Count > 0)
                     {
-                        character.StopMovement();
+                        foreach (Character character in selected)
+                        {
+                            character.StopMovement();
+                        }
                     }
                 }
-            }
             
-            if (Input.GetKeyDown(KeyCode.H))
-            {
-                var selected = Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters();
-                if (selected.Count > 0)
+                if (Input.GetKeyDown(KeyCode.H))
                 {
-                    var soldiers = selected.OfType<Soldier>().ToList();
-                    Soldier.OnGuard(soldiers, soldiers.Any(s => s.soldierGuardingFocus != SoldierFocus.GuardCurrentPosition) ? 0 : 1);
+                    var selected = Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters();
+                    if (selected.Count > 0)
+                    {
+                        var soldiers = selected.OfType<Soldier>().ToList();
+                        Soldier.OnGuard(soldiers, soldiers.Any(s => s.soldierGuardingFocus != SoldierFocus.GuardCurrentPosition) ? 0 : 1);
+                    }
+                }
+                
+                if (Input.GetKey(KeyCode.LeftControl))
+                {
+                    KeyCode code = 0;
+
+                    if (Input.GetKeyDown(KeyCode.Alpha1)) code = KeyCode.Alpha1;
+                    else if (Input.GetKeyDown(KeyCode.Alpha2)) code = KeyCode.Alpha2;
+                    else if (Input.GetKeyDown(KeyCode.Alpha3)) code = KeyCode.Alpha3;
+                    else if (Input.GetKeyDown(KeyCode.Alpha4)) code = KeyCode.Alpha4;
+                    else if (Input.GetKeyDown(KeyCode.Alpha5)) code = KeyCode.Alpha5;
+                    else if (Input.GetKeyDown(KeyCode.Alpha6)) code = KeyCode.Alpha6;
+                    else if (Input.GetKeyDown(KeyCode.Alpha7)) code = KeyCode.Alpha7;
+                    else if (Input.GetKeyDown(KeyCode.Alpha8)) code = KeyCode.Alpha8;
+                    else if (Input.GetKeyDown(KeyCode.Alpha9)) code = KeyCode.Alpha9;
+
+                    if (code > 0)
+                    {
+                        var selected = Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters();
+                        if (selected.Count == 0)
+                        {
+                            quickSelections.Remove(code);
+                        }
+                        else
+                        {
+                            quickSelections[code] = new QuickSelection() {hotkey = code, selected = selected};
+                        }
+                    }
+                }
+                else
+                {
+                    if (Input.GetKeyDown(KeyCode.Alpha1)) QuickSelect(KeyCode.Alpha1);
+                    else if (Input.GetKeyDown(KeyCode.Alpha2)) QuickSelect(KeyCode.Alpha2);
+                    else if (Input.GetKeyDown(KeyCode.Alpha3)) QuickSelect(KeyCode.Alpha3);
+                    else if (Input.GetKeyDown(KeyCode.Alpha4)) QuickSelect(KeyCode.Alpha4);
+                    else if (Input.GetKeyDown(KeyCode.Alpha5)) QuickSelect(KeyCode.Alpha5);
+                    else if (Input.GetKeyDown(KeyCode.Alpha6)) QuickSelect(KeyCode.Alpha6);
+                    else if (Input.GetKeyDown(KeyCode.Alpha7)) QuickSelect(KeyCode.Alpha7);
+                    else if (Input.GetKeyDown(KeyCode.Alpha8)) QuickSelect(KeyCode.Alpha8);
+                    else if (Input.GetKeyDown(KeyCode.Alpha9)) QuickSelect(KeyCode.Alpha9);
                 }
             }
 
@@ -100,8 +154,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
                 }
             }
 
-
-            if (Utils.IsAnyHotkeyButtonDown())
+            if (!consoleOpened && Utils.IsAnyHotkeyButtonDown())
             {
                 var selected = Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters();
 
@@ -291,6 +344,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
                 }
             }
             
+        }
+        
+        private void QuickSelect(KeyCode code)
+        {
+            if (quickSelections.TryGetValue(code, out var quickSelection))
+            {
+                Gamesystem.Instance.GameobjectSelector.QuickSelect(quickSelection.selected);
+            }
         }
 
         private void SetMoveTargets(List<Character> selected, Vector3 destination)

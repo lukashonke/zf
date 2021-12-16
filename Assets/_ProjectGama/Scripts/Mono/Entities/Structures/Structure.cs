@@ -818,16 +818,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return actions.ToList();
         }
         
-        public override string GetEntityUiTitle()
-        {
-            return $"TODO";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "TODO";
-        }
-
         public override bool CanBurn()
         {
             return material == StructureMaterial.Wood;

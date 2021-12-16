@@ -220,16 +220,6 @@ public class FlamethrowerTrap : ShootingTrap
         }
     }
 
-    public override string GetEntityUiTitle()
-    {
-        return $"Flamethrower Trap";
-    }
-
-    public override string GetUiBriefDescription()
-    {
-        return $"Trap that grilles monsters and wooden stuff."; 
-    }
-
     public override string GetUiStatsDescription()
     {
         StringBuilder sb = new StringBuilder();

@@ -658,34 +658,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             magazineAmmo = magazineCapacity;
         }
 
-        public override string GetEntityUiTitle()
-        {
-            switch (soldierType)
-            {
-                case SoldierType.Crossbowman:
-                    return "Crossbowman";
-                case SoldierType.Gunman:
-                    return "Gunman";
-                case SoldierType.Bowman:
-                    return "Archer";
-                case SoldierType.Spearman:
-                    return "Spearman";
-                case SoldierType.Knight:
-                    return "Knight";
-                case SoldierType.Scientist:
-                    return "Scientist";
-                case SoldierType.VanDinci:
-                    return "Van Dinci";
-                default:
-                    return "Soldier";
-            }
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "Soldier takes care of stuff when all lines of defences fail.";
-        }
-
         public override string GetUiStatsDescription()
         {
             StringBuilder sb = new StringBuilder();

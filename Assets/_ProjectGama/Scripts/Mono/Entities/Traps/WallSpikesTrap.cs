@@ -204,16 +204,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             base.OnTriggerExit2D(collision);
         }
 
-        public override string GetEntityUiTitle()
-        {
-            return $"Wall Spikes";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "Increases damage received by physically smashing enemies into this wall. Also applies low damage to nearby passing monsters.";
-        }
-
         public override bool CollisionDamageHasReuse()
         {
             return false;

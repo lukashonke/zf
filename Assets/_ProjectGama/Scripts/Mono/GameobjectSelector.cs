@@ -436,6 +436,25 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
             }
         }
+        
+        public void QuickSelect(List<Character> toSelect)
+        {
+            ClearSelected();
+            
+            if (toSelect == null || !toSelect.Any() || toSelect.All(ch => ch == null))
+            {
+                // do nothing?
+            }
+            else
+            {
+                foreach (Character character in toSelect)
+                {
+                    if (character == null || !character.isAlive) continue;
+
+                    UpdateSelection(character, true);
+                }
+            }
+        }
 
         /// <summary>
         /// Add or remove a Selectable from our selection

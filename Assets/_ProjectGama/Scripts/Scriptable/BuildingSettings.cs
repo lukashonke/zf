@@ -764,7 +764,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.PushTrap,
-                        label = "Push trap",
+                        label = "Push trap", // TODO take from Name settings when Name settings jsou vyplnene a tady odsud to dat pryc spolu s popiskem
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 100)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity

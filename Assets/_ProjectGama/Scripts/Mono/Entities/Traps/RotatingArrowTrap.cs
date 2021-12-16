@@ -40,16 +40,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             base.Update();
         }
 
-        public override string GetEntityUiTitle()
-        {
-            return $"Crossbow Trap";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "Single arrow shooting trap which can rotate towards enemies.";
-        }
-
         public override string GetUiStatsDescription()
         {
             StringBuilder sb = new StringBuilder();

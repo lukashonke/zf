@@ -201,16 +201,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return true;
         }
 
-        public override string GetEntityUiTitle()
-        {
-            return $"Decoy Trap";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "Monsters attack this trap if they see it.";
-        }
-
         public override string GetUiStatsDescription()
         {
             StringBuilder sb = new StringBuilder();

@@ -272,7 +272,7 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 102
+  prefabId: 141
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

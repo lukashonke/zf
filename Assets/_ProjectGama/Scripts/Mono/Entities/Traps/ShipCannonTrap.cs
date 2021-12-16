@@ -76,16 +76,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             SoundManager.PlaySoundAtTransform(this.kaboomShotSound, this.transform);
         }
 
-        public override string GetEntityUiTitle()
-        {
-            return $"Cannon Trap";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "Shoots huge ball which wrecks crowds of monsters.";
-        }
-
         public override string GetUiStatsDescription()
         {
             StringBuilder sb = new StringBuilder();

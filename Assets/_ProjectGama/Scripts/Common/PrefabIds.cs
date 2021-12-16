@@ -1,4 +1,7 @@
-﻿namespace Assets._ProjectGama.Scripts.Common
+﻿using System;
+using Pathfinding.Ionic.Zip;
+
+namespace Assets._ProjectGama.Scripts.Common
 {
     public enum PrefabIds
     {
@@ -286,6 +289,38 @@
                 case PrefabIds.PathBaitTile:
                 case PrefabIds.ZombieBait:
                     return PrefabIdType.Bait;
+                case PrefabIds.Zombie:
+                case PrefabIds.Possessed:
+                case PrefabIds.ShootingTarget:
+                case PrefabIds.Infected:
+                case PrefabIds.InfectedRunner:
+                case PrefabIds.InfectedArmored:
+                case PrefabIds.Werewolf:
+                case PrefabIds.ArmoredSkeleton:
+                case PrefabIds.ZombieEnhanced:
+                case PrefabIds.ZombieFat:
+                case PrefabIds.ZombieSkinny:
+                case PrefabIds.ZombieWeak:
+                case PrefabIds.ZombieFatWeak:
+                case PrefabIds.ZombieSkinnyWeak:
+                case PrefabIds.ZombieFatEnhanced:
+                case PrefabIds.ZombieSkinnyEnhanced:
+                case PrefabIds.ZombieBloater:
+                case PrefabIds.ZombieCrippled:
+                case PrefabIds.ZombieSkinnyCrippled:
+                case PrefabIds.ZombieFatCrippled:
+                case PrefabIds.Leshy:
+                case PrefabIds.Vodyanoy:
+                case PrefabIds.Skeleton:
+                case PrefabIds.BloaterZombie:
+                case PrefabIds.Wolf:
+                case PrefabIds.Vampire:
+                case PrefabIds.Dryad:
+                case PrefabIds.BloaterZombieEnhanced:
+                case PrefabIds.LycanSpreader:
+                case PrefabIds.DemonicLeshy:
+                case PrefabIds.ZombieBloaterWeak:
+                    return PrefabIdType.Monster;
             }
 
             return PrefabIdType.Unknown;

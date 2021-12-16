@@ -83,6 +83,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public PathfindingSettings pathfindingSettings;
         [Required]
         public PerformanceSettings performanceSettings;
+        [Required]
+        public NameSettings nameSettings;
 
         public UpgradableConstants upgradableConstants;
         

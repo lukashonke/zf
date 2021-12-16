@@ -240,16 +240,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 });
         }
 
-        public override string GetEntityUiTitle()
-        {
-            return $"Push Trap";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "Pushes nearby monsters forcefully in one direction.";
-        }
-
         public override string GetUiStatsDescription()
         {
             StringBuilder sb = new StringBuilder();

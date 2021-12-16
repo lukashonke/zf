@@ -289,16 +289,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return sb.ToString();
         }
 
-        public override string GetEntityUiTitle()
-        {
-            return $"Solar Burner Trap";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "Burns corpses and deals burning damage to monsters.";
-        }
-        
         public override string GetContextMenuDropdownLabel(int dropdownIndex)
         {
             switch (dropdownIndex)

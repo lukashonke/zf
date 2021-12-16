@@ -390,16 +390,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return sb.ToString();
         }
 
-        public override string GetEntityUiTitle()
-        {
-            return $"Corpse Pull Trap";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "Extracts souls from dead monsters which can later be turned to Monster Essence.";
-        }
-        
         public override void DeleteMe()
         {
             base.DeleteMe();

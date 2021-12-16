@@ -146,26 +146,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             GameobjectHolder.Instance.RemoveGenericObject(this);
         }
 
-        public override string GetEntityUiTitle()
-        {
-            switch (prefabId)
-            {
-                case PrefabIds.SkeletonBait:
-                    return $"Skeleton Bait";
-                case PrefabIds.WerewolfBait:
-                    return $"Werewolf Bait";
-                case PrefabIds.ZombieBait:
-                    return $"Zombie Bait";
-
-            }
-            return $"Zombie Bait";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "Special object which attracts monsters to attack it.";
-        }
-
         private float nextUpdateTime = 0;
         private bool lookingForPath = false;
 

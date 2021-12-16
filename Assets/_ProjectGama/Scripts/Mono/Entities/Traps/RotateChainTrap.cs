@@ -217,17 +217,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return !isRunning && /*isAlive &&*/ !fired;
         }
 
-
-        public override string GetEntityUiTitle()
-        {
-            return $"Rotating Chain Trap";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return $"";
-        }
-
         public override string GetUiStatsDescription()
         {
             StringBuilder sb = new StringBuilder();

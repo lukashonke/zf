@@ -647,6 +647,7 @@ MonoBehaviour:
   isMovementStoppedDueToMeleeAttack: 0
   isMovementStoppedDueToMeleeAttackTime: 0
   meleeDamage: 50
+  meleeDamageMul: 1
   meleeDamageRandomAdd: 10
   meleeAttackDuration: 0.3
   meleeAttackFixedRotationDuration: 1

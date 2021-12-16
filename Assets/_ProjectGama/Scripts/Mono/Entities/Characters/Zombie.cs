@@ -817,27 +817,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             currentWanderCloserToPlayerDistancePerSecond = f;
         }
 
-        public override string GetEntityUiTitle()
-        {
-            switch (prefabId)
-            {
-                case PrefabIds.Zombie:
-                case PrefabIds.ZombieFat:
-                case PrefabIds.ZombieSkinny:
-                    return "Zombie";
-                case PrefabIds.Werewolf:
-                    return "Werewolf";
-                case PrefabIds.ArmoredSkeleton:
-                    return "Skeleton";
-            }
-            return $"Unknown";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return $"TODO";
-        }
-
         public override IEnumerable<string> GetAdminInfoPanel()
         {
             return base.GetAdminInfoPanel().Union(new[]
