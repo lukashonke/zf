@@ -639,7 +639,8 @@ MonoBehaviour:
   isCurrentlyMeleeAttacking: 0
   isMovementStoppedDueToMeleeAttack: 0
   isMovementStoppedDueToMeleeAttackTime: 0
-  meleeDamage: 20
+  meleeDamage: 15
+  meleeDamageMul: 1
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1
@@ -699,7 +700,9 @@ MonoBehaviour:
   isInZombieStorage: 0
   MinGoldReward: 8
   MaxGoldReward: 12
+  goldAwardedBoostPercent: 0
   essenceAwarded: 1
+  essenceAwardedBoostPercent: 0
   extractEssenceDuration: 1.5
   burnDuration: 2
   burnGoldAwarded: 1

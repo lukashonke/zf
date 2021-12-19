@@ -518,9 +518,9 @@ MonoBehaviour:
     - Name: loadedAmmoEffect
       Entry: 6
       Data: 
-  hp: 150
+  hp: 200
   armor: 0
-  maxHp: 150
+  maxHp: 200
   maxArmor: 0
   rb: {fileID: 0}
   hasRb: 0
@@ -561,6 +561,7 @@ MonoBehaviour:
   builtByWorker: 0
   buildCapacityTokens: 0
   buildDuration: 4
+  HasKillIndicator: 0
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
   colliderWithWalls: {fileID: 0}
@@ -632,6 +633,7 @@ MonoBehaviour:
   isMovementStoppedDueToMeleeAttack: 0
   isMovementStoppedDueToMeleeAttackTime: 0
   meleeDamage: 90
+  meleeDamageMul: 1
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 1.25
   meleeAttackFixedRotationDuration: 0.75
@@ -697,6 +699,7 @@ MonoBehaviour:
   instantRotateTowardsTargetBeforeFiring: 0
   maxAttackers: 10
   maxDistanceToAutoAttackEnemy: 5
+  heroReviveTime: 60
   meleeCriticalHitChance: 0
   meleeCriticalDamageMultiplier: 4
   rangedCriticalDamageMultiplier: 4

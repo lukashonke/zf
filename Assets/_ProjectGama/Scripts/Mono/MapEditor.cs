@@ -129,6 +129,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public GameObject researchItemPrefab;
 
         public ResearchManager researchManager;
+
+        public BuildMenuItem placeWallBelowPrefab;
         
         public class EntityClickInfoCache
         {
@@ -362,7 +364,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     nextPlaceholdersBuildabilityUpdate = Time.unscaledTime + placeholdersBuildabilityUpdateInterval;
 
-                    if (CanBuildAtPosition(activeBuildingItem, mousePositionWorld, false))
+                    if (CanBuildAtPosition(activeBuildingItem, mousePositionWorld, false, false, true))
                     {
                         SetPlaceholderPossibleToBuild(this.placeholder, true);
                     }
@@ -378,7 +380,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                     foreach (var kp in this.placeholders)
                     {
-                        if (CanBuildAtPosition(activeBuildingItem, kp.Key, false))
+                        if (CanBuildAtPosition(activeBuildingItem, kp.Key, false, false, true))
                         {
                             SetPlaceholderPossibleToBuild(kp.Value, true);
                         }
@@ -2018,9 +2020,24 @@ namespace Assets._ProjectGama.Scripts.Mono
             return true;
         }
 
-        public bool CanBuildAtPosition(BuildMenuItem activeBuildingItem, Vector3 pos, bool isDeleting, bool sendMsg=false)
+        public bool CanBuildAtPosition(BuildMenuItem activeBuildingItem, Vector3 pos, bool isDeleting,
+            bool sendMsg = false, bool forPlaceholder = false)
         {
-            if (activeBuildingItem != null && activeBuildingItem.ignoreBuildChecks) return true;
+            return CanBuildAtPositionDetailed(activeBuildingItem, pos, isDeleting, sendMsg, forPlaceholder) == CanBuildAtPositionResult.Yes;
+        }
+
+        enum CanBuildAtPositionResult
+        {
+            Yes,
+            No,
+            AlreadyExistsThere,
+            Poplimit,
+            MonstersNearby
+        }
+
+        private CanBuildAtPositionResult CanBuildAtPositionDetailed(BuildMenuItem activeBuildingItem, Vector3 pos, bool isDeleting, bool sendMsg=false, bool forPlaceholder=false)
+        {
+            if (activeBuildingItem != null && activeBuildingItem.ignoreBuildChecks) return CanBuildAtPositionResult.Yes;
 
             /*if (Gamesystem.Instance.FogOfWar.GetFogValue(pos) == 255) // TODO nechat takto? 
             {
@@ -2037,7 +2054,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     if (Gamestatus.Instance.GetFreePopulationLimit() <= 0)
                     {
                         if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("No population limit.", false);
-                        return false;
+                        return CanBuildAtPositionResult.Poplimit;
                     }
                 }
 
@@ -2062,7 +2079,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         if (Gamestatus.Instance.GetFreeBuildCapacityTokens() < buildingPrefabEntity.buildCapacityTokens)
                         {
                             if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("No building capacity.", false);
-                            return false;
+                            return CanBuildAtPositionResult.Poplimit;
                         }
                     }
                 }
@@ -2076,13 +2093,13 @@ namespace Assets._ProjectGama.Scripts.Mono
                         if (!spawners.Any())
                         {
                             if(sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("You have no Warrior Portal.", false);
-                            return false;
+                            return CanBuildAtPositionResult.No;
                         }
                     }
                     else
                     {
                         if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("You have no Warrior Portal.", false);
-                        return false;
+                        return CanBuildAtPositionResult.No;
                     }
                 }
 
@@ -2095,13 +2112,13 @@ namespace Assets._ProjectGama.Scripts.Mono
                         if (!spawners.Any())
                         {
                             if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("You have no Worker Portal.", false);
-                            return false;
+                            return CanBuildAtPositionResult.No;
                         }
                     }
                     else
                     {
                         if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("You have no Worker Portal.", false);
-                        return false;
+                        return CanBuildAtPositionResult.No;
                     }
                 }
 
@@ -2109,19 +2126,19 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     if (!CheckIsBuildableArea(pos))
                     {
-                        return false;
+                        return CanBuildAtPositionResult.No;
                     }
                     
                     if (!CheckIsBuildableTile(pos))
                     {
-                        return false;
+                        return CanBuildAtPositionResult.No;
                     }
 
                     var room = RoomUtils.GetRoomAtPosition(pos);
 
                     if (room == null || !activeBuildingItem.requiredRooms.Contains(room.GetRoomType()))
                     {
-                        return false;
+                        return CanBuildAtPositionResult.No;
                     }
 
                     if (activeBuildingItem.maxPerRoom > 0)
@@ -2134,7 +2151,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                         if (existingCount >= activeBuildingItem.maxPerRoom)
                         {
-                            return false;
+                            return CanBuildAtPositionResult.No;
                         }
                     }
                 }
@@ -2143,17 +2160,17 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     if (!CheckIsBuildableArea(pos))
                     {
-                        return false;
+                        return CanBuildAtPositionResult.No;
                     }
                     
                     if (!CheckIsBuildableTile(pos))
                     {
-                        return false;
+                        return CanBuildAtPositionResult.No;
                     }
 
                     if (!Utils.IsAreaWalkable(pos))
                     {
-                        return false;
+                        return CanBuildAtPositionResult.No;
                     }
 
                     Collider2D collider = null;
@@ -2175,13 +2192,13 @@ namespace Assets._ProjectGama.Scripts.Mono
                         var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, tilePos);
                         if (structure != null && structure.GetStructure() is Structure structureEntity && !structureEntity.AllowTriggerOnTiles() && !structureEntity.ActsAsGroundWhenBuilding())
                         {
-                            return false;
+                            return CanBuildAtPositionResult.AlreadyExistsThere;
                         }
 
                         var constructionEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, tilePos);
                         if (constructionEntity != null && constructionEntity.prefab.GetStructure() is Structure constructionStructureEntity && !constructionStructureEntity.AllowTriggerOnTiles())
                         {
-                            return false;
+                            return CanBuildAtPositionResult.AlreadyExistsThere;
                         }
                     }
                 }
@@ -2190,12 +2207,12 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     if (!CheckIsBuildableArea(pos))
                     {
-                        return false;
+                        return CanBuildAtPositionResult.No;
                     }
                     
                     if (!CheckIsBuildableTile(pos))
                     {
-                        return false;
+                        return CanBuildAtPositionResult.No;
                     }
 
                     var tilemap = Gamesystem.Instance.StructuresTilemap;
@@ -2205,25 +2222,25 @@ namespace Assets._ProjectGama.Scripts.Mono
                     var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, tilePos);
                     if (structure != null && structure.GetStructure() is Structure structureEntity && !structureEntity.AllowTriggerOnTiles())
                     {
-                        return false;
+                        return CanBuildAtPositionResult.No;
                     }
 
                     if (!Utils.IsAreaWalkable(pos))
                     {
-                        return false;
+                        return CanBuildAtPositionResult.No;
                     }
 
                     var constructionEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, tilePos);
                     if (constructionEntity != null && constructionEntity.prefab.GetStructure() is Structure constructionStructureEntity && !constructionStructureEntity.AllowTriggerOnTiles())
                     {
-                        return false;
+                        return CanBuildAtPositionResult.No;
                     }
 
                     var neighbourStructureTiles = TilemapUtils.GetSurroundingTiles(tilePos, tilemap);
 
                     if (neighbourStructureTiles.All(t => t == null))
                     {
-                        return false;
+                        return CanBuildAtPositionResult.No;
                     }
                 }
 
@@ -2231,12 +2248,12 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     if (!CheckIsBuildableArea(pos))
                     {
-                        return false;
+                        return CanBuildAtPositionResult.No;
                     }
                     
                     if (!CheckIsBuildableTile(pos))
                     {
-                        return false;
+                        return CanBuildAtPositionResult.No;
                     }
 
                     Collider2D collider = null;
@@ -2253,25 +2270,41 @@ namespace Assets._ProjectGama.Scripts.Mono
                         toCheck.AddRange(TilemapUtils.GetTilePositionsFromBounds(collider.bounds, Gamesystem.Instance.StructuresTilemap));
                     }
 
-                    foreach (var tilePos in toCheck)
+                    if (forPlaceholder && activeBuildingItem.placeWallBelowItem != null)
                     {
-                        var structure = TilemapUtils.GetStructureAtTile(Gamesystem.Instance.GridInformation, tilePos);
-
-                        if (structure != null)
+                        var belowCheck = CanBuildAtPositionDetailed(activeBuildingItem.placeWallBelowItem, pos, isDeleting);
+                        if (belowCheck == CanBuildAtPositionResult.Yes)
                         {
-                            var childObjects = structure.GetChildObjects();
-                            if (childObjects != null && childObjects.OfType<Trap>().Any())
-                            {
-                                return false;
-                            }
+                            // nothing?
                         }
-
-                        if (structure == null || !activeBuildingItem.requiredStructures.Contains(structure.GetType()))
+                        else if (belowCheck != CanBuildAtPositionResult.AlreadyExistsThere)
                         {
-                            var constructionEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, tilePos);
-                            if (constructionEntity == null || !activeBuildingItem.requiredStructures.Contains(constructionEntity.prefab.GetEntity().GetType()))
+                            return CanBuildAtPositionResult.No;
+                        }
+                    }
+                    else
+                    //if (activeBuildingItem.placeWallBelowItem == null)
+                    {
+                        foreach (var tilePos in toCheck)
+                        {
+                            var structure = TilemapUtils.GetStructureAtTile(Gamesystem.Instance.GridInformation, tilePos);
+
+                            if (structure != null)
                             {
-                                return false;
+                                var childObjects = structure.GetChildObjects();
+                                if (childObjects != null && childObjects.OfType<Trap>().Any())
+                                {
+                                    return CanBuildAtPositionResult.No;
+                                }
+                            }
+
+                            if (structure == null || !activeBuildingItem.requiredStructures.Contains(structure.GetType()))
+                            {
+                                var constructionEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, tilePos);
+                                if (constructionEntity == null || !activeBuildingItem.requiredStructures.Contains(constructionEntity.prefab.GetEntity().GetType()))
+                                {
+                                    return CanBuildAtPositionResult.No;
+                                }
                             }
                         }
                     }
@@ -2302,10 +2335,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
                 
-                if(monstersNearby) return false;
+                if(monstersNearby) return CanBuildAtPositionResult.MonstersNearby;
+
             }
 
-            return true;
+            return CanBuildAtPositionResult.Yes;
         }
 
         private string nearbyMonstersLineVisualise = "nearbymonsterslinevisualise";

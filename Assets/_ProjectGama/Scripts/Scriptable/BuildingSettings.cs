@@ -543,6 +543,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new SolarBurnerTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
+                        placeWallBelowItem = woodenWall,
                         additionalDescription = new List<string>() { "must be built on wall" },
                     },
                     new BuildMenuItem
@@ -560,6 +561,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new RotatingArrowTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
+                        placeWallBelowItem = woodenWall,
                         additionalDescription = new List<string>() { "can rotate in wide angle", "must be built on wall" },
                     },
                     new BuildMenuItem
@@ -577,6 +579,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new ArrowTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
+                        placeWallBelowItem = woodenWall,
                         additionalDescription = new List<string>() { "must be built on wall" },
                     },
                     new BuildMenuItem
@@ -594,6 +597,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new StunTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
+                        placeWallBelowItem = woodenWall,
                         additionalDescription = new List<string>() { "can rotate in wide angle", "must be built on wall" },
                     },
                     new BuildMenuItem
@@ -659,7 +663,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         buildOnGround = true,
                         description = new DecoyTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
-                        freeUnits = 1,
                         additionalDescription = new List<string>() { "you get one for free!", "disappears when destroyed" },
                     },
                     new BuildMenuItem
@@ -677,6 +680,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new CorpsePullTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
+                        placeWallBelowItem = woodenWall,
                         additionalDescription = new List<string>() { "must be built on wall" },
                     },
                     new BuildMenuItem
@@ -709,6 +713,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new RotatingGunTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
+                        placeWallBelowItem = woodenWall,
                         additionalDescription = new List<string>() { "can rotate in wide angle", "must be built on wall", "noisy - attracts monsters" },
                     },
                     new BuildMenuItem
@@ -726,6 +731,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new GunTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
+                        placeWallBelowItem = woodenWall,
                         additionalDescription = new List<string>() { "must be built on wall", "noisy - attracts monsters" },
                     },
                     new BuildMenuItem
@@ -742,6 +748,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         material = Gamesystem.References.trapBlueUiMaterial,
                         description = new ShipCannonTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
+                        placeWallBelowItem = woodenWall,
                         additionalDescription = new List<string>() { "must be built on wall", "very loud" },
                     },
                     new BuildMenuItem
@@ -759,6 +766,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description =  new FlamethrowerTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
+                        placeWallBelowItem = woodenWall,
                         additionalDescription = new List<string>() { "must be built on wall" },
                     },
                     new BuildMenuItem
@@ -775,6 +783,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new PushTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
+                        placeWallBelowItem = woodenWall,
                         additionalDescription = new List<string>() { "must be built on wall" },
                     },
                     new BuildMenuItem
@@ -840,6 +849,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new MachinegunTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
+                        placeWallBelowItem = woodenWall,
                         additionalDescription = new List<string>() { "must be built on wall", "noisy - attracts monsters" },
                     },
                     new BuildMenuItem
@@ -857,6 +867,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
                         description = new ShotgunTrap().GetUiBriefDescription(),
                         ignoreNearbyMonstersChecks = true,
+                        placeWallBelowItem = woodenWall,
                         additionalDescription = new List<string>() { "must be built on wall", "noisy - attracts monsters" },
                     },
                 }},

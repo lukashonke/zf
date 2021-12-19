@@ -69,27 +69,27 @@ MonoBehaviour:
     - attackType: 0
       multiplier: 1
     - attackType: 1
-      multiplier: 0.9
+      multiplier: 0.8
     - attackType: 2
-      multiplier: 0.9
+      multiplier: 0.8
     - attackType: 3
-      multiplier: 0.9
+      multiplier: 0.8
     - attackType: 4
       multiplier: 1
     - attackType: 5
-      multiplier: 0.9
+      multiplier: 0.8
     - attackType: 6
-      multiplier: 0.9
+      multiplier: 0.8
     - attackType: 7
-      multiplier: 0.9
+      multiplier: 0.8
     - attackType: 8
       multiplier: 1
     - attackType: 9
       multiplier: 1
     - attackType: 10
-      multiplier: 0.9
+      multiplier: 0.8
     - attackType: 11
-      multiplier: 0.9
+      multiplier: 0.8
     - attackType: 12
       multiplier: 1
     - attackType: 13
@@ -109,27 +109,27 @@ MonoBehaviour:
     - attackType: 0
       multiplier: 1
     - attackType: 1
-      multiplier: 0.5
+      multiplier: 0.4
     - attackType: 2
-      multiplier: 0.5
+      multiplier: 0.4
     - attackType: 3
-      multiplier: 0.5
+      multiplier: 0.4
     - attackType: 4
-      multiplier: 0.9
+      multiplier: 0.8
     - attackType: 5
-      multiplier: 0.5
+      multiplier: 0.4
     - attackType: 6
-      multiplier: 0.5
+      multiplier: 0.4
     - attackType: 7
-      multiplier: 0.5
+      multiplier: 0.4
     - attackType: 8
-      multiplier: 0.9
+      multiplier: 0.8
     - attackType: 9
-      multiplier: 0.9
+      multiplier: 0.8
     - attackType: 10
-      multiplier: 0.9
+      multiplier: 0.8
     - attackType: 11
-      multiplier: 0.9
+      multiplier: 0.8
     - attackType: 12
       multiplier: 1
     - attackType: 13
@@ -155,7 +155,7 @@ MonoBehaviour:
     - attackType: 3
       multiplier: 0.2
     - attackType: 4
-      multiplier: 0.5
+      multiplier: 0.4
     - attackType: 5
       multiplier: 0.2
     - attackType: 6
@@ -163,13 +163,13 @@ MonoBehaviour:
     - attackType: 7
       multiplier: 0.2
     - attackType: 8
-      multiplier: 0.5
+      multiplier: 0.4
     - attackType: 9
-      multiplier: 0.5
+      multiplier: 0.4
     - attackType: 10
-      multiplier: 0.5
+      multiplier: 0.4
     - attackType: 11
-      multiplier: 0.5
+      multiplier: 0.4
     - attackType: 12
       multiplier: 1
     - attackType: 13

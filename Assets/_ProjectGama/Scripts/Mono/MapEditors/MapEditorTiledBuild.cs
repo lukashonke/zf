@@ -14,15 +14,15 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
     {
         public static MapEditor MapEditor => Gamesystem.Instance.MapEditor;
 
-        public static void Handle(BuildMenuItem activeBuildingItem, TiledBuildEntity buildingTile, Vector3 mousePositionWorld)
+        public static void Handle(BuildMenuItem activeBuildingItem, TiledBuildEntity buildingTile, Vector3 mousePositionWorld, bool force=false)
         {
             var tilemap = Gamesystem.Instance.StructuresTilemap;
             var tilePos = tilemap.WorldToCell(mousePositionWorld);
 
             // BUILD TILE
-            if (Input.GetMouseButtonDown(0))
+            if (Input.GetMouseButtonDown(0) || force)
             {
-                if (activeBuildingItem.tool == BuildTool.Single)
+                if (activeBuildingItem.tool == BuildTool.Single || force)
                 {
                     if (MapEditor.CanBuildAtPosition(activeBuildingItem, mousePositionWorld, false, true))
                     {

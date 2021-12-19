@@ -518,7 +518,7 @@ MonoBehaviour:
   shapeType: 1
   absoluteOffset: 0
   offset: {x: 0, y: 0}
-  boxSize: {x: 21, y: 21}
+  boxSize: {x: 20, y: 20}
   circleRadius: 5
   innerRadius: 1
   angle: 180

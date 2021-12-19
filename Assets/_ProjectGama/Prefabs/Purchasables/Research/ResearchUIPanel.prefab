@@ -2816,7 +2816,7 @@ MonoBehaviour:
   item: {fileID: 11400000, guid: ecf3a8da223e14243b18089774cbb121, type: 2}
   buyCosts:
   - resource: 0
-    ammount: 2000
+    ammount: 1000
   - resource: 1
     ammount: 400
   - resource: 2

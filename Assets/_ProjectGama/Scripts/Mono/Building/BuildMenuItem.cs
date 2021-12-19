@@ -61,6 +61,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
 
         public bool ignoreNearbyMonstersChecks;
 
+        public BuildMenuItem placeWallBelowItem;
+
         /// <summary>
         /// UI icon
         /// </summary>

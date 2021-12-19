@@ -400,7 +400,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
 
             if (target != null)
             {
-                projectileTargetPos = target.GetPosition();
+                projectileTargetPos = GetPosition() + direction * Utils.Dist1(GetPosition(), target.GetPosition());
             }
             else
             {
