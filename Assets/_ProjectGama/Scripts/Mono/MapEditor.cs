@@ -676,17 +676,17 @@ namespace Assets._ProjectGama.Scripts.Mono
         public IEnumerator UpdatePathfinding(Bounds bounds)
         {
             yield return new WaitForEndOfFrame();
-            AstarPath.active.UpdateGraphs(bounds);
+            //AstarPath.active.UpdateGraphs(bounds);
         }
 
         public IEnumerator UpdatePathfinding(List<Bounds> bounds)
         {
             yield return new WaitForEndOfFrame();
 
-            foreach (Bounds bound in bounds)
+            /*foreach (Bounds bound in bounds)
             {
                 AstarPath.active.UpdateGraphs(bound);
-            }
+            }*/
         }
 
         public void DeletePlaceholders()

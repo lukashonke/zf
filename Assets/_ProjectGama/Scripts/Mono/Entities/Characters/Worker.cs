@@ -215,7 +215,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public WorkshopWorkerPolicy workshopWorkerPolicy = WorkshopWorkerPolicy.CraftArrow;
         [JsonProperty] [FoldoutGroup("Worker")] [Tooltip("Policy for corpse carriers.")]
         public CarryCorpsePolicy corpseCarryPolicy = CarryCorpsePolicy.CarryCollectedByTrap;
-
+        
         [JsonProperty]
         [FoldoutGroup("Worker")]
         [Tooltip("Policy for miners.")]
@@ -294,21 +294,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Ai = new PlayerAi(this, aggressionReduceInterval, activityUpdateInterval);
             Ai.Modules = new List<AiModule>();
             Ai.Modules.Add(new HateSeenEnemyModule( aiUpdateInterval,  visibilityRange, Utils.playerSeeLayerIncludingBuildingMask));
-            Ai.Modules.Add(new AttackMostHatedModule( aiUpdateInterval));
             Ai.Modules.Add(new KeepRotationAtAttackTargetModule( aiUpdateInterval));
             //Ai.Modules.Add(new KeepDistanceFromAttackTargetModule(aiUpdateInterval));
             //Ai.Modules.Add(new EvadeAttackTargetModule(aiUpdateInterval));
             //Ai.Modules.Add(new WanderModule(aiUpdateInterval));
-            Ai.Modules.Add(new FleeFromAttackTargetModule( aiUpdateInterval));
+            //Ai.Modules.Add(new FleeFromAttackTargetModule( aiUpdateInterval));
 
-            if (combat.HasMeleeAttack())
-            {
-                Ai.Modules.Add(new SoldierMeleeAttackModule(aiUpdateInterval));
-            }
-
-            Ai.Modules.Add(new PlayerRequirementModule(5f));
+            //Ai.Modules.Add(new PlayerRequirementModule(5f));
+            
             Ai.Modules.Add(new HealthRegenerationModule(regenerateHpIntervalSec));
-
+            
+            Ai.Modules.Add(new SoldierPlayerAttackModule(0.1f));
+            
+            if (!isBuildingPlaceholder)
+            {
+                combat.InitializeAiModules();    
+            }
+            
+            
             //Ai.Modules.Add(new CheckPathSafeModule(.5f));
             //Ai.Modules.Add(new FindWorkModule( aiUpdateInterval));
         }
@@ -1757,6 +1760,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             //        }
             //    }
             //}
+
+            if (base.OnGoToOrder(goToPosition)) return true;
 
             var colliders = Utils.GetObjectsAtPosition(goToPosition);
             foreach (Collider2D collider in colliders)

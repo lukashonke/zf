@@ -443,10 +443,10 @@ MonoBehaviour:
     buyCosts:
     - resource: 0
       ammount: 100
-    - resource: 1
+    - resource: 15
       ammount: 50
     sellReceive: []
-    needsUnlocking: 0
+    needsUnlocking: 1
     buildDuration: 20
   - preview: {fileID: 21300000, guid: 7e43d8d99d971a44abe09b41d2110948, type: 3}
     prefabId: 54
@@ -462,9 +462,9 @@ MonoBehaviour:
     prefabId: 57
     buyCosts:
     - resource: 0
-      ammount: 200
+      ammount: 300
     - resource: 15
-      ammount: 75
+      ammount: 150
     sellReceive: []
     needsUnlocking: 1
     buildDuration: 30

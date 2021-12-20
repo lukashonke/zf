@@ -875,26 +875,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 {
                     new BuildMenuItem
                     {
-                        id = PrefabIds.Spearman,
-                        label = "Spearman",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 300), new ItemCost(GameResource.Wood, 50)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.soldierSpearmanPrefab,
-                            onSpawnAction = (go) => go.GetComponent<Soldier>().SetSoldierType(SoldierType.Spearman)
-                        },
-                        buildOnGround = true,
-                        //requiredRooms = new List<RoomType> {RoomType.Barracks },
-                        spawnAtWarriorPortal = true,
-                        consumesPopulationLimit = true,
-                        builtWithoutPosition = true,
-                        description = "Soldier wielding a spear and light armor.",
-                        ignoreNearbyMonstersChecks = true,
-                        additionalDescription = new List<string>() { "strong against weak enemies", "easily overwhelmed" }, 
-                    },
-                    new BuildMenuItem
-                    {
                         id = PrefabIds.Bowman,
                         label = "Bowman",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 300), new ItemCost(GameResource.Wood, 50)},
@@ -913,6 +893,26 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         description = "Soldier wielding a bow and light armor.",
                         ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() { "strong versus single monsters", "fast and silent" },
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Spearman,
+                        label = "Spearman",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 300), new ItemCost(GameResource.Wood, 50)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.soldierSpearmanPrefab,
+                            onSpawnAction = (go) => go.GetComponent<Soldier>().SetSoldierType(SoldierType.Spearman)
+                        },
+                        buildOnGround = true,
+                        //requiredRooms = new List<RoomType> {RoomType.Barracks },
+                        spawnAtWarriorPortal = true,
+                        consumesPopulationLimit = true,
+                        builtWithoutPosition = true,
+                        description = "Soldier wielding a spear and light armor.",
+                        ignoreNearbyMonstersChecks = true,
+                        additionalDescription = new List<string>() { "strong against weak enemies", "easily overwhelmed" }, 
                     },
                     new BuildMenuItem
                     {

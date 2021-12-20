@@ -560,6 +560,7 @@ MonoBehaviour:
   builtByWorker: 0
   buildCapacityTokens: 0
   buildDuration: 4
+  HasKillIndicator: 0
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
   colliderWithWalls: {fileID: 0}
@@ -631,6 +632,7 @@ MonoBehaviour:
   isMovementStoppedDueToMeleeAttack: 0
   isMovementStoppedDueToMeleeAttackTime: 0
   meleeDamage: 25
+  meleeDamageMul: 1
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1
@@ -673,7 +675,7 @@ MonoBehaviour:
   fastRetreatDuration: 3
   retreatDuration: 0
   interractionDistance: 0.5
-  isAllowingRetreat: 1
+  isAllowingRetreat: 0
   activityUpdateInterval: 0.5
   isPausingActivities: 0
   meleeBarShown: 0
@@ -696,6 +698,7 @@ MonoBehaviour:
   instantRotateTowardsTargetBeforeFiring: 0
   maxAttackers: 10
   maxDistanceToAutoAttackEnemy: 5
+  heroReviveTime: 60
   meleeCriticalHitChance: 750
   meleeCriticalDamageMultiplier: 4
   rangedCriticalDamageMultiplier: 4
@@ -881,7 +884,7 @@ MonoBehaviour:
       serializedVersion: 2
       m_Bits: 4294967295
     useGraphRaycasting: 0
-  traversableTags: -869
+  traversableTags: -1637
   tagPenalties: 000000000000000000000000204e0000a00f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1

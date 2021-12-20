@@ -72,6 +72,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
             return TilemapUtils.GetTileBounds(GetPosition());
         }
 
+        public override void DeleteMe()
+        {
+            base.DeleteMe();
+            
+            UpdatePathfindingGraph(GetPathfindingBounds(), true);
+        }
+
         public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
         {
             Utils.UpdatePathfindingGraph(GetPathfindingBounds(), (node) => node.Tag = (uint) (destroying ? 0 : 6));

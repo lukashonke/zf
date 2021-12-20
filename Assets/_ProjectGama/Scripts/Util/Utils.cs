@@ -1669,15 +1669,23 @@ namespace Assets._ProjectGama.Scripts.Util
             }
         }
 
-        public static void UpdatePathfindingGraph(Bounds bounds, Action<GridNode> func)
+        public static void UpdatePathfindingGraph(Bounds bounds, Action<GridNode> func, bool recalculateConnections=false)
         {
             AstarPath.active.AddWorkItem(new AstarWorkItem(ctx =>
             {
                 var gridGraph = AstarPath.active.data.gridGraph;
                 foreach (var node in gridGraph.GetNodesInRegion(bounds))
                 {
-                    func((GridNode) node);
+                    var gNode = (GridNode) node;
+                    func(gNode);
+
+                    if (recalculateConnections)
+                    {
+                        //TODO does it work?
+                        gridGraph.CalculateConnectionsForCellAndNeighbours(gNode.XCoordinateInGrid, gNode.ZCoordinateInGrid);
+                    }
                 }
+                
             }));
         }
 

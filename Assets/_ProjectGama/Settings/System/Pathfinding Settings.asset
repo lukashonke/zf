@@ -21,3 +21,8 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes: []
+  penaltyPerClaimedNode: 100
+  penaltyPerDeadBody: 300
+  defaultTilePenalty: 2000
+  corpsesCountBeforeUnwalkable: 10
+  maxDistanceToClaimNode2: 36

@@ -84,10 +84,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         public override void OnDie(Entity killer)
         {
             base.OnDie(killer);
-
-            Destroy(this.gameObject);
+            
+            DeleteMe();
         }
-        
+
+        public override void DeleteMe()
+        {
+            base.DeleteMe();
+            
+            UpdatePathfindingGraph(GetPathfindingBounds(), true);
+        }
+
         public override Bounds GetPathfindingBounds()
         {
             return TilemapUtils.GetTileBounds(GetPosition());
@@ -97,7 +104,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         {
             //var update = new GraphUpdateObject(GetPathfindingBounds());
             
-            Utils.UpdatePathfindingGraph(GetPathfindingBounds(), (node) => node.Walkable = destroying);
+            Utils.UpdatePathfindingGraph(GetPathfindingBounds(), (node) => node.Walkable = destroying, true);
+            
+            //TODO need to recalculate
 
             /*if (!destroying)
             {

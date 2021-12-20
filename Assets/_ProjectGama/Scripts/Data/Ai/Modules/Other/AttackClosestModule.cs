@@ -121,9 +121,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                     continue;
                 }
 
-                if (character is Soldier soldier && soldier.HasFixedAttackTargetByPlayer())
+                if (character is Player player && player.HasFixedAttackTargetByPlayer())
                 {
-                    if (soldier.attackTarget != hated)
+                    if (player.attackTarget != hated)
                     {
                         continue;
                     }

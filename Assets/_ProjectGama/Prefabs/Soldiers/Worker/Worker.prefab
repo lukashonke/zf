@@ -943,9 +943,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-  hp: 100
+  hp: 150
   armor: 0
-  maxHp: 100
+  maxHp: 150
   maxArmor: 0
   rb: {fileID: 0}
   hasRb: 0
@@ -986,6 +986,7 @@ MonoBehaviour:
   builtByWorker: 0
   buildCapacityTokens: 0
   buildDuration: 4
+  HasKillIndicator: 0
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
   colliderWithWalls: {fileID: 0}
@@ -1051,12 +1052,13 @@ MonoBehaviour:
   meleeAttackReuse: 1
   nextMeleeAttackTime: 0
   distanceToSetEnemyAsAttackTarget: 3
-  meleeDistance: 0.75
+  meleeDistance: 0.5
   meleeDistanceReductionInAttackOrder: 0.3
   isCurrentlyMeleeAttacking: 0
   isMovementStoppedDueToMeleeAttack: 0
   isMovementStoppedDueToMeleeAttackTime: 0
   meleeDamage: 30
+  meleeDamageMul: 1
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1
@@ -1087,6 +1089,7 @@ MonoBehaviour:
   currentVisualsName: 
   transformationCoroutineRunning: 0
   defaultSpriteColor: {r: 0, g: 0, b: 0, a: 0}
+  attackTargetVisualiser: {fileID: 0}
   movementPathVisualiser: {fileID: 0}
   onSelectedSound: 
   onOrderSound: GenericOrder
@@ -1108,6 +1111,9 @@ MonoBehaviour:
   isUnhappy: 0
   notifyPlayerWhenLevelUp: 0
   happinessMovementMul: 1
+  maxAttackers: 10
+  blockMovementOnMeleeAttackHitDuration: 0
+  maxDistanceToAutoAttackEnemy: 5
   onCarrySound: 
   onDropSound: 
   onCraftStartSound: WorkerCraftStart

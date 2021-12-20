@@ -235,7 +235,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
         }
 
-        GraphUpdateObject update;
+        //GraphUpdateObject update;
         public override void DrawShapes(Camera camera)
         {
             base.DrawShapes(camera);
@@ -293,7 +293,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 update.setTag = 1;
             }*/
 
-            AstarPath.active.UpdateGraphs(update, Single.MinValue);
+            //AstarPath.active.UpdateGraphs(update, Single.MinValue);
             
             /*var nearest = AstarPath.active.GetNearest(GetPosition()).node as GridNode;
             var grid = nearest.Graph as GridGraph;

@@ -4,12 +4,14 @@ using System.Collections.Generic;
 using System.Linq;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Activities;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Actions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
@@ -27,6 +29,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     {
         [HideInInspector][FoldoutGroup("References")]public StatusbarData stressBar;
         [HideInInspector][FoldoutGroup("References")]public StatusbarData meleeBar;
+        
+        [FoldoutGroup("References")][Sirenix.OdinInspector.ReadOnly]
+        public GameObject attackTargetVisualiser;
         
         [FoldoutGroup("References")][ReadOnly]
         public GameObject movementPathVisualiser;
@@ -94,11 +99,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Movement")][Tooltip("TODO")]
         public float happinessMovementMul = 1f;
         
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("How many zombies can attack this soldier. If more zombies are attacking this player, other zombies will ignore him.")]
+        public int maxAttackers = 10;
+        
         [FoldoutGroup("Main")][Tooltip("Skill instances with their data")]
         public Dictionary<Skill, EntitySkill> skillData = new Dictionary<Skill, EntitySkill>();
+        
+        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("Upon hitting in melee attack, players movement will be blocked for this duration.")][ShowIf("hasMeleeAttack")]
+        public float blockMovementOnMeleeAttackHitDuration;
+        
+        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("When enemies are closer than this distance, the soldier will auto attack them (go to them and fight them).")]
+        public float maxDistanceToAutoAttackEnemy = 5f;
 
         private bool visualiseOrderCoroutineRunning = false;
         protected bool visualiseOrder;
+        
+        protected bool fixedAttackTargetByPlayer = false;
 
         public override void Awake()
         {
@@ -514,6 +530,32 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// <returns>true if order was handled by this method and no further action should be done to handle the order, otherwise false</returns>
         public virtual bool OnGoToOrder(Vector3 goToPosition)
         {
+            var mousePos = Utils.GetMousePosition();
+            var objectsAt = Utils.GetObjectsAtPosition(goToPosition, 0.2f);
+            foreach (Collider2D coll in objectsAt)
+            {
+                if (coll != null && coll.gameObject != null)
+                {
+                    var entity = coll.gameObject.GetEntity();
+                    if (entity != null && entity.isAlive)
+                    {
+                        if (entity is Structure || entity is Trap)
+                        {
+                            if (!Utils.CheckPosOnSameTileAsMouse(entity, mousePos))
+                            {
+                                continue;
+                            }
+                        }
+                        
+                        if (!this.IsFriendly(entity))
+                        {
+                            OverriddeAttackTarget(entity);
+                            return true;
+                        }
+                    }
+                }
+            }
+
             return false;
         }
 
@@ -572,6 +614,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             return attackTarget == null && mentalStatus == SoldierMentalStatus.None && !isRooted;
         }
+        
+        public override void OnAttack(Entity target, int damage)
+        {
+            base.OnAttack(target, damage);
+            
+            //Debug.Log("on attack at " + Time.time);
+
+            if (blockMovementOnMeleeAttackHitDuration > 0)
+            {
+                SetMovementStoppedDueToMeleeAttack(Time.time + blockMovementOnMeleeAttackHitDuration);
+            }
+        }
 
         public override bool CanBurn()
         {
@@ -624,38 +678,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             visualiseOrderCoroutineRunning = false;
         }
 
-        public virtual void DeleteOrderVisualisers()
-        {
-            if (movementPathVisualiser != null)
-            {
-                Destroy(movementPathVisualiser);
-            }
-        }
-
-        protected virtual void VisualiseOrderTick()
-        {
-            if (HasPathOfType(MovementPathType.PlayerOrder) && moveTargetPosition.HasValue && IsSelectedByPlayer)
-            {
-                if (movementPathVisualiser == null)
-                {
-                    movementPathVisualiser = Instantiate(Gamesystem.References.moveToIndicator, moveTargetPosition.Value, Quaternion.identity);
-                }
-                else
-                {
-                    movementPathVisualiser.transform.position = moveTargetPosition.Value;
-                }
-            }
-            else if (movementPathVisualiser != null)
-            {
-                Destroy(movementPathVisualiser);
-            }
-        }
-
-        public virtual bool HasOrdersToVisualize()
-        {
-            return HasPathOfType(MovementPathType.PlayerOrder);
-        }
-
         public virtual void UpdateOrderVisualization()
         {
             if (HasOrdersToVisualize())
@@ -682,6 +704,113 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override bool CanWalkOnWalls()
         {
             return true;
+        }
+        
+        protected void OverriddeAttackTarget(Entity target)
+        {
+            SetAttackTarget(target, true);
+
+            fixedAttackTargetByPlayer = true;
+
+            AbortPlayerMoveOrderIfAny();
+
+            UpdateOrderVisualization();
+
+            // hate new target so much to attack it
+            /*var mostHated = Ai.GetMostHatedEntity();
+            int aggroToAdd = 0;
+
+            if (mostHated.Key != null)
+            {
+                aggroToAdd = mostHated.Value * 2;
+            }
+
+            aggroToAdd = Math.Max(1500, aggroToAdd);
+
+            Ai.AddAggression(target, aggroToAdd, aggroToAdd);*/
+        }
+        
+        public override void OnPlayerMovementTargetChange()
+        {
+            base.OnPlayerMovementTargetChange();
+
+            // move order resets previous attack order
+            fixedAttackTargetByPlayer = false;
+
+            UpdateOrderVisualization();
+        }
+        
+        public override void OnKill(Entity target)
+        {
+            base.OnKill(target);
+
+            if (fixedAttackTargetByPlayer && attackTarget != null && target == attackTarget)
+            {
+                fixedAttackTargetByPlayer = false;
+                UpdateOrderVisualization();    
+            }
+        }
+        
+        public virtual void DeleteOrderVisualisers()
+        {
+            if (movementPathVisualiser != null)
+            {
+                Destroy(movementPathVisualiser);
+            }
+
+            if (attackTargetVisualiser != null)
+            {
+                Destroy(attackTargetVisualiser);
+            }
+        }
+        
+        public virtual bool HasOrdersToVisualize()
+        {
+            return fixedAttackTargetByPlayer || HasPathOfType(MovementPathType.PlayerOrder);
+        }
+        
+        protected virtual void VisualiseOrderTick()
+        {
+            if (HasPathOfType(MovementPathType.PlayerOrder) && moveTargetPosition.HasValue && IsSelectedByPlayer)
+            {
+                if (movementPathVisualiser == null)
+                {
+                    movementPathVisualiser = Instantiate(Gamesystem.References.moveToIndicator, moveTargetPosition.Value, Quaternion.identity);
+                }
+                else
+                {
+                    movementPathVisualiser.transform.position = moveTargetPosition.Value;
+                }
+            }
+            else if (movementPathVisualiser != null)
+            {
+                Destroy(movementPathVisualiser);
+            }
+
+            if (fixedAttackTargetByPlayer && attackTarget != null && attackTarget.isAlive && IsSelectedByPlayer)
+            {
+                if (attackTargetVisualiser == null)
+                {
+                    if (!attackTarget.HasKillIndicator)
+                    {
+                        attackTargetVisualiser = Instantiate(Gamesystem.References.markKillIndicator, attackTarget.GetPosition(), Quaternion.identity);
+                        attackTarget.HasKillIndicator = true;
+                    }
+                }
+                else
+                {
+                    attackTargetVisualiser.transform.position = attackTarget.GetPosition();
+                }
+            }
+            else if (attackTargetVisualiser != null)
+            {
+                Destroy(attackTargetVisualiser);
+
+                if (attackTarget != null)
+                {
+                    attackTarget.HasKillIndicator = false;
+                }
+            }
         }
 
         public void OnHotkeyDown(Hotkeys hotkey)
@@ -713,6 +842,39 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 soldier.StopMovement();
             }
+        }
+        
+        public override int GetMaxAttackers()
+        {
+            return maxAttackers;
+        }
+        
+        public bool HasFixedAttackTargetByPlayer()
+        {
+            return fixedAttackTargetByPlayer;
+        }
+        
+        public virtual float GetMinDistanceToMoveCloserToAttack()
+        {
+            if (combat.HasMeleeAttack())
+            {
+                return meleeDistance - meleeDistanceReductionInAttackOrder;
+            }
+                
+            return .5f;
+        }
+        
+        public override bool CanChangeAttackTarget()
+        {
+            if (fixedAttackTargetByPlayer)
+            {
+                if (attackTarget != null && attackTarget.isAlive)
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
         
         private static PlayerOrder[] actions;
