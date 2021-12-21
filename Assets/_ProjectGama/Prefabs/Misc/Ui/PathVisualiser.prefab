@@ -130,6 +130,26 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: simulatedPrefabId
+      Entry: 7
+      Data: System.Nullable`1[[Assets._ProjectGama.Scripts.Common.PrefabIds, Assembly-CSharp]],
+        mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: simulatedMonsterClass
+      Entry: 7
+      Data: System.Nullable`1[[Assets._ProjectGama.Scripts.Common.ZombieClass, Assembly-CSharp]],
+        mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
   hp: 1000000
   armor: 0
   maxHp: 1000000
@@ -200,7 +220,7 @@ MonoBehaviour:
       m_Bits: 4294967295
     useGraphRaycasting: 0
   traversableTags: -321
-  tagPenalties: 0000000050460000204e0000204e0000000000000000000000000000204e000000000000a00f000030750000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  tagPenalties: 000000003075000030750000307500000000000000000000000000003075000000000000a00f0000409c0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1
 --- !u!114 &2249540380647915511
