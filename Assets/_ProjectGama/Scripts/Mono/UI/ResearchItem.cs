@@ -191,7 +191,6 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
 
         private void SetLocked()
         {
-            Debug.Log("locked");
             button.interactable = false;
             progress.SetActive(false);
             SetColor(Gamesystem.Instance.visualSettings.researchLockedColor);
@@ -201,7 +200,6 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
 
         private void SetCanBePurchased()
         {
-            Debug.Log("can be purchased");
             button.interactable = true;
             SetColor(originalColor);
             icon.sprite = originalIcon;
@@ -210,7 +208,6 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
 
         private void SetFinished()
         {
-            Debug.Log("finished");
             button.interactable = false;
             SetColor(Gamesystem.Instance.visualSettings.researchPurchasedColor);
             icon.sprite = originalIcon;
@@ -219,7 +216,6 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
 
         private void SetBeingResearched()
         {
-            Debug.Log("in progre");
             SetColor(Gamesystem.Instance.visualSettings.researchInProgressColor);
             icon.sprite = originalIcon;
             icon.color = Color.white;

@@ -27,6 +27,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public static void Initialize()
         {
+            if (prefabs != null) return;
+            
             prefabs = new Dictionary<ContinousAttacksEnemyClass, List<GameObject>>();
             
             prefabs.Add(ContinousAttacksEnemyClass.CrippledZombie, new List<GameObject>()

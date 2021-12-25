@@ -26,10 +26,26 @@ namespace _ProjectGama.Scripts.Timeline.GameEvents
                     Gamestatus.Instance.UpdateCurrentResources(false);
                     break;
                 case GameEventType.PauseContinuousAttacks:
-                    Gamesystem.Instance.scenarioSettings.SetContinuousAttacksPaused(false);
+                    Gamesystem.Instance.scenarioSettings.SetContinuousAttacksPaused(true);
                     break;
                 case GameEventType.WinMission:
                     //TODO not implemented
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
+        }
+
+        public void TriggerEnd()
+        {
+            switch (type)
+            {
+                case GameEventType.AddResources:
+                    break;
+                case GameEventType.PauseContinuousAttacks:
+                    Gamesystem.Instance.scenarioSettings.SetContinuousAttacksPaused(false);
+                    break;
+                case GameEventType.WinMission:
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();

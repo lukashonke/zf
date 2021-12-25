@@ -1,4 +1,5 @@
 ﻿using System;
+using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Sirenix.Serialization;
 using UnityEngine;
@@ -12,15 +13,28 @@ namespace _ProjectGama.Scripts.Timeline.EnvironmentState
         [OdinSerialize]
         public EnvironmentStateSettings settings;
 
+        [NonSerialized] private bool wasTriggered = false;
+
         public override void OnBehaviourPlay(Playable playable, FrameData info)
         {
             base.OnBehaviourPlay(playable, info);
 
-            if (Application.isPlaying)
+            if (Application.isPlaying  && !wasTriggered)
             {
-                Debug.Log("triggered");
+                wasTriggered = true;
+                settings.displayCountdownSeconds = (int) playable.GetDuration();
                 settings.Trigger();
             }
+        }
+
+        public override void OnBehaviourPause(Playable playable, FrameData info)
+        {
+            base.OnBehaviourPause(playable, info);
+
+            /*if (playable.IsFinished(info))
+            {
+                Debug.Log("marked as finished");
+            }*/
         }
     }
 }

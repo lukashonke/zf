@@ -11,13 +11,16 @@ namespace _ProjectGama.Scripts.Timeline.Messages
     {
         [OdinSerialize]
         public Message settings;
+        
+        [NonSerialized] private bool wasTriggered = false;
 
         public override void OnBehaviourPlay(Playable playable, FrameData info)
         {
             base.OnBehaviourPlay(playable, info);
 
-            if (Application.isPlaying)
+            if (Application.isPlaying && !wasTriggered)
             {
+                wasTriggered = true;
                 settings.Trigger();
             }
         }

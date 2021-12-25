@@ -927,11 +927,21 @@ namespace Assets._ProjectGama.Scripts.Mono
             return 1f;
         }
 
-        public void SetEnvironmentState(EnvironmentState state, string displayName, int displayCountdown, Color color, Sprite icon)
+        public void SetEnvironmentState(EnvironmentState state, string displayName, int displayCountdown, Color color, Sprite icon, Color? blinkColor, float blinkDuration)
         {
             var prev = this.environmentState;
 
-            StartCoroutine(SetDarknessColor(Gamesystem.Instance.visualSettings.environmentStateSettings[prev].lightColor, Gamesystem.Instance.visualSettings.environmentStateSettings[state].lightColor, 1f));
+            if (blinkColor.HasValue)
+            {
+                StartCoroutine(BlinkColor(
+                    Gamesystem.Instance.visualSettings.environmentStateSettings[prev].lightColor, 
+                    blinkColor.Value, blinkDuration, 
+                    Gamesystem.Instance.visualSettings.environmentStateSettings[state].lightColor, 1f));
+            }
+            else
+            {
+                StartCoroutine(SetDarknessColor(Gamesystem.Instance.visualSettings.environmentStateSettings[prev].lightColor, Gamesystem.Instance.visualSettings.environmentStateSettings[state].lightColor, 1f));
+            }
                 
             this.environmentState = state;
             this.displayEnvironmentStateName = displayName;
@@ -940,6 +950,24 @@ namespace Assets._ProjectGama.Scripts.Mono
             this.displayEnvironmentStateIcon = icon;
 
             OnEnvironmentStateChange(state, prev);
+        }
+        
+        private IEnumerator BlinkColor(Color fromColor, Color blinkColor, float blinkDuration, Color finalColor, float finalColorDuration)
+        {
+            float dur = 0;
+            
+            while (dur < blinkDuration)
+            {
+                dur += Time.deltaTime;
+
+                Lighting2D.LightmapPresets[0].darknessColor = Color.Lerp(fromColor, blinkColor, Mathf.Clamp(dur / 1f, 0f, 1f));
+
+                yield return null;
+            }
+
+            yield return new WaitForSeconds(blinkDuration);
+
+            yield return StartCoroutine(SetDarknessColor(blinkColor, finalColor, finalColorDuration));
         }
 
         private IEnumerator SetDarknessColor(Color fromColor, Color newColor, float duration)
@@ -977,7 +1005,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         private void UpdateEnvironmentStateTexts()
         {
             Gamesystem.Instance.MapEditor.environmentStatusName.text = string.IsNullOrEmpty(displayEnvironmentStateName) ? "" : displayEnvironmentStateName;
-            Gamesystem.Instance.MapEditor.environmentStatusCountdown.text = displayEnvironmentStateCountdown > 0 ? displayEnvironmentStateCountdown.ToString() : "";
+            Gamesystem.Instance.MapEditor.environmentStatusCountdown.text = (displayEnvironmentStateCountdown > 0 && environmentState != EnvironmentState.Attack) ? displayEnvironmentStateCountdown.ToString() : "";
             Gamesystem.Instance.MapEditor.environmentStatusName.color = displayEnvironmentStateColor;
             Gamesystem.Instance.MapEditor.environmentStatusIcon.sprite = displayEnvironmentStateIcon;
 
@@ -988,7 +1016,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public bool CanSpawnNewMonsters()
         {
-            return environmentState == EnvironmentState.Night;
+            return environmentState != EnvironmentState.Day;
         }
     }
 }

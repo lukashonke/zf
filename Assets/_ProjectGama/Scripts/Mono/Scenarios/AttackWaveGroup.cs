@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -18,6 +19,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [VerticalGroup("Monsters")]
         public List<AttackWaveGroupEntity> entitiesToSpawn = new List<AttackWaveGroupEntity>();
 
+        [Range(0, 100)]
+        [VerticalGroup("Monsters")]
+        public int percentKilledToMarkAsKilled = 95;
+
         [VerticalGroup("Group")]
         [LabelText("Behaviour")]
         [LabelWidth(100)]
@@ -32,13 +37,49 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [ShowIf("behaviourType", BehaviourType.Complex)]
         public List<AttackWaveGroupBehaviourStep> behaviourSteps;
 
+        private ScenarioAttackWave attackWave;
+        private bool isFinished;
+        private int spawnedMonstersOriginalCount;
+        private List<Zombie> spawnedMonsters;
+
         //[Button("Test - Spawn Group")][GUIColor(0, 1, 0)]
-        public void Spawn(int waweRepeatCount=0)
+        public void Spawn(ScenarioAttackWave scenarioAttackWave, int waweRepeatCount = 0)
         {
+            this.attackWave = scenarioAttackWave;
+            
+            spawnedMonsters = new List<Zombie>();
+            spawnedMonstersOriginalCount = 0;
+            isFinished = false;
+            
             foreach (AttackWaveGroupEntity entity in entitiesToSpawn)
             {
-                entity.SpawnEntity(spawnPosition.position, this, waweRepeatCount);
+                var spawned = entity.SpawnEntity(spawnPosition.position, this, waweRepeatCount);
+                spawnedMonsters.AddRange(spawned);
+                spawnedMonstersOriginalCount += spawned.Count;
             }
+        }
+
+        private void UpdateIsFinished()
+        {
+            var remainingPercent = spawnedMonsters.Count / (float) spawnedMonstersOriginalCount * 100;
+            
+            Debug.Log(remainingPercent);
+            
+            if (remainingPercent <= 100-percentKilledToMarkAsKilled)
+            {
+                isFinished = true;
+            }
+        }
+
+        public bool IsFinished => isFinished;
+
+        public void CheckIsFinished()
+        {
+            if (isFinished) return;
+            
+            spawnedMonsters.RemoveAll(z => z == null || !z.isAlive);
+            
+            UpdateIsFinished();
         }
     }
 }

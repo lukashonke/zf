@@ -10,11 +10,11 @@ namespace _ProjectGama.Scripts.Timeline.EnvironmentState
     public class EnvironmentStateClip : PlayableAsset, ITimelineClipAsset
     {
         [OdinSerialize]
-        public EnvironmentStateBehaviour behaviour;
+        public EnvironmentStateBehaviour template;
             
         public override UnityEngine.Playables.Playable CreatePlayable(PlayableGraph graph, GameObject owner)
         {
-            return ScriptPlayable<EnvironmentStateBehaviour>.Create(graph, behaviour);
+            return ScriptPlayable<EnvironmentStateBehaviour>.Create(graph, template);
         }
 
         public ClipCaps clipCaps => ClipCaps.None;

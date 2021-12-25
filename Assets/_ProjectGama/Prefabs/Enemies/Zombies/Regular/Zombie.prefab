@@ -678,7 +678,7 @@ MonoBehaviour:
   maxWanderDistance: 5
   experienceAwarded: 10
   experienceAwardedRadius: 20
-  slowlyWanderCloserToPlayer: 1
+  slowlyWanderCloserToPlayer: 0
   slowlyWanderToAnyBuildings: 0
   slowlyWanderToAnyStructureRadius: 0
   wanderCloserToPlayerDistancePerSecond: 0.032

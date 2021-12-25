@@ -11,11 +11,14 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
+using EZCameraShake;
 using Newtonsoft.Json;
 using ParadoxNotion.Design;
 using Sirenix.OdinInspector;
 using Sirenix.Serialization;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
+using UnityEngine.Playables;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 using Random = UnityEngine.Random;
@@ -24,104 +27,31 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 {
     public class ScenarioSettings : SerializedMonoBehaviour
     {
-        [Title("@time")]
-        [TableList]
-        public List<Event> events = new List<Event>();
-
-        public bool continuousAttacksPaused;
-        private ScenarioContinuousAttacks currentContinuousAttacks;
-        private List<Event> eventsCopy;
-        private int index = 0;
+        public PlayableDirector director;
         
-        public string time => Application.isPlaying ? "Seconds passed: " + Time.time : ""; 
+        public bool continuousAttacksPaused;
+        
+        public void Awake()
+        {
+            director = GetComponent<PlayableDirector>();
+        }
         
         public void Start()
         {
-            var tempEvents = events
-                .Where(e => e.triggerType == TriggerType.Time || e.triggerType == TriggerType.TimeRepeated).ToList();
-
-            foreach (Event ev in tempEvents.ToArray())
-            {
-                if (ev.attackWave != null && ev.attackWave.pauseContinuousAttacks)
-                {
-                    tempEvents.Add(new Event()
-                    {
-                        type = EventType.PauseContinuousAttacks,
-                        enabled = true,
-                        showAfterSec = ev.showAfterSec - ev.attackWave.pauseBeforeSeconds,
-                        triggerType = TriggerType.Time,
-                    });
-                    
-                    tempEvents.Add(new Event()
-                    {
-                        type = EventType.UnpauseContinuousAttacks,
-                        enabled = true,
-                        showAfterSec = ev.showAfterSec + ev.attackWave.unpauseAfterSeconds,
-                        triggerType = TriggerType.Time,
-                    });
-                }
-            }
-
-            eventsCopy = tempEvents.OrderBy(m => m.showAfterSec).ToList();
         }
 
         public void Update()
         {
-            UpdateEvents();
-            
-            UpdateContinuousAttacks();
-        }
-
-        private void UpdateEvents()
-        {
-            if (index >= eventsCopy.Count) return;
-            
-            if (eventsCopy[index].showAfterSec <= Time.time)
-            {
-                var ev = eventsCopy[index];
-                if (ev.enabled)
-                {
-                    ev.Start();
-                }
-                index++;
-            }
-        }
-        
-        private void UpdateContinuousAttacks()
-        {
-            if (currentContinuousAttacks == null) return;
-            
-            currentContinuousAttacks.OnUpdate(continuousAttacksPaused);
-        }
-
-        public void SetContinuousSettings(ScenarioContinuousAttacks settings)
-        {
-            if (settings != null)
-            {
-                settings.OnStart();
-                foreach (var setting in settings.settings)
-                {
-                    setting.startAtTime = Time.time;
-                }
-            }
-
-            this.currentContinuousAttacks = settings;
         }
 
         public void SetContinuousAttacksPaused(bool val)
         {
+            Debug.Log("continuos attacks paused val " + val);
             continuousAttacksPaused = val;
-        }
-
-        [FoldoutGroup("Actions")]
-        [Button]
-        public void Reorder()
-        {
-            events = events.OrderBy(t => t.showAfterSec).ToList();
         }
     }
 
-    [Serializable]
+    /*[Serializable]
     public class Event
     {
         [VerticalGroup("Main")]
@@ -202,7 +132,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                 {
                     if (attackWave != null)
                     {
-                        attackWave.Spawn(repeatedCount);
+                        attackWave.Spawn();
                     }
                     break;
                 }
@@ -210,10 +140,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                     environmentState.Trigger();
                     break;
                 case EventType.SetContinuousAttacks:
-                    Gamesystem.Instance.scenarioSettings.SetContinuousSettings(continuousAttacks);
+                    //Gamesystem.Instance.scenarioSettings.SetContinuousSettings(continuousAttacks);
                     break;
                 case EventType.StopContinuousAttacks:
-                    Gamesystem.Instance.scenarioSettings.SetContinuousSettings(null);
+                    //Gamesystem.Instance.scenarioSettings.SetContinuousSettings(null);
                     break;
                 case EventType.PauseContinuousAttacks:
                     Gamesystem.Instance.scenarioSettings.SetContinuousAttacksPaused(true);
@@ -287,7 +217,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
     {
         Time,
         TimeRepeated
-    }
+    }*/
 
     [Serializable]
     public class Message
@@ -374,6 +304,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
     [Serializable]
     public class ScenarioAttackWave
     {
+        public bool sendNotificationMessage;
+
+        //public bool completeWhenAttackWaweKilled = true;
+
+        public int autoCompleteAfterSeconds = 0;
+        
+        [Sirenix.OdinInspector.ShowIf("sendNotificationMessage")]
         [LabelText("Notification message")]
         public Message message;
         
@@ -381,26 +318,79 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [LabelText("Spawned monsters")]
         public List<AttackWaveGroup> spawnedGroups = new List<AttackWaveGroup>();
 
-        [Title("Before the wave, stops continuous attacks so that the player can focus on the attack wave only.")]
-        public bool pauseContinuousAttacks = false;
-
-        [Sirenix.OdinInspector.ShowIf("pauseContinuousAttacks")]
-        public int pauseBeforeSeconds = 60;
-        
-        [Sirenix.OdinInspector.ShowIf("pauseContinuousAttacks")]
-        public int unpauseAfterSeconds = 120;
-        
-        public void Spawn(int repeatedCount = 0)
+        public bool Spawn()
         {
-            if (message != null)
+            if (wasSpawned) return false;
+            
+            isFinished = false;
+            wasSpawned = true;
+            
+            if (sendNotificationMessage && message != null)
             {
                 message.Trigger();
             }
             
             foreach (AttackWaveGroup @group in spawnedGroups)
             {
-                @group.Spawn(repeatedCount);
+                @group.Spawn(this);
             }
+
+            Gamesystem.Instance.StartCoroutine(CheckFinishedCoroutine());
+            return true;
+        }
+
+        private IEnumerator CheckFinishedCoroutine()
+        {
+            var startAt = Time.time;
+            var waiter = new WaitForSeconds(1f);
+            while (true)
+            {
+                yield return waiter;
+
+                if (autoCompleteAfterSeconds > 0 && Time.time - startAt > autoCompleteAfterSeconds)
+                {
+                    Debug.Log("fallback is finished");
+                    isFinished = true;
+                    break;
+                }
+                
+                Debug.Log("checker runs");
+
+                foreach (var waveGroup in spawnedGroups)
+                {
+                    waveGroup.CheckIsFinished();
+                }
+
+                CheckIsFinished();
+
+                if (isFinished)
+                {
+                    Debug.Log("is finished loop end");
+                    break;
+                }
+            }
+        }
+
+        private bool isFinished;
+        [NonSerialized] private bool wasSpawned = false;
+
+        public bool IsFinished => isFinished;
+
+        public void CheckIsFinished()
+        {
+            bool allFinished = spawnedGroups.All(g => g.IsFinished);
+
+            if (allFinished)
+            {
+                isFinished = true;
+                finishCallback?.Invoke();
+            }
+        }
+
+        private Action finishCallback;
+        public void SetFinishCallback(Action action)
+        {
+            finishCallback = action;
         }
     }
     
@@ -410,45 +400,47 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         public EnvironmentState newState;
 
         public string displayName;
-        public int displayCountdownSeconds;
+        [HideInInspector]public int displayCountdownSeconds;
         public Color displayNameColor = Color.white;
         public Sprite displayIcon;
 
         public string displayScreenMessage;
         public Color displayScreenMessageColor = Color.white;
 
-        public bool resetBackAfterTime;
-
-        [Sirenix.OdinInspector.ShowIf("resetBackAfterTime")] [SuffixLabel("@resetBackAfterMinutes")]
-        public float resetBackAfterSeconds;
+        public bool specialEffects = false;
         
-        public string resetBackAfterMinutes => string.Format("{0:F1}", resetBackAfterSeconds / 60f) + "min";
+        [Sirenix.OdinInspector.ShowIf("specialEffects")]
+        public Color lightingColorBlink;
+
+        [Sirenix.OdinInspector.ShowIf("specialEffects")]
+        public float lightingColorBlinkDuration = 3f;
+
+        [Sirenix.OdinInspector.ShowIf("specialEffects")]
+        public bool shakeScreen = false;
+
+        [Sirenix.OdinInspector.ShowIf("specialEffects")]
+        public float shakeScreenDuration = 3f;
 
         public void Trigger()
         {
-            var current = Gamestatus.Instance.environmentState;
-            var currentName = Gamestatus.Instance.displayEnvironmentStateName;
-            var prevColor = Gamestatus.Instance.displayEnvironmentStateColor;
-            var prevIcon = Gamestatus.Instance.displayEnvironmentStateIcon;
-            
-            Gamestatus.Instance.SetEnvironmentState(newState, displayName, displayCountdownSeconds, displayNameColor, displayIcon);
-
-            if (resetBackAfterTime)
+            if (specialEffects)
             {
-                Gamesystem.Instance.StartCoroutine(ResetCoroutine(current, currentName, 0, prevColor, prevIcon));
+                Gamestatus.Instance.SetEnvironmentState(newState, displayName, displayCountdownSeconds, displayNameColor, displayIcon, lightingColorBlink, lightingColorBlinkDuration);
+
+                if (shakeScreen)
+                {
+                    CameraShaker.Instance.ShakeOnce(4f, 4f, .5f, shakeScreenDuration);
+                }
+            }
+            else
+            {
+                Gamestatus.Instance.SetEnvironmentState(newState, displayName, displayCountdownSeconds, displayNameColor, displayIcon, null, 0);
             }
 
             if (!string.IsNullOrEmpty(displayScreenMessage))
             {
                 Gamesystem.Instance.GamespaceCanvas.AddSingleScreenMessage(Vector3.zero, displayScreenMessage, 6f, false, 0f, displayScreenMessageColor);
             }
-        }
-
-        private IEnumerator ResetCoroutine(EnvironmentState value, string displayName, int countdown, Color color, Sprite sprite)
-        {
-            yield return new WaitForSeconds(resetBackAfterSeconds);
-            
-            Gamestatus.Instance.SetEnvironmentState(value, displayName, countdown, color, sprite);
         }
     }
 
@@ -561,13 +553,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                 var pos = Utils.GenerateRandomPositionAround(transform.transform.position, 1f, 0.1f);
                 var go = Gamesystem.CreateObject(toSpawn, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
 
+                var zombie = go.GetZombie();
+
                 if (spawnSettings.ai != null && spawnSettings.ai.behaviour != AttackWaveGroupBehaviour.Idle)
                 {
-                    go.GetZombie().SetScriptedBehaviour(spawnSettings.ai);
+                    zombie.SetScriptedBehaviour(spawnSettings.ai);
                 }
 
-                go.GetZombie().wanderCloserToPlayerDistancePerSecond = spawnSettings.wanderTowardsPlayerTilesPerSecond;
-                go.GetZombie().SetRandomWanderDistanceDecreasePerSecond(spawnSettings.wanderTowardsPlayerTilesPerSecond);
+                if (spawnSettings.wanderTowardsPlayerTilesPerSecond > 0)
+                {
+                    zombie.slowlyWanderCloserToPlayer = true;
+                    zombie.wanderCloserToPlayerDistancePerSecond = spawnSettings.wanderTowardsPlayerTilesPerSecond;
+                    zombie.SetRandomWanderDistanceDecreasePerSecond(spawnSettings.wanderTowardsPlayerTilesPerSecond);
+                }
             }
         }
     }

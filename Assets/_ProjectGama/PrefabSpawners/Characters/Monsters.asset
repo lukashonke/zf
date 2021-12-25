@@ -188,14 +188,13 @@ MonoBehaviour:
       customTitle: 
       variations: []
   variants:
-  - variant: {fileID: 6034484321771803711, guid: 615e5fa278b550a4989a63cf3e6f185f,
-      type: 3}
-    description: This monster will NOT move closer to player over time. It till stay
-      on its position.
   - variant: {fileID: 1466706999682367995, guid: e3fe4b2c84551fb4b83736e9841af70d,
       type: 3}
-    description: This monster will move closer to player and slightly faster than
-      regular version.
+    description: This monster will move closer to player over time.
+  - variant: {fileID: 1466706999682367995, guid: 6cc9fc9992e5b19489398e6ac6a6d234,
+      type: 3}
+    description: This monster will move closer to player over time, twice as fast
+      as Aggressive version.
   - variant: {fileID: 1652015628783207928, guid: 87517d75a06e25348b491d3a62d560ff,
       type: 3}
     description: This variant has more HP and glows.

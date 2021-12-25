@@ -65,7 +65,7 @@ MonoBehaviour:
         Assembly-CSharp
     - Name: multiplyWanderTowardsPlayerSpeed
       Entry: 4
-      Data: 2
+      Data: 1
     - Name: 
       Entry: 8
       Data: 

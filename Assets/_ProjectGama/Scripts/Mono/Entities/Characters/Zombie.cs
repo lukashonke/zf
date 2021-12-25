@@ -367,7 +367,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override void OnDisable()
         {
             base.OnDisable();
-
             //Gamesystem.Instance.GameobjectSelector.zombies.Remove(this);
         }
 

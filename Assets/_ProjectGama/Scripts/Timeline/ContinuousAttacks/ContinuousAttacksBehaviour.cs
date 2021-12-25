@@ -12,14 +12,16 @@ namespace _ProjectGama.Scripts.Timeline.ContinuousAttacks
     {
         [OdinSerialize]
         public ScenarioContinuousAttacks settings;
+        
+        [NonSerialized] private bool wasTriggered = false;
 
         public override void OnBehaviourPlay(Playable playable, FrameData info)
         {
             base.OnBehaviourPlay(playable, info);
 
-            if (Application.isPlaying)
+            if (Application.isPlaying && !wasTriggered)
             {
-                Debug.Log("triggered");
+                wasTriggered = true;
                 settings.OnStart();
                 foreach (var setting in settings.settings)
                 {

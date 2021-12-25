@@ -1,0 +1,2577 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8302385188682008879
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27a84b22ccfa433288daff425ea99319, type: 3}
+  m_Name: GameStateClip(Clone)
+  m_EditorClassIdentifier: 
+  template:
+    settings:
+      newState: 0
+      displayName: NIGHT
+      displayCountdownSeconds: 0
+      displayNameColor: {r: 0.8509804, g: 0, b: 0, a: 1}
+      displayIcon: {fileID: 0}
+      displayScreenMessage: Night begins...
+      displayScreenMessageColor: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &-5942692364079234157
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c956040f94640b58b222d58c81098de, type: 3}
+  m_Name: ContinuousAttacksClip
+  m_EditorClassIdentifier: 
+  template:
+    settings:
+      settings:
+      - monsterClass: 3
+        countPerMinute: 40
+        hasUpdateCurve: 0
+        randomizeCount: 1
+        randomizeMul: 1
+        randomizePeriod: 400
+        randomizeAdd: 0
+        randomizeShift: 2
+        randomizeIncreasePerSecond: 0.03
+        randomizeAbs: 1
+        curve:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        wanderTowardsPlayerTilesPerSecond: 0.016
+        ai:
+          behaviour: 0
+          moveToPoint: {fileID: 0}
+          wanderToPoint: {fileID: 0}
+          guardTarget: {fileID: 0}
+          maxGuardDistance: 0
+          attackOnlyPlayer: 0
+          targetToAttack: {fileID: 0}
+          attackOnlyTarget: 0
+        spawns:
+        - {fileID: 0}
+        - {fileID: 0}
+        - {fileID: 0}
+        spawnOnAllSpawns: 0
+        nextSpawnTime: 0
+        lastSpawnTime: 0
+        startAtTime: 0
+        randomizePreview:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      - monsterClass: 12
+        countPerMinute: 10
+        hasUpdateCurve: 0
+        randomizeCount: 0
+        randomizeMul: 0.5
+        randomizePeriod: 10
+        randomizeAdd: 0
+        randomizeShift: 0
+        randomizeIncreasePerSecond: 0
+        randomizeAbs: 0
+        curve:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        wanderTowardsPlayerTilesPerSecond: 0.016
+        ai:
+          behaviour: 0
+          moveToPoint: {fileID: 0}
+          wanderToPoint: {fileID: 0}
+          guardTarget: {fileID: 0}
+          maxGuardDistance: 0
+          attackOnlyPlayer: 0
+          targetToAttack: {fileID: 0}
+          attackOnlyTarget: 0
+        spawns:
+        - {fileID: 0}
+        - {fileID: 0}
+        - {fileID: 0}
+        spawnOnAllSpawns: 0
+        nextSpawnTime: 0
+        lastSpawnTime: 0
+        startAtTime: 0
+        randomizePreview:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      defaultSpawns: []
+      spawnOnAllSpawns: 0
+--- !u!114 &-5802483438164238534
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c07f864926ea47ef916b653a07a8c20a, type: 3}
+  m_Name: GameEventsClip(Clone)(Clone)(Clone)(Clone)(Clone)(Clone)
+  m_EditorClassIdentifier: 
+  template:
+    settings:
+      type: 1
+      resources: []
+--- !u!114 &-5472745317113768431
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27a84b22ccfa433288daff425ea99319, type: 3}
+  m_Name: GameStateClip(Clone)
+  m_EditorClassIdentifier: 
+  template:
+    settings:
+      newState: 1
+      displayName: DAY
+      displayCountdownSeconds: 0
+      displayNameColor: {r: 1, g: 1, b: 1, a: 1}
+      displayIcon: {fileID: 0}
+      displayScreenMessage: 
+      displayScreenMessageColor: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &-4784397489414381121
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c07f864926ea47ef916b653a07a8c20a, type: 3}
+  m_Name: GameEventsClip(Clone)(Clone)(Clone)(Clone)
+  m_EditorClassIdentifier: 
+  template:
+    settings:
+      type: 1
+      resources: []
+--- !u!114 &-4115131436360948148
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ee1e42f30a24d988bd2c93cec40dd33, type: 3}
+  m_Name: AttackWavesClip
+  m_EditorClassIdentifier: 
+  template:
+    settings:
+      sendNotificationMessage: 0
+      autoCompleteAfterSeconds: 0
+      message:
+        title: 
+        text: 
+        showDuration: 0
+        type: 0
+        titleColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+        textColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+        bgColor: {r: 0.1415094, g: 0.1415094, b: 0.1415094, a: 1}
+        notificationHeight: 64
+        icon: {fileID: 0}
+        closable: 0
+      spawnedGroups:
+      - spawnPosition: {fileID: 0}
+        entitiesToSpawn:
+        - prefab: {fileID: 7315946960774672195, guid: 0fa25ab208a255348a9b67bc4e69603f,
+            type: 3}
+          minCount: 2
+          maxCount: 3
+          increaseWithRepetition: 0
+          radius: 1
+          specialType: 0
+        - prefab: {fileID: 7315946960774672195, guid: 775e14450c236ef43b93accc320a429a,
+            type: 3}
+          minCount: 2
+          maxCount: 2
+          increaseWithRepetition: 0
+          radius: 1
+          specialType: 0
+        percentKilledToMarkAsKilled: 95
+        behaviourType: 0
+        behaviour:
+          behaviour: 1
+          moveToPoint: {fileID: 0}
+          wanderToPoint: {fileID: 0}
+          guardTarget: {fileID: 0}
+          maxGuardDistance: 0
+          attackOnlyPlayer: 0
+          targetToAttack: {fileID: 0}
+          attackOnlyTarget: 0
+        behaviourSteps: []
+--- !u!114 &-3287333864567124177
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c956040f94640b58b222d58c81098de, type: 3}
+  m_Name: ContinuousAttacksClip
+  m_EditorClassIdentifier: 
+  template:
+    settings:
+      settings:
+      - monsterClass: 1
+        countPerMinute: 10
+        hasUpdateCurve: 0
+        randomizeCount: 1
+        randomizeMul: 1
+        randomizePeriod: 400
+        randomizeAdd: 0
+        randomizeShift: 2
+        randomizeIncreasePerSecond: 0.03
+        randomizeAbs: 1
+        curve:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        wanderTowardsPlayerTilesPerSecond: 0.016
+        ai:
+          behaviour: 1
+          moveToPoint: {fileID: 0}
+          wanderToPoint: {fileID: 0}
+          guardTarget: {fileID: 0}
+          maxGuardDistance: 0
+          attackOnlyPlayer: 0
+          targetToAttack: {fileID: 0}
+          attackOnlyTarget: 0
+        spawns:
+        - {fileID: 0}
+        - {fileID: 0}
+        - {fileID: 0}
+        spawnOnAllSpawns: 0
+        nextSpawnTime: 0
+        lastSpawnTime: 0
+        startAtTime: 0
+        randomizePreview:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      defaultSpawns: []
+      spawnOnAllSpawns: 0
+--- !u!114 &-2384362177925939152
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ee1e42f30a24d988bd2c93cec40dd33, type: 3}
+  m_Name: AttackWavesClip(Clone)(Clone)(Clone)(Clone)
+  m_EditorClassIdentifier: 
+  template:
+    settings:
+      sendNotificationMessage: 0
+      autoCompleteAfterSeconds: 0
+      message:
+        title: 
+        text: A wawe of monsters incoming!
+        showDuration: 20
+        type: 1
+        titleColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+        textColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+        bgColor: {r: 0.1415094, g: 0.1415094, b: 0.1415094, a: 1}
+        notificationHeight: 64
+        icon: {fileID: 0}
+        closable: 0
+      spawnedGroups:
+      - spawnPosition: {fileID: 0}
+        entitiesToSpawn:
+        - prefab: {fileID: 7315946960774672195, guid: 775e14450c236ef43b93accc320a429a,
+            type: 3}
+          minCount: 10
+          maxCount: 10
+          increaseWithRepetition: 1
+          radius: 1
+          specialType: 0
+        - prefab: {fileID: 7315946960774672195, guid: 0fa25ab208a255348a9b67bc4e69603f,
+            type: 3}
+          minCount: 20
+          maxCount: 20
+          increaseWithRepetition: 5
+          radius: 1
+          specialType: 0
+        percentKilledToMarkAsKilled: 95
+        behaviourType: 0
+        behaviour:
+          behaviour: 1
+          moveToPoint: {fileID: 0}
+          wanderToPoint: {fileID: 0}
+          guardTarget: {fileID: 0}
+          maxGuardDistance: 0
+          attackOnlyPlayer: 0
+          targetToAttack: {fileID: 0}
+          attackOnlyTarget: 0
+        behaviourSteps: []
+--- !u!114 &-2090957626259498979
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27a84b22ccfa433288daff425ea99319, type: 3}
+  m_Name: GameStateClip
+  m_EditorClassIdentifier: 
+  template:
+    settings:
+      newState: 0
+      displayName: NIGHT
+      displayCountdownSeconds: 0
+      displayNameColor: {r: 0.8509804, g: 0, b: 0, a: 1}
+      displayIcon: {fileID: 0}
+      displayScreenMessage: Night begins...
+      displayScreenMessageColor: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &-1928042154701696850
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27a84b22ccfa433288daff425ea99319, type: 3}
+  m_Name: GameStateClip(Clone)(Clone)
+  m_EditorClassIdentifier: 
+  template:
+    settings:
+      newState: 0
+      displayName: NIGHT
+      displayCountdownSeconds: 0
+      displayNameColor: {r: 0.8509804, g: 0, b: 0, a: 1}
+      displayIcon: {fileID: 0}
+      displayScreenMessage: Night begins...
+      displayScreenMessageColor: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &-1516654849144150152
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ee1e42f30a24d988bd2c93cec40dd33, type: 3}
+  m_Name: AttackWavesClip(Clone)(Clone)(Clone)(Clone)(Clone)
+  m_EditorClassIdentifier: 
+  template:
+    settings:
+      sendNotificationMessage: 0
+      autoCompleteAfterSeconds: 0
+      message:
+        title: 
+        text: A wawe of monsters incoming!
+        showDuration: 20
+        type: 1
+        titleColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+        textColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+        bgColor: {r: 0.1415094, g: 0.1415094, b: 0.1415094, a: 1}
+        notificationHeight: 64
+        icon: {fileID: 0}
+        closable: 0
+      spawnedGroups:
+      - spawnPosition: {fileID: 0}
+        entitiesToSpawn:
+        - prefab: {fileID: 7315946960774672195, guid: b526a4d1ef5890b49b695ee351bc84c1,
+            type: 3}
+          minCount: 15
+          maxCount: 20
+          increaseWithRepetition: 0
+          radius: 1
+          specialType: 0
+        - prefab: {fileID: 7315946960774672195, guid: 03a2115033847fa4ca59717a3592c7c1,
+            type: 3}
+          minCount: 20
+          maxCount: 20
+          increaseWithRepetition: 0
+          radius: 1
+          specialType: 0
+        percentKilledToMarkAsKilled: 95
+        behaviourType: 0
+        behaviour:
+          behaviour: 1
+          moveToPoint: {fileID: 0}
+          wanderToPoint: {fileID: 0}
+          guardTarget: {fileID: 0}
+          maxGuardDistance: 0
+          attackOnlyPlayer: 0
+          targetToAttack: {fileID: 0}
+          attackOnlyTarget: 0
+        behaviourSteps: []
+--- !u!114 &-809161467038054582
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2059da8e37ee45b29bd05c9cecb09146, type: 3}
+  m_Name: Messages Track
+  m_EditorClassIdentifier: 
+  m_Version: 3
+  m_AnimClip: {fileID: 0}
+  m_Locked: 0
+  m_Muted: 0
+  m_CustomPlayableFullTypename: 
+  m_Curves: {fileID: 0}
+  m_Parent: {fileID: 11400000}
+  m_Children: []
+  m_Clips: []
+  m_Markers:
+    m_Objects: []
+--- !u!114 &-687928545104702481
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8204aa26091044bd9a933840d28e43c5, type: 3}
+  m_Name: Environment State Track
+  m_EditorClassIdentifier: 
+  m_Version: 3
+  m_AnimClip: {fileID: 0}
+  m_Locked: 0
+  m_Muted: 0
+  m_CustomPlayableFullTypename: 
+  m_Curves: {fileID: 0}
+  m_Parent: {fileID: 11400000}
+  m_Children: []
+  m_Clips:
+  - m_Version: 1
+    m_Start: 120
+    m_ClipIn: 0
+    m_Asset: {fileID: -2090957626259498979}
+    m_Duration: 580
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: -687928545104702481}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: NIGHT
+  - m_Version: 1
+    m_Start: 0
+    m_ClipIn: 0
+    m_Asset: {fileID: 2412437503309934225}
+    m_Duration: 120
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: -687928545104702481}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: DAY
+  - m_Version: 1
+    m_Start: 700
+    m_ClipIn: 0
+    m_Asset: {fileID: -5472745317113768431}
+    m_Duration: 300
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: -687928545104702481}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: DAY
+  - m_Version: 1
+    m_Start: 1000
+    m_ClipIn: 0
+    m_Asset: {fileID: -8302385188682008879}
+    m_Duration: 620
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: -687928545104702481}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: NIGHT
+  - m_Version: 1
+    m_Start: 1620
+    m_ClipIn: 0
+    m_Asset: {fileID: 5835532640905323000}
+    m_Duration: 300
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: -687928545104702481}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: DAY
+  - m_Version: 1
+    m_Start: 1920
+    m_ClipIn: 0
+    m_Asset: {fileID: -1928042154701696850}
+    m_Duration: 620
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: -687928545104702481}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: NIGHT
+  m_Markers:
+    m_Objects: []
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfda56da833e2384a9677cd3c976a436, type: 3}
+  m_Name: PocLevelTimeline_backup
+  m_EditorClassIdentifier: 
+  m_Version: 0
+  m_Tracks:
+  - {fileID: -687928545104702481}
+  - {fileID: 1970623242302758810}
+  - {fileID: 6336139389437831248}
+  - {fileID: -809161467038054582}
+  - {fileID: 4955921526459094860}
+  m_FixedDuration: 0
+  m_EditorSettings:
+    m_Framerate: 60
+    m_ScenePreview: 1
+  m_DurationMode: 0
+  m_MarkerTrack: {fileID: 6816792908858962479}
+--- !u!114 &172720299827018959
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c07f864926ea47ef916b653a07a8c20a, type: 3}
+  m_Name: GameEventsClip(Clone)(Clone)(Clone)
+  m_EditorClassIdentifier: 
+  template:
+    settings:
+      type: 1
+      resources: []
+--- !u!114 &923780515396555678
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c07f864926ea47ef916b653a07a8c20a, type: 3}
+  m_Name: GameEventsClip(Clone)(Clone)(Clone)(Clone)(Clone)
+  m_EditorClassIdentifier: 
+  template:
+    settings:
+      type: 1
+      resources: []
+--- !u!114 &1193869877989416519
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c07f864926ea47ef916b653a07a8c20a, type: 3}
+  m_Name: GameEventsClip
+  m_EditorClassIdentifier: 
+  template:
+    settings:
+      type: 2
+      resources: []
+--- !u!114 &1320004541342048988
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c07f864926ea47ef916b653a07a8c20a, type: 3}
+  m_Name: GameEventsClip(Clone)
+  m_EditorClassIdentifier: 
+  template:
+    settings:
+      type: 1
+      resources: []
+--- !u!114 &1970623242302758810
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02a92f28d2bd4f8a9d2f2c76ec0e62f4, type: 3}
+  m_Name: Continuous Attacks Track
+  m_EditorClassIdentifier: 
+  m_Version: 3
+  m_AnimClip: {fileID: 0}
+  m_Locked: 0
+  m_Muted: 0
+  m_CustomPlayableFullTypename: 
+  m_Curves: {fileID: 0}
+  m_Parent: {fileID: 11400000}
+  m_Children: []
+  m_Clips:
+  - m_Version: 1
+    m_Start: 120
+    m_ClipIn: 0
+    m_Asset: {fileID: -3287333864567124177}
+    m_Duration: 1000
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 1970623242302758810}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: ContinuousAttacksClip
+  - m_Version: 1
+    m_Start: 1120
+    m_ClipIn: 0
+    m_Asset: {fileID: 8709628455170018135}
+    m_Duration: 1140
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 1970623242302758810}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: ContinuousAttacksClip
+  - m_Version: 1
+    m_Start: 2260
+    m_ClipIn: 0
+    m_Asset: {fileID: -5942692364079234157}
+    m_Duration: 1340
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 1970623242302758810}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: ContinuousAttacksClip
+  m_Markers:
+    m_Objects: []
+--- !u!114 &2105077191158481948
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ee1e42f30a24d988bd2c93cec40dd33, type: 3}
+  m_Name: AttackWavesClip(Clone)(Clone)(Clone)
+  m_EditorClassIdentifier: 
+  template:
+    settings:
+      sendNotificationMessage: 0
+      autoCompleteAfterSeconds: 0
+      message:
+        title: 
+        text: 
+        showDuration: 0
+        type: 0
+        titleColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+        textColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+        bgColor: {r: 0.1415094, g: 0.1415094, b: 0.1415094, a: 1}
+        notificationHeight: 64
+        icon: {fileID: 0}
+        closable: 0
+      spawnedGroups:
+      - spawnPosition: {fileID: 0}
+        entitiesToSpawn:
+        - prefab: {fileID: 7315946960774672195, guid: 0fa25ab208a255348a9b67bc4e69603f,
+            type: 3}
+          minCount: 15
+          maxCount: 15
+          increaseWithRepetition: 0
+          radius: 1
+          specialType: 0
+        - prefab: {fileID: 7315946960774672195, guid: 775e14450c236ef43b93accc320a429a,
+            type: 3}
+          minCount: 5
+          maxCount: 6
+          increaseWithRepetition: 0
+          radius: 1
+          specialType: 0
+        percentKilledToMarkAsKilled: 95
+        behaviourType: 0
+        behaviour:
+          behaviour: 1
+          moveToPoint: {fileID: 0}
+          wanderToPoint: {fileID: 0}
+          guardTarget: {fileID: 0}
+          maxGuardDistance: 0
+          attackOnlyPlayer: 0
+          targetToAttack: {fileID: 0}
+          attackOnlyTarget: 0
+        behaviourSteps: []
+--- !u!114 &2412437503309934225
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27a84b22ccfa433288daff425ea99319, type: 3}
+  m_Name: GameStateClip
+  m_EditorClassIdentifier: 
+  template:
+    settings:
+      newState: 1
+      displayName: DAY
+      displayCountdownSeconds: 0
+      displayNameColor: {r: 1, g: 1, b: 1, a: 1}
+      displayIcon: {fileID: 0}
+      displayScreenMessage: 
+      displayScreenMessageColor: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &2937045149879114557
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ee1e42f30a24d988bd2c93cec40dd33, type: 3}
+  m_Name: AttackWavesClip(Clone)(Clone)(Clone)(Clone)(Clone)(Clone)
+  m_EditorClassIdentifier: 
+  template:
+    settings:
+      sendNotificationMessage: 0
+      autoCompleteAfterSeconds: 0
+      message:
+        title: 
+        text: A wawe of monsters incoming!
+        showDuration: 20
+        type: 1
+        titleColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+        textColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+        bgColor: {r: 0.1415094, g: 0.1415094, b: 0.1415094, a: 1}
+        notificationHeight: 64
+        icon: {fileID: 0}
+        closable: 0
+      spawnedGroups:
+      - spawnPosition: {fileID: 0}
+        entitiesToSpawn:
+        - prefab: {fileID: 7315946960774672195, guid: b526a4d1ef5890b49b695ee351bc84c1,
+            type: 3}
+          minCount: 30
+          maxCount: 35
+          increaseWithRepetition: 0
+          radius: 1
+          specialType: 0
+        - prefab: {fileID: 7315946960774672195, guid: 03a2115033847fa4ca59717a3592c7c1,
+            type: 3}
+          minCount: 10
+          maxCount: 10
+          increaseWithRepetition: 0
+          radius: 1
+          specialType: 0
+        percentKilledToMarkAsKilled: 95
+        behaviourType: 0
+        behaviour:
+          behaviour: 1
+          moveToPoint: {fileID: 0}
+          wanderToPoint: {fileID: 0}
+          guardTarget: {fileID: 0}
+          maxGuardDistance: 0
+          attackOnlyPlayer: 0
+          targetToAttack: {fileID: 0}
+          attackOnlyTarget: 0
+        behaviourSteps: []
+--- !u!114 &4514910712678012728
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c07f864926ea47ef916b653a07a8c20a, type: 3}
+  m_Name: GameEventsClip
+  m_EditorClassIdentifier: 
+  template:
+    settings:
+      type: 1
+      resources: []
+--- !u!114 &4955921526459094860
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6232a6c5e7b7491ab2cda03141670ec7, type: 3}
+  m_Name: Game Events Track
+  m_EditorClassIdentifier: 
+  m_Version: 3
+  m_AnimClip: {fileID: 0}
+  m_Locked: 0
+  m_Muted: 0
+  m_CustomPlayableFullTypename: 
+  m_Curves: {fileID: 0}
+  m_Parent: {fileID: 11400000}
+  m_Children: []
+  m_Clips:
+  - m_Version: 1
+    m_Start: 3600
+    m_ClipIn: 0
+    m_Asset: {fileID: 1193869877989416519}
+    m_Duration: 117
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 4955921526459094860}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: WIN
+  - m_Version: 1
+    m_Start: 429.1
+    m_ClipIn: 0
+    m_Asset: {fileID: 4514910712678012728}
+    m_Duration: 60.89999999999998
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 4955921526459094860}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: Pause Continuous  Attacks
+  - m_Version: 1
+    m_Start: 940
+    m_ClipIn: 0
+    m_Asset: {fileID: 1320004541342048988}
+    m_Duration: 90
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 4955921526459094860}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: Pause Continuous  Attacks
+  - m_Version: 1
+    m_Start: 1380
+    m_ClipIn: 0
+    m_Asset: {fileID: 172720299827018959}
+    m_Duration: 90
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 4955921526459094860}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: Pause Continuous  Attacks
+  - m_Version: 1
+    m_Start: 2080
+    m_ClipIn: 0
+    m_Asset: {fileID: -4784397489414381121}
+    m_Duration: 90
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 4955921526459094860}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: Pause Continuous  Attacks
+  - m_Version: 1
+    m_Start: 3280
+    m_ClipIn: 0
+    m_Asset: {fileID: -5802483438164238534}
+    m_Duration: 90
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 4955921526459094860}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: Pause Continuous  Attacks
+  - m_Version: 1
+    m_Start: 2680
+    m_ClipIn: 0
+    m_Asset: {fileID: 923780515396555678}
+    m_Duration: 90
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 4955921526459094860}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: Pause Continuous  Attacks
+  m_Markers:
+    m_Objects: []
+--- !u!114 &5835532640905323000
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27a84b22ccfa433288daff425ea99319, type: 3}
+  m_Name: GameStateClip(Clone)(Clone)
+  m_EditorClassIdentifier: 
+  template:
+    settings:
+      newState: 1
+      displayName: DAY
+      displayCountdownSeconds: 0
+      displayNameColor: {r: 1, g: 1, b: 1, a: 1}
+      displayIcon: {fileID: 0}
+      displayScreenMessage: Day begins...
+      displayScreenMessageColor: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &6336139389437831248
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3affd299f7a74d8ab5717bc61ad713a7, type: 3}
+  m_Name: Attack Waves Track
+  m_EditorClassIdentifier: 
+  m_Version: 3
+  m_AnimClip: {fileID: 0}
+  m_Locked: 0
+  m_Muted: 0
+  m_CustomPlayableFullTypename: 
+  m_Curves: {fileID: 0}
+  m_Parent: {fileID: 11400000}
+  m_Children: []
+  m_Clips:
+  - m_Version: 1
+    m_Start: 460
+    m_ClipIn: 0
+    m_Asset: {fileID: -4115131436360948148}
+    m_Duration: 30
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 6336139389437831248}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: AttackWavesClip
+  - m_Version: 1
+    m_Start: 1000
+    m_ClipIn: 0
+    m_Asset: {fileID: 7322227196264207092}
+    m_Duration: 30
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 6336139389437831248}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: AttackWavesClip
+  - m_Version: 1
+    m_Start: 1440
+    m_ClipIn: 0
+    m_Asset: {fileID: 2105077191158481948}
+    m_Duration: 30
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 6336139389437831248}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: AttackWavesClip
+  - m_Version: 1
+    m_Start: 2140
+    m_ClipIn: 0
+    m_Asset: {fileID: -2384362177925939152}
+    m_Duration: 30
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 6336139389437831248}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: AttackWavesClip
+  - m_Version: 1
+    m_Start: 2740
+    m_ClipIn: 0
+    m_Asset: {fileID: -1516654849144150152}
+    m_Duration: 30
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 6336139389437831248}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: AttackWavesClip
+  - m_Version: 1
+    m_Start: 3340
+    m_ClipIn: 0
+    m_Asset: {fileID: 2937045149879114557}
+    m_Duration: 30
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 6336139389437831248}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: AttackWavesClip
+  m_Markers:
+    m_Objects: []
+--- !u!114 &6816792908858962479
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a16748d9461eae46a725db9776d5390, type: 3}
+  m_Name: Markers
+  m_EditorClassIdentifier: 
+  m_Version: 3
+  m_AnimClip: {fileID: 0}
+  m_Locked: 0
+  m_Muted: 0
+  m_CustomPlayableFullTypename: 
+  m_Curves: {fileID: 0}
+  m_Parent: {fileID: 11400000}
+  m_Children: []
+  m_Clips: []
+  m_Markers:
+    m_Objects: []
+--- !u!114 &7322227196264207092
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ee1e42f30a24d988bd2c93cec40dd33, type: 3}
+  m_Name: AttackWavesClip(Clone)
+  m_EditorClassIdentifier: 
+  template:
+    settings:
+      sendNotificationMessage: 0
+      autoCompleteAfterSeconds: 0
+      message:
+        title: Monster Attack
+        text: A wawe of zombies incoming!
+        showDuration: 20
+        type: 1
+        titleColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+        textColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+        bgColor: {r: 0.1415094, g: 0.1415094, b: 0.1415094, a: 1}
+        notificationHeight: 64
+        icon: {fileID: 0}
+        closable: 0
+      spawnedGroups:
+      - spawnPosition: {fileID: 0}
+        entitiesToSpawn:
+        - prefab: {fileID: 7315946960774672195, guid: 0fa25ab208a255348a9b67bc4e69603f,
+            type: 3}
+          minCount: 20
+          maxCount: 25
+          increaseWithRepetition: 0
+          radius: 2
+          specialType: 0
+        percentKilledToMarkAsKilled: 95
+        behaviourType: 0
+        behaviour:
+          behaviour: 1
+          moveToPoint: {fileID: 0}
+          wanderToPoint: {fileID: 0}
+          guardTarget: {fileID: 0}
+          maxGuardDistance: 0
+          attackOnlyPlayer: 0
+          targetToAttack: {fileID: 0}
+          attackOnlyTarget: 0
+        behaviourSteps: []
+--- !u!114 &8709628455170018135
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c956040f94640b58b222d58c81098de, type: 3}
+  m_Name: ContinuousAttacksClip
+  m_EditorClassIdentifier: 
+  template:
+    settings:
+      settings:
+      - monsterClass: 1
+        countPerMinute: 30
+        hasUpdateCurve: 0
+        randomizeCount: 1
+        randomizeMul: 1
+        randomizePeriod: 400
+        randomizeAdd: 0
+        randomizeShift: 2
+        randomizeIncreasePerSecond: 0.02
+        randomizeAbs: 1
+        curve:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        wanderTowardsPlayerTilesPerSecond: 0.016
+        ai:
+          behaviour: 1
+          moveToPoint: {fileID: 0}
+          wanderToPoint: {fileID: 0}
+          guardTarget: {fileID: 0}
+          maxGuardDistance: 0
+          attackOnlyPlayer: 0
+          targetToAttack: {fileID: 0}
+          attackOnlyTarget: 0
+        spawns:
+        - {fileID: 0}
+        - {fileID: 0}
+        - {fileID: 0}
+        spawnOnAllSpawns: 0
+        nextSpawnTime: 0
+        lastSpawnTime: 0
+        startAtTime: 0
+        randomizePreview:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      - monsterClass: 2
+        countPerMinute: 20
+        hasUpdateCurve: 0
+        randomizeCount: 1
+        randomizeMul: 1
+        randomizePeriod: 400
+        randomizeAdd: 0
+        randomizeShift: 2
+        randomizeIncreasePerSecond: 0.025
+        randomizeAbs: 1
+        curve:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        wanderTowardsPlayerTilesPerSecond: 0.016
+        ai:
+          behaviour: 1
+          moveToPoint: {fileID: 0}
+          wanderToPoint: {fileID: 0}
+          guardTarget: {fileID: 0}
+          maxGuardDistance: 0
+          attackOnlyPlayer: 0
+          targetToAttack: {fileID: 0}
+          attackOnlyTarget: 0
+        spawns:
+        - {fileID: 0}
+        - {fileID: 0}
+        - {fileID: 0}
+        spawnOnAllSpawns: 0
+        nextSpawnTime: 0
+        lastSpawnTime: 0
+        startAtTime: 0
+        randomizePreview:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      - monsterClass: 11
+        countPerMinute: 2
+        hasUpdateCurve: 0
+        randomizeCount: 0
+        randomizeMul: 0.5
+        randomizePeriod: 10
+        randomizeAdd: 0
+        randomizeShift: 0
+        randomizeIncreasePerSecond: 0
+        randomizeAbs: 0
+        curve:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        wanderTowardsPlayerTilesPerSecond: 0.016
+        ai:
+          behaviour: 1
+          moveToPoint: {fileID: 0}
+          wanderToPoint: {fileID: 0}
+          guardTarget: {fileID: 0}
+          maxGuardDistance: 0
+          attackOnlyPlayer: 0
+          targetToAttack: {fileID: 0}
+          attackOnlyTarget: 0
+        spawns:
+        - {fileID: 0}
+        spawnOnAllSpawns: 0
+        nextSpawnTime: 0
+        lastSpawnTime: 0
+        startAtTime: 0
+        randomizePreview:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      - monsterClass: 4
+        countPerMinute: 1
+        hasUpdateCurve: 0
+        randomizeCount: 0
+        randomizeMul: 0.5
+        randomizePeriod: 10
+        randomizeAdd: 0
+        randomizeShift: 0
+        randomizeIncreasePerSecond: 0
+        randomizeAbs: 0
+        curve:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        wanderTowardsPlayerTilesPerSecond: 0.016
+        ai:
+          behaviour: 1
+          moveToPoint: {fileID: 0}
+          wanderToPoint: {fileID: 0}
+          guardTarget: {fileID: 0}
+          maxGuardDistance: 0
+          attackOnlyPlayer: 0
+          targetToAttack: {fileID: 0}
+          attackOnlyTarget: 0
+        spawns:
+        - {fileID: 0}
+        spawnOnAllSpawns: 0
+        nextSpawnTime: 0
+        lastSpawnTime: 0
+        startAtTime: 0
+        randomizePreview:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      defaultSpawns: []
+      spawnOnAllSpawns: 0
