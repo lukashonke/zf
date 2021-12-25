@@ -28,7 +28,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [TableList]
         public List<Event> events = new List<Event>();
 
-        private bool continuousAttacksPaused;
+        public bool continuousAttacksPaused;
         private ScenarioContinuousAttacks currentContinuousAttacks;
         private List<Event> eventsCopy;
         private int index = 0;
