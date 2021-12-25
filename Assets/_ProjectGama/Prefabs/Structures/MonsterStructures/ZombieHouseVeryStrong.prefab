@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4506401718768188719}
   - component: {fileID: 3584083877841636977}
   - component: {fileID: 5573105562508495716}
+  - component: {fileID: 1430833390453629666}
   m_Layer: 25
   m_Name: ZombieHouseVeryStrong
   m_TagString: Untagged
@@ -376,6 +377,67 @@ MonoBehaviour:
   curArmor: 0
   displayThresholdPercent: 0.99
   forceDraw: 0
+--- !u!114 &1430833390453629666
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4301589151745487146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85a34663ca705a54eac3205e225a6d45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lightType: 1
+  lightPresetId: 0
+  eventPresetId: 0
+  lightLayer: 0
+  occlusionLayer: 0
+  translucentLayer: 0
+  translucentPresetId: 0
+  color: {r: 0.8301887, g: 0.16838734, b: 0.6165364, a: 0.455}
+  size: 11
+  spotAngleInner: 360
+  spotAngleOuter: 360
+  coreSize: 0.1
+  falloff: 0
+  lightStrength: 0
+  outerAngle: 5
+  lightRadius: 1
+  shadowDistanceClose: 0
+  shadowDistanceFar: 5
+  maskTranslucencyQuality: 1
+  maskTranslucencyStrength: 0.5
+  applyRotation: 0
+  textureSize: 5
+  meshMode:
+    enable: 0
+    alpha: 0.5
+    shader: 0
+    materials:
+    - {fileID: 0}
+    sortingLayer:
+      name: Default
+      Order: 0
+  bumpMap:
+    intensity: 0.527
+    depth: 1
+  whenInsideCollider: 1
+  lightSprite: 0
+  sprite: {fileID: 21300000, guid: 6592d6be03fd808449716a11558d506f, type: 3}
+  spriteFlipX: 0
+  spriteFlipY: 0
+  freeFormFalloff: 1
+  freeFormPoint: 1
+  freeFormFalloffStrength: 1
+  freeFormPoints:
+    points:
+    - {x: 1, y: 0}
+    - {x: -0.50000006, y: 0.8660254}
+    - {x: -0.4999999, y: -0.86602545}
+  drawingEnabled: 1
+  drawingTranslucencyEnabled: 0
 --- !u!1 &7905411134629535228
 GameObject:
   m_ObjectHideFlags: 0
