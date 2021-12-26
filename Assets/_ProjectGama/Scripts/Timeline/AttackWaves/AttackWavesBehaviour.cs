@@ -1,10 +1,14 @@
 ﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using _ProjectGama.Scripts.Timeline.Messages;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Sirenix.Serialization;
 using UnityEngine;
 using UnityEngine.Playables;
+using UnityEngine.Timeline;
 
 namespace _ProjectGama.Scripts.Timeline.AttackWaves
 {
@@ -13,8 +17,37 @@ namespace _ProjectGama.Scripts.Timeline.AttackWaves
     {
         [OdinSerialize]
         public ScenarioAttackWave settings;
-        
+
         [NonSerialized] private bool wasTriggered = false;
+
+        [NonSerialized] private bool wasStarted = false;
+
+        [NonSerialized]public TimelineClip clip;
+
+        public override void OnGraphStart(Playable playable)
+        {
+            base.OnGraphStart(playable);
+
+            if (Application.isPlaying)
+            {
+                if (!wasStarted)
+                {
+                    wasStarted = true;
+                    if (settings.notifyAboutAttackInAdvance)
+                    {
+                        playable.GetGraph();
+                        Gamesystem.Instance.StartCoroutine(NotifyInAdvance((float) (clip.start - settings.preAttackNotifySeconds), settings.messageInAdvance));
+                    }
+                }
+            }
+        }
+
+        private IEnumerator NotifyInAdvance(float delay, Message msg)
+        {
+            yield return new WaitForSeconds(delay);
+            
+            msg.Trigger();
+        }
 
         public override void OnBehaviourPlay(Playable playable, FrameData info)
         {

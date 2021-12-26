@@ -1,29 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-7417706314023407113
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d6bbe9a36dc4774a58592d6c52d7da4, type: 3}
-  m_Name: MessagesClip
-  m_EditorClassIdentifier: 
-  template:
-    settings:
-      title: Continuous attack start
-      text: 
-      showDuration: 5
-      type: 1
-      titleColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
-      textColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
-      bgColor: {r: 0.1415094, g: 0.1415094, b: 0.1415094, a: 1}
-      notificationHeight: 64
-      icon: {fileID: 0}
-      closable: 0
 --- !u!114 &-6651430485550140329
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -93,8 +69,8 @@ MonoBehaviour:
           attackOnlyTarget: 0
         spawns: []
         spawnOnAllSpawns: 0
-        nextSpawnTime: 41.672333
-        lastSpawnTime: 41.172333
+        nextSpawnTime: 14.269879
+        lastSpawnTime: 13.769879
         startAtTime: 0
         randomizePreview:
           serializedVersion: 2
@@ -167,76 +143,7 @@ MonoBehaviour:
   m_Curves: {fileID: 0}
   m_Parent: {fileID: 11400000}
   m_Children: []
-  m_Clips:
-  - m_Version: 1
-    m_Start: 0.016666666666667496
-    m_ClipIn: 0
-    m_Asset: {fileID: -7417706314023407113}
-    m_Duration: 5
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: -809161467038054582}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: 0
-    m_BlendOutDuration: 0
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 0
-    m_PreExtrapolationMode: 0
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: MessagesClip
+  m_Clips: []
   m_Markers:
     m_Objects: []
 --- !u!114 &-687928545104702481
@@ -708,6 +615,19 @@ MonoBehaviour:
         notificationHeight: 64
         icon: {fileID: 0}
         closable: 0
+      notifyAboutAttackInAdvance: 1
+      messageInAdvance:
+        title: Attack wave incoming soon!
+        text: Horde of 20 zombies.
+        showDuration: 5
+        type: 5
+        titleColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+        textColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+        bgColor: {r: 0.2627451, g: 0.08235294, b: 0.09803922, a: 0.9019608}
+        notificationHeight: 96
+        icon: {fileID: 21300000, guid: 41298dacdcb159741ad4ec028c92dcec, type: 3}
+        closable: 0
+      preAttackNotifySeconds: 5
       spawnedGroups:
       - spawnPosition: {fileID: 0}
         entitiesToSpawn:
@@ -819,7 +739,7 @@ MonoBehaviour:
     m_PreExtrapolationMode: 0
     m_PostExtrapolationTime: 0
     m_PreExtrapolationTime: 0
-    m_DisplayName: GameEventsClip
+    m_DisplayName: Pause Continuous Attacks
   m_Markers:
     m_Objects: []
 --- !u!114 &6336139389437831248
@@ -960,6 +880,6 @@ MonoBehaviour:
       displayScreenMessageColor: {r: 0.8113208, g: 0, b: 0, a: 1}
       specialEffects: 1
       lightingColorBlink: {r: 0.43529412, g: 0.14901961, b: 0.14901961, a: 0.8509804}
-      lightingColorBlinkDuration: 1
+      lightingColorBlinkDuration: 3
       shakeScreen: 0
       shakeScreenDuration: 3

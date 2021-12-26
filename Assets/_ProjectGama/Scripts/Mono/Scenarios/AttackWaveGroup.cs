@@ -37,10 +37,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [ShowIf("behaviourType", BehaviourType.Complex)]
         public List<AttackWaveGroupBehaviourStep> behaviourSteps;
 
-        private ScenarioAttackWave attackWave;
-        private bool isFinished;
-        private int spawnedMonstersOriginalCount;
-        private List<Zombie> spawnedMonsters;
+        [NonSerialized]private ScenarioAttackWave attackWave;
+        [NonSerialized]private bool isFinished;
+        [NonSerialized]private int spawnedMonstersOriginalCount;
+        [NonSerialized]private List<Zombie> spawnedMonsters;
 
         //[Button("Test - Spawn Group")][GUIColor(0, 1, 0)]
         public void Spawn(ScenarioAttackWave scenarioAttackWave, int waweRepeatCount = 0)

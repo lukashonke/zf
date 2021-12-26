@@ -11,9 +11,12 @@ namespace _ProjectGama.Scripts.Timeline.AttackWaves
     {
         [OdinSerialize]
         public AttackWavesBehaviour template;
+        
+        [NonSerialized]public TimelineClip clipPassthrough = null;
             
         public override UnityEngine.Playables.Playable CreatePlayable(PlayableGraph graph, GameObject owner)
         {
+            template.clip = clipPassthrough;
             return ScriptPlayable<AttackWavesBehaviour>.Create(graph, template);
         }
 

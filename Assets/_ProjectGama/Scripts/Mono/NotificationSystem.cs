@@ -22,6 +22,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public GameObject notificationGenericTemplate;
         public GameObject notificationBuildTemplate;
 
+        public GameObject notificationBottomTemplate;
+
         [JsonProperty] // TODO save this
         public HashSet<int> shownNotificationIds = new HashSet<int>();
 
@@ -34,10 +36,14 @@ namespace Assets._ProjectGama.Scripts.Mono
             notificationBuildTemplate = GameObject.Find("NotificationBuildTemplate");
             notificationGenericTemplate = GameObject.Find("NotificationGenericTemplate");
             
+            notificationBottomTemplate = GameObject.Find("NotificationBottomTemplate");
+            
             notificationWarningTemplate.SetActive(false);
             notificationTipTemplate.SetActive(false);
             notificationGenericTemplate.SetActive(false);
             notificationBuildTemplate.SetActive(false);
+            
+            notificationBottomTemplate.SetActive(false);
             
             StartCoroutine(UpdateCoroutine());
         }
@@ -93,6 +99,29 @@ namespace Assets._ProjectGama.Scripts.Mono
                             break;
                         case MessageType.Generic:
                             go = Instantiate(notificationGenericTemplate, notificationGenericTemplate.transform.parent);
+
+                            go.GetComponent<Image>().color = message.bgColor;
+
+                            if (message.notificationHeight.HasValue)
+                            {
+                                var rt = go.GetComponent<RectTransform>();
+                                rt.sizeDelta = new Vector2(rt.sizeDelta.x, message.notificationHeight.Value);
+                            }
+
+                            if (message.abortable)
+                            {
+                                go.GetComponentInChildren<Button>().onClick.AddListener(() =>
+                                {
+                                    message.until = 0;
+                                });
+                            }
+                            else
+                            {
+                                go.transform.Find("CloseButton").gameObject.SetActive(false);
+                            }
+                            break;
+                        case MessageType.BottomGeneric:
+                            go = Instantiate(notificationBottomTemplate, notificationBottomTemplate.transform.parent);
 
                             go.GetComponent<Image>().color = message.bgColor;
 
@@ -287,7 +316,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             Warning,
             Info,
             Build,
-            Generic
+            Generic,
+            BottomGeneric
         }
     }
 }

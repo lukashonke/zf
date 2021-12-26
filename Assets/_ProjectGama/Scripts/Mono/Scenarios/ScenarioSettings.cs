@@ -233,21 +233,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
         public MessageType type;
         
-        [Sirenix.OdinInspector.ShowIf("type", MessageType.Notification)]
+        [Sirenix.OdinInspector.EnableIf("@type == MessageType.Notification || type == MessageType.BottomNotification")]
         public Color titleColor = new Color(0.8392157f, 0.8392157f, 0.8392157f, 1f);
 
         public Color textColor = new Color(0.8392157f, 0.8392157f, 0.8392157f, 1f);
 
-        [Sirenix.OdinInspector.ShowIf("type", MessageType.Notification)]
+        [Sirenix.OdinInspector.EnableIf("@type == MessageType.Notification || type == MessageType.BottomNotification")]
         public Color bgColor = new Color(0.1415094f, 0.1415094f, 0.1415094f, 1f);
 
-        [Sirenix.OdinInspector.ShowIf("type", MessageType.Notification)]
+        [Sirenix.OdinInspector.EnableIf("@type == MessageType.Notification || type == MessageType.BottomNotification")]
         public float notificationHeight = 64f;
 
         [HideIf("type", MessageType.ScreenMessage)]
         public Sprite icon;
 
-        [Sirenix.OdinInspector.ShowIf("type", MessageType.Notification)]
+        [Sirenix.OdinInspector.EnableIf("@type == MessageType.Notification || type == MessageType.BottomNotification")]
         public bool closable;
 
         [HideInInspector] public Guid guid;
@@ -267,6 +267,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                 case MessageType.Notification:
                     Gamesystem.Instance.NotificationSystem.AddNotification(
                         NotificationSystem.MessageType.Generic, guid.ToString().GetHashCode(),
+                        title, text, showDuration, icon, false, null,
+                        notificationHeight, titleColor, textColor, bgColor,
+                        closable);
+                    break;
+                case MessageType.BottomNotification:
+                    Gamesystem.Instance.NotificationSystem.AddNotification(
+                        NotificationSystem.MessageType.BottomGeneric, guid.ToString().GetHashCode(),
                         title, text, showDuration, icon, false, null,
                         notificationHeight, titleColor, textColor, bgColor,
                         closable);
@@ -299,6 +306,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         NotificationBuild,
         NotificationWarning,
         NotificationInfo,
+        BottomNotification
     }
     
     [Serializable]
@@ -311,12 +319,33 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         public int autoCompleteAfterSeconds = 0;
         
         [Sirenix.OdinInspector.ShowIf("sendNotificationMessage")]
-        [LabelText("Notification message")]
+        [LabelText("Notification on spawn")]
         public Message message;
+
+        [LabelText("Notification in advance")]
+        public bool notifyAboutAttackInAdvance;
+        
+        [Sirenix.OdinInspector.ShowIf("notifyAboutAttackInAdvance")]
+        public Message messageInAdvance;
+
+        [Sirenix.OdinInspector.ShowIf("notifyAboutAttackInAdvance")]
+        public int preAttackNotifySeconds = 60;
         
         [TableList()]
         [LabelText("Spawned monsters")]
         public List<AttackWaveGroup> spawnedGroups = new List<AttackWaveGroup>();
+
+        /*public void Initialize()
+        {
+            
+        }
+
+        private IEnumerator Schedule()
+        {
+            yield return new WaitForSeconds(Time.time + preAttackNotifySeconds);
+            
+            messageInAdvance.Trigger();
+        }*/
 
         public bool Spawn()
         {
@@ -349,13 +378,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
                 if (autoCompleteAfterSeconds > 0 && Time.time - startAt > autoCompleteAfterSeconds)
                 {
-                    Debug.Log("fallback is finished");
                     isFinished = true;
                     break;
                 }
                 
-                Debug.Log("checker runs");
-
                 foreach (var waveGroup in spawnedGroups)
                 {
                     waveGroup.CheckIsFinished();
@@ -365,7 +391,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
                 if (isFinished)
                 {
-                    Debug.Log("is finished loop end");
                     break;
                 }
             }
