@@ -1671,6 +1671,8 @@ namespace Assets._ProjectGama.Scripts.Util
 
         public static void UpdatePathfindingGraph(Bounds bounds, Action<GridNode> func, bool recalculateConnections=false)
         {
+            Debug.Log("update: " + Environment.StackTrace);
+            
             AstarPath.active.AddWorkItem(new AstarWorkItem(ctx =>
             {
                 var gridGraph = AstarPath.active.data.gridGraph;
@@ -1678,6 +1680,8 @@ namespace Assets._ProjectGama.Scripts.Util
                 {
                     var gNode = (GridNode) node;
                     func(gNode);
+                    
+                    Debug.Log("node: " + node.NodeIndex);
 
                     if (recalculateConnections)
                     {

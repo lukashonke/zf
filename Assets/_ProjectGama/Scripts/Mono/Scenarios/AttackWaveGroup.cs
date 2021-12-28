@@ -14,7 +14,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [LabelText("Pos")]
         [LabelWidth(40)]
         [TableColumnWidth(260, false)]
-        public Transform spawnPosition;
+        public string spawnPosition;
 
         [VerticalGroup("Monsters")]
         public List<AttackWaveGroupEntity> entitiesToSpawn = new List<AttackWaveGroupEntity>();
@@ -53,7 +53,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             
             foreach (AttackWaveGroupEntity entity in entitiesToSpawn)
             {
-                var spawned = entity.SpawnEntity(spawnPosition.position, this, waweRepeatCount);
+                var spawned = entity.SpawnEntity(Gamesystem.Instance.scenarioSettings.monsterSpawns[spawnPosition].transform.position, this, waweRepeatCount);
                 spawnedMonsters.AddRange(spawned);
                 spawnedMonstersOriginalCount += spawned.Count;
             }

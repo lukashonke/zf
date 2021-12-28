@@ -21,6 +21,11 @@ MonoBehaviour:
       displayIcon: {fileID: 0}
       displayScreenMessage: Night begins...
       displayScreenMessageColor: {r: 1, g: 1, b: 1, a: 1}
+      specialEffects: 0
+      lightingColorBlink: {r: 0, g: 0, b: 0, a: 0}
+      lightingColorBlinkDuration: 3
+      shakeScreen: 0
+      shakeScreenDuration: 3
 --- !u!114 &-5942692364079234157
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -155,6 +160,11 @@ MonoBehaviour:
       displayIcon: {fileID: 0}
       displayScreenMessage: 
       displayScreenMessageColor: {r: 1, g: 1, b: 1, a: 1}
+      specialEffects: 0
+      lightingColorBlink: {r: 0, g: 0, b: 0, a: 0}
+      lightingColorBlinkDuration: 3
+      shakeScreen: 0
+      shakeScreenDuration: 3
 --- !u!114 &-4784397489414381121
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -198,6 +208,19 @@ MonoBehaviour:
         notificationHeight: 64
         icon: {fileID: 0}
         closable: 0
+      notifyAboutAttackInAdvance: 0
+      messageInAdvance:
+        title: 
+        text: 
+        showDuration: 0
+        type: 0
+        titleColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+        textColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+        bgColor: {r: 0.1415094, g: 0.1415094, b: 0.1415094, a: 1}
+        notificationHeight: 64
+        icon: {fileID: 0}
+        closable: 0
+      preAttackNotifySeconds: 60
       spawnedGroups:
       - spawnPosition: {fileID: 0}
         entitiesToSpawn:
@@ -311,6 +334,19 @@ MonoBehaviour:
         notificationHeight: 64
         icon: {fileID: 0}
         closable: 0
+      notifyAboutAttackInAdvance: 0
+      messageInAdvance:
+        title: 
+        text: 
+        showDuration: 0
+        type: 0
+        titleColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+        textColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+        bgColor: {r: 0.1415094, g: 0.1415094, b: 0.1415094, a: 1}
+        notificationHeight: 64
+        icon: {fileID: 0}
+        closable: 0
+      preAttackNotifySeconds: 60
       spawnedGroups:
       - spawnPosition: {fileID: 0}
         entitiesToSpawn:
@@ -361,6 +397,11 @@ MonoBehaviour:
       displayIcon: {fileID: 0}
       displayScreenMessage: Night begins...
       displayScreenMessageColor: {r: 1, g: 1, b: 1, a: 1}
+      specialEffects: 0
+      lightingColorBlink: {r: 0, g: 0, b: 0, a: 0}
+      lightingColorBlinkDuration: 3
+      shakeScreen: 0
+      shakeScreenDuration: 3
 --- !u!114 &-1928042154701696850
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -382,6 +423,11 @@ MonoBehaviour:
       displayIcon: {fileID: 0}
       displayScreenMessage: Night begins...
       displayScreenMessageColor: {r: 1, g: 1, b: 1, a: 1}
+      specialEffects: 0
+      lightingColorBlink: {r: 0, g: 0, b: 0, a: 0}
+      lightingColorBlinkDuration: 3
+      shakeScreen: 0
+      shakeScreenDuration: 3
 --- !u!114 &-1516654849144150152
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -409,6 +455,19 @@ MonoBehaviour:
         notificationHeight: 64
         icon: {fileID: 0}
         closable: 0
+      notifyAboutAttackInAdvance: 0
+      messageInAdvance:
+        title: 
+        text: 
+        showDuration: 0
+        type: 0
+        titleColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+        textColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+        bgColor: {r: 0.1415094, g: 0.1415094, b: 0.1415094, a: 1}
+        notificationHeight: 64
+        icon: {fileID: 0}
+        closable: 0
+      preAttackNotifySeconds: 60
       spawnedGroups:
       - spawnPosition: {fileID: 0}
         entitiesToSpawn:
@@ -1244,6 +1303,19 @@ MonoBehaviour:
         notificationHeight: 64
         icon: {fileID: 0}
         closable: 0
+      notifyAboutAttackInAdvance: 0
+      messageInAdvance:
+        title: 
+        text: 
+        showDuration: 0
+        type: 0
+        titleColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+        textColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+        bgColor: {r: 0.1415094, g: 0.1415094, b: 0.1415094, a: 1}
+        notificationHeight: 64
+        icon: {fileID: 0}
+        closable: 0
+      preAttackNotifySeconds: 60
       spawnedGroups:
       - spawnPosition: {fileID: 0}
         entitiesToSpawn:
@@ -1294,6 +1366,11 @@ MonoBehaviour:
       displayIcon: {fileID: 0}
       displayScreenMessage: 
       displayScreenMessageColor: {r: 1, g: 1, b: 1, a: 1}
+      specialEffects: 0
+      lightingColorBlink: {r: 0, g: 0, b: 0, a: 0}
+      lightingColorBlinkDuration: 3
+      shakeScreen: 0
+      shakeScreenDuration: 3
 --- !u!114 &2937045149879114557
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -1321,6 +1398,19 @@ MonoBehaviour:
         notificationHeight: 64
         icon: {fileID: 0}
         closable: 0
+      notifyAboutAttackInAdvance: 0
+      messageInAdvance:
+        title: 
+        text: 
+        showDuration: 0
+        type: 0
+        titleColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+        textColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+        bgColor: {r: 0.1415094, g: 0.1415094, b: 0.1415094, a: 1}
+        notificationHeight: 64
+        icon: {fileID: 0}
+        closable: 0
+      preAttackNotifySeconds: 60
       spawnedGroups:
       - spawnPosition: {fileID: 0}
         entitiesToSpawn:
@@ -1893,6 +1983,11 @@ MonoBehaviour:
       displayIcon: {fileID: 0}
       displayScreenMessage: Day begins...
       displayScreenMessageColor: {r: 1, g: 1, b: 1, a: 1}
+      specialEffects: 0
+      lightingColorBlink: {r: 0, g: 0, b: 0, a: 0}
+      lightingColorBlinkDuration: 3
+      shakeScreen: 0
+      shakeScreenDuration: 3
 --- !u!114 &6336139389437831248
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -2380,6 +2475,19 @@ MonoBehaviour:
         notificationHeight: 64
         icon: {fileID: 0}
         closable: 0
+      notifyAboutAttackInAdvance: 0
+      messageInAdvance:
+        title: 
+        text: 
+        showDuration: 0
+        type: 0
+        titleColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+        textColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+        bgColor: {r: 0.1415094, g: 0.1415094, b: 0.1415094, a: 1}
+        notificationHeight: 64
+        icon: {fileID: 0}
+        closable: 0
+      preAttackNotifySeconds: 60
       spawnedGroups:
       - spawnPosition: {fileID: 0}
         entitiesToSpawn:

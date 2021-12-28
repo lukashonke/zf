@@ -1806,14 +1806,14 @@ MonoBehaviour:
   item: {fileID: 11400000, guid: e5ee4926f63878a49a5b6f196e42a8b3, type: 2}
   buyCosts:
   - resource: 0
-    ammount: 3000
+    ammount: 2000
   - resource: 6
     ammount: 400
   - resource: 15
     ammount: 400
   - resource: 8
     ammount: 200
-  researchDuration: 10
+  researchDuration: 60
   originalColor: {r: 0.4433962, g: 0, b: 0, a: 1}
 --- !u!114 &2616591907948663064
 MonoBehaviour:
@@ -2816,12 +2816,12 @@ MonoBehaviour:
   item: {fileID: 11400000, guid: ecf3a8da223e14243b18089774cbb121, type: 2}
   buyCosts:
   - resource: 0
-    ammount: 1000
+    ammount: 400
   - resource: 1
-    ammount: 400
+    ammount: 200
   - resource: 2
-    ammount: 400
-  researchDuration: 10
+    ammount: 200
+  researchDuration: 30
   originalColor: {r: 0.7921569, g: 0.7921569, b: 0.7921569, a: 1}
 --- !u!114 &2436268406789851630
 MonoBehaviour:
@@ -4254,7 +4254,7 @@ MonoBehaviour:
     ammount: 1000
   - resource: 15
     ammount: 100
-  researchDuration: 10
+  researchDuration: 30
   originalColor: {r: 0.38679248, g: 0.16967782, b: 0.26589912, a: 1}
 --- !u!114 &2034567573047288021
 MonoBehaviour:
@@ -4871,7 +4871,7 @@ MonoBehaviour:
     ammount: 1000
   - resource: 2
     ammount: 200
-  researchDuration: 10
+  researchDuration: 30
   originalColor: {r: 0.1509879, g: 0.34080744, b: 0.3679245, a: 1}
 --- !u!114 &4818092297778753666
 MonoBehaviour:
@@ -5154,7 +5154,7 @@ MonoBehaviour:
     ammount: 1000
   - resource: 1
     ammount: 200
-  researchDuration: 10
+  researchDuration: 30
   originalColor: {r: 0.1859516, g: 0.3584906, b: 0.1504984, a: 1}
 --- !u!114 &4672404771273265527
 MonoBehaviour:
@@ -6936,7 +6936,7 @@ MonoBehaviour:
     ammount: 1000
   - resource: 6
     ammount: 100
-  researchDuration: 10
+  researchDuration: 30
   originalColor: {r: 0.3773585, g: 0.33819866, b: 0.16197936, a: 1}
 --- !u!114 &4563255021056271681
 MonoBehaviour:

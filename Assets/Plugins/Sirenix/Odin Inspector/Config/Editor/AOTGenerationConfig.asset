@@ -16,7 +16,7 @@ MonoBehaviour:
   deleteDllAfterBuilds: 1
   AutomateForAllAOTPlatforms: 1
   automateForPlatforms: 1300000005000000
-  lastScan: 637746803665849676
+  lastScan: 637763314362682521
   supportSerializedTypes:
   - TypeName: Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types.AbstractPrefabVariantType,
       Assembly-CSharp
@@ -41,10 +41,18 @@ MonoBehaviour:
   - TypeName: Assets._ProjectGama.Scripts.Data.Ai.Activities.Activity, Assembly-CSharp
     IsCustom: 0
     Emit: 1
+  - TypeName: Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types.AggressivePrefabVariantType,
+      Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
   - TypeName: _ProjectGama.Scripts.Common.Aiming.AimingCallbackType, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffects.AimSpeedBuffEffect, Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
+  - TypeName: Assets._ProjectGama.Scripts.Scriptable.Upgrade.AmmoEffectUpgradeEffect,
+      Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: UnityEngine.AnimationClip, UnityEngine.AnimationModule
@@ -67,6 +75,10 @@ MonoBehaviour:
     IsCustom: 0
     Emit: 1
   - TypeName: System.Boolean, mscorlib
+    IsCustom: 0
+    Emit: 1
+  - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffects.BoostKillRewardEffect,
+      Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffect, Assembly-CSharp
@@ -97,6 +109,9 @@ MonoBehaviour:
       Assembly-CSharp
     IsCustom: 0
     Emit: 1
+  - TypeName: Assets._ProjectGama.Scripts.Scriptable.Upgrade.ChangeRayEffect, Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Mono.Entities.Characters.Character, Assembly-CSharp
     IsCustom: 0
     Emit: 1
@@ -111,6 +126,9 @@ MonoBehaviour:
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Common.CorsorType, Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
+  - TypeName: Assets._ProjectGama.Scripts.Data.AmmoEffects.CustomAmmoEffect, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: _ProjectGama.Scripts.Data.DamageModifiers.DamageModifier, Assembly-CSharp
@@ -192,6 +210,10 @@ MonoBehaviour:
     IsCustom: 0
     Emit: 1
   - TypeName: System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[UnityEngine.Sprite,
+      UnityEngine.CoreModule]], mscorlib
+    IsCustom: 0
+    Emit: 1
+  - TypeName: System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[UnityEngine.Transform,
       UnityEngine.CoreModule]], mscorlib
     IsCustom: 0
     Emit: 1
@@ -496,7 +518,15 @@ MonoBehaviour:
       Assembly-CSharp
     IsCustom: 0
     Emit: 1
+  - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffects.MeleeDamageBuffEffect,
+      Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
   - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffects.MovementSpeedBuffEffect,
+      Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
+  - TypeName: Assets._ProjectGama.Scripts.Data.AmmoEffects.MultipleCustomAmmoEffect,
       Assembly-CSharp
     IsCustom: 0
     Emit: 1
@@ -551,6 +581,10 @@ MonoBehaviour:
   - TypeName: Assets._ProjectGama.Scripts.Common.PrefabIds, Assembly-CSharp
     IsCustom: 0
     Emit: 1
+  - TypeName: System.Nullable`1[[Assets._ProjectGama.Scripts.Common.PrefabIds, Assembly-CSharp]],
+      mscorlib
+    IsCustom: 0
+    Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Scriptable.PrefabVisualSettings, Assembly-CSharp
     IsCustom: 0
     Emit: 1
@@ -595,6 +629,9 @@ MonoBehaviour:
   - TypeName: Assets._ProjectGama.Scripts.Data.AmmoEffects.StunAmmoEffect, Assembly-CSharp
     IsCustom: 0
     Emit: 1
+  - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffects.StunEffect, Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
   - TypeName: UnityEngine.Tilemaps.Tile, UnityEngine.TilemapModule
     IsCustom: 0
     Emit: 1
@@ -611,6 +648,9 @@ MonoBehaviour:
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Mono.Building.TileType, Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
+  - TypeName: UnityEngine.Transform, UnityEngine.CoreModule
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Data.AmmoEffects.TurnToAnotherEntityAmmoEffect,
@@ -651,6 +691,13 @@ MonoBehaviour:
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Mono.Entities.Characters.Worker+CarryingInfo,
       Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
+  - TypeName: Assets._ProjectGama.Scripts.Common.ZombieClass, Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
+  - TypeName: System.Nullable`1[[Assets._ProjectGama.Scripts.Common.ZombieClass,
+      Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage, Assembly-CSharp

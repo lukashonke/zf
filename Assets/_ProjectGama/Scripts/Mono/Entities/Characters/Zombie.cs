@@ -962,7 +962,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             AiOptimizationStatus aiStatus;
             PhysicsOptimizationStatus physicsStatus;
-
+            
             // monster is actively attacking some player
             if (AggressionPoints.Any() || attackTarget != null)
             {
@@ -972,8 +972,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             // monster is moving towards player, but is not seen by player
             else if((scriptedWaveGroup != null && scriptedWaveGroup.behaviour.behaviour != AttackWaveGroupBehaviour.Idle && scriptedWaveGroup.behaviour.behaviour != AttackWaveGroupBehaviour.Guard)
                     || (scriptedBehaviour != null && scriptedBehaviour.behaviour != AttackWaveGroupBehaviour.Idle && scriptedBehaviour.behaviour != AttackWaveGroupBehaviour.Guard) 
-                    || slowlyWanderCloserToPlayer
-                    || (slowlyWanderToAnyBuildings && randomWanderTarget.HasValue)
+                    //|| slowlyWanderCloserToPlayer || (slowlyWanderToAnyBuildings && randomWanderTarget.HasValue)
                     || HasMoveTarget())
             {
                 aiStatus = AiOptimizationStatus.MediumPriority;

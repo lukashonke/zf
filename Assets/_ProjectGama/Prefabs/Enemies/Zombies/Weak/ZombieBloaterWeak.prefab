@@ -698,13 +698,13 @@ MonoBehaviour:
   criticalHitChance: 0
   criticalDamageMultiplier: 5
   isInZombieStorage: 0
-  MinGoldReward: 40
-  MaxGoldReward: 60
+  MinGoldReward: 20
+  MaxGoldReward: 25
   goldAwardedBoostPercent: 0
   essenceAwarded: 40
   essenceAwardedBoostPercent: 0
   extractEssenceDuration: 8
-  burnDuration: 10
+  burnDuration: 5
   burnGoldAwarded: 10
   predictTargetMovement: 1
   isZombieLeader: 0

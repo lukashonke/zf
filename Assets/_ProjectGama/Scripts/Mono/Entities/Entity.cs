@@ -689,6 +689,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         public virtual void UpdatePathfindingGraph(Bounds bounds, bool destroying)
         {
+            Debug.Log("update graphs");
             AstarPath.active.UpdateGraphs(bounds);
             //AstarPath.active.FlushGraphUpdates();
         }
@@ -1073,7 +1074,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         public virtual string GetEntityUiTitle()
         {
-            var nameData = Gamesystem.Instance.nameSettings.GetName(prefabId);
+            var nameData = Gamesystem.Instance.nameSettings.GetNameData(prefabId);
             return nameData?.name;
         }
 
@@ -1089,10 +1090,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// <summary>
         /// returns brief UI friendly description of this entity
         /// </summary>
-        public virtual string GetUiBriefDescription()
+        public virtual string GetUiDescription()
         {
-            var nameData = Gamesystem.Instance.nameSettings.GetName(prefabId);
-            return nameData?.description;
+            var nameData = Gamesystem.Instance.nameSettings.GetNameData(prefabId);
+            if (nameData == null) return "Unknown";
+            
+            var retValue = nameData.shortDescription 
+                           + (!string.IsNullOrEmpty(nameData.additionalDescription) ? (System.Environment.NewLine + nameData.additionalDescription) : "");
+
+            return retValue;
         }
 
         /// <summary>
@@ -1108,14 +1114,37 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             {
                 infoPanel.itemTitle.GetComponent<TextMeshProUGUI>().text = "Info";
             }
-
-            if (GetUiBriefDescription() != null)
+            
+            var nameData = Gamesystem.Instance.nameSettings.GetNameData(prefabId);
+            string briefDescription;
+            string additionalDescription;
+            if (nameData == null)
             {
-                infoPanel.itemBriefDescription.GetComponent<TextMeshProUGUI>().text = GetUiBriefDescription();
+                briefDescription =  "Unknown";
+                additionalDescription = "";
+            }
+            else
+            {
+                briefDescription = nameData.shortDescription;
+                additionalDescription = nameData.additionalDescription;
+            }
+
+            if (briefDescription != null)
+            {
+                infoPanel.itemBriefDescription.GetComponent<TextMeshProUGUI>().text = briefDescription;
             }
             else
             {
                 infoPanel.itemBriefDescription.GetComponent<TextMeshProUGUI>().text = "";
+            }
+            
+            if (additionalDescription != null)
+            {
+                infoPanel.itemAdditionalDescription.GetComponent<TextMeshProUGUI>().text = additionalDescription;
+            }
+            else
+            {
+                infoPanel.itemAdditionalDescription.GetComponent<TextMeshProUGUI>().text = "";
             }
 
             SetupContextMenuDropdown(infoPanel, 1);

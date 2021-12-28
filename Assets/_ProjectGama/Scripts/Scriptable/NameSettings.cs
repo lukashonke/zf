@@ -28,7 +28,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
             names = nameData.ToDictionary(c => c.prefabId, c => c);
         }
 
-        public ItemNames GetName(PrefabIds id)
+        public ItemNames GetNameData(PrefabIds id)
         {
             if(names.Count == 0) Initialize();
             
@@ -47,7 +47,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         prefabId = id,
                         preview = Gamesystem.Instance.visualSettings.GetPrefabIcon(id),
                         name = "TODO",
-                        description = "TODO"
+                        shortDescription = "TODO"
                     });
                 }
             }
@@ -64,12 +64,20 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [ReadOnly]
         public Sprite preview;
         
-        [TableColumnWidth(180, Resizable = false)]
         [ReadOnly]
+        [TableColumnWidth(180, Resizable = false)]
+        [VerticalGroup("Prefab")]
         public PrefabIds prefabId;
 
+        [TableColumnWidth(180, Resizable = false)]
+        [VerticalGroup("Prefab")]
         public string name;
 
-        public string description;
+        [FormerlySerializedAs("description")] 
+        [Multiline(2)]
+        public string shortDescription;
+
+        [Multiline(3)]
+        public string additionalDescription;
     }
 }

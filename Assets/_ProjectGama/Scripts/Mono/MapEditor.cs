@@ -138,6 +138,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             
             public GameObject itemTitle;
             public GameObject itemBriefDescription;
+            public GameObject itemAdditionalDescription;
             public GameObject upgradesContainer;
             public GameObject buildingInfo;
             public GameObject itemActionsPanel;
@@ -158,6 +159,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 
                 itemTitle = this.entityClickInfo.GetChildByNameRecursively("ItemTitle"),
                 itemBriefDescription = this.entityClickInfo.GetChildByNameRecursively("ItemBriefDescription"),
+                itemAdditionalDescription = this.entityClickInfo.GetChildByNameRecursively("ItemAdditionalDescription"),
                 upgradesContainer = this.entityClickInfo.GetChildByNameRecursively("UpgradesContainer"),
                 buildingInfo = this.entityClickInfo.GetChildByNameRecursively("BuildingInfo"),
                 itemActionsPanel = this.entityClickInfo.GetChildByNameRecursively("ItemActionsPanel"),
@@ -2516,6 +2518,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             var buildCostPanel = buildTooltip.GetChildByNameRecursively("ItemCostPanel");
             var dailyCostPanel = buildTooltip.GetChildByNameRecursively("ItemDailyCostLabel");
+            
+            var nameData = Gamesystem.Instance.nameSettings.GetNameData(data.id);
 
             foreach (Transform child in buildCostPanel.transform)
             {
@@ -2529,7 +2533,13 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             buildTooltip.GetChildByNameRecursively("ItemTitle").GetComponent<TextMeshProUGUI>().text = $"{data.label}";
 
-            buildTooltip.GetChildByNameRecursively("ItemBriefDescription").GetComponent<TextMeshProUGUI>().text = $"{(data.descriptionFunc != null ? data.descriptionFunc() : (data.description ?? ""))}";
+            var description = data.description;
+            if (nameData != null && nameData.prefabId != PrefabIds.Unknown)
+            {
+                description = nameData.shortDescription;
+            }
+
+            buildTooltip.GetChildByNameRecursively("ItemBriefDescription").GetComponent<TextMeshProUGUI>().text = $"{(data.descriptionFunc != null ? data.descriptionFunc() : (description ?? ""))}";
 
             List<string> additionalDescription = null;
             if (data.additionalDescriptionFunc != null)

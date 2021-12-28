@@ -65,7 +65,7 @@ MonoBehaviour:
         Assembly-CSharp
     - Name: rangeToScanForStructures
       Entry: 4
-      Data: 20
+      Data: 25
     - Name: movedDistancePerSecond
       Entry: 4
       Data: 0.032

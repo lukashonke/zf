@@ -68,7 +68,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
             openDirection = GetForwardVector(-90);
 
-            UpdatePathfinding();
+            UpdatePathfindingGraph(GetPathfindingBounds(), false);
         }
 
         public override Vector3 GetPosition()
@@ -155,7 +155,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             base.Update();
 
-            if (isMoving && Time.time > nextTimeDoorCanChange)
+            if (isMoving && Time.time > nextTimeDoorCanChange && isAlive)
             {
                 if (targetOpened && openStatus < openTarget)
                 {
@@ -273,6 +273,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 AstarPath.active.UpdateGraphs(update, Single.MinValue);
 
                 AstarPath.active.FlushGraphUpdates();*/
+            }
+        }
+
+        public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
+        {
+            if (destroying)
+            {
+                Utils.UpdatePathfindingGraph(GetPathfindingBounds(), (node) => node.Tag = 0);       
+            }
+            else
+            {
+                Utils.UpdatePathfindingGraph(GetPathfindingBounds(), (node) => node.Tag = (uint) (opened ? 0 : 1));    
             }
         }
 

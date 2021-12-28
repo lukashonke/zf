@@ -16,7 +16,6 @@ using Newtonsoft.Json;
 using ParadoxNotion.Design;
 using Sirenix.OdinInspector;
 using Sirenix.Serialization;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.Serialization;
@@ -28,6 +27,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
     public class ScenarioSettings : SerializedMonoBehaviour
     {
         public PlayableDirector director;
+        
+        public Dictionary<string, Transform> monsterSpawns;
         
         public bool continuousAttacksPaused;
         
@@ -50,7 +51,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             continuousAttacksPaused = val;
         }
     }
-
+    
     /*[Serializable]
     public class Event
     {
@@ -250,7 +251,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [Sirenix.OdinInspector.EnableIf("@type == MessageType.Notification || type == MessageType.BottomNotification")]
         public bool closable;
 
-        [HideInInspector] public Guid guid;
+        [HideInInspector][NonSerialized] public Guid guid;
 
         public void Trigger()
         {
@@ -331,7 +332,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [Sirenix.OdinInspector.ShowIf("notifyAboutAttackInAdvance")]
         public int preAttackNotifySeconds = 60;
         
-        [TableList()]
+        [TableList()] // TODO rewrite to ScenarioSettings reference
         [LabelText("Spawned monsters")]
         public List<AttackWaveGroup> spawnedGroups = new List<AttackWaveGroup>();
 
@@ -396,7 +397,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             }
         }
 
-        private bool isFinished;
+        [NonSerialized]private bool isFinished;
         [NonSerialized] private bool wasSpawned = false;
 
         public bool IsFinished => isFinished;
@@ -412,7 +413,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             }
         }
 
-        private Action finishCallback;
+        [NonSerialized] private Action finishCallback;
         public void SetFinishCallback(Action action)
         {
             finishCallback = action;
@@ -480,11 +481,25 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [Tooltip("Control where they will spawn")]
         [SceneObjectsOnly]
         [Title("Default spawns")]
-        public List<Transform> defaultSpawns = new List<Transform>();
+        public List<string> defaultSpawns = new List<string>();
 
         [Tooltip("If true, each spawned enemy will spawn on all these spawns. If false, one spawn will be chosen randomly.")]
         [Sirenix.OdinInspector.ShowIf("@defaultSpawns.Count > 0")]
         public bool spawnOnAllSpawns;
+        
+        [NonSerialized] private List<Transform> defaultSpawnsInScene;
+        public List<Transform> DefaultSpawnsInScene
+        {
+            get
+            {
+                if (defaultSpawnsInScene == null)
+                {
+                    defaultSpawnsInScene = defaultSpawns.Select(s => Gamesystem.Instance.scenarioSettings.monsterSpawns[s]).ToList();
+                }
+
+                return defaultSpawnsInScene;
+            }
+        }
 
         public void OnStart()
         {
@@ -531,16 +546,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                     kp.nextSpawnTime = kp.lastSpawnTime + (60 / kp.GetCountPerMinute(Time.time));
 
                     List<Transform> spawnPositions;
-                    bool doSpawnOnAllSpawns;
+                    bool doSpawnOnAllSpawns = false;
 
-                    if (kp.spawns != null && kp.spawns.Any())
+                    if (kp.SpawnsInScene != null && kp.SpawnsInScene.Any())
                     {
-                        spawnPositions = kp.spawns;
+                        spawnPositions = kp.SpawnsInScene;
                         doSpawnOnAllSpawns = kp.spawnOnAllSpawns;
                     }
                     else
                     {
-                        spawnPositions = defaultSpawns;
+                        spawnPositions = DefaultSpawnsInScene;
                         doSpawnOnAllSpawns = spawnOnAllSpawns;
                     }
 
@@ -673,19 +688,33 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [VerticalGroup("Spawns")]
         [SceneObjectsOnly]
         [TableColumnWidth(250, resizable: false)]
-        public List<Transform> spawns = new List<Transform>();
-        
+        public List<string> spawns = new List<string>();
+
+        [NonSerialized] private List<Transform> spawnsInScene;
+        public List<Transform> SpawnsInScene
+        {
+            get
+            {
+                if (spawnsInScene == null)
+                {
+                    spawnsInScene = spawns.Select(s => Gamesystem.Instance.scenarioSettings.monsterSpawns[s]).ToList();
+                }
+
+                return spawnsInScene;
+            }
+        }
+
         [VerticalGroup("Spawns")]
         [Sirenix.OdinInspector.ShowIf("@spawns.Count > 0")]
         [LabelWidth(200)]
         [TableColumnWidth(250, resizable: false)]
         public bool spawnOnAllSpawns;
         
-        [HideInInspector][ReadOnly] public float nextSpawnTime;
+        [HideInInspector][ReadOnly][NonSerialized] public float nextSpawnTime;
 
-        [HideInInspector][ReadOnly] public float lastSpawnTime = 0;
+        [HideInInspector][ReadOnly][NonSerialized] public float lastSpawnTime = 0;
         
-        [HideInInspector][ReadOnly] public float startAtTime = 0;
+        [HideInInspector][ReadOnly][NonSerialized] public float startAtTime = 0;
 
         public void Recalculate(float time)
         {

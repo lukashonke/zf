@@ -750,7 +750,16 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
 
             action.actionPlaceholder.tooltipTitle.text = action.shownLabel;
-            action.actionPlaceholder.tooltipDescription.text = action.defaultDescription;
+            
+            if (action is PlayerBuyOrder bo)
+            {
+                action.actionPlaceholder.tooltipDescription.text = bo.menuItem.description;
+            }
+            else
+            {
+                action.actionPlaceholder.tooltipDescription.text = action.defaultDescription;    
+            }
+            
             //action.text.text = action.shownLabel;
 
             if (action.iconFunc != null)

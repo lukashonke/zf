@@ -49,9 +49,8 @@ MonoBehaviour:
       Data: 
   name: Establish Colony
   shortDescription: Unlocks Trap Upgrades, mining Iron and Explosium and new buildings.
-  longDescription: 'Greatly improve your defenses with trap upgrades, mine Iron and
-    Explosium with Advanced Resource Collector and buy combat and economical upgrades
-    in Forge, Central Storage and Tavern. '
+  longDescription: 'After establishing basic resource mining, you are now ready to
+    progress and upgrade your defence and combat capabilities. '
   icon: {fileID: 21300000, guid: e0d6a25a46afce64daeb9c9e0144b3c5, type: 3}
   requiresUnlocked: 
   requiresPurchased: []
