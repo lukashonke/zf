@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Security.AccessControl;
+using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
@@ -22,25 +23,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
     {
         private readonly bool keepPositionAroundSpawn;
 
-        /// <summary>
-        /// min duration to wait after random path ended, before selecting a new random path
-        /// </summary>
-        public float minPauseDuration = 0;
-
-        /// <summary>
-        /// max duration to wait after random path ended, before selecting a new random path
-        /// </summary>
-        public float maxPauseDuration = 0;
-
-        /// <summary>
-        /// time when next random path can be selected
-        /// </summary>
-        private float nextWanderTime = 0;
-
         private Vector3? basePosition;
-
-        private float nextMoveWanderTime = 0;
-        private const float moveWanderInterval = 0.9f;
 
         private float recalculatePathToPlayerInterval = 15f;
         private float firstRecalculatePathToPlayerInterval = 3f;
@@ -88,10 +71,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                 return;
             }
 
-            if (nextWanderTime < Time.time && character.attackTarget == null)
+            if (character.attackTarget == null)
             {
-                nextWanderTime = Time.time + Random.Range(minPauseDuration, maxPauseDuration);
-
                 if (keepPositionAroundSpawn)
                 {
                     TrySetWanderAroundSpawn(character);
@@ -130,7 +111,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                     }
                 }
                 
-                if ((zombie.slowlyWanderCloserToPlayer || character.randomWanderTarget.HasValue) && Time.time > nextMoveWanderTime)
+                if ((zombie.slowlyWanderCloserToPlayer || character.randomWanderTarget.HasValue))
                 {
                     var fromPosition = character.GetPosition();
                     var playerDestination = character.randomWanderTarget ?? Utils.GetAttackPlayerDestination(fromPosition, zombie.prefabId, zombie.zombieClass);
@@ -142,8 +123,27 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
                     hadRandomWanderTarget = character.randomWanderTarget.HasValue;
 
-                    if (Utils.Dist2(fromPosition, playerDestination) > 1)
+                    var dist = Utils.Dist2(fromPosition, playerDestination);
+
+                    if (dist > 1)
                     {
+                        if (zombie.randomAggressivity != null && Gamestatus.Instance.environmentState != EnvironmentState.Day)
+                        {
+                            if (zombie.randomAggressivity.chancePerSecondToAttackInsteadOfCrawl > 0)
+                            {
+                                var chance = (int) (zombie.randomAggressivity.chancePerSecondToAttackInsteadOfCrawl *
+                                                    Gamesystem.Instance.scenarioSettings
+                                                        .chanceReducePerDistanceToAttackRightAway.Evaluate(dist));
+                                
+                                if (Utils.ChanceCheck(chance, 1000))
+                                {
+                                    character.SetWandering(false);
+                                    zombie.SetMoveTarget(() => playerDestination, pathType: MovementPathType.ScriptedAiPath);
+                                    return true;
+                                }
+                            }
+                        }
+                        
                         if (Time.time > nextRecalculatePathToPlayer)
                         {
                             nextRecalculatePathToPlayer = Time.time + recalculatePathToPlayerInterval;
@@ -178,11 +178,9 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                     if (this.pathInterpolator != null)
                     {
                         this.pathInterpolator.distance += character.GetRandomWanderDistanceDecreasePerSecond();
-
+                        
                         basePosition = this.pathInterpolator.position;
                     }
-
-                    nextMoveWanderTime = Time.time + moveWanderInterval;
                 }
             }
 

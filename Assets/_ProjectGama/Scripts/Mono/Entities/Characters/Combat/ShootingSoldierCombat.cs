@@ -74,6 +74,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             return attackTargetDistance < soldier.maxShootDistance;
         }
 
+        private float nextAimbarUpdate;
+        private const float aimbarUpdateInterval = 0.05f;
+
         public override void Update()
         {
             var soldier = (Soldier) character;
@@ -150,7 +153,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                             if (soldier.aimBar.show)
                             {
                                 soldier.aimBar.value = (int)(aimingTime * 1000); // to ms
-                                soldier.statusbar.Recalculate(soldier.aimBar);
+
+                                if (Time.time > nextAimbarUpdate)
+                                {
+                                    nextAimbarUpdate = Time.time + aimbarUpdateInterval;
+                                    soldier.statusbar.Recalculate(soldier.aimBar);
+                                }
                             }
                             
                             SetAimAnimation(soldier, false);

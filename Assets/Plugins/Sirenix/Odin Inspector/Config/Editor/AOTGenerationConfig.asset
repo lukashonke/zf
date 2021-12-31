@@ -16,7 +16,7 @@ MonoBehaviour:
   deleteDllAfterBuilds: 1
   AutomateForAllAOTPlatforms: 1
   automateForPlatforms: 1300000005000000
-  lastScan: 637763314362682521
+  lastScan: 637765663762480549
   supportSerializedTypes:
   - TypeName: Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types.AbstractPrefabVariantType,
       Assembly-CSharp

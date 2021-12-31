@@ -18,13 +18,14 @@ namespace Assets._ProjectGama.Scripts.Mono.PrefabVariants
         {
             if (this.transform == null) return;
             if (this.transform.childCount == 0) return;
+
+            foreach (Transform child in transform)
+            {
+                child.transform.parent = this.transform.parent;
+
+                ApplyOnStart(child.gameObject);    
+            }
             
-            var child = this.transform.GetChild(0);
-
-            child.transform.parent = this.transform.parent;
-
-            ApplyOnStart(child.gameObject);
-
             var light = this.gameObject.GetComponent<Light2D>();
             if (light != null) // workaround - light not being disabled when object is destroyed
             {

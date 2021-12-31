@@ -808,7 +808,7 @@ MonoBehaviour:
   reloadTrapSpeedAdd: 0
   assignedWorkers: []
   triggeredBy: []
-  maxTriggerDistanceFromTrap: 10
+  maxTriggerDistanceFromTrap: 7
   isReloading: 0
   canBeActivatedByFriendly: 1
   triggerThickness: 0.5
@@ -836,7 +836,7 @@ MonoBehaviour:
   projectilePierceChance: 0
   projectilePierceMaxCount: 1
   projectilePierceChanceDecreaseWhenPenetrated: 0
-  maxAngleToAutoFire: 45
+  maxAngleToAutoFire: 360
   maxAngleToHelpAim: 4.5
   nextFireTime: 0
   nextCanResetRotationTime: 0

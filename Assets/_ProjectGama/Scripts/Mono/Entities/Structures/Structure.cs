@@ -639,6 +639,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             GameobjectHolder.Instance.AddStructure(this);
 
+            if (isBuilding)
+            {
+                GameobjectHolder.Instance.buildings.Add(this);
+            }
+
             if (unmaskFow)
             {
                 this.fowUnmask = FowUnmask.Create(gameObject, unmaskFowSize.x, unmaskFowSize.y);
@@ -649,6 +654,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public override void UnregisterObject()
         {
             GameobjectHolder.Instance.RemoveStructure(this);
+
+            if (isBuilding)
+            {
+                GameobjectHolder.Instance.buildings.Remove(this);
+            }
 
             if (unmaskFow)
             {

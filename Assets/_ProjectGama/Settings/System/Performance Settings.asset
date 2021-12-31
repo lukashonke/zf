@@ -25,9 +25,9 @@ MonoBehaviour:
   - queue: 1
     jobsPerFrame: 30
   - queue: 2
-    jobsPerFrame: 10
+    jobsPerFrame: 30
   - queue: 3
-    jobsPerFrame: 10
+    jobsPerFrame: 30
   - queue: 4
     jobsPerFrame: 30
   - queue: 5

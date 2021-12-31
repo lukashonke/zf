@@ -223,6 +223,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             data.dirty = true;
             anyDirty = true;
+            
+            //Debug.Log("recalc: " + data.GetType().Name);
         }
 
         public void HideAll()

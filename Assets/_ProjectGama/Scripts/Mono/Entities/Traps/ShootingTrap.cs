@@ -507,7 +507,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             {
                 if (canAutoAim)
                 {
-                    var heading = Utils.GetHeading(placeholderHeading, Utils.PingBetweenAngles(maxAngleToAutoFire, 20));
+                    var heading = Utils.GetHeading(placeholderHeading, Utils.PingBetweenAngles(maxAngleToAutoFire, 30));
                     var heading1 = Utils.GetHeading(placeholderHeading, maxAngleToAutoFire);
                     var heading2 = Utils.GetHeading(placeholderHeading, -maxAngleToAutoFire);
 

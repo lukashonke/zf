@@ -31,6 +31,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         public Dictionary<string, Transform> monsterSpawns;
         
         public bool continuousAttacksPaused;
+
+        [Tooltip("Podle vzdalenosti k attack targetu pri random crawlovani, sance ze zombik se rozbehne zautocit se vynasobi timto cislem. Vzdalenost je v druhe mocnine.")]
+        public AnimationCurve chanceReducePerDistanceToAttackRightAway;
         
         public void Awake()
         {

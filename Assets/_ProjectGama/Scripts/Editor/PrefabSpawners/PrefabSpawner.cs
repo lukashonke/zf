@@ -7,6 +7,7 @@ using Assets._ProjectGama.Scripts.Mono.PrefabVariants;
 using Assets._ProjectGama.Scripts.Util;
 using Sirenix.OdinInspector;
 using Sirenix.Utilities;
+using UnityEditor;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -32,6 +33,21 @@ namespace Assets._ProjectGama.Scripts.Scriptable.PrefabSpawners
         [VerticalGroup("Title")]
         [HideLabel]
         public string variantName;*/
+
+        public GameObject GetGoInScene()
+        {
+            var world = GameObject.Find("World");
+            var tr = world.transform.Find("MonsterVariant_" + variant.gameObject.name);
+            if (tr == null)
+            {
+                tr = (PrefabUtility.InstantiatePrefab(variant.gameObject) as GameObject).transform; // spawn variant GO
+                tr.gameObject.name = "MonsterVariant_" + tr.gameObject.name;
+                tr.transform.parent = world.transform;
+                tr.transform.position = Vector3.zero;
+            }
+
+            return tr.gameObject;
+        }
         
         [TableColumnWidth(170, Resizable = false)]
         [VerticalGroup("Variant")]

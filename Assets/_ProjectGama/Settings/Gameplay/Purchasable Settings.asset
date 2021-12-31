@@ -412,7 +412,7 @@ MonoBehaviour:
         ammount: 400
       - resource: 2
         ammount: 200
-      - resource: 6
+      - resource: 15
         ammount: 150
       buyDuration: 30
       purchasable: {fileID: 11400000, guid: e8dc84c006f13874f97315e648916ec8, type: 2}

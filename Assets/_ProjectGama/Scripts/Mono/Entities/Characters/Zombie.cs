@@ -60,10 +60,30 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [Tooltip("If 0, experience is only awarded if the soldier deals any damage to this zombie. If > 0, experience is given to all soldiers near the zombie in this distance.")]
         public float experienceAwardedRadius = 20f;
 
+        [FoldoutGroup("AI")]
+        public MonsterRandomAggressivity randomAggressivity = null;
+        
+        [Serializable]
+        public class MonsterRandomAggressivity
+        {
+            public bool enable = false;
+
+            public float scheduleWanderToBuildingsMinTime;
+            public float scheduleWanderToBuildingsMaxTime;
+
+            public bool doSlowlyWanderCloserToPlayer;
+            public bool doSlowlyWanderToAnyBuildings;
+
+            [Title("0 = 0%, 1000 = 100%")]
+            public int chancePerSecondToAttackInsteadOfCrawl = 0;
+
+            [NonSerialized] public float scheduleChangeTime;
+        }
+        
         [JsonProperty]
         [FoldoutGroup("AI")]
         [Tooltip("TODO")]
-        public bool slowlyWanderCloserToPlayer = true;
+        public bool slowlyWanderCloserToPlayer = false;
 
         [JsonProperty]
         [FoldoutGroup("AI")]
@@ -169,6 +189,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Combat")][Tooltip("Position of the attacker who damaged this zombie while it had no attack target.")]
         public Vector3? damagedByUnknownTargetPos = null;
 
+        [HideInInspector]public Entity damagedByUnknownTargetEntity;
+
         [FoldoutGroup("Combat")] [Tooltip("TODO")][ReadOnly]
         public bool wasSuckedInByTrap = false;
 
@@ -225,6 +247,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (combat == null)
             {
                 combat = new GenericMeleeCombat(this);
+            }
+
+            if (randomAggressivity != null && randomAggressivity.enable)
+            {
+                randomAggressivity.scheduleChangeTime = Random.Range(randomAggressivity.scheduleWanderToBuildingsMinTime, randomAggressivity.scheduleWanderToBuildingsMaxTime);
             }
 
             Initialize();
@@ -298,7 +325,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             Ai.Modules.Add(new LeadZombieModule(aiUpdateInterval));
 
-            Ai.Modules.Add(new RandomWanderModule(aiUpdateInterval, true));
+            Ai.Modules.Add(new RandomWanderModule(1f, true));
 
             Ai.Modules.Add(new FollowNoiseModule(aiUpdateInterval));
 
@@ -492,9 +519,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (zombieRageBar != null)
             {
-                zombieRageBar.show = false;
+                if (zombieRageBar.shown)
+                {
+                    zombieRageBar.show = false;
 
-                statusbar.Recalculate(zombieRageBar);
+                    statusbar.Recalculate(zombieRageBar);
+                }
             }
         }
 
@@ -921,6 +951,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 damagedByUnknownTarget = true;
                 lastDamagedbyUnknownTargetTime = Time.time;
                 damagedByUnknownTargetPos = dealer?.GetPosition();
+                damagedByUnknownTargetEntity = dealer.GetRepresentingEntity();
             }
 
             lastDamagedTime = Time.time;
@@ -987,6 +1018,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             SetOptimizationStatus(aiStatus);
             SetOptimizationStatus(physicsStatus);
+
+            if (randomAggressivity != null && randomAggressivity.enable && randomAggressivity.scheduleChangeTime < Time.time)
+            {
+                if (randomAggressivity.doSlowlyWanderCloserToPlayer)
+                {
+                    slowlyWanderCloserToPlayer = true;
+                    Debug.Log("updated to slowly wander to player");
+                }
+
+                if (randomAggressivity.doSlowlyWanderToAnyBuildings)
+                {
+                    slowlyWanderToAnyBuildings = true;
+                    Debug.Log("updated to slowly wander");
+                }
+            }
         }
 
         public override bool IsAiFullyEnabled()

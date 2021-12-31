@@ -43,7 +43,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public List<Room> rooms = new List<Room>();
         public Dictionary<Vector3Int, int> customFloors = new Dictionary<Vector3Int, int>();
         public List<ConstructionEntity> constructionEntities = new List<ConstructionEntity>();
-        
+        public List<Structure> buildings = new List<Structure>();
+
         public Dictionary<PrefabIds, List<Entity>> entitiesByPrefabId = new Dictionary<PrefabIds, List<Entity>>();
 
         public List<Character> movables = new List<Character>();

@@ -205,8 +205,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                 {
                     if (character.parentEntity.GetEntity() is Wall wall)
                     {
-
-                        if (hitEntity != null && wall.neighbourWalls.Contains(hitEntity))
+                        if (hitEntity != null && wall.neighbourWalls.Where(w => !w.HasTrap()).Contains(hitEntity))
                         {
                             continue;
                         }

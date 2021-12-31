@@ -246,6 +246,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  anyDirty: 0
 --- !u!114 &8836939977304326257
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -316,6 +317,9 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: healthBar
+      Entry: 6
+      Data: 
     - Name: markedCarriedById
       Entry: 7
       Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
@@ -577,7 +581,6 @@ MonoBehaviour:
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
   fowEvents: {fileID: 0}
-  healthbar: {fileID: 0}
   statusbar: {fileID: 0}
   spriteRenderer: {fileID: 0}
   parentCompositeStructure: {fileID: 0}
@@ -610,6 +613,7 @@ MonoBehaviour:
   builtByWorker: 1
   buildCapacityTokens: 1
   buildDuration: 12
+  HasKillIndicator: 0
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
   colliderWithWalls: {fileID: 0}
@@ -621,6 +625,7 @@ MonoBehaviour:
   hasGamaPath: 0
   seeker: {fileID: 0}
   rvoController: {fileID: 0}
+  hasRvoController: 0
   renderer: {fileID: 0}
   shadowRenderer: {fileID: 0}
   bloodPrefabs: []
@@ -646,6 +651,7 @@ MonoBehaviour:
   lastHeardSoundIntensity: 0
   canSeeThroughDoor: 0
   aiStatus: 0
+  disableRvoOnIdle: 0
   hearSoundMinIntensity: 50
   minHearSoundChance: 5
   hearSoundChanceIncreasePerIntensityPoint: 1
@@ -654,7 +660,6 @@ MonoBehaviour:
   isRandomRageMoving: 0
   enemiesSeenCount: 0
   aiMovementBlockedUntil: 0
-  stunnedUntil: 0
   isStunned: 0
   sedatedUntil: 0
   regenerateHpAmount: 1
@@ -680,6 +685,7 @@ MonoBehaviour:
   isMovementStoppedDueToMeleeAttack: 0
   isMovementStoppedDueToMeleeAttackTime: 0
   meleeDamage: 10
+  meleeDamageMul: 1
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1
@@ -709,6 +715,7 @@ MonoBehaviour:
   structureStandingOn: {fileID: 0}
   currentVisualsName: 
   transformationCoroutineRunning: 0
+  defaultSpriteColor: {r: 0, g: 0, b: 0, a: 0}
   trapTrigger: {fileID: 0}
   workerAccessPoint: {fileID: 0}
   tiles: []
@@ -719,7 +726,7 @@ MonoBehaviour:
   reloadTrapSpeedAdd: 0
   assignedWorkers: []
   triggeredBy: []
-  maxTriggerDistanceFromTrap: 10
+  maxTriggerDistanceFromTrap: 7
   isReloading: 0
   canBeActivatedByFriendly: 1
   triggerThickness: 0.5
@@ -747,7 +754,7 @@ MonoBehaviour:
   projectilePierceChance: 0
   projectilePierceMaxCount: 1
   projectilePierceChanceDecreaseWhenPenetrated: 0
-  maxAngleToAutoFire: 60
+  maxAngleToAutoFire: 360
   maxAngleToHelpAim: 3
   nextFireTime: 0
   nextCanResetRotationTime: 0
@@ -759,6 +766,7 @@ MonoBehaviour:
   damagePerInterval: 5
   hitEffectInterval: 0.5
   hitEffectLifetime: 1
+  burnAwardMul: 1
   hitEffectTemplate: {fileID: 2708878423271103129, guid: cbb249ab7385c4e41ac7e5f8b8b24dc1,
     type: 3}
   corpseDestroyPolicy: 0

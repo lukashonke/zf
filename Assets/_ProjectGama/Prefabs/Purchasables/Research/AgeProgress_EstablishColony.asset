@@ -65,4 +65,4 @@ MonoBehaviour:
       _baseInfo: _ProjectGama.Scripts.Common.UpgradableConstants|age
     setType: 0
     value: 1
-  unlocks: 7f0000007e0000008000000082000000
+  unlocks: 7f0000007e00000080000000820000003500000039000000

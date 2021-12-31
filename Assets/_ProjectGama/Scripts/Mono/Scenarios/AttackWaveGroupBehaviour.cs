@@ -11,6 +11,8 @@
         WanderToPoint,
         RandomWander,
 
-        Guard
+        Guard,
+        
+        MoveToPlayerOrRandomBuilding
     }
 }

@@ -36,5 +36,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [ShowIf("behaviour", AttackWaveGroupBehaviour.AttackTarget)]
         [Tooltip("Will only attack target and nothing else.")]
         public bool attackOnlyTarget;
+        
+        [ShowIf("behaviour", AttackWaveGroupBehaviour.MoveToPlayerOrRandomBuilding)]
+        public int chanceToMoveToBuilding;
     }
 }

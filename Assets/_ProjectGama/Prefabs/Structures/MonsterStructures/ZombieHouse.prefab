@@ -156,9 +156,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 96351001
-  m_SortingLayer: -7
-  m_SortingOrder: 0
+  m_SortingLayerID: 1733145279
+  m_SortingLayer: -2
+  m_SortingOrder: 3
   m_Sprite: {fileID: 21300000, guid: 3362110546df0474f91c6d840890b73d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -304,7 +304,19 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 12
-      Data: 1
+      Data: 2
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 8
+    - Name: $v
+      Entry: 3
+      Data: 100
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: 
       Entry: 7
       Data: 
@@ -313,7 +325,7 @@ MonoBehaviour:
       Data: 0
     - Name: $v
       Entry: 3
-      Data: 1000
+      Data: 200
     - Name: 
       Entry: 8
       Data: 
@@ -378,7 +390,7 @@ MonoBehaviour:
   tilesPositions: []
   width: 3
   height: 3
-  regenerateHpAmount: 10
+  regenerateHpAmount: 0
   regenerateHpIntervalSec: 1
   delayToRegenerateHpSinceReceivedDamage: 10
   canBeAttackedWhenSeen: 1
@@ -394,15 +406,15 @@ MonoBehaviour:
   isBuilding: 1
   spawnEntitySettings:
   - entitiesToSpawn:
-    - prefab: {fileID: 7315946960774672195, guid: 3d64177c212136f4eaa5046a20862aa5,
+    - prefab: {fileID: 7315946960774672195, guid: 03a2115033847fa4ca59717a3592c7c1,
         type: 3}
       minCount: 1
-      maxCount: 1
+      maxCount: 5
       increaseWithRepetition: 0
       radius: 1
       specialType: 0
     spawnAtHpPercentIsRepeated: 1
-    spawnAtHpPercent: 3
+    spawnAtHpPercent: 10
     nextSpawnHpPercentAt: 0
   instantAggressionForSpawnedZombiesDuringAttack: 5
 --- !u!61 &4675731991645147390

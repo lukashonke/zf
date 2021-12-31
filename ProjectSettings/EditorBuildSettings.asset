@@ -5,21 +5,6 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
-    path: Assets/_ProjectGama/Scenes/Menu.unity
-    guid: 0b90a55dc7be5f9479a38a6accbbffbf
-  - enabled: 0
-    path: Assets/_ProjectGama/Scenes/_Obsolete/PoC.unity
-    guid: b7149cd9f009d004bab2b1a8fc986bac
-  - enabled: 0
-    path: Assets/_ProjectGama/Scenes/_Obsolete/Defense.unity
-    guid: 22ea878a129545a42a340e12d42cdf85
-  - enabled: 0
-    path: Assets/_ProjectGama/Scenes/GraphicsAndAnimationsShowcase.unity
-    guid: 7837c6e61dce03041aab3d3f48765940
-  - enabled: 0
-    path: Assets/_ProjectGama/Scenes/PoC2.unity
-    guid: 8c67ef5b1a4d02744b30029c5962c7ae
   - enabled: 1
     path: Assets/_ProjectGama/Scenes/PoC2_current.unity
     guid: 225771360c794b34aabbe30a55fa8442

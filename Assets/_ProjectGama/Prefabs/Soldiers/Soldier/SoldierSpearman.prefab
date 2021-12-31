@@ -632,7 +632,7 @@ MonoBehaviour:
   isCurrentlyMeleeAttacking: 0
   isMovementStoppedDueToMeleeAttack: 0
   isMovementStoppedDueToMeleeAttackTime: 0
-  meleeDamage: 90
+  meleeDamage: 100
   meleeDamageMul: 1
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 1.25
@@ -664,6 +664,7 @@ MonoBehaviour:
   currentVisualsName: 
   transformationCoroutineRunning: 0
   defaultSpriteColor: {r: 0, g: 0, b: 0, a: 0}
+  attackTargetVisualiser: {fileID: 0}
   movementPathVisualiser: {fileID: 0}
   onSelectedSound: 
   onOrderSound: GenericOrder
@@ -685,20 +686,20 @@ MonoBehaviour:
   isUnhappy: 0
   notifyPlayerWhenLevelUp: 0
   happinessMovementMul: 1
+  maxAttackers: 10
+  blockMovementOnMeleeAttackHitDuration: 1.25
+  maxDistanceToAutoAttackEnemy: 5
   muzzle: {fileID: 3712731638593126599}
   shootEffect: {fileID: 3712731638608501159}
   weapon: {fileID: 4425631357084348712}
   shotSound: 
   reloadSound: 
   reloadFinishSound: 
-  attackTargetVisualiser: {fileID: 0}
   skills: []
   aggressionReduceInterval: 3
   aiUpdateInterval: 0.5
   visibilityRange: 7
   instantRotateTowardsTargetBeforeFiring: 0
-  maxAttackers: 10
-  maxDistanceToAutoAttackEnemy: 5
   heroReviveTime: 60
   meleeCriticalHitChance: 0
   meleeCriticalDamageMultiplier: 4
@@ -824,7 +825,6 @@ MonoBehaviour:
   canFullAutoFire: 0
   canBurstFire: 0
   isAiming: 0
-  blockMovementOnMeleeAttackHitDuration: 1.25
 --- !u!114 &7742578782498104350
 MonoBehaviour:
   m_ObjectHideFlags: 0

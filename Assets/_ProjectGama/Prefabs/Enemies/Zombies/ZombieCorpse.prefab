@@ -679,10 +679,17 @@ MonoBehaviour:
   maxWanderDistance: 5
   experienceAwarded: 10
   experienceAwardedRadius: 20
+  randomAggressivity:
+    enable: 1
+    scheduleWanderToBuildingsMinTime: 60
+    scheduleWanderToBuildingsMaxTime: 1800
+    doSlowlyWanderCloserToPlayer: 0
+    doSlowlyWanderToAnyBuildings: 1
+    chancePerSecondToAttackInsteadOfCrawl: 10
   slowlyWanderCloserToPlayer: 0
   slowlyWanderToAnyBuildings: 0
-  slowlyWanderToAnyStructureRadius: 0
-  wanderCloserToPlayerDistancePerSecond: 0.032
+  slowlyWanderToAnyStructureRadius: 40
+  wanderCloserToPlayerDistancePerSecond: 1
   attackWaveGroupBehaviourIndex: 0
   rampageAttackTargets: []
   rampageAttackTargetsSave: 
@@ -715,6 +722,7 @@ MonoBehaviour:
   damagedByUnknownTarget: 0
   lastDamagedbyUnknownTargetTime: 0
   lastDamagedTime: 0
+  damagedByUnknownTargetEntity: {fileID: 0}
   wasSuckedInByTrap: 0
   isClimbingWall: 0
   isOnWall: 0

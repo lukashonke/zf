@@ -15,7 +15,13 @@ namespace Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types
             {
                 if (entity is Zombie z)
                 {
+                    if (z.randomAggressivity != null)
+                    {
+                        z.randomAggressivity.enable = false;
+                    }
+                    
                     z.slowlyWanderCloserToPlayer = false;
+                    z.slowlyWanderToAnyBuildings = false;
                 }
             }        
         }

@@ -434,16 +434,16 @@ namespace _ProjectGama.Scripts.Editor
             {
                 if (this.variant != null && this.variant.variant != null)
                 {
-                    obj = PrefabUtility.InstantiatePrefab(variant.variant.gameObject) as GameObject; // spawn variant GO
-                    obj.name = obj.name + item.GetPrefabToSpawn().gameObject.name;
-                    PrefabUtility.InstantiatePrefab(item.GetPrefabToSpawn().gameObject, obj.transform); // spawn object GO under the variant
+                    var parent = variant.GetGoInScene();
+                    //obj = PrefabUtility.InstantiatePrefab(variant.variant.gameObject) as GameObject; // spawn variant GO
+                    //obj.name = obj.name + item.GetPrefabToSpawn().gameObject.name;
+                    obj = PrefabUtility.InstantiatePrefab(item.GetPrefabToSpawn().gameObject, parent.transform) as GameObject; // spawn object GO under the variant
                 }
                 else
                 {
                     obj = PrefabUtility.InstantiatePrefab(item.GetPrefabToSpawn().gameObject) as GameObject;    
+                    obj.transform.parent = worldObject.transform;
                 }
-                
-                obj.transform.parent = worldObject.transform;
             }
             
             obj.transform.position = position;

@@ -127,7 +127,7 @@ MonoBehaviour:
           m_RotationOrder: 4
         wanderTowardsPlayerTilesPerSecond: 0.016
         ai:
-          behaviour: 1
+          behaviour: 9
           moveToPoint: {fileID: 0}
           wanderToPoint: {fileID: 0}
           guardTarget: {fileID: 0}
@@ -135,6 +135,7 @@ MonoBehaviour:
           attackOnlyPlayer: 0
           targetToAttack: {fileID: 0}
           attackOnlyTarget: 0
+          chanceToMoveToBuilding: 10
         spawns: []
         spawnOnAllSpawns: 0
         randomizePreview:
@@ -169,6 +170,7 @@ MonoBehaviour:
           attackOnlyPlayer: 0
           targetToAttack: {fileID: 0}
           attackOnlyTarget: 0
+          chanceToMoveToBuilding: 0
         spawns: []
         spawnOnAllSpawns: 0
         randomizePreview:
@@ -213,7 +215,7 @@ MonoBehaviour:
           m_RotationOrder: 4
         wanderTowardsPlayerTilesPerSecond: 0.016
         ai:
-          behaviour: 1
+          behaviour: 9
           moveToPoint: {fileID: 0}
           wanderToPoint: {fileID: 0}
           guardTarget: {fileID: 0}
@@ -221,6 +223,7 @@ MonoBehaviour:
           attackOnlyPlayer: 0
           targetToAttack: {fileID: 0}
           attackOnlyTarget: 0
+          chanceToMoveToBuilding: 10
         spawns: []
         spawnOnAllSpawns: 0
         randomizePreview:
@@ -354,6 +357,7 @@ MonoBehaviour:
           attackOnlyPlayer: 0
           targetToAttack: {fileID: 0}
           attackOnlyTarget: 0
+          chanceToMoveToBuilding: 0
         behaviourSteps: []
 --- !u!114 &-4115131436360948148
 MonoBehaviour:
@@ -416,6 +420,7 @@ MonoBehaviour:
           attackOnlyPlayer: 0
           targetToAttack: {fileID: 0}
           attackOnlyTarget: 0
+          chanceToMoveToBuilding: 0
         behaviourSteps: []
 --- !u!114 &-3387394653781165423
 MonoBehaviour:
@@ -459,7 +464,7 @@ MonoBehaviour:
     settings:
       settings:
       - monsterClass: 1
-        countPerMinute: 13.587934
+        countPerMinute: 10.970775
         hasUpdateCurve: 1
         randomizeCount: 0
         randomizeMul: 1
@@ -494,7 +499,7 @@ MonoBehaviour:
           m_RotationOrder: 4
         wanderTowardsPlayerTilesPerSecond: 0.016
         ai:
-          behaviour: 1
+          behaviour: 9
           moveToPoint: {fileID: 0}
           wanderToPoint: {fileID: 0}
           guardTarget: {fileID: 0}
@@ -502,6 +507,7 @@ MonoBehaviour:
           attackOnlyPlayer: 0
           targetToAttack: {fileID: 0}
           attackOnlyTarget: 0
+          chanceToMoveToBuilding: 10
         spawns: []
         spawnOnAllSpawns: 0
         randomizePreview:
@@ -1650,7 +1656,7 @@ MonoBehaviour:
           m_RotationOrder: 4
         wanderTowardsPlayerTilesPerSecond: 0.016
         ai:
-          behaviour: 1
+          behaviour: 9
           moveToPoint: {fileID: 0}
           wanderToPoint: {fileID: 0}
           guardTarget: {fileID: 0}
@@ -1658,6 +1664,7 @@ MonoBehaviour:
           attackOnlyPlayer: 0
           targetToAttack: {fileID: 0}
           attackOnlyTarget: 0
+          chanceToMoveToBuilding: 10
         spawns: []
         spawnOnAllSpawns: 0
         randomizePreview:
@@ -1692,6 +1699,7 @@ MonoBehaviour:
           attackOnlyPlayer: 0
           targetToAttack: {fileID: 0}
           attackOnlyTarget: 0
+          chanceToMoveToBuilding: 10
         spawns: []
         spawnOnAllSpawns: 0
         randomizePreview:
@@ -2105,6 +2113,7 @@ MonoBehaviour:
           attackOnlyPlayer: 0
           targetToAttack: {fileID: 0}
           attackOnlyTarget: 0
+          chanceToMoveToBuilding: 0
         behaviourSteps: []
 --- !u!114 &2412437503309934225
 MonoBehaviour:
@@ -2958,6 +2967,7 @@ MonoBehaviour:
           attackOnlyPlayer: 0
           targetToAttack: {fileID: 0}
           attackOnlyTarget: 0
+          chanceToMoveToBuilding: 0
         behaviourSteps: []
 --- !u!114 &8709628455170018135
 MonoBehaviour:
@@ -3010,7 +3020,7 @@ MonoBehaviour:
           m_RotationOrder: 4
         wanderTowardsPlayerTilesPerSecond: 0.016
         ai:
-          behaviour: 1
+          behaviour: 9
           moveToPoint: {fileID: 0}
           wanderToPoint: {fileID: 0}
           guardTarget: {fileID: 0}
@@ -3018,6 +3028,7 @@ MonoBehaviour:
           attackOnlyPlayer: 0
           targetToAttack: {fileID: 0}
           attackOnlyTarget: 0
+          chanceToMoveToBuilding: 10
         spawns: []
         spawnOnAllSpawns: 0
         randomizePreview:
@@ -3052,6 +3063,7 @@ MonoBehaviour:
           attackOnlyPlayer: 0
           targetToAttack: {fileID: 0}
           attackOnlyTarget: 0
+          chanceToMoveToBuilding: 0
         spawns: []
         spawnOnAllSpawns: 0
         randomizePreview:
@@ -3096,7 +3108,7 @@ MonoBehaviour:
           m_RotationOrder: 4
         wanderTowardsPlayerTilesPerSecond: 0.016
         ai:
-          behaviour: 1
+          behaviour: 9
           moveToPoint: {fileID: 0}
           wanderToPoint: {fileID: 0}
           guardTarget: {fileID: 0}
@@ -3104,6 +3116,7 @@ MonoBehaviour:
           attackOnlyPlayer: 0
           targetToAttack: {fileID: 0}
           attackOnlyTarget: 0
+          chanceToMoveToBuilding: 10
         spawns: []
         spawnOnAllSpawns: 0
         randomizePreview:
@@ -3133,7 +3146,7 @@ MonoBehaviour:
     settings:
       newState: 2
       displayName: ATTACK INCOMING
-      displayCountdownSeconds: 11
+      displayCountdownSeconds: 30
       displayNameColor: {r: 1, g: 0, b: 0, a: 1}
       displayIcon: {fileID: 0}
       displayScreenMessage: Attack incoming!

@@ -36,17 +36,26 @@ namespace _ProjectGama.Scripts.Timeline.AttackWaves
                     if (settings.notifyAboutAttackInAdvance)
                     {
                         playable.GetGraph();
-                        Gamesystem.Instance.StartCoroutine(NotifyInAdvance((float) (clip.start - settings.preAttackNotifySeconds), settings.messageInAdvance));
+                        Gamesystem.Instance.StartCoroutine(NotifyInAdvance((float) (clip.start - settings.preAttackNotifySeconds), settings.messageInAdvance, playable));
                     }
                 }
             }
         }
 
-        private IEnumerator NotifyInAdvance(float delay, Message msg)
+        private IEnumerator NotifyInAdvance(float notifyAt, Message msg, Playable playable)
         {
-            yield return new WaitForSeconds(delay);
-            
-            msg.Trigger();
+            var waiter = new WaitForSeconds(1f);
+
+            while (true)
+            {
+                if (playable.GetGraph().GetRootPlayable(0).GetTime() >= notifyAt)
+                {
+                    msg.Trigger();
+                    break;
+                }
+                
+                yield return waiter;
+            }
         }
 
         public override void OnBehaviourPlay(Playable playable, FrameData info)

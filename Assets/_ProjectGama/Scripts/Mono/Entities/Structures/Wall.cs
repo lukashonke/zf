@@ -187,5 +187,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             Wall,
             Barricade
         }
+
+        public bool HasTrap()
+        {
+            if (childObjects != null && childObjects.Any())
+            {
+                return true;
+            }
+
+            return false;
+        }
     }
 }

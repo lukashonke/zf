@@ -69325,7 +69325,7 @@ MonoBehaviour:
   environmentStatusName: {fileID: 2125848084218763320}
   environmentStatusCountdown: {fileID: 6307316031899037768}
   environmentStatusIcon: {fileID: 6105647639460968318}
-  buildNoZombiesAreaRadius: 5
+  buildNoZombiesAreaRadius: 2.5
   isChangingTrigger: 0
   changingTriggerTrap: {fileID: 0}
   noCostMode: 0

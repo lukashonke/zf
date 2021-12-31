@@ -190,18 +190,19 @@ MonoBehaviour:
   variants:
   - variant: {fileID: 1466706999682367995, guid: e3fe4b2c84551fb4b83736e9841af70d,
       type: 3}
-    description: This monster will move closer to player over time.
+    description: This monster will SLOWLY move closer to player over time from the
+      beginning.
   - variant: {fileID: 1466706999682367995, guid: 6cc9fc9992e5b19489398e6ac6a6d234,
       type: 3}
-    description: This monster will move closer to player over time, twice as fast
-      as Aggressive version.
+    description: This monster will SLOWLY move closer to player over time, twice
+      as fast as Aggressive version.
   - variant: {fileID: 1652015628783207928, guid: 87517d75a06e25348b491d3a62d560ff,
       type: 3}
     description: This variant has more HP and glows.
   - variant: {fileID: 6034484321771803711, guid: d2cd88db65573f7428234f47f0ca84e7,
       type: 3}
     description: This variant stays Passive until it finds a nearby structure within
-      range 20, then moves slowly to it.
+      range 25, then moves slowly to it.
   - variant: {fileID: 6034484321771803711, guid: 7c2332fecb276d34a86cdd28dc40a094,
       type: 3}
     description: This variant stays Passive until it finds a nearby structure within
@@ -210,3 +211,10 @@ MonoBehaviour:
       type: 3}
     description: This variant stays Passive until it finds a nearby structure within
       range 40, then moves slowly to it.
+  - variant: {fileID: 6034484321771803711, guid: 615e5fa278b550a4989a63cf3e6f185f,
+      type: 3}
+    description: This monster will stay on its place and will never move towards
+      player's base.
+  - variant: {fileID: 6034484321771803711, guid: 2c2d8876b642d1e41aeeadac10627b27,
+      type: 3}
+    description: No special behaviour

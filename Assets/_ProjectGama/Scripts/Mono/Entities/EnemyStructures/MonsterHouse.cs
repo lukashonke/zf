@@ -110,7 +110,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.EnemyStructures
         {
             foreach (AttackWaveGroupEntity entity in attackSpawnGroup.entitiesToSpawn)
             {
-                var pos = Utils.GenerateRandomPositionWithinBounds(triggerCollider.bounds);
+                //var pos = Utils.GenerateRandomPositionWithinBounds(triggerCollider.bounds);
+                var pos = triggerCollider.bounds.center;
 
                 if (dealer != null)
                 {
@@ -119,6 +120,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.EnemyStructures
                         entity.SpawnEntity(pos, null, 0,
                             zombie =>
                             {
+                                zombie.SetAttackTarget(dealer);
+                                
                                 zombie.AddAggression(dealer, instantAggressionForSpawnedZombiesDuringAttack,
                                     instantAggressionForSpawnedZombiesDuringAttack,
                                     instantAggressionForSpawnedZombiesDuringAttack);

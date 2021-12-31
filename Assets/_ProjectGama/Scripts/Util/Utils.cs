@@ -1306,6 +1306,16 @@ namespace Assets._ProjectGama.Scripts.Util
             return fromPosition;
         }
 
+        public static Structure GetRandomPlayerBuilding(params PrefabIds[] prefabsToIgnore)
+        {
+            var potentialBuildings = GameobjectHolder.Instance.buildings.Where(b =>
+                b != null && b.isAlive && b.IsPlayersStructure() && b.team == Team.Player && !prefabsToIgnore.Contains(b.prefabId)).ToArray();
+
+            if (potentialBuildings.Length == 0) return null;
+
+            return potentialBuildings[Random.Range(0, potentialBuildings.Length)];
+        }
+
         public static Vector3? GetPlayerSafeZone(Player player)
         {
             if (GameobjectHolder.Instance.structures.ContainsKey(typeof(BaseCenter)))
@@ -1671,8 +1681,6 @@ namespace Assets._ProjectGama.Scripts.Util
 
         public static void UpdatePathfindingGraph(Bounds bounds, Action<GridNode> func, bool recalculateConnections=false)
         {
-            Debug.Log("update: " + Environment.StackTrace);
-            
             AstarPath.active.AddWorkItem(new AstarWorkItem(ctx =>
             {
                 var gridGraph = AstarPath.active.data.gridGraph;
@@ -1681,8 +1689,6 @@ namespace Assets._ProjectGama.Scripts.Util
                     var gNode = (GridNode) node;
                     func(gNode);
                     
-                    Debug.Log("node: " + node.NodeIndex);
-
                     if (recalculateConnections)
                     {
                         //TODO does it work?

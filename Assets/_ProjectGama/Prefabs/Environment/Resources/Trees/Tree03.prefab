@@ -287,9 +287,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-  hp: 6000
+  hp: 12000
   armor: 0
-  maxHp: 6000
+  maxHp: 12000
   maxArmor: 0
   rb: {fileID: 0}
   hasRb: 0

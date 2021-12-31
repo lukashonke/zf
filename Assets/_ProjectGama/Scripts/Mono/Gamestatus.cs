@@ -122,6 +122,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             InitializeReferences();
 
             StartCoroutine(UpdateStatusTexts());
+            StartCoroutine(UpdateEnvironmentTexts());
 
             UpdatePopulationLimit();
         }
@@ -552,9 +553,18 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 UpdateCurrentResources(false);
 
+                yield return updateStatusTextWait;
+            }
+        }
+        
+        public IEnumerator UpdateEnvironmentTexts()
+        {
+            var waiter = new WaitForSeconds(1f);
+            while (true)
+            {
                 UpdateEnvironmentStateTexts();
 
-                yield return updateStatusTextWait;
+                yield return waiter;
             }
         }
 
