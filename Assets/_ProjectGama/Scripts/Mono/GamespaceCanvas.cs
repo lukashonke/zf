@@ -4,7 +4,6 @@ using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.CanvasMessages;
 using Assets._ProjectGama.Scripts.Util;
-using ParadoxNotion.Design;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

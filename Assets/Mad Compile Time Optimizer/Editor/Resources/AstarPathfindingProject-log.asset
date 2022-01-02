@@ -1,0 +1,825 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 342976093, guid: 5eb872180e6624b46b2fa8b2229cc7ac, type: 3}
+  m_Name: AstarPathfindingProject-log
+  m_EditorClassIdentifier: 
+  ruleName: AstarPathfindingProject
+  rootDirectoryGUID: 6942e1e80e8b54fde9147e843f1bec4f
+  rules:
+  - sourcePath: Assets\AstarPathfindingProject\Behaviors\AIDestinationSetter.cs
+    sourceGUID: c9679e68a0f1144e79c664d9a11ca121
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Behaviors\AIDestinationSetter.cs
+  - sourcePath: Assets\AstarPathfindingProject\Behaviors\AIPathAlignedToSurface.cs
+    sourceGUID: 4cf55afa704da4bada4b28145f5f4685
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Behaviors\AIPathAlignedToSurface.cs
+  - sourcePath: Assets\AstarPathfindingProject\Behaviors\Patrol.cs
+    sourceGUID: 22e6c29e32504465faa943c537d8029b
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Behaviors\Patrol.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\astarclasses.cs
+    sourceGUID: f499b0552bded40b6a9d474dfb94343a
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\astarclasses.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\AstarData.cs
+    sourceGUID: 38d211caa07cb44ef886481aa1cf755c
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\AstarData.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\AstarMath.cs
+    sourceGUID: 960fd9020b1f74f939fee737c3c0f491
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\AstarMath.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\AstarPath.cs
+    sourceGUID: 78396926cbbfc4ac3b48fc5fc34a87d1
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\AstarPath.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\GraphUpdateScene.cs
+    sourceGUID: efee954c69f0d421086729bb8df1137f
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\GraphUpdateScene.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\GraphUpdateShape.cs
+    sourceGUID: 1c31d3b0be14344e98aa458dc66c3a94
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\GraphUpdateShape.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Path.cs
+    sourceGUID: b179046d83ec84f0c91efc5335f78a30
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Path.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\PathHandler.cs
+    sourceGUID: 7cc885607b0534cc6a4a34c4caa58d89
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\PathHandler.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\AI\AIBase.cs
+    sourceGUID: a08f67bbe580e4ddfaebd06363c9cc97
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\AI\AIBase.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\AI\AILerp.cs
+    sourceGUID: 847a14d4dc9cc43679ab34fc78e0182f
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\AI\AILerp.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\AI\AIPath.cs
+    sourceGUID: f6eb1402c17e84a9282a7f0f62eb584f
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\AI\AIPath.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\AI\IAstarAI.cs
+    sourceGUID: b7438f3f6b9404f05ab7f584f92aa7d5
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\AI\IAstarAI.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\AI\NavmeshController.cs
+    sourceGUID: 20549335d45df4a329ece093b865221b
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\AI\NavmeshController.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\AI\RichAI.cs
+    sourceGUID: ce11ea984e202491d9271f53021d8b89
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\AI\RichAI.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\AI\RichPath.cs
+    sourceGUID: 6865b0d3859fe4641ad0839b829e00d2
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\AI\RichPath.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\AI\Seeker.cs
+    sourceGUID: 373b52eb9bf8c40f785bb6947a1aee66
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\AI\Seeker.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\AI\TurnBasedAI.cs
+    sourceGUID: 8f95b80c439d6408b9afac9d013922e4
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\AI\TurnBasedAI.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\AnimationLink.cs
+    sourceGUID: d2e8b1fd6fa484fc29f8a26fb5e8662b
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\AnimationLink.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\ArrayPool.cs
+    sourceGUID: 787a564bf2d894ee09284b775074864c
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\ArrayPool.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\AstarDebugger.cs
+    sourceGUID: 5103795af2d504ea693528e938005441
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\AstarDebugger.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\AutoRepathPolicy.cs
+    sourceGUID: 2664ef60fd2811ba280670298a6d312b
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\AutoRepathPolicy.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\BinaryHeap.cs
+    sourceGUID: eb4299e8747f44ad2b4e086752108ea3
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\BinaryHeap.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\GraphEditorBase.cs
+    sourceGUID: 704136724bc95455ebe477f42f5c5a84
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\GraphEditorBase.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\GraphModifier.cs
+    sourceGUID: 39897fb482672480a817862c3909a4aa
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\GraphModifier.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\GraphUpdateProcessor.cs
+    sourceGUID: b1798d8e7c7d54972ae8522558cbd27c
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\GraphUpdateProcessor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\GraphUtilities.cs
+    sourceGUID: fd178834bf6c54cdb8fc5f76a039a91c
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\GraphUtilities.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\HierarchicalGraph.cs
+    sourceGUID: aa5d6e4a6adb04d4ca9b7e735addcbd5
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\HierarchicalGraph.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\Int3.cs
+    sourceGUID: 5826dd4a1809b448291582cd06deadc1
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\Int3.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\IntBounds.cs
+    sourceGUID: fd3215aff835b0e49925b61562b0a83e
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\IntBounds.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\ListPool.cs
+    sourceGUID: 2b76b7593907b44d9a6ef1b186fee0a7
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\ListPool.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\MovementUtilities.cs
+    sourceGUID: 0a6cffd9895f94907aa43f18b0904587
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\MovementUtilities.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\NodeLink.cs
+    sourceGUID: ca327ce4e754a4597a70fb963758f8bd
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\NodeLink.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\NodeLink2.cs
+    sourceGUID: bd2cfff5dfa8c4244aa00fea9675adb2
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\NodeLink2.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\NodeLink3.cs
+    sourceGUID: 3850d0dc2bead45568e6b5bbcc011606
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\NodeLink3.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\ObjectPool.cs
+    sourceGUID: 10837c5b030bd47a2a0e6e213fea0868
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\ObjectPool.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\PathInterpolator.cs
+    sourceGUID: 9c0392dbc5e744ee28e7b9ee81aea1e2
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\PathInterpolator.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\PathPool.cs
+    sourceGUID: cefe1014ab62848a89016fb97b1f8f7b
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\PathPool.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\PathProcessor.cs
+    sourceGUID: f1b519f8b6e2c450aaae5cb2df6c73be
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\PathProcessor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\PathReturnQueue.cs
+    sourceGUID: 70ca370ae38794366be2fa32880f362e
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\PathReturnQueue.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\RVODestinationCrowdedBehavior.cs
+    sourceGUID: 3346d0269f43f49adbf879577f758cd0
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\RVODestinationCrowdedBehavior.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\StackPool.cs
+    sourceGUID: de467bbbb1ff84668ae8262caad00941
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\StackPool.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\ThreadControlQueue.cs
+    sourceGUID: e6a8344fd0d1c453cbaf5c5eb8f55ca5
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\ThreadControlQueue.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\WindowsStoreCompatibility.cs
+    sourceGUID: 810a4e97f5ccb4b5184c4c3206492974
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\WindowsStoreCompatibility.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Misc\WorkItemProcessor.cs
+    sourceGUID: 4236764d0fc1041abaac13b858be5118
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Misc\WorkItemProcessor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Nodes\GraphNode.cs
+    sourceGUID: a660e0d66fb3b49d19d438de51ac6744
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Nodes\GraphNode.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\RVO\RVOAgent.cs
+    sourceGUID: 5a85e178962ba475ca424001ea4c13ca
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\RVO\RVOAgent.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\RVO\RVOAgentBurst.cs
+    sourceGUID: 87a0a74f7df9c401eaeb12dab0863446
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\RVO\RVOAgentBurst.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\RVO\RVOCoreObstacle.cs
+    sourceGUID: 19c43d572022a4278a4d426f536b5ee4
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\RVO\RVOCoreObstacle.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\RVO\RVOCoreSimulator.cs
+    sourceGUID: f373cccc6991444b0b8b6e8c512842db
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\RVO\RVOCoreSimulator.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\RVO\RVOCoreSimulatorBurst.cs
+    sourceGUID: 0b618542be33248ba974eb1f4c16e73b
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\RVO\RVOCoreSimulatorBurst.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\RVO\RVOLine.cs
+    sourceGUID: b02eba22c48084de68f51d5c8295e58d
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\RVO\RVOLine.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\RVO\RVOQuadtree.cs
+    sourceGUID: 4fadcced8ad4d40d59f3eea45426359d
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\RVO\RVOQuadtree.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\RVO\RVOQuadtreeBurst.cs
+    sourceGUID: 6a4ff665235b244238a6c694d7d38b83
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\RVO\RVOQuadtreeBurst.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Serialization\JsonConverters.cs
+    sourceGUID: e736879b230a341c59bfcaed0bec3ac3
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Serialization\JsonConverters.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Serialization\JsonSerializer.cs
+    sourceGUID: edd6db33319e94141bb849f4f58261c3
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Serialization\JsonSerializer.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Serialization\SimpleJsonReplacement.cs
+    sourceGUID: f6973e76355ee420394e5f521d20e2cc
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Serialization\SimpleJsonReplacement.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Serialization\SimpleZipReplacement.cs
+    sourceGUID: e4ab3c0aea7564a9c9af3bf72ed95858
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Serialization\SimpleZipReplacement.cs
+  - sourcePath: Assets\AstarPathfindingProject\Core\Serialization\TinyJson.cs
+    sourceGUID: 761fd44fdff0b40648c9b7ce7763a06f
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Core\Serialization\TinyJson.cs
+  - sourcePath: Assets\AstarPathfindingProject\Drawing\AlineHDRPCustomPass.cs
+    sourceGUID: 87f13550b86e77241bf777114486cbd7
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Drawing\AlineHDRPCustomPass.cs
+  - sourcePath: Assets\AstarPathfindingProject\Drawing\AlineURPRenderPassFeature.cs
+    sourceGUID: 241f64a005256f7e091422226bb805c5
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Drawing\AlineURPRenderPassFeature.cs
+  - sourcePath: Assets\AstarPathfindingProject\Drawing\changelog.cs
+    sourceGUID: e1cf73b933cac2cfeb2af0f4d044b7b3
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Drawing\changelog.cs
+  - sourcePath: Assets\AstarPathfindingProject\Drawing\CommandBuilder.cs
+    sourceGUID: 0c687e553ea664510a066332ee0f6582
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Drawing\CommandBuilder.cs
+  - sourcePath: Assets\AstarPathfindingProject\Drawing\CommandBuilderExtensions.cs
+    sourceGUID: 380787cc3a51649209786ec216737923
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Drawing\CommandBuilderExtensions.cs
+  - sourcePath: Assets\AstarPathfindingProject\Drawing\Compatibility.cs
+    sourceGUID: d53eb32d15c4e58a68061d3125d1b225
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Drawing\Compatibility.cs
+  - sourcePath: Assets\AstarPathfindingProject\Drawing\Draw.cs
+    sourceGUID: 506739df886ce4ebb9b14b16d86b5e13
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Drawing\Draw.cs
+  - sourcePath: Assets\AstarPathfindingProject\Drawing\DrawingData.cs
+    sourceGUID: 7a3cd109c93704c7ba499b8653f402ac
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Drawing\DrawingData.cs
+  - sourcePath: Assets\AstarPathfindingProject\Drawing\DrawingManager.cs
+    sourceGUID: 9d8985ed50b5b4de0b58ae195b816e06
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Drawing\DrawingManager.cs
+  - sourcePath: Assets\AstarPathfindingProject\Drawing\DrawingUtilities.cs
+    sourceGUID: 8a836e4970215f18d8cb80d14ea06343
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Drawing\DrawingUtilities.cs
+  - sourcePath: Assets\AstarPathfindingProject\Drawing\MonoBehaviourGizmos.cs
+    sourceGUID: b51868c405ddc4a6eb7220be5fcad250
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Drawing\MonoBehaviourGizmos.cs
+  - sourcePath: Assets\AstarPathfindingProject\Drawing\SDFFont.cs
+    sourceGUID: 39c1356c4ace157b6acacc8dc12ef3f6
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Drawing\SDFFont.cs
+  - sourcePath: Assets\AstarPathfindingProject\Drawing\Editor\DrawingManagerEditor.cs
+    sourceGUID: 981b658cf08ad4167af47647e3861f3c
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Drawing\Editor\DrawingManagerEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Drawing\PackageTools\Editor\DependencyCheck.cs
+    sourceGUID: ee520e93d6bcd7966baa1c0a2c932caa
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Drawing\PackageTools\Editor\DependencyCheck.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\AIBaseEditor.cs
+    sourceGUID: ab4eeab9df88a4d069163baf60aad496
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\AIBaseEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\AILerpEditor.cs
+    sourceGUID: e9e1d37b65158413c85aad4706d94ff0
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\AILerpEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\AnimationLinkEditor.cs
+    sourceGUID: 535448c66b9354b64b6b52fff9e39099
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\AnimationLinkEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\AstarPathEditor.cs
+    sourceGUID: aa27fa41f8abe460a8b64e13d7be43ad
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\AstarPathEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\AstarUpdateChecker.cs
+    sourceGUID: 8df9913c9ee004459b24d89644e573d7
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\AstarUpdateChecker.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\AstarUpdateWindow.cs
+    sourceGUID: 97d8d5fc46a644f22b0d66c6ee18e753
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\AstarUpdateWindow.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\CustomGraphEditorAttribute.cs
+    sourceGUID: 576dcf42aca804a48b5923974edaee01
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\CustomGraphEditorAttribute.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\EditorHelpers.cs
+    sourceGUID: 53446f7c411744bfdbf75bc347b42db8
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\EditorHelpers.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\GraphUpdateSceneEditor.cs
+    sourceGUID: 4c7bf5208cabd4676a4691ce4541bd62
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\GraphUpdateSceneEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\NavmeshAddEditor.cs
+    sourceGUID: 551f2013671c4d8db91cf1d1afbde58b
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\NavmeshAddEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\NavmeshCutEditor.cs
+    sourceGUID: 3b9f4072976bf44aea89e602ff53292f
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\NavmeshCutEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\ProceduralGridMoverEditor.cs
+    sourceGUID: b50f1b778f5176f18b2305552cc4639c
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\ProceduralGridMoverEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\RecastMeshObjEditor.cs
+    sourceGUID: 7c4297fc55c734c9bad31126dc81e49b
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\RecastMeshObjEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\RVOControllerEditor.cs
+    sourceGUID: 9af3f5ba99e534f21bb7566d10310a0c
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\RVOControllerEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\RVONavmeshEditor.cs
+    sourceGUID: 4eff877e8158f41ae99f5cf271cb7646
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\RVONavmeshEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\RVOSimulatorEditor.cs
+    sourceGUID: 5d2e069b218f84e61b4ba29c4c958613
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\RVOSimulatorEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\RVOSquareObstacleEditor.cs
+    sourceGUID: 426beb6f8d635447fadad7ee0a592fe0
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\RVOSquareObstacleEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\SeekerEditor.cs
+    sourceGUID: 95febb4c5ed8c46939368f03ecf4b3b0
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\SeekerEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\GraphEditors\GraphEditor.cs
+    sourceGUID: b0bbfd9d85ec946b2a05cdeaab0d6f5f
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\GraphEditors\GraphEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\GraphEditors\GridGeneratorEditor.cs
+    sourceGUID: 22fe5ef0fc7b34922bb13d1961c9f444
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\GraphEditors\GridGeneratorEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\GraphEditors\LayerGridGraphEditor.cs
+    sourceGUID: 889543b216eb24cca9740e3cca767f64
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\GraphEditors\LayerGridGraphEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\GraphEditors\NavMeshGeneratorEditor.cs
+    sourceGUID: c4ad80e9395de47c78e55cbaae437660
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\GraphEditors\NavMeshGeneratorEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\GraphEditors\PointGeneratorEditor.cs
+    sourceGUID: b563cffdf75ee4497b91d4ac8e106260
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\GraphEditors\PointGeneratorEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\GraphEditors\RecastGraphEditor.cs
+    sourceGUID: 1e335b837bf0e437f865b313cd5ac11c
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\GraphEditors\RecastGraphEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\Legacy\LegacyAIPathEditor2.cs
+    sourceGUID: 5075ffc0df8c943368fa824db55589b4
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\Legacy\LegacyAIPathEditor2.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\Legacy\LegacyEditorHelper2.cs
+    sourceGUID: a97cec2d4f06c4d0eb0068c24cb47ca1
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\Legacy\LegacyEditorHelper2.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\Legacy\LegacyRichAIEditor2.cs
+    sourceGUID: 50b238a5bdb294eb48cfc8aff10ac9b5
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\Legacy\LegacyRichAIEditor2.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\Legacy\LegacyRVOControllerEditor2.cs
+    sourceGUID: ae195cf1c91924838ac8f0fedf5fa216
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\Legacy\LegacyRVOControllerEditor2.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\ModifierEditors\RaycastModifierEditor.cs
+    sourceGUID: ec73ac2d3bd6342faace3242ff3e6f79
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\ModifierEditors\RaycastModifierEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\ModifierEditors\SmoothModifierEditor.cs
+    sourceGUID: 1b6748a8c87024ddd9cc5f3c5e19ab60
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\ModifierEditors\SmoothModifierEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\RuleEditors\GridGraphRuleEditor.cs
+    sourceGUID: 6cb8fa407b3b048b0976573f12ca770e
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\RuleEditors\GridGraphRuleEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\RuleEditors\RuleAnglePenaltyEditor.cs
+    sourceGUID: 2b43f06d7cb7e494b901c3ae81026332
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\RuleEditors\RuleAnglePenaltyEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\RuleEditors\RuleElevationPenaltyEditor.cs
+    sourceGUID: bb9fce5dbc8cd4af78db90d7e4f661ac
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\RuleEditors\RuleElevationPenaltyEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\RuleEditors\RulePerLayerModificationsEditor.cs
+    sourceGUID: e94be22ba4fbd41daac01121acf6110a
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\RuleEditors\RulePerLayerModificationsEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Editor\RuleEditors\RuleTextureEditor.cs
+    sourceGUID: 50639ba8f5afa4626889b9ef9d6e5ab4
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Editor\RuleEditors\RuleTextureEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example11_RVO\GroupController.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example11_RVO\GroupController.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example11_RVO\LightweightRVO.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example11_RVO\LightweightRVO.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example11_RVO\RVOAgentPlacer.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example11_RVO\RVOAgentPlacer.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example11_RVO\RVOExampleAgent.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example11_RVO\RVOExampleAgent.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example12_Procedural\ProceduralWorld.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example12_Procedural\ProceduralWorld.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example13_Moving\BezierMover.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example13_Moving\BezierMover.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example13_Moving\LocalSpaceGraph.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example13_Moving\LocalSpaceGraph.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example13_Moving\LocalSpaceRichAI.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example13_Moving\LocalSpaceRichAI.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example14_TurnBased_Hexagon\Astar3DButton.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example14_TurnBased_Hexagon\Astar3DButton.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example14_TurnBased_Hexagon\HexagonTrigger.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example14_TurnBased_Hexagon\HexagonTrigger.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example14_TurnBased_Hexagon\TurnBasedDoor.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example14_TurnBased_Hexagon\TurnBasedDoor.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example14_TurnBased_Hexagon\TurnBasedManager.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example14_TurnBased_Hexagon\TurnBasedManager.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example16_RVO 2D\ExampleMover.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example16_RVO
+      2D\ExampleMover.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\BTNode.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\BTNode.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSAudio.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSAudio.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSBuildingBarracks.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSBuildingBarracks.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSBuildingButton.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSBuildingButton.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSBuildingManager.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSBuildingManager.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSBuildingQueueUI.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSBuildingQueueUI.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSHarvestableResource.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSHarvestableResource.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSHarvester.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSHarvester.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSManager.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSManager.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSPlayer.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSPlayer.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSResourceDeterioration.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSResourceDeterioration.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSResourceView.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSResourceView.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSTiltInMovementDirection.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSTiltInMovementDirection.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSTimedDestruction.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSTimedDestruction.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSUI.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSUI.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSUnit.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSUnit.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSUnitBuilder.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSUnitBuilder.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSUnitManager.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSUnitManager.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSWaveSpawner.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSWaveSpawner.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSWeapon.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSWeapon.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSWeaponSimpleRanged.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSWeaponSimpleRanged.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSWorldSpaceUI.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example18_RTS\RTSWorldSpaceUI.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example3_Recast_Navmesh1\MecanimBridge.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example3_Recast_Navmesh1\MecanimBridge.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\Example8_PathTypes\PathTypesDemo.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\Example8_PathTypes\PathTypesDemo.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\ExampleScripts\AstarSmoothFollow2.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\ExampleScripts\AstarSmoothFollow2.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\ExampleScripts\DoorController.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\ExampleScripts\DoorController.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\ExampleScripts\ManualRVOAgent.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\ExampleScripts\ManualRVOAgent.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\ExampleScripts\MineBotAI.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\ExampleScripts\MineBotAI.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\ExampleScripts\MineBotAnimation.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\ExampleScripts\MineBotAnimation.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\ExampleScripts\NavmeshClamp.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\ExampleScripts\NavmeshClamp.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\ExampleScripts\ObjectPlacer.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\ExampleScripts\ObjectPlacer.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\ExampleScripts\RecastTileUpdate.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\ExampleScripts\RecastTileUpdate.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\ExampleScripts\RecastTileUpdateHandler.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\ExampleScripts\RecastTileUpdateHandler.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\ExampleScripts\SnapToNode.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\ExampleScripts\SnapToNode.cs
+  - sourcePath: Assets\AstarPathfindingProject\ExampleScenes~\ExampleScripts\TargetMover.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\ExampleScenes~\ExampleScripts\TargetMover.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Base.cs
+    sourceGUID: c7636164485c04efe8fad73ab1ee985f
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Base.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\GridGenerator.cs
+    sourceGUID: d5d28978e568e40429b2981fab3e380e
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\GridGenerator.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\LayerGridGraphGenerator.cs
+    sourceGUID: d6ea17a678e4042de89cdfa01860ad8a
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\LayerGridGraphGenerator.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\NavmeshBase.cs
+    sourceGUID: f8b76f19632144117a3ac7f28faf2c15
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\NavmeshBase.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\NavMeshGenerator.cs
+    sourceGUID: ffae751ca240c466185a168f4a9836cb
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\NavMeshGenerator.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\PointGenerator.cs
+    sourceGUID: f7458b5480c614cebb219a8f7f5df111
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\PointGenerator.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\QuadtreeGraph.cs
+    sourceGUID: 4931e76e5e5784200a904f4b59596556
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\QuadtreeGraph.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\RecastGenerator.cs
+    sourceGUID: f840a2329e5964f00be5080879bae016
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\RecastGenerator.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\GridGraph\GridGraphRules.cs
+    sourceGUID: 4d90c9a7bca49464796933f43b5506fc
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\GridGraph\GridGraphRules.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\GridGraph\RuleAnglePenalty.cs
+    sourceGUID: 40d5c4aeb2276457f8fe040e4c5d71fe
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\GridGraph\RuleAnglePenalty.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\GridGraph\RuleElevationPenalty.cs
+    sourceGUID: d2933158d922e49e39a332d795d26d68
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\GridGraph\RuleElevationPenalty.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\GridGraph\RulePerLayerModifications.cs
+    sourceGUID: 4869e55551c0e4e1abaaf19bcc3d44a1
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\GridGraph\RulePerLayerModifications.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\GridGraph\RuleTexture.cs
+    sourceGUID: 42c128143490d447fa6420a4f35fe9bb
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\GridGraph\RuleTexture.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\NodeClasses\GridNode.cs
+    sourceGUID: 5291f1ec332d746138ac025aecb1e12d
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\NodeClasses\GridNode.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\NodeClasses\GridNodeBase.cs
+    sourceGUID: 1b723ddfaa37b46eca23cd8d042ad3e9
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\NodeClasses\GridNodeBase.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\NodeClasses\PointNode.cs
+    sourceGUID: 986ad6174b59e40068c715a916740ce9
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\NodeClasses\PointNode.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\NodeClasses\TriangleMeshNode.cs
+    sourceGUID: 54908f58720324c048a5b475a27077fa
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\NodeClasses\TriangleMeshNode.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\BBTree.cs
+    sourceGUID: 3a20480c673fd40a5bd2a4cc2206dbc4
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\BBTree.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\EuclideanEmbedding.cs
+    sourceGUID: 3ac3213e3eeb14eef91939f5281682e6
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\EuclideanEmbedding.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\GraphTransform.cs
+    sourceGUID: f9d3961465175430a84fd52d1bd31b05
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\GraphTransform.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\GridGraphJobs.cs
+    sourceGUID: cf99a15bb10d14280a5572457f9b1834
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\GridGraphJobs.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\GridLookup.cs
+    sourceGUID: 7b09e5cbe5d4644c2b4ed9eed14cc13a
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\GridLookup.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\NavMeshRenderer.cs
+    sourceGUID: b56789f958bf1496ba91f7e2b4147166
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\NavMeshRenderer.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\NavmeshTile.cs
+    sourceGUID: 7408cbadf2e744d22853a92b15abede1
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\NavmeshTile.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\ObjImporter.cs
+    sourceGUID: a4ed1c6c3af454395b428ad955994366
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\ObjImporter.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\PointKDTree.cs
+    sourceGUID: 4aef007a0dd474c20872caa35fbbc8a7
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\PointKDTree.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\RaycastAllJob.cs
+    sourceGUID: 9f8eb8ba655e2d2dc88958d073ff52f3
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\RaycastAllJob.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\RecastBBTree.cs
+    sourceGUID: 183e10f9cadca424792b5f940ce3fe3d
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\RecastBBTree.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\RecastMeshGatherer.cs
+    sourceGUID: 6eafb2bafadcd40cab49fa79908ee5f1
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\RecastMeshGatherer.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\RecastMeshGathererBurst.cs
+    sourceGUID: b37acf4e486d51b8394c1d8e2b0c59c2
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\RecastMeshGathererBurst.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\RecastMeshObj.cs
+    sourceGUID: 220345cbaa167417bbe806f230f68615
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\RecastMeshObj.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\TileHandler.cs
+    sourceGUID: 664ab28b7671144dfa4515ea79a4c49e
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\TileHandler.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\UtilityJobs.cs
+    sourceGUID: c3924c162ff1c47bf914318910ba0a43
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\UtilityJobs.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\Voxels\CompactVoxelFieldBurst.cs
+    sourceGUID: ddc46f5b05337b6ba8eae5dd4906634d
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\Voxels\CompactVoxelFieldBurst.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\Voxels\DebugUtility.cs
+    sourceGUID: fb87f73fe038f4ee584208f5f1cc7380
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\Voxels\DebugUtility.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\Voxels\LinkedVoxelFieldBurst.cs
+    sourceGUID: b6e41a3dcfac38cd8910584fc5de0d39
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\Voxels\LinkedVoxelFieldBurst.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\Voxels\VoxelClasses.cs
+    sourceGUID: f5dd44f89a71b4173850829be7460bfa
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\Voxels\VoxelClasses.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\Voxels\VoxelContour.cs
+    sourceGUID: e3bbeea6925814e4d864e0ba4e4ee932
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\Voxels\VoxelContour.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\Voxels\VoxelContourBurst.cs
+    sourceGUID: aba1f429a9dee0ef98d35221ff450cda
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\Voxels\VoxelContourBurst.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\Voxels\VoxelMesh.cs
+    sourceGUID: 66ea80679290d45778de562ccdf7d3cd
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\Voxels\VoxelMesh.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\Voxels\VoxelMeshBurst.cs
+    sourceGUID: 73110b746664b5ec197eda5f732356a5
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\Voxels\VoxelMeshBurst.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\Voxels\VoxelPolygonClipper.cs
+    sourceGUID: 10347e1eaceee428fa14386ccbaffde5
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\Voxels\VoxelPolygonClipper.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\Voxels\VoxelRasterization.cs
+    sourceGUID: d0d1f28f02bb44332a1705b450727571
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\Voxels\VoxelRasterization.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\Voxels\VoxelRasterizationBurst.cs
+    sourceGUID: af78ae0fb20c2907695f4acc47d811a1
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\Voxels\VoxelRasterizationBurst.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\Voxels\VoxelRegion.cs
+    sourceGUID: 4111a824dba404c17b6d020ffd41c487
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\Voxels\VoxelRegion.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\Voxels\VoxelRegionBurst.cs
+    sourceGUID: b5b3bda46dccdc886959894545826304
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\Voxels\VoxelRegionBurst.cs
+  - sourcePath: Assets\AstarPathfindingProject\Generators\Utilities\Voxels\VoxelUtility.cs
+    sourceGUID: 323b25b9574384857a659b80fb8c1678
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Generators\Utilities\Voxels\VoxelUtility.cs
+  - sourcePath: Assets\AstarPathfindingProject\Legacy\LegacyAIPath.cs
+    sourceGUID: c5ac18cdd242041b6bebc0e95b624c85
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Legacy\LegacyAIPath.cs
+  - sourcePath: Assets\AstarPathfindingProject\Legacy\LegacyRichAI.cs
+    sourceGUID: 1f789196df654477383806c1ab239336
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Legacy\LegacyRichAI.cs
+  - sourcePath: Assets\AstarPathfindingProject\Legacy\LegacyRVOController.cs
+    sourceGUID: 533427594e96f4344a2564c629ef0383
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Legacy\LegacyRVOController.cs
+  - sourcePath: Assets\AstarPathfindingProject\Legacy\MiscLegacy.cs
+    sourceGUID: 8caf3dccb5aae46daa9684e513307841
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Legacy\MiscLegacy.cs
+  - sourcePath: Assets\AstarPathfindingProject\Legacy\Editor\LegacyAIPathEditor.cs
+    sourceGUID: 4075ffc0df8c943368fa824db55589b4
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Legacy\Editor\LegacyAIPathEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Legacy\Editor\LegacyEditorHelper.cs
+    sourceGUID: f97cec2d4f06c4d0eb0068c24cb47ca1
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Legacy\Editor\LegacyEditorHelper.cs
+  - sourcePath: Assets\AstarPathfindingProject\Legacy\Editor\LegacyRichAIEditor.cs
+    sourceGUID: 60b238a5bdb294eb48cfc8aff10ac9b5
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Legacy\Editor\LegacyRichAIEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Legacy\Editor\LegacyRVOControllerEditor.cs
+    sourceGUID: de195cf1c91924838ac8f0fedf5fa216
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\Legacy\Editor\LegacyRVOControllerEditor.cs
+  - sourcePath: Assets\AstarPathfindingProject\Modifiers\AdvancedSmooth.cs
+    sourceGUID: a74058756f0df4e668a0e2226e7cfcea
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Modifiers\AdvancedSmooth.cs
+  - sourcePath: Assets\AstarPathfindingProject\Modifiers\AlternativePath.cs
+    sourceGUID: a537d958aa5bb4f35b0d7b40d72278f2
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Modifiers\AlternativePath.cs
+  - sourcePath: Assets\AstarPathfindingProject\Modifiers\FunnelModifier.cs
+    sourceGUID: 77f586f285b3847808d79083bd19ef1f
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Modifiers\FunnelModifier.cs
+  - sourcePath: Assets\AstarPathfindingProject\Modifiers\Modifiers.cs
+    sourceGUID: ce1f812d122764ce7a45f2dd03915e46
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Modifiers\Modifiers.cs
+  - sourcePath: Assets\AstarPathfindingProject\Modifiers\RadiusModifier.cs
+    sourceGUID: 64ffa084e9f3d48b59e691352d40eb68
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Modifiers\RadiusModifier.cs
+  - sourcePath: Assets\AstarPathfindingProject\Modifiers\RaycastModifier.cs
+    sourceGUID: b090bec917bbe4c3bbc612ef13f7c4a1
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Modifiers\RaycastModifier.cs
+  - sourcePath: Assets\AstarPathfindingProject\Modifiers\SimpleSmoothModifier.cs
+    sourceGUID: cb6a34d769a1e4ac7b0b30e433aa443c
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Modifiers\SimpleSmoothModifier.cs
+  - sourcePath: Assets\AstarPathfindingProject\Modifiers\StartEndModifier.cs
+    sourceGUID: f72dd5db0de344ea19ae250ac5b68903
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Modifiers\StartEndModifier.cs
+  - sourcePath: Assets\AstarPathfindingProject\Navmesh\NavmeshAdd.cs
+    sourceGUID: 6b2d8297d551c4deb817be9c8a1bb736
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Navmesh\NavmeshAdd.cs
+  - sourcePath: Assets\AstarPathfindingProject\Navmesh\NavmeshCut.cs
+    sourceGUID: 6bee0a6fa1f5d4f4db481219040523c4
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Navmesh\NavmeshCut.cs
+  - sourcePath: Assets\AstarPathfindingProject\Navmesh\NavmeshUpdates.cs
+    sourceGUID: 8c8c76379ef6d496bb3624f29adc556a
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Navmesh\NavmeshUpdates.cs
+  - sourcePath: Assets\AstarPathfindingProject\Navmesh\RelevantGraphSurface.cs
+    sourceGUID: d064c7cb576144978a3535f4c71ac247
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Navmesh\RelevantGraphSurface.cs
+  - sourcePath: Assets\AstarPathfindingProject\Navmesh\TileHandlerHelper.cs
+    sourceGUID: c89de3babe23e46669cbf998c0200cad
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Navmesh\TileHandlerHelper.cs
+  - sourcePath: Assets\AstarPathfindingProject\PackageTools\EditorResourceHelper.cs
+    sourceGUID: 8127bc49e9e2d42dfa7a4e057842f165
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\PackageTools\EditorResourceHelper.cs
+  - sourcePath: Assets\AstarPathfindingProject\PackageTools\EnumFlagAttribute.cs
+    sourceGUID: e1a464aa9d87d439d9b54e2ed9027f5f
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\PackageTools\EnumFlagAttribute.cs
+  - sourcePath: Assets\AstarPathfindingProject\PackageTools\UniqueComponentAttribute.cs
+    sourceGUID: e256d5533142c4434897b4da38791511
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\PackageTools\UniqueComponentAttribute.cs
+  - sourcePath: Assets\AstarPathfindingProject\PackageTools\VersionedMonoBehaviour.cs
+    sourceGUID: 6cce6945a1cc843b997a7abeb3a5013e
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\PackageTools\VersionedMonoBehaviour.cs
+  - sourcePath: Assets\AstarPathfindingProject\PackageTools\Editor\DependencyCheck.cs
+    sourceGUID: 13cd4e1cd3bf242b3a58eb62092ce599
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\PackageTools\Editor\DependencyCheck.cs
+  - sourcePath: Assets\AstarPathfindingProject\PackageTools\Editor\EditorBase.cs
+    sourceGUID: 58753931a68ae48b3973d0ce32d1a760
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\PackageTools\Editor\EditorBase.cs
+  - sourcePath: Assets\AstarPathfindingProject\PackageTools\Editor\EditorGUIx.cs
+    sourceGUID: 2b6b4977544da4af3a4fe9e895fb6888
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\PackageTools\Editor\EditorGUIx.cs
+  - sourcePath: Assets\AstarPathfindingProject\PackageTools\Editor\EnumFlagDrawer.cs
+    sourceGUID: 616267fcc419f44ea929599afa5c6aa2
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\PackageTools\Editor\EnumFlagDrawer.cs
+  - sourcePath: Assets\AstarPathfindingProject\PackageTools\Editor\OptimizationHandler.cs
+    sourceGUID: ec7eea22fd1c74193aa7d047949503e7
+    targetPath: Assets\Standard Assets\Editor\AstarPathfindingProject\PackageTools\Editor\OptimizationHandler.cs
+  - sourcePath: Assets\AstarPathfindingProject\Pathfinders\ABPath.cs
+    sourceGUID: 7833eca4f9a3c4a119943a3ef09cdfc9
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Pathfinders\ABPath.cs
+  - sourcePath: Assets\AstarPathfindingProject\Pathfinders\ConstantPath.cs
+    sourceGUID: 9c10cdc7060e34b84aae81aeb516a4f1
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Pathfinders\ConstantPath.cs
+  - sourcePath: Assets\AstarPathfindingProject\Pathfinders\FleePath.cs
+    sourceGUID: 7dbd923c08b724d578abb732392cebdf
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Pathfinders\FleePath.cs
+  - sourcePath: Assets\AstarPathfindingProject\Pathfinders\FloodPath.cs
+    sourceGUID: 13037e083edb4439e8039fcc998ef099
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Pathfinders\FloodPath.cs
+  - sourcePath: Assets\AstarPathfindingProject\Pathfinders\FloodPathTracer.cs
+    sourceGUID: e5753a5fb7a0047bca02db8138a07343
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Pathfinders\FloodPathTracer.cs
+  - sourcePath: Assets\AstarPathfindingProject\Pathfinders\MultiTargetPath.cs
+    sourceGUID: 610d59b3e8ca0400192a16c204ad20fb
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Pathfinders\MultiTargetPath.cs
+  - sourcePath: Assets\AstarPathfindingProject\Pathfinders\RandomPath.cs
+    sourceGUID: 2006bb8ffadf54c04ac4550f47be20b2
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Pathfinders\RandomPath.cs
+  - sourcePath: Assets\AstarPathfindingProject\Pathfinders\XPath.cs
+    sourceGUID: 0055d294de64544e0a18edeca86f45fd
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Pathfinders\XPath.cs
+  - sourcePath: Assets\AstarPathfindingProject\RVO\RVOController.cs
+    sourceGUID: 560112f876f5746c780eca0d404e7139
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\RVO\RVOController.cs
+  - sourcePath: Assets\AstarPathfindingProject\RVO\RVONavmesh.cs
+    sourceGUID: 52e10183f1ec74d27ba5e19d5a2242c0
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\RVO\RVONavmesh.cs
+  - sourcePath: Assets\AstarPathfindingProject\RVO\RVOObstacle.cs
+    sourceGUID: b5c46b71c11fa41a08c1d9b79aabd500
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\RVO\RVOObstacle.cs
+  - sourcePath: Assets\AstarPathfindingProject\RVO\RVOSimulator.cs
+    sourceGUID: 1764de1de43cc4d19af52679d3eaae06
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\RVO\RVOSimulator.cs
+  - sourcePath: Assets\AstarPathfindingProject\RVO\RVOSquareObstacle.cs
+    sourceGUID: 21ffa94b775f54641bd8c73c930db320
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\RVO\RVOSquareObstacle.cs
+  - sourcePath: Assets\AstarPathfindingProject\TurnBased\BlockManager.cs
+    sourceGUID: df8c077ca577944689559bb9e97f9576
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\TurnBased\BlockManager.cs
+  - sourcePath: Assets\AstarPathfindingProject\TurnBased\SingleNodeBlocker.cs
+    sourceGUID: b45e20632f1604fc6bb73e0e79cd7368
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\TurnBased\SingleNodeBlocker.cs
+  - sourcePath: Assets\AstarPathfindingProject\Utilities\AnimationLinkTraverser.cs
+    sourceGUID: 81825518f1bed49bda1223459d4bdf99
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Utilities\AnimationLinkTraverser.cs
+  - sourcePath: Assets\AstarPathfindingProject\Utilities\AstarChecksum.cs
+    sourceGUID: 8959628b7b47f4ccca91bcfa87d9f77e
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Utilities\AstarChecksum.cs
+  - sourcePath: Assets\AstarPathfindingProject\Utilities\AstarMemory.cs
+    sourceGUID: 9bdecddfdfec947eb8ed96282e4b1fe1
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Utilities\AstarMemory.cs
+  - sourcePath: Assets\AstarPathfindingProject\Utilities\AstarParallel.cs
+    sourceGUID: fa95ccba91f5c4ab8922aa7859f0a300
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Utilities\AstarParallel.cs
+  - sourcePath: Assets\AstarPathfindingProject\Utilities\AstarProfiler.cs
+    sourceGUID: 0d7c020300da24330bbc70ec30fee5d5
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Utilities\AstarProfiler.cs
+  - sourcePath: Assets\AstarPathfindingProject\Utilities\BatchedEvents.cs
+    sourceGUID: 74164bd7b3a34430db5f19fbdf70c375
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Utilities\BatchedEvents.cs
+  - sourcePath: Assets\AstarPathfindingProject\Utilities\DotNetReplacements.cs
+    sourceGUID: c306b1bfc824f40909c5a91e06e4090f
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Utilities\DotNetReplacements.cs
+  - sourcePath: Assets\AstarPathfindingProject\Utilities\DynamicGridObstacle.cs
+    sourceGUID: 183748dd497aa473a98ff0cd8cb67fc5
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Utilities\DynamicGridObstacle.cs
+  - sourcePath: Assets\AstarPathfindingProject\Utilities\Funnel.cs
+    sourceGUID: 332338376eb42424caa0e3d6bf984a8b
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Utilities\Funnel.cs
+  - sourcePath: Assets\AstarPathfindingProject\Utilities\GraphGizmoHelper.cs
+    sourceGUID: 20ed0bf48b2a14d78b8aa2ebe33f0069
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Utilities\GraphGizmoHelper.cs
+  - sourcePath: Assets\AstarPathfindingProject\Utilities\GraphUpdateUtilities.cs
+    sourceGUID: b5818f65b5e1449c1ae6f20de9f75ff5
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Utilities\GraphUpdateUtilities.cs
+  - sourcePath: Assets\AstarPathfindingProject\Utilities\IJobParallelForBatched.cs
+    sourceGUID: a27178adf123341a3b302184fe478f8b
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Utilities\IJobParallelForBatched.cs
+  - sourcePath: Assets\AstarPathfindingProject\Utilities\IL2CPPOptions.cs
+    sourceGUID: 18cdd1f02eab1434aa513d8c18a26c44
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Utilities\IL2CPPOptions.cs
+  - sourcePath: Assets\AstarPathfindingProject\Utilities\JobDependencyTracker.cs
+    sourceGUID: a1d49fc8ef50f4358b3813b82043ee07
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Utilities\JobDependencyTracker.cs
+  - sourcePath: Assets\AstarPathfindingProject\Utilities\PathUtilities.cs
+    sourceGUID: 7d93ae7d64ab84e23819ac5754065f34
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Utilities\PathUtilities.cs
+  - sourcePath: Assets\AstarPathfindingProject\Utilities\ProceduralGridMover.cs
+    sourceGUID: 6a634230476dc478b88eceac73b1c8a4
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Utilities\ProceduralGridMover.cs
+  - sourcePath: Assets\AstarPathfindingProject\Utilities\ProfileHelper.cs
+    sourceGUID: 8ec9029c797ec471fa8b5640e1829fc0
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Utilities\ProfileHelper.cs
+  - sourcePath: Assets\AstarPathfindingProject\Utilities\UnityReferenceHelper.cs
+    sourceGUID: 632ae7eb1d4ce49d38a1e38ee7efe7c5
+    targetPath: Assets\Standard Assets\AstarPathfindingProject\Utilities\UnityReferenceHelper.cs
+  forRemoval: 0
+  forRemovalDeleteEmptyDirs: 0
+  persistent: 1

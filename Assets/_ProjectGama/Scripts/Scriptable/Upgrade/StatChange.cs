@@ -11,9 +11,8 @@ using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
-using ParadoxNotion;
-using ParadoxNotion.Serialization;
 using Sirenix.OdinInspector;
+using Standard_Assets.Gama;
 using UnityEditor;
 using UnityEngine;
 

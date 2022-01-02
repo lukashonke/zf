@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 342976093, guid: 5eb872180e6624b46b2fa8b2229cc7ac, type: 3}
+  m_Name: FogOfWar-log
+  m_EditorClassIdentifier: 
+  ruleName: FogOfWar
+  rootDirectoryGUID: 302984d6ea00da1429b90554efefa279
+  rules:
+  - sourcePath: Assets\FogOfWar\.Samples\FogOfWarDemo.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\FogOfWar\.Samples\FogOfWarDemo.cs
+  - sourcePath: Assets\FogOfWar\.Samples\Assets\Test2D\FogOfWar2DSimpleAnimator.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\FogOfWar\.Samples\Assets\Test2D\FogOfWar2DSimpleAnimator.cs
+  - sourcePath: Assets\FogOfWar\.Samples\Assets\Test2D\FogOfWar2DTest.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\FogOfWar\.Samples\Assets\Test2D\FogOfWar2DTest.cs
+  - sourcePath: Assets\FogOfWar\.Samples\Assets\Test3D\FogOfWar3DMinimapIcon.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\FogOfWar\.Samples\Assets\Test3D\FogOfWar3DMinimapIcon.cs
+  - sourcePath: Assets\FogOfWar\.Samples\Assets\Test3D\FogOfWar3DTest.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\FogOfWar\.Samples\Assets\Test3D\FogOfWar3DTest.cs
+  - sourcePath: Assets\FogOfWar\.Samples\Legacy\FogOfWarTestLegacy.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\FogOfWar\.Samples\Legacy\FogOfWarTestLegacy.cs
+  - sourcePath: Assets\FogOfWar\Core\FogOfWarBlur.cs
+    sourceGUID: b18dae2251562c848bddfa0d9d1682a9
+    targetPath: Assets\Standard Assets\FogOfWar\Core\FogOfWarBlur.cs
+  - sourcePath: Assets\FogOfWar\Core\FogOfWarChunkManager.cs
+    sourceGUID: 7233e830b1000e247a6feac86b4abb71
+    targetPath: Assets\Standard Assets\FogOfWar\Core\FogOfWarChunkManager.cs
+  - sourcePath: Assets\FogOfWar\Core\FogOfWarClearFog.cs
+    sourceGUID: 3aafdc111be6f2f4eb4329a782e1eef0
+    targetPath: Assets\Standard Assets\FogOfWar\Core\FogOfWarClearFog.cs
+  - sourcePath: Assets\FogOfWar\Core\FogOfWarColliderRect.cs
+    sourceGUID: a491d73b220cd9a40950372c0bbf4e6e
+    targetPath: Assets\Standard Assets\FogOfWar\Core\FogOfWarColliderRect.cs
+  - sourcePath: Assets\FogOfWar\Core\FogOfWarConversion.cs
+    sourceGUID: 9d268bb8f7d334248a3cb9c256a7ffb6
+    targetPath: Assets\Standard Assets\FogOfWar\Core\FogOfWarConversion.cs
+  - sourcePath: Assets\FogOfWar\Core\FogOfWarDrawer.cs
+    sourceGUID: 4d6da6f0d67027748ab8dc4db4864ad6
+    targetPath: Assets\Standard Assets\FogOfWar\Core\FogOfWarDrawer.cs
+  - sourcePath: Assets\FogOfWar\Core\FogOfWarDrawerHardware.cs
+    sourceGUID: f3b2d18b556dc1f48a3c79e68d88ff9a
+    targetPath: Assets\Standard Assets\FogOfWar\Core\FogOfWarDrawerHardware.cs
+  - sourcePath: Assets\FogOfWar\Core\FogOfWarDrawerSoftware.cs
+    sourceGUID: 653b7c6944f6737419d3893fad3a9899
+    targetPath: Assets\Standard Assets\FogOfWar\Core\FogOfWarDrawerSoftware.cs
+  - sourcePath: Assets\FogOfWar\Core\FogOfWarEvents.cs
+    sourceGUID: 82e78508c6d76e84b954af6619d8c000
+    targetPath: Assets\Standard Assets\FogOfWar\Core\FogOfWarEvents.cs
+  - sourcePath: Assets\FogOfWar\Core\FogOfWarFogFill.cs
+    sourceGUID: 26fe8403db11fa14b8cc16c063ca3d88
+    targetPath: Assets\Standard Assets\FogOfWar\Core\FogOfWarFogFill.cs
+  - sourcePath: Assets\FogOfWar\Core\FogOfWarMap.cs
+    sourceGUID: c10e445e2428d5d41b7641765c63b492
+    targetPath: Assets\Standard Assets\FogOfWar\Core\FogOfWarMap.cs
+  - sourcePath: Assets\FogOfWar\Core\FogOfWarMinimap.cs
+    sourceGUID: 261ccccc16c0c6b4290962558bd47617
+    targetPath: Assets\Standard Assets\FogOfWar\Core\FogOfWarMinimap.cs
+  - sourcePath: Assets\FogOfWar\Core\FogOfWarPostProcessManager.cs
+    sourceGUID: 9eb764d74c94b7b43b61198bd4a1b9a3
+    targetPath: Assets\Standard Assets\FogOfWar\Core\FogOfWarPostProcessManager.cs
+  - sourcePath: Assets\FogOfWar\Core\FogOfWarShape.cs
+    sourceGUID: 3174513ffbdd6c24fb47ed75a5b7c22f
+    targetPath: Assets\Standard Assets\FogOfWar\Core\FogOfWarShape.cs
+  - sourcePath: Assets\FogOfWar\Core\FogOfWarTeam.cs
+    sourceGUID: d6fec0d0c4161ac44b701192e743dde2
+    targetPath: Assets\Standard Assets\FogOfWar\Core\FogOfWarTeam.cs
+  - sourcePath: Assets\FogOfWar\Core\FogOfWarThreadPool.cs
+    sourceGUID: 11ac68bc52a52fe459d1151bcca3d1f8
+    targetPath: Assets\Standard Assets\FogOfWar\Core\FogOfWarThreadPool.cs
+  - sourcePath: Assets\FogOfWar\Core\FogOfWarUnit.cs
+    sourceGUID: 0b130f358dcb26548b2ff0923d496dc6
+    targetPath: Assets\Standard Assets\FogOfWar\Core\FogOfWarUnit.cs
+  - sourcePath: Assets\FogOfWar\Core\FogOfWarUtils.cs
+    sourceGUID: c2dad18fc80a82d4d88e2b63860aa416
+    targetPath: Assets\Standard Assets\FogOfWar\Core\FogOfWarUtils.cs
+  - sourcePath: Assets\FogOfWar\Core\HideInFog.cs
+    sourceGUID: e790a7cab88cbe0469aef7a442bca56d
+    targetPath: Assets\Standard Assets\FogOfWar\Core\HideInFog.cs
+  - sourcePath: Assets\FogOfWar\Core\Editor\FogOfWarChunkManagerEditor.cs
+    sourceGUID: b43656acc8dd6e84ea45db37557d1ac8
+    targetPath: Assets\Standard Assets\Editor\FogOfWar\Core\Editor\FogOfWarChunkManagerEditor.cs
+  - sourcePath: Assets\FogOfWar\Core\Editor\FogOfWarTeamEditor.cs
+    sourceGUID: 0fb4fcfea1d4dc24caba45222fa082c2
+    targetPath: Assets\Standard Assets\Editor\FogOfWar\Core\Editor\FogOfWarTeamEditor.cs
+  - sourcePath: Assets\FogOfWar\Core\Legacy\FogOfWarLegacy.cs
+    sourceGUID: 3ec0af1344bf2204db5c3b78db3954fe
+    targetPath: Assets\Standard Assets\FogOfWar\Core\Legacy\FogOfWarLegacy.cs
+  forRemoval: 0
+  forRemovalDeleteEmptyDirs: 0
+  persistent: 1

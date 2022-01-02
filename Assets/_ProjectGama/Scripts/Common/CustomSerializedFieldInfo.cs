@@ -4,12 +4,17 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
-using ParadoxNotion;
-using ParadoxNotion.Serialization;
+using Standard_Assets.Gama;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Common
 {
+    public interface ISerializedReflectedInfo : UnityEngine.ISerializationCallbackReceiver
+    {
+        MemberInfo AsMemberInfo();
+        string AsString();
+    }
+    
     [Serializable]
     public class CustomSerializedFieldInfo : ISerializedReflectedInfo
     {

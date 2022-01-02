@@ -1,0 +1,254 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 342976093, guid: 5eb872180e6624b46b2fa8b2229cc7ac, type: 3}
+  m_Name: Modern UI Pack-log
+  m_EditorClassIdentifier: 
+  ruleName: Modern UI Pack
+  rootDirectoryGUID: c592e88c5f77a1341a13534f763b8a2d
+  rules:
+  - sourcePath: Assets\Modern UI Pack\Editor\ContextMenu.cs
+    sourceGUID: d56d6276f62057544ab456bfe1a8116b
+    targetPath: Assets\Standard Assets\Editor\Modern UI Pack\Editor\ContextMenu.cs
+  - sourcePath: Assets\Modern UI Pack\Editor\ExtendedColorPicker.cs
+    sourceGUID: a316368e143d8a54c919db9bbc117bed
+    targetPath: Assets\Standard Assets\Editor\Modern UI Pack\Editor\ExtendedColorPicker.cs
+  - sourcePath: Assets\Modern UI Pack\Editor\InitMUIP.cs
+    sourceGUID: b7ab3ee8e977e594387fbced988525d3
+    targetPath: Assets\Standard Assets\Editor\Modern UI Pack\Editor\InitMUIP.cs
+  - sourcePath: Assets\Modern UI Pack\Editor\UIManagerEditor.cs
+    sourceGUID: 4497d8be01876a94082c1f68d86dc323
+    targetPath: Assets\Standard Assets\Editor\Modern UI Pack\Editor\UIManagerEditor.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Animated Icon\AnimatedIconHandler.cs
+    sourceGUID: 86b8e0ba11d23674b90c578d7eec2d09
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Animated Icon\AnimatedIconHandler.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Button\ButtonManager.cs
+    sourceGUID: 5d218e07e7315e243acdfcc700d01eb5
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Button\ButtonManager.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Button\ButtonManagerBasic.cs
+    sourceGUID: 1a12ddbc47b17cd478cb447d1113a22b
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Button\ButtonManagerBasic.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Button\ButtonManagerBasicEditor.cs
+    sourceGUID: 3ad61f252b860ce46bbda85274929362
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Button\ButtonManagerBasicEditor.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Button\ButtonManagerBasicIcon.cs
+    sourceGUID: 2a54a7257a6436d41b873f1053130384
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Button\ButtonManagerBasicIcon.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Button\ButtonManagerBasicIconEditor.cs
+    sourceGUID: ee7d4f1bfa3073a4eb097e197e655edc
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Button\ButtonManagerBasicIconEditor.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Button\ButtonManagerBasicWithIcon.cs
+    sourceGUID: ddd611441fc6f1f4c9f714fcd4dcbeb3
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Button\ButtonManagerBasicWithIcon.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Button\ButtonManagerBasicWithIconEditor.cs
+    sourceGUID: cdf1bfdf8b28f9b4da028386e53932c7
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Button\ButtonManagerBasicWithIconEditor.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Button\ButtonManagerEditor.cs
+    sourceGUID: 4027e626241ca4140aa30808faae978a
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Button\ButtonManagerEditor.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Button\ButtonManagerIcon.cs
+    sourceGUID: 7572d0ebb027576419bc79973789628e
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Button\ButtonManagerIcon.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Button\ButtonManagerIconEditor.cs
+    sourceGUID: ecbe6eaacacf0474c89213830e7e03f5
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Button\ButtonManagerIconEditor.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Button\ButtonManagerWithIcon.cs
+    sourceGUID: ef1b9ec3e5bcdc64d87d311ffc627a77
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Button\ButtonManagerWithIcon.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Button\ButtonManagerWithIconEditor.cs
+    sourceGUID: f0c2a07617ceda542aef176819ebe4e4
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Button\ButtonManagerWithIconEditor.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Context Menu\ContextMenuContent.cs
+    sourceGUID: fe4f202dc85015b48aa586eba6d38692
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Context Menu\ContextMenuContent.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Context Menu\ContextMenuManager.cs
+    sourceGUID: 9021c5c7bd04ec245bf10c985a37c848
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Context Menu\ContextMenuManager.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Context Menu\ContextMenuManagerEditor.cs
+    sourceGUID: 527585204cee0694b9800f8f51baace0
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Context Menu\ContextMenuManagerEditor.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Demo\DemoListShadow.cs
+    sourceGUID: e373f9a5f6c9bab449c78beab64a8d53
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Demo\DemoListShadow.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Demo\DemoTopButton.cs
+    sourceGUID: c84a94b099bc62645a689ebb5655db16
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Demo\DemoTopButton.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Demo\LaunchURL.cs
+    sourceGUID: 731973609e4a7a94aa4d2f33c86dc13f
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Demo\LaunchURL.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Dropdown\CustomDropdown.cs
+    sourceGUID: e3c6e5718ae5e9246af72590402986a6
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Dropdown\CustomDropdown.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Dropdown\CustomDropdownEditor.cs
+    sourceGUID: 227402b59bd462249a7f83d4fee619fd
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Dropdown\CustomDropdownEditor.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Dropdown\DropdownMultiSelect.cs
+    sourceGUID: 9142f1b2d4f467c49af32a1445cf9117
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Dropdown\DropdownMultiSelect.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Dropdown\DropdownMultiSelectEditor.cs
+    sourceGUID: 11fa941289c070249b66bfda86e99c36
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Dropdown\DropdownMultiSelectEditor.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Fixes\LayoutGroupPositionFix.cs
+    sourceGUID: 61b11bb72526919478d1a13bdcb7aec8
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Fixes\LayoutGroupPositionFix.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Fixes\UIElementInFront.cs
+    sourceGUID: a45c696ee6e718645865d2f0d48ae184
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Fixes\UIElementInFront.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Horizontal Selector\HorizontalSelector.cs
+    sourceGUID: 125c77e2c7bf16f4792824151a1d9249
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Horizontal Selector\HorizontalSelector.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Horizontal Selector\HorizontalSelectorEditor.cs
+    sourceGUID: 4dc4a3eba298e1c4b851efe79a336cb5
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Horizontal Selector\HorizontalSelectorEditor.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Input Field\CustomInputField.cs
+    sourceGUID: c65c7917835d8a04b94c8b906234b09e
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Input Field\CustomInputField.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Modal Window\ModalWindowManager.cs
+    sourceGUID: 8ff5b50d8ff89864090b86d1fee33b66
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Modal Window\ModalWindowManager.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Modal Window\ModalWindowManagerEditor.cs
+    sourceGUID: a4a5d2752ec07da4aa46f6540abbd763
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Modal Window\ModalWindowManagerEditor.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Modal Window\ModalWindowTabs.cs
+    sourceGUID: 7d428c10df30a084587fcfa5eb845e76
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Modal Window\ModalWindowTabs.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Notification\NotificationManager.cs
+    sourceGUID: 4b4bbdcf873a4164eabf85f0d7820717
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Notification\NotificationManager.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Notification\NotificationManagerEditor.cs
+    sourceGUID: b72fc390a6760374ba76d6ae40841bac
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Notification\NotificationManagerEditor.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Notification\NotificationStacking.cs
+    sourceGUID: 1d6e5a79c713c094fb2ea4246d215d24
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Notification\NotificationStacking.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Progress Bar\PBFilled.cs
+    sourceGUID: 7b3d601986abab74cb6b3901c4bb2508
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Progress Bar\PBFilled.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Progress Bar\ProgressBar.cs
+    sourceGUID: 20c6dbf0102c7bc468113ccdd97dad83
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Progress Bar\ProgressBar.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Progress Bar\ProgressBarEditor.cs
+    sourceGUID: e24fda0b81feb8343abb048c3c912da3
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Progress Bar\ProgressBarEditor.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Rendering\UIGradient.cs
+    sourceGUID: a9d2f9067277ade4e9b47012ea4d9e17
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Rendering\UIGradient.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Rendering\UIGradientEditor.cs
+    sourceGUID: f37cb8af34d443a4d8447ecddc64f5af
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Rendering\UIGradientEditor.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Slider\RadialSlider.cs
+    sourceGUID: 803cebee00d5c504e930205383017dc1
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Slider\RadialSlider.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Slider\RadialSliderEditor.cs
+    sourceGUID: b13417f09235b7c4f9e87f29093da488
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Slider\RadialSliderEditor.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Slider\RangeMaxSlider.cs
+    sourceGUID: 323287a52e0836642bb7e541f4ed6416
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Slider\RangeMaxSlider.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Slider\RangeMinSlider.cs
+    sourceGUID: bec9b7e800825ee4bb3c622d02a73364
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Slider\RangeMinSlider.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Slider\RangeSlider.cs
+    sourceGUID: 09bc67870d6e747c79794142c4f06f22
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Slider\RangeSlider.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Slider\SliderManager.cs
+    sourceGUID: 4ebbd33be3a73ca40aa6a4371ff9a6c6
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Slider\SliderManager.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Slider\SliderManagerEditor.cs
+    sourceGUID: 70f5754df995225418ec38b440b4e75d
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Slider\SliderManagerEditor.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Switch\SwitchManager.cs
+    sourceGUID: 4a058d8729a0602458c4c9045eeddbf6
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Switch\SwitchManager.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Switch\SwitchManagerEditor.cs
+    sourceGUID: 64c43837553166847bd23a630a8ca39d
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Switch\SwitchManagerEditor.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Toggle\ToggleAnim.cs
+    sourceGUID: fa5100cea443dc7448b10a5f20698420
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Toggle\ToggleAnim.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Tooltip\TooltipContent.cs
+    sourceGUID: a81a9e081a4afa64dae6b9d42bc38c9f
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Tooltip\TooltipContent.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Tooltip\TooltipManager.cs
+    sourceGUID: f74f8e3213a5a144d801c9a0e3a84d80
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Tooltip\TooltipManager.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Tooltip\TooltipManagerEditor.cs
+    sourceGUID: a94e92bd62020d54ebad68de9ce276bc
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Tooltip\TooltipManagerEditor.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\UI Manager\UIManager.cs
+    sourceGUID: eb7cf53b7c3b36a4b9f4d2b688942503
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\UI Manager\UIManager.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\UI Manager\UIManagerAnimatedIcon.cs
+    sourceGUID: fa9c8e8ebd8e36245bbac0e6d6979363
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\UI Manager\UIManagerAnimatedIcon.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\UI Manager\UIManagerButton.cs
+    sourceGUID: b01fef50de04046448865a6d70ddb9b7
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\UI Manager\UIManagerButton.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\UI Manager\UIManagerButtonEditor.cs
+    sourceGUID: 354b0fb6987f0064fa5b7adcc22921a3
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\UI Manager\UIManagerButtonEditor.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\UI Manager\UIManagerContextMenu.cs
+    sourceGUID: c3b2c9406b3305e4494ef26f3f5fe26d
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\UI Manager\UIManagerContextMenu.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\UI Manager\UIManagerDropdown.cs
+    sourceGUID: 025076e9ea2db4748aaecbfb47809745
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\UI Manager\UIManagerDropdown.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\UI Manager\UIManagerHSelector.cs
+    sourceGUID: e882cff0df1ed284a8cfdf670297b01d
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\UI Manager\UIManagerHSelector.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\UI Manager\UIManagerInputField.cs
+    sourceGUID: d170bc6b162fcce46a456b2011fd50b4
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\UI Manager\UIManagerInputField.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\UI Manager\UIManagerModalWindow.cs
+    sourceGUID: e577c30e78b6a8d428d2d7bc77913d0b
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\UI Manager\UIManagerModalWindow.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\UI Manager\UIManagerNotification.cs
+    sourceGUID: eb3339e2f5f66dd42b96285c9d99c82f
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\UI Manager\UIManagerNotification.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\UI Manager\UIManagerProgressBar.cs
+    sourceGUID: dea4139266751024f8662f14af08584d
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\UI Manager\UIManagerProgressBar.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\UI Manager\UIManagerProgressBarLoop.cs
+    sourceGUID: be5fad699a120164d91f8b2f69924ad1
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\UI Manager\UIManagerProgressBarLoop.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\UI Manager\UIManagerProgressBarLoopEditor.cs
+    sourceGUID: 10f63550a22ba87428f516a14e52d5d8
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\UI Manager\UIManagerProgressBarLoopEditor.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\UI Manager\UIManagerScrollbar.cs
+    sourceGUID: e098a0a519700eb4094ec2c8b9d07b30
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\UI Manager\UIManagerScrollbar.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\UI Manager\UIManagerSlider.cs
+    sourceGUID: ae2d1475ff8202447b792ea5e136014d
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\UI Manager\UIManagerSlider.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\UI Manager\UIManagerSliderEditor.cs
+    sourceGUID: 7266b31f788ed3d4a9ede644825322bd
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\UI Manager\UIManagerSliderEditor.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\UI Manager\UIManagerSwitch.cs
+    sourceGUID: c7f637a1b5cac8548a4a1cf0615c2015
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\UI Manager\UIManagerSwitch.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\UI Manager\UIManagerToggle.cs
+    sourceGUID: 033273b6ffafa814cbd95d1b39b157d1
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\UI Manager\UIManagerToggle.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\UI Manager\UIManagerTooltip.cs
+    sourceGUID: 38efc2a00eadebc409b20491d68ef527
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\UI Manager\UIManagerTooltip.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Window\WindowDragger.cs
+    sourceGUID: 7847a689c7721eb4dba4344e727ab715
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Window\WindowDragger.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Window\WindowManager.cs
+    sourceGUID: 71a9c3d7f141d6240b6653d5c02f9462
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Window\WindowManager.cs
+  - sourcePath: Assets\Modern UI Pack\Scripts\Window\WindowManagerEditor.cs
+    sourceGUID: 3ee9440c25a849f42827a7d7662f1ff2
+    targetPath: Assets\Standard Assets\Modern UI Pack\Scripts\Window\WindowManagerEditor.cs
+  forRemoval: 0
+  forRemovalDeleteEmptyDirs: 0
+  persistent: 1

@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 342976093, guid: 5eb872180e6624b46b2fa8b2229cc7ac, type: 3}
+  m_Name: UltimateCleanGUIPack-log
+  m_EditorClassIdentifier: 
+  ruleName: UltimateCleanGUIPack
+  rootDirectoryGUID: d33ca09935459c343b948f6450f76f27
+  rules:
+  - sourcePath: Assets\UltimateCleanGUIPack\.Demo\Scripts\BackgroundMusic.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\UltimateCleanGUIPack\.Demo\Scripts\BackgroundMusic.cs
+  - sourcePath: Assets\UltimateCleanGUIPack\.Demo\Scripts\BasicButton.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\UltimateCleanGUIPack\.Demo\Scripts\BasicButton.cs
+  - sourcePath: Assets\UltimateCleanGUIPack\.Demo\Scripts\ButtonSounds.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\UltimateCleanGUIPack\.Demo\Scripts\ButtonSounds.cs
+  - sourcePath: Assets\UltimateCleanGUIPack\.Demo\Scripts\EquipmentPopup.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\UltimateCleanGUIPack\.Demo\Scripts\EquipmentPopup.cs
+  - sourcePath: Assets\UltimateCleanGUIPack\.Demo\Scripts\EquipmentPopupOpener.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\UltimateCleanGUIPack\.Demo\Scripts\EquipmentPopupOpener.cs
+  - sourcePath: Assets\UltimateCleanGUIPack\.Demo\Scripts\Gradient.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\UltimateCleanGUIPack\.Demo\Scripts\Gradient.cs
+  - sourcePath: Assets\UltimateCleanGUIPack\.Demo\Scripts\InitialPlayerPrefs.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\UltimateCleanGUIPack\.Demo\Scripts\InitialPlayerPrefs.cs
+  - sourcePath: Assets\UltimateCleanGUIPack\.Demo\Scripts\MessagesPopup.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\UltimateCleanGUIPack\.Demo\Scripts\MessagesPopup.cs
+  - sourcePath: Assets\UltimateCleanGUIPack\.Demo\Scripts\MusicButton.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\UltimateCleanGUIPack\.Demo\Scripts\MusicButton.cs
+  - sourcePath: Assets\UltimateCleanGUIPack\.Demo\Scripts\MusicManager.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\UltimateCleanGUIPack\.Demo\Scripts\MusicManager.cs
+  - sourcePath: Assets\UltimateCleanGUIPack\.Demo\Scripts\Popup.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\UltimateCleanGUIPack\.Demo\Scripts\Popup.cs
+  - sourcePath: Assets\UltimateCleanGUIPack\.Demo\Scripts\PopupOpener.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\UltimateCleanGUIPack\.Demo\Scripts\PopupOpener.cs
+  - sourcePath: Assets\UltimateCleanGUIPack\.Demo\Scripts\SceneTransition.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\UltimateCleanGUIPack\.Demo\Scripts\SceneTransition.cs
+  - sourcePath: Assets\UltimateCleanGUIPack\.Demo\Scripts\SliderAnimation.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\UltimateCleanGUIPack\.Demo\Scripts\SliderAnimation.cs
+  - sourcePath: Assets\UltimateCleanGUIPack\.Demo\Scripts\SoundButton.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\UltimateCleanGUIPack\.Demo\Scripts\SoundButton.cs
+  - sourcePath: Assets\UltimateCleanGUIPack\.Demo\Scripts\SoundManager.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\UltimateCleanGUIPack\.Demo\Scripts\SoundManager.cs
+  - sourcePath: Assets\UltimateCleanGUIPack\.Demo\Scripts\SpecialButton.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\UltimateCleanGUIPack\.Demo\Scripts\SpecialButton.cs
+  - sourcePath: Assets\UltimateCleanGUIPack\.Demo\Scripts\SpriteSwapper.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\UltimateCleanGUIPack\.Demo\Scripts\SpriteSwapper.cs
+  - sourcePath: Assets\UltimateCleanGUIPack\.Demo\Scripts\Tooltip.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\UltimateCleanGUIPack\.Demo\Scripts\Tooltip.cs
+  - sourcePath: Assets\UltimateCleanGUIPack\.Demo\Scripts\Transition.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\UltimateCleanGUIPack\.Demo\Scripts\Transition.cs
+  - sourcePath: Assets\UltimateCleanGUIPack\.Demo\Scripts\Utils.cs
+    sourceGUID: 
+    targetPath: Assets\Standard Assets\UltimateCleanGUIPack\.Demo\Scripts\Utils.cs
+  forRemoval: 0
+  forRemovalDeleteEmptyDirs: 0
+  persistent: 1

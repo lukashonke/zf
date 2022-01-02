@@ -9,7 +9,6 @@ using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
-using NodeCanvas.BehaviourTrees;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -32,9 +31,6 @@ namespace Assets._ProjectGama.Scripts.Data
         public bool canMoveWhileCasting;
 
         public Skill additionalSkillCalled;
-
-        [BoxGroup("Custom Behaviour")]
-        public BehaviourTree onCastBehaviourTree;
 
         [BoxGroup("Custom Behaviour")]
         [HideIf("onCastBehaviourTree", null)]
@@ -70,26 +66,12 @@ namespace Assets._ProjectGama.Scripts.Data
             return default(T);
         }
 
-        public void StartOnCastBehaviourTree(Entity entity)
-        {
-            if (onCastBehaviourTree != null)
-            {
-                var agent = entity.gameObject.AddComponent<BehaviourTreeOwner>();
-                agent.StartBehaviour(onCastBehaviourTree);
-
-                if (!onCastBehaviourTreeRepeated)
-                {
-                    entity.gameObject.GetComponent<BehaviourTreeOwner>().repeat = false;
-                }
-            }
-        }
-
         protected bool CanCastActiveSkill(Entity entity)
         {
             return entity.CanCastActiveSkill(this);
         }
         
-        public bool IsTargeted(Entity targetEntity, SkillTargetFilter filter, Entity sourceEntity)
+        public bool IsTargeted(Entity targetEntity, SkillTargetFilter filter, Entity sourceEntity)  
         {
             if (filter.IsFlagSet(SkillTargetFilter.OnlyDead))
             {

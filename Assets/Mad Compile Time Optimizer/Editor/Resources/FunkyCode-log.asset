@@ -1,0 +1,737 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 342976093, guid: 5eb872180e6624b46b2fa8b2229cc7ac, type: 3}
+  m_Name: FunkyCode-log
+  m_EditorClassIdentifier: 
+  ruleName: FunkyCode
+  rootDirectoryGUID: 31a3b8cbd932f4847a91487ef7cdd91b
+  rules:
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Components\DayLightCollider\DayLightCollider2D.cs
+    sourceGUID: 6a4ab6ba76a19a947b8fd15e8cf78623
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\DayLightCollider\DayLightCollider2D.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Components\DayLightCollider\DayLightTilemapCollider2D.cs
+    sourceGUID: 6cd99cbd8d5e9c04d8da4db4f7f7f9c3
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\DayLightCollider\DayLightTilemapCollider2D.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Components\Effects\LightBlink.cs
+    sourceGUID: 99550faf94a64614998c97d24362a0af
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\Effects\LightBlink.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Components\Effects\LightCycle.cs
+    sourceGUID: e4d0351ec349c6c45a0e7188d4259140
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\Effects\LightCycle.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Components\Effects\LightFlicker.cs
+    sourceGUID: 843af0ca5c03a2343885a7b28877582b
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\Effects\LightFlicker.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Components\Event Handling\LightEventListener.cs
+    sourceGUID: d10005d7ce600784e93451bdcd95fa31
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\Event
+      Handling\LightEventListener.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Components\Event Handling\LightEventListenerCount.cs
+    sourceGUID: 4e1f21c38b3d67344951f3f78529d5b2
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\Event
+      Handling\LightEventListenerCount.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Components\GUI\LightEventListenerCountGUI.cs
+    sourceGUID: e1e5cb0c4e01fb0448c37fd18d77e86e
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\GUI\LightEventListenerCountGUI.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Components\GUI\LightEventListenerGUI.cs
+    sourceGUID: bc8c96ce3176ac34db35ee18522539d7
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\GUI\LightEventListenerGUI.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Components\LightCollider\LightCollider2D.cs
+    sourceGUID: 5783dbbad6a59184fa58aa75d79bcc02
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\LightCollider\LightCollider2D.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Components\LightCollider\LightTilemapCollider2D.cs
+    sourceGUID: 143f829798ec14143ac2b96528ed9425
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\LightCollider\LightTilemapCollider2D.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Components\Lightmap\Light2D.cs
+    sourceGUID: 85a34663ca705a54eac3205e225a6d45
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\Lightmap\Light2D.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Components\Lightmap\LightParticleSystem2D.cs
+    sourceGUID: 7597bebd0f65d6a43836ab12b021f24c
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\Lightmap\LightParticleSystem2D.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Components\Lightmap\LightRoom2D.cs
+    sourceGUID: db5c6afd22840254fb7f314ed86f958c
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\Lightmap\LightRoom2D.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Components\Lightmap\LightSprite2D.cs
+    sourceGUID: d62ac029b1017974ead8b6ad01623c82
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\Lightmap\LightSprite2D.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Components\Lightmap\LightTexture2D.cs
+    sourceGUID: 238f042d840f0654097ba15def35cf7e
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\Lightmap\LightTexture2D.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Components\Lightmap\LightTilemapRoom2D.cs
+    sourceGUID: bba536a4be969cf46851ece1c2862887
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\Lightmap\LightTilemapRoom2D.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Components\Manager\LightingManager2D.cs
+    sourceGUID: 88052986e8b01fb449345d632fcffeb1
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\Manager\LightingManager2D.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Components\Manager\LightingMeshRenderer.cs
+    sourceGUID: d063886342f44c14883db7340bb97916
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\Manager\LightingMeshRenderer.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Components\Manager\OnRenderMode.cs
+    sourceGUID: 1b47c1ec6d2a33a409f80179aa609c94
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\Manager\OnRenderMode.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Components\Occlusion\LightOcclusion2D.cs
+    sourceGUID: 102e3f6a0ad81b0499a39a17b3481ee6
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\Occlusion\LightOcclusion2D.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Components\Occlusion\LightTilemapOcclusion2D.cs
+    sourceGUID: 2db95b487ad000a4a8283ca6444f16b5
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\Occlusion\LightTilemapOcclusion2D.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Editor\ProfileEditor.cs
+    sourceGUID: 1022a35cc4091244b915ffe4a4111dcb
+    targetPath: Assets\Standard Assets\Editor\FunkyCode\SmartLighting2D\Editor\ProfileEditor.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Editor\Day\DayLightCollider2DEditor.cs
+    sourceGUID: 812a5081cf2093c40b7347ac45957dbe
+    targetPath: Assets\Standard Assets\Editor\FunkyCode\SmartLighting2D\Editor\Day\DayLightCollider2DEditor.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Editor\Day\DayLightTilemapCollider2DEditor.cs
+    sourceGUID: 2e9660289f6ff38499de80dd6f0d2563
+    targetPath: Assets\Standard Assets\Editor\FunkyCode\SmartLighting2D\Editor\Day\DayLightTilemapCollider2DEditor.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Editor\Light\Light2DEditor.cs
+    sourceGUID: 3e5f742fd2f133b47afdcbe203367b6a
+    targetPath: Assets\Standard Assets\Editor\FunkyCode\SmartLighting2D\Editor\Light\Light2DEditor.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Editor\Light\LightCollider2DEditor.cs
+    sourceGUID: 3bf34ca95a61ee244aa73866e130fdc5
+    targetPath: Assets\Standard Assets\Editor\FunkyCode\SmartLighting2D\Editor\Light\LightCollider2DEditor.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Editor\Light\LightTilemapCollider2DEditor.cs
+    sourceGUID: 7754a35758d007f418a442b288f074b5
+    targetPath: Assets\Standard Assets\Editor\FunkyCode\SmartLighting2D\Editor\Light\LightTilemapCollider2DEditor.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Editor\Manager\LightingManager2DEditor.cs
+    sourceGUID: 5d5687b436ce00c4dba2fff952f2dd47
+    targetPath: Assets\Standard Assets\Editor\FunkyCode\SmartLighting2D\Editor\Manager\LightingManager2DEditor.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Editor\Misc\EditorGameObjects.cs
+    sourceGUID: 4b50fe175956e394c83bdb0c069aae7a
+    targetPath: Assets\Standard Assets\Editor\FunkyCode\SmartLighting2D\Editor\Misc\EditorGameObjects.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Editor\Misc\GUIExtensions.cs
+    sourceGUID: b4834fbcf41c0224b829d31844b1b8a9
+    targetPath: Assets\Standard Assets\Editor\FunkyCode\SmartLighting2D\Editor\Misc\GUIExtensions.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Editor\Misc\MoveGizmos.cs
+    sourceGUID: 5fb2e69f143bd684da53c68cd1c3b29a
+    targetPath: Assets\Standard Assets\Editor\FunkyCode\SmartLighting2D\Editor\Misc\MoveGizmos.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Editor\Night\LightParticleSystem2DEditor.cs
+    sourceGUID: a88d963bc92390741bb9891ebb45e656
+    targetPath: Assets\Standard Assets\Editor\FunkyCode\SmartLighting2D\Editor\Night\LightParticleSystem2DEditor.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Editor\Night\LightRoom2DEditor.cs
+    sourceGUID: 99c7d0df0f292f5428a568e4ed3bcc02
+    targetPath: Assets\Standard Assets\Editor\FunkyCode\SmartLighting2D\Editor\Night\LightRoom2DEditor.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Editor\Night\LightSprite2DEditor.cs
+    sourceGUID: fadd58bb3ec210d4b9c1317ba055ebdf
+    targetPath: Assets\Standard Assets\Editor\FunkyCode\SmartLighting2D\Editor\Night\LightSprite2DEditor.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Editor\Night\LightTexture2DEditor.cs
+    sourceGUID: cf6f6ef66fe5f1249952703d742118a9
+    targetPath: Assets\Standard Assets\Editor\FunkyCode\SmartLighting2D\Editor\Night\LightTexture2DEditor.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Editor\Night\LightTilemapRoom2DEditor.cs
+    sourceGUID: 5e865d6c4415efd4b9befb1c8b300706
+    targetPath: Assets\Standard Assets\Editor\FunkyCode\SmartLighting2D\Editor\Night\LightTilemapRoom2DEditor.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Editor\Occlusion\LightOcclusion2DEditor.cs
+    sourceGUID: 66be9be8d8bab0c4b9534f7239b7c603
+    targetPath: Assets\Standard Assets\Editor\FunkyCode\SmartLighting2D\Editor\Occlusion\LightOcclusion2DEditor.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Editor\Occlusion\LightTilemapOcclusion2DEditor.cs
+    sourceGUID: 6da07cd5a43c771498d033c31d643e88
+    targetPath: Assets\Standard Assets\Editor\FunkyCode\SmartLighting2D\Editor\Occlusion\LightTilemapOcclusion2DEditor.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Editor\Settings\DebuggingEditor.cs
+    sourceGUID: 05a919848ae5d6e4081fcd16b1c04989
+    targetPath: Assets\Standard Assets\Editor\FunkyCode\SmartLighting2D\Editor\Settings\DebuggingEditor.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Editor\Settings\Light2DWindow.cs
+    sourceGUID: 0c797c8a484316444a46e4d8309bd1ae
+    targetPath: Assets\Standard Assets\Editor\FunkyCode\SmartLighting2D\Editor\Settings\Light2DWindow.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Editor\Settings\ProfileEditor.cs
+    sourceGUID: e13a2155313e3314abb33521415f05b5
+    targetPath: Assets\Standard Assets\Editor\FunkyCode\SmartLighting2D\Editor\Settings\ProfileEditor.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Editor\Settings\ProjectSettingsEditor.cs
+    sourceGUID: 7c8af9051b4bf5741898997b53e1f5d4
+    targetPath: Assets\Standard Assets\Editor\FunkyCode\SmartLighting2D\Editor\Settings\ProjectSettingsEditor.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Editor\Shaders\PassShader.cs
+    sourceGUID: 3ea478cf25c2cd64b97bff0fb30f0f96
+    targetPath: Assets\Standard Assets\Editor\FunkyCode\SmartLighting2D\Editor\Shaders\PassShader.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\LightingOcclusionShape.cs
+    sourceGUID: f3c5f0814ff05e34c914e28ae417c3c4
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\LightingOcclusionShape.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\MeshRendererManager.cs
+    sourceGUID: 22665b3f4b5afa34188ab65f68dc4701
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\MeshRendererManager.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Camera\CameraLightmap.cs
+    sourceGUID: 69884a028c723f046a72dbae7b223272
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Camera\CameraLightmap.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Camera\CameraSettings.cs
+    sourceGUID: f63cf839deb4dbf4bb9ec9aeb2a648aa
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Camera\CameraSettings.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Camera\LightingCameras.cs
+    sourceGUID: 40130e634bc302245a13aae500f6f343
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Camera\LightingCameras.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Camera\LightmapMaterials.cs
+    sourceGUID: 15ea64339b2ea0f4c9cdd4fde2eafa5e
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Camera\LightmapMaterials.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Chunks\Tilemap\TilemapChunk.cs
+    sourceGUID: e6c8bd35724811a479beaf540740874d
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Chunks\Tilemap\TilemapChunk.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Components\Camera\CameraTransform.cs
+    sourceGUID: e264232ca040a174d9f0ebe3629f6353
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Components\Camera\CameraTransform.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Components\DayLightCollider2D\DayLightColliderShape.cs
+    sourceGUID: be58dec9251845341bb0553ae022b666
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Components\DayLightCollider2D\DayLightColliderShape.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Components\DayLightCollider2D\DayLightColliderTransfom.cs
+    sourceGUID: 4b63331ca8d90f940aba2107547e76fb
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Components\DayLightCollider2D\DayLightColliderTransfom.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Components\Light2D\LightFreeForm.cs
+    sourceGUID: 125680c3d4d250847b9a9c308bd6540d
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Components\Light2D\LightFreeForm.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Components\Light2D\LightTransform.cs
+    sourceGUID: dcf29f50331401f499d6c121c720b58c
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Components\Light2D\LightTransform.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightCollider2D\LayerManager.cs
+    sourceGUID: 50e821aceed159d4c8d356dedd45cf37
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightCollider2D\LayerManager.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightCollider2D\LightColliderShape.cs
+    sourceGUID: 7465bdeedcbdf314299683cfb8bce889
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightCollider2D\LightColliderShape.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightCollider2D\LightColliderTransform.cs
+    sourceGUID: 6e454d2e24db0fc439caf67e910a7c6c
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightCollider2D\LightColliderTransform.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightOcclusion2D\LightingOcclussion.cs
+    sourceGUID: d9264dd5fb594ff45b33d473bc130ec3
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightOcclusion2D\LightingOcclussion.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightOcclusion2D\OcclusionMesh.cs
+    sourceGUID: 0bc3098657e1059428f688f5c72abbfe
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightOcclusion2D\OcclusionMesh.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightRoom2D\LightingRoomShape.cs
+    sourceGUID: 8cbcde2afa0061b4b920e23f5e3b2314
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightRoom2D\LightingRoomShape.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightSprite2D\LightSpriteShape.cs
+    sourceGUID: 0fe720b02ba41574ebbbc77d00cca1dc
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightSprite2D\LightSpriteShape.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightTilemap2D\LightTile.cs
+    sourceGUID: ded28bfd1d14fd8418b65973e6c5fda5
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightTilemap2D\LightTile.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightTilemap2D\LightTilemapTransform.cs
+    sourceGUID: 14ecaf9da4ece284ea508eeff5eaa508
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightTilemap2D\LightTilemapTransform.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightTilemap2D\TilemapEvents.cs
+    sourceGUID: e9689bc7798504e4ca17f8e84c2af7c3
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightTilemap2D\TilemapEvents.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightTilemap2D\TilemapProperties.cs
+    sourceGUID: 1ea07d18f30da3b449fd21a2a2d80520
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightTilemap2D\TilemapProperties.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightTilemap2D\Types\Base.cs
+    sourceGUID: 7876afa0d436f0447bb3aeca93f4192c
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightTilemap2D\Types\Base.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightTilemap2D\Types\Hexagon.cs
+    sourceGUID: 5284919bfbab94d47bc190575e9ed6aa
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightTilemap2D\Types\Hexagon.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightTilemap2D\Types\Isometric.cs
+    sourceGUID: 967d9d19e79eb4140ac7da995f036fb4
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightTilemap2D\Types\Isometric.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightTilemap2D\Types\Rectangle.cs
+    sourceGUID: a5b6aa20b7cea9f4b89d97d0fb935097
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightTilemap2D\Types\Rectangle.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightTilemapOcclusion\OcclusionTileset.cs
+    sourceGUID: 5b529258c0bffe34ebac06c07b4b595e
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightTilemapOcclusion\OcclusionTileset.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightTilemapRoom2D\LightingTilemapRoomTransform.cs
+    sourceGUID: 0420c62c0d129624d9b34c291bca7921
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Components\LightTilemapRoom2D\LightingTilemapRoomTransform.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Debug\LightingDebug.cs
+    sourceGUID: 4b4b985d40b530247b88b767549c3f9c
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Debug\LightingDebug.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Event Handling\Base.cs
+    sourceGUID: 93749f6b3ebdb0345a1d074843229747
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Event Handling\Base.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Event Handling\CollisionEvent.cs
+    sourceGUID: 6375667e13a41bb40820eba977ba6273
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Event Handling\CollisionEvent.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Event Handling\LightCollider.cs
+    sourceGUID: b85779b13e7063049bd188b7966f6805
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Event Handling\LightCollider.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Event Handling\LightCollision2D.cs
+    sourceGUID: 97cc2f50f99ed6449b0210f3a763dcbb
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Event Handling\LightCollision2D.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Event Handling\LightTilemap.cs
+    sourceGUID: 256aa57d96b6e2946a525a59a02f6843
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Event Handling\LightTilemap.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Event Handling\Object.cs
+    sourceGUID: d2d013796e15cd144a2964c96f469725
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Event Handling\Object.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\LightShapes\LightShape.cs
+    sourceGUID: 8bf332a560fd9f84b83d36353cf30bac
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\LightShapes\LightShape.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\LightShapes\Extensions\Collider2DShape.cs
+    sourceGUID: f870c7fbbaf59c54f817f2ae1cab618b
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\LightShapes\Extensions\Collider2DShape.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\LightShapes\Extensions\Collider3DShape.cs
+    sourceGUID: 00fadcae44bdc2a48b8beb6d3fae9187
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\LightShapes\Extensions\Collider3DShape.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\LightShapes\Extensions\CompositeCollider2DShape.cs
+    sourceGUID: 2a2ec472b4d875f4ab09410d104ef1c5
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\LightShapes\Extensions\CompositeCollider2DShape.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\LightShapes\Extensions\MeshRendererShape.cs
+    sourceGUID: 79d97424813dd884c9939a65f603277a
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\LightShapes\Extensions\MeshRendererShape.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\LightShapes\Extensions\SkinnedMeshRendererShape.cs
+    sourceGUID: e8c926ca10061104292862dbb787e3ee
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\LightShapes\Extensions\SkinnedMeshRendererShape.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\LightShapes\Extensions\SpritePhysicsShape.cs
+    sourceGUID: c2c4aedd7d16fac4cb562ec6c89cc593
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\LightShapes\Extensions\SpritePhysicsShape.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\LightShapes\Extensions\SpriteShape.cs
+    sourceGUID: 06edd9a2f24ded24dbd3e0c15fe7faaa
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\LightShapes\Extensions\SpriteShape.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Material\Lighting2DMaterials.cs
+    sourceGUID: d9ddadd3d1c81c742814081e317bc91a
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Material\Lighting2DMaterials.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Material\LightingMaterial.cs
+    sourceGUID: 3772b9e68a2cb8c458d8e152da7ad1d6
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Material\LightingMaterial.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Material\Extended\BumpMask.cs
+    sourceGUID: 5282a2d65f3637549824e012cb9e58ba
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Material\Extended\BumpMask.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Material\Extended\Lights.cs
+    sourceGUID: 6afa0efecf0429340b7d074e39107d61
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Material\Extended\Lights.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Material\Extended\Mask.cs
+    sourceGUID: 8a63ace4cf33b434099843d3f5bb8df7
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Material\Extended\Mask.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Material\Extended\Room.cs
+    sourceGUID: 1e9397c40907a654f8bd390eb9d332bf
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Material\Extended\Room.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Material\Extended\Shadow.cs
+    sourceGUID: 704e8dac270aa614098f9dc53f088aad
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Material\Extended\Shadow.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Misc\GizmosHelper.cs
+    sourceGUID: 6384d88dfd8721947b46822d420433f6
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Misc\GizmosHelper.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Misc\LightingMonobehavior.cs
+    sourceGUID: 42eefee52162442428ad75afee746a4e
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Misc\LightingMonobehavior.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Misc\LightingPosition.cs
+    sourceGUID: b026b48a61e0d24418eb4cd6825c2cd0
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Misc\LightingPosition.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Misc\LightingRender2D.cs
+    sourceGUID: bff4ddb0a57e54644a662f5716960550
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Misc\LightingRender2D.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Misc\LightTexture.cs
+    sourceGUID: fc090b2cf7c8c924fb254c347d5768f1
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Misc\LightTexture.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Misc\MeshBrush.cs
+    sourceGUID: fca5d3a3e56232f4da961efbd5d25312
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Misc\MeshBrush.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Misc\MeshObject.cs
+    sourceGUID: 4c312daaa570995468df996544303837
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Misc\MeshObject.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Misc\SpriteTransform.cs
+    sourceGUID: fa04b86f4bcab3d478f9e5deaeb3d630
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Misc\SpriteTransform.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Manager.cs
+    sourceGUID: 3afa9c4383bb98d4a93d1c3bfd814adc
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Manager.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Buffers\LightBuffer.cs
+    sourceGUID: ec1f4b2696c53364781bbeb4deb8c619
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Buffers\LightBuffer.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Buffers\LightBuffer2D.cs
+    sourceGUID: c0bf6fefba7378647871a9c6b476c6d8
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Buffers\LightBuffer2D.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Buffers\LightMainBuffer.cs
+    sourceGUID: d8ad2e279072c2245a4ebcc6bd2cb48b
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Buffers\LightMainBuffer.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Buffers\LightMainBuffer2D.cs
+    sourceGUID: 58c0590e8d9e74d48937f6f72b657eef
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Buffers\LightMainBuffer2D.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Buffers\Manager.cs
+    sourceGUID: cd7844be437eded46bd05416b30dfd21
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Buffers\Manager.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Day\Main.cs
+    sourceGUID: 17db77096e1967a4f9353b94463947ec
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Day\Main.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Day\NoSort.cs
+    sourceGUID: db92cbc513e7ee945990c7c6260ea4bd
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Day\NoSort.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Day\Pass.cs
+    sourceGUID: 09e88ccc169ab7245b0078397a99ce7f
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Day\Pass.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Day\Sorted.cs
+    sourceGUID: 1f93e380f020c854fa7d838a8921b0a2
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Day\Sorted.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Day\Masks\SpriteRenderer2D.cs
+    sourceGUID: 482e94edc99a62846a3bd49c9b1f2542
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Day\Masks\SpriteRenderer2D.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Day\Shadow\Shadow.cs
+    sourceGUID: a392e3cb832aa2045ac0e1468f9604e7
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Day\Shadow\Shadow.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Day\Shadow\SpriteRendererShadow.cs
+    sourceGUID: 451fb930d836f0b4e8d60df141e5440b
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Day\Shadow\SpriteRendererShadow.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Day\Sorting\SortDepth.cs
+    sourceGUID: ea115232dc3d4824b97fe5840a23e355
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Day\Sorting\SortDepth.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Day\Sorting\SortDepthList.cs
+    sourceGUID: 3d66bbbbc99d6e14899fec0d78193ea8
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Day\Sorting\SortDepthList.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Depth\Main.cs
+    sourceGUID: d6cba599824f04241bb1225d3ed767c0
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Depth\Main.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Depth\Pass.cs
+    sourceGUID: e3412efd27c244d48918a718cd10dfd9
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Depth\Pass.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Depth\Rendering.cs
+    sourceGUID: a90bbc8046fd5e54d81b5a6b9def231c
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Depth\Rendering.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Depth\Shadow\Shadow.cs
+    sourceGUID: aa95d4d7b06b58c449d0351e842914aa
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Depth\Shadow\Shadow.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Depth\Shadow\SpriteRendererShadow.cs
+    sourceGUID: 5e3ca76f9235cf948b0efcbd2f7e6ee0
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Depth\Shadow\SpriteRendererShadow.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\Main.cs
+    sourceGUID: ac7ce35ef01856c4ea2aa9e13e3b6706
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\Main.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\NoSort.cs
+    sourceGUID: ffc000ef5da12044e9b2429853ff9843
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\NoSort.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\Pass.cs
+    sourceGUID: 00ea4370268daad49a424449c2b9a191
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\Pass.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\Sorted.cs
+    sourceGUID: acbbba68b3dd6d9488a5b2794bdb3029
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\Sorted.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\Mask\Mesh.cs
+    sourceGUID: 6ebcfae8b2a1b984085c862e151f19bd
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\Mask\Mesh.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\Mask\Shape.cs
+    sourceGUID: 6fd077b260475464591dca063002aca2
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\Mask\Shape.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\Mask\SkinnedMesh.cs
+    sourceGUID: f02005eae3969434587b5e88dc2eba88
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\Mask\SkinnedMesh.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\Mask\SpriteRenderer2D.cs
+    sourceGUID: 8f8d227d553ce5f479be128fbbdcb654
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\Mask\SpriteRenderer2D.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\Mask\Tile.cs
+    sourceGUID: 38c9fa5db564eee4c8afa21d65be29d1
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\Mask\Tile.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\Mask\UnityTilemap.cs
+    sourceGUID: a63fcb535a240974eaf1da874c84e029
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\Mask\UnityTilemap.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\ShadowEngine.cs
+    sourceGUID: 6f8c0be8d87a2544f8378e2e4df321c1
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\ShadowEngine.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\SoftShadowEngine.cs
+    sourceGUID: bcb2cf1621201f349a4bb79c9c35b993
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\SoftShadowEngine.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\Algorithm\Fast.cs
+    sourceGUID: 912e9d05ee4ce2f4fb918df87998dc02
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\Algorithm\Fast.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\Algorithm\LegacyCPU.cs
+    sourceGUID: c301712d8ce3c2c40bca1e9f6f48e08d
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\Algorithm\LegacyCPU.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\Algorithm\LegacyGPU.cs
+    sourceGUID: 8b13674ea5a996a4893d723605beb62a
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\Algorithm\LegacyGPU.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\Algorithm\PerpendicularIntersection.cs
+    sourceGUID: 37b0cec9c15980b4baee59b1242863ba
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\Algorithm\PerpendicularIntersection.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\Algorithm\Soft.cs
+    sourceGUID: 44381a9b8b806d8469b2ed37dae27fe2
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\Algorithm\Soft.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\Algorithm\SoftDefault.cs
+    sourceGUID: db7a170366cd22b46a1bced21b9f5f2e
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\Algorithm\SoftDefault.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\Algorithm\SoftDistance.cs
+    sourceGUID: 4158184969907b14c996b6416a247bea
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\Algorithm\SoftDistance.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\Algorithm\SoftShadowSorter.cs
+    sourceGUID: c25e4598552300b4a9daebc2d96f04e2
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\Algorithm\SoftShadowSorter.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\Algorithm\SpriteProjection.cs
+    sourceGUID: ba7989fcb08b61847a07bcefac6df136
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\Algorithm\SpriteProjection.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\Extensions\Shape.cs
+    sourceGUID: 973e50d9d7860ca47ab79289dafbaeda
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\Extensions\Shape.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\Extensions\Tile.cs
+    sourceGUID: 35ac416f715689346a8e866a902f4569
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\Extensions\Tile.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\Extensions\TilemapCollider.cs
+    sourceGUID: cd4d1c3fd59c6b7479194b9274b39220
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\Extensions\TilemapCollider.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\Extensions\UnityTilemap.cs
+    sourceGUID: cc9245493473138418c7df835d4128ab
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\ShadowEngine\Extensions\UnityTilemap.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\Sorting\SortList.cs
+    sourceGUID: ab406f0c760c6a344b80a4fab490f925
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\Sorting\SortList.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\Sorting\SortObject.cs
+    sourceGUID: 23f4e2cc3c35b4d4aa09b595b19f235e
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\Sorting\SortObject.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\Sorting\SortPass.cs
+    sourceGUID: 664aa343a825a524dba8630f355b27e9
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Light\Sorting\SortPass.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Lightmap\Main.cs
+    sourceGUID: 68f540ee9086efb468782a3d281d820b
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Lightmap\Main.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Lightmap\NoSort.cs
+    sourceGUID: 449de04f4bdc81047b41aad258673379
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Lightmap\NoSort.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Lightmap\Pass.cs
+    sourceGUID: 44d19aac0041483479e58b7f50b15ade
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Lightmap\Pass.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Lightmap\Sorted.cs
+    sourceGUID: f7c36a3903f6c0a438f120a36388a4fd
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Lightmap\Sorted.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Lightmap\Objects\LightSource.cs
+    sourceGUID: ce330c5fab0229b4eac3cb1291fae2b7
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Lightmap\Objects\LightSource.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Lightmap\Objects\LightSprite.cs
+    sourceGUID: 58eaa7988c778c34c8408faaa5a2c37e
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Lightmap\Objects\LightSprite.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Lightmap\Objects\Particle.cs
+    sourceGUID: a4cdd078c36f26743b16f03641e7301f
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Lightmap\Objects\Particle.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Lightmap\Objects\ParticleRenderer.cs
+    sourceGUID: 1aeb2b2b0091f8f4a877343d254b4395
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Lightmap\Objects\ParticleRenderer.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Lightmap\Objects\Room.cs
+    sourceGUID: 66b839c00510765489df65717426ea0f
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Lightmap\Objects\Room.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Lightmap\Objects\TextureRenderer.cs
+    sourceGUID: 265ecb634e8a3014fab59f9cad71835d
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Lightmap\Objects\TextureRenderer.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Lightmap\Objects\TilemapRoom.cs
+    sourceGUID: 776d40f69caa7e444a1ca11a6c8ebdc7
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Lightmap\Objects\TilemapRoom.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Lightmap\Sorting\SortDepth.cs
+    sourceGUID: 59f3c7469ed89f14e9d733a08a9b575b
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Lightmap\Sorting\SortDepth.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Lightmap\Sorting\SortDepthList.cs
+    sourceGUID: 9de3397a2cb2bce4a85ae03d7ff5fe23
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Lightmap\Sorting\SortDepthList.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Universal\Base.cs
+    sourceGUID: ee5c72c83107f194fbff8941e3835d28
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Universal\Base.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Universal\Objects\GLExtended.cs
+    sourceGUID: 2e59c856c5a23ac498ded74ca33647ce
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Universal\Objects\GLExtended.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Universal\Objects\Sprite.cs
+    sourceGUID: 985c9a97d3cb60b4ca6c6f171f296541
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Universal\Objects\Sprite.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Universal\Objects\Texture.cs
+    sourceGUID: ee71b9625deae844e9c23b8e5b5dcfd1
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Rendering\Universal\Objects\Texture.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\SceneView\SceneView.cs
+    sourceGUID: 411d8c95780787045aebeb9016e31298
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\SceneView\SceneView.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Scriptable\LightSprite2D.cs
+    sourceGUID: f260042da45e6af4b80e7a40062b0a17
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Scriptable\LightSprite2D.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Settings\Enums.cs
+    sourceGUID: b2891f603d39cef4eab6144eb60c2dd7
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Settings\Enums.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Settings\LayerSetting.cs
+    sourceGUID: d789f5039c2866e4b9f2abd91a8aa006
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Settings\LayerSetting.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Settings\Lighting2D.cs
+    sourceGUID: d9ea63675ef0c8d4b993afc72970ac81
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Settings\Lighting2D.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Settings\LightingSettings.cs
+    sourceGUID: 7c254c302c468214aa3af53958d485ea
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Settings\LightingSettings.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Settings\LightSettings.cs
+    sourceGUID: 38c872d8aa1c9554db1549db52d9755e
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Settings\LightSettings.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Settings\Profile.cs
+    sourceGUID: b19cefa3bf552f94390d1c272b19ea6e
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Settings\Profile.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Settings\ProjectSettings.cs
+    sourceGUID: 1f131485c03f13c48a9a1c3520e76149
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Settings\ProjectSettings.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Settings\Presets\EventPresets.cs
+    sourceGUID: 789ce8b36ff0d544c84dce6a6ec634c2
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Settings\Presets\EventPresets.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Settings\Presets\LightmapPresets.cs
+    sourceGUID: 779daa978c1157545b8e6af91a6abf94
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Settings\Presets\LightmapPresets.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Settings\Presets\LightPresets.cs
+    sourceGUID: 5d530d5b05da74649a49b622425c9de1
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Settings\Presets\LightPresets.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Sprite Mesh\SpriteMeshObject.cs
+    sourceGUID: 4a7f8f32315b4774a9f7f08fe762fdfd
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Sprite Mesh\SpriteMeshObject.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Sprite Mesh\Simple\SpriteMesh.cs
+    sourceGUID: 081ba656794473341bc1f5760c0544f9
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Sprite Mesh\Simple\SpriteMesh.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\Sprite Mesh\Tiled\SpriteTiledMesh.cs
+    sourceGUID: d6b965edb88296f4d83a821ebb4b8deb
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\Sprite Mesh\Tiled\SpriteTiledMesh.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\SpriteExtension\PhysicsShape.cs
+    sourceGUID: 7402738f71a0113409d7e5232eee90b5
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\SpriteExtension\PhysicsShape.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\SpriteExtension\PhysicsShapeManager.cs
+    sourceGUID: e690fafe6d1c398428b95b80a7cb3a2e
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\SpriteExtension\PhysicsShapeManager.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\SuperTilemapEditor\Tilemap2D.cs
+    sourceGUID: f794d3a95c40cac41a782a04e49c1be8
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\SuperTilemapEditor\Tilemap2D.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\SuperTilemapEditor\Components\TilemapCollider2D.cs
+    sourceGUID: 0b8bd9e54318a344da48824d8cdf5265
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\SuperTilemapEditor\Components\TilemapCollider2D.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\SuperTilemapEditor\Components\TilemapRoom2D.cs
+    sourceGUID: fc3304570e8852c41b57c504670268d3
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\SuperTilemapEditor\Components\TilemapRoom2D.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\SuperTilemapEditor\Rendering\Light\Mask\Grid.cs
+    sourceGUID: d0f7ed38039dc0e4687ad3dd26894609
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\SuperTilemapEditor\Rendering\Light\Mask\Grid.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\SuperTilemapEditor\Rendering\Light\Mask\SpriteRenderer2D.cs
+    sourceGUID: 102b91591e1199646965c7b32415b97b
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\SuperTilemapEditor\Rendering\Light\Mask\SpriteRenderer2D.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\SuperTilemapEditor\Rendering\Light\Shadow\Collider.cs
+    sourceGUID: f4ea5af2f3c53ab48a2a0f8f08b39b61
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\SuperTilemapEditor\Rendering\Light\Shadow\Collider.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\SuperTilemapEditor\Rendering\Light\Shadow\Grid.cs
+    sourceGUID: 7971f281199ccae4ea168934dfd6842f
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\SuperTilemapEditor\Rendering\Light\Shadow\Grid.cs
+  - sourcePath: Assets\FunkyCode\SmartLighting2D\Scripts\SuperTilemapEditor\Rendering\Night\Room.cs
+    sourceGUID: ae7a1d8a0f449bd429ef7ec7f4c3cb3f
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Scripts\SuperTilemapEditor\Rendering\Night\Room.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Components\Mesh2D.cs
+    sourceGUID: c9a86d8bd119fb84f9f25c6c14712f30
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Components\Mesh2D.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Editor\Mesh2DEditor.cs
+    sourceGUID: 871b014e5479d3543a8ccaf47b0dd84f
+    targetPath: Assets\Standard Assets\Editor\FunkyCode\SmartUtilities2D\Editor\Mesh2DEditor.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Graphics\MaterialManager.cs
+    sourceGUID: c84948efdff7e6c47ac6db1fd6e0e088
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Graphics\MaterialManager.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Graphics\Max2D.cs
+    sourceGUID: f9b54696a0c621343b8468bf792e7324
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Graphics\Max2D.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Graphics\Max2DMesh.cs
+    sourceGUID: 27d5c6aa3d5ed184eb2fce412235bbfa
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Graphics\Max2DMesh.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Graphics\SmartMaterial.cs
+    sourceGUID: dfba48c6e35434f4781b539a8a54d6bb
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Graphics\SmartMaterial.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\PolygonTriangulator2D.cs
+    sourceGUID: 67aa494eb2f2bc54fada714a1869d25b
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\PolygonTriangulator2D.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
+      Triangulator\DelaunayTriangle.cs
+    sourceGUID: 79edeebb5000a114b8414d3c9a489a72
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
+      Triangulator\DelaunayTriangle.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
+      Triangulator\DTSweepUtility.cs
+    sourceGUID: 0efb0d32786079246a938efd3f8c5c36
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
+      Triangulator\DTSweepUtility.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
+      Triangulator\PolygonUtility.cs
+    sourceGUID: a5450c5543ebff2439cafa9003d03a44
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
+      Triangulator\PolygonUtility.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
+      Triangulator\TriangulationAlgorithm.cs
+    sourceGUID: 4e9793974e1cce449a392bc58819edbb
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
+      Triangulator\TriangulationAlgorithm.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
+      Triangulator\TriangulationAlgorithmUtility.cs
+    sourceGUID: 188eaf8b301faa34e97b5e581334fe4c
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
+      Triangulator\TriangulationAlgorithmUtility.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
+      Triangulator\TriangulationSets.cs
+    sourceGUID: 5add8d2da2a67b048a1d188da6a23a4e
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
+      Triangulator\TriangulationSets.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
+      Triangulator\TriangulationUtility.cs
+    sourceGUID: a46b23a7eac7f084ebd5d14e2d5f5118
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
+      Triangulator\TriangulationUtility.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
+      Triangulator\TriangulationWrapper.cs
+    sourceGUID: 4fda7a8a180901941bb1b990154c01e5
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
+      Triangulator\TriangulationWrapper.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\DefaultTriagulator\UnityDefaultTriangulator.cs
+    sourceGUID: 264d75900628343479601276159e1536
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\DefaultTriagulator\UnityDefaultTriangulator.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\UI\UICanvasScale.cs
+    sourceGUID: 4ff9d3bbcdd90fc42822082d73b2eeb1
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\UI\UICanvasScale.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\UI\UITextScale.cs
+    sourceGUID: 11307f9ab6adf0e4ebea70f6ede8ded4
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\UI\UITextScale.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\VirtualSpriteRenderer.cs
+    sourceGUID: 027e4d86d9784e1448cb3d985ae3a9b7
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\VirtualSpriteRenderer.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2\Vector2Extension.cs
+    sourceGUID: afb16cb3161db5c4cb5e0402148979b3
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2\Vector2Extension.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2\Polygon2\Polygon2.cs
+    sourceGUID: 46d76d1898377e444b427470cec3cc89
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2\Polygon2\Polygon2.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2\Polygon2\Polygon2Collider2D.cs
+    sourceGUID: 185ad6c3f2e4a2b4b8cfa5c59e0f2fcd
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2\Polygon2\Polygon2Collider2D.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2\Polygon2\Polygon2Collider3D.cs
+    sourceGUID: 429c5fd8738a60746be90a26b06d51cd
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2\Polygon2\Polygon2Collider3D.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2\Polygon2\Polygon2Helper.cs
+    sourceGUID: bcbb6b22e8eaa474888dfdfd6f305324
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2\Polygon2\Polygon2Helper.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2\Polygon2\Polygon2ListCollider2D.cs
+    sourceGUID: eb6e48883ec4aa14e8cdbbb0c90b474c
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2\Polygon2\Polygon2ListCollider2D.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2\Polygon2\Polygon2ListCollider3D.cs
+    sourceGUID: 9c41c1d0628e99c49a45e6f4bd4fa622
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2\Polygon2\Polygon2ListCollider3D.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2D\DoublePair2D.cs
+    sourceGUID: c15f1d56cc953fb489c401c18aff592c
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2D\DoublePair2D.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2D\Math2D.cs
+    sourceGUID: cf7f7d39ede8b1841857ef1a76805155
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2D\Math2D.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2D\Mathd.cs
+    sourceGUID: 4b9a353b47ada424ab8b14500b51bbee
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2D\Mathd.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2D\Pair2D.cs
+    sourceGUID: 6647381914b7b7f44a8ac589a8a8bcf5
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2D\Pair2D.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2D\Vector2D.cs
+    sourceGUID: 5a08424c4a2ca2445ab86405d803f5fc
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2D\Vector2D.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2D\Vector2DList.cs
+    sourceGUID: 180f18f323954b3438b887b02afde65d
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2D\Vector2DList.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2D\Polygon\Polygon2D.cs
+    sourceGUID: 97ea4f3423b12b24bb49467a21e500de
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2D\Polygon\Polygon2D.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2D\Polygon\Polygon2DCollider2D.cs
+    sourceGUID: f7eebe588f25f184eae87ee3d94cb959
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2D\Polygon\Polygon2DCollider2D.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2D\Polygon\Polygon2DCollider3D.cs
+    sourceGUID: b9638842eaf25704d91eecb2719f9d51
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2D\Polygon\Polygon2DCollider3D.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2D\Polygon\Polygon2DHelper.cs
+    sourceGUID: 1010fca25b6a6624d92edfa468f110fa
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2D\Polygon\Polygon2DHelper.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2D\Polygon\Polygon2DListCollider2D.cs
+    sourceGUID: 8ed583d7fff7e6b468840576448e440b
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2D\Polygon\Polygon2DListCollider2D.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2D\Polygon\Polygon2DListCollider3D.cs
+    sourceGUID: 966bb2097a83b27408180455cba1b26d
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\2D\Polygon\Polygon2DListCollider3D.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\Misc\DestroyTimer.cs
+    sourceGUID: a23a007b1be444f46a2e1f7498630614
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\Misc\DestroyTimer.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\Misc\TimerHelper.cs
+    sourceGUID: 4699fb686d9565544a5d5fed1803c4ea
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Utilities\Misc\TimerHelper.cs
+  forRemoval: 0
+  forRemovalDeleteEmptyDirs: 0
+  persistent: 1

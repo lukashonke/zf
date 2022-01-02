@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 342976093, guid: 5eb872180e6624b46b2fa8b2229cc7ac, type: 3}
+  m_Name: Hovl Studio-log
+  m_EditorClassIdentifier: 
+  ruleName: Hovl Studio
+  rootDirectoryGUID: 5031f5b7037137a4ca4bda24c18066b0
+  rules:
+  - sourcePath: Assets\Hovl Studio\3D Lasers Pack\Scripts\Hovl_DemoLasers.cs
+    sourceGUID: 6af44eb64ff318b42a219a7abd31ff20
+    targetPath: Assets\Standard Assets\Hovl Studio\3D Lasers Pack\Scripts\Hovl_DemoLasers.cs
+  - sourcePath: Assets\Hovl Studio\3D Lasers Pack\Scripts\Hovl_Laser.cs
+    sourceGUID: 7ea4308861e24ac4caa06d26e151d595
+    targetPath: Assets\Standard Assets\Hovl Studio\3D Lasers Pack\Scripts\Hovl_Laser.cs
+  - sourcePath: Assets\Hovl Studio\3D Lasers Pack\Scripts\Hovl_Laser2.cs
+    sourceGUID: b7c107ae524aed749b3de3034023eb9d
+    targetPath: Assets\Standard Assets\Hovl Studio\3D Lasers Pack\Scripts\Hovl_Laser2.cs
+  - sourcePath: Assets\Hovl Studio\Toon projectiles\Scripts\AutoDestroyPS.cs
+    sourceGUID: 199e3c49ebcb3fe46997b10cf6a8eb52
+    targetPath: Assets\Standard Assets\Hovl Studio\Toon projectiles\Scripts\AutoDestroyPS.cs
+  - sourcePath: Assets\Hovl Studio\Toon projectiles\Scripts\ProjectileMover.cs
+    sourceGUID: 605a456cfc02f6b499a64717539a27e8
+    targetPath: Assets\Standard Assets\Hovl Studio\Toon projectiles\Scripts\ProjectileMover.cs
+  forRemoval: 0
+  forRemovalDeleteEmptyDirs: 0
+  persistent: 1

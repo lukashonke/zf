@@ -14,8 +14,8 @@ using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
-using ParadoxNotion;
 using Sirenix.OdinInspector;
+using Standard_Assets.Gama;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
