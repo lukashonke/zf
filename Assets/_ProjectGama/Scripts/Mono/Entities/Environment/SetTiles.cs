@@ -49,20 +49,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         public void UpdatePathfindingGraph(Vector3Int[] tiles, bool destroying)
         {
             if (!setUnwalkable) return;
-            
-            AstarPath.active.AddWorkItem(() =>
-            {
-                foreach (var vector3 in tiles)
-                {
-                    var graph = AstarPath.active.data.gridGraph;
-                    var node = graph.GetNearest(vector3).node as GridNode;
 
-                    if (node != null)
+            try
+            {
+                AstarPath.active.AddWorkItem(() =>
+                {
+                    foreach (var vector3 in tiles)
                     {
-                        node.Walkable = destroying;
+                        var graph = AstarPath.active.data.gridGraph;
+                        var node = graph.GetNearest(vector3).node as GridNode;
+
+                        if (node != null)
+                        {
+                            node.Walkable = destroying;
+                        }
                     }
-                }
-            });
+                });
+            }
+            catch (NullReferenceException)
+            {
+                // ignore
+            }
         }
 
         private void OnDrawGizmos()
