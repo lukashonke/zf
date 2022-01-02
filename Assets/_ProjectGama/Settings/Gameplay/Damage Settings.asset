@@ -383,4 +383,4 @@ MonoBehaviour:
     - attackType: 17
       multiplier: 1
     - attackType: 18
-      multiplier: 1
+      multiplier: 3
