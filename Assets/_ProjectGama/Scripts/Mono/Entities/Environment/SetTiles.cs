@@ -39,7 +39,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         {
             //TODO not working properly
             
-            var collider = gameObject.GetComponent<Collider2D>();
+            var collider = gameObject.GetComponent<Collider2D>(); 
 
             // game ending, propably
             if (Gamesystem.Instance.StructuresTilemap == null) return;
