@@ -10,6 +10,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Movement.ZP;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
+using FoW;
 using Pathfinding.RVO;
 using Unity.Burst;
 using Unity.Collections;
@@ -60,6 +61,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public void Awake()
         {
             Instance = this;
+
+            Gamesystem.Instance.FogOfWar.fowDrawInfos = fowDrawInfos;
         }
 
         public void Start()

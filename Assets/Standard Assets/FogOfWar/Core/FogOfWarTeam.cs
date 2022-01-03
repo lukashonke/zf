@@ -1,9 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using Assets._ProjectGama.Scripts.Common;
-using Assets._ProjectGama.Scripts.Mono;
-using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
 
@@ -315,7 +312,7 @@ namespace FoW
             _fogValuesTotal[mappos.y * mapResolution.x + mappos.x] = value;
         }
 
-        public void DrawNearestFog(Vector3 worldPos)
+        /*public void DrawNearestFog(Vector3 worldPos)
         {
             var fow = Gamesystem.Instance.FogOfWar;
             Vector2 fogworldpos = FogOfWarConversion.WorldToFogPlane(worldPos, fow.plane);
@@ -324,7 +321,7 @@ namespace FoW
             var world = FogOfWarConversion.FogPlaneToWorld(fogworldpos.x, fogworldpos.y, worldPos.y, fow.plane);
 
             Debug.DrawLine(worldPos, world, Color.gray, 1f);
-        }
+        }*/
 
         /// <summary>
         /// Sets the fog value for the entire map. Set to 0 for completely unfogged, to 255 for completely fogged.
@@ -464,6 +461,8 @@ namespace FoW
                 CompileFinalTexture(ref timesincelastupdate, false);
             }
         }
+        
+        public List<FowUnmask> fowDrawInfos = new List<FowUnmask>();
 
         void Update()
         {
@@ -496,9 +495,9 @@ namespace FoW
             // ---------- custom code LH
             if (_drawer is FogOfWarDrawerSoftware softwareDrawer)
             {
-                for (var index = 0; index < GameobjectHolder.Instance.fowDrawInfos.Count; index++)
+                for (var index = 0; index < fowDrawInfos.Count; index++)
                 {
-                    FowUnmask unmask = GameobjectHolder.Instance.fowDrawInfos[index];
+                    FowUnmask unmask = fowDrawInfos[index];
                     softwareDrawer.UnfogObject(unmask.fowDrawInfo);
                 }
             }
@@ -515,26 +514,7 @@ namespace FoW
             _stopwatch.Stop();
         }
 
-        private FogOfWarMap cachedMap;
-
-        public FogOfWarDrawer.DrawInfo CreateFogOfWarDrawInfoForGameobject(GameObject gameObject, int sizeX, int sizeY)
-        {
-            if (cachedMap == null)
-            {
-                cachedMap = new FogOfWarMap(this);
-            }
-
-            var shape = new FogOfWarShapeBox();
-            shape.rotateToForward = false;
-            shape.eyePosition = gameObject.transform.position;
-            shape.brightness = 1;
-            shape.foward = FogOfWarConversion.TransformFogPlaneForward(gameObject.transform, FogOfWarPlane.XY);
-            shape.size = new Vector2(sizeX, sizeY);
-
-            FogOfWarDrawer.DrawInfo info = new FogOfWarDrawer.DrawInfo(cachedMap, shape);
-
-            return info;
-        }
+        
 
         static byte GetFadeAmount(float fadeduration, ref float fadeamount, float deltatime)
         {
@@ -606,6 +586,40 @@ namespace FoW
                 Gizmos.DrawWireCube(new Vector3(mapOffset.x, 0, mapOffset.y), new Vector3(mapSize, 0, mapSize));
             else if (plane == FogOfWarPlane.YZ)
                 Gizmos.DrawWireCube(new Vector3(0, mapOffset.x, mapOffset.y), new Vector3(0, mapSize, mapSize));
+        }
+        
+        private FogOfWarMap cachedMap;
+
+        public FogOfWarDrawer.DrawInfo CreateFogOfWarDrawInfoForGameobject(GameObject gameObject, int sizeX, int sizeY)
+        {
+            if (cachedMap == null)
+            {
+                cachedMap = new FogOfWarMap(this);
+            }
+
+            var shape = new FogOfWarShapeBox();
+            shape.rotateToForward = false;
+            shape.eyePosition = gameObject.transform.position;
+            shape.brightness = 1;
+            shape.foward = FogOfWarConversion.TransformFogPlaneForward(gameObject.transform, FogOfWarPlane.XY);
+            shape.size = new Vector2(sizeX, sizeY);
+
+            FogOfWarDrawer.DrawInfo info = new FogOfWarDrawer.DrawInfo(cachedMap, shape);
+
+            return info;
+        }
+    }
+    
+    public class FowUnmask
+    {
+        public FogOfWarDrawer.DrawInfo fowDrawInfo;
+
+        public static FowUnmask Create(GameObject gameObject, int sizeX, int sizeY, FogOfWarTeam team)
+        {
+            return new FowUnmask
+            {
+                fowDrawInfo = team.CreateFogOfWarDrawInfoForGameobject(gameObject, sizeX, sizeY)
+            };
         }
     }
 }

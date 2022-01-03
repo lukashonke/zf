@@ -1,6 +1,4 @@
-﻿using Assets._ProjectGama.Scripts.Mono;
-using Assets._ProjectGama.Scripts.Mono.Entities;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace FoW
 {
