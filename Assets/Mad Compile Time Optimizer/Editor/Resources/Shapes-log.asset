@@ -1,0 +1,299 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 342976093, guid: 5eb872180e6624b46b2fa8b2229cc7ac, type: 3}
+  m_Name: Shapes-log
+  m_EditorClassIdentifier: 
+  ruleName: Shapes
+  rootDirectoryGUID: 355429527c525fa4eb7d13298dec1012
+  rules:
+  - sourcePath: Assets\Shapes\Scripts\Editor\Components\ConeEditor.cs
+    sourceGUID: e8f4581a3daa86941aeebb94105197bc
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Components\ConeEditor.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Components\CuboidEditor.cs
+    sourceGUID: 76476c8c17a45f14f9908d3da2457ec7
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Components\CuboidEditor.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Components\DiscEditor.cs
+    sourceGUID: 9cd77901a635e9d4699a3a63b6169e9b
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Components\DiscEditor.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Components\LineEditor.cs
+    sourceGUID: 33d79445f50f2b44880d498f3565c848
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Components\LineEditor.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Components\PolygonEditor.cs
+    sourceGUID: 424127b890773db48ac7dca2bf4f8521
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Components\PolygonEditor.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Components\PolylineEditor.cs
+    sourceGUID: 61254defd66e76b42971c50c61af5a34
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Components\PolylineEditor.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Components\QuadEditor.cs
+    sourceGUID: 720664323243db1439c4b369ccbeec71
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Components\QuadEditor.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Components\RectangleEditor.cs
+    sourceGUID: 3a49ebbb5421973419b46bd4caaf1b86
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Components\RectangleEditor.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Components\RegularPolygonEditor.cs
+    sourceGUID: 73da61d27ed8afd45a8d1f81cd6020fd
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Components\RegularPolygonEditor.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Components\ShapeGroupEditor.cs
+    sourceGUID: 675c4bd754f75c743bf0614e7115d283
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Components\ShapeGroupEditor.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Components\ShapeRendererEditor.cs
+    sourceGUID: e3aed43466e786645be0544578084819
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Components\ShapeRendererEditor.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Components\SphereEditor.cs
+    sourceGUID: 793ddc1b611dec042977010ec4130104
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Components\SphereEditor.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Components\TorusEditor.cs
+    sourceGUID: 9ab6e2c46e968b746a196e88b249e37f
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Components\TorusEditor.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Components\TriangleEditor.cs
+    sourceGUID: 6e631bf2ca94cb44b8eacaf94696e44f
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Components\TriangleEditor.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Utils\AboutWindow.cs
+    sourceGUID: 7767ed22a5cd99c40857d77b643b21b2
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Utils\AboutWindow.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Utils\DashStyleEditor.cs
+    sourceGUID: e08a5101b5af31f48a0e54e186ca84a7
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Utils\DashStyleEditor.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Utils\MenuItems.cs
+    sourceGUID: 9ae604dcb387822429d56949761bf423
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Utils\MenuItems.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Utils\SceneDiscEditor.cs
+    sourceGUID: e11da0c12332d764ba8b3c1202680814
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Utils\SceneDiscEditor.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Utils\SceneEditGizmos.cs
+    sourceGUID: 81157e59843e3494bb4c845df0d19402
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Utils\SceneEditGizmos.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Utils\SceneFillEditor.cs
+    sourceGUID: f40095ccae32a6c4d9ea06fdc2dd3721
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Utils\SceneFillEditor.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Utils\ScenePointEditor.cs
+    sourceGUID: 85eba3c58ca1ac34fabae9cab6375db3
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Utils\ScenePointEditor.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Utils\SceneRectEditor.cs
+    sourceGUID: 2501843bf94878c459874dd44da20f3b
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Utils\SceneRectEditor.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Utils\ShaderBuilder.cs
+    sourceGUID: bf4a1a09adf0d2843ab2bf4b93f6160e
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Utils\ShaderBuilder.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Utils\ShapesHandles.cs
+    sourceGUID: 8c39e9948db58f74a9a8dc255c0e2cc0
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Utils\ShapesHandles.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Utils\ShapesImportState.cs
+    sourceGUID: 9a12ed5e49bcd794e93706ae04f3a893
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Utils\ShapesImportState.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Utils\ShapesInfo.cs
+    sourceGUID: 8595ac9968606e94590d3a35f90829fe
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Utils\ShapesInfo.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Utils\ShapesUI.cs
+    sourceGUID: bb7b22e4b0d1a644a8f3fd5fedf0e2cc
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Utils\ShapesUI.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Utils\Codegen\CodegenDrawOverloads.cs
+    sourceGUID: 20b9a617717554c44a604624c57d9680
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Utils\Codegen\CodegenDrawOverloads.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Utils\Codegen\CodegenShaders.cs
+    sourceGUID: 00f02905455f6d847a4a1cf44cf6b31b
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Utils\Codegen\CodegenShaders.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Utils\Codegen\IParamSelectors.cs
+    sourceGUID: 90f61cea5feb75e40a26c3c760e8002b
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Utils\Codegen\IParamSelectors.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Utils\Codegen\OverloadGenerator.cs
+    sourceGUID: 1368635b34bc6794c97aa75340a44324
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Utils\Codegen\OverloadGenerator.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Utils\Codegen\RenderPipelineExtensions.cs
+    sourceGUID: 6bab4c8e0dbf4274fb654dcba94216f8
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Utils\Codegen\RenderPipelineExtensions.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Utils\Codegen\ShaderPassType.cs
+    sourceGUID: c2e55d49b1d7388439e32f31fa3ac454
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Utils\Codegen\ShaderPassType.cs
+  - sourcePath: Assets\Shapes\Scripts\Editor\Utils\Codegen\ShapesBlendModeExtensions.cs
+    sourceGUID: 8b0317b2382475342bb1abccb50b382d
+    targetPath: Assets\Standard Assets\Editor\Shapes\Scripts\Editor\Utils\Codegen\ShapesBlendModeExtensions.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\ShapesConfig.cs
+    sourceGUID: d3cac605512e4ef4581329c4e5c148e1
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\ShapesConfig.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Components\Cone.cs
+    sourceGUID: e1515c530359148419de26696a81599e
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Components\Cone.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Components\Cuboid.cs
+    sourceGUID: 84b4d926caccd644d9c42db18d1f89ff
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Components\Cuboid.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Components\Disc.cs
+    sourceGUID: 8dd51d29965c9d04599a2fdc8a833c6b
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Components\Disc.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Components\Line.cs
+    sourceGUID: 5ad38a8f0c6def84899724d5320b316a
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Components\Line.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Components\Polygon.cs
+    sourceGUID: f04f06d2d8904c44a9184b5713e53285
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Components\Polygon.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Components\Polyline.cs
+    sourceGUID: 1cb1cf2193571cf41b51b8f61d4c9c14
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Components\Polyline.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Components\Quad.cs
+    sourceGUID: 3e632fe4a0414a546a49d7431c8a118a
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Components\Quad.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Components\Rectangle.cs
+    sourceGUID: 08f210828086c1a4398856e1ba65627c
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Components\Rectangle.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Components\RegularPolygon.cs
+    sourceGUID: 56df0c96eec286545998945068c17e17
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Components\RegularPolygon.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Components\ShapeGroup.cs
+    sourceGUID: 7bbdaf4289c235946be7b184aa123646
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Components\ShapeGroup.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Components\ShapeRenderer.cs
+    sourceGUID: 9c440f8a968c89243afebfcc43a9a6da
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Components\ShapeRenderer.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Components\ShapeRendererFillable.cs
+    sourceGUID: 554ebcc19573f9849bc6dfdc67c6b8da
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Components\ShapeRendererFillable.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Components\Sphere.cs
+    sourceGUID: 0227a202d6d1e944888db8f30673549b
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Components\Sphere.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Components\Torus.cs
+    sourceGUID: b1046b222c67bd446b423ebdeb4f178b
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Components\Torus.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Components\Triangle.cs
+    sourceGUID: 1a1a57c335497964c8472942019dfdb0
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Components\Triangle.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Immediate Mode\DisposableMesh.cs
+    sourceGUID: 4e33586488f50104a9b159d52f77603b
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Immediate Mode\DisposableMesh.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Immediate Mode\Draw.cs
+    sourceGUID: f0578c321f195a74285cdf8e154f0468
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Immediate Mode\Draw.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Immediate Mode\DrawHelpers.cs
+    sourceGUID: 1502c722948a4df429b63a6244ca74bc
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Immediate Mode\DrawHelpers.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Immediate Mode\DrawOverloads.cs
+    sourceGUID: ce54cb72723adf145b5c601825ebe3bf
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Immediate Mode\DrawOverloads.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Immediate Mode\DrawState.cs
+    sourceGUID: e25f2c43eac17b3428bfc0a531e35901
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Immediate Mode\DrawState.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Immediate Mode\PolygonPath.cs
+    sourceGUID: b897338150de6074a81ca98a666a6088
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Immediate Mode\PolygonPath.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Immediate Mode\PolylinePath.cs
+    sourceGUID: 0bded136bc6c73e4290d16c0e31ddf9c
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Immediate Mode\PolylinePath.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Microtypes\AngularUnit.cs
+    sourceGUID: 31fb949e057324e4dbb39618d01b457d
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Microtypes\AngularUnit.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Microtypes\ArcEndCap.cs
+    sourceGUID: e16bfde1eeeb5d541b63c2e8392d1872
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Microtypes\ArcEndCap.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Microtypes\DashSnapping.cs
+    sourceGUID: e551f820f90dbc940a61ecf9db47b7e9
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Microtypes\DashSnapping.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Microtypes\DashSpace.cs
+    sourceGUID: d0a47b3d64c1d894e9cabcee648bcf21
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Microtypes\DashSpace.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Microtypes\DashStyle.cs
+    sourceGUID: 48fb6b23f63ba224f82f0a254995857d
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Microtypes\DashStyle.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Microtypes\DashType.cs
+    sourceGUID: 9b90ebeb5b24bf746ae33b221eebd417
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Microtypes\DashType.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Microtypes\DestroyOnAssemblyReload.cs
+    sourceGUID: 5bd1bf2f7af09b345806c5c5b39955dc
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Microtypes\DestroyOnAssemblyReload.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Microtypes\DiscGeometry.cs
+    sourceGUID: 7bbac9a8dfde5514cb93c7c3579332d5
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Microtypes\DiscGeometry.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Microtypes\DiscType.cs
+    sourceGUID: 574b5b9b153db3b4c96440f4a4bad60f
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Microtypes\DiscType.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Microtypes\FillSpace.cs
+    sourceGUID: 6076cdc7407f68d4abe0b187a0823c26
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Microtypes\FillSpace.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Microtypes\FillType.cs
+    sourceGUID: aa9d1bc1f0a74de4b84f078fbe38ec8a
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Microtypes\FillType.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Microtypes\LineEndCap.cs
+    sourceGUID: e1b15f5b338a31b46a1ad89af1c5dfbf
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Microtypes\LineEndCap.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Microtypes\LineGeometry.cs
+    sourceGUID: 7fca2ac7880ba16468f0d0500f8e4092
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Microtypes\LineGeometry.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Microtypes\MeshUpdateMode.cs
+    sourceGUID: 0b1bcb9ce96b1d540a4705c31f0fa13b
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Microtypes\MeshUpdateMode.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Microtypes\PolygonTriangulation.cs
+    sourceGUID: 6573947874086d74ca0488eec9a76838
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Microtypes\PolygonTriangulation.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Microtypes\PolylineGeometry.cs
+    sourceGUID: fcd734f8084ba0240bef82570abcf46e
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Microtypes\PolylineGeometry.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Microtypes\PolylineJoins.cs
+    sourceGUID: 0f9911580e31b714f912de46415da82b
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Microtypes\PolylineJoins.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Microtypes\PolylinePoint.cs
+    sourceGUID: a2421e42227f2d640bb18a9f4985d839
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Microtypes\PolylinePoint.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Microtypes\RectPivot.cs
+    sourceGUID: 18e5cb621993e474bb9092490cb8856a
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Microtypes\RectPivot.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Microtypes\RegularPolygonGeometry.cs
+    sourceGUID: a4e431b30e5057744a08a923ef749038
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Microtypes\RegularPolygonGeometry.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Microtypes\RenderPipeline.cs
+    sourceGUID: c7eb322699669e34e87fffc608b83780
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Microtypes\RenderPipeline.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Microtypes\ScaleMode.cs
+    sourceGUID: 1da3674d146f10449a246d08ea1972fa
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Microtypes\ScaleMode.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Microtypes\ShapeFill.cs
+    sourceGUID: 4ee1876a925bf7745aceb083c00d220a
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Microtypes\ShapeFill.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Microtypes\ShapesBlendMode.cs
+    sourceGUID: da84be710e1a25e42a75853d6e604346
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Microtypes\ShapesBlendMode.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Microtypes\TextAlign.cs
+    sourceGUID: d8527ed99a368384ead7970c3fc50f16
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Microtypes\TextAlign.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Microtypes\ThicknessSpace.cs
+    sourceGUID: 1fcfb11a9a1816f4e95d802999d2c8e9
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Microtypes\ThicknessSpace.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Utils\ShapesAssets.cs
+    sourceGUID: f955276368c7067498ef9ffabb02f585
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Utils\ShapesAssets.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Utils\ShapesExtensions.cs
+    sourceGUID: 6c1b95c3c9465a04083df7480c59e560
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Utils\ShapesExtensions.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Utils\ShapesIO.cs
+    sourceGUID: 92873549a41e59e449b2afcb7fb6a64d
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Utils\ShapesIO.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Utils\ShapesMaterials.cs
+    sourceGUID: df4082cc1c637c241a8b9d8cfa4a5922
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Utils\ShapesMaterials.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Utils\ShapesMaterialUtils.cs
+    sourceGUID: 04d98583a558c8742948a980d4f7e6db
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Utils\ShapesMaterialUtils.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Utils\ShapesMath.cs
+    sourceGUID: 2c0634e24592e2a47b1c1a420539a97b
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Utils\ShapesMath.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Utils\ShapesMeshGen.cs
+    sourceGUID: b6720d4a538519c4fa914e073fb54a83
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Utils\ShapesMeshGen.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Utils\ShapesMeshUtils.cs
+    sourceGUID: 7d2b0be26b5d30a498fe85e6bed3839b
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Utils\ShapesMeshUtils.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Utils\ShapesTextDrawer.cs
+    sourceGUID: 25b21c115e6236745a5811fb933d9f32
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Utils\ShapesTextDrawer.cs
+  - sourcePath: Assets\Shapes\Scripts\Runtime\Utils\UnityInfo.cs
+    sourceGUID: d2511179f19ccb145933f22bf2950369
+    targetPath: Assets\Standard Assets\Shapes\Scripts\Runtime\Utils\UnityInfo.cs
+  forRemoval: 0
+  forRemovalDeleteEmptyDirs: 0
+  persistent: 1
