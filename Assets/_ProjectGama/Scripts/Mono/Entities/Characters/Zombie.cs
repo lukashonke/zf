@@ -60,25 +60,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [Tooltip("If 0, experience is only awarded if the soldier deals any damage to this zombie. If > 0, experience is given to all soldiers near the zombie in this distance.")]
         public float experienceAwardedRadius = 20f;
 
-        [FoldoutGroup("AI")]
-        public MonsterRandomAggressivity randomAggressivity = null;
+        [FoldoutGroup("AI/Random Aggressivity")]
+        public bool randomAggressivityEnable = true;
+
+        [FoldoutGroup("AI/Random Aggressivity")]
+        public float randomAggressivityScheduleWanderToBuildingsMinTime = 60;
         
-        [Serializable]
-        public class MonsterRandomAggressivity
-        {
-            public bool enable = false;
+        [FoldoutGroup("AI/Random Aggressivity")]
+        public float randomAggressivityScheduleWanderToBuildingsMaxTime = 1800;
 
-            public float scheduleWanderToBuildingsMinTime;
-            public float scheduleWanderToBuildingsMaxTime;
+        [FoldoutGroup("AI/Random Aggressivity")]
+        public bool randomAggressivityDoSlowlyWanderCloserToPlayer = false;
+        [FoldoutGroup("AI/Random Aggressivity")]
+        public bool randomAggressivityDoSlowlyWanderToAnyBuildings = true;
 
-            public bool doSlowlyWanderCloserToPlayer;
-            public bool doSlowlyWanderToAnyBuildings;
+        [FoldoutGroup("AI/Random Aggressivity")]
+        [Title("0 = 0%, 1000 = 100%")]
+        public int randomAggressivityChancePerSecondToAttackInsteadOfCrawl = 10;
 
-            [Title("0 = 0%, 1000 = 100%")]
-            public int chancePerSecondToAttackInsteadOfCrawl = 0;
-
-            [NonSerialized] public float scheduleChangeTime;
-        }
+        [FoldoutGroup("AI/Random Aggressivity")]
+        [NonSerialized] 
+        public float randomAggressivityScheduleChangeTime;
         
         [JsonProperty]
         [FoldoutGroup("AI")]
@@ -249,9 +251,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 combat = new GenericMeleeCombat(this);
             }
 
-            if (randomAggressivity != null && randomAggressivity.enable)
+            if (randomAggressivityEnable)
             {
-                randomAggressivity.scheduleChangeTime = Random.Range(randomAggressivity.scheduleWanderToBuildingsMinTime, randomAggressivity.scheduleWanderToBuildingsMaxTime);
+                randomAggressivityScheduleChangeTime = Random.Range(randomAggressivityScheduleWanderToBuildingsMinTime, randomAggressivityScheduleWanderToBuildingsMaxTime);
             }
 
             Initialize();
@@ -1019,15 +1021,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             SetOptimizationStatus(aiStatus);
             SetOptimizationStatus(physicsStatus);
 
-            if (randomAggressivity != null && randomAggressivity.enable && randomAggressivity.scheduleChangeTime < Time.time)
+            if (randomAggressivityEnable && randomAggressivityScheduleChangeTime < Time.time)
             {
-                if (randomAggressivity.doSlowlyWanderCloserToPlayer)
+                if (randomAggressivityDoSlowlyWanderCloserToPlayer)
                 {
                     slowlyWanderCloserToPlayer = true;
                     Debug.Log("updated to slowly wander to player");
                 }
 
-                if (randomAggressivity.doSlowlyWanderToAnyBuildings)
+                if (randomAggressivityDoSlowlyWanderToAnyBuildings)
                 {
                     slowlyWanderToAnyBuildings = true;
                     Debug.Log("updated to slowly wander");

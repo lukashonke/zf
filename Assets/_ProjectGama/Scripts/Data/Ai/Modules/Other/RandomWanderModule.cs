@@ -127,11 +127,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
                     if (dist > 1)
                     {
-                        if (zombie.randomAggressivity != null && Gamestatus.Instance.environmentState != EnvironmentState.Day)
+                        if (zombie.randomAggressivityEnable && Gamestatus.Instance.environmentState != EnvironmentState.Day)
                         {
-                            if (zombie.randomAggressivity.chancePerSecondToAttackInsteadOfCrawl > 0)
+                            if (zombie.randomAggressivityChancePerSecondToAttackInsteadOfCrawl > 0)
                             {
-                                var chance = (int) (zombie.randomAggressivity.chancePerSecondToAttackInsteadOfCrawl *
+                                var chance = (int) (zombie.randomAggressivityChancePerSecondToAttackInsteadOfCrawl *
                                                     Gamesystem.Instance.scenarioSettings
                                                         .chanceReducePerDistanceToAttackRightAway.Evaluate(dist));
                                 
