@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 342976093, guid: 5eb872180e6624b46b2fa8b2229cc7ac, type: 3}
+  m_Name: JMO Assets-log
+  m_EditorClassIdentifier: 
+  ruleName: JMO Assets
+  rootDirectoryGUID: 843d9eaa83e2e4349a9272774dee1f32
+  rules:
+  - sourcePath: Assets\JMO Assets\Cartoon FX (legacy)\Editor\CFX_InspectorHelpEditor.cs
+    sourceGUID: 5fefbc813de49524d89e5fcce98dc957
+    targetPath: Assets\Standard Assets\Editor\JMO Assets\Cartoon FX (legacy)\Editor\CFX_InspectorHelpEditor.cs
+  - sourcePath: Assets\JMO Assets\Cartoon FX (legacy)\Editor\CFX_SpawnSystemEditor.cs
+    sourceGUID: a20330d93336f2245901dbd9a34b88f8
+    targetPath: Assets\Standard Assets\Editor\JMO Assets\Cartoon FX (legacy)\Editor\CFX_SpawnSystemEditor.cs
+  - sourcePath: Assets\JMO Assets\Cartoon FX (legacy)\Scripts\CFX2_AutoRotate.cs
+    sourceGUID: 27a58d422b4911f42bd5bd9d8caf6f8f
+    targetPath: Assets\Standard Assets\JMO Assets\Cartoon FX (legacy)\Scripts\CFX2_AutoRotate.cs
+  - sourcePath: Assets\JMO Assets\Cartoon FX (legacy)\Scripts\CFX_AutoDestructShuriken.cs
+    sourceGUID: 6fd2e8874f60266498a388d7229a1bac
+    targetPath: Assets\Standard Assets\JMO Assets\Cartoon FX (legacy)\Scripts\CFX_AutoDestructShuriken.cs
+  - sourcePath: Assets\JMO Assets\Cartoon FX (legacy)\Scripts\CFX_AutodestructWhenNoChildren.cs
+    sourceGUID: aeafe347c69d67e41b5deb895305e834
+    targetPath: Assets\Standard Assets\JMO Assets\Cartoon FX (legacy)\Scripts\CFX_AutodestructWhenNoChildren.cs
+  - sourcePath: Assets\JMO Assets\Cartoon FX (legacy)\Scripts\CFX_InspectorHelp.cs
+    sourceGUID: 79c859f5f7a87c8438b7a5e91d7f499e
+    targetPath: Assets\Standard Assets\JMO Assets\Cartoon FX (legacy)\Scripts\CFX_InspectorHelp.cs
+  - sourcePath: Assets\JMO Assets\Cartoon FX (legacy)\Scripts\CFX_LightIntensityFade.cs
+    sourceGUID: c2255468ea97f384a9ebbb13e497e050
+    targetPath: Assets\Standard Assets\JMO Assets\Cartoon FX (legacy)\Scripts\CFX_LightIntensityFade.cs
+  - sourcePath: Assets\JMO Assets\Cartoon FX (legacy)\Scripts\CFX_ShurikenThreadFix.cs
+    sourceGUID: 275fc5543f4e43c48a8b9ce3c3b559e0
+    targetPath: Assets\Standard Assets\JMO Assets\Cartoon FX (legacy)\Scripts\CFX_ShurikenThreadFix.cs
+  - sourcePath: Assets\JMO Assets\Cartoon FX (legacy)\Spawn System\CFX_SpawnSystem.cs
+    sourceGUID: ec1683be71e02f548b9023d92d51ac31
+    targetPath: Assets\Standard Assets\JMO Assets\Cartoon FX (legacy)\Spawn System\CFX_SpawnSystem.cs
+  - sourcePath: Assets\JMO Assets\Cartoon FX Easy Editor\Editor\CFXEasyEditor.cs
+    sourceGUID: d56b3c7055d81cb44803b5d7db4b65e0
+    targetPath: Assets\Standard Assets\Editor\JMO Assets\Cartoon FX Easy Editor\Editor\CFXEasyEditor.cs
+  - sourcePath: Assets\JMO Assets\Cartoon FX Remaster\CFXR Assets\Editor\CFXR_ExpressionParser.cs
+    sourceGUID: ce7d96d3a4d4f3b4681ab437a9710d60
+    targetPath: Assets\Standard Assets\Editor\JMO Assets\Cartoon FX Remaster\CFXR
+      Assets\Editor\CFXR_ExpressionParser.cs
+  - sourcePath: Assets\JMO Assets\Cartoon FX Remaster\CFXR Assets\Editor\CFXR_MaterialInspector.cs
+    sourceGUID: 4fb4c15e772a1cc4baecc7a958bf9cc7
+    targetPath: Assets\Standard Assets\Editor\JMO Assets\Cartoon FX Remaster\CFXR
+      Assets\Editor\CFXR_MaterialInspector.cs
+  - sourcePath: Assets\JMO Assets\Cartoon FX Remaster\CFXR Assets\Editor\CFXR_Styles.cs
+    sourceGUID: 26306333afc273640814fd7a7b3968e0
+    targetPath: Assets\Standard Assets\Editor\JMO Assets\Cartoon FX Remaster\CFXR
+      Assets\Editor\CFXR_Styles.cs
+  - sourcePath: Assets\JMO Assets\Cartoon FX Remaster\CFXR Assets\Scripts\CFXR_Effect.CameraShake.cs
+    sourceGUID: 04efd1cc0f5c31c4da57d931c6665976
+    targetPath: Assets\Standard Assets\JMO Assets\Cartoon FX Remaster\CFXR Assets\Scripts\CFXR_Effect.CameraShake.cs
+  - sourcePath: Assets\JMO Assets\Cartoon FX Remaster\CFXR Assets\Scripts\CFXR_Effect.cs
+    sourceGUID: 9205bc1bbacc90040a998067b5643d16
+    targetPath: Assets\Standard Assets\JMO Assets\Cartoon FX Remaster\CFXR Assets\Scripts\CFXR_Effect.cs
+  - sourcePath: Assets\JMO Assets\Cartoon FX Remaster\CFXR Assets\Scripts\CFXR_ParticleText.cs
+    sourceGUID: 03c8102322ad0d04fa6ae3f17887e967
+    targetPath: Assets\Standard Assets\JMO Assets\Cartoon FX Remaster\CFXR Assets\Scripts\CFXR_ParticleText.cs
+  - sourcePath: Assets\JMO Assets\Cartoon FX Remaster\CFXR Assets\Scripts\CFXR_ParticleTextFontAsset.cs
+    sourceGUID: ffbf5f8b3f8ff3e49bbbf5495becc6b3
+    targetPath: Assets\Standard Assets\JMO Assets\Cartoon FX Remaster\CFXR Assets\Scripts\CFXR_ParticleTextFontAsset.cs
+  - sourcePath: Assets\JMO Assets\Cartoon FX Remaster\CFXR Assets\Scripts\CFXR_ParticleText_Runtime.cs
+    sourceGUID: 2d99526f62168ed4a8290554058d253c
+    targetPath: Assets\Standard Assets\JMO Assets\Cartoon FX Remaster\CFXR Assets\Scripts\CFXR_ParticleText_Runtime.cs
+  forRemoval: 0
+  forRemovalDeleteEmptyDirs: 0
+  persistent: 1
