@@ -17,10 +17,15 @@ namespace Assets._ProjectGama.Scripts.Mono
     {
         public PrefabIds? simulatedPrefabId;
         public ZombieClass? simulatedMonsterClass;
-        
+
+        public GameObject indicatorPrefab;
+        public List<GameObject> spawnedIndicators;
+
         public void Start()
         {
-            StartCoroutine(ShowPathCoroutine());
+            //StartCoroutine(ShowPathCoroutine());
+            
+            UpdatePath();
         }
 
         public override void RegisterObject(GameObject prefab)
@@ -33,7 +38,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public IEnumerator ShowPathCoroutine()
         {
-            var waiter = new WaitForSecondsRealtime(3f);
+            var waiter = new WaitForSecondsRealtime(5f);
             while (true)
             {
                 UpdatePath();
@@ -54,15 +59,11 @@ namespace Assets._ProjectGama.Scripts.Mono
             var target = GetTarget();
 
             if (target == null) return;
-            /*var prefab = Gamesystem.Instance.zombiePrefab;
 
-            var entity = prefab.GetComponentInChildren<Entity>();
-
-            if (entity != null) entity.isBuildingPlaceholder = true;
-            var newPlaceholder = Gamesystem.CreateObject(prefab, false);
-            if (entity != null) entity.isBuildingPlaceholder = false;
-
-            var seeker = newPlaceholder.GetComponent<Seeker>();*/
+            if (currentPathId != null)
+            {
+                ShapesDrawer.Remove(currentPathId, false);
+            }
 
             var seeker = this.GetComponent<Seeker>();
 
@@ -77,6 +78,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                     this.GetComponent<RaycastModifier>().Apply(path);
                 }
                 
+                SendIndicators(path);
+                
                 /*for (var index = 0; index < path.path.Count; index++)
                 {
                     var node = path.path[index];
@@ -88,12 +91,27 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }*/
 
                 lookingForPath = false;
+
+                currentPathId = Guid.NewGuid().ToString();
                 PolylinePath polylinePath = new PolylinePath();
                 polylinePath.AddPoints(path.vectorPath);
-                ShapesDrawer.Draw(() => Shapes.Draw.Polyline(polylinePath, new Color(.75f, .25f, .25f, .4f)), 3.5f, this.gameObject, false, NotificationConstants.VisualiseGlobalZombieBaitPath.ToString());
+                ShapesDrawer.Draw(() => Shapes.Draw.Polyline(polylinePath, new Color(.75f, .25f, .25f, .4f)), 3.5f, this.gameObject, false, currentPathId.ToString());
             }));
 
             //Destroy(newPlaceholder);
+        }
+
+        private string currentPathId;
+
+        private void SendIndicators(ABPath abPath)
+        {
+            var indicator = Instantiate(indicatorPrefab, this.transform.position, Quaternion.identity, this.transform);
+            indicator.GetComponent<PathIndicator>().path = abPath;
+            indicator.GetComponent<PathIndicator>().pathFinishedCallback = () =>
+            {
+                UpdatePath();
+            };
+            spawnedIndicators.Add(indicator);
         }
         
         public override bool CanReceiveGlobalUpgrade()

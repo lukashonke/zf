@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2249540380647915508}
   - component: {fileID: 2249540380647915511}
   m_Layer: 0
-  m_Name: PathVisualiser
+  m_Name: ZombiePathVisualiser
   m_TagString: Untagged
   m_Icon: {fileID: 2800000, guid: bfd6177ee206e47789edfefb0bcdd397, type: 3}
   m_NavMeshLayer: 0
@@ -27,7 +27,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2249540380647915504}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 57.9, y: -45.7, z: -7.9160023}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
@@ -135,8 +135,8 @@ MonoBehaviour:
       Data: System.Nullable`1[[Assets._ProjectGama.Scripts.Common.PrefabIds, Assembly-CSharp]],
         mscorlib
     - Name: 
-      Entry: 6
-      Data: 
+      Entry: 3
+      Data: 4
     - Name: 
       Entry: 8
       Data: 
@@ -145,8 +145,8 @@ MonoBehaviour:
       Data: System.Nullable`1[[Assets._ProjectGama.Scripts.Common.ZombieClass, Assembly-CSharp]],
         mscorlib
     - Name: 
-      Entry: 6
-      Data: 
+      Entry: 3
+      Data: 2
     - Name: 
       Entry: 8
       Data: 
@@ -195,6 +195,9 @@ MonoBehaviour:
   HasKillIndicator: 0
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
+  indicatorPrefab: {fileID: 2249540380647915504, guid: 6ca1af7c0e41a5c4c99bc3a8731c7c1a,
+    type: 3}
+  spawnedIndicators: []
 --- !u!114 &2249540380647915508
 MonoBehaviour:
   m_ObjectHideFlags: 0

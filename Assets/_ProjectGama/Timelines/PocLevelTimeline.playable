@@ -40,12 +40,14 @@ MonoBehaviour:
     settings:
       newState: 0
       displayName: NIGHT
-      displayCountdownSeconds: 0
+      displayCountdownSeconds: 469
       displayNameColor: {r: 0.8509804, g: 0, b: 0, a: 1}
       displayIcon: {fileID: 0}
       displayScreenMessage: Night begins...
       displayScreenMessageColor: {r: 1, g: 1, b: 1, a: 1}
       specialEffects: 0
+      descriptors: []
+      pathVisualisers: []
       lightingColorBlink: {r: 0, g: 0, b: 0, a: 0}
       lightingColorBlinkDuration: 3
       shakeScreen: 0
@@ -72,6 +74,8 @@ MonoBehaviour:
       displayScreenMessage: Day begins...
       displayScreenMessageColor: {r: 1, g: 1, b: 1, a: 1}
       specialEffects: 0
+      descriptors: []
+      pathVisualisers: []
       lightingColorBlink: {r: 0, g: 0, b: 0, a: 0}
       lightingColorBlinkDuration: 3
       shakeScreen: 0
@@ -253,12 +257,14 @@ MonoBehaviour:
     settings:
       newState: 1
       displayName: DAY
-      displayCountdownSeconds: 0
+      displayCountdownSeconds: 420
       displayNameColor: {r: 1, g: 1, b: 1, a: 1}
       displayIcon: {fileID: 0}
       displayScreenMessage: 
       displayScreenMessageColor: {r: 1, g: 1, b: 1, a: 1}
       specialEffects: 0
+      descriptors: []
+      pathVisualisers: []
       lightingColorBlink: {r: 0, g: 0, b: 0, a: 0}
       lightingColorBlinkDuration: 3
       shakeScreen: 0
@@ -285,6 +291,8 @@ MonoBehaviour:
       displayScreenMessage: Night begins...
       displayScreenMessageColor: {r: 1, g: 1, b: 1, a: 1}
       specialEffects: 0
+      descriptors: []
+      pathVisualisers: []
       lightingColorBlink: {r: 0, g: 0, b: 0, a: 0}
       lightingColorBlinkDuration: 3
       shakeScreen: 0
@@ -444,6 +452,8 @@ MonoBehaviour:
       displayScreenMessage: Attack incoming!
       displayScreenMessageColor: {r: 0.8113208, g: 0, b: 0, a: 1}
       specialEffects: 1
+      descriptors: []
+      pathVisualisers: []
       lightingColorBlink: {r: 0.43529412, g: 0.14901961, b: 0.14901961, a: 0.8509804}
       lightingColorBlinkDuration: 2
       shakeScreen: 0
@@ -464,7 +474,7 @@ MonoBehaviour:
     settings:
       settings:
       - monsterClass: 1
-        countPerMinute: 10.970775
+        countPerMinute: 10.040239
         hasUpdateCurve: 1
         randomizeCount: 0
         randomizeMul: 1
@@ -559,6 +569,14 @@ MonoBehaviour:
       displayScreenMessage: Night begins...
       displayScreenMessageColor: {r: 1, g: 1, b: 1, a: 1}
       specialEffects: 0
+      descriptors:
+      - name: Zombies
+        icon: {fileID: 21300000, guid: 624835ec9bfa9024db716f680f40db97, type: 3}
+      pathVisualisers:
+      - description: Zombies
+        prefab: {fileID: 2249540380647915504, guid: 39129990f6921b54d973b4e5f7347a91,
+          type: 3}
+        spawnPosition: {x: 39, y: -20, z: 0}
       lightingColorBlink: {r: 0, g: 0, b: 0, a: 0}
       lightingColorBlinkDuration: 3
       shakeScreen: 0
@@ -585,6 +603,8 @@ MonoBehaviour:
       displayScreenMessage: Night begins...
       displayScreenMessageColor: {r: 1, g: 1, b: 1, a: 1}
       specialEffects: 0
+      descriptors: []
+      pathVisualisers: []
       lightingColorBlink: {r: 0, g: 0, b: 0, a: 0}
       lightingColorBlinkDuration: 3
       shakeScreen: 0
@@ -2034,6 +2054,8 @@ MonoBehaviour:
       displayScreenMessage: Attack incoming!
       displayScreenMessageColor: {r: 0.8113208, g: 0, b: 0, a: 1}
       specialEffects: 1
+      descriptors: []
+      pathVisualisers: []
       lightingColorBlink: {r: 0.43529412, g: 0.14901961, b: 0.14901961, a: 0.8509804}
       lightingColorBlinkDuration: 2
       shakeScreen: 0
@@ -2137,6 +2159,14 @@ MonoBehaviour:
       displayScreenMessage: 
       displayScreenMessageColor: {r: 1, g: 1, b: 1, a: 1}
       specialEffects: 0
+      descriptors:
+      - name: Zombies
+        icon: {fileID: 21300000, guid: 624835ec9bfa9024db716f680f40db97, type: 3}
+      pathVisualisers:
+      - description: Zombies
+        prefab: {fileID: 2249540380647915504, guid: 39129990f6921b54d973b4e5f7347a91,
+          type: 3}
+        spawnPosition: {x: 39, y: -20, z: 0}
       lightingColorBlink: {r: 0, g: 0, b: 0, a: 0}
       lightingColorBlinkDuration: 3
       shakeScreen: 0
@@ -2163,6 +2193,8 @@ MonoBehaviour:
       displayScreenMessage: Attack incoming!
       displayScreenMessageColor: {r: 0.8113208, g: 0, b: 0, a: 1}
       specialEffects: 1
+      descriptors: []
+      pathVisualisers: []
       lightingColorBlink: {r: 0.43529412, g: 0.14901961, b: 0.14901961, a: 0.8509804}
       lightingColorBlinkDuration: 2
       shakeScreen: 0
@@ -2573,6 +2605,8 @@ MonoBehaviour:
       displayScreenMessage: Day begins...
       displayScreenMessageColor: {r: 1, g: 1, b: 1, a: 1}
       specialEffects: 0
+      descriptors: []
+      pathVisualisers: []
       lightingColorBlink: {r: 0, g: 0, b: 0, a: 0}
       lightingColorBlinkDuration: 3
       shakeScreen: 0
@@ -3152,6 +3186,8 @@ MonoBehaviour:
       displayScreenMessage: Attack incoming!
       displayScreenMessageColor: {r: 0.8113208, g: 0, b: 0, a: 1}
       specialEffects: 1
+      descriptors: []
+      pathVisualisers: []
       lightingColorBlink: {r: 0.43529412, g: 0.14901961, b: 0.14901961, a: 0.8509804}
       lightingColorBlinkDuration: 2
       shakeScreen: 0

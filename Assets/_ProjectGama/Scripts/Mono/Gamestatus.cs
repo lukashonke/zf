@@ -937,8 +937,21 @@ namespace Assets._ProjectGama.Scripts.Mono
             return 1f;
         }
 
-        public void SetEnvironmentState(EnvironmentState state, string displayName, int displayCountdown, Color color, Sprite icon, Color? blinkColor, float blinkDuration)
+        private List<AttackPathVisualisers> currentPathVisualisers;
+
+        public void SetEnvironmentState(EnvironmentState state, string displayName, int displayCountdown, Color color, Sprite icon, Color? blinkColor, float blinkDuration, List<EnvironmentStateDescriptors> environmentStateIcons, List<AttackPathVisualisers> attackPathVisualisersList)
         {
+            if (currentPathVisualisers != null)
+            {
+                foreach (var visualiser in currentPathVisualisers)
+                {
+                    if (visualiser.spawnedInstance != null)
+                    {
+                        Destroy(visualiser.spawnedInstance);
+                    } 
+                }
+            }
+            
             var prev = this.environmentState;
 
             if (blinkColor.HasValue)
@@ -959,7 +972,43 @@ namespace Assets._ProjectGama.Scripts.Mono
             this.displayEnvironmentStateColor = color;
             this.displayEnvironmentStateIcon = icon;
 
+            var iconsParent = Gamesystem.Instance.MapEditor.environmentStateIconPrefab.transform.parent;
+            
+            foreach (Transform i in iconsParent)
+            {
+                if (i.gameObject.IsActive())
+                {
+                    Destroy(i.gameObject);
+                }
+            }
+
+            if (environmentStateIcons != null)
+            {
+                foreach (var stateIcon in environmentStateIcons)
+                {
+                    var prefab = Instantiate(Gamesystem.Instance.MapEditor.environmentStateIconPrefab, iconsParent);
+                    prefab.GetComponent<Image>().sprite = stateIcon.icon;
+                    prefab.GetComponent<Image>().enabled = true;
+                    prefab.SetActive(true);
+                }
+            }
+
+            if (attackPathVisualisersList != null)
+            {
+                foreach (AttackPathVisualisers visualisers in attackPathVisualisersList)
+                {
+                    visualisers.spawnedInstance = Instantiate(visualisers.prefab, visualisers.spawnPosition, Quaternion.identity, Gamesystem.Instance.World.transform);
+                }
+            }
+
             OnEnvironmentStateChange(state, prev);
+
+            UpdateEnvironmentIcons();
+        }
+
+        private void UpdateEnvironmentIcons()
+        {
+            
         }
         
         private IEnumerator BlinkColor(Color fromColor, Color blinkColor, float blinkDuration, Color finalColor, float finalColorDuration)
