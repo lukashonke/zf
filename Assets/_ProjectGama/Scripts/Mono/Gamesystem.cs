@@ -395,14 +395,6 @@ namespace Assets._ProjectGama.Scripts.Mono
                 SkillSystem.Initialize();
                 progressSettings.Initialize();
 
-                if (PerformanceSettings.useQueuesForAi)
-                {
-                    foreach (Queues queue in Enum.GetValues(typeof(Queues)))
-                    {
-                        QueueHub.CreateQueue((int) queue, performanceSettings.queueSettings.First(q => q.queue == queue).jobsPerFrame, false);
-                    }
-                }
-
                 aiOrchestrator.Start();
             }
         }

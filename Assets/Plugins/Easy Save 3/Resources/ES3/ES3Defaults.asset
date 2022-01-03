@@ -49,9 +49,7 @@ MonoBehaviour:
     - CodeStage.AFPSCounter.Runtime
     - Drawing
     - InsaneScatterbrain.MapGraph.Editor
-    - AH_AssemblyDefinition
     - InsaneScatterbrain.ScriptGraph.Editor
-    - Heureka_GlobalAssemblyDefinition
     - PsdPlugin
     - Sirenix.OdinInspector.CompatibilityLayer.Editor
     - QFSW.QC.QGUI
