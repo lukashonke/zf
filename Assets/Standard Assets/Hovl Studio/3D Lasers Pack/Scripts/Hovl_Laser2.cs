@@ -2,9 +2,15 @@
 using System.Collections.Generic;
 using System.Runtime.Serialization.Formatters;
 using System;
-using Assets._ProjectGama.Scripts.Interfaces;
-using Assets._ProjectGama.Scripts.Util;
 using UnityEngine;
+
+public interface ILaser
+{
+    void DisablePrepare();
+        
+    GameObject Target { get; set; }
+    Vector3 TargetPos { get; set; }
+}
 
 //LH: does not work in 2D
 public class Hovl_Laser2 : MonoBehaviour, ILaser
@@ -30,6 +36,12 @@ public class Hovl_Laser2 : MonoBehaviour, ILaser
     private Vector3[] particlesPositions;
     private float dissovleTimer = 0;
     private bool startDissovle = false;
+    
+    public const int ENEMIES_LAYER = 10;
+    public const int SOLDIERS_LAYER = 11;
+    public const int DEADBODY_LAYER = 20;
+
+    public static int livingLayerMask = 1 << SOLDIERS_LAYER | 1 << ENEMIES_LAYER | 1 << DEADBODY_LAYER;
 
     void Start()
     {
@@ -49,7 +61,7 @@ public class Hovl_Laser2 : MonoBehaviour, ILaser
             //Set start laser point
             laserMat.SetVector("_StartPoint", transform.position);
             //Set end laser point
-            var count = Physics2D.RaycastNonAlloc(transform.position, (Target.transform.position - transform.position), buffer, MaxLength, Utils.livingLayerMask);
+            var count = Physics2D.RaycastNonAlloc(transform.position, (Target.transform.position - transform.position), buffer, MaxLength, livingLayerMask);
             if (count > 0)
             {
                 RaycastHit2D hit = default;

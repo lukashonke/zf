@@ -2,8 +2,6 @@
 using System.Collections.Generic;
 using System.Runtime.Serialization.Formatters;
 using System;
-using Assets._ProjectGama.Scripts.Interfaces;
-using Assets._ProjectGama.Scripts.Util;
 using UnityEngine;
 
 public class Hovl_Laser : MonoBehaviour, ILaser
@@ -52,7 +50,7 @@ public class Hovl_Laser : MonoBehaviour, ILaser
             
             if (Target != null)
             {
-                int count = Physics2D.RaycastNonAlloc(transform.position, (Target.transform.position - transform.position), buffer, MaxLength, Utils.livingLayerMask);
+                int count = Physics2D.RaycastNonAlloc(transform.position, (Target.transform.position - transform.position), buffer, MaxLength, Hovl_Laser2.livingLayerMask);
                 if(count > 0)
                 {
                     RaycastHit2D hit = default;
