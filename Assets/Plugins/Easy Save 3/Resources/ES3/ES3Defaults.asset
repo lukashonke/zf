@@ -30,14 +30,12 @@ MonoBehaviour:
     serializationDepthLimit: 32
     assemblyNames:
     - Assembly-CSharp
-    - ParadoxNotion
-    - AstarPathfindingProject
     - Assembly-CSharp-firstpass
+    - AstarPathfindingProject
     - QFSW.QC.Grammar
-    - ShapesRuntime
     - InsaneScatterbrain.MapGraph
-    - InsaneScatterbrain.ScriptGraph
     - QFSW.QC
+    - InsaneScatterbrain.ScriptGraph
     - InsaneScatterbrain.Common
     - QFSW.QC.Parsers
     - QFSW.QC.Extras
@@ -45,21 +43,15 @@ MonoBehaviour:
     - Sirenix.OdinInspector.CompatibilityLayer
     - QFSW.QC.UI
     - PackageTools
-    - CFXRRuntime
     - CodeStage.AFPSCounter.Runtime
     - Drawing
     - InsaneScatterbrain.MapGraph.Editor
-    - AH_AssemblyDefinition
     - InsaneScatterbrain.ScriptGraph.Editor
-    - Heureka_GlobalAssemblyDefinition
-    - PsdPlugin
     - Sirenix.OdinInspector.CompatibilityLayer.Editor
     - QFSW.QC.QGUI
     - QFSW.QC.Editor
     - AstarPathfindingProjectEditor
     - InsaneScatterbrain.Common.Editor
-    - ShapesEditor
-    - CFXREditor
     - CodeStage.AFPSCounter.Editor
     - AstarPackageToolsEditor
     - QFSW.QC.Editor.Tools

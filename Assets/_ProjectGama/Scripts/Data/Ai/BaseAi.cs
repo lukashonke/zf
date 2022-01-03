@@ -150,14 +150,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
                 {
                     try
                     {
-                        if (PerformanceSettings.useQueuesForAi)
-                        {
-                            QueueHub.AddJobToQueue((int) owner.GetAiQueue(), owner.gameObject, () => module.OnUpdate(owner));
-                        }
-                        else
-                        {
-                            module.OnUpdate(owner);
-                        }
+                        module.OnUpdate(owner);
                     }
                     catch (Exception e)
                     {
@@ -184,14 +177,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
                     {
                         try
                         {
-                            if (PerformanceSettings.useQueuesForAi)
-                            {
-                                QueueHub.AddJobToQueue((int) owner.GetAiQueue(), owner.gameObject, () => module.OnUpdate(owner));
-                            }
-                            else
-                            {
-                                module.OnUpdate(owner);
-                            }
+                            module.OnUpdate(owner);
                         }
                         catch (Exception e)
                         {
@@ -240,10 +226,6 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
 
         public virtual void OnDie(Entity killer)
         {
-            if (PerformanceSettings.useQueuesForAi)
-            {
-                QueueHub.RemoveJobFromQueue((int) owner.GetAiQueue(), owner.gameObject);
-            }
         }
 
         public virtual void OnAttackTargetDied(Entity attackTarget)

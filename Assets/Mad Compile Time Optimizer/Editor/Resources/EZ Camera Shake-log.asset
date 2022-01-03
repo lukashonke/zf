@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 342976093, guid: 5eb872180e6624b46b2fa8b2229cc7ac, type: 3}
+  m_Name: EZ Camera Shake-log
+  m_EditorClassIdentifier: 
+  ruleName: EZ Camera Shake
+  rootDirectoryGUID: e288f2538e8307b4aa258729e9e8adb3
+  rules:
+  - sourcePath: Assets\EZ Camera Shake\_cripts\CameraShakeInstance.cs
+    sourceGUID: 15591c547998f4e47a2e8ce9ac3d3a73
+    targetPath: Assets\Standard Assets\EZ Camera Shake\_cripts\CameraShakeInstance.cs
+  - sourcePath: Assets\EZ Camera Shake\_cripts\CameraShakePresets.cs
+    sourceGUID: 10b257f8230acee41bf69ee03cd26f50
+    targetPath: Assets\Standard Assets\EZ Camera Shake\_cripts\CameraShakePresets.cs
+  - sourcePath: Assets\EZ Camera Shake\_cripts\CameraShaker.cs
+    sourceGUID: 2ab8353b5ebd32545867da143199a814
+    targetPath: Assets\Standard Assets\EZ Camera Shake\_cripts\CameraShaker.cs
+  - sourcePath: Assets\EZ Camera Shake\_cripts\Utilities\CameraUtilities.cs
+    sourceGUID: 5eebeb0be12630947983c46c4641a0b5
+    targetPath: Assets\Standard Assets\EZ Camera Shake\_cripts\Utilities\CameraUtilities.cs
+  forRemoval: 0
+  forRemovalDeleteEmptyDirs: 0
+  persistent: 1

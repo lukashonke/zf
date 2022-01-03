@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 342976093, guid: 5eb872180e6624b46b2fa8b2229cc7ac, type: 3}
+  m_Name: AllIn1SpriteShader-log
+  m_EditorClassIdentifier: 
+  ruleName: AllIn1SpriteShader
+  rootDirectoryGUID: a3537a1d02603d745ba0d6a277ec141a
+  rules:
+  - sourcePath: Assets\AllIn1SpriteShader\Editor\AllIn1ShaderScriptEditor.cs
+    sourceGUID: 78232fc1cf0e9c445a36b7bf7fc49fdb
+    targetPath: Assets\Standard Assets\Editor\AllIn1SpriteShader\Editor\AllIn1ShaderScriptEditor.cs
+  - sourcePath: Assets\AllIn1SpriteShader\Editor\AllIn1SpriteShader.cs
+    sourceGUID: f42211545c188ae41b1e35cc1ce38187
+    targetPath: Assets\Standard Assets\Editor\AllIn1SpriteShader\Editor\AllIn1SpriteShader.cs
+  - sourcePath: Assets\AllIn1SpriteShader\Editor\AllIn1SpriteShaderLight.cs
+    sourceGUID: 95ea7b3cc4d3e054d8d1ba71bea82bda
+    targetPath: Assets\Standard Assets\Editor\AllIn1SpriteShader\Editor\AllIn1SpriteShaderLight.cs
+  - sourcePath: Assets\AllIn1SpriteShader\Editor\AllIn1SpriteShaderStencil.cs
+    sourceGUID: bcdb12210426bb34cb44a19ffb54132d
+    targetPath: Assets\Standard Assets\Editor\AllIn1SpriteShader\Editor\AllIn1SpriteShaderStencil.cs
+  - sourcePath: Assets\AllIn1SpriteShader\Scripts\AllIn1Shader.cs
+    sourceGUID: ee158225ee1e59f4791627785501d950
+    targetPath: Assets\Standard Assets\AllIn1SpriteShader\Scripts\AllIn1Shader.cs
+  - sourcePath: Assets\AllIn1SpriteShader\Scripts\AllIn1ShaderWindow.cs
+    sourceGUID: b642652081667ab4fad9f2579fec0e51
+    targetPath: Assets\Standard Assets\AllIn1SpriteShader\Scripts\AllIn1ShaderWindow.cs
+  - sourcePath: Assets\AllIn1SpriteShader\Scripts\RandomSeed.cs
+    sourceGUID: 6078fd4d3c5bd6f4087f8869458662dd
+    targetPath: Assets\Standard Assets\AllIn1SpriteShader\Scripts\RandomSeed.cs
+  - sourcePath: Assets\AllIn1SpriteShader\Scripts\SetAtlasUvs.cs
+    sourceGUID: 1625263d85e5d554284989eb9052e863
+    targetPath: Assets\Standard Assets\AllIn1SpriteShader\Scripts\SetAtlasUvs.cs
+  forRemoval: 0
+  forRemovalDeleteEmptyDirs: 0
+  persistent: 1

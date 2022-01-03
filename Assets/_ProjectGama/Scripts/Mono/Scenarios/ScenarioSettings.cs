@@ -13,7 +13,6 @@ using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
 using EZCameraShake;
 using Newtonsoft.Json;
-using ParadoxNotion.Design;
 using Sirenix.OdinInspector;
 using Sirenix.Serialization;
 using UnityEngine;
@@ -422,6 +421,26 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             finishCallback = action;
         }
     }
+
+    [Serializable]
+    public class EnvironmentStateDescriptors
+    {
+        public string name;
+
+        public Sprite icon;
+    }
+    
+    [Serializable]
+    public class AttackPathVisualisers
+    {
+        public string description;
+
+        public GameObject prefab;
+
+        public Vector3 spawnPosition;
+
+        [NonSerialized] public GameObject spawnedInstance;
+    }
     
     [Serializable]
     public class EnvironmentStateSettings
@@ -437,6 +456,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         public Color displayScreenMessageColor = Color.white;
 
         public bool specialEffects = false;
+
+        public List<EnvironmentStateDescriptors> descriptors;
+        
+        public List<AttackPathVisualisers> pathVisualisers;
         
         [Sirenix.OdinInspector.ShowIf("specialEffects")]
         public Color lightingColorBlink;
@@ -454,7 +477,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         {
             if (specialEffects)
             {
-                Gamestatus.Instance.SetEnvironmentState(newState, displayName, displayCountdownSeconds, displayNameColor, displayIcon, lightingColorBlink, lightingColorBlinkDuration);
+                Gamestatus.Instance.SetEnvironmentState(newState, displayName, displayCountdownSeconds, displayNameColor, displayIcon, lightingColorBlink, lightingColorBlinkDuration, descriptors, pathVisualisers);
 
                 if (shakeScreen)
                 {
@@ -463,7 +486,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             }
             else
             {
-                Gamestatus.Instance.SetEnvironmentState(newState, displayName, displayCountdownSeconds, displayNameColor, displayIcon, null, 0);
+                Gamestatus.Instance.SetEnvironmentState(newState, displayName, displayCountdownSeconds, displayNameColor, displayIcon, null, 0, descriptors, pathVisualisers);
             }
 
             if (!string.IsNullOrEmpty(displayScreenMessage))

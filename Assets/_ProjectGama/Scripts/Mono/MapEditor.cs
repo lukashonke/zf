@@ -88,6 +88,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public TextMeshProUGUI environmentStatusCountdown;
         public Image environmentStatusIcon;
 
+        public GameObject environmentStateIconPrefab;
+
         public BuildMenuCategory[] buildMenus;
 
         public float buildNoZombiesAreaRadius = 5f;
@@ -174,6 +176,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             gameActionsDropdown.onValueChanged.AddListener((i) => Gamesystem.Instance.GameAction(i));
             
             buildingModeIndicator.SetActive(false);
+            
+            environmentStateIconPrefab.SetActive(false);
 
             researchManager = new ResearchManager();
         }

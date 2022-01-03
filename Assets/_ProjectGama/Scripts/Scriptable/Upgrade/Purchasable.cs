@@ -7,9 +7,6 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities;
-using NodeCanvas.BehaviourTrees;
-using ParadoxNotion;
-using ParadoxNotion.Serialization;
 using Sirenix.OdinInspector;
 using UnityEngine;
 

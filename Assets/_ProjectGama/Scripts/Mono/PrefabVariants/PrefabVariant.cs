@@ -19,10 +19,15 @@ namespace Assets._ProjectGama.Scripts.Mono.PrefabVariants
             if (this.transform == null) return;
             if (this.transform.childCount == 0) return;
 
-            foreach (Transform child in transform)
+            List<Transform> transforms = new List<Transform>();
+
+            foreach (Transform tr in transform)
+                transforms.Add(tr);
+
+            foreach (Transform child in transforms)
             {
                 child.transform.parent = this.transform.parent;
-
+                
                 ApplyOnStart(child.gameObject);    
             }
             

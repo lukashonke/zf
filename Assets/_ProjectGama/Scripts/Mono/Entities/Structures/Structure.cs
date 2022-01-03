@@ -16,6 +16,7 @@ using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
 using Assets._ProjectGama.Scripts.Util;
+using FoW;
 using Newtonsoft.Json;
 using Pathfinding;
 using Shapes;
@@ -646,7 +647,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
             if (unmaskFow)
             {
-                this.fowUnmask = FowUnmask.Create(gameObject, unmaskFowSize.x, unmaskFowSize.y);
+                this.fowUnmask = FowUnmask.Create(gameObject, unmaskFowSize.x, unmaskFowSize.y, Gamesystem.Instance.FogOfWar);
                 GameobjectHolder.Instance.fowDrawInfos.Add(this.fowUnmask);
             }
         }
