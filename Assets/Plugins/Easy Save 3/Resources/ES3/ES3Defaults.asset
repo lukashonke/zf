@@ -50,7 +50,6 @@ MonoBehaviour:
     - Drawing
     - InsaneScatterbrain.MapGraph.Editor
     - InsaneScatterbrain.ScriptGraph.Editor
-    - PsdPlugin
     - Sirenix.OdinInspector.CompatibilityLayer.Editor
     - QFSW.QC.QGUI
     - QFSW.QC.Editor

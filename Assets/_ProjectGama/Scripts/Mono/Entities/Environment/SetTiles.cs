@@ -41,15 +41,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
             
             var collider = gameObject.GetComponent<Collider2D>();
             
-            var newTiles = TilemapUtils.GetTilePositionsFromBounds(collider.bounds, Gamesystem.Instance.StructuresTilemap);
+            // game ending, propably
+            if (Gamesystem.Instance.StructuresTilemap != null)
+            {
+                var newTiles = TilemapUtils.GetTilePositionsFromBounds(collider.bounds, Gamesystem.Instance.StructuresTilemap);
 
-            UpdatePathfindingGraph(newTiles, true);
+                UpdatePathfindingGraph(newTiles, true);
+            }
         }
 
         public void UpdatePathfindingGraph(Vector3Int[] tiles, bool destroying)
         {
             if (!setUnwalkable) return;
-            
+
             AstarPath.active.AddWorkItem(() =>
             {
                 foreach (var vector3 in tiles)
