@@ -4,7 +4,6 @@ using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
 using InsaneScatterbrain.ScriptGraph;
-using ParadoxNotion.Design;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Tilemaps;

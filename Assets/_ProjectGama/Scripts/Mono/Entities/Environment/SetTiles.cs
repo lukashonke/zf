@@ -54,6 +54,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         {
             if (!setUnwalkable) return;
 
+            if (AstarPath.active == null) return;
+            
             AstarPath.active.AddWorkItem(() =>
             {
                 foreach (var vector3 in tiles)

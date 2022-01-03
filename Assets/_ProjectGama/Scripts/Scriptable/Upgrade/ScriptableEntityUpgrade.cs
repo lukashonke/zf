@@ -5,7 +5,6 @@ using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Mono.Entities;
-using NodeCanvas.BehaviourTrees;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -22,13 +21,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
         [ValueDropdown("upgradeBranchValues")]
         public UpgradeBranch upgradeBranch;
 
-        [TabGroup("A) ADD COMPLETELY CUSTOM BEHAVIOUR TREE")]
-        public BehaviourTree behaviourTree;
-
-        [TabGroup("A) ADD COMPLETELY CUSTOM BEHAVIOUR TREE")]
-        [ShowIf("@behaviourTree != null")]
-        public bool behaviourTreeRepeated = false;
-
         [TabGroup("B) CHANGE STATS")]
         [TableList(AlwaysExpanded = true)]
         public List<StatChange> statChanges = new List<StatChange>();
@@ -39,17 +31,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
         
         public override void Apply(Entity entity)
         {
-            if (behaviourTree != null)
-            {
-                var agent = entity.gameObject.AddComponent<BehaviourTreeOwner>();
-                agent.StartBehaviour(behaviourTree);
-
-                if (!behaviourTreeRepeated)
-                {
-                    entity.gameObject.GetComponent<BehaviourTreeOwner>().repeat = false;
-                }
-            }
-
             if (statChanges != null)
             {
                 foreach (StatChange statChange in statChanges)

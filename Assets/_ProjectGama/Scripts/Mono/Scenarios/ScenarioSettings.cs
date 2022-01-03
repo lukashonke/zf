@@ -13,7 +13,6 @@ using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
 using EZCameraShake;
 using Newtonsoft.Json;
-using ParadoxNotion.Design;
 using Sirenix.OdinInspector;
 using Sirenix.Serialization;
 using UnityEngine;
