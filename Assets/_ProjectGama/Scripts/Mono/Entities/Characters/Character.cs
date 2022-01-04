@@ -2270,11 +2270,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
             else
             {
-                if (this.rootedBy is WallSpikesTrap wallSpikesTrap)
-                {
-                    wallSpikesTrap.RemoveSpikedEnemy(this);
-                }
-
                 EnableMovement();
             }
         }
@@ -2440,6 +2435,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         }
 
         private float nextModifierCheck = 0;
+        
+        
 
         public virtual void DoAnyBackgroundCheck()
         {
@@ -2448,7 +2445,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             //TODO rozsirit i o skaly?
             if (!Utils.CanStepOn(cellPos, true) && !CanBeInsideWalls())
             {
-                MoveToNextSafeTile();
+                var center = TilemapUtils.TileCenter(cellPos, Gamesystem.Instance.StructuresTilemap);
+                if (Utils.Dist2(center, GetPosition()) < 0.0625f) // less than 0.25 distance to tile center
+                {
+                    MoveToNextSafeTile();
+                }
             }
 
             if (Time.time > nextModifierCheck)

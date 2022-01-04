@@ -188,6 +188,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             PlaySound(shotSound);
 
+            dealtDamagesPerFire = 0;
+
             isShootingForward = true;
 
             minReloadTime = Time.time + 1f;
@@ -322,13 +324,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return base.GetCollisionDamage(collidedWith, collisionVelocity);
         }
 
+        private int dealtDamagesPerFire = 0;
+
+        public float damageMulPerEveryHit = -0.2f;
+
         private void DealDamage(Character character, Vector3 position)
         {
             if (dealDamageOnContact > 0)
             {
-                var damage = dealDamageOnContact;
-                Utils.CalculateFinalDamage(ref damage, false, attackType, character, this);
-                character.ReceiveDamage(damage, this, false, position, attackType);
+                int damage = (int) (dealDamageOnContact * (1 + dealtDamagesPerFire * damageMulPerEveryHit));
+                if (damage > 0)
+                {
+                    
+                    Utils.CalculateFinalDamage(ref damage, false, attackType, character, this);
+                    character.ReceiveDamage(damage, this, false, position, attackType);
+
+                    dealtDamagesPerFire++;
+                }
             }
         }
     }

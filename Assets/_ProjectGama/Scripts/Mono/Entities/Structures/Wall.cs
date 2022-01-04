@@ -4,6 +4,7 @@ using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
@@ -139,6 +140,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 wall.OnNeighbourWallChange();
             }
+        }
+
+        public override int GetCollisionDamage(Entity collidedWith, float collisionVelocity)
+        {
+            foreach (Entity childObject in childObjects)
+            {
+                if (childObject is WallSpikesTrap wallSpikesTrap)
+                {
+                    if (wallSpikesTrap.Affects(collidedWith))
+                    {
+                        return wallSpikesTrap.GetCollisionDamage(collidedWith, collisionVelocity);
+                    }
+                }
+            }
+            
+            return base.GetCollisionDamage(collidedWith, collisionVelocity);
         }
 
         public void OnNeighbourWallChange()
