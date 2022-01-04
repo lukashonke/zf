@@ -5151,9 +5151,7 @@ MonoBehaviour:
   item: {fileID: 11400000, guid: 4f79803489fb17e4eac95b9e9cbf9225, type: 2}
   buyCosts:
   - resource: 0
-    ammount: 1000
-  - resource: 1
-    ammount: 200
+    ammount: 500
   researchDuration: 30
   originalColor: {r: 0.1859516, g: 0.3584906, b: 0.1504984, a: 1}
 --- !u!114 &4672404771273265527

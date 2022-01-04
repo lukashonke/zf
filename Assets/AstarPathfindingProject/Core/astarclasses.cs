@@ -765,7 +765,7 @@ namespace Pathfinding {
                 {
 	                if (pathBaitUpdateMonsters)
 	                {
-		                node.monsterPathBait = pathBaitUpdateMonstersValue;
+		                //node.monsterPathBait = pathBaitUpdateMonstersValue;
 	                }
 	                
 	                /*if (pathBaitAdd)

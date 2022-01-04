@@ -2,7 +2,7 @@
 
 namespace Assets._ProjectGama.Scripts.Common
 {
-    public enum ZombieClass // TODO rename to monster class
+    public enum MonsterClass // TODO rename to monster class
     {
         ZombieCrippled,
         ZombieWeak,
@@ -17,14 +17,14 @@ namespace Assets._ProjectGama.Scripts.Common
     
     public static class MonsterClassExtensions
     {
-        public static bool IsZombieType(this ZombieClass zombieClass)
+        public static bool IsZombieType(this MonsterClass monsterClass)
         {
-            switch (zombieClass)
+            switch (monsterClass)
             {
-                case ZombieClass.ZombieCrippled:
-                case ZombieClass.ZombieWeak:
-                case ZombieClass.Zombie:
-                case ZombieClass.ZombieEnhanced:
+                case MonsterClass.ZombieCrippled:
+                case MonsterClass.ZombieWeak:
+                case MonsterClass.Zombie:
+                case MonsterClass.ZombieEnhanced:
                     return true;
                 default:
                     return false;

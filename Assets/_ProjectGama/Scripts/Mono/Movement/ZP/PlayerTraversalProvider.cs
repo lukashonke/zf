@@ -71,24 +71,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                 ;
         }
 
-        private static uint NegativeBasePenalty(Path path, GridNode node)
-        {
-            if (node.monsterPathBait)
-            {
-                return 0;
-            }
-
-            return 2000;
-
-            //TODO filter only specific entity type
-            /*if (node.pathBaitEntityClasses != null && node.pathBaitEntityClasses.Any())
-            {
-                return 0;
-            }
-
-            return 100000;*/
-        }
-
         private uint GetDeadBodyPenalty(uint count)
         {
             return count * PathfindingSettings.penaltyPerDeadBodyStatic;

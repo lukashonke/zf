@@ -17,7 +17,6 @@ MonoBehaviour:
     SerializedBytes: 
     ReferencedUnityObjects:
     - {fileID: 1955173974842222, guid: 2df922eb260abba488408f759692fe85, type: 3}
-    - {fileID: 1955173974842222, guid: e0159d7c05382534e92cb4361d3e94d2, type: 3}
     - {fileID: 1955173974842222, guid: 51443795af7b46845b043b32f0258938, type: 3}
     SerializedBytesString: 
     Prefab: {fileID: 0}
@@ -57,8 +56,8 @@ MonoBehaviour:
       Entry: 1
       Data: solarburner_lvl2_laser
     - Name: $v
-      Entry: 10
-      Data: 1
+      Entry: 6
+      Data: 
     - Name: 
       Entry: 8
       Data: 
@@ -70,7 +69,7 @@ MonoBehaviour:
       Data: solarburner_lvl3_laser
     - Name: $v
       Entry: 10
-      Data: 2
+      Data: 1
     - Name: 
       Entry: 8
       Data: 
@@ -272,9 +271,25 @@ MonoBehaviour:
     type: 3}
   woodDemonBaitPrefab: {fileID: 4221405765708741739, guid: a597ef1229fd13b4a8cbf86c15add80c,
     type: 3}
-  pathBaitTileTrap: {fileID: 4951417741800214609, guid: c55d0eedcc7fcb64684de274e751c2d1,
+  zombiePathBaitTileTrap: {fileID: 4951417741800214609, guid: c55d0eedcc7fcb64684de274e751c2d1,
     type: 3}
-  pathBaitTrap: {fileID: 1302649538763812383, guid: 68c5c76c0bb09fb40a8f0caf49142b37,
+  zombiePathBaitTrap: {fileID: 1302649538763812383, guid: 68c5c76c0bb09fb40a8f0caf49142b37,
+    type: 3}
+  skeletonPathBaitTileTrap: {fileID: 4951417741800214609, guid: e6bdc024cc030da4b80949083d0fe9cc,
+    type: 3}
+  skeletonPathBaitTrap: {fileID: 1302649538763812383, guid: 3a954df81b8da4842a2d3a3391f510d9,
+    type: 3}
+  werewolfPathBaitTileTrap: {fileID: 4951417741800214609, guid: 1be539d7188adf84ba4b0c0282f249ee,
+    type: 3}
+  werewolfPathBaitTrap: {fileID: 1302649538763812383, guid: e7c27b33cee935e49af2c9f932f50f26,
+    type: 3}
+  vampirePathBaitTileTrap: {fileID: 4951417741800214609, guid: 8e9d180883b88c349ba70ffd41206c70,
+    type: 3}
+  vampirePathBaitTrap: {fileID: 1302649538763812383, guid: 2326faac776f0b14ea828380f9a43942,
+    type: 3}
+  woodDemonPathBaitTileTrap: {fileID: 4951417741800214609, guid: fe565e636d0a65a47a7ce5b6b0f658ac,
+    type: 3}
+  woodDemonPathBaitTrap: {fileID: 1302649538763812383, guid: 1364a16b962aaed48a21dd63b243964b,
     type: 3}
   soldierSpearmanPrefab: {fileID: 7742578782498104342, guid: 605c89c8867214d4e8480183a37a3243,
     type: 3}

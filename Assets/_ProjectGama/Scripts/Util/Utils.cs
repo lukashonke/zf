@@ -635,7 +635,11 @@ namespace Assets._ProjectGama.Scripts.Util
             }
             else if (owner is ZombieBait bait)
             {
-                path.entityClass = (int)bait.zombieClass;
+                path.entityClass = (int)bait.monsterClasses.First();
+            }
+            else if (owner is PathVisualiser visualiser)
+            {
+                path.entityClass = (int) visualiser.simulatedMonsterClass;
             }
 
             path.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
@@ -1146,7 +1150,7 @@ namespace Assets._ProjectGama.Scripts.Util
             }
         }
 
-        public static Sprite GetZombieClassIcon(this ZombieClass zombieClass)
+        public static Sprite GetZombieClassIcon(this MonsterClass monsterClass)
         {
             return Gamesystem.References.zombieDeadBodyIcon;
             /*switch (zombieClass)
@@ -1295,9 +1299,9 @@ namespace Assets._ProjectGama.Scripts.Util
             return true;
         }
 
-        public static Vector3 GetAttackPlayerDestination(Vector3 fromPosition, PrefabIds? sourcePrefab=null, ZombieClass? sourceClass=null)
+        public static Vector3 GetAttackPlayerDestination(Vector3 fromPosition, MonsterClass? sourceClass)
         {
-            var obj = GetAttackPlayerEntity(fromPosition, sourcePrefab, sourceClass);
+            var obj = GetAttackPlayerEntity(fromPosition, sourceClass);
             if (obj != null)
             {
                 return obj.GetPosition();
@@ -1330,9 +1334,9 @@ namespace Assets._ProjectGama.Scripts.Util
             return null;
         }
 
-        public static Entity GetAttackPlayerEntity(Vector3 fromPosition, PrefabIds? sourcePrefab=null, ZombieClass? sourceClass=null)
+        public static Entity GetAttackPlayerEntity(Vector3 fromPosition, MonsterClass? sourceClass)
         {
-            if (sourcePrefab.HasValue)
+            if (sourceClass.HasValue)
             {
                 if (GameobjectHolder.Instance.genericObjects.TryGetValue(typeof(ZombieBait), out var baits))
                 {
@@ -1342,7 +1346,7 @@ namespace Assets._ProjectGama.Scripts.Util
                     foreach (var entity in baits)
                     {
                         var bait = entity as ZombieBait;
-                        if (bait != null && bait.isAlive && bait.AttractsMonster(sourcePrefab.Value))
+                        if (bait != null && bait.isAlive && bait.AttractsMonster(sourceClass.Value))
                         {
                             var dist = Dist2(fromPosition, bait.GetPosition());
                             if (dist < chosenBaitDistance)
@@ -1468,10 +1472,10 @@ namespace Assets._ProjectGama.Scripts.Util
 
             switch (zombie.zombieClass)
             {
-                case ZombieClass.ZombieCrippled:
-                case ZombieClass.ZombieWeak:
-                case ZombieClass.Zombie:
-                case ZombieClass.ZombieEnhanced:
+                case MonsterClass.ZombieCrippled:
+                case MonsterClass.ZombieWeak:
+                case MonsterClass.Zombie:
+                case MonsterClass.ZombieEnhanced:
                     if (worker.corpseCarryPolicy == CarryCorpsePolicy.SkipZombies)
                     {
                         return false;
@@ -1549,24 +1553,24 @@ namespace Assets._ProjectGama.Scripts.Util
             return Gamesystem.Instance.TileNotifier.IsTileSafe(Gamesystem.Instance.StructuresTilemap.WorldToCell(pos));
         }*/
 
-        public static int GetZombieClassPriority(ZombieClass zombieClass)
+        public static int GetZombieClassPriority(MonsterClass monsterClass)
         {
-            switch (zombieClass)
+            switch (monsterClass)
             {
-                case ZombieClass.ZombieCrippled:
+                case MonsterClass.ZombieCrippled:
                     return 1;
-                case ZombieClass.ZombieWeak:
+                case MonsterClass.ZombieWeak:
                     return 2;
-                case ZombieClass.Zombie:
+                case MonsterClass.Zombie:
                     return 3;
-                case ZombieClass.ZombieEnhanced:
+                case MonsterClass.ZombieEnhanced:
                     return 4;
-                case ZombieClass.Werewolf:
+                case MonsterClass.Werewolf:
                     return 100;
-                case ZombieClass.Skeleton:
+                case MonsterClass.Skeleton:
                     return 50;
                 default:
-                    return (int) zombieClass;
+                    return (int) monsterClass;
             }
         }
 

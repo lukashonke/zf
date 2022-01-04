@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: -5153199476118031375}
   - component: {fileID: 5120235325489048818}
   m_Layer: 0
-  m_Name: ZombiePathVisualiserIndicator
+  m_Name: WoodDemonPathVisualiserIndicator
   m_TagString: Untagged
   m_Icon: {fileID: 2800000, guid: bfd6177ee206e47789edfefb0bcdd397, type: 3}
   m_NavMeshLayer: 0
@@ -72,8 +72,8 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 624835ec9bfa9024db716f680f40db97, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.6}
+  m_Sprite: {fileID: 21300000, guid: 5f1a5a0f738349e41830257f9b81d491, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.8235294}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -95,5 +95,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97df84dabe8f4eaf90c0dad1b642aa86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 0.05
+  speed: 5
   nextWaypointDistance: 0.5

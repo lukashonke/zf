@@ -3,6 +3,7 @@ using System.Linq;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Util;
 using TMPro;
 using UnityEngine;
@@ -53,7 +54,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     {
                         var e = collider1.gameObject.GetEntity();
 
-                        if (!(e is Wall) && e != null && Utils.CheckPosOnSameTileAsMouse(e, pos))
+                        if (!(e is Wall) && e != null && !(e is PathBaitTileTrap) && Utils.CheckPosOnSameTileAsMouse(e, pos))
                         {
                             entity = e;
                             break;
@@ -115,7 +116,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         {
                             var entity = hoverSelectorBuffer[i].gameObject.GetEntity();
 
-                            if (entity != null && entity.GetEntityUiTitle() != null && Utils.CheckPosOnSameTileAsMouse(entity, mousePos))
+                            if (entity != null && !(entity is PathBaitTileTrap) && entity.GetEntityUiTitle() != null && Utils.CheckPosOnSameTileAsMouse(entity, mousePos))
                             {
                                 DisplayInfoPanel(entity);
                                 break;

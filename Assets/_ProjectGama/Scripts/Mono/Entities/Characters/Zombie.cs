@@ -174,10 +174,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("If this zombie is a 'leader', this is the max distance in which other zombies will be affected.")]
         public float zombieLeadRange = 5f;
 
-        [JsonProperty][FoldoutGroup("Combat")][Tooltip("Main class of the zombie. This is to categorize zombies in zombie storage.")]
-        public ZombieClass zombieClass;
-        [JsonProperty][FoldoutGroup("Combat")][Tooltip("Subclass of zombie - eg. Zombie Runner, Armored zombie, etc. This is to further diversify zombies types.")]
-        public ZombieSubClass zombieSubClass;
+        [JsonProperty][FoldoutGroup("Main")][Tooltip("Main class of the zombie. This is to categorize zombies in zombie storage.")]
+        public MonsterClass zombieClass;
 
         [FoldoutGroup("Combat")][Tooltip("If true, this zombie was recently damaged but the zombie has no attack target.")][ReadOnly]
         public bool damagedByUnknownTarget = false;

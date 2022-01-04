@@ -15,6 +15,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public class PathBait : Structure
     {
+        public List<MonsterClass> affectedMonsterClass;
+        
         public int tilesFlooded = 20;
         public int tilesFloodedMaxDistance = 5;
         public bool tilesFloodedOnlyLineOfSight = true;
@@ -74,7 +76,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     {
                         if (tileTrap != null)
                         {
-                            Destroy(tileTrap);
+                            tileTrap.GetComponent<PathBaitTileTrap>().DeleteMe();
                         }
                     }
                 
@@ -119,7 +121,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 if (coll != null)
                 {
                     var entity = coll.GetEntity();
-                    if (entity != null && entity is PathBaitTileTrap tile && tile.parentPathBait != this)
+                    if (entity != null && entity is PathBaitTileTrap tile && tile.parentPathBait != this && tile.parentPathBait.affectedMonsterClass.SequenceEqual(this.affectedMonsterClass)) // TODO podminka bued mit true jen kdyz bued stejnej monsterClass
                     {
                         retValue.Add(Gamesystem.Instance.StructuresTilemap.WorldToCell(tile.GetPosition()));
                     }

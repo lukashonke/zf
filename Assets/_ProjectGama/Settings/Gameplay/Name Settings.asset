@@ -24,42 +24,86 @@ MonoBehaviour:
   nameData:
   - preview: {fileID: 21300000, guid: 9210568527506fd4fbd63dbf4d210883, type: 3}
     prefabId: 8
-    name: Zombie Bait
+    name: Attack Bait (Zombie)
     shortDescription: Zombies will attack this bait. Use this to control their movement.
     additionalDescription: 
   - preview: {fileID: 21300000, guid: 860c1773fdcf19840ba58a9099b0c839, type: 3}
     prefabId: 63
-    name: Werewolf Bait
+    name: Attack Bait (Werewolf)
     shortDescription: Werewolves  will attack this bait. Use this to control their
       movement.
     additionalDescription: 
   - preview: {fileID: 21300000, guid: 9210568527506fd4fbd63dbf4d210883, type: 3}
     prefabId: 64
-    name: Skeleton Bait
+    name: Attack Bait (Skeleton)
     shortDescription: Skeletons will attack this bait. Use this to control their
       movement.
     additionalDescription: 
   - preview: {fileID: 0}
     prefabId: 121
-    name: Vampire Bait
+    name: Attack Bait (Vampire)
     shortDescription: Vampires will attack this bait. Use this to control their movement.
     additionalDescription: 
   - preview: {fileID: 0}
     prefabId: 122
-    name: Wood Demon Bait
+    name: Attack Bait (Wood Demon)
     shortDescription: Wood Demons will attack this bait. Use this to control their
       movement.
     additionalDescription: 
   - preview: {fileID: 21300000, guid: cab4ee9c698cc524099e43d2d43fafcc, type: 3}
     prefabId: 137
-    name: Path Bait
-    shortDescription: Monsters prefer to walk near this trap. Use this to control
+    name: Path Bait (Zombie)
+    shortDescription: Zombies prefer to walk near this trap. Use this to control
       their movement.
     additionalDescription: 
   - preview: {fileID: 21300000, guid: a2e60f45869cd454e89bd10c8c56cbed, type: 3}
     prefabId: 138
-    name: Path Bait Tile
-    shortDescription: Monsters prefer to walk on this tile.
+    name: Path Bait Tile (Zombie)
+    shortDescription: Zombie  prefer to walk on this tile.
+    additionalDescription: 
+  - preview: {fileID: 0}
+    prefabId: 142
+    name: Path Bait (Skeleton)
+    shortDescription: Skeletons prefer to walk near this trap. Use this to control
+      their movement.
+    additionalDescription: 
+  - preview: {fileID: 0}
+    prefabId: 143
+    name: Path Bait Tile (Skeleton)
+    shortDescription: Skeletons  prefer to walk on this tile.
+    additionalDescription: 
+  - preview: {fileID: 0}
+    prefabId: 144
+    name: Path Bait (Werewolf)
+    shortDescription: Werewolves prefer to walk near this trap. Use this to control
+      their movement.
+    additionalDescription: 
+  - preview: {fileID: 0}
+    prefabId: 145
+    name: Path Bait Tile (Werewolf)
+    shortDescription: Werewolves  prefer to walk on this tile.
+    additionalDescription: 
+  - preview: {fileID: 0}
+    prefabId: 146
+    name: Path Bait (Vampire)
+    shortDescription: Vampires prefer to walk near this trap. Use this to control
+      their movement.
+    additionalDescription: 
+  - preview: {fileID: 0}
+    prefabId: 147
+    name: Path Bait Tile (Vampire)
+    shortDescription: Vampires  prefer to walk on this tile.
+    additionalDescription: 
+  - preview: {fileID: 0}
+    prefabId: 148
+    name: Path Bait (Wood Demon)
+    shortDescription: Wood Demons prefer to walk near this trap. Use this to control
+      their movement.
+    additionalDescription: 
+  - preview: {fileID: 0}
+    prefabId: 149
+    name: Path Bait Tile (Wood Demon)
+    shortDescription: Wood Demons  prefer to walk on this tile.
     additionalDescription: 
   - preview: {fileID: 21300000, guid: 416d4a063eca3b648b74ba26c6c415a0, type: 3}
     prefabId: 4

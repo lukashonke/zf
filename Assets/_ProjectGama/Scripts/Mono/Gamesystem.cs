@@ -258,8 +258,17 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.centralStorage, references.forge, references.heroPub, references.resourceCollectorBasic, references.resourceCollectorAdvanced,
                 references.machinegunTrap,
                 references.shotgunTrap,
-                references.pathBaitTileTrap,
-                references.pathBaitTrap,
+                
+                references.zombiePathBaitTileTrap,
+                references.zombiePathBaitTrap,
+                references.werewolfPathBaitTileTrap,
+                references.werewolfPathBaitTrap,
+                references.skeletonPathBaitTileTrap,
+                references.skeletonPathBaitTrap,
+                references.vampirePathBaitTileTrap,
+                references.vampirePathBaitTrap,
+                references.woodDemonPathBaitTileTrap,
+                references.woodDemonPathBaitTrap,
             };
             
             prefabsById = new Dictionary<int, GameObject>();

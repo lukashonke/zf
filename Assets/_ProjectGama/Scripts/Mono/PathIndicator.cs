@@ -56,7 +56,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             var speedFactor = reachedEndOfPath ? Mathf.Sqrt(distanceToWaypoint/nextWaypointDistance) : 1f;
             
             Vector3 dir = (path.vectorPath[currentWaypoint] - transform.position).normalized;
-            Vector3 velocity = dir * speed * speedFactor;
+            Vector3 velocity = dir * speed * speedFactor * Time.deltaTime;
 
             transform.position += velocity;
         }

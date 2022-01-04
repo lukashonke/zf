@@ -995,9 +995,11 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             if (attackPathVisualisersList != null)
             {
+                currentPathVisualisers = new List<AttackPathVisualisers>();
                 foreach (AttackPathVisualisers visualisers in attackPathVisualisersList)
                 {
                     visualisers.spawnedInstance = Instantiate(visualisers.prefab, visualisers.spawnPosition, Quaternion.identity, Gamesystem.Instance.World.transform);
+                    currentPathVisualisers.Add(visualisers);
                 }
             }
 

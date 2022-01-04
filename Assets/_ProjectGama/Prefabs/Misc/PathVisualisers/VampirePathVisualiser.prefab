@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2249540380647915508}
   - component: {fileID: 2249540380647915511}
   m_Layer: 0
-  m_Name: ZombiePathVisualiser
+  m_Name: VampirePathVisualiser
   m_TagString: Untagged
   m_Icon: {fileID: 2800000, guid: bfd6177ee206e47789edfefb0bcdd397, type: 3}
   m_NavMeshLayer: 0
@@ -130,26 +130,6 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-    - Name: simulatedPrefabId
-      Entry: 7
-      Data: System.Nullable`1[[Assets._ProjectGama.Scripts.Common.PrefabIds, Assembly-CSharp]],
-        mscorlib
-    - Name: 
-      Entry: 3
-      Data: 4
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: simulatedMonsterClass
-      Entry: 7
-      Data: System.Nullable`1[[Assets._ProjectGama.Scripts.Common.ZombieClass, Assembly-CSharp]],
-        mscorlib
-    - Name: 
-      Entry: 3
-      Data: 2
-    - Name: 
-      Entry: 8
-      Data: 
   hp: 1000000
   armor: 0
   maxHp: 1000000
@@ -172,7 +152,7 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 68
+  prefabId: 152
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
@@ -195,7 +175,9 @@ MonoBehaviour:
   HasKillIndicator: 0
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
-  indicatorPrefab: {fileID: 2249540380647915504, guid: 6ca1af7c0e41a5c4c99bc3a8731c7c1a,
+  simulatedMonsterClass: 6
+  linePathColor: {r: 0.7264151, g: 0.51739943, b: 0.5285385, a: 0.4}
+  indicatorPrefab: {fileID: 2249540380647915504, guid: 6f6544401626dd545999bbb4de314428,
     type: 3}
   spawnedIndicators: []
 --- !u!114 &2249540380647915508

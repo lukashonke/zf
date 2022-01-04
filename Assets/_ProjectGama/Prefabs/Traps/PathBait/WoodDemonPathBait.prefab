@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4550012975730239606}
   m_Layer: 11
-  m_Name: PathBait
+  m_Name: WoodDemonPathBait
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -184,6 +184,9 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: healthBar
+      Entry: 6
+      Data: 
     - Name: markedCarriedById
       Entry: 7
       Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
@@ -289,13 +292,13 @@ MonoBehaviour:
   armor: 0
   maxHp: 1000
   maxArmor: 0
+  rb: {fileID: 0}
+  hasRb: 0
   parentEntity: {fileID: 0}
   parentEntityEntity: {fileID: 0}
-  rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
   fowEvents: {fileID: 0}
-  healthbar: {fileID: 0}
   statusbar: {fileID: 0}
   spriteRenderer: {fileID: 0}
   parentCompositeStructure: {fileID: 0}
@@ -307,7 +310,7 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 137
+  prefabId: 148
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
@@ -327,6 +330,7 @@ MonoBehaviour:
   builtByWorker: 1
   buildCapacityTokens: 0
   buildDuration: 4
+  HasKillIndicator: 0
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
   spawnUnitPosition: {fileID: 0}
@@ -353,10 +357,11 @@ MonoBehaviour:
   buildingBoost: 0
   material: 0
   isBuilding: 0
+  affectedMonsterClass: 07000000
   tilesFlooded: 50
   tilesFloodedMaxDistance: 5
   tilesFloodedOnlyLineOfSight: 1
-  tileFloodPrefab: {fileID: 4951417741800214609, guid: c55d0eedcc7fcb64684de274e751c2d1,
+  tileFloodPrefab: {fileID: 4951417741800214609, guid: fe565e636d0a65a47a7ce5b6b0f658ac,
     type: 3}
 --- !u!1 &2222576652859453822
 GameObject:
@@ -479,8 +484,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7959306723471508717}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.058, y: 0.014, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -0.053, y: 0.018, z: 0}
+  m_LocalScale: {x: 0.3380319, y: 0.3386457, z: 0.3409986}
   m_Children: []
   m_Father: {fileID: 6718948209164704150}
   m_RootOrder: 1
@@ -504,7 +509,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 8bd9f6b0b0ad79249a50fe96495676da, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -525,7 +530,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: cab4ee9c698cc524099e43d2d43fafcc, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5f1a5a0f738349e41830257f9b81d491, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

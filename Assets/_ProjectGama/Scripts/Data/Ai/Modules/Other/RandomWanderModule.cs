@@ -114,7 +114,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                 if ((zombie.slowlyWanderCloserToPlayer || character.randomWanderTarget.HasValue))
                 {
                     var fromPosition = character.GetPosition();
-                    var playerDestination = character.randomWanderTarget ?? Utils.GetAttackPlayerDestination(fromPosition, zombie.prefabId, zombie.zombieClass);
+                    var playerDestination = character.randomWanderTarget ?? Utils.GetAttackPlayerDestination(fromPosition, zombie.zombieClass);
 
                     if (hadRandomWanderTarget != character.randomWanderTarget.HasValue)
                     {

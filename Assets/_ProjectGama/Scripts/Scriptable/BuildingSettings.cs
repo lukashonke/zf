@@ -198,14 +198,78 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 {
                     new BuildMenuItem
                     {
-                        id = PrefabIds.PathBait,
-                        label = "Path Bait",
+                        id = PrefabIds.ZombiePathBait,
+                        label = "Path Bait (Zombie)",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 10)},
                         action = BuildAction.Buy,
                         tool = BuildTool.Line,
                         entity = new SpawnBuildEntity
                         {
-                            prefab = Gamesystem.References.pathBaitTrap,
+                            prefab = Gamesystem.References.zombiePathBaitTrap,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        ignoreNearbyMonstersChecks = true,
+                        description = "Monsters prefer to walk near this trap. Use this to control their movement.",
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.WerewolfPathBait,
+                        label = "Path Bait (Werewolf)",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 10)},
+                        action = BuildAction.Buy,
+                        tool = BuildTool.Line,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.werewolfPathBaitTrap,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        ignoreNearbyMonstersChecks = true,
+                        description = "Monsters prefer to walk near this trap. Use this to control their movement.",
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.SkeletonPathBait,
+                        label = "Path Bait (Skeleton)",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 10)},
+                        action = BuildAction.Buy,
+                        tool = BuildTool.Line,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.skeletonPathBaitTrap,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        ignoreNearbyMonstersChecks = true,
+                        description = "Monsters prefer to walk near this trap. Use this to control their movement.",
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.VampirePathBait,
+                        label = "Path Bait (Vampire)",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 10)},
+                        action = BuildAction.Buy,
+                        tool = BuildTool.Line,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.vampirePathBaitTrap,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        ignoreNearbyMonstersChecks = true,
+                        description = "Monsters prefer to walk near this trap. Use this to control their movement.",
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.WoodDemonPathBait,
+                        label = "Path Bait (Wood Demon)",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 10)},
+                        action = BuildAction.Buy,
+                        tool = BuildTool.Line,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.woodDemonPathBaitTrap,
                             snapToTileCenter = true
                         },
                         buildOnGround = true,
@@ -215,7 +279,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.ZombieBait,
-                        label = "Zombie bait",
+                        label = "Attack Bait (Zombie)",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 100)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
@@ -230,7 +294,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.WerewolfBait,
-                        label = "Werewolf bait",
+                        label = "Attack Bait (Werewolf)",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200) },
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
@@ -245,7 +309,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.SkeletonBait,
-                        label = "Skeleton bait",
+                        label = "Attack Bait (Skeleton)",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200) },
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
@@ -260,7 +324,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.SkeletonBait,
-                        label = "Vampire bait",
+                        label = "Attack Bait (Vampire)",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200) },
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
@@ -275,7 +339,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.SkeletonBait,
-                        label = "Wood Demon bait",
+                        label = "Attack Bait (Wood Demon)",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 200) },
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
@@ -290,7 +354,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.ZombieRepulsor,
-                        label = "Zombie Repulsor",
+                        label = "Repulsor (Zombie)",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
@@ -305,7 +369,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.WerewolfRepulsor,
-                        label = "Werewolf Repulsor",
+                        label = "Repulsor (Werewolf)",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
@@ -320,7 +384,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     new BuildMenuItem
                     {
                         id = PrefabIds.SkeletonRepulsor,
-                        label = "Skeleton Repulsor",
+                        label = "Repulsor (Skeleton)",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity

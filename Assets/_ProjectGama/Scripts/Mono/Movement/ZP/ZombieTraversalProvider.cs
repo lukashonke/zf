@@ -1,4 +1,5 @@
-﻿using Assets._ProjectGama.Scripts.Common;
+﻿using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Scriptable;
 using Pathfinding;
 
@@ -70,20 +71,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
         
         private uint NegativeBasePenalty(Path path, GridNode node)
         {
-            if (node.monsterPathBait)
+            if (node.pathBaitEntityClasses != null && node.pathBaitEntityClasses.ContainsKey(path.entityClass))
             {
                 return 0;
             }
 
             return PathfindingSettings.defaultTilePenaltyStatic;
-
-            //TODO filter only specific entity type
-            /*if (node.pathBaitEntityClasses != null && node.pathBaitEntityClasses.Any())
-            {
-                return 0;
-            }
-
-            return 100000;*/
         }
 
         private static uint GetRepulsorPenalty(GridNode node, int entityClass)

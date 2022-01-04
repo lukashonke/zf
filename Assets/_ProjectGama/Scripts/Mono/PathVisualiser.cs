@@ -15,8 +15,9 @@ namespace Assets._ProjectGama.Scripts.Mono
 {
     public class PathVisualiser : Entity
     {
-        public PrefabIds? simulatedPrefabId;
-        public ZombieClass? simulatedMonsterClass;
+        public MonsterClass simulatedMonsterClass;
+
+        public Color linePathColor;
 
         public GameObject indicatorPrefab;
         public List<GameObject> spawnedIndicators;
@@ -49,7 +50,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private Entity GetTarget()
         {
-            return Utils.GetAttackPlayerEntity(transform.position, simulatedPrefabId, simulatedMonsterClass);
+            return Utils.GetAttackPlayerEntity(transform.position, simulatedMonsterClass);
         }
 
         private bool lookingForPath = false;
@@ -95,7 +96,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 currentPathId = Guid.NewGuid().ToString();
                 PolylinePath polylinePath = new PolylinePath();
                 polylinePath.AddPoints(path.vectorPath);
-                ShapesDrawer.Draw(() => Shapes.Draw.Polyline(polylinePath, new Color(.75f, .25f, .25f, .4f)), 3.5f, this.gameObject, false, currentPathId.ToString());
+                ShapesDrawer.Draw(() => Shapes.Draw.Polyline(polylinePath, linePathColor), 120f, this.gameObject, false, currentPathId.ToString());
             }));
 
             //Destroy(newPlaceholder);
@@ -110,6 +111,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             indicator.GetComponent<PathIndicator>().pathFinishedCallback = () =>
             {
                 UpdatePath();
+                spawnedIndicators.Clear();
             };
             spawnedIndicators.Add(indicator);
         }

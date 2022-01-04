@@ -132,15 +132,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                         retractedRotation = handle.rb.rotation;
                     }
                 }
-
-                if (isRetracting && isReloading)
+                else if (isRetracting && isReloading)
                 {
                     handle.rb.SetRotation(Mathf.Lerp(handle.handleDefaultRot, retractedRotation, status));
                     handle.rb.position = (Vector3.Lerp(handle.handleDefaultPos, retractedPosition, status));
 
                     if (status > 0)
                     {
-                        status -= Time.fixedDeltaTime / GetTrapReloadSpeed();
+                        status -= Time.fixedDeltaTime / (GetTrapReloadSpeed() * 0.8f);
                     }
                     else
                     {
