@@ -150,8 +150,20 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject vampireBaitPrefab;
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject woodDemonBaitPrefab;
         
-        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject pathBaitTileTrap;
-        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject pathBaitTrap;
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject zombiePathBaitTileTrap;
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject zombiePathBaitTrap;
+        
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject skeletonPathBaitTileTrap;
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject skeletonPathBaitTrap;
+        
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject werewolfPathBaitTileTrap;
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject werewolfPathBaitTrap;
+        
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject vampirePathBaitTileTrap;
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject vampirePathBaitTrap;
+        
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject woodDemonPathBaitTileTrap;
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject woodDemonPathBaitTrap;
 
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierSpearmanPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierKnightPrefab;

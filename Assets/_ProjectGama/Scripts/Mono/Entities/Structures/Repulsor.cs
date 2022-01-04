@@ -22,7 +22,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     {
         public int strength = 25000;
 
-        public List<ZombieClass> classes = new List<ZombieClass>();
+        public List<MonsterClass> classes = new List<MonsterClass>();
         private List<int> classesInt;
 
         public override void Awake()

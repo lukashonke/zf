@@ -16,9 +16,9 @@ GameObject:
   - component: {fileID: -1495089131030531666}
   - component: {fileID: 117920973474150408}
   - component: {fileID: 1126565987860292041}
-  - component: {fileID: 7043351279694525367}
+  - component: {fileID: 3958424933627770217}
   m_Layer: 11
-  m_Name: SkeletonBait
+  m_Name: WerewolfAttackBait
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -36,7 +36,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 7479588944563013855}
-  - {fileID: 4749744625573696225}
+  - {fileID: 7447995797833429823}
+  - {fileID: 7054430871746300808}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -80,7 +81,7 @@ SpriteRenderer:
   m_SortingLayerID: 96351001
   m_SortingLayer: -7
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 9210568527506fd4fbd63dbf4d210883, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 860c1773fdcf19840ba58a9099b0c839, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -129,7 +130,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.7068273, y: 0.9558233}
+    oldSize: {x: 0.57028115, y: 0.53815264}
     newSize: {x: 0.91, y: 1.31}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -411,7 +412,7 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 64
+  prefabId: 63
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
@@ -534,8 +535,7 @@ MonoBehaviour:
   currentVisualsName: 
   transformationCoroutineRunning: 0
   defaultSpriteColor: {r: 0, g: 0, b: 0, a: 0}
-  attractedMonsters: 2700000070000000
-  zombieClass: 5
+  monsterClasses: 04000000
   baitSendInterval: 10
   wanderToTrapDistancePerSecond: 0.064
   baitSendIntervalRandom: 5
@@ -612,7 +612,7 @@ MonoBehaviour:
   raycastOffset: {x: 0, y: 0, z: 0}
   useGraphRaycasting: 0
   quality: 0
---- !u!114 &7043351279694525367
+--- !u!114 &3958424933627770217
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -643,6 +643,88 @@ MonoBehaviour:
   multithreading: 1
   cellBased: 0
   snapToPixelCenter: 0
+--- !u!1 &5010915950455482829
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7054430871746300808}
+  - component: {fileID: 7867167445217322485}
+  m_Layer: 11
+  m_Name: DeadHead
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7054430871746300808
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5010915950455482829}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.048, y: 0.215, z: 0}
+  m_LocalScale: {x: 0.6394391, y: 0.6405984, z: 0.64505726}
+  m_Children: []
+  m_Father: {fileID: 4221405765708741648}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &7867167445217322485
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5010915950455482829}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 8bd9f6b0b0ad79249a50fe96495676da, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_Sprite: {fileID: 21300000, guid: 69f43f55c35b88245b2993b8201aadf7, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 0.34538153, y: 0.4257028}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
 --- !u!1 &5998846329259366225
 GameObject:
   m_ObjectHideFlags: 0
@@ -715,7 +797,7 @@ SpriteRenderer:
   m_SortingLayerID: 540008877
   m_SortingLayer: -8
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 0f76dfdaf2a55fd4c8c1fec1a2f69b5f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 9b4d228ff0b5c26498f4ccc11547d4fd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.4117647}
   m_FlipX: 0
   m_FlipY: 0
@@ -739,7 +821,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   shadowType: 3
---- !u!1001 &1323880273741789547
+--- !u!1001 &3812786631766972597
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -754,12 +836,12 @@ PrefabInstance:
     - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.306
+      value: -0.279
       objectReference: {fileID: 0}
     - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.597
+      value: 0.459
       objectReference: {fileID: 0}
     - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
         type: 3}
@@ -808,9 +890,9 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7a17c69f5366f1641b5da4d59c1b50f5, type: 3}
---- !u!4 &4749744625573696225 stripped
+--- !u!4 &7447995797833429823 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
     type: 3}
-  m_PrefabInstance: {fileID: 1323880273741789547}
+  m_PrefabInstance: {fileID: 3812786631766972597}
   m_PrefabAsset: {fileID: 0}

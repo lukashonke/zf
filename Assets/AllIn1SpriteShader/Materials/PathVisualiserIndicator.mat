@@ -7,9 +7,9 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: ZombiePathVisualiserIndicator
+  m_Name: PathVisualiserIndicator
   m_Shader: {fileID: 4800000, guid: a36b7719ff0465b42ab1407d67672c5f, type: 3}
-  m_ShaderKeywords: GREYSCALE_ON
+  m_ShaderKeywords: GHOST_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -89,7 +89,7 @@ Material:
     - _FlickerAlpha: 0
     - _FlickerFreq: 0.2
     - _FlickerPercent: 0.05
-    - _GhostColorBoost: 1
+    - _GhostColorBoost: 5
     - _GhostTransparency: 0
     - _GlitchAmount: 3
     - _GlitchSize: 1

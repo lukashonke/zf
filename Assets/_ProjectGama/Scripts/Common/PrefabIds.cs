@@ -100,7 +100,7 @@ namespace Assets._ProjectGama.Scripts.Common
         Scientist = 66,
         WoodenBarricade = 67,
 
-        PathVisualiser = 68,
+        ZombiePathVisualiser = 68,
         DecoyTrap = 69,
 
         MonsterExtractor = 70,
@@ -200,12 +200,26 @@ namespace Assets._ProjectGama.Scripts.Common
         
         AdminPlaceholder = 136,
         
-        PathBait = 137,
-        PathBaitTile = 138,
+        ZombiePathBait = 137,
+        ZombiePathBaitTile = 138,
         HealingWell = 139,
         
         ZombieBloaterWeak = 140,       
         VeryStrongZombieHouse = 141,
+        
+        SkeletonPathBait = 142,
+        SkeletonPathBaitTile = 143,
+        WerewolfPathBait = 144,
+        WerewolfPathBaitTile = 145,
+        VampirePathBait = 146,
+        VampirePathBaitTile = 147,
+        WoodDemonPathBait = 148,
+        WoodDemonPathBaitTile = 149,
+        
+        SkeletonPathVisualiser = 150,
+        WerewolfPathVisualiser = 151,
+        VampirePathVisualiser = 152,
+        WoodDemonPathVisualiser = 153,
     } // pro lepsi mergovani, na konci radku vzdy carku
 
     public enum PrefabIdType
@@ -281,12 +295,21 @@ namespace Assets._ProjectGama.Scripts.Common
                 case PrefabIds.WallSpikesTrap:
                 case PrefabIds.SoulExtractorTrap:
                     return PrefabIdType.Trap;
-                case PrefabIds.PathBait:
+                case PrefabIds.ZombiePathBait: 
+                case PrefabIds.SkeletonPathBait:
+                case PrefabIds.WerewolfPathBait:
+                case PrefabIds.VampirePathBait:
+                case PrefabIds.ZombiePathBaitTile:
+                case PrefabIds.WoodDemonPathBait:
+                case PrefabIds.SkeletonPathBaitTile:
+                case PrefabIds.WerewolfPathBaitTile:
+                case PrefabIds.VampirePathBaitTile:
+                case PrefabIds.WoodDemonPathBaitTile:
+                    
                 case PrefabIds.SkeletonBait:
                 case PrefabIds.VampireBait:
                 case PrefabIds.WerewolfBait:
                 case PrefabIds.WoodDemonBait:
-                case PrefabIds.PathBaitTile:
                 case PrefabIds.ZombieBait:
                     return PrefabIdType.Bait;
                 case PrefabIds.Zombie:

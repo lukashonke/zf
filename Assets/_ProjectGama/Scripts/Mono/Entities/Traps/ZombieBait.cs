@@ -27,10 +27,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public class ZombieBait : Character
     {
-        public List<PrefabIds> attractedMonsters = new List<PrefabIds>();
-        private HashSet<PrefabIds> attractedMonstersHash;
-
-        public ZombieClass zombieClass = ZombieClass.Zombie;
+        public List<MonsterClass> monsterClasses = new List<MonsterClass>();
+        [NonSerialized] private HashSet<MonsterClass> monsterClassHashset;
 
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("How often this bait sends pulses to enemies around to attract them to attack this bait.")]
         public float baitSendInterval = 5f;
@@ -56,9 +54,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             combat = new NoCombat(this);
 
-            if (attractedMonsters != null)
+            if (monsterClasses != null)
             {
-                attractedMonstersHash = attractedMonsters.ToHashSet();
+                monsterClassHashset = monsterClasses.ToHashSet();
             }
         }
 
@@ -91,7 +89,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     var collider = buffer[i];
 
                     var zombie = collider.gameObject.GetZombie();
-                    if (zombie != null && zombie.isAlive && AttractsMonster(zombie.prefabId))
+                    if (zombie != null && zombie.isAlive && AttractsMonster(zombie.zombieClass))
                     {
                         if (Utils.PathExists(zombie.GetPosition(), node))
                         {
@@ -120,7 +118,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     var collider = buffer[i];
 
                     var zombie = collider.gameObject.GetZombie();
-                    if (zombie != null && zombie.isAlive && AttractsMonster(zombie.prefabId))
+                    if (zombie != null && zombie.isAlive && AttractsMonster(zombie.zombieClass))
                     {
                         zombie.randomWanderTarget = this.GetPosition();
                         zombie.SetRandomWanderDistanceDecreasePerSecond(wanderToTrapDistancePerSecond);
@@ -227,10 +225,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             ShapesDrawer.Remove(NotificationConstants.VisualiseZombieBaitPath.ToString(), false);
         }
 
-        public bool AttractsMonster(PrefabIds prefabId)
+        public bool AttractsMonster(MonsterClass monsterClass)
         {
-            if (attractedMonstersHash == null) return true;
-            return attractedMonstersHash.Contains(prefabId);
+            return this.monsterClassHashset.Contains(monsterClass);
         }
     }
 }

@@ -216,8 +216,7 @@ namespace Pathfinding {
 		//CUSTOM GAMA CODE
 		public uint corpseCount;
 		public ConcurrentDictionary<int, uint> repulsorEntityClasses;
-		//public ConcurrentDictionary<int, uint> pathBaitEntityClasses;
-		public bool monsterPathBait;
+		public ConcurrentDictionary<int, byte> pathBaitEntityClasses;
 
 		/// <summary>
 		/// Penalty cost for walking on this node.

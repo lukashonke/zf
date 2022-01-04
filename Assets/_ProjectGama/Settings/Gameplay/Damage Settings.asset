@@ -231,17 +231,17 @@ MonoBehaviour:
     - attackType: 1
       multiplier: 1.5
     - attackType: 2
-      multiplier: 0.1
+      multiplier: 0.25
     - attackType: 3
-      multiplier: 0.1
+      multiplier: 0.25
     - attackType: 4
       multiplier: 1
     - attackType: 5
-      multiplier: 0.1
+      multiplier: 0.25
     - attackType: 6
-      multiplier: 0.1
+      multiplier: 0.25
     - attackType: 7
-      multiplier: 0.1
+      multiplier: 0.25
     - attackType: 8
       multiplier: 1.5
     - attackType: 9
@@ -249,13 +249,13 @@ MonoBehaviour:
     - attackType: 10
       multiplier: 2
     - attackType: 11
-      multiplier: 2.5
+      multiplier: 3
     - attackType: 12
       multiplier: 0
     - attackType: 13
       multiplier: 1
     - attackType: 14
-      multiplier: 0.1
+      multiplier: 0.25
     - attackType: 15
       multiplier: 1
     - attackType: 16
@@ -263,7 +263,7 @@ MonoBehaviour:
     - attackType: 17
       multiplier: 1
     - attackType: 18
-      multiplier: 0.1
+      multiplier: 0.25
   - armorType: 9
     attackTypeMuls:
     - attackType: 0

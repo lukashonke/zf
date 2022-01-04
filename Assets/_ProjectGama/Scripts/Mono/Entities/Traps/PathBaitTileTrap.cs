@@ -1,4 +1,7 @@
 ﻿using System;
+using System.Collections.Concurrent;
+using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
@@ -26,18 +29,48 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             
             UpdatePathfindingGraph(GetPathfindingBounds(), true);
         }
+        
+        public override bool CanBeSelectedByPlayer()
+        {
+            return false;
+        }
 
         public void UpdatePathfindingGraph(Bounds bounds, bool destroying)
         {
             Utils.UpdatePathfindingGraph(bounds, (node) =>
             {
+                if (node.pathBaitEntityClasses == null)
+                {
+                    node.pathBaitEntityClasses = new ConcurrentDictionary<int, byte>();
+                }
+                
                 if (!destroying)
                 {
-                    node.monsterPathBait = true;
+                    foreach (MonsterClass monsterClass in parentPathBait.affectedMonsterClass)
+                    {
+                        if (node.pathBaitEntityClasses.ContainsKey((int) monsterClass))
+                        {
+                            node.pathBaitEntityClasses[(int) monsterClass]++;
+                        }
+                        else
+                        {
+                            node.pathBaitEntityClasses.TryAdd((int) monsterClass, 1);
+                        }
+                    }
                 }
                 else
                 {
-                    node.monsterPathBait = false;
+                    foreach (MonsterClass monsterClass in parentPathBait.affectedMonsterClass)
+                    {
+                        if (node.pathBaitEntityClasses.ContainsKey((int) monsterClass))
+                        {
+                            node.pathBaitEntityClasses[(int) monsterClass]--;
+                            if (node.pathBaitEntityClasses[(int) monsterClass] <= 0)
+                            {
+                                node.pathBaitEntityClasses.TryRemove((int) monsterClass, out _);
+                            }
+                        }
+                    }
                 }
             });
 

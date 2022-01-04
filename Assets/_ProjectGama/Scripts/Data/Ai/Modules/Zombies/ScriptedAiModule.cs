@@ -136,7 +136,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                             }
                             else
                             {
-                                moveToPlayerOrDefaultBuildingCalculatedResultDestination = Utils.GetAttackPlayerDestination((Vector3) zombie?.GetPosition(), zombie.prefabId, zombie.zombieClass);
+                                moveToPlayerOrDefaultBuildingCalculatedResultDestination = Utils.GetAttackPlayerDestination((Vector3) zombie?.GetPosition(), zombie.zombieClass);
                             }
                         }
                     }
@@ -156,11 +156,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                     }
                     else
                     {
-                        zombie.SetMoveTarget(() => Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition(), zombie.prefabId, zombie.zombieClass), pathType: MovementPathType.ScriptedAiPath);
+                        zombie.SetMoveTarget(() => Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition(), zombie.zombieClass), pathType: MovementPathType.ScriptedAiPath);
 
                         if (returnTrueOnlyIfStepCompleted)
                         {
-                            return Utils.Dist2(zombie.GetPosition(), Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition(), zombie.prefabId, zombie.zombieClass)) < 10;
+                            return Utils.Dist2(zombie.GetPosition(), Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition(), zombie.zombieClass)) < 10;
                         }
                         else
                         {
@@ -170,11 +170,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                     
                 case AttackWaveGroupBehaviour.MoveToPlayer:
 
-                    zombie.SetMoveTarget(() => Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition(), zombie.prefabId, zombie.zombieClass), pathType: MovementPathType.ScriptedAiPath);
+                    zombie.SetMoveTarget(() => Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition(), zombie.zombieClass), pathType: MovementPathType.ScriptedAiPath);
 
                     if (returnTrueOnlyIfStepCompleted)
                     {
-                        return Utils.Dist2(zombie.GetPosition(), Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition(), zombie.prefabId, zombie.zombieClass)) < 10;
+                        return Utils.Dist2(zombie.GetPosition(), Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition(), zombie.zombieClass)) < 10;
                     }
                     else
                     {
@@ -183,11 +183,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
 
                 case AttackWaveGroupBehaviour.WanderToPlayer:
                     zombie.SetWandering(true);
-                    zombie.SetMoveTarget(() => Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition(), zombie.prefabId, zombie.zombieClass), pathType: MovementPathType.ScriptedAiPath);
+                    zombie.SetMoveTarget(() => Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition(), zombie.zombieClass), pathType: MovementPathType.ScriptedAiPath);
 
                     if (returnTrueOnlyIfStepCompleted)
                     {
-                        return Utils.Dist2(zombie.GetPosition(), Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition(), zombie.prefabId, zombie.zombieClass)) < 10;
+                        return Utils.Dist2(zombie.GetPosition(), Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition(), zombie.zombieClass)) < 10;
                     }
                     else
                     {
@@ -195,7 +195,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                     }
 
                 case AttackWaveGroupBehaviour.AttackPlayer:
-                    var entity = Utils.GetAttackPlayerEntity((Vector3)zombie?.GetPosition(), zombie.prefabId, zombie.zombieClass);
+                    var entity = Utils.GetAttackPlayerEntity((Vector3)zombie?.GetPosition(), zombie.zombieClass);
 
                     if (entity != null)
                     {

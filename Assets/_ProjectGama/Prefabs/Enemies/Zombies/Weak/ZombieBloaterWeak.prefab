@@ -678,13 +678,12 @@ MonoBehaviour:
   maxWanderDistance: 5
   experienceAwarded: 10
   experienceAwardedRadius: 20
-  randomAggressivity:
-    enable: 1
-    scheduleWanderToBuildingsMinTime: 60
-    scheduleWanderToBuildingsMaxTime: 1800
-    doSlowlyWanderCloserToPlayer: 0
-    doSlowlyWanderToAnyBuildings: 1
-    chancePerSecondToAttackInsteadOfCrawl: 10
+  randomAggressivityEnable: 1
+  randomAggressivityScheduleWanderToBuildingsMinTime: 60
+  randomAggressivityScheduleWanderToBuildingsMaxTime: 1800
+  randomAggressivityDoSlowlyWanderCloserToPlayer: 0
+  randomAggressivityDoSlowlyWanderToAnyBuildings: 1
+  randomAggressivityChancePerSecondToAttackInsteadOfCrawl: 10
   slowlyWanderCloserToPlayer: 0
   slowlyWanderToAnyBuildings: 0
   slowlyWanderToAnyStructureRadius: 40
@@ -716,8 +715,7 @@ MonoBehaviour:
   predictTargetMovement: 1
   isZombieLeader: 0
   zombieLeadRange: 5
-  zombieClass: 2
-  zombieSubClass: 0
+  zombieClass: 1
   damagedByUnknownTarget: 0
   lastDamagedbyUnknownTargetTime: 0
   lastDamagedTime: 0
