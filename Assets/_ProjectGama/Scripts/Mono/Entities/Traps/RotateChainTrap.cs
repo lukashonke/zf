@@ -255,6 +255,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             if (entity == this || entity.IsFriendly(this)) return;
 
+            if (!isRunning) return;
+
             if (nextDealDamage < Time.time)
             {
                 nextDealDamage = Time.time + damageDealInterval;
@@ -279,6 +281,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public void Fire(Vector3 target, Entity targetEntity)
         {
             throw new NotImplementedException();
+        }
+
+        public override bool CanRandomRageMoveToThisEntity()
+        {
+            return false;
         }
     }
 }

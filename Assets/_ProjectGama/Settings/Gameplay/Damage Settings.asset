@@ -229,7 +229,7 @@ MonoBehaviour:
     - attackType: 0
       multiplier: 1
     - attackType: 1
-      multiplier: 1.5
+      multiplier: 2
     - attackType: 2
       multiplier: 0.25
     - attackType: 3
@@ -241,13 +241,13 @@ MonoBehaviour:
     - attackType: 6
       multiplier: 0.25
     - attackType: 7
-      multiplier: 0.25
+      multiplier: 1
     - attackType: 8
-      multiplier: 1.5
+      multiplier: 2
     - attackType: 9
       multiplier: 1
     - attackType: 10
-      multiplier: 2
+      multiplier: 3
     - attackType: 11
       multiplier: 3
     - attackType: 12

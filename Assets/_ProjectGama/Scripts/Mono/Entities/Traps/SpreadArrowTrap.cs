@@ -210,10 +210,5 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             return sb.ToString();
         }
-
-        public override Entity GetAttackThisEntity()
-        {
-            return this.parentEntity?.GetEntity() ?? this;
-        }
     }
 }

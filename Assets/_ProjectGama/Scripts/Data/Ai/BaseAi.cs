@@ -103,6 +103,23 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
             }
         }
 
+        public void RecalculateModuleNextTimes(bool runNow = false)
+        {
+            for (var index = 0; index < Modules.Count; index++)
+            {
+                AiModule module = Modules[index];
+
+                if (runNow)
+                {
+                    module.nextRunTime = Time.time;
+                }
+                else
+                {
+                    module.nextRunTime = Time.time + owner.GetAiModuleUpdateInterval(module);
+                }
+            }
+        }
+
         private IEnumerator StartCoroutinesCoroutine()
         {
             yield return null; // wait one frame

@@ -2679,12 +2679,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public void SetOptimizationStatus(AiOptimizationStatus status)
         {
             if (status == currentAiOptimizationStatus) return;
-            
+
             switch (status)
             {
                 case AiOptimizationStatus.TopPriority:
+                    Ai.RecalculateModuleNextTimes(true);
                     break;
                 case AiOptimizationStatus.MediumPriority:
+                    Ai.RecalculateModuleNextTimes();
                     break;
                 case AiOptimizationStatus.LowPriority:
                     break;

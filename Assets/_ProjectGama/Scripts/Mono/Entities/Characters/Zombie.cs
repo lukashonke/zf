@@ -1024,13 +1024,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 if (randomAggressivityDoSlowlyWanderCloserToPlayer)
                 {
                     slowlyWanderCloserToPlayer = true;
-                    Debug.Log("updated to slowly wander to player");
                 }
 
                 if (randomAggressivityDoSlowlyWanderToAnyBuildings)
                 {
                     slowlyWanderToAnyBuildings = true;
-                    Debug.Log("updated to slowly wander");
                 }
             }
         }

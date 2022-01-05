@@ -64,7 +64,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
 
         private bool TrySetRandomWanderTarget(Zombie zombie)
         {
-            if (zombie.damagedByUnknownTargetEntity != null && zombie.damagedByUnknownTargetEntity.isAlive)
+            if (zombie.damagedByUnknownTargetEntity != null && zombie.damagedByUnknownTargetEntity.isAlive && zombie.damagedByUnknownTargetEntity.CanRandomRageMoveToThisEntity())
             {
                 var pos = zombie.damagedByUnknownTargetEntity.GetPosition();
                 zombie.SetMoveTarget(() => pos);

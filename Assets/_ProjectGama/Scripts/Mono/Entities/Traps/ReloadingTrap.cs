@@ -23,9 +23,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [SoundGroup] [FoldoutGroup("Sounds")] [Tooltip("TODO")]
         public string reloadEndSound;
 
-        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("0 = disabled. More than 0 - it automatically reloads and this is the duration in seconds.")]
-        public float automaticReloadDuration = 0;
-
         //public abstract bool CanReload();
 
         public override void Update()
@@ -95,10 +92,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             if (Gamesystem.Instance.upgradableConstants.automaticTrapReload)
             {
                 StartCoroutine(AutomaticReloadCoroutine(GetTrapReloadSpeed()));
-            }
-            else if (automaticReloadDuration > 0)
-            {
-                StartCoroutine(AutomaticReloadCoroutine(automaticReloadDuration));
             }
         }
 

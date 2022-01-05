@@ -740,6 +740,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             return true;
         }
 
+        public virtual bool CanRandomRageMoveToThisEntity()
+        {
+            return true;
+        }
+
         public virtual void OnPlaceholderStart()
         {
 
