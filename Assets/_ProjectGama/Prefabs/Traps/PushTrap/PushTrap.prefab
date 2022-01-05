@@ -816,7 +816,6 @@ MonoBehaviour:
   operatedBy: {fileID: 0}
   reloadStartSound: 
   reloadEndSound: 
-  automaticReloadDuration: 0
   handle: {fileID: 0}
   shotSound: 
   fired: 0
@@ -827,8 +826,9 @@ MonoBehaviour:
     onlyOneEffectOfThisTypeOnEntity: 0
     refreshWhenEffectAdded: 0
     chance: 1000
-  dealDamageOnContact: 30
+  dealDamageOnContact: 20
   dealDamageOnTriggerCollider: 1
+  damageMulPerEveryHit: -0.2
 --- !u!50 &6681634270365891811
 Rigidbody2D:
   serializedVersion: 4

@@ -48,7 +48,7 @@ MonoBehaviour:
       Entry: 8
       Data: 
   name: Crowd Control
-  shortDescription: Unlocks Monster Baits to control their movement.
+  shortDescription: 'Unlocks Monster Baits to control where monsters go. '
   longDescription: 'Obtain way to control where certain types of monsters go. You
     will be able to build specializad sections and lure and eliminate certain kinds
     of monsters. '
@@ -60,7 +60,5 @@ MonoBehaviour:
   requiresBuiltBuildings: 
   canBuyOnlyOneGlobally: 1
   target: 1
-  behaviourTree: {fileID: 0}
-  behaviourTreeRepeated: 0
   statChanges: []
   unlocks: 790000003f000000400000007a00000008000000

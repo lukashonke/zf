@@ -943,7 +943,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (wasAttackedBy == null) wasAttackedBy = new HashSet<Entity>();
             if (dealer != null && !wasAttackedBy.Contains(dealer.GetRepresentingEntity()))
             {
-                wasAttackedBy.Add(dealer.GetRepresentingEntity());
+                wasAttackedBy.Add(dealer?.GetRepresentingEntity());
             }
 
             if (attackTarget == null)
@@ -951,7 +951,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 damagedByUnknownTarget = true;
                 lastDamagedbyUnknownTargetTime = Time.time;
                 damagedByUnknownTargetPos = dealer?.GetPosition();
-                damagedByUnknownTargetEntity = dealer.GetRepresentingEntity();
+                damagedByUnknownTargetEntity = dealer?.GetRepresentingEntity();
             }
 
             lastDamagedTime = Time.time;

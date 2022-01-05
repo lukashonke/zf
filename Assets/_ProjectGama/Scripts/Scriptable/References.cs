@@ -191,6 +191,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject leshyPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject demonicLeshyPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject vodyanoyPrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject vodyanoyMiniBossPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject armoredSkeleton;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject shootingTargetPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject skeleton;

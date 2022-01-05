@@ -383,7 +383,7 @@ MonoBehaviour:
     - Name: wasAttackedBy
       Entry: 6
       Data: 
-  hp: 149
+  hp: 150
   armor: 0
   maxHp: 150
   maxArmor: 0
@@ -534,15 +534,14 @@ MonoBehaviour:
   visibilityRange: 5
   aggressionReduceInterval: 3
   maxWanderDistance: 5
-  experienceAwarded: 10
+  experienceAwarded: 20
   experienceAwardedRadius: 20
-  randomAggressivity:
-    enable: 1
-    scheduleWanderToBuildingsMinTime: 60
-    scheduleWanderToBuildingsMaxTime: 1800
-    doSlowlyWanderCloserToPlayer: 0
-    doSlowlyWanderToAnyBuildings: 1
-    chancePerSecondToAttackInsteadOfCrawl: 10
+  randomAggressivityEnable: 1
+  randomAggressivityScheduleWanderToBuildingsMinTime: 60
+  randomAggressivityScheduleWanderToBuildingsMaxTime: 1800
+  randomAggressivityDoSlowlyWanderCloserToPlayer: 0
+  randomAggressivityDoSlowlyWanderToAnyBuildings: 1
+  randomAggressivityChancePerSecondToAttackInsteadOfCrawl: 10
   slowlyWanderCloserToPlayer: 0
   slowlyWanderToAnyBuildings: 0
   slowlyWanderToAnyStructureRadius: 40
@@ -575,7 +574,6 @@ MonoBehaviour:
   isZombieLeader: 0
   zombieLeadRange: 5
   zombieClass: 5
-  zombieSubClass: 10
   damagedByUnknownTarget: 0
   lastDamagedbyUnknownTargetTime: 0
   lastDamagedTime: 0

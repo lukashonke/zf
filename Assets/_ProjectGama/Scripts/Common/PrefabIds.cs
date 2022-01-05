@@ -220,6 +220,8 @@ namespace Assets._ProjectGama.Scripts.Common
         WerewolfPathVisualiser = 151,
         VampirePathVisualiser = 152,
         WoodDemonPathVisualiser = 153,
+        
+        VodyanoyMiniBoss = 154,
     } // pro lepsi mergovani, na konci radku vzdy carku
 
     public enum PrefabIdType

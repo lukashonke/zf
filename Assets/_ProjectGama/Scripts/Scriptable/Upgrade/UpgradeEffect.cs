@@ -55,6 +55,23 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
     }
     
     [Serializable]
+    public class BoostFieldOfView : UpgradeEffect
+    {
+        public float valueToAdd;
+        
+        public override void Apply(Entity e)
+        {
+            if (e is Character ch)
+            {
+                if (ch.fowUnit != null)
+                {
+                    ch.fowUnit.circleRadius += valueToAdd;
+                }
+            }
+        }
+    }
+    
+    [Serializable]
     public class HealFullyEffect : UpgradeEffect
     {
         public override void Apply(Entity e)

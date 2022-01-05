@@ -47,10 +47,9 @@ MonoBehaviour:
   requiresUnlocked: 
   requiresPurchased: []
   disabledPurchases: []
+  requiresBuiltBuildings: 
   upgradeIndex: 0
   upgradeBranch: 0
-  behaviourTree: {fileID: 0}
-  behaviourTreeRepeated: 0
   statChanges:
   - field:
       _baseInfo: Assets._ProjectGama.Scripts.Mono.Entities.Characters.Soldier|shootDamage

@@ -533,7 +533,7 @@ MonoBehaviour:
   aiStatus: 0
   disableRvoOnIdle: 0
   hearSoundMinIntensity: 50
-  minHearSoundChance: 5
+  minHearSoundChance: 0
   hearSoundChanceIncreasePerIntensityPoint: 1
   followingNoise: 0
   wandering: 0
@@ -601,15 +601,14 @@ MonoBehaviour:
   visibilityRange: 5
   aggressionReduceInterval: 3
   maxWanderDistance: 5.5
-  experienceAwarded: 10
+  experienceAwarded: 200
   experienceAwardedRadius: 20
-  randomAggressivity:
-    enable: 1
-    scheduleWanderToBuildingsMinTime: 60
-    scheduleWanderToBuildingsMaxTime: 1800
-    doSlowlyWanderCloserToPlayer: 0
-    doSlowlyWanderToAnyBuildings: 1
-    chancePerSecondToAttackInsteadOfCrawl: 10
+  randomAggressivityEnable: 1
+  randomAggressivityScheduleWanderToBuildingsMinTime: 60
+  randomAggressivityScheduleWanderToBuildingsMaxTime: 1800
+  randomAggressivityDoSlowlyWanderCloserToPlayer: 0
+  randomAggressivityDoSlowlyWanderToAnyBuildings: 1
+  randomAggressivityChancePerSecondToAttackInsteadOfCrawl: 10
   slowlyWanderCloserToPlayer: 0
   slowlyWanderToAnyBuildings: 0
   slowlyWanderToAnyStructureRadius: 40
@@ -642,7 +641,6 @@ MonoBehaviour:
   isZombieLeader: 0
   zombieLeadRange: 5
   zombieClass: 4
-  zombieSubClass: 9
   damagedByUnknownTarget: 0
   lastDamagedbyUnknownTargetTime: 0
   lastDamagedTime: 0

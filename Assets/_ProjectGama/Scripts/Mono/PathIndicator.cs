@@ -17,7 +17,9 @@ namespace Assets._ProjectGama.Scripts.Mono
         public float nextWaypointDistance = 1f;
         private int currentWaypoint = 0;
         
-        public void Update()
+        //TODO move in GamaPathJob
+        
+        public void FixedUpdate()
         {
             if (path == null)
             {
@@ -53,10 +55,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
             }
             
-            var speedFactor = reachedEndOfPath ? Mathf.Sqrt(distanceToWaypoint/nextWaypointDistance) : 1f;
-            
             Vector3 dir = (path.vectorPath[currentWaypoint] - transform.position).normalized;
-            Vector3 velocity = dir * speed * speedFactor * Time.deltaTime;
+            Vector3 velocity = dir * speed * Time.fixedDeltaTime;
 
             transform.position += velocity;
         }

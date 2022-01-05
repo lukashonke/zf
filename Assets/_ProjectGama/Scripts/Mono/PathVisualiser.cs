@@ -22,6 +22,17 @@ namespace Assets._ProjectGama.Scripts.Mono
         public GameObject indicatorPrefab;
         public List<GameObject> spawnedIndicators;
 
+        private LineRenderer lineRenderer;
+
+        public bool disableLineRenderer = false;
+
+        public bool disableIndicators = false;
+
+        public void Awake()
+        {
+            lineRenderer = GetComponent<LineRenderer>();
+        }
+
         public void Start()
         {
             //StartCoroutine(ShowPathCoroutine());
@@ -61,9 +72,14 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             if (target == null) return;
 
-            if (currentPathId != null)
+            if (currentPathId != null && lineRenderer == null)
             {
                 ShapesDrawer.Remove(currentPathId, false);
+            }
+
+            if (!disableLineRenderer != lineRenderer.enabled)
+            {
+                lineRenderer.enabled = !disableLineRenderer;
             }
 
             var seeker = this.GetComponent<Seeker>();
@@ -94,9 +110,18 @@ namespace Assets._ProjectGama.Scripts.Mono
                 lookingForPath = false;
 
                 currentPathId = Guid.NewGuid().ToString();
-                PolylinePath polylinePath = new PolylinePath();
-                polylinePath.AddPoints(path.vectorPath);
-                ShapesDrawer.Draw(() => Shapes.Draw.Polyline(polylinePath, linePathColor), 120f, this.gameObject, false, currentPathId.ToString());
+
+                if (lineRenderer != null && !disableLineRenderer)
+                {
+                    lineRenderer.positionCount = path.vectorPath.Count;
+                    lineRenderer.SetPositions(path.vectorPath.ToArray());
+                }
+                else
+                {
+                    PolylinePath polylinePath = new PolylinePath();
+                    polylinePath.AddPoints(path.vectorPath);
+                    ShapesDrawer.Draw(() => Shapes.Draw.Polyline(polylinePath, linePathColor), 120f, this.gameObject, false, currentPathId.ToString());
+                }
             }));
 
             //Destroy(newPlaceholder);
@@ -106,6 +131,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private void SendIndicators(ABPath abPath)
         {
+            if (disableIndicators) return;
+            
             var indicator = Instantiate(indicatorPrefab, this.transform.position, Quaternion.identity, this.transform);
             indicator.GetComponent<PathIndicator>().path = abPath;
             indicator.GetComponent<PathIndicator>().pathFinishedCallback = () =>

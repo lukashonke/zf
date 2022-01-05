@@ -57,7 +57,7 @@ MonoBehaviour:
       Data: 20
     - Name: onlyOneEffectOfThisTypeOnEntity
       Entry: 5
-      Data: true
+      Data: false
     - Name: refreshWhenEffectAdded
       Entry: 5
       Data: true
@@ -107,6 +107,4 @@ MonoBehaviour:
   requiresBuiltBuildings: 
   upgradeIndex: 0
   upgradeBranch: 1
-  behaviourTree: {fileID: 0}
-  behaviourTreeRepeated: 0
   statChanges: []

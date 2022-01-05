@@ -1,5 +1,6 @@
 ﻿using System;
 using _ProjectGama.Scripts.Data.Effects.BuffEffects;
+using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
@@ -27,7 +28,7 @@ namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
 
             if (effect != null && targetEntity is Character character)
             {
-                character.GetEffects().AddEffect(character, effect);
+                character.GetEffects().AddEffect(character, effect, effect.CreateStackId(character.GetEntityId()));
             }
         }
     }
