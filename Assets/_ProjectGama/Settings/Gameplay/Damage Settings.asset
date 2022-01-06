@@ -263,7 +263,7 @@ MonoBehaviour:
     - attackType: 17
       multiplier: 1
     - attackType: 18
-      multiplier: 0.25
+      multiplier: 0
   - armorType: 9
     attackTypeMuls:
     - attackType: 0
@@ -303,7 +303,7 @@ MonoBehaviour:
     - attackType: 17
       multiplier: 1
     - attackType: 18
-      multiplier: 0.1
+      multiplier: 0
   - armorType: 10
     attackTypeMuls:
     - attackType: 0

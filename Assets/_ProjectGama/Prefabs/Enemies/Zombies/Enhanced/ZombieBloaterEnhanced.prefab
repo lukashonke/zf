@@ -567,7 +567,7 @@ MonoBehaviour:
   goldAwardedBoostPercent: 0
   essenceAwarded: 100
   essenceAwardedBoostPercent: 0
-  extractEssenceDuration: 8
+  extractEssenceDuration: 5
   burnDuration: 7
   burnGoldAwarded: 10
   predictTargetMovement: 1
