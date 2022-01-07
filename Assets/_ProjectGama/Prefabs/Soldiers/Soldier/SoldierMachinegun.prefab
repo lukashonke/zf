@@ -612,7 +612,7 @@ MonoBehaviour:
   regenerateHpAmount: 1
   regenerateHpIntervalSec: 0.5
   regenerateHpDelaySinceReceivingDamage: 10
-  moveSpeed: 1
+  moveSpeed: 0.8
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
   rotationSpeed: 15
@@ -663,6 +663,7 @@ MonoBehaviour:
   currentVisualsName: 
   transformationCoroutineRunning: 0
   defaultSpriteColor: {r: 0, g: 0, b: 0, a: 0}
+  attackTargetVisualiser: {fileID: 0}
   movementPathVisualiser: {fileID: 0}
   onSelectedSound: 
   onOrderSound: GenericOrder
@@ -684,20 +685,20 @@ MonoBehaviour:
   isUnhappy: 0
   notifyPlayerWhenLevelUp: 0
   happinessMovementMul: 1
+  maxAttackers: 10
+  blockMovementOnMeleeAttackHitDuration: 0
+  maxDistanceToAutoAttackEnemy: 5
   muzzle: {fileID: 7731448838329812585}
   shootEffect: {fileID: 8934930521798205427}
   weapon: {fileID: 0}
   shotSound: PistolShot
   reloadSound: PistolReloadStart
   reloadFinishSound: PistolReloadFinish
-  attackTargetVisualiser: {fileID: 0}
   skills: []
   aggressionReduceInterval: 3
   aiUpdateInterval: 0.5
   visibilityRange: 7
   instantRotateTowardsTargetBeforeFiring: 0
-  maxAttackers: 10
-  maxDistanceToAutoAttackEnemy: 5
   heroReviveTime: 60
   meleeCriticalHitChance: 750
   meleeCriticalDamageMultiplier: 4
@@ -712,12 +713,12 @@ MonoBehaviour:
   reloadDurationMul: 1
   aimDurationMul: 1
   canReloadWhileMoving: 1
-  magazineCapacity: 20
+  magazineCapacity: 25
   magazineAmmo: 20
   usesAmmo: 1
   isReloading: 0
   maxShootDistanceReductionInAttackOrder: 0.5
-  shootDamage: 50
+  shootDamage: 30
   shootDamageRandomAdd: 0
   maxShootDistance: 5
   maxAngleToShoot: 8
@@ -859,7 +860,6 @@ MonoBehaviour:
   canFullAutoFire: 1
   canBurstFire: 1
   isAiming: 0
-  blockMovementOnMeleeAttackHitDuration: 0
 --- !u!114 &7742578782498104350
 MonoBehaviour:
   m_ObjectHideFlags: 0
