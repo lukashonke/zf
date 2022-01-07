@@ -75,7 +75,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("AI")][Tooltip("List of activities running on this entity.")] 
         public List<Activity> activities = new List<Activity>();
         
-        [HideInInspector]
+        //[HideInInspector]
         public List<PlayerOrder> skillActions;
 
         [JsonProperty][FoldoutGroup("AI")][Tooltip("If true, activities are currently paused and not running.")][ReadOnly] 
@@ -306,13 +306,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public override void LevelUp()
+        public override void LevelUp(bool silent=false)
         {
             if (!canLevelUp) return;
             
             level ++;
 
-            Message("Level up!");
+            if (!silent)
+            {
+                Message("Level up!");
+            }
 
             bool anySkillAdded = false;
 
@@ -342,14 +345,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 BuildSkills();
                 
-                if (notifyPlayerWhenLevelUp)
+                if (notifyPlayerWhenLevelUp && !silent)
                 {
                     Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info, Guid.NewGuid().GetHashCode(), $"{GetEntityUiTitle()} leveled up and gained new skill!", $"{GetEntityUiTitle()}'s level is now {level}", 10f, Gamesystem.Instance.visualSettings.GetPrefabIcon(prefabId));
                 }
             }
             else
             {
-                if (notifyPlayerWhenLevelUp)
+                if (notifyPlayerWhenLevelUp && !silent)
                 {
                     Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info, Guid.NewGuid().GetHashCode(), $"{GetEntityUiTitle()} leveled up!", $"{GetEntityUiTitle()}'s level is now {level}", 10f, Gamesystem.Instance.visualSettings.GetPrefabIcon(prefabId));
                 }

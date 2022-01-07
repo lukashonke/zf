@@ -328,25 +328,14 @@ MonoBehaviour:
   isWalkable: 1
   buildingBoost: 0
   material: 0
+  experienceAwarded: 0
+  experienceAwardedRadius: 20
   isBuilding: 0
   spikedSound: 
   dealDamageSound: 
   onVelocityDamageSound: 
-  minDamageDealt: 10
   damageDealInterval: 2
-  holdEnemyInterval: 2
-  bleedDuration: 20
-  bleedInterval: 2
-  bleedDamage: 5
-  baseChanceToHoldEnemy: 0
-  holdingEnemies: 0
-  maxHoldingEnemies: 0
-  holdChanceDecreasePerEnemy: 16
-  holdChanceIncreasePerVelocityPoint: 16
-  holdChanceDecreasePerEnemyFastVelocity: 16
-  holdChanceMaxVelocityToBoostChance: 7
-  holdDurationSeconds: 5
-  minVelocityToBeSpiked: 2
+  damageNearby: 20
   velocityToDamageMultiplier: 3
   bleedingEffectPrefab: {fileID: 4820539300550631127, guid: 7f1652ba3810a2c44b707458e367778d,
     type: 3}

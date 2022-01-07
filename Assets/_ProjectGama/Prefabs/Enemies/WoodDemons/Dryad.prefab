@@ -618,7 +618,7 @@ MonoBehaviour:
   canRampage: 0
   canRampageDestroy: 0
   canRampageClimbWalls: 0
-  criticalHitChance: 25
+  criticalHitChance: 0
   criticalDamageMultiplier: 5
   isInZombieStorage: 0
   MinGoldReward: 8

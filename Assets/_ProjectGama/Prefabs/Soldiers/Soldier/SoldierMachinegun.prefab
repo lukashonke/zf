@@ -727,7 +727,7 @@ MonoBehaviour:
   projectilePierceChance: 0
   pierceChanceDecreaseWhenPenetrated: 0
   soldierType: 1
-  shootEmitNoiseIntensity: 125
+  shootEmitNoiseIntensity: 120
   aimingDurationCurve:
     serializedVersion: 2
     m_Curve:

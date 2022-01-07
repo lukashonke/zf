@@ -262,7 +262,7 @@ MonoBehaviour:
   - preview: {fileID: 21300000, guid: 41e546dc527081b4eb4fa8a09569c71f, type: 3}
     prefabId: 100
     name: Vodyanoy
-    shortDescription: 'Unknown demon. Propably very dangerous. '
+    shortDescription: 'Unknown lesser demon. Propably very dangerous. '
     additionalDescription: 
   - preview: {fileID: 21300000, guid: bc343383031800a45b48f119cd01ce4d, type: 3}
     prefabId: 112
@@ -873,4 +873,29 @@ MonoBehaviour:
     prefabId: 141
     name: Large Demonic Nest
     shortDescription: 
+    additionalDescription: 
+  - preview: {fileID: 0}
+    prefabId: 150
+    name: TODO
+    shortDescription: TODO
+    additionalDescription: 
+  - preview: {fileID: 0}
+    prefabId: 151
+    name: TODO
+    shortDescription: TODO
+    additionalDescription: 
+  - preview: {fileID: 0}
+    prefabId: 152
+    name: TODO
+    shortDescription: TODO
+    additionalDescription: 
+  - preview: {fileID: 0}
+    prefabId: 153
+    name: TODO
+    shortDescription: TODO
+    additionalDescription: 
+  - preview: {fileID: 0}
+    prefabId: 154
+    name: Glitchy Vodyanoy
+    shortDescription: Unknown demon. Propably extremely dangerous.
     additionalDescription: 

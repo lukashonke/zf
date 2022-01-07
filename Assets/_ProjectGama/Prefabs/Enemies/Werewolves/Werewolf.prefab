@@ -593,7 +593,7 @@ MonoBehaviour:
   visibilityRange: 5
   aggressionReduceInterval: 3
   maxWanderDistance: 5.5
-  experienceAwarded: 100
+  experienceAwarded: 50
   experienceAwardedRadius: 20
   randomAggressivityEnable: 1
   randomAggressivityScheduleWanderToBuildingsMinTime: 60
@@ -621,14 +621,14 @@ MonoBehaviour:
   criticalHitChance: 0
   criticalDamageMultiplier: 5
   isInZombieStorage: 0
-  MinGoldReward: 8
-  MaxGoldReward: 12
+  MinGoldReward: 23
+  MaxGoldReward: 27
   goldAwardedBoostPercent: 0
-  essenceAwarded: 20
+  essenceAwarded: 10
   essenceAwardedBoostPercent: 0
-  extractEssenceDuration: 5
-  burnDuration: 6
-  burnGoldAwarded: 0
+  extractEssenceDuration: 3
+  burnDuration: 4
+  burnGoldAwarded: 10
   predictTargetMovement: 1
   isZombieLeader: 0
   zombieLeadRange: 5

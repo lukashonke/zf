@@ -16,7 +16,6 @@ MonoBehaviour:
     SerializedFormat: 2
     SerializedBytes: 
     ReferencedUnityObjects:
-    - {fileID: 1955173974842222, guid: 2df922eb260abba488408f759692fe85, type: 3}
     - {fileID: 1955173974842222, guid: 51443795af7b46845b043b32f0258938, type: 3}
     SerializedBytesString: 
     Prefab: {fileID: 0}
@@ -44,8 +43,8 @@ MonoBehaviour:
       Entry: 1
       Data: solarburner_lvl1_laser
     - Name: $v
-      Entry: 10
-      Data: 0
+      Entry: 6
+      Data: 
     - Name: 
       Entry: 8
       Data: 
@@ -69,7 +68,7 @@ MonoBehaviour:
       Data: solarburner_lvl3_laser
     - Name: $v
       Entry: 10
-      Data: 1
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -340,6 +339,8 @@ MonoBehaviour:
   demonicLeshyPrefab: {fileID: 7315946960774672195, guid: 9999db5264689874aa51a0b4d8b6d55f,
     type: 3}
   vodyanoyPrefab: {fileID: 7315946960774672195, guid: 30306725f8c03f04798312e96cc6ba12,
+    type: 3}
+  vodyanoyMiniBossPrefab: {fileID: 7315946960774672195, guid: 1fc8d40ea7a0f2a46946e203a148aae4,
     type: 3}
   armoredSkeleton: {fileID: 7315946960774672195, guid: 3beb43bc0f7a7e74fbd7291a82e7850d,
     type: 3}

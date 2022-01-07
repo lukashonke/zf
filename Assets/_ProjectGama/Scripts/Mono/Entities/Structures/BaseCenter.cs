@@ -29,7 +29,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return true;
         }
 
-        public IEnumerator ReviveHero(PrefabIds prefabId, float duration = 60f)
+        public IEnumerator ReviveHero(PrefabIds prefabId, int level, float duration = 60f)
         {
             while (duration > 0)
             {
@@ -39,9 +39,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
 
             var heroPrefab = Gamesystem.Instance.GetPrefabById((int)prefabId);
-            Gamesystem.CreateObject(heroPrefab, spawnUnitPosition.transform.position, spawnUnitPosition.transform.rotation, true);
+            var spawned = Gamesystem.CreateObject(heroPrefab, spawnUnitPosition.transform.position, spawnUnitPosition.transform.rotation, true);
             Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info, Guid.NewGuid().GetHashCode(), $"Hero revive!", $"Your hero was revived.", 10f, Gamesystem.Instance.visualSettings.GetPrefabIcon(prefabId));
 
+            if (level > 1)
+            {
+                var soldier = spawned.GetEntity() as Soldier;
+                
+                if (soldier.level < level)
+                {
+                    for (int i = soldier.level; i < level; i++)
+                    {
+                        soldier.LevelUp(silent: true);
+                    }
+                }
+            }
         }
 
         public override void OnDie(Entity killer)

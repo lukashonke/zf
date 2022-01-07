@@ -558,7 +558,7 @@ MonoBehaviour:
   physicalWeight: 4
   isAlive: 0
   armorStrength: 0
-  armorType: 0
+  armorType: 9
   attackType: 1
   attackers: []
   attackersCount: 0
@@ -676,7 +676,7 @@ MonoBehaviour:
   visibilityRange: 5
   aggressionReduceInterval: 3
   maxWanderDistance: 5
-  experienceAwarded: 50
+  experienceAwarded: 20
   experienceAwardedRadius: 20
   randomAggressivityEnable: 1
   randomAggressivityScheduleWanderToBuildingsMinTime: 60
@@ -704,14 +704,14 @@ MonoBehaviour:
   criticalHitChance: 0
   criticalDamageMultiplier: 5
   isInZombieStorage: 0
-  MinGoldReward: 20
-  MaxGoldReward: 25
+  MinGoldReward: 15
+  MaxGoldReward: 20
   goldAwardedBoostPercent: 0
-  essenceAwarded: 40
+  essenceAwarded: 3
   essenceAwardedBoostPercent: 0
-  extractEssenceDuration: 3
-  burnDuration: 5
-  burnGoldAwarded: 10
+  extractEssenceDuration: 2
+  burnDuration: 3
+  burnGoldAwarded: 3
   predictTargetMovement: 1
   isZombieLeader: 0
   zombieLeadRange: 5

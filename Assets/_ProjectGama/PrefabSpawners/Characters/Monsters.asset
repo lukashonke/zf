@@ -115,15 +115,6 @@ MonoBehaviour:
       rotationStep: 45
       customTitle: 
       variations: []
-  - prefab: {fileID: 7315946960774672195, guid: 9999db5264689874aa51a0b4d8b6d55f,
-      type: 3}
-    settings:
-      snapToGrid: 0
-      enableRotation: 0
-      defaultRotation: 0
-      rotationStep: 45
-      customTitle: 
-      variations: []
   - prefab: {fileID: 7315946960774672195, guid: 71eda6f8d8415c94a8e7f43f75bfbafe,
       type: 3}
     settings:
@@ -134,15 +125,6 @@ MonoBehaviour:
       customTitle: 
       variations: []
   - prefab: {fileID: 7315946960774672195, guid: 754dc1b08eb335e46b87de3bbbe51037,
-      type: 3}
-    settings:
-      snapToGrid: 0
-      enableRotation: 0
-      defaultRotation: 0
-      rotationStep: 45
-      customTitle: 
-      variations: []
-  - prefab: {fileID: 7315946960774672195, guid: ff3250c92be04a84a9170dbd68f24549,
       type: 3}
     settings:
       snapToGrid: 0

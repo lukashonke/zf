@@ -444,9 +444,9 @@ MonoBehaviour:
     - Name: wasAttackedBy
       Entry: 6
       Data: 
-  hp: 10000
+  hp: 6000
   armor: 0
-  maxHp: 10000
+  maxHp: 6000
   maxArmor: 0
   rb: {fileID: 0}
   hasRb: 0
@@ -558,7 +558,7 @@ MonoBehaviour:
   isCurrentlyMeleeAttacking: 0
   isMovementStoppedDueToMeleeAttack: 0
   isMovementStoppedDueToMeleeAttackTime: 0
-  meleeDamage: 50
+  meleeDamage: 110
   meleeDamageMul: 1
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
@@ -620,17 +620,17 @@ MonoBehaviour:
   canRampage: 0
   canRampageDestroy: 0
   canRampageClimbWalls: 0
-  criticalHitChance: 25
+  criticalHitChance: 0
   criticalDamageMultiplier: 5
   isInZombieStorage: 0
-  MinGoldReward: 8
-  MaxGoldReward: 12
+  MinGoldReward: 450
+  MaxGoldReward: 550
   goldAwardedBoostPercent: 0
-  essenceAwarded: 1
+  essenceAwarded: 100
   essenceAwardedBoostPercent: 0
-  extractEssenceDuration: 3
-  burnDuration: 4
-  burnGoldAwarded: 0
+  extractEssenceDuration: 8
+  burnDuration: 10
+  burnGoldAwarded: 100
   predictTargetMovement: 1
   isZombieLeader: 0
   zombieLeadRange: 5

@@ -237,11 +237,11 @@ MonoBehaviour:
     - attackType: 4
       multiplier: 1
     - attackType: 5
-      multiplier: 0.25
+      multiplier: 0.4
     - attackType: 6
-      multiplier: 0.25
+      multiplier: 0.4
     - attackType: 7
-      multiplier: 1
+      multiplier: 0.4
     - attackType: 8
       multiplier: 2
     - attackType: 9

@@ -725,7 +725,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (soldierType == SoldierType.VanDinci)
             {
                 // It's possible, because there will be only one BaseCenter in scene at the time.
-                StartCoroutine(FindObjectOfType<BaseCenter>().ReviveHero(PrefabIds.VanDinci, this.heroReviveTime));
+                Gamesystem.Instance.StartCoroutine(FindObjectOfType<BaseCenter>().ReviveHero(PrefabIds.VanDinci, this.level, this.heroReviveTime));
             }
         }
 

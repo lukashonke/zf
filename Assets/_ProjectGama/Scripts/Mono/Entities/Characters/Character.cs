@@ -2484,7 +2484,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
         }
 
-        public virtual void LevelUp()
+        public virtual void LevelUp(bool silent=false)
         {
         }
 

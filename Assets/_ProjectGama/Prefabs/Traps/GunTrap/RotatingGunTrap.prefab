@@ -787,7 +787,7 @@ MonoBehaviour:
   tiles: []
   reloadIndicator: {fileID: 0}
   triggerTiles: []
-  reloadTrapSpeed: 2.25
+  reloadTrapSpeed: 1.5
   reloadTrapSpeedMul: 1
   reloadTrapSpeedAdd: 0
   assignedWorkers: []
@@ -799,7 +799,6 @@ MonoBehaviour:
   operatedBy: {fileID: 0}
   reloadStartSound: 
   reloadEndSound: 
-  automaticReloadDuration: 0
   muzzle: {fileID: 0}
   shootingEffect: {fileID: 0}
   shotSound: 
@@ -812,9 +811,9 @@ MonoBehaviour:
   ammo: 0
   ammoConsumedOnShot: 1
   projectilesShot: 1
-  projectileDamage: 90
+  projectileDamage: 75
   projectileVelocityAdd: 0
-  projectileCriticalRate: 300
+  projectileCriticalRate: 0
   chanceProjectileCollideWithDeadBodyMul: 1
   shootEmitNoiseIntensity: 0
   projectilePierceChance: 0

@@ -79,9 +79,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 ).FirstOrDefault(p => GetPriority(p) >= 0);
         }
 
-        private int GetPriority(Zombie z)
+        private long GetPriority(Zombie z)
         {
-            int priority = 0;
+            long priority = 0;
             
             if (!z.isAlive)
             {
