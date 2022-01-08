@@ -164,6 +164,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
 
         }
-
+        
+        public override bool CanRandomRageMoveToThisEntity()
+        {
+            return false;
+        }
     }
 }

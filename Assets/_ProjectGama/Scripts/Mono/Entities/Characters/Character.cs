@@ -228,7 +228,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Movement")][Tooltip("How often to check if the current move path is possible.")]
         public float moveSpeedEffectsAdd = 0f;
 
-        [JsonProperty][FoldoutGroup("Combat")][Tooltip("Contains logic of special combat behaviour specific to this character. Can be null.")][Sirenix.OdinInspector.ReadOnly]
+        [JsonProperty][FoldoutGroup("Combat")][Tooltip("Contains logic of special combat behaviour specific to this character. Can be null.")]//[Sirenix.OdinInspector.ReadOnly]
         public CharacterCombat combat;
         
         [FoldoutGroup("Combat")] [BoxGroup("Combat/Melee")]
@@ -1772,7 +1772,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 this.attackTarget.attackersCount = this.attackTarget.attackers.Count;
             }
         }
-
+        
         /// <summary>
         /// called when this entity reaches desired movement target or simply completes a Pathfinding path
         /// </summary>

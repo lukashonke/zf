@@ -104,6 +104,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         }
 
         public bool hasFullSwing = true;
+        public const float swingContraDuration = 0.1f;
+        public const float swingStopDuration = 0.05f;
 
         public int firstTorque = -10;
         public float continousTorque = 2;
@@ -147,11 +149,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
             soldier.ApplyTorque(firstTorque * rotationDirection);
 
-            yield return new WaitForSeconds(0.2f);
+            yield return new WaitForSeconds(swingContraDuration);
 
             soldier.StopTorque();
 
-            yield return new WaitForSeconds(0.1f);
+            yield return new WaitForSeconds(swingStopDuration);
 
             isHitting = true;
             

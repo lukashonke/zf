@@ -191,6 +191,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         private Dictionary<LineRenderer, Func<Vector3[]>> lineRenderers;
         
+        [HideInInspector]
+        public float pushedByTrapTime;
+        
         private GameObject minimapBlipInstance;
 
         public Entity()
@@ -2394,8 +2397,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 StartCoroutine(ScheduleRigidBodyChange(!continous));
             }
         }
-
-        protected float pushedByTrapTime;
 
         public void SetPushedByTrap()
         {

@@ -34,6 +34,19 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         {
         }
 
+        public override bool CanUpdate(Character character)
+        {
+            if (character.pushedByTrapTime > 0)
+            {
+                if (Time.time - character.pushedByTrapTime < 3f)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
         Collider2D[] buffer = new Collider2D[2048];
 
         private void GetNearestStructures(Zombie zombie)
@@ -100,6 +113,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                 if (attackTarget != null)
                 {
                     //ShapesDrawer.Draw(() => Shapes.Draw.Line(zombie.GetPosition(), attackTarget.GetPosition(), Color.green, Color.yellow), 10f, zombie.gameObject, false);
+                    
+                    Debug.Log("triggered destroy on path");
                     
                     Debug.DrawLine(zombie.GetPosition(), attackTarget.GetPosition(), Color.blue, 1f);
                     zombie.AddAggression(attackTarget, aggroGenerated, aggroGenerated, aggroGenerated);

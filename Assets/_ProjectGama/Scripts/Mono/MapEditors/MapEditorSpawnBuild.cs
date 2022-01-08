@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using _ProjectGama.Scripts.Mono.Entities.Structures.Buildings;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
@@ -64,7 +65,7 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
 
                         var isBuiltByWorker = spawnEntity.prefab.GetEntity()?.builtByWorker ?? false;
                         
-                        if (activeBuildingItem.buildDuration > 0 && !isBuiltByWorker)
+                        if (activeBuildingItem.buildDuration > 0 && !isBuiltByWorker && activeBuildingItem.id != PrefabIds.AdminPlaceholder)
                         {
                             bool canScheduleBuild = false;
 

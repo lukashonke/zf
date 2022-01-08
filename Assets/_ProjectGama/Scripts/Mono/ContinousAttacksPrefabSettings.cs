@@ -13,12 +13,13 @@ namespace Assets._ProjectGama.Scripts.Mono
         BloaterZombie,
         Werewolf,
         Wolf,
-        Skeleton,
+        ArmoredSkeleton,
         Vampires,
         Dryads,
         WoodDemons,
         BloaterZombieWeak,
-        BloaterZombieEnhanced
+        BloaterZombieEnhanced,
+        Skeleton
     }
     
     public class ContinousAttacksPrefabSettings
@@ -62,16 +63,16 @@ namespace Assets._ProjectGama.Scripts.Mono
             prefabs.Add(ContinousAttacksEnemyClass.Werewolf, new List<GameObject>()
             {
                 Gamesystem.Instance.references.werewolfPrefab,
-                Gamesystem.Instance.references.werewolfPrefab,
-                Gamesystem.Instance.references.werewolfPrefab,
-                Gamesystem.Instance.references.werewolfPrefab,
-                Gamesystem.Instance.references.lycanSpreader,
             });
 
             prefabs.Add(ContinousAttacksEnemyClass.Skeleton, new List<GameObject>()
             {
-                Gamesystem.Instance.references.armoredSkeleton,
                 Gamesystem.Instance.references.skeleton, 
+            });
+            
+            prefabs.Add(ContinousAttacksEnemyClass.ArmoredSkeleton, new List<GameObject>()
+            {
+                Gamesystem.Instance.references.armoredSkeleton,
             });
             
             prefabs.Add(ContinousAttacksEnemyClass.Wolf, new List<GameObject>()
