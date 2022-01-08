@@ -47,6 +47,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public static Gamesystem Instance;
 
         public static References References;
+
+        public static Tilemap Tilemap => Instance.StructuresTilemap;
         
         [Required]
         public Scenarios.AttackSettings AttackSettings;

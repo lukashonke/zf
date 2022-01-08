@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.PrefabVariants;
 using Assets._ProjectGama.Scripts.Util;
 using InsaneScatterbrain.ScriptGraph;
 using Sirenix.OdinInspector;
@@ -32,6 +33,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [BoxGroup("Process Map")]
         public bool processOnStart = false;
         
+        [BoxGroup("Process Map")]
+        public bool hideTilemapOnStart = false;
+        
         private List<GameObject> spawnedObjects = new List<GameObject>();
 
         public void Awake()
@@ -45,6 +49,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             {
                 ProcessMapGenTilemap();
                 ClearMapGenTilemap();
+            }
+
+            if (hideTilemapOnStart)
+            {
+                Gamesystem.Instance.MapGenTilemap.gameObject.GetComponent<TilemapRenderer>().enabled = false;
             }
 
             Gamesystem.Instance.MapGenTilemap.enabled = false;
@@ -85,7 +94,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                 GameObject.DestroyImmediate(spawnedObject);
             }
 
-            foreach (Transform child in Gamesystem.Instance.WorldGenerated.transform)
+            var all = new List<Transform>();
+            foreach (Transform t in Gamesystem.Instance.WorldGenerated.transform)
+                all.Add(t);
+
+            foreach (Transform child in all)
             {
                 GameObject.DestroyImmediate(child.gameObject);
             }
@@ -97,6 +110,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         public void ClearMapGenTilemap()
         {
             Gamesystem.Instance.MapGenTilemap.ClearAllTiles();
+        }
+
+        [BoxGroup("Utilities")]
+        [ButtonGroup("Utilities/Buttons")]
+        [Button(ButtonSizes.Large)]
+        public void ToggleMonsters()
+        {
+            foreach (Transform child in Gamesystem.Instance.World.transform)
+            {
+                if (child.gameObject.GetComponent<PrefabVariant>() != null)
+                {
+                    child.gameObject.SetActive(!child.gameObject.activeSelf);
+                }
+            }
         }
         
         [BoxGroup("Utilities")]
@@ -129,6 +156,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                 if (child.gameObject.GetEntity() is Player player)
                 {
                     player.transform.rotation = Utils.RandomRotation();
+                }
+
+                if (child.gameObject.GetComponent<PrefabVariant>() != null)
+                {
+                    foreach (Transform child2 in child.transform)
+                    {
+                        if (child2.gameObject.GetEntity() is Zombie zombie2)
+                        {
+                            zombie2.transform.rotation = Utils.RandomRotation();
+                        }
+                
+                        if (child2.gameObject.GetEntity() is Player player2)
+                        {
+                            player2.transform.rotation = Utils.RandomRotation();
+                        }
+                    }
                 }
             }
         }

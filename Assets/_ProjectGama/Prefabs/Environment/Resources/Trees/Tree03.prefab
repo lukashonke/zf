@@ -350,7 +350,7 @@ MonoBehaviour:
   harvestSoundEmited: 0
   sprites: []
   spriteIndex: 0
-  sizeVariationMax: 0.1
+  sizeVariationMax: 0
   isHarvestable: 1
 --- !u!61 &8947402162399408704
 BoxCollider2D:

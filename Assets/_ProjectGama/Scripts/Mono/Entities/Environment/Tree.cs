@@ -41,13 +41,28 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         {
             base.OnEnable();
 
-            var random = UnityEngine.Random.Range(-sizeVariationMax, sizeVariationMax);
-            this.transform.localScale = new Vector3(1 + random, 1 + random, 1);
+            if (sizeVariationMax > 0)
+            {
+                var random = UnityEngine.Random.Range(-sizeVariationMax, sizeVariationMax);
+                this.transform.localScale = new Vector3(1 + random, 1 + random, 1);
+            }
         }
 
         public override void Awake()
         {
             base.Awake();
+
+            // update collider to scale to the whole tile
+            var boxCollider = this.physicsCollider as BoxCollider2D;
+            if (boxCollider != null)
+            {
+                boxCollider.size = new Vector2(1, 1);
+
+                var pos = GetPosition();
+                var tileCenter = TilemapUtils.TileCenter(GetTilePosition(Gamesystem.Tilemap), Gamesystem.Tilemap);
+
+                boxCollider.offset = tileCenter - pos;
+            }
 
             if (sprites.Any())
             {
