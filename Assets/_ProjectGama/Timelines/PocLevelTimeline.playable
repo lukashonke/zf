@@ -1608,8 +1608,8 @@ MonoBehaviour:
   template:
     settings:
       settings:
-      - monsterClass: 13
-        countPerMinute: 90
+      - monsterClass: 6
+        countPerMinute: 30
         hasUpdateCurve: 0
         randomizeCount: 0
         randomizeMul: 0.5
@@ -1644,8 +1644,8 @@ MonoBehaviour:
           m_PreInfinity: 2
           m_PostInfinity: 2
           m_RotationOrder: 4
-      - monsterClass: 2
-        countPerMinute: 90
+      - monsterClass: 5
+        countPerMinute: 10
         hasUpdateCurve: 0
         randomizeCount: 0
         randomizeMul: 0.5

@@ -1965,7 +1965,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public override IEnumerable<DropdownItem> GetContextMenuDropdownItems(int dropdownIndex)
         {
-            switch (dropdownIndex)
+            return null;
+            
+            /*switch (dropdownIndex)
             {
                 case 1:
                 {
@@ -2125,7 +2127,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     return null;
                 }
                 default: return null;
-            }
+            }*/
         }
 
         public override void OnContextMenuDropdownChange(int dropdownIndex, DropdownItem item)

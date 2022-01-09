@@ -256,8 +256,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public float isMovementStoppedDueToMeleeAttackTime;
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Melee")][HorizontalGroup("BALANCE/Melee/MeleeDamage")][Tooltip("Damage dealt to target in successful melee attack.")][ShowIf("hasMeleeAttack")]
         public int meleeDamage = 10;
-
+        
         public float meleeDamageMul = 1.0f;
+        
+        [Tooltip("max multiplier to Heat damage based on acumulated heat damage")]
+        public float acumulatedHeatDamageMul = 2f;
         
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("BALANCE/Melee")][HorizontalGroup("BALANCE/Melee/MeleeDamage")][Tooltip("Random value added to the melee damage. Computed as random of interval <-value, +value>.")][ShowIf("hasMeleeAttack")]
         public int meleeDamageRandomAdd = 0;
@@ -1168,6 +1171,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public override ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation, AttackType attackType)
         {
+            if (attackType == AttackType.Heat && acumulatedHeatDamageMul > 1)
+            {
+                var mul = 1 + (acumulatedHeatDamage / (float) maxHp * (acumulatedHeatDamageMul - 1));
+                damage = (int)(damage * mul);
+            }
+            
             var result = base.ReceiveDamage(damage, dealer, isCritical, damageLocation, attackType);
 
             if (!isAlive)
@@ -1207,10 +1216,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         }
                     }
                 }
+                
+                if (attackType == AttackType.Heat)
+                {
+                    acumulatedHeatDamage += damage;
+                }
             }
 
             return result;
         }
+        
+        [NonSerialized] protected int acumulatedHeatDamage = 0;
 
         public virtual bool HasAnyAggressionPoints()
         {
@@ -1371,6 +1387,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             if (hp < maxHp)
             {
+                if (acumulatedHeatDamage > 0)
+                {
+                    acumulatedHeatDamage -= regenerateHpAmount;
+                    if (acumulatedHeatDamage < 0) acumulatedHeatDamage = 0;
+                }
+                
                 hp += regenerateHpAmount;
                 if (hp > maxHp)
                 {

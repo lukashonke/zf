@@ -22,7 +22,7 @@ MonoBehaviour:
     PrefabModifications: []
     SerializationNodes: []
   defStrengthConstant: 0.06
-  collisionDamageMultiplier: 1
+  collisionDamageMultiplier: 2
   damageMultipliers:
   - armorType: 4
     attackTypeMuls:
@@ -55,7 +55,7 @@ MonoBehaviour:
     - attackType: 13
       multiplier: 1
     - attackType: 14
-      multiplier: 3
+      multiplier: 2
     - attackType: 15
       multiplier: 0.5
     - attackType: 16
@@ -375,7 +375,7 @@ MonoBehaviour:
     - attackType: 13
       multiplier: 1
     - attackType: 14
-      multiplier: 1
+      multiplier: 2
     - attackType: 15
       multiplier: 1
     - attackType: 16

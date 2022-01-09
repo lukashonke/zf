@@ -145,7 +145,8 @@ MonoBehaviour:
       soldiers.
     additionalDescription: '- No particular resistance
 
-      - No particular weakness'
+      - Vulnerabe to fire
+      and poison'
   - preview: {fileID: 21300000, guid: 76722759954b2604e8c2c4b08d835c42, type: 3}
     prefabId: 39
     name: Armored Skeleton
@@ -285,7 +286,8 @@ MonoBehaviour:
     shortDescription: Fast companion to usually more dangerous werewolves.
     additionalDescription: '- No particular resistance
 
-      - No particular weakness'
+      - Vulnerabe to fire
+      and poison'
   - preview: {fileID: 21300000, guid: 467e14275db6fdf4fae5bf4ffb6c26b5, type: 3}
     prefabId: 115
     name: Vampire
@@ -317,7 +319,8 @@ MonoBehaviour:
     shortDescription: A werewolf capable of turning hit enemies into werewolves.
     additionalDescription: '- No particular resistance
 
-      - No particular weakness'
+      - Vulnerabe to fire
+      and poison'
   - preview: {fileID: 0}
     prefabId: 120
     name: Demonic Leshy
@@ -862,8 +865,9 @@ MonoBehaviour:
   - preview: {fileID: 21300000, guid: c7481413f0f34894e8fb1c77aba8561a, type: 3}
     prefabId: 131
     name: Solar Burner Trap
-    shortDescription: Burns corpses and deals burning damage to monsters.
-    additionalDescription: 
+    shortDescription: 'Burns corpses and deals burning damage. '
+    additionalDescription: '- Damage increases over time when concentrating fire
+      on single target'
   - preview: {fileID: 0}
     prefabId: 136
     name: Unknown

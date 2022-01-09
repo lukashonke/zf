@@ -19761,7 +19761,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -181}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &188133793745075363
 CanvasRenderer:
@@ -22965,7 +22965,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3912723889882193969
 RectTransform:
   m_ObjectHideFlags: 0
@@ -36053,7 +36053,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 134.59552, y: -17.536104}
-  m_SizeDelta: {x: 269.1873, y: 35.08515}
+  m_SizeDelta: {x: 618.09, y: 35.08515}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2741541145464204161
 CanvasRenderer:
@@ -95187,7 +95187,7 @@ RectTransform:
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -103257,7 +103257,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &7084719743375559225
 RectTransform:
   m_ObjectHideFlags: 0
@@ -103274,8 +103274,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 98.447, y: -15}
-  m_SizeDelta: {x: 196.89398, y: 30}
+  m_AnchoredPosition: {x: 305.83, y: -22.323517}
+  m_SizeDelta: {x: 73.03, y: 25.524}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5806362443884712016
 CanvasRenderer:
@@ -105543,8 +105543,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 38.47, y: -1.2904}
-  m_SizeDelta: {x: 157.49063, y: 22.334103}
+  m_AnchoredPosition: {x: 171.1699, y: -3.8332}
+  m_SizeDelta: {x: 275.7404, y: 27.419}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6906554220710926993
 CanvasRenderer:
@@ -105986,7 +105986,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.000022888184, y: 11.00055}
+  m_AnchoredPosition: {x: -0.000030517578, y: 11.00055}
   m_SizeDelta: {x: -0.000045776367, y: -21.9989}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4096882515930437511
@@ -107821,6 +107821,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: ResearchContent
       objectReference: {fileID: 0}
+    - target: {fileID: 1737276974142093048, guid: 19df1e8a87170024ebae33ed1e8cc5ed,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1737276974142093048, guid: 19df1e8a87170024ebae33ed1e8cc5ed,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1737276974142093048, guid: 19df1e8a87170024ebae33ed1e8cc5ed,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1737276974142093048, guid: 19df1e8a87170024ebae33ed1e8cc5ed,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1978746616717136463, guid: 19df1e8a87170024ebae33ed1e8cc5ed,
         type: 3}
       propertyPath: m_AnchorMax.y
@@ -108042,6 +108062,26 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5823206648429002400, guid: 19df1e8a87170024ebae33ed1e8cc5ed,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8606552437851516154, guid: 19df1e8a87170024ebae33ed1e8cc5ed,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8606552437851516154, guid: 19df1e8a87170024ebae33ed1e8cc5ed,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8606552437851516154, guid: 19df1e8a87170024ebae33ed1e8cc5ed,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8606552437851516154, guid: 19df1e8a87170024ebae33ed1e8cc5ed,
         type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0

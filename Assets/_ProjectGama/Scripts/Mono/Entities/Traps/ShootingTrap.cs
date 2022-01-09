@@ -554,8 +554,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 var headingLeft = pos + GetForwardVector(originalRotation, -maxAngleToAutoFire) * maxTriggerDistanceFromTrap;
                 var headingRight = pos + GetForwardVector(originalRotation, maxAngleToAutoFire) * maxTriggerDistanceFromTrap;
 
-                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(pos, headingLeft, Color.gray), 0.1f, this.gameObject, false, NotificationConstants.VisualiseTrapAim.ToString());
-                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(pos, headingRight, Color.gray), 0.1f, this.gameObject, false, NotificationConstants.VisualiseTrapAim2.ToString());
+                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(pos, headingLeft, Color.gray), 0.1f, this.gameObject, false, GetEntityId() + NotificationConstants.VisualiseTrapAim.ToString());
+                ShapesDrawer.Draw(() => Shapes.Draw.LineDashed(pos, headingRight, Color.gray), 0.1f, this.gameObject, false, GetEntityId() + NotificationConstants.VisualiseTrapAim2.ToString());
             }
                 
             return null;
@@ -563,8 +563,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         protected override void OnHoverSelectedStop()
         {
-            ShapesDrawer.Remove(NotificationConstants.VisualiseTrapAim.ToString(), false);
-            ShapesDrawer.Remove(NotificationConstants.VisualiseTrapAim2.ToString(), false);
+            ShapesDrawer.Remove(GetEntityId() + NotificationConstants.VisualiseTrapAim.ToString(), false);
+            ShapesDrawer.Remove(GetEntityId() + NotificationConstants.VisualiseTrapAim2.ToString(), false);
         }
     }
 }
