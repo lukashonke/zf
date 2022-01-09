@@ -16,6 +16,7 @@ using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Mono.UI;
 using Assets._ProjectGama.Scripts.Mono.UI.Views;
+using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Michsky.UI.ModernUIPack;
@@ -58,6 +59,10 @@ namespace Assets._ProjectGama.Scripts.Mono
         public GameObject entityClickAmmoEffect;
 
         public GameObject entityBuildQueueItemTemplate;
+
+        public GameObject popupPage;
+
+        public GameObject codexWindow;
         
         public TextMeshProUGUI populationText;
         public TextMeshProUGUI zombieStatusText;
@@ -178,6 +183,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             buildingModeIndicator.SetActive(false);
             
             environmentStateIconPrefab.SetActive(false);
+            
+            popupPage.SetActive(false);
+            codexWindow.SetActive(false);
 
             researchManager = new ResearchManager();
         }
@@ -2891,6 +2899,35 @@ namespace Assets._ProjectGama.Scripts.Mono
                     Gamestatus.Instance.Unlock(ids);
                 }
             }
+        }
+
+        public void OpenCodex()
+        {
+            codexWindow.SetActive(true);
+        }
+
+        public void CloseCodex()
+        {
+            codexWindow.SetActive(false);
+        }
+
+        public void OpenPopupPage(Page page)
+        {
+            StopTime();
+            
+
+            var headerGo = popupPage.GetChildByNameRecursively("PopupPageHeadlineText").GetComponent<TextMeshProUGUI>();
+            var child = popupPage.GetChildByNameRecursively("PopupPageContentPanel");
+            
+            page.Render(headerGo, child);
+            
+            popupPage.SetActive(true);
+        }
+
+        public void ClosePopupPage()
+        {
+            popupPage.SetActive(false);
+            ResumeTime();
         }
 
         public void CloseAttacksWindow()

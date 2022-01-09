@@ -429,6 +429,7 @@ MonoBehaviour:
   HasKillIndicator: 0
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
+  pushedByTrapTime: 0
   colliderWithWalls: {fileID: 0}
   receiveDamageEffect: {fileID: 8541397553077672595}
   onDieEffect: {fileID: 7239466083204593914}
@@ -499,6 +500,7 @@ MonoBehaviour:
   isMovementStoppedDueToMeleeAttackTime: 0
   meleeDamage: 30
   meleeDamageMul: 1
+  acumulatedHeatDamageMul: 2
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1

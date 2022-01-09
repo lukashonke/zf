@@ -23,6 +23,7 @@ MonoBehaviour:
       bgColor: {r: 0.1415094, g: 0.1415094, b: 0.1415094, a: 1}
       notificationHeight: 64
       icon: {fileID: 0}
+      popupPage: {fileID: 0}
       closable: 0
 --- !u!114 &-8302385188682008879
 MonoBehaviour:
@@ -323,6 +324,7 @@ MonoBehaviour:
         bgColor: {r: 0.1415094, g: 0.1415094, b: 0.1415094, a: 1}
         notificationHeight: 64
         icon: {fileID: 0}
+        popupPage: {fileID: 0}
         closable: 0
       notifyAboutAttackInAdvance: 0
       messageInAdvance:
@@ -335,6 +337,7 @@ MonoBehaviour:
         bgColor: {r: 0.1415094, g: 0.1415094, b: 0.1415094, a: 1}
         notificationHeight: 64
         icon: {fileID: 0}
+        popupPage: {fileID: 0}
         closable: 0
       preAttackNotifySeconds: 60
       spawnedGroups:
@@ -393,6 +396,7 @@ MonoBehaviour:
         bgColor: {r: 0.1415094, g: 0.1415094, b: 0.1415094, a: 1}
         notificationHeight: 64
         icon: {fileID: 0}
+        popupPage: {fileID: 0}
         closable: 0
       notifyAboutAttackInAdvance: 1
       messageInAdvance:
@@ -405,6 +409,7 @@ MonoBehaviour:
         bgColor: {r: 0.2627451, g: 0.08235294, b: 0.09803922, a: 0.9019608}
         notificationHeight: 96
         icon: {fileID: 21300000, guid: 416d4a063eca3b648b74ba26c6c415a0, type: 3}
+        popupPage: {fileID: 0}
         closable: 0
       preAttackNotifySeconds: 40
       spawnedGroups:
@@ -635,6 +640,75 @@ MonoBehaviour:
     m_ClipIn: 0
     m_Asset: {fileID: -8464265883716976381}
     m_Duration: 76.94999999999982
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: -809161467038054582}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: MessagesClip
+  - m_Version: 1
+    m_Start: 2.716666666666667
+    m_ClipIn: 0
+    m_Asset: {fileID: 7515135500443445710}
+    m_Duration: 9.483333333333455
     m_TimeScale: 1
     m_ParentTrack: {fileID: -809161467038054582}
     m_EaseInDuration: 0
@@ -2244,6 +2318,7 @@ MonoBehaviour:
         bgColor: {r: 0.1415094, g: 0.1415094, b: 0.1415094, a: 1}
         notificationHeight: 64
         icon: {fileID: 0}
+        popupPage: {fileID: 0}
         closable: 0
       notifyAboutAttackInAdvance: 0
       messageInAdvance:
@@ -2256,6 +2331,7 @@ MonoBehaviour:
         bgColor: {r: 0.1415094, g: 0.1415094, b: 0.1415094, a: 1}
         notificationHeight: 64
         icon: {fileID: 0}
+        popupPage: {fileID: 0}
         closable: 0
       preAttackNotifySeconds: 60
       spawnedGroups:
@@ -3141,6 +3217,7 @@ MonoBehaviour:
         bgColor: {r: 0.1415094, g: 0.1415094, b: 0.1415094, a: 1}
         notificationHeight: 64
         icon: {fileID: 0}
+        popupPage: {fileID: 0}
         closable: 0
       notifyAboutAttackInAdvance: 1
       messageInAdvance:
@@ -3153,6 +3230,7 @@ MonoBehaviour:
         bgColor: {r: 0.2627451, g: 0.08235294, b: 0.09803922, a: 0.9019608}
         notificationHeight: 96
         icon: {fileID: 21300000, guid: 416d4a063eca3b648b74ba26c6c415a0, type: 3}
+        popupPage: {fileID: 0}
         closable: 0
       preAttackNotifySeconds: 60
       spawnedGroups:
@@ -3185,6 +3263,31 @@ MonoBehaviour:
           attackOnlyTarget: 0
           chanceToMoveToBuilding: 0
         behaviourSteps: []
+--- !u!114 &7515135500443445710
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d6bbe9a36dc4774a58592d6c52d7da4, type: 3}
+  m_Name: MessagesClip
+  m_EditorClassIdentifier: 
+  template:
+    settings:
+      title: Intro
+      text: 
+      showDuration: 0
+      type: 6
+      titleColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+      textColor: {r: 0.8392157, g: 0.8392157, b: 0.8392157, a: 1}
+      bgColor: {r: 0.1415094, g: 0.1415094, b: 0.1415094, a: 1}
+      notificationHeight: 64
+      icon: {fileID: 0}
+      popupPage: {fileID: 11400000, guid: 17e19ce673deaf0468bf972f6d9b82c5, type: 2}
+      closable: 0
 --- !u!114 &8709628455170018135
 MonoBehaviour:
   m_ObjectHideFlags: 1

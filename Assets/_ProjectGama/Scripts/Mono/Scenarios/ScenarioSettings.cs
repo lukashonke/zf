@@ -225,32 +225,38 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
     [Serializable]
     public class Message
     {
-        [HideIf("type", MessageType.ScreenMessage)]
+        [Sirenix.OdinInspector.ShowIf("@type != MessageType.ScreenMessage && type != MessageType.PopupPage")]
         public string title;
         
         [Multiline(3)]
+        [HideIf("type", MessageType.PopupPage)]
         public string text;
         
         [Sirenix.OdinInspector.MinValue(0)]
+        [HideIf("type", MessageType.PopupPage)]
         public float showDuration;
 
         public MessageType type;
         
-        [Sirenix.OdinInspector.EnableIf("@type == MessageType.Notification || type == MessageType.BottomNotification")]
+        [Sirenix.OdinInspector.ShowIf("@type == MessageType.Notification || type == MessageType.BottomNotification")]
         public Color titleColor = new Color(0.8392157f, 0.8392157f, 0.8392157f, 1f);
 
+        [HideIf("type", MessageType.PopupPage)]
         public Color textColor = new Color(0.8392157f, 0.8392157f, 0.8392157f, 1f);
 
-        [Sirenix.OdinInspector.EnableIf("@type == MessageType.Notification || type == MessageType.BottomNotification")]
+        [Sirenix.OdinInspector.ShowIf("@type == MessageType.Notification || type == MessageType.BottomNotification")]
         public Color bgColor = new Color(0.1415094f, 0.1415094f, 0.1415094f, 1f);
 
-        [Sirenix.OdinInspector.EnableIf("@type == MessageType.Notification || type == MessageType.BottomNotification")]
+        [Sirenix.OdinInspector.ShowIf("@type == MessageType.Notification || type == MessageType.BottomNotification")]
         public float notificationHeight = 64f;
 
-        [HideIf("type", MessageType.ScreenMessage)]
+        [Sirenix.OdinInspector.ShowIf("@type != MessageType.ScreenMessage && type != MessageType.PopupPage")]
         public Sprite icon;
 
-        [Sirenix.OdinInspector.EnableIf("@type == MessageType.Notification || type == MessageType.BottomNotification")]
+        [ShowIf("type", MessageType.PopupPage)]
+        public Page popupPage;
+
+        [Sirenix.OdinInspector.ShowIf("@type == MessageType.Notification || type == MessageType.BottomNotification")]
         public bool closable;
 
         [HideInInspector][NonSerialized] public Guid guid;
@@ -281,6 +287,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                         notificationHeight, titleColor, textColor, bgColor,
                         closable);
                     break;
+                case MessageType.PopupPage:
+                    Gamesystem.Instance.MapEditor.OpenPopupPage(popupPage);
+                    break;
                 case MessageType.NotificationBuild:
                     Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Build,
                         guid.ToString().GetHashCode(), title, text,
@@ -309,7 +318,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         NotificationBuild,
         NotificationWarning,
         NotificationInfo,
-        BottomNotification
+        BottomNotification,
+        PopupPage
     }
     
     [Serializable]

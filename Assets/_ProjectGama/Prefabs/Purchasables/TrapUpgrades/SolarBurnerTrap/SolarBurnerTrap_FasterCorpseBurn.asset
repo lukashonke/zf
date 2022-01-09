@@ -60,4 +60,4 @@ MonoBehaviour:
   - field:
       _baseInfo: Assets._ProjectGama.Scripts.Mono.Entities.Traps.SolarBurnerTrap|burnSpeed
     setType: 0
-    value: 1.5
+    value: 2

@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32705095adec4821b27fc5540b9fe40d, type: 3}
+  m_Name: IntroPoC
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: sections
+      Entry: 7
+      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.IPageSection,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 7
+      Data: 1|Assets._ProjectGama.Scripts.Scriptable.PageTextSection, Assembly-CSharp
+    - Name: baseSize
+      Entry: 3
+      Data: 20
+    - Name: color
+      Entry: 7
+      Data: UnityEngine.Color, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: text
+      Entry: 1
+      Data: 'Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut enim ad
+        minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex
+        ea commodo consequat. Curabitur sagittis hendrerit ante. Cras elementum.
+        Fusce aliquam vestibulum ipsum. Etiam posuere lacus quis dolor. Fusce wisi.
+        Phasellus rhoncus. Integer vulputate sem a nibh rutrum consequat. Lorem ipsum
+        dolor sit amet, consectetuer adipiscing elit. '
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 2|Assets._ProjectGama.Scripts.Scriptable.PageTextSection, Assembly-CSharp
+    - Name: baseSize
+      Entry: 3
+      Data: 20
+    - Name: color
+      Entry: 7
+      Data: UnityEngine.Color, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: text
+      Entry: 1
+      Data: 'Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut enim ad
+        minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex
+        ea commodo consequat. Curabitur sagittis hendrerit ante. Cras elementum.
+        Fusce aliquam vestibulum ipsum. Etiam posuere lacus quis dolor. Fusce wisi.
+        Phasellus rhoncus. Integer vulputate sem a nibh rutrum consequat. Lorem ipsum
+        dolor sit amet, consectetuer adipiscing elit. '
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+  header: Intro

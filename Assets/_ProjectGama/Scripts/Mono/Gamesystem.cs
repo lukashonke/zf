@@ -87,6 +87,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public PerformanceSettings performanceSettings;
         [Required]
         public NameSettings nameSettings;
+        [Required]
+        public PagesSettings pageSettings;
 
         public UpgradableConstants upgradableConstants;
         
@@ -407,6 +409,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 progressSettings.Initialize();
 
                 aiOrchestrator.Start();
+                
+                pageSettings.Initialize();
             }
         }
 
