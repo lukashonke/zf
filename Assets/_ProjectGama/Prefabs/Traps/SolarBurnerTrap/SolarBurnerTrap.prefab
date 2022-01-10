@@ -687,6 +687,7 @@ MonoBehaviour:
   isMovementStoppedDueToMeleeAttackTime: 0
   meleeDamage: 10
   meleeDamageMul: 1
+  acumulatedHeatDamageMul: 2
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1
@@ -759,7 +760,7 @@ MonoBehaviour:
   nextFireTime: 0
   nextCanResetRotationTime: 0
   IsReloaded: 0
-  laserEffect: {fileID: 1955173974842222, guid: e0159d7c05382534e92cb4361d3e94d2,
+  laserEffect: {fileID: 1955173974842222, guid: 2df922eb260abba488408f759692fe85,
     type: 3}
   burnSpeed: 1
   damageInterval: 0.5

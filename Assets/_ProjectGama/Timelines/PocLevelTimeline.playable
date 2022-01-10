@@ -2413,16 +2413,8 @@ MonoBehaviour:
         prefab: {fileID: 2249540380647915504, guid: 7d6aab64caf8b944ba24fa5874a27234,
           type: 3}
         spawnPosition: {x: 39, y: -20, z: 0}
-      - description: Vampires
-        prefab: {fileID: 2249540380647915504, guid: 8072ff19c060b454f92158868c94bc90,
-          type: 3}
-        spawnPosition: {x: 39, y: -20, z: 0}
       - description: Werewolves
         prefab: {fileID: 2249540380647915504, guid: 979d2246d9fef9d46a1b473ffd4cebc3,
-          type: 3}
-        spawnPosition: {x: 39, y: -20, z: 0}
-      - description: Wood Demons
-        prefab: {fileID: 2249540380647915504, guid: 64d6a188fc78abf428e7b99a99596943,
           type: 3}
         spawnPosition: {x: 39, y: -20, z: 0}
       lightingColorBlink: {r: 0, g: 0, b: 0, a: 0}

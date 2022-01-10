@@ -1,0 +1,701 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32705095adec4821b27fc5540b9fe40d, type: 3}
+  m_Name: Skeleton
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects:
+    - {fileID: 21300000, guid: 76722759954b2604e8c2c4b08d835c42, type: 3}
+    - {fileID: 21300000, guid: a5fefbae81540b4468888e8590adb64f, type: 3}
+    - {fileID: 21300000, guid: 0d5f09f0fb79a15418d2455b0ffc9ede, type: 3}
+    - {fileID: 21300000, guid: 490e6a5fd13dd594e95e9851484464fb, type: 3}
+    - {fileID: 21300000, guid: 26c9d4c23cc54d243a1804fda278726b, type: 3}
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: sections
+      Entry: 7
+      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.IPageSection,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 8
+    - Name: 
+      Entry: 7
+      Data: 1|Assets._ProjectGama.Scripts.Scriptable.TitleWithLeftImage, Assembly-CSharp
+    - Name: baseSize
+      Entry: 3
+      Data: 24
+    - Name: color
+      Entry: 7
+      Data: UnityEngine.Color, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: text
+      Entry: 1
+      Data: Skeleton
+    - Name: imageDimensions
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 60
+    - Name: 
+      Entry: 4
+      Data: 60
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: image
+      Entry: 10
+      Data: 0
+    - Name: layoutHeight
+      Entry: 4
+      Data: 80
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 2|Assets._ProjectGama.Scripts.Scriptable.PageTextSection, Assembly-CSharp
+    - Name: baseSize
+      Entry: 3
+      Data: 16
+    - Name: color
+      Entry: 7
+      Data: UnityEngine.Color, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: text
+      Entry: 1
+      Data: Skeleton is an ugly monster with resistances to most projectiles, but
+        weaknesses to physical force, explosions and melee slashing attacks.
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 3|Assets._ProjectGama.Scripts.Scriptable.Title, Assembly-CSharp
+    - Name: baseSize
+      Entry: 3
+      Data: 20
+    - Name: color
+      Entry: 7
+      Data: UnityEngine.Color, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.850980461
+    - Name: 
+      Entry: 4
+      Data: 0.5882353
+    - Name: 
+      Entry: 4
+      Data: 0.356862754
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: text
+      Entry: 1
+      Data: 'Stats:'
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 4|Assets._ProjectGama.Scripts.Scriptable.StatsSection, Assembly-CSharp
+    - Name: columns
+      Entry: 3
+      Data: 2
+    - Name: cellSize
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 300
+    - Name: 
+      Entry: 4
+      Data: 50
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: stats
+      Entry: 7
+      Data: 5|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 8
+    - Name: 
+      Entry: 7
+      Data: 6|Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem, Assembly-CSharp
+    - Name: icon
+      Entry: 10
+      Data: 1
+    - Name: text
+      Entry: 1
+      Data: <color=#A25B5C>Weakness:</color> <b>physical force</b>
+    - Name: textColor
+      Entry: 7
+      Data: UnityEngine.Color, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 7|Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem, Assembly-CSharp
+    - Name: icon
+      Entry: 10
+      Data: 2
+    - Name: text
+      Entry: 1
+      Data: <color=#5ba27c>Resistance:</color> <b>arrows, spears</b>
+    - Name: textColor
+      Entry: 7
+      Data: UnityEngine.Color, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 8|Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem, Assembly-CSharp
+    - Name: icon
+      Entry: 10
+      Data: 1
+    - Name: text
+      Entry: 1
+      Data: <color=#A25B5C>Weakness:</color> <b>explosion</b>
+    - Name: textColor
+      Entry: 7
+      Data: UnityEngine.Color, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 9|Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem, Assembly-CSharp
+    - Name: icon
+      Entry: 10
+      Data: 2
+    - Name: text
+      Entry: 1
+      Data: <color=#5ba27c>Resistance:</color> <b>heat and fire</b>
+    - Name: textColor
+      Entry: 7
+      Data: UnityEngine.Color, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 10|Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem, Assembly-CSharp
+    - Name: icon
+      Entry: 10
+      Data: 1
+    - Name: text
+      Entry: 1
+      Data: <color=#A25B5C>Weakness:</color> <b>melee smashing</b>
+    - Name: textColor
+      Entry: 7
+      Data: UnityEngine.Color, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 11|Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem, Assembly-CSharp
+    - Name: icon
+      Entry: 10
+      Data: 2
+    - Name: text
+      Entry: 1
+      Data: <color=#5ba27c>Resistance:</color> <b>bullets</b>
+    - Name: textColor
+      Entry: 7
+      Data: UnityEngine.Color, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 12|Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem, Assembly-CSharp
+    - Name: icon
+      Entry: 6
+      Data: 
+    - Name: text
+      Entry: 6
+      Data: 
+    - Name: textColor
+      Entry: 7
+      Data: UnityEngine.Color, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 13|Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem, Assembly-CSharp
+    - Name: icon
+      Entry: 10
+      Data: 2
+    - Name: text
+      Entry: 1
+      Data: <color=#5ba27c>Resistance:</color> <b>stun</b>
+    - Name: textColor
+      Entry: 7
+      Data: UnityEngine.Color, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 14|Assets._ProjectGama.Scripts.Scriptable.StatsSection, Assembly-CSharp
+    - Name: columns
+      Entry: 3
+      Data: 2
+    - Name: cellSize
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 300
+    - Name: 
+      Entry: 4
+      Data: 50
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: stats
+      Entry: 7
+      Data: 15|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 4
+    - Name: 
+      Entry: 7
+      Data: 16|Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem, Assembly-CSharp
+    - Name: icon
+      Entry: 10
+      Data: 3
+    - Name: text
+      Entry: 1
+      Data: <color=#A25B5C>HP:</color> <b>TODO</b>
+    - Name: textColor
+      Entry: 7
+      Data: UnityEngine.Color, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 17|Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem, Assembly-CSharp
+    - Name: icon
+      Entry: 10
+      Data: 2
+    - Name: text
+      Entry: 1
+      Data: <color=#5ba27c>Melee damage:</color> <b>TODO</b>
+    - Name: textColor
+      Entry: 7
+      Data: UnityEngine.Color, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 18|Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem, Assembly-CSharp
+    - Name: icon
+      Entry: 6
+      Data: 
+    - Name: text
+      Entry: 1
+      Data: TODO
+    - Name: textColor
+      Entry: 7
+      Data: UnityEngine.Color, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 19|Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem, Assembly-CSharp
+    - Name: icon
+      Entry: 10
+      Data: 2
+    - Name: text
+      Entry: 1
+      Data: TODO
+    - Name: textColor
+      Entry: 7
+      Data: UnityEngine.Color, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 0.76
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 20|Assets._ProjectGama.Scripts.Scriptable.Title, Assembly-CSharp
+    - Name: baseSize
+      Entry: 3
+      Data: 20
+    - Name: color
+      Entry: 7
+      Data: UnityEngine.Color, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.356862754
+    - Name: 
+      Entry: 4
+      Data: 0.572549045
+    - Name: 
+      Entry: 4
+      Data: 0.635294139
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: text
+      Entry: 1
+      Data: 'Advices:'
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 21|Assets._ProjectGama.Scripts.Scriptable.PageTextSection, Assembly-CSharp
+    - Name: baseSize
+      Entry: 3
+      Data: 16
+    - Name: color
+      Entry: 7
+      Data: UnityEngine.Color, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.764151
+    - Name: 
+      Entry: 4
+      Data: 0.764151
+    - Name: 
+      Entry: 4
+      Data: 0.764151
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: text
+      Entry: 1
+      Data: '- Basic shooting traps such as <b>Arrow Trap </b>or <b>Gun Traps</b>
+        don''t do much damage to them. It''s hard to hit a bone!
+
+        - Use Push
+        Traps and smash them into walls combined with <b>Wall Spikes</b>
+
+        -
+        Use smashing melee soldiers such as <b>Knight</b> or <b>Van Dinci</b>
+
+        -
+        Smashing traps such as <b>Rotate Chain Trap</b> are also quite effective
+
+        -
+        Use <b>Solar Burner Trap</b> to eliminate corpses so they don''t clot up
+        your paths'
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 22|Assets._ProjectGama.Scripts.Scriptable.TitleWithLeftImage, Assembly-CSharp
+    - Name: baseSize
+      Entry: 3
+      Data: 24
+    - Name: color
+      Entry: 7
+      Data: UnityEngine.Color, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: text
+      Entry: 6
+      Data: 
+    - Name: imageDimensions
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 150
+    - Name: 
+      Entry: 4
+      Data: 100
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: image
+      Entry: 10
+      Data: 4
+    - Name: layoutHeight
+      Entry: 4
+      Data: 200
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+  header: 

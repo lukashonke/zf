@@ -276,6 +276,16 @@ namespace Assets._ProjectGama.Scripts.Mono
             if (Input.GetKeyDown(KeyCode.Escape))
             {
                 MapEditorEscapeButton.OnClick();
+
+                if (codexWindow.activeSelf)
+                {
+                    CloseCodex();
+                }
+
+                if (popupPage.activeSelf)
+                {
+                    ClosePopupPage();
+                }
             }
 
             if (Gamesystem.Instance.MouseOverUi()) return;
@@ -2903,11 +2913,15 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void OpenCodex()
         {
+            StopTime();
+            
             codexWindow.SetActive(true);
         }
 
         public void CloseCodex()
         {
+            ResumeTime();
+            
             codexWindow.SetActive(false);
         }
 
