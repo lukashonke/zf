@@ -144,13 +144,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         public override int GetCollisionDamage(Entity collidedWith, float collisionVelocity)
         {
-            foreach (Entity childObject in childObjects)
+            if (childObjects != null)
             {
-                if (childObject is WallSpikesTrap wallSpikesTrap)
+                foreach (Entity childObject in childObjects)
                 {
-                    if (wallSpikesTrap.Affects(collidedWith))
+                    if (childObject is WallSpikesTrap wallSpikesTrap)
                     {
-                        return wallSpikesTrap.GetCollisionDamage(collidedWith, collisionVelocity);
+                        if (wallSpikesTrap.Affects(collidedWith))
+                        {
+                            return wallSpikesTrap.GetCollisionDamage(collidedWith, collisionVelocity);
+                        }
                     }
                 }
             }

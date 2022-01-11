@@ -316,6 +316,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public override int GetCollisionDamage(Entity collidedWith, float collisionVelocity)
         {
+            return 0;
             /*if (collidedWith.rb != null)
             {
                 // push trap can deal collision damage only if target is already being pushed
@@ -326,7 +327,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 }
             }*/
             
-            return base.GetCollisionDamage(collidedWith, collisionVelocity);
+            //return base.GetCollisionDamage(collidedWith, collisionVelocity);
         }
 
         private int dealtDamagesPerFire = 0;

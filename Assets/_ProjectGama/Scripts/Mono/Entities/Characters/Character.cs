@@ -1530,11 +1530,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 if (nextCollisionDamageTime < Time.time || !collidedWith.CollisionDamageHasReuse())
                 {
+                    var damage = collidedWith.GetCollisionDamage(this, collisionVelocity);
+                    if (damage <= 0)
+                    {
+                        return;
+                    }
+                    
                     nextCollisionDamageTime = Time.time + collisionDamageInterval;
 
                     var angle = Utils.GetCollisionAngle(collision);
-
-                    var damage = collidedWith.GetCollisionDamage(this, collisionVelocity);
 
                     Utils.CalculateFinalDamage(ref damage, false, AttackType.PhysicalForce, this, collidedWith);
 
