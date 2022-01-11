@@ -3,7 +3,57 @@ guid: 284352f0fa24e7746b6e109b9b61f054
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - AttackSettings: {instanceID: 0}
+  - StartSettings: {instanceID: 0}
+  - scenarioSettings: {instanceID: 0}
+  - buildingSettings: {instanceID: 0}
+  - combatAnimationSettings: {instanceID: 0}
+  - resourceSettings: {instanceID: 0}
+  - visualSettings: {instanceID: 0}
+  - references: {instanceID: 0}
+  - damageSettings: {instanceID: 0}
+  - progressSettings: {instanceID: 0}
+  - priceSettings: {instanceID: 0}
+  - purchasableSettings: {instanceID: 0}
+  - mapgenSettings: {instanceID: 0}
+  - tileSettings: {instanceID: 0}
+  - pathfindingSettings: {instanceID: 0}
+  - performanceSettings: {instanceID: 0}
+  - nameSettings: {instanceID: 0}
+  - pageSettings: {fileID: 11400000, guid: 68922cc7203f4854aba338ab4c89fadf, type: 2}
+  - SkillSystem: {instanceID: 0}
+  - GamespaceCanvas: {instanceID: 0}
+  - ContextMenuManager: {instanceID: 0}
+  - GameobjectSelector: {instanceID: 0}
+  - MapEditor: {instanceID: 0}
+  - Status: {instanceID: 0}
+  - Gamesaver: {instanceID: 0}
+  - ActivityOrchestrator: {instanceID: 0}
+  - FogOfWar: {instanceID: 0}
+  - timeManager: {instanceID: 0}
+  - HoverSelectorManager: {instanceID: 0}
+  - GameobjectHolder: {instanceID: 0}
+  - LightingManager: {instanceID: 0}
+  - NotificationSystem: {instanceID: 0}
+  - TileNotifier: {instanceID: 0}
+  - TextManager: {instanceID: 0}
+  - MapGenSceneSettings: {instanceID: 0}
+  - MinimapController: {instanceID: 0}
+  - CameraHolder: {instanceID: 0}
+  - World: {instanceID: 0}
+  - WorldGenerated: {instanceID: 0}
+  - Grid: {instanceID: 0}
+  - StructuresTilemap: {instanceID: 0}
+  - GroundTilemap: {instanceID: 0}
+  - TerrainTilemap: {instanceID: 0}
+  - CustomFloorsTilemap: {instanceID: 0}
+  - InvisibleObstaclesTilemap: {instanceID: 0}
+  - MapGenTilemap: {instanceID: 0}
+  - damageView: {instanceID: 0}
+  - GridInformation: {instanceID: 0}
+  - trapTriggersParent: {instanceID: 0}
+  - gameactionDropdown: {instanceID: 0}
   executionOrder: -1200
   icon: {instanceID: 0}
   userData: 

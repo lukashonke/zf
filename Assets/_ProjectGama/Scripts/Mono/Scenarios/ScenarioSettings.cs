@@ -11,6 +11,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
+using DarkTonic.MasterAudio;
 using EZCameraShake;
 using Newtonsoft.Json;
 using Sirenix.OdinInspector;
@@ -366,6 +367,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             
             isFinished = false;
             wasSpawned = true;
+
+            MasterAudio.PlaySound("honk");
             
             if (sendNotificationMessage && message != null)
             {
