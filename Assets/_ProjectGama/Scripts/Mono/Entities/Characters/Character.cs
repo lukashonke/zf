@@ -2497,7 +2497,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public bool DoAITick()
         {
-            Ai.OnAITick();
+            Ai?.OnAITick();
             
             return true;
         }

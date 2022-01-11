@@ -94,6 +94,21 @@ namespace Assets._ProjectGama.Scripts.Common
                         break;
                 }
             }
+            else if (currentValue is bool boolValue)
+            {
+                switch (setType)
+                {
+                    case SetType.Set:
+                        targetField.SetValue(target, bool.Parse(value));    
+                        break;
+                    case SetType.Add:
+                        throw new Exception("Bool cannot be added");    
+                        break;
+                    case SetType.Multiply:
+                        throw new Exception("Bool cannot be multiplied");    
+                        break;
+                }
+            }
             else if (currentValue is long longValue)
             {
                 switch (setType)

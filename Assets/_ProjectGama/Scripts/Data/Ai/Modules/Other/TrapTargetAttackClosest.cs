@@ -24,11 +24,6 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
             Custom
         }
 
-        /// <summary>
-        /// how far this entity can see enemies to hate them
-        /// </summary>
-        public float visibilityRange;
-
         private readonly bool setRotationTarget;
         private readonly Func<bool> canRun;
 
@@ -41,7 +36,6 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
         public TrapTargetAttackClosest(float updateInterval, float visibilityRange, bool setRotationTarget, Func<bool> canRun, Quaternion? baseRotation, Func<Entity, bool> canAutoAttackFunc, bool? onlyDead, TargetPriority targetPriority, Func<List<Entity>, Entity> getTargetFromCandidatesFunc=null) : base(updateInterval)
         {
-            this.visibilityRange = visibilityRange;
             this.setRotationTarget = setRotationTarget;
             this.canRun = canRun;
             this.baseRotation = baseRotation;
@@ -66,12 +60,17 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                 return;
             }
 
+            float range = 1;
             float autoshootAngle = 0;
-            if (character is ShootingTrap trap) autoshootAngle = trap.maxAngleToAutoFire;
+            if (character is ShootingTrap trap)
+            {
+                range = trap.maxTriggerDistanceFromTrap;
+                autoshootAngle = trap.maxAngleToAutoFire;
+            }
 
             targets.Clear();
 
-            var colllidersCount = Physics2D.OverlapCircleNonAlloc(character.GetPosition(), visibilityRange, buffer, 
+            var colllidersCount = Physics2D.OverlapCircleNonAlloc(character.GetPosition(), range, buffer, 
                 onlyDead.HasValue 
                     ? (onlyDead == true ? Utils.seeLayerDeadBodyMask : Utils.seeLayerMask) 
                     : Utils.seeLayerDeadBodyAndAliveMask);

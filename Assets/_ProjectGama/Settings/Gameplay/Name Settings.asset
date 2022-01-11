@@ -522,7 +522,7 @@ MonoBehaviour:
   - preview: {fileID: 21300000, guid: 939f47275e0ddec48b17853c663eb875, type: 3}
     prefabId: 83
     name: Bear Trap
-    shortDescription: Captures and holds passing enemies on place.
+    shortDescription: 'Captures passing enemies on place and makes them bleed. '
     additionalDescription: 
   - preview: {fileID: 21300000, guid: 35fd73cb004ef564ba8a66fab299d683, type: 3}
     prefabId: 90

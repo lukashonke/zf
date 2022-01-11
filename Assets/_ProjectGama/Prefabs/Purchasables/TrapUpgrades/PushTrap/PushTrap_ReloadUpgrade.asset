@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62462fb950cd4dd3bff38e051d9a01ce, type: 3}
-  m_Name: DualGunTrap_Upgrade1
+  m_Name: PushTrap_ReloadUpgrade
   m_EditorClassIdentifier: 
   serializationData:
     SerializedFormat: 2
@@ -34,18 +34,20 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-  name: TODO
-  shortDescription: This upgrade has no effects yet.
+  name: Reload Upgrade
+  shortDescription: Increases reload speed of this trap.
   longDescription: 
   icon: {fileID: 0}
   requiresUnlocked: 
   requiresPurchased:
   - {fileID: 11400000, guid: ecf3a8da223e14243b18089774cbb121, type: 2}
   disabledPurchases:
-  - {fileID: 11400000, guid: 2d33bfeaf728dcc4f9483eb0c32d74f1, type: 2}
+  - {fileID: 11400000, guid: 9dc9b10d21967f34b87eb1b53649a31b, type: 2}
   requiresBuiltBuildings: 
   upgradeIndex: 0
   upgradeBranch: 0
-  behaviourTree: {fileID: 0}
-  behaviourTreeRepeated: 0
-  statChanges: []
+  statChanges:
+  - field:
+      _baseInfo: Assets._ProjectGama.Scripts.Mono.Entities.Traps.PushTrap|reloadTrapSpeed
+    setType: 2
+    value: 0.6

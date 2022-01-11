@@ -313,9 +313,9 @@ MonoBehaviour:
   brightness: 1
   shapeType: 0
   absoluteOffset: 0
-  offset: {x: 0, y: 3.5}
+  offset: {x: 0, y: 0}
   boxSize: {x: 5, y: 5}
-  circleRadius: 3.5
+  circleRadius: 7
   innerRadius: 1
   angle: 180
   texture: {fileID: 0}
@@ -720,6 +720,7 @@ MonoBehaviour:
   isMovementStoppedDueToMeleeAttackTime: 0
   meleeDamage: 10
   meleeDamageMul: 1
+  acumulatedHeatDamageMul: 2
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1

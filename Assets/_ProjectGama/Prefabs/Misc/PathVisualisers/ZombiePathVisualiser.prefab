@@ -47,14 +47,90 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   serializationData:
-    SerializedFormat: 0
-    SerializedBytes: 2d01090000006800650061006c00740068004200610072000301110000006d00610072006b0065006400430061007200720069006500640042007900490064002f000000000135000000530079007300740065006d002e004e0075006c006c00610062006c006500600031005b005b00530079007300740065006d002e0049006e007400360034002c0020006d00730063006f0072006c00690062005d005d002c0020006d00730063006f0072006c00690062002e0503010900000064007200610077006e00420079004900640030000000002e0503010e00000072006f0074006100740069006f006e005400610072006700650074002f01000000014a000000530079007300740065006d002e004e0075006c006c00610062006c006500600031005b005b0055006e0069007400790045006e00670069006e0065002e0056006500630074006f00720033002c00200055006e0069007400790045006e00670069006e0065002e0043006f00720065004d006f00640075006c0065005d005d002c0020006d00730063006f0072006c00690062002e05030112000000690064006c00650052006f0074006100740069006f006e005400610072006700650074002f020000000177000000530079007300740065006d002e004e0075006c006c00610062006c006500600031005b005b004100730073006500740073002e005f00500072006f006a00650063007400470061006d0061002e0053006300720069007000740073002e004d006f006e006f002e0045006e007400690074006900650073002e0043006800610072006100630074006500720073002e00490064006c00650052006f0074006100740069006f006e005400610072006700650074002c00200041007300730065006d0062006c0079002d004300530068006100720070005d005d002c0020006d00730063006f0072006c00690062002e0503010b000000610069006d0069006e006700530074006100740065002f0300000001450000005f00500072006f006a00650063007400470061006d0061002e0053006300720069007000740073002e0043006f006d006d006f006e002e00410069006d0069006e0067002e0050006c006100790065007200410069006d0069006e006700530074006100740065002c00200041007300730065006d0062006c0079002d004300530068006100720070002b0105000000610062006f0072007400002d0102000000690064002b010900000063006f006e006600690072006d00650064000003010800000070006f0073006900740069006f006e002f04000000012b00000055006e0069007400790045006e00670069006e0065002e0056006500630074006f00720033002c00200055006e0069007400790045006e00670069006e0065002e0043006f00720065004d006f00640075006c006500200000000020000000002000000000052d0108000000630061006c006c006200610063006b002d011000000070006f006c00790067006f006e0050006f0073006900740069006f006e00730005
+    SerializedFormat: 2
+    SerializedBytes: 
     ReferencedUnityObjects: []
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
-    SerializationNodes: []
+    SerializationNodes:
+    - Name: healthBar
+      Entry: 6
+      Data: 
+    - Name: markedCarriedById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: drawnById
+      Entry: 7
+      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: rotationTarget
+      Entry: 7
+      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: idleRotationTarget
+      Entry: 7
+      Data: System.Nullable`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.IdleRotationTarget,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: aimingState
+      Entry: 7
+      Data: _ProjectGama.Scripts.Common.Aiming.PlayerAimingState, Assembly-CSharp
+    - Name: abort
+      Entry: 5
+      Data: false
+    - Name: id
+      Entry: 6
+      Data: 
+    - Name: confirmed
+      Entry: 5
+      Data: false
+    - Name: position
+      Entry: 7
+      Data: UnityEngine.Vector3, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: callback
+      Entry: 6
+      Data: 
+    - Name: polygonPositions
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
   hp: 1000000
   armor: 0
   maxHp: 1000000
@@ -100,11 +176,14 @@ MonoBehaviour:
   HasKillIndicator: 0
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
+  pushedByTrapTime: 0
   simulatedMonsterClass: 2
   linePathColor: {r: 0.2509804, g: 0.7490196, b: 0.30609703, a: 0.4}
   indicatorPrefab: {fileID: 2249540380647915504, guid: 6ca1af7c0e41a5c4c99bc3a8731c7c1a,
     type: 3}
   spawnedIndicators: []
+  disableLineRenderer: 0
+  disableIndicators: 0
 --- !u!114 &2249540380647915508
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -193,8 +272,8 @@ LineRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 760021439
+  m_SortingLayer: -5
   m_SortingOrder: 1
   m_Positions:
   - {x: -20, y: 0, z: -1}

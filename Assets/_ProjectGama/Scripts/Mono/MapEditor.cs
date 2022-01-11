@@ -286,6 +286,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     ClosePopupPage();
                 }
+
+                if (researchPanelWindow.activeSelf)
+                {
+                    researchPanelWindow.SetActive(false);
+                }
             }
 
             if (Gamesystem.Instance.MouseOverUi()) return;

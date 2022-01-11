@@ -311,11 +311,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             PlaySound(hasSilencedSound ? shotSoundSilenced : shotSound);
 
-            if(shootingEffect != null)
-            {
-                shootingEffect.transform.position = GetMuzzleForEffectPosition(0);
-                shootingEffect.Play();
-            }
+            PlayShootingEffect();
 
             EmitSound(shootEmitNoiseIntensity, 20f);
             nextFireTime = Time.time + fireInterval;
@@ -323,6 +319,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             if (ammo < ammoConsumedOnShot)
             {
                 SetUnloaded();
+            }
+        }
+
+        public virtual void PlayShootingEffect()
+        {
+            if(shootingEffect != null)
+            {
+                shootingEffect.transform.position = GetMuzzleForEffectPosition(0);
+                shootingEffect.Play();
             }
         }
 

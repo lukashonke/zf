@@ -770,6 +770,7 @@ MonoBehaviour:
   isMovementStoppedDueToMeleeAttackTime: 0
   meleeDamage: 10
   meleeDamageMul: 1
+  acumulatedHeatDamageMul: 2
   meleeDamageRandomAdd: 1
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1
@@ -822,10 +823,11 @@ MonoBehaviour:
   fired: 0
   shootDuration: 0.5
   shootSpeed: 20
+  enableStunEffect: 0
   stunEffect:
-    duration: 0
-    onlyOneEffectOfThisTypeOnEntity: 0
-    refreshWhenEffectAdded: 0
+    duration: 10
+    onlyOneEffectOfThisTypeOnEntity: 1
+    refreshWhenEffectAdded: 1
     chance: 1000
   dealDamageOnContact: 30
   dealDamageOnTriggerCollider: 1

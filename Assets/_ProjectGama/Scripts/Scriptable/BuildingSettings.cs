@@ -692,37 +692,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.BallistaTrap,
-                        label = "Ballista",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 300)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity
-                        {
-                            prefab = Gamesystem.References.ballistaTrap,
-                            snapToTileCenter = true
-                        },
-                        material = Gamesystem.References.trapBlueUiMaterial,
-                        requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
-                        ignoreNearbyMonstersChecks = true,
-                        additionalDescription = new List<string>() { "must be built on wall" },
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.DecoyTrap,
-                        label = "Decoy Trap",
-                        priceItems = new ItemCost[] {new ItemCost(GameResource.Wood, 50), new ItemCost(GameResource.DemonEssence, 50)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity
-                        {
-                            prefab = Gamesystem.References.decoyTrap,
-                            snapToTileCenter = true
-                        },
-                        buildOnGround = true,
-                        ignoreNearbyMonstersChecks = true,
-                        additionalDescription = new List<string>() { "you get one for free!", "disappears when destroyed" },
-                    },
-                    new BuildMenuItem
-                    {
                         id = PrefabIds.SoulExtractorTrap,
                         label = "Soul Extractor Trap",
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50), new ItemCost(GameResource.Stone, 50)},
@@ -737,21 +706,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         ignoreNearbyMonstersChecks = true,
                         placeWallBelowItem = woodenWall,
                         additionalDescription = new List<string>() { "must be built on wall" },
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.HealingWell,
-                        label = "Healing Well",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.healingWell,
-                            snapToTileCenter = true
-                        },
-                        buildOnGround = true,
-                        description = "Heals nearby soldiers.",
-                        additionalDescription = new List<string>() { "" },
                     },
                     new BuildMenuItem
                     {
@@ -789,41 +743,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                     },
                     new BuildMenuItem
                     {
-                        id = PrefabIds.ShipCannonTrap,
-                        label = "Cannon trap",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 300), new ItemCost(GameResource.Explosium, 300)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity()
-                        {
-                            prefab = Gamesystem.References.shipCannonTrap,
-                            snapToTileCenter = true
-                        },
-                        material = Gamesystem.References.trapBlueUiMaterial,
-                        ignoreNearbyMonstersChecks = true,
-                        placeWallBelowItem = woodenWall,
-                        additionalDescription = new List<string>() { "must be built on wall", "very loud" },
-                    },
-                    new BuildMenuItem
-                    {
-                        id = PrefabIds.FlamethrowerTrap,
-                        label = "Flamethrower Trap",
-                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 100), new ItemCost(GameResource.Explosium, 200), new ItemCost(GameResource.Iron, 50)},
-                        action = BuildAction.Buy,
-                        entity = new SpawnBuildEntity
-                        {
-                            prefab = Gamesystem.References.flamethrowerTrap,
-                            snapToTileCenter = true
-                        },
-                        material = Gamesystem.References.trapBlueUiMaterial,
-                        requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
-                        ignoreNearbyMonstersChecks = true,
-                        placeWallBelowItem = woodenWall,
-                        additionalDescription = new List<string>() { "must be built on wall" },
-                    },
-                    new BuildMenuItem
-                    {
                         id = PrefabIds.PushTrap,
-                        label = "Push trap", // TODO take from Name settings when Name settings jsou vyplnene a tady odsud to dat pryc spolu s popiskem
+                        label = "Push trap", 
                         priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 100)},
                         action = BuildAction.Buy,
                         entity = new SpawnBuildEntity
@@ -866,6 +787,70 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         description = "Deals damage to nearby enemies.",
                         ignoreNearbyMonstersChecks = true,
                         additionalDescription = new List<string>() {  },
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.BallistaTrap,
+                        label = "Ballista",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 300)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.ballistaTrap,
+                            snapToTileCenter = true
+                        },
+                        material = Gamesystem.References.trapBlueUiMaterial,
+                        requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
+                        ignoreNearbyMonstersChecks = true,
+                        additionalDescription = new List<string>() { "must be built on wall" },
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.DecoyTrap,
+                        label = "Decoy Trap",
+                        priceItems = new ItemCost[] {new ItemCost(GameResource.Wood, 50), new ItemCost(GameResource.DemonEssence, 50)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.decoyTrap,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        ignoreNearbyMonstersChecks = true,
+                        additionalDescription = new List<string>() { "you get one for free!", "disappears when destroyed" },
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.ShipCannonTrap,
+                        label = "Cannon trap",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Stone, 300), new ItemCost(GameResource.Explosium, 300)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.shipCannonTrap,
+                            snapToTileCenter = true
+                        },
+                        material = Gamesystem.References.trapBlueUiMaterial,
+                        ignoreNearbyMonstersChecks = true,
+                        placeWallBelowItem = woodenWall,
+                        additionalDescription = new List<string>() { "must be built on wall", "very loud" },
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.FlamethrowerTrap,
+                        label = "Flamethrower Trap",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 100), new ItemCost(GameResource.Explosium, 200), new ItemCost(GameResource.Iron, 50)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.flamethrowerTrap,
+                            snapToTileCenter = true
+                        },
+                        material = Gamesystem.References.trapBlueUiMaterial,
+                        requiredStructures = new List<Type>() { typeof(Wall), typeof(DynamicSpriteWall) },
+                        ignoreNearbyMonstersChecks = true,
+                        placeWallBelowItem = woodenWall,
+                        additionalDescription = new List<string>() { "must be built on wall" },
                     },
                     new BuildMenuItem
                     {
@@ -915,6 +900,21 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         ignoreNearbyMonstersChecks = true,
                         placeWallBelowItem = woodenWall,
                         additionalDescription = new List<string>() { "must be built on wall", "noisy - attracts monsters" },
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.HealingWell,
+                        label = "Healing Well",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Wood, 50)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.healingWell,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        description = "Heals nearby soldiers.",
+                        additionalDescription = new List<string>() { "" },
                     },
                 }},
                 new BuildMenuCategory { label = "Soldiers", setsWarriorWaypointOnRightClick = true, setsWorkerWaypointOnRightClick = true, items = new List<BuildMenuItem>()

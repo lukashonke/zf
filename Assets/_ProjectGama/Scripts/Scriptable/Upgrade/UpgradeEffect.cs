@@ -72,6 +72,20 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
     }
     
     [Serializable]
+    public class SetAttackType : UpgradeEffect
+    {
+        public AttackType attackType;
+        
+        public override void Apply(Entity e)
+        {
+            if (e is Character ch)
+            {
+                ch.attackType = attackType;
+            }
+        }
+    }
+    
+    [Serializable]
     public class HealFullyEffect : UpgradeEffect
     {
         public override void Apply(Entity e)

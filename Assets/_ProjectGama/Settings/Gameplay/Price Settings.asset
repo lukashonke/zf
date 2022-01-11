@@ -315,8 +315,6 @@ MonoBehaviour:
   - preview: {fileID: 21300000, guid: b97369046f20f564389ef90dd95898c6, type: 3}
     prefabId: 77
     buyCosts:
-    - resource: 1
-      ammount: 50
     - resource: 15
       ammount: 50
     sellReceive: []
@@ -325,7 +323,7 @@ MonoBehaviour:
   - preview: {fileID: 21300000, guid: f861b442126ca124c9157c26331c09ae, type: 3}
     prefabId: 91
     buyCosts:
-    - resource: 2
+    - resource: 1
       ammount: 50
     - resource: 6
       ammount: 50
@@ -335,7 +333,7 @@ MonoBehaviour:
   - preview: {fileID: 21300000, guid: 3ed5db04f2485ad449ff323660e4e462, type: 3}
     prefabId: 48
     buyCosts:
-    - resource: 2
+    - resource: 1
       ammount: 125
     - resource: 6
       ammount: 125
@@ -376,7 +374,9 @@ MonoBehaviour:
     prefabId: 28
     buyCosts:
     - resource: 1
-      ammount: 150
+      ammount: 75
+    - resource: 2
+      ammount: 75
     sellReceive: []
     needsUnlocking: 1
     buildDuration: 16
@@ -384,7 +384,7 @@ MonoBehaviour:
     prefabId: 83
     buyCosts:
     - resource: 15
-      ammount: 75
+      ammount: 50
     sellReceive: []
     needsUnlocking: 1
     buildDuration: 16
@@ -400,9 +400,9 @@ MonoBehaviour:
     prefabId: 29
     buyCosts:
     - resource: 2
-      ammount: 100
+      ammount: 75
     - resource: 15
-      ammount: 50
+      ammount: 75
     sellReceive: []
     needsUnlocking: 1
     buildDuration: 18

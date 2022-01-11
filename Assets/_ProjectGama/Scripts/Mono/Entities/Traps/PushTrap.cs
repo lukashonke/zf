@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using _ProjectGama.Scripts.Common;
 using _ProjectGama.Scripts.Data.Effects.BuffEffects;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
@@ -36,7 +37,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("TODO -- ?? How long does it take for this trap to fully retract - fire.")]
         public float shootDuration = .5f;
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("TODO")]
+        [JsonProperty][FoldoutGroup("Trap")][Tooltip("TODO")][Upgradable]
         public float shootSpeed = .5f;
 
         private float minReloadTime;
@@ -48,9 +49,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         private bool isRetracting = false;
 
         private float status = 0f;
+
+        [Upgradable]
+        public bool enableStunEffect;
         
         public StunEffect stunEffect;
 
+        [Upgradable]
         public int dealDamageOnContact = 0;
         public bool dealDamageOnTriggerCollider = false;
 
@@ -300,7 +305,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                 character.SetPushedByTrap();
 
-                if (stunEffect != null && stunEffect.duration > 0)
+                if (stunEffect != null && enableStunEffect && stunEffect.duration > 0)
                 {
                     character.GetEffects().AddEffect(character, stunEffect);
                 }

@@ -34,6 +34,8 @@
         PercentualDamage = 17,
         
         Poison = 18,
+        
+        SilverBullet = 19,
     }
 
     public static class AttackTypeExtensions

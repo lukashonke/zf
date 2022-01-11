@@ -348,7 +348,7 @@ MonoBehaviour:
   absoluteOffset: 0
   offset: {x: 0, y: 3.5}
   boxSize: {x: 5, y: 5}
-  circleRadius: 3.5
+  circleRadius: 7
   innerRadius: 1
   angle: 180
   texture: {fileID: 0}
@@ -682,6 +682,7 @@ MonoBehaviour:
   HasKillIndicator: 0
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
+  pushedByTrapTime: 0
   colliderWithWalls: {fileID: 0}
   receiveDamageEffect: {fileID: 0}
   onDieEffect: {fileID: 0}
@@ -752,6 +753,7 @@ MonoBehaviour:
   isMovementStoppedDueToMeleeAttackTime: 0
   meleeDamage: 10
   meleeDamageMul: 1
+  acumulatedHeatDamageMul: 2
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1
