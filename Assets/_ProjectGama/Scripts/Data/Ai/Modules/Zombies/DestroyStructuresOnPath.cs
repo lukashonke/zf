@@ -22,7 +22,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         
         private const float nextCheckNearbyIntervalAdd = 1f;
 
-        private const int aggroGenerated = 3;
+        private const int aggroGenerated = 4;
 
         private List<Structure> structures = new List<Structure>();
 

@@ -34,7 +34,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
         /// <summary>
         /// ammount of aggression to be added to the enemy which was just spoted for the first time
         /// </summary>
-        public int firstAggressionAddPerTick = 1000;
+        public int firstAggressionAddPerTick = 20;
 
         /// <summary>
         /// ammount of aggression to add per already visible enemies. Runs in every Update() loop (about 2-4 times / sec)

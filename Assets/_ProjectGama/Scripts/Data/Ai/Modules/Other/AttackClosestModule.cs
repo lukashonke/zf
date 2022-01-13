@@ -64,14 +64,25 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                 }
             }
 
+            if (character.AggressionPoints.Any())
+            {
+                foreach (Entity e in character.AggressionPoints.Select(v => v.Key).Where(e => !e.isAlive).ToArray())
+                {
+                    character.Ai.ResetAggression(e);
+                }
+            }
+            
             if (character.AggressionPoints.Count == 0)
             {
-                return;
-            }
+                character.SetAttackTarget(null);
 
-            foreach (Entity e in character.AggressionPoints.Select(v => v.Key).Where(e => !e.isAlive).ToArray())
-            {
-                character.Ai.ResetAggression(e);
+                if (rotateToAttackTarget)
+                {
+                    character.SetMovementAutorotation(true);
+                    character.SetRotationTarget(null);
+                }
+                
+                return;
             }
 
             var nearby = character.AggressionPoints.Select(v => v.Key).OrderBy(c => Utils.Dist2(character.GetPosition(), c.GetBoundsPosition(character.GetPosition()))).ToList();

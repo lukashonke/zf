@@ -1212,7 +1212,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         if (dealer.GetRepresentingEntity().CanGenerateAggressionInOthers())
                         {
-                            Ai.AddAggression(dealer.GetRepresentingEntity(), damage, damage*10);
+                            Ai.AddAggression(dealer.GetRepresentingEntity(), damage, damage);
                         }
                     }
                 }

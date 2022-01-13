@@ -826,6 +826,10 @@ MonoBehaviour:
   nextFireTime: 0
   nextCanResetRotationTime: 0
   IsReloaded: 0
+  muzzles:
+  - {fileID: 3877611198071934966}
+  shootingEffects:
+  - {fileID: 4099534640170459282}
 --- !u!114 &6568586468653286134
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1240,6 +1244,12 @@ PrefabInstance:
 --- !u!4 &955926755012229338 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6973853642480909240, guid: 3c677b2c0676ad544b6a08c58b38824b,
+    type: 3}
+  m_PrefabInstance: {fileID: 7893746515115033442}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &4099534640170459282 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 6154241085035783152, guid: 3c677b2c0676ad544b6a08c58b38824b,
     type: 3}
   m_PrefabInstance: {fileID: 7893746515115033442}
   m_PrefabAsset: {fileID: 0}
