@@ -16,7 +16,7 @@ MonoBehaviour:
   deleteDllAfterBuilds: 1
   AutomateForAllAOTPlatforms: 1
   automateForPlatforms: 1300000005000000
-  lastScan: 637765663762480549
+  lastScan: 637777127393249091
   supportSerializedTypes:
   - TypeName: Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types.AbstractPrefabVariantType,
       Assembly-CSharp
@@ -75,6 +75,9 @@ MonoBehaviour:
     IsCustom: 0
     Emit: 1
   - TypeName: System.Boolean, mscorlib
+    IsCustom: 0
+    Emit: 1
+  - TypeName: Assets._ProjectGama.Scripts.Scriptable.Upgrade.BoostFieldOfView, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffects.BoostKillRewardEffect,
@@ -324,6 +327,11 @@ MonoBehaviour:
       mscorlib]], mscorlib
     IsCustom: 0
     Emit: 1
+  - TypeName: System.Collections.Generic.GenericEqualityComparer`1[[System.ValueTuple`2[[Assets._ProjectGama.Scripts.Common.PrefabIds,
+      Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage, Assembly-CSharp]],
+      mscorlib]], mscorlib
+    IsCustom: 0
+    Emit: 1
   - TypeName: System.Collections.Generic.HashSet`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.Character,
       Assembly-CSharp]], System.Core
     IsCustom: 0
@@ -419,6 +427,11 @@ MonoBehaviour:
       mscorlib
     IsCustom: 0
     Emit: 1
+  - TypeName: System.Collections.Generic.IEqualityComparer`1[[System.ValueTuple`2[[Assets._ProjectGama.Scripts.Common.PrefabIds,
+      Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage, Assembly-CSharp]],
+      mscorlib]], mscorlib
+    IsCustom: 0
+    Emit: 1
   - TypeName: System.Linq.ILookup`2[[Assets._ProjectGama.Scripts.Common.PrefabIds,
       Assembly-CSharp],[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
       Assembly-CSharp]], System.Core
@@ -428,6 +441,9 @@ MonoBehaviour:
     IsCustom: 0
     Emit: 1
   - TypeName: System.Nullable`1[[System.Int32, mscorlib]], mscorlib
+    IsCustom: 0
+    Emit: 1
+  - TypeName: Assets._ProjectGama.Scripts.Scriptable.IPageSection, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Mono.Building.ItemCost, Assembly-CSharp
@@ -456,6 +472,10 @@ MonoBehaviour:
       Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
+  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.IPageSection,
+      Assembly-CSharp]], mscorlib
+    IsCustom: 0
+    Emit: 1
   - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings,
       Assembly-CSharp]], mscorlib
     IsCustom: 0
@@ -478,6 +498,10 @@ MonoBehaviour:
     Emit: 1
   - TypeName: System.Collections.Generic.List`1[[UnityEngine.Sprite, UnityEngine.CoreModule]],
       mscorlib
+    IsCustom: 0
+    Emit: 1
+  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem,
+      Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
   - TypeName: System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
@@ -556,6 +580,9 @@ MonoBehaviour:
       Assembly-CSharp
     IsCustom: 0
     Emit: 1
+  - TypeName: Assets._ProjectGama.Scripts.Scriptable.PageTextSection, Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types.PassivePrefabVariantType,
       Assembly-CSharp
     IsCustom: 0
@@ -575,14 +602,10 @@ MonoBehaviour:
   - TypeName: _ProjectGama.Scripts.Common.Aiming.PolygonAiming, Assembly-CSharp
     IsCustom: 0
     Emit: 1
-  - TypeName: Shapes.PolylineJoins, ShapesRuntime
+  - TypeName: Shapes.PolylineJoins, Assembly-CSharp-firstpass
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Common.PrefabIds, Assembly-CSharp
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Nullable`1[[Assets._ProjectGama.Scripts.Common.PrefabIds, Assembly-CSharp]],
-      mscorlib
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Scriptable.PrefabVisualSettings, Assembly-CSharp
@@ -602,6 +625,9 @@ MonoBehaviour:
   - TypeName: Assets._ProjectGama.Scripts.Mono.Rooms.RoomType, Assembly-CSharp
     IsCustom: 0
     Emit: 1
+  - TypeName: Assets._ProjectGama.Scripts.Scriptable.Upgrade.SetAttackType, Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Scriptable.ShadowType, Assembly-CSharp
     IsCustom: 0
     Emit: 1
@@ -615,6 +641,12 @@ MonoBehaviour:
     IsCustom: 0
     Emit: 1
   - TypeName: UnityEngine.Sprite, UnityEngine.CoreModule
+    IsCustom: 0
+    Emit: 1
+  - TypeName: Assets._ProjectGama.Scripts.Scriptable.StatsSection, Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
+  - TypeName: Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Mono.StatusbarData, Assembly-CSharp
@@ -648,6 +680,12 @@ MonoBehaviour:
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Mono.Building.TileType, Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
+  - TypeName: Assets._ProjectGama.Scripts.Scriptable.Title, Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
+  - TypeName: Assets._ProjectGama.Scripts.Scriptable.TitleWithLeftImage, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: UnityEngine.Transform, UnityEngine.CoreModule
@@ -691,13 +729,6 @@ MonoBehaviour:
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Mono.Entities.Characters.Worker+CarryingInfo,
       Assembly-CSharp
-    IsCustom: 0
-    Emit: 1
-  - TypeName: Assets._ProjectGama.Scripts.Common.ZombieClass, Assembly-CSharp
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Nullable`1[[Assets._ProjectGama.Scripts.Common.ZombieClass,
-      Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage, Assembly-CSharp

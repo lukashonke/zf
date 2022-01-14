@@ -574,15 +574,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                 {
                     if (kp.hasUpdateCurve)
                     {
-                        kp.countPerMinute = kp.curve.Evaluate(Time.time);
+                        kp.countPerMinute = kp.curve.Evaluate(Time.time-kp.startAtTime);
                     }
-                    kp.Recalculate(Time.time);
+                    kp.Recalculate(Time.time-kp.startAtTime);
                 }
                 
                 if (kp.nextSpawnTime > 0 && kp.nextSpawnTime < Time.time)
                 {
                     kp.lastSpawnTime = Time.time;
-                    kp.nextSpawnTime = kp.lastSpawnTime + (60 / kp.GetCountPerMinute(Time.time));
+                    kp.nextSpawnTime = kp.lastSpawnTime + (60 / kp.GetCountPerMinute(Time.time-kp.startAtTime));
 
                     List<Transform> spawnPositions;
                     bool doSpawnOnAllSpawns = false;
@@ -763,7 +763,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
         public float CalcRandomMul(float time)
         {
-            var val = Mathf.Sin((time - startAtTime) * Mathf.PI / (randomizePeriod / 2f) +
+            var val = Mathf.Sin((time) * Mathf.PI / (randomizePeriod / 2f) +
                                 (randomizeShift * Mathf.PI / 2)) * randomizeMul + randomizeAdd;
 
             if (randomizeAbs)
@@ -776,7 +776,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
         public float GetCountPerMinute(float time)
         {
-            if(randomizeCount) return countPerMinute * CalcRandomMul(time) + (time-startAtTime) * randomizeIncreasePerSecond;
+            if(randomizeCount) return countPerMinute * CalcRandomMul(time) + (time) * randomizeIncreasePerSecond;
 
             return countPerMinute;
         }

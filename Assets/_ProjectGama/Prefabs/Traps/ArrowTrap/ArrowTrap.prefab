@@ -731,6 +731,7 @@ MonoBehaviour:
   isMovementStoppedDueToMeleeAttackTime: 0
   meleeDamage: 1
   meleeDamageMul: 1
+  acumulatedHeatDamageMul: 2
   meleeDamageRandomAdd: 1
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1

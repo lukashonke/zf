@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 32705095adec4821b27fc5540b9fe40d, type: 3}
-  m_Name: NextAttackMonster
+  m_Name: NextAttackMonster_Werewolf
   m_EditorClassIdentifier: 
   serializationData:
     SerializedFormat: 2
@@ -104,7 +104,7 @@ MonoBehaviour:
     - Name: text
       Entry: 1
       Data: "<b>Your incredibly accurate genius senses tell you that when night comes,
-        \nyou will be attacked by <color=#D95E5B>zombies, skeletons and werewolves</color></b>\n\nYou
+        \nyou will be also be attacked by <color=#D95E5B>werewolves.</color></b>\n\nYou
         should prepare your defences accordingly! \n\nRead the <color=#5B92A2><b>codex</b></color>
         to find out weaknesses about monsters."
     - Name: 
