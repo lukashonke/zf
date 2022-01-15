@@ -30,14 +30,14 @@ MonoBehaviour:
     purchasables:
     - slot: 0
       buyCosts:
-      - resource: 1
-        ammount: 250
+      - resource: 0
+        ammount: 300
       buyDuration: 0
       purchasable: {fileID: 11400000, guid: 0a2c12bca92622143881a33bec69a68a, type: 2}
     - slot: 0
       buyCosts:
-      - resource: 1
-        ammount: 250
+      - resource: 0
+        ammount: 300
       buyDuration: 0
       purchasable: {fileID: 11400000, guid: 71e2e0075f94db44495d7db42ed21c4d, type: 2}
   - preview: {fileID: 21300000, guid: 8bdb278832aca914f80d848ce8e29de8, type: 3}
@@ -81,18 +81,14 @@ MonoBehaviour:
     purchasables:
     - slot: 0
       buyCosts:
-      - resource: 1
-        ammount: 150
-      - resource: 2
-        ammount: 150
+      - resource: 0
+        ammount: 200
       buyDuration: 0
       purchasable: {fileID: 11400000, guid: bd35b89bc518ad248afbb3a035c54872, type: 2}
     - slot: 0
       buyCosts:
-      - resource: 1
-        ammount: 150
-      - resource: 2
-        ammount: 150
+      - resource: 0
+        ammount: 200
       buyDuration: 0
       purchasable: {fileID: 11400000, guid: 9dc9b10d21967f34b87eb1b53649a31b, type: 2}
   - preview: {fileID: 21300000, guid: f320ec72c2e00fc4a9fc46954bf55251, type: 3}
@@ -156,18 +152,14 @@ MonoBehaviour:
     purchasables:
     - slot: 0
       buyCosts:
-      - resource: 1
-        ammount: 250
-      - resource: 6
-        ammount: 250
+      - resource: 0
+        ammount: 450
       buyDuration: 0
       purchasable: {fileID: 11400000, guid: 2572d16c7afdcbb4fb81e1a005cd4c75, type: 2}
     - slot: 0
       buyCosts:
-      - resource: 1
-        ammount: 250
-      - resource: 6
-        ammount: 250
+      - resource: 0
+        ammount: 450
       buyDuration: 0
       purchasable: {fileID: 11400000, guid: 2d33bfeaf728dcc4f9483eb0c32d74f1, type: 2}
   - preview: {fileID: 21300000, guid: cab4ee9c698cc524099e43d2d43fafcc, type: 3}
@@ -248,13 +240,13 @@ MonoBehaviour:
     purchasables:
     - slot: 0
       buyCosts:
-      - resource: 1
-        ammount: 100
+      - resource: 0
+        ammount: 150
       buyDuration: 0
       purchasable: {fileID: 11400000, guid: 053efe05a100fe546b41f7153a669dd5, type: 2}
     - slot: 0
       buyCosts:
-      - resource: 1
+      - resource: 0
         ammount: 150
       buyDuration: 0
       purchasable: {fileID: 11400000, guid: b5a4370ab67e19a40828e03733d7d1a8, type: 2}
@@ -263,18 +255,14 @@ MonoBehaviour:
     purchasables:
     - slot: 0
       buyCosts:
-      - resource: 1
-        ammount: 100
-      - resource: 6
-        ammount: 100
+      - resource: 0
+        ammount: 300
       buyDuration: 0
       purchasable: {fileID: 11400000, guid: a1fc637c7e2ad5d498a4dff05f34cdfe, type: 2}
     - slot: 0
       buyCosts:
-      - resource: 1
-        ammount: 100
-      - resource: 6
-        ammount: 100
+      - resource: 0
+        ammount: 300
       buyDuration: 0
       purchasable: {fileID: 11400000, guid: 47ee43c3497092c41b26c1ec1f7973df, type: 2}
   - preview: {fileID: 21300000, guid: 97430fed1d15eae41bb7713700f3cbc8, type: 3}
@@ -282,27 +270,19 @@ MonoBehaviour:
     purchasables:
     - slot: 0
       buyCosts:
-      - resource: 1
-        ammount: 100
-      - resource: 2
-        ammount: 100
+      - resource: 0
+        ammount: 200
       buyDuration: 0
       purchasable: {fileID: 11400000, guid: fa0b0ca2baed9b142adec2bef71abb27, type: 2}
     - slot: 0
       buyCosts:
-      - resource: 1
-        ammount: 100
-      - resource: 2
-        ammount: 100
+      - resource: 0
+        ammount: 200
       buyDuration: 0
       purchasable: {fileID: 11400000, guid: 1b0360c780644154a939741b0f2ca5d1, type: 2}
   - preview: {fileID: 21300000, guid: 65d4e6e922da2ac4da4f98efc4fbeb86, type: 3}
     prefabId: 94
     purchasables:
-    - slot: 0
-      buyCosts: []
-      buyDuration: 0
-      purchasable: {fileID: 11400000, guid: d8b30e4392742c144a91196e39dbb43c, type: 2}
     - slot: 4
       buyCosts:
       - resource: 0
@@ -382,7 +362,7 @@ MonoBehaviour:
       - resource: 0
         ammount: 400
       - resource: 1
-        ammount: 100
+        ammount: 50
       buyDuration: 30
       purchasable: {fileID: 11400000, guid: 83a61e9d73591e84783d6fb80567e7c2, type: 2}
     - slot: 1
@@ -390,7 +370,7 @@ MonoBehaviour:
       - resource: 0
         ammount: 400
       - resource: 2
-        ammount: 100
+        ammount: 50
       buyDuration: 30
       purchasable: {fileID: 11400000, guid: 574946e7465a43848b93c0675c835a37, type: 2}
     - slot: 2
@@ -398,7 +378,7 @@ MonoBehaviour:
       - resource: 0
         ammount: 400
       - resource: 6
-        ammount: 100
+        ammount: 50
       buyDuration: 30
       purchasable: {fileID: 11400000, guid: 9d16729745608bc43a5a90a9a08e529e, type: 2}
     - slot: 3
@@ -406,7 +386,7 @@ MonoBehaviour:
       - resource: 0
         ammount: 400
       - resource: 15
-        ammount: 100
+        ammount: 50
       buyDuration: 30
       purchasable: {fileID: 11400000, guid: 7c16ef6691226e94d958cc54cc13d311, type: 2}
   - preview: {fileID: 21300000, guid: cdc56a87e29f06d478ed7f6dc15c8191, type: 3}
@@ -452,6 +432,8 @@ MonoBehaviour:
       purchasable: {fileID: 11400000, guid: b175f448eb6f1b443a0d7cddcb120925, type: 2}
     - slot: 4
       buyCosts:
+      - resource: 0
+        ammount: 400
       - resource: 15
         ammount: 200
       buyDuration: 30
@@ -471,7 +453,7 @@ MonoBehaviour:
     - slot: 4
       buyCosts:
       - resource: 0
-        ammount: 200
+        ammount: 400
       - resource: 1
         ammount: 50
       buyDuration: 30
@@ -479,7 +461,7 @@ MonoBehaviour:
     - slot: 5
       buyCosts:
       - resource: 0
-        ammount: 200
+        ammount: 400
       - resource: 2
         ammount: 50
       buyDuration: 30
@@ -490,7 +472,7 @@ MonoBehaviour:
     - slot: 4
       buyCosts:
       - resource: 0
-        ammount: 200
+        ammount: 400
       - resource: 6
         ammount: 50
       buyDuration: 30
@@ -498,7 +480,7 @@ MonoBehaviour:
     - slot: 5
       buyCosts:
       - resource: 0
-        ammount: 200
+        ammount: 400
       - resource: 15
         ammount: 50
       buyDuration: 30
@@ -508,13 +490,13 @@ MonoBehaviour:
     purchasables:
     - slot: 0
       buyCosts:
-      - resource: 1
+      - resource: 0
         ammount: 200
       buyDuration: 0
       purchasable: {fileID: 11400000, guid: 1ec058d4adb262d4a9365665e4883ca1, type: 2}
     - slot: 0
       buyCosts:
-      - resource: 1
+      - resource: 0
         ammount: 200
       buyDuration: 0
       purchasable: {fileID: 11400000, guid: 20a926c2f5460e8418769a3b1618bdd4, type: 2}

@@ -360,7 +360,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
 
             Player playSoundFrom = null;
             
-            selected = selected.OrderBy(c => c.GetEntityId()).ToList();
+            selected = selected.Where(ch =>
+            {
+                if (ch is Player p)
+                {
+                    return p.CanBeControlledByPlayer();
+                }
+
+                return true;
+            }).OrderBy(c => c.GetEntityId()).ToList();
 
             foreach (Character character in selected.ToArray())
             {

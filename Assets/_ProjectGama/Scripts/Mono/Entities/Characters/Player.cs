@@ -526,6 +526,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
+        public virtual bool CanBeControlledByPlayer()
+        {
+            return true;
+        }
+
         /// <summary>
         /// called when player right clicks and issues an order to a selected Player.
         /// Used to handle actions when clicked specific objects (such as when clicked at tree, order player to chop it down)

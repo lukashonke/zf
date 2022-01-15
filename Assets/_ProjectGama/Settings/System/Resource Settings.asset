@@ -173,3 +173,4 @@ MonoBehaviour:
       ammount: 1
     craftDuration: 4
   initialPopulationLimitBoost: 10
+  automaticWorkerManagement: 1

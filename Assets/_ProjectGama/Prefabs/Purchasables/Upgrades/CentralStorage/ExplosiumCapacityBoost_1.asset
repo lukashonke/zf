@@ -48,7 +48,7 @@ MonoBehaviour:
       Entry: 8
       Data: 
   name: Explosium Storage Capacity
-  shortDescription: Increases Explosium Capacity by 500.
+  shortDescription: Increases Explosium Capacity by 1000.
   longDescription: 
   icon: {fileID: 21300000, guid: d22be2126a8d7534d91c8a49ffcc7e2a, type: 3}
   requiresUnlocked: 
@@ -57,11 +57,9 @@ MonoBehaviour:
   requiresBuiltBuildings: 
   canBuyOnlyOneGlobally: 1
   target: 1
-  behaviourTree: {fileID: 0}
-  behaviourTreeRepeated: 0
   statChanges:
   - field:
       _baseInfo: _ProjectGama.Scripts.Common.UpgradableConstants|explosiumCapacityAdd
     setType: 1
-    value: 500
+    value: 1000
   unlocks: 

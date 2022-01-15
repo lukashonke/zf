@@ -1736,6 +1736,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             UpdateOrderVisualization();
         }
 
+        public override bool CanBeControlledByPlayer()
+        {
+            if (Gamesystem.Instance.resourceSettings.automaticWorkerManagement)
+            {
+                return false;
+            }
+
+            return true;
+        }
+
         public override bool OnGoToOrder(Vector3 goToPosition)
         {
             //var roomAtPos = RoomUtils.GetRoomAtPosition(goToPosition);

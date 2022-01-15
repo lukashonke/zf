@@ -48,7 +48,7 @@ MonoBehaviour:
       Entry: 8
       Data: 
   name: Stone Storage Capacity
-  shortDescription: Increases Stone Capacity by 500.
+  shortDescription: Increases Stone Capacity by 1000.
   longDescription: 
   icon: {fileID: 21300000, guid: 051c5441200d26f4ba9572f6b59ea7f7, type: 3}
   requiresUnlocked: 
@@ -57,11 +57,9 @@ MonoBehaviour:
   requiresBuiltBuildings: 
   canBuyOnlyOneGlobally: 1
   target: 1
-  behaviourTree: {fileID: 0}
-  behaviourTreeRepeated: 0
   statChanges:
   - field:
       _baseInfo: _ProjectGama.Scripts.Common.UpgradableConstants|stoneCapacityAdd
     setType: 1
-    value: 500
+    value: 1000
   unlocks: 

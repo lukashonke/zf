@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using TMPro;
@@ -76,7 +77,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
 
         public virtual void OnSelect(List<Entity> selectedEntities, int value)
         {
-            onClick(selectedEntities, value);
+            onClick(selectedEntities.Where(s =>
+            {
+                if (s is Player player)
+                {
+                    return player.CanBeControlledByPlayer();
+                }
+
+                return true;
+            }).ToList(), value);
         }
 
         public virtual void OnPointerEnter()

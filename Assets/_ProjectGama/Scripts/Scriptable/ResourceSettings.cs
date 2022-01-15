@@ -17,6 +17,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         public List<TradeItem> resources = new List<TradeItem>();
         
         public int initialPopulationLimitBoost = 20;
+
+        public bool automaticWorkerManagement;
     }
 
     [Serializable]

@@ -1,20 +1,32 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Common.Attributes;
+using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
 using Assets._ProjectGama.Scripts.Mono.Entities.Item;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
+using UnityEngine;
+using Tree = Assets._ProjectGama.Scripts.Mono.Entities.Environment.Tree;
 
 namespace _ProjectGama.Scripts.Mono.Entities.Structures.Buildings
 {
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class ResourceCollector : StorageBox
     {
+        [Upgradable]
+        public int workersCount = 3;
+
+        private List<Worker> workers;
+
         public ResourceCollector()
         {
         }
@@ -23,7 +35,91 @@ namespace _ProjectGama.Scripts.Mono.Entities.Structures.Buildings
         {
             return typeof(StorageBox);
         }
-        
+
+        public override void Start()
+        {
+            base.Start();
+            
+            if (Gamesystem.Instance.resourceSettings.automaticWorkerManagement)
+            {
+                workers = new List<Worker>();
+                StartCoroutine(WorkerManagementCoroutine());
+            }
+        }
+
+        private IEnumerator WorkerManagementCoroutine()
+        {
+            var waiter = new WaitForSeconds(1f);
+            while (this != null && isAlive)
+            {
+                for (int i = workers.Count - 1; i >= 0; i--)
+                {
+                    var worker = workers[i];
+                    if (worker == null || !worker.isAlive)
+                    {
+                        workers.RemoveAt(i);
+                    }
+                }
+                
+                //TODO replace delay when killed
+
+                if (workers.Count < workersCount)
+                {
+                    for (int i = workers.Count; i < workersCount; i++)
+                    {
+                        var spawnedGo = Gamesystem.CreateObject(Gamesystem.References.workerPrefab, GetPosition(), true);
+                        var worker = spawnedGo.GetEntity() as Worker;
+                        
+                        workers.Add(worker);
+
+                        OnWorkerSpawned(worker);
+                    }
+                }
+                
+                yield return waiter;
+            }
+        }
+
+        private void OnWorkerSpawned(Worker worker)
+        {
+            var buffer = new Collider2D[4096];
+            var count = Utils.GetObjectsAtPosition(GetPosition(), buffer, 20f);
+
+            Entity nearestResource = null;
+            float nearestResourceDist = float.MaxValue;
+
+            for (int i = 0; i < count; i++)
+            {
+                var collider = buffer[i];
+                if (collider == null || collider.gameObject == null) continue;
+
+                var entity = collider.gameObject.GetEntity();
+                if (entity == null || !entity.isAlive) continue;
+
+                if (entity is Tree || entity is Rock)
+                {
+                    var dist = Utils.Dist2(entity.GetPosition(), this.GetPosition());
+                    if (dist < nearestResourceDist)
+                    {
+                        nearestResource = entity;
+                        nearestResourceDist = dist;
+                    }
+                }
+            }
+
+            if (nearestResource != null)
+            {
+                if (nearestResource is Tree)
+                {
+                    worker.SetWorkFocus(WorkerFocus.Woodcutter);
+                }
+                else
+                {
+                    worker.SetWorkFocus(WorkerFocus.Miner);
+                }
+            }
+        }
+
         public bool CanHarvest(Entity entity)
         {
             if (entity is Tree && GetCollectedResources().Contains(GameResource.Wood))
