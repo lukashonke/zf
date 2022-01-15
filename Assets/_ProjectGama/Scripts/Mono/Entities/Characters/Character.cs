@@ -452,7 +452,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (renderer != null)
             {
-                renderer.sortingOrder = Random.Range(1, 1000);
+                if (this is Soldier)
+                {
+                    renderer.sortingOrder = Random.Range(1000, 2000);
+                }
+                else
+                {
+                    renderer.sortingOrder = Random.Range(1, 999);
+                }
             }
             
             if (statusbar != null)

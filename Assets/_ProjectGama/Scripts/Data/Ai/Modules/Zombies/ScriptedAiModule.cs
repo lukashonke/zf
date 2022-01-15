@@ -129,7 +129,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
 
                         if (moveToPlayerOrDefaultBuildingCalculatedResult)
                         {
-                            var randomBuilding = Utils.GetRandomPlayerBuilding(PrefabIds.BaseCenter);
+                            var randomBuilding = Utils.GetRandomPlayerBuilding(PrefabIds.ResourceCollectorBasic, PrefabIds.ResourceCollectorAdvanced);
                             if (randomBuilding != null)
                             {
                                 moveToPlayerOrDefaultBuildingCalculatedResultDestination = randomBuilding.GetPosition();

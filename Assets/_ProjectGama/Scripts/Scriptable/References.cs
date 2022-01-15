@@ -302,6 +302,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Sprites")] public Sprite reloadIndicatorRed;
         [Required] [FoldoutGroup("Sprites")] public Sprite reloadIndicatorYellow;
         [Required] [FoldoutGroup("Sprites")] public Sprite reloadIndicatorGreen;
+        [Required] [FoldoutGroup("Sprites")] public Sprite trapIndicatorDefault;
+        [Required] [FoldoutGroup("Sprites")] public Sprite trapIndicatorUpgrade1;
+        [Required] [FoldoutGroup("Sprites")] public Sprite trapIndicatorUpgrade2;
 
 
         public Dictionary<string, GameObject> dynamicReference = new Dictionary<string, GameObject>();

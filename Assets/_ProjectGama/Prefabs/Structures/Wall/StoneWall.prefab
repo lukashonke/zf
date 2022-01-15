@@ -199,6 +199,7 @@ MonoBehaviour:
   HasKillIndicator: 0
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
+  pushedByTrapTime: 0
   spawnUnitPosition: {fileID: 0}
   tile: {fileID: 11400000, guid: e20c6ffb3a2505b4495b8d6d3e34ca02, type: 2}
   damageOverlay: {fileID: 6864439217859733028}
@@ -223,6 +224,8 @@ MonoBehaviour:
   isWalkable: 1
   buildingBoost: 0
   material: 1
+  experienceAwarded: 0
+  experienceAwardedRadius: 20
   isBuilding: 0
   canSurroundRooms: 1
   pathfindingTag: 10
@@ -385,7 +388,7 @@ MonoBehaviour:
     invertX: 0
     invertY: 0
     depth: 1
-    spriteRenderer: {fileID: 0}
+    spriteRenderer: {fileID: 6713588047526161907}
   mainShape:
     shadowType: 3
     maskType: 1
@@ -555,9 +558,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingLayerID: 96351001
+  m_SortingLayer: -7
+  m_SortingOrder: 10
   m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

@@ -70,7 +70,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             
             if (reloadIndicator != null)
             {
-                reloadIndicator.UpdateState(ReloadIndicator.ReloadState.Reloaded);
+                reloadIndicator.UpdateState(forcedIndicatorState);
             }
         }
 

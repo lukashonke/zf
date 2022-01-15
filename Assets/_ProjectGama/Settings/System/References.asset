@@ -499,3 +499,9 @@ MonoBehaviour:
     type: 3}
   reloadIndicatorGreen: {fileID: 21300000, guid: 7b784709715bda14aa7ff677b82479dd,
     type: 3}
+  trapIndicatorDefault: {fileID: 21300000, guid: f40a418b3ecae6a4c97222bca10d78cf,
+    type: 3}
+  trapIndicatorUpgrade1: {fileID: 21300000, guid: b3d9aa62c75ff104eaac8e4dd6e26521,
+    type: 3}
+  trapIndicatorUpgrade2: {fileID: 21300000, guid: a173b4153b7bbad419282d1fe28cb564,
+    type: 3}

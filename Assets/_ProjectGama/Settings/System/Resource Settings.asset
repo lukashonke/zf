@@ -40,7 +40,7 @@ MonoBehaviour:
     initialAmount: 0
     visibleInResourcesOverview: 1
     slotTaken: 100
-    initialLimitInStorage: 500
+    initialLimitInStorage: 1000
     activityPointPerResource: 0
     boughtAmountFirstButton: 10
     boughtAmountSecondButton: 100
@@ -54,7 +54,7 @@ MonoBehaviour:
     initialAmount: 0
     visibleInResourcesOverview: 1
     slotTaken: 100
-    initialLimitInStorage: 500
+    initialLimitInStorage: 1000
     activityPointPerResource: 0
     boughtAmountFirstButton: 10
     boughtAmountSecondButton: 100
@@ -113,6 +113,20 @@ MonoBehaviour:
     costToCraft: []
     craftDuration: 10
   - resource: 6
+    initialAmount: 0
+    visibleInResourcesOverview: 1
+    slotTaken: 100
+    initialLimitInStorage: 1000
+    activityPointPerResource: 0
+    boughtAmountFirstButton: 10
+    boughtAmountSecondButton: 100
+    canBeBoughtForMoney: 0
+    priceFor1WhenBoughtForMoney: 1
+    canBeCrafted: 0
+    craftAmmount: 1
+    costToCraft: []
+    craftDuration: 0
+  - resource: 15
     initialAmount: 0
     visibleInResourcesOverview: 1
     slotTaken: 100

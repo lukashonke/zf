@@ -55,7 +55,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             if (reloadIndicator != null)
             {
-                reloadIndicator.UpdateState(ReloadIndicator.ReloadState.Reloading);
+                reloadIndicator.UpdateState(forcedIndicatorState);
             }
 
             PlaySound(reloadStartSound);
@@ -75,7 +75,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             if (reloadIndicator != null)
             {
-                reloadIndicator.UpdateState(ReloadIndicator.ReloadState.Reloaded);
+                reloadIndicator.UpdateState(forcedIndicatorState);
             }
 
             MasterAudio.StopAllSoundsOfTransform(transform);
@@ -86,7 +86,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             if (reloadIndicator != null)
             {
-                reloadIndicator.UpdateState(ReloadIndicator.ReloadState.NotLoaded);
+                reloadIndicator.UpdateState(forcedIndicatorState);
             }
 
             if (Gamesystem.Instance.upgradableConstants.automaticTrapReload)

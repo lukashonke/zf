@@ -1,10 +1,12 @@
-﻿using System.Collections.Generic;
+﻿using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.MapEditors;
+using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Actions
 {
@@ -31,6 +33,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
                 {
                     MapEditorUnlockBuild.Handle(menuItem, entityUnlock, source.GetPosition(), structure, true);
                 }
+                
+                Gamesystem.Instance.MapEditor.CheckCanBuy(menuItem);
             }
         }
 
@@ -83,8 +87,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
             
             menuItem.SetGameObject(actionPlaceholder.buttonGameobject);
             menuItem.Init();
+            
+            Gamesystem.Instance.StartCoroutine(RefreshCoroutine());
+        }
+        
+        private WaitForSecondsRealtime refreshCoroutineWaiter = new WaitForSecondsRealtime(0.5f);
 
+        private IEnumerator RefreshCoroutine()
+        {
             Gamesystem.Instance.MapEditor.CheckCanBuy(menuItem);
+            
+            while (isBeingDisplayed)
+            {
+                yield return refreshCoroutineWaiter;
+                
+                Gamesystem.Instance.MapEditor.CheckCanBuy(menuItem);
+            }
         }
 
         public override void Deactivate()

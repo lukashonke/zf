@@ -693,7 +693,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public virtual void UpdatePathfindingGraph(Bounds bounds, bool destroying)
         {
             Debug.Log("update graphs");
-            AstarPath.active.UpdateGraphs(bounds);
+            //AstarPath.active.UpdateGraphs(bounds);
             //AstarPath.active.FlushGraphUpdates();
         }
 

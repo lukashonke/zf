@@ -3853,7 +3853,7 @@ MonoBehaviour:
           m_RotationOrder: 4
         wanderTowardsPlayerTilesPerSecond: 0.016
         ai:
-          behaviour: 0
+          behaviour: 1
           moveToPoint: {fileID: 0}
           wanderToPoint: {fileID: 0}
           guardTarget: {fileID: 0}

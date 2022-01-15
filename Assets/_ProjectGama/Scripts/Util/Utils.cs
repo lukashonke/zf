@@ -1310,10 +1310,10 @@ namespace Assets._ProjectGama.Scripts.Util
             return fromPosition;
         }
 
-        public static Structure GetRandomPlayerBuilding(params PrefabIds[] prefabsToIgnore)
+        public static Structure GetRandomPlayerBuilding(params PrefabIds[] prefabsToFilter)
         {
             var potentialBuildings = GameobjectHolder.Instance.buildings.Where(b =>
-                b != null && b.isAlive && b.IsPlayersStructure() && b.team == Team.Player && !prefabsToIgnore.Contains(b.prefabId)).ToArray();
+                b != null && b.isAlive && b.IsPlayersStructure() && b.team == Team.Player && prefabsToFilter.Contains(b.prefabId)).ToArray();
 
             if (potentialBuildings.Length == 0) return null;
 
