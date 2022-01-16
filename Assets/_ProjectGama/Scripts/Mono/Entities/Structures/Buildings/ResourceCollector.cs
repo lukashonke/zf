@@ -47,6 +47,19 @@ namespace _ProjectGama.Scripts.Mono.Entities.Structures.Buildings
             }
         }
 
+        public override void DeleteMe()
+        {
+            base.DeleteMe();
+
+            if (workers != null)
+            {
+                foreach (Worker worker in workers.ToArray())
+                {
+                    worker.DeleteMe();
+                }
+            }
+        }
+
         private IEnumerator WorkerManagementCoroutine()
         {
             var waiter = new WaitForSeconds(1f);

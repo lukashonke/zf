@@ -105,11 +105,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
             actionPlaceholder.time.enabled = false;
             isBeingDisplayed = true;
 
+            OnActivated();
+
             /*if (!(this is PlayerBuyOrder))
             {
                 actionPlaceholder.lockGameobject.SetActive(false);
                 actionPlaceholder.button.enabled = true;
             }*/
+        }
+
+        public virtual void OnActivated()
+        {
         }
 
         public virtual void Deactivate()

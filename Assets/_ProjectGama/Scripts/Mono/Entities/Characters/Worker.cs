@@ -282,11 +282,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 workBar = statusbar.LoadBar(StatusbarTypes.Work, false);
             }
-
-            if (Constants.workerAutofindNearbytraps)
-            {
-                AutofindNearbyTrapToReload();
-            }
         }
 
         private void Initialize()
@@ -2387,21 +2382,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (currentOperatingTrap != null)
             {
                 currentOperatingTrap.SetBeingOperatedBy(this);
-            }
-        }
-        
-        private void AutofindNearbyTrapToReload()
-        {
-            var objects = Utils.GetObjectsAtPosition(GetPosition(), 2f);
-            foreach (Collider2D o in objects.OrderBy(s => Utils.Dist2(s.transform.position, GetPosition())))
-            {
-                if (this.focus != WorkerFocus.ReloadTraps)
-                {
-                    if (o.gameObject != null && o.gameObject.GetEntity() is Trap trap)
-                    {
-                        ForceReloadTrap(trap, false, true, true);
-                    }
-                }
             }
         }
     }

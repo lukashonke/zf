@@ -564,6 +564,7 @@ MonoBehaviour:
   HasKillIndicator: 0
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
+  pushedByTrapTime: 0
   colliderWithWalls: {fileID: 0}
   receiveDamageEffect: {fileID: 8515677015782139953}
   onDieEffect: {fileID: 0}
@@ -634,6 +635,7 @@ MonoBehaviour:
   isMovementStoppedDueToMeleeAttackTime: 0
   meleeDamage: 100
   meleeDamageMul: 1
+  acumulatedHeatDamageMul: 2
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 1.25
   meleeAttackFixedRotationDuration: 0.75
@@ -705,7 +707,7 @@ MonoBehaviour:
   meleeCriticalDamageMultiplier: 4
   rangedCriticalDamageMultiplier: 4
   aimingMovementSpeedPenalty: 1
-  soldierGuardingFocus: 0
+  soldierGuardingFocus: 4
   hasGuardTarget: 0
   guardTarget: {x: 0, y: 0, z: 0}
   hasRangedAttack: 0

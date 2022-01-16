@@ -78,7 +78,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
                     if (selected.Count > 0)
                     {
                         var soldiers = selected.OfType<Soldier>().ToList();
-                        Soldier.OnGuard(soldiers, soldiers.Any(s => s.soldierGuardingFocus != SoldierFocus.GuardCurrentPosition) ? 0 : 1);
+                        Soldier.OnHoldPosition(soldiers, soldiers.Any(s => s.soldierGuardingFocus != SoldierFocus.GuardCurrentPosition) ? 0 : 1);
                     }
                 }
                 

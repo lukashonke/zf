@@ -90,7 +90,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
             
             Gamesystem.Instance.StartCoroutine(RefreshCoroutine());
         }
-        
+
+        public override void OnActivated()
+        {
+            
+        }
+
         private WaitForSecondsRealtime refreshCoroutineWaiter = new WaitForSecondsRealtime(0.5f);
 
         private IEnumerator RefreshCoroutine()
@@ -100,8 +105,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
             while (isBeingDisplayed)
             {
                 yield return refreshCoroutineWaiter;
-                
-                Gamesystem.Instance.MapEditor.CheckCanBuy(menuItem);
+
+                if (isBeingDisplayed)
+                {
+                    Gamesystem.Instance.MapEditor.CheckCanBuy(menuItem);
+                }
             }
         }
 

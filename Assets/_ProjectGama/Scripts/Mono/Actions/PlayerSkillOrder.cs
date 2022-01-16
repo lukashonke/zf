@@ -72,6 +72,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
             return 1;
         }
 
+        public override void OnActivated()
+        {
+            
+        }
+
         public bool Refresh()
         {
             var button = actionPlaceholder.button;

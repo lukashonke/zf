@@ -469,7 +469,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         preferedSlotIndex = 4,
                         defaultLabel = "Hold Position [H]",
-                        onClick = OnGuard,
+                        onClick = OnHoldPosition,
                         getLabelFunc = (ch) =>
                         {
                             if (((Soldier) ch).soldierGuardingFocus == SoldierFocus.GuardCurrentPosition)
@@ -586,7 +586,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public static void OnGuard(IEnumerable<Entity> obj, int val)
+        public static void OnHoldPosition(IEnumerable<Entity> obj, int val)
         {
             foreach (Soldier soldier in obj.Where(o => o is Soldier))
             {
@@ -597,7 +597,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                     //soldier.hasGuardTarget = false;
                     //soldier.guardTarget = soldier.GetPosition();
-                    Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "I will not guard position", 1f);
+                    Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "I will pursue enemies.", 1f);
                 }
                 else if(soldier.soldierGuardingFocus != SoldierFocus.GuardCurrentPosition && val == 0)
                 {
@@ -605,7 +605,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                     //soldier.hasGuardTarget = true;
                     //soldier.guardTarget = soldier.GetPosition();
-                    Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "I will guard this position", 1f);
+                    Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "I will hold position.", 1f);
                 }
             }
         }
