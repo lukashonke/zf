@@ -58,7 +58,10 @@ MonoBehaviour:
       settings:
       - monsterClass: 12
         countPerMinute: 12.5
-        hasUpdateCurve: 1
+        countPerMinuteFrom: 10
+        countPerMinuteTo: 15
+        hasUpdateCurve: 0
+        useFromToCount: 1
         randomizeCount: 0
         randomizeMul: 0.5
         randomizePeriod: 10
@@ -111,7 +114,10 @@ MonoBehaviour:
           m_RotationOrder: 4
       - monsterClass: 3
         countPerMinute: 33
-        hasUpdateCurve: 1
+        countPerMinuteFrom: 30
+        countPerMinuteTo: 36
+        hasUpdateCurve: 0
+        useFromToCount: 1
         randomizeCount: 0
         randomizeMul: 0.5
         randomizePeriod: 10
@@ -163,8 +169,11 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
       - monsterClass: 13
-        countPerMinute: 11
-        hasUpdateCurve: 1
+        countPerMinute: 32.5
+        countPerMinuteFrom: 30
+        countPerMinuteTo: 35
+        hasUpdateCurve: 0
+        useFromToCount: 1
         randomizeCount: 0
         randomizeMul: 0.5
         randomizePeriod: 10
@@ -177,7 +186,7 @@ MonoBehaviour:
           m_Curve:
           - serializedVersion: 3
             time: 0
-            value: 10
+            value: 30
             inSlope: 0.010416667
             outSlope: 0.010416667
             tangentMode: 34
@@ -186,7 +195,7 @@ MonoBehaviour:
             outWeight: 0.33333334
           - serializedVersion: 3
             time: 480
-            value: 15
+            value: 35
             inSlope: 0.010416667
             outSlope: 0.010416667
             tangentMode: 34
@@ -216,8 +225,11 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
       - monsterClass: 7
-        countPerMinute: 11
-        hasUpdateCurve: 1
+        countPerMinute: 32.5
+        countPerMinuteFrom: 30
+        countPerMinuteTo: 35
+        hasUpdateCurve: 0
+        useFromToCount: 1
         randomizeCount: 0
         randomizeMul: 0.5
         randomizePeriod: 10
@@ -230,7 +242,7 @@ MonoBehaviour:
           m_Curve:
           - serializedVersion: 3
             time: 0
-            value: 10
+            value: 30
             inSlope: 0.010416667
             outSlope: 0.010416667
             tangentMode: 34
@@ -239,7 +251,7 @@ MonoBehaviour:
             outWeight: 0.33333334
           - serializedVersion: 3
             time: 480
-            value: 15
+            value: 35
             inSlope: 0.010416667
             outSlope: 0.010416667
             tangentMode: 34
@@ -270,7 +282,10 @@ MonoBehaviour:
           m_RotationOrder: 4
       - monsterClass: 6
         countPerMinute: 22.5
-        hasUpdateCurve: 1
+        countPerMinuteFrom: 20
+        countPerMinuteTo: 25
+        hasUpdateCurve: 0
+        useFromToCount: 1
         randomizeCount: 0
         randomizeMul: 0.5
         randomizePeriod: 10
@@ -323,7 +338,10 @@ MonoBehaviour:
           m_RotationOrder: 4
       - monsterClass: 5
         countPerMinute: 12.5
-        hasUpdateCurve: 1
+        countPerMinuteFrom: 10
+        countPerMinuteTo: 15
+        hasUpdateCurve: 0
+        useFromToCount: 1
         randomizeCount: 0
         randomizeMul: 0.5
         randomizePeriod: 10
@@ -396,7 +414,10 @@ MonoBehaviour:
       settings:
       - monsterClass: 4
         countPerMinute: 6
-        hasUpdateCurve: 1
+        countPerMinuteFrom: 4
+        countPerMinuteTo: 8
+        hasUpdateCurve: 0
+        useFromToCount: 1
         randomizeCount: 0
         randomizeMul: 0.5
         randomizePeriod: 10
@@ -449,7 +470,10 @@ MonoBehaviour:
           m_RotationOrder: 4
       - monsterClass: 2
         countPerMinute: 33
-        hasUpdateCurve: 1
+        countPerMinuteFrom: 30
+        countPerMinuteTo: 36
+        hasUpdateCurve: 0
+        useFromToCount: 1
         randomizeCount: 0
         randomizeMul: 0.5
         randomizePeriod: 10
@@ -502,7 +526,10 @@ MonoBehaviour:
           m_RotationOrder: 4
       - monsterClass: 13
         countPerMinute: 10
-        hasUpdateCurve: 1
+        countPerMinuteFrom: 8
+        countPerMinuteTo: 12
+        hasUpdateCurve: 0
+        useFromToCount: 1
         randomizeCount: 0
         randomizeMul: 0.5
         randomizePeriod: 10
@@ -929,8 +956,11 @@ MonoBehaviour:
     settings:
       settings:
       - monsterClass: 1
-        countPerMinute: 10.75077
-        hasUpdateCurve: 1
+        countPerMinute: 9.542774
+        countPerMinuteFrom: 8
+        countPerMinuteTo: 12
+        hasUpdateCurve: 0
+        useFromToCount: 1
         randomizeCount: 0
         randomizeMul: 1
         randomizePeriod: 400
@@ -1212,7 +1242,7 @@ MonoBehaviour:
   m_Children: []
   m_Clips:
   - m_Version: 1
-    m_Start: 4590.000000000002
+    m_Start: 4110
     m_ClipIn: 0
     m_Asset: {fileID: -8464265883716976381}
     m_Duration: 28.866666666665424
@@ -1350,7 +1380,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: MessagesClip
   - m_Version: 1
-    m_Start: 1630.1833333333334
+    m_Start: 1500
     m_ClipIn: 0
     m_Asset: {fileID: -5252043317743955140}
     m_Duration: 60
@@ -1419,7 +1449,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: MessagesClip
   - m_Version: 1
-    m_Start: 3618.866666666667
+    m_Start: 3240
     m_ClipIn: 0
     m_Asset: {fileID: -5616390519300588408}
     m_Duration: 60
@@ -1721,7 +1751,7 @@ MonoBehaviour:
     m_Start: 630
     m_ClipIn: 0
     m_Asset: {fileID: -2905682035694539749}
-    m_Duration: 480
+    m_Duration: 420
     m_TimeScale: 1
     m_ParentTrack: {fileID: -687928545104702481}
     m_EaseInDuration: 0
@@ -1787,10 +1817,10 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: DAY
   - m_Version: 1
-    m_Start: 1110
+    m_Start: 1050
     m_ClipIn: 0
     m_Asset: {fileID: -3338774313632225289}
-    m_Duration: 480
+    m_Duration: 420
     m_TimeScale: 1
     m_ParentTrack: {fileID: -687928545104702481}
     m_EaseInDuration: 0
@@ -1856,7 +1886,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: NIGHT
   - m_Version: 1
-    m_Start: 1590
+    m_Start: 1470
     m_ClipIn: 0
     m_Asset: {fileID: 5950671510049673560}
     m_Duration: 30
@@ -1925,10 +1955,10 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: ATTACK
   - m_Version: 1
-    m_Start: 1620
+    m_Start: 1500
     m_ClipIn: 0
     m_Asset: {fileID: -2426608291253036957}
-    m_Duration: 480
+    m_Duration: 420
     m_TimeScale: 1
     m_ParentTrack: {fileID: -687928545104702481}
     m_EaseInDuration: 0
@@ -1994,10 +2024,10 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: DAY
   - m_Version: 1
-    m_Start: 2100
+    m_Start: 1920
     m_ClipIn: 0
     m_Asset: {fileID: -2327587523137005567}
-    m_Duration: 480
+    m_Duration: 420
     m_TimeScale: 1
     m_ParentTrack: {fileID: -687928545104702481}
     m_EaseInDuration: 0
@@ -2063,7 +2093,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: NIGHT
   - m_Version: 1
-    m_Start: 2580
+    m_Start: 2340
     m_ClipIn: 0
     m_Asset: {fileID: -5438540923125578260}
     m_Duration: 30
@@ -2132,10 +2162,10 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: ATTACK
   - m_Version: 1
-    m_Start: 2610
+    m_Start: 2370
     m_ClipIn: 0
     m_Asset: {fileID: -2962570179392418910}
-    m_Duration: 480
+    m_Duration: 420
     m_TimeScale: 1
     m_ParentTrack: {fileID: -687928545104702481}
     m_EaseInDuration: 0
@@ -2201,10 +2231,10 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: DAY
   - m_Version: 1
-    m_Start: 3090
+    m_Start: 2790
     m_ClipIn: 0
     m_Asset: {fileID: -5362504348482113290}
-    m_Duration: 480
+    m_Duration: 420
     m_TimeScale: 1
     m_ParentTrack: {fileID: -687928545104702481}
     m_EaseInDuration: 0
@@ -2270,7 +2300,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: NIGHT
   - m_Version: 1
-    m_Start: 3570
+    m_Start: 3210
     m_ClipIn: 0
     m_Asset: {fileID: -3361538286759744999}
     m_Duration: 30
@@ -2339,10 +2369,10 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: ATTACK
   - m_Version: 1
-    m_Start: 3600
+    m_Start: 3240
     m_ClipIn: 0
     m_Asset: {fileID: 1612909412261406191}
-    m_Duration: 480
+    m_Duration: 420
     m_TimeScale: 1
     m_ParentTrack: {fileID: -687928545104702481}
     m_EaseInDuration: 0
@@ -2408,10 +2438,10 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: DAY
   - m_Version: 1
-    m_Start: 4080
+    m_Start: 3660
     m_ClipIn: 0
     m_Asset: {fileID: 3471496739387121018}
-    m_Duration: 480
+    m_Duration: 420
     m_TimeScale: 1
     m_ParentTrack: {fileID: -687928545104702481}
     m_EaseInDuration: 0
@@ -2477,7 +2507,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: NIGHT
   - m_Version: 1
-    m_Start: 4560
+    m_Start: 4080
     m_ClipIn: 0
     m_Asset: {fileID: 8874531872127545905}
     m_Duration: 30
@@ -2741,10 +2771,10 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Zombies
   - m_Version: 1
-    m_Start: 1110
+    m_Start: 1050
     m_ClipIn: 0
     m_Asset: {fileID: 8709628455170018135}
-    m_Duration: 480
+    m_Duration: 420
     m_TimeScale: 1
     m_ParentTrack: {fileID: 1970623242302758810}
     m_EaseInDuration: 0
@@ -2810,10 +2840,10 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Zombies
   - m_Version: 1
-    m_Start: 2100.0000000000005
+    m_Start: 1920
     m_ClipIn: 0
     m_Asset: {fileID: -5942692364079234157}
-    m_Duration: 480
+    m_Duration: 420
     m_TimeScale: 1
     m_ParentTrack: {fileID: 1970623242302758810}
     m_EaseInDuration: 0
@@ -2879,10 +2909,10 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Zombies and Skeletons
   - m_Version: 1
-    m_Start: 3090.0000000000014
+    m_Start: 2790
     m_ClipIn: 0
     m_Asset: {fileID: 5508371463740287582}
-    m_Duration: 480
+    m_Duration: 420
     m_TimeScale: 1
     m_ParentTrack: {fileID: 1970623242302758810}
     m_EaseInDuration: 0
@@ -2948,10 +2978,10 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: ' Zombies and Skeletons'
   - m_Version: 1
-    m_Start: 4080.0000000000014
+    m_Start: 3660
     m_ClipIn: 0
     m_Asset: {fileID: -7178895767076883706}
-    m_Duration: 480
+    m_Duration: 420.00000000000045
     m_TimeScale: 1
     m_ParentTrack: {fileID: 1970623242302758810}
     m_EaseInDuration: 0
@@ -3111,7 +3141,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   template:
     settings:
-      newState: 1
+      newState: 0
       displayName: DAY
       displayCountdownSeconds: 180
       displayNameColor: {r: 1, g: 1, b: 1, a: 1}
@@ -3384,7 +3414,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Pause Continuous  Attacks
   - m_Version: 1
-    m_Start: 1530.0000000000014
+    m_Start: 1410
     m_ClipIn: 0
     m_Asset: {fileID: 1320004541342048988}
     m_Duration: 90
@@ -3453,7 +3483,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Pause Continuous  Attacks
   - m_Version: 1
-    m_Start: 2520.0000000000014
+    m_Start: 2280
     m_ClipIn: 0
     m_Asset: {fileID: 172720299827018959}
     m_Duration: 90
@@ -3522,7 +3552,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Pause Continuous  Attacks
   - m_Version: 1
-    m_Start: 3510.0000000000014
+    m_Start: 3150
     m_ClipIn: 0
     m_Asset: {fileID: -2223440997208376470}
     m_Duration: 90
@@ -3591,7 +3621,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Pause Continuous  Attacks
   - m_Version: 1
-    m_Start: 4500.000000000002
+    m_Start: 4020
     m_ClipIn: 0
     m_Asset: {fileID: -8630600329316443074}
     m_Duration: 90
@@ -3678,7 +3708,10 @@ MonoBehaviour:
       settings:
       - monsterClass: 12
         countPerMinute: 12.5
-        hasUpdateCurve: 1
+        countPerMinuteFrom: 10
+        countPerMinuteTo: 15
+        hasUpdateCurve: 0
+        useFromToCount: 1
         randomizeCount: 0
         randomizeMul: 0.5
         randomizePeriod: 10
@@ -3731,7 +3764,10 @@ MonoBehaviour:
           m_RotationOrder: 4
       - monsterClass: 3
         countPerMinute: 33
-        hasUpdateCurve: 1
+        countPerMinuteFrom: 30
+        countPerMinuteTo: 36
+        hasUpdateCurve: 0
+        useFromToCount: 1
         randomizeCount: 0
         randomizeMul: 0.5
         randomizePeriod: 10
@@ -3783,8 +3819,11 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
       - monsterClass: 13
-        countPerMinute: 22.5
-        hasUpdateCurve: 1
+        countPerMinute: 32.5
+        countPerMinuteFrom: 30
+        countPerMinuteTo: 35
+        hasUpdateCurve: 0
+        useFromToCount: 1
         randomizeCount: 0
         randomizeMul: 0.5
         randomizePeriod: 10
@@ -3797,7 +3836,7 @@ MonoBehaviour:
           m_Curve:
           - serializedVersion: 3
             time: 0
-            value: 20
+            value: 30
             inSlope: 0.010416667
             outSlope: 0.010416667
             tangentMode: 34
@@ -3806,7 +3845,7 @@ MonoBehaviour:
             outWeight: 0.33333334
           - serializedVersion: 3
             time: 480
-            value: 25
+            value: 35
             inSlope: 0.010416667
             outSlope: 0.010416667
             tangentMode: 34
@@ -3836,8 +3875,11 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
       - monsterClass: 7
-        countPerMinute: 4
+        countPerMinute: 10
+        countPerMinuteFrom: 8
+        countPerMinuteTo: 12
         hasUpdateCurve: 0
+        useFromToCount: 1
         randomizeCount: 0
         randomizeMul: 0.5
         randomizePeriod: 10
@@ -3847,7 +3889,25 @@ MonoBehaviour:
         randomizeAbs: 0
         curve:
           serializedVersion: 2
-          m_Curve: []
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 8
+            inSlope: 0.008333334
+            outSlope: 0.008333334
+            tangentMode: 34
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0.33333334
+          - serializedVersion: 3
+            time: 480
+            value: 12
+            inSlope: 0.008333334
+            outSlope: 0.008333334
+            tangentMode: 34
+            weightedMode: 0
+            inWeight: 0.33333334
+            outWeight: 0
           m_PreInfinity: 2
           m_PostInfinity: 2
           m_RotationOrder: 4
@@ -4000,7 +4060,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: AttackWavesClip
   - m_Version: 1
-    m_Start: 1590.0000000000014
+    m_Start: 1470
     m_ClipIn: 0
     m_Asset: {fileID: 7322227196264207092}
     m_Duration: 30
@@ -4069,7 +4129,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: AttackWavesClip
   - m_Version: 1
-    m_Start: 2580.0000000000014
+    m_Start: 2340
     m_ClipIn: 0
     m_Asset: {fileID: 2105077191158481948}
     m_Duration: 30
@@ -4138,7 +4198,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: AttackWavesClip
   - m_Version: 1
-    m_Start: 3570.0000000000014
+    m_Start: 3210
     m_ClipIn: 0
     m_Asset: {fileID: -4450328543513321438}
     m_Duration: 30
@@ -4207,7 +4267,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: AttackWavesClip
   - m_Version: 1
-    m_Start: 4560.000000000002
+    m_Start: 4080.0000000000005
     m_ClipIn: 0
     m_Asset: {fileID: 3970771171687210950}
     m_Duration: 30
@@ -4414,7 +4474,10 @@ MonoBehaviour:
       settings:
       - monsterClass: 2
         countPerMinute: 11.5
-        hasUpdateCurve: 1
+        countPerMinuteFrom: 10
+        countPerMinuteTo: 13
+        hasUpdateCurve: 0
+        useFromToCount: 1
         randomizeCount: 0
         randomizeMul: 1
         randomizePeriod: 400
@@ -4467,7 +4530,10 @@ MonoBehaviour:
           m_RotationOrder: 4
       - monsterClass: 11
         countPerMinute: 1.5
-        hasUpdateCurve: 1
+        countPerMinuteFrom: 1
+        countPerMinuteTo: 2
+        hasUpdateCurve: 0
+        useFromToCount: 1
         randomizeCount: 0
         randomizeMul: 0.5
         randomizePeriod: 10
@@ -4520,7 +4586,10 @@ MonoBehaviour:
           m_RotationOrder: 4
       - monsterClass: 1
         countPerMinute: 11.5
-        hasUpdateCurve: 1
+        countPerMinuteFrom: 10
+        countPerMinuteTo: 13
+        hasUpdateCurve: 0
+        useFromToCount: 1
         randomizeCount: 0
         randomizeMul: 0.5
         randomizePeriod: 10

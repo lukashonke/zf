@@ -4,6 +4,7 @@ using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Sirenix.Serialization;
 using UnityEngine;
 using UnityEngine.Playables;
+using UnityEngine.Timeline;
 
 namespace _ProjectGama.Scripts.Timeline.ContinuousAttacks
 {
@@ -12,6 +13,8 @@ namespace _ProjectGama.Scripts.Timeline.ContinuousAttacks
     {
         [OdinSerialize]
         public ScenarioContinuousAttacks settings;
+        
+        [NonSerialized]public TimelineClip clip;
         
         [NonSerialized] private bool wasTriggered = false;
 
@@ -26,6 +29,7 @@ namespace _ProjectGama.Scripts.Timeline.ContinuousAttacks
                 foreach (var setting in settings.settings)
                 {
                     setting.startAtTime = Time.time;
+                    setting.endAtTime = (float) (Time.time + clip.duration);
                 }
             }
         }

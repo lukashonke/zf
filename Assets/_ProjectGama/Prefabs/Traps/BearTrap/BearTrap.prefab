@@ -510,7 +510,7 @@ MonoBehaviour:
   carriedBy: {fileID: 0}
   carriedById: 0
   currentlyVisibleDueToFow: 0
-  builtByWorker: 0
+  builtByWorker: 1
   buildCapacityTokens: 1
   buildDuration: 4
   HasKillIndicator: 0
@@ -622,6 +622,7 @@ MonoBehaviour:
   workerAccessPoint: {fileID: 0}
   tiles: []
   reloadIndicator: {fileID: 0}
+  forcedIndicatorState: 4
   triggerTiles: []
   reloadTrapSpeed: 20
   reloadTrapSpeedMul: 1

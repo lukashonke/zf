@@ -943,6 +943,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override void DeleteMe()
         {
             base.DeleteMe();
+
+            if (carryingInfo != null)
+            {
+                foreach (var info in carryingInfo)
+                {
+                    if (info.go != null)
+                    {
+                        Destroy(info.go);
+                    }
+                }
+            }
         }
 
         public override void OnEnable()

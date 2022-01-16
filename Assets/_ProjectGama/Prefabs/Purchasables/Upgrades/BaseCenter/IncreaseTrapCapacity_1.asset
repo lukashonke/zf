@@ -48,18 +48,18 @@ MonoBehaviour:
       Entry: 8
       Data: 
   name: Increase Traps Limit I
-  shortDescription: 'Add 20 more capacity tokens to trap limit. '
+  shortDescription: 'Add 30 more capacity tokens to trap limit. '
   longDescription: 
   icon: {fileID: 21300000, guid: 939f47275e0ddec48b17853c663eb875, type: 3}
   requiresUnlocked: 
   requiresPurchased: []
   disabledPurchases: []
+  requiresBuiltBuildings: 
   canBuyOnlyOneGlobally: 1
   target: 0
-  behaviourTree: {fileID: 0}
-  behaviourTreeRepeated: 0
   statChanges:
   - field:
       _baseInfo: _ProjectGama.Scripts.Common.UpgradableConstants|buildCapacityTokens
     setType: 1
-    value: 20
+    value: 30
+  unlocks: 

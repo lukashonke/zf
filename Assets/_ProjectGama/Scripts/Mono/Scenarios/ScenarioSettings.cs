@@ -576,6 +576,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                     {
                         kp.countPerMinute = kp.curve.Evaluate(Time.time-kp.startAtTime);
                     }
+                    else if (kp.useFromToCount)
+                    {
+                        var duration = kp.endAtTime - kp.startAtTime;
+                        var passed = Time.time - kp.startAtTime;
+                        
+                        kp.countPerMinute = Mathf.Lerp(kp.countPerMinuteFrom, kp.countPerMinuteTo, Mathf.Clamp01(passed / duration));
+                    }
                     kp.Recalculate(Time.time-kp.startAtTime);
                 }
                 
@@ -657,11 +664,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
         [TableColumnWidth(200, resizable: false)]
         [HideLabel]
+        [HideIf("useFromToCount")]
         [VerticalGroup("Count per minute")]
         public float countPerMinute;
+        
+        [VerticalGroup("Count per minute")][HorizontalGroup("Count per minute/useFromToCount")]
+        [Sirenix.OdinInspector.ShowIf("useFromToCount")][HideLabel][TableColumnWidth(200, resizable: false)]
+        public float countPerMinuteFrom;
+        
+        [VerticalGroup("Count per minute")][HorizontalGroup("Count per minute/useFromToCount")]
+        [Sirenix.OdinInspector.ShowIf("useFromToCount")][HideLabel][TableColumnWidth(200, resizable: false)]
+        public float countPerMinuteTo;
 
         [VerticalGroup("Count per minute")][LabelText("Update over time")][LabelWidth(150)][TableColumnWidth(200, resizable: false)]
         public bool hasUpdateCurve = false;
+        
+        [VerticalGroup("Count per minute")][LabelText("Use From-To")][LabelWidth(150)][TableColumnWidth(200, resizable: false)]
+        public bool useFromToCount;
         
         [VerticalGroup("Count per minute")][LabelText("Randomize over time")][LabelWidth(150)][TableColumnWidth(200, resizable: false)]
         public bool randomizeCount = false;
@@ -713,7 +732,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [Sirenix.OdinInspector.ShowIf("hasUpdateCurve")][HideLabel][TableColumnWidth(200, resizable: false)]
         [InfoBox("Define curve of countPerMinute (axis y) and time in seconds (axis x).")]
         public AnimationCurve curve;
-        
+
         [VerticalGroup("AI")]
         [TableColumnWidth(300, resizable: false)]
         [LabelWidth(230)]
@@ -754,6 +773,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [HideInInspector][ReadOnly][NonSerialized] public float lastSpawnTime = 0;
         
         [HideInInspector][ReadOnly][NonSerialized] public float startAtTime = 0;
+        
+        [HideInInspector][ReadOnly][NonSerialized] public float endAtTime = 0;
 
         public void Recalculate(float time)
         {
