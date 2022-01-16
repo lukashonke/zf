@@ -168,9 +168,9 @@ MonoBehaviour:
     prefabId: 124
     buyCosts:
     - resource: 1
-      ammount: 75
+      ammount: 100
     - resource: 0
-      ammount: 75
+      ammount: 100
     sellReceive: []
     needsUnlocking: 0
     buildDuration: 15
@@ -489,7 +489,7 @@ MonoBehaviour:
       ammount: 200
     sellReceive: []
     needsUnlocking: 1
-    buildDuration: 40
+    buildDuration: 35
   - preview: {fileID: 21300000, guid: 80dc76ed57530ac44b04dff1a05e4752, type: 3}
     prefabId: 66
     buyCosts:

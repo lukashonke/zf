@@ -704,7 +704,14 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void OnPlayersChange()
         {
-            playerPopulation = GameobjectHolder.Instance.players.Count(p => p != null && p.isAlive);
+            if (Gamesystem.Instance.resourceSettings.automaticWorkerManagement)
+            {
+                playerPopulation = GameobjectHolder.Instance.players.Count(p => p != null && p.isAlive && !(p is Worker));
+            }
+            else
+            {
+                playerPopulation = GameobjectHolder.Instance.players.Count(p => p != null && p.isAlive);    
+            }
 
             UpdatePopulationInfo();
         }
