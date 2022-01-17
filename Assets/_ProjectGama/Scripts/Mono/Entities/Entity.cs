@@ -1984,6 +1984,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         {
         }
 
+        public virtual void ReplaceBy(Entity entity)
+        {
+            DeleteMe();
+        }
+
         /// <summary>
         /// called when player intentionally destroys this entity.
         /// </summary>

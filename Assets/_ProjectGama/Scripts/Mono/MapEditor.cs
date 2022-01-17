@@ -650,20 +650,25 @@ namespace Assets._ProjectGama.Scripts.Mono
             return roomGo;
         }
 
-        public GameObject SpawnObject(Vector3 pos, GameObject prefab, Quaternion rotation, Action<GameObject> spawnTileOnSpawnAction, BuildMenuItem buildMenuItem)
+        public GameObject SpawnObject(Vector3 pos, GameObject prefab, Quaternion rotation, Action<GameObject> spawnTileOnSpawnAction, BuildMenuItem buildMenuItem, Entity entityToReplaceWhenBuilt=null)
         {
             var prefabEntity = prefab.GetEntity();
 
             GameObject go;
             if (prefabEntity.builtByWorker && !Constants.InstantBuild)
             {
-                go = Utils.CreateConstructionItem(prefab, rotation, pos, buildMenuItem.priceItems);
+                go = Utils.CreateConstructionItem(prefab, rotation, pos, buildMenuItem.priceItems, entityToReplaceWhenBuilt);
 
                 roomBuildWizard?.AddConstructionEntity(go.GetConstructionEntity(), buildMenuItem);
             }
             else
             {
                 go = Gamesystem.CreateObject(prefab, pos, rotation, true);
+                
+                if (entityToReplaceWhenBuilt != null && go.GetEntity() is Entity spawnedEntity && spawnedEntity != null)
+                {
+                    entityToReplaceWhenBuilt.ReplaceBy(spawnedEntity);
+                }
 
                 /*if (roomBuildWizard != null)
                 {
@@ -921,7 +926,10 @@ namespace Assets._ProjectGama.Scripts.Mono
                 var structure = TilemapUtils.GetStructureAtTile(Gamesystem.Instance.GridInformation, tilePos);
                 if (structure != null && !structure.ActsAsGroundWhenBuilding())
                 {
-                    return false;
+                    if (item.upgrades == null || !item.upgrades.Contains(structure.prefabId))
+                    {
+                        return false;
+                    }
                 }
 
                 var constructionEntity = TilemapUtils.GetConstructionEntityAtTile(Gamesystem.Instance.GridInformation, tilePos);
@@ -2064,6 +2072,43 @@ namespace Assets._ProjectGama.Scripts.Mono
             MonstersNearby
         }
 
+        public bool IsUpgradingExistingEntity(out Entity upgradingEntity, Vector3Int tilePosition)
+        {
+            bool isUpgradingExistingEntity = false;
+
+            upgradingEntity = null;
+
+            if (activeBuildingItem.upgrades != null && activeBuildingItem.upgrades.Any())
+            {
+                List<Vector3Int> toCheck = new List<Vector3Int>();
+
+                toCheck.Add(tilePosition);
+
+                if (toCheck.Count != 1)
+                {
+                    Debug.LogError("Cannot use BuildMenuItem with entity thats bigger than one tile.");
+                }
+                else
+                {
+                    foreach (var tilePos in toCheck)
+                    {
+                        var structure = TilemapUtils.GetStructureGameobjectAtTile(Gamesystem.Instance.GridInformation, tilePos);
+                        if (structure != null && structure.GetStructure() is Structure structureEntity && structureEntity.isAlive)
+                        {
+                            if (activeBuildingItem.upgrades.Contains(structureEntity.prefabId))
+                            {
+                                isUpgradingExistingEntity = true;
+                                upgradingEntity = structureEntity;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+
+            return isUpgradingExistingEntity;
+        }
+
         private CanBuildAtPositionResult CanBuildAtPositionDetailed(BuildMenuItem activeBuildingItem, Vector3 pos, bool isDeleting, bool sendMsg=false, bool forPlaceholder=false)
         {
             if (activeBuildingItem != null && activeBuildingItem.ignoreBuildChecks) return CanBuildAtPositionResult.Yes;
@@ -2185,7 +2230,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
 
-                if (activeBuildingItem.buildOnGround && !activeBuildingItem.builtWithoutPosition) // check if there is no structure
+                var isUpgradingExistingEntity = IsUpgradingExistingEntity(out _, Gamesystem.Tilemap.WorldToCell(pos));
+
+                if (activeBuildingItem.buildOnGround && !activeBuildingItem.builtWithoutPosition && !isUpgradingExistingEntity) // check if there is no structure
                 {
                     if (!CheckIsBuildableArea(pos))
                     {

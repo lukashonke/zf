@@ -23,6 +23,9 @@ namespace Assets._ProjectGama.Scripts.Mono
         public GameObject prefab;
         public bool prefabEntityHasParent;
         public Healthbar healthbar;
+
+        public Entity entityToReplaceWhenBuilt;
+        
         private float healthbarPreviousVisibleThreshold;
 
         public bool isAborted = false;
@@ -239,6 +242,11 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 entity.builtByPlayer = true;
                 entity.PlayOnBuiltByWorkerSound();
+                
+                if (entityToReplaceWhenBuilt != null)
+                {
+                    entityToReplaceWhenBuilt.ReplaceBy(entity);
+                }
             }
 
             isFinished = true;

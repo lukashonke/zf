@@ -128,6 +128,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         /// </summary>
         public bool buildOnGround;
 
+        public List<PrefabIds> upgrades;
+
         public int maxPerRoom;
 
         public bool hiddenInPriceSettings;

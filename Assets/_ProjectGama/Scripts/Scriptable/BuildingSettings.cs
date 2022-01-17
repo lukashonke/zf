@@ -101,7 +101,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 },
                 description = "More durable wall which also makes monsters less likely to decide to claw their way through it.",
                 additionalDescription = new List<string>() {},
-                buildOnGround = true
+                buildOnGround = true,
+                upgrades = new List<PrefabIds>() {PrefabIds.ThinWoodenWall}
             };
             /*var stoneWall = new BuildMenuItem
             {
@@ -160,7 +161,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         description = "Strong gate to guard against monsters.",
                         additionalDescription = new List<string>() { },
-                        buildOnGround = true
+                        buildOnGround = true,
+                        upgrades = new List<PrefabIds>() {PrefabIds.WoodenDoor}
                     },
                     new BuildMenuItem
                     {

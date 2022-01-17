@@ -930,7 +930,7 @@ namespace Assets._ProjectGama.Scripts.Util
             return newPlaceholder;
         }
 
-        public static GameObject CreateConstructionItem(GameObject prefab, Quaternion placeholderRotation, Vector3 pos, ItemCost[] priceItems)
+        public static GameObject CreateConstructionItem(GameObject prefab, Quaternion placeholderRotation, Vector3 pos, ItemCost[] priceItems, Entity entityToReplaceWhenBuilt=null)
         {
             var entity = prefab.GetComponentInChildren<Entity>();
 
@@ -964,6 +964,7 @@ namespace Assets._ProjectGama.Scripts.Util
 
             construction.prefab = prefab;
             construction.priceItems = priceItems;
+            construction.entityToReplaceWhenBuilt = entityToReplaceWhenBuilt;
 
             if (entity != null)
             {

@@ -30,7 +30,9 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
                         {
                             MapEditor.Buy(activeBuildingItem);
 
-                            MapEditor.SpawnObject(TilemapUtils.TileCenter(tilePos, tilemap), buildingTile.prefab, MapEditor.placeholder?.transform.rotation ?? Quaternion.identity, null, activeBuildingItem);
+                            MapEditor.IsUpgradingExistingEntity(out var entityToUpgrade, tilePos);
+
+                            MapEditor.SpawnObject(TilemapUtils.TileCenter(tilePos, tilemap), buildingTile.prefab, MapEditor.placeholder?.transform.rotation ?? Quaternion.identity, null, activeBuildingItem, entityToUpgrade);
 
                             var xpos = tilemap.CellToWorld(tilePos);
                             var bounds = new Bounds(xpos, new Vector3(1, 1));
@@ -197,7 +199,9 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
                             GameObject lastGo = null;
                             foreach (Vector3Int vector3Int in toBuildOn)
                             {
-                                lastGo = MapEditor.SpawnObject(TilemapUtils.TileCenter(vector3Int, tilemap), buildingTile.prefab, MapEditor.placeholder?.transform.rotation ?? Quaternion.identity, null, activeBuildingItem);
+                                MapEditor.IsUpgradingExistingEntity(out var entityToUpgrade, vector3Int);
+                                
+                                lastGo = MapEditor.SpawnObject(TilemapUtils.TileCenter(vector3Int, tilemap), buildingTile.prefab, MapEditor.placeholder?.transform.rotation ?? Quaternion.identity, null, activeBuildingItem, entityToUpgrade);
                             }
 
                             if (!lastGo?.GetEntity()?.PlayOnPlacedByPlayerSound() ?? false)

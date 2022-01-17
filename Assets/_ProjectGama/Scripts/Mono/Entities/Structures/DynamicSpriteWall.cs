@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using Assets._ProjectGama.Scripts.Common;
@@ -18,13 +19,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         public Dictionary<StructureSpriteType, Sprite> shadowSprite = new Dictionary<StructureSpriteType, Sprite>();
 
-        public Vector3 originalPosition; 
+        public Vector3 originalPosition;
+        [NonSerialized] private bool originalPositionSet;
 
         public override void Start()
         {
             base.Start();
 
             this.originalPosition = this.transform.position;
+
+            originalPositionSet = true;
 
             UpdateCurrentSprite();
         }
@@ -45,6 +49,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         public void UpdateCurrentSprite()
         {
+            if (!originalPositionSet) return; // not yet initialized
+            
             var renderer = GetComponent<SpriteRenderer>();
 
             var shadow = gameObject.transform.parent.Find("Shadow");
